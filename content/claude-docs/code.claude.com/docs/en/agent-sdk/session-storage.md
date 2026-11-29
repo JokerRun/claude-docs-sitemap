@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/session-storage
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: 32dffd9a6c9b1e44cf78555a3eeb093eee4f94197d568fa86951cbb0ea80d5cd
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 8b31b0ba594a87f84c19820d965ecc62cc3e86ead618d0f9fe0da1ca8dcc15b3
 ---
 
 > ## Documentation Index
@@ -213,8 +213,15 @@ import { query } from "@anthropic-ai/claude-agent-sdk";
 import { S3Client } from "@aws-sdk/client-s3";
 import { S3SessionStore } from "./S3SessionStore"; // copied from examples/session-stores/s3
 
+const bucket = process.env.TRANSCRIPT_BUCKET;
+if (!bucket) {
+  throw new Error(
+    "Set the TRANSCRIPT_BUCKET environment variable to the name of an S3 bucket your AWS account owns"
+  );
+}
+
 const store = new S3SessionStore({
-  bucket: "my-claude-sessions",
+  bucket,
   prefix: "transcripts",
   client: new S3Client({ region: "us-east-1" }),
 });

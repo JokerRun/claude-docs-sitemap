@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/best-practices
-fetched_at: 2026-11-26T02:13:38.275404Z
-sha256: 37be345e32beaaa7866eb84a7f2c3a91f27158ed39718a5c9abf56bde0baf2d1
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 75d3f1ba978742e7899e4601592d0da6f7807333f2d771ae99b758a1e6c4dbdd
 ---
 
 > ## Documentation Index
@@ -602,7 +602,7 @@ Keep it to small files: it copies rather than links, so `node_modules` in there 
 
 You rarely have to clean any of this up yourself:
 
-* When you exit an unnamed worktree session, Claude Code [removes a worktree it created with git](https://code.claude.com/docs/en/worktrees.md#clean-up-worktrees) if there's nothing in it. For a named session, or one with changes, it asks what to do.
+* When you exit an unnamed worktree session, Claude Code [can remove a worktree it created with git](https://code.claude.com/docs/en/worktrees.md#clean-up-worktrees) if `git status` is clean and there are no new commits. Otherwise, or if you named the session with [`-n` or `/rename`](https://code.claude.com/docs/en/sessions#name-your-sessions), Claude Code asks first.
 * Subagent and background-session worktrees that get left behind [can be removed automatically](https://code.claude.com/docs/en/worktrees.md#clean-up-subagent-and-background-session-worktrees) once they're older than `cleanupPeriodDays` and hold no work.
 
 > [!NOTE]

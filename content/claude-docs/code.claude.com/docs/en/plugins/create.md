@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/create
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 19edb3aa48d1c06edc451741d17ec2c0fdc8d3e27043f1a035ea9edd12f66039
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: f113c82441cac6da6c32c0250f12dad12bdfe163055c2158d40011ed1b903eb1
 ---
 
 > ## Documentation Index
@@ -376,7 +376,7 @@ If something is missing, work through [Test and debug](#test-and-debug).
 
 While the originals are still under `.claude/`, they stay loaded alongside the plugin's copies:
 
-* **Skills and agents**: the two sets don't collide, because the plugin's skills and agents carry the `my-plugin:` prefix. `/deploy` and `/my-plugin:deploy` both work, and Claude sees `reviewer` and `my-plugin:reviewer` as two subagents.
+* **Skills and agents**: the plugin's skills and agents carry the `my-plugin:` prefix. `/deploy` and `/my-plugin:deploy` both work, and Claude sees `reviewer` and `my-plugin:reviewer` as two subagents.
 * **Hooks**: hooks have no prefix, so a hook that is in both your settings file and `hooks/hooks.json` runs twice each time its event fires.
 
 After you've confirmed the plugin works, delete the originals from `.claude/` and remove the `hooks` object from your settings file.

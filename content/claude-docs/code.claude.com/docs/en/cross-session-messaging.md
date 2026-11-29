@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/cross-session-messaging
-fetched_at: 2026-11-20T02:13:34.557439Z
-sha256: d68cba02a8597a58825ae954e0c25265c0108e3926c13fb5b0c72028b70a37f0
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 8c05fac7658a3c860ebc32ae54399ee84f1d488ca54aebd34508ec2f74460866
 ---
 
 > ## Documentation Index
@@ -261,7 +261,7 @@ On macOS and Linux, Claude Code also refuses to create the socket in a directory
 
 Alongside the socket's path, Claude Code exports a per-session token as [`CLAUDE_CODE_MESSAGING_TOKEN`](https://code.claude.com/docs/en/env-vars#variables). A script posting to its own session's socket can send `{"type":"auth","token":"<token>"}` as the first line of its connection, where `<token>` is the value of `CLAUDE_CODE_MESSAGING_TOKEN`. Whether Claude Code requires the line depends on the platform:
 
-* **macOS and Linux, including WSL 2**: the line is optional. Claude Code accepts a connection with or without it.
+* **macOS and Linux, including WSL 2**: the line is optional.
 * **Native Windows**: the line is required. Claude Code closes any connection whose first line isn't a valid auth line and delivers nothing from that connection.
 
 Open the connection only when the message you're posting is ready. Claude Code closes a connection that hasn't sent a complete line within 30 seconds, so capture a slow command's output first and then open the connection to send it.

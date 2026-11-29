@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/scheduled-tasks
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 8bede12eb3c0d3253205d9cdf7324bbdc015169a3c42c1914e58c9a7d9831c2b
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 6bae4b35cddb74e9224573b813345d71d3a02707dbc7076db74d111dc425bcfa
 ---
 
 > ## Documentation Index
@@ -184,7 +184,7 @@ Each scheduled task has an 8-character ID you can pass to `CronDelete`. A sessio
 
 The scheduler checks every second for due tasks and enqueues them at low priority. A scheduled prompt fires between your turns, not while Claude is mid-response. If Claude is busy when a task comes due, the prompt waits until the current turn ends.
 
-All times are interpreted in your local timezone. A cron expression like `0 9 * * *` means 9am wherever you're running Claude Code, not UTC.
+All times are interpreted in your local timezone. A cron expression like `0 9 * * *` means 9am wherever you're running Claude Code.
 
 ### Jitter
 

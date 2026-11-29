@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/microsoft-foundry
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 6b8dfe12055e61487361dfdf0ca283d623cdad90a8b4017fb100f2a9b33dba80
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 33df3498e74cc48c3ef2603352c124cbf324610e5b5cdfb1e77f1a54f7eee211
 ---
 
 > ## Documentation Index
@@ -131,7 +131,9 @@ Set `ANTHROPIC_FOUNDRY_RESOURCE` to the resource name alone, such as `my-resourc
 
 Set the model variables to match the deployment names you created in step 1.
 
-Without `ANTHROPIC_DEFAULT_OPUS_MODEL`, the `opus` alias on Microsoft Foundry resolves to Opus 4.6. Set it to the ID of a newer Opus model, such as Opus 4.8:
+Without `ANTHROPIC_DEFAULT_OPUS_MODEL`, the `opus` alias on Microsoft Foundry resolves to Opus 5.5. Before v2.1.332 it resolves to Opus 4.6.
+
+Set the variable to the ID of the Opus model you deployed, such as Opus 4.8:
 
 ```bash theme={null}
 export ANTHROPIC_DEFAULT_OPUS_MODEL='claude-opus-4-8'

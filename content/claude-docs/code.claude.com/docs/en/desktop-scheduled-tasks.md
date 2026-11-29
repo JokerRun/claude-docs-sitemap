@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/desktop-scheduled-tasks
-fetched_at: 2026-11-18T02:14:00.973041Z
-sha256: 10648ce06fa1ea4d2bd190a7c1d19e7686b17f28ba8c513233287d5a61ec155d
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 3226336bee0d7cbeaadccb4e3dc15f246035b2e3c8c37ba0bd674c0a4d842b85
 ---
 
 > ## Documentation Index
@@ -153,6 +153,8 @@ Tasks only run while the desktop app is running and your computer is awake. If y
 >
 > For tasks that need to run even when your computer is off, or that should trigger on an API call or GitHub event, create a [cloud scheduled task](https://code.claude.com/docs/en/routines.md) instead.
 
+If a task's model [requires usage credits](https://code.claude.com/docs/en/model-config.md#fable-and-usage-credits) on your plan, Desktop can skip its runs, including **Run now**. To run the task again, open its [detail page](#manage-scheduled-tasks), then switch the model or choose to continue with usage credits.
+
 ### Find a run's session
 
 To open the session a run started, go to the task's [detail page](#manage-scheduled-tasks) and click that run's row in the **History** list.
@@ -162,7 +164,7 @@ The sidebar's session list can show a **Scheduled** group as well, with one row 
 * **Current layout**: open the [**Group and sort** menu](https://code.claude.com/docs/en/desktop.md#organize-and-find-sessions), select **Show**, then select **Scheduled**. The group starts collapsed, so click its heading to expand it.
 * **Earlier layout**: the group is in the session list with nothing to turn on
 
-In a run's session, whichever way you reached it, you can see what Claude did, review changes, and respond to permission prompts. Claude can edit files, run commands, create commits, and open pull requests, the same as in a session you start yourself.
+In a run's session, you can see what Claude did, review changes, and respond to permission prompts.
 
 ## Missed runs
 
@@ -183,7 +185,7 @@ MCP tools marked [`requiresUserInteraction`](https://code.claude.com/docs/en/mcp
 In the **Code** tab, click **Scheduled** in the sidebar, then click a task in the list to open its detail page. From here you can:
 
 * **Run now**: start the task immediately without waiting for the next scheduled time
-* **Status**: toggle between Active and Paused to pause or resume scheduled runs without deleting the task
+* **Status**: toggle between Active and Paused to pause or resume scheduled runs
 * **Edit**: change the instructions, schedule, folder, or other settings
 * **Review history**: see every past run, including skipped runs. Hover a skipped entry to see why: your computer was asleep, the previous run was still in progress, or other scheduled tasks were already running. Click **Show more** to load older entries.
 * **Review allowed permissions**: see and revoke saved tool approvals for this task from the **Always allowed** panel

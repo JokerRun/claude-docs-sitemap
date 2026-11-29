@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/auto-mode-classifier-billing
-fetched_at: 2026-11-11T02:12:04.616753Z
-sha256: f6524e8b6fde0ed2236e0dd3c931bddcae88e9df2c5de155df7544b521d0e940
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 6dddedb1e4300067620afba330e652d9066c471fe2803828d433190faffd10b0
 ---
 
 > ## Documentation Index
@@ -32,7 +32,7 @@ The notice holds the action until you answer it:
 
 To stop using auto mode instead, switch permission modes with `Shift+Tab` after you answer.
 
-Where the notice can't wait for an answer, Claude Code reports the same text and the session continues in auto mode, unless a gateway acknowledgment on this machine in the last 24 hours has dismissed it. In [non-interactive mode](https://code.claude.com/docs/en/headless.md) with `-p` it prints the text to stderr, and in `stream-json` output it emits a `system` warning message, which Agent SDK applications can read from the message stream.
+Your session continues in auto mode when the notice can't wait for an answer, as in [non-interactive mode](https://code.claude.com/docs/en/headless.md). With `-p`, look for the notice's text on stderr. In `stream-json` output, look instead for a `system` warning message, which Agent SDK applications can read from the message stream. After you acknowledge a notice naming a gateway, Claude Code can skip the notice's text on this machine for 24 hours.
 
 ## Make the session eligible
 

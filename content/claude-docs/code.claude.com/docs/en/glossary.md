@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/glossary
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 23268d598de5d61acac461b3963edff66d81d8464d14c7d14cb2bc9aabb5879d
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 93d44a35ef91494e2f82ba36221ace053fd2553ced5af4041957ae00017e5e86
 ---
 
 > ## Documentation Index
@@ -92,7 +92,7 @@ Learn more: [Channels](https://code.claude.com/docs/en/channels.md)
 
 ### Checkpoint
 
-A restore point created at each prompt you send that starts a turn. Claude Code snapshots files before every edit so a checkpoint can revert them. Press `Esc` twice or run `/rewind` to restore code, conversation, or both to an earlier point, or to summarize part of the conversation from a selected message.
+A restore point created at each prompt you send that starts a turn. Claude Code snapshots the files Claude edits so you can restore those files. Press `Esc` twice or run `/rewind` to restore code, conversation, or both to an earlier point, or to summarize part of the conversation from a selected message.
 
 Checkpoints are saved with the conversation, so a resumed session can still `/rewind` to them. Rewinding doesn't undo a Bash command's changes to a file unless Claude had already used its file editing tools on that file in your conversation.
 

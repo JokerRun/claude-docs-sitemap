@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-code-on-the-web
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 7b934fc27f3b6d36679e41bf2867f359de2680603f8625cfe09128246dd6e27f
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 8222fb9d031f3d6b829fab702884ffd0a6ee3f6f5f33202390ca3aa9e08c3cac
 ---
 
 > ## Documentation Index
@@ -90,7 +90,9 @@ These workflows require the [Claude Code CLI](https://code.claude.com/docs/en/qu
 
 > [!NOTE]
 >
-> From the CLI, session handoff is one-way: you can pull cloud sessions into your terminal with `--teleport`, but you can't push an existing terminal session to the cloud. The `--cloud` flag with a task description creates a new cloud session for your current repository; with `-p` and a session ID or claude.ai/code URL it instead [queues a message into that existing session](https://code.claude.com/docs/en/claude-code-on-the-web.md#send-follow-ups-from-the-cli). The [Desktop app](https://code.claude.com/docs/en/desktop.md#continue-in-another-surface) can send a local session in its Code tab to the cloud from its **Open in** menu.
+> From the CLI, session handoff is one-way: you can pull cloud sessions into your terminal with `--teleport`, but you can't push an existing terminal session to the cloud. The `--cloud` flag with a task description creates a new cloud session for your current repository. With `-p` and a session ID or claude.ai/code URL it instead [queues a message into that existing session](https://code.claude.com/docs/en/claude-code-on-the-web.md#send-follow-ups-from-the-cli).
+>
+> To send a local session from the Code tab of the [Desktop app](https://code.claude.com/docs/en/desktop.md#continue-in-another-surface) to the cloud, select **Continue in cloud** in the session menu.
 
 ### Start a cloud session from your terminal
 

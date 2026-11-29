@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/relevance
-fetched_at: 2026-11-20T02:13:34.557439Z
-sha256: 7f523425adf9799d9b074f13882f44b93830574cc4f51a146c2a31fd64d6dba9
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 8b793c5a44564be5a38a63678ca10b41029879be9a6bb27782eaf74d3f118697
 ---
 
 > ## Documentation Index
@@ -126,7 +126,7 @@ Each `manifestDeps` entry pairs two JavaScript `RegExp` source strings:
 * `file`: matched case-insensitively against the manifest file's path. The path is typically absolute, so anchor the pattern at the end rather than the start. Paths aren't separator-normalized for this signal, so Windows paths use backslashes.
 * `pattern`: matched case-sensitively against that file's contents.
 
-The following example uses `manifestDeps` to suggest your plugin once Claude has read a `package.json` that depends on your SDK's npm package, named `your-sdk` here.
+The following example uses `manifestDeps` to suggest your plugin once Claude has read a `package.json` that depends on your SDK's npm package, named `<SDK_PACKAGE>` here.
 
 ```json theme={null}
 {
@@ -137,7 +137,7 @@ The following example uses `manifestDeps` to suggest your plugin once Claude has
       "manifestDeps": [
         {
           "file": "[/\\\\]package\\.json$",
-          "pattern": "\"your-sdk\"\\s*:"
+          "pattern": "\"<SDK_PACKAGE>\"\\s*:"
         }
       ]
     }

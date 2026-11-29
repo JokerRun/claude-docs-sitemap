@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-review-setup
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 7958b28942681866acced2db8242a782d6701a65547be05601ad4636d3fff924
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 49d44815113a3b823d0e4356f2b3eca41c5122328fc9aec26a7d7425220a35df
 ---
 
 > ## Documentation Index
@@ -157,7 +157,7 @@ To cover the organization, click **Edit** on its row, select a **Review runs** o
 
 After you confirm, these changes take effect:
 
-* **Coverage**: each repository is covered from its next pull request. If the Claude GitHub App was installed on selected repositories rather than all of them, Claude reviews those repositories; change the app's repository access on GitHub to cover the rest.
+* **Selected repositories**: if the Claude GitHub App was installed on selected repositories rather than all of them, Claude reviews those repositories; change the app's repository access on GitHub to cover the rest.
 * **Existing settings**: every repository in that GitHub organization takes the option you select, including repositories you had set individually. Setting the row again does the same. Repositories you turned off on their own rows stay off.
 * **Individual changes afterward**: a repository you later set differently from its organization is marked **Custom** in the table.
 * **Review level**: an organization row has no review level of its own.

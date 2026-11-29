@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/authentication
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: b7f53a69dadcbea9010e802460e34782074fac94a42dbfcd5ce5a70d62be0fc0
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 2630c4209a96d9db0610a668ff822af22aa2c58b63c19bfd74fbce0f672079d2
 ---
 
 > ## Documentation Index
@@ -347,6 +347,6 @@ The command opens the same browser authorization flow as `/login`, and the token
 > set CLAUDE_CODE_OAUTH_TOKEN=your-token
 > ```
 
-This token authenticates with your Claude subscription and requires a Pro, Max, Ultra, Team, or Enterprise plan. It can only make model requests, so it can't establish [Remote Control](https://code.claude.com/docs/en/remote-control.md) sessions or fetch [claude.ai connectors](https://code.claude.com/docs/en/mcp.md#use-mcp-servers-from-claude-ai). MCP servers you configure locally still work.
+This token authenticates with your Claude subscription and requires a Pro, Max, Ultra, Team, or Enterprise plan. It can't establish [Remote Control](https://code.claude.com/docs/en/remote-control.md) sessions or fetch [claude.ai connectors](https://code.claude.com/docs/en/mcp.md#use-mcp-servers-from-claude-ai). MCP servers you configure locally still work.
 
 [Bare mode](https://code.claude.com/docs/en/headless.md#start-faster-with-bare-mode) does not read `CLAUDE_CODE_OAUTH_TOKEN`. If your script passes `--bare`, authenticate with `ANTHROPIC_API_KEY` or an `apiKeyHelper` instead.

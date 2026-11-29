@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/approvals-pull-requests
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 2d335e32bc3c752859ce42fd011ded946f6e3f434d18a61511a87d6edad08442
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: c540d2970cd9f6142f231b83b18895c1700a4567c05195cc7afc9963057f23e9
 ---
 
 > ## Documentation Index
@@ -44,6 +44,8 @@ With these titles, Approvals is waiting for a person. Outside observe mode, GitH
 | **Waiting on human review from any person (1/2)** | Ask someone with write access to approve. The numbers are the approvals counted so far and the approvals that the policy asks for, and the author usually [counts as one](https://code.claude.com/docs/en/approvals-policy.md#whether-a-pull-request’s-author-counts) already. In place of "any person", the title can name the people or the team that a rule asks for, or name nobody |
 | **Changes requested** | Have the reviewer who requested changes approve, or have a person dismiss their review |
 | **Claude's approval still stands; dismiss it** | [Dismiss Claude's review](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/dismissing-a-pull-request-review), or ask someone who may dismiss reviews on the branch. GitHub didn't let Approvals dismiss it |
+
+To see **Claude's approval still stands; dismiss it** less often, ask a repository admin to turn on [**Dismiss stale pull request approvals when new commits are pushed**](https://code.claude.com/docs/en/approvals-github-rules.md#required-reviews-and-codeowners). GitHub then dismisses everyone's earlier approvals on most pushes, so people may have to [approve again](https://code.claude.com/docs/en/approvals-policy.md#earlier-approvals-after-a-new-push).
 
 ### Approvals waits for Code Review or a classifier
 

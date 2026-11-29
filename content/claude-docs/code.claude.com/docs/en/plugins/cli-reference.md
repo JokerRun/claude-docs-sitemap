@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/cli-reference
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 776414e2dd12d7356f427b9ee951a313bc88b556354cb0e575ec7b01ae078a44
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 0ef3cee6478f58c53309e7d4628a9cfdad0127db5d4ed68543b22952fe3b43a9
 ---
 
 > ## Documentation Index
@@ -41,7 +41,7 @@ In a terminal, success lines leave out `Successfully`, as in `Installed plugin:`
 
 ### plugin init
 
-Scaffold a new plugin at `~/.claude/skills/<name>/`. Unless your administrator has [blocked skills-directory plugins](https://code.claude.com/docs/en/plugins/loading.md#skills-directory-plugins-blocked-by-managed-settings), it loads in your next session as `<name>@skills-dir` with no install step.
+Scaffold a new plugin at `~/.claude/skills/<name>/`. Unless your administrator has [blocked skills-directory plugins](https://code.claude.com/docs/en/plugins/loading.md#skills-directory-plugins-blocked-by-managed-settings), it loads in your next session as `<name>@skills-dir`.
 
 `new` is an alias for `init`.
 
@@ -701,7 +701,7 @@ On exit `2`, the command writes nothing to stdout. The error message goes to std
 
 #### Advice on the README
 
-An `Advice` block in the output of `claude plugin validate` means a plugin's README has no line that installs the plugin from a marketplace, and it gives you a line to add. Advice isn't an error or a warning. It doesn't change the verdict line or the exit code, with or without `--strict`. It requires Claude Code v2.1.295 or later.
+An `Advice` block in the output of `claude plugin validate` means a plugin's README has no line that installs the plugin from a marketplace, and it gives you a line to add. Advice isn't an error or a warning. It requires Claude Code v2.1.295 or later.
 
 For example, validating the `acme-tools` marketplace's directory prints this advice for its `deploy-helper` plugin:
 

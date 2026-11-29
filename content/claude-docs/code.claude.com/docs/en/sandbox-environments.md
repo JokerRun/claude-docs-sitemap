@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/sandbox-environments
-fetched_at: 2026-11-20T02:13:34.557439Z
-sha256: f3c482d1ba678403dfa26c1595e08c9a380a880d27dcb50e583d0f201e579aff
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: fecc6b73af5b63c2ac1de2b3959b4b2cf01b912adf938096deed4311f10d4579
 ---
 
 > ## Documentation Index
@@ -151,7 +151,7 @@ Review the paths you kept writable. On Linux and WSL2, also review anything the 
 
 A dev container runs Claude Code inside a Docker container that VS Code or a compatible editor manages, with your project mounted in. You can define your own with a `.devcontainer/` directory in your repository.
 
-The claude-code repository publishes an [example dev container](https://code.claude.com/docs/en/devcontainer.md) with a default-deny iptables firewall as a starting point. Copy it into your repository and adjust the firewall allowlist, base image, and pinned Claude Code version to fit your environment. Because the firewall blocks unapproved egress, a configuration like this supports running Claude Code with `--dangerously-skip-permissions` for unattended work.
+The claude-code repository publishes an [example dev container](https://code.claude.com/docs/en/devcontainer.md) with a default-deny iptables firewall as a starting point. Copy it into your repository and adjust the firewall allowlist, base image, and pinned Claude Code version to fit your environment.
 
 ## Custom container
 

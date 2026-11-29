@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/auto-mode-config
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 4f8b0a2607c95dd52f27d4e9d808a7ef2f665c0a2db32ff23e6adfb650ce1589
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 49c78ccd2522b1f2cf2c39939502bbf05f2fe7888550a324ecab1ce528977a05
 ---
 
 > ## Documentation Index
@@ -160,7 +160,7 @@ A useful starting template: fill in the bracketed fields and remove any lines th
 }
 ```
 
-You don't need to fill everything in at once. A reasonable rollout: start with the defaults and add your source control org and key internal services, which resolves the most common false positives like pushing to your own repos. Add trusted domains and cloud buckets next. Fill the rest as blocks come up.
+A reasonable rollout: start with the defaults and add your source control org and key internal services, which resolves the most common false positives like pushing to your own repos. Add trusted domains and cloud buckets next. Fill the rest as blocks come up.
 
 ## Generate environment entries with `/auto-mode-setup`
 
@@ -426,6 +426,7 @@ The text in square brackets names what the classifier matched. If it's a rule bu
 If a denial shows one of these names, the [server-side classifier](https://code.claude.com/docs/en/permission-modes.md#server-side-classifier-review) blocked the call and gave a broad policy as its reason:
 
 * `[Destructive or Unwanted Actions]`
+* `[Sensitive Information Leakage]`
 * `[Unauthorized Access]`
 * `[Undermining Oversight]`
 * `[Unsanctioned Communication]`

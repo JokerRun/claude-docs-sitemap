@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/fullscreen
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 4db8b25282f4920686be0996a3a5d0f06f44a9e6b707b41bea91df332acb91d4
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: acb87dcea52c298ef9c0231dba72603b150ebd3209291465df0a50dec97fa124
 ---
 
 > ## Documentation Index
@@ -20,10 +20,6 @@ sha256: 4db8b25282f4920686be0996a3a5d0f06f44a9e6b707b41bea91df332acb91d4
 Fullscreen rendering is an alternative rendering path for the Claude Code CLI that eliminates flicker, keeps memory usage flat in long conversations, and adds mouse support. It draws the interface on the terminal's alternate screen buffer, like `vim` or `htop`, and only renders messages that are currently visible. This reduces the amount of data sent to your terminal on each update.
 
 The difference is most noticeable in terminal emulators where rendering throughput is the bottleneck, such as the VS Code integrated terminal, tmux, and iTerm2. If your terminal scroll position jumps to the top while Claude is working, or the screen flashes as tool output streams in, this mode addresses those.
-
-> [!NOTE]
->
-> The term fullscreen describes how Claude Code takes over the terminal's drawing surface, the way `vim` does. It has nothing to do with maximizing your terminal window, and works at any window size.
 
 ## Enable fullscreen rendering
 

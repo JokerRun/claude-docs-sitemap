@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/mcp
-fetched_at: 2026-11-23T02:14:44.103489Z
-sha256: 1629cc715809c1e38f386f7233a7f49c38e08ce3e2aedc9355afcaa2498437cc
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 458574239098f76cfc90e9cd3c609b29a68e3c1fd8e2be071f6abb1eaa266e0a
 ---
 
 > ## Documentation Index
@@ -401,7 +401,7 @@ Use the `env` field to pass API keys, tokens, and other credentials to the MCP s
 >     mcpServers: {
 >       "api-server": {
 >         command: "npx",
->         args: ["-y", "@your-org/api-mcp-server"],
+>         args: ["-y", "<MCP_SERVER_PACKAGE>"],
 >         env: {
 >           API_KEY: process.env.API_KEY
 >         }
@@ -417,7 +417,7 @@ Use the `env` field to pass API keys, tokens, and other credentials to the MCP s
 >     mcp_servers={
 >         "api-server": {
 >             "command": "npx",
->             "args": ["-y", "@your-org/api-mcp-server"],
+>             "args": ["-y", "<MCP_SERVER_PACKAGE>"],
 >             "env": {"API_KEY": os.environ["API_KEY"]},
 >         }
 >     },
@@ -432,7 +432,7 @@ Use the `env` field to pass API keys, tokens, and other credentials to the MCP s
 >   "mcpServers": {
 >     "api-server": {
 >       "command": "npx",
->       "args": ["-y", "@your-org/api-mcp-server"],
+>       "args": ["-y", "<MCP_SERVER_PACKAGE>"],
 >       "env": {
 >         "API_KEY": "${API_KEY}"
 >       }

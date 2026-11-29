@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugin-evals
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 998e3a9072a39a3c4349b443f2cf0df391449d7db2e92446bd8bc07531f59543
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: df1ae38591bc368fe3a2aad2ec99d199ed52e96417b0a4600a242b3e094da156
 ---
 
 > ## Documentation Index
@@ -248,7 +248,7 @@ In a two-arm run, some graders are reported with `scored: false`. A check like "
 Three settings change that exclusion:
 
 * **Every grader excluded**: if every grader in a case is in the excluded set, they're scored normally instead, since there would be nothing left to score.
-* **`arm: both`**: set `arm: both` on a grader to score it in both arms regardless, which is what you want for a "must not invoke the skill" check with `min: 0` and `max: 0`.
+* **`arm: both`**: set `arm: both` on a grader to score it in both arms, which is what you want for a "must not invoke the skill" check with `min: 0` and `max: 0`.
 * **`--ablation none`**: under `--ablation none` nothing is excluded, so the same suite can produce a different absolute score in the two modes.
 
 ### Use a different eval directory

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/org
-fetched_at: 2026-11-23T02:14:44.103489Z
-sha256: ea97133fab3ce59afdf1d846221e1d6b322ba536e0c5d12ad28d2b737a196454
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 468d122d00372e49eddbeb367060020563fce010c63f3456ff4e3fa807d33be1
 ---
 
 > ## Documentation Index
@@ -296,7 +296,8 @@ Most organizations allow the official marketplace and their own, and register bo
       "source": { "source": "github", "repo": "anthropics/claude-plugins-official" }
     },
     "your-marketplace": {
-      "source": { "source": "github", "repo": "your-org/your-marketplace" }
+      "source": { "source": "github", "repo": "your-org/your-marketplace" },
+      "autoUpdate": true
     }
   },
   "enabledPlugins": {
@@ -358,7 +359,8 @@ With any of these mechanisms, the stable group receives this setting:
 {
   "extraKnownMarketplaces": {
     "stable-tools": {
-      "source": { "source": "github", "repo": "your-org/stable-tools" }
+      "source": { "source": "github", "repo": "your-org/stable-tools" },
+      "autoUpdate": true
     }
   }
 }

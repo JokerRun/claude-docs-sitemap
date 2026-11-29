@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-mode
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 3ee4d085c4cdacede22e9d314b74ba78c0a8dc520dbca0682863c73ece4c4881
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 710b6ec0b9bc4661645ff875ae5eb266a93651cfe419ea950c01dd0915ffd732
 ---
 
 > ## Documentation Index
@@ -109,11 +109,21 @@ Set the [`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE`](https://code.claude.com/docs/en/e
 
 **3. Confirm that you want Code Mode**
 
-Claude Code asks you to confirm before your first Code Mode session. Select **Yes, turn on Code Mode**. Claude Code restarts and shows this line near the top of the session:
+Claude Code asks you to confirm before your first Code Mode session. Select **Yes, turn on Code Mode**.
+
+This line near the top of the session means that Code Mode is on:
 
 ```text theme={null}
 Code Mode (experimental) is on · this session can be resumed only with Code Mode on
 ```
+
+If you see this line instead, Code Mode is off in this session:
+
+```text theme={null}
+Code Mode (experimental) will be on after you quit and start Claude Code again the same way. This session uses the ordinary tools.
+```
+
+To turn on Code Mode, exit Claude Code and start it again as you did in the previous step. Then look for the `is on` line.
 
 If you see a different line or none, see [Code Mode doesn't start](#code-mode-doesnt-start).
 

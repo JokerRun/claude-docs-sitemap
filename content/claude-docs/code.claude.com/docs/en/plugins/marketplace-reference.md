@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/marketplace-reference
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 7b17c2956657dc63d34834a6861a95fefa5a54b886c2e179713bdde6a4d7e96b
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 4f38a9eda591e607aff74f79458e19d1738f20642199941c6d05805bd1dac189
 ---
 
 > ## Documentation Index
@@ -269,7 +269,7 @@ A bare name is a single directory name with no `/`, such as `"formatter"`. To wr
 
 An `npm` source takes these fields:
 
-* `package`: a registry package name such as `@your-org/formatter`, a name with a version appended such as `@your-org/formatter@2.0.0`, or an `https` link to the package's tarball file
+* `package`: a registry package name such as `@<SCOPE>/<NAME>`, a name with a version appended such as `@<SCOPE>/<NAME>@2.0.0`, or an `https` link to the package's tarball file
 * `version`: a version, a semver range, or a dist-tag, used when `package` is a package name with no version appended. Omit it to fetch `latest`
 * `registry`: a registry URL for a package that isn't on the default registry
 
@@ -288,7 +288,7 @@ The `registry` URL must use `https` unless it is the installing user's own defau
   "name": "formatter",
   "source": {
     "source": "npm",
-    "package": "@your-org/formatter",
+    "package": "@<SCOPE>/<NAME>",
     "version": "^2.0.0",
     "registry": "https://npm.example.com"
   }

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/security-guidance
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 080853b0e41d343abcaac7517c97288950674345fbc0f360dceeb52292dbaed2
+fetched_at: 2026-11-29T02:13:55.898770Z
+sha256: 145176afb4ad466922ff31f519956d000930dd9d7cf60fae0ce6a23e87f7bb65
 ---
 
 > ## Documentation Index
@@ -15,7 +15,7 @@ sha256: 080853b0e41d343abcaac7517c97288950674345fbc0f360dceeb52292dbaed2
 
 The security guidance plugin makes Claude review its own code changes for common vulnerabilities while it works and fix what it finds in the same session. The plugin catches issues such as injection, unsafe deserialization, and unsafe DOM APIs before the code reaches a pull request, reducing how much security review falls to human reviewers downstream.
 
-Once installed, the plugin runs automatically. There is nothing to invoke and no separate command to remember.
+Once installed, the plugin runs automatically.
 
 The plugin is the in-session companion to [Code Review](https://code.claude.com/docs/en/code-review.md), which runs on pull requests. This plugin reduces what reaches the PR. Code Review catches what does. For how the plugin layers with on-demand review and CI scanning, or to scan code you already have rather than changes Claude is writing, see [How this fits with other security tools](#how-this-fits-with-other-security-tools).
 
