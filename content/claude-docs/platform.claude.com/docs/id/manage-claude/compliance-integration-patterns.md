@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-integration-patterns
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 475970ec9d870902ba774f9c1859935a47350ae0baa1b3be0570046450b9dcac
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 0e0c45e36a82527378c93d6306ca38e16524f2e88d8989da66092e9775d95a18
 ---
 
 ---
@@ -26,6 +26,8 @@ Halaman ini mengasumsikan Anda telah membaca halaman-halaman berikut:
 * [Kueri Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed), yang mendefinisikan parameter dan kontrak paginasi yang dirujuk di seluruh halaman ini.
 * [Ambil dan hapus chat, file, dan proyek](https://platform.claude.com/docs/id/manage-claude/compliance-content-data), yang mendefinisikan endpoint chat, file, dan proyek serta semantik `deleted_at` yang dirujuk dalam [Rencanakan retensi konten](https://platform.claude.com/docs/id/manage-claude/compliance-integration-patterns#plan-content-retention).
 * [Ambil transkrip sesi](https://platform.claude.com/docs/id/manage-claude/compliance-sessions), yang mendefinisikan endpoint sesi lokal dan jarak jauh.
+
+Untuk URL dasar dan kredensial di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) dan [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), lihat [Cara kerja Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api#how-the-compliance-api-works).
 
 ## Pilih pola konsumsi feed
 
@@ -157,7 +159,7 @@ Endpoint konten (chat, file, proyek, lampiran proyek, serta transkrip sesi lokal
 
 * Teks prompt atau respons model dari Claude Console, atau dari beban kerja Claude API yang diautentikasi dengan kunci API. Pengecualiannya adalah [pesan yang ditandai](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message) yang dikembalikan oleh API Safety Cases.
 * Aktivitas di perangkat dalam sesi lokal yang tidak pernah dikirim ke Anthropic, seperti file lokal yang tidak dibaca oleh Claude.
-* Penggunaan Claude Code yang diautentikasi dengan kunci API Claude Console, dijalankan melalui [platform cloud](https://platform.claude.com/docs/id/api/overview#claude-api-vs-cloud-platforms) apa pun, atau dijalankan dalam [sesi cloud Claude Code](https://code.claude.com/docs/id/claude-code-on-the-web). Sesi cloud Claude Code berjalan di infrastruktur cloud alih-alih di mesin pengguna.
+* Penggunaan Claude Code yang diautentikasi dengan kunci API pengembang Claude Console, dijalankan melalui [platform cloud](https://platform.claude.com/docs/id/api/overview#claude-api-vs-cloud-platforms) apa pun, atau dijalankan dalam [sesi cloud Claude Code](https://code.claude.com/docs/id/claude-code-on-the-web). Sesi cloud Claude Code berjalan di infrastruktur cloud alih-alih di mesin pengguna. Endpoint sesi jarak jauh mengembalikan sesi cloud Claude Code hanya jika sesi tersebut termasuk dalam proyek di [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience).
 * Sesi lokal dari produk selain Cowork dan Claude Code di organisasi yang mengaktifkan [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness), serta sesi lokal yang menerapkan [zero data retention](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope) (retensi data nol).
 * Blok thinking, serta gambar atau konten biner lainnya, di dalam transkrip sesi (transkrip hanya memuat prompt pengguna, respons asisten, dan aktivitas alat; transkrip sesi lokal menampilkan blok `text` placeholder di tempat konten biner dihilangkan).
 * File asli untuk lampiran chat yang disimpan claude.ai sebagai teks hasil ekstraksi, seperti beberapa unggahan Word, PowerPoint, dan PDF (endpoint konten file mengembalikan teks hasil ekstraksi; lihat [Mengambil file dan artifact](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#retrieve-files-and-artifacts)).

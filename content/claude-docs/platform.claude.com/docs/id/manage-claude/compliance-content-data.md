@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-content-data
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: ef27ba15a2c4673fddb919c853f24f68c41d7383e670f084fee5505826a586ea
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 89c97bb7f333edbbf0c20bbd27c38976f18628e57f69a2d55bf33f88ab6a7eba
 ---
 
 ---
@@ -31,7 +31,7 @@ Endpoint di halaman ini melakukan paginasi dengan dua cara; lihat [Memaginasi ha
 
 Gunakan [Mencantumkan chat](https://platform.claude.com/docs/id/api/compliance/apps/chats/list) untuk menelusuri metadata chat per halaman, lalu [Mendapatkan pesan chat](https://platform.claude.com/docs/id/api/compliance/apps/chats/messages/list) untuk mengambil konten pesan lengkap dari satu chat.
 
-Chat dalam pengalaman Claude terpadu dikembalikan oleh endpoint ini seperti chat lainnya: chat yang berlanjut dalam sesi di cloud dikembalikan sebagai satu chat. Pekerjaan yang dilakukan Claude di sana muncul di `content` setiap pesan sebagai blok `tool_use` (`name` dan `input` alat) dan blok `tool_result` (outputnya, dicocokkan dengan `tool_use_id`). Cakupan chat ini masih dalam beta.
+Chat dalam pengalaman Claude terpadu dikembalikan oleh endpoint ini seperti chat lainnya: chat yang berlanjut dalam sesi di cloud dikembalikan sebagai satu chat. Pekerjaan yang dilakukan Claude di sana muncul di `content` setiap pesan sebagai blok `tool_use` (`name` dan `input` alat) dan blok `tool_result` (outputnya, dicocokkan dengan `tool_use_id`). Untuk pengecualian, lihat [Apa yang tidak dikembalikan oleh pesan chat](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#what-chat-messages-do-not-return).
 
 Endpoint daftar chat secara default menggunakan cakupan seluruh organisasi: hilangkan `user_ids[]` untuk menyertakan setiap chat di bawah organisasi induk Anda. Tambahkan `order_by=updated_at` untuk mengurutkan berdasarkan waktu pembaruan terakhir. Kombinasi ini adalah cara yang direkomendasikan untuk mengekspor chat dan menjaga ekspor tetap mutakhir, karena satu loop terpaginasi menangkap chat baru, chat dengan pesan baru, dan chat yang dihapus di claude.ai untuk setiap pengguna tanpa harus mengenumerasi pengguna terlebih dahulu. Permintaan berikut mencantumkan chat yang diperbarui sejak tanggal tertentu.
 
@@ -81,8 +81,8 @@ Untuk membatasi daftar ke pengguna tertentu (misalnya, penahanan hukum pada kust
 ```bash cURL
 curl --fail-with-body -sS -G \
   "https://api.anthropic.com/v1/compliance/apps/chats" \
-  --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY" \
-  --header "anthropic-version: 2026-10-21" \
+  -H "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY" \
+  -H "anthropic-version: 2026-10-21" \
   --data-urlencode "user_ids[]=user_01WxYzAbCdEfGhJkMnPqRsTu" \
   --data-urlencode "created_at.gte=2025-06-01T00:00:00Z" \
   --data-urlencode "limit=100"
@@ -182,6 +182,14 @@ Endpoint pesan mengembalikan metadata chat beserta array `chat_messages` yang di
 
 Artifact yang dibuat Claude dalam chat dapat juga berupa artifact kode (prefiks ID `cart_`). Artifact kode tidak ada di `artifacts`. [Mencantumkan artifact kode](https://platform.claude.com/docs/id/api/compliance/apps/code/artifacts/list) mengembalikannya, tetapi tidak mengidentifikasi chat asal masing-masing artifact.
 
+### Apa yang tidak dikembalikan oleh pesan chat
+
+Ketika chat berlanjut dalam sesi di cloud, [Mendapatkan pesan chat](https://platform.claude.com/docs/id/api/compliance/apps/chats/messages/list) tidak mengembalikan semua yang terjadi dalam sesi tersebut:
+
+* **File yang tidak diberikan Claude kepada pengguna:** Beberapa file tetap berada di sesi, seperti file perantara yang ditulis oleh skrip. File tersebut tidak ada di `files` atau `generated_files`, dan tidak ada endpoint yang mengunduhnya.
+* **Panggilan alat subagen:** Ketika Claude mendelegasikan pekerjaan ke “subagent” (subagen), chat menyertakan delegasi tersebut, hasilnya, serta file dan artifact yang dibuat atau dikirim oleh subagen. Panggilan alat subagen lainnya, termasuk panggilan konektor dan web, ada di [transkrip sesi jarak jauh](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-a-remote-session-transcript), tempat panggilan tersebut tidak ditandai sebagai milik subagen. Panggilan di dalam skill atau subagen lain yang dijalankan oleh subagen tidak selalu dikembalikan.
+* **Koneksi jaringan:** Tidak ada endpoint yang mencantumkan koneksi jaringan yang dicoba oleh sesi. Aktivitas jaringan hanya terlihat melalui panggilan alat dan hasil yang dikembalikan oleh endpoint.
+
 ## Mengambil file dan artifact
 
 File dan artifact diunduh berdasarkan ID. File dan artifact tidak dicantumkan secara terpisah, kecuali artifact yang dikembalikan oleh [Mencantumkan artifact kode](https://platform.claude.com/docs/id/api/compliance/apps/code/artifacts/list), seperti dokumen Claude Docs (lihat akhir bagian ini). Semua ID lainnya berasal dari endpoint pesan chat di [Mengambil chat dan pesan](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#retrieve-chats-and-messages) (array `files`, `generated_files`, dan `artifacts` pada setiap pesan) atau, untuk unggahan tingkat proyek, dari [endpoint lampiran proyek](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#retrieve-projects-and-attachments).
@@ -190,8 +198,8 @@ Pilih endpoint yang cocok dengan prefiks ID Anda dan data yang Anda butuhkan. En
 
 | Anda memiliki | Anda menginginkan | Gunakan endpoint ini |
 | ----- | ----- | ----- |
-| ID `claude_file_*` | Konten file | [Mengunduh konten file](https://platform.claude.com/docs/id/api/compliance/apps/chats/files/download) |
-| ID `claude_file_*` | Hanya metadata file | [Mendapatkan metadata file](https://platform.claude.com/docs/id/api/compliance/apps/chats/files/retrieve) |
+| ID `claude_file_*` atau `claude_proj_file_*` | Konten file | [Mengunduh konten file](https://platform.claude.com/docs/id/api/compliance/apps/chats/files/download) |
+| ID `claude_file_*` atau `claude_proj_file_*` | Hanya metadata file | [Mendapatkan metadata file](https://platform.claude.com/docs/id/api/compliance/apps/chats/files/retrieve) |
 | ID `claude_gen_file_*` | Konten biner file yang dihasilkan alat | [Mengunduh file yang dihasilkan Claude](https://platform.claude.com/docs/id/api/compliance/apps/chats/generated_files/download) |
 | ID `claude_gen_file_*` | Hanya metadata file yang dihasilkan alat | [Mendapatkan metadata file yang dihasilkan](https://platform.claude.com/docs/id/api/compliance/apps/chats/generated_files/retrieve) |
 | ID `claude_artifact_version_*` | Teks satu versi artifact | [Mengunduh konten artifact](https://platform.claude.com/docs/id/api/compliance/apps/artifacts/download) |
@@ -235,13 +243,18 @@ Proyek menggabungkan chat yang terkait bersama dengan instruksi kustom, konten b
 * [Mencantumkan lampiran proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/attachments/list)
 * [Mendapatkan konten dokumen proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/documents/retrieve)
 
-Hasil proyek diurutkan berdasarkan tanggal pembuatan secara menaik. Hasil lampiran diurutkan berdasarkan `created_at` secara menaik, dengan nilai yang sama diurutkan berdasarkan `id`. Respons daftar proyek dan daftar lampiran melakukan paginasi dengan token halaman `next_page` yang opak, alih-alih kursor `first_id`/`last_id` yang digunakan oleh chat dan Activity Feed. Kirimkan token kembali sebagai parameter kueri `page` pada permintaan berikutnya.
+Endpoint yang sama juga mengembalikan proyek dalam pengalaman Projects baru, tempat Claude menjalankan pekerjaan dalam [sesi jarak jauh](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-remote-sessions). Lihat [Pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience) untuk perbedaannya.
+
+Hasil proyek diurutkan berdasarkan tanggal pembuatan secara menaik. Hasil lampiran diurutkan berdasarkan `created_at` secara menaik, dengan nilai yang sama diurutkan berdasarkan `id`. Respons daftar proyek dan daftar lampiran melakukan paginasi dengan token halaman `next_page` yang opak, alih-alih kursor `first_id`/`last_id` yang digunakan oleh chat dan Activity Feed. Kirimkan token kembali sebagai parameter kueri `page` pada permintaan berikutnya. Satu halaman dari kedua daftar tersebut dapat memuat lebih sedikit entri daripada `limit`, atau tidak ada sama sekali, bahkan ketika `has_more` bernilai `true`. Teruskan paginasi hingga `has_more` bernilai `false`. Untuk proyek dalam pengalaman Projects baru, hasil lampiran diurutkan berdasarkan path file, bukan `created_at`.
 
 ### File proyek versus dokumen proyek
 
-Lampiran proyek memiliki salah satu dari dua bentuk berbeda, yang diidentifikasi oleh diskriminator `type` pada setiap entri:
+Lampiran proyek memiliki salah satu dari dua bentuk. Bidang `type` pada setiap entri menunjukkan bentuk yang mana.
 
-Entri dengan `type` bernilai `project_file` adalah unggahan file (PDF, gambar, spreadsheet) yang ID-nya diawali dengan `claude_file_`; unduh dengan [Mengunduh konten file](https://platform.claude.com/docs/id/api/compliance/apps/chats/files/download). Entri dengan `type` bernilai `project_doc` adalah dokumen teks biasa (selalu `text/plain`) yang ID-nya diawali dengan `claude_proj_doc_`, termasuk dokumen seperti file Word yang dikonversi claude.ai menjadi teks saat ditambahkan ke proyek; ambil dengan [Mendapatkan konten dokumen proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/documents/retrieve).
+| `type` | Isinya | Prefiks ID | Endpoint konten |
+| ----- | ----- | ----- | ----- |
+| `project_file` | Unggahan file, seperti PDF, gambar, atau spreadsheet | `claude_file_`, atau `claude_proj_file_` dalam pengalaman Projects baru | [Mengunduh konten file](https://platform.claude.com/docs/id/api/compliance/apps/chats/files/download) |
+| `project_doc` | Dokumen teks biasa (selalu `text/plain`). Ini termasuk dokumen, seperti file Word, yang dikonversi claude.ai menjadi teks saat ditambahkan ke proyek. | `claude_proj_doc_` | [Mendapatkan konten dokumen proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/documents/retrieve) |
 
 Konsumen yang menelusuri daftar lampiran harus bercabang berdasarkan `type` dan memanggil endpoint konten yang sesuai untuk setiap entri. Permintaan berikut mencantumkan satu halaman lampiran; lakukan paginasi dengan mengirimkan `next_page` kembali sebagai parameter `page` hingga `has_more` bernilai `false`.
 
@@ -277,13 +290,27 @@ curl --fail-with-body -sS -G \
 }
 ```
 
+### Pengalaman Projects baru
+
+Dalam pengalaman Projects baru, sebuah proyek adalah satu percakapan berkelanjutan tempat Claude mengoordinasikan pekerjaan terkait dan memulai thread untuk setiap tugas. Lihat [Biarkan Claude mengoordinasikan pekerjaan berkelanjutan dengan Projects](https://code.claude.com/docs/en/claude-projects). Proyek klasik mengelompokkan chat.
+
+Endpoint proyek mengembalikan kedua jenis tersebut dalam satu daftar dan dengan bidang yang sama. `is_coordinated` menunjukkan jenis sebuah proyek: `true` untuk proyek dalam pengalaman Projects baru, `false` untuk proyek klasik.
+
+Proyek dalam pengalaman Projects baru berbeda dari proyek klasik sebagai berikut:
+
+* **ID:** ID-nya diawali dengan `chan_`, bukan `claude_proj_`. Perlakukan ID proyek sebagai string opak, dan baca `is_coordinated`, bukan prefiksnya, untuk membedakan kedua jenis tersebut. Setiap endpoint di halaman ini yang membaca proyek berdasarkan ID menerima kedua bentuk tersebut.
+* **Percakapan:** Proyek ini memuat sesi jarak jauh, bukan chat. `chats_count`-nya menghitung sesi tersebut, hingga 5.000. Untuk mengambilnya, lihat [Mencantumkan sesi proyek](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#list-a-projects-sessions).
+* **File:** Setiap kali file disimpan, file tersebut mendapatkan ID baru, dan ID sebelumnya kemudian mengembalikan 404. 404 tersebut tidak berarti file telah hilang. Untuk mendapatkan ID saat ini, panggil [Mencantumkan lampiran proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/attachments/list) lagi.
+* **Proyek yang dihapus:** Ketika pengguna menghapus proyek dalam pengalaman Projects baru, API berhenti mengembalikan proyek tersebut beserta file-filenya, dan sesi-sesinya ikut terhapus bersamanya. Lihat [Retensi dan penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retention-and-deletion). Proyek klasik yang dihapus pengguna tetap tercantum, dengan `deleted_at` terisi.
+* **Permintaan penghapusan:** [Menghapus proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/delete) dan [Menghapus file](https://platform.claude.com/docs/id/api/compliance/apps/chats/files/delete) tidak dapat menghapus proyek dalam pengalaman Projects baru atau file-filenya. Lihat [Penghapusan tidak dijalankan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#delete-not-run).
+
 ## Menghapus konten
 
 <Warning>
   Setiap penghapusan yang berhasil bersifat permanen dan langsung. Tidak ada jendela pemulihan. Penghapusan tidak selalu menghapus semua konten terkait. Lihat [Konten yang tersisa setelah penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#content-that-remains-after-a-delete).
 </Warning>
 
-Compliance API mengekspos endpoint hard-delete untuk chat, file, dokumen proyek, dan seluruh proyek. Chat yang di-hard-delete tidak dapat dipulihkan, dan tidak lagi muncul di respons daftar setelahnya.
+Compliance API mengekspos endpoint hard-delete untuk chat, file, dokumen proyek, dan seluruh proyek. Chat yang di-hard-delete tidak dapat dipulihkan, dan tidak lagi muncul di respons daftar setelahnya. Endpoint ini tidak dapat menghapus proyek dalam [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience) atau file-filenya.
 
 * [Menghapus chat](https://platform.claude.com/docs/id/api/compliance/apps/chats/delete): juga menghapus pesan chat dan file apa pun yang dilampirkan ke pesan tersebut.
 * [Menghapus file](https://platform.claude.com/docs/id/api/compliance/apps/chats/files/delete): menangani file chat maupun file proyek.
@@ -325,8 +352,10 @@ Beberapa konten dapat tetap tersisa setelah penghapusan:
 * **File yang diberikan Claude kepada pengguna:** Dalam pengalaman Claude terpadu, hampir semua file yang diberikan Claude kepada pengguna ikut terhapus bersama chat, kecuali jika chat atau proyek lain di organisasi Anda menggunakannya. File yang diberikan Claude sebelum 8 Oktober 2026 dapat tetap tersisa, bagaimanapun cara chat dihapus.
 * **Artifact kode:** Menghapus chat tidak menghapus artifact kode yang dibuat Claude di dalamnya. Hapus artifact tersebut dengan [Menghapus artifact kode](https://platform.claude.com/docs/id/api/compliance/apps/code/artifacts/delete).
 * **Salinan file di cloud:** [Menghapus file](https://platform.claude.com/docs/id/api/compliance/apps/chats/files/delete) tidak menghapus salinan file di sesi chat di cloud. Menghapus chat akan menghapus sesi yang dimulai untuk chat tersebut, tetapi tidak menghapus sesi yang dimulai oleh sesi-sesi tersebut.
+* **Salinan file untuk eksekusi kode:** Untuk file yang diunggah ke chat dengan eksekusi kode aktif, [Menghapus file](https://platform.claude.com/docs/id/api/compliance/apps/chats/files/delete) tidak menghapus salinan yang disimpan chat untuk menjalankan kode. Untuk menghapus salinan tersebut, hapus setiap chat yang menggunakan file tersebut.
+* **Tugas terjadwal:** [Menghapus proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/delete) tidak menghapus tugas terjadwal Cowork di dalam proyek, dan tidak ada endpoint Compliance API yang menghapusnya. Pengguna yang memiliki tugas dapat menghapusnya di claude.ai.
 
-Untuk menghapus file yang diberikan Claude kepada pengguna:
+Setelah chat dihapus, tidak ada endpoint yang mencantumkan file yang tersisa berdasarkan chat. Untuk menghapus file yang diberikan Claude kepada pengguna:
 
 1. Sebelum chat dihapus, panggil [Mendapatkan pesan chat](https://platform.claude.com/docs/id/api/compliance/apps/chats/messages/list) dan kumpulkan setiap ID `claude_file_` di `generated_files`, serta di `files` pada pesan asisten. Endpoint tidak mengembalikan ID ini setelah chat dihapus, dan mungkin tidak mencantumkan setiap file yang tersisa.
 2. Sebelum atau setelah chat dihapus, kirimkan setiap ID ke [Menghapus file](https://platform.claude.com/docs/id/api/compliance/apps/chats/files/delete). Endpoint ini menghapus file meskipun chat atau proyek lain menggunakannya. Endpoint ini mengembalikan 404 untuk file yang sudah dihapus.

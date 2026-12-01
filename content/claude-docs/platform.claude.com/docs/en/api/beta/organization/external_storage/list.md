@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/list
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 72ce0cbb7183727e9f38bc1671504e35e81919ab22e42e38f327f812a5b01f98
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 944a82d78b0ac11071c4ed53fa777e8b1e771e6829b121f0c69162740be79c0e
 ---
 
 ---
@@ -143,6 +143,8 @@ List the organization's External Storage, newest first.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/context-windows
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 5b19e322c421e586fa66d526d532dd345d0ddd307d303946d78db0a1aa5fa152
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 8d22960c31146e82a3a452447d5c8eebbfd5ca1d520eebdaff51cb69d3da9e2a
 ---
 
 ---
@@ -138,7 +138,7 @@ Hanya Claude Sonnet 4.5 dan Claude Haiku 4.5 yang memiliki **“context awarenes
 
 Tidak ada model lain yang menerima tag ini. Untuk memberi model anggaran yang eksplisit, gunakan [anggaran tugas](https://platform.claude.com/docs/id/build-with-claude/task-budgets) pada [model yang mendukungnya](https://platform.claude.com/docs/id/build-with-claude/task-budgets#feature-support). Anggaran tugas tersedia dalam beta.
 
-Claude Sonnet 4.5 dihentikan (deprecated) di [platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview). Untuk tanggal pensiun dan pengganti yang direkomendasikan, lihat [Penghentian model](https://platform.claude.com/docs/id/about-claude/model-deprecations#2026-09-30-claude-sonnet-4-5-model). [Platform yang dioperasikan mitra](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview) menetapkan jadwal pensiun mereka sendiri.
+Claude Sonnet 4.5 telah dipensiunkan di [platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview). Untuk tanggal pensiun dan pengganti yang direkomendasikan, lihat [Penghentian model](https://platform.claude.com/docs/id/about-claude/model-deprecations#2026-09-30-claude-sonnet-4-5-model). [Platform yang dioperasikan mitra](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview) menetapkan jadwal pensiun mereka sendiri.
 
 ### Cara kerjanya
 

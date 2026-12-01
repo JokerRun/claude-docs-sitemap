@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 8fa67c81f7b94aeafa05f4d62144620bb0aac6f85d76459fc9397ad449170851
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 3807ace9faf4eafa46bb623706606e4d3979140966e8da505eb05aab427a7dcc
 ---
 
 ---
@@ -30,7 +30,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
 ---
@@ -44,7 +43,7 @@ featureMetadata:
 </Note>
 
 <Tip>
-  Untuk pengalaman terbaik dan akses ke set fitur Claude API secara lengkap ([pemrosesan PDF](https://platform.claude.com/docs/id/build-with-claude/pdf-support), [sitasi](https://platform.claude.com/docs/id/build-with-claude/citations), [pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking), dan [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching)), gunakan [Claude API](https://platform.claude.com/docs/id/api/overview) native.
+  Untuk pengalaman terbaik dan akses ke set fitur Claude API secara lengkap ([pemrosesan PDF](https://platform.claude.com/docs/id/build-with-claude/pdf-support), [kutipan](https://platform.claude.com/docs/id/build-with-claude/citations), [pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking), dan [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching)), gunakan [Claude API](https://platform.claude.com/docs/id/api/overview) native.
 </Tip>
 
 ## Memulai dengan OpenAI SDK
@@ -57,7 +56,7 @@ Untuk menggunakan fitur kompatibilitas OpenAI SDK, Anda perlu:
 
    * Perbarui base URL Anda agar mengarah ke Claude API.
    * Ganti kunci API Anda dengan [kunci Claude API](https://platform.claude.com/settings/keys) dari Claude Console.
-   * Jika kunci Anda adalah [kunci akun pribadi atau akun layanan](https://platform.claude.com/docs/id/manage-claude/authentication#key-types) yang tidak dibatasi pada sebuah workspace, kirimkan juga header `anthropic-workspace-id` pada setiap permintaan (misalnya, `default_headers` di Python SDK atau `defaultHeaders` di TypeScript); lihat [Memilih workspace](https://platform.claude.com/docs/id/manage-claude/authentication#select-a-workspace).
+   * Jika kunci Anda adalah [kunci akun pribadi atau akun layanan](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) yang cakupannya adalah organisasi, kirimkan juga header `anthropic-workspace-id` pada setiap permintaan. Misalnya, tetapkan header tersebut sebagai header default pada klien. Lihat [Memilih workspace](https://platform.claude.com/docs/id/manage-claude/api-keys#select-a-workspace) di halaman kunci API pengembang.
    * Perbarui nama model Anda untuk menggunakan [model Claude](https://platform.claude.com/docs/id/models/overview).
 
 3. Tinjau bagian-bagian berikut untuk mengetahui fitur apa saja yang didukung.
@@ -238,9 +237,9 @@ Pada model Claude 5 dan Claude Mythos Preview, [pemikiran](https://platform.clau
 
 Lapisan kompatibilitas berbeda dari Claude API native dalam hal-hal berikut:
 
-* Respons tidak menyertakan thinking Claude. Claude API native dapat mengembalikan [thinking yang diringkas](https://platform.claude.com/docs/id/build-with-claude/thinking#summarized-thinking).
+* Respons tidak menyertakan thinking Claude. Claude API native dapat mengembalikan [pemikiran yang diringkas](https://platform.claude.com/docs/id/build-with-claude/thinking#summarized-thinking).
 * Menetapkan `thinking` ke `{"type": "adaptive"}` mengembalikan error 400.
-* Pada [model yang menolak `enabled`](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#rejected-configurations) di Claude API native, lapisan kompatibilitas mengonversi `enabled` menjadi thinking adaptif. Pada model-model tersebut, `budget_tokens` wajib diisi tetapi tidak berpengaruh.
+* Pada [model yang menolak `enabled`](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#rejected-configurations) di Claude API native, lapisan kompatibilitas mengonversi `enabled` menjadi pemikiran adaptif. Pada model-model tersebut, `budget_tokens` wajib diisi tetapi tidak berpengaruh.
 
 OpenAI SDK tidak memiliki parameter `thinking`, sehingga contoh berikut mengirimkannya sebagai field tambahan di body permintaan.
 

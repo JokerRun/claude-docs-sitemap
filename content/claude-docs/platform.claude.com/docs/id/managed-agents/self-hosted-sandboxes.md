@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 83dd0680e8bc5cfaf586b683da362fcdd83ed051b1f986c7b1cf45b38faf46d4
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 6f769145bc40936a83dab7968b84113bc491affc5dcaa0424aee2459cd7ab9b3
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta
@@ -70,18 +69,12 @@ Panduan mulai cepat ini menjalankan satu worker yang selalu aktif dengan CLI `an
 
 ### Prasyarat
 
+Langkah-langkah ini menggunakan Claude API dan worker `ant`. Untuk mengetahui apa yang berubah di platform cloud, lihat [Autentikasi worker di platform cloud](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes#worker-authentication-on-cloud-platforms).
+
 * **Sebuah agen:** Jika Anda belum memilikinya, selesaikan [Memulai dengan Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/quickstart) terlebih dahulu dan catat ID agen tersebut.
 * **Host Linux atau macOS:** Host memerlukan `/bin/bash` tepat di path tersebut. Worker hanya memerlukan HTTPS keluar.
 * **Kunci API Claude:** Anda menggunakannya dari mesin Anda sendiri untuk membuat sesi dan membaca statistik antrean. Jauhkan kunci ini dari host worker, tempat panggilan alat agen dapat membacanya.
 * **CLI `ant` atau SDK di mesin Anda sendiri:** Langkah statistik dan sesi dalam quickstart ini dijalankan di sana, bukan di host worker. Instal CLI dengan cara yang sama seperti Anda menginstalnya di host worker pada [Jalankan sesi pertama Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes#run-your-first-session), atau instal SDK seperti yang dijelaskan di [SDK, CLI, dan library](https://platform.claude.com/docs/id/cli-sdks-libraries/overview).
-
-<Note>
-  Di [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), worker melakukan autentikasi dengan AWS IAM (SigV4) atau [kunci API yang dibuat di AWS Console](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#api-key-authentication), bukan kunci lingkungan. Lampirkan kebijakan terkelola [`AnthropicSelfHostedEnvironmentAccess`](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#managed-policies) ke principal IAM yang digunakan worker Anda. Kunci lingkungan yang dibuat di Claude Console tidak berfungsi dengan endpoint Claude Platform on AWS.
-
-  Di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), worker siap pakai di CLI `ant` serta SDK Python, TypeScript, dan Go tidak tersedia. Lihat bagian [Fitur yang tidak didukung](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#features-not-supported) di halaman tersebut. Implementasikan worker Anda sendiri yang memanggil [endpoint Environments Work](https://platform.claude.com/docs/id/api/beta/environments/work) secara langsung.
-
-  Worker tersebut melakukan autentikasi dengan [kredensial Google Cloud](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication), bukan dengan kunci lingkungan. Kunci lingkungan yang dibuat di Claude Console tidak berfungsi dengan endpoint Claude Models on Google Cloud (Anthropic managed). Berikan identitas Google Cloud yang digunakan worker Anda peran `roles/claude.user` atau `roles/claude.admin` pada proyek. Kedua peran tersebut mencakup [`environments.processWork`](https://platform.claude.com/docs/id/api/claude-models-on-google-cloud-anthropic-managed-iam-permissions#environments), yang dibutuhkan worker untuk melakukan polling dan mengelola item pekerjaan. Keduanya juga mencakup izin sesi dan skill yang dibutuhkan worker untuk menjalankan sesi.
-</Note>
 
 <Note>
   Di macOS, alat bash milik worker menjalankan Bash 3.2 bawaan sistem di `/bin/bash`, meskipun Anda menginstal Bash yang lebih baru dengan Homebrew. Untuk menggunakan memory store di macOS, terlebih dahulu [siapkan host macOS](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-memory#prepare-a-macos-host).
@@ -236,7 +229,7 @@ Panduan mulai cepat ini menjalankan satu worker yang selalu aktif dengan CLI `an
         Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
         ```bash
-        VERSION=2.14.0
+        VERSION=2.14.1
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -263,6 +256,8 @@ Panduan mulai cepat ini menjalankan satu worker yang selalu aktif dengan CLI `an
         ```
       </Tab>
     </Tabs>
+
+    Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan langkah-langkah Linux. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
 
     Periksa instalasinya:
 
@@ -597,6 +592,30 @@ Panduan mulai cepat ini menjalankan satu worker yang selalu aktif dengan CLI `an
     File tersebut mendeskripsikan kernel host Anda sendiri, sehingga panggilan alat agen dijalankan di sana. Untuk mengikuti pekerjaan agen secara real time, lihat [Aliran event sesi](https://platform.claude.com/docs/id/managed-agents/events-and-streaming).
   </Step>
 </Steps>
+
+## Autentikasi worker di platform cloud
+
+Jika Anda menggunakan Managed Agents melalui salah satu platform cloud berikut, worker Anda melakukan autentikasi dengan kredensial platform tersebut. Kunci lingkungan yang dibuat di Claude Console tidak berfungsi di sana. Panggilan yang Anda lakukan dari mesin Anda sendiri juga menggunakan kredensial platform, bukan kunci API Claude. Untuk mengetahui bagaimana panggilan tersebut berubah, lihat [Melakukan permintaan di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests) atau [Membuat permintaan di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests).
+
+### Claude Platform on AWS
+
+Di [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), worker melakukan autentikasi dengan AWS IAM (SigV4) atau [kunci API yang dibuat di AWS Console](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#api-key-authentication).
+
+Lampirkan kebijakan terkelola [`AnthropicSelfHostedEnvironmentAccess`](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#managed-policies) ke principal IAM yang digunakan untuk menjalankan worker Anda. Principal tersebut juga memerlukan dua tindakan AWS Security Token Service (AWS STS): `sts:GetWebIdentityToken` dan `sts:TagGetWebIdentityToken`. Berikan keduanya dalam kebijakan Anda sendiri, seperti yang ditunjukkan di [Kebijakan IAM](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#iam-policies).
+
+### Claude Models on Google Cloud (Anthropic managed)
+
+Di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), Anda menulis worker Anda sendiri alih-alih menjalankan worker siap pakai. Worker Anda memanggil [endpoint Environments Work](https://platform.claude.com/docs/id/api/beta/environments/work) secara langsung dan melakukan autentikasi dengan [kredensial Google Cloud](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication).
+
+Berikan `roles/claude.user` pada proyek kepada identitas Google Cloud milik worker. Peran tersebut mencakup setiap izin yang dibutuhkan worker. Untuk izin yang dibutuhkan setiap panggilan, lihat [Izin IAM untuk lingkungan](https://platform.claude.com/docs/id/api/claude-models-on-google-cloud-anthropic-managed-iam-permissions#environments). Jauhkan kredensial worker dari jangkauan panggilan alat, seperti yang dijelaskan di [Kredensial worker di platform cloud](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-security#worker-credentials-on-cloud-platforms).
+
+Untuk mengikuti [Jalankan sesi pertama Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes#run-your-first-session) dengan worker Anda sendiri, lakukan perubahan berikut:
+
+* Lewati “Buat kunci lingkungan”, “Instal CLI ant”, dan “Mulai worker”. Jalankan worker Anda sendiri sebagai gantinya, dan berikan ID lingkungan kepadanya.
+* Berikan worker Anda ID yang tidak digunakan oleh worker lain. Pastikan worker mengirimkan ID yang sama tersebut di header `Anthropic-Worker-ID` setiap kali worker [melakukan polling untuk pekerjaan](https://platform.claude.com/docs/id/api/beta/environments/work/poll). Langkah “Verifikasi bahwa worker terhubung” hanya menghitung worker yang mengirimkan header ini.
+* Pada langkah terakhir, cari file tersebut di direktori kerja worker Anda.
+
+Anda tetap memerlukan CLI `ant` atau SDK di mesin Anda sendiri, seperti yang dijelaskan di [Prasyarat](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes#prerequisites).
 
 ## Sumber daya sesi
 

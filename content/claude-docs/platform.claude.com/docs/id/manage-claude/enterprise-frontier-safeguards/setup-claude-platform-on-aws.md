@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 03e39c8658137b833c7e6daf1c1a2b80857fdcf1464133bfef607b8d9513fa40
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 5c0e742eec2beb27a07698e6162bac3d30a4f13a89c001d649c18496978cb4fa
 ---
 
 ---
@@ -99,8 +99,8 @@ Menerima ketentuan mengubah lebih dari sekadar workspace yang Anda rencanakan un
   <Accordion title="Anda tidak dapat menonaktifkan Access Transparency setelah aktif">
     [Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) mencatat akses personel Anthropic ke [data yang dicakupnya](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-covers). Kapan fitur ini menjadi aktif bergantung pada tempat Anda menggunakan Claude:
 
-    * Di Claude Platform, fitur ini menjadi aktif saat pertama kali Anda mulai menghubungkan bucket, melampirkan kunci yang dikelola pelanggan, atau menonaktifkan Anthropic Human Review. Jika sebuah workspace sudah memiliki kunci, bucket, atau Anthropic Human Review dalam keadaan nonaktif, Access Transparency menjadi aktif saat Anda mendapatkan akses.
-    * Di Claude Models on Google Cloud (Anthropic managed) atau Claude Platform on AWS, fitur ini menjadi aktif saat Anda mendapatkan akses.
+    * Di Claude Platform atau Claude Models on Google Cloud (Anthropic managed), fitur ini menjadi aktif saat pertama kali Anda mulai menghubungkan bucket, melampirkan kunci yang dikelola pelanggan, atau menonaktifkan Anthropic Human Review. Jika sebuah workspace sudah memiliki kunci, bucket, atau Anthropic Human Review dalam keadaan nonaktif, Access Transparency menjadi aktif saat Anda mendapatkan akses.
+    * Di Claude Platform on AWS, fitur ini menjadi aktif saat Anda mendapatkan akses.
 
     Setelah aktif, fitur ini aktif untuk setiap workspace di organisasi tersebut. Jika organisasi Claude Console lain di bawah [organisasi induk](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need) yang sama memiliki Access Transparency, saat ini atau nanti, Anda juga tidak dapat menonaktifkannya di organisasi tersebut. Organisasi yang terhubung ke profil Verification Portal Anda, saat ini atau di kemudian hari, juga dapat memperoleh Access Transparency. Untuk mengetahui organisasi mana saja yang memiliki Access Transparency, tanyakan kepada tim akun Anthropic Anda.
   </Accordion>

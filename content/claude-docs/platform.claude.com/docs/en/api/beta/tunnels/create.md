@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/create
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 75eb5e9ebba595bb207d076936ae0286d6b50473fdc9b2709379b87982303ff7
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 6a3ffd82f94a5ceb8417c28341077afa15bd786780f222b798e383d351560d5f
 ---
 
 ---
@@ -127,6 +127,8 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

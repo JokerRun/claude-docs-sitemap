@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/federation/rules
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 4eb29c93d64d352e36da2474f83fdd9be968c810c4aaedee0d62b047110cff66
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: fa7be6a84a4c7b511714c1731a9520fbae40af434c69d693b2f39519ce7d2bc3
 ---
 
 ---
@@ -290,7 +290,7 @@ curl https://api.anthropic.com/v1/organizations/federation_rules \
             "service_account_id": "svac_01SDCCSbTxrXDpWc1phhtcfK",
             "type": "service_account"
           },
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }'
 ```
 
@@ -1598,7 +1598,7 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }'
 ```
 

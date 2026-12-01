@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: c334de3e624b9f50ea470f62f1391487ca3f56b8530dbbbcec6a9d08112e7488
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 91aaa9824d59536df5eca2e1495ff78ef6d21346aab19200ae7ed6f4031e8ac2
 ---
 
 ---
@@ -782,7 +782,7 @@ Saat Anda menggunakan `tools`, API juga secara otomatis menyertakan “system pr
 | Claude Sonnet 5.5 | 286 tokens |  |
 | Claude Sonnet 5 | 354 tokens | 474 tokens |
 | Claude Sonnet 4.6 | 497 tokens | 589 tokens |
-| Claude Sonnet 4.5 | 496 tokens | 588 tokens |
+| Claude Sonnet 4.5 ([retired, except on Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | 496 tokens | 588 tokens |
 | Claude Sonnet 4 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | 313 tokens | 315 tokens |
 | Claude Haiku 5.5 | 286 tokens | 406 tokens |
 | Claude Haiku 4.5 | 496 tokens | 588 tokens |

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 7f0f27a48af645a8671f074588e0fd25f8b54753b1a0a9ce3d309f96f59d92f3
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: fdfd55ae4b37c7b919e6d08a74c8746c04a22a940284f14289c79c962e4fe167
 ---
 
 ---
@@ -56,8 +56,8 @@ Untuk menggunakan Claude Models on Google Cloud (Google managed), Anda memerluka
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.14.0")
-        implementation("com.anthropic:anthropic-java-vertex:3.14.0")
+        implementation("com.anthropic:anthropic-java:3.15.0")
+        implementation("com.anthropic:anthropic-java-vertex:3.15.0")
         ```
       </Tab>
 
@@ -66,12 +66,12 @@ Untuk menggunakan Claude Models on Google Cloud (Google managed), Anda memerluka
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.14.0</version>
+            <version>3.15.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-vertex</artifactId>
-            <version>3.14.0</version>
+            <version>3.15.0</version>
         </dependency>
         ```
       </Tab>
@@ -312,13 +312,12 @@ Contoh-contoh berikut menggunakan endpoint global. Untuk jenis endpoint lainnya,
 | Claude Opus 4.8 | `claude-opus-4-8` |
 | Claude Opus 4.7 | `claude-opus-4-7` |
 | Claude Opus 4.6 | `claude-opus-4-6` |
-| Claude Opus 4.5 | `claude-opus-4-5@20251101` |
+| Claude Opus 4.5 ([deprecated](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | `claude-opus-4-5@20251101` |
 | Claude Opus 4.1 ([deprecated](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | `claude-opus-4-1@20250805` |
 | Claude Opus 4 ([deprecated](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | `claude-opus-4@20250514` |
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` |
 | Claude Sonnet 5 | `claude-sonnet-5` |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |
-| Claude Sonnet 4.5 ([deprecated](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | `claude-sonnet-4-5@20250929` |
 | Claude Sonnet 4 ([deprecated](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | `claude-sonnet-4@20250514` |
 | Claude Haiku 5.5 | `claude-haiku-5-5` |
 | Claude Haiku 4.5 | `claude-haiku-4-5@20251001` |

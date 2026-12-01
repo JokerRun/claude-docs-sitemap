@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/skills-guide
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 78955e9311e520425c03885c89de2338f07f0ebe0eeccffbc6ce0db8bf4bed6e
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 0ae7e589158ad28024388b8de9c60a25d28bfd354befef5701ae5573b6e82133
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Claude Platform on AWS: stable
@@ -43,17 +42,13 @@ featureMetadata:
       note: Hanya deployment Hosted on Anthropic; endpoint unduhan versi skill (`GET /v1/skills/{skill_id}/versions/{version}/content`) tidak didukung di Foundry.
 ---
 
-Agent Skills memperluas kemampuan Claude melalui folder terorganisir yang berisi instruksi, skrip, dan sumber daya. Panduan ini menunjukkan cara menggunakan Skills bawaan maupun Skills kustom dengan Claude API.
+Agent Skills memperluas kemampuan Claude melalui folder terorganisir yang berisi instruksi, skrip, dan sumber daya. Panduan ini menunjukkan cara menggunakan Skills bawaan maupun Skills kustom melalui API serta cara membuat dan mengelola Skills kustom.
 
 <Note>
   Untuk referensi API lengkap termasuk skema permintaan/respons dan semua parameter, lihat:
 
   * [Referensi API manajemen Skill](https://platform.claude.com/docs/id/api/skills/list) - Operasi CRUD untuk Skills
   * [Referensi API versi Skill](https://platform.claude.com/docs/id/api/skills/versions/list) - Manajemen versi
-</Note>
-
-<Note>
-  Untuk mempelajari bagaimana “zero data retention” (retensi data nol), atau ZDR, berlaku untuk fitur ini, lihat [API dan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention).
 </Note>
 
 ## Tautan cepat
@@ -96,8 +91,8 @@ Kedua sumber skill dikembalikan oleh [endpoint List Skills](https://platform.cla
 
 Untuk menggunakan Skills, Anda memerlukan:
 
-1. **Kunci API Claude** dari [Claude Console](https://platform.claude.com/settings/keys)
-2. **[Alat eksekusi kode](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool)** diaktifkan dalam permintaan Anda
+1. **Kredensial** untuk Claude API (lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication)) atau untuk [platform cloud yang menawarkan Skills](https://platform.claude.com/docs/id/agents-and-tools/agent-skills/overview#feature-availability).
+2. **[Alat eksekusi kode](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool)** dalam array `tools` pada permintaan Anda.
 
 Skills memerlukan alat eksekusi kode, jadi gunakan model yang tercantum di [bagian dukungan API](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool#availability-feature-support) alat tersebut.
 
@@ -1992,6 +1987,13 @@ Gabungkan beberapa Skills dalam satu permintaan untuk menangani alur kerja yang 
 </Warning>
 
 Jika Anda membangun platform multitenant di atas Skills API, buat [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces) terpisah untuk setiap tenant. Workspace adalah batas isolasi untuk Skills kustom, sehingga satu workspace untuk setiap tenant memberikan isolasi ketat bagi Skills tenant tersebut dari setiap tenant lainnya. Setiap organisasi dapat memiliki hingga 1.000 workspace secara default (lihat [Cara kerja workspace](https://platform.claude.com/docs/id/manage-claude/workspaces#how-workspaces-work)). Jika Anda memerlukan lebih banyak untuk isolasi tenant, hubungi tim akun Anda.
+
+Di platform berikut, IAM penyedia cloud Anda mengontrol akses ke workspace:
+
+* **Claude Platform on AWS:** Kebijakan IAM dapat menyebutkan workspace tertentu untuk memberikan atau menolak akses ke workspace tersebut.
+* **Claude Models on Google Cloud (Anthropic managed):** Peran IAM berlaku untuk setiap workspace dalam proyek Google Cloud. Workspace dalam satu proyek tidak membatasi siapa yang dapat membaca, menggunakan, atau mengelola sumber dayanya.
+
+Sebelum Anda mengandalkan workspace untuk memisahkan tenant di platform-platform ini, baca [Akses di platform cloud](https://platform.claude.com/docs/id/manage-claude/workspaces#access-on-cloud-platforms).
 
 ### Membuat Skill
 
@@ -4582,6 +4584,11 @@ Untuk kelayakan ZDR di semua fitur, lihat [API dan retensi data](https://platfor
 ## Pencatatan audit
 
 Jika organisasi Anda mengaktifkan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api), [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed)-nya mencatat pembuatan dan penghapusan Skills serta versi Skill yang dilakukan dengan kunci API Claude atau dari Claude Console. Operasi yang terjadi saat Compliance API nonaktif tidak dicatat dan tidak dapat dipulihkan kemudian, jadi [siapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access) sebelum Anda mengandalkan jejak audit ini.
+
+Pada platform berikut, aktifkan log penyedia cloud untuk mengaudit permintaan Skills API:
+
+* **[Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#monitoring-and-logging):** Data events AWS CloudTrail.
+* **[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#monitoring-and-logging):** log Data Access di Cloud Audit Logs. Log ini dapat melewatkan tindakan di Claude Console. Untuk tindakan tersebut, aktifkan Compliance API dan gunakan Activity Feed-nya.
 
 ## Langkah selanjutnya
 

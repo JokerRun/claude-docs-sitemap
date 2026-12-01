@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/members
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: fd67dfdf0fb91da31bdf083a6062efb5e82ed17e0e187a86da6c8f6017830c24
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 305aa073fcae8b0b1cf4bbe505e9a3308a23fc9d3e6dbd07148cc406f1058ef4
 ---
 
 ---
@@ -112,7 +112,7 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/members
     {
       "type": "workspace_member",
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-      "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+      "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
       "workspace_role": "workspace_admin"
     }
   ],
@@ -227,7 +227,7 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/members
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```
@@ -304,7 +304,7 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/members
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```
@@ -415,7 +415,7 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/members
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```
@@ -487,7 +487,7 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/members
 {
   "type": "workspace_member_deleted",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
 }
 ```
 

@@ -1,14 +1,14 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/working-with-messages
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 65d8811dd37fad3865c47cad5935d78d2d4a073e314b676ffa05fac2e564b88c
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: b26cd193e5ed3190837152f7da98d42069a38e083e6af701f9314e7f74ce60e8
 ---
 
 ---
 title: Menggunakan Messages API
 url: https://platform.claude.com/docs/id/build-with-claude/working-with-messages
-description: Pola praktis dan contoh untuk menggunakan Messages API secara efektif
+description: "Pola permintaan untuk Messages API: permintaan dasar, percakapan multi-giliran, pesan sistem di tengah percakapan, prefill dan alternatifnya, serta gambar."
 featureMetadata:
   status: stable
   zdr:
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable
@@ -44,6 +43,8 @@ featureMetadata:
     Microsoft Foundry: stable
 ---
 
+Halaman ini mencakup [permintaan dasar](https://platform.claude.com/docs/id/build-with-claude/working-with-messages#basic-request-and-response), [percakapan multi-giliran](https://platform.claude.com/docs/id/build-with-claude/working-with-messages#multiple-conversational-turns), [pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/working-with-messages#system-role-in-messages), [prefill respons](https://platform.claude.com/docs/id/build-with-claude/working-with-messages#putting-words-in-claudes-mouth), [alternatif untuk prefill](https://platform.claude.com/docs/id/build-with-claude/working-with-messages#alternatives-to-a-prefill), dan [gambar dalam permintaan](https://platform.claude.com/docs/id/build-with-claude/working-with-messages#vision).
+
 Anthropic menawarkan dua cara untuk membangun dengan Claude, masing-masing cocok untuk kasus penggunaan yang berbeda:
 
 |  | Messages API | Claude Managed Agents |
@@ -51,7 +52,7 @@ Anthropic menawarkan dua cara untuk membangun dengan Claude, masing-masing cocok
 | **Apa itu** | Akses langsung untuk memberikan prompt ke model | Harness agen siap pakai yang dapat dikonfigurasi dan berjalan di infrastruktur terkelola |
 | **Paling cocok untuk** | Loop agen kustom dan kontrol yang terperinci | Tugas yang berjalan lama dan pekerjaan asinkron |
 
-Panduan ini mencakup pola umum untuk bekerja dengan Messages API, termasuk permintaan dasar, percakapan multi-giliran, teknik prefill, dan kemampuan vision. Untuk spesifikasi API lengkap, lihat [referensi Messages API](https://platform.claude.com/docs/id/api/messages/create). Jika Anda menginginkan harness agen terkelola, lihat [ikhtisar Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview).
+Untuk spesifikasi API lengkap, lihat [referensi Messages API](https://platform.claude.com/docs/id/api/messages/create). Jika Anda menginginkan harness agen terkelola, lihat [ikhtisar Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview).
 
 ## Permintaan dan respons dasar
 
@@ -128,7 +129,7 @@ Panduan ini mencakup pola umum untuk bekerja dengan Messages API, termasuk permi
   if err != nil {
   	log.Fatal(err)
   }
-  fmt.Println(response)
+  fmt.Println(response.RawJSON())
   ```
 
   ```java Java
@@ -194,9 +195,9 @@ Respons penolakan (`stop_reason: "refusal"`) juga menyertakan objek `stop_detail
 
 ## Beberapa giliran percakapan
 
-Messages API bersifat “stateless” (tanpa status), yang berarti Anda selalu mengirimkan riwayat percakapan lengkap ke API. Anda dapat menggunakan pola ini untuk membangun percakapan dari waktu ke waktu. Giliran percakapan sebelumnya tidak harus benar-benar berasal dari Claude. Anda dapat menggunakan pesan `assistant` sintetis.
+Secara default, Messages API bersifat “stateless” (tanpa status), sehingga Anda mengirimkan riwayat percakapan lengkap dengan setiap permintaan. Untuk melanjutkan percakapan, tambahkan `content` dari respons ke `messages` sebagai pesan `assistant`. Biarkan tanpa perubahan. Pesan tersebut dapat berisi blok `thinking` dan `tool_use`, dan selama penggunaan alat, blok-blok tersebut harus dikirim kembali persis seperti saat diterima. Lalu, tambahkan pesan `user` berikutnya.
 
-Dengan [thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads), dalam beta, API dapat menyimpan percakapan, sehingga setiap permintaan berikutnya hanya mengirimkan pesan baru. Thread kedaluwarsa 5 menit setelah permintaan terakhirnya dan dihapus paling lambat 1 jam setelah penggunaan terakhirnya.
+Pesan `assistant` sebelumnya tidak harus berasal dari Claude. Anda dapat menulisnya sendiri, seperti yang dilakukan contoh berikut. Dalam permintaan, `content` dapat berupa string atau array blok. Respons berisi array blok. Pesan terakhir adalah kasus khusus. Lihat [Prefill respons Claude](https://platform.claude.com/docs/id/build-with-claude/working-with-messages#putting-words-in-claudes-mouth).
 
 <CodeGroup>
   ```bash cURL
@@ -212,7 +213,6 @@ Dengan [thread pesan](https://platform.claude.com/docs/id/build-with-claude/mess
         {"role": "user", "content": "Hello, Claude"},
         {"role": "assistant", "content": "Hello!"},
         {"role": "user", "content": "Can you describe LLMs to me?"}
-
       ]
     }'
   ```
@@ -288,7 +288,7 @@ Dengan [thread pesan](https://platform.claude.com/docs/id/build-with-claude/mess
   if err != nil {
   	log.Fatal(err)
   }
-  fmt.Println(response)
+  fmt.Println(response.RawJSON())
   ```
 
   ```java Java
@@ -359,6 +359,8 @@ Dengan [thread pesan](https://platform.claude.com/docs/id/build-with-claude/mess
 }
 ```
 
+Dengan [thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads), dalam beta, API dapat menyimpan percakapan, sehingga setiap permintaan berikutnya hanya mengirimkan pesan baru. Thread kedaluwarsa 5 menit setelah permintaan terakhirnya dan dihapus paling lambat 1 jam setelah penggunaan terakhirnya.
+
 ### Peran sistem dalam pesan
 
 Untuk menambahkan instruksi sistem baru di tengah percakapan, sertakan pesan dengan `"role": "system"` tepat setelah giliran pengguna. Pesan tersebut tidak dapat menjadi entri pertama dalam `messages`. Ini berfungsi pada Claude Fable 5.2, [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), Claude Fable 5.1, [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), Claude Fable 5, [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, dan Claude Haiku 5.5. Lihat [aturan penempatan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#limitations) lengkap.
@@ -378,7 +380,7 @@ Apakah API menerima prefill bergantung pada model, bukan pada versi API:
 * **Model Claude 4.5 dan sebelumnya:** API menerima prefill kecuali model tersebut sudah dipensiunkan di platform yang Anda gunakan. Semua permintaan ke model yang sudah dipensiunkan akan gagal. Untuk memeriksa status model, lihat [Penghentian model](https://platform.claude.com/docs/id/about-claude/model-deprecations).
 * **Semua model lainnya:** API mengembalikan error 400 (lihat bagian [Prefill tidak didukung](https://platform.claude.com/docs/id/api/errors#prefill-not-supported) di halaman Error Claude API). Sebagai gantinya, gunakan salah satu [alternatif untuk prefill](https://platform.claude.com/docs/id/build-with-claude/working-with-messages#alternatives-to-a-prefill).
 
-Claude Opus 4.5 dihentikan (deprecated) di [platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview). Claude Sonnet 4.5 dihentikan (deprecated) di platform yang sama. Untuk tanggal pensiun dan pengganti yang direkomendasikan, lihat [Riwayat penghentian](https://platform.claude.com/docs/id/about-claude/model-deprecations#deprecation-history) di halaman Penghentian model. [Platform yang dioperasikan mitra](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview) menetapkan jadwal pensiun mereka sendiri.
+Claude Opus 4.5 dihentikan (deprecated) di [platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview). Claude Sonnet 4.5 telah dipensiunkan di platform yang sama. Untuk tanggal pensiun dan pengganti yang direkomendasikan, lihat [Riwayat penghentian](https://platform.claude.com/docs/id/about-claude/model-deprecations#deprecation-history) di halaman Penghentian model. [Platform yang dioperasikan mitra](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview) menetapkan jadwal pensiun mereka sendiri.
 
 Model pengganti yang direkomendasikan untuk Claude Opus 4.5 dan Claude Sonnet 4.5 tidak menerima prefill.
 
@@ -461,7 +463,7 @@ Contoh berikut berjalan pada Claude Opus 4.5 dan menetapkan format jawaban pilih
   ```go Go
   client := anthropic.NewClient()
 
-  response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
+  message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
   	Model:     anthropic.ModelClaudeOpus4_5_20251101,
   	MaxTokens: 1,
   	Messages: []anthropic.MessageParam{
@@ -472,7 +474,7 @@ Contoh berikut berjalan pada Claude Opus 4.5 dan menetapkan format jawaban pilih
   if err != nil {
   	log.Fatal(err)
   }
-  fmt.Println(response)
+  fmt.Println(message.RawJSON())
   ```
 
   ```java Java
@@ -485,8 +487,8 @@ Contoh berikut berjalan pada Claude Opus 4.5 dan menetapkan format jawaban pilih
       .addAssistantMessage("The answer is (")
       .build();
 
-  Message response = client.messages().create(params);
-  System.out.println(response);
+  Message message = client.messages().create(params);
+  IO.println(message);
   ```
 
   ```php PHP
@@ -561,24 +563,254 @@ Pada model Claude 4.5 dan sebelumnya, batasan berikut berlaku untuk prefill:
 
 Sebagai pengganti prefill, akhiri `messages` dengan pesan `user`. Kemudian, pilih pendekatan berdasarkan apa yang Anda inginkan dari respons:
 
-* **JSON yang mengikuti skema:** Gunakan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs), yang membatasi respons agar mengikuti skema.
+* **JSON yang mengikuti skema:** Gunakan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs), yang membatasi respons agar mengikuti skema. Dengan `enum` dalam skema, output terstruktur juga membatasi nilai pada opsi-opsi tetap, kecuali kapitalisasinya (lihat bagian [Output tidak valid](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#invalid-outputs) pada halaman tersebut).
 * **Format output lain:** Jelaskan format tersebut dalam prompt sistem, yaitu [field `system`](https://platform.claude.com/docs/id/api/messages/create#create.system) pada permintaan.
 * **Tanpa pembukaan:** Minta jawaban langsung dalam prompt sistem.
+* **Lanjutan, penolakan yang lebih sedikit, atau peran yang konsisten:** Lihat bagian [Bermigrasi dari respons prefill](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices#migrating-away-from-prefilled-responses) pada halaman Praktik terbaik prompting.
 
 Tidak seperti prefill, instruksi prompt sistem tidak menjamin bagaimana respons dimulai, jadi periksa teks respons di kode Anda.
 
-Untuk apa yang dapat digunakan sebagai pengganti prefill umum lainnya, lihat bagian [Bermigrasi dari respons prefill](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices#migrating-away-from-prefilled-responses) di halaman Praktik terbaik prompting.
+Contoh berikut menetapkan format output dalam prompt sistem untuk pertanyaan pilihan ganda dari contoh prefill. Contoh ini tidak memiliki pesan `assistant`, dan prompt sistemnya hanya meminta huruf jawaban.
 
-Untuk memindahkan contoh pilihan ganda ini ke model yang tidak menerima prefill, ikuti langkah-langkah berikut:
+Thinking aktif untuk model dalam contoh ini meskipun permintaan tidak memiliki field `thinking`. Karena token thinking dihitung dalam `max_tokens`, contoh ini menetapkan `max_tokens` ke `1024`, bukan `1`.
 
-1. Ubah model dan hapus pesan `assistant`.
-2. Minta dalam prompt sistem agar hanya huruf jawaban yang diberikan.
-3. Tetapkan `max_tokens` cukup tinggi untuk seluruh respons. Pada [model dengan thinking aktif secara default](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking), token thinking juga dihitung dalam `max_tokens`.
-4. Baca huruf dari blok `text` respons. Blok ini dapat muncul setelah blok `thinking`. Jangan gabungkan huruf tersebut dengan prefill.
+<CodeGroup>
+  ```bash cURL
+  #!/bin/sh
+  curl https://api.anthropic.com/v1/messages \
+    -H "x-api-key: $ANTHROPIC_API_KEY" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "content-type: application/json" \
+    -d '{
+      "model": "claude-opus-5-5",
+      "max_tokens": 1024,
+      "system": "Answer with only the letter of the correct option.",
+      "messages": [
+        {"role": "user", "content": "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae"}
+      ]
+    }'
+  ```
+
+  ```bash CLI
+  ant messages create \
+    --model claude-opus-5-5 \
+    --max-tokens 1024 \
+    --system "Answer with only the letter of the correct option." \
+    --message '{role: user, content: "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae"}'
+  ```
+
+  ```python Python
+  message = anthropic.Anthropic().messages.create(
+      model="claude-opus-5-5",
+      max_tokens=1024,
+      system="Answer with only the letter of the correct option.",
+      messages=[
+          {
+              "role": "user",
+              "content": "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae",
+          }
+      ],
+  )
+  answer = next(
+      (block.text.strip() for block in message.content if block.type == "text"), None
+  )
+  if answer not in ("A", "B", "C"):
+      raise ValueError(f"Unexpected answer: {answer}")
+  print(answer)
+  ```
+
+  ```typescript TypeScript
+  const anthropic = new Anthropic();
+
+  const message = await anthropic.messages.create({
+    model: "claude-opus-5-5",
+    max_tokens: 1024,
+    system: "Answer with only the letter of the correct option.",
+    messages: [
+      {
+        role: "user",
+        content: "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae"
+      }
+    ]
+  });
+  const answer = message.content.find((block) => block.type === "text")?.text.trim();
+  if (answer === undefined || !["A", "B", "C"].includes(answer)) {
+    throw new Error(`Unexpected answer: ${answer}`);
+  }
+  console.log(answer);
+  ```
+
+  ```csharp C#
+  AnthropicClient client = new();
+
+  var parameters = new MessageCreateParams
+  {
+      Model = Model.ClaudeOpus5_5,
+      MaxTokens = 1024,
+      System = "Answer with only the letter of the correct option.",
+      Messages = [
+          new UserMessageParam { Content = "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae" }
+      ]
+  };
+
+  var message = await client.Messages.Create(parameters);
+  string? answer = null;
+  foreach (var block in message.Content)
+  {
+      if (block.TryPickText(out var textBlock))
+      {
+          answer = textBlock.Text.Trim();
+          break;
+      }
+  }
+  if (answer is not ("A" or "B" or "C"))
+  {
+      throw new InvalidOperationException($"Unexpected answer: {answer}");
+  }
+  Console.WriteLine(answer);
+  ```
+
+  ```go Go
+  client := anthropic.NewClient()
+
+  message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
+  	Model:     anthropic.ModelClaudeOpus5_5,
+  	MaxTokens: 1024,
+  	System: []anthropic.TextBlockParam{
+  		{Text: "Answer with only the letter of the correct option."},
+  	},
+  	Messages: []anthropic.MessageParam{
+  		anthropic.NewUserMessage(anthropic.NewTextBlock("What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae")),
+  	},
+  })
+  if err != nil {
+  	log.Fatal(err)
+  }
+  var answer string
+  for _, block := range message.Content {
+  	if textBlock, ok := block.AsAny().(anthropic.TextBlock); ok {
+  		answer = strings.TrimSpace(textBlock.Text)
+  		break
+  	}
+  }
+  if !slices.Contains([]string{"A", "B", "C"}, answer) {
+  	log.Fatalf("unexpected answer: %q", answer)
+  }
+  fmt.Println(answer)
+  ```
+
+  ```java Java
+  AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+  MessageCreateParams params = MessageCreateParams.builder()
+      .model(Model.CLAUDE_OPUS_5_5)
+      .maxTokens(1024L)
+      .system("Answer with only the letter of the correct option.")
+      .addUserMessage("What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae")
+      .build();
+
+  Message message = client.messages().create(params);
+  String answer = message.content().stream()
+      .flatMap(block -> block.text().stream())
+      .map(textBlock -> textBlock.text().strip())
+      .findFirst()
+      .orElse("");
+  if (!List.of("A", "B", "C").contains(answer)) {
+      throw new IllegalStateException("Unexpected answer: " + answer);
+  }
+  IO.println(answer);
+  ```
+
+  ```php PHP
+  $client = new Client();
+
+  $message = $client->messages->create(
+      maxTokens: 1024,
+      messages: [
+          ['role' => 'user', 'content' => 'What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae'],
+      ],
+      model: Model::CLAUDE_OPUS_5_5,
+      system: 'Answer with only the letter of the correct option.',
+  );
+  $answer = null;
+  foreach ($message->content as $block) {
+      if ($block instanceof \Anthropic\Messages\TextBlock) {
+          $answer = trim($block->text);
+          break;
+      }
+  }
+  if (!in_array($answer, ['A', 'B', 'C'], true)) {
+      throw new \UnexpectedValueException("Unexpected answer: {$answer}");
+  }
+  echo $answer, PHP_EOL;
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new
+
+  message = client.messages.create(
+    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    max_tokens: 1024,
+    system: "Answer with only the letter of the correct option.",
+    messages: [
+      {
+        role: "user",
+        content: "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae"
+      }
+    ]
+  )
+  text_block = message.content.find { |block| block.is_a?(Anthropic::Models::TextBlock) }
+  answer = text_block&.text&.strip
+  raise "Unexpected answer: #{answer.inspect}" unless %w[A B C].include?(answer)
+  puts answer
+  ```
+</CodeGroup>
+
+API mengembalikan respons berikut. Dengan SDK, contoh ini hanya mencetak jawabannya, `C`.
+
+```json Output
+{
+  "id": "msg_01HCDu5LRGeP2o7s2xGmxyx8",
+  "type": "message",
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "EosnCkYICxIMMb3LzNrMu..."
+    },
+    {
+      "type": "text",
+      "text": "C"
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 60,
+    "output_tokens": 32
+  }
+}
+```
+
+Dalam respons ini, blok `thinking` muncul sebelum blok `text`, yang dapat terjadi [ketika thinking aktif](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking). Field `thinking`-nya kosong kecuali permintaan meminta ringkasan (lihat bagian [Mengontrol tampilan pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display) pada halaman Pemikiran).
+
+Token thinking ditagih sebagai token output, sehingga `output_tokens` bernilai `32` untuk jawaban satu huruf. Untuk menggunakan lebih sedikit token, tetapkan [tingkat effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang lebih rendah.
+
+Untuk membaca jawaban, temukan blok `text` berdasarkan `type`-nya, bukan berdasarkan posisinya. Kemudian, pangkas whitespace pada teks tersebut dan periksa bahwa teksnya adalah `A`, `B`, atau `C`. Dengan SDK, contoh ini melakukan keduanya.
+
+Jika pemeriksaan gagal, tindakan yang harus dilakukan bergantung pada `stop_reason` respons:
+
+* **`max_tokens`:** Respons mungkin tidak memiliki blok `text`. Naikkan `max_tokens` dan kirim permintaan lagi.
+* **`refusal`:** Claude menolak untuk merespons. Untuk mencoba lagi pada model lain, lihat [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback).
+* **Nilai lainnya:** Kirim permintaan lagi atau laporkan kegagalan tersebut.
 
 ## Vision
 
 Claude dapat membaca teks dan gambar dalam permintaan. Anda dapat menyediakan gambar menggunakan tipe sumber `base64`, `url`, atau `file`. Tipe sumber `file` mereferensikan gambar yang diunggah melalui [Files API](https://platform.claude.com/docs/id/build-with-claude/files). Tipe media yang didukung adalah `image/jpeg`, `image/png`, `image/gif`, dan `image/webp`. Lihat panduan [Vision](https://platform.claude.com/docs/id/build-with-claude/vision) untuk detail lebih lanjut.
+
+Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang pertama sebagai `base64` dan yang kedua sebagai `url`. Dalam kode Anda sendiri, kirim hanya salah satunya.
 
 <CodeGroup>
   ```bash cURL
@@ -883,9 +1115,9 @@ Claude dapat membaca teks dan gambar dalam permintaan. Anda dapat menyediakan ga
   if err != nil {
   	log.Fatal(err)
   }
-  fmt.Println(message)
+  fmt.Println(message.RawJSON())
 
-  // Opsi 2: gambar yang dirujuk melalui URL
+  // Opsi 2: gambar yang direferensikan melalui URL
   messageFromURL, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
   	Model:     anthropic.ModelClaudeOpus5_5,
   	MaxTokens: 1024,
@@ -901,7 +1133,7 @@ Claude dapat membaca teks dan gambar dalam permintaan. Anda dapat menyediakan ga
   if err != nil {
   	log.Fatal(err)
   }
-  fmt.Println(messageFromURL)
+  fmt.Println(messageFromURL.RawJSON())
   ```
 
   ```java Java

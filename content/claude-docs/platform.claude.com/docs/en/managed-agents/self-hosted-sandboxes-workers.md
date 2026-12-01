@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 30d95c63fbbbff6e582bcc5f9f5d13a66706481f7560b2ede4c5c15e16f1594a
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 7921324b080d0cfb0aebbebbbca4edfb4c046b70d503a09584fe2db7a276602e
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

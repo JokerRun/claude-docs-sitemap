@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: dae6cd87b74c98e4dd365329710bc7d811111c692107a2b258b9ef77f48bedde
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 4afe718de4efca64bca61bc36f77ae9fff4980fd1271186035130d4a305ad300
 ---
 
 ---
@@ -78,14 +78,14 @@ Pastikan Anda memiliki hal-hal berikut:
     Setiap permintaan di halaman ini mengirim `anthropic-version: 2026-10-21` dan `anthropic-beta: efs-2026-10-01`. Kirim salah satu kredensial berikut dengan setiap permintaan:
 
     * **Token bearer OAuth dengan cakupan `org:admin`:** Setiap permintaan di halaman ini menerimanya di header `authorization: Bearer`. Untuk mendapatkannya, lihat [Token bearer OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token). Contoh-contohnya membacanya dari `$ANTHROPIC_AUTH_TOKEN`. Token tersebut berumur pendek: jika permintaan mengembalikan error 401, dapatkan token baru.
-    * **Kunci pribadi atau kunci akun layanan:** Setiap permintaan di halaman ini menerimanya di `x-api-key`. Gunakan kunci yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-types)). Admin API menolak kunci yang dibatasi pada sebuah workspace, bahkan untuk permintaan pada workspace tersebut.
+    * **Kunci pribadi atau kunci akun layanan:** Setiap permintaan di halaman ini menerimanya di `x-api-key`. Gunakan kunci yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types)). Admin API menolak kunci yang dibatasi pada sebuah workspace, bahkan untuk permintaan pada workspace tersebut.
     * **Kunci Admin API:** Kunci ini tidak dapat melampirkan atau melepas penyimpanan: permintaan tersebut mengembalikan error izin. Permintaan External Storage menerimanya di `x-api-key`. Untuk mendapatkannya, lihat [Membuat kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys).
 
     Untuk token atau kunci pribadi atau kunci akun layanan, akunnya harus memiliki peran admin. Untuk menggunakan kunci, ganti header `authorization` di setiap contoh dengan `x-api-key: $ANTHROPIC_API_KEY`.
   </Tab>
 
   <Tab title="CLI">
-    Gunakan satu kredensial untuk setiap permintaan di halaman ini. Gunakan [token bearer OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan cakupan `org:admin`. Atau gunakan kunci pribadi atau kunci akun layanan yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-types)). Apa pun pilihannya, akun tersebut harus memiliki peran admin. Jangan gunakan kunci Admin API: kunci tersebut tidak dapat melampirkan atau melepas penyimpanan.
+    Gunakan satu kredensial untuk setiap permintaan di halaman ini. Gunakan [token bearer OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan cakupan `org:admin`. Atau gunakan kunci pribadi atau kunci akun layanan yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types)). Apa pun pilihannya, akun tersebut harus memiliki peran admin. Jangan gunakan kunci Admin API: kunci tersebut tidak dapat melampirkan atau melepas penyimpanan.
 
     Atur `ANTHROPIC_AUTH_TOKEN` ke token atau `ANTHROPIC_API_KEY` ke kunci. Atur hanya salah satunya: jika keduanya diatur, CLI `ant` mengirim kunci. Token berumur pendek: jika permintaan mengembalikan error 401, dapatkan token baru. Biarkan `ANTHROPIC_WORKSPACE_ID` tidak diatur: jika diatur, kunci akan mendapatkan error 400 pada permintaan ini.
 
@@ -95,7 +95,7 @@ Pastikan Anda memiliki hal-hal berikut:
   </Tab>
 
   <Tab title="Python">
-    Gunakan satu kredensial untuk setiap permintaan di halaman ini. Gunakan [token bearer OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan cakupan `org:admin`. Atau gunakan kunci pribadi atau kunci akun layanan yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-types)). Apa pun pilihannya, akun tersebut harus memiliki peran admin. Jangan gunakan kunci Admin API: kunci tersebut tidak dapat melampirkan atau melepas penyimpanan.
+    Gunakan satu kredensial untuk setiap permintaan di halaman ini. Gunakan [bearer token OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan cakupan `org:admin`. Atau gunakan kunci pribadi atau kunci akun layanan yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types)). Apa pun pilihannya, akun tersebut harus memiliki peran admin. Jangan gunakan kunci Admin API: kunci tersebut tidak dapat melampirkan atau melepas penyimpanan.
 
     Atur `ANTHROPIC_AUTH_TOKEN` ke token, atau `ANTHROPIC_API_KEY` ke kunci. Atur hanya salah satunya: jika keduanya diatur, SDK mengirim kunci. Token tersebut berumur pendek: jika permintaan mengembalikan error 401, dapatkan token baru.
 
@@ -105,7 +105,7 @@ Pastikan Anda memiliki hal-hal berikut:
   </Tab>
 
   <Tab title="TypeScript">
-    Gunakan satu kredensial untuk setiap permintaan di halaman ini. Gunakan [token bearer OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan cakupan `org:admin`. Atau gunakan kunci pribadi atau kunci akun layanan yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-types)). Apa pun pilihannya, akun tersebut harus memiliki peran admin. Jangan gunakan kunci Admin API: kunci tersebut tidak dapat melampirkan atau melepas penyimpanan.
+    Gunakan satu kredensial untuk setiap permintaan di halaman ini. Gunakan [bearer token OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan cakupan `org:admin`. Atau gunakan kunci pribadi atau kunci akun layanan yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types)). Apa pun pilihannya, akun tersebut harus memiliki peran admin. Jangan gunakan kunci Admin API: kunci tersebut tidak dapat melampirkan atau melepas penyimpanan.
 
     Atur `ANTHROPIC_AUTH_TOKEN` ke token, atau `ANTHROPIC_API_KEY` ke kunci. Atur hanya salah satunya: jika keduanya diatur, SDK mengirim kunci. Token tersebut berumur pendek: jika permintaan mengembalikan error 401, dapatkan token baru.
 
@@ -115,7 +115,7 @@ Pastikan Anda memiliki hal-hal berikut:
   </Tab>
 
   <Tab title="C#">
-    Gunakan satu kredensial untuk setiap permintaan di halaman ini. Gunakan [token bearer OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan cakupan `org:admin`. Atau gunakan kunci pribadi atau kunci akun layanan yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-types)). Apa pun pilihannya, akun tersebut harus memiliki peran admin. Jangan gunakan kunci Admin API: kunci tersebut tidak dapat melampirkan atau melepas penyimpanan.
+    Gunakan satu kredensial untuk setiap permintaan di halaman ini. Gunakan [bearer token OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan cakupan `org:admin`. Atau gunakan kunci pribadi atau kunci akun layanan yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types)). Apa pun pilihannya, akun tersebut harus memiliki peran admin. Jangan gunakan kunci Admin API: kunci tersebut tidak dapat melampirkan atau melepas penyimpanan.
 
     Atur `ANTHROPIC_AUTH_TOKEN` ke token, atau `ANTHROPIC_API_KEY` ke kunci. Atur hanya salah satunya: jika keduanya diatur, SDK mengirim kunci. Token tersebut berumur pendek: jika permintaan mengembalikan error 401, dapatkan token baru.
 
@@ -125,7 +125,7 @@ Pastikan Anda memiliki hal-hal berikut:
   </Tab>
 
   <Tab title="Go">
-    Gunakan satu kredensial untuk setiap permintaan di halaman ini. Gunakan [token bearer OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan cakupan `org:admin`. Atau gunakan kunci pribadi atau kunci akun layanan yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-types)). Apa pun pilihannya, akun tersebut harus memiliki peran admin. Jangan gunakan kunci Admin API: kunci tersebut tidak dapat melampirkan atau melepas penyimpanan.
+    Gunakan satu kredensial untuk setiap permintaan di halaman ini. Gunakan [bearer token OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan cakupan `org:admin`. Atau gunakan kunci pribadi atau kunci akun layanan yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types)). Apa pun pilihannya, akun tersebut harus memiliki peran admin. Jangan gunakan kunci Admin API: kunci tersebut tidak dapat melampirkan atau melepas penyimpanan.
 
     Atur `ANTHROPIC_AUTH_TOKEN` ke token, atau `ANTHROPIC_API_KEY` ke kunci. Atur hanya salah satunya: jika keduanya diatur, SDK mengirim kunci. Token tersebut berumur pendek: jika permintaan mengembalikan error 401, dapatkan token baru.
 
@@ -135,7 +135,7 @@ Pastikan Anda memiliki hal-hal berikut:
   </Tab>
 
   <Tab title="Java">
-    Gunakan satu kredensial untuk setiap permintaan di halaman ini. Gunakan [token bearer OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan cakupan `org:admin`. Atau gunakan kunci pribadi atau kunci akun layanan yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-types)). Apa pun pilihannya, akun tersebut harus memiliki peran admin. Jangan gunakan kunci Admin API: kunci tersebut tidak dapat melampirkan atau melepas penyimpanan.
+    Gunakan satu kredensial untuk setiap permintaan di halaman ini. Gunakan [bearer token OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan cakupan `org:admin`. Atau gunakan kunci pribadi atau kunci akun layanan yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types)). Apa pun pilihannya, akun tersebut harus memiliki peran admin. Jangan gunakan kunci Admin API: kunci tersebut tidak dapat melampirkan atau melepas penyimpanan.
 
     Atur `ANTHROPIC_AUTH_TOKEN` ke token, atau `ANTHROPIC_API_KEY` ke kunci. Atur hanya salah satunya: jika keduanya diatur, SDK mengirim kunci. Token tersebut berumur pendek: jika permintaan mengembalikan error 401, dapatkan token baru.
 
@@ -145,7 +145,7 @@ Pastikan Anda memiliki hal-hal berikut:
   </Tab>
 
   <Tab title="PHP">
-    Gunakan satu kredensial untuk setiap permintaan di halaman ini. Gunakan [token bearer OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan cakupan `org:admin`. Atau gunakan kunci pribadi atau kunci akun layanan yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-types)). Apa pun pilihannya, akun tersebut harus memiliki peran admin. Jangan gunakan kunci Admin API: kunci tersebut tidak dapat melampirkan atau melepas penyimpanan.
+    Gunakan satu kredensial untuk setiap permintaan di halaman ini. Gunakan [bearer token OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan cakupan `org:admin`. Atau gunakan kunci pribadi atau kunci akun layanan yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types)). Apa pun pilihannya, akun tersebut harus memiliki peran admin. Jangan gunakan kunci Admin API: kunci tersebut tidak dapat melampirkan atau melepas penyimpanan.
 
     Atur `ANTHROPIC_AUTH_TOKEN` ke token, atau `ANTHROPIC_API_KEY` ke kunci. Atur hanya salah satunya: jika keduanya diatur, SDK mengirim kunci. Token tersebut berumur pendek: jika permintaan mengembalikan error 401, dapatkan token baru.
 
@@ -155,7 +155,7 @@ Pastikan Anda memiliki hal-hal berikut:
   </Tab>
 
   <Tab title="Ruby">
-    Gunakan satu kredensial untuk setiap permintaan di halaman ini. Gunakan [token bearer OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan cakupan `org:admin`. Atau gunakan kunci pribadi atau kunci akun layanan yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-types)). Apa pun pilihannya, akun tersebut harus memiliki peran admin. Jangan gunakan kunci Admin API: kunci tersebut tidak dapat melampirkan atau melepas penyimpanan.
+    Gunakan satu kredensial untuk setiap permintaan di halaman ini. Gunakan [bearer token OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan cakupan `org:admin`. Atau gunakan kunci pribadi atau kunci akun layanan yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types)). Apa pun pilihannya, akun tersebut harus memiliki peran admin. Jangan gunakan kunci Admin API: kunci tersebut tidak dapat melampirkan atau melepas penyimpanan.
 
     Atur `ANTHROPIC_AUTH_TOKEN` ke token, atau `ANTHROPIC_API_KEY` ke kunci. Atur hanya salah satunya: jika keduanya diatur, SDK mengirim kunci. Token tersebut berumur pendek: jika permintaan mengembalikan error 401, dapatkan token baru.
 
@@ -706,11 +706,11 @@ Anthropic sangat menyarankan kunci yang dikelola pelanggan untuk workspace yang 
   Memilih bucket untuk sebuah workspace [mengikat bucket tersebut ke organisasi ini](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#before-you-begin). Anggap ikatan ini bersifat permanen. Sebelum Anda memilih bucket, pastikan Anda berada di organisasi Anthropic yang workspace-nya akan menggunakan bucket ini.
 </Warning>
 
-Di halaman [Data retention](https://platform.claude.com/settings/privacy) workspace, pilih kartu **Enterprise Frontier Safeguards**, lalu pilih bucket Anda di bawah **Sealed Safety Data storage**. <Where cloud="aws" label="Claude Platform on AWS">Pilih juga bucket Anda di bawah **Safety Case and Transcript storage**.</Where> <Where cloud="claude" label="Claude Platform">**Safety Case and Transcript storage** bersifat opsional. Tanpa bucket di bawah pengaturan tersebut, tim Anda hanya mendapatkan Safety Cases jika organisasi Anda memiliki [akses ke Safety Cases API](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access). Anda dapat memilih bucket Anda di bawahnya jika bucket Anda [dapat menerima transkrip dan Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#case-and-transcript-bucket).</Where>
+Di halaman [Data retention](https://platform.claude.com/settings/privacy) workspace, pilih kartu **Enterprise Frontier Safeguards**, lalu pilih bucket Anda di bawah **Sealed Safety Data storage**. <Where cloud="aws" label="Claude Platform on AWS">Pilih juga bucket Anda di bawah **Safety Case and Transcript storage**.</Where> <Where cloud="claude" label="Claude Platform">**Safety Case and Transcript storage** bersifat opsional. Tanpa bucket di bawah pengaturan tersebut, tim Anda mendapatkan Safety Cases hanya jika organisasi Anda memiliki [akses ke Safety Cases API](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access). Anda dapat memilih bucket Anda di bawahnya jika bucket Anda [dapat menerima transkrip dan Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#case-and-transcript-bucket).</Where>
 
 Lalu, simpan workspace. Jika Anthropic menolak bucket Anda saat Anda menyimpan, lihat [Pemecahan masalah](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#troubleshooting).
 
-Tindakan menyimpan akan menonaktifkan Anthropic Human Review, yang [dapat memakan waktu hingga 2 jam](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take). Untuk memeriksa bahwa penyimpanan Anda berhasil, pastikan **Case review by** menunjukkan **My organization** di panel samping workspace di halaman [Workspaces](https://platform.claude.com/settings/workspaces). Jika **Case review by** tidak menunjukkan **My organization**, buka workspace tersebut di halaman [Data retention](https://platform.claude.com/settings/privacy) dan klik **Save** lagi, meskipun Anda tidak mengubah apa pun. Jika Anda tidak dapat melakukannya, atau **Case review by** masih tidak menunjukkan **My organization**, hubungi tim akun Anthropic Anda sebelum Anda mengirim lalu lintas sungguhan.
+Tindakan menyimpan akan menonaktifkan Anthropic Human Review, yang [dapat memakan waktu hingga 2 jam](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take). Untuk memeriksa bahwa pengaturan Anda berhasil disimpan, pastikan **Case review by** menunjukkan **My organization** di panel samping workspace di halaman [Ruang kerja](https://platform.claude.com/settings/workspaces). Jika **Case review by** tidak menunjukkan **My organization**, buka workspace tersebut di halaman [Data retention](https://platform.claude.com/settings/privacy) dan klik **Save** lagi, meskipun Anda tidak mengubah apa pun. Jika Anda tidak dapat melakukannya, atau **Case review by** masih tidak menunjukkan **My organization**, hubungi tim akun Anthropic Anda sebelum Anda mengirim lalu lintas sungguhan.
 
 </Where>
 
@@ -929,7 +929,7 @@ Permintaan attach dapat mengembalikan error seperti berikut:
 * `workspace_policy_violation`: Kebijakan organisasi Anda menolak permintaan, misalnya karena kebijakan tersebut mewajibkan Anthropic Human Review.
 * `transcripts_storage_required`: Tidak ada yang berubah. [Atur juga `transcripts_storage`](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach-transcripts) dalam permintaan yang sama.
 
-Untuk informasi lebih lanjut tentang error attach, lihat [Pemecahan masalah di Mengelola penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#api-troubleshooting).
+Untuk informasi lebih lanjut tentang error pelampiran, lihat [Pemecahan masalah di Mengelola penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#api-troubleshooting).
 
 #### Kirim transkrip dan Safety Cases ke bucket
 
@@ -970,7 +970,7 @@ Perubahan tidak langsung berlaku. Selama Anda menunggu, hal-hal berikut merupaka
 * **Status Active tanpa objek.** Bucket Anda dapat ditampilkan sebagai **Active** di **Storage destinations** sebelum perubahan berlaku, jadi **Active** tidak berarti objek sudah masuk.
 * **Anthropic Human Review.** Jika perubahan juga menonaktifkan Anthropic Human Review, hal itu dapat memakan waktu hingga 2 jam. Hingga saat itu, tim peninjau Anthropic mungkin masih meninjau data workspace tersebut.
 
-Jika nanti Anda memindahkan workspace ke bucket lain atau keluar dari EFS, perpindahan tersebut juga tidak langsung berlaku. Setelah perpindahan antara dua bucket Amazon S3 dalam satu kali simpan atau satu permintaan, data keselamatan tersegel yang baru masih dapat masuk ke bucket lama Anda untuk sementara waktu. Perpindahan tersebut tidak dengan sendirinya mengirim data baru ke penyimpanan yang dikelola Anthropic. Simpan bucket lama Anda, dan akses Anthropic ke bucket tersebut, seperti yang dijelaskan di [Ubah atau berhenti menggunakan bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#change-or-stop-using-your-bucket).
+Jika nanti Anda memindahkan workspace ke bucket lain atau keluar dari EFS, perpindahan tersebut juga tidak langsung berlaku. Setelah perpindahan antara dua bucket Amazon S3 dalam satu kali simpan atau satu permintaan, data keselamatan tersegel yang baru masih dapat masuk ke bucket lama Anda untuk sementara waktu. Perpindahan tersebut tidak dengan sendirinya mengirim data baru ke penyimpanan yang dikelola Anthropic. Pertahankan bucket lama Anda, dan akses Anthropic ke bucket tersebut, seperti yang dijelaskan di [Ubah atau berhenti menggunakan bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#change-or-stop-using-your-bucket).
 
 ## Transkrip dan Safety Cases di bucket Anda
 
@@ -995,7 +995,7 @@ Untuk mengetahui apakah sebuah bucket dapat menerima transkrip dan Safety Cases,
 * **Nama yang diawali `anthropic-efs-<RoleDigest>-`:** Bucket dapat menerima transkrip dan Safety Cases.
 * **Nama tetap, seperti `anthropic-efs-ingest`:** Bucket tidak dapat menerimanya. Untuk menerimanya, [ganti ke bucket baru](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#change-your-bucket) dan pilih bucket tersebut di bawah kedua pengaturan penyimpanan.
 
-Jika bucket dapat menerimanya, buka halaman [Data retention](https://platform.claude.com/settings/privacy) workspace. Jika halaman tersebut menampilkan **Safety Case and Transcript storage**, pilih bucket yang sama di bawah pengaturan tersebut dan di bawah **Sealed Safety Data storage**. Jika Anda memilih bucket yang berbeda, bucket tersebut mungkin tidak menerima transkrip dan Safety Cases, meskipun penyimpanan berhasil. Saat Anda menyimpan, Anthropic memeriksa bahwa bucket telah disiapkan untuk transkrip dan Safety Cases. Jika Anthropic menolak bucket tersebut, seluruh penyimpanan akan berhenti. Untuk memperbaikinya, lihat [Pemecahan masalah](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#troubleshooting). Jika halaman tidak menampilkan **Safety Case and Transcript storage** saat kartu **Enterprise Frontier Safeguards** dipilih, hubungi tim akun Anthropic Anda.
+Jika bucket dapat menerimanya, buka halaman [Data retention](https://platform.claude.com/settings/privacy) workspace. Jika halaman tersebut menampilkan **Safety Case and Transcript storage**, pilih bucket yang sama di bawah pengaturan tersebut dan di bawah **Sealed Safety Data storage**. Jika Anda memilih bucket yang berbeda, bucket tersebut mungkin tidak menerima transkrip dan Safety Cases, meskipun penyimpanan berhasil. Saat Anda menyimpan, Anthropic memeriksa bahwa bucket telah disiapkan untuk transkrip dan Safety Cases. Jika Anthropic menolak bucket tersebut, tidak ada pengaturan yang akan disimpan. Untuk memperbaikinya, lihat [Pemecahan masalah](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#troubleshooting). Jika halaman tidak menampilkan **Safety Case and Transcript storage** saat kartu **Enterprise Frontier Safeguards** dipilih, hubungi tim akun Anthropic Anda.
 
 Setiap jenis file memiliki prefiksnya sendiri:
 
@@ -1063,7 +1063,7 @@ Untuk proses peninjauan, lihat [Tinjau Safety Cases](https://platform.claude.com
 
        * **Nama bucket:** Beri tahu tim akun Anthropic Anda.
 
-    3. Jika dua pemeriksaan pertama tidak menemukan masalah, periksa apakah [kebijakan organisasi AWS memblokir Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#if-an-aws-organization-policy-blocks-anthropic). Satu kebijakan yang menolak Anthropic dapat menyebabkan semua pemeriksaan gagal. Jika kebijakan adalah penyebabnya, file penyiapan tidak perlu diubah.
+    3. Jika dua pemeriksaan pertama tidak menemukan masalah, periksa apakah [kebijakan organisasi AWS memblokir Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#if-an-aws-organization-policy-blocks-anthropic). Satu kebijakan yang menolak Anthropic dapat menjadi penyebab semua pemeriksaan yang gagal. Jika kebijakan adalah penyebabnya, file penyiapan tidak perlu diubah.
 
     Setelah perbaikan, klik **Test again**. Jika Anda menutup dialog, klik **Finish setup** di **Storage destinations**, lalu klik **Test setup**. Jika pengujian masih gagal, beri tahu tim akun Anthropic Anda.
   </Accordion>
@@ -1127,7 +1127,7 @@ Untuk mengubah kapan file Safety Case dan respons tim Anda kedaluwarsa, atur `Re
   </Accordion>
 
   <Accordion title="Apa yang harus diizinkan oleh pengecualian kebijakan organisasi AWS yang lebih sempit">
-    Pengecualian yang lebih sempit harus mengizinkan dua panggilan, `sts:AssumeRole` dan `sts:SetSourceIdentity`. Panggilan tersebut berasal dari peran IAM di akun AWS Anthropic yang namanya diawali `anthropic-storage-broker-` atau `anthropic-review-broker-`. Panggilan tersebut hanya ditujukan ke peran milik penyiapan ini, di akun AWS yang menampung bucket Anda, dan file penyiapan tidak mengizinkan hal lain bagi pemanggil Anthropic. Pekerjaan Anthropic di Amazon S3 dan AWS KMS kemudian berjalan sebagai peran milik penyiapan ini, yang merupakan principal di akun AWS Anda sendiri. Pengecualian yang mengizinkan kedua panggilan tersebut seharusnya sudah cukup, tetapi sejauh ini Anthropic hanya melihat **Test setup** lolos dengan pengecualian untuk seluruh akun. **Test setup** tidak pernah mencoba peran `review`, sehingga pengujian yang lolos tidak menunjukkan bahwa pengecualian Anda mencakup `anthropic-review-broker-`.
+    Pengecualian yang lebih sempit harus mengizinkan dua panggilan, `sts:AssumeRole` dan `sts:SetSourceIdentity`. Panggilan tersebut berasal dari peran IAM di akun AWS Anthropic, yaitu peran yang namanya diawali `anthropic-storage-broker-` atau `anthropic-review-broker-`. Panggilan tersebut hanya ditujukan ke peran milik penyiapan ini, di akun AWS yang menampung bucket Anda, dan file penyiapan tidak mengizinkan hal lain bagi pemanggil Anthropic. Pekerjaan Anthropic di Amazon S3 dan AWS KMS kemudian berjalan sebagai peran milik penyiapan ini, yang merupakan principal di akun AWS Anda sendiri. Pengecualian yang mengizinkan kedua panggilan tersebut seharusnya sudah cukup, tetapi sejauh ini Anthropic hanya melihat **Test setup** lolos dengan pengecualian untuk seluruh akun. **Test setup** tidak pernah mencoba peran `review`, sehingga pengujian yang lolos tidak menunjukkan bahwa pengecualian Anda mencakup `anthropic-review-broker-`.
   </Accordion>
 </AccordionGroup>
 
@@ -1341,7 +1341,7 @@ Melampirkan [kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/
 
 Di halaman [Retensi data](https://platform.claude.com/settings/privacy) ruang kerja, pilih kartu **Enterprise Frontier Safeguards**, lalu pilih bucket Anda di bawah **Sealed Safety Data storage**. Di bawah **Safety Case and Transcript storage**, Anda memilih bucket untuk transkrip dan Safety Cases dalam bentuk yang dapat dibaca tim Anda. Jika halaman menampilkan pengaturan tersebut, Anda dapat memilih bucket yang sama. <Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">Tindakan simpan Anda gagal jika Anda tidak memilih bucket di bawah pengaturan tersebut. Jika halaman tidak menampilkan pengaturan tersebut, hubungi tim akun Anthropic Anda sebelum Anda menyimpan.</Where> Lalu, simpan ruang kerja. Jika Anthropic menolak bucket Anda saat Anda menyimpan, hubungi tim akun Anthropic Anda sebelum Anda menghubungkan bucket lain. <Where cloud="claude" label="Claude Platform">Untuk langkah lengkapnya, lihat [Menyiapkan Enterprise Frontier Safeguards di Claude Platform](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace).</Where> <Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">Untuk langkah lengkapnya, lihat [Menyiapkan Enterprise Frontier Safeguards di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed#turn-on-efs-for-a-workspace).</Where>
 
-Menyimpan akan menonaktifkan Anthropic Human Review, yang dapat memerlukan waktu hingga 2 jam. Untuk memastikan penyimpanan Anda berhasil, pastikan **Case review by** menunjukkan **My organization** di panel samping ruang kerja di halaman [Workspaces](https://platform.claude.com/settings/workspaces). Jika tidak menunjukkan **My organization**, buka ruang kerja di halaman [Retensi data](https://platform.claude.com/settings/privacy) dan klik **Save** lagi, meskipun Anda tidak mengubah apa pun. Jika Anda tidak dapat melakukannya, atau **Case review by** masih tidak menunjukkan **My organization**, hubungi tim akun Anthropic Anda sebelum Anda mengirim lalu lintas nyata.
+Menyimpan akan menonaktifkan Anthropic Human Review, dan penonaktifan ini dapat memerlukan waktu hingga 2 jam. Untuk memastikan penyimpanan Anda berhasil, pastikan **Case review by** menunjukkan **My organization** di panel samping ruang kerja di halaman [Ruang kerja](https://platform.claude.com/settings/workspaces). Jika tidak menunjukkan **My organization**, buka ruang kerja di halaman [Retensi data](https://platform.claude.com/settings/privacy) dan klik **Save** lagi, meskipun Anda tidak mengubah apa pun. Jika Anda tidak dapat melakukannya, atau **Case review by** masih tidak menunjukkan **My organization**, hubungi tim akun Anthropic Anda sebelum Anda mengirim lalu lintas nyata.
 
 Di bucket Anda, file-file yang dijelaskan di [file Safety Case](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-case-files) masuk ke folder yang dinamai sesuai ID organisasi Anthropic Anda, seperti `<organization ID>/review-cases/<id>.json` dan `<organization ID>/review-responses/<case_id>.json`.
 
@@ -1387,7 +1387,7 @@ Sebelum Anda mengubah atau menghapus bucket ruang kerja, [tanggapi Safety Cases 
    * **Jika Anda tidak dapat memilih kartu Anthropic managed,** ubah [kebijakan untuk ruang kerja baru](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#set-organization-defaults) organisasi Anda terlebih dahulu.
    * Kartu mana pun melepaskan ruang kerja dari EFS, dan kartu **Anthropic managed** dapat [mengaktifkan kembali Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review). Untuk menggunakan EFS lagi setelah **Legacy ZDR**, buat ruang kerja baru dengan kartu **Enterprise Frontier Safeguards**.
 
-2. Kirim permintaan uji tanpa data sensitif dari setiap ruang kerja, lalu jalankan [perintah daftar](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#confirm-that-objects-arrive) dengan `--recursive --long` sampai tidak ada objek baru yang masuk. Status **Draining** dapat muncul lebih awal dan tidak memiliki tanggal berakhir, jadi jangan mengandalkannya.
+2. Kirim permintaan uji tanpa data sensitif dari setiap ruang kerja, lalu jalankan [perintah untuk menampilkan daftar objek](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#confirm-that-objects-arrive) dengan `--recursive --long` sampai tidak ada objek baru yang masuk. Status **Draining** dapat muncul lebih awal dan tidak memiliki tanggal berakhir, jadi jangan mengandalkannya.
 
 3. Cegah pipeline apa pun menerapkan file tersebut, karena `terraform apply` akan membuat pemberian izin Anthropic kembali. Lalu, bicarakan dengan tim akun Anthropic Anda dan tunggu jawaban mereka. Anthropic masih memerlukan aksesnya setelah berhenti menulis, untuk membaca apa yang tersimpan dan menghapus apa yang telah kedaluwarsa. Setelah tim tersebut mengonfirmasi bahwa Anthropic telah berhenti menggunakan bucket tersebut, hapus hanya pemberian izin Anthropic, dengan nilai dari apply terakhir Anda:
 

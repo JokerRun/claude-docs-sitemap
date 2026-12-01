@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 3c6c05ec6bb2a8fad484affb66f1b9e09243839bfffddef8d7c26399e4692672
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 8ad801abaf24aee00650bfe05a31f42027d7c440c93a5a53ef48e964bc24fd7a
 ---
 
 ---
@@ -30,7 +30,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Amazon Bedrock: beta

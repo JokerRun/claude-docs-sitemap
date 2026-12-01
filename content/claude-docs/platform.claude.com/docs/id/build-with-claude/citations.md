@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/citations
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: c5702c25a6d9ea2085bebfbe0d4f4c30ca1cd33f0d63ea0c9b625cb4dcacd1ff
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: c4dc87b3ce7143cc9142665e75d90969ba2f02b84f302a710f00efbd8322a712
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable

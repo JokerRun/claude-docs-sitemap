@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 192ff1e928c4ebc952578daa13ebadcdbc102e00d0b3678c7d110a406ef98d3b
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 9704d4450ba4aad1ec3a7d3b626a9fb89e897f789f82a5442b7820574a3b9c33
 ---
 
 ---
@@ -147,6 +147,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -403,6 +405,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -679,6 +683,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -985,6 +991,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-security
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: f273a8337aabaca70b50332bdca2f08fc666ca656884cb7466e33c0bb5316956
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 43361e31dd5e89851ab31d8170f3a328faf2ae26af55993132e3cfa7975c6fe6
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

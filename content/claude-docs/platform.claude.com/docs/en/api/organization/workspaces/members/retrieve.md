@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/workspaces/members/retrieve
-fetched_at: 2026-10-31T02:12:10.366891Z
-sha256: b401ec2de1950d3677b7bf9adcc05416b9e1831cf1e9148b114cb320ae54eb73
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 19abb37f0590ae8ceb07f0db01cd72f55a983e6592f457165b4535c3acf9d4f7
 ---
 
 ---
@@ -82,7 +82,7 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/members
 {
   "type": "workspace_member",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "workspace_role": "workspace_admin"
 }
 ```

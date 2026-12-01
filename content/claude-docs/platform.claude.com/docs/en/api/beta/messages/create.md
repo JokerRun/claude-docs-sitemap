@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/create
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 1655e1efa9c5ff0b6f7a6a5352af53eb8680ef0a1eb4781d91cf0880b980312b
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: c1896ebc8a627a3ebc0a9369250024914b3ea89bc2b26fa0a4f06500ab152198
 ---
 
 ---
@@ -129,6 +129,8 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

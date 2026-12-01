@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/workspaces/remove
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 7b5cbfe75a08a9e0c1b02d7893f9d453c2d8399782e2f7142f80bcad8494e162
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 3182e0c349319323e91d0f09c29e347c98e7999ffd0db085da4791c0d2ba7e6f
 ---
 
 ---
@@ -141,6 +141,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

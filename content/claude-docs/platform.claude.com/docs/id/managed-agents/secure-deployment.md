@@ -1,14 +1,14 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/secure-deployment
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 6ed93728c9c6745ca778800fd11fed5e15c09e901bb58fcf18013620fe9aa128
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: f46d543b93b00fb1d976fa64e232937a444be8984a528091853c234ed69432ee
 ---
 
 ---
 title: Amankan deployment Managed Agents Anda
 url: https://platform.claude.com/docs/id/managed-agents/secure-deployment
-description: Pengaturan yang membatasi apa yang dapat dijangkau dan dilakukan oleh agen Anda, diurutkan dari yang paling penting.
+description: Pengaturan yang membatasi apa yang dapat dijangkau dan dilakukan oleh agen Anda, serta yang melindungi kredensial Claude API Anda, diurutkan dari yang paling penting.
 featureMetadata:
   topic:
     title: Managed Agents
@@ -37,14 +37,13 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
 
-Panduan ini mencantumkan pengaturan yang membatasi apa yang dapat dijangkau dan dilakukan oleh agen di Claude Managed Agents, diurutkan dari yang paling penting. Setiap bagian menautkan ke halaman yang membahas pengaturan tersebut secara lengkap.
+Panduan ini mencantumkan pengaturan yang membatasi apa yang dapat dijangkau dan dilakukan oleh agen di Claude Managed Agents, serta pengaturan yang melindungi kredensial Claude API Anda. Yang paling penting dicantumkan terlebih dahulu. Setiap bagian menautkan ke halaman yang membahas pengaturan tersebut secara lengkap.
 
 | Bagian | Pengaturan atau keputusan | Rekomendasi |
 | ----- | ----- | ----- |
@@ -57,10 +56,13 @@ Panduan ini mencantumkan pengaturan yang membatasi apa yang dapat dijangkau dan 
 | [Berikan agen set alat terkecil](https://platform.claude.com/docs/id/managed-agents/secure-deployment#give-the-agent-the-smallest-tool-set) | `default_config.enabled` (java, php: `defaultConfig.enabled`; csharp, go: `DefaultConfig.Enabled`) pada toolset agen | `false`, lalu aktifkan alat yang dibutuhkan agen |
 | [Jauhkan input tidak tepercaya dari alat yang kuat](https://platform.claude.com/docs/id/managed-agents/secure-deployment#keep-untrusted-input-away-from-powerful-tools) | Alat dan kredensial mana yang dimiliki agen saat membaca input tidak tepercaya | Tidak ada agen pembaca input tidak tepercaya yang memiliki alat dengan `always_allow` yang menulis file, menjalankan perintah, atau mengubah catatan |
 | [Tetapkan batas dan cara untuk menghentikan](https://platform.claude.com/docs/id/managed-agents/secure-deployment#set-limits-and-a-way-to-stop) | `budget` (csharp, go: `Budget`) pada setiap sesi dan deployment | Batas yang disesuaikan dengan perkiraan biaya satu kali eksekusi |
+| [Batasi tempat kunci Claude API Anda dapat digunakan](https://platform.claude.com/docs/id/managed-agents/secure-deployment#limit-where-your-claude-api-keys-work) | Allowlist IP organisasi Anda, yang membatasi dari mana permintaan Anda dapat berasal | Opsional. Cocok jika permintaan Anda berasal dari alamat IP publik tetap yang Anda kendalikan. Tambahkan setiap jaringan terlebih dahulu, karena jaringan yang tidak Anda cantumkan akan kehilangan akses ke endpoint yang dicakup dan Claude Console |
 | [Secara opsional, minta peninjau offline membaca setiap transkrip](https://platform.claude.com/docs/id/managed-agents/secure-deployment-monitoring#optionally-have-an-offline-reviewer-read-every-transcript) | Job tinjauan offline yang Anda jalankan untuk membaca event setiap sesi | Opsional. Peninjauan terjadwal atas setiap sesi yang menjadi idle atau dihentikan |
 | [Pantau sesi dan tinjau retensi](https://platform.claude.com/docs/id/managed-agents/secure-deployment-monitoring#monitor-sessions-and-review-retention) | Webhook dan penghapusan sesi | Peringatan saat sesi menjadi idle, mencapai anggarannya, atau dihentikan, serta pemeriksaan mengapa sesi menjadi idle. Simpan event yang ingin Anda pertahankan di log Anda sendiri, dan hapus sesi yang tidak lagi Anda perlukan |
 
 [Risiko keamanan dan batasan sandbox](https://platform.claude.com/docs/id/managed-agents/secure-deployment-risks) menjelaskan mengapa pengaturan ini penting dan apa yang tidak dilindunginya. Untuk meninjau dan memantau sesi, lihat [Tinjau dan pantau sesi agen](https://platform.claude.com/docs/id/managed-agents/secure-deployment-monitoring).
+
+Jika Anda menggunakan Claude Models on Google Cloud (Anthropic managed), baca [Akses melalui Google Cloud IAM](https://platform.claude.com/docs/id/managed-agents/secure-deployment#access-through-google-cloud-iam) sebelum Anda mengandalkan workspace untuk membatasi akses.
 
 [Skill Claude API](https://platform.claude.com/docs/id/agents-and-tools/agent-skills/claude-api-skill) yang disertakan dengan Claude Code memiliki perintah `managed-agents-secure` yang memeriksa agen, environment-nya, dan vault-nya berdasarkan panduan ini:
 
@@ -874,6 +876,33 @@ Anda tidak dapat menambahkan anggaran ke sesi yang dibuat tanpa anggaran. Untuk 
 Anggaran membatasi pengeluaran, tetapi tidak membatasi apa yang dilakukan agen sebelum mencapai batas. Untuk memisahkan beban kerja dengan tingkat kepercayaan berbeda, gunakan [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces) terpisah. Batasi setiap beban kerja ke satu workspace: jika memungkinkan, aturan [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation) yang diaktifkan hanya di workspace tersebut, jika tidak, kunci API yang cakupannya terbatas pada workspace tersebut. Akses ke beberapa workspace memungkinkan beban kerja bertindak di workspace mana pun di antaranya.
 
 Lihat [Anggaran sesi](https://platform.claude.com/docs/id/managed-agents/budgets), [Operasi sesi](https://platform.claude.com/docs/id/managed-agents/session-operations#archiving-a-session), dan [Deployment terjadwal](https://platform.claude.com/docs/id/managed-agents/scheduled-deployments#managing-deployment-lifecycle).
+
+## Batasi tempat kunci Claude API Anda dapat digunakan
+
+Jika permintaan Anda berasal dari alamat IP publik tetap yang Anda kendalikan, admin organisasi dapat mengaktifkan “IP allowlisting” ([allowlist IP](https://platform.claude.com/docs/id/manage-claude/ip-allowlist)), yang masih dalam versi beta. [Endpoint yang dicakup](https://platform.claude.com/docs/id/manage-claude/ip-allowlist#where-the-allowlist-applies), termasuk endpoint untuk agen, sesi, dan vault, kemudian menolak permintaan kunci API dan Workload Identity Federation dari alamat yang tidak tercantum. Hal ini membuat kunci yang bocor jauh lebih sulit digunakan.
+
+Allowlist mencakup seluruh organisasi Anda dan Claude Console, sehingga admin harus terlebih dahulu [menambahkan setiap jaringan yang digunakan organisasi Anda](https://platform.claude.com/docs/id/manage-claude/ip-allowlist#avoid-locking-yourself-out). Yang berikut ini mudah terlewat:
+
+| Tambahkan alamat dari | Jika tidak dicantumkan |
+| ----- | ----- |
+| Server yang mengirim hasil alat atau persetujuan | Sesi yang menunggunya tetap dijeda |
+| Worker [sandbox self-hosted](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes), dan sandbox yang diluncurkannya | Sesi dapat [tetap dalam antrean](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-operations#a-session-stays-queued) atau tidak lagi mengalami kemajuan |
+| Orang dan skrip yang [menghentikan agen](https://platform.claude.com/docs/id/managed-agents/secure-deployment#set-limits-and-a-way-to-stop) | Mereka tidak dapat menginterupsi sesi, sehingga sesi terus berjalan |
+
+Perhatikan poin-poin berikut:
+
+* **Agen:** Allowlist mencakup permintaan Anda, bukan agen itu sendiri. Sesi dalam environment cloud tidak memiliki alamat yang dapat ditambahkan, bahkan ketika sesi tersebut dimulai oleh deployment terjadwal. Anda tetap perlu [membatasi jaringan](https://platform.claude.com/docs/id/managed-agents/secure-deployment#limit-the-network).
+* **Kunci di sandbox:** Jangan mengandalkan allowlist untuk membatasi agen yang memegang kunci Claude API atau token akses Claude API. [Jauhkan keduanya dari agen](https://platform.claude.com/docs/id/managed-agents/secure-deployment#keep-credentials-in-vaults), bahkan jika disimpan di vault.
+* **Platform:** Allowlist IP tidak tersedia di Claude Models on Google Cloud (Anthropic managed) atau Claude Platform on AWS.
+
+Lihat [Keterbatasan allowlist IP](https://platform.claude.com/docs/id/manage-claude/ip-allowlist#limitations).
+
+## Akses melalui Google Cloud IAM
+
+Di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#claude-managed-agents), Google Cloud IAM mengendalikan akses. Perhatikan dua poin berikut:
+
+* **Memisahkan beban kerja:** Peran IAM berlaku untuk setiap workspace dalam proyek Google Cloud. Tempatkan vault dan beban kerja dengan tingkat kepercayaan berbeda di proyek Google Cloud terpisah. Lihat [Akses di platform cloud](https://platform.claude.com/docs/id/manage-claude/workspaces#access-on-cloud-platforms).
+* **Menghentikan agen:** Mencabut akses Google Cloud tidak menghentikan sesi yang sedang berjalan atau deployment terjadwal. Untuk menghentikannya, ikuti langkah-langkah di [Tetapkan batas dan cara untuk menghentikan](https://platform.claude.com/docs/id/managed-agents/secure-deployment#set-limits-and-a-way-to-stop).
 
 ## Langkah selanjutnya
 

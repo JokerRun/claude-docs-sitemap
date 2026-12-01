@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/sub-agents
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: ea4073e89b1cc4dca489ef6dec2d24b9e4c88a7c63e8978a62cd5080abc68621
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 61643ff25371c2fc37c8445a34226e2b4a47cbb3065b5496f61c6752ba7a60ca
 ---
 
 > ## Documentation Index
@@ -806,7 +806,7 @@ To let a project-level subagent's frontmatter hooks run, accept the [workspace t
 
 Until you trust the folder, the subagent still runs, but Claude Code skips its frontmatter hooks and logs an error to the debug log explaining how to trust the folder. This is a stricter rule than the one for hooks in settings files: trusting a parent folder isn't enough, and a `-p` session doesn't count as trusted. [What runs before you trust a folder](https://code.claude.com/docs/en/permissions.md#what-runs-before-you-trust-a-folder) compares the two.
 
-All [hook events](https://code.claude.com/docs/en/hooks.md#hook-events) are supported. The most common events for subagents are:
+The most common hook events for subagents are:
 
 | Event | Matcher input | When it fires |
 | :- | :- | :- |

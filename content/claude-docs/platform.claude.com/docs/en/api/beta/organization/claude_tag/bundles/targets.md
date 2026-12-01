@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/targets
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: bc4f2e155b1b97a32416cbe40622e27de6a4c08c55fc03455e04622d4cfb234b
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 46668f21e191df22315c82c01fe61695a3e5b3341e58f3f885dff9fe0c036721
 ---
 
 ---
@@ -145,6 +145,8 @@ List the Slack channels and Slack workspaces a Bundle is attached to, newest fir
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -406,6 +408,8 @@ Attach a Bundle to a Slack channel or a Slack workspace. A Bundle attached to a 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -696,6 +700,8 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -951,6 +957,8 @@ Detach a Bundle from a Slack channel or a Slack workspace. A repeated detach ret
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

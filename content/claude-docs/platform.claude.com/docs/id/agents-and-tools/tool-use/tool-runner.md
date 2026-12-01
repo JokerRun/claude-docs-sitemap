@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: e637daec73db6dbd3b627864ece015ce8cd7ea830e59a6fadf024eab616135d6
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: bff87e7a8d248260b92b6dc66063d0af31097017acbba60d1c4d73e67bee6fa6
 ---
 
 ---
@@ -30,7 +30,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Amazon Bedrock: beta
@@ -50,9 +49,7 @@ Alih-alih menangani pemanggilan alat, hasil alat, dan manajemen percakapan secar
 * Mengelola status percakapan
 * Menyediakan keamanan tipe dan validasi
 
-<Note>
-  Tool runner masih dalam tahap beta dan tersedia di [Python SDK](https://github.com/anthropics/anthropic-sdk-python/blob/main/tools.md), [TypeScript SDK](https://github.com/anthropics/anthropic-sdk-typescript/blob/main/helpers.md#tool-helpers), [C# SDK](https://github.com/anthropics/anthropic-sdk-csharp/blob/main/examples/ToolRunnerExample/Program.cs), [Go SDK](https://github.com/anthropics/anthropic-sdk-go/blob/main/tools.md), [Java SDK](https://github.com/anthropics/anthropic-sdk-java/blob/main/anthropic-java-example/src/main/java/com/anthropic/example/BetaToolRunnerRunnableToolExample.java), [PHP SDK](https://github.com/anthropics/anthropic-sdk-php/blob/main/examples/beta/beta_tool_runner.php), dan [Ruby SDK](https://github.com/anthropics/anthropic-sdk-ruby/blob/main/helpers.md#3-auto-looping-tool-runner-beta).
-</Note>
+Tool runner tersedia di [Python SDK](https://github.com/anthropics/anthropic-sdk-python/blob/main/tools.md), [TypeScript SDK](https://github.com/anthropics/anthropic-sdk-typescript/blob/main/helpers.md#tool-helpers), [C# SDK](https://github.com/anthropics/anthropic-sdk-csharp/blob/main/examples/ToolRunnerExample/Program.cs), [Go SDK](https://github.com/anthropics/anthropic-sdk-go/blob/main/tools.md), [Java SDK](https://github.com/anthropics/anthropic-sdk-java/blob/main/anthropic-java-example/src/main/java/com/anthropic/example/BetaToolRunnerRunnableToolExample.java), [PHP SDK](https://github.com/anthropics/anthropic-sdk-php/blob/main/examples/beta/beta_tool_runner.php), dan [Ruby SDK](https://github.com/anthropics/anthropic-sdk-ruby/blob/main/helpers.md#3-auto-looping-tool-runner-beta).
 
 ## Penggunaan dasar
 
@@ -851,7 +848,7 @@ Secara default, runner mengelola status percakapan untuk Anda: setelah setiap gi
 
 Anda mengambil alih dengan memodifikasi pesan runner dari dalam badan loop. Metode persisnya bergantung pada SDK. Lihat tab per bahasa berikut ini.
 
-Ketika Anda mengambil alih untuk suatu iterasi, runner tidak menambahkan pesan asisten atau hasil alat dari giliran tersebut. Anda menjadi bertanggung jawab untuk menjaga agar percakapan tetap valid: tambahkan pesan asisten dan hasil alat sendiri (jika Anda ingin giliran tersebut dihitung), ubah status secara bersyarat agar loop tetap dapat berhenti ketika tidak ada pemanggilan alat, dan berikan `max_iterations` (csharp, php: `maxIterations`; java: `.maxIterations()`; go: `MaxIterations`) untuk membatasi loop. SDK mendukung `max_iterations` (csharp, php: `maxIterations`; java: `.maxIterations()`; go: `MaxIterations`) di ketujuh bahasa.
+Ketika Anda mengambil alih untuk suatu iterasi, runner tidak menambahkan pesan asisten atau hasil alat dari giliran tersebut. Anda menjadi bertanggung jawab untuk menjaga agar percakapan tetap valid. Tambahkan sendiri pesan asisten dan hasil alat jika Anda ingin giliran tersebut dihitung. Ubah status hanya secara bersyarat, agar loop tetap dapat berhenti ketika tidak ada pemanggilan alat. Untuk membatasi loop, berikan `max_iterations` (csharp, php: `maxIterations`; java: `.maxIterations()`; go: `MaxIterations`).
 
 <Tabs exclude="shell">
   <Tab title="Python">
@@ -1131,9 +1128,14 @@ Ketika Anda mengambil alih untuk suatu iterasi, runner tidak menambahkan pesan a
   </Tab>
 </Tabs>
 
-### Manajemen konteks otomatis
+### Memadatkan percakapan panjang
 
-Untuk tugas agentik yang berjalan lama, tool runner TypeScript dan Ruby mendukung [compaction](https://platform.claude.com/docs/id/build-with-claude/context-editing#client-side-compaction-sdk) (pemadatan) otomatis, yang menghasilkan ringkasan ketika penggunaan token melebihi ambang batas sehingga percakapan dapat berlanjut melampaui batas jendela konteks. Kedua SDK telah menghentikan (deprecated) opsi sisi klien ini dan menggantinya dengan [compaction sisi server](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold), yang berfungsi dengan tool runner setiap SDK melalui parameter permintaan `context_management`. Python SDK (v1.0 dan yang lebih baru) serta tool runner Go, Java, C#, dan PHP tidak menyertakan compaction sisi klien. Tool runner memiliki helper `compact_before_next_turn()` (typescript, java, php: `compactBeforeNextTurn()`; csharp, go: `CompactBeforeNextTurn()`) untuk compaction sesuai permintaan. Lihat [Compaction dalam loop](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#compact-in-a-loop). Gunakan helper tersebut atau edit compaction `context_management` pada runner, bukan keduanya.
+Tool runner mendukung dua jenis “compaction” (pemadatan). [Pilih cara melakukan compaction](https://platform.claude.com/docs/id/build-with-claude/compaction#choose-how-to-compact) membandingkan keduanya.
+
+* [Compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold): ketika percakapan mencapai ambang batas token yang dapat Anda atur, API merangkumnya. Runner secara otomatis mengirimkan kembali ringkasan tersebut pada permintaan-permintaan berikutnya, sehingga tugas dapat berlanjut melampaui jendela konteks. Tambahkan entri bertipe [`compact_20260112`](https://platform.claude.com/docs/id/api/beta/messages#beta_compact_20260112_edit) ke array `edits` pada parameter permintaan [`context_management`](https://platform.claude.com/docs/id/api/beta/messages/create#create.context_management) milik runner. Buat runner dengan beta `compact-2026-01-12`, karena runner tidak menambahkannya.
+* [Compaction sesuai permintaan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand): Anda memilih kapan melakukan compaction. Panggil helper `compact_before_next_turn()` (ruby: `compact_before_next_turn`; typescript, java, php: `compactBeforeNextTurn()`; csharp, go: `CompactBeforeNextTurn()`) milik runner, dan runner melakukan compaction sebelum giliran berikutnya. [Compaction dalam loop](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#compact-in-a-loop) menunjukkan panggilan tersebut dan menyebutkan header beta yang diperlukan.
+
+Runner tidak dapat melakukan compaction sesuai permintaan selama `context_management`-nya memuat entri `compact_20260112`, jadi gunakan satu jenis saja pada sebuah runner.
 
 ### Men-debug eksekusi alat
 

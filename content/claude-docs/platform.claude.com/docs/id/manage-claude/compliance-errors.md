@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-errors
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 30fa82a1137f886d0a7b7a97f3693a106d8dd176dbc3ab67beab807e80caeac2
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 5627559f4e6ac77b5e2fed1ba1d3010a4e8a764ccf4d4d36b4b545672207337c
 ---
 
 ---
@@ -17,7 +17,7 @@ description: Respons error Compliance API berdasarkan kode status HTTP, beserta 
 
 Halaman ini mencantumkan respons error Compliance API yang umum berdasarkan kode status HTTP, beserta penyebab dan perbaikan untuk masing-masing.
 
-Compliance API mengembalikan error dalam [format error Anthropic](https://platform.claude.com/docs/id/api/errors) standar: kode status non-2xx, header respons `request-id`, dan body JSON dengan objek `error` yang berisi `type` dan `message`. Sertakan nilai header `request-id` saat Anda mengeskalasi ke tim dukungan.
+Compliance API mengembalikan error dalam format standar yang dijelaskan di [Error Claude API](https://platform.claude.com/docs/id/api/errors): kode status non-2xx, header respons `request-id`, dan body JSON dengan objek `error` yang berisi `type` dan `message`. Sertakan nilai header `request-id` saat Anda mengeskalasi ke tim dukungan.
 
 ```json
 {
@@ -38,12 +38,12 @@ Tabel berikut memberi tahu Anda apakah perlu mencoba ulang. Setiap bagian beriku
 | ----- | ----- | ----- |
 | [400 Bad Request](https://platform.claude.com/docs/id/manage-claude/compliance-errors#400-bad-request) | Tidak | Perbaiki permintaan, atau aktifkan Compliance API jika pesan menyatakan API tersebut tidak diaktifkan, lalu kirim ulang. Jika `error.details.error_code` adalah `transcript_page_read_limit_exceeded` (pesan menyatakan bahwa satu halaman transkrip sesi terlalu besar untuk dibaca), jangan kirim ulang permintaan yang sama; [Halaman transkrip terlalu besar](https://platform.claude.com/docs/id/manage-claude/compliance-errors#transcript-page-too-large) menjelaskan apa yang harus dilakukan sebagai gantinya. |
 | [401 Unauthorized](https://platform.claude.com/docs/id/manage-claude/compliance-errors#401-unauthorized) | Tidak | Kunci tidak dikenali, telah dinonaktifkan, atau telah kedaluwarsa; aktifkan kembali atau ganti kunci tersebut, lalu kirim ulang. |
-| [403 Forbidden](https://platform.claude.com/docs/id/manage-claude/compliance-errors#403-forbidden) | Tidak | Tambahkan scope yang hilang atau gunakan jenis kunci yang tepat, lalu kirim ulang. |
+| [403 Forbidden](https://platform.claude.com/docs/id/manage-claude/compliance-errors#403-forbidden) | Tidak | Buat kunci yang membawa scope yang hilang atau gunakan jenis kunci yang tepat, lalu kirim ulang. |
 | [404 Not Found](https://platform.claude.com/docs/id/manage-claude/compliance-errors#404-not-found) | Biasanya tidak | Pesan yang menyebutkan nama sumber daya berarti sumber daya tersebut telah dihapus atau tidak pernah ada; hapus dari antrean Anda. Pesan polos `Not found` berarti permintaan tidak terautentikasi (atau path tidak ada), bukan berarti sumber daya telah hilang; lihat [Permintaan tidak terautentikasi](https://platform.claude.com/docs/id/manage-claude/compliance-errors#request-not-authenticated). Pada endpoint Security posture, pesan polos `Not found` tidak berarti bahwa permintaan tidak terautentikasi; [Referensi hasil Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#handle-errors) mencantumkan penyebabnya. Endpoint sesi menambahkan dua kasus lagi: pada endpoint sesi lokal, pesan `Local sessions are not available.` (dikembalikan pada setiap panggilan, termasuk list) berarti endpoint tersebut saat ini tidak tersedia untuk organisasi induk Anda, bukan berarti sesi telah hilang; simpan ID yang ada di antrean Anda dan lihat [Sesi lokal tidak ditemukan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#local-session-not-found). Sesi jarak jauh yang masih berstatus `pending` mengembalikan 404 pada endpoint messages-nya hingga sesi dimulai; lihat [Sesi jarak jauh tidak ditemukan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#remote-session-not-found). |
 | [409 Conflict](https://platform.claude.com/docs/id/manage-claude/compliance-errors#409-conflict) | Tidak | Permintaan bertentangan dengan status sumber daya saat ini; selesaikan konflik tersebut (misalnya dengan melepaskan sumber daya turunan), lalu coba ulang. |
 | [429 Too Many Requests](https://platform.claude.com/docs/id/manage-claude/compliance-errors#429-too-many-requests) | Ya, setelah `retry-after` | Tunggu selama jumlah detik di `retry-after`, lalu coba ulang; jangan majukan kursor Anda. |
 | [500 Internal Server Error](https://platform.claude.com/docs/id/manage-claude/compliance-errors#500-internal-server-error) | Bergantung pada `x-should-retry` | Periksa header respons `x-should-retry` sebelum mencoba ulang. |
-| [502, 503, 504, 529](https://platform.claude.com/docs/id/manage-claude/compliance-errors#500-internal-server-error) | Ya, dengan backoff | Bersifat sementara; coba ulang dengan exponential backoff. Pengecualian: beberapa 503 sesi lokal tidak bersifat sementara. Lihat [Sesi lokal untuk sementara tidak tersedia](https://platform.claude.com/docs/id/manage-claude/compliance-errors#local-sessions-temporarily-unavailable). 503 dari Security posture juga dapat terus berulang untuk satu organisasi. Lihat [Error di Referensi hasil Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#handle-errors). |
+| [502, 503, 504, 529](https://platform.claude.com/docs/id/manage-claude/compliance-errors#500-internal-server-error) | Ya, dengan backoff | Bersifat sementara; coba ulang dengan exponential backoff. Pengecualian: beberapa 503 sesi lokal tidak bersifat sementara. Lihat [Sesi lokal untuk sementara tidak tersedia](https://platform.claude.com/docs/id/manage-claude/compliance-errors#local-sessions-temporarily-unavailable). 503 yang `error.details.error_code`-nya adalah `deletion_not_run` dan yang membawa `x-should-retry: false` juga tidak bersifat sementara. Lihat [Penghapusan tidak dijalankan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#delete-not-run). 503 dari Security posture juga dapat terus berulang untuk satu organisasi. Lihat [Error di Referensi hasil Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#handle-errors). |
 
 ## 400 Bad Request
 
@@ -139,6 +139,34 @@ The page cursor has expired. Restart the walk without a page parameter; results 
 
 Untuk body pertama, kirim ulang nilai `next_page` yang tidak dimodifikasi dari respons sebelumnya ke endpoint dan sesi yang menerbitkannya. Untuk kursor yang kedaluwarsa, mulai ulang tanpa parameter `page`; penelusuran baru mencerminkan batas retensi yang berlaku saat penelusuran dimulai, sehingga pesan yang telah melewati periode retensi dalam rentang waktu tersebut tidak lagi dikembalikan (lihat [Mengambil transkrip sesi lokal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-a-local-session-transcript)).
 
+### Filter proyek tidak valid
+
+**Tipe:** `invalid_request_error`
+
+```text wrap
+project_ids[] holds a value that is not a valid project id.
+```
+
+```text wrap
+project_ids[] does not take this kind of project yet. Each session names its project in claude_project_id.
+```
+
+```text wrap
+project_ids[] cannot be combined with user_ids[].
+```
+
+```text wrap
+project_ids[] requires exactly one organization_ids[] value.
+```
+
+```text wrap
+The projects in project_ids[] have too many sessions to list by project. Send fewer projects, or list without project_ids[]: each session names its project in claude_project_id.
+```
+
+**Penyebab:** `GET /v1/compliance/apps/sessions/remote` dipanggil dengan filter `project_ids[]` yang tidak dapat diterapkannya. Body kedua berarti bahwa sebuah nilai adalah ID proyek klasik. Filter ini hanya menerima ID proyek dalam pengalaman Projects baru. Body terakhir berarti bahwa proyek-proyek yang disebutkan secara keseluruhan berisi lebih dari 5.000 sesi. Ketika permintaan menyebutkan satu proyek, kalimat kedua dari body tersebut diawali dengan `List without project_ids[]`.
+
+**Perbaikan:** Ikuti aturan di [Mencantumkan sesi proyek](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#list-a-projects-sessions). Untuk body kedua, cantumkan tanpa filter dan cocokkan berdasarkan `claude_project_id` setiap sesi. Untuk body terakhir, lakukan hal yang sama atau kirim lebih sedikit proyek. Daftar tanpa filter tidak menyertakan beberapa sesi lama, seperti yang dijelaskan di bagian tersebut.
+
 ### ID file tidak valid
 
 **Tipe:** `invalid_request_error`
@@ -151,7 +179,7 @@ Invalid claude_gen_file_id format: 'claude_file_01Qm7RzKdTgWnYbVx3HcLpE5'
 Invalid claude_file_id format: 'claude_gen_file_01TbR8wAcCeFhJkLnPqStUvX'
 ```
 
-**Penyebab:** ID di path tidak dalam bentuk yang diterima oleh endpoint. Endpoint file yang dihasilkan (`/v1/compliance/apps/chats/generated-files/*`) hanya menerima ID `claude_gen_file_...` dan mengembalikan body pertama untuk nilai lain apa pun. Endpoint file (`/v1/compliance/apps/chats/files/*`) hanya menerima ID `claude_file_...` dan mengembalikan body kedua. Array `generated_files` pada pesan chat dapat berisi kedua jenis ID tersebut.
+**Penyebab:** ID di path tidak dalam bentuk yang diterima oleh endpoint. Endpoint file yang dihasilkan (`/v1/compliance/apps/chats/generated-files/*`) hanya menerima ID `claude_gen_file_...` dan mengembalikan body pertama untuk nilai lain apa pun. Endpoint file (`/v1/compliance/apps/chats/files/*`) hanya menerima ID `claude_file_...` dan ID `claude_proj_file_...` dari file dalam pengalaman Projects baru, dan mengembalikan body kedua untuk nilai lain apa pun. Array `generated_files` pada pesan chat dapat berisi ID `claude_gen_file_...` maupun `claude_file_...`.
 
 **Perbaikan:** Pilih endpoint berdasarkan prefiks ID, bukan berdasarkan array asal ID tersebut; lihat [Mengambil file dan artifact](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#retrieve-files-and-artifacts). Jika prefiks sudah sesuai dengan endpoint, berarti ID telah terpotong atau diubah; salin kembali dari respons yang mengembalikannya.
 
@@ -177,7 +205,7 @@ Jika permintaan terlama-terlebih-dahulu mengembalikan error ini, jangan coba ula
 
 ## 401 Unauthorized
 
-Permintaan membawa Compliance Access Key (`sk-ant-api01-...`) atau kunci Admin API (`sk-ant-admin01-...`) yang tidak berhasil diautentikasi. Permintaan yang tidak membawa kunci, atau membawa kunci jenis lain, akan mengembalikan [404 Not Found](https://platform.claude.com/docs/id/manage-claude/compliance-errors#request-not-authenticated) sebagai gantinya pada setiap endpoint kecuali pengaturan organisasi dan Security posture, dan kunci valid dengan scope yang salah akan mengembalikan [403 Forbidden](https://platform.claude.com/docs/id/manage-claude/compliance-errors#403-forbidden).
+Permintaan membawa Compliance Access Key (`sk-ant-api01-...`) atau kunci Admin API (`sk-ant-admin01-...`) yang tidak berhasil diautentikasi. Permintaan yang tidak membawa kunci, atau membawa kunci jenis lain, akan mengembalikan 404 ([Permintaan tidak terautentikasi](https://platform.claude.com/docs/id/manage-claude/compliance-errors#request-not-authenticated)) sebagai gantinya pada setiap endpoint kecuali pengaturan organisasi dan Security posture. Kunci valid dengan scope yang salah akan mengembalikan [403 Forbidden](https://platform.claude.com/docs/id/manage-claude/compliance-errors#403-forbidden).
 
 ### Kunci API tidak valid, dinonaktifkan, atau kedaluwarsa
 
@@ -195,15 +223,29 @@ API key has been deactivated.
 API key has expired.
 ```
 
-**Penyebab:** `API key is invalid.` berarti nilai yang dikirim tidak cocok dengan kunci yang dapat digunakan, misalnya karena terpotong atau diubah saat disimpan. `API key has been deactivated.` berarti kunci telah dinonaktifkan atau dihapus. `API key has expired.` berarti tanggal kedaluwarsa kunci Admin API telah lewat; Compliance Access Key tidak dibuat dengan tanggal kedaluwarsa.
+**Penyebab:** `API key is invalid.` berarti nilai yang dikirim tidak cocok dengan kunci yang dapat digunakan, misalnya karena terpotong atau diubah saat disimpan. `API key has been deactivated.` berarti kunci telah dinonaktifkan atau dihapus. `API key has expired.` berarti tanggal kedaluwarsa kunci Admin API Console telah lewat; Compliance Access Key tidak dibuat dengan tanggal kedaluwarsa.
 
-**Perbaikan:** Untuk `API key is invalid.`, bandingkan nilai yang dikirim klien Anda dengan secret yang Anda simpan saat kunci dibuat; secret lengkap hanya ditampilkan sekali, jadi jika salinan yang Anda simpan salah, buat kunci baru. Untuk `API key has been deactivated.`, aktifkan kembali kunci jika kunci tersebut hanya dinonaktifkan, di [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access) untuk Compliance Access Key atau di halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) (`platform.claude.com/settings/admin-keys`) di Claude Console untuk kunci Admin API; kunci yang telah dihapus tidak dapat dipulihkan. Untuk kunci yang dihapus atau kedaluwarsa, buat kunci baru dan perbarui integrasi Anda untuk menggunakannya, seperti yang dijelaskan di [Mengelola dan merotasi kunci](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#manage-and-rotate-keys).
+**Perbaikan:** Tangani setiap pesan sebagai berikut:
+
+* Untuk `API key is invalid.`, bandingkan nilai yang dikirim klien Anda dengan secret yang Anda simpan saat kunci dibuat. Secret lengkap hanya ditampilkan sekali, jadi jika salinan yang Anda simpan salah, buat kunci baru.
+* Untuk `API key has been deactivated.`, aktifkan kembali kunci jika kunci tersebut hanya dinonaktifkan. Aktifkan kembali Compliance Access Key di halaman [Pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**). Aktifkan kembali kunci Admin API Console di halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) (`platform.claude.com/settings/admin-keys`) di Claude Console. Kunci yang telah dihapus tidak dapat dipulihkan, jadi buat kunci baru.
+* Untuk `API key has expired.`, buat kunci baru.
+
+Untuk mengalihkan integrasi Anda ke kunci baru, lihat [Mengelola dan merotasi kunci](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#manage-and-rotate-keys).
 
 ## 403 Forbidden
 
-Kunci di `x-api-key` valid tetapi tidak membawa scope yang diterima oleh endpoint. Pesan apa adanya mencantumkan scope yang dibawa kunci (`Got:`) dan scope yang diterima endpoint (`Needed one of:` pada endpoint baca, di mana salah satu scope yang tercantum sudah cukup, atau `Needed:` pada endpoint hapus), sehingga Anda dapat memastikan apa yang dibawa kunci tanpa memeriksa ulang Claude Console atau claude.ai. Pada endpoint baca, daftar yang diterima juga mencakup `read:org_audit`, scope audit hanya-baca yang mencakup setiap endpoint baca Compliance API; lihat [Memilih scope untuk kunci Claude Enterprise](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#choose-scopes-for-a-claude-enterprise-key). Scope Compliance Access Key tidak dapat diubah setelah dibuat, sehingga setiap perbaikan untuk scope yang tidak memadai mengarahkan Anda untuk membuat kunci baru alih-alih mengedit kunci yang ada.
+Kunci di `x-api-key` valid tetapi tidak membawa scope yang diterima oleh endpoint. Pesan apa adanya menampilkan scope yang dibawa kunci dan scope yang diterima endpoint, sehingga Anda dapat memeriksanya tanpa membuka Claude Console atau claude.ai:
 
-Organisasi Claude Console mandiri (yang tidak memiliki organisasi induk) tidak dapat membuat Compliance Access Key, sehingga perbaikan yang memerlukannya tidak berlaku untuk organisasi tersebut; organisasi tersebut dapat mengkueri Activity Feed. Kunci Admin API yang Anda buat saat [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda juga dapat menjangkau API tersebut. Kunci Admin API lainnya akan mendapatkan error 403 dari API tersebut. Jika API tersebut tersedia untuk organisasi Anda, buat [kunci Admin API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#create-an-admin-api-key) lain.
+* **`Got:`** Kunci membawa scope-scope ini.
+* **`Needed one of:`** Endpoint baca menerima salah satu dari scope-scope ini.
+* **`Needed:`** Endpoint hapus memerlukan scope ini.
+
+Pada endpoint baca, daftar `Needed one of:` juga mencakup `read:org_audit`. Scope audit hanya-baca ini mencakup setiap endpoint baca Compliance API (lihat [Scope kunci Admin API Enterprise](https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes#across-several-apis)).
+
+Scope Compliance Access Key tidak dapat diubah setelah dibuat. Untuk menambahkan scope, buat kunci baru.
+
+Organisasi Claude Console mandiri adalah organisasi yang tidak memiliki organisasi induk. Organisasi tersebut tidak dapat membuat Compliance Access Key, sehingga perbaikan yang memerlukannya tidak berlaku untuk organisasi tersebut. Dengan kunci Admin API Console yang dibuat saat Compliance API diaktifkan, organisasi tersebut dapat mengkueri Activity Feed. Kunci Admin API Console yang Anda buat saat [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda juga dapat menjangkau API tersebut. Kunci Admin API Console lainnya akan mendapatkan error 403 dari API tersebut. Jika API tersebut tersedia untuk organisasi Anda, buat [kunci Admin API Console](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#create-an-admin-api-key) lain.
 
 ### Scope tidak memadai: Activity Feed
 
@@ -216,9 +258,9 @@ Missing required scopes. Got: ['read:compliance_user_data'] Needed one of: ['rea
 **Penyebab:** Kunci tanpa `read:compliance_activities` digunakan untuk memanggil `GET /v1/compliance/activities`. Ada dua jalur umum yang menyebabkan error ini:
 
 * Compliance Access Key (`sk-ant-api01-...`) dibuat tanpa scope `read:compliance_activities`.
-* Kunci Admin API Claude Console (`sk-ant-admin01-...`) dibuat saat Compliance API belum diaktifkan untuk organisasi. Kunci yang dibuat saat Compliance API belum diaktifkan tidak membawa scope tersebut; lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api).
+* Kunci Admin API Console (`sk-ant-admin01-...`) dibuat saat Compliance API belum diaktifkan untuk organisasi. Kunci yang dibuat saat Compliance API belum diaktifkan tidak membawa scope tersebut; lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api).
 
-**Perbaikan:** Scope Compliance Access Key tidak dapat diubah setelah dibuat. Buat kunci baru yang menyertakan `read:compliance_activities`, atau gunakan kunci Admin API Claude Console. Lihat [Kunci mana yang Anda perlukan?](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need) untuk kondisi di mana kunci Admin API membawa scope ini.
+**Perbaikan:** Scope Compliance Access Key tidak dapat diubah setelah dibuat. Buat kunci baru yang menyertakan `read:compliance_activities`, atau gunakan kunci Admin API Console. Lihat [Kunci mana yang Anda perlukan?](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need) untuk kondisi di mana kunci Admin API membawa scope ini.
 
 ### Scope tidak memadai: data organisasi
 
@@ -231,9 +273,9 @@ Missing required scopes. Got: ['read:compliance_user_data'] Needed one of: ['rea
 **Penyebab:** Kunci tanpa `read:compliance_org_data` digunakan untuk memanggil endpoint organisasi, peran, grup, atau pengaturan efektif, atau endpoint Security posture. Ada dua jalur umum yang menyebabkan error ini:
 
 * Compliance Access Key (`sk-ant-api01-...`) dibuat tanpa scope `read:compliance_org_data`.
-* Kunci Admin API Claude Console (`sk-ant-admin01-...`) digunakan. Kunci Admin API tidak dapat membaca metadata organisasi.
+* Kunci Admin API Console (`sk-ant-admin01-...`) digunakan. Kunci yang dibuat di halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) di Claude Console tidak dapat memiliki `read:compliance_org_data`, sehingga tidak dapat membaca metadata organisasi.
 
-**Perbaikan:** [Buat Compliance Access Key baru](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) dengan `read:compliance_org_data` dipilih. Kunci Admin API tidak dapat membaca metadata organisasi; Compliance Access Key diperlukan.
+**Perbaikan:** [Buat Compliance Access Key baru](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) dengan `read:compliance_org_data` dipilih.
 
 ### Scope yang dihentikan: pengaturan organisasi
 
@@ -243,7 +285,7 @@ Missing required scopes. Got: ['read:compliance_user_data'] Needed one of: ['rea
 Missing required scopes. Got: ['read:compliance_org_settings'] Needed one of: ['read:compliance_org_data', 'read:org_audit']
 ```
 
-**Penyebab:** Scope `read:compliance_org_settings` dihentikan pada 30 Juni 2026. `GET /v1/compliance/organizations/{organization_id}/settings` kini memerlukan `read:compliance_org_data`, scope yang sama dengan endpoint organisasi lainnya, dan scope yang dihentikan tidak lagi memberikan otorisasi apa pun. Compliance Access Key yang hanya membawa `read:compliance_org_settings` mengembalikan error ini pada setiap panggilan ke endpoint pengaturan, meskipun kunci tersebut berfungsi sebelum penghentian. Scope yang dihentikan tidak lagi dapat dipilih atau diberikan saat membuat kunci.
+**Penyebab:** Scope `read:compliance_org_settings` telah dihentikan dan tidak memberikan otorisasi untuk permintaan apa pun. `GET /v1/compliance/organizations/{organization_id}/settings` memerlukan `read:compliance_org_data`, scope yang sama dengan endpoint organisasi lainnya. Compliance Access Key yang hanya membawa `read:compliance_org_settings` mengembalikan error ini pada setiap panggilan ke endpoint pengaturan. Anda tidak dapat memilih atau memberikan scope yang dihentikan saat membuat kunci.
 
 **Perbaikan:** Scope Compliance Access Key tidak dapat diubah setelah dibuat. [Buat Compliance Access Key baru](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) dengan `read:compliance_org_data` dipilih, perbarui integrasi Anda agar menggunakannya, lalu hapus kunci lama. Kunci yang sudah membawa `read:compliance_org_data` tidak terpengaruh oleh penghentian ini.
 
@@ -255,10 +297,10 @@ Missing required scopes. Got: ['read:compliance_org_settings'] Needed one of: ['
 Missing required scopes. Got: ['read:compliance_activities'] Needed one of: ['read:compliance_user_data', 'read:org_audit']
 ```
 
-**Penyebab:** Kunci tanpa `read:compliance_user_data` digunakan untuk memanggil endpoint chat, pesan, file, proyek, sesi, pengguna organisasi, atau anggota grup. Ada dua jalur umum yang menyebabkan error ini:
+**Penyebab:** Kunci tanpa `read:compliance_user_data` digunakan untuk memanggil endpoint chat, pesan, file, artifact, proyek, sesi, pengguna organisasi, preferensi pengguna, atau anggota grup. Ada dua jalur umum yang menyebabkan error ini:
 
 * Compliance Access Key (`sk-ant-api01-...`) dibuat tanpa scope `read:compliance_user_data`.
-* Kunci Admin API Claude Console (`sk-ant-admin01-...`) digunakan. Kunci Admin API hanya membawa `read:compliance_activities` dan tidak dapat diberi `read:compliance_user_data`, sehingga tidak dapat memanggil endpoint chat, file, proyek, lampiran proyek, sesi, pengguna, atau anggota grup. Pengecualiannya adalah scope [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access): kunci Admin API yang Anda buat saat API tersebut tersedia untuk organisasi Anda juga membawa scope tersebut.
+* Kunci Admin API Console (`sk-ant-admin01-...`) digunakan. Kunci yang dibuat di halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) di Claude Console tidak dapat memiliki `read:compliance_user_data`.
 
 **Perbaikan:** Gunakan [Compliance Access Key](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) yang dibuat di claude.ai dengan `read:compliance_user_data` dipilih. Jika permintaan memang seharusnya hanya untuk Activity Feed, arahkan kunci Admin API ke `GET /v1/compliance/activities` sebagai gantinya.
 
@@ -270,7 +312,7 @@ Missing required scopes. Got: ['read:compliance_activities'] Needed one of: ['re
 Missing required scopes. Got: ['read:compliance_user_data'] Needed: ['delete:compliance_user_data']
 ```
 
-**Penyebab:** Compliance Access Key tanpa `delete:compliance_user_data` digunakan untuk memanggil endpoint `DELETE` pada chat, file, atau proyek.
+**Penyebab:** Compliance Access Key tanpa `delete:compliance_user_data` digunakan untuk memanggil endpoint `DELETE` pada chat, file, proyek, atau artifact kode.
 
 **Perbaikan:** [Buat Compliance Access Key baru](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) dengan `delete:compliance_user_data` dipilih. Scope hapus terpisah dari `read:compliance_user_data` agar kunci audit hanya-baca tidak dapat menghapus konten.
 
@@ -288,7 +330,12 @@ Not found
 
 **Penyebab:** Permintaan tidak membawa kredensial yang diterima oleh Compliance API: tidak ada kunci API yang dikirim, atau kunci tersebut bukan Compliance Access Key (`sk-ant-api01-...`) atau kunci Admin API (`sk-ant-admin01-...`), misalnya, kunci Claude API (`sk-ant-api03-...`). Status, tipe, dan pesannya sama dengan path yang tidak ada dan tidak bergantung pada endpoint atau ID sumber daya apa pun, sehingga endpoint list seperti `GET /v1/compliance/activities` juga mengembalikan body ini. Satu-satunya pengecualian selain Security posture adalah `GET /v1/compliance/organizations/{organization_id}/settings`, yang menjawab permintaan semacam ini dengan 401 `authentication_error`. Endpoint Security posture, `GET /v1/compliance/organizations/{organization_id}/security_posture`, menjawabnya dengan cara yang sama. Pada setiap endpoint, Compliance Access Key atau kunci Admin API yang tidak berhasil diautentikasi akan mengembalikan [401 Unauthorized](https://platform.claude.com/docs/id/manage-claude/compliance-errors#401-unauthorized) sebagai gantinya.
 
-**Perbaikan:** Kirim kunci di header `x-api-key` dan periksa prefiksnya: Compliance API hanya menerima kunci `sk-ant-api01-...` dan `sk-ant-admin01-...`; lihat [Kunci mana yang Anda perlukan?](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need). Jika header dan kunci sudah benar dan satu path masih mengembalikan `Not found` sementara path lain berhasil, periksa path tersebut terhadap [referensi Compliance API](https://platform.claude.com/docs/id/api/compliance). Untuk Security posture, lihat [Error di Referensi hasil Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#handle-errors) sebagai gantinya.
+**Perbaikan:** Ikuti langkah untuk kasus Anda:
+
+* **Kunci hilang atau salah:** Kirim kunci di header `x-api-key` dan periksa bahwa kunci tersebut diawali dengan `sk-ant-api01-` atau `sk-ant-admin01-`. Lihat [Kunci mana yang Anda perlukan?](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need) untuk jenis-jenis kunci.
+* **`Not found` pada satu path sementara path lain berhasil:** Jika header dan kunci sudah benar, periksa path tersebut terhadap [referensi Compliance API](https://platform.claude.com/docs/id/api/compliance).
+* **Endpoint Security posture:** Lihat [Error di Referensi hasil Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#handle-errors) sebagai gantinya.
+* **[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) dan [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws):** Gunakan kredensial platform tersebut alih-alih kunci. Lihat [Cara kerja Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api#how-the-compliance-api-works).
 
 ### Chat tidak ditemukan
 
@@ -310,7 +357,7 @@ Chat conversation not found: 'claude_chat_01H5CWunD7RpVJ5bHa8RCkja'
 File not found: 0d3b8f72-6c1e-4a59-b2de-7f4c9a1e5b60
 ```
 
-**Penyebab:** ID file tidak ada di organisasi yang dapat dibaca oleh kunci Anda, atau file telah dihapus. Menghapus chat di claude.ai juga menghapus file yang dilampirkan padanya, meskipun chat itu sendiri tetap tercantum. Pesan mengidentifikasi file berdasarkan UUID dasarnya, bukan berdasarkan ID `claude_file_...` yang dikirim dalam permintaan. Endpoint metadata, konten, dan hapus mengembalikan body ini; body ini berlaku untuk file yang dilampirkan ke chat (`claude_file_...`) maupun file proyek.
+**Penyebab:** ID file tidak ada di organisasi yang dapat dibaca oleh kunci Anda, atau file telah dihapus. Menghapus chat di claude.ai biasanya juga menghapus file yang dilampirkan padanya, meskipun chat itu sendiri tetap tercantum. Untuk pengecualiannya, lihat [Konten yang tersisa setelah penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#content-that-remains-after-a-delete). Pesan mengidentifikasi file berdasarkan UUID dasarnya, bukan berdasarkan ID `claude_file_...` yang dikirim dalam permintaan. Endpoint metadata, konten, dan hapus mengembalikan body ini; body ini berlaku untuk file yang dilampirkan ke chat (`claude_file_...`) maupun file proyek.
 
 **Perbaikan:** Lakukan rekonsiliasi terhadap aktivitas `claude_file_uploaded` atau `claude_file_deleted` terbaru. File yang dihapus bersama dengan sebuah chat tidak memiliki aktivitas `claude_file_deleted`, jadi periksa juga aktivitas `claude_chat_deleted` milik chat tersebut. Ketika kebijakan retensi organisasi Anda menghapus sebuah chat, Activity Feed tidak mencatat aktivitas `claude_chat_deleted`. Jika file telah dihapus, binernya sudah hilang; catatan aktivitas tetap ada di feed selama jangka waktu retensi 6 tahun.
 
@@ -431,11 +478,11 @@ organization `91012d09-e48b-438e-a489-1bebfd8fa6f9` not found in this organizati
 
 * `organization_id` bukan salah satu organisasi yang ditautkan ke induk Anda.
 * `organization_id` bukan UUID yang valid.
-* Endpoint pengaturan belum diaktifkan untuk organisasi induk Anda.
+* Endpoint pengaturan tidak diaktifkan untuk organisasi induk Anda.
 
 Endpoint sengaja mengembalikan body yang sama dalam ketiga kasus, sehingga 404 tidak mengungkapkan apakah suatu organisasi ada.
 
-**Perbaikan:** Verifikasi ID terhadap [Mencantumkan organisasi](https://platform.claude.com/docs/id/api/compliance/organizations/list). Jika ID organisasi yang diketahui benar masih mengembalikan 404, endpoint pengaturan belum diaktifkan untuk organisasi induk Anda; hubungi perwakilan Anthropic Anda.
+**Perbaikan:** Verifikasi ID terhadap [Mencantumkan organisasi](https://platform.claude.com/docs/id/api/compliance/organizations/list). Jika ID organisasi yang diketahui benar masih mengembalikan 404, endpoint pengaturan tidak diaktifkan untuk organisasi induk Anda; hubungi perwakilan Anthropic Anda.
 
 ## 409 Conflict
 
@@ -451,11 +498,11 @@ The "claude_proj_01KGp4eZNug9ri4kE35RSppq" project cannot be deleted as it has c
 
 **Penyebab:** `DELETE /v1/compliance/apps/projects/{project_id}` dipanggil pada proyek yang masih memiliki chat terlampir.
 
-**Perbaikan:** Cantumkan chat proyek dengan `GET /v1/compliance/apps/chats?user_ids[]={user_id}&project_ids[]={project_id}` (filter `project_ids[]` memerlukan setidaknya satu nilai `user_ids[]`; enumerasikan ID melalui [Mencantumkan pengguna organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#list-organization-users)), hapus masing-masing dengan `DELETE /v1/compliance/apps/chats/{claude_chat_id}`, lalu coba ulang penghapusan proyek.
+**Perbaikan:** Cantumkan chat proyek dengan `GET /v1/compliance/apps/chats?user_ids[]={user_id}&project_ids[]={project_id}` (filter `project_ids[]` memerlukan setidaknya satu nilai `user_ids[]`; enumerasikan ID melalui [Daftar pengguna organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#list-organization-users)), hapus masing-masing dengan `DELETE /v1/compliance/apps/chats/{claude_chat_id}`, lalu coba ulang penghapusan proyek.
 
 ## 429 Too Many Requests
 
-Permintaan ke Compliance API dibatasi hingga **600 permintaan per menit per [organisasi induk](https://platform.claude.com/docs/id/manage-claude/compliance-api#how-the-compliance-api-works)**. Batas ini adalah satu anggaran yang dibagikan ke semua kunci di bawah organisasi induk (Compliance Access Key dan kunci Admin API dari semua organisasi yang tertaut) dan ke semua endpoint `/v1/compliance/*`; endpoint sesi jarak jauh memiliki anggaran permintaan kedua sebagai tambahan, dan endpoint Security posture memiliki batasnya sendiri yang lebih rendah, yang dihitung untuk setiap organisasi induk. Untuk organisasi Claude Console mandiri, yang tidak memiliki organisasi induk, anggaran yang sama berlaku untuk organisasi itu sendiri dan dibagikan ke semua kunci Admin API-nya. Hubungi perwakilan Anthropic Anda jika integrasi Anda memerlukan batas yang lebih tinggi.
+Permintaan ke Compliance API dibatasi hingga **600 permintaan per menit untuk setiap [organisasi induk](https://platform.claude.com/docs/id/manage-claude/compliance-api#how-the-compliance-api-works)**. Batas ini adalah satu anggaran yang dibagikan ke semua kunci di bawah organisasi induk (Compliance Access Key dan kunci Admin API dari semua organisasi yang tertaut) dan ke semua endpoint `/v1/compliance/*`; endpoint sesi jarak jauh memiliki anggaran permintaan kedua sebagai tambahan, dan endpoint Security posture memiliki batasnya sendiri yang lebih rendah, yang dihitung untuk setiap organisasi induk. Untuk organisasi Claude Console mandiri, yang tidak memiliki organisasi induk, anggaran yang sama berlaku untuk organisasi itu sendiri dan dibagikan ke semua kunci Admin API-nya. Hubungi perwakilan Anthropic Anda jika integrasi Anda memerlukan batas yang lebih tinggi.
 
 Ada satu 429 yang berbeda: pada sesi yang sangat besar, endpoint pesan sesi lokal mungkin mengembalikan [Server sibuk membaca transkrip besar](https://platform.claude.com/docs/id/manage-claude/compliance-errors#server-busy-reading-large-transcripts), yang bukan merupakan “rate limit” (batas laju) dan bukan batas pada organisasi Anda. Entrinya, di akhir bagian ini, menjelaskan cara mengidentifikasinya dan apa yang harus dilakukan.
 
@@ -513,7 +560,7 @@ Too many large session transcripts are being read at once. This is not a limit o
 
 500 dari Compliance API membawa header respons `x-should-retry: false` ketika kegagalannya bersifat deterministik. Anthropic SDK mematuhi header ini secara otomatis. Jika Anda menggunakan library percobaan ulang HTTP generik yang mencoba ulang pada setiap 5xx, nonaktifkan percobaan ulang ketika `x-should-retry` bernilai `false`; mencoba ulang error ini akan gagal dengan cara yang sama pada setiap percobaan.
 
-500 tanpa header `x-should-retry: false` bersifat sementara: coba lagi dengan backoff eksponensial (mulai dari 1 detik, gandakan hingga 60 detik). Hal yang sama berlaku untuk respons 502, 503, 504, dan 529. Pengecualiannya adalah sekumpulan kecil 503 sesi lokal, yang dijelaskan berikutnya, yang bergantung pada pengaturan atau kunci enkripsi organisasi, bukan pada beban. Lihat [Error Claude API](https://platform.claude.com/docs/id/api/errors) untuk semantik percobaan ulang di seluruh platform.
+500 tanpa header `x-should-retry: false` bersifat sementara: coba lagi dengan backoff eksponensial (mulai dari 1 detik, gandakan hingga 60 detik). Hal yang sama berlaku untuk respons 502, 503, 504, dan 529. Pengecualiannya adalah sekumpulan kecil 503 sesi lokal, yang dijelaskan berikutnya, yang bergantung pada pengaturan atau kunci enkripsi organisasi, bukan pada beban. 503 yang `error.details.error_code`-nya adalah `deletion_not_run` dan yang membawa `x-should-retry: false` juga tidak bersifat sementara. Lihat [Penghapusan tidak dijalankan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#delete-not-run). Lihat [Error Claude API](https://platform.claude.com/docs/id/api/errors) untuk semantik percobaan ulang di seluruh platform.
 
 ### Sesi lokal untuk sementara tidak tersedia
 
@@ -546,6 +593,20 @@ The local-sessions index cannot currently evaluate retention overrides for this 
 Jika salah satu kondisi ini terus berulang di beberapa proses, hubungi perwakilan Anthropic Anda dan sertakan header respons `request-id`. Untuk kasus kunci yang dikelola pelanggan, lakukan ini hanya jika error terus muncul saat kunci tersebut dapat digunakan.
 
 Untuk insiden yang memengaruhi seluruh layanan, periksa [status.anthropic.com](https://status.anthropic.com).
+
+### Penghapusan tidak dijalankan
+
+**Tipe:** `overloaded_error`
+
+**Kode error:** `deletion_not_run`, dikembalikan di `error.details.error_code`
+
+```text wrap
+The delete was not run, and nothing was deleted.
+```
+
+**Penyebab:** `DELETE /v1/compliance/apps/projects/{project_id}` dipanggil pada proyek dalam [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience), atau `DELETE /v1/compliance/apps/chats/files/{claude_file_id}` dipanggil pada salah satu filenya. Endpoint ini tidak dapat menghapusnya.
+
+**Perbaikan:** Jangan coba ulang. Respons membawa `x-should-retry: false`, dan percobaan ulang akan mengembalikan respons yang sama. Jika Anda memerlukan konten tersebut dihapus, hubungi perwakilan Anthropic Anda.
 
 ## Langkah selanjutnya
 

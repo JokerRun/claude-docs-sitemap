@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/admin-api
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: a10f428efbeb1121e848bdd88fcdd3841a95b19b029586722c5849a9f07448e2
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 60c213c61f7f2c877beb007da4f4232ceaddd39f38730e537adf4622683c4cf8
 ---
 
 ---
@@ -15,49 +15,63 @@ description: Kelola anggota organisasi, workspace, undangan, dan kunci API secar
 
 ## Ketersediaan
 
-Admin API tersedia untuk organisasi Claude Console dan Claude Enterprise. Admin API tidak tersedia untuk organisasi dengan paket Team claude.ai atau untuk akun Console individu. Akun Console individu harus terlebih dahulu menyiapkan organisasi di halaman [Organisasi](https://platform.claude.com/settings/organization) (`platform.claude.com/settings/organization`) di Claude Console. Lihat [Membuat kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys) untuk mengetahui tempat setiap jenis organisasi membuat kuncinya.
+Admin API tersedia untuk organisasi Claude Console dan Claude Enterprise.
 
-Organisasi Claude Enterprise (claude.ai) memanggil Admin API dengan kunci API ber-scope yang dibuat di claude.ai. Dari halaman ini, hanya endpoint anggota, undangan, dan [info organisasi](https://platform.claude.com/docs/id/manage-claude/admin-api#accessing-organization-info) yang berlaku untuk mereka. Di luar halaman ini, mereka juga dapat memanggil API dan endpoint berikut:
+<Tip>
+  Admin API tidak tersedia untuk organisasi pada paket Team claude.ai, dan akun Claude Console individu tidak dapat membuat kunci Admin API.
+</Tip>
 
-* [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api), yang masih dalam tahap beta, dan [Usage and Cost API](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) versi lama. Keduanya memerlukan kunci dengan scope `read:analytics`.
+Jika perusahaan Anda memiliki organisasi Claude Console, Anda dapat menggunakan Admin API dengan organisasi tersebut; lihat halaman [Kunci dan token Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys). Akun Console individu harus terlebih dahulu menyiapkan organisasi di halaman [Pengaturan organisasi](https://platform.claude.com/settings/organization) (`platform.claude.com/settings/organization`) di Claude Console.
+
+Organisasi Claude Enterprise (claude.ai) memanggil Admin API dengan kunci Admin API Enterprise yang dibuat di claude.ai. Dari halaman ini, hanya endpoint anggota, undangan, dan [info organisasi](https://platform.claude.com/docs/id/manage-claude/admin-api#accessing-organization-info) yang berlaku untuk mereka. Di luar halaman ini, mereka juga dapat memanggil API dan endpoint berikut:
+
+* [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api), yang masih dalam tahap beta dan memerlukan kunci dengan scope `read:analytics`.
 * Endpoint khusus Enterprise: grup, pembacaan peran kustom, dan [Spend Limits API](https://platform.claude.com/docs/id/manage-claude/spend-limits-api).
-* [Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api) dan [Claude Tag API](https://platform.claude.com/docs/id/manage-claude/claude-tag-api), yang khusus Enterprise dan masih dalam tahap beta.
+* [API Plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api), [Claude Tag API](https://platform.claude.com/docs/id/manage-claude/claude-tag-api), dan [Claude Code Managed Settings API](https://platform.claude.com/docs/id/api/beta/organization/claude_code/managed_settings), yang khusus Enterprise dan masih dalam tahap beta.
 
 Untuk anggota, undangan, grup, dan peran kustom, lihat [Manajemen pengguna](https://platform.claude.com/docs/id/manage-claude/user-management).
 
-Di [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), hanya endpoint Admin API berikut yang tersedia:
-
-* Endpoint workspace: pembuatan, pengambilan, daftar, pembaruan, dan pengarsipan pada `/v1/organizations/workspaces`.
-* Endpoint kunci eksternal, untuk [CMEK](https://platform.claude.com/docs/id/manage-claude/cmek-claude-platform-on-aws): pendaftaran, pengambilan, daftar, pembaruan, dan penghapusan pada `/v1/organizations/external_keys`. Tidak ada endpoint validasi, karena kunci divalidasi saat dilampirkan ke workspace.
-* [Endpoint tujuan telemetri](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#telemetry-destinations).
-* Endpoint [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api): `/v1/organizations/analytics/usage` dan `/v1/organizations/analytics/cost`.
-
-Anggota organisasi, anggota workspace, undangan, kunci API, [Usage and Cost API](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) versi lama, serta laporan batas laju tidak tersedia di Claude Platform on AWS.
+[Platform cloud](https://platform.claude.com/docs/id/manage-claude/admin-api#cloud-platforms) mencantumkan endpoint yang dapat Anda panggil di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS.
 
 ## Autentikasi
 
 Admin API menerima salah satu dari tiga kredensial berikut:
 
-* **Kunci Admin API** (diawali dengan `sk-ant-admin...`) yang dikirim dalam header `x-api-key`. Hanya anggota organisasi dengan peran admin yang dapat membuatnya. Lihat [Membuat kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys).
-* **Token bearer OAuth** dengan scope `org:admin` yang dikirim dalam header `authorization: Bearer`. Hanya pengguna dan akun layanan dengan peran admin yang dapat memperolehnya. Lihat [Memperoleh token bearer OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token).
-* **Kunci personal** atau **kunci akun layanan** yang tidak dibatasi pada workspace tertentu, dikirim dalam header `x-api-key`. Kunci tersebut memiliki izin yang sama dengan akun yang tertaut. Lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-types).
+* **Kunci Admin API Console** (diawali dengan `sk-ant-admin...`) yang dikirim dalam header `x-api-key` atau header `authorization: Bearer`. Hanya anggota organisasi dengan peran admin yang dapat membuatnya. Lihat [Kunci dan token Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys).
+* **Bearer token OAuth** dengan scope `org:admin` yang dikirim dalam header `authorization: Bearer`. Pengguna memerlukan peran admin untuk memperolehnya. Lihat [Token bearer OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token). Untuk peran yang diperlukan akun layanan, lihat [Batas izin](https://platform.claude.com/docs/id/manage-claude/wif-reference#permission-boundaries) di halaman referensi Workload Identity Federation (WIF).
+* **Kunci personal** atau **kunci akun layanan** dengan scope organisasi, yang dikirim dalam header `x-api-key` atau header `authorization: Bearer`. Kunci tersebut memiliki izin yang sama dengan akun yang tertaut. Lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) di halaman kunci API pengembang.
 
-Kunci Admin API mencakup sebagian besar endpoint. Endpoint akun layanan, penerbit federasi, dan aturan federasi hanya menerima token OAuth `org:admin`. Kirim kunci personal atau kunci akun layanan dalam header `x-api-key`, sama seperti kunci Admin API. Contoh berikut memanggil [endpoint info organisasi](https://platform.claude.com/docs/id/manage-claude/admin-api#accessing-organization-info) dengan token OAuth dan dengan kunci Admin API.
+Kunci Admin API mencakup sebagian besar endpoint, tetapi endpoint akun layanan, penerbit federasi, dan aturan federasi hanya menerima token OAuth `org:admin`. Contoh berikut memanggil [endpoint info organisasi](https://platform.claude.com/docs/id/manage-claude/admin-api#accessing-organization-info) dengan token OAuth dan dengan kunci Admin API.
 
 SDK mengekspos endpoint di halaman ini di bawah `client.organization` (csharp, go: `client.Organization`; java: `client.organization()`; php: `$client->organization`), dan CLI `ant` di bawah `ant organization`. Contoh-contoh di halaman ini menggunakan klien default, yang membaca kunci Admin API dari `ANTHROPIC_API_KEY` atau token bearer OAuth dari `ANTHROPIC_AUTH_TOKEN`. Komentar di setiap contoh daftar menyatakan apakah contoh tersebut mengambil halaman berikutnya atau hanya membaca halaman pertama. Untuk parameter dan respons setiap endpoint, lihat [referensi Admin API](https://platform.claude.com/docs/id/api/organization).
 
 ### Token bearer OAuth
 
-Login dengan [CLI `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart) menggunakan profil khusus dengan scope `org:admin` (lihat [Akses admin](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#admin-access)), lalu ekspor token bearer. `--profile admin` menyimpan kredensial `org:admin` di bawah profilnya sendiri dan menjadikannya profil aktif CLI. Variabel yang diekspor berlaku untuk setiap panggilan SDK dan CLI di shell tersebut. Gunakan shell yang Anda khususkan untuk administrasi, hapus variabel tersebut setelah selesai, dan kembalikan CLI dengan `ant profile activate default`:
+Anda memerlukan versi terbaru CLI `ant`. Untuk menginstalnya, lihat [Instalasi](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart#installation) di panduan memulai cepat CLI.
+
+Tidak seperti proses masuk biasa yang berlaku dalam satu workspace, proses masuk admin dapat membuat perubahan di seluruh organisasi Anda.
+
+Perintah berikut mengubah variabel lingkungan, jadi jalankan perintah tersebut di shell yang Anda khususkan untuk administrasi. Perintah ini menampilkan daftar profil Anda, menghapus pengaturan `ANTHROPIC_API_KEY`, masuk dengan profil terpisah yang memiliki cakupan `org:admin`, lalu mengekspor token. Flag `--admin` pada perintah `ant auth login` menambahkan cakupan `org:admin` ke cakupan yang sudah diminta oleh proses masuk.
+
+Proses masuk ini juga menjadikan profil `admin` sebagai profil aktif CLI. Shell Anda yang lain juga menggunakannya. Hingga Anda beralih kembali, klien di shell tersebut yang menggunakan profil aktif, seperti CLI `ant`, dapat berjalan sebagai admin.
 
 ```bash CLI
-ant auth login --profile admin --scope "org:admin"
-export ANTHROPIC_AUTH_TOKEN=$(ant auth print-credentials --profile admin --access-token)
+# Tampilkan daftar profil Anda. Tanda bintang menandai profil yang aktif.
+# Catat profil tersebut agar Anda dapat beralih kembali nanti:
+ant profile list
+
+# Hapus variabel kunci API.
+# Selama variabel tersebut disetel, SDK dan CLI menggunakan kunci tersebut, bukan token:
+unset ANTHROPIC_API_KEY
+
+ant auth login --profile admin --admin
+export ANTHROPIC_AUTH_TOKEN=$(ant auth print-credentials \
+  --profile admin --access-token)
 ```
 
-Token interaktif berumur pendek. Jika permintaan mulai mengembalikan 401, jalankan kembali perintah `export` untuk memperbarui token.
+Di shell ini, SDK dan CLI `ant` mengirimkan token yang diekspor pada setiap panggilan, apa pun profil yang aktif.
 
-SDK dan CLI `ant` membaca `ANTHROPIC_AUTH_TOKEN` secara otomatis. Biarkan `ANTHROPIC_API_KEY` tidak diatur di shell yang sama agar keduanya mengirim bearer token. Beban kerja otomatis tidak perlu login: beban kerja tersebut mengautentikasi melalui Workload Identity Federation, dan SDK serta CLI melakukan pertukaran token dari variabel lingkungan federasi. Lihat [Bootstrap workload untuk mengelola WIF](https://platform.claude.com/docs/id/manage-claude/wif-admin-api#bootstrap-a-workload-to-manage-wif).
+Untuk webhook organisasi, masuklah dengan cara lain, seperti yang dijelaskan di bagian [Masuk untuk webhook organisasi](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#sign-in-for-organization-webhooks).
 
 Panggil Admin API dengan token yang telah diekspor:
 
@@ -139,13 +153,28 @@ Panggil Admin API dengan token yang telah diekspor:
   ```
 </CodeGroup>
 
-Token `org:admin` memberikan akses ke seluruh organisasi, terlepas dari workspace tempat profil yang mendasarinya atau [aturan federasi](https://platform.claude.com/docs/id/manage-claude/admin-api#federation-rules) terikat.
+Token di `ANTHROPIC_AUTH_TOKEN` berumur pendek, dan tidak ada yang memperbaruinya di sana. Ketika permintaan mulai mengembalikan 401, ikuti langkah-langkah berikut:
+
+1. Jalankan ulang perintah `export`, yang akan mendapatkan token baru jika token lama sudah kedaluwarsa.
+2. Jika permintaan masih mengembalikan 401, masuk lagi dengan perintah `ant auth login` yang sama dengan yang Anda gunakan, lalu jalankan ulang perintah `export`.
+
+Setelah Anda menyelesaikan pekerjaan admin, batalkan perubahan yang dibuat oleh perintah masuk. Apa yang harus dijalankan untuk profil aktif bergantung pada apakah Anda memiliki profil selain profil yang Anda gunakan untuk masuk:
+
+* **Anda memiliki profil lain:** Beralih kembali ke profil yang aktif sebelum Anda masuk. Jika profil tersebut adalah `default`, jalankan `ant profile activate default`.
+* **Anda tidak memiliki profil lain:** `ant auth logout --all` mencabut token di server dan menghapus setiap profil dan kredensial. Jalankan perintah ini agar profil yang Anda gunakan untuk masuk tidak tetap menjadi profil yang aktif.
+
+Jika Anda beralih kembali, profil yang Anda gunakan untuk masuk tetap menyimpan kredensialnya di disk. Jika Anda tidak akan memerlukan kredensial tersebut untuk sesi admin berikutnya, jalankan `ant auth logout --profile` dengan nama profil tersebut, seperti `admin`. Perintah itu mencabut tokennya di server dan menghapus kredensialnya.
+
+Perintah `unset` dan `export` hanya mengubah variabel lingkungan di shell tempat Anda menjalankannya. Untuk membatalkannya, lakukan salah satu dari berikut ini:
+
+* Tutup shell tersebut.
+* Untuk tetap menggunakan shell tersebut, hapus pengaturan `ANTHROPIC_AUTH_TOKEN`, dan atur kembali `ANTHROPIC_API_KEY` jika Anda menggunakannya.
 
 Untuk CI dan beban kerja non-interaktif lainnya, buat token dengan Workload Identity Federation alih-alih login secara interaktif. Lihat [Mengelola WIF dengan Admin API](https://platform.claude.com/docs/id/manage-claude/wif-admin-api#workload-ci-and-automation).
 
 ### Kunci Admin API
 
-Untuk membuat kunci Admin API sesuai jenis organisasi Anda, lihat [Membuat kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys).
+Untuk membuat kunci Admin API sesuai jenis organisasi Anda, lihat [Kunci dan token Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys).
 
 <CodeGroup>
   ```bash cURL
@@ -1380,7 +1409,13 @@ Hapus anggota dari workspace:
 
 ### Kunci API
 
-Pantau dan kelola [kunci API](https://platform.claude.com/docs/id/api/organization/api_keys/list). Setiap kunci dalam respons menyertakan timestamp `expires_at` (`null` untuk kunci tanpa [masa kedaluwarsa](https://platform.claude.com/docs/id/manage-claude/authentication#key-expiration)) dan `principal`, identitas yang diwakilinya (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-types)). Untuk kunci personal, `principal` adalah `{"type": "user_actor", "user_id": "user_..."}`. Untuk kunci akun layanan, nilainya `{"type": "service_account_actor", "service_account_id": "svac_..."}`. Untuk kunci workspace, nilainya `null`. Setiap kunci juga memiliki objek `scope`: `{"type": "workspace", "workspace_id": "wrkspc_..."}` untuk kunci yang terikat ke satu workspace, atau `{"type": "organization"}` untuk kunci yang dapat bekerja di workspace mana pun yang dapat diakses oleh akun tersebut. Memfilter daftar berdasarkan `workspace_id` dengan ID workspace default hanya mengembalikan kunci yang terikat ke workspace default; kunci tanpa scope workspace tidak dikembalikan di bawah filter `workspace_id` apa pun.
+Pantau dan kelola [kunci API](https://platform.claude.com/docs/id/api/organization/api_keys/list). Setiap kunci dalam respons menyertakan field berikut:
+
+* `expires_at`: waktu kunci kedaluwarsa. Nilainya `null` untuk kunci tanpa masa kedaluwarsa (lihat [Kedaluwarsa kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-expiration)).
+* `principal`: identitas yang diwakili oleh kunci (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types)). Nilainya `{"type": "user_actor", "user_id": "user_..."}` untuk kunci personal, `{"type": "service_account_actor", "service_account_id": "svac_..."}` untuk kunci akun layanan, dan `null` untuk kunci workspace.
+* `scope`: tempat kunci dapat bekerja. Nilainya `{"type": "workspace", "workspace_id": "wrkspc_..."}` untuk kunci dengan scope satu workspace, dan `{"type": "organization"}` untuk kunci dengan scope organisasi, yang dapat bekerja di beberapa workspace.
+
+Memfilter daftar berdasarkan `workspace_id` dengan ID workspace default hanya mengembalikan kunci dengan scope workspace default. Kunci dengan scope organisasi tidak dikembalikan di bawah filter `workspace_id` apa pun. Untuk menampilkan daftar kunci tersebut, hilangkan `workspace_id`: daftar kemudian mencakup setiap kunci API pengembang yang dapat ditampilkan oleh kredensial Anda (lihat [Kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys)).
 
 Tampilkan daftar kunci API aktif di sebuah workspace:
 
@@ -1658,7 +1693,7 @@ Ganti nama atau nonaktifkan kunci API:
 
 ### Akun layanan
 
-Buat dan kelola akun layanan (`svac_...`), identitas non-manusia yang diwakili oleh [kunci akun layanan](https://platform.claude.com/docs/id/manage-claude/authentication#key-types) dan token [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation). Endpoint ini, seperti endpoint penerbit federasi dan aturan federasi, memerlukan token OAuth `org:admin`. Lihat [Akun layanan di Mengelola WIF dengan Admin API](https://platform.claude.com/docs/id/manage-claude/wif-admin-api#service-accounts).
+Buat dan kelola akun layanan (`svac_...`), identitas non-manusia yang diwakili oleh [kunci akun layanan](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) dan token [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation). Endpoint ini, seperti endpoint penerbit federasi dan aturan federasi, memerlukan token OAuth `org:admin`. Lihat [Akun layanan di Mengelola WIF dengan Admin API](https://platform.claude.com/docs/id/manage-claude/wif-admin-api#service-accounts).
 
 ### Penerbit federasi
 
@@ -1762,7 +1797,7 @@ Untuk detail parameter dan skema respons, lihat [referensi API informasi organis
 
 ## Laporan penggunaan dan biaya
 
-Lacak penggunaan dan biaya organisasi Anda dengan [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api). [Usage and Cost API](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) adalah API lama untuk data ini.
+Lacak penggunaan dan biaya organisasi Anda dengan [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api). [API Penggunaan dan Biaya](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) adalah API lama untuk data ini.
 
 ## Analitik Claude Code
 
@@ -1780,19 +1815,41 @@ Ambil data audit dan aktivitas untuk organisasi Anda dengan [Compliance API](htt
 
 Daftarkan endpoint webhook untuk peristiwa tentang tindakan penegakan pada profil pengguna organisasi Anda dengan [webhook organisasi](https://platform.claude.com/docs/id/manage-claude/organization-webhooks).
 
+## Platform cloud
+
+Di platform cloud berikut, kirim permintaan ke URL dasar platform tersebut. Gunakan kredensial platform tersebut alih-alih kredensial yang dijelaskan di [Autentikasi](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication).
+
+Di [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), hanya endpoint Admin API berikut yang tersedia:
+
+* Endpoint workspace: pembuatan, pengambilan, daftar, pembaruan, dan pengarsipan pada `/v1/organizations/workspaces`.
+* Endpoint kunci eksternal, untuk [“customer-managed encryption keys” (kunci enkripsi yang dikelola pelanggan), atau CMEK](https://platform.claude.com/docs/id/manage-claude/cmek-claude-platform-on-aws): pendaftaran, pengambilan, daftar, pembaruan, dan penghapusan pada `/v1/organizations/external_keys`. Melampirkan kunci ke workspace akan memvalidasinya.
+* [Endpoint tujuan telemetri](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#telemetry-destinations).
+* Endpoint pengaturan kepatuhan, untuk membaca dan mengubah pengaturan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api): pengambilan dan pembaruan pada `/v1/organizations/compliance_settings`.
+* Endpoint [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api), yang masih dalam tahap beta: `/v1/organizations/analytics/usage` dan `/v1/organizations/analytics/cost`.
+
+Untuk URL dasar dan kredensial, lihat [Membuat permintaan di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests).
+
+Di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), gunakan URL dasar tingkat organisasi yang dijelaskan di [Melakukan permintaan di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests). Anda dapat memanggil endpoint Admin API berikut:
+
+* Endpoint workspace: pembuatan, pengambilan, daftar, pembaruan, dan pengarsipan pada `/v1/organizations/workspaces`.
+* [Endpoint kunci eksternal](https://platform.claude.com/docs/id/api/claude-models-on-google-cloud-anthropic-managed-iam-permissions#encryption-keys), untuk CMEK: pembuatan, pengambilan, daftar, pembaruan, dan penghapusan pada `/v1/organizations/external_keys`. Untuk memverifikasi dan melampirkan kunci, ikuti [Menyiapkan CMEK dengan Google Cloud KMS](https://platform.claude.com/docs/id/manage-claude/cmek-google-cloud-kms#register-the-key-with-anthropic).
+* Endpoint [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api), yang masih dalam tahap beta: `/v1/organizations/analytics/usage` dan `/v1/organizations/analytics/cost`.
+* Endpoint penggunaan dari [API Penggunaan dan Biaya](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) versi lama: `/v1/organizations/usage_report/messages`.
+* Endpoint [Rate Limits API](https://platform.claude.com/docs/id/manage-claude/rate-limits-api) yang membaca batas: `GET /v1/organizations/rate_limits` dan `GET /v1/organizations/workspaces/{workspace_id}/rate_limits`.
+
 ## Praktik terbaik
 
 * Gunakan nama dan deskripsi yang bermakna untuk workspace dan kunci API
 * Tangani error dari operasi yang gagal
 * Audit peran dan izin anggota secara berkala
 * Arsipkan workspace yang tidak digunakan dan hapus undangan tertunda yang tidak lagi Anda perlukan
-* Pantau penggunaan kunci API, audit [`expires_at`](https://platform.claude.com/docs/id/manage-claude/authentication#key-expiration) setiap kunci, dan rotasi kunci secara berkala
+* Pantau penggunaan kunci API, audit `expires_at` setiap kunci (lihat [Kedaluwarsa kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-expiration)), dan rotasi kunci secara berkala
 
 ## FAQ
 
 <AccordionGroup>
   <Accordion title="Izin apa yang diperlukan untuk menggunakan Admin API?">
-    Admin API menerima kunci Admin API (diawali dengan `sk-ant-admin`), token bearer OAuth dengan scope `org:admin`, atau kunci personal maupun kunci akun layanan yang tidak dibatasi pada workspace tertentu. Hanya anggota organisasi dengan peran admin yang dapat membuat kunci Admin API. Hanya pengguna dan akun layanan dengan peran admin yang dapat memperoleh token `org:admin`. Kunci personal atau kunci akun layanan memiliki izin yang sama dengan akun yang tertaut. Lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication).
+    Di organisasi Claude Console, Anda memerlukan peran organisasi admin untuk membuat kunci Admin API Console atau untuk masuk dengan scope `org:admin`. Untuk setiap kredensial yang diterima Admin API dan cara peran berlaku untuk masing-masing kredensial, lihat bagian [Autentikasi](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication). Organisasi Claude Enterprise menggunakan kunci Admin API Enterprise sebagai gantinya. Lihat halaman [Kunci dan token Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys).
   </Accordion>
 
   <Accordion title="Bisakah Admin API membuat kunci API?">
@@ -1800,7 +1857,7 @@ Daftarkan endpoint webhook untuk peristiwa tentang tindakan penegakan pada profi
   </Accordion>
 
   <Accordion title="Apa yang terjadi pada kunci API saat menghapus pengguna?">
-    Perilakunya bergantung pada [jenis kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-types).
+    Perilakunya bergantung pada [jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types).
 
     Kunci personal berhenti berfungsi ketika penggunanya dihapus dari organisasi. Kunci akun layanan berhenti berfungsi jika akun layanannya diarsipkan, tetapi tetap berfungsi meskipun pengguna yang membuatnya dihapus. Kunci API workspace tetap berfungsi. Di [workspace Claude Code](https://platform.claude.com/docs/id/manage-claude/workspaces#claude-code-workspace), setiap kunci terikat pada anggota yang membuatnya dan berhenti berfungsi ketika anggota tersebut dihapus.
   </Accordion>

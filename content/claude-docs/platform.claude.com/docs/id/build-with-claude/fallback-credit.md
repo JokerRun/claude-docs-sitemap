@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/fallback-credit
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 90b29af634ca49279d9c8807a87376cc62add75d955d48bc6db9c8ffecf3c136
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 2eb9af5e781ca57c5ec2ee46a232619f25a616f19ab2f06c52b78c20a307794b
 ---
 
 ---
@@ -57,7 +57,7 @@ Anda memerlukan halaman ini hanya ketika Anda membangun percobaan ulang sendiri:
   </Step>
 
   <Step title="Bangun percobaan ulang">
-    Mulai dari body permintaan yang ditolak. Atur `model` ke model fallback dan tambahkan token sebagai parameter tingkat atas `fallback_credit_token`. Pilih bentuk body dari tabel berikut.
+    Mulai dari body permintaan yang ditolak. Atur `model` ke model fallback dan tambahkan token sebagai parameter tingkat atas `fallback_credit_token`. Jika permintaan menggunakan “fast mode” (mode cepat), hapus `speed` (lihat [Dengan percobaan ulang manual](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#with-a-manual-retry)). Pilih bentuk body dari tabel berikut.
   </Step>
 
   <Step title="Kirim percobaan ulang dengan header yang sama">
@@ -69,8 +69,8 @@ Field `fallback_has_prefill_claim` memberi tahu Anda apakah percobaan ulang dapa
 
 | `fallback_has_prefill_claim` | Body percobaan ulang |
 | ----- | ----- |
-| `true` | Body permintaan yang ditolak, tanpa perubahan, ditambah satu pesan asisten yang ditambahkan di akhir yang `content`-nya mengulang `content` dari respons yang ditolak. Model percobaan ulang melanjutkan respons dari titik di mana model yang menolak berhenti, dan panggilan alat server yang telah selesai tidak dijalankan lagi. |
-| `false` | Body permintaan yang ditolak, tanpa perubahan. |
+| `true` | Body yang Anda bangun, ditambah satu pesan asisten yang ditambahkan di akhir yang `content`-nya mengulang `content` dari respons yang ditolak. Model percobaan ulang melanjutkan respons dari titik di mana model yang menolak berhenti, dan panggilan alat server yang telah selesai tidak dijalankan lagi. |
+| `false` | Body yang Anda bangun. |
 
 ## Contoh
 
@@ -557,8 +557,8 @@ Pengembalian biaya terlihat di `usage` percobaan ulang. Dibandingkan dengan apa 
 Sebagian besar percobaan ulang berhasil ditukarkan pada upaya pertama. Ketika tidak berhasil, API mengembalikan error 400 yang memberi tahu Anda apa yang harus dicoba selanjutnya.
 
 <Steps>
-  <Step title="Kelanjutan ditolak: kirim ulang body tanpa perubahan">
-    Jika percobaan ulang yang menambahkan pesan asisten ditolak dengan error 400, kirim ulang body permintaan yang ditolak tanpa perubahan, tetap dengan token.
+  <Step title="Kelanjutan ditolak: hapus pesan asisten">
+    Jika percobaan ulang yang menambahkan pesan asisten ditolak dengan error 400, kirim ulang tanpa pesan tersebut, tetap dengan token. Bagian selanjutnya dari halaman ini menyebutnya body tanpa perubahan.
   </Step>
 
   <Step title="Token ditolak: hapus token">
@@ -585,6 +585,7 @@ Bagian-bagian berikut membahas kasus tepi dan aturan penukaran lengkap. Sebagian
   | ----- | ----- |
   | Harus cocok persis | `system`, `messages`, `tools`, `tool_choice`, `thinking`, dan `cache_control`, ditambah `output_config`, `mcp_servers`, `context_management`, dan `container` ketika Anda menggunakannya |
   | Boleh berubah pada percobaan ulang | `model`, `max_tokens`, `stop_sequences`, `stream`, `metadata`, dan `service_tier` |
+  | Boleh dihapus, tidak boleh ditambahkan | `speed`: hapus untuk berjalan pada kecepatan standar. `"fast"` hanya boleh tetap ada jika model percobaan ulang memiliki mode cepat. [Dengan middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#with-the-sdk-middleware), atur `speed` ke null pada setiap entri fallback sebagai gantinya. |
 
   Bentuk kelanjutan (`fallback_has_prefill_claim: true`) adalah satu-satunya pengecualian terhadap kecocokan `messages`: bentuk ini menambahkan tepat satu pesan asisten di akhir `messages`.
 
@@ -592,12 +593,13 @@ Bagian-bagian berikut membahas kasus tepi dan aturan penukaran lengkap. Sebagian
 </Accordion>
 
 <Accordion title="Header beta juga harus cocok">
-  Kirim header `anthropic-beta` yang sama pada percobaan ulang seperti pada permintaan yang ditolak. Header beta yang ada pada salah satu dari dua permintaan tetapi tidak pada yang lain dapat menggagalkan kecocokan bahkan ketika body-nya identik. Error 400 yang dihasilkan membawa pesan `request body ... does not match` yang sama seperti perbedaan body, sehingga perbedaan header mudah disalahartikan sebagai masalah body. Secara khusus, jangan menambah atau menghapus header beta berdasarkan model mana yang ditargetkan permintaan.
+  Kirim header `anthropic-beta` yang sama pada percobaan ulang seperti pada permintaan yang ditolak. Header beta yang ada pada salah satu dari dua permintaan tetapi tidak pada yang lain dapat menggagalkan kecocokan bahkan ketika body-nya identik. Error 400 yang dihasilkan membawa pesan `request body ... does not match` yang sama seperti perbedaan body. Oleh karena itu, perbedaan header mudah disalahartikan sebagai masalah body. Selain tiga jenis berikut, jangan menambah atau menghapus header beta berdasarkan model mana yang ditargetkan permintaan.
 
-  Dua keluarga header dikecualikan dari kecocokan, demi kepentingan percobaan ulang:
+  Tiga jenis header dikecualikan dari kecocokan:
 
   * **`server-side-fallback-*`:** percobaan ulang harus menghapus parameter `fallbacks`, dan menghapus header ini bersamanya tidak menyebabkan ketidakcocokan.
   * **`fallback-credit-*`:** pertahankan header ini pada kedua permintaan. Percobaan ulang memerlukannya untuk menukarkan token.
+  * **`fast-mode-2026-02-01`:** di Claude API, percobaan ulang dapat menambahkan atau menghapus header ini. Di Claude Models on Google Cloud (Google managed), percobaan ulang harus menghilangkannya.
 
   <Note>
     Pada model yang menyertakan “context window” (jendela konteks) 1M token secara default, seperti Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, dan Claude Sonnet 5, header beta `context-1m-2025-08-07` tidak berpengaruh. Agar kedua permintaan tetap identik, hilangkan header tersebut pada keduanya alih-alih mengirimkannya pada satu permintaan dan tidak pada yang lain.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: b6ffa188a8d212ac3e7380ff564f2193ea1127a77b16c398678aef19a36b1bb4
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 373b4df87f24cedb10a1ff39e372edce9a8cb5132ac52153aca737a3d16f073b
 ---
 
 ---
@@ -17,11 +17,12 @@ Untuk Claude Platform, lihat [Cakupan CMEK di Claude Platform](https://platform.
 
 * Konten chat, termasuk skill dan plugin.
 * Lampiran chat dan lampiran proyek.
-* Artifacts, termasuk Claude Design, Claude Slides, dan Claude Docs dalam percakapan dan tab **Artefak**.
+* Konten artifact dalam percakapan dan tab **Artefak**. Ini mencakup Claude Design, Claude Slides, Claude Docs, dan Claude Data. Ini juga mencakup empat jenis yang masih dalam versi beta: sistem desain, Claude Motion, Claude Sheets, dan Claude Whiteboards. Untuk aplikasi Claude Design mandiri, lihat [Dienkripsi dengan kunci Anthropic](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-anthropics-key).
 * Claude Code di CLI, termasuk konten pesan.
 * Cowork di Claude Desktop.
 * Chat dalam pengalaman Claude terpadu, hanya di web. **Computer access** dinonaktifkan.
 * Office agents, termasuk Claude for Outlook.
+* Tugas terjadwal dalam pengalaman Claude terpadu: nama dan instruksi setiap tugas, serta konten eksekusinya.
 * Claude in Chrome.
 * Claude Science, yang masih dalam versi beta.
 * Versi plugin [Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api#customer-managed-encryption-keys) (beta): deskripsi, catatan rilis, komponen, dan file setiap versi. Halaman tersebut mencantumkan permintaan mana yang tetap berfungsi selama kunci Anda tidak dapat digunakan.
@@ -47,7 +48,6 @@ Daftar ini tidak lengkap. Tinjau daftar ini bersama tim Anda sebelum Anda menyia
 | Claude in Slack (beta) | Nonaktif. Claude menolak permintaan, meskipun admin mengaktifkan produk tersebut. |
 | Analitik: laporan pintar dan metrik kontribusi | Nonaktif. Analitik tertentu dinonaktifkan, terlepas dari pengaturan admin: laporan pintar Claude (di claude.ai/analytics/insights) dan metrik kontribusi Claude Code dari GitHub (beta, di claude.ai/analytics/claude-code). |
 | Claude Security (beta) | Nonaktif. Fitur beta, dinonaktifkan terlepas dari pengaturan admin. |
-| Tugas terjadwal cloud (pratinjau riset) | Nonaktif. Admin dapat mengaktifkannya untuk pengalaman Claude terpadu. |
 | Aplikasi Claude Design mandiri (sedang dihentikan) | Tidak didukung. Lihat [Dienkripsi dengan kunci Anthropic](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-anthropics-key). |
 
 ## Dienkripsi dengan kunci Anthropic
@@ -57,7 +57,7 @@ Fitur yang menyimpan data ini tetap tersedia, tetapi data tersebut tidak dienkri
 | Data | Detail |
 | ----- | ----- |
 | Data yang sudah ada sebelum penyiapan kunci | Ditulis sebelum [kunci Anda mulai berlaku](https://platform.claude.com/docs/id/manage-claude/cmek-how-it-works#when-your-key-takes-effect). |
-| Aplikasi Claude Design mandiri (sedang dihentikan) | Aplikasi Claude Design mandiri di claude.ai/design tidak didukung dengan CMEK, dan datanya mungkin tidak dienkripsi dengan kunci Anda. Aplikasi mandiri ini akan ditutup. Claude Design dalam percakapan dan tab **Artefak** dienkripsi dengan kunci Anda, sebagaimana tercantum di [Dienkripsi dengan kunci Anda](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-your-key). |
+| Aplikasi Claude Design mandiri (sedang dihentikan) | Aplikasi Claude Design mandiri di claude.ai/design tidak didukung dengan CMEK, dan datanya mungkin tidak dienkripsi dengan kunci Anda. Aplikasi mandiri ini akan ditutup. Konten Claude Design dalam percakapan dan tab **Artefak** dienkripsi dengan kunci Anda, sebagaimana tercantum di [Dienkripsi dengan kunci Anda](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-your-key). |
 | Preferensi pribadi dan Instruksi global Cowork | [Preferensi pribadi - bagian Instruksi untuk Claude](https://claude.ai/new#settings/account) dan Instruksi global Cowork. Keduanya diatur di tingkat akun dan dibagikan ke semua organisasi milik seorang pengguna. |
 | Data akun untuk pengguna di organisasi Anda | Mencakup nama, alamat email, dan foto profil. |
 | Catatan yang dipreservasi | Anthropic dapat mempreservasi catatan tertentu [dalam tiga kasus sempit](https://platform.claude.com/docs/id/manage-claude/cmek-data-retention#limited-preservation-outside-your-key). |

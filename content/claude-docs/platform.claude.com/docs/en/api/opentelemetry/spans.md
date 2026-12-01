@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/opentelemetry/spans
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: bee97aa0911b7492d577c3c34d045b744d16f2fde3626c1f3411ebfacbfa13ab
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: e0b96b5c307dbc4b62cfb2f3b8e4ae92dd5dc5183254d3cc5fc6e46318ac1f96
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Amazon Bedrock: beta

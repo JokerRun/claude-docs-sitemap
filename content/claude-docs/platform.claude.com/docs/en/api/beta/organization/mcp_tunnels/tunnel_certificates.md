@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 8074ce6421ba7c681cc1b7f2b82952951c7c8dde0cea1fa22f8ee02a8d3a4f01
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 69604c8d7009bbdd4a1232832be7714839acac035500afcc4eea2d946dc8b188
 ---
 
 ---
@@ -142,6 +142,8 @@ holds at most two non-archived certificates.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -421,6 +423,8 @@ Archived certificates are excluded unless `include_archived` is set.
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -667,6 +671,8 @@ Retrieve a single certificate registered on a tunnel by ID.
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -907,6 +913,8 @@ certificate is added.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

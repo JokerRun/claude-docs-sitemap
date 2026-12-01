@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/issuers/update
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: eabb05518fc138232712a98917c9dd95573854dbad49c05222b2de5f5b839097
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 77ffb464971a4246c24e31a7be364d31594516e63d7ef98d4f45fe36b8ec0b75
 ---
 
 ---
@@ -140,6 +140,8 @@ session.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

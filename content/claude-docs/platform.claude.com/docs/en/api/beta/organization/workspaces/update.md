@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/update
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 583c549f04c956ee6bea6b77daf504c2d0b63c89cb246502656acd79a8214ba0
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 33b1fe9b52885faacb700662d9a8ec37f7203ebcb704398eb87d53522a3b574b
 ---
 
 ---
@@ -129,6 +129,8 @@ Update Workspace
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -484,6 +486,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 
   In an organization managed through AWS or Google Cloud, the request would leave the Workspace with `inference_data_privacy.human_review` disabled and `inference_data_privacy.transcripts_storage` not set to External Storage. With human review disabled, the organization reviews its own flagged requests, and it receives them only in that storage.
 
+- `user_profile_cleared` (HTTP status 400)
+
+  Deleting a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
+
 - `user_profile_not_found` (HTTP status 400)
 
   The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
@@ -539,7 +545,7 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID \
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/batches
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 86217b168d4464cfcd4be4b59ad87c146e65701cac7bdbefcca4f26a0d6850f5
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: c21f3e62579c601dc1a73a8a10d1819686733911ab7ed0f66be6999b83034028
 ---
 
 ---
@@ -131,6 +131,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -4705,6 +4707,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -5043,6 +5047,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -5392,6 +5398,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -5722,6 +5730,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -5943,6 +5953,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

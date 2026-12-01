@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-sessions
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: ba26f6fa858f85a1773bf9707a563b0b985a0863a94b5a1f6feca02eaad1d310
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: cdb94c8270bb3980be7dddb4d351d0a2e46e669153186321b9031db0dcbb23c4
 ---
 
 ---
@@ -12,18 +12,25 @@ description: Daftarkan sesi yang dijalankan pengguna Anda di aplikasi dan agen C
 ---
 
 <Note>
-  Endpoint di halaman ini hanya tersedia untuk organisasi Claude Enterprise. Endpoint sesi lokal dan sesi jarak jauh sudah stabil untuk sesi Cowork, Claude Code, dan Claude for Microsoft 365. Cakupan untuk sesi di Claude Science, add-in Claude untuk Google Docs, Google Sheets, dan Google Slides, Claude in Chrome, serta Claude Tag masih dalam tahap beta. Endpoint ini bekerja dengan Compliance Access Key dan “scope” (cakupan) `read:compliance_user_data` yang sama seperti [endpoint chat, file, dan proyek](https://platform.claude.com/docs/id/manage-claude/compliance-content-data); tidak diperlukan kunci, cakupan, pengaturan, atau pembaruan klien baru. Lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access).
+  Endpoint di halaman ini hanya tersedia untuk organisasi Claude Enterprise, dan cakupan untuk beberapa produk masih dalam tahap beta. Lihat [Keluarga endpoint dan cakupan](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#endpoint-families-and-coverage).
 </Note>
 
 <Check>
-  **Cakupan yang diperlukan:** `read:compliance_user_data` pada Compliance Access Key.
+  **Cakupan yang diperlukan:** `read:compliance_user_data` pada Compliance Access Key. [Endpoint chat, file, dan proyek](https://platform.claude.com/docs/id/manage-claude/compliance-content-data) menggunakan kunci dan “scope” (cakupan) yang sama, sehingga tidak diperlukan kunci, cakupan, pengaturan, atau pembaruan klien baru. Lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access).
 
   **Prasyarat:** Tidak ada untuk mencantumkan sesi di seluruh organisasi. Untuk memfilter daftar sesi jarak jauh (sesi di cloud) ke pengguna tertentu, Anda memerlukan ID pengguna dari [Daftar pengguna organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#list-organization-users); daftar sesi lokal tidak memiliki filter pengguna.
 </Check>
 
-Endpoint di halaman ini menyediakan transkrip sesi dari organisasi Claude Enterprise Anda kepada peninjau kepatuhan. Transkrip tersebut mencakup sesi yang dijalankan pengguna Anda di aplikasi dan agen Claude (Cowork, Claude Code, Claude Science, Claude for Microsoft 365, add-in Claude untuk Google Docs, Google Sheets, dan Google Slides, Claude in Chrome, serta Claude Tag). Setiap sesi adalah satu percakapan dengan Claude; transkripnya adalah urutan prompt pengguna, respons asisten, serta panggilan alat dan hasilnya dalam percakapan tersebut. Endpoint ini mendukung ekspor “eDiscovery” (penemuan elektronik) dan penegakan “data loss prevention” (pencegahan kehilangan data), atau DLP.
+Endpoint di halaman ini menyediakan transkrip sesi dari organisasi Claude Enterprise Anda kepada peninjau kepatuhan. Transkrip tersebut mencakup sesi yang dijalankan pengguna Anda di aplikasi dan agen Claude (Cowork, Claude Code, Claude Science, Claude for Microsoft 365, add-in Claude untuk Google Docs, Google Sheets, dan Google Slides, Claude in Chrome, Claude Tag, serta pengalaman Projects baru). Setiap sesi adalah satu percakapan dengan Claude; transkripnya adalah urutan prompt pengguna, respons asisten, serta panggilan alat dan hasilnya dalam percakapan tersebut. Endpoint ini mendukung ekspor “eDiscovery” (penemuan elektronik) dan penegakan “data loss prevention” (pencegahan kehilangan data), atau DLP.
 
-Compliance API mengelompokkan sesi ke dalam dua keluarga endpoint berdasarkan tempat sesi tersebut berjalan: endpoint sesi lokal untuk sesi di mesin pengguna, dan endpoint sesi jarak jauh untuk sesi yang berjalan di cloud dalam lingkungan yang dikelola Anthropic atau, untuk Claude Tag, di pool runner yang di-hosting sendiri. Kedua keluarga bersifat hanya-baca, dan keduanya tidak tersedia untuk kunci Admin API (`sk-ant-admin01-...`): panggilan yang diautentikasi dengan kunci Admin API mengembalikan [403 Forbidden](https://platform.claude.com/docs/id/manage-claude/compliance-errors#403-forbidden).
+## Keluarga endpoint dan cakupan
+
+Compliance API mengelompokkan sesi ke dalam dua keluarga endpoint:
+
+* **Endpoint sesi lokal** mengembalikan sesi yang berjalan di mesin pengguna.
+* **Endpoint sesi jarak jauh** mengembalikan sesi yang berjalan di cloud dalam lingkungan yang dikelola Anthropic. Endpoint ini juga mengembalikan sesi Claude Tag yang berjalan di pool runner yang di-hosting sendiri serta sesi dalam pengalaman Projects baru, di mana pun sesi tersebut berjalan.
+
+Kedua keluarga bersifat hanya-baca. Keduanya tidak tersedia untuk kunci Admin API (`sk-ant-admin01-...`): panggilan yang diautentikasi dengan kunci tersebut mengembalikan [403 Forbidden](https://platform.claude.com/docs/id/manage-claude/compliance-errors#403-forbidden).
 
 Tabel berikut memetakan setiap produk, beserta tempat produk tersebut berjalan, ke keluarga endpoint yang mengembalikan sesinya dan nilai `product_surface` yang mengidentifikasinya dalam respons.
 
@@ -37,13 +44,16 @@ Tabel berikut memetakan setiap produk, beserta tempat produk tersebut berjalan, 
 | Claude in Chrome (chat bawaan ekstensi browser), berjalan di mesin pengguna | Endpoint sesi lokal | `claude_in_chrome` |
 | Sesi Cowork yang berjalan di cloud dalam lingkungan yang dikelola Anthropic, termasuk sesi yang dimulai di claude.ai web atau seluler dan eksekusi tugas terjadwal Cowork di cloud | Endpoint sesi jarak jauh (`/v1/compliance/apps/sessions/remote`) | `cowork_remote` |
 | Sesi [Claude Tag](https://claude.com/docs/claude-tag/overview) yang dimulai di Slack, berjalan di cloud dalam lingkungan yang dikelola Anthropic atau di pool runner yang di-hosting sendiri | Endpoint sesi jarak jauh | `claude_tag` |
+| Sesi dalam [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience) (percakapan proyek dan thread-nya) | Endpoint sesi jarak jauh | `claude_projects` |
+
+Cakupan sudah stabil untuk sesi Cowork (lokal dan jarak jauh), sesi Claude Code, dan sesi Claude for Microsoft 365. Cakupan untuk setiap produk lain dalam tabel masih dalam tahap beta.
 
 `office_agents` saja tidak menunjukkan dari aplikasi mana sesi berasal, dan sesi tersebut dapat berasal dari Claude for Microsoft 365 atau add-in Google. Lihat deskripsi `product_surface` di bagian [Sesi di mesin pengguna](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-local-sessions).
 
 Perekaman sesi lokal terkait dengan diaktifkannya Compliance API untuk organisasi Anda dan berlaku selama pengguna masuk dengan akun Claude Enterprise mereka. Endpoint sesi tidak mengembalikan hal-hal berikut:
 
-* Sesi Claude Code yang diautentikasi dengan kunci API Claude Console, atau dijalankan melalui platform cloud pihak ketiga seperti Amazon Bedrock, Google Cloud, atau Microsoft Foundry.
-* [Sesi cloud Claude Code](https://code.claude.com/docs/id/claude-code-on-the-web) (termasuk [tugas terjadwal cloud Claude Code](https://code.claude.com/docs/id/routines)), yang berjalan di infrastruktur cloud alih-alih di mesin pengguna. Sesi cloud ini bukan sesi jarak jauh, meskipun keduanya berjalan di cloud; endpoint sesi jarak jauh hanya mengembalikan sesi Cowork dan Claude Tag.
+* Sesi Claude Code yang diautentikasi dengan kunci API pengembang Claude Console, atau dijalankan melalui platform cloud pihak ketiga seperti Amazon Bedrock, Claude Models on Google Cloud (Google managed), atau Microsoft Foundry.
+* [Sesi cloud Claude Code](https://code.claude.com/docs/id/claude-code-on-the-web) (termasuk [tugas terjadwal cloud Claude Code](https://code.claude.com/docs/id/routines)), yang berjalan di infrastruktur cloud alih-alih di mesin pengguna. Sesi cloud ini bukan sesi jarak jauh, meskipun keduanya berjalan di cloud, kecuali jika sesi tersebut termasuk dalam proyek di [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience). Endpoint sesi jarak jauh hanya mengembalikan sesi dari Cowork, Claude Tag, dan pengalaman Projects baru.
 * Sesi lokal dari produk selain Cowork dan Claude Code di organisasi yang mengaktifkan [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness). Di organisasi tersebut, endpoint sesi lokal hanya mengembalikan sesi Cowork dan Claude Code, dan konten sesi yang direkam disimpan selama 30 hari.
 * Sesi lokal yang dikenai [“zero data retention” (retensi data nol), atau ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope). Sesi ini dikecualikan dari hasil daftar, dan endpoint pengambilan serta messages mengembalikan 404 untuk sesi tersebut.
 
@@ -55,7 +65,7 @@ Anthropic merekomendasikan Compliance API untuk mengambil konten sesi. Tabel ber
 | Penyiapan | Bekerja dengan Compliance Access Key Anda yang sudah ada | Bekerja dengan Compliance Access Key Anda yang sudah ada | Admin mengonfigurasi endpoint OTLP dan pengaturan perekaman konten |
 | Infrastruktur | Di-hosting oleh Anthropic | Di-hosting oleh Anthropic | Anda menjalankan kolektor dan penyimpanan |
 | Prefiks ID | `clls_` | `cse_` | T/A |
-| Nilai `product_surface` | `cowork`, `claude_code`, `claude_science`, `claude_in_chrome`, dan nilai yang diawali dengan `office_agents` | `cowork_remote`, `claude_tag` | T/A |
+| Nilai `product_surface` | `cowork`, `claude_code`, `claude_science`, `claude_in_chrome`, dan nilai yang diawali dengan `office_agents` | `cowork_remote`, `claude_tag`, `claude_projects` | T/A |
 | Retensi | 6 tahun secara default, atau periode retensi percakapan kustom organisasi Anda jika periode terbatas ditetapkan; 30 hari di organisasi yang mengaktifkan kesiapan HIPAA; disimpan oleh Anthropic | Tidak ada periode default; lihat [Retensi dan penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retention-and-deletion); disimpan oleh Anthropic | Infrastruktur Anda, kebijakan Anda |
 | Prompt pengguna dan respons asisten | Ya | Ya | Ya, tergantung pengaturan perekaman konten |
 | Input alat | Dipotong menjadi 10.000 byte per input secara default; hingga sekitar 1 MiB atas permintaan | Dipotong menjadi 10.000 byte per input secara default; hingga sekitar 1 MiB atas permintaan | Ringkasan yang dipotong |
@@ -128,7 +138,7 @@ curl --fail-with-body -sS -G \
 
 Hasil diurutkan dalam urutan kronologis terbalik (terbaru terlebih dahulu) berdasarkan `created_at`, dengan nilai yang sama diurutkan menurut urutan tetap di sisi server, dan dibatasi hingga `limit` hasil untuk setiap respons (default 100, maksimum 500). Endpoint ini melakukan paginasi hanya ke depan dengan token `page` dan `next_page` (lihat [Memaginasi hasil](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed#paginate-results)): teruskan nilai `next_page` dari respons sebagai parameter kueri `page` pada permintaan berikutnya, dan berhenti ketika `next_page` bernilai `null`. Respons tidak memiliki field `has_more`. Selesaikan penelusuran daftar dalam 24 jam sejak memulainya; kursor daftar yang lebih lama masih diterima tetapi dievaluasi ulang terhadap batas retensi saat ini, sehingga sesi yang aktivitas tertua yang masih disimpannya akan segera melewati periode retensi dapat terlewati.
 
-Dalam setiap objek sesi, `user.id` selalu diisi dan tetap ada setelah penghapusan akun; `user.email_address` bernilai `null` ketika akun pengguna telah dihapus atau pengguna tidak lagi menjadi anggota organisasi yang dapat dibaca oleh kunci Anda. `workspace_id` bernilai `null` ketika sesi tidak dikaitkan dengan workspace. Satu sesi lokal sesuai dengan satu ID sesi klien: membuka percakapan baru di klien, atau menghapus konteksnya, akan memulai catatan sesi baru. Untuk Claude Science, daftar juga dapat menyertakan sesi terpisah untuk pekerjaan latar belakang aplikasi itu sendiri (misalnya, memberi nama percakapan; pada versi aplikasi yang lebih baru juga jalur peninjau dan delegasinya), dan pada versi aplikasi yang lebih lama sebagian pekerjaan latar belakang tersebut muncul sebagai pesan tambahan di dalam transkrip percakapan itu sendiri. Percakapan Claude Science yang berlanjut melewati beberapa pembaruan aplikasi muncul sebagai dua sesi. Perilaku ini memang diharapkan. Perlakukan nilai `id` sebagai string buram; formatnya dapat berubah tanpa pemberitahuan.
+Dalam setiap objek sesi, `user.id` selalu diisi dan tetap ada setelah penghapusan akun. `user.email_address` bernilai `null` ketika akun pengguna telah dihapus atau pengguna tidak lagi menjadi anggota organisasi yang dapat dibaca oleh kunci Anda. `workspace_id` bernilai `null` ketika sesi tidak dikaitkan dengan workspace. Satu sesi lokal sesuai dengan satu ID sesi klien: membuka percakapan baru di klien, atau menghapus konteksnya, akan memulai catatan sesi baru. Untuk Claude Science, daftar juga dapat menyertakan sesi terpisah untuk pekerjaan latar belakang aplikasi itu sendiri, seperti memberi nama percakapan. Pada versi aplikasi yang lebih baru, pekerjaan tersebut mencakup jalur peninjau dan delegasi. Pada versi aplikasi yang lebih lama, sebagian pekerjaan tersebut muncul sebagai pesan tambahan di dalam transkrip percakapan itu sendiri. Percakapan Claude Science yang berlanjut melewati beberapa pembaruan aplikasi muncul sebagai dua sesi. Perilaku ini memang diharapkan. Perlakukan nilai `id` sebagai string buram; formatnya dapat berubah tanpa pemberitahuan.
 
 Untuk Claude for Microsoft 365 dan add-in Claude untuk Google Docs, Google Sheets, dan Google Slides, penghapusan percakapan di add-in hanya terjadi di klien, sehingga tidak tercermin di API: sesi lokal tidak memiliki field `deleted_at`, dan sesi tetap tercantum hingga retensi menghapusnya.
 
@@ -173,7 +183,7 @@ Endpoint messages mengembalikan transkrip sesi, yang direkonstruksi dari panggil
 * Gambar, PDF, dan blok biner atau terstruktur lainnya tidak dikembalikan. Masing-masing muncul sebagai blok `text` yang berbunyi `[<block type> content not shown]` (misalnya, `[image content not shown]`) dengan `truncated` diatur ke `true`. Item non-teks di dalam hasil alat, seperti hasil [pencarian web](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool) atau output dari [alat eksekusi kode](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool), diganti dengan satu entri `[N non-text item(s) not shown]`, dan `truncated` pada blok hasil alat bernilai `true`. Panggilan alat yang sesuai, dengan kueri pencarian atau kode dalam `input`-nya, tetap dikembalikan.
 * Metadata sitasi pada blok `text`, seperti sitasi sumber pada jawaban yang memanfaatkan hasil pencarian web, dihilangkan. Teksnya sendiri dikembalikan, dan blok tersebut memiliki `truncated` yang diatur ke `true`.
 
-File instruksi proyek seperti `CLAUDE.md` muncul sebagai konten peran pengguna biasa. Konten skill muncul ketika klien mengirimkannya sebagai konten pesan dan tidak dibedakan dari teks pengguna lainnya. Untuk ringkasan cakupan, lihat [FAQ Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-faq#data-coverage-and-retention); untuk tabel yang membandingkan sesi lokal dengan sesi jarak jauh dan logging OpenTelemetry, lihat pendahuluan halaman ini.
+File instruksi proyek seperti `CLAUDE.md` muncul sebagai konten peran pengguna biasa. Konten skill muncul ketika klien mengirimkannya sebagai konten pesan dan tidak dibedakan dari teks pengguna lainnya. Untuk ringkasan cakupan, lihat [FAQ Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-faq#data-coverage-and-retention); untuk tabel yang membandingkan sesi lokal dengan sesi jarak jauh dan logging OpenTelemetry, lihat [Keluarga endpoint dan cakupan](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#endpoint-families-and-coverage).
 
 ```bash cURL
 curl --fail-with-body -sS \
@@ -378,21 +388,63 @@ Sebuah sesi dimiliki oleh pengguna atau agen, tidak pernah keduanya. Untuk sesi 
 
 Setiap eksekusi tugas terjadwal Cowork di cloud berlangsung dalam sesi yang memiliki pemilik yang sama dengan tugas tersebut. Ketika pengguna membuat tugas di Cowork, sesi-sesi tersebut dimiliki oleh pengguna: `user` mengidentifikasi pengguna tersebut, dan `agent_id` serta `started_by_user` bernilai `null`. Filter `user_ids[]` yang menyebutkan pengguna tersebut mencocokkan sesi-sesi ini. Sebuah eksekusi dapat memulai sesi baru atau melanjutkan sesi yang sudah ada. Ketika eksekusi melanjutkan sesi yang sudah ada, `created_at` sesi tersebut adalah waktu sesi dimulai, bukan waktu eksekusi berlangsung. Tidak ada field sesi yang menandai sesi sebagai eksekusi terjadwal atau memuat nama atau jadwal tugas.
 
-`claude_project_id` adalah ID [proyek](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#retrieve-projects-and-attachments) claude.ai tempat sesi tersebut berada (awalan `claude_proj_`), atau `null` ketika sesi tidak berada dalam proyek.
+`claude_project_id` adalah ID [proyek](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#retrieve-projects-and-attachments) claude.ai tempat sesi tersebut berada (awalan `claude_proj_` atau, dalam pengalaman Projects baru, `chan_`), atau `null` ketika sesi tidak berada dalam proyek.
 
 `status` adalah salah satu dari `pending`, `active`, `paused`, `archived`, atau `failed`. Sebuah sesi berstatus `pending` selama sedang disiapkan; sesi `pending` belum memiliki transkrip, dan endpoint messages mengembalikan 404 untuknya hingga penyiapan selesai. Sesi yang telah dihapus tidak pernah dikembalikan.
 
-`product_surface` (string atau `null`) mengidentifikasi produk yang membuat sesi. Endpoint ini saat ini mengembalikan sesi dengan salah satu dari dua nilai `product_surface`. `cowork_remote` untuk sesi Cowork di cloud, termasuk sesi yang dimulai di claude.ai web atau seluler dan eksekusi tugas terjadwal Cowork di cloud. `claude_tag` untuk sesi Claude Tag yang dimulai di Slack.
+`product_surface` (string atau `null`) mengidentifikasi produk yang membuat sesi. `claude_projects` untuk sesi dalam pengalaman Projects baru. Lihat [Mencantumkan sesi proyek](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#list-a-projects-sessions). `cowork_remote` untuk sesi Cowork di cloud, termasuk sesi yang dimulai di claude.ai web atau seluler dan eksekusi tugas terjadwal Cowork di cloud. `claude_tag` untuk sesi Claude Tag yang dimulai di Slack.
 
-Untuk mengambil chat dalam pengalaman Claude terpadu, termasuk bagian yang berjalan di cloud, gunakan endpoint chat ([Mendapatkan pesan chat](https://platform.claude.com/docs/id/api/compliance/apps/chats/messages/list)), bukan endpoint sesi jarak jauh. Daftar sesi jarak jauh juga mengembalikan sesi tempat chat tersebut berlanjut, sebagai `cowork_remote`, sehingga ekspor chat dan sesi jarak jauh sekaligus akan memuat pekerjaan tersebut dua kali.
+Untuk mengambil chat dalam pengalaman Claude terpadu, termasuk bagian yang berjalan di cloud, gunakan endpoint chat ([Mendapatkan pesan chat](https://platform.claude.com/docs/id/api/compliance/apps/chats/messages/list)). Daftar sesi jarak jauh juga mengembalikan sesi tempat chat tersebut berlanjut, sebagai `cowork_remote`, sehingga ekspor chat dan sesi jarak jauh sekaligus akan memuat sebagian besar pekerjaan tersebut dua kali. Masing-masing dapat memuat konten yang tidak dimuat oleh yang lain, jadi simpan kedua catatan tersebut. Misalnya, pesan pengguna dalam sesi jarak jauh tidak menyertakan file yang dilampirkan atau teks panjang yang ditempelkan, dan biasanya tidak menunjukkan bahwa file atau teks tersebut ada. Chat mencantumkannya di `files`. Untuk konten yang tidak disertakan chat, lihat [Apa yang tidak dikembalikan oleh pesan chat](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#what-chat-messages-do-not-return).
 
 <Note>
   **Bangun handler yang kompatibel ke depan.** Teruskan nilai `status` dan `product_surface` yang tidak dikenali, dan abaikan field yang tidak diharapkan oleh handler Anda, sehingga integrasi Anda tetap berfungsi saat status dan permukaan produk baru dirilis.
 </Note>
 
+### Mencantumkan sesi proyek
+
+Dalam [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience), percakapan proyek dan setiap thread-nya berjalan sebagai satu atau beberapa sesi jarak jauh. Pada masing-masing sesi tersebut, `product_surface` bernilai `claude_projects` dan `claude_project_id` adalah ID proyek. `user` mengidentifikasi pemilik proyek, dan `agent_id` bernilai `null`. Thread yang berjalan di mesin pengguna juga dapat dikembalikan sebagai sesi lokal, dan tidak ada field yang menautkan keduanya.
+
+Daftar sesi jarak jauh mengembalikan sesi-sesi ini. Tanpa filter proyek, daftar tersebut tidak menyertakan sesi yang dimulai sebelum Compliance API mencakup proyek-proyek ini untuk organisasi Anda, jadi gunakan filter untuk mencantumkan sesi tersebut. Dengan atau tanpa filter, daftar tersebut tidak mengembalikan sesi yang dimulai sebelum 12 November 2026.
+
+Untuk mencantumkan hanya sesi dari proyek tertentu, berikan 1–10 nilai `project_ids[]`. Filter ini hanya menerima ID proyek dalam pengalaman Projects baru (`is_coordinated` bernilai `true`), yang dapat Anda peroleh dari [Mencantumkan proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/list). Permintaan harus mencakup tepat satu organisasi: jika kunci Anda dapat membaca beberapa organisasi, berikan `organization_uuid` proyek sebagai satu-satunya nilai `organization_ids[]`. Anda tidak dapat menggabungkan filter ini dengan `user_ids[]`. Filter ini menerima proyek yang secara keseluruhan memuat hingga 5.000 sesi. Permintaan yang melanggar salah satu aturan ini mengembalikan 400. Lihat [Filter proyek tidak valid](https://platform.claude.com/docs/id/manage-claude/compliance-errors#invalid-project-filter). Permintaan berikut mencantumkan sesi dari satu proyek.
+
+```bash cURL
+curl --fail-with-body -sS -G \
+  "https://api.anthropic.com/v1/compliance/apps/sessions/remote" \
+  -H "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  --data-urlencode "organization_ids[]=91012d09-e48b-438e-a489-1bebfd8fa6f9" \
+  --data-urlencode "project_ids[]=chan_01Hq7ZkXw3Tn5vB8mRc2LdPy"
+```
+
+```json Response
+{
+  "data": [
+    {
+      "id": "cse_01RmTvWxYzAbCdEfGhJkMnP8",
+      "organization_uuid": "91012d09-e48b-438e-a489-1bebfd8fa6f9",
+      "user": {
+        "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
+        "email_address": "user@example.com"
+      },
+      "agent_id": null,
+      "started_by_user": null,
+      "status": "active",
+      "created_at": "2026-12-01T16:20:11Z",
+      "updated_at": "2026-12-01T16:42:57Z",
+      "product_surface": "claude_projects",
+      "claude_project_id": "chan_01Hq7ZkXw3Tn5vB8mRc2LdPy"
+    }
+  ],
+  "next_page": null
+}
+```
+
+Filter ini mengembalikan eksekusi tugas terjadwal yang berlangsung di percakapan proyek atau di sebuah thread. Filter ini tidak mengembalikan eksekusi yang memiliki sesinya sendiri. Kecuali thread di mesin pengguna, filter ini tidak mengembalikan sesi yang dimulai oleh salah satu sesi proyek untuk pengguna. `chats_count` proyek juga tidak menghitungnya.
+
 ### Mengambil transkrip sesi jarak jauh
 
-Endpoint messages mengembalikan transkrip sesi: prompt pengguna, respons asisten, serta panggilan alat dan hasilnya. Blok thinking dan gambar tidak disertakan. Untuk ringkasan cakupan, lihat [FAQ Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-faq#data-coverage-and-retention); untuk tabel yang membandingkan sesi jarak jauh dengan sesi lokal dan logging OpenTelemetry Cowork, lihat pengantar halaman ini.
+Endpoint messages mengembalikan transkrip sesi: prompt pengguna, respons asisten, serta panggilan alat dan hasilnya. Blok thinking dan gambar tidak disertakan. Untuk ringkasan cakupan, lihat [FAQ Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-faq#data-coverage-and-retention); untuk tabel yang membandingkan sesi jarak jauh dengan sesi lokal dan logging OpenTelemetry Cowork, lihat [Keluarga endpoint dan cakupan](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#endpoint-families-and-coverage).
 
 ```bash cURL
 curl --fail-with-body -sS \
@@ -468,9 +520,24 @@ Endpoint sesi bersifat hanya-baca; sesi lokal dan jarak jauh tidak dapat dihapus
 
 Transkrip sesi jarak jauh (seperti Cowork di cloud) tidak memiliki periode retensi default. Sesi di cloud yang dimulai Claude dari chat dihapus bersama chat, termasuk ketika periode retensi percakapan kustom organisasi Anda menghapus chat tersebut.
 
+Menghapus tugas terjadwal juga menghapus sesi yang dimulai oleh eksekusinya. Lihat [Batasan untuk tugas terjadwal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#limits-for-scheduled-tasks).
+
+Ketika pengguna menghapus proyek dalam [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience), sesi dari percakapan proyek dan thread-nya ikut dihapus bersama proyek tersebut.
+
 Transkrip sesi Claude Tag juga tidak memiliki periode retensi default. Transkrip tersebut dihapus ketika [channel dihapus dari Claude Tag](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#remove-a-channel), ketika channel dihapus di Slack, ketika workspace Slack atau Enterprise Grid diputuskan koneksinya, dan ketika aplikasi Slack di-uninstall dari workspace. Menghapus instalasi tingkat organisasi dari Enterprise Grid tidak menghapusnya. Ekspor transkrip Claude Tag apa pun yang harus Anda simpan sebelum Anda menghapus channel atau memutuskan koneksi workspace.
 
 Endpoint sesi jarak jauh tidak lagi mengembalikan sesi setelah sesi tersebut dihapus, dan transkripnya tidak dapat dipulihkan melalui Compliance API. Untuk mempelajari bagaimana retensi sesi berdampingan dengan pengaturan retensi Anthropic lainnya, lihat [API dan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention).
+
+## Batasan untuk tugas terjadwal
+
+Daftar sesi jarak jauh mengembalikan eksekusi tugas terjadwal Cowork di cloud, termasuk tugas yang dibuat pengguna dalam pengalaman Claude terpadu. Batasan berikut berlaku:
+
+* **Tugas Claude Code:** Daftar tidak mengembalikan eksekusi [tugas terjadwal cloud Claude Code](https://code.claude.com/docs/id/routines), kecuali eksekusi tersebut berlangsung di percakapan atau thread proyek dalam pengalaman Projects baru. Lihat [Mencantumkan sesi proyek](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#list-a-projects-sessions). Pengguna membuat tugas tersebut, misalnya, dengan menambahkan repositori, pemicu peristiwa GitHub, atau pemicu API di formulir tugas terjadwal.
+* **Mengelola tugas:** Tidak ada endpoint Compliance API yang mencantumkan, mengambil, atau menghapus tugas terjadwal.
+* **Perubahan pada tugas:** [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) tidak mencatat saat pengguna membuat, mengedit, atau menghapus tugas.
+* **Tugas yang dihapus:** Ketika pengguna menghapus tugas, sesi yang dimulai oleh eksekusinya dihapus dan tidak dapat dipulihkan melalui Compliance API. Activity Feed tidak mencatat penghapusan tersebut.
+
+Pengguna dapat menghapus tugas kapan saja, jadi ekspor secara berkala transkrip yang harus Anda simpan.
 
 ## Langkah selanjutnya
 

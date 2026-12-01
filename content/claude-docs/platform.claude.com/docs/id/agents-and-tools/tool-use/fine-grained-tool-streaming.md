@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/fine-grained-tool-streaming
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 48786c82eb93e1bfe7eb5d2952c88d470b698ca4949645b90dc3b4364725352d
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 389e54841708d8ee3fb25c39fdda0aa126fcfdeb770eb851c19877d357ad4b47
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable

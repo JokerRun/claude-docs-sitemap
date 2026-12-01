@@ -1,0 +1,345 @@
+---
+source: platform
+url: https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: adc391719aaa61397344165b6b39838b5430d710601c2580088f0254cce9cbfe
+---
+
+---
+title: Mengelola profil pengguna
+url: https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles
+description: Periksa apakah Anthropic telah membatasi atau memblokir salah satu pelanggan akhir Anda, perbarui profil pengguna ketika detail pelanggan akhir berubah, dan hapus profil pengguna.
+---
+
+Setelah Anda [membuat profil pengguna untuk setiap pelanggan akhir](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#create-a-profile-for-each-end-customer), Anda dapat memeriksa apakah Anthropic telah membatasi atau memblokir salah satu dari mereka. Anda juga dapat memperbarui profil pengguna ketika detail pelanggan akhir berubah. Anda dapat menghapus profil pengguna tersebut ketika mereka pergi atau meminta Anda menghapus data mereka.
+
+## Sebelum Anda memulai
+
+Anda memerlukan dua hal:
+
+* **ID profil pengguna:** ID `uprof_` yang Anda simpan saat membuat profil pengguna. Contoh-contoh di halaman ini membacanya dari sebuah variabel.
+* **Kredensial untuk organisasi yang membuat profil pengguna:** Gunakan kredensial yang Anda gunakan untuk membuat profil pengguna (lihat [Membuat profil pengguna dan mengatribusikan permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#before-you-begin)).
+
+## Periksa apakah Anthropic telah membatasi atau memblokir sebuah profil pengguna
+
+Anthropic dapat membatasi atau memblokir salah satu pelanggan akhir Anda. “Enforcement action” (tindakan penegakan, selanjutnya disebut “tindakan”) adalah pembatasan atau pemblokiran pada profil pengguna milik pelanggan akhir tersebut. Selama sebuah tindakan terbuka, Anthropic menolak sebagian atau seluruh permintaan inferensi yang membawa ID profil pengguna tersebut. Permintaan pelanggan akhir Anda yang lain tidak terpengaruh.
+
+* **Pembatasan** membatasi cara Anthropic melayani pelanggan akhir hingga pembatasan tersebut berakhir, dan sebagian permintaan mereka mungkin masih berhasil.
+* **Pemblokiran** berarti Anthropic telah berhenti melayani pelanggan akhir di tempat pemblokiran tersebut berlaku dan tidak berencana melayani mereka di sana lagi. Pemblokiran tidak memiliki tanggal berakhir, dan mereka tidak dapat mencabutnya.
+
+### Temukan profil pengguna yang memiliki tindakan terbuka
+
+Ada dua cara untuk memeriksa:
+
+* **Satu profil pengguna:** Ambil profil pengguna tersebut dengan [`GET /v1/user_profiles/{id}`](https://platform.claude.com/docs/id/api/user_profiles/retrieve).
+* **Setiap profil pengguna yang memiliki tindakan terbuka:** [Tampilkan daftar profil pengguna Anda](https://platform.claude.com/docs/id/api/user_profiles/list) dengan `enforcement_status[]=restricted` dan `enforcement_status[]=banned`.
+
+Respons daftar mungkin tidak berisi profil pengguna sama sekali atau berisi lebih sedikit profil pengguna daripada `limit` sebelum daftar berakhir, jadi terus minta halaman berikutnya hingga `next_page` bernilai `null`.
+
+Untuk mengetahui kapan sebuah tindakan dibuka atau berakhir, tampilkan daftar profil pengguna Anda secara berkala. Bandingkan `enforcement_status` dan `enforcement_actions` dengan apa yang Anda lihat terakhir kali. Jika sebuah profil pengguna keluar dari daftar, profil pengguna tersebut tidak memiliki tindakan terbuka atau telah dihapus. Jangan mengandalkan `updated_at` untuk mendeteksi perubahan, karena perubahan pada field-field ini tidak selalu memperbaruinya.
+
+Anthropic tidak mengirimkan event webhook untuk perubahan ini.
+
+### Baca field penegakan
+
+Setiap profil pengguna dalam respons pembuatan, pengambilan, pembaruan, atau daftar membawa dua field, `enforcement_status` dan `enforcement_actions`. Jika sebuah respons tidak memiliki satu pun dari keduanya, lihat [Jika field penegakan tidak ada](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#if-the-enforcement-fields-are-missing). Di Claude Platform on AWS, field-field tersebut tidak melaporkan tindakan (lihat [Jika Anda menggunakan Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#if-you-use-claude-platform-on-aws)).
+
+Anthropic yang menetapkan kedua field tersebut, sehingga jika permintaan pembuatan atau pembaruan menyertakan salah satunya, API mengembalikan `400`.
+
+Contoh berikut menunjukkan kedua field ini pada profil pengguna yang diambil dan menghilangkan sebagian besar field lainnya:
+
+```json
+{
+  "type": "user_profile",
+  "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+  "enforcement_status": "restricted",
+  "enforcement_actions": [
+    {
+      "type": "restriction",
+      "id": "enac_011CZkZEq4TnWb7xLfRgPm2v",
+      "reason": "fraud_or_abuse",
+      "action": null,
+      "opened_at": "2026-10-02T19:30:00Z",
+      "expires_at": null
+    }
+  ]
+}
+```
+
+`enforcement_status` merangkum tindakan yang terbuka dalam satu nilai:
+
+* `unrestricted`: Tidak ada tindakan yang terbuka.
+* `restricted`: Setidaknya satu tindakan terbuka dan tidak ada satu pun yang merupakan pemblokiran.
+* `banned`: Sebuah pemblokiran sedang terbuka.
+
+`enforcement_status` terpisah dari `external_user_details.account_status`, yang mencatat keputusan Anda sendiri tentang akun tersebut.
+
+`enforcement_actions` mencantumkan tindakan yang terbuka dan kosong jika tidak ada. Sebuah tindakan keluar dari daftar setelah berakhir, jadi jika Anda memerlukan riwayat, simpan tindakan yang Anda baca. Setiap tindakan memiliki field berikut:
+
+* `type`: `restriction` atau `ban`.
+* `id`: ID tindakan, yang diawali dengan `enac_`.
+* `reason`: Alasan Anthropic membuka tindakan tersebut. Nilainya salah satu dari `unsupported_region`, `fraud_or_abuse`, `high_harm`, `usage_policy_violation`, `account_compromise`, atau `unspecified`.
+* `action`: Apa yang dapat dilakukan pelanggan akhir untuk mencabut tindakan tersebut. Nilainya selalu `null`.
+* `opened_at`: Kapan Anthropic membuka tindakan tersebut.
+* `expires_at`: Kapan tindakan tersebut berakhir dengan sendirinya. Nilainya `null` jika tindakan tersebut tidak memiliki tanggal berakhir.
+
+Anthropic dapat menambahkan nilai ke field-field ini, jadi pastikan kode Anda dapat menangani [nilai yang tidak dikenalinya](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#if-a-field-has-a-value-that-you-dont-recognize).
+
+## Perbarui profil pengguna
+
+Perbarui profil pengguna ketika detail atau status akun pelanggan akhir berubah, misalnya ketika perusahaan melakukan rebranding atau Anda menangguhkan akun. [`POST /v1/user_profiles/{id}`](https://platform.claude.com/docs/id/api/user_profiles/update) hanya mengubah field yang Anda kirim:
+
+* `name` dan [`access_type`](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#decide-who-gets-a-profile) menggantikan nilai yang tersimpan.
+* Setiap field yang Anda kirim di [`external_user_details`](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#what-to-tell-anthropic-about-an-end-customer) menggantikan nilai yang tersimpan. Anda tidak dapat mengosongkan nilai, karena API menolak `null` dengan `400`.
+* `metadata` digabungkan per kunci. Kunci yang Anda kirim menimpa nilai yang tersimpan, string kosong menghapus kunci tersebut, dan kunci yang tidak Anda kirim tetap seperti semula.
+
+Contoh cURL di halaman ini mengirim token akses, seperti token [workload identity federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#authenticate-from-your-workload), dari `ANTHROPIC_AUTH_TOKEN`. Karena variabel tersebut lebih diutamakan daripada variabel lingkungan federasi dan profil federasi, tetapkan variabel itu hanya di shell tempat Anda menjalankan contoh-contoh tersebut.
+
+Contoh berikut menandai akun sebagai ditangguhkan dan menghapus kunci metadata `trial_cohort`:
+
+<CodeGroup>
+  ```bash cURL
+  curl "https://api.anthropic.com/v1/user_profiles/$PROFILE_ID" \
+    -H "Authorization: Bearer $ANTHROPIC_AUTH_TOKEN" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "content-type: application/json" \
+    -d '{
+      "external_user_details": {"account_status": "suspended"},
+      "metadata": {"trial_cohort": ""}
+    }'
+  ```
+
+  ```bash CLI
+  ant user-profiles update \
+    --user-profile-id "$PROFILE_ID" \
+    --external-user-details '{account_status: suspended}' \
+    --metadata '{trial_cohort: ""}'
+  ```
+
+  ```python Python
+  client = anthropic.Anthropic()
+
+  profile = client.user_profiles.update(
+      profile_id,
+      external_user_details={"account_status": "suspended"},
+      metadata={"trial_cohort": ""},
+  )
+
+  print(profile)
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic();
+
+  const profile = await client.userProfiles.update(profileId, {
+    external_user_details: { account_status: "suspended" },
+    metadata: { trial_cohort: "" }
+  });
+
+  console.log(profile);
+  ```
+
+  ```csharp C#
+  AnthropicClient client = new();
+
+  var profile = await client.UserProfiles.Update(profileId, new()
+  {
+      ExternalUserDetails = new()
+      {
+          AccountStatus = UserProfileExternalUserAccountStatus.Suspended
+      },
+      Metadata = new Dictionary<string, string> { ["trial_cohort"] = "" }
+  });
+
+  Console.WriteLine(profile);
+  ```
+
+  ```go Go
+  client := anthropic.NewClient()
+
+  profile, err := client.UserProfiles.Update(
+  	context.Background(),
+  	profileID,
+  	anthropic.UserProfileUpdateParams{
+  		ExternalUserDetails: anthropic.UserProfileExternalUserDetailsParams{
+  			AccountStatus: anthropic.UserProfileExternalUserAccountStatusSuspended,
+  		},
+  		Metadata: map[string]string{"trial_cohort": ""},
+  	},
+  )
+  if err != nil {
+  	log.Fatal(err)
+  }
+
+  fmt.Println(profile)
+  ```
+
+  ```java Java
+  import com.anthropic.core.JsonValue;
+  import com.anthropic.models.userprofiles.UserProfileExternalUserAccountStatus;
+  import com.anthropic.models.userprofiles.UserProfileExternalUserDetailsParams;
+  import com.anthropic.models.userprofiles.UserProfileUpdateParams;
+
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+      var params = UserProfileUpdateParams.builder()
+          .userProfileId(profileId)
+          .externalUserDetails(UserProfileExternalUserDetailsParams.builder()
+              .accountStatus(UserProfileExternalUserAccountStatus.SUSPENDED)
+              .build())
+          .metadata(UserProfileUpdateParams.Metadata.builder()
+              .putAdditionalProperty("trial_cohort", JsonValue.from(""))
+              .build())
+          .build();
+      var profile = client.userProfiles().update(params);
+
+      IO.println(profile);
+  }
+  ```
+
+  ```php PHP
+  $client = new Client();
+
+  $profile = $client->userProfiles->update(
+      $profileId,
+      externalUserDetails: ['accountStatus' => 'suspended'],
+      metadata: ['trial_cohort' => ''],
+  );
+
+  echo json_encode($profile, JSON_PRETTY_PRINT), PHP_EOL;
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new
+
+  profile = client.user_profiles.update(
+    profile_id,
+    external_user_details: { account_status: :suspended },
+    metadata: { trial_cohort: "" }
+  )
+
+  puts profile
+  ```
+</CodeGroup>
+
+## Hapus profil pengguna
+
+[`DELETE /v1/user_profiles/{id}`](https://platform.claude.com/docs/id/api/user_profiles/delete) menghapus profil pengguna beserta detail yang Anda berikan untuknya, termasuk `name`, `external_user_details`, dan `metadata`. Operasi ini tidak menghapus catatan kepercayaan dan keamanan yang disimpan Anthropic tentang ID profil pengguna tersebut. Anda dapat menghapus profil pengguna di Claude API dan Claude Platform on AWS.
+
+Hapus profil pengguna ketika pelanggan akhir menutup akunnya atau meminta Anda menghapus datanya:
+
+* **Pelanggan pergi:** Berhentilah mengirim ID profil pengguna pada permintaan mereka, lalu hapus profil pengguna tersebut.
+* **Pelanggan tetap bersama Anda setelah permintaan penghapusan data:** Buat profil pengguna baru, alihkan permintaan mereka ke ID profil pengguna baru tersebut, lalu hapus profil pengguna yang lama.
+
+Jika pelanggan tetap bersama Anda dan sebuah workspace memiliki profil pengguna lama yang dilampirkan, workspace tersebut menolak permintaan yang membawa ID baru. Sebelum Anda beralih, lihat [Jika workspace memiliki profil pengguna yang dilampirkan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-a-workspace-has-a-profile-attached).
+
+<Warning>
+  Anda tidak dapat membatalkan penghapusan.
+</Warning>
+
+Contoh berikut menghapus sebuah profil pengguna:
+
+<CodeGroup>
+  ```bash cURL
+  curl -X DELETE "https://api.anthropic.com/v1/user_profiles/$PROFILE_ID" \
+    -H "Authorization: Bearer $ANTHROPIC_AUTH_TOKEN" \
+    -H "anthropic-version: 2026-10-21"
+  ```
+
+  ```bash CLI
+  ant user-profiles delete --user-profile-id "$PROFILE_ID"
+  ```
+
+  ```python Python
+  client = anthropic.Anthropic()
+
+  deleted = client.user_profiles.delete(profile_id)
+
+  print(deleted.id)
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic();
+
+  const deleted = await client.userProfiles.delete(profileId);
+
+  console.log(deleted.id);
+  ```
+
+  ```csharp C#
+  AnthropicClient client = new();
+
+  var deleted = await client.UserProfiles.Delete(profileId);
+
+  Console.WriteLine(deleted.ID);
+  ```
+
+  ```go Go
+  client := anthropic.NewClient()
+
+  deleted, err := client.UserProfiles.Delete(
+  	context.Background(),
+  	profileID,
+  	anthropic.UserProfileDeleteParams{},
+  )
+  if err != nil {
+  	log.Fatal(err)
+  }
+
+  fmt.Println(deleted.ID)
+  ```
+
+  ```java Java
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+      var deleted = client.userProfiles().delete(profileId);
+
+      IO.println(deleted.id());
+  }
+  ```
+
+  ```php PHP
+  $client = new Client();
+
+  $deleted = $client->userProfiles->delete($profileId);
+
+  echo $deleted->id, PHP_EOL;
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new
+
+  deleted = client.user_profiles.delete(profile_id)
+
+  puts deleted.id
+  ```
+</CodeGroup>
+
+Respons mengulang ID dengan `"type": "user_profile_deleted"`. Jika penghapusan mengembalikan error server, coba lagi. Jika percobaan ulang mengembalikan `404`, penghapusan pertama telah berhasil.
+
+Setelah penghapusan, endpoint profil pengguna mengembalikan `404` untuk ID tersebut. Hingga sekitar 10 menit, permintaan inferensi yang membawa ID yang telah dihapus masih dapat berhasil. Setelah itu, [platform yang memeriksa ID pada setiap permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-a-request-returns-a-400) menolak permintaan tersebut dengan `400`. Claude Models on Google Cloud (Google managed) tidak mencari profil pengguna, sehingga tetap menerima ID tersebut. Hal yang sama berlaku untuk Amazon Bedrock pada [model yang menerima ID profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#amazon-bedrock-models).
+
+## Aturan dan kasus khusus
+
+### Jika sebuah field memiliki nilai yang tidak Anda kenali
+
+Perlakukan nilai yang tidak Anda kenali sebagai berikut:
+
+| Field | Perlakukan nilai sebagai |
+| ----- | ----- |
+| `enforcement_status` | `restricted` |
+| `enforcement_actions[].type` | `restriction` |
+| `enforcement_actions[].reason` | `unspecified` |
+| `enforcement_actions[].action` | `null` |
+
+### Jika field penegakan tidak ada
+
+Jika sebuah respons tidak memiliki `enforcement_status` maupun `enforcement_actions`, periksa header `anthropic-beta` pada permintaan. Beta `user-profiles-2026-09-04` dan beta profil pengguna mana pun yang lebih awal menghilangkan kedua field tersebut dan membuat filter daftar `enforcement_status[]` mengembalikan `400`. Hapus beta tersebut, tetapi pertahankan beta lainnya.
+
+Dengan SDK atau CLI, panggil `client.user_profiles` (typescript: `client.userProfiles`; csharp, go: `client.UserProfiles`; java: `client.userProfiles()`; php: `$client->userProfiles`; cli: `ant user-profiles`) alih-alih `client.beta.user_profiles` (typescript: `client.beta.userProfiles`; csharp, go: `client.Beta.UserProfiles`; java: `client.beta().userProfiles()`; php: `$client->beta->userProfiles`; cli: `ant beta:user-profiles`), karena namespace beta mengirim beta `user-profiles-2026-08-18`.
+
+### Jika Anda menggunakan Claude Platform on AWS
+
+Di [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), field penegakan tidak melaporkan tindakan: `enforcement_status` selalu `unrestricted`, dan `enforcement_actions` selalu kosong. Anthropic juga tidak menolak permintaan di sana karena adanya tindakan yang terbuka.

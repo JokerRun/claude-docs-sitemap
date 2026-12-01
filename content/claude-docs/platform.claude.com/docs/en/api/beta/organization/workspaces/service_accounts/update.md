@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/update
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 9b08d2c6b99dbcbfa1f5a568a7dcf71996aac8f2538bff11433a4d06e703791e
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: b866a95bd0f57ab4029b20c78690b51c18411dd622fc3b89eb1919cb0389fd8d
 ---
 
 ---
@@ -144,6 +144,8 @@ rejected.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/compaction-threshold
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 37cedd9c9a32bcbd5a230513007c0082450db5a793cb1f3caa02217015cae4ac
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: e0ac4074a0d3a6c699971c8929704ca85b9f00a92f492a952b64a13800d879aa
 ---
 
 ---
@@ -227,23 +227,26 @@ Aktifkan compaction dengan menambahkan strategi `compact_20260112` ke `context_m
   import com.anthropic.models.beta.messages.BetaContextManagementConfig;
   import com.anthropic.models.beta.messages.BetaCompact20260112Edit;
   // ...
-          AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-          MessageCreateParams params = MessageCreateParams.builder()
-              .addBeta("compact-2026-01-12")
-              .model(Model.CLAUDE_OPUS_5_5)
-              .maxTokens(4096L)
-              .addUserMessage("Help me build a website")
-              .contextManagement(BetaContextManagementConfig.builder()
-                  .addEdit(BetaCompact20260112Edit.builder().build())
-                  .build())
-              .build();
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-          BetaMessage response = client.beta().messages().create(params);
+      MessageCreateParams params = MessageCreateParams.builder()
+          .addBeta("compact-2026-01-12")
+          .model(Model.CLAUDE_OPUS_5_5)
+          .maxTokens(4096L)
+          .addUserMessage("Help me build a website")
+          .contextManagement(BetaContextManagementConfig.builder()
+              .addEdit(BetaCompact20260112Edit.builder().build())
+              .build())
+          .build();
 
-          // Tambahkan respons (termasuk blok compaction apa pun) untuk melanjutkan percakapan
-          // dengan menyertakannya dalam messages pada permintaan berikutnya
-          System.out.println(response);
+      BetaMessage response = client.beta().messages().create(params);
+
+      // Untuk melanjutkan percakapan, tambahkan response.toParam() (termasuk
+      // blok compaction apa pun) ke messages pada permintaan berikutnya
+      System.out.println(response);
+  }
   ```
 
   ```php PHP
@@ -321,7 +324,7 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
       "messages": [
         {
           "role": "user",
-          "content": "Hello, Claude"
+          "content": "Help me build a website"
         }
       ],
       "context_management": {
@@ -344,7 +347,7 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
   max_tokens: 4096
   messages:
     - role: user
-      content: Hello, Claude
+      content: Help me build a website
   context_management:
     edits:
       - type: compact_20260112
@@ -356,7 +359,7 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
 
   ```python Python
   client = anthropic.Anthropic()
-  messages = [{"role": "user", "content": "Hello, Claude"}]
+  messages = [{"role": "user", "content": "Help me build a website"}]
   response = client.beta.messages.create(
       betas=["compact-2026-01-12"],
       model="claude-opus-5-5",
@@ -376,7 +379,7 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
   ```typescript TypeScript
   const client = new Anthropic();
   const messages: Anthropic.Beta.Messages.BetaMessageParam[] = [
-    { role: "user", content: "Hello, Claude" }
+    { role: "user", content: "Help me build a website" }
   ];
 
   const response = await client.beta.messages.create({
@@ -400,7 +403,7 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
 
   ```csharp C#
   AnthropicClient client = new();
-  List<BetaMessageParam> messages = [new BetaUserMessageParam { Content = "Hello" }];
+  List<BetaMessageParam> messages = [new BetaUserMessageParam { Content = "Help me build a website" }];
 
   var parameters = new MessageCreateParams
   {
@@ -423,7 +426,7 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
 
   ```go Go
   client := anthropic.NewClient()
-  messages := []anthropic.BetaMessageParam{anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Hello, Claude"))}
+  messages := []anthropic.BetaMessageParam{anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Help me build a website"))}
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
   	Model:     anthropic.ModelClaudeOpus5_5,
@@ -449,29 +452,32 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
   import com.anthropic.models.beta.messages.BetaCompact20260112Edit;
   import com.anthropic.models.beta.messages.BetaInputTokensTrigger;
   // ...
-          AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-          MessageCreateParams params = MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
-              .maxTokens(4096L)
-              .addBeta("compact-2026-01-12")
-              .addUserMessage("Hello, Claude")
-              .contextManagement(BetaContextManagementConfig.builder()
-                  .addEdit(BetaCompact20260112Edit.builder()
-                      .trigger(BetaInputTokensTrigger.builder()
-                          .value(150000L)
-                          .build())
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+      MessageCreateParams params = MessageCreateParams.builder()
+          .model(Model.CLAUDE_OPUS_5_5)
+          .maxTokens(4096L)
+          .addBeta("compact-2026-01-12")
+          .addUserMessage("Help me build a website")
+          .contextManagement(BetaContextManagementConfig.builder()
+              .addEdit(BetaCompact20260112Edit.builder()
+                  .trigger(BetaInputTokensTrigger.builder()
+                      .value(150000L)
                       .build())
                   .build())
-              .build();
+              .build())
+          .build();
 
-          BetaMessage response = client.beta().messages().create(params);
-          System.out.println(response);
+      BetaMessage response = client.beta().messages().create(params);
+      System.out.println(response);
+  }
   ```
 
   ```php PHP
   $client = new Client();
-  $messages = [['role' => 'user', 'content' => 'Hello, Claude']];
+  $messages = [['role' => 'user', 'content' => 'Help me build a website']];
 
   $message = $client->beta->messages->create(
       maxTokens: 4096,
@@ -496,7 +502,7 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
 
   ```ruby Ruby
   client = Anthropic::Client.new
-  messages = [{ role: "user", content: "Hello, Claude" }]
+  messages = [{ role: "user", content: "Help me build a website" }]
 
   response = client.beta.messages.create(
     betas: ["compact-2026-01-12"],
@@ -521,7 +527,7 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
 
 ### Instruksi peringkasan kustom
 
-Prompt peringkasan default bervariasi menurut model. Setiap prompt default menginstruksikan Claude untuk menulis ringkasan di dalam tag `<summary></summary>` yang berisi informasi yang diperlukan untuk melanjutkan tugas dalam jendela konteks berikutnya. Sebagai contoh, beberapa model menggunakan prompt berikut:
+Prompt peringkasan default bervariasi menurut model. Setiap prompt default menginstruksikan Claude untuk menulis ringkasan di dalam tag `<summary></summary>` yang berisi informasi yang diperlukan untuk melanjutkan tugas dalam jendela konteks berikutnya. Sebagai contoh, berikut adalah salah satu prompt default:
 
 ```text wrap
 You have written a partial transcript for the initial task above. Please write a summary of the transcript. The purpose of this summary is to provide continuity so you can continue to make progress towards solving the task in a future context, where the raw history above may not be accessible and will be replaced with this summary. Write down anything that would be helpful, including the state, next steps, learnings etc. You must wrap your summary in a <summary></summary> block.
@@ -542,7 +548,7 @@ Anda dapat memberikan instruksi kustom melalui parameter `instructions`. Instruk
       "messages": [
         {
           "role": "user",
-          "content": "Hello, Claude"
+          "content": "Help me build a website"
         }
       ],
       "context_management": {
@@ -562,7 +568,7 @@ Anda dapat memberikan instruksi kustom melalui parameter `instructions`. Instruk
   max_tokens: 4096
   messages:
     - role: user
-      content: Hello, Claude
+      content: Help me build a website
   context_management:
     edits:
       - type: compact_20260112
@@ -574,7 +580,7 @@ Anda dapat memberikan instruksi kustom melalui parameter `instructions`. Instruk
 
   ```python Python
   client = anthropic.Anthropic()
-  messages = [{"role": "user", "content": "Hello, Claude"}]
+  messages = [{"role": "user", "content": "Help me build a website"}]
   response = client.beta.messages.create(
       betas=["compact-2026-01-12"],
       model="claude-opus-5-5",
@@ -594,7 +600,7 @@ Anda dapat memberikan instruksi kustom melalui parameter `instructions`. Instruk
   ```typescript TypeScript
   const client = new Anthropic();
   const messages: Anthropic.Beta.Messages.BetaMessageParam[] = [
-    { role: "user", content: "Hello, Claude" }
+    { role: "user", content: "Help me build a website" }
   ];
 
   const response = await client.beta.messages.create({
@@ -671,24 +677,27 @@ Anda dapat memberikan instruksi kustom melalui parameter `instructions`. Instruk
   import com.anthropic.models.beta.messages.BetaContextManagementConfig;
   import com.anthropic.models.beta.messages.BetaCompact20260112Edit;
   // ...
-          AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-          MessageCreateParams params = MessageCreateParams.builder()
-              .addBeta("compact-2026-01-12")
-              .model(Model.CLAUDE_OPUS_5_5)
-              .maxTokens(4096L)
-              .addUserMessage("Help me build a Python web scraper")
-              .addAssistantMessage("I'll help you build a web scraper...")
-              .addUserMessage("Add support for JavaScript-rendered pages")
-              .contextManagement(BetaContextManagementConfig.builder()
-                  .addEdit(BetaCompact20260112Edit.builder()
-                      .instructions("Focus on preserving code snippets, variable names, and technical decisions.")
-                      .build())
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+      MessageCreateParams params = MessageCreateParams.builder()
+          .addBeta("compact-2026-01-12")
+          .model(Model.CLAUDE_OPUS_5_5)
+          .maxTokens(4096L)
+          .addUserMessage("Help me build a Python web scraper")
+          .addAssistantMessage("I'll help you build a web scraper...")
+          .addUserMessage("Add support for JavaScript-rendered pages")
+          .contextManagement(BetaContextManagementConfig.builder()
+              .addEdit(BetaCompact20260112Edit.builder()
+                  .instructions("Focus on preserving code snippets, variable names, and technical decisions.")
                   .build())
-              .build();
+              .build())
+          .build();
 
-          BetaMessage response = client.beta().messages().create(params);
-          System.out.println(response);
+      BetaMessage response = client.beta().messages().create(params);
+      System.out.println(response);
+  }
   ```
 
   ```php PHP
@@ -754,9 +763,8 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
 <CodeGroup>
   ```bash cURL
   # pause_after_compaction menghentikan respons tepat setelah ringkasan
-  # compaction sehingga Anda dapat menyesuaikan pesan sebelum melanjutkan. Langkah
-  # lanjutan tidak cocok untuk perintah shell sekali jalan; lihat tab SDK
-  # untuk alur jeda-dan-lanjut lengkap. Satu permintaan yang dijeda:
+  # compaction sehingga Anda dapat menyesuaikan pesan sebelum melanjutkan. Melanjutkan
+  # butuh logika lebih dari sekadar perintah shell sekali jalan. Satu permintaan yang dijeda:
   curl https://api.anthropic.com/v1/messages \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -768,7 +776,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
       "messages": [
         {
           "role": "user",
-          "content": "Hello, Claude"
+          "content": "Help me build a website"
         }
       ],
       "context_management": {
@@ -784,15 +792,14 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
 
   ```bash CLI
   # pause_after_compaction menghentikan respons tepat setelah ringkasan
-  # compaction sehingga Anda dapat menyesuaikan pesan sebelum melanjutkan. Langkah
-  # lanjutan tidak cocok untuk perintah CLI sekali jalan; lihat tab SDK
-  # untuk alur jeda-dan-lanjut lengkap. Satu permintaan yang dijeda:
-  ant beta:messages create --beta compact-2026-01-12 --format jsonl <<'YAML'
+  # compaction sehingga Anda dapat menyesuaikan pesan sebelum melanjutkan. Melanjutkan
+  # butuh logika lebih dari sekadar perintah CLI sekali jalan. Satu permintaan yang dijeda:
+  ant beta:messages create --beta compact-2026-01-12 <<'YAML'
   model: claude-opus-5-5
   max_tokens: 4096
   messages:
     - role: user
-      content: Hello, Claude
+      content: Help me build a website
   context_management:
     edits:
       - type: compact_20260112
@@ -802,7 +809,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
 
   ```python Python
   client = anthropic.Anthropic()
-  messages = [{"role": "user", "content": "Hello, Claude"}]
+  messages = [{"role": "user", "content": "Help me build a website"}]
   response = client.beta.messages.create(
       betas=["compact-2026-01-12"],
       model="claude-opus-5-5",
@@ -831,7 +838,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
   ```typescript TypeScript
   const client = new Anthropic();
   const messages: Anthropic.Beta.Messages.BetaMessageParam[] = [
-    { role: "user", content: "Hello, Claude" }
+    { role: "user", content: "Help me build a website" }
   ];
 
   let response = await client.beta.messages.create({
@@ -874,7 +881,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
   var client = new AnthropicClient();
   var messages = new List<BetaMessageParam>
   {
-      new BetaUserMessageParam { Content = "Hello, Claude" }
+      new BetaUserMessageParam { Content = "Help me build a website" }
   };
 
   var parameters = new MessageCreateParams
@@ -921,7 +928,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
 
   ```go Go
   client := anthropic.NewClient()
-  messages := []anthropic.BetaMessageParam{anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Hello, Claude"))}
+  messages := []anthropic.BetaMessageParam{anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Help me build a website"))}
 
   compactEdit := anthropic.BetaContextManagementConfigParam{
   	Edits: []anthropic.BetaContextManagementConfigEditUnionParam{
@@ -969,52 +976,55 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
   import com.anthropic.models.beta.messages.BetaCompact20260112Edit;
   import com.anthropic.models.beta.messages.BetaStopReason;
   // ...
-          AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-          MessageCreateParams params = MessageCreateParams.builder()
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+      MessageCreateParams params = MessageCreateParams.builder()
+          .model(Model.CLAUDE_OPUS_5_5)
+          .maxTokens(4096L)
+          .addBeta("compact-2026-01-12")
+          .addUserMessage("Help me build a website")
+          .contextManagement(BetaContextManagementConfig.builder()
+              .addEdit(BetaCompact20260112Edit.builder()
+                  .pauseAfterCompaction(true)
+                  .build())
+              .build())
+          .build();
+
+      BetaMessage response = client.beta().messages().create(params);
+
+      // Periksa apakah compaction (pemadatan) memicu jeda
+      if (response.stopReason().isPresent()
+              && response.stopReason().get().equals(BetaStopReason.COMPACTION)) {
+          // Tambahkan blok compaction dan lanjutkan permintaan
+          // dengan membuat permintaan baru menggunakan konteks yang telah dipadatkan
+          MessageCreateParams continueParams = MessageCreateParams.builder()
               .model(Model.CLAUDE_OPUS_5_5)
               .maxTokens(4096L)
               .addBeta("compact-2026-01-12")
               .addUserMessage("Help me build a website")
+              .addMessage(response)
               .contextManagement(BetaContextManagementConfig.builder()
-                  .addEdit(BetaCompact20260112Edit.builder()
-                      .pauseAfterCompaction(true)
-                      .build())
+                  .addEdit(BetaCompact20260112Edit.builder().build())
                   .build())
               .build();
 
-          BetaMessage response = client.beta().messages().create(params);
+          response = client.beta().messages().create(continueParams);
+      }
 
-          // Periksa apakah compaction (pemadatan) memicu jeda
-          if (response.stopReason().isPresent()
-                  && response.stopReason().get().equals(BetaStopReason.COMPACTION)) {
-              // Tambahkan blok compaction dan lanjutkan permintaan
-              // dengan membuat permintaan baru menggunakan konteks yang telah dipadatkan
-              MessageCreateParams continueParams = MessageCreateParams.builder()
-                  .model(Model.CLAUDE_OPUS_5_5)
-                  .maxTokens(4096L)
-                  .addBeta("compact-2026-01-12")
-                  .addUserMessage("Help me build a website")
-                  .addMessage(response)
-                  .contextManagement(BetaContextManagementConfig.builder()
-                      .addEdit(BetaCompact20260112Edit.builder().build())
-                      .build())
-                  .build();
-
-              response = client.beta().messages().create(continueParams);
-          }
-
-          System.out.println(response);
+      System.out.println(response);
+  }
   ```
 
   ```php PHP
   $client = new Client();
-  $messages = [['role' => 'user', 'content' => 'Hello, Claude']];
+  $messages = [['role' => 'user', 'content' => 'Help me build a website']];
 
   $response = $client->beta->messages->create(
       maxTokens: 4096,
       messages: $messages,
-      model: 'claude-opus-5-5',
+      model: Model::CLAUDE_OPUS_5_5,
       betas: ['compact-2026-01-12'],
       contextManagement: [
           'edits' => [
@@ -1035,7 +1045,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
       $response = $client->beta->messages->create(
           maxTokens: 4096,
           messages: $messages,
-          model: 'claude-opus-5-5',
+          model: Model::CLAUDE_OPUS_5_5,
           betas: ['compact-2026-01-12'],
           contextManagement: [
               'edits' => [
@@ -1050,7 +1060,7 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
 
   ```ruby Ruby
   client = Anthropic::Client.new
-  messages = [{ role: "user", content: "Hello, Claude" }]
+  messages = [{ role: "user", content: "Help me build a website" }]
 
   response = client.beta.messages.create(
     betas: ["compact-2026-01-12"],
@@ -1091,12 +1101,20 @@ API berhenti sejenak bahkan jika tidak ada ringkasan yang dihasilkan. `content` 
 
 Ketika model mengerjakan tugas panjang dengan banyak iterasi penggunaan alat, total konsumsi token dapat bertambah secara signifikan. Anda dapat menggabungkan `pause_after_compaction` dengan penghitung compaction untuk memperkirakan penggunaan kumulatif dan menyelesaikan tugas dengan baik setelah anggaran tercapai.
 
-Contoh ini hanya muncul dalam bahasa SDK: nilainya terletak pada logika pelacakan anggaran di sekitar permintaan. Permintaan mentahnya menggabungkan `trigger` dari [Konfigurasi pemicu](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#trigger-configuration) dengan `pause_after_compaction` dari [Berhenti sejenak setelah compaction](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#pausing-after-compaction).
+Permintaan ini menggabungkan `trigger` dari [Konfigurasi pemicu](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#trigger-configuration) dengan `pause_after_compaction` dari [Berhenti sejenak setelah compaction](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#pausing-after-compaction).
 
-<CodeGroup exclude="shell">
+<CodeGroup exclude="shell:cURL, shell:CLI">
+  <CodeGroupItem language="cURL">
+    Alur kerja ini memerlukan logika lebih dari sekadar satu perintah shell. Gunakan Anthropic SDK untuk menjalankannya.
+  </CodeGroupItem>
+
+  <CodeGroupItem language="CLI">
+    Alur kerja ini memerlukan logika lebih dari sekadar satu perintah shell. Gunakan Anthropic SDK untuk menjalankannya.
+  </CodeGroupItem>
+
   ```python Python
   client = anthropic.Anthropic()
-  messages = [{"role": "user", "content": "Hello, Claude"}]
+  messages = [{"role": "user", "content": "Help me build a website"}]
   TRIGGER_THRESHOLD = 100_000
   TOTAL_TOKEN_BUDGET = 3_000_000
   n_compactions = 0
@@ -1134,7 +1152,7 @@ Contoh ini hanya muncul dalam bahasa SDK: nilainya terletak pada logika pelacaka
   ```typescript TypeScript
   const client = new Anthropic();
   const messages: Anthropic.Beta.Messages.BetaMessageParam[] = [
-    { role: "user", content: "Hello, Claude" }
+    { role: "user", content: "Help me build a website" }
   ];
   const TRIGGER_THRESHOLD = 100_000;
   const TOTAL_TOKEN_BUDGET = 3_000_000;
@@ -1172,7 +1190,7 @@ Contoh ini hanya muncul dalam bahasa SDK: nilainya terletak pada logika pelacaka
 
   ```csharp C#
   AnthropicClient client = new();
-  List<BetaMessageParam> messages = [new BetaUserMessageParam { Content = "Hello, Claude" }];
+  List<BetaMessageParam> messages = [new BetaUserMessageParam { Content = "Help me build a website" }];
 
   const int TriggerThreshold = 100_000;
   const int TotalTokenBudget = 3_000_000;
@@ -1217,7 +1235,7 @@ Contoh ini hanya muncul dalam bahasa SDK: nilainya terletak pada logika pelacaka
 
   ```go Go
   client := anthropic.NewClient()
-  messages := []anthropic.BetaMessageParam{anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Hello, Claude"))}
+  messages := []anthropic.BetaMessageParam{anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Help me build a website"))}
 
   const triggerThreshold = 100_000
   const totalTokenBudget = 3_000_000
@@ -1260,45 +1278,48 @@ Contoh ini hanya muncul dalam bahasa SDK: nilainya terletak pada logika pelacaka
   import com.anthropic.models.beta.messages.BetaInputTokensTrigger;
   import com.anthropic.models.beta.messages.BetaStopReason;
   // ...
-          AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-          long triggerThreshold = 100_000;
-          long totalTokenBudget = 3_000_000;
-          int compactionCount = 0;
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-          List<BetaMessageParam> messages = new ArrayList<>();
-          messages.add(BetaMessageParam.ofUser("Hello, Claude"));
+      long triggerThreshold = 100_000;
+      long totalTokenBudget = 3_000_000;
+      int compactionCount = 0;
 
-          MessageCreateParams params = MessageCreateParams.builder()
-              .addBeta("compact-2026-01-12")
-              .model(Model.CLAUDE_OPUS_5_5)
-              .maxTokens(4096L)
-              .messages(messages)
-              .contextManagement(BetaContextManagementConfig.builder()
-                  .addEdit(BetaCompact20260112Edit.builder()
-                      .trigger(BetaInputTokensTrigger.builder()
-                          .value(triggerThreshold)
-                          .build())
-                      .pauseAfterCompaction(true)
+      List<BetaMessageParam> messages = new ArrayList<>();
+      messages.add(BetaMessageParam.ofUser("Help me build a website"));
+
+      MessageCreateParams params = MessageCreateParams.builder()
+          .addBeta("compact-2026-01-12")
+          .model(Model.CLAUDE_OPUS_5_5)
+          .maxTokens(4096L)
+          .messages(messages)
+          .contextManagement(BetaContextManagementConfig.builder()
+              .addEdit(BetaCompact20260112Edit.builder()
+                  .trigger(BetaInputTokensTrigger.builder()
+                      .value(triggerThreshold)
                       .build())
+                  .pauseAfterCompaction(true)
                   .build())
-              .build();
+              .build())
+          .build();
 
-          BetaMessage response = client.beta().messages().create(params);
+      BetaMessage response = client.beta().messages().create(params);
 
-          if (response.stopReason().isPresent()
-                  && response.stopReason().get().equals(BetaStopReason.COMPACTION)) {
-              compactionCount += 1;
-              messages.add(response.toParam());
+      if (response.stopReason().isPresent()
+              && response.stopReason().get().equals(BetaStopReason.COMPACTION)) {
+          compactionCount += 1;
+          messages.add(response.toParam());
 
-              // Perkirakan total token yang terpakai; minta model menyelesaikan jika melebihi anggaran
-              if (compactionCount * triggerThreshold >= totalTokenBudget) {
-                  messages.add(BetaMessageParam.ofUser(
-                      "Please wrap up your current work and summarize the final state."));
-              }
+          // Perkirakan total token yang terpakai; minta model menyelesaikan jika melebihi anggaran
+          if (compactionCount * triggerThreshold >= totalTokenBudget) {
+              messages.add(BetaMessageParam.ofUser(
+                  "Please wrap up your current work and summarize the final state."));
           }
+      }
 
-          System.out.println(response);
+      System.out.println(response);
+  }
   ```
 
   ```php PHP
@@ -1308,12 +1329,12 @@ Contoh ini hanya muncul dalam bahasa SDK: nilainya terletak pada logika pelacaka
   $totalTokenBudget = 3_000_000;
   $compactionCount = 0;
 
-  $messages = [['role' => 'user', 'content' => 'Hello, Claude']];
+  $messages = [['role' => 'user', 'content' => 'Help me build a website']];
 
   $response = $client->beta->messages->create(
       maxTokens: 4096,
       messages: $messages,
-      model: 'claude-opus-5-5',
+      model: Model::CLAUDE_OPUS_5_5,
       betas: ['compact-2026-01-12'],
       contextManagement: [
           'edits' => [
@@ -1342,7 +1363,7 @@ Contoh ini hanya muncul dalam bahasa SDK: nilainya terletak pada logika pelacaka
 
   ```ruby Ruby
   client = Anthropic::Client.new
-  messages = [{ role: "user", content: "Hello, Claude" }]
+  messages = [{ role: "user", content: "Help me build a website" }]
   TRIGGER_THRESHOLD = 100_000
   TOTAL_TOKEN_BUDGET = 3_000_000
   compaction_count = 0
@@ -1412,35 +1433,39 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
     Alur kerja ini memerlukan logika lebih dari sekadar satu perintah shell. Gunakan [Anthropic SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) untuk menjalankannya.
   </CodeGroupItem>
 
-  ```python Python
-  client = anthropic.Anthropic()
-  messages = [{"role": "user", "content": "Hello, Claude"}]
-  response = client.beta.messages.create(
-      betas=["compact-2026-01-12"],
-      model="claude-opus-5-5",
-      max_tokens=4096,
-      messages=messages,
-      context_management={"edits": [{"type": "compact_20260112"}]},
-  )
-  # Setelah menerima respons yang berisi blok compaction
-  messages.append({"role": "assistant", "content": response.content})
+  <CodeGroupItem>
+    ```python Python
+    client = anthropic.Anthropic()
+    messages = [{"role": "user", "content": "Help me build a website"}]
+    response = client.beta.messages.create(
+        betas=["compact-2026-01-12"],
+        model="claude-opus-5-5",
+        max_tokens=4096,
+        messages=messages,
+        context_management={"edits": [{"type": "compact_20260112"}]},
+    )
+    # Setelah menerima respons yang berisi blok compaction
+    messages.append({"role": "assistant", "content": response.content})
 
-  # Lanjutkan percakapan
-  messages.append({"role": "user", "content": "Now add error handling"})
+    # Lanjutkan percakapan
+    messages.append({"role": "user", "content": "Now add error handling"})
 
-  response = client.beta.messages.create(
-      betas=["compact-2026-01-12"],
-      model="claude-opus-5-5",
-      max_tokens=4096,
-      messages=messages,
-      context_management={"edits": [{"type": "compact_20260112"}]},
-  )
-  ```
+    response = client.beta.messages.create(
+        betas=["compact-2026-01-12"],
+        model="claude-opus-5-5",
+        max_tokens=4096,
+        messages=messages,
+        context_management={"edits": [{"type": "compact_20260112"}]},
+    )
+    ```
+
+    Di Python, gunakan `client.beta.messages`, seperti yang dilakukan contoh-contoh di halaman ini. Jika Anda memanggil `client.messages` dan melakukan serialisasi blok sendiri, `model_dump()` biasa akan menambahkan `text: null` dan `citations: null` ke blok `compaction`. API kemudian menolak permintaan tersebut dengan error 400 (`Extra inputs are not permitted`). Sebagai gantinya, gunakan `to_dict()` atau `model_dump(exclude_none=True)`.
+  </CodeGroupItem>
 
   ```typescript TypeScript
   const client = new Anthropic();
   const messages: Anthropic.Beta.Messages.BetaMessageParam[] = [
-    { role: "user", content: "Hello, Claude" }
+    { role: "user", content: "Help me build a website" }
   ];
 
   const response = await client.beta.messages.create({
@@ -1561,36 +1586,39 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
   import com.anthropic.models.beta.messages.BetaContextManagementConfig;
   import com.anthropic.models.beta.messages.BetaCompact20260112Edit;
   // ...
-          AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-          // Permintaan pertama
-          BetaMessage response = client.beta().messages().create(
-              MessageCreateParams.builder()
-                  .addBeta("compact-2026-01-12")
-                  .model(Model.CLAUDE_OPUS_5_5)
-                  .maxTokens(4096L)
-                  .addUserMessage("Help me build a web scraper")
-                  .contextManagement(BetaContextManagementConfig.builder()
-                      .addEdit(BetaCompact20260112Edit.builder().build())
-                      .build())
-                  .build());
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-          // Setelah menerima respons dengan blok compaction, tambahkan seluruh
-          // konten (termasuk blok compaction) dan lanjutkan percakapan
-          BetaMessage nextResponse = client.beta().messages().create(
-              MessageCreateParams.builder()
-                  .addBeta("compact-2026-01-12")
-                  .model(Model.CLAUDE_OPUS_5_5)
-                  .maxTokens(4096L)
-                  .addUserMessage("Help me build a web scraper")
-                  .addMessage(response)
-                  .addUserMessage("Now add error handling")
-                  .contextManagement(BetaContextManagementConfig.builder()
-                      .addEdit(BetaCompact20260112Edit.builder().build())
-                      .build())
-                  .build());
+      // Permintaan pertama
+      BetaMessage response = client.beta().messages().create(
+          MessageCreateParams.builder()
+              .addBeta("compact-2026-01-12")
+              .model(Model.CLAUDE_OPUS_5_5)
+              .maxTokens(4096L)
+              .addUserMessage("Help me build a web scraper")
+              .contextManagement(BetaContextManagementConfig.builder()
+                  .addEdit(BetaCompact20260112Edit.builder().build())
+                  .build())
+              .build());
 
-          System.out.println(nextResponse);
+      // Setelah menerima respons dengan blok compaction, tambahkan seluruh
+      // konten (termasuk blok compaction) dan lanjutkan percakapan
+      BetaMessage nextResponse = client.beta().messages().create(
+          MessageCreateParams.builder()
+              .addBeta("compact-2026-01-12")
+              .model(Model.CLAUDE_OPUS_5_5)
+              .maxTokens(4096L)
+              .addUserMessage("Help me build a web scraper")
+              .addMessage(response)
+              .addUserMessage("Now add error handling")
+              .contextManagement(BetaContextManagementConfig.builder()
+                  .addEdit(BetaCompact20260112Edit.builder().build())
+                  .build())
+              .build());
+
+      System.out.println(nextResponse);
+  }
   ```
 
   ```php PHP
@@ -1603,7 +1631,7 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
   $response = $client->beta->messages->create(
       maxTokens: 4096,
       messages: $messages,
-      model: 'claude-opus-5-5',
+      model: Model::CLAUDE_OPUS_5_5,
       betas: ['compact-2026-01-12'],
       contextManagement: [
           'edits' => [['type' => 'compact_20260112']]
@@ -1617,7 +1645,7 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
   $nextResponse = $client->beta->messages->create(
       maxTokens: 4096,
       messages: $messages,
-      model: 'claude-opus-5-5',
+      model: Model::CLAUDE_OPUS_5_5,
       betas: ['compact-2026-01-12'],
       contextManagement: [
           'edits' => [['type' => 'compact_20260112']]
@@ -1662,8 +1690,6 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
   ```
 </CodeGroup>
 
-Di Python, gunakan `client.beta.messages`, seperti yang dilakukan contoh-contoh di halaman ini. Jika Anda memanggil `client.messages` dan melakukan serialisasi blok sendiri, `model_dump()` biasa akan menambahkan `text: null` dan `citations: null` ke blok `compaction`. API kemudian menolak permintaan tersebut dengan error 400 (`Extra inputs are not permitted`). Sebagai gantinya, gunakan `to_dict()` atau `model_dump(exclude_none=True)`. [Melanjutkan dari ringkasan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#continue-from-the-summary) memberikan saran yang sama untuk compaction sesuai permintaan.
-
 Ketika API menerima blok `compaction`, semua blok konten sebelumnya diabaikan. Anda dapat memilih untuk:
 
 * Mempertahankan pesan asli dalam daftar Anda dan membiarkan API menangani penghapusan konten yang telah dipadatkan
@@ -1691,7 +1717,7 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
       "messages": [
         {
           "role": "user",
-          "content": "Hello, Claude"
+          "content": "Help me build a website"
         }
       ],
       "context_management": {
@@ -1713,7 +1739,7 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
   max_tokens: 4096
   messages:
     - role: user
-      content: Hello, Claude
+      content: Help me build a website
   context_management:
     edits:
       - type: compact_20260112
@@ -1722,7 +1748,7 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
 
   ```python Python
   client = anthropic.Anthropic()
-  messages = [{"role": "user", "content": "Hello, Claude"}]
+  messages = [{"role": "user", "content": "Help me build a website"}]
 
   with client.beta.messages.stream(
       betas=["compact-2026-01-12"],
@@ -1757,7 +1783,7 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
   ```typescript TypeScript
   const client = new Anthropic();
   const messages: Anthropic.Beta.Messages.BetaMessageParam[] = [
-    { role: "user", content: "Hello, Claude" }
+    { role: "user", content: "Help me build a website" }
   ];
 
   const stream = await client.beta.messages.stream({
@@ -1805,7 +1831,7 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
 
   ```csharp C#
   var client = new AnthropicClient();
-  List<BetaMessageParam> messages = [new BetaUserMessageParam { Content = "Hello" }];
+  List<BetaMessageParam> messages = [new BetaUserMessageParam { Content = "Help me build a website" }];
 
   var parameters = new MessageCreateParams
   {
@@ -1848,7 +1874,7 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
 
   ```go Go
   client := anthropic.NewClient()
-  messages := []anthropic.BetaMessageParam{anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Hello, Claude"))}
+  messages := []anthropic.BetaMessageParam{anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Help me build a website"))}
 
   stream := client.Beta.Messages.NewStreaming(context.TODO(), anthropic.BetaMessageNewParams{
   	Model:     anthropic.ModelClaudeOpus5_5,
@@ -1890,39 +1916,44 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
   import com.anthropic.models.beta.messages.BetaContextManagementConfig;
   import com.anthropic.models.beta.messages.BetaCompact20260112Edit;
   // ...
-          AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-          MessageCreateParams params = MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
-              .maxTokens(4096L)
-              .addBeta("compact-2026-01-12")
-              .addUserMessage("Hello, Claude")
-              .contextManagement(BetaContextManagementConfig.builder()
-                  .addEdit(BetaCompact20260112Edit.builder().build())
-                  .build())
-              .build();
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-          try (var streamResponse = client.beta().messages().createStreaming(params)) {
-              streamResponse.stream().forEach(event -> {
-                  event.contentBlockStart().ifPresent(startEvent -> {
-                      startEvent.contentBlock().compaction().ifPresent(compactionBlock ->
-                          System.out.println("Compaction started...")
-                      );
-                      startEvent.contentBlock().text().ifPresent(textBlock ->
-                          System.out.println("Text response started...")
-                      );
-                  });
+      MessageCreateParams params = MessageCreateParams.builder()
+          .model(Model.CLAUDE_OPUS_5_5)
+          .maxTokens(4096L)
+          .addBeta("compact-2026-01-12")
+          .addUserMessage("Help me build a website")
+          .contextManagement(BetaContextManagementConfig.builder()
+              .addEdit(BetaCompact20260112Edit.builder().build())
+              .build())
+          .build();
 
-                  event.contentBlockDelta().ifPresent(deltaEvent -> {
-                      deltaEvent.delta().compaction().ifPresent(compactionDelta ->
-                          System.out.println("Compaction complete: " + compactionDelta.content().map(String::length).orElse(0) + " chars")
-                      );
-                      deltaEvent.delta().text().ifPresent(textDelta ->
-                          System.out.print(textDelta.text())
-                      );
-                  });
-              });
-          }
+      try (var streamResponse = client.beta().messages().createStreaming(params)) {
+          streamResponse.stream().forEach(event -> {
+              switch (event.type().value()) {
+                  case CONTENT_BLOCK_START -> {
+                      var block = event.asContentBlockStart().contentBlock();
+                      switch (block.type().value()) {
+                          case COMPACTION -> System.out.println("Compaction started...");
+                          case TEXT -> System.out.println("Text response started...");
+                          default -> {}
+                      }
+                  }
+                  case CONTENT_BLOCK_DELTA -> {
+                      var delta = event.asContentBlockDelta().delta();
+                      switch (delta.type().value()) {
+                          case COMPACTION_DELTA -> System.out.println("Compaction complete: " + delta.asCompaction().content().map(String::length).orElse(0) + " chars");
+                          case TEXT_DELTA -> System.out.print(delta.asText().text());
+                          default -> {}
+                      }
+                  }
+                  default -> {}
+              }
+          });
+      }
+  }
   ```
 
   ```php PHP
@@ -1935,7 +1966,7 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
   use Anthropic\Messages\Model;
 
   $client = new Client();
-  $messages = [['role' => 'user', 'content' => 'Hello, Claude']];
+  $messages = [['role' => 'user', 'content' => 'Help me build a website']];
 
   $stream = $client->beta->messages->createStream(
       maxTokens: 4096,
@@ -1977,7 +2008,7 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
 
   ```ruby Ruby
   client = Anthropic::Client.new
-  messages = [{ role: "user", content: "Hello, Claude" }]
+  messages = [{ role: "user", content: "Help me build a website" }]
 
   stream = client.beta.messages.stream(
     betas: ["compact-2026-01-12"],
@@ -2063,7 +2094,7 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
       "messages": [
         {
           "role": "user",
-          "content": "Hello, Claude"
+          "content": "Help me build a website"
         }
       ],
       "context_management": {
@@ -2087,7 +2118,7 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
         type: ephemeral
   messages:
     - role: user
-      content: Hello, Claude
+      content: Help me build a website
   context_management:
     edits:
       - type: compact_20260112
@@ -2096,7 +2127,7 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
 
   ```python Python
   client = anthropic.Anthropic()
-  messages = [{"role": "user", "content": "Hello, Claude"}]
+  messages = [{"role": "user", "content": "Help me build a website"}]
   response = client.beta.messages.create(
       betas=["compact-2026-01-12"],
       model="claude-opus-5-5",
@@ -2118,7 +2149,7 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
   ```typescript TypeScript
   const client = new Anthropic();
   const messages: Anthropic.Beta.Messages.BetaMessageParam[] = [
-    { role: "user", content: "Hello, Claude" }
+    { role: "user", content: "Help me build a website" }
   ];
 
   const response = await client.beta.messages.create({
@@ -2155,7 +2186,7 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
               CacheControl = new BetaCacheControlEphemeral()
           }
       },
-      Messages = [new BetaUserMessageParam { Content = "Hello, Claude" }],
+      Messages = [new BetaUserMessageParam { Content = "Help me build a website" }],
       ContextManagement = new BetaContextManagementConfig
       {
           Edits = [new BetaCompact20260112Edit()]
@@ -2178,7 +2209,7 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
   			CacheControl: anthropic.NewBetaCacheControlEphemeralParam(),
   		},
   	},
-  	Messages: []anthropic.BetaMessageParam{anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Hello, Claude"))},
+  	Messages: []anthropic.BetaMessageParam{anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Help me build a website"))},
   	ContextManagement: anthropic.BetaContextManagementConfigParam{
   		Edits: []anthropic.BetaContextManagementConfigEditUnionParam{
   			{OfCompact20260112: &anthropic.BetaCompact20260112EditParam{}},
@@ -2197,26 +2228,29 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
   import com.anthropic.models.beta.messages.BetaCompact20260112Edit;
   import com.anthropic.models.beta.messages.BetaCacheControlEphemeral;
   // ...
-          AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-          MessageCreateParams params = MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
-              .maxTokens(4096L)
-              .addBeta("compact-2026-01-12")
-              .systemOfBetaTextBlockParams(List.of(
-                  BetaTextBlockParam.builder()
-                      .text("You are a helpful coding assistant...")
-                      .cacheControl(BetaCacheControlEphemeral.builder().build())
-                      .build()
-              ))
-              .addUserMessage("Hello, Claude")
-              .contextManagement(BetaContextManagementConfig.builder()
-                  .addEdit(BetaCompact20260112Edit.builder().build())
-                  .build())
-              .build();
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-          BetaMessage response = client.beta().messages().create(params);
-          System.out.println(response);
+      MessageCreateParams params = MessageCreateParams.builder()
+          .model(Model.CLAUDE_OPUS_5_5)
+          .maxTokens(4096L)
+          .addBeta("compact-2026-01-12")
+          .systemOfBetaTextBlockParams(List.of(
+              BetaTextBlockParam.builder()
+                  .text("You are a helpful coding assistant...")
+                  .cacheControl(BetaCacheControlEphemeral.builder().build())
+                  .build()
+          ))
+          .addUserMessage("Help me build a website")
+          .contextManagement(BetaContextManagementConfig.builder()
+              .addEdit(BetaCompact20260112Edit.builder().build())
+              .build())
+          .build();
+
+      BetaMessage response = client.beta().messages().create(params);
+      System.out.println(response);
+  }
   ```
 
   ```php PHP
@@ -2224,7 +2258,7 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
 
   $response = $client->beta->messages->create(
       maxTokens: 4096,
-      messages: [['role' => 'user', 'content' => 'Hello, Claude']],
+      messages: [['role' => 'user', 'content' => 'Help me build a website']],
       model: Model::CLAUDE_OPUS_5_5,
       betas: ['compact-2026-01-12'],
       system: [
@@ -2262,7 +2296,7 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
         }
       }
     ],
-    messages: [{ role: "user", content: "Hello, Claude" }],
+    messages: [{ role: "user", content: "Help me build a website" }],
     context_management: {
       edits: [{ type: "compact_20260112" }]
     }
@@ -2303,7 +2337,7 @@ Array `iterations` menunjukkan penggunaan untuk setiap iterasi sampling. Ketika 
 <Note>
   `input_tokens` dan `output_tokens` tingkat atas tidak mencakup penggunaan iterasi compaction. Keduanya mencerminkan jumlah dari semua iterasi non-compaction. Untuk menghitung total token yang dikonsumsi dan ditagih untuk suatu permintaan, jumlahkan seluruh entri dalam array `usage.iterations`.
 
-  Jika sebelumnya Anda mengandalkan `usage.input_tokens` dan `usage.output_tokens` untuk pelacakan biaya atau audit, Anda perlu memperbarui logika pelacakan Anda untuk mengagregasi seluruh `usage.iterations` ketika compaction diaktifkan. Dengan beta compaction diaktifkan, setiap respons menyertakan `usage.iterations`, bahkan jika tidak ada compaction yang terjadi. Entri `compaction` hanya muncul ketika compaction baru dipicu selama permintaan. Menerapkan ulang blok `compaction` sebelumnya tidak menimbulkan biaya compaction tambahan, dan kolom penggunaan tingkat atas tetap akurat dalam kasus tersebut.
+  Untuk melacak biaya atau mengaudit penggunaan ketika compaction diaktifkan, agregasikan seluruh `usage.iterations` alih-alih hanya membaca `usage.input_tokens` dan `usage.output_tokens`. Dengan beta compaction diaktifkan, setiap respons menyertakan `usage.iterations`, bahkan jika tidak ada compaction yang terjadi. Entri `compaction` hanya muncul ketika compaction baru dipicu selama permintaan. Menerapkan ulang blok `compaction` sebelumnya tidak menimbulkan biaya compaction tambahan, dan kolom penggunaan tingkat atas tetap akurat dalam kasus tersebut.
 </Note>
 
 ## Menggabungkan dengan fitur lain
@@ -2311,6 +2345,67 @@ Array `iterations` menunjukkan penggunaan untuk setiap iterasi sampling. Ketika 
 ### Alat server
 
 Saat menggunakan alat server (seperti pencarian web), pemicu compaction diperiksa di awal setiap iterasi sampling. Compaction dapat terjadi beberapa kali dalam satu permintaan, tergantung pada ambang batas pemicu Anda dan jumlah output yang dihasilkan.
+
+### Thread pesan
+
+Sebuah [thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads) menerima edit `compact_20260112` dalam satu bentuk: `pause_after_compaction` diatur ke `true` dan tanpa `instructions`. Anda dapat mengatur `trigger`. Bentuk ini tersedia di Claude API, Claude Platform on AWS, dan Claude di Microsoft Foundry. Bentuk lainnya mengembalikan error 400.
+
+Thread hanya dapat ditambahkan, sehingga Anda tidak dapat mengganti giliran-giliran sebelumnya dengan ringkasan. API tidak menyimpan respons yang berisi blok `compaction`, sehingga Anda tidak dapat menambahkan respons tersebut dan melanjutkan thread. Sebagai gantinya, mulailah thread baru dari ringkasan. Untuk permintaan create, permintaan continue, dan pemutaran ulang, lihat [Cara kerja thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads#how-message-threads-work).
+
+Ikuti langkah-langkah berikut:
+
+1. Kirim edit tersebut dan header beta `message-threads-2026-08-12` serta `compact-2026-01-12` pada setiap permintaan dalam thread, dimulai dari permintaan create. Semuanya adalah field tetap, jadi pertahankan nilainya tetap sama, termasuk `trigger` (lihat [Apa yang dikirim pada setiap permintaan](https://platform.claude.com/docs/id/build-with-claude/message-threads#what-to-send)). Di bawah trigger, thread berfungsi seperti biasa.
+2. Cari blok `compaction` dalam setiap respons. Ketika token input mencapai trigger, API menulis ringkasan dan berhenti. Respons berisi blok `compaction`, dan `stop_reason` adalah `"compaction"`. Respons tersebut mungkin juga berisi blok lain, misalnya blok dari alat server. API tidak menyimpan respons ini maupun pesan-pesan dari permintaan tersebut, sehingga permintaan continue dari `id` respons ini mengembalikan error 404.
+3. Periksa `content` dari blok tersebut. Jika nilainya `null`, tidak ada ringkasan. Berhenti di sini dan lihat [Ketika thread tidak mendapatkan ringkasan](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#when-a-thread-gets-no-summary).
+4. Kirim permintaan create dengan `system`, `tools`, edit tersebut (tetap dengan `pause_after_compaction` diatur ke `true`), dan header beta yang sama. Jadikan pesan pertamanya sebuah pesan `assistant` yang hanya berisi blok `compaction`. Jangan sertakan blok lain dari respons tersebut maupun setiap pesan dari sebelum blok tersebut. Ringkasan mencakup seluruh percakapan, termasuk pesan-pesan baru dari permintaan yang mencapai trigger, seperti blok `tool_result` Anda. Anda tidak perlu mengirim pesan-pesan tersebut lagi.
+5. Lanjutkan thread baru dari `id` respons pertamanya. Salinan percakapan Anda sekarang dimulai dari pesan `assistant` yang berisi blok tersebut: putar ulang dari sana setelah error 404.
+
+Contoh berikut menunjukkan body permintaan create pada langkah 4:
+
+```json
+{
+  "model": "claude-opus-5-5",
+  "max_tokens": 1024,
+  "cache_control": { "type": "ephemeral" },
+  "system": "You are a support agent for Acme. Keep replies short.",
+  "thread": { "type": "create" },
+  "context_management": {
+    "edits": [{ "type": "compact_20260112", "pause_after_compaction": true }]
+  },
+  "messages": [
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "compaction",
+          "content": "Summary of the conversation: the user asked about a late order. The agent confirmed that it shipped on Monday. The user then asked how long standard shipping usually takes."
+        }
+      ]
+    }
+  ]
+}
+```
+
+Anda juga dapat mempertahankan giliran-giliran terbaru kata demi kata: tambahkan giliran tersebut sebagai pesan setelah pesan `assistant` itu, dan akhiri dengan pesan `user`. Pada model-model yang disebutkan dalam [Apa yang dikirim pada setiap permintaan](https://platform.claude.com/docs/id/build-with-claude/message-threads#what-to-send), jangan sertakan blok `thinking` dan `redacted_thinking` dalam giliran yang Anda tambahkan.
+
+Batasan-batasan berikut berlaku:
+
+* Tempatkan blok tersebut dalam pesan `assistant`, tanpa pesan apa pun sebelumnya, dan jangan akhiri permintaan dengan pesan `assistant` yang berisi apa pun selain blok tersebut. Jika tidak, API mungkin melayani permintaan tetapi tidak menyimpannya, dan permintaan continue berikutnya mengembalikan error 404.
+* Jangan kirim header beta `task-budgets-2026-03-13` untuk [anggaran tugas](https://platform.claude.com/docs/id/build-with-claude/task-budgets) pada thread yang menggunakan edit ini. Dengan header tersebut, blok mungkin berisi nilai dalam `encrypted_content`, dan API melayani tetapi tidak menyimpan permintaan create dengan blok seperti itu. Jika Anda memerlukan anggaran tugas, kirim percakapan tanpa `thread`.
+* Kirim edit tersebut pada setiap permintaan yang berisi blok `compaction`. Tanpanya, permintaan mengembalikan error 400.
+* Gunakan model yang mendukung compaction pada ambang token. Claude Opus 4.5, Claude Sonnet 4.5, dan Claude Haiku 4.5 tidak mendukungnya, dan permintaan dengan edit tersebut mengembalikan error 400 pada model-model tersebut. Lihat [Dukungan API untuk compaction pada ambang token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#availability-feature-support).
+
+#### Ketika thread tidak mendapatkan ringkasan
+
+API berhenti pada trigger meskipun tidak menulis ringkasan. Dalam hal itu, `content` dari blok tersebut bernilai `null`, dan `stop_reason` adalah `"compaction"`, atau `"refusal"` jika pengaman memblokir ringkasan. Jadi cari blok tersebut, dan jangan hanya memeriksa `stop_reason`. API tidak menyimpan apa pun dari permintaan yang mencapai trigger, sehingga [Setelah penolakan](https://platform.claude.com/docs/id/build-with-claude/message-threads#after-a-refusal) tidak berlaku.
+
+Jangan memulai thread dari blok yang `content`-nya bernilai `null`. API mengabaikan blok seperti itu dan tidak mengembalikan error, sehingga thread baru tidak menampung apa pun dari percakapan. Dengan header beta `compact-2026-09-04`, permintaan justru mengembalikan error 400.
+
+Lakukan salah satu dari berikut ini:
+
+* Kirim permintaan yang sama lagi. Untuk permintaan continue, pertahankan `previous_message_id` yang sama. API melakukan panggilan ringkasan lain, yang mungkin gagal lagi, misalnya ketika permintaan memiliki `tools` (lihat [Keterbatasan saat ini](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#current-limitations)). Jika `stop_reason` adalah `"refusal"`, permintaan yang sama mungkin ditolak lagi, jadi utamakan dua opsi lainnya.
+* Tulis ringkasan Anda sendiri (lihat [Memadatkan percakapan](https://platform.claude.com/docs/id/build-with-claude/message-threads#compaction)).
+* Kirim seluruh percakapan tanpa `thread`. Permintaan tersebut menerima `instructions`.
 
 ### Penghitungan token
 
@@ -2328,7 +2423,7 @@ Endpoint penghitungan token (`/v1/messages/count_tokens`) menerapkan blok `compa
       "messages": [
         {
           "role": "user",
-          "content": "Hello, Claude"
+          "content": "Help me build a website"
         }
       ],
       "context_management": {
@@ -2346,7 +2441,7 @@ Endpoint penghitungan token (`/v1/messages/count_tokens`) menerapkan blok `compa
   model: claude-opus-5-5
   messages:
     - role: user
-      content: Hello, Claude
+      content: Help me build a website
   context_management:
     edits:
       - type: compact_20260112
@@ -2355,7 +2450,7 @@ Endpoint penghitungan token (`/v1/messages/count_tokens`) menerapkan blok `compa
 
   ```python Python
   client = anthropic.Anthropic()
-  messages = [{"role": "user", "content": "Hello, Claude"}]
+  messages = [{"role": "user", "content": "Help me build a website"}]
   count_response = client.beta.messages.count_tokens(
       betas=["compact-2026-01-12"],
       model="claude-opus-5-5",
@@ -2388,7 +2483,7 @@ Endpoint penghitungan token (`/v1/messages/count_tokens`) menerapkan blok `compa
 
   ```csharp C#
   AnthropicClient client = new();
-  List<BetaMessageParam> messages = [new BetaUserMessageParam { Content = "Hello" }];
+  List<BetaMessageParam> messages = [new BetaUserMessageParam { Content = "Help me build a website" }];
 
   var countParams = new MessageCountTokensParams
   {
@@ -2408,7 +2503,7 @@ Endpoint penghitungan token (`/v1/messages/count_tokens`) menerapkan blok `compa
 
   ```go Go
   client := anthropic.NewClient()
-  messages := []anthropic.BetaMessageParam{anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Hello, Claude"))}
+  messages := []anthropic.BetaMessageParam{anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Help me build a website"))}
 
   countResponse, err := client.Beta.Messages.CountTokens(context.TODO(), anthropic.BetaMessageCountTokensParams{
   	Model:    anthropic.ModelClaudeOpus5_5,
@@ -2434,29 +2529,32 @@ Endpoint penghitungan token (`/v1/messages/count_tokens`) menerapkan blok `compa
   import com.anthropic.models.beta.messages.BetaContextManagementConfig;
   import com.anthropic.models.beta.messages.BetaCompact20260112Edit;
   // ...
-          AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-          MessageCountTokensParams params = MessageCountTokensParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
-              .addUserMessage("Hello, Claude")
-              .contextManagement(BetaContextManagementConfig.builder()
-                  .addEdit(BetaCompact20260112Edit.builder().build())
-                  .build())
-              .addBeta("compact-2026-01-12")
-              .build();
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-          BetaMessageTokensCount countResponse = client.beta().messages().countTokens(params);
-          System.out.println("Current tokens: " + countResponse.inputTokens());
-          System.out.println("Original tokens: " + countResponse.contextManagement().get().originalInputTokens());
+      MessageCountTokensParams params = MessageCountTokensParams.builder()
+          .model(Model.CLAUDE_OPUS_5_5)
+          .addUserMessage("Help me build a website")
+          .contextManagement(BetaContextManagementConfig.builder()
+              .addEdit(BetaCompact20260112Edit.builder().build())
+              .build())
+          .addBeta("compact-2026-01-12")
+          .build();
+
+      BetaMessageTokensCount countResponse = client.beta().messages().countTokens(params);
+      System.out.println("Current tokens: " + countResponse.inputTokens());
+      System.out.println("Original tokens: " + countResponse.contextManagement().get().originalInputTokens());
+  }
   ```
 
   ```php PHP
   $client = new Client();
-  $messages = [['role' => 'user', 'content' => 'Hello, Claude']];
+  $messages = [['role' => 'user', 'content' => 'Help me build a website']];
 
   $countResponse = $client->beta->messages->countTokens(
       messages: $messages,
-      model: 'claude-opus-5-5',
+      model: Model::CLAUDE_OPUS_5_5,
       betas: ['compact-2026-01-12'],
       contextManagement: [
           'edits' => [
@@ -2471,7 +2569,7 @@ Endpoint penghitungan token (`/v1/messages/count_tokens`) menerapkan blok `compa
 
   ```ruby Ruby
   client = Anthropic::Client.new
-  messages = [{ role: "user", content: "Hello, Claude" }]
+  messages = [{ role: "user", content: "Help me build a website" }]
 
   count_response = client.beta.messages.count_tokens(
     betas: ["compact-2026-01-12"],
@@ -2676,43 +2774,43 @@ Berikut adalah contoh lengkap percakapan yang berjalan lama dengan compaction:
   import com.anthropic.models.beta.messages.BetaCompact20260112Edit;
   import com.anthropic.models.beta.messages.BetaInputTokensTrigger;
   // ...
-      private static final AnthropicClient client = AnthropicOkHttpClient.fromEnv();
-      private static final List<BetaMessageParam> messages = new ArrayList<>();
+  final AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+  final List<BetaMessageParam> messages = new ArrayList<>();
 
-      public static void main(String[] args) {
-          System.out.println(chat("Briefly, help me build a Python web scraper"));
-          System.out.println(chat("Briefly, add support for JavaScript-rendered pages"));
-          System.out.println(chat("Briefly, add rate limiting and error handling"));
-      }
+  void main() {
+      System.out.println(chat("Briefly, help me build a Python web scraper"));
+      System.out.println(chat("Briefly, add support for JavaScript-rendered pages"));
+      System.out.println(chat("Briefly, add rate limiting and error handling"));
+  }
 
-      private static String chat(String userMessage) {
-          messages.add(BetaMessageParam.ofUser(userMessage));
+  String chat(String userMessage) {
+      messages.add(BetaMessageParam.ofUser(userMessage));
 
-          MessageCreateParams params = MessageCreateParams.builder()
-              .addBeta("compact-2026-01-12")
-              .model(Model.CLAUDE_OPUS_5_5)
-              .maxTokens(4096L)
-              .messages(messages)
-              .contextManagement(BetaContextManagementConfig.builder()
-                  .addEdit(BetaCompact20260112Edit.builder()
-                      .trigger(BetaInputTokensTrigger.builder()
-                          .value(100000L)
-                          .build())
+      MessageCreateParams params = MessageCreateParams.builder()
+          .addBeta("compact-2026-01-12")
+          .model(Model.CLAUDE_OPUS_5_5)
+          .maxTokens(4096L)
+          .messages(messages)
+          .contextManagement(BetaContextManagementConfig.builder()
+              .addEdit(BetaCompact20260112Edit.builder()
+                  .trigger(BetaInputTokensTrigger.builder()
+                      .value(100000L)
                       .build())
                   .build())
-              .build();
+              .build())
+          .build();
 
-          BetaMessage response = client.beta().messages().create(params);
+      BetaMessage response = client.beta().messages().create(params);
 
-          // Tambahkan respons (blok compaction otomatis disertakan)
-          messages.add(response.toParam());
+      // Tambahkan respons (blok compaction otomatis disertakan)
+      messages.add(response.toParam());
 
-          return response.content().stream()
-              .filter(block -> block.text().isPresent())
-              .map(block -> block.text().get().text())
-              .findFirst()
-              .orElse("");
-      }
+      return response.content().stream()
+          .flatMap(block -> block.text().stream())
+          .map(textBlock -> textBlock.text())
+          .findFirst()
+          .orElse("");
+  }
   ```
 
   ```php PHP
@@ -2726,7 +2824,7 @@ Berikut adalah contoh lengkap percakapan yang berjalan lama dengan compaction:
       $response = $client->beta->messages->create(
           maxTokens: 4096,
           messages: $messages,
-          model: 'claude-opus-5-5',
+          model: Model::CLAUDE_OPUS_5_5,
           betas: ['compact-2026-01-12'],
           contextManagement: [
               'edits' => [
@@ -2741,7 +2839,7 @@ Berikut adalah contoh lengkap percakapan yang berjalan lama dengan compaction:
       $messages[] = ['role' => 'assistant', 'content' => $response->content];
 
       foreach ($response->content as $block) {
-          if ($block->type === 'text') {
+          if ($block instanceof \Anthropic\Beta\Messages\BetaTextBlock) {
               return $block->text;
           }
       }
@@ -2858,7 +2956,9 @@ Berikut adalah contoh yang menggunakan `pause_after_compaction` untuk mempertaha
               else message
               for message in messages[-3:]
           ]
-          preserved_messages = [m for m in preserved_messages if m["content"]]
+          preserved_messages = [
+              message for message in preserved_messages if message["content"]
+          ]
 
           # Bangun daftar pesan baru: compaction + pesan yang dipertahankan
           new_assistant_content = [compaction_block]
@@ -3194,93 +3294,93 @@ Berikut adalah contoh yang menggunakan `pause_after_compaction` untuk mempertaha
   import com.anthropic.models.beta.messages.BetaCompact20260112Edit;
   import com.anthropic.models.beta.messages.BetaInputTokensTrigger;
   // ...
-      private static final AnthropicClient client = AnthropicOkHttpClient.fromEnv();
-      private static final List<BetaMessageParam> messages = new ArrayList<>();
+  final AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+  final List<BetaMessageParam> messages = new ArrayList<>();
 
-      public static String chat(String userMessage) {
-          messages.add(BetaMessageParam.ofUser(userMessage));
+  String chat(String userMessage) {
+      messages.add(BetaMessageParam.ofUser(userMessage));
 
-          MessageCreateParams params = MessageCreateParams.builder()
+      MessageCreateParams params = MessageCreateParams.builder()
+          .addBeta("compact-2026-01-12")
+          .model(Model.CLAUDE_OPUS_5_5)
+          .maxTokens(4096L)
+          .messages(messages)
+          .contextManagement(BetaContextManagementConfig.builder()
+              .addEdit(BetaCompact20260112Edit.builder()
+                  .trigger(BetaInputTokensTrigger.builder()
+                      .value(100000L)
+                      .build())
+                  .pauseAfterCompaction(true)
+                  .build())
+              .build())
+          .build();
+
+      BetaMessage response = client.beta().messages().create(params);
+
+      // Cari blok compaction, bukan alasan berhenti:
+      // stopReason() bernilai REFUSAL, bukan COMPACTION, jika ringkasan diblokir
+      var compactionBlock = response.content().stream()
+          .flatMap(block -> block.compaction().stream())
+          .findFirst();
+
+      // Ganti riwayat hanya jika ringkasan telah dihasilkan
+      if (compactionBlock.flatMap(block -> block.content()).isPresent()) {
+          // Pertahankan pertukaran sebelumnya + pesan pengguna saat ini (3 pesan),
+          // tanpa blok thinking; giliran asisten yang kosong akan dibuang
+          List<BetaMessageParam> preservedMessages = new ArrayList<>();
+          for (BetaMessageParam message : messages.subList(Math.max(0, messages.size() - 3), messages.size())) {
+              if (message.isAssistant() && message.asAssistant().content().isContentBlockParams()) {
+                  var keptBlocks = message.asAssistant().content().asContentBlockParams().stream()
+                      .filter(block -> !block.isThinking() && !block.isRedactedThinking())
+                      .toList();
+                  if (keptBlocks.isEmpty()) {
+                      continue;
+                  }
+                  message = BetaMessageParam.ofAssistantOfContentBlockParams(keptBlocks);
+              }
+              preservedMessages.add(message);
+          }
+
+          // Bangun daftar pesan baru: compaction + pesan yang dipertahankan
+          List<BetaMessageParam> messagesAfterCompaction = new ArrayList<>();
+          messagesAfterCompaction.add(response.toParam());
+          messagesAfterCompaction.addAll(preservedMessages);
+
+          // Perbarui daftar pesan agar mencerminkan compaction
+          messages.clear();
+          messages.addAll(messagesAfterCompaction);
+      }
+
+      if (compactionBlock.isPresent()) {
+          // Lanjutkan permintaan, dengan riwayat lengkap jika tidak ada ringkasan
+          MessageCreateParams continueParams = MessageCreateParams.builder()
               .addBeta("compact-2026-01-12")
               .model(Model.CLAUDE_OPUS_5_5)
               .maxTokens(4096L)
               .messages(messages)
               .contextManagement(BetaContextManagementConfig.builder()
-                  .addEdit(BetaCompact20260112Edit.builder()
-                      .trigger(BetaInputTokensTrigger.builder()
-                          .value(100000L)
-                          .build())
-                      .pauseAfterCompaction(true)
-                      .build())
+                  .addEdit(BetaCompact20260112Edit.builder().build())
                   .build())
               .build();
 
-          BetaMessage response = client.beta().messages().create(params);
-
-          // Cari blok compaction, bukan alasan berhenti:
-          // stopReason() bernilai REFUSAL, bukan COMPACTION, jika ringkasan diblokir
-          var compactionBlock = response.content().stream()
-              .flatMap(block -> block.compaction().stream())
-              .findFirst();
-
-          // Ganti riwayat hanya jika ringkasan telah dihasilkan
-          if (compactionBlock.flatMap(block -> block.content()).isPresent()) {
-              // Pertahankan pertukaran sebelumnya + pesan pengguna saat ini (3 pesan),
-              // tanpa blok thinking; giliran asisten yang kosong akan dibuang
-              List<BetaMessageParam> preservedMessages = new ArrayList<>();
-              for (BetaMessageParam message : messages.subList(Math.max(0, messages.size() - 3), messages.size())) {
-                  if (message.isAssistant() && message.asAssistant().content().isContentBlockParams()) {
-                      var keptBlocks = message.asAssistant().content().asContentBlockParams().stream()
-                          .filter(block -> !block.isThinking() && !block.isRedactedThinking())
-                          .toList();
-                      if (keptBlocks.isEmpty()) {
-                          continue;
-                      }
-                      message = BetaMessageParam.ofAssistantOfContentBlockParams(keptBlocks);
-                  }
-                  preservedMessages.add(message);
-              }
-
-              // Bangun daftar pesan baru: compaction + pesan yang dipertahankan
-              List<BetaMessageParam> messagesAfterCompaction = new ArrayList<>();
-              messagesAfterCompaction.add(response.toParam());
-              messagesAfterCompaction.addAll(preservedMessages);
-
-              // Perbarui daftar pesan agar mencerminkan compaction
-              messages.clear();
-              messages.addAll(messagesAfterCompaction);
-          }
-
-          if (compactionBlock.isPresent()) {
-              // Lanjutkan permintaan, dengan riwayat lengkap jika tidak ada ringkasan
-              MessageCreateParams continueParams = MessageCreateParams.builder()
-                  .addBeta("compact-2026-01-12")
-                  .model(Model.CLAUDE_OPUS_5_5)
-                  .maxTokens(4096L)
-                  .messages(messages)
-                  .contextManagement(BetaContextManagementConfig.builder()
-                      .addEdit(BetaCompact20260112Edit.builder().build())
-                      .build())
-                  .build();
-
-              response = client.beta().messages().create(continueParams);
-          }
-
-          // Tambahkan respons akhir
-          messages.add(response.toParam());
-
-          return response.content().stream()
-              .filter(block -> block.text().isPresent())
-              .map(block -> block.text().get().text())
-              .findFirst()
-              .orElse("");
+          response = client.beta().messages().create(continueParams);
       }
 
-      public static void main(String[] args) {
-          System.out.println(chat("Briefly, help me build a Python web scraper"));
-          System.out.println(chat("Briefly, add support for JavaScript-rendered pages"));
-          System.out.println(chat("Briefly, add rate limiting and error handling"));
-      }
+      // Tambahkan respons akhir
+      messages.add(response.toParam());
+
+      return response.content().stream()
+          .flatMap(block -> block.text().stream())
+          .map(textBlock -> textBlock.text())
+          .findFirst()
+          .orElse("");
+  }
+
+  void main() {
+      System.out.println(chat("Briefly, help me build a Python web scraper"));
+      System.out.println(chat("Briefly, add support for JavaScript-rendered pages"));
+      System.out.println(chat("Briefly, add rate limiting and error handling"));
+  }
   ```
 
   ```php PHP
@@ -3294,7 +3394,7 @@ Berikut adalah contoh yang menggunakan `pause_after_compaction` untuk mempertaha
       $response = $client->beta->messages->create(
           maxTokens: 4096,
           messages: $messages,
-          model: 'claude-opus-5-5',
+          model: Model::CLAUDE_OPUS_5_5,
           betas: ['compact-2026-01-12'],
           contextManagement: [
               'edits' => [
@@ -3344,7 +3444,7 @@ Berikut adalah contoh yang menggunakan `pause_after_compaction` untuk mempertaha
           $response = $client->beta->messages->create(
               maxTokens: 4096,
               messages: $messages,
-              model: 'claude-opus-5-5',
+              model: Model::CLAUDE_OPUS_5_5,
               betas: ['compact-2026-01-12'],
               contextManagement: [
                   'edits' => [['type' => 'compact_20260112']]
@@ -3355,7 +3455,7 @@ Berikut adalah contoh yang menggunakan `pause_after_compaction` untuk mempertaha
       $messages[] = ['role' => 'assistant', 'content' => $response->content];
 
       foreach ($response->content as $block) {
-          if ($block->type === 'text') {
+          if ($block instanceof \Anthropic\Beta\Messages\BetaTextBlock) {
               return $block->text;
           }
       }
@@ -3445,6 +3545,8 @@ Berikut adalah contoh yang menggunakan `pause_after_compaction` untuk mempertaha
   ```text wrap
   Summarize the transcript inside <summary></summary> tags. Include relevant information in the summary for continuing the task in the next context window. Do not call any tools while writing this summary; respond with text only.
   ```
+
+  Sebuah [thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads) tidak menerima `instructions`. Untuk thread, lihat [Ketika thread tidak mendapatkan ringkasan](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#when-a-thread-gets-no-summary).
 
 ## Langkah selanjutnya
 

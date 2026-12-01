@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/events/send
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: e5b5fb2670e0bf6ee75f6a60f8b6d9a21cebaa29ee300ad016e6e1825589ba6d
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: fe8d162f52f1e6534ad44be6c22eb4b6d177e7cd207f8af40e2f43729223c302
 ---
 
 ---
@@ -129,6 +129,8 @@ Send Events
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

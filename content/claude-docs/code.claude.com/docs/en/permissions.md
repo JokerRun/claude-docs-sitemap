@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/permissions
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 78c17f32b6e4726317da0280a2add7af98669091bdf7856adfe4fdc6fc90ff6f
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: b88a1b9f979ce3c708e5be511f39b4f7cd109c5571b9f4a3f02856de55dfee7e
 ---
 
 > ## Documentation Index
@@ -293,7 +293,7 @@ Claude Code recognizes a built-in set of Bash commands as read-only and runs the
 
 A redirect such as `ls > out.txt` adds a check on the target. See [Redirections](#redirections).
 
-In Manual mode, commands from this set still prompt in these cases:
+In Manual mode, commands from this set still prompt in cases such as these:
 
 * **Unquoted globs for commands with write-capable flags**: commands with write-capable or exec-capable flags, such as `find`, `sort`, `sed`, and `git`, prompt when an unquoted glob is present, because the glob could expand to a flag like `-delete`. Commands such as `ls *.ts` and `head src/*.py` run without a prompt despite the unquoted glob.
 * **`docker` pointed at another daemon**: read-only forms of `docker` prompt when the command carries a flag that selects a different daemon, such as `-H`, `--context`, or Podman's `--url` and `--connection`.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 2e09112ea0f537398a64c4a39f6b0187bafdd71228a98b06ace9cb87f3a1adc7
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 6d5612ee2cb0f2013d87e279a73f2d8fe14d6a69a87a9d3323253ca189580379
 ---
 
 ---
@@ -99,8 +99,8 @@ Accepting the terms changes more than the workspaces you plan to use. Read these
   <Accordion title="You can’t turn off Access Transparency once it’s on">
     [Access Transparency](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) records Anthropic personnel access to [the data that it covers](https://platform.claude.com/docs/en/manage-claude/access-transparency#what-access-transparency-covers). When it turns on depends on where you use Claude:
 
-    * On Claude Platform, it turns on the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review. If a workspace already has a key, a bucket, or Anthropic Human Review off, Access Transparency turns on when you get access.
-    * On Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, it turns on when you get access.
+    * On Claude Platform or Claude Models on Google Cloud (Anthropic managed), it turns on the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review. If a workspace already has a key, a bucket, or Anthropic Human Review off, Access Transparency turns on when you get access.
+    * On Claude Platform on AWS, it turns on when you get access.
 
     Once it’s on, it’s on for every workspace in the organization. If another Claude Console organization under the same [parent organization](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#which-key-do-you-need) has Access Transparency, now or later, you can’t turn it off in that organization either. An organization linked to your Verification Portal profile, now or later, can also get Access Transparency. To find out which of your organizations have Access Transparency, ask your Anthropic account team.
   </Accordion>

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/versions/retrieve
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: bda023e5627948cc6ca3a82222714446d65d75a2ff143b6caaee77d16aa5df0b
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 041c15daaf3a7c8ab9e183304dc16046fe68270176b0e850b6e651d4f1d14212
 ---
 
 ---
@@ -139,6 +139,8 @@ Get Skill Version
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

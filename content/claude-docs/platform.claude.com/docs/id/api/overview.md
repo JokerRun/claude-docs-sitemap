@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/overview
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: f5a3d63425978c702842e9a7b3157d21a7096e38034f5ca6ac1d552d0adf456a
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 33254be292c23f469f1ccd1306d0ccc457f4a98f45c09a4db3cbaada5bea7d48
 ---
 
 ---
@@ -11,10 +11,10 @@ url: https://platform.claude.com/docs/id/api/overview
 description: Pahami endpoint yang tersedia pada Claude API, header autentikasi, SDK klien, paginasi, batas laju, dan opsi akses platform cloud.
 ---
 
-Claude API adalah RESTful API di `https://api.anthropic.com` yang menyediakan akses terprogram ke model Claude dan Claude Managed Agents.
+Claude API adalah RESTful API di `https://api.anthropic.com` yang memungkinkan kode Anda sendiri menggunakan model Claude dan Claude Managed Agents. Misalnya, kode Anda dapat mengirim pesan ke Claude atau menjalankan sesi agen di sandbox cloud terkelola.
 
 <Note>
-  **Baru mengenal Claude?** Untuk akses model langsung, mulailah dengan [Memulai](https://platform.claude.com/docs/id/get-started) dan [Bekerja dengan Messages](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). Untuk infrastruktur agen terkelola, lihat [panduan cepat Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/quickstart).
+  **Baru mengenal Claude?** Untuk akses model langsung, mulailah dengan [Memulai dengan Claude](https://platform.claude.com/docs/id/get-started) dan [Menggunakan Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). Untuk infrastruktur agen terkelola, lihat [Memulai dengan Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/quickstart).
 </Note>
 
 ## Prasyarat
@@ -22,9 +22,9 @@ Claude API adalah RESTful API di `https://api.anthropic.com` yang menyediakan ak
 Untuk menggunakan Claude API, Anda memerlukan:
 
 * Sebuah [akun Claude Console](https://platform.claude.com/)
-* Sebuah [kunci API](https://platform.claude.com/settings/keys) dari Console, atau aturan [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation) yang telah dikonfigurasi
+* Cara untuk melakukan autentikasi (lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication))
 
-Untuk instruksi penyiapan langkah demi langkah, lihat [Memulai](https://platform.claude.com/docs/id/get-started).
+Untuk instruksi penyiapan langkah demi langkah, lihat [Memulai dengan Claude](https://platform.claude.com/docs/id/get-started). Untuk mencoba API di browser Anda terlebih dahulu, gunakan [playground di Claude Console](https://platform.claude.com/playground) (`platform.claude.com/playground`).
 
 ## API yang tersedia
 
@@ -47,23 +47,29 @@ Untuk referensi API lengkap dengan semua endpoint, parameter, dan skema respons,
 
 ## Autentikasi
 
-Untuk detail tentang setiap metode autentikasi dan kapan menggunakannya, lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication). Permintaan ke Claude API menyertakan header berikut:
+Pilih cara autentikasi berdasarkan tempat kode Anda berjalan:
+
+* **Di komputer Anda sendiri:** [Masuk melalui CLI](https://platform.claude.com/docs/id/manage-claude/authentication#sign-in-with-the-cli) dengan menjalankan `ant auth login`. Untuk permintaan HTTP langsung, bagian tersebut di halaman Autentikasi menunjukkan cara mendapatkan token akses dan mengirimkannya.
+* **Di CI atau di server dengan penyedia identitas:** Gunakan [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation). Untuk permintaan HTTP langsung, bagian [Membuat klien SDK](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#construct-the-sdk-client) di halaman tersebut menunjukkan cara mendapatkan token akses dan mengirimkannya.
+* **Di tempat lain:** Untuk metode lain, seperti App Attest untuk aplikasi iOS atau macOS atau kunci API pengembang, lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication). Untuk membuat kunci, lihat [Dapatkan kunci API Claude Anda](https://platform.claude.com/docs/id/get-api-key).
+
+Untuk mengelola organisasi melalui Admin API atau Compliance API, lihat [Kunci dan token Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys).
+
+Untuk permintaan HTTP langsung yang memanggil Claude, kirim header berikut:
 
 | Header | Nilai | Wajib |
 | ----- | ----- | ----- |
-| `Authorization` | `Bearer <token>`, di mana `<token>` adalah kunci API Anda atau token akses berumur pendek yang diperoleh dari `POST /v1/oauth/token` melalui [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation) | Ya, kecuali `x-api-key` diatur |
-| `x-api-key` | Kunci API Anda dari Console. Fallback lama untuk `Authorization`, masih didukung | Tidak |
-| `anthropic-workspace-id` | ID [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces) tempat permintaan dijalankan (misalnya, `wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ`). Lihat [Memilih workspace](https://platform.claude.com/docs/id/manage-claude/authentication#select-a-workspace). | Wajib dengan kunci API yang tidak dibatasi pada workspace. Opsional untuk kunci API lainnya. Kunci yang dibuat untuk satu workspace berjalan di workspace tersebut ketika Anda menghilangkan header ini. Tidak digunakan dengan token Workload Identity Federation, yang memilih workspace saat pertukaran token. |
+| `Authorization` | `Bearer <token>`, di mana `<token>` adalah token akses atau kunci API pengembang | Ya, kecuali `x-api-key` diatur |
+| `x-api-key` | Kunci API pengembang. Fallback lama untuk `Authorization`. Token akses tidak dimasukkan ke header ini. | Tidak |
+| `anthropic-workspace-id` | ID workspace tempat permintaan dijalankan (misalnya, `wrkspc_01AbCdEfGhJkLmNpQrStUvWx`). Lihat [Memilih workspace](https://platform.claude.com/docs/id/manage-claude/api-keys#select-a-workspace) di halaman kunci API pengembang. | Dengan kunci API pengembang yang dibatasi pada organisasi |
 | `anthropic-version` | Versi API (misalnya, `2026-10-21`) | Ya |
 | `content-type` | `application/json` | Ya |
 
-Jika Anda menggunakan [SDK Klien](https://platform.claude.com/docs/id/api/overview#client-sdks), SDK mengirim header autentikasi, versi, dan content-type secara otomatis; Anda meneruskan `anthropic-workspace-id` sendiri ketika kunci Anda memerlukannya. Untuk detail versi API, lihat [Versi API](https://platform.claude.com/docs/id/api/versioning).
+Jika Anda menggunakan [SDK klien](https://platform.claude.com/docs/id/api/overview#client-sdks), SDK mengirim header autentikasi, versi, dan content-type untuk Anda. Dengan kunci API pengembang yang dibatasi pada organisasi, teruskan `anthropic-workspace-id` sendiri.
 
-Saat mengakses Claude melalui [platform cloud](https://platform.claude.com/docs/id/api/overview#claude-api-vs-cloud-platforms), autentikasi terintegrasi dengan sistem IAM penyedia cloud. Lihat dokumentasi khusus platform untuk jenis kredensial yang didukung, header yang diperlukan, dan opsi autentikasi.
+Untuk detail versi API, lihat [Versi API](https://platform.claude.com/docs/id/api/versioning).
 
-### Mendapatkan kunci API
-
-API tersedia melalui [Console](https://platform.claude.com/) web. Di Console, Anda dapat menggunakan [Playground](https://platform.claude.com/playground) (`platform.claude.com/playground`) untuk mencoba API di browser lalu membuat kunci API di halaman [Kunci API](https://platform.claude.com/settings/keys) (`platform.claude.com/settings/keys`). Untuk mempelajari caranya, lihat [Dapatkan kunci API Claude Anda](https://platform.claude.com/docs/id/get-api-key). Anda memilih jenis setiap kunci (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-types)) dan [kedaluwarsanya](https://platform.claude.com/docs/id/manage-claude/authentication#key-expiration) saat Anda membuatnya. Gunakan [workspace](https://platform.claude.com/settings/workspaces) di Console untuk memisahkan lingkungan dan [mengontrol pengeluaran](https://platform.claude.com/docs/id/api/rate-limits) berdasarkan kasus penggunaan.
+Di [platform cloud](https://platform.claude.com/docs/id/api/overview#claude-api-vs-cloud-platforms), gunakan kredensial milik platform tersebut.
 
 ## SDK Klien
 
@@ -135,10 +141,12 @@ Claude API menyertakan header berikut dalam responsnya:
 | Header | Deskripsi |
 | ----- | ----- |
 | `request-id` | Pengidentifikasi unik global untuk permintaan, seperti `req_018EeWyXxfu5pfWkrYcMdjWG`. Sertakan saat Anda menghubungi dukungan tentang permintaan tertentu. Lihat [ID permintaan](https://platform.claude.com/docs/id/api/errors#request-id). |
-| `anthropic-organization-id` | ID organisasi tempat kunci API atau token akses yang digunakan dalam permintaan tersebut berada. |
-| `anthropic-workspace-id` | ID berawalan `wrkspc_` dari [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces) yang diselesaikan oleh kunci API atau token akses, seperti `wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ`, termasuk ketika itu adalah workspace default organisasi Anda. Tidak ada ketika kredensial tidak diselesaikan ke workspace (misalnya, pada permintaan Admin API) atau permintaan gagal sebelum autentikasi selesai. Lihat [Identifikasi workspace di balik respons API](https://platform.claude.com/docs/id/manage-claude/workspaces#identify-the-workspace-behind-an-api-response). |
+| `anthropic-organization-id` | ID organisasi tempat kredensial permintaan tersebut berada. |
+| `anthropic-workspace-id` | ID workspace yang dirujuk oleh kredensial permintaan, seperti `wrkspc_01AbCdEfGhJkLmNpQrStUvWx`. |
 
-Untuk header batas laju, lihat [Header respons](https://platform.claude.com/docs/id/api/rate-limits#response-headers) di Batas laju. Untuk contoh yang membaca header respons berdasarkan nama dengan setiap SDK, lihat [Identifikasi workspace di balik respons API](https://platform.claude.com/docs/id/manage-claude/workspaces#identify-the-workspace-behind-an-api-response).
+Header `anthropic-workspace-id` tetap ada bahkan ketika workspace tersebut adalah workspace default organisasi Anda.
+
+Untuk header batas laju, lihat [Header respons](https://platform.claude.com/docs/id/api/rate-limits#response-headers) di Batas laju. Untuk contoh yang membaca header respons berdasarkan nama dengan setiap SDK, lihat [Mengidentifikasi workspace di balik respons API](https://platform.claude.com/docs/id/manage-claude/workspaces#identify-the-workspace-behind-an-api-response) di halaman Workspace.
 
 <Note>
   Claude Platform on AWS menambahkan ID permintaan AWS (`x-amzn-requestid`) di samping header `request-id` standar. Lihat [ID permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#request-ids) untuk pola penanganan ID ganda.
@@ -146,17 +154,17 @@ Untuk header batas laju, lihat [Header respons](https://platform.claude.com/docs
 
 ## Paginasi
 
-Endpoint daftar mengembalikan hasil dalam halaman. Sebagian besar endpoint daftar yang lebih baru menggunakan skema kursor `page` dan `next_page` yang dijelaskan di bagian ini. Beberapa menggunakan skema yang berbeda; lihat catatan di akhir bagian ini. Gunakan parameter kueri `limit` untuk mengontrol ukuran halaman dan parameter kueri `page` untuk mengambil halaman yang berdekatan. Setiap respons menyertakan array `data` di samping bidang kursor untuk menavigasi antar halaman.
+Endpoint daftar mengembalikan hasil dalam halaman. Setiap respons memuat satu halaman hasil dalam array `data`. Banyak endpoint daftar menggunakan kursor `page` dan `next_page` yang dijelaskan dalam tabel berikut.
 
 | Nama | Lokasi | Deskripsi |
 | ----- | ----- | ----- |
 | `limit` | Parameter kueri | Jumlah maksimum item yang dikembalikan per halaman. |
 | `page` | Parameter kueri | Kursor buram dari respons sebelumnya. Teruskan nilai `next_page` atau `prev_page` di sini untuk mengambil halaman yang berdekatan. |
 | `order` | Parameter kueri | Arah pengurutan untuk hasil (`asc` atau `desc`), pada endpoint daftar yang mendukung pengurutan. Kursor `page` hanya valid dengan `order` yang digunakan saat dibuat. |
-| `next_page` | Bidang respons | Kursor untuk halaman berikutnya, atau `null` jika tidak ada hasil lagi. |
-| `prev_page` | Bidang respons | Kursor untuk halaman sebelumnya pada endpoint yang mendukung paginasi mundur (saat ini `GET /v1/sessions`), atau `null` jika Anda berada di halaman pertama. Endpoint daftar lainnya menghilangkan bidang ini. |
+| `next_page` | Bidang respons | Kursor untuk halaman berikutnya atau `null` jika tidak ada hasil lagi. |
+| `prev_page` | Bidang respons | Kursor untuk halaman sebelumnya atau `null` di halaman pertama. Hanya `GET /v1/sessions` yang mengembalikan bidang ini. |
 
-Untuk kembali satu halaman, teruskan `prev_page` sebagai parameter `page`. `prev_page` adalah `null` ketika Anda berada di halaman pertama. Tidak semua endpoint daftar mendukung `prev_page`. Hanya `GET /v1/sessions` yang mengembalikan `prev_page`; pada endpoint daftar yang tidak mendukung paginasi mundur, bidang tersebut tidak ada dalam respons alih-alih `null`. Untuk panduan permintaan, lihat [Mendaftar sesi](https://platform.claude.com/docs/id/managed-agents/session-operations#listing-sessions).
+Untuk contoh yang menelusuri halaman maju dan mundur melalui `GET /v1/sessions`, lihat [Mendaftar sesi](https://platform.claude.com/docs/id/managed-agents/session-operations#listing-sessions).
 
 SDK menyediakan iterator paginasi otomatis yang mengikuti `next_page` untuk Anda. Misalnya, `for session in client.beta.sessions.list()` (typescript: `for await (const session of client.beta.sessions.list())`; go: `client.Beta.Sessions.ListAutoPaging()`; java: `client.beta().sessions().list().autoPager()`; csharp: `(await client.Beta.Sessions.List()).Paginate()`; php: `$client->beta->sessions->list()->pagingEachItem()`; ruby: `client.beta.sessions.list.auto_paging_each`) menelusuri setiap sesi. Paginasi otomatis SDK hanya bergerak maju; untuk kembali ke halaman sebelumnya, baca `prev_page` dari respons dan teruskan sendiri sebagai parameter `page`. Lihat [SDK, CLI, dan library](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) untuk detailnya.
 
@@ -173,7 +181,11 @@ API menerapkan batas laju dan batas pengeluaran untuk mencegah penyalahgunaan da
 * **Batas pengeluaran:** Biaya bulanan maksimum untuk penggunaan API
 * **Batas laju:** Jumlah maksimum permintaan per menit (RPM) dan token per menit (TPM)
 
-Anda dapat melihat batas laju Anda di [Batas laju di Claude Console](https://platform.claude.com/usage/limits). Batas pengeluaran Anda ada di [Batas pengeluaran di Claude Console](https://platform.claude.com/settings/spend-limits) (`platform.claude.com/settings/spend-limits`). Untuk batas laju yang lebih tinggi atau batas pengeluaran bulanan yang lebih tinggi, gunakan **Minta kenaikan tingkat** di halaman **Batas laju**.
+Untuk memeriksa atau menaikkan batas Anda:
+
+* **Lihat batas laju:** Buka [Batas laju di Claude Console](https://platform.claude.com/usage/limits).
+* **Lihat batas pengeluaran:** Buka [Batas pengeluaran di Claude Console](https://platform.claude.com/settings/spend-limits).
+* **Minta batas yang lebih tinggi:** Lihat [Meminta batas yang lebih tinggi](https://platform.claude.com/docs/id/api/rate-limits#requesting-higher-limits).
 
 Untuk informasi terperinci tentang batas, tingkatan, dan algoritma token bucket yang digunakan untuk pembatasan laju, lihat [Batas laju](https://platform.claude.com/docs/id/api/rate-limits).
 

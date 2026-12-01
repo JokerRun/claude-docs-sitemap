@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 316815ec9b1fff81e5de5ab8484ce72ffa2a5ec9b4025298cdf64ab0855ddfdb
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: c170d6360e92b96164e7d21623a3ddde67ffed20fad27e8c0cdaa60d4fcc926f
 ---
 
 ---
@@ -305,7 +305,7 @@ Tindakan mengikuti konvensi AWS `VerbNoun` dan menggunakan disiplin kata kerja s
 | ----- | ----- |
 | `AssumeConsole` | (tidak ada) |
 
-`AssumeConsole` mengotorisasi principal untuk membuka Claude Console untuk organisasi Claude Platform on AWS miliknya melalui alur federasi AWS Console. Tindakan ini tidak dipetakan ke rute atau terikat ke ARN workspace, sehingga pernyataan yang memberikannya memerlukan `Resource: "*"`. Berikan kepada principal yang seharusnya dapat mengklik **Open Claude Console** pada halaman layanan Claude Platform on AWS di AWS Console. Lihat [Menggunakan Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#using-the-claude-console) untuk alur masuk dan apa yang dapat dilakukan oleh setiap peran Claude Console (Admin atau Developer).
+`AssumeConsole` mengotorisasi principal untuk membuka Claude Console untuk organisasi Claude Platform on AWS miliknya melalui alur federasi AWS Console. Tindakan ini tidak dipetakan ke rute atau terikat ke ARN workspace, sehingga pernyataan yang memberikannya memerlukan `Resource: "*"`. Berikan kepada principal yang seharusnya dapat masuk ke Claude Console dari halaman layanan Claude Platform on AWS di AWS Console. Lihat [Menggunakan Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#using-the-claude-console) untuk alur masuk dan apa yang dapat dilakukan oleh setiap peran Claude Console (Admin atau Developer).
 
 Sesi Claude Console mencakup seluruh organisasi, bukan satu workspace, dan beberapa halaman Claude Console melewati pemeriksaan tindakan IAM. Pada halaman-halaman tersebut, principal dengan peran Claude Console mana pun dapat melihat penggunaan, biaya, dan batas laju seluruh organisasi, apa pun yang diizinkan oleh kebijakan IAM-nya. Dengan peran Admin, principal juga dapat melihat metadata permintaan di halaman **Logs**. Sesi Admin juga dapat mengubah pengaturan di luar IAM, seperti batas pengeluaran untuk organisasi dan setiap workspace. Berikan `AssumeConsole` hanya kepada principal yang boleh melihat dan bertindak atas seluruh organisasi. [Halaman Claude Console yang tersedia di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#available-pages) menunjukkan halaman mana yang memeriksa tindakan IAM dan mana yang melewatinya.
 

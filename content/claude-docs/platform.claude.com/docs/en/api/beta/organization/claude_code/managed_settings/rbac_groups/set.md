@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups/set
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: ebfe24e170c4331297ed3085de86252b02cd0467af6dd318a9356e93447ba1e3
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 929621e90adf3a5a03335df6bc7b7c1299ec131195d04db23b3f6326c640987d
 ---
 
 ---
@@ -141,6 +141,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

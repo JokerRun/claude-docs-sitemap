@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/activate
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 3cb73c17fb141ee63ba698501cd68fd41bfd78af502847a0987d9df51c713ad0
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: bb01c495fa719752e2693f8cf8d565e855109c0153d1a527d4bc2d96cce0a6b0
 ---
 
 ---
@@ -133,6 +133,8 @@ check.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

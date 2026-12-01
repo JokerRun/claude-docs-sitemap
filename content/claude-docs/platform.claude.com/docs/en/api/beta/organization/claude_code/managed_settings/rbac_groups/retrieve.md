@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups/retrieve
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: a60dd60170917a0d5f19d1a5e1684290eb6bd41a64e2ee93cfeb7fc583985272
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 1c5e0c87be780cc9b8f1efd8f7895e88d93fd6e619fa1136de42bee1ca90206c
 ---
 
 ---
@@ -135,6 +135,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

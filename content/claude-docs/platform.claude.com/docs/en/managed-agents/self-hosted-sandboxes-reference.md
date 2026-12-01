@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-reference
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 437df40546d47fb1d9f8acec75e035c91b1bd485f0e3b57dcdfc3ee59356bf68
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: b864acf474332976e9da59309c30e9b0c07fe9bb85d361ec616e6b31d855080c
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

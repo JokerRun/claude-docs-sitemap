@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/mods/admin
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: abc6e597e7e85361b9a7f64ddb28d048b79f7350c530cd77565ce4912a77bade
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: e8c4e4b25eb0f068e80791167e15b21eb44c05b18313878fa30b717932d096dc
 ---
 
 > ## Documentation Index
@@ -498,4 +498,4 @@ The handler passes every mod outside the `user` tier to `next(e)`, so a failed c
 * [Plugin security](https://code.claude.com/docs/en/plugins/security.md): what any plugin can do on a user's machine, and how to review one before it's installed
 * [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview.md): what a mod is and how it compares to hooks, skills, and MCP servers
 * [The order mods run in](https://code.claude.com/docs/en/plugins/mods/events.md#the-order-mods-run-in): how `prependPlugins` and `appendPlugins` fit with users' mods
-* [Settings and environment variables](https://code.claude.com/docs/en/plugins/mods/reference.md#settings-and-environment-variables): every setting named on this page in one table
+* [Settings reference](https://code.claude.com/docs/en/settings-reference.md): scope, type, and default for each settings key

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/errors
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 12a6dafabba8c2599678cd3fda0e2cb1547061dd198221cbd07b603d7472e34d
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: f642ad5a7cb6a91827f4aa96e6d65f475c0804c78f0e07606588339e1639e9fd
 ---
 
 ---
@@ -31,7 +31,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API:
       availability: beta

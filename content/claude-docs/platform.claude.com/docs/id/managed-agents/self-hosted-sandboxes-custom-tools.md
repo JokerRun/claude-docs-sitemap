@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-custom-tools
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 56b686d6c3197da88c67586e672512c199a9707f9797afe8887d02d25ee30b1a
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 27c0783043bbf56bfa460b1fcf96151e9c4c298efa8feec5d7f7017d5ed92ad7
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta
@@ -47,9 +46,7 @@ featureMetadata:
 
 Kunci lingkungan mengotorisasi pengiriman hasil alat kustom, sehingga kunci API Claude Anda tetap berada di luar host worker.
 
-<Note>
-  Untuk melayani alat kustom, Anda memerlukan worker SDK. Worker CLI `ant` tidak memiliki cara untuk mendaftarkan implementasi alat kustom. Dalam pola sandbox-per-sesi, [jalankan worker SDK di dalam sandbox](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-per-session#run-the-sdk-worker-inside-the-sandbox).
-</Note>
+Untuk melayani alat kustom dari worker siap pakai, Anda memerlukan worker SDK. Worker CLI `ant` tidak memiliki cara untuk mendaftarkan implementasi alat kustom. Dalam pola sandbox-per-sesi, [jalankan worker SDK di dalam sandbox](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-per-session#run-the-sdk-worker-inside-the-sandbox).
 
 ## Melayani alat kustom
 
@@ -231,6 +228,8 @@ Kunci lingkungan mengotorisasi pengiriman hasil alat kustom, sehingga kunci API 
 </Steps>
 
 Worker hanya menjawab alat yang didaftarkan padanya. Jika Anda mendeklarasikan sebuah alat pada agen tetapi tidak ada worker atau klien yang melayaninya, sesi akan dijeda dengan alasan berhenti `requires_action`. Sesi tetap dijeda hingga ada sesuatu yang mengirimkan hasilnya. Lihat [Menjawab panggilan alat yang menjeda sesi](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#answer-tool-calls-that-pause-the-session) untuk alur event-nya.
+
+Di Claude Models on Google Cloud (Anthropic managed), Anda [menulis worker Anda sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes#worker-authentication-on-cloud-platforms), yang menggunakan kredensial Google Cloud alih-alih kunci lingkungan. Buat worker tersebut mengirimkan hasil setiap alat kustom sebagai event `user.custom_tool_result`, seperti yang dijelaskan dalam [Mengembalikan hasil alat kustom](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#return-a-custom-tool-result).
 
 ## Membungkus server MCP sebagai alat kustom
 

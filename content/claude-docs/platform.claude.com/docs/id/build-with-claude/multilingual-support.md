@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/multilingual-support
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 1ed26d19c54c95e22764202284e4e9d22215fc942971b458c93a78f8f206a40d
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 19207066e793b750119898b0bc09a2422c1c6430852b2672629762b8ff63cba9
 ---
 
 ---
@@ -30,7 +30,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable

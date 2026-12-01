@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/worktrees
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 8b40418c6127d3d2f71e40daf34b77947f3818971c92befd4486bb545a62ea1a
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: bdae0c7898857440ca7009e5bd0a655c69b25f2cb5d0dac9987e516bf6a50302
 ---
 
 > ## Documentation Index
@@ -133,9 +133,9 @@ Claude sees each refusal as a tool error that names the worktree and says how to
 
 ## Isolate subagents with worktrees
 
-Subagents can run in their own worktrees so parallel edits don't conflict. Ask Claude to "use worktrees for your agents", or make the isolation permanent for a [custom subagent](https://code.claude.com/docs/en/sub-agents.md#supported-frontmatter-fields) by adding `isolation: worktree` to its frontmatter.
+Subagents can run in their own worktrees so parallel edits don't conflict. Ask Claude to "use worktrees for your agents", or add `isolation: worktree` to the frontmatter of a [custom subagent](https://code.claude.com/docs/en/sub-agents.md#supported-frontmatter-fields).
 
-This subagent in `.claude/agents/` always runs in its own worktree:
+This subagent in `.claude/agents/` sets the field:
 
 ```markdown theme={null}
 ---

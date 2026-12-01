@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 14e5e86cba550cdea630491ebfaa79733cc91027328926003294d483fdca887e
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 44ef92108d3dc39caa1412f3680c21b54b664f917b3cd4c22851641996cae904
 ---
 
 ---
@@ -12,8 +12,10 @@ description: Kueri penggunaan token dan biaya untuk organisasi Claude Console at
 ---
 
 <Tip>
-  **Admin API tidak tersedia untuk organisasi pada paket Team claude.ai atau untuk akun Claude Console individu.** Jika perusahaan Anda juga memiliki organisasi Claude Console, Anda dapat menggunakan API tersebut dengan organisasi itu; lihat [Membuat kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys). Akun Console individu harus terlebih dahulu menyiapkan organisasi di halaman [Organisasi](https://platform.claude.com/settings/organization) (`platform.claude.com/settings/organization`) di Claude Console.
+  Admin API tidak tersedia untuk organisasi pada paket Team claude.ai, dan akun Claude Console individu tidak dapat membuat kunci Admin API.
 </Tip>
+
+Jika perusahaan Anda memiliki organisasi Claude Console, Anda dapat menggunakan Admin API dengan organisasi tersebut; lihat halaman [Kunci dan token Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys). Akun Console individu harus terlebih dahulu menyiapkan organisasi di halaman [Pengaturan organisasi](https://platform.claude.com/settings/organization) (`platform.claude.com/settings/organization`) di Claude Console.
 
 Usage and Cost Analytics API melaporkan riwayat penggunaan token dan biaya untuk organisasi Anda, yang dirinci berdasarkan dimensi yang Anda pilih, seperti model, workspace, kunci API, atau pengguna atau akun layanan di balik setiap permintaan. Untuk organisasi Claude Console, data ini serupa dengan yang ditampilkan oleh halaman [Penggunaan](https://platform.claude.com/usage) dan [Biaya](https://platform.claude.com/cost) di Claude Console.
 
@@ -31,25 +33,13 @@ Gunakan API ini untuk:
 * **Membangun deret waktu:** Membagi hasil ke dalam bucket harian, per jam, atau per menit untuk dasbor dan laporan keuangan.
 * **Mengintegrasikan sekali saja:** Endpoint, parameter, dan field respons yang sama melayani organisasi Claude Console dan Claude Enterprise.
 
-<Check>
-  **Autentikasi**
+Kredensial yang Anda kirim bergantung pada jenis organisasi Anda. Organisasi Claude Console menggunakan [kunci Admin API Console](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-console-organization) atau [kredensial Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication) lainnya, seperti token OAuth dengan cakupan `org:admin`. Untuk mendapatkan token tersebut, lihat bagian [Token bearer OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) di halaman Admin API.
 
-  Organisasi Claude Console menggunakan [kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-console-organization) atau [kredensial Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication) lainnya, seperti token OAuth dengan cakupan `org:admin`. Kirim token OAuth dalam header `authorization: Bearer` alih-alih header `x-api-key`; lihat [Mendapatkan token bearer OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token).
+Organisasi Claude Enterprise menggunakan kunci dengan cakupan `read:analytics`. Pemilik utama mengaktifkan Analytics API di claude.ai, lalu membuat kunci tersebut di sana. Lihat bagian [Mendapatkan akses ke Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api) di halaman Analytics API.
 
-  Organisasi Claude Enterprise menggunakan kunci dengan cakupan `read:analytics`, yang dibuat di claude.ai oleh pemilik utama setelah Analytics API diaktifkan untuk organisasi tersebut; lihat [Mendapatkan akses ke Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api).
+Pada Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS, permintaan menggunakan kredensial milik platform tersebut sebagai gantinya. Lihat [Di platform cloud](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#on-a-cloud-platform).
 
-  Contoh-contoh di halaman ini membaca kunci dari variabel lingkungan `ANTHROPIC_API_KEY`, jadi atur variabel tersebut ke kunci Anda sebelum Anda menjalankannya.
-
-  Jika Anda memanggil endpoint ini dengan kunci Admin API, berikan layanan yang mengumpulkan data ini kuncinya sendiri, simpan di pengelola rahasia, dan rotasi secara berkala; menetapkan [masa kedaluwarsa kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-expiration) saat Anda membuat kunci akan memberlakukan rotasi tersebut. Jika memungkinkan, gunakan aturan [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation) dengan [cakupan `org:admin`](https://platform.claude.com/docs/id/manage-claude/wif-reference#oauth-scopes) sebagai gantinya, sehingga layanan mendapatkan token berumur pendek dan tidak ada kunci berumur panjang yang dapat bocor.
-</Check>
-
-<Note>
-  **Claude Platform on AWS:** Kedua endpoint tersedia. Permintaan menggunakan URL dasar dan autentikasi Claude Platform on AWS sebagai pengganti kunci Admin API (lihat [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests)), dan AWS IAM mengotorisasinya melalui [aksi `ListAccountUsage` dan `ListAccountCost`](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#usage-and-cost). Setiap permintaan hanya mencakup workspace di region AWS dari endpoint yang Anda panggil, jadi panggil endpoint setiap region untuk mencakup seluruh organisasi Anda. `user_profile_id`, `claude_tag_category`, `claude_tag_user_id`, dan dimensi Claude Managed Agents (`agent_id`, `environment_id`, `deployment_id`, dan `session_id`) bernilai `null` pada setiap baris.
-</Note>
-
-<Note>
-  **Claude Models on Google Cloud (Anthropic managed):** Kedua endpoint tersedia. Panggil endpoint tersebut melalui [base URL tingkat organisasi](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests) dengan kredensial Google Cloud, bukan dengan kunci Admin API. Endpoint `/usage` memerlukan [izin IAM](https://platform.claude.com/docs/id/api/claude-models-on-google-cloud-anthropic-managed-iam-permissions) `usageAnalytics.list`, dan endpoint `/cost` memerlukan `costAnalytics.list`.
-</Note>
+Contoh-contoh di halaman ini membaca kunci dari variabel lingkungan `ANTHROPIC_API_KEY`, jadi atur variabel tersebut ke kunci Anda sebelum Anda menjalankannya. Dengan token OAuth, atur `ANTHROPIC_AUTH_TOKEN` sebagai gantinya dan hapus `ANTHROPIC_API_KEY`, karena SDK dan CLI `ant` menggunakan kunci ketika keduanya diatur. Permintaan HTTP langsung mengirimkan token dalam header `authorization: Bearer` sebagai pengganti header `x-api-key`.
 
 ## Mulai cepat
 
@@ -260,6 +250,8 @@ Respons berisi satu baris untuk setiap model dan hari yang memiliki penggunaan, 
 }
 ```
 
+Jika Anda memanggil endpoint ini dengan kunci Admin API, berikan layanan yang mengumpulkan data ini kuncinya sendiri. Simpan kunci tersebut di pengelola rahasia dan rotasi secara berkala. Untuk kunci Admin API Console, menetapkan [masa kedaluwarsa kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-expiration) saat Anda membuat kunci akan memberlakukan rotasi tersebut. Untuk organisasi Console, Anda dapat menggunakan aturan [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation) dengan [cakupan `org:admin`](https://platform.claude.com/docs/id/manage-claude/wif-reference#oauth-scopes) sebagai gantinya. Layanan kemudian mendapatkan token berumur pendek, dan tidak ada kunci berumur panjang yang dapat bocor.
+
 <Tip>
   **Atur header User-Agent untuk integrasi**
 
@@ -285,11 +277,11 @@ Dimensi seperti `model` dan `actor` berlaku untuk setiap organisasi. Beberapa, s
 
 Dimensi `actor` menunjukkan kepada siapa sebuah permintaan diatribusikan: pengguna, akun layanan, identitas cloud terfederasi (principal AWS atau Google Cloud, untuk organisasi yang mengakses Claude melalui platform cloud mereka), atau, ketika tidak ada satu pun dari itu di balik permintaan, kunci API itu sendiri. Saat Anda mengelompokkan berdasarkan `actor`, `actor` pada setiap baris adalah objek yang `type`-nya menyatakan jenisnya. Penggunaan yang tidak dapat diatribusikan ke identitas mana pun memiliki `actor: null`.
 
-[Kunci pribadi dan kunci akun layanan](https://platform.claude.com/docs/id/manage-claude/authentication#key-types) bertindak sebagai pengguna atau akun layanan yang ditautkan dengannya, sehingga permintaannya menampilkan identitas tersebut sebagai `actor` dan kuncinya di `api_key_id`. Kunci workspace lama tidak ditautkan ke identitas, sehingga kunci tersebut muncul sebagai `actor` sekaligus `api_key_id`.
+[Kunci pribadi dan kunci akun layanan](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) bertindak sebagai pengguna atau akun layanan yang ditautkan dengannya. Permintaannya menampilkan identitas tersebut sebagai `actor` dan ID kunci di `api_key_id`. Kunci workspace (lama) tidak ditautkan ke identitas, sehingga `actor` adalah kunci itu sendiri, dan `api_key_id` menampung ID-nya.
 
 Permintaan yang dibuat tanpa kunci API, seperti dari Claude Console atau dengan token [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation), memiliki `api_key_id: null`. Dengan token Workload Identity Federation, `actor` adalah akun layanan yang diwakili oleh token tersebut.
 
-Apa pun cara seorang anggota masuk ke Claude Code dengan akun Claude Console miliknya, `actor` adalah anggota tersebut. Jika Claude Code membuat kunci API saat masuk, `api_key_id` adalah kunci tersebut, yang berada di [workspace Claude Code](https://platform.claude.com/docs/id/manage-claude/workspaces#claude-code-workspace). Setelah [masuk tanpa kunci API](https://code.claude.com/docs/en/authentication#sign-in-without-an-api-key), `api_key_id` bernilai `null`.
+Apa pun cara seorang anggota masuk ke Claude Code dengan akun Claude Console miliknya, `actor` adalah anggota tersebut. Jika Claude Code membuat kunci API saat masuk, `api_key_id` menampung ID kunci tersebut. Kunci tersebut berada di [workspace Claude Code](https://platform.claude.com/docs/id/manage-claude/workspaces#claude-code-workspace). Setelah [masuk tanpa kunci API](https://code.claude.com/docs/en/authentication#sign-in-without-an-api-key), `api_key_id` bernilai `null`.
 
 Penggunaan token dari sebagian sesi [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) diatribusikan ke akun layanan yang dikelola Anthropic (`svac_...`). Untuk penggunaan ini, `api_key_id` bernilai `null`. Akun ini tidak tercantum bersama akun layanan yang Anda buat. Lihat [Menemukan penggunaan sesi di seluruh organisasi Anda](https://platform.claude.com/docs/id/managed-agents/session-observability#find-session-usage-across-your-organization).
 
@@ -804,6 +796,17 @@ Objek `group` memuat setiap dimensi dan disingkat di sini. Dengan `group_by[]=co
 
 Setiap respons menyertakan timestamp `data_refreshed_at`, dan penggunaan setelah waktu tersebut hilang atau parsial. Ketika belum ada data yang tersedia untuk bagian mana pun dari rentang yang diminta, `data_refreshed_at` bernilai `null` dan `data` kosong. Data biasanya diperbarui dalam 4 jam setelah penggunaan yang mendasarinya dan dapat memakan waktu hingga 24 jam. Nilai dapat direvisi saat peristiwa yang terlambat tiba dan rekonsiliasi berjalan, hingga sekitar 7 hari setelah akhir bulan kalender. Misalnya, nilai untuk 1 Oktober dapat berubah hingga sekitar 7 November. Untuk hasil yang stabil di seluruh panggilan berulang, atur `ending_at` pada atau sebelum `data_refreshed_at` yang sudah Anda lihat; untuk total final, kueri hanya bulan-bulan yang berakhir setidaknya 7 hari yang lalu. Setiap halaman dari kueri berpaginasi membaca snapshot data yang sama, sehingga `data_refreshed_at` identik di seluruh halaman.
 
+## Di platform cloud
+
+**Claude Platform on AWS:** Kedua endpoint tersedia. Permintaan menggunakan URL dasar Claude Platform on AWS dan autentikasinya, bukan kunci Admin API (lihat [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests)). AWS IAM mengotorisasi permintaan tersebut melalui [aksi `ListAccountUsage` dan `ListAccountCost`](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#usage-and-cost). Setiap permintaan hanya mencakup workspace di region AWS dari endpoint yang Anda panggil, jadi panggil endpoint setiap region untuk mencakup seluruh organisasi Anda.
+
+Pada Claude Platform on AWS, dimensi-dimensi berikut bernilai `null` pada setiap baris:
+
+* `user_profile_id`, `claude_tag_category`, dan `claude_tag_user_id`
+* Dimensi Claude Managed Agents: `agent_id`, `environment_id`, `deployment_id`, dan `session_id`
+
+**Claude Models on Google Cloud (Anthropic managed):** Kedua endpoint tersedia. Panggil endpoint tersebut melalui [base URL tingkat organisasi](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests) dengan kredensial Google Cloud, bukan dengan kunci Admin API. Endpoint `/usage` memerlukan [izin IAM](https://platform.claude.com/docs/id/api/claude-models-on-google-cloud-anthropic-managed-iam-permissions#usage-reports) `usageAnalytics.list`, dan endpoint `/cost` memerlukan `costAnalytics.list`.
+
 ## Migrasi dari Usage and Cost API
 
 Bagian ini ditujukan untuk organisasi yang memanggil [Usage and Cost API](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) lama (`/v1/organizations/usage_report/messages` dan `/v1/organizations/cost_report`). Kredensial Anda dan header `anthropic-version` tetap berlaku. Demikian pula nama `starting_at` dan `ending_at`, akhiran `[]` pada parameter array, nama field paginasi, serta nama field token dan biaya. Lebar bucket endpoint penggunaan (`1m`, `1h`, `1d`) juga tetap berlaku. Tabel berikut mencantumkan apa yang berubah:
@@ -811,7 +814,7 @@ Bagian ini ditujukan untuk organisasi yang memanggil [Usage and Cost API](https:
 | Usage and Cost API | Usage and Cost Analytics API |
 | ----- | ----- |
 | Tanpa header beta | `anthropic-beta: analytics-usage-cost-2026-08-24` pada setiap permintaan |
-| Data biasanya muncul dalam 5 menit | Data biasanya diperbarui dalam 4 jam dan dapat memakan waktu hingga 24 jam (lihat [Kesegaran data](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#data-freshness)) |
+| Data penggunaan biasanya muncul dalam sekitar 30 menit. Data biaya bersifat harian. | Data biasanya diperbarui dalam 4 jam dan dapat memakan waktu hingga 24 jam (lihat [Kesegaran data](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#data-freshness)) |
 | `data` adalah daftar bucket waktu, yang terlama terlebih dahulu, termasuk yang kosong, masing-masing dengan daftar `results` yang entrinya menampung dimensi dan metrik berdampingan | `data` adalah daftar baris yang diurutkan berdasarkan `order_by`, masing-masing dengan `starting_at` dan `ending_at` sendiri, dimensi di `group`, dan metrik di `usage` atau `cost`. Kombinasi tanpa penggunaan atau biaya tidak memiliki baris. |
 | `bucket_width`, default `1d` | `time_bucket_width`, tanpa default. Teruskan `time_bucket_width=1d` untuk mempertahankan baris harian; hilangkan untuk total seluruh rentang. Endpoint biaya juga menerima setiap filter serta bucket `1m` dan `1h`. |
 | `limit` menghitung bucket waktu per halaman | `limit` menghitung baris per halaman (1 hingga 1.000, default 20), sehingga jumlah halaman bergantung pada berapa banyak kombinasi yang memiliki data |
@@ -825,10 +828,10 @@ Bagian ini ditujukan untuk organisasi yang memanggil [Usage and Cost API](https:
 | `service_tier` biaya adalah `standard` atau `batch`; `amount` seperti `"123.45"` | Tingkat yang sebenarnya; `amount` dengan enam angka desimal, seperti `"123.450000"`, ditambah `list_amount`. |
 | Eksekusi kode tidak ada dalam laporan penggunaan; tidak ada jumlah permintaan | Eksekusi kode muncul sebagai baris penggunaan dengan `model: null`; menambahkan `requests` pada kedua endpoint dan `total_tokens` pada baris penggunaan |
 
-Ada dua hal yang berbeda untuk organisasi Claude Enterprise:
+`/v1/organizations/usage_report/messages` dan `/v1/organizations/cost_report` tidak tersedia untuk organisasi Claude Enterprise. Untuk memindahkan integrasi yang memanggilnya dengan [kunci Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api), ikuti bagian ini, dengan perbedaan berikut:
 
 * **Workspace dan kunci API:** Usage and Cost Analytics API mengembalikan `null` untuk `workspace_id` dan `api_key_id` (lihat [Bagaimana hasil dibentuk](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#how-results-are-shaped)), sehingga baris tabel tentang workspace default tidak berlaku.
-* **Total penggunaan:** Usage and Cost Analytics API menghitung penggunaan yang tidak disertakan oleh laporan penggunaan lama, sehingga total penggunaannya bisa lebih tinggi. Lihat [Organisasi Claude Enterprise](https://platform.claude.com/docs/id/manage-claude/usage-cost-api#claude-enterprise-organizations).
+* **Total penggunaan:** `/v1/organizations/usage_report/messages` tidak menyertakan penggunaan dari beberapa produk Claude, seperti Cowork, obrolan teks di Claude, dan Claude Code di terminal. Usage and Cost Analytics API menghitung penggunaan tersebut, sehingga totalnya bisa lebih tinggi.
 
 Untuk mereproduksi laporan harian lama, minta `time_bucket_width=1d` dengan `group_by[]` yang sama, telusuri halaman dengan `limit=1000`, lalu kelompokkan baris berdasarkan `starting_at` dan isi hari yang hilang dengan nol. Tambahkan `order_by=time&order=asc` untuk mendapatkan hari-hari secara berurutan. Penggunaan harian berdasarkan model selama 1 minggu, sebelumnya:
 

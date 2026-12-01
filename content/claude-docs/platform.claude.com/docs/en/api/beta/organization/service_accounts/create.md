@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/create
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 91f9762481bc4d783b3d2b71a4ff9ad3a62bc4e055bd3489eecd879206917469
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 69e130360ec4eb66b8bffe82aa6baad2ea4e0fbfcedbc7d51d73a656337b7677
 ---
 
 ---
@@ -135,6 +135,8 @@ accounts.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

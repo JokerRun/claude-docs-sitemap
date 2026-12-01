@@ -1,19 +1,19 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/claude_api_primer
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: cc490a0b1c5b650eb00803b48fee747cb31ef7feedccfe8292e0cbe6984995c3
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: e449315f810c9a58c5e87f78c1500128480edf27e9969a4f125eee5192b94233
 ---
 
 ---
 title: Panduan dasar penggunaan API untuk Claude
 url: https://platform.claude.com/docs/id/claude_api_primer
-description: Panduan ini dirancang untuk memberikan Claude dasar-dasar penggunaan Claude API. Panduan ini memberikan penjelasan dan contoh tentang ID model/API messages dasar, penggunaan alat, streaming, pemikiran, dan tidak ada yang lain.
+description: Dasar-dasar Claude API dalam satu halaman, ditulis untuk Claude dan agen lainnya.
 ---
 
-# Panduan dasar penggunaan API untuk Claude
+Halaman ini memberikan kepada Claude, atau agen lain mana pun yang menulis kode untuk Claude API, dasar-dasarnya di satu tempat. Halaman ini mencakup ID model, permintaan Messages API dengan teks dan gambar, thinking, penggunaan alat beserta error-nya, output JSON, dan streaming. Instruksi di halaman ini ditujukan bagi siapa pun yang mengirim permintaan, dan “Claude” adalah model yang menjawabnya.
 
-> Panduan ini dirancang untuk memberikan Claude dasar-dasar penggunaan Claude API. Panduan ini memberikan penjelasan dan contoh tentang ID model/API messages dasar, penggunaan alat, streaming, pemikiran, dan tidak ada yang lain.
+Untuk selebihnya, lihat [referensi Messages API](https://platform.claude.com/docs/id/api/messages/create) dan panduan yang ditautkan oleh setiap bagian.
 
 ## Model
 
@@ -74,9 +74,9 @@ Previous Haiku model: Claude Haiku 4.5: claude-haiku-4-5-20251001
 
 ### Beberapa giliran percakapan
 
-Messages API bersifat “stateless” (tanpa status), yang berarti Anda selalu mengirimkan seluruh riwayat percakapan ke API. Anda dapat menggunakan pola ini untuk membangun percakapan dari waktu ke waktu. Giliran percakapan sebelumnya tidak harus benar-benar berasal dari Claude. Anda dapat menggunakan pesan `assistant` sintetis.
+Secara default, Messages API bersifat “stateless” (tanpa status), sehingga Anda mengirimkan seluruh riwayat percakapan dengan setiap permintaan. Untuk melanjutkan percakapan, tambahkan `content` dari respons ke `messages` sebagai pesan `assistant`. Biarkan tidak berubah. Pesan tersebut dapat berisi blok `thinking` dan `tool_use`, dan selama penggunaan alat, blok-blok tersebut harus dikembalikan apa adanya. Kemudian, tambahkan pesan `user` berikutnya.
 
-Dengan [thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads), yang masih dalam tahap beta, API dapat menyimpan percakapan, sehingga setiap permintaan berikutnya hanya mengirimkan pesan-pesan baru. Thread kedaluwarsa 5 menit setelah permintaan terakhirnya dan dihapus paling lambat 1 jam setelah penggunaan terakhirnya.
+Pesan `assistant` sebelumnya tidak harus berasal dari Claude. Anda dapat menulisnya sendiri, seperti yang dilakukan contoh berikut. Dalam permintaan, `content` dapat berupa string atau array blok. Respons memiliki array blok. Pesan terakhir adalah kasus khusus. Lihat [Mengisi awal respons Claude](https://platform.claude.com/docs/id/claude_api_primer#putting-words-in-claudes-mouth).
 
 <CodeGroup exclude="shell:cURL, typescript, csharp, go, java, php, ruby">
   ```bash CLI
@@ -109,6 +109,8 @@ Dengan [thread pesan](https://platform.claude.com/docs/id/build-with-claude/mess
   ```
 </CodeGroup>
 
+Dengan [thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads), yang masih dalam tahap beta, API dapat menyimpan percakapan, sehingga setiap permintaan berikutnya hanya mengirimkan pesan-pesan baru. Thread kedaluwarsa 5 menit setelah permintaan terakhirnya dan dihapus paling lambat 1 jam setelah penggunaan terakhirnya.
+
 ### Mengisi awal respons Claude
 
 “Prefill” (pengisian awal) adalah teks yang Anda tulis dalam pesan `assistant` dan letakkan di posisi terakhir dalam `messages`. Pesan `assistant` di posisi lain mana pun dalam `messages` bukanlah prefill. Claude melanjutkan teks yang diisi di awal, dan respons hanya berisi lanjutannya.
@@ -120,7 +122,7 @@ Apakah API menerima prefill bergantung pada modelnya:
 * **Model Claude 4.5 dan yang lebih awal:** API menerima prefill kecuali model tersebut sudah dipensiunkan pada platform yang Anda gunakan. Semua permintaan ke model yang sudah dipensiunkan akan gagal. Untuk memeriksa status model, lihat [Penghentian model](https://platform.claude.com/docs/id/about-claude/model-deprecations).
 * **Semua model lainnya:** API mengembalikan error 400 (lihat bagian [Prefill tidak didukung](https://platform.claude.com/docs/id/api/errors#prefill-not-supported) di halaman Error Claude API). Gunakan salah satu [alternatif untuk prefill](https://platform.claude.com/docs/id/claude_api_primer#alternatives-to-a-prefill) sebagai gantinya.
 
-Claude Opus 4.5 dihentikan (deprecated) di [platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview). Claude Sonnet 4.5 dihentikan (deprecated) di platform yang sama. Untuk tanggal pensiun dan pengganti yang direkomendasikan, lihat [Riwayat penghentian](https://platform.claude.com/docs/id/about-claude/model-deprecations#deprecation-history) di halaman Penghentian model. [Platform yang dioperasikan mitra](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview) menetapkan jadwal pensiun mereka sendiri.
+Claude Opus 4.5 dihentikan (deprecated) di [platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview). Claude Sonnet 4.5 telah dipensiunkan di platform yang sama. Untuk tanggal pensiun dan pengganti yang direkomendasikan, lihat [Riwayat penghentian](https://platform.claude.com/docs/id/about-claude/model-deprecations#deprecation-history) di halaman Penghentian model. [Platform yang dioperasikan mitra](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview) menetapkan jadwal pensiun mereka sendiri.
 
 Pengganti yang direkomendasikan untuk Claude Opus 4.5 dan Claude Sonnet 4.5 tidak menerima prefill.
 
@@ -193,20 +195,21 @@ Pada model Claude 4.5 dan yang lebih awal, batasan berikut berlaku untuk prefill
 
 Sebagai pengganti prefill, akhiri `messages` dengan pesan `user`. Kemudian, pilih pendekatan berdasarkan apa yang Anda inginkan dari respons:
 
-* **JSON yang mengikuti skema:** Gunakan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs), yang membatasi respons agar mengikuti skema.
+* **JSON yang mengikuti skema:** Gunakan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs), yang membatasi respons agar mengikuti skema. Dengan `enum` dalam skema, output terstruktur juga membatasi nilai pada opsi-opsi tetap, kecuali kapitalisasinya (lihat bagian [Output tidak valid](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#invalid-outputs) di halaman tersebut).
 * **Format output lainnya:** Jelaskan format tersebut dalam prompt sistem, yaitu [field `system`](https://platform.claude.com/docs/id/api/messages/create#create.system) pada permintaan.
 * **Tanpa pembukaan:** Minta jawaban langsung dalam prompt sistem.
+* **Lanjutan, lebih sedikit penolakan, atau peran yang konsisten:** Lihat bagian [Bermigrasi dari respons prefill](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices#migrating-away-from-prefilled-responses) di halaman Praktik terbaik prompting.
 
 Tidak seperti prefill, instruksi dalam prompt sistem tidak menjamin bagaimana respons dimulai, jadi periksa teks respons dalam kode Anda.
-
-Untuk apa yang harus digunakan sebagai pengganti prefill umum lainnya, lihat bagian [Bermigrasi dari respons prefill](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices#migrating-away-from-prefilled-responses) di halaman Praktik terbaik prompting.
 
 Untuk memindahkan contoh pilihan ganda ini ke model yang tidak menerima prefill, ikuti langkah-langkah berikut:
 
 1. Ubah model dan hapus pesan `assistant`.
 2. Minta dalam prompt sistem agar hanya huruf jawabannya yang diberikan.
-3. Atur `max_tokens` cukup tinggi untuk seluruh respons. Pada [model dengan thinking aktif secara default](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking), token thinking juga dihitung dalam `max_tokens`.
+3. Atur `max_tokens` cukup tinggi untuk seluruh respons. Pada [model yang thinking-nya selalu aktif atau aktif secara default](https://platform.claude.com/docs/id/claude_api_primer#thinking), token thinking juga dihitung terhadap `max_tokens`.
 4. Baca huruf tersebut dari blok `text` respons. Blok ini dapat muncul setelah blok `thinking`. Jangan gabungkan huruf tersebut dengan prefill.
+
+Untuk langkah-langkah ini dalam bentuk permintaan di kode, lihat [Menggunakan Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages#alternatives-to-a-prefill).
 
 ### Vision
 
@@ -214,7 +217,7 @@ Claude dapat membaca teks maupun gambar dalam permintaan. Tipe sumber `base64` d
 
 <CodeGroup exclude="shell:cURL, typescript, csharp, go, java, php, ruby">
   ```bash CLI
-  # Opsi 1: Gambar yang dienkode base64 (prefiks @ otomatis mengenkode file biner sebagai base64)
+  # Opsi 1: gambar yang dienkode base64 (prefiks @ otomatis mengenkode file biner sebagai base64)
   curl -sSo vision-example.jpg \
     https://platform.claude.com/docs/images/vision-example.jpg
 
@@ -233,7 +236,7 @@ Claude dapat membaca teks maupun gambar dalam permintaan. Tipe sumber `base64` d
           text: What is in the above image?
   YAML
 
-  # Opsi 2: Gambar yang dirujuk melalui URL
+  # Opsi 2: gambar yang dirujuk melalui URL
   ant messages create <<'YAML'
   model: claude-opus-5-5
   max_tokens: 1024
@@ -307,14 +310,16 @@ Claude dapat membaca teks maupun gambar dalam permintaan. Tipe sumber `base64` d
 
 ## Pemikiran
 
-Thinking terkadang dapat membantu Claude dengan tugas yang sangat sulit. Mekanisme saat ini adalah [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking) (`thinking: {"type": "adaptive"}`): Claude menentukan kapan dan seberapa banyak berpikir, dan Anda mengarahkan kedalaman thinking dengan parameter [`effort`](https://platform.claude.com/docs/id/build-with-claude/effort) alih-alih anggaran token. Pemikiran adaptif didukung pada model Claude 4.6 dan yang lebih baru serta Claude Mythos Preview. Pada model Claude 5 dan yang lebih baru serta Claude Mythos Preview, thinking aktif secara default ketika parameter `thinking` dihilangkan.
+Thinking dapat membantu Claude dengan tugas yang sangat sulit. Dengan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking) (`thinking: {"type": "adaptive"}`), Claude menentukan kapan dan seberapa banyak berpikir.
 
-Thinking didukung pada model-model berikut:
+Dengan pemikiran adaptif, Anda mengarahkan kedalaman thinking dengan [parameter `effort`](https://platform.claude.com/docs/id/build-with-claude/effort), bukan anggaran token. Atur parameter ini di `output_config`, misalnya, `output_config: {"effort": "medium"}`. Dari thinking paling sedikit hingga paling banyak, tingkatannya adalah `low`, `medium`, `high`, `xhigh`, dan `max`. Tabel [Tingkat effort](https://platform.claude.com/docs/id/build-with-claude/effort#effort-levels) menjelaskan model mana yang mendukung `xhigh` dan `max`.
+
+Model-model berikut mendukung thinking. Dalam daftar ini, “selalu aktif” berarti Anda tidak dapat menonaktifkan thinking. “Aktif secara default” berarti thinking berjalan ketika Anda menghilangkan parameter `thinking`. Untuk menonaktifkannya, kirim `thinking: {"type": "disabled"}`. Pada Claude Haiku 5.5 dan Claude Opus 5, hal ini hanya berfungsi pada effort `high` atau lebih rendah. Claude Sonnet 5.5 berbeda, seperti yang dijelaskan dalam teks setelah daftar. Tanpa kedua label tersebut, thinking nonaktif hingga Anda mengatur `thinking`. “Pemikiran manual lama” adalah pemikiran diperpanjang manual yang dijelaskan di bagian [Cara kerja thinking](https://platform.claude.com/docs/id/claude_api_primer#how-thinking-works). Untuk apa yang dilakukan setiap model dengan setiap nilai `thinking`, lihat bagian [Mengonfigurasi pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking) di halaman Pemikiran.
 
 * Claude Fable 5.2 (`claude-fable-5-2`, hanya pemikiran adaptif, selalu aktif)
 * Claude Mythos 5.2 (`claude-mythos-5-2`, hanya pemikiran adaptif, selalu aktif)
 * Claude Opus 5.5 (`claude-opus-5-5`, hanya pemikiran adaptif, selalu aktif)
-* Claude Sonnet 5.5 (`claude-sonnet-5-5`, hanya pemikiran adaptif, aktif secara default; `thinking: {"type": "disabled"}` mengembalikan error 400, jadi kirim `thinking: {"type": "between_tools"}` untuk menonaktifkan thinking di awal)
+* Claude Sonnet 5.5 (`claude-sonnet-5-5`, pemikiran adaptif atau `between_tools`, aktif secara default)
 * Claude Haiku 5.5 (`claude-haiku-5-5`, hanya pemikiran adaptif, aktif secara default)
 * Claude Fable 5.1 (`claude-fable-5-1`, hanya pemikiran adaptif, selalu aktif)
 * Claude Mythos 5.1 (`claude-mythos-5-1`, hanya pemikiran adaptif, selalu aktif)
@@ -327,8 +332,12 @@ Thinking didukung pada model-model berikut:
 * Claude Opus 4.6 (`claude-opus-4-6`, pemikiran adaptif atau pemikiran manual lama)
 * Claude Sonnet 4.6 (`claude-sonnet-4-6`, pemikiran adaptif atau pemikiran manual lama)
 * Claude Opus 4.5 (`claude-opus-4-5-20251101`, [dihentikan (deprecated) di platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview), hanya pemikiran manual lama)
-* Claude Sonnet 4.5 (`claude-sonnet-4-5-20250929`, [dihentikan (deprecated) di platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview), hanya pemikiran manual lama)
+* Claude Sonnet 4.5 (sudah dipensiunkan, kecuali di [Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids), hanya pemikiran manual lama)
 * Claude Haiku 4.5 (`claude-haiku-4-5-20251001`, hanya pemikiran manual lama)
+
+Claude Mythos Preview juga mendukung thinking. Lihat bagian [Mengonfigurasi pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking) di halaman Pemikiran.
+
+Claude Sonnet 5.5 mengembalikan error 400 untuk `thinking: {"type": "disabled"}`. Pengaturan terendahnya adalah `thinking: {"type": "between_tools"}`, yang menonaktifkan thinking di awal: blok `thinking` yang muncul sebelum respons. Pengaturan tersebut tidak menerima field lain, dan pada effort `xhigh` atau `max`, pengaturan ini mengembalikan error 400.
 
 <Note>
   Pada model Claude 4.7 dan yang lebih baru, pemikiran diperpanjang manual (`type: enabled` dengan nilai `budget_tokens`) tidak didukung dan mengembalikan error 400. Gunakan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking) (`type: adaptive`) sebagai gantinya.
@@ -336,7 +345,14 @@ Thinking didukung pada model-model berikut:
 
 ### Cara kerja thinking
 
-Ketika thinking aktif, Claude membuat blok konten `thinking` tempat ia mengeluarkan penalaran internalnya. Respons API menyertakan blok konten `thinking`, diikuti oleh blok konten `text`.
+Ketika thinking aktif, respons API dapat menyertakan blok konten `thinking` sebelum blok konten `text`-nya. Dengan pemikiran adaptif, Claude dapat melewati thinking untuk permintaan yang tidak memerlukannya, dan respons kemudian tidak memiliki blok `thinking`. Jadi, pilih blok berdasarkan `type`, bukan berdasarkan posisi.
+
+Field `display` dari parameter `thinking` menentukan apa yang dikembalikan setiap blok `thinking`. Anda dapat mengaturnya dengan `type: "adaptive"` atau `type: "enabled"`:
+
+* `"summarized"`: field `thinking` pada blok berisi ringkasan thinking. Ini adalah default pada model Claude 4.6 dan yang lebih awal.
+* `"omitted"`: field `thinking` pada blok kosong. Ini adalah default pada model Claude 4.7 dan yang lebih baru serta Claude Mythos Preview. Meskipun field tersebut kosong, tetap kembalikan blok tersebut.
+
+Contoh berikut mengatur `display: "summarized"`.
 
 <CodeGroup exclude="shell:cURL, typescript, csharp, go, java, php, ruby">
   ```bash CLI
@@ -379,16 +395,19 @@ Ketika thinking aktif, Claude membuat blok konten `thinking` tempat ia mengeluar
   ```
 </CodeGroup>
 
-“Manual extended thinking” (pemikiran diperpanjang manual) (`thinking: {"type": "enabled", "budget_tokens": N}`) adalah mekanisme lama. Mekanisme ini hanya berfungsi pada model Claude 4 hingga 4.6 yang mendukung thinking; model Claude 4.7 dan yang lebih baru menolak `type: enabled` dengan error 400 dan menggunakan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking) sebagai gantinya. Dengan pemikiran diperpanjang manual, `budget_tokens` menetapkan jumlah maksimum token yang boleh digunakan Claude untuk proses penalaran internalnya; batas ini berlaku untuk token thinking penuh, bukan untuk output yang diringkas. Kecuali Anda menggunakan [pemikiran berselang](https://platform.claude.com/docs/id/claude_api_primer#interleaved-thinking), `budget_tokens` harus lebih kecil dari `max_tokens` agar Claude memiliki ruang untuk menulis responsnya setelah thinking selesai.
+“Manual extended thinking” (pemikiran diperpanjang manual) (`thinking: {"type": "enabled", "budget_tokens": N}`) adalah mekanisme lama. `budget_tokens` menetapkan target jumlah token yang digunakan Claude untuk thinking, bukan batas yang ketat:
+
+* Anggaran berlaku untuk thinking penuh, bukan untuk ringkasan yang dikembalikan respons.
+* `budget_tokens` harus lebih kecil dari `max_tokens`, yang menyisakan ruang untuk respons, kecuali Anda menggunakan [pemikiran berselang](https://platform.claude.com/docs/id/claude_api_primer#interleaved-thinking).
 
 ## Thinking dengan penggunaan alat
 
-Thinking dapat digunakan bersama penggunaan alat, memungkinkan Claude untuk bernalar dalam pemilihan alat dan pemrosesan hasil.
+Anda dapat menggunakan thinking bersama penggunaan alat, yang memungkinkan Claude untuk bernalar dalam pemilihan alat dan pemrosesan hasil.
 
 Batasan penting:
 
 1. **Batasan pilihan alat:** Dengan pemikiran diperpanjang manual (`thinking: {"type": "enabled"}`), hanya `tool_choice: {"type": "auto"}` (default) atau `tool_choice: {"type": "none"}` yang didukung. Pemikiran adaptif menerima penggunaan alat yang dipaksakan, kecuali pada model yang tercantum di bawah [Memaksa penggunaan alat](https://platform.claude.com/docs/id/claude_api_primer#forcing-tool-use). Jika diterima, pemanggilan alat yang dipaksakan akan melewati thinking: respons dimulai dengan pemanggilan alat dan tidak memiliki blok `thinking`.
-2. **Mempertahankan blok thinking:** Selama penggunaan alat, Anda harus meneruskan blok `thinking` kembali ke API untuk pesan assistant terakhir.
+2. **Mempertahankan blok thinking:** Selama penggunaan alat, Anda harus meneruskan blok `thinking` kembali ke API untuk pesan asisten terakhir.
 
 ### Mempertahankan blok thinking
 
@@ -458,13 +477,11 @@ Batasan penting:
 
 ### Pemikiran berselang
 
-“Interleaved thinking” (thinking yang diselingi) memungkinkan Claude untuk berpikir di antara pemanggilan alat, bernalar tentang hasil alat sebelum menentukan langkah berikutnya.
+“Interleaved thinking” (pemikiran berselang) memungkinkan Claude untuk berpikir di antara pemanggilan alat dan bernalar tentang setiap hasil alat sebelum langkah berikutnya.
 
-<Info>
-  Pada model dengan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking) (`thinking: {type: "adaptive"}`), pemikiran berselang diaktifkan secara otomatis. Tidak diperlukan header beta. Sonnet 4.6 mendukung header beta `interleaved-thinking-2025-05-14` dengan pemikiran diperpanjang manual maupun pemikiran adaptif.
-</Info>
+Dengan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking), pemikiran berselang berlangsung secara otomatis. Pada Claude Opus 4.6, hanya pemikiran adaptif yang berselang.
 
-Pada model lama yang menggunakan pemikiran diperpanjang manual (model Claude 4, 4.5, dan Sonnet 4.6), aktifkan pemikiran berselang dengan menambahkan header beta `interleaved-thinking-2025-05-14` ke permintaan API Anda:
+Dengan pemikiran diperpanjang manual, tambahkan [header beta](https://platform.claude.com/docs/id/api/beta-headers) `interleaved-thinking-2025-05-14` ke permintaan Anda. Ini berfungsi pada Claude Sonnet 4.6, Claude Opus 4.5, Claude Sonnet 4.5, dan Claude Haiku 4.5. Pada Claude Sonnet 4.6, header tersebut sudah deprecated. Contoh berikut mengirimkan header tersebut:
 
 <CodeGroup exclude="shell:cURL, typescript, csharp, go, java, php, ruby">
   ```bash CLI
@@ -558,7 +575,7 @@ Pada model lama yang menggunakan pemikiran diperpanjang manual (model Claude 4, 
   ```
 </CodeGroup>
 
-Dengan pemikiran berselang dan HANYA dengan pemikiran berselang (bukan pemikiran diperpanjang manual biasa), `budget_tokens` dapat melebihi parameter `max_tokens`, karena `budget_tokens` dalam kasus ini mewakili total anggaran di seluruh blok thinking dalam satu giliran asisten.
+Dengan pemikiran berselang, `budget_tokens` dapat melebihi `max_tokens`, karena anggaran tersebut mencakup semua blok thinking dalam satu giliran asisten (seluruh loop penggunaan alat).
 
 ## Penggunaan alat
 
@@ -596,14 +613,12 @@ Alat klien ditentukan dalam parameter tingkat atas `tools` dari permintaan API. 
 
 ### Praktik terbaik untuk definisi alat
 
-**Berikan deskripsi yang sangat terperinci.** Ini adalah faktor terpenting dalam kinerja alat, jauh melebihi faktor lainnya. Deskripsi Anda harus menjelaskan setiap detail tentang alat, termasuk:
+**Berikan deskripsi yang sangat terperinci.** Ini merupakan faktor terpenting dalam kinerja alat. Deskripsi Anda harus menjelaskan setiap detail tentang alat, termasuk:
 
 * Apa yang dilakukan alat
 * Kapan alat harus digunakan (dan kapan tidak)
 * Apa arti setiap parameter dan bagaimana pengaruhnya terhadap perilaku alat
 * Peringatan atau batasan penting apa pun
-
-**Pertimbangkan untuk menggunakan `input_examples` untuk alat yang kompleks.** Untuk alat dengan objek bersarang, parameter opsional, atau input yang sensitif terhadap format, Anda dapat memberikan contoh konkret menggunakan field `input_examples` (beta). Ini menunjukkan kepada Claude pola input yang diharapkan. Lihat [Menyediakan contoh penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#providing-tool-use-examples) untuk detailnya.
 
 Contoh deskripsi alat yang baik:
 
@@ -624,6 +639,8 @@ Contoh deskripsi alat yang baik:
 }
 ```
 
+**Pertimbangkan untuk menggunakan `input_examples` untuk alat yang kompleks.** Untuk alat dengan objek bersarang, parameter opsional, atau input yang sensitif terhadap format, tambahkan field `input_examples` ke definisi alat. Field ini menerima array objek input contoh, yang masing-masing valid terhadap `input_schema` alat tersebut. Lihat bagian [Menyediakan contoh penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#providing-tool-use-examples) di halaman Mendefinisikan alat.
+
 ## Mengontrol output Claude
 
 ### Memaksa penggunaan alat
@@ -641,15 +658,39 @@ Saat bekerja dengan parameter `tool_choice`, ada empat opsi yang mungkin:
 * `tool` memaksa Claude untuk selalu menggunakan alat tertentu.
 * `none` mencegah Claude menggunakan alat apa pun.
 
-Pada Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, dan Claude Mythos 5.1, `any` dan `tool` mengembalikan error 400. Biarkan `tool_choice` pada `auto` dan atur `"strict": true` pada definisi alat untuk menjamin bahwa setiap pemanggilan yang dilakukan Claude sesuai dengan `input_schema` alat tersebut. Lihat [Penggunaan alat strict](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use).
+Pada Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, dan Claude Mythos 5.1, `any` dan `tool` mengembalikan error 400. Biarkan `tool_choice` pada `auto` dan atur `"strict": true` pada definisi alat untuk menjamin bahwa setiap pemanggilan yang dilakukan Claude sesuai dengan `input_schema` alat tersebut. Lihat [Penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use).
 
 ### Output JSON
 
-Alat tidak harus berupa fungsi klien. Anda dapat menggunakan alat kapan pun Anda ingin model mengembalikan output JSON yang mengikuti skema yang disediakan.
+Untuk mendapatkan respons yang mengikuti skema JSON, gunakan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs). Kirim skema di `output_config.format`:
+
+```json
+{
+  "output_config": {
+    "format": {
+      "type": "json_schema",
+      "schema": {
+        "type": "object",
+        "properties": { "city": { "type": "string" } },
+        "required": ["city"],
+        "additionalProperties": false
+      }
+    }
+  }
+}
+```
+
+JSON dikembalikan dalam blok `text` pada respons.
 
 ### Penggunaan alat paralel
 
-Secara default, Claude dapat menggunakan beberapa alat untuk menjawab kueri pengguna. Anda dapat menonaktifkan perilaku ini dengan mengatur `disable_parallel_tool_use=true`.
+Secara default, Claude dapat memanggil beberapa alat dalam satu respons, yang kemudian memiliki beberapa blok `tool_use`. Untuk menonaktifkan penggunaan alat paralel, atur `disable_parallel_tool_use: true` di dalam `tool_choice`. Dengan tipe `auto`, Claude kemudian memanggil paling banyak satu alat dalam setiap respons:
+
+```json
+{
+  "tool_choice": { "type": "auto", "disable_parallel_tool_use": true }
+}
+```
 
 ## Menangani blok konten penggunaan alat dan hasil alat
 
@@ -678,8 +719,15 @@ Respons memiliki `stop_reason` berupa `tool_use` dan satu atau lebih blok konten
 Ketika Anda menerima respons penggunaan alat, Anda harus:
 
 1. Mengekstrak `name`, `id`, dan `input` dari blok `tool_use`.
+
 2. Menjalankan alat sebenarnya di basis kode Anda yang sesuai dengan nama alat tersebut.
-3. Melanjutkan percakapan dengan mengirimkan pesan baru dengan `tool_result`:
+
+3. Melanjutkan percakapan dalam permintaan baru. Tambahkan dua pesan ke `messages`:
+
+   1. Pesan `assistant` dengan `content` dari respons, tanpa diubah.
+   2. Pesan `user` dengan `tool_result` untuk setiap blok `tool_use`.
+
+Pesan `user` terlihat seperti ini:
 
 ```json
 {
@@ -722,9 +770,11 @@ Jika alat itu sendiri melempar error selama eksekusi, kembalikan pesan error den
 }
 ```
 
-### Nama alat tidak valid
+### Pemanggilan alat tidak valid
 
-Jika upaya Claude menggunakan alat tidak valid (misalnya, parameter wajib tidak ada), coba lagi permintaan dengan nilai `description` yang lebih terperinci dalam definisi alat Anda.
+Jika kode Anda mendapati bahwa pemanggilan alat tidak valid (misalnya, parameter wajib tidak ada), kembalikan `tool_result` yang menyatakan error tersebut, dengan `"is_error": true`. Claude kemudian dapat mencoba pemanggilan lagi dengan perbaikan.
+
+Pemanggilan yang tidak valid biasanya berarti Claude tidak memiliki cukup informasi untuk menggunakan alat tersebut. Selama pengembangan, berikan nilai `description` yang lebih terperinci pada definisi alat Anda. Untuk membuat setiap pemanggilan sesuai dengan `input_schema` alat tersebut, atur `"strict": true` pada definisi alat. Lihat [Penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use).
 
 ## Streaming pesan
 
@@ -783,12 +833,12 @@ Setiap server-sent event menyertakan tipe event bernama dan data JSON terkait. S
 Untuk blok konten `tool_use`, delta berupa *string JSON parsial*:
 
 ```json
-{"type": "content_block_delta","index": 1,"delta": {"type": "input_json_delta","partial_json": "{\"location\": \"San Fra"}}}
+{"type": "content_block_delta","index": 1,"delta": {"type": "input_json_delta","partial_json": "{\"location\": \"San Fra"}}
 ```
 
 #### Delta pemikiran
 
-Saat menggunakan thinking dengan streaming:
+Dengan `display: "summarized"`, teks thinking di-stream dalam event `thinking_delta`, seperti pada contoh berikut. Dengan `display: "omitted"`, setiap blok `thinking` men-stream satu `thinking_delta` yang string `thinking`-nya kosong.
 
 ```json
 {
@@ -801,7 +851,9 @@ Saat menggunakan thinking dengan streaming:
 }
 ```
 
-### Contoh permintaan streaming dasar
+### Contoh stream event
+
+Event berikut men-stream respons teks singkat:
 
 ```sse
 event: message_start

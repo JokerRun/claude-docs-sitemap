@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/versioning
-fetched_at: 2026-11-12T02:13:38.637181Z
-sha256: ac2daea9934f9d1519d7a53bab26a283d2651331f3b33c90157ac89a049306d8
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 7d123ff2743a933aed44e1ddc026f5be4064f01021cfd3b7f1bde8a3f326cdd7
 ---
 
 ---
@@ -47,7 +47,7 @@ Anthropic recommends using the latest API version whenever possible.
     * [RBAC group members](https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/members/list), and the response to removing one, no longer return `group_id`. Use `rbac_group_id` instead.
     * [RBAC roles](https://platform.claude.com/docs/en/api/beta/organization/rbac_roles/list) no longer return `name`. Use `display_name` instead.
     * [Organization](https://platform.claude.com/docs/en/api/organization/rate_limits/list) and [workspace](https://platform.claude.com/docs/en/api/organization/workspaces/rate_limits/list) rate-limit entries, and the response to [setting a workspace’s rate limits](https://platform.claude.com/docs/en/api/organization/workspaces/rate_limits/update), no longer return `group_type`. Use `group.type` instead.
-    * [API keys](https://platform.claude.com/docs/en/api/organization/api_keys/list) no longer return `workspace_id`. Use `scope.workspace_id` instead. It holds the ID of the key’s workspace, the Default Workspace included. An all-workspaces key has no `scope.workspace_id`.
+    * [API keys](https://platform.claude.com/docs/en/api/organization/api_keys/list) no longer return `workspace_id`. Use `scope.workspace_id` instead. It holds the ID of the key’s workspace, the default workspace included. A key scoped to the organization has no `scope.workspace_id`.
 
   * Claude Enterprise Analytics API:
 

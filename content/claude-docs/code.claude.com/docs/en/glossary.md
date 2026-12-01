@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/glossary
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 93d44a35ef91494e2f82ba36221ace053fd2553ced5af4041957ae00017e5e86
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 59e8f4a98ee537a69d42c53b6bd9793845cfd29b8ee50f61105b6a987cfa23c7
 ---
 
 > ## Documentation Index
@@ -150,7 +150,7 @@ Learn more: [Explore the context window](https://code.claude.com/docs/en/context
 
 ### Dispatch
 
-A phone-initiated task router that spawns a Claude Code session in the Desktop app when you send a coding task from the Claude mobile app. Your prompt routes to the right tool automatically. Not available to new users.
+A phone-initiated task router that spawns a Claude Code session in the Desktop app when you send a coding task from the Claude mobile app. Your prompt routes to the right tool automatically. Being retired and not available to new users.
 
 Learn more: [Sessions from Dispatch](https://code.claude.com/docs/en/desktop.md#sessions-from-dispatch)
 

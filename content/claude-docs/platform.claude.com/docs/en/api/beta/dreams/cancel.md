@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/dreams/cancel
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 137497fdc48b7a3e116dbbdc21b6b44391e0ff72d134cc02f0e5cebce2f3bb7e
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 2b7609a49db3a287f92112a61e2b7bd972a67ac81ab18dcd9d9833e1db8e94c9
 ---
 
 ---
@@ -135,6 +135,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

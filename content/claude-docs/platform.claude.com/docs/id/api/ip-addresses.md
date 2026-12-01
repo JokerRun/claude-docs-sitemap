@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/ip-addresses
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: c63a333a9922a8897e5ccb8c46ef661aa078c7a5e9a6bd2583cc84ee1d4dbb66
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 2b8d80ce2ad62e598c64efcc16897200a26a9042e0100c5f313f275085cabb88
 ---
 
 ---
@@ -11,13 +11,11 @@ url: https://platform.claude.com/docs/id/api/ip-addresses
 description: Layanan Anthropic menggunakan alamat IP tetap untuk koneksi masuk dan keluar. Anda dapat menggunakan alamat-alamat ini untuk mengonfigurasi aturan firewall Anda demi akses yang aman ke Claude API dan Claude Console. Alamat-alamat ini tidak akan berubah tanpa pemberitahuan.
 ---
 
-<Note>
-  **[Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws):** Endpoint masuk (`aws-external-anthropic.{region}.api.aws`) di-resolve ke rentang IP AWS. Lihat [rentang alamat IP AWS](https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html) untuk allowlisting koneksi masuk.
-</Note>
-
 ## Alamat IP masuk
 
-Ini adalah alamat IP tempat layanan Anthropic menerima koneksi masuk.
+Ini adalah alamat IP tempat layanan Anthropic menerima koneksi masuk, seperti permintaan API Anda. Jika firewall Anda membatasi lalu lintas keluar, izinkan lalu lintas tersebut ke alamat-alamat ini.
+
+Jika Anda menggunakan Claude Models on Google Cloud (Anthropic managed) atau Claude Platform on AWS, alamat-alamat ini tidak berlaku untuk permintaan API Anda. Lihat bagian [Platform cloud](https://platform.claude.com/docs/id/api/ip-addresses#cloud-platforms).
 
 ### IPv4
 
@@ -50,3 +48,10 @@ Alamat IP berikut tidak lagi digunakan oleh Anthropic. Jika Anda sebelumnya tela
 34.162.142.92/32
 34.162.183.95/32
 ```
+
+## Platform cloud
+
+Pada platform berikut, permintaan API Anda dikirim ke endpoint penyedia cloud, bukan ke alamat IP masuk Anthropic:
+
+* **[Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws):** Endpoint (`aws-external-anthropic.{region}.api.aws`) di-resolve ke [rentang alamat IP AWS](https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html).
+* **[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed):** Permintaan dikirim ke gateway Google Cloud di `claude.googleapis.com`, yang meneruskannya ke Anthropic.

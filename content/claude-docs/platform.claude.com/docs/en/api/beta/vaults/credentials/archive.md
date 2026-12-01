@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/archive
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 8809881c7a058419ed360e68133a8c36b97a668b0161d28cd2ede0d280fcd81a
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 9974ee49874a73a157b8fa152b91dfd938671f13eb70e5726121c794a20dc349
 ---
 
 ---
@@ -135,6 +135,8 @@ Archive a Credential
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

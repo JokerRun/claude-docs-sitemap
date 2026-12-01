@@ -1,15 +1,17 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/get-started
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: c51795dd8afb1a7efad72f4abab4b64e38edf25025fcd3cf1b15328a86b4a1f8
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: e3dd5d239ad6c5c98f3a6c3810d4da5143fe252c7917f2f027426f324af3a403
 ---
 
 ---
 title: Memulai dengan Claude
 url: https://platform.claude.com/docs/id/get-started
-description: Lakukan panggilan API pertama Anda ke Claude dan bangun asisten pencarian web sederhana.
+description: Lakukan panggilan pertama Anda ke Claude API dari terminal atau kode Anda sendiri.
 ---
+
+Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claude dan mendapatkan jawabannya. Anda membuat akun Claude Console dan masuk dengan CLI `ant` atau membuat kunci API. Kemudian, Anda membuat satu permintaan dengan cURL, CLI `ant`, atau program singkat dalam Python, TypeScript, C#, Go, Java, PHP, atau Ruby.
 
 ## Sebelum Anda memulai
 
@@ -20,6 +22,8 @@ description: Lakukan panggilan API pertama Anda ke Claude dan bangun asisten pen
 
   <Step title="Pilih cara autentikasi">
     Masuk dengan CLI direkomendasikan untuk pengembangan lokal.
+
+    Untuk kode yang berjalan di CI atau di server dengan penyedia identitas, siapkan [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation) sebagai gantinya. Untuk cara autentikasi lainnya, lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication).
 
     Follow the steps for one of the following options.
   </Step>
@@ -40,7 +44,7 @@ description: Lakukan panggilan API pertama Anda ke Claude dan bangun asisten pen
         Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
         ```bash
-        VERSION=2.14.0
+        VERSION=2.14.1
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -67,14 +71,18 @@ description: Lakukan panggilan API pertama Anda ke Claude dan bangun asisten pen
         ```
       </Tab>
     </Tabs>
+
+    Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan langkah-langkah Linux. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
   </Step>
 
   <Step title="Masuk" stepNumber={4}>
-    ```bash
+    ```bash CLI
     ant auth login
     ```
 
-    Setelah login selesai, SDK dan CLI akan mengambil kredensial Anda secara otomatis.
+    Browser Anda akan terbuka. Saat pertama kali masuk, pilih organisasi jika Anda tergabung dalam lebih dari satu organisasi, lalu pilih workspace.
+
+    Setelah Anda masuk, SDK dan CLI akan menggunakan kredensial Anda secara otomatis kecuali `ANTHROPIC_API_KEY` telah diatur (lihat [Kredensial mana yang digunakan](https://platform.claude.com/docs/id/manage-claude/authentication#which-credential-is-used)).
   </Step>
 </Steps>
 
@@ -82,15 +90,17 @@ description: Lakukan panggilan API pertama Anda ke Claude dan bangun asisten pen
 
 <Steps continued>
   <Step title="Buat kunci API" stepNumber={3}>
-    Buat [kunci API](https://platform.claude.com/settings/keys) di Claude Console.
+    Buat kunci API dengan mengikuti langkah-langkah di [Dapatkan kunci Claude API Anda](https://platform.claude.com/docs/id/get-api-key#create-an-api-key).
   </Step>
 
   <Step title="Atur variabel lingkungan" stepNumber={4}>
-    SDK dan CLI membaca kunci Anda dari `ANTHROPIC_API_KEY`:
+    Tetapkan kunci tersebut sebagai variabel lingkungan untuk sesi shell Anda saat ini:
 
     ```bash
-    export ANTHROPIC_API_KEY="your-api-key-here"
+    export ANTHROPIC_API_KEY="sk-ant-..."
     ```
+
+    SDK dan CLI membaca `ANTHROPIC_API_KEY` secara otomatis. Untuk menetapkannya bagi setiap shell baru atau di Windows, lihat [Kunci API](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#api-key) di halaman opsi autentikasi CLI.
   </Step>
 </Steps>
 
@@ -102,7 +112,7 @@ description: Lakukan panggilan API pertama Anda ke Claude dan bangun asisten pen
       <Step title="Lakukan panggilan API pertama Anda" stepNumber={5}>
         **CLI**
 
-        Kirim permintaan `POST` ke Messages API, dengan [token akses dari proses masuk CLI Anda](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/scripting#authenticate-curl-requests-with-cli-credentials) sebagai bearer token:
+        Kirim permintaan `POST` ke Messages API, dengan [token akses dari proses masuk melalui CLI Anda](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/scripting#authenticate-curl-requests-with-cli-credentials) sebagai bearer token:
 
         ```bash cURL
         curl https://api.anthropic.com/v1/messages \
@@ -187,7 +197,7 @@ description: Lakukan panggilan API pertama Anda ke Claude dan bangun asisten pen
             Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
             ```bash
-            VERSION=2.14.0
+            VERSION=2.14.1
             OS=$(uname -s | tr '[:upper:]' '[:lower:]')
             case $(uname -m) in
               x86_64) ARCH=amd64 ;;
@@ -214,6 +224,8 @@ description: Lakukan panggilan API pertama Anda ke Claude dan bangun asisten pen
             ```
           </Tab>
         </Tabs>
+
+        Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan langkah-langkah Linux. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
 
         Jalankan `ant messages create` dari terminal Anda:
 
@@ -512,7 +524,7 @@ description: Lakukan panggilan API pertama Anda ke Claude dan bangun asisten pen
             }
 
             dependencies {
-                implementation("com.anthropic:anthropic-java:3.14.0")
+                implementation("com.anthropic:anthropic-java:3.15.0")
             }
 
             application {
@@ -538,7 +550,7 @@ description: Lakukan panggilan API pertama Anda ke Claude dan bangun asisten pen
                 <dependency>
                   <groupId>com.anthropic</groupId>
                   <artifactId>anthropic-java</artifactId>
-                  <version>3.14.0</version>
+                  <version>3.15.0</version>
                 </dependency>
               </dependencies>
             </project>
@@ -688,7 +700,7 @@ description: Lakukan panggilan API pertama Anda ke Claude dan bangun asisten pen
         )
 
         message.content.each do |block|
-          puts block.text if block.type == :text
+          puts block.text if block.is_a?(Anthropic::Models::TextBlock)
         end
         ```
       </Step>
@@ -734,6 +746,6 @@ Setelah Anda nyaman dengan dasar-dasarnya, jelajahi lebih lanjut:
   </Card>
 
   <Card title="Autentikasi" icon="lock" href="https://platform.claude.com/docs/id/manage-claude/authentication">
-    Bandingkan kunci API dan Workload Identity Federation, serta atur masa berlaku kunci.
+    Bandingkan masuk melalui CLI, Workload Identity Federation, App Attest, dan kunci API.
   </Card>
 </CardGroup>

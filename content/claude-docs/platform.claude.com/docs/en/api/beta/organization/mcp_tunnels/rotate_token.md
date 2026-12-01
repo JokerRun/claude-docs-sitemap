@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/rotate_token
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 9399667f24d331ff98c21402a17f3a040ed75bb860723b7b3dd508909c8a3a46
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 5039d127fc3afcd458139fa4e588b6a7af6a5572408d7760d7f9763e7fb453fe
 ---
 
 ---
@@ -139,6 +139,8 @@ restarted after rotation must use the new value. An optional
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/retrieve
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: f9a62674ab2ea0baa856b2ad108ef8bcd8878f7d22972be04bba7acfabcaa4b4
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: bb9d9490623f494e0fb8d3fbc97c1d6bb00e083a2bb66e0899a570b0e28ad556
 ---
 
 ---
@@ -144,6 +144,8 @@ account returns 404.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

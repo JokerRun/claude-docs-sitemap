@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/create
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 629c4793fa0b9f700e1c3973d640fc372d6a0c3fa55176aaf40994b91a725b66
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 5cecf1863445932cb666ca8c5886c08b242cd576e9c0b54f56a1669109363700
 ---
 
 ---
@@ -125,6 +125,8 @@ Create Skill
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

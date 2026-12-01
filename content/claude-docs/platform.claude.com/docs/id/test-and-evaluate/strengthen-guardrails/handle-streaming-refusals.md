@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: a1613b204c0c0e5098aa80fa886056fa55e753348e6dec3b78fb39882a8ad173
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: b6cb7ebc09b4fc4a8ec5ae6b886e0df1c06ba979a846cf1913b8ee00b9f6da20
 ---
 
 ---
@@ -29,7 +29,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable

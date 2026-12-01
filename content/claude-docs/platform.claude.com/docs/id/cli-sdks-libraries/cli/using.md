@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 1fad8be6f2807b62af328b3d5405bb479cef8af9721e14b752efe83423dc991c
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 51ddfb0457778a918a560832f758b9243f95b341ae55b2cf6f671aa852415e9d
 ---
 
 ---
@@ -43,9 +43,10 @@ ant beta:sessions:events list --session-id session_01...
 | `--transform` | Memfilter atau membentuk ulang respons dengan path GJSON. Lihat [Mentransformasi output dengan GJSON](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using#transform-output-with-gjson). |
 | `-r`, `--raw-output` | Mencetak hasil string tanpa tanda kutip di sekelilingnya, seperti `jq -r` |
 | `--base-url` | Menimpa URL dasar API |
-| `--workspace-id` | Opsional. ID workspace (`wrkspc_...`) yang dikirim sebagai header `anthropic-workspace-id`, untuk kunci API yang tidak dibatasi pada workspace (setara dengan mengatur `ANTHROPIC_WORKSPACE_ID`). Lihat [Memilih workspace](https://platform.claude.com/docs/id/manage-claude/authentication#select-a-workspace). Perintah [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) menerima `--workspace-id` tersendiri, yang justru menyebutkan workspace yang dikelolanya. |
+| `--workspace-id` | ID workspace (`wrkspc_...`) yang dikirim sebagai header `anthropic-workspace-id`, untuk [kunci API yang dibatasi pada organisasi](https://platform.claude.com/docs/id/manage-claude/api-keys#select-a-workspace). Sama dengan mengatur `ANTHROPIC_WORKSPACE_ID`. Perintah [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) menerima `--workspace-id` tersendiri, yang menyebutkan workspace yang dikelolanya. |
 | `--debug` | Mencetak permintaan dan respons HTTP lengkap ke stderr |
 | `--format-error`, `--transform-error` | Sama seperti `--format` dan `--transform` tetapi diterapkan pada [respons error](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/scripting#inspect-errors) |
+| `--google-cloud-*` | Pengaturan untuk [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed). Gunakan flag ini sebagai pengganti `--workspace-id` dan `--base-url`. Flag-flag tersebut adalah `--google-cloud-project`, `--google-cloud-workspace-id`, `--google-cloud-location`, dan `--google-cloud-base-url`. Untuk nilai default dan variabel lingkungan, lihat bagian [Resolusi proyek, lokasi, dan workspace](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#project-location-and-workspace-resolution) di halaman tersebut. |
 
 ## Format output
 
@@ -147,6 +148,12 @@ tools:
 YAML
 ```
 
+CLI memperluas [referensi file](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using#file-references), seperti `@./notes.txt`, dalam dokumen stdin: CLI membaca file yang disebutkan oleh dokumen tersebut dan mengirimkan isinya dalam permintaan.
+
+<Warning>
+  Dokumen stdin dapat menyebutkan file apa pun yang dapat Anda baca. Gunakan dokumen tersebut hanya jika Anda memercayai sumbernya sama seperti Anda memercayai baris perintah Anda sendiri.
+</Warning>
+
 ### Referensi file
 
 Flag yang menerima path file, seperti `--file` pada perintah upload, menerima path biasa:
@@ -155,7 +162,7 @@ Flag yang menerima path file, seperti `--file` pada perintah upload, menerima pa
 ant files upload --file ./report.pdf
 ```
 
-Untuk menyisipkan isi file ke dalam field bernilai string di dalam dokumen yang di-pipe melalui stdin, beri prefiks `@` pada path dan bungkus path tersebut dengan tanda kutip:
+Untuk menyisipkan isi file ke dalam field bernilai string di dalam dokumen stdin, beri prefiks `@` pada path dan bungkus path tersebut dengan tanda kutip:
 
 ```bash
 ant beta:agents create \
@@ -178,6 +185,23 @@ ant messages create \
 
 CLI mendeteksi jenis file dan mengenkode file biner sebagai base64 secara otomatis. Untuk memaksakan encoding tertentu, gunakan `@file://` untuk teks biasa atau `@data://` untuk base64. Escape `@` literal di awal dengan backslash (`\@username`).
 
+## Header kustom
+
+Untuk menambahkan header HTTP Anda sendiri ke permintaan API dari CLI, atur variabel lingkungan `ANTHROPIC_CUSTOM_HEADERS`. Misalnya, proxy atau gateway di antara CLI dan API mungkin memerlukan sebuah header. Tulis setiap header sebagai `Name: value`, dengan satu header di setiap baris. Untuk menggunakan variabel ini, jalankan [versi terbaru `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart#installation).
+
+```bash
+ANTHROPIC_CUSTOM_HEADERS="X-Team: docs
+X-Environment: staging" ant models list
+```
+
+Untuk melihat header yang dikirim oleh sebuah perintah, jalankan perintah tersebut dengan [flag `--debug`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using#debugging).
+
+CLI mengirimkan kunci API Anda di [header `Authorization`](https://platform.claude.com/docs/id/api/migration-2026-10-21#sdk-authorization-bearer). Jika proxy atau gateway memerlukan kunci tersebut di `X-Api-Key`, tambahkan baris `X-Api-Key: <key>` ke `ANTHROPIC_CUSTOM_HEADERS`. Kemudian, hapus pengaturan `ANTHROPIC_API_KEY` dan `ANTHROPIC_AUTH_TOKEN` agar CLI tidak juga mengirimkan `Authorization`.
+
+Jika Anda mengekspor `ANTHROPIC_CUSTOM_HEADERS`, program lain yang membacanya di terminal yang sama juga akan mengirimkan header tersebut. Ini termasuk Claude Code dan program yang menggunakan SDK.
+
+Pada [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), CLI mengabaikan `ANTHROPIC_CUSTOM_HEADERS`, sehingga header kustom tidak tersedia.
+
 ## Debugging
 
 Tambahkan `--debug` ke perintah mana pun untuk mencetak permintaan dan respons HTTP yang persis (header dan body) ke stderr. Kunci API disamarkan.
@@ -187,7 +211,7 @@ ant --debug beta:agents list
 ```
 
 ```text Output wrap
-GET /v1/agents?beta=true HTTP/1.1
+GET /v1/agents HTTP/1.1
 Host: api.anthropic.com
 Anthropic-Beta: managed-agents-2026-04-01
 Anthropic-Version: 2026-10-21

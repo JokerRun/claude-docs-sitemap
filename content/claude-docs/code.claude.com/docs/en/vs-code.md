@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/vs-code
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 32a1afc0bb694e4f8dc61e469a1ec15e13c7872d4fb3e600f674dcb955b60ed5
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: c0ddd3878fc4555b56a2eceee9313c8461a6b0e6cdd82ce1949357e9ced0275c
 ---
 
 > ## Documentation Index
@@ -882,7 +882,6 @@ Claude Code is available as both a VS Code extension (graphical panel) and a CLI
 | MCP server config | Yes | Yes: [add and manage servers](#connect-to-external-tools-with-mcp) with `/mcp` in the chat panel |
 | Checkpoints | Yes | Yes |
 | `!` Bash shortcut | Yes | No |
-| Tab completion | Yes | No |
 
 ### Run CLI in VS Code
 

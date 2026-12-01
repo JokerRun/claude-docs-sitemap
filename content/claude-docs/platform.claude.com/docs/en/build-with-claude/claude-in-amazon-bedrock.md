@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 3a16c25504956745a7e5c95d863f9977f1f64c2974d4b3ab1159a7d53ec86a66
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 85ec9fc5d500c7e4e8140006aa1ff7a316d5b3528fdd25b5271dc4b7d442720e
 ---
 
 ---
@@ -140,8 +140,8 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.14.0")
-        implementation("com.anthropic:anthropic-java-bedrock:3.14.0")
+        implementation("com.anthropic:anthropic-java:3.15.0")
+        implementation("com.anthropic:anthropic-java-bedrock:3.15.0")
         ```
       </Tab>
 
@@ -150,12 +150,12 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.14.0</version>
+            <version>3.15.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-bedrock</artifactId>
-            <version>3.14.0</version>
+            <version>3.15.0</version>
         </dependency>
         ```
       </Tab>

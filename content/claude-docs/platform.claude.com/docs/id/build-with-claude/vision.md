@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/vision
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: d2786f1558f44cf25f78b21aa316b0e50f48a52dbf5b5be68079860a28276cc2
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 1c90887ae86e94cd35ad3be9066da17f8f60b74db30b5c6ee250a274cbfc199b
 ---
 
 ---
@@ -30,7 +30,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock:

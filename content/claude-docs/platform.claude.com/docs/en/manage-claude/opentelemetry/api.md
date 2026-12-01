@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/opentelemetry/api
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: dccbd2a5cd8248dbd933e06ed0aeadb60770ff6ea7d62a3ac4326e4cc9182ee0
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 227972a7f0c4447a0f53c44038f0231c4b990267bdee9cfec3804a0a423e3a45
 ---
 
 ---
@@ -36,7 +36,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

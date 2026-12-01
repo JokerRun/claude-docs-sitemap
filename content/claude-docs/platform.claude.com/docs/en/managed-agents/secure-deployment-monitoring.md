@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/secure-deployment-monitoring
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: b957e38c49832f877c30c43fcf752c2970ed7ec98e3c9fa4fedd6785edd9def2
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: f61d5bad5b612dc9f7ae24bd9d6e2a303df3a6fe4907f53093d911eecb2541ae
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

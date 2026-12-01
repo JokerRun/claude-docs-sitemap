@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/opus-5-5/whats-new-opus-5-5
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 5b58774e934298ed56390bda6795d1d316ad6ce1ad017232abbca35a84ba00c3
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 0360c761fa2804a7bb7aad4be25af5123e8b7b98d2fc22264d993373db012473
 ---
 
 ---
@@ -18,7 +18,7 @@ Claude Opus 5.5 dibuat untuk pekerjaan coding agentik dan pekerjaan pengetahuan 
 * [Blok pemikiran terikat pada model dan percakapan](https://platform.claude.com/docs/id/models/opus-5-5/whats-new-opus-5-5#thinking-blocks-are-tied-to-the-model-that-produced-them).
 * [Beberapa versi alat penggunaan komputer tidak didukung](https://platform.claude.com/docs/id/models/opus-5-5/whats-new-opus-5-5#computer-20251124-is-not-supported).
 
-Tiga perubahan pertama juga berlaku pada Claude Fable 5.1. Perubahan lainnya mengubah bentuk respons tanpa menggagalkan permintaan apa pun: [teks di antara panggilan alat dikembalikan dalam blok `thinking`](https://platform.claude.com/docs/id/models/opus-5-5/whats-new-opus-5-5#text-between-tool-calls) yang teksnya kosong pada pengaturan `display` default. Aplikasi yang melakukan streaming teks tersebut kepada penggunanya sebagai pembaruan progres akan diam di antara panggilan alat hingga aplikasi tersebut menetapkan nilai `display` yang mengembalikan teks tersebut.
+Perubahan lainnya mengubah bentuk respons tanpa menggagalkan permintaan apa pun: [teks di antara panggilan alat dikembalikan dalam blok `thinking`](https://platform.claude.com/docs/id/models/opus-5-5/whats-new-opus-5-5#text-between-tool-calls). Pada pengaturan `display` default, field `thinking` pada blok tersebut kosong. Aplikasi yang hanya membaca blok `text` akan melewatkan teks tersebut.
 
 ## Model baru
 

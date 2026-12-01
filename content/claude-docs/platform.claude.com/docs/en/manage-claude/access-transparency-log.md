@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/access-transparency-log
-fetched_at: 2026-11-22T02:13:35.406200Z
-sha256: e6c2a0309ae1c57dd93b938822be2e1df2886d02cc810f379057afea4c677029
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 5f0dd35e56df598b6435641e8b679b92e0c93be4cf1ebcb36cebe58758e2d059
 ---
 
 ---
@@ -101,7 +101,7 @@ Every request reads exactly one organization’s log:
 * A parent-organization-level key must pass `organization_id`, naming one child organization.
 * `organization_id` accepts the `org_...` tagged ID or the organization UUID.
 
-A `404` means there is no log this key can read. An organization outside the key’s scope, a nonexistent organization, and an organization whose log has not been created yet are deliberately indistinguishable. The log of an organization that has since stopped using Access Transparency is not this case: it continues to be served.
+With a valid key, a `404` can mean that there is no log this key can read. An organization outside the key’s scope, a nonexistent organization, and an organization whose log has not been created yet are deliberately indistinguishable. The log of an organization that has since stopped using Access Transparency is not this case: it continues to be served.
 
 ### Errors
 
@@ -109,11 +109,11 @@ Errors use the standard Compliance API JSON error envelope on every endpoint, in
 
 | Status | Meaning on this surface |
 | ----- | ----- |
-| `400` | `organization_id` is malformed or is omitted with a parent-organization key, the Compliance API is not enabled, a query parameter is unknown, or a per-endpoint validation failed |
-| `401` | The API key is missing or not valid |
+| `400` | One of these is true. The `anthropic-version` value is empty or is not an available version. `organization_id` is malformed, or is omitted with a parent-organization key. The Compliance API is not enabled. A query parameter is unknown. One of the endpoint’s own parameters is not valid |
+| `401` | The key is invalid, deactivated, or expired. See [401 Unauthorized](https://platform.claude.com/docs/en/manage-claude/compliance-errors#401-unauthorized) |
 | `403` | The key lacks the required scope |
-| `404` | No log readable by this key, or the per-endpoint “not covered” and “beyond the tree” cases |
-| `429` | Rate limited. These endpoints share the Compliance API’s per-parent-organization [rate limit](https://platform.claude.com/docs/en/manage-claude/compliance-api). Honor `retry-after` |
+| `404` | No key was sent, or the key is not a Compliance Access Key or Admin API key ([Request not authenticated](https://platform.claude.com/docs/en/manage-claude/compliance-errors#request-not-authenticated)). With a valid key, no log is readable by it, or the requested position is not available |
+| `429` | Rate limited. These endpoints share the Compliance API’s [rate limit](https://platform.claude.com/docs/en/manage-claude/compliance-api) for each parent organization. Honor `retry-after` |
 | `503` | The log is temporarily unavailable. Retry with backoff |
 
 ### Caching
@@ -522,7 +522,7 @@ The strongest evidence you can hold is your own record of what the log said on a
   </Accordion>
 
   <Accordion title="Can I compute proofs myself instead of calling the proof endpoints?">
-    Yes. Hash tiles are the primary interface, and a tlog-tiles client that supports ECDSA note keys can compute inclusion and consistency proofs from them. The proof endpoints are a convenience. A generic client needs a thin wrapper to send the `x-api-key` header and, for a parent-organization key, the `organization_id` parameter.
+    Yes. Hash tiles are the primary interface, and a tlog-tiles client that supports ECDSA note keys can compute inclusion and consistency proofs from them. The proof endpoints are a convenience. A generic client needs a thin wrapper to send the `x-api-key` and `anthropic-version` headers and, for a parent-organization key, the `organization_id` parameter.
   </Accordion>
 
   <Accordion title="What if my organization stops using Access Transparency?">

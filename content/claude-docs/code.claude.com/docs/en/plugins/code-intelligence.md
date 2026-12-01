@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/code-intelligence
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 48d19c7094dc5adc9260442bc46ee9c8dc31e501bfbdb0f2f418ee30ad765684
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: f7e85be389ed6ac470f3eb7e7644780b81926526746d728ff070766b742e30a3
 ---
 
 > ## Documentation Index
@@ -91,12 +91,11 @@ If a language server binary is already on your `PATH` and the plugin that uses i
 
 ### When the recommendation dialog appears
 
-The **LSP plugin recommendation** dialog can appear after Claude edits a file. These conditions decide whether it appears and which plugin it offers:
+The **LSP plugin recommendation** dialog can appear after Claude edits a file. These conditions affect whether it appears and which plugin it offers:
 
 * **A plugin matches the file**: one of the marketplaces you've added, or the official marketplace Claude Code registered for you, lists a code intelligence plugin for that file's extension, and the plugin's binary is installed.
 * **Official first**: when more than one marketplace offers a plugin for the extension, the dialog offers the official marketplace's plugin.
 * **Once per session**: the dialog appears at most once in a session, for the first matching file Claude edits.
-* **Not for cloud sessions**: the dialog never appears when your terminal is attached to a cloud session, such as one you started with [`claude --cloud`](https://code.claude.com/docs/en/claude-code-on-the-web#from-terminal-to-cloud).
 
 ### Respond to the recommendation dialog
 

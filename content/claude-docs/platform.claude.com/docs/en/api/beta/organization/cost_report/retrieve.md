@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/cost_report/retrieve
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 5d69578a6944f94a8768cd90d8b9cbede96671108e4887536ebeb678ce4600d7
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 8e11918155ee33f2e9c5c7e7a77243d5ab1e1fbac3193a85c1750207d0488dcc
 ---
 
 ---
@@ -167,6 +167,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -322,6 +324,20 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
 
     Opaque cursor for the next page, or `null` when `has_more` is false. Pass it as the `page` parameter in the next request.
 
+## Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=http).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `report_page_too_large` (HTTP status 400)
+
+  The requested page of the report has more usage than one page can hold. Send a lower `limit` and page through the rest.
+
+- `too_many_report_groups` (HTTP status 400)
+
+  A day in the report has usage in more groups than the report can return. The error message names the endpoint to use instead.
+
 ## Example
 
 ```bash
@@ -349,7 +365,7 @@ curl https://api.anthropic.com/v1/organizations/cost_report \
           "service_tier": "standard",
           "speed": "standard",
           "token_type": "cache_creation.ephemeral_1h_input_tokens",
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }
       ],
       "starting_at": "2025-08-01T00:00:00Z"

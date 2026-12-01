@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 6c76face8992e04f9701f817129633c2a3065da266a6a164937cb595e23ac458
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 2719f5ac99cce7cf6506336ce3c62414ad9a62cf655ae0568341d8b42f4f6d7c
 ---
 
 ---
@@ -39,7 +39,7 @@ Dibandingkan dengan `curl`, `ant` membangun body permintaan dari flag bertipe at
     Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
     ```bash
-    VERSION=2.14.0
+    VERSION=2.14.1
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -67,6 +67,8 @@ Dibandingkan dengan `curl`, `ant` membangun body permintaan dari flag bertipe at
   </Tab>
 </Tabs>
 
+Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan langkah-langkah Linux. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
+
 Periksa instalasi:
 
 ```bash
@@ -81,9 +83,7 @@ ant --version
 ant auth login
 ```
 
-<Note>
-  Untuk cara autentikasi lainnya (variabel lingkungan kunci API, host headless, beberapa workspace, profil bernama, dan Workload Identity Federation), lihat [Opsi autentikasi CLI](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication).
-</Note>
+Untuk masuk di host tanpa browser atau untuk melakukan autentikasi dengan cara lain, lihat [Opsi autentikasi CLI](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication). Opsi tersebut mencakup Workload Identity Federation, kunci API, dan kredensial Google Cloud untuk [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed).
 
 ## Kirim permintaan pertama Anda
 

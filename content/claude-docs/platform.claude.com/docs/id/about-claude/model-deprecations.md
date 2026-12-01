@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/model-deprecations
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 94a854d0cc4e787e8e9e39cab91f6cfa683f80626dbd508a5ebf360e28078345
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 4f70d322fddf70b513526f2525b8c9461b9658486b46e124c8616da5a25e401c
 ---
 
 ---
@@ -11,7 +11,7 @@ url: https://platform.claude.com/docs/id/about-claude/model-deprecations
 description: Lihat model Claude mana yang aktif, dihentikan (deprecated), atau dipensiunkan, serta temukan tanggal pensiun dan pengganti yang direkomendasikan untuk model dan parameter API.
 ---
 
-Seiring diluncurkannya model yang lebih aman dan lebih mumpuni, Anthropic secara rutin memensiunkan model yang lebih lama. Aplikasi yang mengandalkan model Anthropic mungkin sesekali memerlukan pembaruan agar tetap berfungsi. Pelanggan yang terdampak akan selalu diberi tahu melalui email dan di dokumentasi.
+Seiring diluncurkannya model yang lebih aman dan lebih mumpuni, Anthropic secara rutin memensiunkan model yang lebih lama. Aplikasi yang mengandalkan model Claude mungkin sesekali memerlukan pembaruan agar tetap berfungsi.
 
 Halaman ini mencantumkan semua penghentian API, beserta pengganti yang direkomendasikan.
 
@@ -40,7 +40,7 @@ Untuk instruksi spesifik tentang migrasi ke model Claude terbaru, lihat [Panduan
 
 ## Notifikasi
 
-Anthropic memberi tahu pelanggan yang memiliki deployment aktif untuk model yang akan segera dipensiunkan, dengan memberikan pemberitahuan setidaknya 60 hari sebelum pensiun model untuk model yang dirilis secara publik.
+Sebelum suatu model dipensiunkan, Anthropic mengumumkan pensiunnya di halaman ini. Anthropic juga mengirimkan email kepada pelanggan yang memiliki deployment aktif dari model tersebut di Claude API. Jika Anda menggunakan platform cloud, bahkan yang dioperasikan oleh Anthropic, periksa [tanggal pensiun mana yang berlaku untuk Anda](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview) alih-alih mengandalkan email. Untuk model yang dirilis secara publik, Anthropic memberikan pemberitahuan setidaknya 60 hari sebelum pensiun.
 
 ## Mengaudit penggunaan model
 
@@ -93,7 +93,7 @@ Model saat ini dan yang baru saja dipensiunkan tercantum dalam tabel berikut bes
 | claude-sonnet-5-5 | Active | N/A | Not sooner than September 28, 2027 |
 | claude-sonnet-5 | Active | N/A | Not sooner than June 30, 2027 |
 | claude-sonnet-4-6 | Active | N/A | Not sooner than February 17, 2027 |
-| claude-sonnet-4-5-20250929 | Deprecated | September 30, 2026 | November 30, 2026 |
+| claude-sonnet-4-5-20250929 | Retired | September 30, 2026 | November 30, 2026 |
 | claude-sonnet-4-20250514 | Retired | April 14, 2026 | June 15, 2026 |
 | claude-3-7-sonnet-20250219 | Retired | October 28, 2025 | February 19, 2026 |
 | claude-haiku-5-5 | Active | N/A | Not sooner than October 7, 2027 |
@@ -120,6 +120,10 @@ Untuk bermigrasi, lihat [Migrasi dari Claude Opus 4.5 atau sebelumnya](https://p
 Jika Anda menggunakan platform selain Claude API, lihat [Ikhtisar](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview) untuk mengetahui tanggal mana yang berlaku. Untuk mengetahui apa yang perlu diubah, lihat [Bermigrasi ke pengganti](https://platform.claude.com/docs/id/about-claude/model-deprecations#migrating-to-replacements).
 
 ### 2026-09-30: Model Claude Sonnet 4.5
+
+<Note>
+  Model ini dipensiunkan di [platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview) pada 30 November 2026. Model ini tersedia sebagai model yang dihentikan di [Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids).
+</Note>
 
 Pada 30 September 2026, Anthropic memberi tahu developer yang menggunakan Claude Sonnet 4.5 tentang pensiunnya yang akan datang di Claude API.
 

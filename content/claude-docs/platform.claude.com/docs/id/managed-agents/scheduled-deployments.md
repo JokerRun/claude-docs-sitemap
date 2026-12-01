@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/scheduled-deployments
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 904af43ba8bb96911249cd30af4f7130f01509fd6acfc2bb976e7eae89499ac9
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: f9ccb968c04106b8f654963f8f4773626bd6fa590d38d8e34576785a66ad50af
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta
@@ -57,12 +56,14 @@ Saat membuat deployment, Anda meneruskan [konfigurasi sesi](https://platform.cla
 * Di dalam `schedule` (csharp, go: `Schedule`), Anda mendefinisikan `expression` (csharp, go: `Expression`) cron dan `timezone` (csharp, go: `Timezone`). Granularitas maksimum yang didukung adalah tingkat menit.
 
 <Note>
-  Di [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), setiap eksekusi membuat sesinya sebagai peran IAM di akun AWS Anda. Sebelum Anda membuat deployment, atur `execution_identity` pada agen ke `{"type": "aws_role", "role_arn": "arn:aws:iam::123456789012:role/example-role"}`. Membuat deployment untuk agen tanpa field ini akan mengembalikan error 400.
+  Di [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), setiap eksekusi membuat sesinya sebagai peran IAM di akun AWS Anda. Saat Anda membuat agen, atur `execution_identity` ke `{"type": "aws_role", "role_arn": "arn:aws:iam::123456789012:role/example-role"}`. Anda hanya dapat mengatur peran saat membuat agen, dan tidak di Claude Console. Jika agen tidak memiliki peran, buat agen lain yang memilikinya. Membuat deployment untuk agen tanpa field ini akan mengembalikan error 400.
 
   * **Kebijakan kepercayaan:** Izinkan service principal `aws-external-anthropic.amazonaws.com` untuk memanggil `sts:AssumeRole` dan `sts:SetSourceIdentity`.
   * **Izin peran:** Izinkan `aws-external-anthropic:CreateSession`, `sts:GetWebIdentityToken`, dan `sts:TagGetWebIdentityToken`.
   * **Izin pemanggil:** Principal IAM yang mengatur peran pada agen memerlukan `iam:PassRole` pada peran tersebut. Peran harus berada di akun AWS yang sama. Tidak ada [kebijakan terkelola](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#managed-policies) yang memberikan `iam:PassRole`.
 </Note>
+
+Contoh berikut membuat deployment:
 
 <CodeGroup defaultLanguage="CLI">
   ```bash cURL
@@ -762,11 +763,23 @@ Setiap perubahan siklus hidup memancarkan [event webhook](https://platform.claud
   ```
 </CodeGroup>
 
+Di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#claude-managed-agents), deployment tetap berjalan setelah Anda mencabut akses Google Cloud milik pembuatnya. Untuk menghentikannya, jeda atau arsipkan deployment tersebut.
+
 ### Perilaku saat gagal
 
 Respons batas laju pembuatan sesi langsung dicatat sebagai eksekusi `session_rate_limited_error` tanpa percobaan ulang; jadwal akan mencoba lagi pada kemunculan terjadwal berikutnya. Batas laju pada panggilan API yang mendasarinya di dalam sesi ditangani oleh sesi itu sendiri.
 
-Jika agen sebuah deployment telah diarsipkan, deployment tersebut otomatis diarsipkan dalam operasi yang sama. Jika agen telah dihapus, pemicu terjadwal berikutnya mendeteksi agen yang hilang dan secara otomatis mengarsipkan deployment. Dalam kedua kasus, tidak ada eksekusi deployment yang dicatat. Jika subagen yang direferensikan oleh agen telah diarsipkan, pemicu berikutnya mencatat eksekusi gagal dengan `error.type: "agent_archived_error"` dan deployment otomatis dijeda sehingga Anda dapat memperbarui agen dan melanjutkannya. Error pembuatan sesi lain yang tidak dapat dipulihkan, seperti environment atau vault yang diarsipkan, berperilaku sama: pemicu mencatat eksekusi gagal dan deployment otomatis dijeda. `paused_reason.error.type` milik deployment mencerminkan `error.type` dari eksekusi yang gagal.
+Jika agen sebuah deployment diarsipkan, operasi yang sama akan mengarsipkan deployment tersebut. Jika agen dihapus, pemicu terjadwal berikutnya mendeteksi agen yang hilang dan mengarsipkan deployment. Tidak satu pun dari keduanya mencatat eksekusi deployment. Jika agen mereferensikan subagen yang diarsipkan, pemicu berikutnya mencatat eksekusi gagal dengan `error.type: "agent_archived_error"` dan menjeda deployment. Error pembuatan sesi lain yang tidak dapat dipulihkan, seperti environment atau vault yang diarsipkan, berperilaku sama: pemicu mencatat eksekusi gagal dan menjeda deployment. `paused_reason.error.type` milik deployment mencerminkan `error.type` dari eksekusi yang gagal.
+
+Jika versi agen deployment, advisor-nya, atau agen yang dicantumkannya menggunakan [model yang sudah dipensiunkan](https://platform.claude.com/docs/id/about-claude/model-deprecations), pemicu terjadwal berikutnya akan gagal. Pemicu tersebut mencatat eksekusi dengan `error.type: "unknown_error"` dan menjeda deployment.
+
+Untuk memindahkan deployment dari subagen yang diarsipkan atau dari model yang akan dipensiunkan atau sudah dipensiunkan, ikuti langkah-langkah berikut:
+
+1. Untuk subagen yang diarsipkan, [perbarui agen](https://platform.claude.com/docs/id/api/beta/agents/update) untuk menghapus atau menggantinya. Untuk model, lakukan perubahan agen yang dijelaskan di [Saat model dipensiunkan](https://platform.claude.com/docs/id/managed-agents/migration#when-a-model-is-retired).
+2. Pindahkan deployment ke versi terbaru agen: [perbarui deployment](https://platform.claude.com/docs/id/api/beta/deployments/update) dan teruskan kembali ID agen yang sama di `agent` (csharp, go: `Agent`). Deployment menjalankan satu versi agennya dan mempertahankannya bahkan ketika agen berubah.
+3. Jika deployment dijeda, lanjutkan deployment tersebut, seperti yang dijelaskan di [Mengelola siklus hidup deployment](https://platform.claude.com/docs/id/managed-agents/scheduled-deployments#managing-deployment-lifecycle).
+
+Jika Anda menggunakan Claude Platform on AWS dan modelnya sudah dipensiunkan, selesaikan langkah 1 dan 2. Sampai Anda melakukannya, deployment tetap aktif dan setiap pemicu terjadwal mencatat eksekusi `session_creation_rejected_error`.
 
 ## Memicu eksekusi manual
 

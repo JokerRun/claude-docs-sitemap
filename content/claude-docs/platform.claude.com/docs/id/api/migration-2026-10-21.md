@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/migration-2026-10-21
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: c0446c3ca0133dd7da918e7e5eba86acabb77aa670f7a3a24e33cdcc5a8dead6
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 23597f681de2bd01c679a11a3558fcfbd67a089cb7d82ffe1e70e0820ccf27a8
 ---
 
 ---
@@ -168,9 +168,12 @@ Parameter query `group_type` pada endpoint list batas laju dan filter `workspace
 
 Memengaruhi Anda jika kode Anda membaca `workspace_id` pada kunci API.
 
-Di `2023-06-01`, `workspace_id` dari kunci API adalah ID workspace tempat kunci tersebut terikat, atau `null` untuk kunci yang terikat ke workspace default dan untuk kunci yang tidak terikat ke satu workspace (kunci semua workspace).
+Di `2023-06-01`, `workspace_id` dari kunci API adalah ID workspace tempat kunci tersebut terikat. Nilainya `null` untuk kunci yang terikat ke workspace default dan untuk kunci yang terikat ke organisasi.
 
-Di `2026-10-21`, `workspace_id` dihapus. Baca `scope` sebagai gantinya: untuk kunci yang terikat ke workspace, termasuk workspace default, `scope.workspace_id` adalah ID sebenarnya dari workspace tersebut, dan kunci semua workspace memiliki `scope` berupa `{"type": "organization"}`, tanpa `workspace_id`.
+Di `2026-10-21`, `workspace_id` dihapus. Baca `scope` sebagai gantinya:
+
+* Untuk kunci yang terikat ke workspace, termasuk workspace default, `scope.workspace_id` adalah ID sebenarnya dari workspace tersebut.
+* Kunci yang terikat ke organisasi memiliki `scope` berupa `{"type": "organization"}`, tanpa `workspace_id`.
 
 Jika kode Anda memperlakukan `workspace_id` yang bernilai `null` sebagai workspace default, bandingkan `scope.workspace_id` dengan ID workspace default Anda sebagai gantinya. Untuk menemukan ID tersebut, panggil [Daftar Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/list) dengan `include_default=true` dan ambil workspace bernama `"Default"`.
 
@@ -250,7 +253,7 @@ Pada versi sebelumnya, `MessageParam` adalah satu tipe untuk semua peran. Setiap
 
     Tipe `BetaMessageParam["content"]` juga mencakup `undefined`. Untuk konten pesan user atau assistant, gunakan `BetaMessageContentParam`.
 
-    Interface tidak dapat meng-extend union, dan class tidak dapat mengimplementasikannya. Gunakan alias tipe, atau sebutkan tipe untuk satu peran saja.
+    Interface tidak dapat meng-extend union, dan class tidak dapat mengimplementasikan union. Gunakan alias tipe, atau sebutkan tipe untuk satu peran saja.
 
     ```typescript
     // Sebelum
@@ -453,7 +456,7 @@ Ini memengaruhi SDK C#, Go, Java, PHP, dan Ruby serta satu flag CLI. Pada versi 
   </Tab>
 
   <Tab title="C#">
-    Di v12, properti `required` semacam itu memiliki enum dengan satu anggota, seperti `BetaManagedAgentsTextBlockType.Text`. Hampir semuanya adalah properti `Type` dari class di bawah `Anthropic.Models.Beta`: `Agents`, `DeploymentRuns`, `Deployments`, `Dreams`, `Environments`, `MemoryStores`, `Sessions`, `UserProfiles`, dan `Vaults`. Di v13, properti-properti ini berupa `JsonElement` yang diisi oleh constructor, seperti `TextBlockParam.Type` sebelumnya.
+    Di v12, properti `required` semacam itu memiliki enum dengan satu anggota, seperti `BetaManagedAgentsTextBlockType.Text`. Hampir semuanya adalah properti `Type` dari class di bawah `Anthropic.Models.Beta`: `Agents`, `DeploymentRuns`, `Deployments`, `Dreams`, `Environments`, `MemoryStores`, `Sessions`, `UserProfiles`, dan `Vaults`. Di v13, properti-properti ini berupa `JsonElement` yang diisi oleh constructor, seperti yang sudah berlaku pada `TextBlockParam.Type`.
 
     Properti opsional, seperti `BetaManagedAgentsGlobToolConfigParams.Type`, tetap mempertahankan enum-nya. Dua dari enum tersebut memiliki nama baru:
 
@@ -492,7 +495,7 @@ Ini memengaruhi SDK C#, Go, Java, PHP, dan Ruby serta satu flag CLI. Pada versi 
   </Tab>
 
   <Tab title="Go">
-    Contoh tipe enum semacam itu beserta konstantanya adalah `BetaManagedAgentsTextBlockType` dan `BetaManagedAgentsTextBlockTypeText`. Hampir semuanya adalah field `Type` dari struct di bawah `client.Beta`: Agents, Deployments, Deployment Runs, Dreams, Environments, Memory Stores, Sessions, User Profiles, dan Vaults. Di v2, field-field ini menggunakan tipe dari paket `shared/constant`, seperti `TextBlockParam.Type` sebelumnya. Field opsional, seperti `BetaManagedAgentsBashToolConfigParams.Type`, tetap mempertahankan enum-nya.
+    Contoh tipe enum semacam itu beserta konstantanya adalah `BetaManagedAgentsTextBlockType` dan `BetaManagedAgentsTextBlockTypeText`. Hampir semuanya adalah field `Type` dari struct di bawah `client.Beta`: Agents, Deployments, Deployment Runs, Dreams, Environments, Memory Stores, Sessions, User Profiles, dan Vaults. Di v2, field-field ini menggunakan tipe dari paket `shared/constant`, seperti yang sudah dilakukan `TextBlockParam.Type`. Field opsional, seperti `BetaManagedAgentsBashToolConfigParams.Type`, tetap mempertahankan enum-nya.
 
     Dalam permintaan, hapus field tersebut. Field ini di-marshal sebagai satu-satunya nilainya ketika Anda menghilangkannya:
 
@@ -544,7 +547,7 @@ Ini memengaruhi SDK C#, Go, Java, PHP, dan Ruby serta satu flag CLI. Pada versi 
   </Tab>
 
   <Tab title="Java">
-    Contoh enum semacam itu adalah kelas bersarang `BetaManagedAgentsTextBlock.Type`, dengan satu anggotanya `TEXT`. Hampir semuanya adalah `type` dari class di bawah `com.anthropic.models.beta`: `agents`, `deploymentruns`, `deployments`, `dreams`, `environments`, `memorystores`, `sessions`, `userprofiles`, dan `vaults`. Di v3, field-field ini berupa `JsonValue` yang diisi oleh builder, seperti milik `TextBlockParam` sebelumnya. Field opsional, seperti `type` dari `BetaManagedAgentsBashToolConfigParams`, tetap mempertahankan enum-nya.
+    Contoh enum semacam itu adalah kelas bersarang `BetaManagedAgentsTextBlock.Type`, dengan `TEXT` sebagai satu-satunya anggotanya. Hampir semuanya adalah `type` dari class di bawah `com.anthropic.models.beta`: `agents`, `deploymentruns`, `deployments`, `dreams`, `environments`, `memorystores`, `sessions`, `userprofiles`, dan `vaults`. Di v3, field-field ini berupa `JsonValue` yang diisi oleh builder, seperti yang sudah berlaku pada `TextBlockParam`. Field opsional, seperti `type` dari `BetaManagedAgentsBashToolConfigParams`, tetap mempertahankan enum-nya.
 
     Saat Anda membuat objek, hapus pemanggilan tersebut:
 
@@ -577,7 +580,7 @@ Ini memengaruhi SDK C#, Go, Java, PHP, dan Ruby serta satu flag CLI. Pada versi 
   </Tab>
 
   <Tab title="PHP">
-    Contoh enum case semacam itu adalah `Anthropic\Beta\Sessions\Events\ManagedAgentsTextBlock\Type::TEXT`. Hampir semuanya adalah `type` dari class Managed Agents di bawah `Anthropic\Beta`. Properti-properti ini sekarang berupa string dengan satu nilai tersebut sebagai default-nya, seperti `type` dari `Anthropic\Messages\TextBlockParam` sebelumnya. Properti opsional, seperti `type` dari `Anthropic\Beta\Environments\BetaPackages`, tetap mempertahankan enum-nya.
+    Contoh enum case semacam itu adalah `Anthropic\Beta\Sessions\Events\ManagedAgentsTextBlock\Type::TEXT`. Hampir semuanya adalah `type` dari class Managed Agents di bawah `Anthropic\Beta`. Properti-properti ini sekarang berupa string dengan satu nilai tersebut sebagai default-nya, seperti yang sudah berlaku pada `type` dari `Anthropic\Messages\TextBlockParam`. Properti opsional, seperti `type` dari `Anthropic\Beta\Environments\BetaPackages`, tetap mempertahankan enum-nya.
 
     `with()` tidak lagi menerima `type`. Hapus argumen tersebut: PHP melempar “Unknown named parameter” untuk `type:` yang tersisa, dan dalam panggilan posisional argumen setelahnya bergeser maju satu posisi.
 
@@ -604,7 +607,7 @@ Ini memengaruhi SDK C#, Go, Java, PHP, dan Ruby serta satu flag CLI. Pada versi 
   </Tab>
 
   <Tab title="Ruby">
-    Contoh konstanta enum semacam itu adalah `Anthropic::Beta::Sessions::BetaManagedAgentsTextBlock::Type::TEXT`. Hampir semuanya adalah `type` dari class Managed Agents di bawah `Anthropic::Beta`. Di v2, field-field ini dideklarasikan sebagai konstanta, seperti `type` dari `Anthropic::TextBlockParam` sebelumnya. Field opsional, seperti `type` dari `Anthropic::Beta::BetaManagedAgentsGlobToolConfigParams`, tetap mempertahankan enum-nya.
+    Contoh konstanta enum semacam itu adalah `Anthropic::Beta::Sessions::BetaManagedAgentsTextBlock::Type::TEXT`. Hampir semuanya adalah `type` dari class Managed Agents di bawah `Anthropic::Beta`. Di v2, field-field ini dideklarasikan sebagai konstanta, seperti yang sudah berlaku pada `type` dari `Anthropic::TextBlockParam`. Field opsional, seperti `type` dari `Anthropic::Beta::BetaManagedAgentsGlobToolConfigParams`, tetap mempertahankan enum-nya.
 
     Ganti konstanta yang dihapus dengan symbol-nya:
 
@@ -881,7 +884,7 @@ Authorization: Bearer <key>
 
 <Tabs exclude="shell:cURL">
   <Tab title="CLI">
-    Jika `--base-url` atau `ANTHROPIC_BASE_URL` mengarahkan `ant` ke proxy atau gateway yang membaca `X-Api-Key`, ubah agar membaca kunci dari `Authorization`. `ant` tidak memiliki flag atau variabel lingkungan untuk menambahkan header Anda sendiri, sehingga tidak dapat mengirim `X-Api-Key`.
+    Jika `--base-url` atau `ANTHROPIC_BASE_URL` mengarahkan `ant` ke proxy atau gateway yang membaca `X-Api-Key`, ubah agar membaca kunci dari `Authorization`. Jika Anda tidak dapat mengubahnya, lihat [Header kustom](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using#custom-headers).
   </Tab>
 
   <Tab title="Python">
@@ -917,7 +920,7 @@ Authorization: Bearer <key>
 
     Jika proxy menambahkan kredensial dan klien Anda tidak memilikinya, v0 memungkinkan Anda menyatakannya dengan `"X-Api-Key": null` atau `Authorization: null` di `defaultHeaders`. v1 hanya menerima `Authorization: null`.
 
-    Poller dan worker environment work diberi kunci mereka sendiri, sehingga mereka tidak menyertakan default header `X-Api-Key` dan `Authorization` dalam permintaan mereka sendiri.
+    Poller dan worker environment work diberi kunci mereka sendiri, sehingga mereka tidak menyertakan header default `X-Api-Key` dan `Authorization` dalam permintaan mereka sendiri.
   </Tab>
 
   <Tab title="C#">
@@ -1237,7 +1240,7 @@ Setiap perubahan ini memengaruhi satu SDK atau CLI.
   </Tab>
 
   <Tab title="C#">
-    **`Type` dari union adalah enum.** Di v12, properti `Type` dari class union, seperti `ContentBlock.Type` atau `RawMessageStreamEvent.Type`, adalah `JsonElement`. Di v13 ia adalah `ApiEnum<string, T>`, di mana `T` adalah enum baru dengan satu anggota untuk setiap varian, seperti `ContentBlockType`. Beberapa union dibedakan berdasarkan `Name` atau `Command`, seperti `BetaMemoryTool20250818Command.Command`, dan properti tersebut berubah dengan cara yang sama. `Type` dari class varian, seperti `TextBlock.Type`, masih berupa `JsonElement`.
+    **`Type` dari union adalah enum.** Di v12, properti `Type` dari class union, seperti `ContentBlock.Type` atau `RawMessageStreamEvent.Type`, adalah `JsonElement`. Di v13 ia adalah `ApiEnum<string, T>`, di mana `T` adalah enum baru dengan satu anggota untuk setiap varian, seperti `ContentBlockType`. Beberapa union dibedakan berdasarkan `Name` atau `Command` sebagai gantinya, seperti `BetaMemoryTool20250818Command.Command`, dan properti tersebut berubah dengan cara yang sama. `Type` dari class varian, seperti `TextBlock.Type`, masih berupa `JsonElement`.
 
     ```csharp
     // Sebelum

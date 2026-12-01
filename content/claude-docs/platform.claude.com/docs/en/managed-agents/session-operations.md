@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/session-operations
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: a0f668f653e5f86749b32af4295e00e35b6717bb19ae2d6216315e2369cebc6b
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 8e5f2bff473383d551d76944718d368e96b6b4cff50571882d789b7c28503edb
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

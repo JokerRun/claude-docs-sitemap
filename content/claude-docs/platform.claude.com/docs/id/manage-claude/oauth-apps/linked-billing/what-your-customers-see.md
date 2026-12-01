@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/what-your-customers-see
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 572ee501e9969949f4c32fe67efd59c9b8fde40da2385b7c297ae873f50b54a3
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: bb2387d84eac91ccd67d5dcd1e20bac17b0adab7fecfbffbd1ddb6f0de7b8b72
 ---
 
 ---
@@ -31,7 +31,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API:
       availability: beta

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication
-fetched_at: 2026-11-19T02:13:30.221159Z
-sha256: 5d795067561a20e14ccd2507b7b4148e80fa415a992586febed4251f03fa2cb2
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: e539f0ac8434d72b47fa9560710997ffe5df2795cc140e683529d3604e666eb5
 ---
 
 ---
@@ -15,7 +15,7 @@ CLI `ant` mendukung beberapa sumber kredensial. [Mulai cepat CLI](https://platfo
 
 ## Login interaktif
 
-`ant auth login` memungkinkan Anda memanggil API tanpa membuat atau mengelola kunci API. Ini membuka alur OAuth berbasis browser terhadap Claude Console dan menyimpan kredensial yang dihasilkan di bawah `$ANTHROPIC_CONFIG_DIR` (lihat [Direktori konfigurasi](https://platform.claude.com/docs/id/manage-claude/wif-reference#configuration-directory) untuk default spesifik OS). Pada host jarak jauh atau di lingkungan apa pun tanpa browser lokal, berikan `--no-browser` untuk mencetak URL otorisasi dan tempel kode yang dikembalikan kembali ke terminal.
+`ant auth login` memungkinkan Anda memanggil API tanpa membuat atau mengelola kunci API. Ini membuka alur OAuth berbasis browser dengan Claude Console dan menyimpan kredensial yang dihasilkan di bawah `$ANTHROPIC_CONFIG_DIR` (lihat [Direktori konfigurasi](https://platform.claude.com/docs/id/manage-claude/wif-reference#configuration-directory) untuk default spesifik OS). Pada host jarak jauh atau di lingkungan apa pun tanpa browser lokal, berikan `--no-browser` untuk mencetak URL otorisasi dan tempel kode yang dikembalikan kembali ke terminal.
 
 ```bash CLI
 ant auth login
@@ -23,17 +23,17 @@ ant auth login
 # Pada host jarak jauh tanpa browser:
 ant auth login --no-browser
 
-# Ikat ke workspace tertentu dan lewati pemilih di browser:
+# Pilih workspace tertentu dan lewati pemilih di browser:
 ant auth login --workspace-id wrkspc_01...
 
 # Jika profil yang Anda sebutkan dengan --profile tidak ada,
-# proses login akan membuatnya.
+# proses masuk akan membuatnya.
 ant auth login --profile work
 ```
 
-CLI menyimpan setiap login di bawah sebuah profil. Saat pertama kali Anda login di bawah sebuah profil, Anda memilih [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces) di browser. Jika Anda tergabung dalam lebih dari satu organisasi Claude Console, Anda memilih organisasi terlebih dahulu. Token yang diterbitkan [dibatasi ke workspace tersebut](https://platform.claude.com/docs/id/manage-claude/workspaces#api-keys-and-resource-scoping), sehingga CLI hanya dapat melihat sumber daya yang menjadi miliknya. Berikan `--workspace-id` untuk mengikat langsung ke sebuah workspace dan melewati pemilih workspace.
+CLI menyimpan setiap login di bawah sebuah profil. Saat pertama kali Anda login di bawah sebuah profil, Anda memilih [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces) di browser. Jika Anda tergabung dalam lebih dari satu organisasi Claude Console, Anda memilih organisasi terlebih dahulu. Token yang diterbitkan [dibatasi ke workspace tersebut](https://platform.claude.com/docs/id/manage-claude/workspaces#api-keys-and-resource-scoping), sehingga CLI hanya dapat melihat sumber daya milik workspace tersebut. Berikan `--workspace-id` untuk memilih workspace secara langsung dan melewati pemilih workspace.
 
-Profil tersebut menyimpan organisasi dan workspace itu untuk login berikutnya. Untuk bekerja di organisasi atau workspace lain, login di bawah profil baru (lihat [Beralih antar workspace](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#switch-between-workspaces)).
+Profil tersebut menyimpan organisasi dan workspace itu untuk login berikutnya. Untuk bekerja di organisasi atau workspace lain, login di bawah profil baru (lihat [Beralih antar workspace](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#switch-between-workspaces)). Anda juga dapat mengubah organisasi atau workspace profil tersebut lalu login kembali (lihat [Kelola profil](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#manage-profiles)).
 
 Login interaktif ditujukan untuk pengembangan lokal dan scripting di mesin Anda sendiri. Untuk beban kerja non-interaktif seperti CI, server, dan kontainer, gunakan [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation) sebagai gantinya.
 
@@ -45,20 +45,50 @@ Untuk menghapus kredensial tersimpan milik profil aktif, jalankan `ant auth logo
 
 ## Akses admin
 
-Secara default, `ant auth login` meminta token yang dibatasi ke workspace. Untuk mengelola sumber daya yang didokumentasikan di halaman [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api), minta scope `org:admin` di bawah profil khusus. Login tersebut menjadikan profil itu aktif, sehingga contoh ini diakhiri dengan beralih kembali ke profil sehari-hari Anda:
+Untuk mengelola organisasi Anda, misalnya dengan perintah organisasi untuk [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api), Anda memerlukan versi terbaru `ant`. Untuk menginstal `ant`, lihat [Instalasi](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart#installation) di mulai cepat CLI. Untuk login dengan scope `org:admin`, Anda memerlukan peran admin (lihat bagian [Peran dan izin organisasi](https://platform.claude.com/docs/id/manage-claude/admin-api#organization-roles-and-permissions) di halaman Admin API).
+
+Tidak seperti proses masuk biasa yang berlaku dalam satu workspace, proses masuk admin dapat membuat perubahan di seluruh organisasi Anda.
+
+Perintah berikut mengubah variabel lingkungan, jadi jalankan perintah tersebut di shell yang Anda khususkan untuk administrasi. Perintah ini menampilkan daftar profil Anda, menghapus pengaturan `ANTHROPIC_API_KEY`, masuk dengan profil terpisah yang memiliki cakupan `org:admin`, lalu mengekspor token. Flag `--admin` pada perintah `ant auth login` menambahkan cakupan `org:admin` ke cakupan yang sudah diminta oleh proses masuk.
+
+Proses masuk ini juga menjadikan profil `admin` sebagai profil aktif CLI. Shell Anda yang lain juga menggunakannya. Hingga Anda beralih kembali, klien di shell tersebut yang menggunakan profil aktif, seperti CLI `ant`, dapat berjalan sebagai admin.
 
 ```bash CLI
-ant auth login --profile admin --scope "org:admin"
+# Tampilkan daftar profil Anda. Tanda bintang menandai profil yang aktif.
+# Catat profil tersebut agar Anda dapat beralih kembali nanti:
+ant profile list
 
-# Cetak bearer token untuk header Authorization:
-ant auth print-credentials --profile admin --access-token
+# Hapus variabel kunci API.
+# Selama variabel tersebut disetel, SDK dan CLI menggunakan kunci tersebut, bukan token:
+unset ANTHROPIC_API_KEY
 
-# Beralih kembali ke profil sehari-hari Anda, yaitu profil yang aktif
-# sebelum login, seperti default:
-ant profile activate default
+ant auth login --profile admin --admin
+export ANTHROPIC_AUTH_TOKEN=$(ant auth print-credentials \
+  --profile admin --access-token)
 ```
 
-Anthropic memberikan scope `org:admin` hanya kepada pengguna dan akun layanan dengan peran admin. Token yang diterbitkan memiliki akses seluruh organisasi, dan pengikatan workspace apa pun pada profil tidak membatasinya. Jaga agar profil admin tetap terpisah dari profil sehari-hari Anda sehingga perintah rutin tidak pernah berjalan dengan akses yang ditingkatkan.
+Di shell ini, SDK dan CLI `ant` mengirimkan token yang diekspor pada setiap panggilan, apa pun profil yang aktif.
+
+Untuk webhook organisasi, masuklah dengan cara lain, seperti yang dijelaskan di bagian [Masuk untuk webhook organisasi](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#sign-in-for-organization-webhooks).
+
+Di shell ini, jalankan perintah organisasi. Misalnya, `ant organization:users list` menampilkan daftar anggota organisasi Anda.
+
+Token di `ANTHROPIC_AUTH_TOKEN` berumur pendek, dan tidak ada yang memperbaruinya di sana. Ketika permintaan mulai mengembalikan 401, ikuti langkah-langkah berikut:
+
+1. Jalankan ulang perintah `export`, yang akan mendapatkan token baru jika token lama sudah kedaluwarsa.
+2. Jika permintaan masih mengembalikan 401, masuk lagi dengan perintah `ant auth login` yang sama dengan yang Anda gunakan, lalu jalankan ulang perintah `export`.
+
+Setelah Anda menyelesaikan pekerjaan admin, batalkan perubahan yang dibuat oleh perintah masuk. Apa yang harus dijalankan untuk profil aktif bergantung pada apakah Anda memiliki profil selain profil yang Anda gunakan untuk masuk:
+
+* **Anda memiliki profil lain:** Beralih kembali ke profil yang aktif sebelum Anda masuk. Jika profil tersebut adalah `default`, jalankan `ant profile activate default`.
+* **Anda tidak memiliki profil lain:** `ant auth logout --all` mencabut token di server dan menghapus setiap profil dan kredensial. Jalankan perintah ini agar profil yang Anda gunakan untuk masuk tidak tetap menjadi profil yang aktif.
+
+Jika Anda beralih kembali, profil yang Anda gunakan untuk masuk tetap menyimpan kredensialnya di disk. Jika Anda tidak akan memerlukan kredensial tersebut untuk sesi admin berikutnya, jalankan `ant auth logout --profile` dengan nama profil tersebut, seperti `admin`. Perintah itu mencabut tokennya di server dan menghapus kredensialnya.
+
+Perintah `unset` dan `export` hanya mengubah variabel lingkungan di shell tempat Anda menjalankannya. Untuk membatalkannya, lakukan salah satu dari berikut ini:
+
+* Tutup shell tersebut.
+* Untuk tetap menggunakan shell tersebut, hapus pengaturan `ANTHROPIC_AUTH_TOKEN`, dan atur kembali `ANTHROPIC_API_KEY` jika Anda menggunakannya.
 
 ## Kunci API
 
@@ -90,7 +120,7 @@ CLI juga membaca kunci API Anda dari variabel lingkungan `ANTHROPIC_API_KEY`. Da
 
 Untuk menimpa kunci untuk satu kali eksekusi, berikan [`--api-key-stdin`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using#global-flags) dan alirkan (pipe) kunci ke perintah. Untuk mengarahkan ke host API yang berbeda, atur `ANTHROPIC_BASE_URL` atau berikan `--base-url`.
 
-Jika Anda menggunakan [kunci akun pribadi atau akun layanan](https://platform.claude.com/docs/id/manage-claude/authentication#key-types) yang tidak dibatasi ke workspace, Anda harus [menentukan workspace](https://platform.claude.com/docs/id/manage-claude/authentication#select-a-workspace) tempat perintah Anda dijalankan. Lakukan ini dengan mengatur variabel lingkungan `ANTHROPIC_WORKSPACE_ID`, yang dibaca CLI secara otomatis, atau dengan menggunakan [flag `--workspace-id`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using#global-flags). Nilainya harus berupa ID `wrkspc_...`.
+Jika Anda menggunakan [kunci akun pribadi atau akun layanan](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) yang dibatasi ke organisasi, [tentukan workspace](https://platform.claude.com/docs/id/manage-claude/api-keys#select-a-workspace) tempat perintah Anda dijalankan. Atur variabel lingkungan `ANTHROPIC_WORKSPACE_ID`, yang dibaca CLI secara otomatis, atau gunakan [flag `--workspace-id`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using#global-flags). Nilainya harus berupa ID `wrkspc_...`.
 
 ```bash CLI
 ant messages create \
@@ -99,6 +129,15 @@ ant messages create \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello, Claude"}'
 ```
+
+## Claude Models on Google Cloud (Anthropic managed)
+
+Untuk memanggil [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), CLI menggunakan Google Application Default Credentials alih-alih `ant auth login` atau kunci API. Untuk menyiapkan CLI, ikuti langkah-langkah berikut:
+
+1. **Siapkan kredensial:** Lihat [Autentikasi pada Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication).
+2. **Atur ID proyek dan ID workspace Anda:** Berikan `--google-cloud-project` dan `--google-cloud-workspace-id`, atau atur `ANTHROPIC_GOOGLE_CLOUD_PROJECT` dan `ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID`. Untuk pengaturan lainnya beserta nilai default-nya, lihat [Resolusi proyek, lokasi, dan workspace](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#project-location-and-workspace-resolution).
+3. **Biarkan pengaturan yang bersaing tidak diatur:** Kunci API, token autentikasi, profil konfigurasi, atau variabel federasi Anthropic dapat lebih diprioritaskan daripada pengaturan ini. Sebelum Anda menjalankan perintah, periksa [pengaturan mana yang harus dibiarkan tidak diatur](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#credential-precedence).
+4. **Pastikan bahwa CLI menggunakan pengaturan ini:** Jalankan `ant auth status` dan periksa bahwa baris `Google Cloud` ditandai `(active)`. Jika Anda mengaturnya dengan flag, berikan flag yang sama ke `ant auth status`.
 
 ## Periksa status autentikasi
 
@@ -122,18 +161,18 @@ Workspace
   (active) * Workspace                                      wrkspc_01... (Engineering)
 ```
 
-Baca baris `(active)` untuk melihat sumber kredensial dan workspace mana yang menang. Perintah ini melaporkan status daripada melakukan pemeriksaan kesehatan, jadi jangan membuat skrip terhadap status keluar. Untuk urutan lengkap sumber kredensial, lihat [Prioritas kredensial](https://platform.claude.com/docs/id/manage-claude/wif-reference#credential-precedence).
+Baca baris `(active)` untuk melihat sumber kredensial dan workspace mana yang menang. Perintah ini melaporkan status daripada melakukan pemeriksaan kesehatan, jadi jangan mengandalkan status keluar dalam skrip. Untuk urutan lengkap sumber kredensial, lihat [Prioritas kredensial](https://platform.claude.com/docs/id/manage-claude/wif-reference#credential-precedence).
 
 ## Beralih antar workspace
 
-Token login interaktif terikat ke satu workspace. Untuk menggunakan CLI terhadap lebih dari satu workspace, login ke masing-masing di bawah profil bernama sendiri, lalu beralih di antaranya:
+Token dari proses masuk interaktif terikat ke paling banyak satu workspace. Untuk menggunakan CLI dengan lebih dari satu workspace, masuk ke masing-masing di bawah profil bernama sendiri, lalu beralih di antaranya:
 
 ```bash CLI
 # 1. Buat profil (interaktif; pilih workspace lain di
 #    browser, atau berikan --workspace-id untuk melewati pemilih):
 # ant auth login --profile other-ws
 
-# 2. Login tersebut membuat other-ws aktif. Beralih kembali ke profil
+# 2. Proses masuk tersebut membuat other-ws aktif. Beralih kembali ke profil
 #    sehari-hari Anda, misalnya default:
 ant profile activate default
 
@@ -158,7 +197,7 @@ ant profile get --profile other-ws
 ant profile set workspace_id wrkspc_01... --profile other-ws
 ```
 
-Kunci yang dapat ditulis untuk `ant profile set` adalah `workspace_id`, `base_url`, `organization_id`, `scope`, `client_id`, dan `console_url`. Mengatur `workspace_id` mencatat workspace target dalam konfigurasi profil tetapi tidak mengikat ulang kredensial yang sudah diterbitkan; jalankan `ant auth login` lagi di bawah profil tersebut untuk mencetak token untuk workspace baru.
+Kunci yang dapat ditulis untuk `ant profile set` adalah `workspace_id`, `base_url`, `organization_id`, `scope`, `client_id`, dan `console_url`. Mengatur `workspace_id` mencatat workspace target dalam konfigurasi profil tetapi tidak mengikat ulang kredensial yang sudah diterbitkan; jalankan `ant auth login` lagi di bawah profil tersebut untuk menerbitkan token untuk workspace baru.
 
 Untuk skema file profil dan blok federasi, lihat [File konfigurasi profil](https://platform.claude.com/docs/id/manage-claude/wif-reference#profile-configuration-file). Untuk Workload Identity Federation, lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication) dan [referensi WIF](https://platform.claude.com/docs/id/manage-claude/wif-reference).
 

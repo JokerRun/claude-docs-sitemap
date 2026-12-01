@@ -1,55 +1,47 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/usage-cost-api
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 4f93c53fe1cb250576cd385b44dbe8c20d28541789b7925faf4c0dc5f03e3d9c
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: fd9b60f679ca23d838941037937b57de3242e68be82383503dfd84200d890032
 ---
 
 ---
 title: API Penggunaan dan Biaya
 url: https://platform.claude.com/docs/id/manage-claude/usage-cost-api
-description: Endpoint laporan penggunaan dan biaya Admin API lama. Untuk integrasi baru, gunakan Usage and Cost Analytics API.
+description: Endpoint laporan penggunaan dan biaya Admin API lama untuk organisasi Claude Console. Untuk integrasi baru, gunakan Usage and Cost Analytics API.
 ---
 
 <Tip>
-  **Admin API tidak tersedia untuk organisasi pada paket Team claude.ai atau untuk akun Claude Console individu.** Jika perusahaan Anda juga memiliki organisasi Claude Console, Anda dapat menggunakan API tersebut dengan organisasi itu; lihat [Membuat kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys). Akun Console individu harus terlebih dahulu menyiapkan organisasi di halaman [Organisasi](https://platform.claude.com/settings/organization) (`platform.claude.com/settings/organization`) di Claude Console.
+  Admin API tidak tersedia untuk organisasi pada paket Team claude.ai, dan akun Claude Console individu tidak dapat membuat kunci Admin API.
 </Tip>
 
+Jika perusahaan Anda memiliki organisasi Claude Console, Anda dapat menggunakan Admin API dengan organisasi tersebut; lihat halaman [Kunci dan token Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys). Akun Console individu harus terlebih dahulu menyiapkan organisasi di halaman [Pengaturan organisasi](https://platform.claude.com/settings/organization) (`platform.claude.com/settings/organization`) di Claude Console.
+
 <Note>
-  Usage and Cost API (`/v1/organizations/usage_report/messages` dan `/v1/organizations/cost_report`) adalah API lama (legacy) dan tetap didukung. Untuk integrasi baru, gunakan [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api), yang melaporkan penggunaan dan biaya dengan lebih banyak dimensi pengelompokan dan pemfilteran. Untuk memindahkan integrasi yang sudah ada, lihat [Migrasi dari Usage and Cost API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#migrate-from-usage-cost-api).
+  Usage and Cost API (`/v1/organizations/usage_report/messages` dan `/v1/organizations/cost_report`) adalah API lama (legacy) dan didukung untuk organisasi Claude Console. Untuk integrasi baru, gunakan [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api), yang melaporkan penggunaan dan biaya dengan lebih banyak dimensi pengelompokan dan pemfilteran. Untuk memindahkan integrasi yang sudah ada, lihat [Migrasi dari Usage and Cost API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#migrate-from-usage-cost-api).
 </Note>
 
-Usage and Cost API menyediakan akses terprogram dan terperinci ke data historis penggunaan dan biaya API untuk organisasi Anda. Untuk organisasi Claude Console, data ini serupa dengan yang ditampilkan Claude Console di halaman [Penggunaan](https://platform.claude.com/usage) (`platform.claude.com/usage`) dan halaman [Biaya](https://platform.claude.com/cost) (`platform.claude.com/cost`).
+Usage and Cost API menyediakan akses terprogram dan terperinci ke data historis penggunaan dan biaya API untuk organisasi Anda. Data ini serupa dengan yang ditampilkan Claude Console di halaman [Penggunaan](https://platform.claude.com/usage) (`platform.claude.com/usage`) dan halaman [Biaya](https://platform.claude.com/cost) (`platform.claude.com/cost`).
 
 API ini memungkinkan Anda untuk memantau, menganalisis, dan mengoptimalkan implementasi Claude Anda dengan lebih baik:
 
 * **Pelacakan penggunaan yang akurat:** Dapatkan jumlah token dan pola penggunaan yang presisi alih-alih hanya mengandalkan penghitungan token respons
 * **Rekonsiliasi biaya:** Cocokkan catatan internal dengan penagihan Anthropic untuk tim keuangan dan akuntansi
 * **Kinerja dan peningkatan produk:** Pantau kinerja produk sambil mengukur apakah perubahan pada sistem telah meningkatkannya, atau siapkan peringatan
-* **Optimalisasi [“rate limit” (batas laju)](https://platform.claude.com/docs/id/api/rate-limits):** Optimalkan fitur seperti [“prompt caching” (caching prompt)](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) atau prompt tertentu untuk menggunakan kapasitas yang dialokasikan secara efisien.
+* **Optimalisasi [“rate limit” (batas laju)](https://platform.claude.com/docs/id/api/rate-limits):** Optimalkan fitur seperti [“prompt caching” (caching prompt)](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) atau prompt tertentu untuk menggunakan kapasitas yang dialokasikan secara efisien
 * **Analisis lanjutan:** Lakukan analisis data yang lebih mendalam daripada yang tersedia di Console
 
 <Check>
-  **Autentikasi**
-
-  Endpoint ini merupakan bagian dari Admin API. Organisasi Claude Console dapat mengaksesnya menggunakan salah satu kredensial berikut:
-
-  * [Kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys)
-  * Token OAuth dengan cakupan `org:admin`
-  * Kunci akun pribadi atau akun layanan yang tidak dicakup ke workspace
-
-  Kunci API workspace tidak berfungsi. Lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication) untuk detailnya.
-
-  Organisasi Claude Enterprise menggunakan kunci API Analytics, dan endpoint penggunaan tidak menyertakan sebagian penggunaan mereka; lihat [Organisasi Claude Enterprise](https://platform.claude.com/docs/id/manage-claude/usage-cost-api#claude-enterprise-organizations).
+  **Kredensial Admin API diperlukan.** Endpoint ini merupakan bagian dari Admin API.
 </Check>
 
-<Note>
-  **Claude Platform on AWS:** Endpoint Usage and Cost API tidak tersedia. Gunakan [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api).
-</Note>
+Lakukan autentikasi dengan [kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys) atau token OAuth dengan cakupan `org:admin`. Anda juga dapat menggunakan kunci akun pribadi atau akun layanan yang dicakupkan ke organisasi. Kunci akun pribadi atau akun layanan memiliki izin dari pengguna atau akun layanannya. Kunci yang dicakupkan ke satu workspace, termasuk kunci workspace, tidak dapat digunakan. Lihat bagian [Autentikasi](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication) di halaman Admin API.
 
-<Note>
-  **Claude Models on Google Cloud (Anthropic managed):** Dari endpoint Usage and Cost API, hanya [endpoint penggunaan](https://platform.claude.com/docs/id/manage-claude/usage-cost-api#usage-api) yang tersedia. Panggil endpoint tersebut melalui [base URL tingkat organisasi](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests) dengan kredensial Google Cloud, bukan dengan kunci Admin API. Satu-satunya [peran IAM](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) bawaan yang mengizinkan panggilan ini adalah `roles/claude.admin`. Untuk data biaya, gunakan [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) atau halaman **Biaya** di [Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console).
-</Note>
+Endpoint ini tidak tersedia bagi organisasi Claude Enterprise, yang menggunakan kunci API Analytics dengan [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api).
+
+**Claude Platform on AWS:** Gunakan [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) sebagai pengganti Usage and Cost API.
+
+**Claude Models on Google Cloud (Anthropic managed):** Dari endpoint Usage and Cost API, hanya [endpoint penggunaan](https://platform.claude.com/docs/id/manage-claude/usage-cost-api#usage-api) yang tersedia. Panggil endpoint tersebut melalui [base URL tingkat organisasi](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests) dengan kredensial Google Cloud, bukan dengan kunci Admin API. Satu-satunya [peran IAM](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) bawaan yang mengizinkan panggilan ini adalah `roles/claude.admin`. Untuk data biaya, gunakan [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) atau halaman **Biaya** di [Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console).
 
 ## API mana yang Anda butuhkan?
 
@@ -58,24 +50,10 @@ API yang dapat Anda panggil, beserta kunci yang diterima masing-masing, bergantu
 | API | Claude Console (Claude Platform) | Claude Enterprise (claude.ai) |
 | ----- | ----- | ----- |
 | [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) (direkomendasikan) | Kunci Admin API (`sk-ant-admin01-...`) atau [kredensial Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication) lainnya | Kunci API Analytics |
-| Usage and Cost API (lama), yang didokumentasikan di halaman ini | Kunci Admin API atau kredensial Admin API lainnya | Kunci API Analytics |
+| Usage and Cost API (lama), yang didokumentasikan di halaman ini | Kunci Admin API atau kredensial Admin API lainnya | Tidak tersedia |
 | Endpoint biaya dan penggunaan [Claude Enterprise Analytics API](https://platform.claude.com/docs/id/api/beta/organization/analytics) (lama) | Tidak tersedia | Kunci API Analytics |
 
 Organisasi induk Claude Enterprise tidak muncul di Claude Console dan tidak memiliki kunci Admin API, sehingga bagi mereka kunci API Analytics adalah satu-satunya jalur untuk mengakses data ini. Lihat [Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api) untuk cara membuat setiap jenis kunci dan paket mana yang berlaku untuk data biaya Claude Enterprise.
-
-### Organisasi Claude Enterprise
-
-Organisasi Claude Enterprise menggunakan satu [kunci API Analytics](https://platform.claude.com/docs/id/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api) untuk ketiga API dalam tabel. Untuk API-API ini, kunci tersebut hanya membaca organisasi tempat kunci itu dibuat. Kirimkan kunci tersebut di header `x-api-key`, seperti yang dilakukan contoh-contoh di halaman ini dengan kunci Admin API.
-
-Untuk organisasi ini, kedua endpoint tidak mencakup penggunaan yang sama, sehingga Anda tidak dapat merekonsiliasi yang satu dengan yang lain:
-
-* **[Endpoint penggunaan](https://platform.claude.com/docs/id/manage-claude/usage-cost-api#usage-api):** Endpoint ini tidak menyertakan penggunaan dari beberapa produk Claude, sehingga totalnya bisa lebih rendah daripada penggunaan organisasi. Misalnya, endpoint ini tidak menghitung hal-hal berikut:
-
-  * Cowork
-  * Claude Code di terminal, IDE, dan aplikasi desktop
-  * Obrolan teks di Claude di web, desktop, dan seluler
-
-* **[Endpoint biaya](https://platform.claude.com/docs/id/manage-claude/usage-cost-api#cost-api):** Dengan `starting_at` pada atau setelah 1 Oktober 2025, endpoint ini mencakup biaya berbasis penggunaan di berbagai produk Claude, termasuk ketiga produk dalam daftar sebelumnya. Endpoint ini tidak menyertakan biaya seat atau penggunaan yang ditanggung oleh seat.
 
 ## Solusi mitra
 
@@ -260,7 +238,7 @@ bucket_width=1d" \
 
 | Granularitas | Batas default | Batas maksimum | Kasus penggunaan |
 | ----- | ----- | ----- | ----- |
-| `1m` | 60 bucket | 1.440 bucket | Pemantauan real-time |
+| `1m` | 60 bucket | 1.440 bucket | Analisis tingkat menit |
 | `1h` | 24 bucket | 168 bucket | Pola harian |
 | `1d` | 7 bucket | 31 bucket | Laporan mingguan/bulanan |
 
@@ -336,7 +314,9 @@ Jelajahi implementasi mendetail di [Claude Cookbook](https://platform.claude.com
 
 ### Seberapa baru datanya?
 
-Data penggunaan dan biaya biasanya muncul dalam 5 menit setelah permintaan API selesai, meskipun penundaan terkadang bisa lebih lama.
+Data penggunaan biasanya muncul dalam sekitar 30 menit setelah permintaan API selesai, meskipun penundaan bisa lebih lama. API hanya mengembalikan bucket waktu setelah bucket tersebut berakhir, sehingga hasil tidak menyertakan menit, jam, atau hari UTC saat ini. Bucket yang berakhir dalam sekitar 30 menit terakhir mungkin belum lengkap atau kosong hingga data penggunaannya masuk.
+
+Data biaya bersifat harian, sehingga setiap hari UTC baru muncul setelah hari tersebut berakhir, dan hari terbaru mungkin belum lengkap.
 
 ### Berapa frekuensi polling yang direkomendasikan?
 
@@ -364,7 +344,7 @@ Penggunaan dan biaya yang diatribusikan ke workspace default memiliki nilai `nul
 
 ### Bagaimana cara mendapatkan rincian biaya per pengguna untuk Claude Code?
 
-Panggil endpoint biaya dari [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#how-do-i-get-per-user-cost-for-claude-code) dengan `products[]=claude_code&group_by[]=actor`. Untuk biaya berdasarkan kunci API, kelompokkan berdasarkan `api_key_id` sebagai gantinya. [Claude Code Analytics API](https://platform.claude.com/docs/id/manage-claude/claude-code-analytics-api) juga menyediakan estimasi biaya per pengguna dan metrik produktivitas.
+Panggil endpoint biaya dari Usage and Cost Analytics API dengan `products[]=claude_code&group_by[]=actor`. Untuk biaya berdasarkan kunci API, kelompokkan berdasarkan `api_key_id` sebagai gantinya. Untuk detailnya, lihat [Bagaimana cara mendapatkan biaya per pengguna untuk Claude Code?](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#how-do-i-get-per-user-cost-for-claude-code) di halaman Usage and Cost Analytics API. [Claude Code Analytics API](https://platform.claude.com/docs/id/manage-claude/claude-code-analytics-api) juga menyediakan estimasi biaya per pengguna dan metrik produktivitas.
 
 ## Lihat juga
 

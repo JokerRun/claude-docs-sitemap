@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/versioning
-fetched_at: 2026-11-12T02:13:38.637181Z
-sha256: 4df534f19a03ad2e2c64791ca8fdc1efa924e58d37d1c41a0b7faa692901e6e8
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 778c5adcf2caceba575f0fb1061b2e66e9e96e9d4117f944a72d7a2c467024e9
 ---
 
 ---
@@ -47,7 +47,7 @@ Anthropic merekomendasikan penggunaan versi API terbaru bila memungkinkan.
     * [Anggota grup RBAC](https://platform.claude.com/docs/id/api/beta/organization/rbac_groups/members/list), serta respons saat menghapus salah satunya, tidak lagi mengembalikan `group_id`. Gunakan `rbac_group_id` sebagai gantinya.
     * [Peran RBAC](https://platform.claude.com/docs/id/api/beta/organization/rbac_roles/list) tidak lagi mengembalikan `name`. Gunakan `display_name` sebagai gantinya.
     * Entri “rate limit” (batas laju) [organisasi](https://platform.claude.com/docs/id/api/organization/rate_limits/list) dan [workspace](https://platform.claude.com/docs/id/api/organization/workspaces/rate_limits/list), serta respons untuk [mengatur batas laju workspace](https://platform.claude.com/docs/id/api/organization/workspaces/rate_limits/update), tidak lagi mengembalikan `group_type`. Gunakan `group.type` sebagai gantinya.
-    * [Kunci API](https://platform.claude.com/docs/id/api/organization/api_keys/list) tidak lagi mengembalikan `workspace_id`. Gunakan `scope.workspace_id` sebagai gantinya. Field ini berisi ID workspace dari kunci tersebut, termasuk Default Workspace. Kunci untuk semua workspace tidak memiliki `scope.workspace_id`.
+    * [Kunci API](https://platform.claude.com/docs/id/api/organization/api_keys/list) tidak lagi mengembalikan `workspace_id`. Gunakan `scope.workspace_id` sebagai gantinya. Field ini berisi ID workspace dari kunci tersebut, termasuk workspace default. Kunci yang cakupannya adalah organisasi tidak memiliki `scope.workspace_id`.
 
   * Claude Enterprise Analytics API:
 

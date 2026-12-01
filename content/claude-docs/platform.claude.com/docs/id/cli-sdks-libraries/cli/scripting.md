@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/scripting
-fetched_at: 2026-11-04T02:12:37.489821Z
-sha256: 3c14b161dbfe318059fd1b4426538133b05e61a8b7e35056df7ec9ddb47b8da7
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 73406bcf0a14e12f3b5b8174728d9c9fe688fd21b5e295eebbc15eba7e968f0b
 ---
 
 ---
@@ -97,7 +97,7 @@ ant beta:agents retrieve --agent-id bogus \
 ```
 
 ```text Output wrap
-GET "https://api.anthropic.com/v1/agents/bogus?beta=true": 404 Not Found
+GET "https://api.anthropic.com/v1/agents/bogus": 404 Not Found
 Agent not found.
 ```
 

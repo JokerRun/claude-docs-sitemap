@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/session-observability
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 9bb0d74d54135c0c33bc74477252c67773b458eb56733b275993e820e67e213f
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 5b0a92f2e1b547c996accf5c4e383f5b51daf8867cdb98704e747502dee6aee6
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta
@@ -108,7 +107,7 @@ Objek sesi menyertakan field `usage` dengan penggunaan kumulatif sesi: jumlah to
 
 Entri cache menggunakan TTL 5 menit secara default, sehingga giliran berturut-turut dalam jendela waktu tersebut mendapat manfaat dari pembacaan cache, yang mengurangi biaya per token.
 
-Objek `stats` sesi memiliki `active_seconds` sendiri, yang menjumlahkan waktu aktif masing-masing thread alih-alih menghitung aktivitas yang tumpang tindih sekali.
+Objek `stats` sesi memiliki `active_seconds` sendiri, yang menjumlahkan waktu aktif masing-masing thread alih-alih menghitung aktivitas yang tumpang tindih hanya sekali.
 
 ### Penggunaan per thread
 
@@ -125,16 +124,16 @@ Event ini dipancarkan pada transisi idle, bukan berdasarkan timer:
 
 ### Menerapkan batas pengeluaran
 
-Untuk menerapkan batas pengeluaran, tetapkan anggaran sesi alih-alih melakukan polling penggunaan dan menghentikan sesi sendiri. Platform menghitung harga konsumsi sesi secara terus-menerus, dan menjeda setiap thread sebelum permintaan model berikutnya setelah biaya daftar mencapai batas. Lihat [Ketika sesi mencapai anggarannya](https://platform.claude.com/docs/id/managed-agents/budgets#when-a-session-reaches-its-budget) untuk melihat seperti apa hal tersebut pada stream.
+Untuk menerapkan batas pengeluaran, tetapkan anggaran sesi alih-alih melakukan polling penggunaan dan menghentikan sesi sendiri. Platform menghitung harga konsumsi sesi secara terus-menerus, dan menjeda setiap thread sebelum permintaan model berikutnya setelah biaya berdasarkan harga daftar mencapai batas. Lihat [Ketika sesi mencapai anggarannya](https://platform.claude.com/docs/id/managed-agents/budgets#when-a-session-reaches-its-budget) untuk melihat seperti apa hal tersebut pada stream.
 
 ### Menemukan penggunaan sesi di seluruh organisasi Anda
 
 Penggunaan sesi dihitung ke dalam total organisasi Anda di halaman [Penggunaan](https://platform.claude.com/usage) (`platform.claude.com/usage`) dan halaman [Biaya](https://platform.claude.com/cost) (`platform.claude.com/cost`) di Claude Console. Untuk melihat penggunaan token per agen, atur **Kelompokkan berdasarkan** ke **Agen** di halaman **Penggunaan**.
 
-Untuk melihat penggunaan sesi berdasarkan agen atau berdasarkan sesi, gunakan [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) dan kelompokkan berdasarkan `agent_id` atau `session_id`. Penggunaan sesi juga muncul di [laporan penggunaan](https://platform.claude.com/docs/id/api/beta/organization/usage_report/retrieve_messages) dari [Usage and Cost API](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) lama. Untuk melihat akun mana yang menjadi tempat penggunaan tersebut dilaporkan, kelompokkan laporan tersebut berdasarkan salah satu field berikut:
+Untuk melihat penggunaan sesi berdasarkan agen atau berdasarkan sesi, gunakan [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) dan kelompokkan berdasarkan `agent_id` atau `session_id`. Penggunaan sesi juga muncul di [laporan penggunaan](https://platform.claude.com/docs/id/api/beta/organization/usage_report/retrieve_messages) dari [API Penggunaan dan Biaya](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) lama. Untuk melihat akun mana yang menjadi tempat penggunaan tersebut dilaporkan, kelompokkan laporan tersebut berdasarkan salah satu field berikut:
 
-* **`account_id`:** Anggota yang memulai sesi. Ini mencakup sesi yang dimulai di Console atau dengan [kunci pribadi](https://platform.claude.com/docs/id/manage-claude/authentication#key-types) yang dibatasi pada satu workspace.
-* **`service_account_id`:** Akun layanan yang dikelola Anthropic (`svac_...`). Ini mencakup sesi yang dimulai dengan kunci workspace atau oleh sebuah [deployment](https://platform.claude.com/docs/id/managed-agents/scheduled-deployments). Untuk penggunaan ini, `api_key_id` dan `account_id` bernilai `null`.
+* **`account_id`:** ID anggota yang memulai sesi. Ini mencakup sesi yang dimulai di Console atau dengan [kunci pribadi](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) yang dibatasi pada satu workspace.
+* **`service_account_id`:** ID akun layanan yang dikelola Anthropic (`svac_...`). Ini mencakup sesi yang dimulai dengan kunci workspace atau oleh sebuah [deployment](https://platform.claude.com/docs/id/managed-agents/scheduled-deployments). Untuk penggunaan ini, `api_key_id` dan `account_id` bernilai `null`.
 
 Anthropic membuat satu akun layanan seperti ini di setiap workspace tempat sesi berjalan. Akun layanan ini tidak tercantum bersama akun layanan yang Anda buat, dan endpoint akun layanan pada Admin API tidak mengembalikannya. Di halaman **Penggunaan**, filter **Akun** mencantumkannya berdasarkan ID-nya. Ketika Anda mengatur **Kelompokkan berdasarkan** ke **Kunci API**, penggunaannya diberi label **Agen Terkelola**.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/budgets
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: c86eb4bea1684cf1cb91da52b35e53c2736e9e4f889ff8e2da0e4972e4a761d7
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: c282a9bbaed24b4543f21e9bc9f36a48ad3c5225b979c4576297b4def5964ffe
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

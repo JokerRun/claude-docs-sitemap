@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/create
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 6c4bcd647dacd4fecdd6f77d7e933d89661d887e860dcc9fcd7e049986fcd46f
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 960b89349ee1bfab342afd78d568927fcbcf3d6914b71aa0767e03746c96cb74
 ---
 
 ---
@@ -125,6 +125,8 @@ Create Workspace
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -523,7 +525,7 @@ curl https://api.anthropic.com/v1/organizations/workspaces \
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",

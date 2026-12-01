@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/retrieve
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 553a05ce62d2d1eb1181a01858969e94bc7ae7702089ee259d43a97b802a5ae3
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 9e934b442e99d729f300ba4be930a07c8a57678f2474dfb510a115f9e53704d3
 ---
 
 ---
@@ -133,6 +133,8 @@ Get Skill
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

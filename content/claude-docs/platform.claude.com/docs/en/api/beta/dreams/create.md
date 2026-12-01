@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/dreams/create
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 9e737977fbd5e511f80c76e6ca8d8dd1648b533331aacb04bc6db8ba9784dae4
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 72d39704e8fd7c98347ba06d4e94ab2104b40275261cbeebe78c3a844419c259
 ---
 
 ---
@@ -129,6 +129,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

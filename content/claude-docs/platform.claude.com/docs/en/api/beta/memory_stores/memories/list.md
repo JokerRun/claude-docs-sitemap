@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memories/list
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 44e34b3f20f367826fcd96fc62f705e950e58c97d2e537d5f51b0c62ce3a24d0
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: e3fd288a04ed2e48cddcd465e79b065591adc339863876f0eb4bd1f70097fd23
 ---
 
 ---
@@ -173,6 +173,8 @@ List Memories
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

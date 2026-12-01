@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/delete
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 405cd32cdc0c61d42bff1b089d241409c95f4e33488fb77a272259aaad51f89b
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: e88a7cb89fc76cb298643781a48b15f70f7631727e2e5637b133eabfb6af2ec0
 ---
 
 ---
@@ -129,6 +129,8 @@ Delete Session
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

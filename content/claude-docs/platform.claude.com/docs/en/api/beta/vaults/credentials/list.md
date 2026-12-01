@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/list
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 4a5d25401ac764a67fedf4b0039b24dfe112c874bde0d9bb5588a5d4b03b1bd8
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: dff3f2820c5db3b8859937e0e1456dc12b7a2d8e4bab922b777d2061e405777b
 ---
 
 ---
@@ -147,6 +147,8 @@ List Credentials
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

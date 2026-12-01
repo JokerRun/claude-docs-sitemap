@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: b5637536ce4c732b40c956a4258f481e1a6b9953aaabfd872baafd5a7e5c7d14
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 1245100cf21fb041dd0b32987d9ac572d83c90fd35b4bd9dec09ed7dd43e637c
 ---
 
 ---
@@ -128,6 +128,8 @@ as `pending_configuration` and verified when activated.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -584,6 +586,8 @@ List the organization's External Storage, newest first.
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -934,6 +938,8 @@ Get one External Storage in the organization.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1289,6 +1295,8 @@ Rename External Storage or clear its name, in any status.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1665,6 +1673,8 @@ get the storage: if `status.removal_started` is true, delete it again later to f
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -1883,6 +1893,8 @@ check.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

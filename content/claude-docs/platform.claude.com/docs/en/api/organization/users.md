@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/users
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 78f142cd30f91d05d9c99fe770098061ebe59c21aa8ced022b090f54e9007d77
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 68252553726ec66b02a01d46e8c3cc9b4e7cd963d7b1da2a1bf9853d56b802e7
 ---
 
 ---
@@ -409,6 +409,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `cannot_remove_last_member` (HTTP status 400)
 
   The user is the organization's only member. Add another member before removing this one.
+
+- `api_key_requester_unconfirmed` (HTTP status 403)
+
+  The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
 
 - `sandbox_egress_restricted` (HTTP status 403)
 

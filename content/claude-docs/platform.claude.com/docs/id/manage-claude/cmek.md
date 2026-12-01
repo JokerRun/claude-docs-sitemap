@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: f3bc0e810d870aa5e1b6e6e191384b8c6be11ef63c310e7f269bfee3fd911653
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: e631efe2e1c5ccf3f13b2e5b1c206482c446da2380289cf54960df091a554bea
 ---
 
 ---
@@ -21,7 +21,7 @@ Dengan “customer-managed encryption keys” (kunci enkripsi yang dikelola pela
 
 ## Pilih halaman penyiapan Anda
 
-Pilih layanan yang menyimpan kunci Anda. Claude Platform on AWS, yang juga menggunakan AWS KMS, memiliki halamannya sendiri.
+Pilih layanan yang menyimpan kunci Anda. [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) menggunakan kunci Google Cloud KMS. Claude Platform on AWS menggunakan AWS KMS tetapi memiliki halamannya sendiri.
 
 <CardGroup cols={2}>
   <Card title="AWS KMS" href="https://platform.claude.com/docs/id/manage-claude/cmek-aws-kms">
@@ -29,7 +29,7 @@ Pilih layanan yang menyimpan kunci Anda. Claude Platform on AWS, yang juga mengg
   </Card>
 
   <Card title="Google Cloud KMS" href="https://platform.claude.com/docs/id/manage-claude/cmek-google-cloud-kms">
-    Untuk Claude Platform dan Claude Enterprise.
+    Untuk Claude Platform, Claude Enterprise, dan Claude Models on Google Cloud (Anthropic managed).
   </Card>
 
   <Card title="Azure Key Vault" href="https://platform.claude.com/docs/id/manage-claude/cmek-azure-key-vault">
@@ -41,7 +41,7 @@ Pilih layanan yang menyimpan kunci Anda. Claude Platform on AWS, yang juga mengg
   </Card>
 </CardGroup>
 
-Di Claude Platform, Anda juga dapat menambahkan dan melampirkan kunci Anda [dengan Admin API](https://platform.claude.com/docs/id/manage-claude/cmek-admin-api).
+Di Claude Platform, Anda juga dapat [menambahkan dan melampirkan kunci enkripsi dengan Admin API](https://platform.claude.com/docs/id/manage-claude/cmek-admin-api).
 
 ## Pahami CMEK sebelum Anda menyiapkannya
 
@@ -71,7 +71,7 @@ Produk yang Anda gunakan menentukan apa yang dienkripsi oleh kunci Anda, apa yan
 * Kunci Anda hanya melindungi data yang ditulis [setelah kunci tersebut mulai berlaku](https://platform.claude.com/docs/id/manage-claude/cmek-how-it-works#when-your-key-takes-effect).
 * Jika kunci Anda dihapus, Anthropic tidak dapat memulihkan data yang dilindungi kunci tersebut. Dalam waktu sekitar satu jam setelah menonaktifkan kunci Anda, Anthropic tidak dapat lagi mendekripsi data tersebut. Lihat [Apa yang dilakukan setiap tindakan](https://platform.claude.com/docs/id/manage-claude/cmek-key-lifecycle#what-each-action-does).
 * Di Claude Platform, workspace yang memiliki kunci [wajib menerapkan retensi data](https://platform.claude.com/docs/id/manage-claude/cmek-data-retention#data-retention).
-* Saat Anthropic menyetujui seluruh organisasi Anda untuk CMEK, Anthropic juga mengaktifkan [Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys) untuk organisasi tersebut. Di Claude Platform, jika Anda mendapatkan akses melalui [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) atau Enterprise Data Controls, melampirkan kunci pertama Anda akan mengaktifkan Access Transparency sebagai gantinya, kecuali jika fitur tersebut sudah aktif. Organisasi dengan Access Transparency tidak dapat memanggil Claude API secara langsung dari browser.
+* Saat Anthropic menyetujui seluruh organisasi Anda untuk CMEK, Anthropic juga mengaktifkan [Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys) untuk organisasi tersebut. Di Claude Platform atau Claude Models on Google Cloud (Anthropic managed), jika Anda mendapatkan akses melalui [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) atau Enterprise Data Controls, melampirkan kunci pertama Anda akan mengaktifkan Access Transparency sebagai gantinya, kecuali jika fitur tersebut sudah aktif. Organisasi dengan Access Transparency tidak dapat memanggil Claude API secara langsung dari browser.
 
 ## Siapa yang dapat menggunakan CMEK
 
@@ -79,6 +79,7 @@ CMEK bersifat opsional. Untuk mengaktifkannya bagi organisasi yang memenuhi syar
 
 * Claude Platform: Admin organisasi
 * Claude Platform on AWS: Admin
+* Claude Models on Google Cloud (Anthropic managed): [Claude Admin](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) (`roles/claude.admin`)
 * Claude Enterprise: Pemilik atau Pemilik utama
 
 ## Setelah penyiapan

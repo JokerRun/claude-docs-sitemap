@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: bd5de39cc16f4279d0e6ab9648956c5f650756cd5f86d925989020ec32ee6b06
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 480c97f5799fd0549689027e519e3691875f3f43852c85ceb81ae8cc66336c7d
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable

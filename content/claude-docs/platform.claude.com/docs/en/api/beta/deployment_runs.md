@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployment_runs
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 07ec44e01388e8ddc7baf317e88b41f78451ac06d4f9f54d875c045bb8d1efc3
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 3b53a3bfbe84f6a50279c42ddcc369221c52ca10e34c31d6194e39c52dfaf444
 ---
 
 ---
@@ -183,6 +183,8 @@ List Deployment Runs
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -620,6 +622,8 @@ Get Deployment Run
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

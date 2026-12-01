@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/compaction
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 4b7b31e273c0bcb00c5b893e0486d05321c049d37224cfd2d8e6afb278c6e7ec
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 91f4f66db1177bfb3cca786f2f866f17fe9cdd0fc3084c66272080a32082e4d8
 ---
 
 ---
@@ -47,6 +47,7 @@ Temukan topik-topik berikut di halaman lain:
 * Ketika tidak ada ringkasan yang dikembalikan: lihat [Menangani ringkasan yang hilang atau error](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#when-no-summary-comes-back) di Compaction sesuai permintaan.
 * Bagaimana fitur ini berpadu dengan bagian API lainnya: lihat [Batasan dan interaksi dengan fitur lain](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#how-it-fits-with-the-rest-of-the-api) di Compaction sesuai permintaan.
 * Memahami penggunaan: lihat [Menghitung penggunaan compaction](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#understanding-usage) untuk compaction sesuai permintaan, atau [Memahami penggunaan](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#understanding-usage) untuk compaction ambang.
+* Thread pesan: lihat [Thread pesan](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#message-threads) di Compaction pada ambang batas token. Compaction sesuai permintaan tidak tersedia dengan thread.
 * Kompatibilitas: setiap jenis memiliki header beta sendiri, sehingga setiap halaman memiliki bagiannya sendiri: [Dukungan API untuk compaction sesuai permintaan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#availability-feature-support) dan [Dukungan API untuk compaction ambang](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#availability-feature-support).
 
 Compaction ambang batas memiliki halamannya sendiri: [Compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold).

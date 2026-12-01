@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/quickstart
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 239fe8cc84e5454af7481a7f6bc19ee183fc0f219dd388b84cf349039ca99b93
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 75c6a4055173bbd80e5579f16a898975a148818cc6366b4ad80178759891e434
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta
@@ -63,6 +62,11 @@ Biarkan Claude Code menyiapkan agen Anda untuk Anda
 
 ## Sebelum Anda memulai
 
+Contoh-contoh ini menggunakan Claude API. Jika Anda menggunakan salah satu platform cloud berikut, ikuti langkah penyiapan platform tersebut alih-alih langkah-langkah di bagian ini dan sesuaikan contoh di halaman ini:
+
+* **Claude Models on Google Cloud (Anthropic managed):** Ikuti [langkah penyiapan di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#before-making-api-calls), lalu lihat [Melakukan permintaan di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests).
+* **Claude Platform on AWS:** Ikuti [langkah penyiapan di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#before-making-api-calls), lalu lihat [Membuat permintaan di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests).
+
 <Steps continues>
   <Step title="Buat akun Claude Console">
     [Daftar](https://platform.claude.com/) untuk akun Claude Console, atau masuk ke akun yang sudah Anda miliki.
@@ -70,6 +74,8 @@ Biarkan Claude Code menyiapkan agen Anda untuk Anda
 
   <Step title="Pilih cara autentikasi">
     Masuk dengan CLI direkomendasikan untuk pengembangan lokal.
+
+    Untuk kode yang berjalan di CI atau di server dengan penyedia identitas, siapkan [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation) sebagai gantinya. Untuk cara autentikasi lainnya, lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication).
 
     Follow the steps for one of the following options.
   </Step>
@@ -90,7 +96,7 @@ Biarkan Claude Code menyiapkan agen Anda untuk Anda
         Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
         ```bash
-        VERSION=2.14.0
+        VERSION=2.14.1
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -117,14 +123,18 @@ Biarkan Claude Code menyiapkan agen Anda untuk Anda
         ```
       </Tab>
     </Tabs>
+
+    Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan langkah-langkah Linux. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
   </Step>
 
   <Step title="Masuk" stepNumber={4}>
-    ```bash
+    ```bash CLI
     ant auth login
     ```
 
-    Setelah login selesai, SDK dan CLI akan mengambil kredensial Anda secara otomatis.
+    Browser Anda akan terbuka. Saat pertama kali masuk, pilih organisasi jika Anda tergabung dalam lebih dari satu organisasi, lalu pilih workspace.
+
+    Setelah Anda masuk, SDK dan CLI akan menggunakan kredensial Anda secara otomatis kecuali `ANTHROPIC_API_KEY` telah diatur (lihat [Kredensial mana yang digunakan](https://platform.claude.com/docs/id/manage-claude/authentication#which-credential-is-used)).
   </Step>
 </Steps>
 
@@ -132,15 +142,17 @@ Biarkan Claude Code menyiapkan agen Anda untuk Anda
 
 <Steps continued>
   <Step title="Buat kunci API" stepNumber={3}>
-    Buat [kunci API](https://platform.claude.com/settings/keys) di Claude Console.
+    Buat kunci API dengan mengikuti langkah-langkah di [Dapatkan kunci Claude API Anda](https://platform.claude.com/docs/id/get-api-key#create-an-api-key).
   </Step>
 
   <Step title="Atur variabel lingkungan" stepNumber={4}>
-    SDK dan CLI membaca kunci Anda dari `ANTHROPIC_API_KEY`:
+    Tetapkan kunci tersebut sebagai variabel lingkungan untuk sesi shell Anda saat ini:
 
     ```bash
-    export ANTHROPIC_API_KEY="your-api-key-here"
+    export ANTHROPIC_API_KEY="sk-ant-..."
     ```
+
+    SDK dan CLI membaca `ANTHROPIC_API_KEY` secara otomatis. Untuk menetapkannya bagi setiap shell baru atau di Windows, lihat [Kunci API](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#api-key) di halaman opsi autentikasi CLI.
   </Step>
 </Steps>
 
@@ -159,7 +171,7 @@ Untuk menjalankan contoh CLI, instal CLI:
     Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
     ```bash
-    VERSION=2.14.0
+    VERSION=2.14.1
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -187,6 +199,8 @@ Untuk menjalankan contoh CLI, instal CLI:
   </Tab>
 </Tabs>
 
+Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan langkah-langkah Linux. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
+
 ## Instal SDK
 
 <Tabs>
@@ -206,7 +220,7 @@ Untuk menjalankan contoh CLI, instal CLI:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.14.0")
+        implementation("com.anthropic:anthropic-java:3.15.0")
         ```
       </Tab>
 
@@ -215,7 +229,7 @@ Untuk menjalankan contoh CLI, instal CLI:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.14.0</version>
+            <version>3.15.0</version>
         </dependency>
         ```
       </Tab>

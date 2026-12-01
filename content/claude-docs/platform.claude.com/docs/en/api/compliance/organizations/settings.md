@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/organizations/settings
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: 57238e2333ccdd0b282a08e9e12663cdf90361921da981d7f1e268f14c2f4d39
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 5952cdbdbc8f5676f2d99916f9361f05a9365e59239c4b2a4da22464ea9b134c
 ---
 
 ---
@@ -111,7 +111,7 @@ restricted to a single organization.
 
       default: boolean
 
-    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 64 more`
+    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 67 more`
 
       - `"access_transparency_enabled"`
 
@@ -121,7 +121,13 @@ restricted to a single organization.
 
       - `"api_zero_data_retention_enabled"`
 
+      - `"artifact_app_full_access_enabled"`
+
+      - `"artifact_app_permissions_enabled"`
+
       - `"artifact_connectors_enabled"`
+
+      - `"artifact_install_as_app_enabled"`
 
       - `"ask_your_org_enabled"`
 
@@ -542,7 +548,7 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/sett
 
         default: boolean
 
-      - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 64 more`
+      - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 67 more`
 
         - `"access_transparency_enabled"`
 
@@ -552,7 +558,13 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/sett
 
         - `"api_zero_data_retention_enabled"`
 
+        - `"artifact_app_full_access_enabled"`
+
+        - `"artifact_app_permissions_enabled"`
+
         - `"artifact_connectors_enabled"`
+
+        - `"artifact_install_as_app_enabled"`
 
         - `"ask_your_org_enabled"`
 

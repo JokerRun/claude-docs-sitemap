@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 1d24f9d4c33568ce100a4487a02fb663a5e768c07558f475c24e6e2192e48533
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 673f074b16a18dc13567fe515f78b810f7c52c18174d49c9f897e1052f00d9f1
 ---
 
 ---
@@ -310,7 +310,7 @@ Browser use runs as an agent loop in your application: Claude returns member too
 
   <Step title="Run the calls in order and return results">
     * Iterate every `tool_use` block in `response.content` (don’t assume there’s exactly one) and run them sequentially, in the order they appear, because later calls usually depend on earlier ones.
-    * Return one `tool_result` for each block in a new `user` message, matched by `tool_use_id`, and echo `"toolset_name": "browser"` on each. Answer every call, or the next request is rejected.
+    * Return one `tool_result` for each block in a new `user` message, matched by `tool_use_id`, and echo each block’s `toolset_name` on its result. Answer every call, or the API rejects the next request.
     * If a call fails, return `is_error: true` with a text description for that block, then apply the halt rule in [Batch actions](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool#batch-actions) to every later block in the turn.
   </Step>
 

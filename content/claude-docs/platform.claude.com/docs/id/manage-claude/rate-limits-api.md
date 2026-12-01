@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/rate-limits-api
-fetched_at: 2026-11-12T02:13:38.637181Z
-sha256: 3893e1645082dacbb174d9791850bd03e77275cdb21c3401e7e7245dcc7ce34e
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 4a635386dc054446164b7f7ba98464e62c4abc0eb8739d761b0b0b0f6f4aa121
 ---
 
 ---
@@ -12,8 +12,10 @@ description: Baca batas laju API organisasi Anda secara terprogram dan atur bata
 ---
 
 <Tip>
-  **Admin API tidak tersedia untuk organisasi pada paket Team claude.ai atau untuk akun Claude Console individu.** Jika perusahaan Anda juga memiliki organisasi Claude Console, Anda dapat menggunakan API tersebut dengan organisasi itu; lihat [Membuat kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys). Akun Console individu harus terlebih dahulu menyiapkan organisasi di halaman [Organisasi](https://platform.claude.com/settings/organization) (`platform.claude.com/settings/organization`) di Claude Console.
+  Admin API tidak tersedia untuk organisasi pada paket Team claude.ai, dan akun Claude Console individu tidak dapat membuat kunci Admin API.
 </Tip>
+
+Jika perusahaan Anda memiliki organisasi Claude Console, Anda dapat menggunakan Admin API dengan organisasi tersebut; lihat halaman [Kunci dan token Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys). Akun Console individu harus terlebih dahulu menyiapkan organisasi di halaman [Pengaturan organisasi](https://platform.claude.com/settings/organization) (`platform.claude.com/settings/organization`) di Claude Console.
 
 Rate Limits API menyediakan akses terprogram ke “rate limit” (batas laju) yang dikonfigurasi untuk organisasi Anda dan workspace-nya. Ini adalah informasi yang sama dengan yang ditampilkan di [halaman Batas laju di Claude Console](https://platform.claude.com/usage/limits). Anda juga dapat menggunakannya untuk mengatur dan menghapus batas laju sebuah workspace.
 
@@ -25,8 +27,10 @@ Gunakan API ini untuk:
 * **Mengelola batas workspace dari kode:** Atur dan hapus batas setiap workspace dari otomatisasi provisioning Anda alih-alih mengeditnya di Console.
 
 <Check>
-  **Kredensial Admin API diperlukan.** Endpoint ini merupakan bagian dari Admin API. Anda dapat mengaksesnya menggunakan [kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys), token OAuth dengan cakupan `org:admin`, atau kunci akun pribadi maupun akun layanan yang tidak dibatasi pada suatu workspace; kunci API workspace tidak dapat digunakan. Lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication) untuk detailnya.
+  **Kredensial Admin API diperlukan.** Endpoint ini merupakan bagian dari Admin API.
 </Check>
+
+Lakukan autentikasi dengan [kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys) atau token OAuth dengan cakupan `org:admin`. Anda juga dapat menggunakan kunci akun pribadi atau akun layanan yang dicakupkan ke organisasi. Kunci akun pribadi atau akun layanan memiliki izin dari pengguna atau akun layanannya. Kunci yang dicakupkan ke satu workspace, termasuk kunci workspace, tidak dapat digunakan. Lihat bagian [Autentikasi](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication) di halaman Admin API.
 
 Klien default SDK dan CLI membaca kunci Admin API dari variabel lingkungan `ANTHROPIC_API_KEY`. SDK mengekspos endpoint ini sebagai `client.organization.rate_limits` (typescript: `client.organization.rateLimits`; csharp, go: `client.Organization.RateLimits`; java: `client.organization().rateLimits()`; php: `$client->organization->rateLimits`) dan `client.organization.workspaces.rate_limits` (typescript: `client.organization.workspaces.rateLimits`; csharp, go: `client.Organization.Workspaces.RateLimits`; java: `client.organization().workspaces().rateLimits()`; php: `$client->organization->workspaces->rateLimits`). Komentar di setiap contoh daftar menyatakan apakah contoh tersebut mengambil halaman-halaman berikutnya atau hanya membaca halaman pertama.
 
@@ -161,6 +165,8 @@ Tampilkan daftar batas laju yang dikonfigurasi untuk organisasi Anda:
   end
   ```
 </CodeGroup>
+
+Di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), Anda dapat memanggil endpoint yang membaca batas. Gunakan URL dasar dan kredensial platform tersebut alih-alih `https://api.anthropic.com` dan kunci Admin API. Lihat bagian [Platform cloud](https://platform.claude.com/docs/id/manage-claude/admin-api#cloud-platforms) di halaman Admin API.
 
 ## Batas laju organisasi
 

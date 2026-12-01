@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/app-attest
-fetched_at: 2026-11-19T02:13:30.221159Z
-sha256: 0a8402f8865067bfe7ccfabcbf2ec92c86683cbaa67aed80f024955d1cbe8fbf
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: ffe01de83e3c172fa005e1264ee5e7bcf31b6f1b378f849b39b517974d94eb4d
 ---
 
 ---
@@ -19,11 +19,11 @@ Aplikasi menggunakan App Attest melalui paket Swift [Claude for Foundation Model
 
 Setiap instalasi aplikasi Anda menggunakan layanan [App Attest](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity) dari Apple untuk membuktikan bahwa aplikasi tersebut adalah build asli yang tidak dimodifikasi dari aplikasi yang Anda daftarkan. Anthropic kemudian menerbitkan “access token” (token akses) berumur pendek untuk perangkat tersebut yang menagihkan penggunaan ke workspace Anda. Aplikasi tidak menyertakan kunci API, dan tidak ada proxy yang perlu Anda operasikan.
 
-Autentikasi App Attest hanya tersedia ketika aplikasi Anda memanggil Claude API secara langsung. Autentikasi ini tidak tersedia melalui Amazon Bedrock, Google Cloud, atau Microsoft Foundry.
+Autentikasi App Attest hanya tersedia ketika aplikasi Anda mengirimkan permintaannya ke Claude API di `api.anthropic.com`.
 
 Saat pertama kali aplikasi Anda menggunakan Claude di sebuah perangkat, aplikasi meminta challenge dari Anthropic, melakukan atestasi perangkat dengan `DCAppAttestService` milik Apple, dan menukarkan atestasi yang telah diverifikasi dengan “access token” (token akses). Paket Claude for Foundation Models menjalankan alur ini secara otomatis dan meminta token baru saat token lama kedaluwarsa; tidak ada kode atestasi yang perlu Anda tulis.
 
-Token dibatasi cakupannya pada workspace Anda, kedaluwarsa setelah 1 jam, dan hanya mengotorisasi panggilan [Messages API](https://platform.claude.com/docs/id/api/messages/create). Token tidak membawa identitas pengguna akhir: App Attest mengidentifikasi aplikasi Anda, bukan orang yang menggunakannya, jadi tangani logika per pengguna apa pun di dalam aplikasi Anda.
+Token dibatasi cakupannya pada workspace Anda, kedaluwarsa setelah 1 jam, dan hanya dapat [mengirim pesan](https://platform.claude.com/docs/id/api/messages/create) dan [menghitung token](https://platform.claude.com/docs/id/api/messages/count_tokens). Token tidak membawa identitas pengguna akhir: App Attest mengidentifikasi aplikasi Anda, bukan orang yang menggunakannya, jadi tangani logika per pengguna apa pun di dalam aplikasi Anda.
 
 ## Menyiapkan App Attest
 
@@ -58,6 +58,6 @@ Untuk memulihkan akses, buat integrasi aplikasi baru dan perbarui aplikasi Anda 
   </Card>
 
   <Card title="Autentikasi" icon="lock" href="https://platform.claude.com/docs/id/manage-claude/authentication">
-    Bandingkan kunci API, Workload Identity Federation, dan App Attest
+    Bandingkan masuk melalui CLI, Workload Identity Federation, App Attest, dan kunci API
   </Card>
 </CardGroup>

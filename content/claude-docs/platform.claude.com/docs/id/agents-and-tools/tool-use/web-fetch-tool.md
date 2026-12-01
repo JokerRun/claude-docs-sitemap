@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 1a126f265d9da989140390db2caeb0d54014869bd7123c7ab530cd3610989fd5
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: d494ca4d9e0cc71dc2241ee530cb85dfcc60960ff0ee553cfd014983a9bb10bd
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Claude Platform on AWS: stable

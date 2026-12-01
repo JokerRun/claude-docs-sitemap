@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-admin-api
-fetched_at: 2026-11-06T02:14:07.030986Z
-sha256: 26c3baa25de296c322e2f1dcd1f150027b82bc6fe9cf629cb65b7ccf12792760
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 175eb881c2a1c4362e48dedfe9f8135707400e074d65797be5abc4d0c4be4b6f
 ---
 
 ---
@@ -11,13 +11,13 @@ url: https://platform.claude.com/docs/id/manage-claude/cmek-admin-api
 description: Buat, validasi, dan lampirkan kunci enkripsi yang dikelola pelanggan dengan tiga panggilan Admin API.
 ---
 
-Panggilan-panggilan ini berfungsi di Claude Platform. Di Claude Enterprise atau Claude Platform on AWS, ikuti [halaman penyiapan Anda](https://platform.claude.com/docs/id/manage-claude/cmek#set-it-up).
+Gunakan Admin API untuk membuat, memvalidasi, dan melampirkan kunci enkripsi yang dikelola pelanggan (CMEK) di Claude Platform. Di Claude Enterprise, Claude Platform on AWS, atau [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [pilih halaman penyiapan Anda](https://platform.claude.com/docs/id/manage-claude/cmek#set-it-up) dan ikuti langkah-langkahnya.
 
 Membuat kunci eksternal adalah apa yang dilakukan **Tambahkan kunci** di Claude Console, dan memvalidasinya adalah apa yang dilakukan **Verifikasi**.
 
 ## Sebelum Anda memulai
 
-* “Customer-managed encryption keys” (kunci enkripsi yang dikelola pelanggan), atau CMEK, telah [diaktifkan untuk organisasi Anda](https://platform.claude.com/docs/id/manage-claude/cmek#availability).
+* CMEK telah [diaktifkan untuk organisasi Anda](https://platform.claude.com/docs/id/manage-claude/cmek#availability).
 * Anda memiliki [kunci API Admin](https://platform.claude.com/docs/id/manage-claude/admin-api-keys). Contoh-contoh membacanya dari `ANTHROPIC_API_KEY`.
 * Anda telah membuat kunci Anda di [AWS KMS](https://platform.claude.com/docs/id/manage-claude/cmek-aws-kms#encryption-key-setup), [Google Cloud KMS](https://platform.claude.com/docs/id/manage-claude/cmek-google-cloud-kms#encryption-key-setup), atau [Azure Key Vault](https://platform.claude.com/docs/id/manage-claude/cmek-azure-key-vault#encryption-key-setup), dan menyimpan nilai-nilai yang diminta untuk disalin oleh langkah-langkah penyiapan.
 * Anda memiliki workspace yang [menyimpan data](https://platform.claude.com/docs/id/manage-claude/cmek-data-retention#data-retention), idealnya workspace baru, karena [data yang sudah ada tetap berada di bawah kunci milik Anthropic](https://platform.claude.com/docs/id/manage-claude/cmek-how-it-works#when-your-key-takes-effect).

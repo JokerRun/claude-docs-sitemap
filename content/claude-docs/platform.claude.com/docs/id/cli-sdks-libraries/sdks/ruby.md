@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/ruby
-fetched_at: 2026-11-26T02:13:38.275404Z
-sha256: 1319cc21abb523efe032ec65fe7669c961deb816cd055e1e0fc148187800fb37
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 31b7c14cefea3f3bcfd6715bf43bff27e829da4afe2ddc8325e26fa09596e4ea
 ---
 
 ---
@@ -47,7 +47,11 @@ message.content.each do |block|
 end
 ```
 
-Untuk opsi autentikasi termasuk “Workload Identity Federation” (federasi identitas beban kerja), lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication). Jika kunci API Anda adalah [kunci akun pribadi atau akun layanan](https://platform.claude.com/docs/id/manage-claude/authentication#key-types) yang tidak dibatasi pada suatu workspace, atur ID workspace di header permintaan `anthropic-workspace-id`; [Pilih workspace](https://platform.claude.com/docs/id/manage-claude/authentication#select-a-workspace) menunjukkan opsi per permintaan untuk SDK ini.
+Untuk opsi autentikasi, termasuk “Workload Identity Federation” (federasi identitas beban kerja), lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication). Jika kunci API Anda adalah [kunci akun pribadi atau akun layanan](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) yang dibatasi pada tingkat organisasi, atur ID workspace di header permintaan `anthropic-workspace-id`. Untuk opsi per permintaan pada SDK ini, lihat [Memilih workspace](https://platform.claude.com/docs/id/manage-claude/api-keys#select-a-workspace) di halaman kunci API pengembang.
+
+Jika Anda masuk dengan `ant auth login`, SDK tidak memperbarui token akses yang disimpan oleh proses masuk tersebut. Setelah token kedaluwarsa, permintaan akan gagal dengan error autentikasi.
+
+Untuk memperbarui token, jalankan `ant auth print-credentials --access-token > /dev/null`. Jika token telah kedaluwarsa atau akan kedaluwarsa dalam 2 menit, perintah ini memperbaruinya dan menyimpan token yang baru. Pengalihan tersebut menjaga agar token tidak muncul di terminal dan log Anda. SDK membaca token baru pada permintaan berikutnya, sehingga Anda tidak perlu memulai ulang aplikasi Anda. Jika perintah tersebut memperingatkan bahwa token tidak dapat diperbarui, masuk kembali dengan `ant auth login`.
 
 ## Streaming
 
@@ -309,9 +313,9 @@ Semua objek parameter dan respons mewarisi dari `Anthropic::Internal::Type::Base
 
 Instance `Anthropic::Client` bersifat threadsafe, tetapi hanya fork-safe ketika tidak ada permintaan HTTP yang sedang berlangsung.
 
-Setiap instance `Anthropic::Client` memiliki connection pool HTTP sendiri dengan ukuran default 99. Oleh karena itu, rekomendasinya adalah membuat klien sekali per aplikasi di sebagian besar pengaturan.
+Setiap instance `Anthropic::Client` memiliki connection pool HTTP sendiri dengan ukuran default 99. Oleh karena itu, rekomendasinya adalah membuat klien sekali untuk setiap aplikasi dalam sebagian besar kasus.
 
-Ketika semua koneksi yang tersedia dari pool sedang digunakan, permintaan akan menunggu koneksi baru tersedia, dengan waktu antrean dihitung terhadap timeout permintaan.
+Ketika semua koneksi yang tersedia dari pool sedang digunakan, permintaan akan menunggu koneksi baru tersedia, dengan waktu antrean ikut dihitung dalam timeout permintaan.
 
 Kecuali dinyatakan lain, kelas-kelas lain dalam SDK tidak memiliki lock yang melindungi struktur data dasarnya.
 

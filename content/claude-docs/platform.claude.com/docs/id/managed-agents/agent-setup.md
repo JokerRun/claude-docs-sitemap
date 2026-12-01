@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/agent-setup
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 439f8cc2e010b5dd5fcf5ac2fea22ee75c830a32d22c04181671f6ea6b9abe83
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 2ca9877598ae05e156832e0965ca47049044d49546c78ad3675e38816babb1f2
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta
@@ -53,7 +52,7 @@ Buat agen sekali sebagai sumber daya yang dapat digunakan ulang dan rujuk agen t
 | Bidang | Deskripsi |
 | ----- | ----- |
 | `name` (csharp, go: `Name`) | Wajib. Nama agen yang mudah dibaca manusia. |
-| `model` (csharp, go: `Model`) | Wajib. [Model](https://platform.claude.com/docs/id/models/overview) Claude yang menjalankan agen. Menerima string ID model atau objek, misalnya `{"id": "claude-opus-5-5"}`. Model Claude 4.5 dan yang lebih baru didukung. Bentuk objek juga menerima field `speed` (csharp, go: `Speed`), `effort` (csharp, go: `Effort`), dan `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`); lihat tips di bagian [Membuat agen](https://platform.claude.com/docs/id/managed-agents/agent-setup#create-an-agent), [Tingkat effort](https://platform.claude.com/docs/id/build-with-claude/effort#effort-levels), dan [Menyematkan geo inferensi](https://platform.claude.com/docs/id/managed-agents/agent-setup#pin-the-inference-geo). |
+| `model` (csharp, go: `Model`) | Wajib. Model Claude yang menjalankan agen (lihat [Ikhtisar model](https://platform.claude.com/docs/id/models/overview)). Menerima string ID model (misalnya, `"claude-opus-5-5"`) atau objek (misalnya, `{"id": "claude-opus-5-5", "speed": "standard", "effort": "high", "inference_geo": "global"}`). |
 | `system` (csharp, go: `System`; ruby: `system_`) | [“System prompt” (prompt sistem)](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role) yang mendefinisikan perilaku dan persona agen. Prompt sistem berbeda dari [pesan pengguna](https://platform.claude.com/docs/id/managed-agents/reference#event-types), yang seharusnya menjelaskan pekerjaan yang harus dilakukan. |
 | `tools` (csharp, go: `Tools`) | Alat yang tersedia untuk agen. Menggabungkan [alat agen bawaan](https://platform.claude.com/docs/id/managed-agents/tools), [alat MCP](https://platform.claude.com/docs/id/managed-agents/mcp-connector), dan [alat kustom](https://platform.claude.com/docs/id/managed-agents/tools#custom-tools). |
 | `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`) | [Server MCP](https://platform.claude.com/docs/id/managed-agents/mcp-connector) yang menyediakan kemampuan pihak ketiga yang terstandar. |
@@ -68,7 +67,7 @@ Anda juga dapat menimpa `model` (csharp, go: `Model`), `system` (csharp, go: `Sy
 
 Contoh berikut mendefinisikan agen coding yang menggunakan model Claude Opus terbaru dengan akses ke toolset agen bawaan. Toolset ini memungkinkan agen menulis kode, membaca file, mencari di web, dan lainnya. Lihat [Alat](https://platform.claude.com/docs/id/managed-agents/tools) untuk daftar lengkap alat yang didukung.
 
-Contoh-contoh ini menggunakan curl, CLI `ant`, atau SDK. Jika Anda belum menyiapkan salah satunya, [panduan memulai cepat](https://platform.claude.com/docs/id/managed-agents/quickstart#before-you-begin) membahas instalasi dan penyiapan klien.
+Contoh-contoh ini menggunakan curl, CLI `ant`, atau SDK. Jika Anda belum menyiapkan salah satunya, [Memulai dengan Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/quickstart#before-you-begin) membahas instalasi dan penyiapan klien.
 
 <CodeGroup defaultLanguage="CLI">
   ```bash cURL
@@ -220,7 +219,7 @@ Respons menggemakan konfigurasi Anda dan menambahkan bidang `id`, `type`, `versi
 `default_config` pada toolset menunjukkan [kebijakan izin](https://platform.claude.com/docs/id/managed-agents/permission-policies) default-nya, `always_allow`, yang berlaku kecuali Anda mengonfigurasinya.
 
 <Tip>
-  Untuk menggunakan [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode), berikan `model` (csharp, go: `Model`) sebagai objek, misalnya: `{"id": "claude-opus-5-5", "speed": "fast"}`. Mode cepat pada Claude Opus 4.8 sudah usang (deprecated). Lihat [model yang didukung](https://platform.claude.com/docs/id/build-with-claude/fast-mode#supported-models) di halaman mode cepat untuk model yang mendukungnya di Claude Managed Agents.
+  Untuk menggunakan [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode), berikan `model` (csharp, go: `Model`) sebagai objek, seperti `{"id": "claude-opus-5-5", "speed": "fast"}`. Lihat [Ketersediaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) untuk model yang mendukungnya di Claude Managed Agents.
 </Tip>
 
 <Tip>
@@ -361,13 +360,19 @@ Contoh berikut menyematkan agen ke inferensi AS. Respons membawa nilai `inferenc
   ```
 </CodeGroup>
 
-Penyematan `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) divalidasi terhadap [`allowed_inference_geos`](https://platform.claude.com/docs/id/manage-claude/data-residency#workspace-level-restrictions) milik workspace saat agen disimpan, saat sesi dibuat darinya, dan pada setiap giliran yang dilayani sesi. Jika daftar izin workspace dipersempit sehingga suatu penyematan tidak lagi diizinkan, sesi baru tidak dapat dibuat dari agen tersebut dan sesi yang sedang berjalan menolak giliran berikutnya; penyematan tidak pernah dikecualikan, karena workspace mengandalkannya untuk kepatuhan dan residensi data.
+Untuk mengubah atau menghapus penyematan nanti, perbarui objek `model` (csharp, go: `Model`) milik agen. Memberikan `model` (csharp, go: `Model`) tanpa `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) akan menghapus penyematan tersebut, seperti dijelaskan di bawah [Semantik pembaruan](https://platform.claude.com/docs/id/managed-agents/agent-setup#update-semantics).
 
-Mengatur `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) pada model yang tidak mendukung penyematan inferensi geografis akan mengembalikan error 400; lihat [Ketersediaan model](https://platform.claude.com/docs/id/manage-claude/data-residency#model-availability) untuk model yang mendukungnya. Dalam konfigurasi `multiagent` (csharp, go: `Multiagent`), penyematan agen dan penyematan setiap agen yang tercantum dalam daftar `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) dari `subagents` (csharp, go: `Subagents`) atau `workflows` (csharp, go: `Workflows`) harus semuanya diatur ke nilai yang sama atau semuanya tidak diatur; lihat [Orkestrasi multiagen](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration). Untuk mengubah atau menghapus penyematan nanti, perbarui objek `model` (csharp, go: `Model`) milik agen; memberikan `model` (csharp, go: `Model`) tanpa `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) akan menghapusnya, seperti dijelaskan di bawah [Semantik pembaruan](https://platform.claude.com/docs/id/managed-agents/agent-setup#update-semantics).
+Mengatur `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) pada model yang tidak mendukungnya akan mengembalikan error 400. Lihat [Ketersediaan model](https://platform.claude.com/docs/id/manage-claude/data-residency#model-availability) untuk model yang mendukungnya.
+
+Dalam konfigurasi `multiagent` (csharp, go: `Multiagent`), `subagents` (csharp, go: `Subagents`) dan `workflows` (csharp, go: `Workflows`) masing-masing memiliki daftar `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`). Agen tersebut dan setiap agen dalam daftar-daftar itu harus semuanya menyematkan geo yang sama, atau semuanya tidak memiliki penyematan. Lihat [Orkestrasi multiagen](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration).
+
+API memeriksa penyematan `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) terhadap daftar [`allowed_inference_geos`](https://platform.claude.com/docs/id/manage-claude/data-residency#workspace-level-restrictions) milik workspace. Pemeriksaan ini berjalan saat Anda mengatur penyematan, saat Anda membuat sesi dari agen, dan pada setiap giliran sesi tersebut. Jika daftar berubah dan tidak lagi mengizinkan penyematan, Anda tidak dapat membuat sesi baru dari agen tersebut. Sesi yang sedang berjalan juga menolak giliran berikutnya. Hal ini berlaku bahkan untuk penyematan yang diizinkan saat Anda mengaturnya, karena workspace mengandalkan pemeriksaan ini untuk kepatuhan dan residensi data.
 
 ## Perbarui agen
 
-Memperbarui agen menghasilkan versi baru ketika konfigurasi berubah. Bidang `version` (csharp, go: `Version`) bersifat opsional: berikan untuk konkurensi optimistis (ketidakcocokan mengembalikan 409), atau hilangkan untuk menerapkan pembaruan tanpa syarat (penulisan terakhir yang menang). Pembaruan pada agen yang diarsipkan akan ditolak.
+Memperbarui agen menghasilkan versi baru ketika konfigurasi berubah. Bidang `version` (csharp, go: `Version`) bersifat opsional. Berikan versi yang terakhir Anda baca, dan pembaruan hanya diterapkan jika agen masih berada pada versi tersebut. Jika tidak, permintaan mengembalikan error 409. Hilangkan `version` (csharp, go: `Version`) untuk menerapkan pembaruan terlepas dari versi agen saat ini. Dalam hal itu, jika dua pembaruan mengatur bidang atau kunci `metadata` (csharp, go: `Metadata`) yang sama, penulisan terakhir yang menang. API menolak pembaruan pada agen yang diarsipkan.
+
+Untuk memindahkan agen dari model yang akan dipensiunkan, lihat [Ketika model dipensiunkan](https://platform.claude.com/docs/id/managed-agents/migration#when-a-model-is-retired).
 
 <CodeGroup defaultLanguage="CLI">
   ```bash cURL
@@ -566,21 +571,26 @@ Contoh sebelumnya memberikan `version` (csharp, go: `Version`), sehingga pembaru
 
 ### Semantik pembaruan
 
-* **`version` (csharp, go: `Version`)** bersifat opsional dan harus minimal 1 jika diberikan. Jika diberikan, permintaan mengembalikan 409 jika tidak cocok dengan versi agen saat ini, bahkan ketika bidang yang Anda kirim sudah cocok dengan nilai yang tersimpan; baca ulang agen dan coba lagi. Jika dihilangkan, pembaruan diterapkan tanpa syarat dan pembaruan terbaru secara diam-diam menggantikan pembaruan bersamaan lainnya, tanpa error bagi pemanggil mana pun. Memberikan `version` (csharp, go: `Version`) adalah default yang direkomendasikan untuk pemanggil interaktif, dan menghilangkannya cocok untuk loop apply deklaratif, seperti job CI yang menyinkronkan definisi agen yang di-check-in, di mana loop tersebut memiliki agen.
+* **`version` (csharp, go: `Version`)** bersifat opsional dan harus minimal 1 jika diberikan. Jika diberikan, nilainya harus cocok dengan versi agen saat ini. Jika tidak cocok, permintaan mengembalikan 409, bahkan ketika bidang yang Anda kirim sudah cocok dengan nilai yang tersimpan. Baca ulang agen dan coba lagi. Jika dihilangkan, pembaruan diterapkan tanpa syarat. Jika dua pembaruan bersamaan mengatur bidang atau kunci `metadata` (csharp, go: `Metadata`) yang sama, nilai yang lebih baru dipertahankan, tanpa error bagi pemanggil mana pun. Ketika terlalu banyak penulisan mencapai agen sekaligus, permintaan dapat gagal dengan error 429. Memberikan `version` (csharp, go: `Version`) adalah default yang direkomendasikan untuk pemanggil interaktif. Menghilangkannya cocok untuk loop apply deklaratif di mana loop tersebut memiliki agen, seperti job CI yang menyinkronkan definisi agen yang di-check-in.
 
 * **Bidang yang dihilangkan dipertahankan.** Anda hanya perlu menyertakan bidang yang ingin Anda ubah.
 
-* **Bidang skalar** (`model` (csharp, go: `Model`), `system` (csharp, go: `System`; ruby: `system_`), `name` (csharp, go: `Name`), `description` (csharp, go: `Description`)) diganti dengan nilai baru. `system` (csharp, go: `System`; ruby: `system_`) dan `description` (csharp, go: `Description`) dapat dihapus dengan memberikan `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `param.Null[string]()`; php: `requestOptions: ['extraBodyParams' => ['system' => null, 'description' => null]]`). `model` (csharp, go: `Model`) dan `name` (csharp, go: `Name`) bersifat wajib dan tidak dapat dihapus. Di dalam objek `model` (csharp, go: `Model`) yang Anda berikan, `effort` (csharp, go: `Effort`) adalah satu-satunya pengecualian: jika `id` (csharp, go: `ID`) model tidak berubah, menghilangkan `effort` (csharp, go: `Effort`) membuat tingkat effort yang tersimpan tidak berubah. Jika Anda mengubah `id` (csharp, go: `ID`) model, `effort` (csharp, go: `Effort`) yang dihilangkan akan direset ke default model baru. Bidang `model` (csharp, go: `Model`) lainnya diganti bersama objeknya: memberikan `model` (csharp, go: `Model`) tanpa `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) akan menghapus penyematan geo inferensi agen.
+* **`model` (csharp, go: `Model`), `system` (csharp, go: `System`; ruby: `system_`), `name` (csharp, go: `Name`), dan `description` (csharp, go: `Description`)** diganti dengan nilai baru. Untuk menghapus `system` (csharp, go: `System`; ruby: `system_`) atau `description` (csharp, go: `Description`), berikan `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `param.Null[string]()`; php: `requestOptions: ['extraBodyParams' => ['system' => null, 'description' => null]]`). Setiap agen memerlukan `model` (csharp, go: `Model`) dan `name` (csharp, go: `Name`), sehingga keduanya tidak dapat dihapus. Ketika Anda memberikan `model` (csharp, go: `Model`), nilai tersebut menggantikan objek yang tersimpan secara keseluruhan, sehingga bidang `model` (csharp, go: `Model`) yang Anda hilangkan tidak dipertahankan. Misalnya, memberikan `model` (csharp, go: `Model`) tanpa `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) akan menghapus penyematan geo inferensi agen. Satu-satunya pengecualian untuk aturan ini adalah `effort` (csharp, go: `Effort`). Jika `id` (csharp, go: `ID`) model tidak berubah, menghilangkan `effort` (csharp, go: `Effort`) membuat tingkat effort yang tersimpan tidak berubah. Jika Anda mengubah `id` (csharp, go: `ID`) model, `effort` (csharp, go: `Effort`) yang dihilangkan akan direset ke default model baru.
 
 * **Bidang array** (`tools` (csharp, go: `Tools`), `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`), `skills` (csharp, go: `Skills`)) sepenuhnya diganti oleh array baru. Untuk menghapus bidang array sepenuhnya, berikan `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `param.NullSlice[[]anthropic.BetaAgentUpdateParamsToolUnion]()`; php: `requestOptions: ['extraBodyParams' => ['mcp_servers' => null]]`) atau array kosong.
 
-* **`multiagent` (csharp, go: `Multiagent`)** digabungkan ke dalam blok yang tersimpan tingkat demi tingkat ketika pembaruan mempertahankan tipe `multiagent_20261001`. Pengaturan yang Anda hilangkan mempertahankan nilai tersimpannya, dan daftar `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) yang Anda kirim menggantikan daftar yang tersimpan. Pembaruan lain apa pun yang mengirim `multiagent` (csharp, go: `Multiagent`) menggantikan blok yang tersimpan secara keseluruhan, dan pengaturan yang dihilangkannya mengambil nilai default. Berikan `"multiagent": null` (python: `multiagent=None`; typescript: `multiagent: null`; ruby: `multiagent: nil`; go: `Multiagent: param.NullStruct[anthropic.BetaManagedAgentsMultiagentParamsUnion]()`; java: `.multiagent(Optional.empty())`; csharp: `Multiagent = null`; php: `requestOptions: ['extraBodyParams' => ['multiagent' => null]]`) untuk menghapus seluruh blok. Di dalam blok, `null` mereset pengaturan ke default-nya, sehingga mengatur `workflows` (csharp, go: `Workflows`) ke `null` akan mengaktifkan alur kerja dinamis. Lihat [Aktifkan alur kerja dinamis](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#turn-on-dynamic-workflows).
+* Pembaruan **`multiagent` (csharp, go: `Multiagent`)** digabungkan ke dalam blok yang tersimpan atau menggantikannya, tergantung pada tipenya:
+
+  * Ketika blok yang tersimpan dan pembaruan sama-sama menggunakan tipe `multiagent_20261001`, pembaruan digabungkan ke dalam blok yang tersimpan. Pengaturan yang Anda hilangkan mempertahankan nilai tersimpannya, baik di tingkat teratas blok maupun di dalam `subagents` (csharp, go: `Subagents`) atau `workflows` (csharp, go: `Workflows`). Daftar `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) yang Anda kirim menggantikan daftar yang tersimpan. Pengaturan yang Anda kirim dengan `type` baru, seperti `{"type": "disabled"}`, menggantikan pengaturan yang tersimpan. Bidang yang dihilangkannya mengambil nilai default.
+  * Jika blok yang tersimpan atau pembaruan menggunakan [tipe `coordinator`](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#move-from-the-coordinator-type), pembaruan menggantikan blok yang tersimpan secara keseluruhan. Pengaturan yang dihilangkannya mengambil nilai default.
+
+  Untuk menghapus seluruh blok, berikan `"multiagent": null` (python: `multiagent=None`; typescript: `multiagent: null`; ruby: `multiagent: nil`; go: `Multiagent: param.NullStruct[anthropic.BetaManagedAgentsMultiagentParamsUnion]()`; java: `.multiagent(Optional.empty())`; csharp: `Multiagent = null`; php: `requestOptions: ['extraBodyParams' => ['multiagent' => null]]`). Untuk mereset satu pengaturan ke default-nya, atur pengaturan tersebut ke `null` di dalam blok. Misalnya, mengatur `workflows` (csharp, go: `Workflows`) ke `null` akan mengaktifkan alur kerja dinamis, karena itulah default-nya. Lihat [Aktifkan alur kerja dinamis](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#turn-on-dynamic-workflows).
 
 * **Metadata** digabungkan pada tingkat kunci. Kunci yang Anda berikan ditambahkan atau diperbarui. Kunci yang Anda hilangkan dipertahankan. Untuk menghapus kunci tertentu, atur nilainya ke `null`.
 
 * **Deteksi no-op.** Jika pembaruan tidak menghasilkan perubahan relatif terhadap versi saat ini, tidak ada versi baru yang dibuat dan versi yang ada dikembalikan.
 
-* **Daftar `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) milik agen lain tidak diperbarui.** Agen yang mencantumkan agen ini dalam daftar `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) dari `subagents` (csharp, go: `Subagents`) atau `workflows` (csharp, go: `Workflows`) mempertahankan versi yang disematkan saat agen tersebut dibuat atau saat pembaruan terakhir mengirim daftar itu, bahkan jika referensinya menghilangkan `version` (csharp, go: `Version`). Untuk mendelegasikan ke versi baru, [perbarui agen yang mencantumkannya](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#list-the-subagents) sehingga daftar tersebut merujuk ke versi baru.
+* **Daftar `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) milik agen lain tidak diperbarui.** Memperbarui agen ini tidak mengubah agen mana pun yang mencantumkannya dalam daftar `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) dari `subagents` (csharp, go: `Subagents`) atau `workflows` (csharp, go: `Workflows`). Agen yang mencantumkannya tetap merujuk ke versi yang sama dari agen ini. Versi tersebut ditetapkan saat agen yang mencantumkannya dibuat, dan ditetapkan lagi setiap kali pembaruan pada agen yang mencantumkannya menyertakan daftar itu. Referensi yang menghilangkan `version` (csharp, go: `Version`) ditetapkan ke versi terbaru pada saat itu, dan tidak mengikuti versi-versi berikutnya. Untuk mendelegasikan ke versi baru, [perbarui agen yang mencantumkannya](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#list-the-subagents) sehingga daftar tersebut merujuk ke versi baru.
 
 Pembaruan berikut menghapus deskripsi, menghapus kunci `team` dari `metadata` (csharp, go: `Metadata`), dan mengatur `workflows` (csharp, go: `Workflows`) ke `null`, yang mengaktifkan alur kerja dinamis:
 
@@ -621,7 +631,7 @@ Pembaruan berikut menghapus deskripsi, menghapus kunci `team` dari `metadata` (c
       ```
     </File>
 
-    File tersebut tidak lagi memiliki `description` atau kunci `team`, sehingga `ant apply` mengirim `null` untuk keduanya. Menghapus pengaturan di dalam `multiagent` mempertahankan nilai tersimpannya, sehingga file tersebut mengatur `workflows` ke `null`.
+    Agen yang tersimpan memiliki `description` dan kunci `team` di `metadata`, tetapi file tersebut tidak, sehingga `ant apply` mengirim `null` untuk keduanya. `multiagent` berbeda: untuk pengaturan yang tidak ada di dalamnya, `ant apply` tidak mengirim apa pun, sehingga API mempertahankan nilai tersimpannya. Untuk mereset `workflows`, file tersebut mengaturnya ke `null`.
   </CodeGroupItem>
 
   ```python Python
@@ -864,7 +874,7 @@ Pengarsipan membuat agen menjadi hanya-baca dan tidak dapat dibatalkan. Sesi yan
   </Card>
 
   <Card title="Mulai sesi" icon="play" href="https://platform.claude.com/docs/id/managed-agents/sessions">
-    Buat sesi untuk menjalankan agen Anda dan mulai menjalankan tugas.
+    Buat sesi untuk mulai menjalankan tugas dengan agen Anda.
   </Card>
 
   <Card title="Referensi" icon="book" href="https://platform.claude.com/docs/id/managed-agents/reference">

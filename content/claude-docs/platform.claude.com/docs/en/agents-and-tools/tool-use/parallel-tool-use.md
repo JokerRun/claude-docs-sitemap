@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: ea79277ad7986a32e17591b2554893508890ce5e0fbf78539116b63b95ebafa6
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 5b751633b8b5944750420d19af3743836a8d99c163bc4496018ed66fa9a33224
 ---
 
 ---
@@ -29,7 +29,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable

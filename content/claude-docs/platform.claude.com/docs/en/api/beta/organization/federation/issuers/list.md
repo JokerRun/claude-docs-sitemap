@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/issuers/list
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 8363cda8e7d9f61df67d2463d8427ebc4b5861837b3ff78198e11bf2b35520e4
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 7d95e4664e049b8d9dcb78036a1a3170e77eb6b84b2825ab172179764f07df9f
 ---
 
 ---
@@ -147,6 +147,8 @@ Archived issuers are excluded unless `include_archived=true`.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

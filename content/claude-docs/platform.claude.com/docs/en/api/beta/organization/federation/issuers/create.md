@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/issuers/create
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 7e69e23d1932d3936a57a17b0efe7651319c7d3e4ba727fc374aef82d85684f8
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 45ce76049ce0eb3cf46435d00962323eb8db7a4aa35715dc61a03748e03df357
 ---
 
 ---
@@ -137,6 +137,8 @@ matched as the JWT's `iss` claim and is not fetched.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

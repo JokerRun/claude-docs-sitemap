@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 06bc60c9b14fd619c44d37393263e31dd3c34102dbde4ac8a119f8b00095afe2
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 5b77545d2c5a1cc81065da7b28c7b92f8a061809d6e5bffb7ef67d777e691738
 ---
 
 ---
@@ -31,7 +31,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API:
       availability: beta

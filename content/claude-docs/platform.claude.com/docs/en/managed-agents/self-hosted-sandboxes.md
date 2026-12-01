@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 874e24062929cc43d6ae8acc85e08b70277950367f9f908a056750da1eb031b7
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 4a04c85d03a734f12a1f4df71531599f50341c68063e5a7b97d0a3fd914600c0
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta
@@ -230,7 +229,7 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
         For Linux environments, download the release binary directly.
 
         ```bash
-        VERSION=2.14.0
+        VERSION=2.14.1
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -257,6 +256,8 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
         ```
       </Tab>
     </Tabs>
+
+    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
     Check the installation:
 

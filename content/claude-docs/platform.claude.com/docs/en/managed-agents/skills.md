@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/skills
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: b27a201ed52bed69051551823c7333898a7f36652e66b60fa504c18c7de353f9
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 175c9313275cfcbed31486e1a066a2813a3692738b38d20b5ff442c2c5b1c96b
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

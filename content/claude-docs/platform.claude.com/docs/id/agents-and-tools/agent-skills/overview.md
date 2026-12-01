@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/agent-skills/overview
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: a1c2f892cef584fd8f55a0b90409212940b7e28ca82ee41c7f11a144452b6d55
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 26ee495762fe4a03e7aef9ae718fbad7d9bd859f24f294591702cdb016965019
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Claude Platform on AWS: stable

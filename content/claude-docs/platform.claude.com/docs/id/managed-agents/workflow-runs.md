@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/workflow-runs
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: cbca4ae4cb38a6d145ed8b556aaf484dc806a164f56a53c88822c8d8bd2796e7
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 988866ec4beb9fe336f83360145b0f5dfcd05b1f419b1201168f5ce63e866c48
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

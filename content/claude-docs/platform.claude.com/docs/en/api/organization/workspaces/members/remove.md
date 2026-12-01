@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/workspaces/members/remove
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 0ca2b5908bdfc17f41464e9f27c90ba45239a9a99f17117b37bda780cad9635f
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 345187e21a71276dbf6d1f8fa4814b1b0b4db9b29ccea794b3a0843b8542a13b
 ---
 
 ---
@@ -77,6 +77,6 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/members
 {
   "type": "workspace_member_deleted",
   "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
 }
 ```

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/message-threads
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: ca4363b56c5aae285b342ebbd6e7061a7f1e50a4de291b096a59c5ef012e120e
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 9e3e299a5a1350b85c3439d8abc89d9a83680d2d2c57d237d12d035b6b47144a
 ---
 
 ---
@@ -34,7 +34,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta
@@ -603,7 +602,7 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
 
 API tidak menyimpan URL server MCP, token otorisasi MCP, atau `id` container. Kirim `mcp_servers` dan `container` pada setiap permintaan yang menggunakannya. Token otorisasi MCP dapat berubah antar permintaan.
 
-Helper thread SDK tidak menyertakan `system` dan `tools` dalam permintaan continue untuk Anda dan mengirim ulang field-field tetap pada setiap giliran.
+Helper thread SDK secara otomatis mengecualikan `system` dan `tools` dari permintaan continue dan mengirim ulang field-field tetap pada setiap giliran.
 
 Jika Anda menggunakan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback), kirim field `fallbacks` pada setiap permintaan dalam thread atau tidak sama sekali. Lihat [Menggunakan fallback dengan thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#fallbacks).
 
@@ -612,9 +611,9 @@ Untuk mengubah field khusus create atau field tetap, mulai thread baru: kirim se
 **Jika Anda mengubah `system` atau `tools`:** Pada model-model berikut, keluarkan semua blok `thinking` dan `redacted_thinking` dari percakapan yang Anda kirim dalam permintaan create baru: Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, dan Claude Haiku 5.5. Model kemudian menjawab tanpa penalaran sebelumnya tersebut.
 
 * **Alasannya:** Mengubah `system` atau `tools` membuat blok `thinking` dan `redacted_thinking` yang sudah ada dalam percakapan menjadi tidak valid. Lihat [Apa yang dihitung sebagai perubahan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#what-counts-as-an-edit).
-* **Jika Anda tetap mengirim blok tersebut:** Permintaan create dapat menerima error 400 (lihat [Blok pemikiran yang terikat ke percakapan lain](https://platform.claude.com/docs/id/api/errors#thinking-block-conversation-mismatch)). Lihat [Model mana yang menjalankan pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#enforcement).
+* **Jika Anda tetap mengirim blok tersebut:** Permintaan create dapat menerima error 400 (lihat [Blok thinking yang terikat ke percakapan yang berbeda](https://platform.claude.com/docs/id/api/errors#thinking-block-conversation-mismatch)). Lihat [Model mana yang menjalankan pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#enforcement).
 
-Kirim hanya pesan-pesan baru pada permintaan continue. API tidak memeriksanya terhadap pesan-pesan yang sudah dimilikinya. Pesan yang Anda kirim ulang dapat muncul dua kali dalam percakapan, atau permintaan dapat mengembalikan error. Misalnya, permintaan continue yang dimulai dengan respons sebelumnya akan mengembalikan error.
+Kirim hanya pesan-pesan baru pada permintaan continue. API tidak mencocokkannya dengan pesan-pesan yang sudah dimilikinya. Pesan yang Anda kirim ulang dapat muncul dua kali dalam percakapan, atau permintaan dapat mengembalikan error. Misalnya, permintaan continue yang dimulai dengan respons sebelumnya akan mengembalikan error.
 
 Pesan-pesan baru biasanya dimulai dengan pesan `user`: giliran pengguna Anda berikutnya, atau blok `tool_result` yang menjawab `tool_use` dalam respons sebelumnya. Jika respons berhenti dengan [`stop_reason: "pause_turn"`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#pause-turn), lanjutkan dengan permintaan continue dari `id` respons tersebut dan daftar `messages` kosong (`"messages": []`). Jika permintaan tersebut mengembalikan error 404, putar ulang seluruh percakapan, termasuk respons yang dijeda, dalam permintaan create baru. Jangan mengirim pesan `user` baru saat giliran sedang dijeda: API akan menolaknya. Dengan helper thread SDK, panggil `send()` (go, csharp: `Send()`; ruby: `send_message()`) tanpa pesan: helper mengirim permintaan ini dan melakukan pemutaran ulang jika terjadi error 404.
 
@@ -622,16 +621,16 @@ Thread bersifat “append-only” (hanya dapat ditambahkan), dan setiap `id` res
 
 ## Caching prompt pada thread
 
-Thread tidak melakukan cache prompt Anda untuk Anda. [“Prompt caching” (caching prompt)](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) bekerja sama seperti tanpa thread: Anda memilih di mana cache breakpoint ditempatkan.
+Thread tidak melakukan cache prompt Anda untuk Anda. [“Prompt caching” (caching prompt)](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) berfungsi sama seperti tanpa thread: Anda memilih di mana cache breakpoint ditempatkan.
 
-Untuk melakukan cache setiap giliran, kirim `cache_control` tingkat atas pada setiap permintaan dalam thread, seperti pada contoh sebelumnya. API menerapkannya ke blok terakhir dari `messages` setiap permintaan yang dapat di-cache. Setiap giliran kemudian membaca percakapan sebelumnya dari cache dan menulis giliran baru ke dalamnya. `cache_control` tingkat atas adalah field tetap: kirim nilai yang sama pada setiap permintaan.
+Untuk melakukan cache setiap giliran, kirim `cache_control` tingkat atas pada setiap permintaan dalam thread, seperti pada contoh sebelumnya. API menerapkannya ke blok terakhir yang dapat di-cache dalam `messages` setiap permintaan. Setiap giliran kemudian membaca percakapan sebelumnya dari cache dan menulis giliran baru ke dalamnya. `cache_control` tingkat atas adalah field tetap: kirim nilai yang sama pada setiap permintaan.
 
-Anda juga dapat menempatkan breakpoint `cache_control` pada blok sendiri:
+Anda juga dapat menempatkan sendiri breakpoint `cache_control` pada blok:
 
 * Breakpoint yang Anda kirim pada permintaan create tetap berfungsi pada setiap giliran berikutnya jika berada di `tools`, di `system`, atau di blok pesan sebelum blok terakhir. Breakpoint pada blok terakhir dari `messages` sebuah permintaan menulis cache pada permintaan tersebut. Untuk melakukan cache pada setiap giliran baru, kirim breakpoint pada setiap permintaan. Permintaan tanpa breakpoint mungkin masih membaca sebagian percakapan dari cache.
 * Anda tidak dapat memindahkan atau menghapus breakpoint setelah Anda mengirimnya, karena permintaan continue tidak dapat mengirim ulang pesan sebelumnya.
 * Permintaan dengan `thread` dapat membawa paling banyak 4 breakpoint `cache_control`. `cache_control` tingkat atas dihitung sebagai satu. Breakpoint pada `system` dan `tools` dari permintaan create dihitung lagi pada setiap permintaan continue. Breakpoint pada pesan tersimpan sebelumnya tidak dihitung. Kelebihan satu breakpoint saja akan mengembalikan error 400 dengan kode `thread_unsupported_request`.
-* Jika Anda menempatkan breakpoint pada blok pesan sendiri, hapus breakpoint tersebut dari pesan-pesan sebelumnya dan pertahankan satu pada blok terakhir saat Anda memutar ulang percakapan dalam permintaan create baru. Dengan begitu, permintaan tetap berada dalam batas 4.
+* Jika Anda menempatkan sendiri breakpoint pada blok pesan, hapus breakpoint tersebut dari pesan-pesan sebelumnya dan pertahankan satu pada blok terakhir saat Anda memutar ulang percakapan dalam permintaan create baru. Dengan begitu, permintaan tetap berada dalam batas 4.
 
 ## Streaming
 
@@ -652,8 +651,9 @@ Permintaan continue mengembalikan error 404 dengan `error.details.error_code` di
 * Respons sebelumnya ditulis oleh model fallback. Lihat [Menggunakan fallback dengan thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#fallbacks).
 * Respons sebelumnya masih dalam proses pembuatan.
 * Permintaan berasal dari organisasi atau workspace yang berbeda.
-* Permintaan berasal dari pengguna atau akun layanan yang berbeda dari yang membuat thread. Thread yang dibuat dengan [kunci workspace (lama)](https://platform.claude.com/docs/id/manage-claude/authentication#key-types) tetap terikat pada kunci tersebut, jadi gunakan kunci yang sama untuk seluruh thread.
+* Permintaan berasal dari pengguna atau akun layanan yang berbeda dari yang membuat thread. Thread yang dibuat dengan [kunci workspace (lama)](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) tetap terikat pada kunci tersebut, jadi gunakan kunci yang sama untuk seluruh thread.
 * Pesan-pesan baru menambahkan sesuatu yang tidak dapat diterima oleh percakapan yang tersimpan. Misalnya, gambar pertama dalam percakapan yang sebelumnya tidak memiliki gambar dapat mengembalikan error ini.
+* Respons sebelumnya berisi blok `compaction`, atau pesan-pesan baru berisi blok `compaction` yang memiliki ringkasan. Lihat [Thread pesan di Compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#message-threads).
 
 Untuk memulihkan, ikuti langkah-langkah berikut:
 
@@ -673,7 +673,9 @@ Jika permintaan continue masih mengembalikan error 404 tepat setelah Anda memuta
 
 ### Setelah penolakan
 
-Ketika respons memiliki `stop_reason: "refusal"`, jangan lanjutkan thread. API mungkin sudah menyimpan giliran yang ditolak, dan permintaan continue tidak dapat menghapusnya. Mulai thread baru dengan permintaan create yang tidak menyertakan atau merumuskan ulang giliran yang menyebabkan penolakan. Lihat [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback). Helper thread SDK melakukan ini untuk Anda: helper tidak menyimpan giliran yang ditolak, dan giliran berikutnya memulai thread baru.
+Ketika respons memiliki `stop_reason: "refusal"`, jangan lanjutkan thread. API mungkin sudah menyimpan giliran yang ditolak, dan permintaan continue tidak dapat menghapusnya. Mulai thread baru dengan permintaan create yang menghilangkan atau merumuskan ulang giliran yang menyebabkan penolakan. Lihat [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback). Helper thread SDK melakukan ini untuk Anda: helper tidak menyimpan giliran yang ditolak, dan giliran berikutnya memulai thread baru.
+
+Jika respons berisi blok `compaction`, ringkasan tersebut ditolak dan API tidak menyimpan apa pun, sehingga bagian ini tidak berlaku. Lihat [Ketika thread tidak mendapatkan ringkasan](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#when-a-thread-gets-no-summary).
 
 ### Menggunakan fallback dengan thread
 
@@ -692,11 +694,16 @@ Thread mempertahankan satu model, sehingga API tidak menyimpan giliran yang ditu
 
 4. Kembali ke langkah 1 dengan respons dari permintaan tersebut. Ketika respons tidak memiliki entri `fallback_message`, lanjutkan thread baru dari `id`-nya.
 
-[Perutean persisten](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#sticky-routing) dimulai setelah sebuah permintaan beralih ke fallback (permintaan create, atau permintaan tanpa `thread`). Selama sekitar satu jam, fitur ini mungkin mengirim permintaan create berikutnya untuk percakapan yang sama yang menyertakan `fallbacks` langsung ke model fallback, tanpa mencoba model yang Anda minta. API tidak menyimpan satu pun dari giliran tersebut, dan setiap giliran yang dijawab memulai ulang hitungan satu jam tersebut. Permintaan continue tidak pernah memulai perutean ini dan tidak pernah menggunakannya. Perutean persisten tidak berlaku jika organisasi atau workspace Anda menggunakan zero data retention atau kunci enkripsi yang dikelola pelanggan.
+[Perutean persisten](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#sticky-routing) dimulai setelah sebuah permintaan beralih ke fallback (permintaan create, atau permintaan tanpa `thread`). Selama sekitar satu jam, fitur ini mungkin mengirim permintaan create berikutnya yang menyertakan `fallbacks` dan ditujukan untuk percakapan yang sama langsung ke model fallback, tanpa mencoba model yang Anda minta. API tidak menyimpan satu pun dari giliran tersebut, dan setiap giliran yang dijawab memulai ulang hitungan satu jam tersebut. Permintaan continue tidak pernah memulai perutean ini dan tidak pernah menggunakannya. Perutean persisten tidak berlaku jika organisasi atau workspace Anda menggunakan zero data retention atau kunci enkripsi yang dikelola pelanggan.
 
 ## Memadatkan percakapan
 
-Thread bersifat append-only (hanya dapat ditambahkan), sehingga Anda tidak dapat mengganti giliran-giliran sebelumnya dengan ringkasan. Untuk memadatkan percakapan, mulai thread baru dari ringkasan tersebut. Tulis ringkasan dalam kode Anda, lalu kirimkan sebagai pesan biasa dalam permintaan create baru, dengan `system` dan `tools`. [Compaction sesuai permintaan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand) tidak tersedia dengan thread (lihat [Fitur yang tidak didukung oleh thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#unsupported)).
+Thread bersifat append-only (hanya dapat ditambahkan), sehingga Anda tidak dapat mengganti giliran-giliran sebelumnya dengan ringkasan. Untuk memadatkan percakapan, mulai thread baru dari ringkasan tersebut. Anda dapat menulis ringkasan dalam kode Anda, atau API dapat menuliskannya ketika percakapan mencapai ambang token:
+
+* **Menulis ringkasan Anda sendiri.** Tulis ringkasan dalam kode Anda, lalu kirimkan sebagai pesan biasa dalam permintaan create baru, dengan `system` dan `tools`. Pendekatan ini tidak memerlukan header beta tambahan. Pendekatan ini berfungsi pada setiap model dan platform yang mendukung thread.
+* **Menggunakan compaction pada ambang token.** Di Claude API, Claude Platform on AWS, dan Claude di Microsoft Foundry, thread menerima satu bentuk edit `compact_20260112`. Untuk langkah-langkah dan batasannya, lihat [Thread pesan di Compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#message-threads).
+
+[Compaction sesuai permintaan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand) tidak tersedia dengan thread (lihat [Fitur yang tidak didukung oleh thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#unsupported)).
 
 ## Cara kerja helper SDK
 
@@ -714,6 +721,7 @@ Yang Anda tangani sendiri:
 
 * **Fallback.** Selama API terus menjawab dari model fallback, helper mengirimkan seluruh percakapan dalam permintaan create baru pada setiap giliran karena API tidak menyimpan satu pun dari giliran tersebut. Helper kembali ke permintaan continue setelah respons dari model yang Anda minta. Untuk memindahkan percakapan ke model fallback, mulai thread baru dari params dengan `model` tersebut dan tanpa `fallbacks`, seperti dalam [Menggunakan fallback dengan thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#fallbacks).
 * **Stream yang terputus.** Jika stream berakhir di tengah respons, helper menyimpan blok yang sudah selesai dan teks apa pun yang sudah diterima, dan giliran berikutnya mengirim seluruh percakapan dalam permintaan create baru. Helper tidak mencoba ulang dengan sendirinya: untuk mengirim ulang giliran yang terputus, panggil `send()` (go, csharp: `Send()`; ruby: `send_message()`) tanpa pesan. Jika bagian yang disimpan berakhir dengan pemanggilan alat, jawab pemanggilan tersebut dalam pesan Anda berikutnya. Jika Anda berhenti membaca stream setelah stream menampilkan `stop_reason: "refusal"`, helper memperlakukan giliran tersebut sebagai penolakan.
+* **Compaction pada ambang token.** Setelah respons dengan `stop_reason: "compaction"`, giliran berikutnya dari helper mendapatkan error 404. Helper kemudian memutar ulang seluruh percakapan, termasuk blok tersebut, dalam permintaan create baru, atau berhenti menggunakan `thread` (lihat **Error lainnya**). Pemutaran ulang memiliki pesan sebelum blok tersebut, sehingga API mungkin tidak menyimpannya. Jika tidak disimpan, helper memutar ulang pada setiap giliran atau berhenti menggunakan `thread`. Untuk hanya mengirim ringkasan, mulai thread baru dari params, dengan `messages` diatur ke pesan `assistant` yang hanya berisi blok tersebut. Periksa terlebih dahulu bahwa `content` dari blok tersebut bukan `null`. Jika `stop_reason` adalah `"refusal"`, helper menarik kembali pesan yang Anda berikan pada panggilan itu, jadi sertakan pesan tersebut dalam permintaan Anda berikutnya. Lihat [Thread pesan di Compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#message-threads).
 * **Error lainnya.** Error `thread_fingerprint_mismatch` dan `thread_unsupported_request` diteruskan ke kode Anda. Untuk melanjutkan tanpa `thread` setelah error `thread_unsupported_request`, buat helper dengan `unsupported_request_behavior` (typescript, java, php: `unsupportedRequestBehavior`; go, csharp: `UnsupportedRequestBehavior`) diatur ke `continue_unthreaded` (ruby: `:continue_unthreaded`; java: `CONTINUE_UNTHREADED`; csharp: `ContinueUnthreaded`; go: `BetaMessageThreadUnsupportedRequestBehaviorContinueUnthreaded`). Dengan pengaturan tersebut, helper juga berhenti menggunakan `thread` ketika permintaan continue pertama setelah pemutaran ulang kembali mengembalikan `thread_not_found`. API mungkin tidak dapat menyimpan percakapan tersebut. Tanpa pengaturan tersebut, helper memutar ulang pada setiap giliran. Tool runner yang membuat thread-nya sendiri menggunakan pengaturan tersebut secara default.
 
 Tool runner beta pada SDK juga menggunakan thread secara default. Anda dapat menonaktifkan default ini saat membuat runner.
@@ -798,8 +806,9 @@ Thread tidak mendukung fitur-fitur berikut:
 
 * [Message Batches](https://platform.claude.com/docs/id/build-with-claude/batch-processing). Item permintaan yang menyertakan `thread` berakhir dengan `invalid_request_error` dalam hasil batch.
 * [Penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting). Permintaan penghitungan token yang menyertakan `thread` mengembalikan error 400. Sebagai gantinya, hitung seluruh percakapan, dengan `system` dan `tools`.
-* [Compaction](https://platform.claude.com/docs/id/build-with-claude/compaction). [Compaction sesuai permintaan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand) tidak tersedia dengan thread. Permintaan yang menyertakan `thread` mengembalikan error 400 jika permintaan tersebut mengatur parameter `compaction` atau jika mengirimkan blok `compaction` dengan header beta `compact-2026-09-04`. Lihat [Memadatkan percakapan](https://platform.claude.com/docs/id/build-with-claude/message-threads#compaction).
-* [Pengeditan konteks](https://platform.claude.com/docs/id/build-with-claude/context-editing) kecuali `clear_thinking_20251015` dengan `keep: "all"`.
+* [Compaction sesuai permintaan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand). Permintaan yang menyertakan `thread` mengembalikan error 400 jika permintaan tersebut mengatur parameter `compaction` atau mengirimkan blok `compaction` dengan `signature`. Hanya compaction sesuai permintaan yang menambahkan `signature`. Anda tetap dapat mengirim header beta `compact-2026-09-04` dari fitur tersebut pada thread. Lihat [Memadatkan percakapan](https://platform.claude.com/docs/id/build-with-claude/message-threads#compaction).
+* [Compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold), kecuali satu bentuk: edit `compact_20260112` dengan `pause_after_compaction` diatur ke `true` (defaultnya adalah `false`) dan tanpa `instructions`. Bentuk tersebut tersedia di Claude API, Claude Platform on AWS, dan Claude di Microsoft Foundry. Bentuk lain apa pun mengembalikan error 400. Lihat [Thread pesan di Compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#message-threads).
+* [Pengeditan konteks](https://platform.claude.com/docs/id/build-with-claude/context-editing) kecuali `clear_thinking_20251015` dengan `keep: "all"`. Permintaan yang menyertakan `thread` mengembalikan error 400 jika menggunakan `clear_tool_uses_20250919`, atau `clear_thinking_20251015` dengan nilai `keep` lain atau tanpa `keep`.
 * Organisasi yang mengaktifkan [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness).
 * Organisasi yang mengaktifkan [Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks).
 

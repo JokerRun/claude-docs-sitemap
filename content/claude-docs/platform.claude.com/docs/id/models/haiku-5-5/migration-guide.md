@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: bda299b2f9fc23d3510ca6c5adce8dc12ef8d3ddd2de1781437191243d7b9566
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: cb57ddffc20edca20fb34d115786cad5d697088233f70505d84f438a8fe30b18
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Beralih ke Claude Haiku 5.5 dari model Haiku sebelumnya dengan pand
 ---
 
 <Note>
-  Panduan ini membahas migrasi kode [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). Jika Anda menggunakan [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview), tidak ada perubahan yang diperlukan selain memperbarui nama model.
+  Panduan ini membahas migrasi kode [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). Jika Anda menggunakan [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview), Anda biasanya hanya perlu mengubah field `model` agen Anda. Bagian [Migrasi antar versi model](https://platform.claude.com/docs/id/managed-agents/migration#migrating-between-model-versions) di halaman Migrasi pada dokumentasi Managed Agents berisi detailnya.
 </Note>
 
 Biarkan Claude Code memigrasikan kode Anda
@@ -30,7 +30,7 @@ Kerjakan grup-grup ini secara berurutan dan berhenti setelah grup yang menyebutk
 ### Setiap model awal
 
 1. Ganti ID model dengan ID Claude Haiku 5.5 untuk platform Anda. Lihat [Gunakan ID model Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide#use-the-claude-haiku-5-5-model-id).
-2. Hitung ulang prompt Anda, dan tinjau kembali batas `max_tokens` serta estimasi biaya, karena teks yang sama dihitung sebagai lebih banyak token dan gambar berukuran besar dihitung sebagai lebih banyak token visual. Lihat [Hitung ulang token](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide#recount-tokens).
+2. Hitung ulang prompt Anda, dan tinjau kembali batas `max_tokens` serta estimasi biaya. Teks yang sama dihitung sebagai lebih banyak token, dan permintaan yang tidak menyertakan `thinking` berjalan dengan pemikiran adaptif. Gambar berukuran besar juga dihitung sebagai lebih banyak token visual, yang meningkatkan biaya. Lihat [Hitung ulang token](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide#recount-tokens) dan [Konfigurasikan pemikiran](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide#configure-thinking).
 3. Jika permintaan Anda mengirimkan `thinking: {"type": "enabled", "budget_tokens": N}`, ubah `thinking` menjadi `{"type": "adaptive"}`. Lihat [Konfigurasikan pemikiran](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide#configure-thinking).
 4. Jika kode Anda membaca blok konten pertama sebagai jawaban, pilih blok berdasarkan `type` sebagai gantinya. Lihat [Konfigurasikan pemikiran](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide#configure-thinking).
 5. Hapus `temperature`, `top_p`, dan `top_k` dari permintaan Anda. Lihat [Hapus parameter sampling](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide#remove-sampling-parameters).
@@ -40,6 +40,7 @@ Kerjakan grup-grup ini secara berurutan dan berhenti setelah grup yang menyebutk
 9. Jika kode Anda mengubah `system`, `tools`, atau `messages` sebelumnya di antara permintaan dalam sebuah percakapan dan mengirimkan kembali blok pemikiran, pertahankan percakapan agar bersifat append-only (hanya ditambahkan). Lihat [Pertahankan giliran sebelumnya tidak berubah](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide#keep-earlier-turns-unchanged).
 10. Tangani `stop_reason: "refusal"`. Claude Haiku 5.5 menjalankan pengklasifikasi keamanan yang dapat menolak permintaan, dan model ini tidak memiliki fallback di sisi server. Lihat [Penolakan safeguard](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#safeguard-refusals).
 11. Jika prompt Anda meminta model untuk menuliskan penalarannya di dalam respons, misalnya di dalam tag `<thinking>` atau `<reasoning>`, hapus instruksi tersebut. Claude Haiku 5.5 mungkin menolak permintaan yang menyertakannya dan mengembalikan kategori `reasoning_extraction`. Lihat [Penolakan safeguard](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#safeguard-refusals).
+12. Jika kode Anda menskalakan ulang koordinat titik atau bounding box, gunakan batas sisi panjang dan batas token visual milik Claude Haiku 5.5. Batas lain dapat membuat koordinat menjadi salah tanpa error. Lihat [Skalakan ulang koordinat ketika Anda tidak dapat mengubah ukuran terlebih dahulu](https://platform.claude.com/docs/id/build-with-claude/vision-coordinates#rescale-coordinates-when-you-cannot-pre-resize).
 
 Jika organisasi Anda memiliki komitmen [Priority Tier](https://platform.claude.com/docs/id/api/service-tiers#supported-models) pada Claude Haiku 4.5, rencanakan kapasitas secara terpisah: Priority Tier tidak didukung pada Claude Haiku 5.5.
 
@@ -145,7 +146,7 @@ Prefill adalah giliran asisten terakhir dalam `messages` yang dilanjutkan oleh m
 
 Claude Haiku 4.5 mendukung [penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool) melalui alat `computer_20250124`, dengan header beta `computer-use-2025-01-24`. Claude Haiku 5.5 mendukung penggunaan komputer melalui toolset `computer_toolset_20260801`. Permintaan ke Claude Haiku 5.5 yang mendeklarasikan `computer_20250124` akan mengembalikan error 400.
 
-Untuk memindahkan integrasi ke toolset, jangan sertakan lagi header beta `computer-use-2025-01-24` dan ganti entri `tools` dengan `{"type": "computer_toolset_20260801"}`. Kemudian lakukan perubahan permintaan dan agent loop lainnya di [Migrasi dari `computer_20251124`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124). Lakukan dispatch berdasarkan `name` dan `toolset_name` dari setiap blok `tool_use` anggota, bukan berdasarkan `input.action`. Tangani setiap blok tersebut dalam satu giliran dan sertakan kembali `toolset_name` pada hasil. Zoom aktif secara default di toolset; jika lingkungan Anda tidak mengimplementasikannya, tambahkan `"configs": {"zoom": {"enabled": false}}`. Jika Anda mengirimkan header beta `fine-grained-tool-streaming-2025-05-14`, hapus header tersebut. Bila digunakan bersama entri toolset, header itu akan mengembalikan error 400.
+Untuk memindahkan integrasi ke toolset, jangan sertakan lagi header beta `computer-use-2025-01-24` dan ganti entri `tools` dengan `{"type": "computer_toolset_20260801"}`. Kemudian lakukan perubahan permintaan dan agent loop lainnya di [Migrasi dari `computer_20251124`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124). Zoom aktif secara default di toolset; jika lingkungan Anda tidak mengimplementasikannya, tambahkan `"configs": {"zoom": {"enabled": false}}`. Jika Anda mengirimkan header beta `fine-grained-tool-streaming-2025-05-14`, ganti header tersebut dengan `eager_input_streaming: true` pada setiap alat yang ditentukan pengguna yang memerlukan streaming fine-grained. Permintaan yang mengirimkan header tersebut bersama entri toolset akan mengembalikan error 400.
 
 Di Amazon Bedrock, Claude Haiku 5.5 juga menerima alat `computer_20251124` dengan header beta `computer-use-2025-11-24`.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/retrieve
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 60e99e285c54da09aab0acfaf46cf0df2dacce843bda5f724f899dc482e4823e
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: e8430e5498b8533ef69e8627e8eb2f1c6333fe8418b6ca807a85db39caf2a565
 ---
 
 ---
@@ -131,6 +131,8 @@ Get one External Storage in the organization.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

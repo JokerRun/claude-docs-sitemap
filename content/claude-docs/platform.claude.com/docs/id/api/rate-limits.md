@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/rate-limits
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 00246590fcb3715b70d74927c1c2195fc196d13ba04b8b88d1bc083571e85899
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: fbfa83305cb0cec9e3b1d5b80441c25d122d09108e02eaa68bcfde5af6774b75
 ---
 
 ---
@@ -129,7 +129,7 @@ Untuk mendapatkan throughput tertinggi dalam batas laju Anda, cache konten yang 
 
 Batas laju OTPM dievaluasi secara real time saat token output dihasilkan, dengan hanya menghitung token aktual yang dihasilkan. Parameter `max_tokens` tidak diperhitungkan dalam kalkulasi batas laju OTPM, sehingga tidak ada kerugian terkait batas laju jika menetapkan nilai `max_tokens` yang lebih tinggi.
 
-Setiap baris dalam tabel berikut memiliki batas RPM, ITPM, dan OTPM tersendiri. Beberapa baris mencakup beberapa model yang berbagi satu batas; lihat catatan setelah tabel. Anda dapat memeriksa “rate limit” (batas laju) dan perilaku Anda saat ini di halaman [Batas laju](https://platform.claude.com/usage/limits) di Claude Console, atau membaca batas yang dikonfigurasi dan menetapkan batas workspace secara terprogram dengan [Rate Limits API](https://platform.claude.com/docs/id/manage-claude/rate-limits-api).
+Setiap baris dalam tabel-tabel berikut memiliki batas RPM, ITPM, dan OTPM tersendiri. Beberapa baris mencakup beberapa model yang berbagi satu batas; lihat catatan setelah tabel-tabel tersebut. Anda dapat memeriksa “rate limit” (batas laju) dan perilaku Anda saat ini di halaman [Batas laju](https://platform.claude.com/usage/limits) di Claude Console, atau membaca batas yang dikonfigurasi dan menetapkan batas workspace secara terprogram dengan [Rate Limits API](https://platform.claude.com/docs/id/manage-claude/rate-limits-api).
 
 <Note>
   Batas laju dibagikan di semua nilai `inference_geo`. Permintaan dengan `inference_geo: "us"` dan `inference_geo: "global"` mengambil dari kumpulan batas laju yang sama.
@@ -146,7 +146,7 @@ Setiap baris dalam tabel berikut memiliki batas RPM, ITPM, dan OTPM tersendiri. 
     | Claude Opus 4.x<sup>2</sup> | 1.000 | 2.000.000 | 400.000 |
     | Claude Sonnet 5.5 | 4.000 | 2.000.000 | 400.000 |
     | Claude Sonnet 5 | 1.000 | 2.000.000 | 400.000 |
-    | Claude Sonnet 4.x<sup>3</sup> | 1.000 | 2.000.000 | 400.000 |
+    | Claude Sonnet 4.6 | 1.000 | 2.000.000 | 400.000 |
     | Claude Haiku 5.5 | 4.000 | 2.000.000 | 400.000 |
     | Claude Haiku 4.5 | 1.000 | 2.000.000 | 400.000 |
   </Tab>
@@ -161,7 +161,7 @@ Setiap baris dalam tabel berikut memiliki batas RPM, ITPM, dan OTPM tersendiri. 
     | Claude Opus 4.x<sup>2</sup> | 5.000 | 5.000.000 | 1.000.000 |
     | Claude Sonnet 5.5 | 10.000 | 5.000.000 | 1.000.000 |
     | Claude Sonnet 5 | 5.000 | 5.000.000 | 1.000.000 |
-    | Claude Sonnet 4.x<sup>3</sup> | 5.000 | 5.000.000 | 1.000.000 |
+    | Claude Sonnet 4.6 | 5.000 | 5.000.000 | 1.000.000 |
     | Claude Haiku 5.5 | 10.000 | 5.000.000 | 1.000.000 |
     | Claude Haiku 4.5 | 5.000 | 5.000.000 | 1.000.000 |
   </Tab>
@@ -176,7 +176,7 @@ Setiap baris dalam tabel berikut memiliki batas RPM, ITPM, dan OTPM tersendiri. 
     | Claude Opus 4.x<sup>2</sup> | 10.000 | 10.000.000 | 2.000.000 |
     | Claude Sonnet 5.5 | 13.000 | 10.000.000 | 2.000.000 |
     | Claude Sonnet 5 | 10.000 | 10.000.000 | 2.000.000 |
-    | Claude Sonnet 4.x<sup>3</sup> | 10.000 | 10.000.000 | 2.000.000 |
+    | Claude Sonnet 4.6 | 10.000 | 10.000.000 | 2.000.000 |
     | Claude Haiku 5.5 | 13.000 | 10.000.000 | 2.000.000 |
     | Claude Haiku 4.5 | 10.000 | 10.000.000 | 2.000.000 |
   </Tab>
@@ -190,8 +190,6 @@ Setiap baris dalam tabel berikut memiliki batas RPM, ITPM, dan OTPM tersendiri. 
 
 *<sup>2 Batas laju Opus adalah batas total yang berlaku untuk lalu lintas gabungan di Claude Opus 4.8, Opus 4.7, Opus 4.6, dan Opus 4.5. Claude Opus 4.5 dihentikan di Claude API. Untuk platform lain, lihat [Penghentian model](https://platform.claude.com/docs/id/about-claude/model-deprecations). Claude Opus 5.5 dan Claude Opus 5 masing-masing memiliki batas laju terpisah dan bukan bagian dari kelompok gabungan ini.</sup>*
 
-*<sup>3 Batas laju Sonnet 4.x adalah batas total yang berlaku untuk lalu lintas gabungan di Sonnet 4.6 dan Sonnet 4.5. Claude Sonnet 4.5 dihentikan (deprecated) di Claude API. Untuk platform lain, lihat [Penghentian model](https://platform.claude.com/docs/id/about-claude/model-deprecations). Claude Sonnet 5.5 dan Claude Sonnet 5 masing-masing memiliki batas laju terpisah dan bukan bagian dari kelompok gabungan ini.</sup>*
-
 ### Batas ramp
 
 “Ramp limit” (batas ramp) membatasi seberapa cepat penggunaan token organisasi Anda pada suatu model dapat bertumbuh. Setelah peningkatan penggunaan yang tajam, permintaan dapat mengembalikan error 429 meskipun Anda masih berada di bawah batas laju ITPM dan OTPM Anda. Lonjakan permintaan dalam beberapa detik juga dapat dihitung sebagai peningkatan yang tajam.
@@ -200,7 +198,7 @@ Batas ramp Anda adalah penggunaan per menit tertinggi organisasi Anda untuk mode
 
 * Batas ramp dapat berlaku untuk model apa pun.
 * Token input dan token output dihitung secara terpisah.
-* Penggunaan [mode cepat](https://platform.claude.com/docs/id/api/rate-limits#fast-mode-rate-limits) memiliki batas ramp tersendiri, terpisah dari penggunaan standar model yang sama.
+* Penggunaan [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode) memiliki batas ramp tersendiri, terpisah dari batas ramp untuk penggunaan kecepatan standar pada model yang sama.
 * Seperti pada [ITPM yang sadar cache](https://platform.claude.com/docs/id/api/rate-limits#cache-aware-itpm), token yang dibaca dari cache tidak dihitung terhadap batas ramp. Token input yang tidak di-cache dan token yang ditulis ke cache dihitung.
 * Langkah dan jumlah awal bervariasi menurut model dan dapat berubah. Pesan error biasanya menyebutkan batas ramp Anda saat ini, langkahnya, dan batas laju Anda.
 * Tipe error-nya adalah `rate_limit_error`, sama seperti untuk batas laju. Pada Messages API, `error.details.error_code` bernilai `ramp_limit_exceeded`. Gunakan ini untuk membedakan respons ini dari batas laju.
@@ -255,7 +253,7 @@ Permintaan [Files API](https://platform.claude.com/docs/id/build-with-claude/fil
 
 ### Batas laju mode cepat
 
-Saat Anda menggunakan [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode) dengan `speed: "fast"`, berlaku batas laju khusus yang terpisah dari batas laju standar. Batas ini berlaku pada Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Opus 5, dan Claude Opus 4.8. Mode cepat berada dalam pratinjau riset untuk Claude Opus 5 dan usang (deprecated) untuk Claude Opus 4.8.
+Saat Anda menggunakan [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode) dengan `speed: "fast"`, berlaku batas laju khusus. Batas ini terpisah dari batas laju standar. Batas ini berlaku pada Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, dan Claude Opus 5. Mode cepat berada dalam pratinjau riset untuk Claude Opus 5.
 
 Claude Fable 5.2, Claude Mythos 5.2, dan Claude Opus 5.5 memiliki batas laju mode cepat default. Batas default tersebut berlaku di tingkat Start, Build, dan Scale. Anda tidak perlu meminta akses mode cepat untuk model-model ini. Organisasi di tingkat Evaluation dapat menggunakan mode cepat dengan model-model ini setelah mereka berpindah ke tingkat Start, Build, atau Scale.
 

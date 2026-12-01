@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: cd615d2651dcd9abc4c50d37b5937eb2e2df157f330c33e318ba78340c6818b9
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 4cf1ce0c03ac86259dceab768f45a2c9bb45064342fc44b36ceb3f17825bf524
 ---
 
 ---
@@ -83,8 +83,8 @@ Sebelum memulai, pastikan Anda memiliki:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.14.0")
-        implementation("com.anthropic:anthropic-java-foundry:3.14.0")
+        implementation("com.anthropic:anthropic-java:3.15.0")
+        implementation("com.anthropic:anthropic-java-foundry:3.15.0")
         ```
       </Tab>
 
@@ -93,12 +93,12 @@ Sebelum memulai, pastikan Anda memiliki:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.14.0</version>
+            <version>3.15.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-foundry</artifactId>
-            <version>3.14.0</version>
+            <version>3.15.0</version>
         </dependency>
         ```
       </Tab>
@@ -628,7 +628,6 @@ Claude di Microsoft Foundry mendukung sebagian besar fitur Claude. [Ikhtisar fit
 Di Microsoft Foundry, semua [model yang tersedia](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#api-model-ids-and-deployments) memiliki [jendela konteks 1M token](https://platform.claude.com/docs/id/build-with-claude/context-windows) kecuali model-model dalam daftar berikut. Model-model ini memiliki jendela konteks 200k token:
 
 * Claude Opus 4.5 (deprecated)
-* Claude Sonnet 4.5 (deprecated)
 * Claude Haiku 4.5
 
 ### Fitur Claude yang tidak didukung untuk Claude di Microsoft Foundry
@@ -683,7 +682,6 @@ Model Claude berikut tersedia melalui Foundry:
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` | ✓ | ✓ |
 | Claude Sonnet 5 | `claude-sonnet-5` | ✓ | ✓ |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |  | ✓ |
-| Claude Sonnet 4.5 ([deprecated](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | `claude-sonnet-4-5` |  | ✓ |
 | Claude Haiku 5.5 | `claude-haiku-5-5` | ✓ | ✓ |
 | Claude Haiku 4.5 | `claude-haiku-4-5` | ✓ | ✓ |
 

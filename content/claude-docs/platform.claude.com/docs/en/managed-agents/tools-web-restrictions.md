@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: a708d4324bb6ee0e38ef9f1da53da7ba57027898d0ae1348264ffa0515ad7970
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 32f2e7f318443b03b8d35021207c7928868a3908b9f71b3920cf727e5e7f5d8c
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Claude Platform on AWS: beta

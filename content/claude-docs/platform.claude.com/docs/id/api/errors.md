@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/errors
-fetched_at: 2026-11-26T02:13:38.275404Z
-sha256: cc9fded865eb76b53acff4fd6c6af5773d4cd2e9a28795fa41a160842671b5e9
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 256c88cf90ae092b089591c14d2457ecd2975ed6c1b1724f8aafdfa95cd045da
 ---
 
 ---
@@ -19,13 +19,21 @@ API mengikuti format kode error HTTP yang dapat diprediksi:
 
 * 400 - `invalid_request_error`: Terdapat masalah pada format atau konten permintaan Anda. API mungkin juga menggunakan tipe error ini untuk kode status 4XX lain yang tidak tercantum di bagian ini. API juga mengembalikan 400 ketika penggunaan mencapai [batas pengeluaran yang Anda tetapkan](https://platform.claude.com/docs/id/api/rate-limits#setting-your-own-spend-limit) untuk organisasi atau workspace. Batas pada [workspace Claude Code](https://platform.claude.com/docs/id/manage-claude/workspaces#claude-code-workspace) merupakan pengecualian: batas tersebut dapat mengembalikan 429 sebagai gantinya. Jika pesannya menyebutkan masalah pada permintaan Anda, cari masalah tersebut di [Error validasi umum](https://platform.claude.com/docs/id/api/errors#common-validation-errors).
 
-* 401 - `authentication_error`: Terdapat masalah pada [kunci API](https://platform.claude.com/docs/id/get-api-key) Anda (misalnya, formatnya salah, telah dicabut, atau kedaluwarsa; lihat [Kedaluwarsa kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-expiration)). Di Claude Platform on AWS, ini juga dapat menunjukkan masalah pada kredensial AWS atau tanda tangan SigV4 Anda.
+* 401 - `authentication_error`: Terdapat masalah pada kredensial Anda (misalnya, kunci API yang formatnya salah, telah dicabut, atau kedaluwarsa; lihat [Kedaluwarsa kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-expiration)). Di Claude Platform on AWS, ini juga dapat menunjukkan masalah pada kredensial AWS atau tanda tangan SigV4 Anda. Untuk kredensial yang dapat Anda kirim, lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication). Untuk membuat kunci, lihat [Dapatkan kunci API Claude Anda](https://platform.claude.com/docs/id/get-api-key).
 
-  Error 401 yang pesannya diawali dengan `CORS requests are not allowed for this Organization` bukanlah masalah pada kunci API Anda. Permintaan tersebut menyertakan header `Origin`, yang ditambahkan oleh browser, dan organisasi Anda tidak dapat memanggil Claude API langsung dari browser. Pesan tersebut berlanjut dengan `because of custom retention settings` atau `because of its settings`. Yang pertama hanya muncul untuk pengaturan retensi data seperti “zero data retention” (retensi data nol), atau ZDR; yang kedua adalah kasus umum, yang mencakup Compliance API. Tidak ada perubahan pada permintaan browser yang dapat memperbaikinya, jadi kirimkan permintaan dari back end Anda sendiri; lihat [Aplikasi berbasis browser](https://platform.claude.com/docs/id/manage-claude/authentication#browser-based-applications).
+  Di Claude Models on Google Cloud (Anthropic managed), error 401 dapat berarti ada masalah pada [kredensial Google Cloud](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication) Anda.
+
+  Error 401 yang pesannya diawali dengan `CORS requests are not allowed for this Organization` bukanlah masalah pada kredensial Anda. Permintaan tersebut menyertakan header `Origin`, yang ditambahkan oleh browser, dan sebuah pengaturan pada organisasi atau workspace Anda memblokir permintaan yang dikirim langsung dari browser. Pesan tersebut berlanjut dengan `because of custom retention settings` atau `because of its settings`. Akhiran pertama hanya muncul untuk pengaturan retensi data, seperti “zero data retention” (retensi data nol), atau ZDR. Akhiran kedua muncul untuk setiap pengaturan lain yang memblokir permintaan browser. Tidak ada perubahan pada permintaan browser yang dapat memperbaikinya, jadi kirimkan permintaan dari back end Anda sendiri; lihat [Aplikasi berbasis browser](https://platform.claude.com/docs/id/manage-claude/authentication#browser-based-applications).
 
 * 402 - `billing_error`: Terdapat masalah pada informasi penagihan atau pembayaran Anda. Periksa detail pembayaran Anda di [Claude Console](https://platform.claude.com), atau di AWS Marketplace jika Anda menggunakan Claude Platform on AWS.
 
 * 403 - `permission_error`: Kunci API Anda tidak memiliki izin untuk menggunakan sumber daya yang ditentukan. Periksa akses organisasi dan pengaturan workspace Anda di [Claude Console](https://platform.claude.com).
+
+  Di Claude Models on Google Cloud (Anthropic managed), Google Cloud memeriksa setiap permintaan sebelum meneruskannya ke Anthropic. Untuk memperbaiki error 403, lakukan hal berikut:
+
+  * Pastikan `claude.googleapis.com` telah diaktifkan di proyek Anda.
+  * Pastikan [peran IAM](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) pemanggil mengizinkan permintaan tersebut.
+  * Jika error 403 menyatakan `Permission 'UNKNOWN' denied`, periksa path permintaan. Google Cloud tidak menyediakan rute tersebut, sehingga tidak ada peran IAM yang dapat memperbaikinya.
 
 * 404 - `not_found_error`: Sumber daya yang diminta tidak ditemukan. Periksa path endpoint dan ID sumber daya apa pun di URL permintaan.
 
@@ -670,7 +678,7 @@ Jika Anda tidak perlu memproses event secara bertahap, SDK dapat mengonsumsi str
   ```
 </CodeGroup>
 
-Lihat [Mendapatkan pesan akhir tanpa menangani peristiwa](https://platform.claude.com/docs/id/build-with-claude/streaming#get-the-final-message-without-handling-events) untuk detail lebih lanjut.
+Lihat [Mendapatkan pesan akhir tanpa menangani event](https://platform.claude.com/docs/id/build-with-claude/streaming#get-the-final-message-without-handling-events) untuk detail lebih lanjut.
 
 ## Error validasi umum
 

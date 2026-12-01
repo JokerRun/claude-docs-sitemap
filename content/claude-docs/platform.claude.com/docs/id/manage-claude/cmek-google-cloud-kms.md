@@ -1,14 +1,14 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-google-cloud-kms
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: da753b8f58e7cd52da89597f92cf7b924d88c0c5ee4e8d72352d4f418d591545
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: eb0be2a963e1e922c71ecbaea0ffdcb2d29985ba8ee0aab2cddfa11e8cad5df6
 ---
 
 ---
 title: Menyiapkan CMEK dengan Google Cloud KMS
 url: https://platform.claude.com/docs/id/manage-claude/cmek-google-cloud-kms
-description: Buat kunci Google Cloud KMS, berikan Anthropic akses ke kunci tersebut, dan gunakan kunci itu di Claude Platform atau Claude Enterprise.
+description: Buat kunci Google Cloud KMS, berikan Anthropic akses ke kunci tersebut, dan gunakan kunci itu di Claude Platform, Claude Enterprise, atau Claude Models on Google Cloud (Anthropic managed).
 ---
 
 Biarkan Claude Code menyiapkan fitur ini untuk Anda
@@ -33,6 +33,8 @@ Di Google Cloud:
 * Anda dapat membuat key ring dan kunci, serta menetapkan kebijakan IAM pada keduanya (`roles/cloudkms.admin` atau yang setara).
 * [Log audit Data Access](https://docs.cloud.google.com/logging/docs/audit/configure-data-access) Cloud KMS (Data Read dan Data Write) sudah diaktifkan, sehingga Cloud Logging mencatat penggunaan kunci Anda oleh Anthropic. Log ini nonaktif secara default.
 * Jika organisasi Google Cloud Anda menerapkan berbagi terbatas domain (`constraints/iam.allowedPolicyMemberDomains`), hal ini memblokir pemberian akses ke akun layanan Anthropic. Tambahkan pengecualian di tingkat proyek, atau izinkan ID pelanggan Cloud Identity milik Anthropic. Hubungi Anthropic untuk mendapatkan ID tersebut.
+
+Di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), item-item untuk Claude Platform berlaku, begitu pula item-item yang tidak menyebutkan produk apa pun. Anda memerlukan peran IAM `roles/claude.admin` sebagai pengganti Admin organisasi. Anda [membuka Claude Console dari Google Cloud](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console).
 
 ## Di Google Cloud: buat kunci
 
@@ -199,6 +201,8 @@ Nilai-nilai lainnya ada di nama resource lengkap kunci, dan perintah ini mempert
 
 Untuk membuat skrip bagian ini di Claude Platform, [gunakan Admin API](https://platform.claude.com/docs/id/manage-claude/cmek-admin-api) sebagai gantinya.
 
+Di Claude Models on Google Cloud (Anthropic managed), ikuti langkah-langkah di tab **Claude Platform**.
+
 <Tabs>
   <Tab title="Claude Platform">
     <Steps>
@@ -207,7 +211,7 @@ Untuk membuat skrip bagian ini di Claude Platform, [gunakan Admin API](https://p
       </Step>
 
       <Step title="Tambahkan kunci">
-        Di bawah **Kunci enkripsi**, klik **Tambahkan kunci**. Masukkan **Nama tampilan**, pilih **Google Cloud KMS**, dan klik **Lanjutkan**.
+        Di bawah **Kunci enkripsi**, klik **Tambahkan kunci** dan masukkan **Nama tampilan**. Jika kotak dialog meminta penyedia, pilih **Google Cloud KMS** dan klik **Lanjutkan**.
       </Step>
 
       <Step title="Masukkan nama resource kunci">

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/reveal_token
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: c238faf8d43da672d0275fc08a114e998008b31fb4dc136c6b6625fcbd34813c
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 94d4863a3368259bab081e8db580fad671fb069a4bee184da07690f47fecbf35
 ---
 
 ---
@@ -140,6 +140,8 @@ access logs.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

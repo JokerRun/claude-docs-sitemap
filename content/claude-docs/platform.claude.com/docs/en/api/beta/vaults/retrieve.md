@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/retrieve
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 6c7a4648f78fd98c2ce78c6f5c95de548a5b70c2517c95cc2dc07fded31f4158
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: adb04004584736ca33f83d7290a6d6d23403d11289fb54610d6d780d50a9c384
 ---
 
 ---
@@ -131,6 +131,8 @@ Retrieve a Vault
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

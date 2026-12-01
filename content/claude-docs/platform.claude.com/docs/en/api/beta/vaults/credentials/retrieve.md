@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/retrieve
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 75258f195a7318a1bff614886818e04cc77f8465249598352ff4d38f8b6cdd46
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 6e9092bbcf2ef23e7d9260c9f2014d1a65d5b9a8ec1f64e5bb84b720ff6dbedd
 ---
 
 ---
@@ -135,6 +135,8 @@ Retrieve a Credential
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

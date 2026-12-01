@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/security-guidance
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 145176afb4ad466922ff31f519956d000930dd9d7cf60fae0ce6a23e87f7bb65
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 709b029f94fd4e2a48d2390c7a1937cdb410953021167fc90a50c68ea005b12f
 ---
 
 > ## Documentation Index
@@ -36,7 +36,8 @@ In a terminal Claude Code session, install from the [official Anthropic marketpl
 
 `/plugin` opens an interactive panel in the terminal CLI. Outside the terminal, install another way:
 
-* **Claude desktop app, local or SSH session**: use the **Desktop app** tab under [Install a plugin](https://code.claude.com/docs/en/plugins/install.md#install-a-plugin)
+* **Claude desktop app, local session**: use the **Desktop app** tab under [Install a plugin](https://code.claude.com/docs/en/plugins/install.md#install-a-plugin)
+* **Claude desktop app, SSH session**: [install the plugin on the remote machine](https://code.claude.com/docs/en/desktop.md#install-a-plugin-on-the-remote-machine), where the [prerequisites](#prerequisites) apply. Don't rely on a copy on your computer: the plugin's reviews are hooks, and Desktop [doesn't always send a plugin's hooks](https://code.claude.com/docs/en/desktop.md#plugin-hooks-that-dont-run-in-an-ssh-session) to the remote machine. After the install, start a new session. To check that the plugin's reviews run there, see [Troubleshooting](#troubleshooting): the log that it names is on the remote machine.
 * **VS Code extension**: install from the [**Manage plugins** dialog](https://code.claude.com/docs/en/vs-code.md#manage-plugins)
 * **Cloud sessions**: a cloud session doesn't load plugins from your user settings, as [What carries over from your setup](https://code.claude.com/docs/en/cloud-environments.md#what-carries-over-from-your-setup) explains. For plugins your organization distributes through managed settings, see [Manage plugins for your organization](https://code.claude.com/docs/en/plugins/org.md)
 

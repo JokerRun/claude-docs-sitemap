@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/manifest-reference
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: bcd6278cef41259de55b509ae9d9f91c9d2fba1c369798ec1a6667738ae32986
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 6cc6b481940611e678d3c5b7e868d3d567e9886d4823536ea45e8eb9a8bf6552
 ---
 
 > ## Documentation Index
@@ -30,7 +30,7 @@ Start at the section that matches what you're looking up:
 * A `userConfig` option or a `channels` entry: the [User configuration](#user-configuration) and [Channels](#channels) schemas
 * `${CLAUDE_PLUGIN_ROOT}` or another variable a plugin can reference: [Environment variables](#environment-variables)
 * Where each component's files go: [Standard layout](#standard-layout)
-* A message from `claude plugin validate`: the [troubleshooting page](https://code.claude.com/docs/en/plugins/troubleshooting.md) lists each message with its fix and links to the relevant sections on this page
+* A message from the `claude plugin validate` command: [Troubleshoot plugins](https://code.claude.com/docs/en/plugins/troubleshooting.md)
 
 ## Manifest file
 
@@ -697,4 +697,4 @@ For the full precedence table, see [Strict mode](https://code.claude.com/docs/en
 * [Add components to a plugin](https://code.claude.com/docs/en/plugins/components.md): what each component does at runtime, with an example that validates
 * [Marketplace reference](https://code.claude.com/docs/en/plugins/marketplace-reference.md): the entry fields a marketplace can set for your plugin
 * [Plugin commands reference](https://code.claude.com/docs/en/plugins/cli-reference.md#plugin-validate): `claude plugin validate` flags and output
-* [Troubleshoot plugins](https://code.claude.com/docs/en/plugins/troubleshooting.md#claude-plugin-validate-reports-errors): each validation message with its fix
+* [Troubleshoot plugins](https://code.claude.com/docs/en/plugins/troubleshooting.md#claude-plugin-validate-reports-errors): validation messages with their fixes

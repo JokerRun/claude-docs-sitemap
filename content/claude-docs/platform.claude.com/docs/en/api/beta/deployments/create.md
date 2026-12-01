@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/create
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: cb2ba652bcdb5f46fc7d154ac5298d94a1f72b89ce6bfdd062984382dabe4472
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 022720a869f035e83dbc6156620f4afde509c951772219491059cb57c945dcfe
 ---
 
 ---
@@ -125,6 +125,8 @@ Create Deployment
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

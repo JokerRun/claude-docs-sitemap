@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: b7ec8943bd575b579aa9ad349f706dea936682041db4be3ffeb0b577c42f1ca6
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 2818caac665c91a6712779163b03f616e831d28a20aad4cc702ba11ab2daaaca
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable

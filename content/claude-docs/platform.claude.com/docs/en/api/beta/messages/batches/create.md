@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/batches/create
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: d9db78b057cfd84fdc4dc4bd8b36e0a1a5401ed379bdb290ccd3001757fbfcdc
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: ed8a5a4b04dcb8c99a4a2a9c8592b68ac1044372b94c758e76f7b61c3efdd6a4
 ---
 
 ---
@@ -129,6 +129,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

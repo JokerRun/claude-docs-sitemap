@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/event-deltas
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 055f2e61696ac8045c109712710309ccfaf00256ef5d3ba854c69ba9a86a93b6
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: ba9cb9f606656648034b1e6688c88302f05c232f8e4337da27cfbcb295cb3076
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

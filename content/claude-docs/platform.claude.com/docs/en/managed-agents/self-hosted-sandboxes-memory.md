@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-memory
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 954449611604653e2dfdc1689e06841525b32a0742039afab809ab7e66bc685a
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: adc70263d52de59bdce7530ea6d5c96b73482b8a77054d014ee09e0276184632
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
 ---

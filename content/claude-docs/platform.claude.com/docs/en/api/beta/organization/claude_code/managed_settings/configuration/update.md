@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/configuration/update
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 1d03ee44849647e1da5ac550810576fd31825a289902e3a26fb387b395b0b8c1
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 2fa143e2998d2990f7a7094018a534191872c72396594c9662fd86d416e88980
 ---
 
 ---
@@ -137,6 +137,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/settings-example
-fetched_at: 2026-11-26T02:13:38.275404Z
-sha256: 9b76b3d42abb3cb0a46232ce39a2ee2399022dfb712b4bc08be4442bc20bbdea
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: fd699e5daecdf8fb761bb772b9fad08fa5b9d589d14e2bcded7263f3ae251b8b
 ---
 
 > ## Documentation Index
@@ -133,7 +133,7 @@ One team's shared settings, committed to the repository so everyone who clones i
 >         "hooks": [
 >           {
 >             "type": "command",
->             "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-rm.sh"
+>             "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/block-rm.sh"
 >           }
 >         ]
 >       }
@@ -198,7 +198,7 @@ One team's shared settings, committed to the repository so everyone who clones i
 >         "hooks": [
 >           {
 >             "type": "command",
->             "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-rm.sh"
+>             "command": "\"${CLAUDE_PROJECT_DIR}\"/.claude/hooks/block-rm.sh"
 >           }
 >         ]
 >       }

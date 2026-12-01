@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/debug-your-config
-fetched_at: 2026-11-26T02:13:38.275404Z
-sha256: f23dd2450f7d010818c0ab74078e5a054c9b1c79cbd7ba06cf2144f9b49aec4e
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 06cf55f60a8772735d300cf4c97923341fc58ee35720ab894e8e6d8e67f3ce6e
 ---
 
 > ## Documentation Index
@@ -66,7 +66,7 @@ For configuration locations and scope rules, see [MCP](https://code.claude.com/d
 
 ## Check hooks
 
-Run `/hooks` to list every hook registered for the current session, grouped by event. If a hook you defined doesn't appear, Claude Code didn't load it. Check for these causes:
+If a hook you defined doesn't appear when you run `/hooks`, check for these causes:
 
 * The hook is defined in a standalone file. Hooks go under the `"hooks"` key in a [settings file](https://code.claude.com/docs/en/settings.md#settings-files).
 * The `matcher` value is an array instead of a single string. Claude Code lists the entry as an invalid setting when you start an interactive session and in `claude doctor`. If the array is under `PreToolUse`, `PermissionRequest`, or `PreSkillShellCommand`, none of that file's other hooks load either.

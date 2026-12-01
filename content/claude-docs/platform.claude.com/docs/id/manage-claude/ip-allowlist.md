@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/ip-allowlist
-fetched_at: 2026-11-14T02:12:32.675862Z
-sha256: e5a213ecac2665eafbbf17053d44a97b9a5a1822a49100889f1becee7a8e9456
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 5202fd5b55e87547cbe2c1c38233addf5684e5adb113422c37901f8430c50ccb
 ---
 
 ---
@@ -14,8 +14,6 @@ featureMetadata:
 ---
 
 “IP allowlisting” (daftar izin IP) melindungi organisasi Anda dengan hanya mengizinkan [permintaan yang dicakup](https://platform.claude.com/docs/id/manage-claude/ip-allowlist#where-the-allowlist-applies) berasal dari rentang IP tertentu. Artinya, jika kunci API bocor, penyerang akan jauh lebih sulit menggunakan kunci tersebut. Hal ini dapat mencegah kebocoran data dan mengurangi kemungkinan Anda ditagih atas penggunaan yang menyalahgunakan.
-
-Allowlist membatasi di mana sebuah kunci dapat digunakan, tetapi bukan berapa lama. Anda juga sebaiknya menetapkan [masa kedaluwarsa kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-expiration) yang singkat, atau beralih ke [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation) agar berhenti menggunakan kunci statis. Ini lebih aman daripada hanya mengandalkan allowlist.
 
 <Note>
   IP allowlisting tersedia dalam beta berdasarkan perjanjian Anda dengan Anthropic, seperti [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
@@ -33,9 +31,9 @@ Admin atau pemilik organisasi menyiapkan daftar rentang IP di pengaturan. Daftar
 ### Di mana allowlist berlaku
 
 * **Claude Console:** Akses UI dibatasi.
-* **Endpoint Claude API berikut:** [Messages](https://platform.claude.com/docs/id/api/messages), [Message Batches](https://platform.claude.com/docs/id/build-with-claude/batch-processing), [Token Counting](https://platform.claude.com/docs/id/build-with-claude/token-counting), [Models](https://platform.claude.com/docs/id/api/models/list), [Files](https://platform.claude.com/docs/id/build-with-claude/files), dan [Skills](https://platform.claude.com/docs/id/build-with-claude/skills-guide), dengan kunci API atau token Workload Identity Federation.
+* **Endpoint Claude API berikut:** [Messages](https://platform.claude.com/docs/id/api/messages), [Message Batches](https://platform.claude.com/docs/id/build-with-claude/batch-processing), [Penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting), [Models](https://platform.claude.com/docs/id/api/models/list), [Files](https://platform.claude.com/docs/id/build-with-claude/files), dan [Skills](https://platform.claude.com/docs/id/build-with-claude/skills-guide), dengan kunci API atau token Workload Identity Federation.
 * **Endpoint Claude Managed Agents berikut:** [Agents](https://platform.claude.com/docs/id/managed-agents/agent-setup), [Sessions](https://platform.claude.com/docs/id/managed-agents/sessions), [Environments](https://platform.claude.com/docs/id/managed-agents/environments), [Vaults](https://platform.claude.com/docs/id/managed-agents/vaults), dan [Memory stores](https://platform.claude.com/docs/id/managed-agents/memory), dengan kunci API atau token Workload Identity Federation.
-* **API organisasi berikut:** [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) dan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api), dengan [kunci yang hanya mencakup organisasi ini](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#which-key-do-you-need).
+* **API organisasi berikut:** [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) dan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api), dengan kunci yang hanya mencakup organisasi ini.
 
 Lihat juga [Keterbatasan](https://platform.claude.com/docs/id/manage-claude/ip-allowlist#limitations).
 
@@ -53,7 +51,7 @@ Pengguna di luar daftar kehilangan akses ke organisasi Anda di:
 
 Ini mencakup konektor dan artifact di aplikasi-aplikasi tersebut, kecuali artifact yang dibagikan pengguna ke luar organisasi. Untuk Claude Science, lihat [Identity and access di kontrol admin Claude Science](https://claude.com/docs/claude-science/admin-controls#identity-and-access).
 
-Allowlist juga mencakup [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) dan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api), dengan [kunci yang hanya mencakup organisasi ini](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#which-key-do-you-need).
+Allowlist juga mencakup [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) dan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api), dengan [kunci yang hanya mencakup organisasi ini](https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes#which-organizations-a-key-reaches).
 
 Lihat juga [Keterbatasan](https://platform.claude.com/docs/id/manage-claude/ip-allowlist#limitations).
 
@@ -69,6 +67,7 @@ Di web dan di aplikasi desktop, pengguna yang diblokir melihat halaman berjudul 
 
 * **Claude Platform:** Allowlist mencakup permintaan ke endpoint [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview), bukan agen itu sendiri. Allowlist tidak berlaku untuk jaringan apa pun di runtime Claude Managed Agents. Allowlist tidak berlaku untuk [Claude di Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/overview), atau [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry).
 * **Claude Enterprise:** Claude Design, Claude in Slack, dan Claude Academy tidak dicakup. Jika Claude sedang mengerjakan tugas dalam sebuah chat saat pengguna diblokir, tugas tersebut dapat berlanjut hingga 24 jam. Pengguna tidak dapat membuka atau mengontrol chat tersebut dari luar daftar.
+* **Masa berlaku kunci:** Allowlist membatasi di mana sebuah kunci dapat digunakan, tetapi bukan berapa lama. Di organisasi Claude Platform, tetapkan [kedaluwarsa kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-expiration) yang singkat atau beralih ke [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation), yang menggunakan token berumur pendek alih-alih kunci. Ini lebih aman daripada hanya mengandalkan allowlist. Di organisasi Claude Enterprise, kunci Admin API Enterprise tidak kedaluwarsa.
 
 ## Mengaktifkan allowlist
 
@@ -77,9 +76,9 @@ Di web dan di aplikasi desktop, pengguna yang diblokir melihat halaman berjudul 
     Buka halaman pengaturan organisasi Anda:
 
     * **Claude Platform:** Halaman [Keamanan](https://platform.claude.com/settings/identity) di Claude Console
-    * **Claude Enterprise:** [claude.ai > Pengaturan organisasi > Organisasi dan Akses](https://claude.ai/admin-settings/organization#ip-allowlist)
+    * **Claude Enterprise:** Halaman [pengaturan Organisasi dan Akses](https://claude.ai/admin-settings/organization#ip-allowlist) di claude.ai (**Pengaturan organisasi** > **Organisasi dan Akses**)
 
-    Aktifkan toggle **IP allowlist**. Tidak ada yang berubah sampai Anda menyimpan.
+    Aktifkan toggle **Daftar IP yang diizinkan**. Tidak ada yang berubah sampai Anda menyimpan.
   </Step>
 
   <Step title="Tambahkan rentang Anda dan simpan">
@@ -98,7 +97,7 @@ Di web dan di aplikasi desktop, pengguna yang diblokir melihat halaman berjudul 
 
 ## Hindari mengunci diri Anda sendiri
 
-Saat Anda menyimpan, halaman pengaturan memeriksa alamat Anda saat ini terhadap daftar untuk memastikan Anda tidak akan mengunci diri sendiri. Namun, halaman tersebut tidak memeriksa server Anda, rekan tim Anda, atau alamat yang mungkin Anda gunakan untuk terhubung besok.
+Saat Anda menyimpan, halaman pengaturan mencocokkan alamat Anda saat ini dengan daftar untuk memastikan Anda tidak akan mengunci diri sendiri. Namun, halaman tersebut tidak memeriksa server Anda, rekan tim Anda, atau alamat yang mungkin Anda gunakan untuk terhubung besok.
 
 * **Pastikan untuk mencantumkan setiap jaringan terlebih dahulu:** Sertakan pusat data, sistem CI, kantor, VPN, proxy, dan worker dari [sandbox yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes) apa pun, beserta alamat IPv4 dan IPv6 publiknya. Perhatikan bahwa alamat rumah dan seluler sering kali dapat berubah tanpa pemberitahuan.
 * **Sisakan jalan untuk masuk kembali:** Anthropic menyarankan untuk memilih kotak centang **Izinkan admin mengakses halaman pengaturan ini dari alamat IP mana pun** (Claude Console) atau **Izinkan pemilik mengakses halaman pengaturan ini dari alamat IP mana pun** (claude.ai). Dengan begitu, admin (pemilik di claude.ai) dapat memperbaiki daftar dari mana saja. Kekurangannya adalah penyerang yang menyusupi sesi seorang admin atau pemilik dapat memperbarui allowlist dari lokasi jarak jauh. Jika Anda [menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access) untuk organisasi Anda, [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed)-nya mencatat perubahan pada allowlist, sehingga Anda dapat mengauditnya.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 1d59df611e248f08ab6c551db367766698a0ed7eff07229fff16496f9ba1f1de
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 5e2c55a40b30c72eddbc41a0caefef6710a45f865623d52713c65b042a9215cc
 ---
 
 ---
@@ -39,7 +39,7 @@ Compared to `curl`, `ant` builds request bodies from typed flags or piped YAML i
     For Linux environments, download the release binary directly.
 
     ```bash
-    VERSION=2.14.0
+    VERSION=2.14.1
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -66,6 +66,8 @@ Compared to `curl`, `ant` builds request bodies from typed flags or piped YAML i
     ```
   </Tab>
 </Tabs>
+
+On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
 Check the installation:
 

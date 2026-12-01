@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-security
-fetched_at: 2026-11-19T02:13:30.221159Z
-sha256: 9286f3dc54b9fde1dc60fae9f53b1cbf9703683836405b8bb1a6d146908fa161
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 22d2f120c0240d000e3233225d6ba35009e8749676223e269a03297de9c3e8c5
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta
@@ -56,7 +55,7 @@ Di setiap lingkungan, Anthropic mengamankan bagian-bagian yang dijalankannya: in
 
 * **Penyimpanan dan rotasi kunci layanan.** “Environment service key” (kunci layanan lingkungan), yaitu `ANTHROPIC_ENVIRONMENT_KEY`, mengotorisasi polling antrean kerja lingkungan Anda dan pengiriman hasil kembali ke sesi. Simpan kunci ini di pengelola rahasia, bukan di file environment atau image sandbox. Rotasi segera jika Anda mencurigai adanya kebocoran.
 
-* **Isolasi beban kerja yang tidak tepercaya.** Kunci layanan lingkungan dibatasi cakupannya pada antrean kerja satu lingkungan. Jika Anda menjalankan kode yang tidak tepercaya di dalam sandbox Anda, pertimbangkan untuk menyediakan workspace dan lingkungan terpisah untuk setiap batas kepercayaan. Dengan cara ini, setiap kunci hanya menjangkau sesi dalam satu batas kepercayaan, seperti sesi satu pengguna, bukan setiap sesi dalam lingkungan bersama.
+* **Isolasi beban kerja yang tidak tepercaya.** Kunci layanan lingkungan dibatasi cakupannya pada antrean kerja satu lingkungan. Jika Anda menjalankan kode yang tidak tepercaya di dalam sandbox Anda, pertimbangkan untuk menyediakan workspace dan lingkungan terpisah untuk setiap batas kepercayaan. Dengan cara ini, setiap kunci hanya menjangkau sesi dalam satu batas kepercayaan, seperti sesi satu pengguna, bukan setiap sesi dalam lingkungan bersama. Di platform cloud, lihat [Kredensial worker di platform cloud](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-security#worker-credentials-on-cloud-platforms).
 
 * **Kredensial per sesi.** Setiap item pekerjaan yang diklaim oleh worker Anda dapat membawa `secret` (csharp, go: `Secret`) per sesi, yang digunakan worker sebagai pengganti kunci layanan lingkungan. Akses ke [memory store](https://platform.claude.com/docs/id/managed-agents/memory) memerlukan `secret` (csharp, go: `Secret`): endpoint memory store menolak kunci layanan lingkungan (lihat [Meneruskan secret item pekerjaan](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-per-session#forward-the-work-items-secret)). Teruskan `secret` (csharp, go: `Secret`) hanya ke sandbox yang melayani sesi tersebut, jauhkan dari image dan volume bersama, dan jangan pernah mencatatnya di log.
 
@@ -79,3 +78,12 @@ Di setiap lingkungan, Anthropic mengamankan bagian-bagian yang dijalankannya: in
 * **Memverifikasi build worker Anda.** Anthropic tidak memeriksa image sandbox atau runtime Anda. Kompromi rantai pasokan (supply-chain) pada image Anda tidak dapat dideteksi dari sisi Anthropic.
 * **Mengisolasi alat di dalam sandbox Anda.** Batas keamanan Anthropic berhenti di sandbox. Cara Anda mengisolasi eksekusi alat individual satu sama lain di dalam batas tersebut sepenuhnya merupakan tanggung jawab Anda.
 * **Menegakkan retensi data di lingkungan Anda.** Setelah konten sesi mencapai worker Anda, konten tersebut berada di luar kontrol siklus hidup data Anthropic.
+
+## Kredensial worker di platform cloud
+
+Jika Anda menggunakan Managed Agents melalui platform cloud, worker Anda melakukan autentikasi dengan kredensial platform tersebut, bukan dengan kunci layanan lingkungan. Lihat [Autentikasi worker di platform cloud](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes#worker-authentication-on-cloud-platforms).
+
+Di Claude Models on Google Cloud (Anthropic managed), lakukan langkah-langkah pencegahan berikut:
+
+* **Pisahkan beban kerja yang tidak tepercaya:** Peran IAM worker berlaku untuk setiap workspace di proyek Google Cloud. Workspace terpisah di proyek tersebut tidak membatasi apa yang dapat dijangkau worker. Gunakan proyek terpisah untuk setiap beban kerja yang tidak tepercaya. Lihat [Akses di platform cloud](https://platform.claude.com/docs/id/manage-claude/workspaces#access-on-cloud-platforms).
+* **Lindungi kredensial worker:** Jalankan panggilan alat di tempat yang tidak dapat menjangkau kredensial Google Cloud milik worker maupun server metadata cloud.

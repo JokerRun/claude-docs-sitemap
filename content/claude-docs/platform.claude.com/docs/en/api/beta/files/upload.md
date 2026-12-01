@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/files/upload
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: ee22832aa0d835113f40f80b34520e4bec847b4d138a2654136105f6770b7778
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: f04d85842e82e8d37d08e8247936b553183a875f99d6aa0bc3904fc4621100b2
 ---
 
 ---
@@ -125,6 +125,8 @@ Upload File
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

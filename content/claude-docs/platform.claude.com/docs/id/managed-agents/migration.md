@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/migration
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 2594fcaac42e4fa413deac283866c5f1a57298b45f8b3803479d359b616cf344
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 5979b379115ba45faf951a3a995dcb19b0c95de24295bb72fc14d7e59057b09b
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta
@@ -1382,3 +1381,16 @@ Sebagian besar perubahan perilaku tingkat model yang didokumentasikan dalam [pan
 * **Escaping JSON argumen alat** tidak memerlukan tindakan: runtime mengurai argumen sebelum Anda menerima event `agent.custom_tool_use`. Anda melihat data terstruktur, bukan string mentah.
 
 Deskripsi perilaku dalam panduan-panduan tersebut (apa yang dilakukan model secara berbeda) tetap berlaku. Langkah-langkah migrasinya (cara mengubah kode permintaan Anda) tidak berlaku.
+
+### Ketika model dipensiunkan
+
+Claude Managed Agents tidak memindahkan agen Anda ke model yang lebih baru. Lakukan perubahan berikut sebelum tanggal pensiun yang tercantum di [Penghentian model](https://platform.claude.com/docs/id/about-claude/model-deprecations).
+
+| Apa yang menggunakan model | Setelah model dipensiunkan | Apa yang harus dilakukan |
+| ----- | ----- | ----- |
+| Agen, sebagai modelnya atau sebagai [model advisor](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#give-the-session-an-advisor)-nya | Membuat sesi dengan versi agen tersebut mengembalikan error 400. | Perbarui agen, dan [kirim ulang pengaturan model](https://platform.claude.com/docs/id/managed-agents/agent-setup#update-semantics) yang ingin Anda pertahankan. Jika Anda menyematkan versi saat membuat sesi, sematkan versi yang baru. |
+| Agen yang dicantumkan oleh agen lain | Membuat sesi dengan agen yang mencantumkannya mengembalikan error 400. | Perbarui agen yang dicantumkan. Kemudian, perbarui agen yang mencantumkannya agar [daftarnya mereferensikan versi baru](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#list-the-subagents). |
+| Sesi yang sudah ada, sebagai model agennya | Setiap giliran baru gagal dengan event `session.error` bertipe `model_request_failed_error`. | Buat sesi baru dengan agen yang telah diperbarui. Sesi yang sudah ada [tidak dapat mengubah modelnya](https://platform.claude.com/docs/id/managed-agents/session-operations#updating-the-agent-configuration). |
+| Deployment terjadwal | Eksekusi terjadwal berikutnya gagal, dan deployment berhenti memulai sesi. | [Pindahkan deployment](https://platform.claude.com/docs/id/managed-agents/scheduled-deployments#failure-behavior) ke versi agen yang baru. |
+
+Permintaan yang menetapkan model yang sudah dipensiunkan pada agen atau dalam [override sesi](https://platform.claude.com/docs/id/managed-agents/sessions#override-agent-configuration-for-a-session) juga mengembalikan error 400. Override dengan model yang didukung menggantikan model agen yang sudah dipensiunkan untuk sesi tersebut.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/api_keys/retrieve
-fetched_at: 2026-10-31T02:12:10.366891Z
-sha256: d214f7a76d2bce3cb151cb263599d257d30f492182eba66d7c0609a0bbfc38be
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 3e261e95e5ce79770b8bd053d9df54d1504845de620454c7e73dfad3ed202f79
 ---
 
 ---
@@ -160,7 +160,7 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
 
 ```json
 {
-  "id": "apikey_01Rj2N8SVvo6BePZj99NhmiT",
+  "id": "apikey_01BcDeFgHjKmNpQrStUvWxYz",
   "created_at": "2024-10-30T23:58:27.427722Z",
   "created_by": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
@@ -175,7 +175,7 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
   },
   "scope": {
     "type": "workspace",
-    "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+    "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
   },
   "status": "active",
   "type": "api_key"

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/resources/add
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: f06f9bb45c933f54b52d8575c0dd2580d4f224678578f52dfd17c6103c120479
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 9a3ff7682457f87e73999fd9ca831a03ae9171575f1bdaa9736f737506f1e95a
 ---
 
 ---
@@ -129,6 +129,8 @@ Add Session Resource
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

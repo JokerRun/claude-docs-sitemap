@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/output-styles
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: d537fc44affb55c37a227c1609270b4e72fdd265ca79e2054b32319e9d74ac88
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: f0c92eedfe97af1437b0238b8988b3ee54541a6afe9e986f01df49e9ac623969
 ---
 
 > ## Documentation Index
@@ -57,7 +57,7 @@ Switching to the Proactive style doesn't change your [permission mode](https://c
 
 ### Concise
 
-In the Concise style, the first sentence of a response states what happened or what the answer is. Claude leaves out the lead-in, the step-by-step narration, and the closing recap, and answers a simple question in one to three sentences. It does the engineering work as thoroughly as in the Default style. Requires Claude Code v2.1.237 or later.
+In the Concise style, the first sentence of a response states what happened or what the answer is. Claude leaves out the lead-in, the step-by-step narration, and the closing recap, and answers a simple question in one to three sentences. It does the engineering work as thoroughly as in the Default style.
 
 Claude still writes at full length in these cases:
 

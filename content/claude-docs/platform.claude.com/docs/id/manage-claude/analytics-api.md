@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/analytics-api
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 8f5645e7a19ef71766c62ff94295eaaffa615b5e1bb49f331aa60a32a573a3bb
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 0e561801531a3b49e990b5952b8b7a0bfb377b54a13cc578d332e04576881a1a
 ---
 
 ---
@@ -13,7 +13,7 @@ description: Pahami API analitik dan kunci API mana yang dibutuhkan organisasi A
 
 Anthropic menyediakan dua API analitik produk, dan API mana yang Anda gunakan bergantung pada produk Claude mana yang dikelola organisasi Anda:
 
-* **Claude Code Analytics API** melaporkan metrik produktivitas Claude Code harian untuk organisasi yang menggunakan Claude Platform. API ini merupakan bagian dari [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) dan menggunakan kunci Admin API.
+* **Claude Code Analytics API** melaporkan metrik produktivitas Claude Code harian untuk organisasi yang menggunakan Claude Platform. API ini merupakan bagian dari [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) dan menggunakan kunci Admin API Console.
 * **Claude Enterprise Analytics API** melaporkan data keterlibatan, adopsi, dan biaya di seluruh organisasi untuk berbagai produk Claude (chat, proyek, Claude Code, dan lainnya) bagi organisasi Claude Enterprise. API ini menggunakan kunci Analytics API yang dibuat di claude.ai.
 
 Kedua API tersebut menggunakan jenis kunci yang berbeda, yang dibuat di tempat berbeda oleh peran yang berbeda. Halaman ini menjelaskan API mana yang sesuai untuk organisasi Anda dan cara membuat kunci yang tepat.
@@ -22,13 +22,13 @@ Kedua API tersebut menggunakan jenis kunci yang berbeda, yang dibuat di tempat b
 
 | API | Jenis kunci | Dibuat di | Siapa yang dapat membuatnya | Cakupan |
 | ----- | ----- | ----- | ----- | ----- |
-| **Claude Code Analytics API** | Kunci Admin API | Halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) di Claude Console | Admin organisasi | Metrik Claude Code harian untuk setiap pengguna: sesi, baris kode, commit, pull request, penerimaan alat, dan estimasi biaya per model |
-| **Claude Enterprise Analytics API** | Kunci Analytics API | [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access) | Pemilik utama | Keterlibatan dan adopsi di seluruh organisasi (aktivitas pengguna, ringkasan pengguna aktif, penggunaan proyek, skill, dan konektor), ditambah laporan biaya dan penggunaan |
+| **Claude Code Analytics API** | Kunci Admin API Console | Halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) di Claude Console | Admin organisasi | Metrik Claude Code harian untuk setiap pengguna: sesi, baris kode, commit, pull request, penerimaan alat, dan estimasi biaya per model |
+| **Claude Enterprise Analytics API** | Kunci Analytics API | Halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**) | Pemilik utama | Keterlibatan dan adopsi di seluruh organisasi (aktivitas pengguna, ringkasan pengguna aktif, penggunaan proyek, skill, dan konektor), ditambah laporan biaya dan penggunaan |
 
 Kedua jenis kunci tersebut berbeda dalam hal apa yang dapat dipanggilnya:
 
-* **Kunci Admin API** (`sk-ant-admin01-...`) tidak dapat memanggil Claude Enterprise Analytics API.
-* **Kunci Analytics API** adalah kunci yang dibuat di claude.ai dengan scope `read:analytics`. Selain Claude Enterprise Analytics API, kunci ini berfungsi dengan [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) dan [Usage and Cost API](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) lama (legacy). Untuk memanggil endpoint Admin API seperti anggota dan undangan, kunci yang dibuat di claude.ai memerlukan scope lain (lihat [Memilih scope untuk kunci Claude Enterprise](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#choose-scopes-for-a-claude-enterprise-key)).
+* **Kunci Admin API Console** (`sk-ant-admin01-...`) tidak dapat memanggil Claude Enterprise Analytics API.
+* **Kunci Analytics API** adalah kunci Admin API Enterprise, yang dibuat di claude.ai, dengan scope `read:analytics`. Selain Claude Enterprise Analytics API, kunci ini berfungsi dengan [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api). Untuk memanggil endpoint Admin API, seperti endpoint untuk anggota dan undangan, kunci Admin API Enterprise memerlukan scope lain. Lihat halaman [Scope kunci Admin API Enterprise](https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes).
 
 Claude Code Analytics API dan Claude Enterprise Analytics API sama-sama muncul di bawah [referensi Admin API](https://platform.claude.com/docs/id/api/beta/organization), tetapi keduanya adalah API terpisah. Jika organisasi Anda menggunakan Claude Platform dan Claude Enterprise sekaligus, Anda dapat menyediakan kedua kunci dan menggunakan masing-masing API untuk datanya sendiri.
 
@@ -36,17 +36,15 @@ Claude Code Analytics API dan Claude Enterprise Analytics API sama-sama muncul d
   Mencari data penggunaan token dan biaya, bukan analitik produk? Lihat [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api), yang melayani organisasi Claude Console maupun Claude Enterprise.
 </Note>
 
-<Note>
-  Jika Anda ingin melihat data keterlibatan dan adopsi di dalam produk alih-alih secara terprogram, gunakan [dasbor Analytics](https://claude.ai/analytics/activity) di claude.ai. Untuk kasus penggunaan tata kelola dan audit (tindakan pengguna individual, peristiwa aktivitas mentah, konten percakapan), lihat [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api).
-</Note>
+Jika Anda ingin melihat data keterlibatan dan adopsi di dalam produk alih-alih secara terprogram, gunakan [dasbor Analitik](https://claude.ai/analytics/activity) di claude.ai. Untuk kasus penggunaan tata kelola dan audit (tindakan pengguna individual, peristiwa aktivitas mentah, konten percakapan), lihat [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api).
 
 ## Mendapatkan akses ke Claude Code Analytics API
 
-Claude Code Analytics API tersedia untuk setiap organisasi yang memiliki akses ke [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api), dan gratis untuk digunakan.
+Claude Code Analytics API gratis untuk organisasi Claude Console di Claude API. Organisasi Anda memerlukan [akses ke Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api#availability), dan admin organisasi yang membuat kuncinya.
 
 <Steps>
-  <Step title="Buat kunci Admin API">
-    Ikuti langkah-langkah di [Membuat kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-console-organization).
+  <Step title="Buat kunci Admin API Console">
+    Ikuti langkah-langkah di [Membuat kunci untuk organisasi Claude Console](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-console-organization) pada halaman kunci dan token Admin API.
   </Step>
 
   <Step title="Panggil API">
@@ -68,15 +66,15 @@ Claude Enterprise Analytics API tersedia untuk organisasi Claude Enterprise. Dat
 
 <Steps>
   <Step title="Masuk sebagai pemilik utama">
-    Hanya pemilik utama (primary owner) organisasi yang dapat mengaktifkan akses API dan membuat kunci Analytics API.
+    Hanya pemilik utama (primary owner) organisasi yang dapat mengaktifkan Analytics API dan membuat kunci Analytics API.
   </Step>
 
-  <Step title="Aktifkan akses API dan buat kunci">
-    Buka [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access) dan aktifkan akses API publik, lalu buat kunci Analytics API. Kunci membawa scope `read:analytics`. Salin secret yang ditampilkan dan simpan di pengelola secret Anda.
+  <Step title="Aktifkan Analytics API dan buat kunci">
+    Buka halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**) dan aktifkan toggle **Analytics API**. Kemudian, di bagian **Kunci**, klik **Buat kunci**, beri nama kunci, pilih scope `read:analytics`, lalu klik **Buat**. Salin secret yang ditampilkan dan simpan di pengelola secret Anda.
   </Step>
 
   <Step title="Panggil API">
-    Teruskan kunci di header `x-api-key` dan sertakan header [`anthropic-version`](https://platform.claude.com/docs/id/api/versioning) pada setiap permintaan. Endpoint berada di bawah `https://api.anthropic.com/v1/organizations/analytics/`. Untuk contoh permintaan, parameter, dan skema respons, lihat [referensi Claude Enterprise Analytics API](https://platform.claude.com/docs/id/api/beta/organization/analytics).
+    Dalam permintaan cURL, teruskan kunci di header `x-api-key` dan sertakan header `anthropic-version` ([Versi API](https://platform.claude.com/docs/id/api/versioning)). Endpoint berada di bawah `https://api.anthropic.com/v1/organizations/analytics/`. Untuk contoh permintaan, parameter, dan skema respons, lihat [referensi Claude Enterprise Analytics API](https://platform.claude.com/docs/id/api/beta/organization/analytics).
   </Step>
 </Steps>
 
@@ -84,7 +82,7 @@ Claude Enterprise Analytics API menyediakan:
 
 * **Aktivitas pengguna:** metrik harian per pengguna di seluruh chat (percakapan, pesan, proyek, file, artifact), Claude Code (sesi, commit, pull request, baris kode, tindakan alat), Chat and Cowork unified (aktivitas chat dan sesi Cowork), serta produk Claude lainnya
 * **Ringkasan aktivitas:** pengguna aktif harian, mingguan, dan bulanan tingkat organisasi, jumlah seat, dan undangan yang tertunda
-* **Penggunaan proyek, skill, dan konektor:** rincian adopsi untuk proyek chat, skill, dan konektor
+* **Penggunaan proyek, skill, dan konektor:** rincian adopsi untuk proyek klasik, pengalaman Projects baru, skill, dan konektor
 * **Laporan biaya dan penggunaan:** penggunaan token dan biaya per pengguna dan tingkat organisasi dari waktu ke waktu (paket Enterprise berbasis penggunaan)
 
 <Note>
@@ -119,11 +117,19 @@ Dalam aktivitas pengguna serta dalam penggunaan skill, konektor, dan plugin, pen
 
 Ketika seorang pengguna mulai menggunakan Chat and Cowork unified, penggunaan mereka berpindah dari angka chat dan Cowork Anda ke angka Chat and Cowork unified. Penggunaan dari hari-hari sebelum seorang pengguna mulai menggunakan Chat and Cowork unified tetap berada di bawah chat atau Cowork. Angka di seluruh organisasi, seperti total penggunaan token, total biaya, dan jumlah pengguna aktif keseluruhan, tidak berubah. Laporan biaya dan penggunaan yang difilter berdasarkan produk tidak menyertakan penggunaan Chat and Cowork unified kecuali `products[]` menyertakan `chat_cowork_unified`.
 
-Sebagian aktivitas dari pengguna Chat and Cowork unified, seperti mode suara, masih dapat dilaporkan di bawah chat atau Cowork. Aktivitas seorang pengguna juga dapat terbagi antar produk pada hari mereka mulai menggunakan Chat and Cowork unified. Hal yang sama berlaku pada hari fitur tersebut dinonaktifkan untuk mereka. Cara pembagian aktivitas tidak dijamin.
+Sebagian aktivitas dari pengguna Chat and Cowork unified, seperti mode suara, masih dapat dilaporkan di bawah chat atau Cowork. Aktivitas seorang pengguna juga dapat terbagi antarproduk pada hari mereka mulai menggunakan Chat and Cowork unified. Hal yang sama berlaku pada hari fitur tersebut dinonaktifkan untuk mereka. Cara pembagian aktivitas tidak dijamin.
 
 Seorang pengguna dapat muncul baik di hitungan chat atau Cowork maupun di hitungan Chat and Cowork unified. Hal ini dapat terjadi pada hari ketika mereka menggunakan Chat and Cowork unified dan sebagian aktivitas mereka masih dilaporkan di bawah chat atau Cowork. Hitungan mingguan dan bulanan dapat menyertakan mereka di keduanya ketika jendela waktu memiliki aktivitas dari kedua jenis, bahkan pada hari yang berbeda. Misalnya, jendela waktu tersebut mungkin mencakup hari-hari sebelum dan sesudah mereka mulai menggunakan Chat and Cowork unified.
 
-Ketika Anda memfilter aktivitas pengguna berdasarkan proyek, aktivitas proyek setiap hari hanya dihitung di satu tempat. Jika seorang pengguna mengirim pesan chat di Chat and Cowork unified pada hari itu, semua aktivitas proyek mereka dihitung dalam `chat_cowork_unified_metrics.chat`. Jika tidak, aktivitas tersebut dihitung dalam `chat_metrics`.
+Ketika Anda memfilter aktivitas pengguna berdasarkan proyek, aktivitas proyek setiap hari hanya dihitung di satu tempat. Filter ini hanya menerima ID proyek klasik. ID yang dimulai dengan `chan_` mengembalikan error 400. Jika seorang pengguna mengirim pesan chat di Chat and Cowork unified pada hari itu, semua aktivitas proyek mereka dihitung dalam `chat_cowork_unified_metrics.chat`. Jika tidak, aktivitas tersebut dihitung dalam `chat_metrics`.
+
+**Pengalaman Projects baru.** Dalam pengalaman Projects baru, proyek adalah satu percakapan berkelanjutan tempat Claude mengoordinasikan pekerjaan terkait dan memulai thread untuk setiap tugas. Lihat [Biarkan Claude mengoordinasikan pekerjaan berkelanjutan dengan Projects](https://code.claude.com/docs/en/claude-projects). Proyek-proyek ini memiliki endpoint sendiri, `/v1/organizations/analytics/projects`. Endpoint penggunaan proyek klasik, `/v1/organizations/analytics/apps/chat/projects`, hanya melaporkan proyek klasik. Proyek klasik mengelompokkan chat.
+
+Tidak ada ID proyek yang muncul di kedua endpoint. Untuk mencakup semua penggunaan proyek organisasi Anda, panggil keduanya. Penggunaan dalam pengalaman Projects baru tidak dihitung dalam angka proyek klasik Anda, sehingga angka tersebut dapat turun seiring pengguna mulai menggunakannya.
+
+Meng-upgrade proyek klasik akan mengarsipkannya dan membuat proyek dalam pengalaman Projects baru yang memiliki ID `chan_` sendiri. Proyek yang di-upgrade tersebut kemudian dapat muncul di kedua endpoint dengan dua ID, dan tidak ada field yang menautkan keduanya. Chat-nya tetap berada di proyek klasik.
+
+Pada `/v1/organizations/analytics/projects`, `project_id` dimulai dengan `chan_` alih-alih `claude_proj_`, dan `distinct_session_count` menggantikan `distinct_conversation_count`. Setiap baris juga memiliki `project_status` (`active` atau `archived`), yang bernilai `null` untuk proyek yang dihapus. `project_name` bernilai `null` untuk proyek privat, proyek yang dihapus, atau proyek tanpa nama. Endpoint ini menerima parameter kueri yang sama dengan endpoint penggunaan proyek klasik, dan filter `project_id`-nya hanya menerima ID `chan_`.
 
 **Blok metrik per produk.** Objek metrik per produk (misalnya, metrik Office Agent atau Cowork pada catatan aktivitas pengguna) selalu ada di setiap catatan. Organisasi tanpa penggunaan produk tersebut akan melihat hitungan nol, bukan objek `null`. Pengecualiannya adalah Chat and Cowork unified: pada deployment yang tidak menawarkannya, field-nya dihilangkan dari respons. Field individual di dalam objek-objek ini dapat bernilai `null`, yang berarti nilainya tidak tersedia. Misalnya, ketika Anda memfilter aktivitas pengguna berdasarkan proyek, `distinct_skills_used_count` dalam `chat_metrics` bernilai `null`. [Referensi Claude Enterprise Analytics API](https://platform.claude.com/docs/id/api/beta/organization/analytics) menunjukkan field mana yang dapat bernilai `null`.
 
@@ -131,7 +137,7 @@ Ketika Anda memfilter aktivitas pengguna berdasarkan proyek, aktivitas proyek se
 
 ## Bekerja dengan API
 
-**Cursor paginasi terikat pada kueri yang menerbitkannya.** Pada endpoint biaya dan penggunaan, jangan mengubah parameter kueri di tengah urutan: jika Anda mengubah `products[]`, `group_by[]`, `order_by`, rentang tanggal, atau filter apa pun dan meneruskan kursor lama, permintaan akan mengembalikan error 400. Untuk mengubah parameter, mulai ulang dari halaman pertama tanpa kursor.
+**Kursor paginasi terikat pada kueri yang menerbitkannya.** Pada endpoint biaya dan penggunaan, jangan mengubah parameter kueri di tengah urutan: jika Anda mengubah `products[]`, `group_by[]`, `order_by`, rentang tanggal, atau filter apa pun dan meneruskan kursor lama, permintaan akan mengembalikan error 400. Untuk mengubah parameter, mulai ulang dari halaman pertama tanpa kursor.
 
 **Parameter daftar menggunakan notasi kurung siku.** Ulangi parameter untuk setiap nilai, misalnya `products[]=chat&products[]=claude_code`.
 
@@ -158,11 +164,22 @@ Jika organisasi Anda menggunakan [kunci enkripsi yang dikelola pelanggan](https:
 
 Untuk perubahan analitik lainnya dengan kunci enkripsi yang dikelola pelanggan, lihat [Apa yang dicakup CMEK di Claude Enterprise](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise#turned-off-or-changed).
 
+### Panggilan konektor Cowork dalam sesi cloud
+
+Beberapa sesi Cowork berjalan di cloud dalam lingkungan yang dikelola Anthropic, bukan di mesin pengguna. `connectors_used_count` dalam [aktivitas pengguna](https://platform.claude.com/docs/id/api/beta/organization/analytics/users/list) menghitung panggilan konektor yang berhasil yang dilakukan dalam sesi cloud tersebut. Untuk tanggal sebelum 9 November 2026, sebagian besar panggilan tersebut tidak disertakan. Hal ini berlaku untuk `connectors_used_count` di `cowork_metrics` maupun `chat_cowork_unified_metrics.sessions`.
+
+Data untuk tanggal-tanggal sebelumnya tidak dihitung ulang. Jika organisasi Anda menjalankan sesi Cowork di cloud, hitungan ini naik pada 9 November 2026, tanpa adanya perubahan penggunaan. Akibatnya, jangan bandingkan total dari sebelum dan sesudah tanggal tersebut. Hitungan untuk hari terbaru yang tersedia juga dapat lebih rendah hingga data hari berikutnya tiba.
+
+Angka-angka berikut tidak menyertakan sebagian besar penggunaan konektor dalam sesi cloud untuk semua tanggal:
+
+* **Konektor berbeda:** Dalam aktivitas pengguna, hal ini berlaku untuk `distinct_connectors_used_count` di dua objek yang sama. Seorang pengguna dapat memiliki panggilan konektor dan nol konektor berbeda pada hari yang sama.
+* **Penggunaan konektor:** Dalam [penggunaan konektor](https://platform.claude.com/docs/id/api/beta/organization/analytics/connectors/list), hal ini berlaku untuk angka Cowork untuk setiap konektor, seperti `cowork_metrics.distinct_session_connector_used_count`. Angka-angka tersebut dapat lebih rendah daripada yang ditunjukkan oleh hitungan panggilan dalam aktivitas pengguna.
+
 ## Langkah selanjutnya
 
 <CardGroup cols={2}>
   <Card title="Claude Code Analytics API" href="https://platform.claude.com/docs/id/manage-claude/claude-code-analytics-api">
-    Lacak sesi Claude Code, perubahan kode, dan penggunaan alat dengan kunci Admin API.
+    Lacak sesi Claude Code, perubahan kode, dan penggunaan alat dengan kunci Admin API Console.
   </Card>
 
   <Card title="Usage and Cost Analytics API" href="https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api">

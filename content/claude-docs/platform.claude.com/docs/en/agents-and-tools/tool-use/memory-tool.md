@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 0bc0ce5bc27632431ef4720e966752777d90c6e53d4ea81b36107eb6ee725ffa
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: fe87b0e2df91199607c789c77ccb881e196db26924617f42a6503a5c5d95a7fb
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable

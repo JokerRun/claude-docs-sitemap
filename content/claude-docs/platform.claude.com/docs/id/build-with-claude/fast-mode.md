@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/fast-mode
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 3f20ebc9443a9932b9c6d396be8cae5c94a6adea1a517fa97cacf7de96cfd4a9
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: cb823a067a04f2258a043360559e2b81db9ddfe0724dc1765d512c6c2bd6786b
 ---
 
 ---
@@ -19,18 +19,15 @@ featureMetadata:
     - claude-mythos-5-2
     - claude-opus-5-5
     - claude-opus-5
-    - claude-opus-4-8
   supportedPlatforms:
-    Claude API:
-      availability: stable
-      note: 'Tanggal penghapusan: 30 November 2026. Setelah penghapusan, permintaan ke `claude-opus-4-8` dengan `speed: "fast"` akan mengembalikan error. Untuk terus menggunakan mode cepat, migrasikan ke Claude Opus 5.5. Lihat [Migrasi ke Claude Opus 5.5 dari Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#migrating-from-claude-opus-4-8).'
+    Claude API: stable
     Claude Models on Google Cloud (Anthropic managed): stable
     Claude Models on Google Cloud (Google managed): stable
     Microsoft Foundry:
       availability: stable
       note: Di Microsoft Foundry, mode cepat memiliki ID model tersendiri yang diakhiri dengan `-fast`. Kirim permintaan ke deployment model mode cepat, dan jangan sertakan `speed`.
   details:
-    - Mode cepat berada dalam pratinjau riset pada Claude Opus 5 dan sudah usang (deprecated) pada Claude Opus 4.8, serta memerlukan header beta `fast-mode-2026-02-01` pada kedua model.
+    - Status mode cepat bergantung pada model. Beberapa model juga memerlukan header beta `fast-mode-2026-02-01` dalam permintaan Messages API. Lihat [Ketersediaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability).
 ---
 
 **Dukungan API**: Penggunaan berbeda menurut produk.
@@ -38,7 +35,7 @@ featureMetadata:
 * **Messages API**: Atur `speed: "fast"` pada permintaan.
 * **Managed Agents**: Atur `speed` pada objek model agen, misalnya `{"id": "claude-opus-5-5", "speed": "fast"}`.
 
-“Fast mode” (mode cepat) menghasilkan token output per detik hingga 2,5x lebih tinggi dengan harga premium. Atur `speed: "fast"` pada permintaan Anda untuk ikut serta. Mode cepat tersedia di Claude Fable 5.2, Claude Mythos 5.2, dan Claude Opus 5.5. Mode cepat berada dalam pratinjau riset pada Claude Opus 5 dan sudah usang (deprecated) pada Claude Opus 4.8.
+“Fast mode” (mode cepat) menghasilkan token output per detik hingga 2,5x lebih tinggi dengan harga premium. Atur `speed: "fast"` pada permintaan Anda untuk ikut serta. Mode cepat tersedia di Claude Fable 5.2, Claude Mythos 5.2, dan Claude Opus 5.5. Mode cepat berada dalam pratinjau riset pada Claude Opus 5.
 
 ## Cara kerja mode cepat
 
@@ -239,9 +236,11 @@ Respons menyertakan header yang menunjukkan status batas laju mode cepat Anda:
 
 Untuk melihat batas laju mode cepat Anda, buka halaman [Batas laju](https://platform.claude.com/usage/limits) di Claude Console.
 
+Mode cepat juga memiliki [“ramp limits” (batas ramp)](https://platform.claude.com/docs/id/api/rate-limits#ramp-limits) tersendiri. Setelah peningkatan tajam dalam penggunaan mode cepat, permintaan dapat mengembalikan error `429` meskipun Anda masih berada di bawah batas laju mode cepat Anda.
+
 ## Memeriksa kecepatan yang digunakan
 
-Objek `usage` pada respons menyertakan field `speed` yang menunjukkan kecepatan yang digunakan, yaitu `"fast"` atau `"standard"`. Meminta `speed: "fast"` pada [model yang tidak mendukung mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) akan mengembalikan error, begitu pula jika melampaui batas laju atau kapasitas mode cepat (`429` atau `529`). Ketika permintaan dengan `speed: "fast"` berhasil, `usage.speed` bernilai `"fast"`. Claude Opus 4.6 merupakan pengecualian: alih-alih mengembalikan error, permintaan dengan `speed: "fast"` dan header beta `fast-mode-2026-02-01` berhasil, tetapi berjalan dengan kecepatan standar. Dalam situasi ini, `usage.speed` menampilkan `"standard"`. Di Claude Models on Google Cloud (Anthropic managed), permintaan Claude Opus 4.6 dengan `speed: "fast"` mengembalikan error `400` bahkan dengan header tersebut.
+Objek `usage` pada respons menyertakan field `speed` yang menunjukkan apakah permintaan berjalan dengan kecepatan `"fast"` atau `"standard"`:
 
 <CodeGroup>
   ```bash cURL
@@ -380,13 +379,20 @@ Objek `usage` pada respons menyertakan field `speed` yang menunjukkan kecepatan 
 }
 ```
 
+Permintaan dengan `speed: "fast"` dapat memiliki hasil berikut:
+
+* **Model yang didukung:** Ketika permintaan berjalan dengan kecepatan cepat, `usage.speed` bernilai `"fast"`.
+* **Model yang tidak didukung:** Permintaan ke [model yang tidak mendukung mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) akan mengembalikan error.
+* **Batas atau kapasitas terlampaui:** Permintaan yang melampaui batas laju, batas ramp, atau kapasitas mode cepat akan mengembalikan error `429` atau `529`.
+* **Claude Opus 4.6 dengan header beta:** Claude Opus 4.6 tidak mendukung mode cepat. Alih-alih mengembalikan error, permintaan dengan header beta `fast-mode-2026-02-01` berhasil, tetapi berjalan dengan kecepatan standar dan `usage.speed` menampilkan `"standard"`. Di Claude Models on Google Cloud (Anthropic managed), permintaan tersebut mengembalikan error `400` bahkan dengan header tersebut.
+
 Untuk melacak penggunaan dan biaya mode cepat di seluruh organisasi Anda, lihat [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api).
 
 ## Percobaan ulang dan fallback
 
 ### Percobaan ulang otomatis
 
-SDK secara otomatis mencoba ulang error `429` mode cepat hingga dua kali secara default (dapat dikonfigurasi dengan `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`)), dengan menunggu jeda yang ditentukan di header `retry-after` sebelum setiap percobaan ulang. Karena mode cepat menggunakan pengisian ulang token secara berkelanjutan, jeda `retry-after` biasanya singkat dan permintaan berhasil setelah kapasitas tersedia.
+SDK secara otomatis mencoba ulang error `429` mode cepat hingga dua kali secara default (dapat dikonfigurasi dengan `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`)). Sebelum setiap percobaan ulang, SDK menunggu jeda yang ditentukan di header `retry-after`. Karena batas laju mode cepat menggunakan pengisian ulang token secara berkelanjutan, jeda `retry-after`-nya biasanya singkat dan permintaan berhasil setelah kapasitas tersedia.
 
 ### Fallback ke kecepatan standar
 
@@ -395,6 +401,8 @@ Jika Anda lebih suka beralih ke kecepatan standar daripada menunggu kapasitas mo
 <Note>
   Beralih dari kecepatan cepat ke standar mengakibatkan cache miss pada [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching). Permintaan dengan kecepatan berbeda tidak berbagi prefiks yang di-cache.
 </Note>
+
+Jika Claude menolak permintaan mode cepat, [Fallback untuk permintaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#falling-back-from-fast-mode) menunjukkan cara melakukan fallback dengan kecepatan standar.
 
 Karena mengatur `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`) ke `0` juga menonaktifkan percobaan ulang untuk error sementara lainnya (overloaded, error server internal), contoh berikut mengirim ulang permintaan setelah error tersebut.
 
@@ -698,7 +706,7 @@ Harga mode cepat dihitung sebagai pengali dari tarif standar di seluruh “conte
 | Claude Fable 5.2 | $16 USD / MTok | $80 USD / MTok |
 | Claude Mythos 5.2 | $16 USD / MTok | $80 USD / MTok |
 | Claude Opus 5.5 | $8 USD / MTok | $40 USD / MTok |
-| Claude Opus 5 / Claude Opus 4.8 | $10 USD / MTok | $50 USD / MTok |
+| Claude Opus 5 | $10 USD / MTok | $50 USD / MTok |
 
 Harga mode cepat digabungkan dengan pengubah harga lainnya:
 
@@ -709,11 +717,11 @@ Untuk detail harga lengkap, lihat halaman [Harga](https://platform.claude.com/do
 
 ## Ketersediaan
 
-Mode cepat tersedia atau dalam pratinjau riset atau tidak digunakan lagi di model tertentu dan layak untuk retensi data nol dan kesiapan HIPAA.
+Mode cepat tersedia atau dalam pratinjau riset di model tertentu dan layak untuk retensi data nol dan kesiapan HIPAA.
 
 ### Dukungan API
 
-Mode cepat hanya tersedia pada model-model berikut. Jika Anda menggunakan mode cepat pada model sebelumnya, [migrasikan ke model yang mendukung mode cepat](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide).
+Mode cepat hanya tersedia pada model-model berikut. Jika model Anda tidak mendukung mode cepat, Anda dapat bermigrasi ke model yang mendukungnya, seperti Claude Opus 5.5. Lihat [panduan migrasi Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide).
 
 Untuk mengakses mode cepat pada Claude Opus 5, hubungi manajer akun Anda atau [bergabunglah dengan daftar tunggu](https://claude.com/fast-mode).
 
@@ -729,10 +737,8 @@ Untuk mengakses mode cepat pada Claude Opus 5, hubungi manajer akun Anda atau [b
 | Tersedia | Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) |
 | Tersedia<sup>1</sup> | [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) | [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) |
 | Pratinjau riset | Claude API | [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) |
-| Tidak digunakan lagi<sup>2</sup> | Claude API | [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview) |
 
 1. Di Microsoft Foundry, mode cepat memiliki ID model tersendiri yang diakhiri dengan `-fast`. Kirim permintaan ke deployment model mode cepat, dan jangan sertakan `speed`.
-2. Tanggal penghapusan: 30 November 2026. Setelah penghapusan, permintaan ke `claude-opus-4-8` dengan `speed: "fast"` akan mengembalikan error. Untuk terus menggunakan mode cepat, migrasikan ke Claude Opus 5.5. Lihat [Migrasi ke Claude Opus 5.5 dari Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#migrating-from-claude-opus-4-8).
 
 #### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
 
@@ -743,9 +749,6 @@ Untuk mengakses mode cepat pada Claude Opus 5, hubungi manajer akun Anda atau [b
 | ----- | ----- | ----- |
 | Tersedia | Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) |
 | Pratinjau riset | Claude API | [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) |
-| Tidak digunakan lagi<sup>1</sup> | Claude API | [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview) |
-
-1. Tanggal penghapusan: 30 November 2026. Setelah penghapusan, permintaan ke `claude-opus-4-8` dengan `speed: "fast"` akan mengembalikan error. Untuk terus menggunakan mode cepat, migrasikan ke Claude Opus 5.5. Lihat [Migrasi ke Claude Opus 5.5 dari Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#migrating-from-claude-opus-4-8).
 
 ### Header beta yang diperlukan
 
@@ -753,9 +756,9 @@ Untuk mengakses mode cepat pada Claude Opus 5, hubungi manajer akun Anda atau [b
 
 Header beta memungkinkan Anda mengakses fitur eksperimental dan kemampuan model baru sebelum menjadi bagian dari API standar.
 
-| Header | Model |
-| ----- | ----- |
-| `fast-mode-2026-02-01` | [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview) |
+| Header | API | Model |
+| ----- | ----- | ----- |
+| `fast-mode-2026-02-01` | [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) |
 
 ### Penanganan data
 

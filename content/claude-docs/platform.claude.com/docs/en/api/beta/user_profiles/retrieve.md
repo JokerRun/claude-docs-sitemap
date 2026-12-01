@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/retrieve
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: c15fbee683a72b3b47eac2dd45847fb08017ec857726c4b10d2fb9a89e6b5e78
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: feae1910a520f4cb0a31e36a1f270203a7eac9dec4a8b96c0218145f71be492c
 ---
 
 ---
@@ -133,6 +133,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

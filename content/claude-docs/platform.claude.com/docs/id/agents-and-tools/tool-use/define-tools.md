@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: a51fead09d16a626ad79c6a2765eff4e986816fe804fd1f4c6a102ad297b0c86
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: c10391835c1bddfffb25fa1c98541fdc75351a1c53425e45d2416bfd17d819c5
 ---
 
 ---
@@ -30,7 +30,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 2d07f00e705a86e584b2030a4a594044650a67629a7688c3fcb118717c61da04
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 039c73d1ed6f9255195f6ee24116134658d664764b7c390c696912264ed43afe
 ---
 
 ---
@@ -31,7 +31,7 @@ Jika Anda memiliki diskon yang sudah ada, hubungi perwakilan akun Anthropic atau
     2. Klik **Subscribe** dan selesaikan alur pembelian.
     3. Kembali ke listing dan klik **Manage on Console**. Ini akan membuka halaman Claude di Google Cloud console.
 
-    Untuk kembali ke halaman Claude nanti, pilih proyek Anda di Google Cloud console. Lalu buka **Agent Platform > Models > Claude Platform** dan pilih **Anthropic managed**.
+    Untuk kembali nanti, buka [halaman Claude di Google Cloud console](https://console.cloud.google.com/agent-platform/claude-platform). Pilih proyek Anda. Lalu, pilih **Anthropic managed**.
   </Step>
 
   <Step title="Mengaktifkan layanan">
@@ -184,8 +184,8 @@ Instal paket yang menyediakan klien tersebut:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.14.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.14.0")
+        implementation("com.anthropic:anthropic-java:3.15.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.15.0")
         ```
       </Tab>
 
@@ -194,12 +194,12 @@ Instal paket yang menyediakan klien tersebut:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.14.0</version>
+            <version>3.15.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.14.0</version>
+            <version>3.15.0</version>
         </dependency>
         ```
       </Tab>
@@ -413,7 +413,7 @@ Untuk memanggil API melalui HTTP mentah, kirim token akses dari Application Defa
 
 ### ID model API
 
-Claude Models on Google Cloud (Anthropic managed) menggunakan ID model yang sama dengan Claude API. Model yang tersedia mencakup yang berikut:
+Claude Models on Google Cloud (Anthropic managed) menggunakan ID model yang sama dengan Claude API. Layanan ini menawarkan model-model berikut:
 
 | Model | Model ID |
 | :---- | :---- |
@@ -432,13 +432,12 @@ Claude Models on Google Cloud (Anthropic managed) menggunakan ID model yang sama
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` |
 | Claude Sonnet 5 | `claude-sonnet-5` |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |
-| Claude Sonnet 4.5 ([deprecated](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | `claude-sonnet-4-5-20250929` |
 | Claude Haiku 5.5 | `claude-haiku-5-5` |
 | Claude Haiku 4.5 | `claude-haiku-4-5-20251001` |
 
 Claude Models on Google Cloud (Anthropic managed) mengikuti jadwal siklus hidup Claude API. Untuk tanggal-tanggalnya, lihat [Penghentian model](https://platform.claude.com/docs/id/about-claude/model-deprecations). Untuk membandingkan model, lihat [Ikhtisar model](https://platform.claude.com/docs/id/models/overview).
 
-Di Claude Models on Google Cloud (Anthropic managed), permintaan untuk model yang tidak tersedia bagi organisasi Anthropic Anda akan mengembalikan error. Pesan error-nya berbunyi `Model {model} is not available for this organization's inference configuration.`
+Permintaan untuk model yang tidak dapat diakses oleh organisasi Anthropic Anda akan mengembalikan [404 `not_found_error`](https://platform.claude.com/docs/id/api/errors#http-errors).
 
 ## Resolusi proyek, lokasi, dan workspace
 
@@ -540,7 +539,8 @@ Bagian-bagian berikut mencantumkan fitur yang tersedia di Claude Models on Googl
 
 * **[Fitur Messages API](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#messages-api-features):** Kemampuan model, alat, manajemen konteks, file, dan skill
 * **[Fitur Claude Managed Agents](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#claude-managed-agents):** Agen, sesi, sandbox, dan deployment terjadwal
-* **[Administrasi dan kepatuhan](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#administration-and-compliance):** Workspace, profil pengguna, laporan penggunaan dan biaya, pengaturan Compliance API, kunci enkripsi, dan Zero Data Retention
+* **[Claude Code](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#claude-code):** Penyiapan dan ketersediaan fitur
+* **[Administrasi dan kepatuhan](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#administration-and-compliance):** Workspace, profil pengguna, laporan penggunaan dan biaya, batas laju, pengaturan Compliance API dan Activity Feed, kunci enkripsi, dan zero data retention
 
 Untuk fitur yang tidak didukung, lihat bagian [Fitur yang tidak didukung](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#features-not-supported). Jika tidak ada satu pun dari bagian ini yang mencantumkan fitur yang Anda butuhkan, tanyakan kepada perwakilan akun Anthropic Anda apakah fitur tersebut tersedia.
 
@@ -655,19 +655,25 @@ Untuk menghentikan sesi yang sedang berjalan, ikuti langkah-langkah berikut:
 
 Ketika Anda menghapus pengguna atau merotasi akun layanan, tinjau sesi dan deployment yang dibuat oleh identitas tersebut.
 
+### Claude Code
+
+Anda dapat menggunakan Claude Code dengan proyek Google Cloud Anda. Untuk langkah-langkah penyiapan dan ketersediaan fitur, lihat [Claude Code dengan Claude Models on Google Cloud (Anthropic managed)](https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed).
+
 ### Administrasi dan kepatuhan
 
 Hal-hal berikut juga tersedia di Claude Models on Google Cloud (Anthropic managed):
 
-* [Workspace](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#workspaces)
+* [Workspace](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#workspaces), di Claude Console dan melalui [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api#cloud-platforms)
 * [Profil pengguna untuk atribusi pelanggan akhir](https://platform.claude.com/docs/id/manage-claude/user-profiles)
 * [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) (beta)
 * [API Penggunaan dan Biaya](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) (lama), hanya endpoint penggunaan
+* [Rate Limits API](https://platform.claude.com/docs/id/manage-claude/rate-limits-api), untuk membaca batas
 * [Pengaturan Compliance API](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#compliance-api) di Claude Console
+* [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) melalui API (lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access))
 * [Kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek) (CMEK), dengan kunci Google Cloud KMS
-* [Zero Data Retention](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#data-retention) (retensi data nol), atau ZDR, berdasarkan permintaan
+* [Zero data retention](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#data-retention) (retensi data nol), atau ZDR, berdasarkan permintaan
 
-Endpoint penggunaan dan biaya menggunakan [base URL tanpa workspace](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests). Dari tiga [peran IAM](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) yang telah ditentukan sebelumnya, hanya `roles/claude.admin` yang mengizinkan panggilan ini.
+Endpoint workspace, penggunaan, biaya, dan batas laju serta Activity Feed menggunakan [base URL tanpa workspace](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests). Dari tiga [peran IAM](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) yang telah ditentukan sebelumnya, hanya `roles/claude.admin` yang mengizinkan panggilan penggunaan dan biaya.
 
 #### Compliance API
 
@@ -712,6 +718,8 @@ Ukuran “context window” (jendela konteks) di Claude Models on Google Cloud (
 Anthropic mengelola “rate limit” (batas laju) untuk Claude Models on Google Cloud (Anthropic managed). Untuk cara batas laju diukur dan dilaporkan, lihat [Batas laju](https://platform.claude.com/docs/id/api/rate-limits).
 
 Untuk melihat batas laju organisasi Anda, [buka Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console) dan buka [Batas laju di Claude Console](https://platform.claude.com/usage/limits) (`platform.claude.com/usage/limits`). Badge di halaman tersebut menampilkan **Tingkat Custom** untuk setiap organisasi di Claude Models on Google Cloud (Anthropic managed), apa pun [tingkat penggunaannya](https://platform.claude.com/docs/id/api/rate-limits#about-rate-limits).
+
+Untuk membaca batas Anda dari kode, gunakan [Rate Limits API](https://platform.claude.com/docs/id/manage-claude/rate-limits-api).
 
 Untuk meminta batas yang lebih tinggi, gunakan formulir di Claude Console:
 
@@ -759,7 +767,9 @@ Pengaturan ZDR pada organisasi Anthropic lain tidak berlaku untuk organisasi And
 
 ### Pemantauan dan logging
 
-[Cloud Audit Logs](https://cloud.google.com/logging/docs/audit) mencatat aktivitas API untuk Claude Models on Google Cloud (Anthropic managed) di proyek Anda. Entri muncul di bawah layanan `claude.googleapis.com`. Setiap rute API termasuk dalam salah satu dari dua jenis log:
+[Cloud Audit Logs](https://cloud.google.com/logging/docs/audit) mencatat aktivitas API untuk Claude Models on Google Cloud (Anthropic managed) di proyek Anda. Entri muncul di bawah layanan `claude.googleapis.com`. Entri tersebut hanya mencakup permintaan yang melewati layanan tersebut. Entri tersebut menunjukkan kapan seseorang membuka Claude Console (di log Admin Activity), tetapi dapat melewatkan apa yang terjadi setelahnya. Untuk mencatat perubahan yang dibuat di Claude Console, [aktifkan Compliance API](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#compliance-api) dan baca [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed)-nya.
+
+Setiap rute API termasuk dalam salah satu dari dua jenis log:
 
 * **Log Data Access:** Log ini mencakup sebagian besar rute, termasuk pesan, batch, file, skill, model, dan sumber daya Claude Managed Agents seperti vault kredensial. Log ini nonaktif secara default.
 * **Log Admin Activity:** Log ini mencakup rute kunci enkripsi dan beberapa [rute tingkat organisasi](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) lain yang tidak dicantumkan di halaman izin IAM. Log Admin Activity selalu aktif.

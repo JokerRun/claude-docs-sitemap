@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: bc4ab5d8615891e9d9bf8fa874bb983aa18b3f409155301339673bbdceed6992
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 4d4f12a7167f28119300fd24e15ef4833d21ff3efc6893cfd877f935b3cb8ef1
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable

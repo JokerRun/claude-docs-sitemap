@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/onboarding
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 48b3c6d62dcd09ef1f34855a016493f0d795b070b53c4b2b33531a55c099a4af
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 9860207717e80fa7b4b31b17d563d2386431889011b53323bf9c65f3a8f6cd00
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: a1016bbbb7eeec98a797dfff09933733aa2d92324e4630ce9dfc2c129c50aa70
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 39a53cb5aa08aa821870ac582e61db36104b152a7b373acc5acd4b006ef1c6c1
 ---
 
 ---
@@ -31,7 +31,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API:
       availability: beta

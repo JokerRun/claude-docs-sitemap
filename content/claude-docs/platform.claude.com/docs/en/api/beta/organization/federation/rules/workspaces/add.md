@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/workspaces/add
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: f0819aaa50f7eb170f87476c79068dfab4db4a8816b0513dbb93576b8d6a2e53
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 04a9564e5458dba8d8187c023ea9b1ec55220869f87bf7ae7261222689e90211
 ---
 
 ---
@@ -143,6 +143,8 @@ other scopes require a Console session.
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -239,7 +241,7 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }'
 ```
 

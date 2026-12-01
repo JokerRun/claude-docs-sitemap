@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/targets/list
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 0f984d4da0a01b5f9771eb938fe7b085c77ffc39ad90b7a73cc9bcfcd91b72dc
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: ef95185b6a05b500473b19ceb16ee5f820b46655de259ed7814bf7dd5c202fd7
 ---
 
 ---
@@ -143,6 +143,8 @@ List the Slack channels and Slack workspaces a Bundle is attached to, newest fir
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/overview
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 2b3c7612e162b8634e4e934edf6897c7c5820a397d0581d1d0cc60f3bf00345a
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 605c652c37c27e797edffe79a1e5fe150438f43cd9eba30aba39ddd3caed5e29
 ---
 
 ---
@@ -34,7 +34,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: research-preview
 ---
@@ -151,7 +150,7 @@ Memilih di antaranya:
 
 * **Autentikasi untuk setup**
 
-  * **Akses terprogram** (melalui Workload Identity Federation) saat Anda memiliki penyedia identitas OIDC seperti kluster Kubernetes, cloud IAM, atau SPIFFE
+  * **Akses terprogram** (melalui Workload Identity Federation) saat Anda memiliki penyedia identitas OIDC seperti klaster Kubernetes, cloud IAM, atau SPIFFE
   * **Kredensial manual** saat Anda tidak memilikinya, atau saat Anda sedang melakukan pengujian
 
 ## Menggunakan server MCP yang di-tunnel
@@ -174,7 +173,16 @@ Untuk prosedur lengkapnya, lihat [Menggunakan tunnel dalam agen](https://platfor
 
 ### Messages API
 
-Teruskan URL server MCP upstream dalam array `mcp_servers`, dengan cara yang sama seperti server MCP jarak jauh lainnya. Body permintaan dan header `anthropic-beta` mengikuti format [konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector) standar; hanya `url` yang spesifik untuk tunnel. Contoh berikut menggunakan header beta `mcp-client` dari konektor MCP, yang terpisah dari beta `mcp-tunnels` yang digunakan oleh [Tunnels API](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/reference). Buat permintaan di workspace tempat tunnel dibuat dengan menggunakan kunci API untuk workspace tersebut atau, jika kunci Anda tidak dibatasi pada workspace, dengan mengatur [header `anthropic-workspace-id`](https://platform.claude.com/docs/id/manage-claude/authentication#select-a-workspace) ke workspace tersebut.
+Teruskan URL server MCP upstream dalam array `mcp_servers`, dengan cara yang sama seperti server MCP jarak jauh lainnya. Body permintaan dan header `anthropic-beta` mengikuti format [konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector) standar; hanya `url` yang spesifik untuk tunnel. Contoh berikut menggunakan beta `mcp-client-2025-11-20` dari konektor MCP. [Tunnels API](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/reference#tunnels-api) menggunakan beta terpisah, yaitu `mcp-tunnels-2026-06-22`.
+
+Buat permintaan di workspace tempat Anda membuat tunnel. Permintaan menerima salah satu kredensial berikut:
+
+* Token masuk melalui CLI untuk workspace tersebut (lihat [Masuk melalui CLI](https://platform.claude.com/docs/id/manage-claude/authentication#sign-in-with-the-cli) di halaman Autentikasi)
+* Token Workload Identity Federation untuk workspace tersebut dengan cakupan `workspace:inference` atau `workspace:developer`
+* Kunci API pengembang yang dibatasi pada workspace tersebut
+* Kunci API pengembang yang dibatasi pada organisasi dengan [header `anthropic-workspace-id`](https://platform.claude.com/docs/id/manage-claude/api-keys#select-a-workspace) yang diatur ke workspace tersebut
+
+Cakupan `workspace:manage_tunnels` tidak memberikan akses ke Messages API.
 
 Host URL adalah `<subdomain>.<your-tunnel-domain>`. Path bergantung pada server MCP upstream Anda, bukan pada tunnel: transport `streamable-http` milik FastMCP melayani di `/mcp`, dan server lain mungkin menggunakan `/` atau path kustom (periksa dokumentasi server tersebut). Proxy meneruskan path tanpa mengubahnya.
 

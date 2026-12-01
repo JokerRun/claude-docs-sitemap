@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_group_default
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 10de4ec66071ead584202342dbf69affe8c8ef9d490da566599c6afa2bbf912e
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 41b9850a788c589a46fdc6ab3d04d6796d37936a7f9ee3d1681a6604a8ded3a0
 ---
 
 ---
@@ -131,6 +131,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -350,6 +352,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/mcp-connector
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: b4791644f0a97d24a9f6ac7913b2dba762637246c2aec6c097a281c989b0bd90
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: b629561c1937b123782b281c15b3f68c67069edf4e4156af087ce5bbcc7ef643
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

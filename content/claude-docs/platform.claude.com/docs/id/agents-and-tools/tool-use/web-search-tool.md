@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: d8855f0e4d3a713649c6c3f49ef15008bbba5751ccb2b0d1b82f54b15b5b08d7
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 156794a26bfeb258f6f265ba06e91cc5b82abcec79d691b01023d99a691643d0
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Claude Platform on AWS: stable

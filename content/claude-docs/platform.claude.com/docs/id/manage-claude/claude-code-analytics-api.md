@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/claude-code-analytics-api
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 4136af51c6463b7392b50e168b63fa0bef933fd132a60d0f1ee0ed2bcd9a0b02
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: f18446e186b746ec9196511d3cb22e3b2e6b15cbf3cb042a19e77d3181cbac1f
 ---
 
 ---
@@ -12,8 +12,10 @@ description: Akses analitik penggunaan Claude Code dan metrik produktivitas orga
 ---
 
 <Tip>
-  **Admin API tidak tersedia untuk organisasi pada paket Team claude.ai atau untuk akun Claude Console individu.** Jika perusahaan Anda juga memiliki organisasi Claude Console, Anda dapat menggunakan API tersebut dengan organisasi itu; lihat [Membuat kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys). Akun Console individu harus terlebih dahulu menyiapkan organisasi di halaman [Organisasi](https://platform.claude.com/settings/organization) (`platform.claude.com/settings/organization`) di Claude Console.
+  Admin API tidak tersedia untuk organisasi pada paket Team claude.ai, dan akun Claude Console individu tidak dapat membuat kunci Admin API.
 </Tip>
+
+Jika perusahaan Anda memiliki organisasi Claude Console, Anda dapat menggunakan Admin API dengan organisasi tersebut; lihat halaman [Kunci dan token Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys). Akun Console individu harus terlebih dahulu menyiapkan organisasi di halaman [Pengaturan organisasi](https://platform.claude.com/settings/organization) (`platform.claude.com/settings/organization`) di Claude Console.
 
 Claude Code Analytics Admin API menyediakan akses terprogram ke metrik penggunaan harian teragregasi untuk pengguna Claude Code, memungkinkan organisasi menganalisis produktivitas developer dan membangun dashboard kustom. API ini memberikan detail lebih banyak dibandingkan [dashboard Analytics](https://platform.claude.com/claude-code) dasar di Claude Console, tanpa kompleksitas integrasi OpenTelemetry.
 
@@ -26,8 +28,10 @@ API ini memungkinkan Anda untuk memantau, menganalisis, dan mengoptimalkan adops
 * **Justifikasi penggunaan:** Sediakan metrik untuk menjustifikasi dan memperluas adopsi Claude Code secara internal
 
 <Check>
-  **Kredensial Admin API diperlukan.** Endpoint ini merupakan bagian dari Admin API. Anda dapat mengaksesnya menggunakan [kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys), token OAuth dengan cakupan `org:admin`, atau kunci akun pribadi maupun akun layanan yang tidak dibatasi pada suatu workspace; kunci API workspace tidak dapat digunakan. Lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication) untuk detailnya.
+  **Kredensial Admin API diperlukan.** Endpoint ini merupakan bagian dari Admin API.
 </Check>
+
+Lakukan autentikasi dengan [kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys) atau token OAuth dengan cakupan `org:admin`. Anda juga dapat menggunakan kunci akun pribadi atau akun layanan yang dicakupkan ke organisasi. Kunci akun pribadi atau akun layanan memiliki izin dari pengguna atau akun layanannya. Kunci yang dicakupkan ke satu workspace, termasuk kunci workspace, tidak dapat digunakan. Lihat bagian [Autentikasi](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication) di halaman Admin API.
 
 <Note>
   Claude Code Analytics API tersedia di Claude API. Jika Anda menggunakan Claude Platform on AWS, lihat penggunaan Claude Code di halaman **Penggunaan** di Claude Console sebagai gantinya.
@@ -277,7 +281,7 @@ API ini hanya melacak penggunaan Claude Code pada Claude API.
 
 ### Berapa biaya untuk menggunakan API ini?
 
-Claude Code Analytics API gratis digunakan untuk semua organisasi yang memiliki akses ke Admin API.
+Panggilan ke Claude Code Analytics API gratis.
 
 ### Bagaimana cara menghitung tingkat penerimaan alat?
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-operations
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 14dc2667f1e688721a70e47204c3632fc06c8924e98f4494c88943cdcc0e1386
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 4d649361a1251707ed9ab2520cc28df46beb5220d156145c964239360f80d2ed
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta
@@ -47,6 +46,8 @@ featureMetadata:
 ---
 
 Panggilan statistik antrean dan penghentian di halaman ini dijalankan dari alat pemantauan atau operasional Anda, diautentikasi dengan kunci API organisasi Anda. Helper worker menangani loop klaim dan keep-alive, sehingga Anda tidak memanggil endpoint tersebut secara langsung.
+
+Untuk kredensial yang menggantikan kunci API organisasi dan kunci lingkungan di platform cloud, lihat [Autentikasi worker di platform cloud](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes#worker-authentication-on-cloud-platforms).
 
 <Warning>
   Endpoint statistik antrean dan penghentian menerima kunci API organisasi Anda atau kunci lingkungan. Panggil endpoint ini dari luar host worker dengan kunci API organisasi Anda. Menetapkan `ANTHROPIC_API_KEY` pada host worker akan mengekspos kredensial berlingkup organisasi ke panggilan alat agen.
@@ -355,7 +356,10 @@ Jika worker di-kill sebelum teardown-nya berjalan, setiap suntingan memori yang 
 
 ### Worker tidak terhubung
 
-Jika `workers_polling` (java, php: `workersPolling`; csharp, go: `WorkersPolling`) tetap bernilai 0, worker tidak menjangkau antrean. Pastikan `ANTHROPIC_ENVIRONMENT_KEY` dan `ANTHROPIC_ENVIRONMENT_ID` telah ditetapkan pada host worker.
+Jika `workers_polling` (java, php: `workersPolling`; csharp, go: `WorkersPolling`) tetap bernilai 0, periksa setiap kasus yang berlaku untuk worker Anda:
+
+* **Worker dengan kunci lingkungan:** Pastikan `ANTHROPIC_ENVIRONMENT_KEY` dan `ANTHROPIC_ENVIRONMENT_ID` telah ditetapkan pada host worker.
+* **Worker yang Anda tulis sendiri:** Pastikan worker tersebut mengirimkan header `Anthropic-Worker-ID` saat [melakukan polling untuk pekerjaan](https://platform.claude.com/docs/id/api/beta/environments/work/poll). Jumlah tersebut hanya mencakup worker yang mengirimkan header ini.
 
 ### Sesi tetap dalam antrean
 

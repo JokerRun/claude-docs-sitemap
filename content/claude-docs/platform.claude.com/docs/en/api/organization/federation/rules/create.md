@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/federation/rules/create
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 99dd3ad8a26fc8108a9c3391e009edb1d935a29f90cc895d2cdcfd935117f176
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 924f0d7284ef2a831ca0612f8d48e699c9f30309bf18305621f32379bd49007d
 ---
 
 ---
@@ -288,7 +288,7 @@ curl https://api.anthropic.com/v1/organizations/federation_rules \
             "service_account_id": "svac_01SDCCSbTxrXDpWc1phhtcfK",
             "type": "service_account"
           },
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }'
 ```
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/migration
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 58ed947607ed53114780effa0f90c91a46d65d3aaaf356e5129a9590d58cb282
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 7b4e4578319e44e245ef07cca986bee226fd52f1baf057710251628553389fc4
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

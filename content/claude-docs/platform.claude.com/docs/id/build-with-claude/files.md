@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/files
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 4cecd736a894c21ca66cbab28707626c66bb22f0e186de861c71b0b9700ead42
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 1b428879a08d8d459d0b63b1f55d6c85cfdad0074958580d60df99d60e514111
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Claude Platform on AWS: stable
@@ -66,6 +65,13 @@ Files API menyediakan pendekatan buat-sekali, gunakan-berkali-kali untuk bekerja
 </Warning>
 
 Jika Anda membangun aplikasi “multitenant” (multi-penyewa) di atas Files API, buat [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces) terpisah untuk setiap tenant. Workspace adalah batas isolasi untuk file, sehingga satu workspace untuk setiap tenant memberikan isolasi ketat bagi data tenant tersebut dari setiap tenant lainnya. Setiap organisasi dapat memiliki hingga 1.000 workspace secara default. Hubungi tim akun Anda jika Anda membutuhkan lebih banyak.
+
+Di platform berikut, IAM penyedia cloud Anda mengontrol akses ke workspace:
+
+* **Claude Platform on AWS:** Kebijakan IAM dapat menyebutkan workspace tertentu untuk memberikan atau menolak akses ke workspace tersebut.
+* **Claude Models on Google Cloud (Anthropic managed):** Peran IAM berlaku untuk setiap workspace dalam proyek Google Cloud. Workspace dalam satu proyek tidak membatasi siapa yang dapat membaca, menggunakan, atau mengelola sumber dayanya.
+
+Sebelum Anda mengandalkan workspace untuk memisahkan tenant di platform-platform ini, baca [Akses di platform cloud](https://platform.claude.com/docs/id/manage-claude/workspaces#access-on-cloud-platforms).
 
 ## Cara menggunakan Files API
 
@@ -1035,7 +1041,22 @@ Menghapus file yang kedaluwarsa dengan `DELETE /v1/files/{file_id}` akan menghap
 
 ### Pencatatan audit
 
-Jika organisasi Anda telah mengaktifkan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api), [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed)-nya mencatat operasi Files API yang dilakukan dengan kunci API Claude atau dari Claude Console: setiap unggahan (`POST /v1/files`), unduhan konten (`GET /v1/files/{file_id}/content`), dan penghapusan (`DELETE /v1/files/{file_id}`) muncul sebagai aktivitas `platform_file_uploaded`, `platform_file_content_downloaded`, atau `platform_file_deleted`. Mendaftar file dan mengambil metadata file tidak dicatat. Operasi yang terjadi saat Compliance API nonaktif tidak dicatat dan tidak dapat dipulihkan kemudian, jadi [siapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access) sebelum Anda mengandalkan jejak audit ini. Di [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#monitoring-and-logging), audit operasi file dengan data event AWS CloudTrail sebagai gantinya.
+Tempat Anda mengaudit permintaan Files API bergantung pada cara Anda membuatnya.
+
+Ketika [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) aktif untuk organisasi Anda, [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed)-nya mencatat operasi berikut yang dilakukan dengan kunci API Claude atau dari Claude Console:
+
+| Operasi | Permintaan | Jenis aktivitas |
+| ----- | ----- | ----- |
+| Unggahan | `POST /v1/files` | `platform_file_uploaded` |
+| Unduhan konten | `GET /v1/files/{file_id}/content` | `platform_file_content_downloaded` |
+| Penghapusan | `DELETE /v1/files/{file_id}` | `platform_file_deleted` |
+
+Activity Feed tidak mencatat pengambilan daftar file atau pengambilan metadata file. Activity Feed juga tidak mencatat operasi yang terjadi saat Compliance API nonaktif, dan Anda tidak dapat memulihkan catatan tersebut kemudian. Sebelum Anda mengandalkan jejak audit ini, aktifkan Compliance API. [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access) menjelaskan siapa yang dapat melakukannya.
+
+Pada platform berikut, aktifkan log penyedia cloud untuk mengaudit permintaan Files API:
+
+* **[Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#monitoring-and-logging):** Data events AWS CloudTrail.
+* **[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#monitoring-and-logging):** log Data Access di Cloud Audit Logs. Log ini dapat melewatkan tindakan di Claude Console. Untuk tindakan tersebut, aktifkan Compliance API dan gunakan Activity Feed-nya.
 
 ## Migrasi dari `files-api-2025-04-14`
 

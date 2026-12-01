@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/token-counting
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: d11d41dc7f0ed45b305878b9ee246040ba5a01315457ec859316233fe623fd72
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 629dc8aa98413558c03c32ec31025055945a1b12c34075c0c217a29f9f773f34
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable

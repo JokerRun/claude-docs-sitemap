@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: f8c36fcb0eebea7d03ed27b9883b3cb279ef3642dfda390ae295c8f62f01fc59
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: ffa55b1c5316fae99f3d887220ceb8f640d5bf91e076cccb1617fcd5fb664262
 ---
 
 ---
@@ -310,7 +310,7 @@ Penggunaan browser berjalan sebagai loop agen di aplikasi Anda: Claude mengembal
 
   <Step title="Jalankan panggilan secara berurutan dan kembalikan hasilnya">
     * Iterasi setiap blok `tool_use` di `response.content` (jangan berasumsi hanya ada satu) dan jalankan secara berurutan, sesuai urutan kemunculannya, karena panggilan berikutnya biasanya bergantung pada panggilan sebelumnya.
-    * Kembalikan satu `tool_result` untuk setiap blok dalam pesan `user` baru, dicocokkan dengan `tool_use_id`, dan gemakan `"toolset_name": "browser"` pada masing-masing. Jawab setiap panggilan, atau permintaan berikutnya akan ditolak.
+    * Kembalikan satu `tool_result` untuk setiap blok dalam pesan `user` baru, dicocokkan dengan `tool_use_id`, dan gemakan `toolset_name` setiap blok pada hasilnya. Jawab setiap panggilan, atau API akan menolak permintaan berikutnya.
     * Jika panggilan gagal, kembalikan `is_error: true` dengan deskripsi teks untuk blok tersebut, lalu terapkan aturan penghentian di [Tindakan batch](https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool#batch-actions) ke setiap blok berikutnya dalam giliran tersebut.
   </Step>
 
@@ -1583,13 +1583,13 @@ API memvalidasi entri toolset serta setiap blok `tool_use` dan `tool_result` ang
 
 ## Harga dan retensi data
 
-Penggunaan browser mengikuti [harga penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview#pricing) standar. Saat menggunakan alat penggunaan browser:
+Penggunaan browser mengikuti [harga penggunaan alat standar dalam ikhtisar penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview#pricing). Saat menggunakan alat penggunaan browser:
 
-**Overhead definisi toolset:** Mendeklarasikan `browser_toolset_20260801` dengan anggota default-nya menambahkan sekitar 6.600 token input ke sebuah permintaan (sekitar 6.670 pada Claude Sonnet 5 dan sekitar 6.610 pada model lain yang didukung), yang mencakup definisi alat anggota dan prompt sistem penggunaan alat. Mengaktifkan keempat anggota opsional menambahkan sekitar 880 token, dan menonaktifkan anggota dengan `configs` mengurangi jumlahnya. Jumlah pasti untuk sebuah permintaan dilaporkan dalam `usage` respons, dan Anda dapat memperkirakannya terlebih dahulu dengan [endpoint penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting).
+**Overhead definisi toolset:** Mendeklarasikan `browser_toolset_20260801` dengan anggota default-nya menambahkan sekitar 6.600 token input ke sebuah permintaan: sekitar 6.670 pada Claude Sonnet 5 dan sekitar 6.610 pada model lain yang didukung. Token ini mencakup definisi alat anggota dan prompt sistem penggunaan alat. Mengaktifkan keempat anggota opsional menambahkan sekitar 880 token, dan menonaktifkan anggota dengan `configs` mengurangi jumlahnya. `usage` respons melaporkan jumlah pasti untuk sebuah permintaan, dan Anda dapat memperkirakannya terlebih dahulu dengan [endpoint penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting).
 
 **Konsumsi token tambahan:**
 
-* Gambar tangkapan layar dan zoom yang dikembalikan dalam hasil alat, ditagih sebagai input gambar (lihat [Harga Vision](https://platform.claude.com/docs/id/build-with-claude/vision#evaluate-image-size))
+* Gambar tangkapan layar dan zoom yang dikembalikan dalam hasil alat, ditagih sebagai input gambar (lihat [Resolusi dan biaya token](https://platform.claude.com/docs/id/build-with-claude/vision#evaluate-image-size))
 * Hasil alat berupa teks yang dikembalikan ke Claude, seperti pohon aksesibilitas, teks halaman, dan entri konsol atau jaringan
 
 <Note>

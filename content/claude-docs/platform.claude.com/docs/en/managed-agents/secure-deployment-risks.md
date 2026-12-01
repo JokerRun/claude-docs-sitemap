@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/secure-deployment-risks
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 0144dddc51ddba52c74392dfd8f60c45fabeb7ac31e55dec1fec22a1d574d7fa
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 436ae18cd36a0b6039227c82adb1be105ecb44bef27ee8ad03868512807f48de
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

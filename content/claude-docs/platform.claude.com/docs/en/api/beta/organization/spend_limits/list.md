@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/spend_limits/list
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 0cb84a0ec9d484f77ec5412178acb5da665c01471282cfdc5abc1456d034e055
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 9e3c9f464232d8a69554dbd4c017e235d11f15c8cf5dccf11811b7affe129c38
 ---
 
 ---
@@ -168,6 +168,8 @@ come in a fixed order that is not creation order.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

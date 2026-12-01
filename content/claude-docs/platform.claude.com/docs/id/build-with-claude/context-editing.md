@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/context-editing
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: dbf510e583f5c927c397d4e466339c5f76a63f11c3d5eb4fc8e8f08a0fec1754
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: c036861297253dbf22a8b8a4a8d2ac53b04ff367e1c566e6f9e5d967c1be6cbd
 ---
 
 ---
@@ -34,7 +34,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Amazon Bedrock: beta

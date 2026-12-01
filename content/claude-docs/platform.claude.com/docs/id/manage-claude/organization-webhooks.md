@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/organization-webhooks
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: d18ff6b347212ed8334362427e3b85d72b78bd793259f5c0b9904798c1f132f6
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 00cbbaed07710f32809804c955c6e6513bff2628ec2e7508ddac34e601030cd0
 ---
 
 ---
@@ -36,9 +36,9 @@ Anda memerlukan hal-hal berikut:
 
   * [Kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys).
   * [Token bearer OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan scope `org:admin`.
-  * [Kunci pribadi atau kunci akun layanan](https://platform.claude.com/docs/id/manage-claude/authentication#key-types) yang tidak dibatasi pada sebuah workspace.
+  * [Kunci pribadi atau kunci akun layanan](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) yang cakupannya adalah organisasi.
 
-Dengan kunci Admin API, Anda dapat membuat setiap permintaan di [Mengelola endpoint](https://platform.claude.com/docs/id/manage-claude/organization-webhooks#manage-endpoints). Dengan token `org:admin`, Anda dapat membuat permintaan yang sama. Jika token tersebut terikat pada workspace selain [workspace default](https://platform.claude.com/docs/id/manage-claude/workspaces#how-workspaces-work) organisasi Anda, Anda tidak dapat membuat satu pun permintaan tersebut. Dengan kunci pribadi atau kunci akun layanan, permintaan yang dapat Anda buat bergantung pada [peran organisasi](https://platform.claude.com/docs/id/manage-claude/admin-api#organization-roles-and-permissions) akun tersebut:
+Dengan kunci Admin API, Anda dapat membuat setiap permintaan di [Mengelola endpoint](https://platform.claude.com/docs/id/manage-claude/organization-webhooks#manage-endpoints). Token `org:admin` yang terikat pada workspace selain [workspace default](https://platform.claude.com/docs/id/manage-claude/workspaces#how-workspaces-work) organisasi Anda tidak dapat membuat satu pun permintaan tersebut. Dengan token `org:admin` lainnya, kunci pribadi, atau kunci akun layanan, permintaan yang dapat Anda buat bergantung pada [peran organisasi](https://platform.claude.com/docs/id/manage-claude/admin-api#organization-roles-and-permissions) akun tersebut:
 
 * Untuk menampilkan daftar atau mendapatkan endpoint webhook: `developer` atau `admin`
 * Untuk membuat, memperbarui, atau menghapus endpoint webhook, atau untuk mengganti signing secret: `admin`
@@ -48,7 +48,7 @@ Dengan kunci Admin API, Anda dapat membuat setiap permintaan di [Mengelola endpo
 Sebuah endpoint menerima jenis event yang Anda cantumkan di [`enabled_events`](https://platform.claude.com/docs/id/manage-claude/organization-webhooks#endpoint-fields)-nya saat Anda [membuat atau memperbaruinya](https://platform.claude.com/docs/id/manage-claude/organization-webhooks#manage-endpoints). Halaman ini membahas kelompok jenis event berikut:
 
 * [Event profil pengguna](https://platform.claude.com/docs/id/manage-claude/organization-webhooks#user-profile-events): Anthropic membatasi atau memblokir salah satu [profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles) Anda, atau pembatasan atau pemblokiran tersebut berakhir.
-* [Event kunci enkripsi](https://platform.claude.com/docs/id/manage-claude/organization-webhooks#encryption-key-events): “key management service” (layanan manajemen kunci), atau KMS, Anda terus menolak salah satu kunci enkripsi yang dikelola pelanggan Anda, atau kunci tersebut berfungsi kembali.
+* [Event kunci enkripsi](https://platform.claude.com/docs/id/manage-claude/organization-webhooks#encryption-key-events): “key management service” (layanan manajemen kunci) Anda, atau KMS, terus menolak salah satu kunci enkripsi yang dikelola pelanggan Anda, atau kunci tersebut berfungsi kembali.
 * [Event penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/organization-webhooks#customer-owned-storage-events): salah satu bucket Anda gagal dalam pemeriksaan harian Anthropic, atau kembali lolos pemeriksaan tersebut.
 
 Untuk jenis event lainnya, lihat `enabled_events` di [referensi API untuk membuat endpoint](https://platform.claude.com/docs/id/api/beta/organization/webhooks/create).
@@ -166,7 +166,7 @@ Dalam kasus-kasus berikut, Anda mungkin melewatkan salah satu atau kedua event:
 | Tidak ada permintaan yang menggunakan kunci dalam sekitar satu hari sejak penolakan terakhir | `external_key.recovered`, karena Anthropic berhenti menunggu keberhasilan |
 | KMS Anda mengalami gangguan atau timeout | Kedua event, karena gangguan bukanlah penolakan |
 | Kunci di beberapa organisasi mulai gagal pada waktu yang hampir bersamaan | Kedua event dan email-emailnya, karena penyebabnya mungkin Anthropic atau penyedia cloud |
-| [Kunci workspace default Anda](https://platform.claude.com/docs/id/manage-claude/organization-webhooks#if-your-default-workspace-uses-an-encryption-key) gagal, dan kunci tersebut mengenkripsi sebuah nilai endpoint Anda | Setiap event hingga kunci berfungsi kembali, termasuk `external_key.failed` miliknya sendiri |
+| [Kunci enkripsi workspace default Anda](https://platform.claude.com/docs/id/manage-claude/organization-webhooks#if-your-default-workspace-uses-an-encryption-key) gagal, dan kunci tersebut mengenkripsi nama, deskripsi, atau signing secret endpoint Anda | Setiap event hingga kunci berfungsi kembali, termasuk `external_key.failed` miliknya sendiri |
 
 Karena Anda dapat melewatkan salah satu event, Anda mungkin menerima `external_key.failed` dua kali berturut-turut, atau `external_key.recovered` tanpa `external_key.failed` sebelumnya.
 
@@ -246,7 +246,7 @@ Dalam kasus-kasus berikut, Anda mungkin melewatkan salah satu atau kedua event:
 | Pemeriksaan tidak mencapai hasil | Kedua event, hingga pemeriksaan mencapai hasil | Tidak berubah |
 | Bucket gagal sebelum Anda menambahkan event ini ke sebuah endpoint | `external_storage.failed` | `false` |
 | Bucket di beberapa organisasi, termasuk milik Anda, mulai gagal pada hari yang sama | Kedua event dan email-emailnya | Biasanya `false` |
-| [Kunci workspace default Anda](https://platform.claude.com/docs/id/manage-claude/organization-webhooks#if-your-default-workspace-uses-an-encryption-key) gagal, dan kunci tersebut mengenkripsi sebuah nilai endpoint Anda | Setiap event hingga kunci berfungsi kembali | Terbaru |
+| [Kunci enkripsi workspace default Anda](https://platform.claude.com/docs/id/manage-claude/organization-webhooks#if-your-default-workspace-uses-an-encryption-key) gagal, dan kunci tersebut mengenkripsi nama, deskripsi, atau signing secret endpoint Anda | Setiap event hingga kunci berfungsi kembali | Terbaru |
 
 Dua dari kasus ini memerlukan pemeriksaan Anda sendiri:
 
@@ -643,4 +643,4 @@ Sebuah permintaan mengembalikan `404` jika:
 Sebuah permintaan mengembalikan `409` jika:
 
 * Permintaan tersebut akan membuat dua endpoint webhook organisasi yang diaktifkan berbagi URL yang sama.
-* Permintaan lain mengubah endpoint organisasi Anda pada saat yang sama. Coba ulang permintaan tersebut.
+* Permintaan lain mengubah endpoint organisasi Anda pada saat yang sama. Coba ulang permintaan Anda.

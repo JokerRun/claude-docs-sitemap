@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-workers
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: a22773bcdfa773306f22f12859807944e09ef69074233e0d58273c6e49c640ef
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 30e4a7727645d291bf0f8d7c70df3232b69e7b6afb7da76524e2814157c22a55
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta
@@ -72,6 +71,8 @@ Worker CLI dan SDK mendukung kombinasi yang berbeda:
 Lihat [Referensi worker self-hosted](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-reference) untuk setiap flag CLI dan opsi SDK.
 
 Untuk kontrol lebih, panggil [endpoint Environments Work](https://platform.claude.com/docs/id/api/beta/environments/work) secara langsung dan implementasikan worker Anda sendiri. Worker Anda kemudian melakukan apa yang dilakukan worker SDK. Antara lain, worker tersebut melakukan acknowledge setiap item pekerjaan, mengirim heartbeat, dan mengunduh skill agen. Worker hanya menjalankan pemanggilan alat yang diizinkan oleh [kebijakan izin](https://platform.claude.com/docs/id/managed-agents/permission-policies#see-how-each-call-was-evaluated) sesi. Worker mengembalikan setiap hasil sebagai event `user.tool_result` atau `user.custom_tool_result`. Pada akhirnya, worker menghentikan item tersebut. Gunakan kode sumber worker di [SDK Python](https://github.com/anthropics/anthropic-sdk-python/tree/main/src/anthropic/lib/environments), [SDK TypeScript](https://github.com/anthropics/anthropic-sdk-typescript/tree/main/src/lib/environments), atau [SDK Go](https://github.com/anthropics/anthropic-sdk-go/tree/main/lib/environments) sebagai referensi.
+
+Jika Anda menggunakan [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), implementasikan worker Anda sendiri alih-alih menggunakan worker CLI atau SDK. Untuk kredensial, lihat [Autentikasi worker di platform cloud](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes#worker-authentication-on-cloud-platforms).
 
 ## Menjalankan worker always-on
 

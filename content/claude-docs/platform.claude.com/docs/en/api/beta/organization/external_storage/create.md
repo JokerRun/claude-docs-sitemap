@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/create
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 779824ad8f6c87ef53e35dde5eb98d0b53e7248ff1ee64f8ee95c0b408794020
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 97f895a92eeada7398bad58de4df6e86e19877468faab5bdec5778a2316cfa5e
 ---
 
 ---
@@ -126,6 +126,8 @@ as `pending_configuration` and verified when activated.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

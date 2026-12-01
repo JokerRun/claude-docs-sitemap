@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/environments
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: bc3bdaf41f0e394d4b66144d59b3a256d4d483829b9cc04438d9ff3780750e6c
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 79115536ca5cd4eb24d3a3c461f535356d316cee9d4ff33ff8375d802b85780d
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

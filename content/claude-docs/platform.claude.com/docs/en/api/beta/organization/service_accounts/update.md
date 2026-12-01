@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/update
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 036e9cd6df4791254666f994d730dcba9024af09475f3cbcbfe1082cea2ae4ad
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 4d7aa38b4ffc1f093dff4b4c9d76a4c359259e59518e8127f9e26ce4bd939cfc
 ---
 
 ---
@@ -138,6 +138,8 @@ interactive credential (a user OAuth token or a Console session).
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

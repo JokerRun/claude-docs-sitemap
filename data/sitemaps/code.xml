@@ -73,7 +73,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/agent-sdk/modifying-system-prompts</loc>
-    <lastmod>2026-11-16T21:37:44.693Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -98,7 +98,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/agent-sdk/python</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -123,7 +123,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/agent-sdk/skills</loc>
-    <lastmod>2026-11-20T02:50:50.620Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -163,7 +163,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/agent-sdk/typescript</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -238,7 +238,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/artifacts</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -253,7 +253,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/auto-mode-config</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -323,7 +323,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/claude-directory</loc>
-    <lastmod>2026-11-28T18:34:27.352Z</lastmod>
+    <lastmod>2026-11-30T17:53:11.942Z</lastmod>
   </url>
 
   <url>
@@ -338,7 +338,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/claude-projects</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -458,7 +458,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/desktop</loc>
-    <lastmod>2026-11-29T20:35:41.951Z</lastmod>
+    <lastmod>2026-11-30T04:47:31.314Z</lastmod>
   </url>
 
   <url>
@@ -478,7 +478,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/desktop-scheduled-tasks</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T04:47:31.314Z</lastmod>
   </url>
 
   <url>
@@ -588,7 +588,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/interactive-mode</loc>
-    <lastmod>2026-11-23T23:01:56.274Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -668,7 +668,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/model-config</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -683,7 +683,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/output-styles</loc>
-    <lastmod>2026-11-23T23:01:56.274Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -773,7 +773,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/plugins/marketplace-reference</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -908,7 +908,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/routines</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -993,7 +993,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/settings-reference</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -1018,7 +1018,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/skills</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -1088,7 +1088,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/de/worktrees</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -1103,7 +1103,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/admin-setup</loc>
-    <lastmod>2026-11-25T00:36:12.273Z</lastmod>
+    <lastmod>2026-11-30T20:55:09.132Z</lastmod>
   </url>
 
   <url>
@@ -1203,7 +1203,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/agent-sdk/secure-deployment</loc>
-    <lastmod>2026-11-16T20:47:11.810Z</lastmod>
+    <lastmod>2026-12-01T01:23:02.094Z</lastmod>
   </url>
 
   <url>
@@ -1258,7 +1258,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/agent-sdk/typescript</loc>
-    <lastmod>2026-11-28T19:16:00.852Z</lastmod>
+    <lastmod>2026-12-01T01:27:36.630Z</lastmod>
   </url>
 
   <url>
@@ -1278,12 +1278,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/agent-view</loc>
-    <lastmod>2026-11-28T19:22:50.167Z</lastmod>
+    <lastmod>2026-11-30T21:52:23.628Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/agents</loc>
-    <lastmod>2026-11-12T22:56:55.476Z</lastmod>
+    <lastmod>2026-11-30T20:55:09.132Z</lastmod>
   </url>
 
   <url>
@@ -1363,12 +1363,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/changelog</loc>
-    <lastmod>2026-11-25T01:37:56.849Z</lastmod>
+    <lastmod>2026-11-30T22:37:03.937Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/channels</loc>
-    <lastmod>2026-11-25T00:35:16.561Z</lastmod>
+    <lastmod>2026-11-30T21:52:23.628Z</lastmod>
   </url>
 
   <url>
@@ -1418,12 +1418,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/claude-code-on-the-web</loc>
-    <lastmod>2026-11-28T18:39:25.908Z</lastmod>
+    <lastmod>2026-12-01T01:23:02.094Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/claude-directory</loc>
-    <lastmod>2026-11-28T18:34:27.352Z</lastmod>
+    <lastmod>2026-11-30T17:53:11.942Z</lastmod>
   </url>
 
   <url>
@@ -1438,7 +1438,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/claude-projects</loc>
-    <lastmod>2026-11-28T18:51:01.187Z</lastmod>
+    <lastmod>2026-11-30T21:34:36.317Z</lastmod>
   </url>
 
   <url>
@@ -1458,12 +1458,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/cloud-environments</loc>
-    <lastmod>2026-11-25T00:36:12.273Z</lastmod>
+    <lastmod>2026-11-30T21:52:23.628Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/code-mode</loc>
-    <lastmod>2026-11-28T18:45:28.392Z</lastmod>
+    <lastmod>2026-12-01T01:23:23.439Z</lastmod>
   </url>
 
   <url>
@@ -1483,7 +1483,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/code-review-local</loc>
-    <lastmod>2026-11-25T00:36:12.273Z</lastmod>
+    <lastmod>2026-11-30T21:52:23.628Z</lastmod>
   </url>
 
   <url>
@@ -1518,7 +1518,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/computer-use</loc>
-    <lastmod>2026-11-29T00:04:26.611Z</lastmod>
+    <lastmod>2026-12-01T01:23:02.094Z</lastmod>
   </url>
 
   <url>
@@ -1533,7 +1533,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/costs</loc>
-    <lastmod>2026-11-25T05:58:25.379Z</lastmod>
+    <lastmod>2026-11-30T21:52:23.628Z</lastmod>
   </url>
 
   <url>
@@ -1548,7 +1548,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/debug-your-config</loc>
-    <lastmod>2026-11-25T05:58:25.379Z</lastmod>
+    <lastmod>2026-11-30T21:52:23.628Z</lastmod>
   </url>
 
   <url>
@@ -1558,7 +1558,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/desktop</loc>
-    <lastmod>2026-11-29T17:33:33.156Z</lastmod>
+    <lastmod>2026-11-30T22:54:24.842Z</lastmod>
   </url>
 
   <url>
@@ -1578,7 +1578,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/desktop-scheduled-tasks</loc>
-    <lastmod>2026-11-29T00:04:26.611Z</lastmod>
+    <lastmod>2026-11-30T02:39:43.174Z</lastmod>
   </url>
 
   <url>
@@ -1593,22 +1593,22 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/env-vars</loc>
-    <lastmod>2026-11-28T19:08:46.251Z</lastmod>
+    <lastmod>2026-12-01T01:27:36.630Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/errors</loc>
-    <lastmod>2026-11-29T17:33:33.156Z</lastmod>
+    <lastmod>2026-12-01T01:27:36.630Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/fast-mode</loc>
-    <lastmod>2026-11-25T00:36:12.273Z</lastmod>
+    <lastmod>2026-11-30T21:52:23.628Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/feature-availability</loc>
-    <lastmod>2026-11-25T00:35:16.561Z</lastmod>
+    <lastmod>2026-12-01T01:23:02.094Z</lastmod>
   </url>
 
   <url>
@@ -1618,7 +1618,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/fullscreen</loc>
-    <lastmod>2026-11-29T00:04:26.611Z</lastmod>
+    <lastmod>2026-11-30T21:52:23.628Z</lastmod>
   </url>
 
   <url>
@@ -1648,12 +1648,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/glossary</loc>
-    <lastmod>2026-11-28T18:57:09.927Z</lastmod>
+    <lastmod>2026-11-30T21:51:47.567Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/goal</loc>
-    <lastmod>2026-11-21T00:08:09.067Z</lastmod>
+    <lastmod>2026-12-01T01:23:02.094Z</lastmod>
   </url>
 
   <url>
@@ -1663,7 +1663,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/headless</loc>
-    <lastmod>2026-11-28T19:22:50.167Z</lastmod>
+    <lastmod>2026-12-01T01:27:36.630Z</lastmod>
   </url>
 
   <url>
@@ -1673,12 +1673,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/hooks</loc>
-    <lastmod>2026-11-29T00:01:48.941Z</lastmod>
+    <lastmod>2026-11-30T23:59:02.577Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/hooks-guide</loc>
-    <lastmod>2026-11-29T00:01:48.941Z</lastmod>
+    <lastmod>2026-11-30T23:59:02.577Z</lastmod>
   </url>
 
   <url>
@@ -1688,7 +1688,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/interactive-mode</loc>
-    <lastmod>2026-11-23T18:50:23.801Z</lastmod>
+    <lastmod>2026-11-30T21:52:23.628Z</lastmod>
   </url>
 
   <url>
@@ -1738,7 +1738,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/managed-settings</loc>
-    <lastmod>2026-11-25T16:53:15.184Z</lastmod>
+    <lastmod>2026-11-30T21:52:23.628Z</lastmod>
   </url>
 
   <url>
@@ -1753,7 +1753,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/memory</loc>
-    <lastmod>2026-11-25T00:36:12.273Z</lastmod>
+    <lastmod>2026-11-30T21:52:23.628Z</lastmod>
   </url>
 
   <url>
@@ -1763,12 +1763,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/mobile</loc>
-    <lastmod>2026-11-25T00:36:12.273Z</lastmod>
+    <lastmod>2026-11-30T21:51:47.567Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/model-config</loc>
-    <lastmod>2026-11-29T00:04:26.611Z</lastmod>
+    <lastmod>2026-12-01T01:27:36.630Z</lastmod>
   </url>
 
   <url>
@@ -1783,7 +1783,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/output-styles</loc>
-    <lastmod>2026-11-23T18:50:23.801Z</lastmod>
+    <lastmod>2026-11-30T14:23:48.480Z</lastmod>
   </url>
 
   <url>
@@ -1793,17 +1793,17 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/permission-modes</loc>
-    <lastmod>2026-11-25T02:13:44.006Z</lastmod>
+    <lastmod>2026-12-01T01:27:36.630Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/permissions</loc>
-    <lastmod>2026-11-29T00:04:57.910Z</lastmod>
+    <lastmod>2026-12-01T01:27:36.630Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/platforms</loc>
-    <lastmod>2026-11-25T00:35:16.561Z</lastmod>
+    <lastmod>2026-12-01T01:23:02.094Z</lastmod>
   </url>
 
   <url>
@@ -1823,17 +1823,17 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/cli-reference</loc>
-    <lastmod>2026-11-28T19:22:50.167Z</lastmod>
+    <lastmod>2026-11-30T18:20:43.604Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/code-intelligence</loc>
-    <lastmod>2026-11-29T00:00:00.327Z</lastmod>
+    <lastmod>2026-11-30T21:52:23.628Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/components</loc>
-    <lastmod>2026-11-22T18:49:27.438Z</lastmod>
+    <lastmod>2026-12-01T01:23:02.094Z</lastmod>
   </url>
 
   <url>
@@ -1843,7 +1843,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/create-marketplace</loc>
-    <lastmod>2026-11-19T22:45:47.010Z</lastmod>
+    <lastmod>2026-12-01T01:23:02.094Z</lastmod>
   </url>
 
   <url>
@@ -1868,12 +1868,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/manifest-reference</loc>
-    <lastmod>2026-11-23T18:45:41.680Z</lastmod>
+    <lastmod>2026-12-01T01:23:02.094Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/marketplace-reference</loc>
-    <lastmod>2026-11-28T18:29:12.147Z</lastmod>
+    <lastmod>2026-12-01T01:23:02.094Z</lastmod>
   </url>
 
   <url>
@@ -1883,57 +1883,57 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/mods/admin</loc>
-    <lastmod>2026-11-24T18:30:08.426Z</lastmod>
+    <lastmod>2026-11-30T17:58:12.221Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/mods/api</loc>
-    <lastmod>2026-11-28T18:42:20.378Z</lastmod>
+    <lastmod>2026-11-30T17:58:12.221Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/mods/create</loc>
-    <lastmod>2026-11-25T00:56:15.850Z</lastmod>
+    <lastmod>2026-11-30T21:16:08.379Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/mods/events</loc>
-    <lastmod>2026-11-28T19:16:24.181Z</lastmod>
+    <lastmod>2026-11-30T17:58:12.221Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/mods/gallery</loc>
-    <lastmod>2026-11-23T18:50:23.801Z</lastmod>
+    <lastmod>2026-11-30T21:16:08.379Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/mods/interface</loc>
-    <lastmod>2026-11-28T23:57:04.931Z</lastmod>
+    <lastmod>2026-11-30T23:59:02.577Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/mods/overview</loc>
-    <lastmod>2026-11-25T01:03:33.053Z</lastmod>
+    <lastmod>2026-11-30T23:59:02.577Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/mods/reference</loc>
-    <lastmod>2026-11-28T18:39:55.432Z</lastmod>
+    <lastmod>2026-11-30T17:58:12.221Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/mods/test</loc>
-    <lastmod>2026-11-25T00:57:46.837Z</lastmod>
+    <lastmod>2026-11-30T17:58:12.221Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/mods/troubleshoot</loc>
-    <lastmod>2026-11-25T00:57:46.837Z</lastmod>
+    <lastmod>2026-11-30T21:16:08.379Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/plugins/org</loc>
-    <lastmod>2026-11-28T18:20:43.360Z</lastmod>
+    <lastmod>2026-12-01T01:23:02.094Z</lastmod>
   </url>
 
   <url>
@@ -1988,7 +1988,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/prompt-caching</loc>
-    <lastmod>2026-11-25T00:24:27.661Z</lastmod>
+    <lastmod>2026-11-30T21:52:23.628Z</lastmod>
   </url>
 
   <url>
@@ -2003,12 +2003,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/remote-control</loc>
-    <lastmod>2026-11-28T19:20:39.015Z</lastmod>
+    <lastmod>2026-12-01T01:23:02.094Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/routines</loc>
-    <lastmod>2026-11-28T23:56:09.966Z</lastmod>
+    <lastmod>2026-11-30T15:19:59.853Z</lastmod>
   </url>
 
   <url>
@@ -2023,7 +2023,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/scheduled-tasks</loc>
-    <lastmod>2026-11-29T00:04:26.611Z</lastmod>
+    <lastmod>2026-12-01T01:23:02.094Z</lastmod>
   </url>
 
   <url>
@@ -2033,7 +2033,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/security-guidance</loc>
-    <lastmod>2026-11-28T19:20:39.015Z</lastmod>
+    <lastmod>2026-11-30T22:53:52.007Z</lastmod>
   </url>
 
   <url>
@@ -2073,27 +2073,27 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/server-managed-settings</loc>
-    <lastmod>2026-11-28T18:59:23.680Z</lastmod>
+    <lastmod>2026-11-30T20:52:28.279Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/sessions</loc>
-    <lastmod>2026-11-28T18:22:19.778Z</lastmod>
+    <lastmod>2026-12-01T01:23:02.094Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/settings</loc>
-    <lastmod>2026-11-25T00:36:12.273Z</lastmod>
+    <lastmod>2026-12-01T01:27:36.630Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/settings-example</loc>
-    <lastmod>2026-11-25T05:58:25.379Z</lastmod>
+    <lastmod>2026-11-30T17:48:59.443Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/settings-reference</loc>
-    <lastmod>2026-11-29T00:04:26.611Z</lastmod>
+    <lastmod>2026-11-30T22:53:37.055Z</lastmod>
   </url>
 
   <url>
@@ -2118,7 +2118,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/skills</loc>
-    <lastmod>2026-11-29T00:03:17.884Z</lastmod>
+    <lastmod>2026-12-01T01:23:02.094Z</lastmod>
   </url>
 
   <url>
@@ -2133,12 +2133,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/sub-agents</loc>
-    <lastmod>2026-11-28T19:22:50.167Z</lastmod>
+    <lastmod>2026-11-30T21:52:23.628Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/terminal-config</loc>
-    <lastmod>2026-11-23T18:50:23.801Z</lastmod>
+    <lastmod>2026-11-30T17:58:12.221Z</lastmod>
   </url>
 
   <url>
@@ -2148,12 +2148,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/tools-reference</loc>
-    <lastmod>2026-11-28T19:22:50.167Z</lastmod>
+    <lastmod>2026-12-01T01:27:36.630Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/troubleshoot-install</loc>
-    <lastmod>2026-11-25T00:35:38.068Z</lastmod>
+    <lastmod>2026-11-30T17:53:29.767Z</lastmod>
   </url>
 
   <url>
@@ -2173,7 +2173,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/vs-code</loc>
-    <lastmod>2026-11-28T23:56:09.966Z</lastmod>
+    <lastmod>2026-12-01T01:23:02.094Z</lastmod>
   </url>
 
   <url>
@@ -2188,12 +2188,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/en/worktrees</loc>
-    <lastmod>2026-11-29T00:00:45.900Z</lastmod>
+    <lastmod>2026-11-30T21:52:23.628Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/en/zero-data-retention</loc>
-    <lastmod>2026-11-14T14:23:40.204Z</lastmod>
+    <lastmod>2026-11-30T21:23:28.302Z</lastmod>
   </url>
 
   <url>
@@ -2218,7 +2218,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/agent-sdk/claude-code-features</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -2518,7 +2518,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/claude-directory</loc>
-    <lastmod>2026-11-28T18:34:27.352Z</lastmod>
+    <lastmod>2026-11-30T17:53:11.942Z</lastmod>
   </url>
 
   <url>
@@ -2653,17 +2653,17 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/desktop</loc>
-    <lastmod>2026-11-29T20:35:41.951Z</lastmod>
+    <lastmod>2026-11-30T22:08:46.726Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/es/desktop-ios-simulator</loc>
-    <lastmod>2026-11-25T03:27:36.439Z</lastmod>
+    <lastmod>2026-11-30T22:08:46.726Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/es/desktop-linux</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T22:08:46.726Z</lastmod>
   </url>
 
   <url>
@@ -2673,7 +2673,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/desktop-scheduled-tasks</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T04:47:31.314Z</lastmod>
   </url>
 
   <url>
@@ -2783,7 +2783,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/interactive-mode</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -2838,7 +2838,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/mcp</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -2863,7 +2863,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/model-config</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:08:46.726Z</lastmod>
   </url>
 
   <url>
@@ -2878,7 +2878,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/output-styles</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -2958,7 +2958,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/plugins/loading</loc>
-    <lastmod>2026-11-25T03:27:36.439Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -2968,7 +2968,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/plugins/marketplace-reference</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -3028,7 +3028,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/plugins/org</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T20:57:24.899Z</lastmod>
   </url>
 
   <url>
@@ -3048,7 +3048,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/plugins/security</loc>
-    <lastmod>2026-11-22T21:22:29.778Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -3103,7 +3103,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/routines</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -3138,7 +3138,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/self-hosted-environments-configuration</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -3188,7 +3188,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/settings-reference</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -3283,7 +3283,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/es/worktrees</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -3313,7 +3313,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/agent-sdk/claude-code-features</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -3343,7 +3343,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/agent-sdk/hooks</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -3388,7 +3388,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/agent-sdk/python</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -3453,7 +3453,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/agent-sdk/typescript</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -3613,7 +3613,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/claude-directory</loc>
-    <lastmod>2026-11-28T18:34:27.352Z</lastmod>
+    <lastmod>2026-11-30T17:53:11.942Z</lastmod>
   </url>
 
   <url>
@@ -3678,7 +3678,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/code-review-pull-requests</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -3748,7 +3748,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/desktop</loc>
-    <lastmod>2026-11-29T20:35:41.951Z</lastmod>
+    <lastmod>2026-11-30T04:47:31.314Z</lastmod>
   </url>
 
   <url>
@@ -3768,7 +3768,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/desktop-scheduled-tasks</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T04:47:31.314Z</lastmod>
   </url>
 
   <url>
@@ -3878,7 +3878,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/interactive-mode</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -3923,7 +3923,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/managed-mcp</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -3958,7 +3958,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/model-config</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:08:46.726Z</lastmod>
   </url>
 
   <url>
@@ -3973,7 +3973,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/output-styles</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -4063,7 +4063,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/plugins/marketplace-reference</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -4198,7 +4198,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/routines</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -4283,7 +4283,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/settings-reference</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -4318,7 +4318,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/statusline</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -4378,7 +4378,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/fr/worktrees</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -4408,7 +4408,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/agent-sdk/claude-code-features</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -4438,7 +4438,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/agent-sdk/hooks</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -4458,7 +4458,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/agent-sdk/modifying-system-prompts</loc>
-    <lastmod>2026-11-16T21:37:44.693Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -4483,7 +4483,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/agent-sdk/python</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -4703,12 +4703,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/claude-code-on-the-web</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/id/claude-directory</loc>
-    <lastmod>2026-11-28T18:34:27.372Z</lastmod>
+    <lastmod>2026-11-30T17:53:11.938Z</lastmod>
   </url>
 
   <url>
@@ -4823,7 +4823,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/cross-session-messaging</loc>
-    <lastmod>2026-11-28T23:56:48.914Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -4843,17 +4843,17 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/desktop</loc>
-    <lastmod>2026-11-29T20:35:41.951Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/id/desktop-ios-simulator</loc>
-    <lastmod>2026-11-25T03:27:39.713Z</lastmod>
+    <lastmod>2026-11-30T22:08:46.726Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/id/desktop-linux</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T22:08:46.726Z</lastmod>
   </url>
 
   <url>
@@ -4863,7 +4863,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/desktop-scheduled-tasks</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T04:47:31.314Z</lastmod>
   </url>
 
   <url>
@@ -4878,12 +4878,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/env-vars</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/id/errors</loc>
-    <lastmod>2026-11-29T20:35:41.951Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -4973,7 +4973,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/interactive-mode</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -5018,7 +5018,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/managed-mcp</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -5028,7 +5028,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/mcp</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -5053,7 +5053,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/model-config</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -5063,12 +5063,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/network-config</loc>
-    <lastmod>2026-11-25T05:05:39.214Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/id/output-styles</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -5078,7 +5078,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/permission-modes</loc>
-    <lastmod>2026-11-25T05:05:39.214Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -5148,7 +5148,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/plugins/loading</loc>
-    <lastmod>2026-11-25T03:27:39.713Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -5158,7 +5158,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/plugins/marketplace-reference</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -5293,7 +5293,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/routines</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -5328,7 +5328,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/self-hosted-environments-configuration</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -5378,7 +5378,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/settings-reference</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -5463,7 +5463,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/web-quickstart</loc>
-    <lastmod>2026-11-25T05:05:39.214Z</lastmod>
+    <lastmod>2026-11-30T20:57:24.899Z</lastmod>
   </url>
 
   <url>
@@ -5473,7 +5473,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/id/worktrees</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -5553,7 +5553,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/agent-sdk/modifying-system-prompts</loc>
-    <lastmod>2026-11-16T21:37:44.693Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -5593,7 +5593,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/agent-sdk/session-storage</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -5803,7 +5803,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/claude-directory</loc>
-    <lastmod>2026-11-28T18:34:27.372Z</lastmod>
+    <lastmod>2026-11-30T17:53:11.938Z</lastmod>
   </url>
 
   <url>
@@ -5938,17 +5938,17 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/desktop</loc>
-    <lastmod>2026-11-29T20:35:41.951Z</lastmod>
+    <lastmod>2026-11-30T22:08:46.726Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/it/desktop-ios-simulator</loc>
-    <lastmod>2026-11-25T03:27:39.713Z</lastmod>
+    <lastmod>2026-11-30T22:08:46.726Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/it/desktop-linux</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T22:08:46.726Z</lastmod>
   </url>
 
   <url>
@@ -5958,7 +5958,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/desktop-scheduled-tasks</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T04:47:31.314Z</lastmod>
   </url>
 
   <url>
@@ -6068,7 +6068,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/interactive-mode</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -6148,7 +6148,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/model-config</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -6163,7 +6163,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/output-styles</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -6253,7 +6253,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/plugins/marketplace-reference</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -6313,7 +6313,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/plugins/org</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T20:57:24.899Z</lastmod>
   </url>
 
   <url>
@@ -6333,7 +6333,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/plugins/security</loc>
-    <lastmod>2026-11-22T21:22:29.778Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -6388,7 +6388,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/routines</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -6473,7 +6473,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/settings-reference</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -6508,7 +6508,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/statusline</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -6568,7 +6568,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/it/worktrees</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -6628,7 +6628,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/agent-sdk/hooks</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -6673,7 +6673,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/agent-sdk/python</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -6898,7 +6898,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/claude-directory</loc>
-    <lastmod>2026-11-28T18:34:27.372Z</lastmod>
+    <lastmod>2026-11-30T17:53:11.938Z</lastmod>
   </url>
 
   <url>
@@ -6913,7 +6913,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/claude-projects</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -7033,7 +7033,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/desktop</loc>
-    <lastmod>2026-11-29T20:35:41.951Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
@@ -7053,7 +7053,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/desktop-scheduled-tasks</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
@@ -7073,7 +7073,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/errors</loc>
-    <lastmod>2026-11-29T20:35:41.951Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -7083,7 +7083,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/feature-availability</loc>
-    <lastmod>2026-11-25T03:27:39.713Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
@@ -7138,7 +7138,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/headless</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -7163,7 +7163,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/interactive-mode</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -7208,7 +7208,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/managed-mcp</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -7218,7 +7218,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/mcp</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -7258,7 +7258,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/output-styles</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -7348,7 +7348,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/plugins/marketplace-reference</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -7483,7 +7483,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/routines</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -7498,7 +7498,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/scheduled-tasks</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
@@ -7548,7 +7548,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/server-managed-settings</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -7568,7 +7568,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/settings-reference</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -7663,7 +7663,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ja/worktrees</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -7693,7 +7693,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/agent-sdk/claude-code-features</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -7723,7 +7723,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/agent-sdk/hooks</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
@@ -7733,7 +7733,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/agent-sdk/mcp</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
@@ -7743,7 +7743,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/agent-sdk/modifying-system-prompts</loc>
-    <lastmod>2026-11-16T21:37:44.693Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -7768,7 +7768,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/agent-sdk/python</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -7838,7 +7838,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/agent-sdk/typescript-v2-preview</loc>
-    <lastmod>2026-09-09T22:37:03.115Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -7853,7 +7853,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/agent-view</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -7873,7 +7873,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/approvals</loc>
-    <lastmod>2026-11-24T22:32:17.075Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
@@ -7893,12 +7893,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/approvals-pull-requests</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/ko/approvals-setup</loc>
-    <lastmod>2026-11-25T03:27:39.713Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
@@ -7908,7 +7908,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/artifacts</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -7948,7 +7948,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/checkpointing</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
@@ -7993,7 +7993,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/claude-directory</loc>
-    <lastmod>2026-11-28T18:34:27.372Z</lastmod>
+    <lastmod>2026-11-30T17:53:11.938Z</lastmod>
   </url>
 
   <url>
@@ -8008,7 +8008,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/claude-projects</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -8043,7 +8043,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/code-review-costs</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
@@ -8058,22 +8058,22 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/code-review-pull-requests</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/ko/code-review-setup</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/ko/code-review-troubleshooting</loc>
-    <lastmod>2026-11-24T22:32:17.075Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/ko/commands</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
@@ -8128,12 +8128,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/desktop</loc>
-    <lastmod>2026-11-29T20:35:41.951Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/ko/desktop-ios-simulator</loc>
-    <lastmod>2026-11-25T03:27:39.713Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
@@ -8143,17 +8143,17 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/desktop-quickstart</loc>
-    <lastmod>2026-11-24T22:32:17.075Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/ko/desktop-scheduled-tasks</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/ko/desktop-wsl</loc>
-    <lastmod>2026-10-19T21:53:46.851Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
@@ -8168,7 +8168,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/errors</loc>
-    <lastmod>2026-11-29T20:35:41.951Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
@@ -8183,7 +8183,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/features-overview</loc>
-    <lastmod>2026-11-25T05:05:39.214Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
@@ -8198,7 +8198,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/github-actions</loc>
-    <lastmod>2026-11-19T22:26:34.791Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
@@ -8233,7 +8233,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/headless</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -8243,7 +8243,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/hooks</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
@@ -8258,12 +8258,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/interactive-mode</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/ko/jetbrains</loc>
-    <lastmod>2026-11-12T22:56:53.053Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.059Z</lastmod>
   </url>
 
   <url>
@@ -8313,7 +8313,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/mcp</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -8338,7 +8338,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/model-config</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -8353,7 +8353,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/output-styles</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -8443,7 +8443,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/plugins/marketplace-reference</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -8538,7 +8538,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/pr-steward-pull-requests</loc>
-    <lastmod>2026-11-24T23:25:45.317Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.087Z</lastmod>
   </url>
 
   <url>
@@ -8578,7 +8578,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/routines</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.087Z</lastmod>
   </url>
 
   <url>
@@ -8593,7 +8593,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/scheduled-tasks</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.087Z</lastmod>
   </url>
 
   <url>
@@ -8663,7 +8663,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/settings-reference</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.087Z</lastmod>
   </url>
 
   <url>
@@ -8708,7 +8708,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/terminal-config</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.087Z</lastmod>
   </url>
 
   <url>
@@ -8743,12 +8743,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/vs-code</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.087Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/ko/web-quickstart</loc>
-    <lastmod>2026-11-25T05:05:39.214Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.087Z</lastmod>
   </url>
 
   <url>
@@ -8758,7 +8758,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ko/worktrees</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -8818,7 +8818,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/agent-sdk/hooks</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -8838,7 +8838,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/agent-sdk/modifying-system-prompts</loc>
-    <lastmod>2026-11-16T21:37:44.693Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -8863,7 +8863,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/agent-sdk/python</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -8948,7 +8948,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/agent-view</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -9018,7 +9018,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/auto-mode-config</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -9088,7 +9088,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/claude-directory</loc>
-    <lastmod>2026-11-28T18:34:27.346Z</lastmod>
+    <lastmod>2026-11-30T17:53:11.912Z</lastmod>
   </url>
 
   <url>
@@ -9203,7 +9203,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/cross-session-messaging</loc>
-    <lastmod>2026-11-28T23:56:48.914Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -9223,7 +9223,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/desktop</loc>
-    <lastmod>2026-11-29T20:35:41.951Z</lastmod>
+    <lastmod>2026-11-30T22:08:46.726Z</lastmod>
   </url>
 
   <url>
@@ -9233,7 +9233,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/desktop-linux</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T22:08:46.726Z</lastmod>
   </url>
 
   <url>
@@ -9243,7 +9243,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/desktop-scheduled-tasks</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T04:47:31.314Z</lastmod>
   </url>
 
   <url>
@@ -9353,7 +9353,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/interactive-mode</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -9433,7 +9433,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/model-config</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:08:46.726Z</lastmod>
   </url>
 
   <url>
@@ -9448,7 +9448,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/output-styles</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -9458,7 +9458,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/permission-modes</loc>
-    <lastmod>2026-11-25T05:05:39.214Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -9528,7 +9528,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/plugins/loading</loc>
-    <lastmod>2026-11-25T03:27:36.799Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -9538,7 +9538,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/plugins/marketplace-reference</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -9553,7 +9553,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/plugins/mods/api</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T20:57:24.899Z</lastmod>
   </url>
 
   <url>
@@ -9598,7 +9598,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/plugins/org</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T20:57:24.899Z</lastmod>
   </url>
 
   <url>
@@ -9673,7 +9673,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/routines</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -9708,7 +9708,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/self-hosted-environments-configuration</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -9758,7 +9758,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/settings-reference</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -9793,7 +9793,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/statusline</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -9853,7 +9853,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/pt/worktrees</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -9913,7 +9913,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/agent-sdk/hooks</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -9958,7 +9958,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/agent-sdk/python</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -10003,7 +10003,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/agent-sdk/subagents</loc>
-    <lastmod>2026-11-20T02:50:50.620Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -10043,7 +10043,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/agent-view</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -10053,7 +10053,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/amazon-bedrock</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -10113,7 +10113,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/auto-mode-config</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -10183,7 +10183,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/claude-directory</loc>
-    <lastmod>2026-11-28T18:34:27.346Z</lastmod>
+    <lastmod>2026-11-30T17:53:11.912Z</lastmod>
   </url>
 
   <url>
@@ -10278,7 +10278,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/computer-use</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -10298,7 +10298,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/cross-session-messaging</loc>
-    <lastmod>2026-11-28T23:56:48.914Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -10318,17 +10318,17 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/desktop</loc>
-    <lastmod>2026-11-29T20:35:41.951Z</lastmod>
+    <lastmod>2026-11-30T22:08:46.726Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/ru/desktop-ios-simulator</loc>
-    <lastmod>2026-11-25T03:27:36.799Z</lastmod>
+    <lastmod>2026-11-30T22:08:46.726Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/ru/desktop-linux</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T22:08:46.726Z</lastmod>
   </url>
 
   <url>
@@ -10338,7 +10338,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/desktop-scheduled-tasks</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T04:47:31.314Z</lastmod>
   </url>
 
   <url>
@@ -10358,7 +10358,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/errors</loc>
-    <lastmod>2026-11-29T20:35:41.951Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -10448,7 +10448,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/interactive-mode</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -10458,7 +10458,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/keybindings</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T20:57:24.899Z</lastmod>
   </url>
 
   <url>
@@ -10503,7 +10503,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/mcp</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -10528,7 +10528,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/model-config</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -10543,7 +10543,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/output-styles</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -10553,7 +10553,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/permission-modes</loc>
-    <lastmod>2026-11-25T05:05:39.214Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -10633,7 +10633,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/plugins/marketplace-reference</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -10693,7 +10693,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/plugins/org</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T20:57:24.899Z</lastmod>
   </url>
 
   <url>
@@ -10713,7 +10713,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/plugins/security</loc>
-    <lastmod>2026-11-22T21:22:29.778Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -10768,7 +10768,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/routines</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -10818,7 +10818,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/self-hosted-environments-quickstart</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -10853,7 +10853,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/settings-reference</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -10878,7 +10878,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/skills</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -10888,7 +10888,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/statusline</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -10948,7 +10948,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/ru/worktrees</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -11008,7 +11008,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/agent-sdk/hooks</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -11118,7 +11118,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/agent-sdk/typescript</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -11278,7 +11278,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/claude-directory</loc>
-    <lastmod>2026-11-28T18:34:27.346Z</lastmod>
+    <lastmod>2026-11-30T17:53:11.912Z</lastmod>
   </url>
 
   <url>
@@ -11293,7 +11293,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/claude-projects</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -11333,7 +11333,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/code-review-customize</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -11393,12 +11393,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/cross-session-messaging</loc>
-    <lastmod>2026-11-28T23:56:48.914Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/data-usage</loc>
-    <lastmod>2026-11-17T18:54:11.979Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.087Z</lastmod>
   </url>
 
   <url>
@@ -11413,7 +11413,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/desktop</loc>
-    <lastmod>2026-11-29T20:35:41.951Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -11433,7 +11433,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/desktop-scheduled-tasks</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T04:47:31.314Z</lastmod>
   </url>
 
   <url>
@@ -11453,7 +11453,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/errors</loc>
-    <lastmod>2026-11-29T20:35:41.951Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -11543,12 +11543,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/interactive-mode</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/jetbrains</loc>
-    <lastmod>2026-11-12T22:56:50.456Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.087Z</lastmod>
   </url>
 
   <url>
@@ -11588,7 +11588,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/managed-mcp</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -11623,7 +11623,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/model-config</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.087Z</lastmod>
   </url>
 
   <url>
@@ -11638,7 +11638,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/output-styles</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -11728,7 +11728,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/plugins/marketplace-reference</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -11863,7 +11863,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/routines</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -11948,7 +11948,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-CN/settings-reference</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -12103,7 +12103,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/agent-sdk/hooks</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -12123,7 +12123,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/agent-sdk/modifying-system-prompts</loc>
-    <lastmod>2026-11-16T21:37:44.693Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -12148,7 +12148,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/agent-sdk/python</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -12213,7 +12213,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/agent-sdk/typescript</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:12:25.889Z</lastmod>
   </url>
 
   <url>
@@ -12373,7 +12373,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/claude-directory</loc>
-    <lastmod>2026-11-28T18:34:27.346Z</lastmod>
+    <lastmod>2026-11-30T17:53:11.912Z</lastmod>
   </url>
 
   <url>
@@ -12428,7 +12428,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/code-review-customize</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -12493,7 +12493,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/data-usage</loc>
-    <lastmod>2026-11-17T18:54:11.979Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.087Z</lastmod>
   </url>
 
   <url>
@@ -12508,7 +12508,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/desktop</loc>
-    <lastmod>2026-11-29T20:35:41.951Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>
@@ -12528,7 +12528,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/desktop-scheduled-tasks</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T04:47:31.314Z</lastmod>
   </url>
 
   <url>
@@ -12548,7 +12548,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/errors</loc>
-    <lastmod>2026-11-29T20:35:41.951Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -12558,12 +12558,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/feature-availability</loc>
-    <lastmod>2026-11-25T03:27:36.799Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.087Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/features-overview</loc>
-    <lastmod>2026-11-25T05:05:39.214Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.087Z</lastmod>
   </url>
 
   <url>
@@ -12613,7 +12613,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/headless</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -12638,12 +12638,12 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/interactive-mode</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/jetbrains</loc>
-    <lastmod>2026-11-12T22:56:55.476Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.087Z</lastmod>
   </url>
 
   <url>
@@ -12683,7 +12683,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/managed-mcp</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T22:13:29.591Z</lastmod>
   </url>
 
   <url>
@@ -12718,7 +12718,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/model-config</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:58.626Z</lastmod>
   </url>
 
   <url>
@@ -12733,7 +12733,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/output-styles</loc>
-    <lastmod>2026-11-23T23:02:02.621Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -12823,7 +12823,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/plugins/marketplace-reference</loc>
-    <lastmod>2026-11-28T22:29:58.451Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -12958,7 +12958,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/routines</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T16:37:56.134Z</lastmod>
   </url>
 
   <url>
@@ -13043,7 +13043,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/settings-reference</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T22:08:14.103Z</lastmod>
   </url>
 
   <url>
@@ -13138,7 +13138,7 @@
 
   <url>
     <loc>https://code.claude.com/docs/zh-TW/worktrees</loc>
-    <lastmod>2026-11-29T01:27:42.783Z</lastmod>
+    <lastmod>2026-11-30T18:33:22.029Z</lastmod>
   </url>
 
   <url>

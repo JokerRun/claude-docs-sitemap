@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/set-up-your-app
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: f3d25968b2a96be0e30b3e62bee8a2496f308c3519e064892568ddae5f4fa945
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: c532ff0cff10e750eed3161c2774ff24b51ea59dc00c438271b349073854b009
 ---
 
 ---
@@ -31,7 +31,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API:
       availability: beta

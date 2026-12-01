@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/poll
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 7a6ed1809266f4460c99a3f8f41ffa1e59b8dee6ca35b2774c15cf6bb01a0215
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: f391140b437fb5090977d3eb4b32852590961096f761565b0f11ceb8d528073b
 ---
 
 ---
@@ -145,6 +145,8 @@ Long poll for work items in the queue.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

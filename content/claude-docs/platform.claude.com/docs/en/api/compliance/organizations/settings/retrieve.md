@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/organizations/settings/retrieve
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: 59e2437b85f6c8c47024f62fc5ad2318dda13490adfddceaef69c3aacce1eb12
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 02c585200abba6c69562fa5125f1d3f199476558b65a30fa1f64cf0af84da2d5
 ---
 
 ---
@@ -109,7 +109,7 @@ restricted to a single organization.
 
       default: boolean
 
-    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 64 more`
+    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 67 more`
 
       - `"access_transparency_enabled"`
 
@@ -119,7 +119,13 @@ restricted to a single organization.
 
       - `"api_zero_data_retention_enabled"`
 
+      - `"artifact_app_full_access_enabled"`
+
+      - `"artifact_app_permissions_enabled"`
+
       - `"artifact_connectors_enabled"`
+
+      - `"artifact_install_as_app_enabled"`
 
       - `"ask_your_org_enabled"`
 

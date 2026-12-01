@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-api
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 3fe198a5ee656deed40dbc28eeb22c74f9d7ab6e38b59e65bcbb8847f756fe68
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 409a2be9fa2e0752a794d9b38a754740744b852995a2001a1589d3506162fc41
 ---
 
 ---
@@ -11,7 +11,7 @@ url: https://platform.claude.com/docs/id/manage-claude/compliance-api
 description: Akses terprogram ke aktivitas Claude, chat, file, proyek, sesi di aplikasi Claude, dan pengguna di organisasi Anda untuk kepatuhan, audit, dan tata kelola.
 ---
 
-Compliance API memberi pelanggan Claude Enterprise dan Claude Console akses terprogram ke Activity Feed organisasi mereka. Untuk organisasi Claude Enterprise, API ini juga mencakup direktori pengguna, peran, dan grup di seluruh organisasi yang ditautkan; pengaturan efektif yang berlaku untuk setiap organisasi; chat, file, dan proyek yang mendasarinya di organisasi claude.ai; serta sesi di Cowork, Claude Code, Claude Science, Claude for Microsoft 365, add-in Claude untuk Google Docs, Google Sheets, dan Google Slides, Claude in Chrome, serta Claude Tag. Tim keamanan, hukum, dan kepatuhan menggunakannya untuk mengaudit aktivitas, mengambil atau menghapus konten, dan mengalirkan peristiwa ke alat hilir.
+Compliance API memberi pelanggan Claude Enterprise dan Claude Console akses terprogram ke Activity Feed organisasi mereka. Untuk organisasi Claude Enterprise, API ini juga mencakup direktori pengguna, peran, dan grup di seluruh organisasi yang ditautkan; pengaturan efektif yang berlaku untuk setiap organisasi; chat, file, dan proyek yang mendasarinya di organisasi claude.ai; serta sesi di Cowork, Claude Code, Claude Science, Claude for Microsoft 365, add-in Claude untuk Google Docs, Google Sheets, dan Google Slides, Claude in Chrome, Claude Tag, serta pengalaman Projects baru. Tim keamanan, hukum, dan kepatuhan menggunakannya untuk mengaudit aktivitas, mengambil atau menghapus konten, dan mengalirkan peristiwa ke alat hilir.
 
 <Note>
   Dua jenis kunci membuka akses ke Compliance API. **Compliance Access Key** (dibuat di claude.ai) menjangkau setiap endpoint kecuali sebagian API Safety Cases, dan **kunci Admin API** (dibuat di Claude Console) menjangkau Activity Feed. Kunci Admin API yang Anda buat saat [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda juga menjangkau API tersebut. Lihat [Kunci mana yang Anda butuhkan?](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need) untuk perbandingan lengkap jenis kunci.
@@ -58,7 +58,11 @@ Respons yang berhasil mengembalikan objek JSON yang berisi `data` (array berisi 
 
 ## Cara kerja Compliance API
 
-Setiap endpoint berada di bawah `/v1/compliance/*` pada `https://api.anthropic.com`, melakukan autentikasi melalui header `x-api-key`, dan menerima header [`anthropic-version`](https://platform.claude.com/docs/id/api/versioning) pada setiap permintaan. Untuk menyediakan kunci, lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access).
+Setiap endpoint berada di bawah `/v1/compliance/*` dan menerima header `anthropic-version` ([Versi API](https://platform.claude.com/docs/id/api/versioning)) pada setiap permintaan. Cara Anda mengirim permintaan bergantung pada organisasi Anda:
+
+* **Organisasi dengan Compliance Access Key atau kunci Admin API:** Kirim permintaan ke `https://api.anthropic.com` dan teruskan kunci tersebut di header `x-api-key`. Untuk menyediakan kunci, lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access).
+* **Organisasi Claude Models on Google Cloud (Anthropic managed):** Anda tidak membuat kunci-kunci ini. Untuk membaca Activity Feed, gunakan base URL tingkat organisasi dan kredensial platform tersebut. Lihat [Melakukan permintaan di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests).
+* **Organisasi Claude Platform on AWS:** Anda tidak membuat kunci-kunci ini. Untuk membaca Activity Feed, gunakan base URL dan kredensial platform tersebut. Lihat [Membuat permintaan di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests).
 
 Activity Feed (`GET /v1/compliance/activities`) tersedia untuk kunci apa pun yang memiliki scope `read:compliance_activities`; lihat [Mengkueri Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) untuk filter, paginasi, dan objek `Activity` lengkap. Endpoint lainnya memerlukan Compliance Access Key yang memiliki scope yang relevan. Pengecualiannya adalah [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access): kunci Admin API yang Anda buat saat API tersebut tersedia untuk organisasi Anda juga menjangkaunya.
 
@@ -68,7 +72,7 @@ Tenant Claude Enterprise memiliki satu “parent organization” (organisasi ind
 | ----- | ----- |
 | Endpoint chat, file, dan proyek | Chat, file, dan proyek claude.ai. |
 | Endpoint sesi lokal | Transkrip sesi di mesin pengguna (sesi lokal), yang direkam saat pengguna masuk dengan akun Claude Enterprise mereka: sesi di Cowork, Claude Code, Claude Science, Claude for Microsoft 365, add-in Claude untuk Google Docs, Google Sheets, dan Google Slides, serta Claude in Chrome. |
-| Endpoint sesi jarak jauh | Transkrip sesi jarak jauh: sesi Cowork yang dimulai di claude.ai versi web atau seluler, dan sesi Claude Tag yang dimulai di Slack. Sesi jarak jauh berjalan di cloud dalam lingkungan yang dikelola Anthropic. Sesi Claude Tag juga dapat berjalan di pool runner yang di-host sendiri. |
+| Endpoint sesi jarak jauh | Transkrip sesi jarak jauh: sesi Cowork yang dimulai di claude.ai versi web atau seluler, dan sesi Claude Tag yang dimulai di Slack. Sesi jarak jauh berjalan di cloud dalam lingkungan yang dikelola Anthropic. Sesi Claude Tag juga dapat berjalan di pool runner yang di-host sendiri. Sesi dalam [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience) juga merupakan sesi jarak jauh, di mana pun sesi tersebut berjalan. |
 
 Organisasi Claude Console mandiri (yang tidak memiliki organisasi induk) bukan bagian dari tenant Claude Enterprise; organisasi tersebut menggunakan kunci Admin API.
 

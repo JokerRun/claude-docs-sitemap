@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/api-and-data-retention
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 21dfc3735420f67493828e0b4711144befcb24a5022cf102c4fd28f43306f9db
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 6032b3e47ee1a52b0eb747125fb63ed2fbe40b4a97f182afcc7eeaeb6f6515b7
 ---
 
 ---
@@ -75,7 +75,6 @@ Claude API mendukung integrasi yang siap HIPAA untuk organisasi yang menangani â
 * **Produk konsumen Claude:** Paket Claude Free, Pro, Max, dan Ultra.
 * **Claude Console:** Penggunaan melalui antarmuka Claude Console (mengaktifkan kesiapan HIPAA dari pengaturan Console didukung; memproses PHI melalui Console tidak tercakup).
 * **Platform yang dioperasikan mitra:** Claude Models on Google Cloud (Google managed) dan Amazon Bedrock. Lihat dokumentasi kepatuhan platform tersebut.
-* **Claude Platform on AWS:** Kesiapan HIPAA tidak tersedia di Claude Platform on AWS.
 * **Integrasi pihak ketiga:** Data yang diproses oleh alat atau layanan eksternal yang terhubung ke aplikasi Anda.
 * **Claude Code:** Claude Code tidak tercakup dalam kesiapan HIPAA.
 * **Fitur beta:** Fitur dalam tahap beta umumnya tidak tercakup dalam BAA kecuali secara eksplisit dicantumkan sebagai memenuhi syarat dalam [tabel kelayakan fitur](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility).
@@ -118,8 +117,8 @@ Ada dua cara untuk menyiapkan akses API yang siap HIPAA. Organisasi yang memenuh
     Unduh Business Associate Agreement dan Panduan Implementasi HIPAA, lalu terima perjanjian tersebut sebagai perwakilan hukum resmi organisasi Anda. Setiap langkah menjadi tersedia setelah Anda mengunduh dokumen sebelumnya, dan pengaktifan Anda terikat pada versi BAA persis yang Anda unduh.
   </Step>
 
-  <Step title="Pengaktifan langsung berlaku">
-    Kontrol kesiapan HIPAA diterapkan pada organisasi Anda segera setelah Anda menerimanya. Setelah kesiapan HIPAA diaktifkan untuk organisasi Anda, konfigurasinya bersifat permanen dan tidak dapat dinonaktifkan oleh administrator. API secara otomatis memberlakukan pembatasan fitur, dengan mengembalikan error untuk permintaan yang menggunakan fitur yang tidak memenuhi syarat. Lihat [Penanganan error HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-error-handling) untuk error tersebut dan pengecualian alat sisi klien.
+  <Step title="Pengaktifan berlaku">
+    Setelah kesiapan HIPAA diaktifkan untuk organisasi Anda, konfigurasinya bersifat permanen dan tidak dapat dinonaktifkan oleh administrator. API secara otomatis memberlakukan pembatasan fitur, dengan mengembalikan error untuk permintaan yang menggunakan fitur yang tidak memenuhi syarat. Lihat [Penanganan error HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-error-handling) untuk error tersebut dan pengecualian alat sisi klien.
   </Step>
 </Steps>
 
@@ -294,7 +293,7 @@ Bahkan dengan pengaturan ZDR atau HIPAA yang berlaku, Anthropic dapat menyimpan 
   </Accordion>
 
   <Accordion title="Apakah Claude Platform on AWS memenuhi syarat untuk ZDR atau kesiapan HIPAA?">
-    Claude Platform on AWS mengikuti kebijakan retensi data yang sama dengan Claude API pihak pertama. ZDR tersedia berdasarkan permintaan; hubungi perwakilan akun Anthropic Anda untuk mengaktifkannya. Kesiapan HIPAA tidak tersedia di Claude Platform on AWS. Lihat [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) untuk detailnya.
+    Claude Platform on AWS mengikuti kebijakan retensi data yang sama dengan Claude API pihak pertama. ZDR tersedia berdasarkan permintaan; hubungi perwakilan akun Anthropic Anda untuk mengaktifkannya. Lihat [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) untuk detailnya.
   </Accordion>
 
   <Accordion title="Apakah Claude Code memenuhi syarat untuk ZDR?">

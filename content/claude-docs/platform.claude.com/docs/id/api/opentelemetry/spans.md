@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/opentelemetry/spans
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 0c3a345e6bbc0fc36274b248f47b648238638e924f093e243458ae085dda8440
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 68fd3a48b92915c336e9bc4aca0db602db553830d9aadd170a470eaa0066662a
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Amazon Bedrock: beta
@@ -78,7 +77,7 @@ Setiap span dapat memiliki atribut berikut:
 
 | Atribut | Tipe | Deskripsi |
 | ----- | ----- | ----- |
-| `gen_ai.provider.name` | `string` | Platform yang melayani permintaan: `aws.bedrock` pada Amazon Bedrock (termasuk Mantle), `gcp.vertex_ai` pada Google Cloud’s Agent Platform, dan `anthropic` di tempat lainnya. Ada di setiap span. |
+| `gen_ai.provider.name` | `string` | Platform yang melayani permintaan: `aws.bedrock` pada Amazon Bedrock, termasuk [Amazon Bedrock (`bedrock-mantle`)](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), `gcp.vertex_ai` pada Claude Models on Google Cloud (Google managed), dan `anthropic` di tempat lainnya. Ada di setiap span. |
 | `anthropic.organization.id` | `string` | ID organisasi. |
 | `anthropic.workspace.id` | `string` | ID workspace tempat pekerjaan dijalankan. |
 | `user.id` | `string` | ID pengguna akhir Anda, jika Anda mengaturnya di header W3C [`baggage`](https://www.w3.org/TR/baggage/) (misalnya, `baggage: user.id=4f2a`). Atribut ini muncul pada span API dari permintaan dan pada setiap span API di bawahnya, seperti giliran sesi yang dimulai oleh permintaan tersebut.<br />Gunakan ID yang buram (opaque), seperti kunci database Anda untuk pengguna tersebut.<br />**Jangan masukkan alamat email ke dalam nilai ini.** Untuk melindungi privasi pengguna, API membuang setiap `user.id` yang berisi alamat email. |
@@ -458,7 +457,7 @@ Span ini memiliki [atribut sesi](https://platform.claude.com/docs/id/api/opentel
 * **Induk:** Span yang sedang aktif di aplikasi ketika environment worker atau work poller mendapatkan item pekerjaan, atau tidak ada jika tidak ada span yang aktif. Dalam `ant beta:worker poll`, span ini adalah span root.
 * **Anak:** Span untuk permintaan yang dikirim environment worker saat menangani item pekerjaan dan [span alat](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use) dari setiap alat yang dijalankannya untuk item pekerjaan.
 
-Environment worker dan work poller adalah [helper SDK](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes#sdk-helpers) yang mengklaim item pekerjaan dalam sandbox yang di-host sendiri. Keduanya memancarkan satu span `anthropic.environment.work` untuk setiap item pekerjaan, sejak polling mengembalikan item pekerjaan hingga penanganannya berakhir.
+Environment worker dan work poller adalah [helper SDK](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-reference#sdk-helpers) yang mengklaim item pekerjaan dalam sandbox yang di-host sendiri. Keduanya memancarkan satu span `anthropic.environment.work` untuk setiap item pekerjaan, sejak polling mengembalikan item pekerjaan hingga penanganannya berakhir.
 
 | Atribut | Tipe | Deskripsi |
 | ----- | ----- | ----- |

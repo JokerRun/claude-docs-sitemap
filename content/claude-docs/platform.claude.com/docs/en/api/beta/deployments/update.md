@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/update
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 8b7f6d27c80be154420b79e4dee17a2ba45eff705d719841f76fac482ad9263a
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: dbc9ef10b6944cb78468fd9a4b15509818c7c62ae3f77baf921eeca07f8f499b
 ---
 
 ---
@@ -131,6 +131,8 @@ Update Deployment
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

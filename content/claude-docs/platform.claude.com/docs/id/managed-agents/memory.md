@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/memory
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 9090e4e39ff09916895b4e2c80e8b02f84eff4a0e3a7320f00f55dfc25c325e5
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 8f4f32cb7669db2b7178aa3fb700edb71ca7c8296dbe8980084b824d05449113
 ---
 
 ---
@@ -34,7 +34,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API:
       availability: beta

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 624bf11d12355c9caf96e9601e340f5b327b53a186cdbc80047e76ac0070ae7a
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 0c38d74b2ec62bb85975fbf17e9a499aa2990a6ae9e7f178ad39cf66015103d8
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable
@@ -340,7 +339,7 @@ Aplikasi Anda menjalankan setiap panggilan secara berurutan di lingkungan Anda s
 
   <Step title="Jalankan panggilan secara berurutan dan kembalikan hasil">
     * Iterasi setiap blok `tool_use` dalam respons, secara berurutan. Untuk setiap blok, lakukan dispatch berdasarkan `name` anggota bersama dengan `toolset_name`, dan lakukan tindakan tersebut dengan `input` blok pada container atau mesin virtual Anda.
-    * Lanjutkan percakapan dengan pesan `user` baru yang berisi satu blok `tool_result` untuk setiap blok `tool_use`, dicocokkan berdasarkan `tool_use_id` dan masing-masing menyertakan kembali `"toolset_name": "computer"`. Kembalikan gambar untuk `screenshot` dan `zoom`; teks singkat seperti `OK` sudah cukup untuk tindakan lainnya.
+    * Lanjutkan percakapan dengan pesan `user` baru yang berisi satu blok `tool_result` untuk setiap blok `tool_use`, dicocokkan berdasarkan `tool_use_id`. Sertakan kembali `toolset_name` dari setiap blok pada hasilnya. Kembalikan gambar untuk `screenshot` dan `zoom`. Untuk tindakan lainnya, teks sudah cukup.
     * Jika suatu tindakan gagal, kembalikan `is_error: true` untuk blok tersebut dan jawab sisa batch seperti yang dijelaskan di [Tindakan batch](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#batch-actions).
   </Step>
 
@@ -497,15 +496,15 @@ Inti dari penggunaan komputer adalah “loop agen”: sebuah siklus di mana Clau
               tools=TOOLS,
           )
 
-          # Add Claude's response to the conversation history
+          # Tambahkan respons Claude ke riwayat percakapan
           messages.append({"role": "assistant", "content": response.content})
 
-          # Run the actions Claude requested, in order, and collect the results
+          # Jalankan aksi yang diminta Claude, secara berurutan, dan kumpulkan hasilnya
           tool_results = process_tool_calls(response)
           if not tool_results:
               return messages  # No more tool use; task complete
 
-          # Send every result back to Claude in a single user message
+          # Kirim semua hasil kembali ke Claude dalam satu pesan user
           messages.append({"role": "user", "content": tool_results})
 
       return messages
@@ -517,8 +516,8 @@ Inti dari penggunaan komputer adalah “loop agen”: sebuah siklus di mana Clau
     messages: Anthropic.MessageParam[],
     maxIterations = 10
   ): Promise<Anthropic.MessageParam[]> {
-    // Run the computer-use agent loop until Claude stops requesting tools
-    // or the iteration limit is reached.
+    // Jalankan loop agen penggunaan komputer hingga Claude berhenti meminta alat
+    // atau batas iterasi tercapai.
     for (let iteration = 0; iteration < maxIterations; iteration++) {
       const response = await client.messages.create({
         model,
@@ -527,16 +526,16 @@ Inti dari penggunaan komputer adalah “loop agen”: sebuah siklus di mana Clau
         tools
       });
 
-      // Add Claude's response to the conversation history
+      // Tambahkan respons Claude ke riwayat percakapan
       messages.push({ role: "assistant", content: response.content });
 
-      // Run any tools Claude requested and collect results
+      // Jalankan alat apa pun yang diminta Claude dan kumpulkan hasilnya
       const toolResults = processToolCalls(response);
       if (toolResults.length === 0) {
         return messages; // No more tool use; task complete
       }
 
-      // Send tool results back to Claude for the next iteration
+      // Kirim hasil alat kembali ke Claude untuk iterasi berikutnya
       messages.push({ role: "user", content: toolResults });
     }
 
@@ -551,8 +550,8 @@ Inti dari penggunaan komputer adalah “loop agen”: sebuah siklus di mana Clau
       int maxIterations = 10
   )
   {
-      // Run the computer-use agent loop until Claude stops requesting tools
-      // or the iteration limit is reached.
+      // Jalankan loop agen penggunaan komputer hingga Claude berhenti meminta alat
+      // atau batas iterasi tercapai.
       for (var iteration = 0; iteration < maxIterations; iteration++)
       {
           var response = await client.Messages.Create(
@@ -565,7 +564,7 @@ Inti dari penggunaan komputer adalah “loop agen”: sebuah siklus di mana Clau
               }
           );
 
-          // Add Claude's response to the conversation history
+          // Tambahkan respons Claude ke riwayat percakapan
           messages.Add(
               new AssistantMessageParam
               {
@@ -575,14 +574,14 @@ Inti dari penggunaan komputer adalah “loop agen”: sebuah siklus di mana Clau
               }
           );
 
-          // Run any tools Claude requested and collect results
+          // Jalankan alat apa pun yang diminta Claude dan kumpulkan hasilnya
           var toolResults = ProcessToolCalls(response);
           if (toolResults.Count == 0)
           {
               return messages; // No more tool use; task complete
           }
 
-          // Send tool results back to Claude for the next iteration
+          // Kirim hasil alat kembali ke Claude untuk iterasi berikutnya
           messages.Add(new UserMessageParam { Content = toolResults });
       }
 
@@ -591,8 +590,8 @@ Inti dari penggunaan komputer adalah “loop agen”: sebuah siklus di mana Clau
   ```
 
   ```go Go
-  // samplingLoop runs the computer-use agent loop until Claude stops
-  // requesting tools or the iteration limit is reached.
+  // samplingLoop menjalankan loop agen penggunaan komputer hingga Claude berhenti
+  // meminta alat atau batas iterasi tercapai.
   func samplingLoop(ctx context.Context, model anthropic.Model, messages []anthropic.MessageParam, maxIterations int) ([]anthropic.MessageParam, error) {
   	for range maxIterations {
   		response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
@@ -605,16 +604,16 @@ Inti dari penggunaan komputer adalah “loop agen”: sebuah siklus di mana Clau
   			return nil, err
   		}
 
-  		// Add Claude's response to the conversation history
+  		// Tambahkan respons Claude ke riwayat percakapan
   		messages = append(messages, response.ToParam())
 
-  		// Run the actions Claude requested, in order, and collect the results
+  		// Jalankan aksi yang diminta Claude secara berurutan, dan kumpulkan hasilnya
   		toolResults := processToolCalls(response)
   		if len(toolResults) == 0 {
   			return messages, nil // No more tool use; task complete
   		}
 
-  		// Send every result back to Claude in a single user message
+  		// Kirim semua hasil kembali ke Claude dalam satu pesan pengguna
   		messages = append(messages, anthropic.NewUserMessage(toolResults...))
   	}
   	return messages, nil
@@ -635,16 +634,16 @@ Inti dari penggunaan komputer adalah “loop agen”: sebuah siklus di mana Clau
               .addTool(COMPUTER_TOOLSET)
               .build());
 
-          // Add Claude's response to the conversation history
+          // Tambahkan respons Claude ke riwayat percakapan
           messages.add(response.toParam());
 
-          // Run any tools Claude requested and collect results
+          // Jalankan alat apa pun yang diminta Claude dan kumpulkan hasilnya
           List<ContentBlockParam> toolResults = processToolCalls(response);
           if (toolResults.isEmpty()) {
               return messages; // No more tool use; task complete
           }
 
-          // Send tool results back to Claude for the next iteration
+          // Kirim hasil alat kembali ke Claude untuk iterasi berikutnya
           messages.add(MessageParam.ofUserOfContentBlockParams(toolResults));
       }
       return messages;
@@ -668,16 +667,16 @@ Inti dari penggunaan komputer adalah “loop agen”: sebuah siklus di mana Clau
               tools: $tools,
           );
 
-          // Add Claude's response to the conversation history
+          // Tambahkan respons Claude ke riwayat percakapan
           $messages[] = MessageParam::with(role: Role::ASSISTANT, content: $response->content);
 
-          // Run any tools Claude requested and collect results
+          // Jalankan alat apa pun yang diminta Claude dan kumpulkan hasilnya
           $toolResults = processToolCalls($response);
           if ($toolResults === []) {
               return $messages; // No more tool use; task complete
           }
 
-          // Send tool results back to Claude for the next iteration
+          // Kirim hasil alat kembali ke Claude untuk iterasi berikutnya
           $messages[] = MessageParam::with(role: Role::USER, content: $toolResults);
       }
 
@@ -686,8 +685,8 @@ Inti dari penggunaan komputer adalah “loop agen”: sebuah siklus di mana Clau
   ```
 
   ```ruby Ruby
-  # Run the computer-use agent loop until Claude stops requesting tools
-  # or the iteration limit is reached.
+  # Jalankan loop agen penggunaan komputer hingga Claude berhenti meminta alat
+  # atau batas iterasi tercapai.
   def sampling_loop(model, messages, max_iterations: 10)
     max_iterations.times do
       response = CLIENT.messages.create(
@@ -697,14 +696,14 @@ Inti dari penggunaan komputer adalah “loop agen”: sebuah siklus di mana Clau
         tools: TOOLS
       )
 
-      # Add Claude's response to the conversation history
+      # Tambahkan respons Claude ke riwayat percakapan
       messages << { role: "assistant", content: response.content }
 
-      # Run the actions Claude requested, in order, and collect the results
+      # Jalankan aksi yang diminta Claude, secara berurutan, dan kumpulkan hasilnya
       tool_results = process_tool_calls(response)
       return messages if tool_results.empty? # No more tool use; task complete
 
-      # Send every result back to Claude in a single user message
+      # Kirim semua hasil kembali ke Claude dalam satu pesan pengguna
       messages << { role: "user", content: tool_results }
     end
 
@@ -920,12 +919,12 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
 
     <CodeGroup exclude="shell">
       ```python Python
-      # Placeholder image data; a real executor captures the screen and returns the PNG bytes
+      # Data gambar placeholder; eksekutor nyata menangkap layar dan mengembalikan byte PNG
       PLACEHOLDER_PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
 
 
       def capture_screenshot() -> list[ImageBlockParam]:
-          # screenshot answers with an image block rather than text: return the result content list
+          # screenshot menjawab dengan blok gambar, bukan teks: kembalikan daftar konten hasil
           return [
               {
                   "type": "image",
@@ -954,21 +953,21 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
               case "screenshot":
                   return capture_screenshot()
               case "left_click":
-                  # coordinate is optional; without it, click where the cursor already is
+                  # coordinate bersifat opsional; tanpanya, klik di posisi kursor saat ini
                   return click(tool_input.get("coordinate"))
               case "type":
                   return type_text(tool_input["text"])
-          # Handle other actions as needed
+          # Tangani aksi lain sesuai kebutuhan
           raise ValueError(f"Unknown or unimplemented member: {name}")
       ```
 
       ```typescript TypeScript
-      // Placeholder image data; a real executor captures the screen as PNG bytes
+      // Data gambar placeholder; eksekutor nyata menangkap layar sebagai byte PNG
       const PLACEHOLDER_PNG =
         "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
 
       function captureScreenshot(): Anthropic.ImageBlockParam[] {
-        // screenshot answers with an image block rather than text
+        // screenshot menjawab dengan blok gambar, bukan teks
         return [
           {
             type: "image",
@@ -1002,7 +1001,7 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
           case "screenshot":
             return captureScreenshot();
           case "left_click":
-            // coordinate is optional on the toolset; without one, click at the cursor
+            // coordinate bersifat opsional pada toolset; tanpanya, klik di posisi kursor
             if ("coordinate" in params && Array.isArray(params.coordinate)) {
               const [x, y] = params.coordinate;
               return clickAt(x, y);
@@ -1014,16 +1013,16 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
             }
             break;
         }
-        // Handle other actions as needed
+        // Tangani aksi lain sesuai kebutuhan
         throw new Error(`Unknown or unimplemented member: ${action}`);
       }
       ```
 
       ```csharp C#
-      // Placeholder image data; a real executor captures the screen and returns the PNG bytes
+      // Data gambar placeholder; eksekutor nyata menangkap layar dan mengembalikan byte PNG
       const string PlaceholderPng = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
 
-      // screenshot answers with an image block rather than text: return the result content list
+      // screenshot menjawab dengan blok gambar, bukan teks: kembalikan daftar konten hasil
       List<Block> CaptureScreenshot() =>
           [
               new ImageBlockParam(
@@ -1044,24 +1043,24 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
           action switch
           {
               "screenshot" => CaptureScreenshot(),
-              // coordinate is optional on click members; without it, click where the cursor is
+              // coordinate bersifat opsional pada anggota click; tanpanya, klik di posisi kursor saat ini
               "left_click" when input.TryGetValue("coordinate", out var xy) => ClickAt(
                   xy[0].GetInt32(),
                   xy[1].GetInt32()
               ),
               "left_click" => ClickAtCursor(),
               "type" => TypeText(input["text"].GetString()!),
-              // Handle other actions as needed
+              // Tangani aksi lain sesuai kebutuhan
               _ => throw new NotSupportedException($"Unknown or unimplemented member: {action}"),
           };
       ```
 
       ```go Go
-      // placeholderPNG stands in for a real capture: an executor returns the
-      // screen as base64-encoded PNG data.
+      // placeholderPNG menggantikan tangkapan layar nyata: eksekutor mengembalikan
+      // layar sebagai data PNG yang dienkode base64.
       const placeholderPNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
 
-      // captureScreenshot returns an image block rather than text.
+      // captureScreenshot mengembalikan blok gambar, bukan teks.
       func captureScreenshot() []anthropic.ToolResultBlockParamContentUnion {
       	return []anthropic.ToolResultBlockParamContentUnion{{
       		OfImage: &anthropic.ImageBlockParam{
@@ -1075,7 +1074,7 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
       	}}
       }
 
-      // textContent wraps text as tool_result content.
+      // textContent membungkus teks sebagai konten tool_result.
       func textContent(text string) []anthropic.ToolResultBlockParamContentUnion {
       	return []anthropic.ToolResultBlockParamContentUnion{
       		{OfText: &anthropic.TextBlockParam{Text: text}},
@@ -1099,7 +1098,7 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
       	case "screenshot":
       		return captureScreenshot(), nil
       	case "left_click":
-      		// coordinate is optional; without it, click where the cursor already is
+      		// coordinate bersifat opsional; tanpanya, klik di posisi kursor saat ini
       		coord, ok := params["coordinate"].([]any)
       		if !ok {
       			return textContent(clickAtCursor()), nil
@@ -1115,11 +1114,11 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
       		if text, ok := params["text"].(string); ok {
       			return textContent(typeText(text)), nil
       		}
-      	// Handle other actions as needed
+      	// Tangani aksi lain sesuai kebutuhan
       	default:
       		return nil, fmt.Errorf("unknown or unimplemented member: %s", action)
       	}
-      	// Reached when a member's input is missing a field or a field has the wrong type
+      	// Tercapai saat input anggota tidak memiliki field atau field bertipe salah
       	return nil, fmt.Errorf("invalid input for %s", action)
       }
       ```
@@ -1168,7 +1167,7 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
                   yield clickAt(x, y);
               }
               case "type" -> typeText(input.get("text").asStringOrThrow());
-              // Handle other actions as needed
+              // Tangani aksi lain sesuai kebutuhan
               default -> throw new UnsupportedOperationException("Unknown or unimplemented member: " + action);
           };
           return ToolResultBlockParam.Content.ofString(output);
@@ -1176,12 +1175,12 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
       ```
 
       ```php PHP
-      // Stand-in for real PNG bytes; a real executor captures the screen
+      // Pengganti untuk byte PNG asli; eksekutor nyata menangkap layar
       const PLACEHOLDER_PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
 
       function captureScreenshot(): array
       {
-          // screenshot answers with an image block rather than text, so return the result content list
+          // screenshot menjawab dengan blok gambar, bukan teks, jadi kembalikan daftar konten hasil
           $image = [
               'type' => 'image',
               'source' => ['type' => 'base64', 'media_type' => 'image/png', 'data' => PLACEHOLDER_PNG],
@@ -1192,7 +1191,7 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
 
       function clickAt(?array $coordinate): string
       {
-          // left_click may omit coordinate, in which case the click lands where the cursor already is
+          // left_click boleh tanpa coordinate; jika demikian, klik terjadi di posisi kursor saat ini
           if ($coordinate === null) {
               return 'clicked at current cursor';
           }
@@ -1212,17 +1211,17 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
               'screenshot' => captureScreenshot(),
               'left_click' => clickAt($input['coordinate'] ?? null),
               'type' => typeText($input['text']),
-              // Handle other actions as needed
+              // Tangani aksi lain sesuai kebutuhan
               default => throw new \RuntimeException("Unknown or unimplemented member: {$name}"),
           };
       }
       ```
 
       ```ruby Ruby
-      # Stand-in image data; a real executor captures the screen as a PNG.
+      # Data gambar pengganti; eksekutor nyata menangkap layar sebagai PNG.
       PLACEHOLDER_PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
 
-      # screenshot answers with an image block rather than text
+      # screenshot menjawab dengan blok gambar, bukan teks
       def capture_screenshot
         [
           {
@@ -1248,11 +1247,11 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
         when "screenshot"
           capture_screenshot
         when "left_click"
-          # coordinate is optional; without it, click where the cursor already is
+          # coordinate bersifat opsional; tanpanya, klik di posisi kursor saat ini
           click(input[:coordinate])
         when "type"
           type_text(input[:text])
-        # Handle other actions as needed
+        # Tangani aksi lain sesuai kebutuhan
         else
           raise ArgumentError, "Unknown or unimplemented member: #{name}"
         end
@@ -1278,7 +1277,7 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
           tool_results: list[ToolResultBlockParam] = []
           failed = False
           for block in response.content:
-              # Only the computer toolset is declared; route other tools here if you add them
+              # Hanya toolset komputer yang dideklarasikan; arahkan alat lain ke sini jika Anda menambahkannya
               if block.type != "tool_use" or block.toolset_name != "computer":
                   continue
               result: ToolResultBlockParam = {
@@ -1291,7 +1290,7 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
                   result["is_error"] = True
               else:
                   try:
-                      # A string, or a list of content blocks such as the screenshot image
+                      # Sebuah string, atau daftar blok konten seperti gambar screenshot
                       result["content"] = handle_computer_action(block.name, block.input)
                   except Exception as err:
                       result["content"] = f"Error: {err}"
@@ -1326,17 +1325,17 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
             continue;
           }
           if (block.toolset_name !== "computer") {
-            // This example declares only the computer toolset; route other tools
-            // here if you add them.
+            // Contoh ini hanya mendeklarasikan toolset komputer; arahkan alat lain
+            // ke sini jika Anda menambahkannya.
             continue;
           }
           if (failed) {
-            // A batch stops at its first failure; answer later actions without running them
+            // Batch berhenti pada kegagalan pertama; jawab aksi berikutnya tanpa menjalankannya
             toolResults.push(computerResult(block.id, HALT_TEXT, true));
             continue;
           }
           try {
-            // A string, or the image block list that screenshot returns
+            // Sebuah string, atau daftar blok gambar yang dikembalikan screenshot
             const result = handleComputerAction(block.name, block.input);
             toolResults.push(computerResult(block.id, result));
           } catch (error) {
@@ -1365,14 +1364,14 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
 
               if (toolUse.ToolsetName != "computer")
               {
-                  // This example declares only the computer toolset; route other tools
-                  // here if you add them.
+                  // Contoh ini hanya mendeklarasikan toolset komputer; arahkan alat lain
+                  // ke sini jika Anda menambahkannya.
                   continue;
               }
 
               if (failed)
               {
-                  // A batch stops at its first failure; answer later actions without running them
+                  // Batch berhenti pada kegagalan pertamanya; jawab aksi berikutnya tanpa menjalankannya
                   toolResults.Add(
                       new ToolResultBlockParam(toolUse.ID)
                       {
@@ -1386,7 +1385,7 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
 
               try
               {
-                  // A string, or the image block list that screenshot returns
+                  // Sebuah string, atau daftar blok gambar yang dikembalikan screenshot
                   var result = HandleComputerAction(toolUse.Name, toolUse.Input);
                   toolResults.Add(
                       new ToolResultBlockParam(toolUse.ID) { Content = result, ToolsetName = "computer" }
@@ -1412,8 +1411,8 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
       ```go Go
       const notExecuted = "Not executed: an earlier computer action in this turn failed."
 
-      // computerToolResult builds the result for one computer action. Unlike an
-      // ordinary tool result, it must echo the toolset name.
+      // computerToolResult membangun hasil untuk satu aksi komputer. Berbeda dengan
+      // hasil alat biasa, hasil ini harus menyertakan kembali nama toolset.
       func computerToolResult(toolUseID string, content []anthropic.ToolResultBlockParamContentUnion, isError bool) anthropic.ContentBlockParamUnion {
       	result := anthropic.ToolResultBlockParam{
       		ToolUseID:   toolUseID,
@@ -1426,16 +1425,16 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
       	return anthropic.ContentBlockParamUnion{OfToolResult: &result}
       }
 
-      // processToolCalls runs the computer actions in Claude's response in order and
-      // builds one tool_result for each tool_use block. After the first failure it skips
-      // the rest: Claude planned them assuming the earlier actions succeeded.
+      // processToolCalls menjalankan aksi komputer dalam respons Claude secara berurutan dan
+      // membangun satu tool_result untuk setiap blok tool_use. Setelah kegagalan pertama, sisanya
+      // dilewati: Claude merencanakannya dengan asumsi aksi sebelumnya berhasil.
       func processToolCalls(response *anthropic.Message) []anthropic.ContentBlockParamUnion {
       	var toolResults []anthropic.ContentBlockParamUnion
       	failed := false
       	for _, block := range response.Content {
       		switch variant := block.AsAny().(type) {
       		case anthropic.ToolUseBlock:
-      			// This example declares only the computer toolset; route other tools here if you add them.
+      			// Contoh ini hanya mendeklarasikan toolset komputer; arahkan alat lain ke sini jika Anda menambahkannya.
       			if variant.ToolsetName != "computer" {
       				continue
       			}
@@ -1447,7 +1446,7 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
       			var content []anthropic.ToolResultBlockParamContentUnion
       			err := json.Unmarshal(variant.Input, &input)
       			if err == nil {
-      				// Text, or the image block that screenshot returns
+      				// Teks, atau blok gambar yang dikembalikan screenshot
       				content, err = handleComputerAction(variant.Name, input)
       			}
       			if err != nil {
@@ -1481,7 +1480,7 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
           List<ContentBlockParam> toolResults = new ArrayList<>();
           boolean failed = false;
           for (ContentBlock block : response.content()) {
-              // This example declares only the computer toolset; route other tools here if you add them.
+              // Contoh ini hanya mendeklarasikan toolset komputer; arahkan alat lain ke sini jika Anda menambahkannya.
               if (!block.isToolUse() || !block.asToolUse().toolsetName().equals(Optional.of("computer"))) {
                   continue;
               }
@@ -1496,7 +1495,7 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
                   try {
                       Map<String, JsonValue> input =
                           (Map<String, JsonValue>) toolUse._input().asObject().get();
-                      // A string, or the image block that screenshot returns
+                      // Sebuah string, atau blok gambar yang dikembalikan oleh screenshot
                       ToolResultBlockParam.Content output = handleComputerAction(toolUse.name(), input);
                       result = computerResult(toolUse)
                           .content(output)
@@ -1523,18 +1522,18 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
           $toolResults = [];
           $failed = false;
           foreach ($response->content as $block) {
-              // This example declares only the computer toolset; route other tools here if you add them.
+              // Contoh ini hanya mendeklarasikan toolset komputer; arahkan alat lain ke sini jika Anda menambahkannya.
               if (!($block instanceof \Anthropic\Messages\ToolUseBlock) || $block->toolsetName !== 'computer') {
                   continue;
               }
               $result = ['type' => 'tool_result', 'tool_use_id' => $block->id, 'toolset_name' => 'computer'];
               if ($failed) {
-                  // A batch stops at its first failure; the remaining actions are answered without running
+                  // Batch berhenti pada kegagalan pertama; aksi sisanya dijawab tanpa dijalankan
                   $toolResults[] = [...$result, 'content' => HALT_TEXT, 'is_error' => true];
                   continue;
               }
               try {
-                  // A string, or the image block list that screenshot returns
+                  // Sebuah string, atau daftar blok gambar yang dikembalikan screenshot
                   $toolResults[] = [...$result, 'content' => handleComputerAction($block->name, $block->input)];
               } catch (\Throwable $e) {
                   $failed = true;
@@ -1549,15 +1548,15 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
       ```ruby Ruby
       NOT_EXECUTED = "Not executed: an earlier computer action in this turn failed."
 
-      # Run the computer actions in Claude's response in order and build one
-      # tool_result for each tool_use block. After the first failure, skip the rest:
-      # Claude planned them assuming the earlier actions succeeded.
+      # Jalankan aksi komputer dalam respons Claude secara berurutan dan buat satu
+      # tool_result untuk setiap blok tool_use. Setelah kegagalan pertama, lewati sisanya:
+      # Claude merencanakannya dengan asumsi aksi sebelumnya berhasil.
       def process_tool_calls(response)
         tool_results = []
         failed = false
         response.content.each do |block|
-          # This example declares only the computer toolset; route other tools here
-          # if you add them.
+          # Contoh ini hanya mendeklarasikan toolset komputer; arahkan alat lain ke sini
+          # jika Anda menambahkannya.
           next unless block.is_a?(Anthropic::Models::ToolUseBlock) && block.toolset_name == "computer"
 
           result = { type: "tool_result", tool_use_id: block.id, toolset_name: "computer" }
@@ -1565,7 +1564,7 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
             result.update(content: NOT_EXECUTED, is_error: true)
           else
             begin
-              # A String, or the image content blocks that screenshot returns
+              # Sebuah String, atau blok konten gambar yang dikembalikan screenshot
               result[:content] = handle_computer_action(block.name, block.input)
             rescue => e
               result.update(content: "Error: #{e.message}", is_error: true)
@@ -1610,7 +1609,7 @@ Gunakan bentuk yang sama untuk koordinat di luar batas tampilan dan untuk tindak
 
 ### Sesuaikan ukuran screenshot agar sesuai batas gambar
 
-Screenshot dan gambar zoom yang Anda kembalikan ke toolset penggunaan komputer harus sudah sesuai dengan [batas ukuran gambar](https://platform.claude.com/docs/id/build-with-claude/vision#evaluate-image-size) model Anda: toolset tidak menerima dimensi layar dan API tidak melakukan downscale untuk Anda, sehingga gambar `tool_result` yang terlalu besar akan ditolak dengan kesalahan validasi. Karena Claude mengembalikan koordinat dalam ruang piksel gambar yang diterimanya, simpan faktor skala yang Anda gunakan agar Anda dapat memetakan koordinat tersebut kembali ke layar Anda.
+Screenshot dan gambar zoom yang Anda kembalikan ke toolset penggunaan komputer harus sudah sesuai dengan [batas ukuran gambar](https://platform.claude.com/docs/id/build-with-claude/vision#evaluate-image-size) model Anda. Toolset tidak menerima dimensi layar, dan API tidak melakukan downscale gambar untuk Anda: API menolak gambar `tool_result` yang terlalu besar dengan kesalahan validasi. Claude mengembalikan koordinat dalam ruang piksel screenshot tampilan penuh yang diterimanya. Simpan faktor skala yang Anda gunakan agar Anda dapat memetakan koordinat tersebut kembali ke layar Anda.
 
 <Note>
   Batas bervariasi menurut model. Claude Opus 4.7 dan model yang lebih baru, termasuk setiap model yang mendukung `computer_toolset_20260801`, menerima hingga 2.576 piksel pada sisi panjang dan total 4.784 token visual (`⌈width / 28⌉ × ⌈height / 28⌉`, sekitar 3,75 megapiksel). Model yang lebih lama menerima hingga 1.568 piksel pada sisi panjang dan total sekitar 1,15 megapiksel. Lihat [Resolusi dan biaya token](https://platform.claude.com/docs/id/build-with-claude/vision#evaluate-image-size) untuk tingkatan setiap model. Contoh berikut menggunakan batas model lama 1.568 px / 1,15 MP. Untuk model tingkat resolusi tinggi, sesuaikan ukuran berdasarkan batas token visual, bukan total piksel, misalnya dengan helper pengubah ukuran di [Ubah ukuran gambar Anda sebelum mengunggah](https://platform.claude.com/docs/id/build-with-claude/vision-coordinates#resize-your-image-before-uploading).
@@ -2142,6 +2141,7 @@ Untuk melakukan peningkatan, terapkan perubahan berikut secara bersamaan:
 7. **Dukung `repeat` pada `key`.** Anggota `key` menerima jumlah `repeat` opsional dari 1 hingga 100. Handler yang mengabaikan field yang tidak dikenali akan menekan tombol sekali saja, jadi pastikan handler `key` Anda mematuhi `repeat`.
 8. **Ubah ukuran screenshot sendiri.** Toolset menolak screenshot atau gambar zoom yang melebihi batas gambar model alih-alih melakukan downscale. Ubah ukuran sebelum mengembalikan gambar dan tetap skalakan koordinat seperti yang dijelaskan di [Sesuaikan ukuran screenshot agar sesuai batas gambar](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#handle-coordinate-scaling-for-higher-resolutions).
 9. **Hapus opsi yang tidak didukung.** Pindahkan `defer_loading` apa pun dari entri ke `configs`, dengan nilai yang sama pada setiap anggota yang diaktifkan. Opsi lain yang tidak didukung pada entri toolset tercantum di [Toolset klien](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-reference#client-toolsets).
+10. **Ganti header streaming alat fine-grained.** Permintaan yang mengirimkan header beta `fine-grained-tool-streaming-2025-05-14` bersama toolset akan mengembalikan error 400. Ganti header tersebut dengan `eager_input_streaming: true` pada setiap alat yang ditentukan pengguna yang memerlukan streaming fine-grained. Tanpa field tersebut, streaming fine-grained nonaktif tanpa error. Lihat [Streaming alat fine-grained](https://platform.claude.com/docs/id/agents-and-tools/tool-use/fine-grained-tool-streaming).
 
 Ini adalah entri `tools` sebelum perubahan, dikirim dengan header `anthropic-beta: computer-use-2025-11-24`:
 
@@ -2198,7 +2198,7 @@ Dua versi sebelumnya dari alat penggunaan komputer tersedia dalam beta. Masing-m
 
 Claude Opus 4.1, Claude Sonnet 4, dan Claude Opus 4 telah dipensiunkan di [platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview).
 
-Claude Opus 4.5 dihentikan (deprecated) di [platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview). Claude Sonnet 4.5 dihentikan (deprecated) di platform yang sama. Untuk tanggal pensiun dan pengganti yang direkomendasikan, lihat [Riwayat penghentian](https://platform.claude.com/docs/id/about-claude/model-deprecations#deprecation-history) di halaman Penghentian model. [Platform yang dioperasikan mitra](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview) menetapkan jadwal pensiun mereka sendiri.
+Claude Opus 4.5 dihentikan (deprecated) di [platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview). Claude Sonnet 4.5 telah dipensiunkan di platform yang sama. Untuk tanggal pensiun dan pengganti yang direkomendasikan, lihat [Riwayat penghentian](https://platform.claude.com/docs/id/about-claude/model-deprecations#deprecation-history) di halaman Penghentian model. [Platform yang dioperasikan mitra](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview) menetapkan jadwal pensiun mereka sendiri.
 
 Di Amazon Bedrock, Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, dan Claude Haiku 5.5 juga menerima alat `computer_20251124` dengan header beta `computer-use-2025-11-24`. Dengan InvokeModel API dari Amazon Bedrock, kirimkan `computer-use-2025-11-24` dalam array `anthropic_beta` pada body permintaan, bukan dalam header. Untuk API tersebut, lihat [Claude di Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy).
 
@@ -2225,18 +2225,18 @@ Karena aplikasi Anda mengontrol di mana dan bagaimana data penggunaan komputer d
 
 ## Harga
 
-Penggunaan komputer mengikuti [harga penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview#pricing) standar. Saat menggunakan alat penggunaan komputer:
+Penggunaan komputer mengikuti [harga penggunaan alat standar dalam ikhtisar penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview#pricing). Saat menggunakan alat penggunaan komputer:
 
-**Overhead definisi toolset:** Mendeklarasikan `computer_toolset_20260801` dengan anggota default-nya menambahkan sekitar 4.500 token input ke sebuah permintaan (sekitar 4.590 pada Claude Sonnet 5 dan sekitar 4.520 pada model lain yang didukung), yang mencakup definisi alat anggota dan prompt sistem penggunaan alat. Menonaktifkan `zoom` dengan `configs` menghapus sekitar 410 dari token tersebut. Jumlah pasti untuk sebuah permintaan dilaporkan dalam `usage` respons, dan Anda dapat memperkirakannya terlebih dahulu dengan [endpoint penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting).
+**Overhead definisi toolset:** Mendeklarasikan `computer_toolset_20260801` dengan anggota default-nya menambahkan sekitar 4.500 token input ke sebuah permintaan: sekitar 4.590 pada Claude Sonnet 5 dan sekitar 4.520 pada model lain yang didukung. Token-token ini mencakup definisi alat anggota dan prompt sistem penggunaan alat. Menonaktifkan `zoom` dengan `configs` menghapus sekitar 410 dari token tersebut. `usage` respons melaporkan jumlah pasti untuk sebuah permintaan, dan Anda dapat memperkirakannya terlebih dahulu dengan [endpoint penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting).
 
 **Versi alat sebelumnya:** Angka-angka berikut berlaku untuk versi alat `computer_20251124` dan `computer_20250124`, bukan untuk `computer_toolset_20260801`:
 
 * Overhead prompt sistem: 466–499 token ditambahkan ke prompt sistem
-* Definisi alat: sekitar 735 token input per definisi alat (diukur dengan `computer_20250124`)
+* Definisi alat: sekitar 735 token input untuk setiap definisi alat (diukur dengan `computer_20250124`)
 
 **Konsumsi token tambahan:**
 
-* Gambar tangkapan layar dan zoom yang dikembalikan dalam hasil alat, ditagih sebagai input gambar (lihat [Harga Vision](https://platform.claude.com/docs/id/build-with-claude/vision#evaluate-image-size))
+* Gambar tangkapan layar dan zoom yang dikembalikan dalam hasil alat, ditagih sebagai input gambar (lihat [Resolusi dan biaya token](https://platform.claude.com/docs/id/build-with-claude/vision#evaluate-image-size))
 * Hasil eksekusi alat yang dikembalikan ke Claude
 
 <Note>
@@ -2288,7 +2288,7 @@ Alat penggunaan komputer tersedia atau dalam versi beta di model tertentu dan la
 | Tersedia | [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview) |
 | Tersedia | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) | [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview) |
 | Tersedia | [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy) | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview) |
-| Beta | Semua platform yang didukung | [Claude Haiku 4.5](https://platform.claude.com/docs/id/models/haiku-4-5/overview), [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview), [Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview), [Claude Opus 4.5](https://platform.claude.com/docs/id/models/opus-4-5/overview), [Claude Sonnet 4.5](https://platform.claude.com/docs/id/models/sonnet-4-5/overview) |
+| Beta | Semua platform yang didukung | [Claude Haiku 4.5](https://platform.claude.com/docs/id/models/haiku-4-5/overview), [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview), [Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview), [Claude Opus 4.5](https://platform.claude.com/docs/id/models/opus-4-5/overview) |
 
 #### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
 
@@ -2303,7 +2303,7 @@ Header beta memungkinkan Anda mengakses fitur eksperimental dan kemampuan model 
 | Header | Model |
 | ----- | ----- |
 | `computer-use-2025-11-24` | [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview), [Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview), [Claude Opus 4.5](https://platform.claude.com/docs/id/models/opus-4-5/overview) |
-| `computer-use-2025-01-24` | [Claude Haiku 4.5](https://platform.claude.com/docs/id/models/haiku-4-5/overview), [Claude Sonnet 4.5](https://platform.claude.com/docs/id/models/sonnet-4-5/overview) |
+| `computer-use-2025-01-24` | [Claude Haiku 4.5](https://platform.claude.com/docs/id/models/haiku-4-5/overview) |
 
 ### Penanganan data
 

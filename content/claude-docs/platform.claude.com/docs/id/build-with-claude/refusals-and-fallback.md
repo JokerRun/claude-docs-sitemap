@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback
-fetched_at: 2026-11-22T02:13:35.406200Z
-sha256: e09769924069210f3934472ec2ea4949061ff4da84f4664f11747fcaaeda1a2a
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 3bd8518f6bad3c2163ee78010bcba32f0b072673887a102ae20633786dedc046
 ---
 
 ---
@@ -661,9 +661,11 @@ Beberapa aturan berlaku untuk daftar `fallbacks`:
 * Entri dicoba secara berurutan. Setiap entri harus berbeda dari entri lainnya dan dari model yang diminta.
 * Setiap entri harus merupakan salah satu target yang diizinkan untuk model yang diminta. Dengan header beta diatur, daftar tersebut dipublikasikan sebagai `allowed_fallback_models` pada [entri model di Models API](https://platform.claude.com/docs/id/api/beta/models/list).
 * Setiap entri menyebutkan `model` dan dapat menimpa `max_tokens`, `thinking`, `output_config`, dan `speed` hanya untuk percobaan tersebut.
-* Permintaan harus valid sebagai permintaan langsung ke setiap model yang disebutkan. Jika model fallback tidak mendukung fitur yang digunakan permintaan, API menolak permintaan di awal. Dengan header `2026-07-01`, `thinking: {"type": "between_tools"}` adalah pengecualian: ketika permintaan Claude Sonnet 5.5 dialihkan ke Claude Sonnet 5, percobaan fallback berjalan dengan `thinking: {"type": "disabled"}` dan `display: "omitted"`. Dengan `2026-06-01`, atur `thinking` pada entri Claude Sonnet 5, atau permintaan akan ditolak di awal.
+* Permintaan harus valid sebagai permintaan langsung ke setiap model yang disebutkan, atau API menolaknya di awal. Dengan header `server-side-fallback-2026-07-01`, `speed`, `output_config.effort`, `output_config.task_budget`, dan tipe `thinking` pada permintaan adalah pengecualiannya. Jika model fallback tidak mendukung salah satu nilai tersebut, percobaannya menggunakan default model tersebut.
+* Ketika permintaan Claude Sonnet 5.5 dengan [`thinking: {"type": "between_tools"}`](https://platform.claude.com/docs/id/build-with-claude/thinking#turning-thinking-off) dialihkan ke Claude Sonnet 5 dengan header tersebut, percobaan berjalan dengan `thinking: {"type": "disabled"}` dan `display: "omitted"` sebagai gantinya.
+* Dengan header `server-side-fallback-2026-06-01`, model fallback yang tidak mendukung `speed: "fast"` pada permintaan berjalan dengan kecepatan standar. Untuk nilai `thinking` atau `output_config` yang tidak didukung, atur seluruh field tersebut pada entri model.
 * Sama seperti mode default, hanya penolakan oleh pengklasifikasi keamanan yang memicu fallback. Batas laju, kelebihan beban, atau error server pada model yang diminta dikembalikan kepada Anda apa adanya.
-* Jika model fallback terkena batas laju atau kelebihan beban, percobaan fallback tidak dilakukan dan penolakan sebelumnya yang dikembalikan. Field `stop_details.recommended_model` pada penolakan tersebut kemudian menyebutkan model untuk dicoba ulang secara langsung. Sesuaikan batas laju model fallback dengan volume penolakan yang Anda perkirakan, atau fallback akan berubah menjadi penolakan saat beban tinggi.
+* Jika model fallback terkena batas laju atau kelebihan beban, API mengembalikan penolakan sebelumnya dan tidak mencoba entri berikutnya. Pada batas “fast mode” (mode cepat), percobaan dapat [berjalan dengan kecepatan standar](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#with-server-side-fallback) sebagai gantinya. Field `stop_details.recommended_model` pada penolakan tersebut menyebutkan model untuk dicoba ulang secara langsung. Sesuaikan batas laju model fallback dengan penolakan yang Anda perkirakan.
 
 Respons memiliki bentuk yang sama di kedua mode: model yang melayani giliran muncul di field `model` tingkat atas, blok konten `fallback` menandai serah terima, dan `usage.iterations` mencatat setiap percobaan.
 
@@ -1138,6 +1140,8 @@ Berikan `BetaRefusalFallbackMiddleware` (typescript: `betaRefusalFallbackMiddlew
   ```
 </CodeGroup>
 
+Untuk permintaan mode cepat, gunakan `null` (python: `None`; go: `ExtraFields: map[string]any{"speed": nil}`; java: `Optional.empty()`; ruby: `nil`) untuk `speed` pada setiap entri fallback, seperti yang ditunjukkan di [Fallback untuk permintaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#falling-back-from-fast-mode).
+
 ### Bagaimana perilakunya
 
 * Percobaan ulang menelusuri daftar fallback Anda secara berurutan. Model fallback yang juga menolak akan meneruskan permintaan ke entri berikutnya.
@@ -1163,7 +1167,9 @@ Melalui HTTP mentah atau dengan logika percobaan ulang kustom, implementasikan p
     Kirim permintaan yang sama dengan `model` diatur ke model fallback, seperti Claude Opus 4.8. Jika permintaan yang ditolak mengirim `thinking: {"type": "between_tools"}`, ubah `thinking` terlebih dahulu: hanya Claude Sonnet 5.5 yang menerima nilai tersebut, jadi hilangkan `thinking` atau atur nilai yang diterima model fallback. [Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) dengan header `2026-07-01` melakukan perubahan ini untuk Anda ketika beralih ke Claude Sonnet 5. Model lain biasanya dapat melayani permintaan yang ditolak oleh Claude Fable 5.2, Claude Fable 5.1, atau Claude Fable 5. Cara Anda menangani riwayat percakapan bergantung pada apakah Anda menukarkan [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit):
 
     * **Tidak menukarkan kredit:** Anda dapat membiarkan blok `thinking` dan `redacted_thinking` sebelumnya di tempatnya atau menghapusnya untuk menghemat token input. Model fallback biasanya tidak dapat menggunakannya dalam kedua kasus. Selain Claude Mythos 5.2, tidak ada model lain yang membaca blok Claude Fable 5.2. Claude Fable 5.1 dan Claude Mythos 5.1 [membaca blok Claude Fable 5.1](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models), begitu pula Claude Fable 5.2 dan Claude Mythos 5.2 di Claude API dan Claude Models on Google Cloud (Google managed). Tidak ada model lain yang membacanya. Hanya keempat model tersebut, Claude Fable 5, dan Claude Mythos 5 yang membaca blok Claude Fable 5. API membuang blok-blok ini yang tidak dapat dibaca oleh model fallback. API juga membuang blok Claude Opus 5.5 atau Claude Sonnet 5.5 apa pun yang tidak dapat dibaca oleh model fallback (lihat [Berganti model di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models)). Percobaan ulang setelah penolakan Claude Haiku 5.5 selalu termasuk dalam kasus ini. Di Claude API dan Claude Models on Google Cloud (Google managed), Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.2, dan Claude Mythos 5.2 membaca blok Claude Haiku 5.5, jadi biarkan blok tersebut di tempatnya ketika Anda beralih ke salah satu dari model-model tersebut di sana. Untuk model fallback yang tidak dapat membacanya, API membuangnya tanpa menagihnya.
-    * **Menukarkan kredit:** kirim body tanpa perubahan, karena penukaran memerlukan kecocokan persis. Server menangani blok thinking dari model sebelumnya saat penukaran, jadi jangan menghapusnya (lihat [Field yang harus cocok dengan permintaan yang ditolak](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#reference)).
+    * **Menukarkan kredit:** ubah hanya apa yang diizinkan oleh [Field yang harus cocok dengan permintaan yang ditolak](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#reference), karena penukaran membandingkan kedua permintaan. Menghapus `speed` tetap mempertahankan kredit. Server menangani blok thinking dari model sebelumnya saat penukaran, jadi jangan menghapusnya.
+
+    Hapus `speed` jika nilainya `"fast"`, seperti yang dijelaskan di [Dengan percobaan ulang manual](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#with-a-manual-retry).
   </Step>
 
   <Step title="Tetap gunakan model fallback">
@@ -1172,6 +1178,158 @@ Melalui HTTP mentah atau dengan logika percobaan ulang kustom, implementasikan p
 </Steps>
 
 Percobaan ulang manual menulis cache prompt model fallback secara penuh, yang biayanya lebih mahal daripada membaca cache yang sudah ada. [Kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) mengembalikan biaya tersebut; tukarkan kredit itu pada setiap percobaan ulang yang Anda bangun sendiri. Penolakan Claude Haiku 5.5 tidak membawa kredit fallback, sehingga percobaan ulang setelahnya membayar biaya penuh untuk menulis cache prompt model fallback.
+
+## Fallback untuk permintaan mode cepat
+
+Kecepatan yang digunakan fallback, dan apa yang Anda atur untuk [`speed`](https://platform.claude.com/docs/id/api/beta/messages/create#create.speed), bergantung pada cara Anda melakukan fallback.
+
+### Dengan fallback sisi server
+
+Ketika permintaan mode cepat mengalami fallback, setiap percobaan berjalan, dan ditagih, dengan kecepatan cepat jika Anda memiliki [mode cepat pada modelnya](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability). Jika tidak, atau jika batas laju mode cepatnya tercapai, percobaan tersebut dijalankan dengan kecepatan standar.
+
+`speed` pada entri `fallbacks` percobaan tersebut menimpa perilaku ini, sehingga Anda mengetahui kecepatannya terlebih dahulu:
+
+* `null` (python: `None`; go: `ExtraFields: map[string]any{"speed": nil}`; java: `Optional.empty()`; php: `BetaFallbackParam::with(model: $model)->withSpeed(null)`; ruby: `nil`) menjalankan percobaan tersebut dengan kecepatan standar jika permintaan mengirim header `server-side-fallback-2026-07-01`.
+* `"fast"` menjalankan percobaan tersebut hanya dengan kecepatan cepat. Jika model tidak memiliki mode cepat, API menolak seluruh permintaan di awal. Jika batas mode cepat Anda pada model tersebut adalah 0, atau Anda telah mencapainya, Anda mendapatkan penolakan dari percobaan sebelumnya.
+
+Dengan `fallbacks: "default"`, tidak ada entri yang dapat mengatur `speed`, jadi sebutkan model Anda sendiri untuk mengontrolnya.
+
+### Dengan middleware SDK
+
+Gunakan `null` (python: `None`; go: `ExtraFields: map[string]any{"speed": nil}`; java: `Optional.empty()`; ruby: `nil`), bukan `"standard"`, untuk `speed` pada setiap entri dalam daftar fallback Anda. Entri yang tidak menyertakan `speed` akan mencoba ulang pada `"fast"`, yang dapat gagal dengan error 400.
+
+Dengan klien ini, permintaan mode cepat pada Claude Opus 5.5 yang ditolak akan diteruskan ke Claude Opus 4.8 dengan kecepatan standar:
+
+<CodeGroup exclude="shell">
+  <CodeGroupItem language="cURL">
+    Middleware refusal-fallback adalah bagian dari Anthropic SDK, sehingga permintaan cURL tidak dapat menggunakannya. Gunakan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) atau [percobaan ulang manual](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#manual-retry).
+  </CodeGroupItem>
+
+  <CodeGroupItem language="CLI">
+    CLI `ant` tidak menyertakan middleware refusal-fallback. Gunakan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) atau [percobaan ulang manual](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#manual-retry).
+  </CodeGroupItem>
+
+  ```python Python
+  from anthropic import Anthropic, BetaFallbackState, BetaRefusalFallbackMiddleware
+
+  client = Anthropic(
+      middleware=[
+          # None menghapus speed dari percobaan ulang, yang kemudian berjalan pada kecepatan standar.
+          BetaRefusalFallbackMiddleware([{"model": "claude-opus-4-8", "speed": None}]),
+      ],
+  )
+  ```
+
+  ```typescript TypeScript
+  import { BetaFallbackState, betaRefusalFallbackMiddleware } from "@anthropic-ai/sdk";
+
+  const client = new Anthropic({
+    // null menghapus speed dari percobaan ulang, yang kemudian berjalan dengan kecepatan standar.
+    middleware: [betaRefusalFallbackMiddleware([{ model: "claude-opus-4-8", speed: null }])]
+  });
+  ```
+
+  ```csharp C#
+  using Anthropic.Helpers;
+  using Anthropic.Models.Beta.Messages;
+  using Messages = Anthropic.Models.Messages;
+
+  AnthropicClient client = new()
+  {
+      Handlers =
+      [
+          new BetaRefusalFallbackHandler
+          {
+              // Speed bernilai null akan menghapus speed dari percobaan ulang, yang kemudian berjalan dengan kecepatan standar.
+              Fallbacks = [new(Messages::Model.ClaudeOpus4_8) { Speed = null }],
+          },
+      ],
+  };
+  ```
+
+  ```go Go
+  import (
+  	// ...
+  	"github.com/anthropics/anthropic-sdk-go/v2/lib/betafallback"
+  	"github.com/anthropics/anthropic-sdk-go/v2/option"
+  )
+
+  func main() {
+  	client := anthropic.NewClient(
+  		option.WithMiddleware(betafallback.BetaRefusalFallbackMiddleware(
+  			[]anthropic.BetaFallbackParam{{
+  				Model: anthropic.ModelClaudeOpus4_8,
+  				// Field Speed tidak dapat berisi nil, jadi atur di sini. Nil menghapus speed dari
+  				// percobaan ulang, yang kemudian berjalan pada kecepatan standar.
+  				ExtraFields: map[string]any{"speed": nil},
+  			}},
+  		)),
+  	)
+  	// ...
+  }
+  ```
+
+  ```java Java
+  import com.anthropic.helpers.BetaRefusalFallbackInterceptor;
+  import com.anthropic.models.beta.messages.BetaFallbackParam;
+  // ...
+  import com.anthropic.models.messages.Model;
+  import java.util.Optional;
+
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.builder()
+          .fromEnv()
+          .addInterceptor(BetaRefusalFallbackInterceptor.builder()
+              .addFallback(BetaFallbackParam.builder()
+                  .model(Model.CLAUDE_OPUS_4_8)
+                  // speed yang kosong menghapusnya dari percobaan ulang, yang kemudian berjalan pada kecepatan standar.
+                  .speed(Optional.empty())
+                  .build())
+              .build())
+          .build();
+      // ...
+  }
+  ```
+
+  ```php PHP
+  use Anthropic\Lib\Middleware\RefusalFallbackMiddleware;
+  use Anthropic\Messages\Model;
+
+  $client = new Client(
+      requestOptions: [
+          'middleware' => [
+              // null menjalankan percobaan ulang dengan kecepatan standar.
+              // BetaFallbackParam::with(speed: null) kehilangan null, sehingga percobaan ulang tetap cepat.
+              new RefusalFallbackMiddleware(fallbacks: [['model' => Model::CLAUDE_OPUS_4_8, 'speed' => null]]),
+          ],
+      ],
+  );
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new(
+    middleware: [
+      # nil menghapus speed dari percobaan ulang, yang kemudian berjalan pada kecepatan standar.
+      Anthropic::BetaRefusalFallbackMiddleware.new([{model: Anthropic::Model::CLAUDE_OPUS_4_8, speed: nil}])
+    ]
+  )
+  ```
+</CodeGroup>
+
+### Dengan percobaan ulang manual
+
+Hapus `speed` untuk mencoba ulang dengan kecepatan standar. Pertahankan hanya jika mode cepat model fallback tersedia untuk Anda, beserta header beta apa pun yang dibutuhkannya.
+
+### Claude Models on Google Cloud (Google managed) dan Microsoft Foundry
+
+Untuk middleware SDK dan percobaan ulang manual:
+
+* Di Claude Models on Google Cloud (Google managed), permintaan berkecepatan standar dengan header beta `fast-mode-2026-02-01` mengembalikan error 400. Jangan kirimkan header tersebut pada permintaan asli juga: mode cepat tidak memerlukannya di sana, dan percobaan ulang middleware akan mengirimkannya lagi.
+* Di Microsoft Foundry, [mode cepat memiliki ID model sendiri](https://platform.claude.com/docs/id/build-with-claude/fast-mode#basic-usage). Untuk setiap fallback, sebutkan deployment dari model selain model yang menolak, tanpa `-fast`.
+
+### Kecepatan yang digunakan
+
+Baca `usage.speed`. Pada stream, field ini mempertahankan nilai dari event pertama. Tidak ada field yang menunjukkan kecepatan model fallback yang mengambil alih kemudian.
 
 ## Penolakan dalam Message Batches
 

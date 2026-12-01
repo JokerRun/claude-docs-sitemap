@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 1fafd4c6405e906c0698fc96189af94b6f2be57c4441cd44e157372a7239c1e3
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: fbf345a132d97572d41ad4b4efaf6025c3f0cb0c34c49d27fdefd0c6bfe5b542
 ---
 
 ---
@@ -47,7 +47,7 @@ Jika Anda memerlukan Claude yang dioperasikan AWS, lihat [Claude di Amazon Bedro
 
 [AWS PrivateLink](https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html) didukung untuk menghubungkan VPC Anda ke endpoint Claude Platform on AWS (lihat [Terhubung melalui AWS PrivateLink](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#connect-through-aws-privatelink)).
 
-**Kapan memilih Bedrock:** Organisasi di industri yang teregulasi yang memerlukan FedRAMP High atau kesiapan HIPAA, atau yang memerlukan AWS sebagai satu-satunya pemroses data, sebaiknya menggunakan [Claude di Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock). Bedrock berjalan sepenuhnya di infrastruktur yang dikendalikan AWS dengan AWS sebagai pihak yang mengoperasikan.
+**Kapan memilih Bedrock:** Organisasi di industri yang teregulasi yang memerlukan FedRAMP High atau yang memerlukan AWS sebagai satu-satunya pemroses data sebaiknya menggunakan [Claude di Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock). Bedrock berjalan sepenuhnya di infrastruktur yang dikendalikan AWS dengan AWS sebagai pihak yang mengoperasikan.
 
 **Penawaran mana yang Anda gunakan?** Claude tersedia melalui beberapa produk yang berbeda:
 
@@ -102,8 +102,7 @@ Penyiapan Claude Platform on AWS terdiri dari empat fase: mendaftar di halaman l
     Akses ke Claude Console difederasikan melalui AWS IAM:
 
     1. Ambil peran IAM (assume role) dengan izin `aws-external-anthropic:AssumeConsole`. Lihat [Akses Console](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#console-access).
-    2. Dari halaman layanan **Claude Platform on AWS**, klik **Open Claude Console**. AWS Console menerbitkan JWT dan mengarahkan Anda ke `platform.claude.com`.
-    3. Saat pertama kali masuk, Anda akan diminta memasukkan alamat email. Masukkan email kantor Anda. Platform menyediakan pengguna Claude Console Anda secara just-in-time.
+    2. Di halaman layanan **Claude Platform on AWS**, pilih **Admin** atau **Developer** lalu klik **Sign in**. AWS Console menerbitkan JWT dan mengarahkan Anda ke `platform.claude.com`. Saat pertama kali masuk, platform menyediakan pengguna Claude Console Anda secara just-in-time.
 
     Saat Anda masuk melalui AWS Console, Claude Console dicakupkan ke organisasi Claude Platform on AWS Anda. Indikator **Akun dikelola oleh AWS** muncul di kiri bawah sidebar Claude Console.
   </Step>
@@ -320,8 +319,8 @@ Klien memerlukan region untuk menandatangani permintaan dengan SigV4 dan untuk m
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.14.0")
-        implementation("com.anthropic:anthropic-java-aws:3.14.0")
+        implementation("com.anthropic:anthropic-java:3.15.0")
+        implementation("com.anthropic:anthropic-java-aws:3.15.0")
         ```
       </Tab>
 
@@ -330,12 +329,12 @@ Klien memerlukan region untuk menandatangani permintaan dengan SigV4 dan untuk m
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.14.0</version>
+            <version>3.15.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-aws</artifactId>
-            <version>3.14.0</version>
+            <version>3.15.0</version>
         </dependency>
         ```
       </Tab>
@@ -377,7 +376,6 @@ Model berikut tersedia di Claude Platform on AWS:
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` |
 | Claude Sonnet 5 | `claude-sonnet-5` |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |
-| Claude Sonnet 4.5 ([deprecated](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | `claude-sonnet-4-5` |
 | Claude Haiku 5.5 | `claude-haiku-5-5` |
 | Claude Haiku 4.5 | `claude-haiku-4-5` |
 
@@ -594,7 +592,7 @@ Claude Platform on AWS menggunakan endpoint Claude API secara langsung, yang ber
 * **Caching prompt:** Cache alat, prompt sistem, dan riwayat pesan untuk mengurangi latensi dan biaya. Semua kemampuan caching prompt (TTL 5 menit, TTL 1 jam, dan caching otomatis) tersedia.
 * **Files API:** Unggah dan referensikan file di berbagai permintaan.
 * **“Customer-managed encryption keys” (kunci enkripsi yang dikelola pelanggan), atau CMEK:** [CMEK](https://platform.claude.com/docs/id/manage-claude/cmek) hanya tersedia dengan kunci [AWS KMS](https://platform.claude.com/docs/id/manage-claude/cmek-aws-kms). Kunci Google Cloud KMS dan Azure Key Vault tidak dapat didaftarkan. Kunci harus berupa kunci KMS single-region di akun dan region AWS yang sama dengan workspace tempat kunci tersebut dilampirkan, dan kebijakan kuncinya harus memberikan akses ke service principal `aws-external-anthropic.amazonaws.com`; lihat [Menyiapkan CMEK di Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/cmek-claude-platform-on-aws). Daftarkan dan lampirkan kunci di [Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#using-the-claude-console); endpoint kunci eksternal juga tersedia, yang diotorisasi melalui [tindakan IAM](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#encryption-keys). Tidak ada langkah validasi terpisah: kunci divalidasi secara implisit saat Anda melampirkannya ke workspace (panggilan attach melakukan satu putaran enkripsi/dekripsi), sehingga masalah kebijakan kunci muncul saat attach, bukan saat pendaftaran.
-* **Compliance API:** [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) tersedia. Akses diotorisasi melalui [tindakan `ListComplianceActivities`](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#compliance) AWS IAM.
+* **Compliance API:** Dengan peran Admin dan tindakan IAM `UpdateComplianceSettings`, Anda dapat mengaktifkan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) di [Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#using-the-claude-console). Setelah diaktifkan, Anda dapat membaca [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed)-nya dengan kredensial AWS. Lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api).
 
 Lihat [tabel perbandingan](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#claude-platform-on-aws-vs-amazon-bedrock) untuk perbedaan ketersediaan fitur dibandingkan Amazon Bedrock.
 
@@ -612,8 +610,7 @@ Session dan worker self-hosted di Claude Platform on AWS berbeda dari Claude Man
 
 Kemampuan berikut saat ini tidak tersedia di Claude Platform on AWS:
 
-* **Kesiapan HIPAA:** Program siap-HIPAA dari Anthropic tidak tersedia. Lihat [API dan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention).
-* **Admin API:** Endpoint workspace (pembuatan, pengambilan, daftar, pembaruan, dan pengarsipan pada `/v1/organizations/workspaces`), endpoint kunci eksternal (pendaftaran, pengambilan, daftar, pembaruan, dan penghapusan pada `/v1/organizations/external_keys`, untuk [CMEK](https://platform.claude.com/docs/id/manage-claude/cmek); kunci divalidasi saat dilampirkan ke workspace, bukan melalui endpoint validasi), [endpoint tujuan telemetri](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#telemetry-destinations), dan endpoint [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) tersedia. Endpoint Admin API lainnya (anggota organisasi, anggota workspace, undangan, kunci API, [API Penggunaan dan Biaya](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) lama, dan laporan “rate limit” (batas laju)) tidak tersedia. AWS IAM mengelola keanggotaan organisasi.
+* **Sebagian Admin API:** Untuk detailnya, lihat bagian Claude Platform on AWS di [Platform cloud](https://platform.claude.com/docs/id/manage-claude/admin-api#cloud-platforms) pada halaman Admin API. Untuk mengelola keanggotaan organisasi, gunakan AWS IAM alih-alih Admin API.
 * **Manajemen anggota workspace:** Menambahkan atau menghapus pengguna dari workspace individual tidak tersedia. Kebijakan AWS IAM pada ARN workspace mengontrol akses.
 * **Workspace Claude Code dan Claude Code Analytics API:** Workspace Claude Code dengan batas laju otomatis tidak tersedia. Penggunaan Claude Code muncul di tampilan penggunaan umum, bukan di layar khusus.
 * **Autentikasi OAuth:** Tidak didukung. Gunakan autentikasi SigV4 atau kunci API.
@@ -634,10 +631,6 @@ Claude Platform on AWS mendukung geografi inferensi berikut:
 </Note>
 
 Atur geografi inferensi untuk setiap permintaan dengan parameter `inference_geo`:
-
-<Note>
-  Parameter `inference_geo` didukung pada model Claude 4.6 dan yang lebih baru. Permintaan dengan `inference_geo` pada Claude Opus 4.5, Claude Sonnet 4.5 (deprecated), atau Claude Haiku 4.5 mengembalikan error 400. Lihat [Residensi data](https://platform.claude.com/docs/id/manage-claude/data-residency) untuk detail ketersediaan model.
-</Note>
 
 <CodeGroup>
   ```bash cURL
@@ -799,6 +792,8 @@ Atur geografi inferensi untuk setiap permintaan dengan parameter `inference_geo`
 
 Jika Anda menghilangkan `inference_geo`, permintaan menggunakan `default_inference_geo` milik workspace jika telah dikonfigurasi, jika tidak maka `global`.
 
+Parameter `inference_geo` didukung pada model Claude 4.6 dan yang lebih baru. Permintaan dengan `inference_geo` pada model yang lebih lama mengembalikan error 400. Lihat [Residensi data](https://platform.claude.com/docs/id/manage-claude/data-residency#model-availability) untuk detail ketersediaan model.
+
 Kontrol geografi inferensi tingkat workspace (`allowed_inference_geos` dan `default_inference_geo`) juga tersedia di Claude Platform on AWS. Lihat [Pembatasan tingkat workspace](https://platform.claude.com/docs/id/manage-claude/data-residency#workspace-level-restrictions).
 
 ## Workspace
@@ -837,10 +832,9 @@ Akses ke Claude Console difederasikan melalui AWS IAM. Lihat [Siapkan akun Anda]
 
 1. Ambil peran IAM (assume role) dengan izin `aws-external-anthropic:AssumeConsole`. Lihat [Akses Console](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#console-access).
 2. Buka halaman Claude Platform on AWS di [AWS Console](https://console.aws.amazon.com/).
-3. Klik **Open Claude Console**. AWS Console menerbitkan JWT dan mengarahkan Anda ke `platform.claude.com`.
-4. Saat masuk pertama kali, Anda akan diminta memasukkan alamat email. Masukkan email kerja Anda. Platform menyediakan pengguna Claude Console Anda secara just-in-time.
+3. Pilih **Admin** atau **Developer** lalu klik **Sign in**. AWS Console menerbitkan JWT dan mengarahkan Anda ke `platform.claude.com`. Saat masuk pertama kali, platform menyediakan pengguna Claude Console Anda secara just-in-time.
 
-Tersedia dua peran Claude Console: **Admin** dan **Pengembang**. Peran Admin memberikan akses ke semua halaman dan pengaturan Claude Console yang tersedia untuk Claude Platform on AWS. Peran Developer memberikan akses baca ke informasi penggunaan, biaya, batas laju, dan workspace. Hubungi perwakilan akun Anthropic Anda untuk menetapkan peran Admin atau Developer ke sebuah principal.
+Tersedia dua peran Claude Console: **Admin** dan **Pengembang**. Peran Admin memberikan akses ke semua halaman dan pengaturan Claude Console yang tersedia untuk Claude Platform on AWS. Peran Developer memberikan akses baca ke informasi penggunaan, biaya, dan batas laju. Di halaman seperti **Ruang kerja**, **Agen**, dan **Brankas kredensial**, apa yang dapat dilihat dan dikelola oleh masing-masing peran bergantung pada kebijakan IAM principal tersebut. Untuk membatasi peran mana yang dapat dipilih oleh sebuah principal, izinkan `AssumeConsole` hanya dalam pernyataan IAM yang memiliki kondisi pada `aws-external-anthropic:Capability` (`admin` atau `developer`). Pernyataan lain apa pun yang mengizinkannya, seperti pernyataan yang mengizinkan `aws-external-anthropic:*`, mengizinkan kedua peran.
 
 ### Halaman yang tersedia
 
@@ -864,6 +858,7 @@ Kolom **Melalui gateway AWS** menunjukkan apakah halaman membaca dan menulis dat
 | **Brankas kredensial** | Ya | Ya | Lihat dan kelola vault kredensial untuk autentikasi sesi. |
 | **Penyimpanan memori** | Ya | Ya | Lihat dan kelola memori agen persisten. |
 | **Webhook** | Ya | Ya | Lihat dan kelola endpoint webhook. |
+| **Kepatuhan** | Ya (peran Admin) | Tidak (kecuali toggle **Compliance API**) | Aktifkan Compliance API. Untuk tindakan IAM yang diperlukan oleh toggle tersebut, lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api). |
 | **Kunci API** | Tidak | T/A | Kelola kunci API di AWS Console (**Claude Platform on AWS → API keys**). Lihat [Autentikasi kunci API](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#api-key-authentication). |
 | **Anggota** | Tidak | T/A | Tidak berlaku. AWS IAM mengelola akses. |
 | **Batas pengeluaran** | Ya | Tidak | Lihat batas pengeluaran. Dengan peran Admin, Anda juga dapat mengatur batas bulanan untuk organisasi Anda dan workspace-nya; lihat [Batas pengeluaran](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#spend-limits). AWS Marketplace mengelola penagihan faktur. Lihat rincian biaya di halaman **Biaya**. |

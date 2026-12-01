@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/pricing
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: ea3bf5316a8b0efd91eeb6523a4ae60d039da75ec49042db97846e5360c4919c
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 5665756308a57a44bb23ddcb040a8707d33ec3a9e9d16ea497f6c47f86906305
 ---
 
 ---
@@ -38,7 +38,7 @@ Tabel berikut menunjukkan harga untuk semua model Claude:
 | Claude Sonnet 5.5 | $2 / MTok | $2.50 / MTok | $4 / MTok | $0.10 / MTok<sup>2</sup> | $10 / MTok |
 | Claude Sonnet 5 | $2 / MTok<sup>3</sup> | $2.50 / MTok | $4 / MTok | $0.20 / MTok | $10 / MTok<sup>3</sup> |
 | Claude Sonnet 4.6 | $3 / MTok | $3.75 / MTok | $6 / MTok | $0.30 / MTok | $15 / MTok |
-| Claude Sonnet 4.5 | $3 / MTok | $3.75 / MTok | $6 / MTok | $0.30 / MTok | $15 / MTok |
+| Claude Sonnet 4.5 ([retired, except on Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | $3 / MTok | $3.75 / MTok | $6 / MTok | $0.30 / MTok | $15 / MTok |
 | Claude Sonnet 4 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | $3 / MTok | $3.75 / MTok | $6 / MTok | $0.30 / MTok | $15 / MTok |
 | Claude Haiku 5.5 (for prompts up to 100,000 tokens) | $0.10 / MTok | $0.125 / MTok | $0.20 / MTok | $0.01 / MTok | $0.50 / MTok |
 | Claude Haiku 5.5 (for prompts over 100,000 tokens) | $0.50 / MTok | $0.625 / MTok | $1 / MTok | $0.05 / MTok | $2.50 / MTok |
@@ -192,7 +192,7 @@ Untuk informasi lebih lanjut, lihat [Residensi data](https://platform.claude.com
 
 ### Harga mode cepat
 
-[Mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode) menyediakan token output per detik hingga 2,5x lebih tinggi dengan harga premium. Mode cepat tersedia untuk Claude Fable 5.2, Claude Opus 5.5, Claude Opus 5, dan Claude Opus 4.8. Mode cepat berada dalam pratinjau riset untuk Claude Opus 5 dan usang (deprecated) untuk Claude Opus 4.8.
+[Mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode) menyediakan token output per detik hingga 2,5x lebih tinggi dengan harga premium. Mode cepat tersedia untuk Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, dan Claude Opus 5. Mode cepat berada dalam pratinjau riset untuk Claude Opus 5.
 
 Harga mode cepat berlaku di seluruh “context window” (jendela konteks), termasuk permintaan di atas 200k token input.
 
@@ -204,14 +204,14 @@ Mode cepat untuk Claude Fable 5.2 juga tersedia di [Claude Models on Google Clou
 
 Mode cepat untuk Claude Fable 5.2 juga tersedia di Claude di Microsoft Foundry untuk deployment yang di-hosting di Anthropic. Lihat [Harga Claude in Microsoft Foundry](https://platform.claude.com/docs/id/about-claude/pricing#claude-in-microsoft-foundry-pricing).
 
-Mode cepat juga tersedia untuk Claude Mythos 5.2 di Claude API. [Ketersediaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) mencantumkan setiap platform tempat Claude Mythos 5.2 memiliki mode cepat.
+[Ketersediaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) mencantumkan setiap platform tempat Claude Mythos 5.2 memiliki mode cepat.
 
 | Model | Input | Output |
 | ----- | ----- | ----- |
 | Claude Fable 5.2 | $16 USD / MTok | $80 USD / MTok |
 | Claude Mythos 5.2 | $16 USD / MTok | $80 USD / MTok |
 | Claude Opus 5.5 | $8 USD / MTok | $40 USD / MTok |
-| Claude Opus 5 / Claude Opus 4.8 | $10 USD / MTok | $50 USD / MTok |
+| Claude Opus 5 | $10 USD / MTok | $50 USD / MTok |
 
 Harga mode cepat dapat digabungkan dengan pengubah harga lainnya:
 
@@ -245,7 +245,7 @@ Batch API memungkinkan pemrosesan asinkron untuk permintaan dalam volume besar d
 | Claude Sonnet 5.5 | $1 / MTok | $5 / MTok |
 | Claude Sonnet 5 | $1 / MTok | $5 / MTok |
 | Claude Sonnet 4.6 | $1.50 / MTok | $7.50 / MTok |
-| Claude Sonnet 4.5 | $1.50 / MTok | $7.50 / MTok |
+| Claude Sonnet 4.5 ([retired, except on Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | $1.50 / MTok | $7.50 / MTok |
 | Claude Sonnet 4 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | $1.50 / MTok | $7.50 / MTok |
 | Claude Haiku 5.5 (for prompts up to 100,000 tokens) | $0.05 / MTok | $0.25 / MTok |
 | Claude Haiku 5.5 (for prompts over 100,000 tokens) | $0.25 / MTok | $1.25 / MTok |
@@ -294,7 +294,7 @@ Saat Anda menggunakan `tools`, API juga secara otomatis menyertakan “system pr
 | Claude Sonnet 5.5 | 286 tokens |  |
 | Claude Sonnet 5 | 354 tokens | 474 tokens |
 | Claude Sonnet 4.6 | 497 tokens | 589 tokens |
-| Claude Sonnet 4.5 | 496 tokens | 588 tokens |
+| Claude Sonnet 4.5 ([retired, except on Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | 496 tokens | 588 tokens |
 | Claude Sonnet 4 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | 313 tokens | 315 tokens |
 | Claude Haiku 5.5 | 286 tokens | 406 tokens |
 | Claude Haiku 4.5 | 496 tokens | 588 tokens |
@@ -418,18 +418,18 @@ Contoh penggunaan token untuk konten umum:
 
 #### Alat penggunaan komputer
 
-Penggunaan komputer mengikuti [harga penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview#pricing) standar. Saat menggunakan alat penggunaan komputer:
+Penggunaan komputer mengikuti [harga penggunaan alat standar dalam ikhtisar penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview#pricing). Saat menggunakan alat penggunaan komputer:
 
-**Overhead definisi toolset:** Mendeklarasikan `computer_toolset_20260801` dengan anggota default-nya menambahkan sekitar 4.500 token input ke sebuah permintaan (sekitar 4.590 pada Claude Sonnet 5 dan sekitar 4.520 pada model lain yang didukung), yang mencakup definisi alat anggota dan prompt sistem penggunaan alat. Menonaktifkan `zoom` dengan `configs` menghapus sekitar 410 dari token tersebut. Jumlah pasti untuk sebuah permintaan dilaporkan dalam `usage` respons, dan Anda dapat memperkirakannya terlebih dahulu dengan [endpoint penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting).
+**Overhead definisi toolset:** Mendeklarasikan `computer_toolset_20260801` dengan anggota default-nya menambahkan sekitar 4.500 token input ke sebuah permintaan: sekitar 4.590 pada Claude Sonnet 5 dan sekitar 4.520 pada model lain yang didukung. Token-token ini mencakup definisi alat anggota dan prompt sistem penggunaan alat. Menonaktifkan `zoom` dengan `configs` menghapus sekitar 410 dari token tersebut. `usage` respons melaporkan jumlah pasti untuk sebuah permintaan, dan Anda dapat memperkirakannya terlebih dahulu dengan [endpoint penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting).
 
 **Versi alat sebelumnya:** Angka-angka berikut berlaku untuk versi alat `computer_20251124` dan `computer_20250124`, bukan untuk `computer_toolset_20260801`:
 
 * Overhead prompt sistem: 466–499 token ditambahkan ke prompt sistem
-* Definisi alat: sekitar 735 token input per definisi alat (diukur dengan `computer_20250124`)
+* Definisi alat: sekitar 735 token input untuk setiap definisi alat (diukur dengan `computer_20250124`)
 
 **Konsumsi token tambahan:**
 
-* Gambar tangkapan layar dan zoom yang dikembalikan dalam hasil alat, ditagih sebagai input gambar (lihat [Harga Vision](https://platform.claude.com/docs/id/build-with-claude/vision#evaluate-image-size))
+* Gambar tangkapan layar dan zoom yang dikembalikan dalam hasil alat, ditagih sebagai input gambar (lihat [Resolusi dan biaya token](https://platform.claude.com/docs/id/build-with-claude/vision#evaluate-image-size))
 * Hasil eksekusi alat yang dikembalikan ke Claude
 
 <Note>
@@ -438,13 +438,13 @@ Penggunaan komputer mengikuti [harga penggunaan alat](https://platform.claude.co
 
 #### Alat penggunaan browser
 
-Penggunaan browser mengikuti [harga penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview#pricing) standar. Saat menggunakan alat penggunaan browser:
+Penggunaan browser mengikuti [harga penggunaan alat standar dalam ikhtisar penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview#pricing). Saat menggunakan alat penggunaan browser:
 
-**Overhead definisi toolset:** Mendeklarasikan `browser_toolset_20260801` dengan anggota default-nya menambahkan sekitar 6.600 token input ke sebuah permintaan (sekitar 6.670 pada Claude Sonnet 5 dan sekitar 6.610 pada model lain yang didukung), yang mencakup definisi alat anggota dan prompt sistem penggunaan alat. Mengaktifkan keempat anggota opsional menambahkan sekitar 880 token, dan menonaktifkan anggota dengan `configs` mengurangi jumlahnya. Jumlah pasti untuk sebuah permintaan dilaporkan dalam `usage` respons, dan Anda dapat memperkirakannya terlebih dahulu dengan [endpoint penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting).
+**Overhead definisi toolset:** Mendeklarasikan `browser_toolset_20260801` dengan anggota default-nya menambahkan sekitar 6.600 token input ke sebuah permintaan: sekitar 6.670 pada Claude Sonnet 5 dan sekitar 6.610 pada model lain yang didukung. Token ini mencakup definisi alat anggota dan prompt sistem penggunaan alat. Mengaktifkan keempat anggota opsional menambahkan sekitar 880 token, dan menonaktifkan anggota dengan `configs` mengurangi jumlahnya. `usage` respons melaporkan jumlah pasti untuk sebuah permintaan, dan Anda dapat memperkirakannya terlebih dahulu dengan [endpoint penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting).
 
 **Konsumsi token tambahan:**
 
-* Gambar tangkapan layar dan zoom yang dikembalikan dalam hasil alat, ditagih sebagai input gambar (lihat [Harga Vision](https://platform.claude.com/docs/id/build-with-claude/vision#evaluate-image-size))
+* Gambar tangkapan layar dan zoom yang dikembalikan dalam hasil alat, ditagih sebagai input gambar (lihat [Resolusi dan biaya token](https://platform.claude.com/docs/id/build-with-claude/vision#evaluate-image-size))
 * Hasil alat berupa teks yang dikembalikan ke Claude, seperti pohon aksesibilitas, teks halaman, dan entri konsol atau jaringan
 
 <Note>
@@ -570,7 +570,11 @@ Token adalah potongan teks yang diproses oleh model. Berapa banyak token yang di
 
 ### Apakah ada tingkat gratis atau uji coba?
 
-Pengguna baru menerima kredit gratis untuk menguji API. [Kirim email ke tim penjualan](mailto:sales@anthropic.com) untuk informasi tentang uji coba yang diperpanjang untuk evaluasi enterprise.
+Claude API tidak memiliki tingkat gratis atau uji coba swalayan, dan akun baru tidak menyertakan kredit gratis. Untuk memulai, lakukan salah satu hal berikut:
+
+* Beli kredit di halaman [Penagihan](https://platform.claude.com/settings/billing) (`platform.claude.com/settings/billing`) di Claude Console. Pembelian minimum adalah $5 USD.
+* Jika Anda memiliki paket Claude Max, Ultra, atau Team, klaim kredit API bulanan yang disertakan dalam paket tersebut. Lihat [Kredit API untuk paket Max, Ultra, dan Team](https://platform.claude.com/docs/id/about-claude/api-credits-for-subscribers).
+* Jika Anda sedang mengevaluasi Claude API untuk penggunaan enterprise, [hubungi tim penjualan](https://claude.com/contact-sales) tentang uji coba.
 
 ### Bagaimana diskon bertumpuk?
 

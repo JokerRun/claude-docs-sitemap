@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/workload-identity-federation
-fetched_at: 2026-11-19T02:13:30.221159Z
-sha256: 4b5988abbb5904fac72bc86706bb5bb6e08f995cd9c29d0dc393667803961e1a
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 7b27c85a5618fa59c0012c65c93d63addf2833c45f47151fae501e63a286498a
 ---
 
 ---
@@ -23,7 +23,9 @@ Anda mengonfigurasi tiga sumber daya di Claude Console sebelum workload apa pun 
 
 ### Akun layanan
 
-**Service account** (akun layanan) (`svac_...`) adalah identitas non-manusia bernama di dalam organisasi Anthropic Anda. Ini adalah principal yang diwakili oleh [kunci service account](https://platform.claude.com/docs/id/manage-claude/authentication#key-types) atau token terfederasi saat bertindak. Service account berada di tingkat organisasi dan menjadi aktif di sebuah workspace ketika Anda menambahkannya sebagai anggota workspace tersebut. Pada saat pertukaran, Anthropic memeriksa bahwa workspace pada aturan federasi cocok dengan salah satu keanggotaan workspace milik service account. Token yang dicetak kemudian mengikuti batas laju dan atribusi penggunaan workspace tersebut, sama seperti kunci API. Tidak seperti pengguna manusia, service account tidak memiliki email, kata sandi, maupun login Console. Setiap service account secara implisit merupakan anggota workspace default organisasi Anda. Tambahkan keanggotaan eksplisit untuk workspace lain tempat service account tersebut perlu bertindak. Agar kunci service account yang berlaku untuk semua workspace dapat bertindak di sebuah workspace, tambahkan service account tersebut ke workspace itu.
+**Service account** (akun layanan) (`svac_...`) adalah identitas non-manusia bernama di dalam organisasi Anthropic Anda. Ini adalah principal yang diwakili oleh [kunci akun layanan](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) atau token terfederasi saat bertindak. Akun layanan berada di tingkat organisasi. Tidak seperti pengguna manusia, akun layanan tidak memiliki email, kata sandi, maupun login Console. Setiap akun layanan merupakan anggota workspace default organisasi Anda. Agar akun layanan dapat bertindak di workspace lain, tambahkan akun layanan tersebut sebagai anggota workspace itu. Hal ini berlaku untuk token terfederasi dan untuk kunci akun layanan yang cakupannya adalah organisasi.
+
+Setiap token terfederasi dicakup ke satu workspace. Jika aturan federasi diaktifkan untuk satu workspace, token dicakup ke workspace tersebut. Jika aturan diaktifkan untuk semua workspace atau untuk lebih dari satu workspace, permintaan pertukaran harus mengatur `workspace_id` ke salah satunya. Jika tidak, pertukaran gagal. Pertukaran juga gagal jika akun layanan bukan anggota workspace token tersebut. Token terfederasi mengikuti batas laju dan atribusi penggunaan workspace-nya, sama seperti kunci API.
 
 Kunci API workspace *adalah* kredensial, sedangkan akun layanan *memiliki* kredensial. Karena setiap workload melakukan autentikasi sebagai akun layanan bernama, Anda dapat lebih mudah mengaudit workload mana yang bertindak sebagai akun layanan mana.
 
@@ -55,10 +57,12 @@ Satu penerbit dapat memiliki banyak aturan: satu untuk setiap tim, namespace, at
 ## Cara kerjanya
 
 1. **IdP Anda menerbitkan JWT ke workload.** Di sebagian besar platform, JWT sudah tersedia bagi workload melalui token akun layanan terproyeksi Kubernetes, server metadata Google Cloud, Azure Instance Metadata Service (IMDS), atau endpoint OIDC GitHub Actions. Klaim `iss` pada JWT mengidentifikasi penyedia, dan klaim `sub` serta klaim lainnya mengidentifikasi workload spesifik.
-2. **SDK menukar JWT dengan token akses Anthropic.** SDK mengirim JWT ke `POST /v1/oauth/token` menggunakan grant `jwt-bearer` [RFC 7523](https://www.rfc-editor.org/rfc/rfc7523). Anthropic memverifikasi JWT terhadap JWKS milik issuer dan kondisi pencocokan pada aturan federasi. Kemudian Anthropic mengembalikan token `sk-ant-oat01-...` berumur pendek yang bertindak atas nama akun layanan target aturan tersebut.
+2. **SDK menukar JWT dengan token akses Anthropic.** SDK mengirim JWT ke `POST /v1/oauth/token` menggunakan grant `jwt-bearer` [RFC 7523](https://www.rfc-editor.org/rfc/rfc7523). Anthropic memverifikasi JWT berdasarkan JWKS milik issuer dan kondisi pencocokan pada aturan federasi. Kemudian Anthropic mengembalikan token `sk-ant-oat01-...` berumur pendek yang bertindak atas nama akun layanan target aturan tersebut.
 3. **SDK mengirimkan token pada setiap permintaan dan memperbaruinya sebelum kedaluwarsa.** Kode aplikasi Anda membuat klien tanpa kunci API dan memanggil API seperti biasa. SDK menjalankan ulang pertukaran sebelum token kedaluwarsa.
 
 ## Menyiapkan federasi
+
+Langkah-langkah ini ditujukan untuk workload yang memanggil Claude API secara langsung. Untuk memanggil Claude melalui endpoint milik platform cloud, gunakan kredensial platform tersebut sebagai gantinya. Misalnya, Claude Models on Google Cloud (Anthropic managed) menggunakan [kredensial Google Cloud](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication).
 
 Anda memerlukan peran admin di organisasi Anthropic Anda. Anda juga memerlukan penyedia identitas berkemampuan OIDC dengan endpoint JWKS yang dapat dijangkau, atau dokumen JWKS yang dapat Anda tempel untuk klaster air-gapped. Workload Anda harus dapat memperoleh token identitas dari penyedia tersebut.
 
@@ -70,7 +74,7 @@ Wizard **Hubungkan beban kerja** membuat ketiga sumber daya (issuer, akun layana
   </Step>
 
   <Step title="Pilih penyedia Anda">
-    Pilih tile untuk penyedia identitas Anda: GitHub Actions, AWS, Google Cloud, Microsoft Entra ID, atau Kubernetes. Setiap tile mengisi otomatis pola issuer URL dan field pencocokan yang didukung JWT penyedia tersebut. Untuk penyedia lain yang sesuai standar (seperti SPIFFE atau Okta), pilih **Custom OIDC**.
+    Pilih tile untuk penyedia identitas Anda: GitHub Actions, AWS, Google Cloud, Microsoft Entra ID, atau Kubernetes. Setiap tile mengisi otomatis pola URL issuer dan field pencocokan yang didukung JWT penyedia tersebut. Untuk penyedia lain yang sesuai standar (seperti SPIFFE atau Okta), pilih **Custom OIDC**.
   </Step>
 
   <Step title="Isi field terpandu">
@@ -351,7 +355,7 @@ Respons pertukaran token mengikuti [RFC 6749 §5.1](https://www.rfc-editor.org/r
 
 ## Prioritas kredensial
 
-SDK me-resolve kredensial dalam urutan lima tingkat: argumen konstruktor, lalu `ANTHROPIC_API_KEY` / `ANTHROPIC_AUTH_TOKEN`, lalu `ANTHROPIC_PROFILE` eksplisit, lalu variabel lingkungan federasi, lalu profil aktif implisit. Sumber pertama yang menghasilkan kredensial yang menang.
+SDK me-resolve kredensial dalam urutan lima tingkat: argumen konstruktor, lalu `ANTHROPIC_API_KEY` / `ANTHROPIC_AUTH_TOKEN`, lalu `ANTHROPIC_PROFILE` eksplisit, lalu variabel lingkungan federasi, lalu profil aktif implisit. Sumber pertama yang menghasilkan kredensial akan menang.
 
 <Warning>
   `ANTHROPIC_API_KEY` berada di atas tingkat federasi, sehingga kunci yang tertinggal di lingkungan secara diam-diam menimpa federasi. Saat memigrasikan workload dari kunci API ke Workload Identity Federation, pastikan `ANTHROPIC_API_KEY` tidak diatur di mana pun workload tersebut berjalan (lingkungan container, rahasia CI, profil shell). Perintah [`ant auth status`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#check-authentication-status) pada CLI melaporkan sumber mana yang menang.
@@ -379,7 +383,7 @@ SDK menyimpan token dalam cache dan memperbaruinya dengan jadwal dua tingkat:
 
 Karena SDK membaca ulang `ANTHROPIC_IDENTITY_TOKEN_FILE` pada setiap pertukaran, SDK secara otomatis mengambil token terproyeksi yang telah dirotasi (token service-account Kubernetes, misalnya, dirotasi jauh sebelum `exp`-nya).
 
-Secara default, token identitas yang membawa klaim `jti` hanya dapat digunakan sekali. Setiap pertukaran harus menyajikan JWT yang belum pernah ditukar sebelumnya. Menyajikan JWT yang sama lagi akan gagal dengan alasan `jti_reused` di [halaman riwayat autentikasi](https://platform.claude.com/settings/workload-identity-federation?tab=history) di Claude Console. Jika workload Anda mengambil tokennya sendiri dari penyedia identitas Anda, buat JWT baru untuk setiap pertukaran alih-alih menggunakan ulang yang ada di cache. Loop percobaan ulang adalah penyebab umum penggunaan ulang. SDK membaca ulang `ANTHROPIC_IDENTITY_TOKEN_FILE` pada setiap pertukaran, sehingga file harus berisi token baru sebelum setiap pembaruan. Pembaruan yang membaca ulang token yang belum dirotasi gagal dengan cara yang sama, begitu pula proses yang dimulai ulang yang menyajikan token yang sudah ditukar. Merotasi token jauh di dalam masa berlaku token yang dicetak akan menjaga file tetap mendahului jadwal pembaruan. Jika sumber token Anda tidak dapat dirotasi sesering itu, Anda dapat menonaktifkan `check_jti` untuk penerbit tersebut sebagai upaya terakhir. Ini menghapus perlindungan replay untuk setiap aturan pada penerbit tersebut. Lihat [Verifikasi JWT](https://platform.claude.com/docs/id/manage-claude/wif-reference#jwt-verification) untuk detailnya.
+Secara default, token identitas yang membawa klaim `jti` hanya dapat digunakan sekali. Setiap pertukaran harus menyajikan JWT yang belum pernah ditukar sebelumnya. Menyajikan JWT yang sama lagi akan gagal dengan alasan `jti_reused` di [halaman riwayat autentikasi](https://platform.claude.com/settings/workload-identity-federation?tab=history) di Claude Console. Jika workload Anda mengambil tokennya sendiri dari penyedia identitas Anda, buat JWT baru untuk setiap pertukaran alih-alih menggunakan ulang yang ada di cache. Loop percobaan ulang adalah penyebab umum penggunaan ulang. SDK membaca ulang `ANTHROPIC_IDENTITY_TOKEN_FILE` pada setiap pertukaran, sehingga file harus berisi token baru sebelum setiap pembaruan. Pembaruan yang membaca ulang token yang belum dirotasi gagal dengan cara yang sama, begitu pula proses yang dimulai ulang yang menyajikan token yang sudah ditukar. Merotasi token jauh di dalam masa berlaku token yang dicetak akan menjaga file tetap mendahului jadwal pembaruan. Jika sumber token Anda tidak dapat merotasi token sesering itu, Anda dapat menonaktifkan `check_jti` untuk penerbit tersebut sebagai upaya terakhir. Ini menghapus perlindungan replay untuk setiap aturan pada penerbit tersebut. Lihat [Verifikasi JWT](https://platform.claude.com/docs/id/manage-claude/wif-reference#jwt-verification) untuk detailnya.
 
 ## Penyedia identitas
 
@@ -417,7 +421,7 @@ Setiap panduan membahas dari mana JWT berasal di platform tersebut, seperti apa 
 
 ## Lihat juga
 
-* [Mengelola WIF dengan Admin API](https://platform.claude.com/docs/id/manage-claude/wif-admin-api): membuat issuer, service account, dan aturan dari infrastructure as code
+* [Mengelola WIF dengan Admin API](https://platform.claude.com/docs/id/manage-claude/wif-admin-api): membuat issuer, akun layanan, dan aturan dari infrastructure as code
 * [Referensi WIF](https://platform.claude.com/docs/id/manage-claude/wif-reference): variabel lingkungan, skema file profil, aturan validasi, dan kode error
 * [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication): semua opsi autentikasi SDK
 * [Referensi Admin API](https://platform.claude.com/docs/id/api/beta/organization): skema permintaan dan respons yang dihasilkan untuk setiap endpoint Admin API

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/archive
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 4453a2beaf2fb6f3c60c1e416be12ec543e21808949105cf3f31a6d8ddebc24c
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: b509a6d2806b670b7fc73fb169573cc563e34fb88ed8619d0a7856b38a55a673
 ---
 
 ---
@@ -131,6 +131,8 @@ Archive a Vault
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

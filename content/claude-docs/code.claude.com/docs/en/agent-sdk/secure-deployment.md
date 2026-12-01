@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/secure-deployment
-fetched_at: 2026-11-17T02:14:14.952467Z
-sha256: 1d1ad468499aa0fe108ba85c10f0be7697958d9287cb77d67d439f2ca880fa02
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 9f32895207bc0f0d7d5af179780ce77d1f393e4257b9148bbadff447671e2940
 ---
 
 > ## Documentation Index
@@ -250,7 +250,7 @@ export HTTP_PROXY="http://localhost:8080"
 export HTTPS_PROXY="http://localhost:8080"
 ```
 
-Claude Code and the Agent SDK respect these standard environment variables, routing all HTTP traffic through the proxy. For HTTPS, the proxy creates an encrypted CONNECT tunnel: it cannot see or modify request contents without TLS interception.
+Claude Code and the Agent SDK then route HTTP traffic through the proxy. For HTTPS, the proxy creates an encrypted CONNECT tunnel: it cannot see or modify request contents without TLS interception.
 
 ### Implementing a proxy
 

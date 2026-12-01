@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/cloud-sandboxes-reference
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 2c545fec8a018b152600343e7ad2d9dec42b74a6653b95bb8c8f70f17e4daf9a
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: dde43916ce2558cc0f6646da6e3ddd656c142747cde80372b1916afecd4e5fc6
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

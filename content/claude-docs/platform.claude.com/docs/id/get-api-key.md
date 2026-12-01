@@ -1,29 +1,31 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/get-api-key
-fetched_at: 2026-11-06T02:14:07.030986Z
-sha256: 2823763b5b320cc206ec906c2d37a51b59b08897f78bda126fbb5ab89a5863fa
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: a9911d42e0b6c4bb18b2d494471855ae9ffb26eb219337883334eea870723e3e
 ---
 
 ---
 title: Dapatkan kunci API Claude Anda
 url: https://platform.claude.com/docs/id/get-api-key
-description: Temukan, buat, dan kelola kunci API Anda untuk Claude API di Claude Console.
+description: Buat kunci API pengembang untuk Claude API di Claude Console, simpan dengan aman, dan atur di lingkungan Anda.
 ---
 
-Kunci API untuk Claude API (juga disebut kunci API Anthropic) berada di Claude Console. Untuk melihat kunci yang sudah ada atau membuat kunci baru, buka halaman [Kunci API](https://platform.claude.com/settings/keys) (`platform.claude.com/settings/keys`) di Console.
+“Developer API key” (kunci API pengembang) adalah rahasia yang memungkinkan kode Anda memanggil Claude. Langkah-langkah ini membuat kunci tersebut di Claude Console dan mengaturnya di variabel lingkungan `ANTHROPIC_API_KEY`, yang dibaca oleh SDK dan CLI.
 
-## Pilih jenis kunci
+**Apakah ini kunci yang Anda butuhkan?** Sebuah “Developer API key” (kunci API pengembang) digunakan untuk memanggil Claude, sedangkan sebuah [kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys) digunakan untuk mengelola organisasi. Untuk membandingkan keduanya, lihat [dua jenis kunci API](https://platform.claude.com/docs/id/manage-claude/authentication#api-keys).
 
-Saat membuat kunci, Anda memilih jenisnya, yang menentukan apa yang dapat dilakukan kunci tersebut, di mana kunci itu berfungsi, dan kapan kunci itu berhenti berfungsi. **Kunci pribadi** bertindak sebagai Anda, dan berhenti berfungsi jika Anda keluar dari suatu organisasi. **Kunci akun layanan** mewakili sebuah [akun layanan](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#service-accounts), yang dapat digunakan oleh workload seperti pipeline CI, layanan produksi, atau agen. Gunakan kunci pribadi untuk pengembangan Anda sendiri, dan kunci akun layanan untuk apa pun yang digunakan bersama.
+**Anda mungkin tidak memerlukan kunci.** Untuk memilih metode yang tidak menggunakan kunci, lihat [Pilih jalur Anda](https://platform.claude.com/docs/id/manage-claude/authentication#choose-your-path) di halaman Autentikasi.
 
-Anda juga dapat membuat **kunci workspace** (workspace key), yaitu kunci lama (legacy) tanpa pemilik: kunci ini milik workspace tempat Anda membuatnya dan tetap berfungsi setelah pembuatnya meninggalkan organisasi. Lebih disarankan untuk menggunakan kunci pribadi atau kunci akun layanan, karena kunci-kunci ini berhenti berfungsi secara otomatis ketika akun yang terkait dihapus dari organisasi.
+## Sebelum Anda mulai
 
-## Buat kunci API
+Peran Anda harus mengizinkan Anda membuat kunci. Untuk memeriksa peran mana yang dapat melakukannya, lihat [Siapa yang dapat membuat kunci apa](https://platform.claude.com/docs/id/manage-claude/api-keys#who-can-create-which-key) di halaman kunci API pengembang.
+
+## Buat kunci API pengembang
 
 <Steps>
   <Step title="Masuk ke Claude Console">
-    Buka Claude Console di [platform.claude.com](https://platform.claude.com/) dan masuk, atau buat akun jika Anda belum memilikinya.
+    Buka [Claude Console](https://platform.claude.com/) dan masuk, atau buat akun jika Anda belum memilikinya.
   </Step>
 
   <Step title="Buka halaman Kunci API">
@@ -31,32 +33,46 @@ Anda juga dapat membuat **kunci workspace** (workspace key), yaitu kunci lama (l
   </Step>
 
   <Step title="Buat kunci">
-    Klik **Buat kunci**, beri nama kunci, pilih [masa kedaluwarsa](https://platform.claude.com/docs/id/manage-claude/authentication#key-expiration), dan atur **Akun tertaut** ke diri Anda sendiri atau ke akun layanan. Anda juga dapat memilih [workspace](https://platform.claude.com/settings/workspaces) di Console untuk membatasi cakupan kunci.
+    Klik **Buat kunci**. Jika dialog terlebih dahulu menawarkan cara lain untuk terhubung, klik **Di tempat lain** atau **Lanjutkan dengan kunci API**. Kemudian, beri nama kunci dan pilih pengaturannya:
+
+    * **Kedaluwarsa:** berapa lama kunci berlaku. Anda tidak dapat mengubahnya nanti (lihat [Kedaluwarsa kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-expiration) di halaman kunci API pengembang).
+
+    * **Akun tertaut:** sebagai siapa kunci bertindak (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) di halaman kunci API pengembang):
+
+      * Nama Anda, ditandai **(Anda)**, untuk kunci pribadi.
+      * Akun layanan, untuk kunci akun layanan. Hanya admin organisasi yang dapat memilihnya.
+      * **Tidak terhubung**, untuk kunci workspace lama (legacy). Jangan gunakan untuk integrasi baru.
+
+    * **Cakupan:** workspace tempat kunci berfungsi. Jika kunci memerlukan beberapa workspace, pilih **Organisasi**. Dengan pilihan tersebut, setiap permintaan Claude API harus menyebutkan workspace di header `anthropic-workspace-id` (lihat [Memilih workspace](https://platform.claude.com/docs/id/manage-claude/api-keys#select-a-workspace) di halaman kunci API pengembang).
   </Step>
 
   <Step title="Salin dan simpan kunci">
-    Console menampilkan kunci lengkap, yang diawali dengan `sk-ant-`, hanya sekali, yaitu saat pembuatan. Salin dan simpan di tempat yang aman, seperti pengelola rahasia (secrets manager). Jika Anda kehilangan kunci, Anda tidak dapat melihatnya lagi di Console. Sebagai gantinya, buat kunci baru.
+    Console menampilkan kunci lengkap hanya sekali. Salin dan simpan di tempat yang aman, seperti pengelola rahasia (secrets manager). Jika Anda kehilangan kunci, buat kunci baru.
   </Step>
 </Steps>
 
-Jika tombol **Buat kunci** di halaman kunci API dinonaktifkan, peran Anda mungkin tidak mengizinkan Anda membuat kunci di sana. Mintalah admin organisasi untuk mengubah peran Anda, atau untuk membuat kunci akun layanan untuk workload Anda.
+Jika tombol **Buat kunci** tidak ada atau dinonaktifkan, peran Anda mungkin tidak mengizinkannya, atau admin organisasi mungkin telah menonaktifkan pembuatan kunci. Untuk mengetahui penyebabnya dan apa yang harus dilakukan, lihat [Siapa yang dapat membuat kunci apa](https://platform.claude.com/docs/id/manage-claude/api-keys#who-can-create-which-key) di halaman kunci API pengembang.
 
-## Gunakan kunci API Anda
+Langkah-langkah ini berlaku untuk Claude API. Jika Anda menggunakan Claude melalui [platform cloud](https://platform.claude.com/docs/id/api/overview#claude-api-vs-cloud-platforms), ikuti langkah-langkah autentikasi platform tersebut sebagai gantinya.
 
-Atur kunci sebagai variabel lingkungan:
+## Gunakan kunci API pengembang Anda
+
+Tetapkan kunci tersebut sebagai variabel lingkungan untuk sesi shell Anda saat ini:
 
 ```bash
-export ANTHROPIC_API_KEY="sk-ant-api03-..."
+export ANTHROPIC_API_KEY="sk-ant-..."
 ```
 
-[SDK klien](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) membaca `ANTHROPIC_API_KEY` secara otomatis. Permintaan HTTP langsung mengirim kunci sebagai `Authorization: Bearer <key>`. Jika kunci API Anda tidak dibatasi ke suatu workspace, Anda juga harus mengirim header `anthropic-workspace-id` pada setiap permintaan Claude API, seperti yang ditunjukkan di [Memilih workspace](https://platform.claude.com/docs/id/manage-claude/authentication#select-a-workspace). Untuk Admin API, lihat [Kunci API dan Admin API](https://platform.claude.com/docs/id/get-api-key#api-keys-and-the-admin-api).
+SDK dan CLI membaca `ANTHROPIC_API_KEY` secara otomatis. Untuk menetapkannya bagi setiap shell baru atau di Windows, lihat [Kunci API](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#api-key) di halaman opsi autentikasi CLI.
 
-Untuk membuat permintaan pertama Anda, ikuti [Panduan Memulai Cepat](https://platform.claude.com/docs/id/get-started), dan lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication) untuk detail lengkap, termasuk kredensial berumur pendek dengan Workload Identity Federation.
+Untuk menjalankan contoh cURL dalam dokumentasi dengan kunci Anda, lihat [Menjalankan contoh dokumentasi dengan kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#run-the-docs-samples-with-a-key) di halaman kunci API pengembang.
 
-## Kunci API dan Admin API
+Untuk jenis kunci, masa kedaluwarsa, dan pengelolaan kunci dengan Admin API, lihat [Kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys).
 
-[Admin API](https://platform.claude.com/docs/id/api/organization) menyertakan endpoint untuk mengelola kunci API organisasi Anda secara terprogram, seperti [Ambil Kunci API](https://platform.claude.com/docs/id/api/organization/api_keys/retrieve) dan [Daftar Kunci API](https://platform.claude.com/docs/id/api/organization/api_keys/list). Endpoint ini ditujukan bagi admin organisasi yang mengotomatiskan pengelolaan kunci. Endpoint ini menerima [kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys), token OAuth dengan cakupan `org:admin`, atau kunci pribadi maupun kunci akun layanan yang tidak dibatasi pada workspace tertentu; kunci workspace tidak berfungsi di sana. Endpoint ini tidak pernah mengembalikan nilai rahasia kunci, hanya petunjuk yang sebagian disamarkan.
+## Langkah selanjutnya
 
-<Note>
-  Admin API tidak dapat memulihkan kunci yang hilang atau memberi Anda kunci untuk memanggil Claude API. Untuk mendapatkan kunci API yang dapat digunakan, buat kunci di halaman [Kunci API](https://platform.claude.com/settings/keys) (`platform.claude.com/settings/keys`) di Claude Console.
-</Note>
+<CardGroup cols={2}>
+  <Card title="Mulai dengan Claude" icon="code" href="https://platform.claude.com/docs/id/get-started">
+    Buat permintaan pertama Anda ke Claude.
+  </Card>
+</CardGroup>

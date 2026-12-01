@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/users
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: f2d7806c2d022b41ed15c7bb5025b2a181a52bc467e499077e7189213305ae20
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 2a4e43e78680e542f2263f486909fa8ef294a988f5ded3cdd0b8a82652528f8e
 ---
 
 ---
@@ -410,6 +410,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 
   The user is the organization's only member. Add another member before removing this one.
 
+- `api_key_requester_unconfirmed` (HTTP status 403)
+
+  The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
+
 - `sandbox_egress_restricted` (HTTP status 403)
 
   The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
@@ -563,6 +567,8 @@ Every request must include the beta header `anthropic-beta: admin-user-sign-out-
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

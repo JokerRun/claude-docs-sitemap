@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/permission-policies
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: af54906a438f07ab4e90f7369fa567ff71bd4c70a349727a40e57607e72be9a5
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 92a618a8993456197149f7de0bae0d383010f3dcee2b90dc23517cabc1993da1
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta
@@ -666,7 +665,7 @@ Teruskan konfigurasi `tools` (csharp, go: `Tools`) ini saat Anda membuat agen. T
 
 ## Biarkan server mengevaluasi setiap panggilan dengan `auto`
 
-Dengan kebijakan izin `auto`, server mengevaluasi setiap panggilan sebelum dijalankan. Karena evaluasi mempertimbangkan alat, input panggilan, dan konten sesi hingga titik tersebut, server dapat memperlakukan dua panggilan ke alat yang sama secara berbeda. Setiap panggilan memiliki salah satu dari tiga hasil:
+Dengan kebijakan izin `auto`, server mengevaluasi setiap panggilan sebelum dijalankan. Evaluasi mempertimbangkan konteks seperti alat, input panggilan, panggilan-panggilan agen sebelumnya, dan niat Anda, yaitu apa yang telah Anda minta. Akibatnya, server dapat memperlakukan dua panggilan ke alat yang sama secara berbeda. Setiap panggilan memiliki salah satu dari tiga hasil:
 
 * **Panggilan dijalankan.** Ketika server menentukan bahwa panggilan aman, alat berjalan seperti di bawah `always_allow`.
 * **Panggilan ditolak.** Ketika server mengevaluasi panggilan sebagai berisiko tinggi, alat tidak dijalankan. Agen menerima hasil alat berupa error dengan konten `Permission to use {tool_name} has been denied.` dan `is_error: true`. Sesi tetap berjalan, dan klien Anda tidak dapat menimpa penolakan tersebut.
@@ -992,7 +991,7 @@ Contoh berikut menetapkan `auto` sebagai default untuk toolset agen dan untuk to
   ```
 </CodeGroup>
 
-Apa yang Anda kirim dalam event `user.message` dihitung sebagai niat Anda, dan hal itu dapat membuat server mengizinkan panggilan yang tanpa itu akan ditolak. Server tidak membaca niat dari hasil alat, halaman web yang diambil, respons server MCP, atau pesan antar [thread sesi](https://platform.claude.com/docs/id/managed-agents/session-threads#tool-permissions-and-custom-tools). Server menilai konten tersebut tetapi tidak menerima instruksi darinya. Server mengevaluasi beberapa panggilan sebagai berisiko tinggi terlepas dari siapa yang meminta. Jika Anda meneruskan input pengguna akhir yang tidak tepercaya dalam event `user.message`, server juga membaca input tersebut sebagai niat Anda, dan input itu dapat membuat sebuah panggilan diizinkan. Konfigurasikan `always_ask` pada alat yang tidak akan Anda biarkan dijalankan oleh pengguna akhir tersebut tanpa peninjauan.
+Apa yang Anda kirim dalam event `user.message` dihitung sebagai niat Anda, dan hal itu dapat membuat server mengizinkan panggilan yang tanpa itu akan ditolak. Server tidak membaca niat dari hasil alat, halaman web yang diambil, respons server MCP, atau pesan antar [thread sesi](https://platform.claude.com/docs/id/managed-agents/session-threads#tool-permissions-and-custom-tools). Server mengevaluasi beberapa panggilan sebagai berisiko tinggi terlepas dari siapa yang meminta. Jika Anda meneruskan input pengguna akhir yang tidak tepercaya dalam event `user.message`, server juga membaca input tersebut sebagai niat Anda, dan input itu dapat membuat sebuah panggilan diizinkan. Konfigurasikan `always_ask` pada alat yang tidak akan Anda biarkan dijalankan oleh pengguna akhir tersebut tanpa peninjauan.
 
 <Warning>
   `auto` bukanlah titik pemeriksaan manusia. Jika server menentukan bahwa sebuah panggilan aman, panggilan tersebut berjalan sebelum ada yang melihatnya, dan efeknya mungkin tidak dapat dibatalkan. Jika seseorang harus meninjau panggilan sebuah alat sebelum dijalankan, konfigurasikan `always_ask` pada alat tersebut.

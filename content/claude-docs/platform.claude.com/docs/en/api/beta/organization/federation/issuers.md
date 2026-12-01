@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/issuers
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: d4beeb098a065b8fa40df3443d115f3682491313d986068ed73b4ea962a9648c
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 8bb87325bd7767e68c217b9f921b17307fd1226eece3d2e2dcc8bcfb08dac8a6
 ---
 
 ---
@@ -139,6 +139,8 @@ matched as the JWT's `iss` claim and is not fetched.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -586,6 +588,8 @@ Archived issuers are excluded unless `include_archived=true`.
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -932,6 +936,8 @@ Retrieve a federation issuer by its ID (`fdis_...`).
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1282,6 +1288,8 @@ session.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1720,6 +1728,8 @@ issuer cannot be changed), or recreate them against another issuer.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

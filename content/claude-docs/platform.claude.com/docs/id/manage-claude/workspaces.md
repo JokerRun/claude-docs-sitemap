@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/workspaces
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: e11e0d89ebbdee75f52f46e86e8adee2c760af99cb46a646f1b2711accf1953c
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 16ce98d9e5852c52f4d1cd93b483884d7af6b83c58fceb2cacf2b78bbb354ffd
 ---
 
 ---
@@ -15,7 +15,7 @@ Workspaces menyediakan cara untuk mengatur penggunaan API Anda dalam sebuah orga
 
 ## Cara kerja workspaces
 
-Setiap organisasi memiliki **workspace default** yang tidak dapat diganti nama, diarsipkan, atau dihapus. Ketika Anda membuat workspaces tambahan, Anda dapat menetapkan anggota, akun layanan, kunci API, dan batas sumber daya untuk masing-masing.
+Setiap organisasi memiliki **workspace default** yang tidak dapat diganti nama, diarsipkan, atau dihapus. Workspace ini tidak memiliki daftar anggota sendiri, karena akses ke workspace ini mengikuti peran organisasi setiap anggota. Ketika Anda membuat workspaces tambahan, Anda dapat menetapkan anggota, akun layanan, kunci API pengembang, dan batas sumber daya untuk masing-masing.
 
 Karakteristik utama:
 
@@ -25,12 +25,12 @@ Karakteristik utama:
 
 * **Workspace default** memiliki ID `wrkspc_` seperti workspace lainnya:
 
-  * Respons API memuat ID tersebut dalam [header respons `anthropic-workspace-id`](https://platform.claude.com/docs/id/manage-claude/workspaces#identify-the-workspace-behind-an-api-response), dan [Dapatkan Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/retrieve) menerimanya.
+  * Respons API memuat ID tersebut dalam [header respons `anthropic-workspace-id`](https://platform.claude.com/docs/id/manage-claude/workspaces#identify-the-workspace-behind-an-api-response). [Dapatkan Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/retrieve) dan [Perbarui Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/update) menerimanya, tetapi Perbarui Workspace menolak nama baru untuk workspace default.
   * [Daftar Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/list) menyertakan workspace default hanya ketika Anda meneruskan `include_default=true`.
-  * [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) melaporkan penggunaan dan biayanya di bawah ID tersebut. Laporan [Usage and Cost API](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) versi lama menampilkan `null` untuk `workspace_id`-nya.
-  * Untuk kunci API yang terikat ke workspace default, field `scope` pada kunci tersebut memuat ID itu.
+  * [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) melaporkan penggunaan dan biayanya di bawah ID tersebut. Laporan [API Penggunaan dan Biaya](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) versi lama menampilkan `null` untuk `workspace_id`-nya.
+  * Untuk kunci API pengembang yang dicakupkan ke workspace default, field `scope` pada kunci tersebut memuat ID itu.
 
-* **Kunci API** dapat dibatasi cakupannya ke satu workspace. Dalam hal ini, kunci tersebut hanya dapat mengakses sumber daya di dalam workspace itu. Kunci API lainnya tidak dibatasi ke workspace. Dengan salah satu kunci ini, kirimkan [header ID workspace](https://platform.claude.com/docs/id/manage-claude/authentication#select-a-workspace) pada setiap permintaan untuk memilih workspace. Pengguna atau akun layanan pemilik kunci tersebut harus memiliki akses ke workspace itu. Untuk jenis-jenis kunci, lihat [Kunci API dan pencakupan sumber daya](https://platform.claude.com/docs/id/manage-claude/workspaces#api-keys-and-resource-scoping).
+* **Kunci API pengembang** dicakupkan ke satu workspace atau ke organisasi. Kunci yang dicakupkan ke workspace hanya dapat mengakses sumber daya di dalam workspace itu. Dengan kunci yang dicakupkan ke organisasi, kirimkan [header ID workspace](https://platform.claude.com/docs/id/manage-claude/api-keys#select-a-workspace) pada setiap permintaan Claude API untuk memilih workspace. Untuk jenis-jenis kunci, lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) di halaman kunci API pengembang.
 
 ### Workspace Claude Code
 
@@ -38,7 +38,7 @@ Ketika anggota organisasi Anda pertama kali masuk ke [Claude Code](https://code.
 
 Workspace Claude Code menjaga lalu lintas Claude Code terpisah dari beban kerja API Anda yang lain:
 
-* Claude Code mencetak kunci API per-pengguna di workspace ini saat masuk. Anda tidak dapat membuat kunci di dalamnya secara manual dari Console.
+* Claude Code membuat kunci API per-pengguna di workspace ini saat masuk. Anda tidak dapat membuat kunci di dalamnya secara manual dari Console.
 * Kunci Claude Code berhenti bekerja jika pemiliknya dihapus dari workspace atau organisasi, tidak seperti kunci workspace.
 * Penggunaan Claude Code dibatasi lajunya secara terpisah, dan admin dapat membatasi porsinya dari batas organisasi di bawah [Batas laju di Claude Console](https://platform.claude.com/usage/limits).
 * Ini adalah satu-satunya workspace yang mendukung batas pengeluaran bulanan per-pengguna.
@@ -74,6 +74,21 @@ Batasan berikut hanya berlaku untuk antarmuka Claude Console, bukan untuk API. D
 <Note>
   Peran Penagihan Ruang Kerja tidak dapat ditetapkan secara manual. Peran ini diwarisi dari memiliki peran penagihan organisasi.
 </Note>
+
+### Akses di platform cloud
+
+Di platform berikut, “identity and access management” (manajemen identitas dan akses), atau IAM, dari penyedia cloud Anda mengontrol siapa yang dapat memanggil API di sebuah workspace. Anda tidak menetapkan anggota atau [peran workspace](https://platform.claude.com/docs/id/manage-claude/workspaces#workspace-roles-and-permissions), bahkan di Claude Console.
+
+* **Claude Platform on AWS:** Sebuah permintaan menyebutkan workspace-nya di header `anthropic-workspace-id`. Kebijakan IAM yang menyebutkan [Amazon Resource Name (ARN)](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#workspace-scoping) workspace tersebut memberikan atau menolak akses ke workspace itu.
+
+  * Jika Anda menggunakan satu workspace untuk setiap pelanggan Anda, kebijakan ini dapat membatasi setiap principal IAM ke workspace milik satu pelanggan.
+  * Sesi Claude Console mencakup seluruh organisasi, dan beberapa halaman Console [tidak melalui pemeriksaan IAM](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#console-access).
+
+* **Claude Models on Google Cloud (Anthropic managed):** Sebuah permintaan menyebutkan workspace-nya di [base URL](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests). Anda memberikan [peran IAM](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) pada proyek Google Cloud Anda, sehingga sebuah peran berlaku untuk setiap workspace di proyek tersebut.
+
+  * Workspace di proyek tersebut memisahkan sumber daya, tetapi tidak membatasi siapa yang dapat membaca, menggunakan, atau mengelola sumber daya tersebut.
+  * Ketika orang atau layanan tidak boleh menjangkau sumber daya tertentu, simpan sumber daya tersebut di proyek terpisah. Setiap proyek memiliki organisasi Anthropic sendiri, jadi ulangi [penyiapan akun](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#set-up-your-account) di setiap proyek, mulai dari langkah 2 (mengaktifkan layanan).
+  * Jika Anda menggunakan satu workspace untuk setiap pelanggan Anda, pemisahan bergantung pada aplikasi Anda yang mengirimkan ID workspace yang benar.
 
 ## Mengelola workspaces
 
@@ -118,7 +133,7 @@ Untuk mengubah nama atau warna workspace:
 3. Perbarui nama atau warna dan simpan perubahan Anda.
 
 <Note>
-  Workspace default tidak dapat diganti nama atau dihapus.
+  Workspace default tidak dapat diganti nama, diarsipkan, atau dihapus.
 </Note>
 
 #### Menambahkan anggota ke workspace
@@ -144,23 +159,27 @@ Anda menetapkan batas pengeluaran dan batas laju workspace di halaman Console ya
 
 #### Mengarsipkan workspace
 
-Untuk mengarsipkan workspace, buka menu **Tindakan lainnya** (tiga titik) dan pilih **Arsipkan ruang kerja**. Pengarsipan:
-
-* Mempertahankan data historis untuk pelaporan
-* Menonaktifkan workspace dan mengarsipkan setiap kunci API yang dibuat untuknya
-* Tidak dapat dibatalkan
-
 <Warning>
-  Mengarsipkan workspace akan mengarsipkan setiap kunci API yang dibuat untuk workspace tersebut dalam hitungan detik (kunci tersebut tetap tercantum di Admin API sebagai diarsipkan), dan kunci yang tidak dibatasi ke workspace tidak dapat lagi bertindak di dalamnya. Tindakan ini tidak dapat dibatalkan. Jika Anda mengarsipkan [workspace Claude Code](https://platform.claude.com/docs/id/manage-claude/workspaces#claude-code-workspace), anggota organisasi Anda tidak dapat lagi masuk ke Claude Code melalui penagihan Console.
+  Pengarsipan workspace tidak dapat dibatalkan. Dalam hitungan detik, tindakan ini mengarsipkan setiap kunci API pengembang yang dibuat untuk workspace tersebut. Kunci yang dicakupkan ke organisasi tidak dapat lagi bertindak di dalam workspace tersebut.
 </Warning>
+
+Jika Anda mengarsipkan workspace Claude Code, anggota organisasi Anda tidak dapat lagi masuk ke Claude Code melalui penagihan Console. Lihat bagian [Workspace Claude Code](https://platform.claude.com/docs/id/manage-claude/workspaces#claude-code-workspace) di halaman ini.
+
+Untuk mengarsipkan workspace, buka menu **Tindakan lainnya** (tiga titik) miliknya dan pilih **Arsipkan ruang kerja**. Pengarsipan menonaktifkan workspace dan mempertahankan data historisnya untuk pelaporan.
+
+Admin API tetap mencantumkan kunci-kunci workspace tersebut, ditandai sebagai diarsipkan.
 
 ### Menggunakan Admin API
 
 Kelola workspaces secara terprogram menggunakan [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api).
 
-<Note>
-  Endpoint Admin API menerima [kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys), token OAuth `org:admin`, atau kunci akun pribadi atau layanan yang tidak dicakupkan ke workspace tertentu. Kunci yang dicakupkan ke satu workspace, termasuk [kunci workspace](https://platform.claude.com/docs/id/manage-claude/workspaces#api-keys-and-resource-scoping), tidak berfungsi di sana. Lihat [Autentikasi Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication).
-</Note>
+<Check>
+  **Kredensial Admin API diperlukan.** Endpoint ini merupakan bagian dari Admin API.
+</Check>
+
+Lakukan autentikasi dengan [kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys) atau token OAuth dengan cakupan `org:admin`. Anda juga dapat menggunakan kunci akun pribadi atau akun layanan yang dicakupkan ke organisasi. Kunci akun pribadi atau akun layanan memiliki izin dari pengguna atau akun layanannya. Kunci yang dicakupkan ke satu workspace, termasuk kunci workspace, tidak dapat digunakan. Lihat bagian [Autentikasi](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication) di halaman Admin API.
+
+Di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS, gunakan base URL dan kredensial platform tersebut sebagai gantinya. Lihat bagian [Platform cloud](https://platform.claude.com/docs/id/manage-claude/admin-api#cloud-platforms) di halaman Admin API.
 
 Contoh berikut membaca kunci Admin API dari variabel lingkungan `ANTHROPIC_API_KEY`. SDK mengekspos endpoint ini di bawah `client.organization.workspaces` (csharp, go: `client.Organization.Workspaces`; java: `client.organization().workspaces()`; php: `$client->organization->workspaces`).
 
@@ -260,7 +279,7 @@ Membuat workspace:
   ```
 </CodeGroup>
 
-Mendaftar workspaces:
+Menampilkan daftar workspace:
 
 <CodeGroup>
   ```bash cURL
@@ -848,36 +867,36 @@ Untuk detail parameter lengkap, lihat [referensi API anggota workspace](https://
 
 ## Kunci API dan pencakupan sumber daya
 
-Selain permintaan tingkat organisasi, seperti permintaan Admin API, setiap permintaan berjalan di tepat satu workspace. Permintaan tersebut hanya dapat mengakses sumber daya dalam workspace tersebut. Workspace mana bergantung pada [jenis kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-types):
+Selain permintaan tingkat organisasi, seperti permintaan Admin API, setiap permintaan berjalan di tepat satu workspace. Permintaan tersebut hanya dapat mengakses sumber daya dalam workspace tersebut. Workspace tempat permintaan sebuah kunci berjalan bergantung pada jenis dan cakupan kunci tersebut: lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) di halaman kunci API pengembang.
 
-* Sebuah **kunci workspace** (kunci lama tanpa pemilik) milik workspace tempat kunci tersebut dibuat dan selalu berjalan di sana.
-* **Kunci pribadi** atau **kunci akun layanan** bertindak sebagai pengguna atau akun layanannya. Kunci satu-workspace selalu berjalan di workspace yang dipilih saat kunci itu dibuat. Kunci yang tidak dibatasi ke workspace berjalan di workspace yang disebutkan oleh header `anthropic-workspace-id` pada setiap permintaan. Akun harus memiliki akses ke workspace untuk menggunakannya.
+Di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS, jenis-jenis kunci ini tidak berlaku. Permintaan itu sendiri yang menyebutkan workspace, seperti yang dijelaskan di [Akses di platform cloud](https://platform.claude.com/docs/id/manage-claude/workspaces#access-on-cloud-platforms).
 
-Sumber daya yang dicakupkan ke workspaces meliputi:
+Sumber daya yang dicakupkan ke workspace meliputi:
 
 * **File** yang dibuat melalui [Files API](https://platform.claude.com/docs/id/build-with-claude/files)
 * **Message Batches** yang dibuat melalui [Batch API](https://platform.claude.com/docs/id/build-with-claude/batch-processing)
 * **Skills** yang dibuat melalui [Skills API](https://platform.claude.com/docs/id/build-with-claude/skills-guide)
 
+[Cache prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) juga diisolasi berdasarkan workspace di Claude API dan di [beberapa platform cloud](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#cache-storage-and-sharing).
+
 Beberapa sumber daya dikelola secara berbeda:
 
 * **[Tunnel MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/overview)** dikelola dengan token OAuth `workspace:manage_tunnels` yang diperoleh melalui [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation), bukan kunci API.
 
-  * Tunnels dibuat di workspace. Daftar **Tunnel MCP** Console serta pemilih server MCP untuk Claude Managed Agents menampilkan tunnels di workspace saat ini saja.
-  * Batas 10 tunnels aktif berlaku di seluruh organisasi.
+  * Tunnel dibuat di workspace. Daftar **Tunnel MCP** Console serta pemilih server MCP untuk Claude Managed Agents menampilkan tunnel di workspace saat ini saja.
+  * Batas 10 tunnel aktif berlaku di seluruh organisasi.
   * Di Claude Console, pengelolaan tunnel memerlukan peran organisasi admin. Developer organisasi dapat melihat tunnel di sana tetapi tidak dapat mengubahnya.
 
-* **Ruang kerja** itu sendiri dan **anggota organisasi** dikelola di tingkat organisasi melalui [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api), menggunakan kunci Admin API, token OAuth `org:admin`, atau kunci akun pribadi atau layanan yang tidak dicakupkan ke workspace tertentu.
+* **Ruang kerja** itu sendiri dan **anggota organisasi** dikelola di tingkat organisasi melalui [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api). Untuk kredensial yang diterimanya, lihat [Menggunakan Admin API](https://platform.claude.com/docs/id/manage-claude/workspaces#using-the-admin-api).
 
-Untuk mencari ID workspace organisasi Anda, panggil endpoint [Daftar Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/list) (teruskan `include_default=true` untuk menyertakan workspace default) atau temukan di halaman [Ruang kerja](https://platform.claude.com/settings/workspaces) di Claude Console.
+Untuk menemukan ID workspace, gunakan salah satu dari cara berikut:
 
-<Note>
-  Cache dari [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) juga diisolasi per workspace di Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), dan [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry). Di Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, cache tersebut diisolasi per organisasi.
-</Note>
+* Kolom **ID** di halaman [Ruang kerja](https://platform.claude.com/settings/workspaces) di Claude Console. Halaman tersebut juga mencantumkan workspace default.
+* [Daftar Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/list) di Admin API. Endpoint ini menyertakan workspace default hanya jika Anda meneruskan `include_default=true`.
 
 ## Mengidentifikasi workspace di balik respons API
 
-Respons Claude API menyertakan header `anthropic-workspace-id` bersama dengan [header respons](https://platform.claude.com/docs/id/api/overview#response-headers) `request-id` dan `anthropic-organization-id`. Nilainya adalah ID berawalan `wrkspc_` dari workspace yang diselesaikan oleh kunci API atau token akses permintaan, termasuk ketika workspace tersebut adalah workspace default. Misalnya, respons yang berhasil menyertakan header seperti ini:
+Respons Claude API menyertakan header `anthropic-workspace-id` bersama dengan [header respons](https://platform.claude.com/docs/id/api/overview#response-headers) `request-id` dan `anthropic-organization-id`. Nilainya adalah ID berawalan `wrkspc_` dari workspace yang ditentukan oleh kunci API atau token akses permintaan, termasuk ketika workspace tersebut adalah workspace default. Misalnya, respons yang berhasil menyertakan header seperti ini:
 
 ```http
 HTTP/1.1 200 OK
@@ -886,9 +905,9 @@ anthropic-organization-id: 0d0e7a3b-52f1-4c7e-9a51-3f6f2f7c1b9e
 anthropic-workspace-id: wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ
 ```
 
-Header tidak ada ketika kredensial tidak diselesaikan ke workspace (misalnya, pada permintaan Admin API) atau ketika permintaan gagal sebelum autentikasi selesai, seperti kesalahan 401.
+Header tidak ada ketika kredensial tidak mengarah ke workspace (misalnya, pada permintaan Admin API) atau ketika permintaan gagal sebelum autentikasi selesai, seperti kesalahan 401.
 
-Contoh berikut mengirim permintaan Messages API dan membaca ID workspace dari header respons. Tetapkan `ANTHROPIC_API_KEY` ke kunci yang dicakupkan ke satu workspace (lihat [Kunci API dan pencakupan sumber daya](https://platform.claude.com/docs/id/manage-claude/workspaces#api-keys-and-resource-scoping)), bukan ke kunci Admin API:
+Contoh berikut mengirim permintaan Messages API dan membaca ID workspace dari header respons. Tetapkan `ANTHROPIC_API_KEY` ke kunci yang dicakupkan ke satu workspace (lihat [Cakupan kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys#scope)), bukan ke kunci Admin API:
 
 <CodeGroup>
   ```bash cURL
@@ -1035,14 +1054,14 @@ Contoh berikut mengirim permintaan Messages API dan membaca ID workspace dari he
 Workspace ID: wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ
 ```
 
-Accessor yang sama membaca header dari endpoint Claude API lainnya juga, termasuk API [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview). Misalnya, baca `anthropic-workspace-id` dari respons yang [membuat sesi](https://platform.claude.com/docs/id/managed-agents/sessions) untuk mencatat workspace mana yang menjadi milik sesi tersebut.
+Accessor yang sama membaca header dari endpoint Claude API lainnya juga, termasuk API [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview). Misalnya, baca `anthropic-workspace-id` dari respons yang [membuat sesi](https://platform.claude.com/docs/id/managed-agents/sessions) untuk mencatat workspace mana yang memiliki sesi tersebut.
 
 Dengan ID workspace dari respons, Anda dapat:
 
-* Mengonfirmasi penggunaan, biaya, dan [batas laju](https://platform.claude.com/docs/id/api/rate-limits) workspace mana yang dihitung oleh permintaan tersebut
+* Mengonfirmasi penggunaan, biaya, dan [batas laju](https://platform.claude.com/docs/id/api/rate-limits) workspace mana yang memperhitungkan permintaan tersebut
 * Mencocokkannya dengan field `workspace_id` pada baris [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api), yang memuat ID yang sama ini untuk workspace default
-* Mencocokkannya dengan field `scope` pada kunci API di [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api), yang memuat ID sebenarnya dari workspace tempat kunci terikat, termasuk workspace default
-* Memeriksa apakah itu ID workspace default Anda dengan meneruskannya ke [Dapatkan Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/retrieve) menggunakan [kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys): workspace default dikembalikan dengan `"name": "Default"`, meskipun [Daftar Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/list) menghilangkannya kecuali Anda meneruskan `include_default=true`
+* Mencocokkannya dengan field `scope` pada kunci API pengembang di [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api), yang memuat ID workspace tempat kunci tersebut dicakupkan, termasuk workspace default
+* Meneruskannya ke [Dapatkan Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/retrieve) dengan [kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys) untuk memeriksa apakah itu workspace default Anda, yang dikembalikan dengan `"name": "Default"`
 * Menemukan sumber daya permintaan, seperti sesi, file, batch pesan, dan skills: cari nama workspace di halaman [Ruang kerja](https://platform.claude.com/settings/workspaces) di Claude Console, lalu pilih workspace tersebut di pemilih workspace pada halaman seperti [File](https://platform.claude.com/files)
 
 ## Batas workspace
@@ -1057,7 +1076,7 @@ Batas workspace dapat menjaga workspace tetap di bawah batas organisasi Anda, te
 * **Batas laju:** Membatasi permintaan per menit, token input per menit, atau token output per menit. Untuk menetapkannya, buka [Batas laju di Claude Console](https://platform.claude.com/usage/limits), pilih workspace dari menu dropdown **Ruang kerja**, dan klik **Edit** di samping model.
 
 <Note>
-  - Di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) dan [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), Anda tidak dapat menetapkan batas pengeluaran pada workspace default.
+  - Batas pengeluaran pada workspace default tidak tersedia di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) maupun [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws).
   - Jika tidak ditetapkan, batas workspace sama dengan batas organisasi.
   - Batas tingkat organisasi selalu berlaku, meskipun total batas workspace melebihinya.
 </Note>
@@ -1246,6 +1265,8 @@ Tetapkan workspaces ke tim yang berbeda untuk alokasi biaya dan kontrol akses:
 * **Tim ilmu data** dengan kunci API mereka sendiri
 * **Tim dukungan** dengan akses terbatas untuk alat pelanggan
 
+Contoh-contoh ini bergantung pada [peran workspace](https://platform.claude.com/docs/id/manage-claude/workspaces#workspace-roles-and-permissions) dan kunci API, yang bekerja secara berbeda di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS. Sebelum Anda merencanakan workspace Anda, baca [Akses di platform cloud](https://platform.claude.com/docs/id/manage-claude/workspaces#access-on-cloud-platforms).
+
 ### Organisasi berbasis proyek
 
 Buat workspaces untuk proyek atau produk tertentu untuk melacak penggunaan dan biaya secara terpisah.
@@ -1278,11 +1299,11 @@ Buat workspaces untuk proyek atau produk tertentu untuk melacak penggunaan dan b
 
 <AccordionGroup>
   <Accordion title="Apa itu workspace default?">
-    Setiap organisasi memiliki “workspace default” yang tidak dapat diganti namanya, diarsipkan, atau dihapus. Seperti setiap workspace, workspace ini memiliki ID `wrkspc_`. API mengembalikan ID tersebut dalam [header respons `anthropic-workspace-id`](https://platform.claude.com/docs/id/manage-claude/workspaces#identify-the-workspace-behind-an-api-response), dan Anda dapat meneruskannya ke [Dapatkan Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/retrieve) dan [Perbarui Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/update). Perbarui Workspace menolak nama baru untuknya. Workspace default tidak memiliki daftar anggota sendiri, karena akses ke workspace ini mengikuti peran organisasi setiap anggota. Workspace ini hanya muncul dalam hasil [Daftar Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/list) ketika Anda meneruskan `include_default=true`. [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) melaporkan penggunaan dan biayanya di bawah ID sebenarnya. Laporan [Usage and Cost API](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) lama menampilkan `null` untuk `workspace_id`. Untuk kunci API yang menjadi miliknya, field `scope` pada kunci tersebut memuat ID sebenarnya dari workspace.
+    Setiap organisasi memiliki workspace default yang tidak dapat diganti namanya, diarsipkan, atau dihapus. Untuk perbedaannya dengan workspace lain, lihat [Cara kerja workspaces](https://platform.claude.com/docs/id/manage-claude/workspaces#how-workspaces-work).
   </Accordion>
 
   <Accordion title="Apa itu workspace Claude Code?">
-    Anthropic membuat workspace Claude Code secara otomatis pertama kali anggota organisasi Anda masuk ke Claude Code dengan akun Console mereka. Ia mengisolasi kunci API, penggunaan, dan batas laju Claude Code dari beban kerja Anda yang lain. Lihat [workspace Claude Code](https://platform.claude.com/docs/id/manage-claude/workspaces#claude-code-workspace) untuk detailnya.
+    Anthropic membuat workspace Claude Code secara otomatis pertama kali anggota organisasi Anda masuk ke Claude Code dengan akun Console mereka. Workspace ini mengisolasi kunci API, penggunaan, dan batas laju Claude Code dari beban kerja Anda yang lain. Lihat [workspace Claude Code](https://platform.claude.com/docs/id/manage-claude/workspaces#claude-code-workspace) untuk detailnya.
   </Accordion>
 
   <Accordion title="Apakah ada batas pada workspaces?">
@@ -1302,11 +1323,11 @@ Buat workspaces untuk proyek atau produk tertentu untuk melacak penggunaan dan b
   </Accordion>
 
   <Accordion title="Apa yang terjadi pada akses workspace ketika peran organisasi berubah?">
-    Jika admin organisasi atau anggota penagihan diturunkan menjadi pengguna atau developer, mereka kehilangan akses ke semua workspaces kecuali yang peran mereka ditetapkan secara manual. Ketika pengguna dipromosikan ke peran admin atau penagihan, mereka mendapatkan akses otomatis ke semua workspaces.
+    Jika admin organisasi atau anggota penagihan diturunkan menjadi pengguna atau developer, mereka kehilangan akses ke semua workspace kecuali workspace tempat peran mereka ditetapkan secara manual. Ketika pengguna dipromosikan ke peran admin atau penagihan, mereka mendapatkan akses otomatis ke semua workspace.
   </Accordion>
 
   <Accordion title="Apa yang terjadi pada kunci API ketika pengguna dihapus dari workspace?">
-    Perilaku bergantung pada [jenis kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-types).
+    Perilaku bergantung pada [jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types).
 
     Kunci akun pribadi atau layanan berhenti bekerja di workspace segera setelah pengguna atau akun layanannya dihapus darinya. Kunci akun layanan tetap bekerja bahkan jika pengguna yang membuatnya dihapus. Kunci workspace (kunci lama tanpa pemilik) terus bekerja. Di [workspace Claude Code](https://platform.claude.com/docs/id/manage-claude/workspaces#claude-code-workspace), setiap kunci terikat ke anggota yang membuatnya dan berhenti bekerja ketika anggota tersebut dihapus.
 
@@ -1319,4 +1340,4 @@ Buat workspaces untuk proyek atau produk tertentu untuk melacak penggunaan dan b
 * [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api)
 * [Referensi Admin API](https://platform.claude.com/docs/id/api/organization)
 * [Batas laju](https://platform.claude.com/docs/id/api/rate-limits)
-* [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) dan [Usage and Cost API](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) lama
+* [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) dan [API Penggunaan dan Biaya](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) lama

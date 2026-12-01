@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: b1bd34c350127fa39cf5df035cdb4d428503b9ccfc3a1659dcb58ca60f9bcf79
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: dd217c3f476bc3cae5037cf95aacd7d977671bede1b4a13716c19613eb251b0b
 ---
 
 ---
@@ -207,6 +207,8 @@ List Memory Versions
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -574,6 +576,8 @@ Retrieve a Memory Version
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -920,6 +924,8 @@ Redact a Memory Version
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

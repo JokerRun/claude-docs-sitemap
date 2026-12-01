@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/archive
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 25f190c19b96900c8c65a0bd19f498834bf12a489ea720e8dcd15add0affa22c
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 75304464050a57ced9a6e2b9ed8bd534a1ae7f80ddfde7edcd95e361b1053fac
 ---
 
 ---
@@ -131,6 +131,8 @@ Archive Agent
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

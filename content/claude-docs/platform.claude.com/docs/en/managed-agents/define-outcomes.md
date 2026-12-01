@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/define-outcomes
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 39a600cf8bdec40cae1a0751dfe0abe78902fc0d7db5ef386087a69a771a23bf
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 4f595b681271b302efac8e9caa9b7452dabca1f0d50287809e65392c8ceacefe
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

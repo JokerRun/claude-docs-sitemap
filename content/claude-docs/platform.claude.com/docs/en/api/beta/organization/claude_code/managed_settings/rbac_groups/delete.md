@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups/delete
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 7be018008a060ae43a589b62d5cc7866b95afbe1f3d18bcca85a344c6500c4f3
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: f84c28237fed9b722083d9fbc93b18ec2aca47f530502a3a3b82ad0a237aed19
 ---
 
 ---
@@ -139,6 +139,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

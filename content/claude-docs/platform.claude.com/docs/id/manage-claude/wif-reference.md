@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-reference
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 9e928a0987a4a8cf9138010cc34dc8cff0168f9fd9ba74170a9bd591e3726e3b
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 92ad7066268bc73cb89c157550c28d60d0bc8606c0ba482cd46aec9804440aa1
 ---
 
 ---
@@ -61,7 +61,7 @@ Pertukaran mencakupkan token yang dicetak ke workspace yang disebutkan oleh `ANT
 
 ### Prioritas kredensial
 
-SDK menyelesaikan kredensial dalam urutan ini. Sumber pertama yang menghasilkan kredensial yang menang.
+SDK menentukan kredensial dalam urutan ini. Sumber pertama yang menghasilkan kredensial akan menang.
 
 | Urutan | Sumber | Catatan |
 | ----- | ----- | ----- |
@@ -69,7 +69,7 @@ SDK menyelesaikan kredensial dalam urutan ini. Sumber pertama yang menghasilkan 
 | 2 | `ANTHROPIC_API_KEY` atau `ANTHROPIC_AUTH_TOKEN` | Sepenuhnya mengesampingkan federasi. Hapus variabel ini saat bermigrasi dari kunci API. |
 | 3 | `ANTHROPIC_PROFILE` | Memuat `<config_dir>/configs/<name>.json`. Jika profil bernama tidak ada, SDK melaporkan error alih-alih mencoba sumber berikutnya. |
 | 4 | Variabel lingkungan federasi | `ANTHROPIC_FEDERATION_RULE_ID` + `ANTHROPIC_ORGANIZATION_ID` + `ANTHROPIC_IDENTITY_TOKEN[_FILE]`. |
-| 5 | Profil aktif | Diselesaikan dari `<config_dir>/active_config`, dengan fallback ke profil bernama `default`. |
+| 5 | Profil aktif | Ditentukan dari `<config_dir>/active_config`, dengan fallback ke profil bernama `default`. |
 
 Di CLI `ant`, pengaturan untuk [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication) berada di urutan prioritas setelah variabel lingkungan federasi dan sebelum profil aktif. Pengaturan tersebut adalah proyek, ID workspace, dan lokasi. Anda mengaturnya dengan flag `--google-cloud-*` atau variabel `ANTHROPIC_GOOGLE_CLOUD_*`. CLI menggunakan pengaturan ini ketika salah satu di antaranya diatur. Dengan pengaturan ini, CLI mendapatkan kredensialnya dari Google Application Default Credentials.
 
@@ -83,9 +83,9 @@ Profil adalah file konfigurasi bernama yang dibaca oleh SDK dan CLI `ant`. Profi
 
 SDK menemukan direktori konfigurasi dalam urutan ini:
 
-1. `$ANTHROPIC_CONFIG_DIR`
-2. `~/.config/anthropic` di Linux dan macOS
-3. `%APPDATA%\Anthropic` di Windows
+1. `$ANTHROPIC_CONFIG_DIR`.
+2. `~/.config/anthropic` di Linux dan macOS.
+3. `%APPDATA%\Anthropic` di Windows.
 
 ### Profil aktif
 
@@ -190,7 +190,7 @@ Kegagalan validasi URL mengembalikan `400 invalid_request_error` dengan nama fie
 | ID kunci | Header JWT harus membawa `kid` yang cocok dengan kunci di JWKS issuer. Anthropic menolak token tanpa `kid`. |
 | Klaim wajib | `sub` harus ada. `iat` harus ada dan tidak berada di masa depan. `exp` harus ada dan berada di masa depan. |
 | Sekali pakai | Assertion yang membawa klaim `jti` hanya dapat ditukarkan sekali untuk setiap penerbit. Anthropic menolak pertukaran berulang dengan `jti` yang sama sebagai replay. Field `check_jti` issuer (diaktifkan secara default) mengontrol pemeriksaan ini. Assertion tanpa klaim `jti` tidak tunduk padanya. Lihat [referensi API penerbit federasi](https://platform.claude.com/docs/id/api/organization/federation/issuers). |
-| Masa berlaku maksimum | Masa berlaku token (`exp` dikurangi `iat`) tidak boleh melebihi maksimum yang dikonfigurasi issuer (1 jam secara default, dapat dikonfigurasi untuk setiap issuer di Claude Console). |
+| Masa berlaku maksimum | Masa berlaku token (`exp` dikurangi `iat`) tidak boleh melebihi maksimum yang dikonfigurasi untuk issuer (1 jam secara default, dapat dikonfigurasi untuk setiap issuer di Claude Console). |
 | Selisih jam | Anthropic menerapkan toleransi 30 detik pada `exp`, `nbf`, dan `iat`. |
 
 ## Semantik pencocokan aturan
@@ -303,7 +303,7 @@ Ketika Anda mendaftarkan issuer federasi, field `jwks` mengontrol bagaimana Anth
 | ----- | ----- | ----- | ----- |
 | `discovery` (default) | `{ "type": "discovery", "discovery_base": "https://..." }` (atur `discovery_base` opsional ketika URL discovery berbeda dari `issuer_url`) | Anthropic mengambil `<discovery_base or issuer_url>/.well-known/openid-configuration`, membaca `jwks_uri` dari dokumen discovery, dan mengambil JWKS dari sana. | IdP Anda menyajikan dokumen discovery OIDC standar di internet publik. Sebagian besar penyedia terkelola (EKS, GKE, Cloud Run, GitHub Actions, Entra ID) mendukung ini. |
 | `explicit_url` | `{ "type": "explicit_url", "url": "https://..." }` | Anthropic mengambil JWKS langsung dari `url`. Anthropic menggunakan `issuer_url` hanya untuk perbandingan string dengan klaim JWT `iss` dan tidak pernah menghubunginya. | IdP Anda tidak menyajikan dokumen discovery, atau discovery hanya bersifat internal tetapi JWKS dapat dijangkau secara publik. |
-| `inline` | `{ "type": "inline", "keys": [...] }` | Anda menyediakan array objek JWK secara inline (array `keys` dari dokumen JWKS, bukan objek pembungkusnya). Anthropic tidak membuat permintaan keluar. Anthropic menggunakan `issuer_url` hanya untuk perbandingan `iss`. | Lingkungan air-gapped, cluster Kubernetes yang dikelola sendiri dengan URL issuer internal cluster, atau ketika Anda menginginkan kontrol eksplisit atas rotasi kunci. |
+| `inline` | `{ "type": "inline", "keys": [...] }` | Anda menyediakan array objek JWK secara inline (array `keys` dari dokumen JWKS, bukan objek pembungkusnya). Anthropic tidak membuat permintaan keluar. Anthropic menggunakan `issuer_url` hanya untuk perbandingan `iss`. | Lingkungan air-gapped, klaster Kubernetes yang dikelola sendiri dengan URL issuer internal klaster, atau ketika Anda menginginkan kontrol eksplisit atas rotasi kunci. |
 
 Setiap `type` menerima field pendampingnya sendiri, sehingga field-field tersebut saling eksklusif. Baik `discovery` maupun `explicit_url` juga menerima string `ca_cert_pem` opsional untuk issuer yang menyajikan TLS dari CA privat.
 

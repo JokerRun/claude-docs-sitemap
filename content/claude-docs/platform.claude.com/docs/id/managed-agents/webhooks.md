@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/webhooks
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: c628c7ec638b89b23811af6df8ad9473d1347aad6595e9d7027f36d6021ddbee
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: bd5b428ec76eb36a22e8b378b975091574c2ca2f4fdbca7e37cbd8f3ba51978a
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

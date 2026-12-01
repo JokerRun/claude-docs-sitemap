@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/mods/gallery
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 48ce6b6a2b4f7cc603324e710f4354a1b3c665fa3c1054915b5da3748a9b51ec
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: f6c9a1a892ce8304bc3261ed6518050d08af0b8343af33d76159071203074057
 ---
 
 > ## Documentation Index
@@ -15,7 +15,7 @@ sha256: 48ce6b6a2b4f7cc603324e710f4354a1b3c665fa3c1054915b5da3748a9b51ec
 
 A mod draws its interface from elements: text, boxes, buttons, fields, and a few that format content for you. The samples here show the code that draws an element, and most come with a screenshot of the result in a terminal pane, so you can pick an element by how it looks.
 
-To learn how drawing works, start with [Draw in the interface](https://code.claude.com/docs/en/plugins/mods/interface.md). For the main props and which apps draw each element, see the [elements reference](https://code.claude.com/docs/en/plugins/mods/reference.md#elements). The [type declarations](https://code.claude.com/docs/en/plugins/mods/create.md#get-the-types-for-your-build) list every prop.
+To learn how drawing works, start with [Draw in the interface](https://code.claude.com/docs/en/plugins/mods/interface.md). For which apps draw each element, see [Build a tree from elements](https://code.claude.com/docs/en/plugins/mods/interface.md#build-a-tree-from-elements). The [type declarations](https://code.claude.com/docs/en/plugins/mods/reference.md#look-up) list every prop.
 
 ## Try a sample
 
@@ -93,7 +93,7 @@ At the Claude Code prompt, run `/gallery`. A pane opens with `Plain text` in it.
 
 **3. Swap in a sample**
 
-Copy a sample from this page. In `register.js`, paste it over `Text({ children: ['Plain text'] })`, so that it follows `return`, and save the file. Claude Code reloads the module each time you save, so run `/gallery` again to see the new sample.
+Copy a sample from this page. In `register.js`, paste it over `Text({ children: ['Plain text'] })`, so that it follows `return`, and save the file. Run `/gallery` again to see the new sample.
 
 ## Pick an element
 
@@ -370,7 +370,7 @@ In the terminal, a pane that returns only an `Svg` opens empty. To draw somethin
 
 ### `Image` and `Client`
 
-`Image` and `Client` have no sample here. `Image` draws a PNG or raw pixels in the terminal. `Client` is a region that a second file of yours draws, for animation and pointer input. The [elements reference](https://code.claude.com/docs/en/plugins/mods/reference.md#elements) lists their props.
+`Image` and `Client` have no sample here. `Image` draws a PNG or raw pixels in the terminal. `Client` is a region that a second file of yours draws, for animation and pointer input. The [type declarations](https://code.claude.com/docs/en/plugins/mods/reference.md#look-up) list their props.
 
 An `Image` draws as a picture in these terminals:
 
@@ -423,4 +423,4 @@ The samples all draw in a pane. A mod can also draw in other places, and call Cl
 
 * [Draw in the interface](https://code.claude.com/docs/en/plugins/mods/interface.md): build a pane with tabs, step by step
 * [Test a drawing](https://code.claude.com/docs/en/plugins/mods/test.md#test-a-drawing): press your buttons from a test
-* [Elements reference](https://code.claude.com/docs/en/plugins/mods/reference.md#elements): each element's main props and the apps that draw it
+* [Elements reference](https://code.claude.com/docs/en/plugins/mods/reference.md#elements): border styles and the props the VS Code extension ignores

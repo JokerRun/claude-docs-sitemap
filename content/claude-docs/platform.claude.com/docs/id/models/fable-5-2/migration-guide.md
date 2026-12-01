@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/fable-5-2/migration-guide
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: aba115fb0cb688a1387dca860941515a8d77041f3f718e97edfdd3ada9f94fb0
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 236b736a1468bafbe6c5bd73390a50842536e5169b9f6236db8e011fb90cbd5d
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Beralih ke Claude Fable 5.2 dan Claude Mythos 5.2 dari Claude Fable
 ---
 
 <Note>
-  Panduan ini membahas migrasi kode [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). Jika Anda menggunakan [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview), tidak ada perubahan yang diperlukan selain memperbarui nama model.
+  Panduan ini membahas migrasi kode [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). Jika Anda menggunakan [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview), Anda biasanya hanya perlu mengubah field `model` agen Anda. Bagian [Migrasi antar versi model](https://platform.claude.com/docs/id/managed-agents/migration#migrating-between-model-versions) di halaman Migrasi pada dokumentasi Managed Agents berisi detailnya.
 </Note>
 
 Biarkan Claude Code memigrasikan kode Anda
@@ -164,7 +164,7 @@ model = "claude-fable-5-2"  # After
 
 1. **Retensi data diperlukan:** Claude Fable 5.2 memerlukan retensi data 30 hari dan tidak tersedia di bawah pengaturan legacy zero data retention (Legacy ZDR) kecuali diizinkan secara tegas oleh Anthropic. Jika organisasi atau workspace Anda menjalankan Claude Opus 5.5 di bawah Legacy ZDR, aktifkan retensi 30 hari untuk sebuah workspace atau hubungi tim akun Anthropic Anda sebelum beralih. Jika tidak, di Claude API, setiap permintaan ke Claude Fable 5.2 mengembalikan `invalid_request_error` 400. Lihat [Persyaratan retensi data khusus model](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
 
-2. **Pemeriksaan prefiks yang gagal mengembalikan error 400:** Pada Claude Fable 5.2, setiap permintaan menjalani [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check). Pemeriksaan prefiks gagal jika Anda mengubah `system`, `tools`, atau pesan sebelumnya di tengah percakapan lalu mengirim kembali blok thinking. Jika pemeriksaan prefiks gagal, permintaan menerima error 400. Untuk menguji kode Anda sebelum beralih, lihat [cara menemukan permintaan yang gagal dalam pemeriksaan prefiks](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#fable-5-2-preserved-thinking).
+2. **Pemeriksaan prefiks yang gagal mengembalikan error 400:** Pada Claude Fable 5.2, setiap permintaan menjalani [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check). Pemeriksaan prefiks gagal jika Anda mengubah `system`, `tools`, atau pesan sebelumnya di tengah percakapan lalu mengirim kembali blok thinking. Jika pemeriksaan prefiks gagal, permintaan menerima error 400. Untuk menguji kode Anda sebelum beralih, lihat [cara menemukan permintaan yang gagal](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#fable-5-2-preserved-thinking).
 
 3. **Claude Opus 5.5 tidak dapat membaca blok thinking Claude Fable 5.2:** Percakapan yang berpindah dari Claude Fable 5.2 ke Claude Opus 5.5 mempertahankan teks dan pemanggilan alatnya, tetapi giliran setelah peralihan berjalan tanpa penalaran Claude Fable 5.2. API tidak menyertakan blok-blok tersebut sebelum permintaan sampai ke model, permintaan berhasil, dan blok yang tidak disertakan tidak ditagih. Perkirakan biaya dan latensi yang lebih tinggi pada giliran pertama setelah peralihan. Ke arah sebaliknya, di Claude API dan Claude Models on Google Cloud (Google managed), Claude Fable 5.2 membaca blok thinking Claude Opus 5.5, sehingga percakapan yang berpindah dari `claude-opus-5-5` ke `claude-fable-5-2` mempertahankan penalaran sebelumnya.
 
@@ -368,14 +368,16 @@ model = "claude-fable-5-2"  # After
 
 ## Migrasi ke Claude Fable 5.2 dari Claude Opus 4.8 atau sebelumnya
 
-Pertama, kerjakan [Migrasi ke Claude Fable 5.2 dari Claude Opus 5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-to-claude-fable-5-2), dengan `claude-opus-4-8` sebagai ID model yang Anda ganti. Bagian tersebut berlaku sebagaimana tertulis untuk kode pada Claude Opus 4.8, karena Claude Opus 4.8, seperti Claude Opus 5:
+Baca bagian ini sampai selesai. Kemudian, kerjakan [Migrasi ke Claude Fable 5.2 dari Claude Opus 5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-to-claude-fable-5-2) dengan `claude-opus-4-8` sebagai ID model yang Anda ganti. Jika kedua bagian tersebut berbeda, ikuti bagian ini.
 
-* Menerima `thinking: {type: "disabled"}`, pilihan alat paksa, alat `computer_20251124`, dan mode cepat, yang [sudah tidak digunakan lagi (deprecated) di Claude Opus 4.8](https://platform.claude.com/docs/id/build-with-claude/fast-mode).
-* Mengembalikan teks di antara pemanggilan alat sebagai blok `text`.
-* Tersedia di bawah pengaturan retensi data nol lama (Legacy ZDR).
-* Dikenakan biaya $5 USD per juta token input dan $25 USD per juta token output, dengan pembacaan cache prompt sebesar $0,50 USD.
+Bagian Claude Opus 5 berlaku untuk kode pada Claude Opus 4.8 karena kedua model tersebut memiliki karakteristik yang sama berikut ini:
 
-Bagian ini menambahkan perbedaan yang tidak dicakup oleh bagian Claude Opus 5.
+* **Parameter permintaan:** Keduanya menerima `thinking: {type: "disabled"}`, pilihan alat paksa, dan alat `computer_20251124`.
+* **Teks di antara pemanggilan alat:** Keduanya mengembalikan teks di antara pemanggilan alat sebagai blok `text`.
+* **Retensi data:** Keduanya tersedia di bawah pengaturan retensi data nol lama (Legacy ZDR).
+* **Harga:** Keduanya dikenakan biaya $5 USD per juta token input dan $25 USD per juta token output. Pembacaan cache prompt dikenakan biaya $0,50 USD per juta token.
+
+Sisa bagian ini membahas apa lagi yang berubah saat Anda berpindah dari Claude Opus 4.8. Bagian ini juga memberikan langkah tambahan untuk model yang lebih lama.
 
 ### Apa yang berubah
 
@@ -387,15 +389,23 @@ Bagian ini menambahkan perbedaan yang tidak dicakup oleh bagian Claude Opus 5.
 
 4. **Saran dari alat advisor dikembalikan dalam keadaan terenkripsi:** Dengan [alat advisor](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool), yang masih dalam tahap beta, executor Claude Opus 4.8 dapat dipasangkan dengan advisor yang mengembalikan sarannya sebagai plaintext, seperti Claude Opus 4.8. Satu-satunya advisor yang diterima executor Claude Fable 5.2, yaitu Claude Fable 5.2 dan Claude Mythos 5.2, mengembalikan saran dalam keadaan terenkripsi, sebagai blok `advisor_redacted_result`, sehingga klien Anda tidak dapat membaca teksnya. Jika kode Anda membaca teks saran, hapus ketergantungan tersebut. Lihat [Varian hasil](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#result-variants).
 
+5. **Mode cepat tersedia:** Claude Fable 5.2 mendukung [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode) dalam permintaan Messages API. Mode cepat tidak tersedia di Claude Opus 4.8, tempat permintaan dengan `speed: "fast"` mengembalikan error. Apa yang Anda lakukan bergantung pada apakah permintaan Anda mengatur `speed: "fast"`:
+
+   * **Tanpa `speed: "fast"`:** Tidak perlu mengubah apa pun. Mode cepat bersifat opt-in.
+   * **Dengan `speed: "fast"`:** Di Claude Fable 5.2, permintaan ini dapat berjalan dalam mode cepat dengan [harga mode cepat](https://platform.claude.com/docs/id/about-claude/pricing#fast-mode-pricing). Jika Anda tidak menginginkan mode cepat, hapus `speed`. Jika Anda menginginkannya, ikuti item mode cepat dalam [Apa yang berubah dari Claude Opus 5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#what-changes-from-claude-opus-5), yang menjelaskan apa yang harus dikirim di setiap platform.
+
+   Jangan sertakan `speed` dalam permintaan apa pun yang masih Anda kirim ke Claude Opus 4.8, seperti percobaan ulang.
+
 Jika kode Anda menggunakan Claude Opus 4.7 atau sebelumnya, terapkan juga sebagian dari daftar periksa migrasi panduan Claude Opus 5.5. Mulailah dari kelompok [Claude Opus 4.7 atau sebelumnya](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#migration-checklist-from-claude-opus-47) dan terapkan setiap kelompok setelahnya secara berurutan, hingga dan termasuk kelompok yang menyebutkan model Anda. Kelompok-kelompok ini mencakup perubahan permintaan yang dibuat sebelum Claude Opus 4.8, seperti parameter sampling dan beta header yang dihapus. Terapkan item mode cepat dari daftar periksa tersebut hanya jika [Ketersediaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) mencantumkan model yang Anda tuju. Dalam organisasi dengan [kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek), output terstruktur tidak tersedia untuk Claude Fable 5.2, jadi jangan terapkan item `output_config.format` di sana. Hapus `output_format` dari permintaan Anda sebagai gantinya, dan validasi JSON di kode Anda.
 
 ### Daftar periksa migrasi
 
-* Kerjakan [daftar periksa Claude Opus 5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migration-checklist-fable-5-2-from-opus-5), dengan `claude-opus-4-8` sebagai ID model yang Anda ganti.
+* Kerjakan [daftar periksa Claude Opus 5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migration-checklist-fable-5-2-from-opus-5) dengan `claude-opus-4-8` sebagai ID model yang Anda ganti.
 * Tinjau beban kerja yang berjalan tanpa field `thinking`. Pada Claude Fable 5.2, beban kerja tersebut berjalan dengan thinking, jadi tinjau kembali `max_tokens`, turunkan `effort` di mana Anda menginginkan lebih sedikit thinking, dan pilih blok konten berdasarkan `type`.
 * Periksa bahwa kode apa pun yang mengurai field `thinking` memperlakukannya hanya sebagai teks tampilan. Atur `thinking.display` ke `"summarized"` untuk menerima ringkasan yang dapat dibaca.
 * Tinjau prompt yang mendekati batas minimum caching: prompt dengan 512 token atau lebih dapat membuat entri cache.
 * Jika organisasi Anda memiliki komitmen Priority Tier, rencanakan kapasitas secara terpisah.
 * Jika Anda menggunakan alat advisor dan kode Anda membaca teks saran, hapus ketergantungan tersebut: saran tiba sebagai blok `advisor_redacted_result` yang terenkripsi.
+* Jika permintaan Anda mengatur `speed: "fast"`, hapus `speed`. Untuk menggunakan mode cepat di Claude Fable 5.2 sebagai gantinya, ikuti item mode cepat dalam [Apa yang berubah dari Claude Opus 5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#what-changes-from-claude-opus-5).
 * Jalankan sweep effort baru pada eval Anda sendiri alih-alih membawa pengaturan yang disetel untuk Claude Opus 4.8.
 * Pada Claude Opus 4.7 atau sebelumnya, terapkan juga kelompok daftar periksa panduan Claude Opus 5.5 untuk model Anda. Lewati item mode cepat kecuali [Ketersediaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) mencantumkan model yang Anda tuju. Dalam organisasi dengan [kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek), lewati juga item `output_config.format` dan hapus `output_format` dari permintaan Anda.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces/update
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 8d2f28a353be78684ac83d629b8ece32cc010d98b6546fce1b54d80340a4a9cb
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 34c9731db28b06a029299ee3e6d74bf28c94bf79c84fe324ac9f8fa034896c14
 ---
 
 ---
@@ -131,6 +131,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

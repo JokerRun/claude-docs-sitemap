@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/resources/retrieve
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 4671788c3acb3f9d0bb7500e8a3935a32700c279d3008bc7cc2d74a237fa5e6d
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: f71f5ee874ae62a83e80303977b21fd5b93cf8f526b848a2867e10238a8e6aa8
 ---
 
 ---
@@ -131,6 +131,8 @@ Get Session Resource
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

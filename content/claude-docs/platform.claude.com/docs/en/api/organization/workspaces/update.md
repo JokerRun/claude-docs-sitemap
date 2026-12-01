@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/workspaces/update
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 5d37f724fa782bc4f232780f9ead6cca9a8b80e1debfd0d6042c44fd06ca2032
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 34ce99b61ec04fd337c822ca810871b43bec6b5cad3252973c6e8cfd77683996
 ---
 
 ---
@@ -212,6 +212,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 
   The Workspace's storage and its user profile don't match: the Workspace and its storage must have the same user profile, or both have none.
 
+- `user_profile_cleared` (HTTP status 400)
+
+  Deleting a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
+
 - `user_profile_not_found` (HTTP status 400)
 
   The request depends on a user profile that does not exist in the organization or is no longer active. The request either names this user profile by ID, or names a resource, such as an External Key, that is bound to it.
@@ -255,7 +259,7 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID \
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",

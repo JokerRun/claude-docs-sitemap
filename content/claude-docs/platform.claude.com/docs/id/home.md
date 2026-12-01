@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/home
-fetched_at: 2026-11-10T02:13:26.049428Z
-sha256: ead4a7066fc26be86b32078f1fd364e81a4838beda977463233272e57ffceb57
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: dedcae7f5ee5b4ccdf216e21ab4e711c56a7cb87e9cfabbde445357e83463735
 ---
 
 ---
@@ -256,8 +256,8 @@ dengan Claude"
             Mulai cepat
           </HomeJourneyLink>
 
-          <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">
-            Dapatkan kunci API di Claude Console
+          <HomeJourneyLink icon="lock" href="https://platform.claude.com/docs/id/manage-claude/authentication">
+            Terhubung ke API
           </HomeJourneyLink>
 
           <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/id/models/overview">
@@ -338,8 +338,8 @@ dengan Claude"
         </HomeJourneyStep>
 
         <HomeJourneyStep title="Operasikan">
-          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/id/manage-claude/workspaces">
-            Workspace dan admin
+          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/id/manage-claude/administering-claude">
+            Mengelola Claude
           </HomeJourneyLink>
 
           <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">
@@ -362,8 +362,8 @@ dengan Claude"
             Mulai cepat
           </HomeJourneyLink>
 
-          <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">
-            Dapatkan kunci API di Claude Console
+          <HomeJourneyLink icon="lock" href="https://platform.claude.com/docs/id/manage-claude/authentication">
+            Terhubung ke API
           </HomeJourneyLink>
 
           <HomeJourneyLink icon="message" href="https://platform.claude.com/docs/id/managed-agents/onboarding">
@@ -396,8 +396,8 @@ dengan Claude"
         </HomeJourneyStep>
 
         <HomeJourneyStep title="Operasikan">
-          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/id/manage-claude/workspaces">
-            Workspace dan admin
+          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/id/manage-claude/administering-claude">
+            Mengelola Claude
           </HomeJourneyLink>
 
           <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">

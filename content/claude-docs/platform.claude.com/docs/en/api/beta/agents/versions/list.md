@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/versions/list
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 5b545564996f0f3f2ece50055e336107e1d4ed1c66794d8cbc7a128a76b87f6b
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 158fdbf00dbdc0281f17bea755188e2d0b7846ab6a35824cd0d1efd0d638cb95
 ---
 
 ---
@@ -143,6 +143,8 @@ List Agent Versions
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

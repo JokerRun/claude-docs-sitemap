@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/choosing-an-environment
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: a2f732cb3927675afa49ede0305a0c2ae9244c814a7119b28e35e7939d4e3a5e
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 8b64998ac7f0bf056e36f66466c8264a0c602b9366c8d054afee101c9062f834
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

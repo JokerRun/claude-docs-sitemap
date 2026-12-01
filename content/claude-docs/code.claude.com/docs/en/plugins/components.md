@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/components
-fetched_at: 2026-11-23T02:14:44.103489Z
-sha256: 1737d81c9c68f055970b0b78cf621946644daf940bda65a8c3125d4b35ae5d1b
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 1a69469c59dad7fc255c0686cf63d9608f10be3ea6ec4ce58d1a97268d1c52c2
 ---
 
 > ## Documentation Index
@@ -450,7 +450,7 @@ An LSP server gives Claude diagnostics and code navigation for a language. If an
 
 The file maps each server name directly to its configuration, with no wrapper object around the map. `command` is the binary's name, with its arguments in `args`. `extensionToLanguage` needs at least one extension, each starting with `.`.
 
-`claude plugin validate` doesn't read this file. When any entry is invalid, the whole file is skipped at load and `Invalid LSP server config for ".lsp.json"` appears in the `/plugin` **Errors** tab.
+An invalid `.lsp.json` file still passes the `claude plugin validate` command. To check the file, load the plugin and open the `/plugin` **Errors** tab. If any entry is invalid, you see `Invalid LSP server config for ".lsp.json"` and Claude Code skips the file.
 
 Your plugin configures the connection but doesn't install the server binary, and each file extension gets one server:
 

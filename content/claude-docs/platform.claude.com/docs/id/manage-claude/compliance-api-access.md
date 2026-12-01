@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-api-access
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: e3178b07b5071fc958cbd422895cabb964e3efb8c7195c98ab07a0801cf3b8bd
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 3cd9109dddf07ea9a931a09569a0fe62c8bd0f8d1d8fd07a7d0cd791f2f7d0a6
 ---
 
 ---
@@ -27,7 +27,7 @@ Compliance API menggunakan dua jenis kunci, dan kunci mana yang Anda buat bergan
 | ----- | ----- | ----- | ----- |
 | **Compliance Access Key** (`sk-ant-api01-...`) | [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access) | Activity Feed, chat, file, proyek, sesi (di aplikasi seperti Cowork dan Claude Code), pengguna, metadata organisasi, dan pengaturan organisasi | Ya (semua endpoint kecuali sebagian dari API Safety Cases) |
 | **Kunci Admin API** (`sk-ant-admin01-...`) | Halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) di Claude Console | [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) dan Activity Feed Compliance API | Activity Feed dan [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access), untuk kunci yang dibuat saat API tersebut tersedia |
-| **Kunci Analytics API** | [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access) | Claude Enterprise Analytics API (lihat [Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api)) | Tidak |
+| **Kunci Analytics API** | [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access) | Claude Enterprise Analytics API (lihat [API Analitik](https://platform.claude.com/docs/id/manage-claude/analytics-api)) | Tidak |
 | **Kunci Claude API** (`sk-ant-api03-...`) | Halaman [Kunci API](https://platform.claude.com/settings/keys) di Claude Console | Memanggil model Claude melalui [Claude API](https://platform.claude.com/docs/id/api/overview) | Tidak |
 
 Tenant Claude Enterprise memiliki satu **organisasi induk** (“parent organization”) yang memusatkan identitas, SSO, dan SCIM untuk setiap organisasi beban kerja di bawahnya. Organisasi beban kerja ini adalah **organisasi tertaut** (“linked organizations”) milik induk tersebut.
@@ -38,10 +38,16 @@ Tenant Claude Enterprise memiliki satu **organisasi induk** (“parent organizat
 
 ## Menyiapkan Compliance API
 
-Penyiapan terdiri dari satu alur: aktifkan Compliance API untuk organisasi Anda, lalu buat Compliance Access Key di claude.ai. Organisasi Claude Console sebaliknya [membuat kunci Admin API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#create-an-admin-api-key) setelah pengaktifan; kunci Admin API dapat menjangkau [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed). Menerima ketentuan EFS dan Enterprise Data Controls akan mengaktifkan Compliance API untuk organisasi Anda.
+Penyiapan dimulai dengan mengaktifkan Compliance API. Langkah selanjutnya bergantung pada organisasi Anda:
+
+* **Organisasi Claude Enterprise:** Buat Compliance Access Key di claude.ai. Langkah-langkah berikut mencakup alur ini dari awal hingga akhir.
+* **Organisasi Claude Console mandiri di Claude API:** Setelah langkah pertama, [buat kunci Admin API baru](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#create-an-admin-api-key). Kunci Admin API dapat menjangkau [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed).
+* **Organisasi Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS:** Selesaikan langkah pertama saja. Anda tidak membuat kunci mana pun.
+
+Menerima ketentuan EFS dan Enterprise Data Controls akan mengaktifkan Compliance API untuk organisasi Anda.
 
 <Warning>
-  Compliance Access Key dengan `read:compliance_user_data` dapat membaca setiap chat, file, proyek, dan transkrip sesi di setiap organisasi tertaut, termasuk konten yang belum pernah dilihat oleh pemilik utama. Kunci dengan `delete:compliance_user_data` dapat menghapus chat, file, dan proyek secara permanen. Perlakukan Compliance Access Key seperti kredensial database produksi: simpan di pengelola rahasia, jangan pernah di kontrol sumber atau konfigurasi forwarder SIEM. Perlakukan kunci Admin API dengan cara yang sama: kunci yang Anda buat saat [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda dapat membaca prompt dan respons dari pesan yang ditandai.
+  Compliance Access Key dengan `read:compliance_user_data` dapat membaca setiap chat, file, proyek, dan transkrip sesi di setiap organisasi tertaut, termasuk konten yang belum pernah dilihat oleh pemilik utama. Kunci dengan `delete:compliance_user_data` dapat menghapus chat, file, proyek, dan artefak kode secara permanen. Perlakukan Compliance Access Key seperti kredensial database produksi: simpan di pengelola rahasia, jangan pernah di kontrol sumber atau konfigurasi forwarder SIEM. Perlakukan kunci Admin API dengan cara yang sama: kunci yang Anda buat saat [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda dapat membaca prompt dan respons dari pesan yang ditandai.
 </Warning>
 
 <Steps>
@@ -51,14 +57,18 @@ Penyiapan terdiri dari satu alur: aktifkan Compliance API untuk organisasi Anda,
     * **Organisasi Claude Enterprise:** Pemilik utama mengaktifkan Compliance API di [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access). Pengaktifan terjadi di tingkat organisasi induk dan berlaku ke setiap organisasi yang ditautkan, baik claude.ai maupun Claude Console.
     * **Organisasi Claude Console mandiri:** Admin organisasi mengaktifkan toggle **Compliance API** di halaman [Kepatuhan](https://platform.claude.com/settings/security) (`platform.claude.com/settings/security`) di Claude Console. Pengaktifan bersifat swalayan untuk organisasi yang memenuhi syarat, dan perubahan berlaku segera. Jika halaman menampilkan error halaman tidak ditemukan, atau tidak menampilkan bagian **Compliance API**, ada tiga kemungkinan penyebab. Anda mungkin tidak memiliki peran admin. Organisasi Anda mungkin tertaut ke organisasi induk. Atau organisasi Anda mungkin tidak memenuhi syarat untuk pengaktifan swalayan. Untuk organisasi yang tertaut, Compliance API diaktifkan dari organisasi induk. Hubungi tim akun Anda atau [dukungan Anthropic](https://support.claude.com) jika Anda tidak yakin penyebab mana yang berlaku.
     * **Organisasi Claude Console yang tertaut ke organisasi induk:** Tidak ada yang perlu diaktifkan di Claude Console. Minta pihak yang mengelola organisasi induk Anda untuk mengaktifkan Compliance API, atau hubungi tim akun Anda.
-
-    Organisasi yang mengaktifkan Compliance API tidak dapat memanggil Claude API secara langsung dari browser. Ketika organisasi induk mengaktifkannya, hal ini mencakup setiap organisasi Claude Console yang tertaut. Sebelum Anda mengaktifkan Compliance API, tanyakan kepada tim yang menggunakan organisasi-organisasi tersebut apakah ada aplikasi yang memanggil Claude API dari kode browser. Lihat [Aplikasi berbasis browser](https://platform.claude.com/docs/id/manage-claude/authentication#browser-based-applications).
+    * **Organisasi Claude Platform on AWS:** Dengan peran Admin, [buka Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#using-the-claude-console). Kemudian, aktifkan toggle **Compliance API** di halaman [Kepatuhan](https://platform.claude.com/settings/security). Anda juga dapat memanggil [Perbarui Pengaturan Kepatuhan](https://platform.claude.com/docs/id/api/organization/compliance_settings/update) dengan kredensial AWS. Dengan cara mana pun, principal IAM Anda memerlukan tindakan `UpdateComplianceSettings` pada `Resource: "*"`.
+    * **Organisasi Claude Models on Google Cloud (Anthropic managed):** Dengan peran IAM `roles/claude.admin`, [buka Claude Console dari konsol Google Cloud](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console). Kemudian, aktifkan toggle **Compliance API** di halaman [Kepatuhan](https://platform.claude.com/settings/security).
 
     <Warning>
       **Menonaktifkan Compliance API menghentikan pencatatan aktivitas.** Untuk menonaktifkannya, gunakan toggle **Compliance API** yang sama. Jika Anda tidak dapat menonaktifkannya, tanyakan kepada tim akun Anthropic Anda atau [dukungan Anthropic](https://support.claude.com). Selama Compliance API nonaktif, tidak ada peristiwa aktivitas yang dicatat untuk organisasi Anda, sehingga [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) tidak menerima peristiwa baru. Aktivitas yang tidak dicatat selama Compliance API nonaktif tidak dapat dipulihkan di kemudian hari. Mengaktifkan kembali Compliance API melanjutkan pencatatan sejak saat itu; aktivitas yang sudah dicatat tidak dihapus. Peristiwa Access Transparency merupakan pengecualian. Jika organisasi Anda terdaftar dalam [Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency), menonaktifkan Compliance API menghentikan akses Anda ke peristiwa ini, bukan pencatatannya. Peristiwa tersebut tetap dicatat selama Compliance API nonaktif, dan Activity Feed mengembalikannya setelah Compliance API diaktifkan kembali. Untuk organisasi Claude Enterprise, pengaturan Compliance API di claude.ai juga mengatur penangkapan transkrip untuk [sesi lokal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-local-sessions) (sesi di mesin pengguna). Penangkapan dimulai saat Compliance API diaktifkan dan berhenti selama nonaktif. Konten transkrip dari sesi lokal yang berjalan selama Compliance API nonaktif tidak ditangkap dan tidak dapat dipulihkan di kemudian hari.
     </Warning>
 
-    Organisasi Claude Console mandiri menggunakan kunci Admin API, bukan Compliance Access Key: setelah pengaktifan, lewati langkah-langkah selanjutnya dan [buat kunci Admin API baru](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#create-an-admin-api-key) sebagai gantinya. Langkah-langkah selanjutnya menyediakan Compliance Access Key, yang hanya tersedia bagi organisasi yang merupakan bagian dari tenant Claude Enterprise.
+    Langkah-langkah selanjutnya menyediakan Compliance Access Key, yang hanya tersedia bagi organisasi yang merupakan bagian dari tenant Claude Enterprise. Organisasi berikut melewati langkah-langkah tersebut setelah pengaktifan:
+
+    * **Organisasi Claude Console mandiri di Claude API:** [Buat kunci Admin API baru](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#create-an-admin-api-key) sebagai gantinya.
+    * **Organisasi Claude Models on Google Cloud (Anthropic managed):** Untuk membaca Activity Feed, kirim permintaan ke [base URL tingkat organisasi](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests) dengan [kredensial Google Cloud](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication). Tambahkan `/v1/compliance/activities` ke URL tersebut, dan kirim permintaan melalui HTTP, misalnya dengan cURL, bukan melalui klien SDK.
+    * **Organisasi Claude Platform on AWS:** Untuk membaca Activity Feed, gunakan [kredensial AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#authentication). Principal yang memanggil memerlukan [tindakan IAM `ListComplianceActivities`](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#compliance).
   </Step>
 
   <Step title="Tentukan cakupan kunci">
@@ -75,7 +85,7 @@ Penyiapan terdiri dari satu alur: aktifkan Compliance API untuk organisasi Anda,
   </Step>
 
   <Step title="Buka pengaturan API">
-    Buka [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access) dan temukan bagian **Kunci**.
+    Buka halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**) dan temukan bagian **Kunci**.
   </Step>
 
   <Step title="Buat kunci">
@@ -85,8 +95,8 @@ Penyiapan terdiri dari satu alur: aktifkan Compliance API untuk organisasi Anda,
     | ----- | ----- |
     | `read:compliance_activities` | Membaca Activity Feed. Kunci yang mencakup organisasi induk membaca peristiwa untuk organisasi induk dan semua organisasi tertaut. |
     | `read:compliance_user_data` | Membaca chat, pesan, file, proyek, metadata dan transkrip sesi pengguna, pengguna organisasi, preferensi pengguna, dan anggota grup. Bersama dengan `read:compliance_org_data`, juga membaca siapa yang membuat [atestasi Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#who-attested-and-comments), jika endpoint mengembalikannya: ID pengguna. |
-    | `delete:compliance_user_data` | Menghapus chat, file, dan proyek pengguna. |
-    | `read:compliance_org_data` | Membaca metadata organisasi (nama, jenis, peran, dan grup) serta pengaturan efektif yang berlaku untuk organisasi di bawah organisasi induk. Juga membaca [Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference) milik organisasi: hasil saat ini dari sebagian besar kontrol keamanannya, beserta atestasi yang respons tampilkan. Daftar pengguna dan keanggotaan grup memerlukan `read:compliance_user_data`. |
+    | `delete:compliance_user_data` | Menghapus chat, file, proyek, dan artefak kode pengguna. |
+    | `read:compliance_org_data` | Membaca metadata organisasi (nama, jenis, peran, dan grup) serta pengaturan efektif yang berlaku untuk organisasi di bawah organisasi induk. Juga membaca [Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference) milik organisasi: hasil saat ini dari sebagian besar kontrol keamanannya, beserta atestasi yang ditampilkan dalam respons. Daftar pengguna dan keanggotaan grup memerlukan `read:compliance_user_data`. |
 
     Dengan Plugins API, `read:compliance_org_data` juga membaca inventaris plugin dan marketplace plugin organisasi Anda melalui Admin API, termasuk plugin pribadi anggota beserta file-filenya. Inventaris tersebut mengidentifikasi anggota: inventaris memuat ID pengguna setiap anggota yang memiliki atau membuat plugin, atau yang menerima plugin yang dibagikan secara individual, serta alamat email pembuat plugin selama mereka masih menjadi anggota; lihat [Membaca plugin dan marketplace plugin](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#read-plugins-and-plugin-marketplaces).
 
@@ -118,7 +128,7 @@ Penyiapan terdiri dari satu alur: aktifkan Compliance API untuk organisasi Anda,
   Compliance API harus sudah [diaktifkan untuk organisasi Claude Console Anda](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) sebelum kunci Admin API dapat memanggil Activity Feed.
 </Note>
 
-Ikuti langkah-langkah di [Membuat kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-console-organization), lalu tetapkan kunci sebagai variabel lingkungan:
+Ikuti langkah-langkah di [Membuat kunci untuk organisasi Claude Console](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-console-organization) pada halaman kunci dan token Admin API. Kemudian, tetapkan kunci sebagai variabel lingkungan:
 
 ```bash
 export ANTHROPIC_ADMIN_KEY=sk-ant-admin01-...
@@ -134,8 +144,8 @@ Untuk peran kunci yang sama dalam mengelola organisasi Claude Console Anda, liha
 
 Untuk memeriksa scope pada kunci yang sudah Anda miliki, gunakan salah satu sinyal berikut.
 
-* **Prefiks kunci.** `sk-ant-admin01-` adalah kunci Admin API (hanya membawa `read:compliance_activities`, bergantung pada waktu pengaktifan yang dijelaskan di bagian sebelumnya; pengecualiannya adalah kunci yang dibuat saat API Safety Cases tersedia, yang juga membawa scope API tersebut). `sk-ant-api01-` adalah Compliance Access Key; cakupannya adalah subset yang Anda pilih saat pembuatan.
-* **UI pengaturan.** Untuk Compliance Access Key, buka bagian **Kunci** di [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access) dan baca kolom **Cakupan** untuk kunci tersebut. Kunci Admin API, yang tercantum di halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) (`platform.claude.com/settings/admin-keys`) di Claude Console, tidak memiliki cakupan yang dapat dipilih.
+* **Prefiks kunci.** `sk-ant-admin01-` adalah kunci Admin API Console. Dari scope Compliance API, kunci ini hanya membawa `read:compliance_activities`, dan hanya jika Compliance API telah diaktifkan untuk organisasi saat kunci dibuat. Pengecualiannya adalah kunci yang dibuat saat API Safety Cases tersedia, yang juga membawa scope API tersebut. `sk-ant-api01-` adalah [kunci Admin API Enterprise](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization), dengan scope yang Anda pilih saat membuatnya. Kunci yang hanya memiliki scope Compliance API juga disebut Compliance Access Key.
+* **UI pengaturan.** Untuk Compliance Access Key, buka bagian **Kunci** di halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**). Kolom **Cakupan** mencantumkan scope setiap kunci. Kunci Admin API Console, yang tercantum di halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) (`platform.claude.com/settings/admin-keys`) di Claude Console, tidak memiliki cakupan yang dapat dipilih.
 * **Respons error.** Panggilan yang melebihi cakupan kunci akan mengembalikan 403 dengan pesan dalam format `Missing required scopes. Got: [<scopes the key carries>] Needed one of: [<scopes the endpoint accepts>]` (`Needed: [...]` pada endpoint penghapusan). Lihat [Menangani error Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-errors#403-forbidden) untuk katalog error lengkap.
 
 ```json
@@ -149,7 +159,7 @@ Untuk memeriksa scope pada kunci yang sudah Anda miliki, gunakan salah satu siny
 
 ## Mengelola dan merotasi kunci
 
-Hapus Compliance Access Key dari tabel **Kunci** yang sama tempat Anda membuatnya: buka [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access). Hapus kunci Admin API dari halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) (`platform.claude.com/settings/admin-keys`) di Claude Console.
+Hapus Compliance Access Key di bagian **Kunci** pada halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**). Hapus kunci Admin API Console dari halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) (`platform.claude.com/settings/admin-keys`) di Claude Console.
 
 Penghapusan kunci berlaku pada permintaan berikutnya: tidak ada masa tenggang. Compliance Access Key tidak kedaluwarsa dengan sendirinya.
 

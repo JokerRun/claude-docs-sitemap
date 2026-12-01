@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces/update
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: a1a04ba310cfb3651560bc2a50804b720a2f1dac157f070b8c39aa005cbc0c2a
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 14b416e4d9826a92fd09b014d97199671d990d039178890611076d49fd443649
 ---
 
 ---
@@ -134,6 +134,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

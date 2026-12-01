@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-org-data
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 4b52903fe34b0007b104a55cd684293745d9315022135a1d07e4928c8e763864
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: e514dcdf076ea80b4cf1f38f980ba77fd3434ef8f357741b49e3f298cbbbb811
 ---
 
 ---
@@ -42,18 +42,22 @@ curl --fail-with-body -sS \
     {
       "uuid": "91012d09-e48b-438e-a489-1bebfd8fa6f9",
       "name": "Acme Engineering",
-      "created_at": "2025-06-01T10:00:00Z"
+      "created_at": "2025-06-01T10:00:00Z",
+      "organization_type": "claude_enterprise"
     },
     {
       "uuid": "5a1b2c3d-4e5f-6789-abcd-ef0123456789",
-      "name": "Acme Legal",
-      "created_at": "2025-07-15T14:30:00Z"
+      "name": "Acme API",
+      "created_at": "2025-07-15T14:30:00Z",
+      "organization_type": "claude_platform"
     }
   ],
   "has_more": false,
   "next_page": null
 }
 ```
+
+Field `organization_type` menunjukkan jenis organisasi: `claude_enterprise` untuk organisasi claude.ai pada paket Enterprise, `claude_team` untuk organisasi claude.ai pada paket Team, atau `claude_platform` untuk organisasi Claude Console. Nilainya `null` untuk organisasi jenis lain, seperti organisasi claude.ai pada paket lain. Anthropic dapat menambahkan nilai baru, jadi perlakukan nilai yang tidak Anda kenali sama seperti `null`.
 
 Field `uuid` adalah pengidentifikasi kanonis untuk pencarian lanjutan. Tabel berikut memetakannya ke pengidentifikasi organisasi lain di seluruh Compliance API:
 
@@ -240,7 +244,7 @@ Endpoint ini memerlukan `read:compliance_org_data`; kunci tanpa cakupan tersebut
 * Organisasi yang tidak dikenal
 * ID organisasi yang bukan UUID valid
 * Organisasi di luar hierarki induk Anda
-* Organisasi induk yang belum memiliki akses ke endpoint ini
+* Organisasi induk yang tidak memiliki akses ke endpoint ini
 
 Oleh karena itu, 404 tidak mengungkapkan apakah suatu organisasi ada. Endpoint pengaturan diaktifkan per organisasi induk secara terpisah dari bagian lain Compliance API; jika setiap permintaan mengembalikan 404, hubungi perwakilan Anthropic Anda.
 

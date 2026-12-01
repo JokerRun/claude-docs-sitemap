@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/workspaces/archive
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: c7b3415c8b89300bf9c58ec9a36433f464aa597a2e2f908da848e67916455163
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 9d89dcdcec2059f56c69686ecec834a495b305061dda6a78ea2332dc278e9bda
 ---
 
 ---
@@ -156,7 +156,7 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/archive
 
 ```json
 {
-  "id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
+  "id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
   "archived_at": "2024-11-01T23:59:27.427722Z",
   "compartment_id": "f8a7b6c5-4d3e-4f1a-8b9c-0d1e2f3a4b5c",
   "created_at": "2024-10-30T23:58:27.427722Z",

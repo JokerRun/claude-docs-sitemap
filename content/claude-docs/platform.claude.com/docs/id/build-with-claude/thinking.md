@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/thinking
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 8deeebb52f0760e50933092ccdf808deaf41fc50390816344449bd78a6b1c5c6
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 6b9a179b3b3632fd8a9f10b03256415942b53fe1baafe2a6a95266967962f470
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable
@@ -1277,7 +1276,6 @@ Setiap model menerima `max_tokens` hingga batas atas yang tercantum di sini. Pad
 | Claude Sonnet 5.5 | 128K | 300K |
 | Claude Sonnet 5 | 128K | 300K |
 | Claude Sonnet 4.6 | 128K | 300K |
-| Claude Sonnet 4.5 | 64K | Not available |
 | Claude Haiku 5.5 | 128K | 300K |
 | Claude Haiku 4.5 | 64K | Not available |
 

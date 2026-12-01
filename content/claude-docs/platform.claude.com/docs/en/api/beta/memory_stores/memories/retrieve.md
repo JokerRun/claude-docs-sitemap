@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memories/retrieve
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: b86a57f56e77b1dcdb6c70fe198a653175f0e611ee8a81a3e4b1f35d595a2b61
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 7fccbb0b7431d7a2920930b2cd37d2ddc8b354db6c9040bd7e30ac492cc939f4
 ---
 
 ---
@@ -151,6 +151,8 @@ Retrieve a Memory
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

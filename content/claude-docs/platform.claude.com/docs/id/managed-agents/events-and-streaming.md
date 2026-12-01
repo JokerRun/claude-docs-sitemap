@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/events-and-streaming
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: cfcad0f78fa30ede085c009d266850578b45001d28452f1f64dfc1616dddf0f1
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 91eac8ca9f2db20f563b691e321b037bf9a0d90a887194a7021162f48b5913c9
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/pdf-support
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 76af68597bdbd9c11ca2497e48662b3092ae24ef8e9a8e6e8c69f6390eeeb2cf
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: bbf2bba2674f6c1ba89a60d1be461db1102384aa6ae316ab48ce7c5ef4d8cfa5
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock:

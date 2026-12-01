@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/threads/archive
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 37636be22e180f06d96f44ca7ec3b1a923cb4d0128a246fdc8690dfb9646b6d6
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: b9cf23a6157d758bc38d5469b59b2e27fe90e94cea20f82ef7326cedb7f65057
 ---
 
 ---
@@ -131,6 +131,8 @@ Archive Session Thread
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

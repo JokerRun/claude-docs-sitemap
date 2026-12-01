@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/mcp_oauth_validate
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: d4199365b14c83cc1d58f03da9af621552641af87ef90695c87d032244907ed2
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 8ef6d02088beccf9f1f777253addc1184c6b5b4b3481531d36ed7e2822a5b56b
 ---
 
 ---
@@ -135,6 +135,8 @@ Validate an MCP OAuth Credential
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

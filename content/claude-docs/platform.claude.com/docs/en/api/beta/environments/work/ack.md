@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/ack
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: c1bbe367b640cf6f5996a1b378b55ba0ef3223e0f3f03eb2227378475190aeff
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 21b9f5800a3b211a5b75b59789016bde1c204323f82a07fd7cc954579fd09e1c
 ---
 
 ---
@@ -133,6 +133,8 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

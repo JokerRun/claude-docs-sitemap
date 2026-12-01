@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/streaming
-fetched_at: 2026-11-26T02:13:38.275404Z
-sha256: 76fd62bcb59f595cd26f992d7ff586ca876c45ff3e5b0c4a6bfb49f320213361
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 7569c71a0a3ad87a18baaabc22dc8e900641ab3941d36e7de0116be9ee91715c
 ---
 
 ---
@@ -30,7 +30,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable

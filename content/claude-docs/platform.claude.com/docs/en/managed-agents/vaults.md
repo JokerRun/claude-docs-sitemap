@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/vaults
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: f94bfa65731e41ea3c8f1be1c057a9f4dd7ed8600e0238ff6c66f4f050e86cbe
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 850777c89f9c01f7db69b49a4ef6568ba16259ea0d86bc9fbe4eea2322710056
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

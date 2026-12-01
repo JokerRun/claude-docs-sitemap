@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/count_tokens
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 7427b376f0b0658ce848342b0e2dfee8fc7d32d32e5345cd9dc4453b4f2f03d4
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 1cda59d58f2b6d0ed6450dc49efa6fe52670aac114cd4fba81760ac503dd0154
 ---
 
 ---
@@ -129,6 +129,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

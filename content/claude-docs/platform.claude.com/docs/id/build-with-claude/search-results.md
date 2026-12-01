@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/search-results
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 212d97b80195cb98fe6f99cd10e38c884276260016f6f66614183cee3755c86f
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 97e09c1537e379bf2c047bc6f90093d95fd6eaaf73aee5a6336d139e76b3b290
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable
@@ -867,7 +866,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
               "content": [
                 {
                   "type": "text",
-                  "text": "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key."
+                  "text": "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key."
                 }
               ],
               "citations": {
@@ -909,8 +908,8 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
             - type: text
               text: >-
                 To get started: 1) Sign up for an account, 2) Generate an API
-                key from the dashboard, 3) Install our SDK using pip install
-                company-sdk, 4) Initialize the client with your API key.
+                key from the dashboard, 3) Install our SDK, 4) Initialize the
+                client with your API key.
           citations:
             enabled: true
         - type: text
@@ -952,7 +951,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
                       content=[
                           TextBlockParam(
                               type="text",
-                              text="To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key.",
+                              text="To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key.",
                           )
                       ],
                       citations={"enabled": True},
@@ -999,7 +998,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
             content: [
               {
                 type: "text" as const,
-                text: "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key."
+                text: "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key."
               }
             ],
             citations: { enabled: true }
@@ -1041,7 +1040,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
                   {
                       Source = "https://docs.company.com/quickstart",
                       Title = "Getting Started Guide",
-                      Content = [new() { Text = "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key." }],
+                      Content = [new() { Text = "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key." }],
                       Citations = new() { Enabled = true },
                   }),
                   new ContentBlockParam(new TextBlockParam { Text = "Based on these search results, how do I authenticate API requests and what are the rate limits?" }),
@@ -1071,7 +1070,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
   			}},
   			anthropic.ContentBlockParamUnion{OfSearchResult: &anthropic.SearchResultBlockParam{
   				Content: []anthropic.TextBlockParam{
-  					{Text: "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key."},
+  					{Text: "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key."},
   				},
   				Source:    "https://docs.company.com/quickstart",
   				Title:     "Getting Started Guide",
@@ -1122,7 +1121,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
                       .title("Getting Started Guide")
                       .content(List.of(
                           TextBlockParam.builder()
-                              .text("To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key.")
+                              .text("To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key.")
                               .build()
                       ))
                       .citations(CitationsConfigParam.builder()
@@ -1171,7 +1170,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
                       'content' => [
                           [
                               'type' => 'text',
-                              'text' => 'To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key.'
+                              'text' => 'To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key.'
                           ]
                       ],
                       'citations' => ['enabled' => true]
@@ -1218,7 +1217,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
             content: [
               {
                 type: "text",
-                text: "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key."
+                text: "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key."
               }
             ],
             citations: { enabled: true }
@@ -1265,11 +1264,11 @@ Terlepas dari bagaimana hasil pencarian disediakan, Claude secara otomatis menye
     },
     {
       "type": "text",
-      "text": "sign up for an account, generate an API key from the dashboard, install the SDK using `pip install company-sdk`, and initialize the client with your API key.",
+      "text": "sign up for an account, generate an API key from the dashboard, install the SDK, and initialize the client with your API key.",
       "citations": [
         {
           "type": "search_result_location",
-          "cited_text": "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key.",
+          "cited_text": "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key.",
           "source": "https://docs.company.com/quickstart",
           "title": "Getting Started Guide",
           "search_result_index": 1,

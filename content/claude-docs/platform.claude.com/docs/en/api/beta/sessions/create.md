@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/create
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 987b32e101c110780018923568b838d94226152a6280b77d2138905ceed1300d
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 8306e670952d1dd78b03c9aa520602a4ab8d45ea40e23898e379b05f240db8fd
 ---
 
 ---
@@ -125,6 +125,8 @@ Create Session
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

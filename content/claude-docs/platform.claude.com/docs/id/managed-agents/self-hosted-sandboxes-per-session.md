@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-per-session
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 505f35361819d9054344893bed96f97292097aef261e28ff2a6c93e6d9def137
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 50e397aebfca03c743ca5beb56b127de5d026bcbbe1fded0a067a11485b57d2f
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta
@@ -131,7 +130,7 @@ Poller di host mengklaim pekerjaan dan memanggil skrip Anda sekali untuk setiap 
     <File filename="Dockerfile">
       ```dockerfile
       FROM your-base-image
-      ARG ANT_VERSION=2.14.0
+      ARG ANT_VERSION=2.14.1
       ARG TARGETARCH
       RUN ARCH=$([ "$TARGETARCH" = "arm64" ] && echo arm64 || echo amd64) && \
           curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${ANT_VERSION}/ant_${ANT_VERSION}_linux_${ARCH}.tar.gz" \
@@ -155,8 +154,8 @@ Poller di host mengklaim pekerjaan dan memanggil skrip Anda sekali untuk setiap 
       export ANTHROPIC_WORK_SECRET
       mkdir -p "/host/outputs/$ANTHROPIC_SESSION_ID"
       exec docker run --rm \
-        -e ANTHROPIC_SESSION_ID -e ANTHROPIC_ENVIRONMENT_KEY \
-        -e ANTHROPIC_WORK_ID -e ANTHROPIC_ENVIRONMENT_ID -e ANTHROPIC_BASE_URL \
+        -e ANTHROPIC_SESSION_ID -e ANTHROPIC_WORK_ID \
+        -e ANTHROPIC_ENVIRONMENT_ID -e ANTHROPIC_BASE_URL \
         -e ANTHROPIC_WORK_SECRET \
         -v "/host/outputs/$ANTHROPIC_SESSION_ID":/workspace \
         your-image
@@ -164,6 +163,8 @@ Poller di host mengklaim pekerjaan dan memanggil skrip Anda sekali untuk setiap 
     </File>
 
     Poller mengatur `ANTHROPIC_WORK_ID`, `ANTHROPIC_ENVIRONMENT_ID`, `ANTHROPIC_SESSION_ID`, dan `ANTHROPIC_ENVIRONMENT_KEY`. `ANTHROPIC_BASE_URL` hanya sampai ke skrip jika Anda mengaturnya di host poller. Skrip membaca `ANTHROPIC_WORK_SECRET` dari JSON item pekerjaan pada standard input. Lihat [Variabel lingkungan](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-reference#environment-variables).
+
+    Skrip ini membiarkan kunci environment tetap di host, dan worker di sandbox melakukan autentikasi dengan [secret item pekerjaan](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-per-session#forward-the-work-items-secret). Jika Anda mengganti `docker run`, teruskan hanya lima variabel yang disebutkannya dengan `-e`, bukan seluruh environment skrip.
 
     `/host/outputs` adalah direktori host yang Anda pilih. Me-mount-nya di `/workspace` memungkinkan Anda mengambil hasil kerja sesi setelah sandbox keluar. Mount ini juga menyertakan tree `skills/` yang diunduh dan file-file perantara apa pun.
   </Step>
@@ -177,7 +178,7 @@ Poller di host mengklaim pekerjaan dan memanggil skrip Anda sekali untuk setiap 
 
 ## Meneruskan secret item pekerjaan
 
-Setiap item pekerjaan yang diklaim dapat membawa `secret` (csharp, go: `Secret`) yang diterbitkan oleh Anthropic untuk sesi tersebut. Worker yang menjalankan sesi memerlukannya untuk me-mount [memory store](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-memory).
+Setiap item pekerjaan yang diklaim dapat membawa `secret` (csharp, go: `Secret`) yang diterbitkan oleh Anthropic untuk sesi tersebut. Jika demikian, worker yang menjalankan sesi melakukan autentikasi dengan secret tersebut. Worker juga memerlukannya untuk me-mount [memory store](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-memory).
 
 Worker yang mengklaim dan menjalankan sesi dalam satu proses meneruskan secret tersebut dengan sendirinya. `EnvironmentWorker` dengan `run()` (go: `Run()`) adalah salah satu worker tersebut, dan `ant beta:worker poll` tanpa `--on-work` adalah yang lainnya. Ketika kode Anda sendiri berada di antara klaim dan worker, Anda yang meneruskan secret:
 
@@ -186,7 +187,21 @@ Worker yang mengklaim dan menjalankan sesi dalam satu proses meneruskan secret t
 | `ant beta:worker poll --on-work` | Field `secret` dari JSON item pekerjaan pada standard input skrip Anda | `ANTHROPIC_WORK_SECRET` di environment sandbox |
 | `work.poller()` (typescript: `new WorkPoller()`; go: `environments.NewWorkPoller()`) dari SDK Python, TypeScript, atau Go | Field `secret` (go: `Secret`) dari setiap item pekerjaan yang diklaim | `ANTHROPIC_WORK_SECRET` di environment sandbox atau argumen `work_secret` (typescript: `workSecret`; go: `WorkSecret`) untuk `handle_item()` (typescript: `handleItem()`; go: `HandleItem()`) |
 
-Teruskan secret hanya ke sandbox yang melayani sesi tersebut, dan jangan pernah mencatatnya ke log. Lihat [Model keamanan](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-security) untuk mengetahui hubungannya dengan kunci environment.
+Perintah agen dapat membaca variabel lingkungan worker, jadi batasi apa yang Anda teruskan ke sandbox:
+
+* **Secret:** Teruskan hanya ke sandbox yang melayani sesi tersebut, dan jangan pernah mencatatnya ke log.
+* **Kunci environment:** Jauhkan dari sandbox. Kunci ini memberikan akses ke setiap sesi di environment.
+
+Lihat [Model keamanan](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-security) untuk mengetahui hubungan kedua kredensial tersebut.
+
+Untuk berjalan hanya dengan secret, worker di sandbox memerlukan salah satu versi berikut atau yang lebih baru:
+
+* CLI `ant` 1.32.0 (1.33.0 untuk menggunakan memory store)
+* SDK Python 1.5.0
+* SDK TypeScript 0.125.0
+* SDK Go 1.72.0
+
+Worker yang tidak memiliki secret yang dapat digunakan dan tidak memiliki kunci environment akan keluar dengan error dan tidak menjalankan pemanggilan alat apa pun. Worker versi lama juga keluar dengan cara yang sama. Error tersebut menyebutkan kunci environment, tetapi jangan tambahkan kunci tersebut. Periksa versi worker, dan pastikan secret sampai ke sandbox.
 
 ## Meluncurkan sandbox dari poller SDK
 
@@ -210,7 +225,6 @@ Untuk mengklaim pekerjaan dari kode Anda sendiri alih-alih `ant beta:worker poll
 
   SANDBOX_ENV = (
       "ANTHROPIC_ENVIRONMENT_ID",
-      "ANTHROPIC_ENVIRONMENT_KEY",
       "ANTHROPIC_WORK_ID",
       "ANTHROPIC_SESSION_ID",
       "ANTHROPIC_WORK_SECRET",
@@ -220,9 +234,9 @@ Untuk mengklaim pekerjaan dari kode Anda sendiri alih-alih `ant beta:worker poll
 
   async def launch_container(work: BetaSelfHostedWork) -> None:
       print(f"claimed session {work.data.id}")
-      # Ganti `docker run` dengan peluncur sandbox Anda sendiri. Teruskan kunci
-      # environment (jangan pernah kunci API Anda) dan secret per sesi milik item pekerjaan: worker
-      # di dalamnya memerlukan secret tersebut untuk me-mount memory store sesi.
+      # Ganti `docker run` dengan peluncur sandbox Anda sendiri. Teruskan secret milik
+      # item pekerjaan, jangan pernah kunci environment atau kunci API Anda. Worker di dalamnya
+      # melakukan autentikasi dengan secret tersebut.
       env = os.environ | {
           "ANTHROPIC_WORK_ID": work.id,
           "ANTHROPIC_SESSION_ID": work.data.id,
@@ -259,7 +273,6 @@ Untuk mengklaim pekerjaan dari kode Anda sendiri alih-alih `ant beta:worker poll
 
   const SANDBOX_ENV = [
     "ANTHROPIC_ENVIRONMENT_ID",
-    "ANTHROPIC_ENVIRONMENT_KEY",
     "ANTHROPIC_WORK_ID",
     "ANTHROPIC_SESSION_ID",
     "ANTHROPIC_WORK_SECRET",
@@ -272,9 +285,9 @@ Untuk mengklaim pekerjaan dari kode Anda sendiri alih-alih `ant beta:worker poll
 
   async function launchContainer(work: BetaSelfHostedWork): Promise<void> {
     console.log(`claimed session ${work.data.id}`);
-    // Ganti `docker run` dengan peluncur sandbox Anda sendiri. Teruskan kunci environment
-    // (jangan pernah kunci API Anda) dan secret per sesi milik item pekerjaan: worker
-    // di dalamnya memerlukan secret tersebut untuk me-mount memory store sesi.
+    // Ganti `docker run` dengan peluncur sandbox Anda sendiri. Teruskan secret milik
+    // item pekerjaan, jangan pernah kunci environment atau kunci API Anda. Worker di dalamnya
+    // melakukan autentikasi dengan secret tersebut.
     const env = {
       ...process.env,
       ANTHROPIC_WORK_ID: work.id,
@@ -323,7 +336,6 @@ Untuk mengklaim pekerjaan dari kode Anda sendiri alih-alih `ant beta:worker poll
 
   var sandboxEnv = []string{
   	"ANTHROPIC_ENVIRONMENT_ID",
-  	"ANTHROPIC_ENVIRONMENT_KEY",
   	"ANTHROPIC_WORK_ID",
   	"ANTHROPIC_SESSION_ID",
   	"ANTHROPIC_WORK_SECRET",
@@ -332,9 +344,9 @@ Untuk mengklaim pekerjaan dari kode Anda sendiri alih-alih `ant beta:worker poll
 
   func launchContainer(ctx context.Context, work *anthropic.BetaSelfHostedWork) error {
   	fmt.Printf("claimed session %s\n", work.Data.ID)
-  	// Ganti `docker run` dengan peluncur sandbox Anda sendiri. Teruskan kunci
-  	// environment (jangan pernah kunci API Anda) dan secret per sesi dari item pekerjaan: worker
-  	// di dalamnya memerlukan secret tersebut untuk me-mount memory store sesi.
+  	// Ganti `docker run` dengan peluncur sandbox Anda sendiri. Teruskan secret milik
+  	// item pekerjaan, jangan pernah kunci environment atau kunci API Anda. Worker di dalamnya
+  	// melakukan autentikasi dengan secret tersebut.
   	args := []string{"run", "--rm", "--detach"}
   	for _, name := range sandboxEnv {
   		args = append(args, "-e", name)
@@ -390,7 +402,7 @@ Untuk mengklaim pekerjaan dari kode Anda sendiri alih-alih `ant beta:worker poll
 
 ## Menjalankan worker SDK di dalam sandbox
 
-Ganti entrypoint `ant beta:worker run` dengan entrypoint SDK ketika sandbox harus [melayani alat kustom](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-custom-tools) atau menggunakan [pengaturan sinkronisasi memori non-default](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-memory#configure-sync). Entrypoint ini membuat `EnvironmentWorker` dan memanggil `handle_item()` (typescript: `handleItem()`; go: `HandleItem()`), yang membaca variabel `ANTHROPIC_*` yang sama dengan yang diteruskan oleh skrip spawn.
+Ganti entrypoint `ant beta:worker run` dengan entrypoint SDK ketika sandbox harus [melayani alat kustom](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-custom-tools) atau menggunakan [pengaturan sinkronisasi memori non-default](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-memory#configure-sync). Entrypoint ini membuat `EnvironmentWorker` dan memanggil `handle_item()` (typescript: `handleItem()`; go: `HandleItem()`), yang membaca variabel `ANTHROPIC_*` yang sama dengan yang diteruskan oleh skrip spawn. Klien tidak memerlukan kredensialnya sendiri, karena worker melakukan autentikasi dengan [secret item pekerjaan](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-per-session#forward-the-work-items-secret).
 
 <CodeGroup exclude="shell, csharp, java, php, ruby">
   <CodeGroupItem language="cURL">
@@ -404,19 +416,16 @@ Ganti entrypoint `ant beta:worker run` dengan entrypoint SDK ketika sandbox haru
   ```python Python
   import asyncio
   import contextlib
-  import os
   import signal
   from anthropic import AsyncAnthropic
   from anthropic.lib.environments import EnvironmentWorker
 
 
   async def main() -> None:
-      async with AsyncAnthropic(
-          auth_token=os.environ["ANTHROPIC_ENVIRONMENT_KEY"]
-      ) as client:
+      async with AsyncAnthropic() as client:
           worker = EnvironmentWorker(client, workdir="/workspace")
           # Tanpa argumen, handle_item() membaca variabel ANTHROPIC_* yang diteruskan
-          # oleh skrip spawn, termasuk ANTHROPIC_WORK_SECRET.
+          # oleh skrip spawn. Fungsi ini melakukan autentikasi dengan ANTHROPIC_WORK_SECRET.
           task = asyncio.create_task(worker.handle_item())
           # Membatalkan task saat container dihentikan memungkinkan worker mengunggah
           # file memori yang berubah dan menghapus direktori store sebelum keluar.
@@ -434,7 +443,7 @@ Ganti entrypoint `ant beta:worker run` dengan entrypoint SDK ketika sandbox haru
   import Anthropic from "@anthropic-ai/sdk";
   import { EnvironmentWorker } from "@anthropic-ai/sdk/helpers/beta/environments";
 
-  const client = new Anthropic({ authToken: process.env.ANTHROPIC_ENVIRONMENT_KEY });
+  const client = new Anthropic();
   const controller = new AbortController();
   // Membatalkan saat container dihentikan memungkinkan worker mengunggah file memori
   // yang berubah dan menghapus direktori store sebelum keluar.
@@ -442,7 +451,7 @@ Ganti entrypoint `ant beta:worker run` dengan entrypoint SDK ketika sandbox haru
   process.once("SIGINT", () => controller.abort());
 
   // Tanpa argumen, handleItem() membaca variabel ANTHROPIC_* yang diteruskan oleh skrip
-  // spawn, termasuk ANTHROPIC_WORK_SECRET.
+  // spawn. Autentikasi menggunakan ANTHROPIC_WORK_SECRET.
   await new EnvironmentWorker({
     client,
     workdir: "/workspace",
@@ -466,7 +475,6 @@ Ganti entrypoint `ant beta:worker run` dengan entrypoint SDK ketika sandbox haru
 
   	"github.com/anthropics/anthropic-sdk-go/v2"
   	"github.com/anthropics/anthropic-sdk-go/v2/lib/environments"
-  	"github.com/anthropics/anthropic-sdk-go/v2/option"
   )
 
   func main() {
@@ -475,12 +483,12 @@ Ganti entrypoint `ant beta:worker run` dengan entrypoint SDK ketika sandbox haru
   	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
   	defer stop()
 
-  	client := anthropic.NewClient(option.WithAuthToken(os.Getenv("ANTHROPIC_ENVIRONMENT_KEY")))
+  	client := anthropic.NewClient()
   	worker := environments.NewEnvironmentWorker(client, environments.EnvironmentWorkerOptions{
   		Workdir: "/workspace",
   	})
   	// Dengan opsi bernilai nol, HandleItem membaca variabel ANTHROPIC_* yang diteruskan
-  	// oleh skrip spawn, termasuk ANTHROPIC_WORK_SECRET.
+  	// oleh skrip spawn. Autentikasinya menggunakan ANTHROPIC_WORK_SECRET.
   	if err := worker.HandleItem(ctx, environments.HandleItemOptions{}); err != nil {
   		log.Fatalf("worker: %v", err)
   	}

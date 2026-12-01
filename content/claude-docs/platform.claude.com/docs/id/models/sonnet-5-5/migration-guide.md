@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: b5479dd211d5a90d84b48c7813c59dad08e4b1d07aa339e8bb9875bb454406f4
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: af0e8780b0efb37244df56e9baeb236215ce0deb745800754202bae0f6793c9c
 ---
 
 ---
@@ -11,10 +11,10 @@ url: https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide
 description: Beralih ke Claude Sonnet 5.5 dari model Sonnet sebelumnya atau Claude Haiku 4.5 dengan panduan migrasi ini. Panduan untuk mengaktifkan Claude Sonnet 5.5 mencakup pengaturan yang mengembalikan error, perubahan pemikiran, dan daftar periksa untuk setiap model awal.
 ---
 
-Panduan ini mencantumkan perubahan kode untuk beralih ke Claude Sonnet 5.5 dari Claude Sonnet 5, Claude Sonnet 4.6, Claude Sonnet 4.5, Claude Sonnet 4, Claude 3.7 Sonnet, atau Claude Haiku 4.5. Baca dua bagian pertama, lalu baca ke bawah hingga bagian untuk model Anda saat ini. [Daftar periksa migrasi](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#migration-checklist) mencantumkan setiap perubahan berdasarkan model awal.
+Panduan ini mencantumkan perubahan kode untuk beralih ke Claude Sonnet 5.5 dari Claude Sonnet 5, Claude Sonnet 4.6, Claude Sonnet 4.5, Claude Sonnet 4, Claude Sonnet 3.7, atau Claude Haiku 4.5. Baca dua bagian pertama, lalu baca ke bawah hingga bagian untuk model Anda saat ini. [Daftar periksa migrasi](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#migration-checklist) mencantumkan setiap perubahan berdasarkan model awal.
 
 <Note>
-  Panduan ini membahas migrasi kode [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). Jika Anda menggunakan [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview), tidak ada perubahan yang diperlukan selain memperbarui nama model.
+  Panduan ini membahas migrasi kode [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). Jika Anda menggunakan [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview), Anda biasanya hanya perlu mengubah field `model` agen Anda. Bagian [Migrasi antar versi model](https://platform.claude.com/docs/id/managed-agents/migration#migrating-between-model-versions) di halaman Migrasi pada dokumentasi Managed Agents berisi detailnya.
 </Note>
 
 Biarkan Claude Code memigrasikan kode Anda
@@ -234,13 +234,13 @@ Kode yang berjalan tanpa pemikiran memerlukan ketiga item ini. Kode dari Claude 
 
 * **Baca blok konten berdasarkan `type`.** Respons dapat dimulai dengan blok `thinking`, sehingga kode yang membaca `content[0].text` akan rusak.
 * **Kirimkan kembali blok `thinking` tanpa perubahan** dalam loop penggunaan alat, termasuk blok yang kosong. Lihat [Mempertahankan blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#preserving-thinking-blocks).
-* **Tinjau kembali `max_tokens`.** Nilai ini mencakup pemikiran ditambah teks, dan token pemikiran ditagih sebagai token output. Lihat [Kontrol biaya](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost#cost-control).
+* **Tinjau kembali `max_tokens`.** Nilai ini mencakup pemikiran ditambah teks, sehingga respons dapat berhenti dengan [`stop_reason: "max_tokens"`](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#stopped-at-max-tokens) sebelum ada teks apa pun. Token pemikiran ditagih sebagai token output. Lihat [Kontrol biaya](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost#cost-control).
 
-Teks pemikiran dihilangkan secara default. Blok `thinking` tiba dengan field `thinking` yang kosong dan sebuah `signature`. Untuk mendapatkan ringkasan yang dapat dibaca, tetapkan `display: "summarized"`, yang merupakan default di Claude Sonnet 4.6 dan model sebelumnya serta di Claude Haiku 4.5. Lihat [Mengontrol tampilan pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display).
+API menghilangkan teks pemikiran secara default. Blok `thinking` tiba dengan field `thinking` yang kosong dan sebuah `signature`. Untuk mendapatkan ringkasan yang dapat dibaca, kirim `thinking: {"type": "adaptive", "display": "summarized"}`. Lihat [Mengontrol tampilan pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display).
 
 ### Menonaktifkan pemikiran di awal
 
-Untuk menonaktifkan pemikiran di awal pada Claude Sonnet 5.5, kirim `thinking: {"type": "between_tools"}`. Ini adalah pengaturan pemikiran terendah. Pembaruan progresnya di antara panggilan alat tetap dikembalikan sebagai blok `thinking` dengan teks ringkasannya. Tanpa alat, respons hanya berisi teks. Claude Sonnet 5 menonaktifkan pemikiran dengan `thinking: {"type": "disabled"}` sebagai gantinya, dan model sebelumnya berjalan tanpa pemikiran secara default. Di Claude Sonnet 5.5, `disabled` mengembalikan `invalid_request_error` 400:
+Untuk menonaktifkan pemikiran di awal pada Claude Sonnet 5.5, kirim `thinking: {"type": "between_tools"}`. Ini adalah pengaturan pemikiran terendah. Pembaruan progres di antara panggilan alat tetap dikembalikan sebagai blok `thinking`, beserta ringkasannya. Claude Sonnet 5 menonaktifkan pemikiran dengan `thinking: {"type": "disabled"}` sebagai gantinya, dan model sebelumnya berjalan tanpa pemikiran secara default. Di Claude Sonnet 5.5, `disabled` mengembalikan `invalid_request_error` 400:
 
 ```text wrap
 To turn thinking off on this model, send "thinking": {"type": "between_tools"} instead of {"type": "disabled"}. The model does not think before responding. The short updates it writes between tool calls come back as thinking blocks.
@@ -468,28 +468,30 @@ Sesudah (Claude Sonnet 5.5):
 
 ## Daftar periksa migrasi berdasarkan model awal
 
-Kerjakan grup-grup ini dari atas ke bawah dan berhenti setelah grup yang menyebutkan model Anda. Pada Claude Haiku 4.5, terapkan setiap grup kecuali “Claude Sonnet 4 atau sebelumnya”, dan akhiri dengan “Hanya Claude Haiku 4.5”.
+Kerjakan grup-grup ini dari atas ke bawah dan berhenti setelah grup yang menyebutkan model Anda. Jika Anda menggunakan Claude Sonnet 5, grup pertama adalah seluruh daftarnya. Pada Claude Haiku 4.5, terapkan setiap grup kecuali “Claude Sonnet 4 atau sebelumnya”, dan akhiri dengan “Hanya Claude Haiku 4.5”.
 
 ### Setiap model awal
 
 * Ubah ID model menjadi `claude-sonnet-5-5`.
 * [Baca blok konten berdasarkan `type`](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#thinking-in-responses), dan kirimkan kembali blok `thinking` tanpa perubahan.
 * Agar tetap berjalan tanpa pemikiran di awal, kirimkan [pengaturan pemikiran terendah](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#turn-off-up-front-thinking) pada effort `high` atau di bawahnya.
+* Jika kode Anda berjalan tanpa pemikiran, [tinjau kembali `max_tokens`](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#thinking-in-responses).
 * Ganti [“forced tool use” (penggunaan alat yang dipaksakan)](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#forced-tool-use) dengan `auto` dan alat strict.
 * Pertahankan percakapan tetap [“append-only” (hanya-tambah)](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#thinking-blocks).
-* Pindahkan penggunaan komputer ke [toolset](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#computer-use-toolset), tanpa header beta `fine-grained-tool-streaming-2025-05-14`. Di Amazon Bedrock, `computer_20251124` juga berfungsi.
+* Beralih ke [toolset penggunaan komputer](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#computer-use-toolset) dan ganti header beta `fine-grained-tool-streaming-2025-05-14` apa pun dengan `eager_input_streaming: true` pada setiap alat yang ditentukan pengguna yang memerlukannya. Di Amazon Bedrock, `computer_20251124` juga berfungsi.
 * [Pasangkan alat advisor](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#advisor-tool) dengan advisor yang didukung, dan harapkan saran yang terenkripsi.
-* Baca [teks di antara pemanggilan alat](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#text-between-tool-calls) dari blok `thinking`.
+* Jika Anda menampilkan [teks di antara pemanggilan alat](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#text-between-tool-calls), tetapkan `display` kecuali Anda mengirim `between_tools`, dan baca ringkasan untuk catatan yang lebih panjang di blok `thinking`.
 * [Tangani penolakan](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#safety-classifiers-and-fallback), dan konfigurasikan fallback.
 * [Jalankan ulang sweep effort Anda](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#recommended-changes), dan tetapkan ulang baseline biaya.
 
 ### Claude Sonnet 4.6 atau sebelumnya
 
-* Siapkan diri untuk [pemikiran pada permintaan tanpa field `thinking`](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#thinking-on-by-default), dan tinjau kembali `max_tokens`.
+* [Tinjau kembali `max_tokens`](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#thinking-in-responses), karena [pemikiran berjalan secara default](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#thinking-on-by-default) dan dihitung terhadap `max_tokens`.
 * Ganti [anggaran pemikiran](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#sonnet-46-breaking-changes) dengan tingkat effort.
 * Hapus `temperature`, `top_p`, dan `top_k`.
 * Jika Anda [menampilkan teks pemikiran](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#thinking-in-responses), tetapkan `display: "summarized"`.
 * [Hitung ulang token](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#other-changes-from-claude-sonnet-4-6), dan anggarkan ulang token gambar.
+* Jika kode Anda menskalakan ulang koordinat titik atau bounding box, [gunakan batas sisi panjang dan token visual Claude Sonnet 5.5](https://platform.claude.com/docs/id/build-with-claude/vision-coordinates#rescale-coordinates-when-you-cannot-pre-resize). Batas lain dapat membuat koordinat menjadi salah tanpa error apa pun.
 
 ### Claude Sonnet 4.5 atau sebelumnya
 
@@ -497,7 +499,7 @@ Kerjakan grup-grup ini dari atas ke bawah dan berhenti setelah grup yang menyebu
 * Parse input pemanggilan alat dengan parser JSON standar.
 * Tetapkan `output_config.effort` secara eksplisit.
 * Hapus header beta jendela konteks apa pun.
-* Hapus `interleaved-thinking-2025-05-14`, dan ganti `fine-grained-tool-streaming-2025-05-14` dengan `eager_input_streaming`.
+* Hapus `interleaved-thinking-2025-05-14`, dan ganti `fine-grained-tool-streaming-2025-05-14` dengan `eager_input_streaming: true` pada setiap alat yang ditentukan pengguna yang memerlukannya.
 * Pindahkan `output_format` ke `output_config.format`.
 
 ### Claude Sonnet 4 atau sebelumnya
@@ -863,7 +865,7 @@ Claude Sonnet 5.5 mendukung penggunaan komputer melalui toolset `computer_toolse
 
 Integrasi yang menggunakan toolset tidak memerlukan perubahan. Untuk beralih ke toolset, ganti `computer_20251124` atau `computer_20250124` dengan `computer_toolset_20260801`, dan jangan lagi sertakan header beta versi tersebut. Untuk perubahan pada permintaan dan agent loop, lihat [Migrasi dari `computer_20251124`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124).
 
-Jika Anda mengirim header beta `fine-grained-tool-streaming-2025-05-14`, hapus header tersebut saat Anda beralih ke toolset. Bersama entri toolset, header tersebut mengembalikan error 400. Sebagai gantinya, tetapkan `eager_input_streaming: true` pada setiap alat yang memerlukannya.
+Jika Anda mengirim header beta `fine-grained-tool-streaming-2025-05-14`, hapus header tersebut saat Anda beralih ke toolset. Permintaan yang mengirimkannya bersama entri toolset mengembalikan error 400. Sebagai gantinya, tetapkan `eager_input_streaming: true` pada setiap alat yang ditentukan pengguna yang memerlukannya.
 
 ### Alat advisor menerima lebih sedikit advisor
 
@@ -873,7 +875,7 @@ Dengan [alat advisor](https://platform.claude.com/docs/id/agents-and-tools/tool-
 
 Di Claude Sonnet 5.5, catatan yang lebih panjang dari satu atau dua kalimat yang ditulis model di antara panggilan alat dikembalikan sebagai [blok `thinking` pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates), yang kosong pada `display` default. Komentar yang lebih pendek tetap berupa `text`. Di Claude Sonnet 5 dan model sebelumnya, semua teks di antara panggilan alat dikembalikan sebagai blok `text`. Tidak ada permintaan yang gagal, tetapi antarmuka yang menampilkan catatan tersebut akan berhenti menampilkannya.
 
-Dengan pemikiran adaptif, tetapkan `display` ke `"updates"` (beta, header `thinking-display-updates-2026-08-18`) untuk mendapatkan pembaruan saja, atau ke `"summarized"` untuk mendapatkannya bercampur dengan penalaran. Tampilkan setiap blok `thinking` yang tidak kosong sebelum blok `tool_use` yang mengikutinya. Dengan [`between_tools`](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#turn-off-up-front-thinking), teks dikembalikan tanpa `display`. Lihat [Pembaruan progres yang ditampilkan ke pengguna](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#user-facing-progress-updates).
+Dengan pemikiran adaptif, tetapkan `display` ke `"updates"` untuk mendapatkan ringkasan pembaruan saja atau ke `"summarized"` untuk mendapatkannya bercampur dengan penalaran. Nilai `"updates"` masih dalam versi beta dan memerlukan header beta `thinking-display-updates-2026-08-18`. Tampilkan setiap blok `thinking` yang tidak kosong sebelum blok `tool_use` yang mengikutinya. Dengan [`between_tools`](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#turn-off-up-front-thinking), Anda mendapatkan ringkasan tanpa `display`. Lihat [Pembaruan progres untuk pengguna](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#user-facing-progress-updates).
 
 ### Classifier keamanan dan fallback
 
@@ -939,16 +941,11 @@ Sebelum (Claude Sonnet 4.6):
   ```
 
   ```bash CLI
-  ant messages create <<'YAML'
-  model: claude-sonnet-4-6
-  max_tokens: 16000
-  thinking:
-    type: enabled
-    budget_tokens: 10000
-  messages:
-    - role: user
-      content: "..."
-  YAML
+  ant messages create \
+    --model claude-sonnet-4-6 \
+    --max-tokens 16000 \
+    --thinking '{type: enabled, budget_tokens: 10000}' \
+    --message '{role: user, content: "..."}'
   ```
 
   ```python Python
@@ -970,9 +967,6 @@ Sebelum (Claude Sonnet 4.6):
   ```
 
   ```csharp C#
-  using Anthropic;
-  using Anthropic.Models.Messages;
-
   AnthropicClient client = new();
 
   var parameters = new MessageCreateParams
@@ -1073,17 +1067,12 @@ Sesudah (Claude Sonnet 5.5):
   ```
 
   ```bash CLI
-  ant messages create <<'YAML'
-  model: claude-sonnet-5-5
-  max_tokens: 16000
-  thinking:
-    type: adaptive
-  output_config:
-    effort: high
-  messages:
-    - role: user
-      content: "..."
-  YAML
+  ant messages create \
+    --model claude-sonnet-5-5 \
+    --max-tokens 16000 \
+    --thinking '{type: adaptive}' \
+    --output-config '{effort: high}' \
+    --message '{role: user, content: "..."}'
   ```
 
   ```python Python
@@ -1107,9 +1096,6 @@ Sesudah (Claude Sonnet 5.5):
   ```
 
   ```csharp C#
-  using Anthropic;
-  using Anthropic.Models.Messages;
-
   AnthropicClient client = new();
 
   var parameters = new MessageCreateParams
@@ -1207,7 +1193,7 @@ Sesudah (Claude Sonnet 5.5):
 
 ### Migrasi dari Claude Sonnet 4.5 atau sebelumnya
 
-Pada Claude Sonnet 4.5, Claude Sonnet 4, atau Claude 3.7 Sonnet, pertama terapkan setiap bagian sebelumnya, lalu perubahan berikut.
+Pada Claude Sonnet 4.5, Claude Sonnet 4, atau Claude Sonnet 3.7, pertama terapkan setiap bagian sebelumnya, lalu perubahan berikut.
 
 **Prefill mengembalikan error.** Claude Sonnet 5.5 menolak giliran asisten terakhir yang di-prefill dengan error 400, sama seperti Claude Sonnet 4.6 dan Claude Sonnet 5. Claude Sonnet 4.5, Claude Haiku 4.5, dan model yang lebih lama menerimanya. Pesan error-nya berbunyi:
 
@@ -1223,6 +1209,8 @@ Ganti setiap prefill sesuai dengan tujuannya:
 * **Kelanjutan:** pindahkan ke pesan pengguna, misalnya “Respons Anda sebelumnya terputus dan berakhir dengan `[previous_response]`. Lanjutkan dari bagian terakhir.”
 * **Pengingat konteks:** letakkan di giliran pengguna.
 
+**Pemikiran berjalan secara default di Claude Sonnet 5.5.** Pemikiran dihitung terhadap `max_tokens`, jadi tinjau kembali batas Anda. Lihat [Menangani pemikiran dalam respons](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#thinking-in-responses) dan [Menonaktifkan pemikiran di awal](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#turn-off-up-front-thinking).
+
 **Escaping input alat.** Escaping dalam argumen panggilan alat dapat berbeda. Parse `input` dengan parser JSON standar.
 
 **Penggunaan komputer.** Claude Sonnet 5.5 tidak menerima `computer_20250124`. Lihat [Beberapa versi alat penggunaan komputer tidak didukung](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#computer-use-toolset).
@@ -1231,9 +1219,9 @@ Ganti setiap prefill sesuai dengan tujuannya:
 
 **Konteks dan output.** Claude Sonnet 5.5 memiliki jendela konteks yang lebih besar dan batas output yang lebih tinggi. Lihat halaman model [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview). Hapus header beta jendela konteks apa pun.
 
-**Beta header.** Hapus `interleaved-thinking-2025-05-14`, karena pemikiran adaptif melakukan interleaving secara otomatis. Ganti `fine-grained-tool-streaming-2025-05-14` dengan `eager_input_streaming: true` pada setiap alat yang memerlukannya. Header tersebut mengembalikan error 400 bersama entri toolset penggunaan komputer atau penggunaan browser. Lihat [Streaming alat fine-grained](https://platform.claude.com/docs/id/agents-and-tools/tool-use/fine-grained-tool-streaming).
+**Beta header.** Hapus `interleaved-thinking-2025-05-14`, karena pemikiran adaptif melakukan interleaving secara otomatis. Ganti `fine-grained-tool-streaming-2025-05-14` dengan `eager_input_streaming: true` pada setiap alat yang ditentukan pengguna yang memerlukannya. Permintaan yang mengirimkan header tersebut bersama entri toolset penggunaan komputer atau penggunaan browser mengembalikan error 400. Lihat [Streaming alat fine-grained](https://platform.claude.com/docs/id/agents-and-tools/tool-use/fine-grained-tool-streaming).
 
-**Output terstruktur.** Parameter `output_format` sudah usang. Untuk tetap menggunakannya, tambahkan header beta `structured-outputs-2025-11-13`. Tanpa header tersebut, API mengembalikan error 400. Gunakan `output_config.format` sebagai gantinya.
+**Output terstruktur.** Pindahkan `output_format` ke [`output_config.format`](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#migrating-from-the-beta). Parameter `output_format` sudah usang. Permintaan yang mengirimkannya tanpa header beta `structured-outputs-2025-11-13` mengembalikan error 400.
 
 ### Migrasi dari Claude Sonnet 4 atau sebelumnya
 

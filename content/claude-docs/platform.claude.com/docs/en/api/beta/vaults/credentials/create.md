@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/create
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: b9e8570bfef00ecc8e54be3640f0b7271d294595155ce33d3200477bdac29e29
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 586489bfd19a1f857e4dd828154d2acb49b31c80bfd605c9453d92b4e2bdc31e
 ---
 
 ---
@@ -131,6 +131,8 @@ Create a Credential
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

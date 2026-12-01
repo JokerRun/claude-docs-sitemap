@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/archive
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: e0162cb521c2056a7ce2a2997119697c3cb976232f6e5a0c2586375bfc7f0a5a
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 0a03c243800952b9e06dd67d361e98d4ea50ff2227321c138db33d75866ec586
 ---
 
 ---
@@ -129,6 +129,8 @@ Archive an environment by ID. Archived environments cannot be used to create new
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

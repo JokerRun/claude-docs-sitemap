@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/action_urls/create
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 4d1b998288f7cf813912fb086be2f01c0e013b1e44c2fdd5ea6e897be3a53224
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 23c3d5c6e40ed04572d32e65c0bf01ce0471b8c6ce3d96366e402478cf15ac81
 ---
 
 ---
@@ -133,6 +133,8 @@ See [Send an end customer a link to the Verification Portal](https://platform.cl
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,404 +1,187 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/authentication
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 0faad095c58580975527b4c9520c211993204b9045217a23d0dffcf9939c3fd1
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: e6be2073140daab8e648af6bff6515ccba6c523dedb520c61eef2e8055f1192c
 ---
 
 ---
 title: Autentikasi
 url: https://platform.claude.com/docs/id/manage-claude/authentication
-description: "Pilih cara kode Anda membuktikan identitasnya ke Claude API: masuk melalui CLI, Workload Identity Federation, App Attest, atau kunci API."
+description: "Pilih cara kode Anda melakukan autentikasi untuk memanggil Claude: masuk melalui CLI, Workload Identity Federation, App Attest, atau kunci API pengembang."
 ---
 
-Setiap permintaan ke Claude API membawa kredensial yang memberi tahu API siapa yang memanggil, seperti Anda atau “service account” (akun layanan) yang memberikan identitas tersendiri kepada sebuah program. Pilih metode berdasarkan tempat kode Anda berjalan. Setiap metode kecuali kunci API mengirimkan token berumur pendek alih-alih rahasia berumur panjang, sehingga membatasi kerusakan jika token bocor.
-
-| Metode | Kredensial | Paling cocok untuk |
-| ----- | ----- | ----- |
-| Masuk melalui CLI (lihat bagian [Login interaktif](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#interactive-login) dari CLI `ant`) | Token akses berumur pendek yang disimpan `ant auth login` di komputer Anda | Pengembangan lokal dan pembuatan skrip di komputer Anda sendiri |
-| [Workload Identity Federation (WIF)](https://platform.claude.com/docs/id/manage-claude/authentication#workload-identity-federation) | Bearer token berumur pendek yang ditukar dari token identitas penyedia identitas Anda | Beban kerja produksi pada platform cloud (AWS, Google Cloud, dan Azure), pipeline CI/CD, dan Kubernetes, tempat Anda ingin menghilangkan rahasia statis |
-| [App Attest](https://platform.claude.com/docs/id/manage-claude/authentication#app-attest) | Token akses berumur pendek yang diterbitkan untuk instalasi asli dan terverifikasi dari aplikasi iOS atau macOS Anda yang terdaftar | Aplikasi iOS dan macOS yang didistribusikan ke pengguna akhir, tempat aplikasi memanggil Claude API secara langsung tanpa back end atau proxy |
-| [Kunci API](https://platform.claude.com/docs/id/manage-claude/authentication#api-keys) | Rahasia statis `sk-ant-api...` yang dikirim sebagai bearer token di header `Authorization` | Server tanpa penyedia identitas, atau alat yang meminta kunci |
-
-Di komputer Anda sendiri, masuk dengan CLI `ant`. SDK dan CLI kemudian menemukan kredensial Anda dengan sendirinya selama `ANTHROPIC_API_KEY` tidak diatur. Gunakan Workload Identity Federation di CI atau di server atau klaster yang memiliki penyedia identitas. Gunakan App Attest untuk aplikasi iOS dan macOS yang Anda distribusikan ke pengguna akhir. Pilih kunci API untuk server tanpa penyedia identitas atau untuk alat yang meminta kunci. Pilih kunci pribadi untuk penggunaan Anda sendiri atau kunci akun layanan untuk apa pun yang dibagikan.
-
-## Kunci API
-
-Kunci API adalah rahasia statis yang Anda hasilkan di Claude Console dan kirim pada setiap permintaan sebagai bearer token di header `Authorization`.
-
-### Jenis kunci
-
-Saat Anda membuat kunci, Anda memilih jenisnya, yang menentukan apa yang dapat dilakukan kunci, di mana kunci bekerja, dan kapan kunci berhenti bekerja:
-
-| Jenis kunci | Bertindak sebagai | Berfungsi di | Berhenti berfungsi ketika |
-| ----- | ----- | ----- | ----- |
-| **Kunci pribadi** | Anda, sebagai pengguna, dengan peran dan izin Anda | Satu workspace tunggal atau workspace tempat peran Anda mengizinkan penggunaan API, yang dipilih saat kunci dibuat | Anda kehilangan akses ke organisasi. Kunci workspace tunggal juga berhenti berfungsi ketika Anda kehilangan akses ke workspace tersebut atau workspace tersebut diarsipkan. Kunci pribadi diarsipkan ketika Anda dihapus dari organisasi. Jika Anda diundang kembali, buat kunci baru; kunci yang diarsipkan tidak dipulihkan |
-| **Kunci akun layanan** | Sebuah [akun layanan](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#service-accounts) | Satu workspace tunggal atau apa pun yang dapat diakses oleh akun layanan, yang dipilih saat kunci dibuat. Akun layanan memiliki akses ke workspace default dan ke workspace tempat ia telah ditambahkan | Akun layanan diarsipkan. Kunci workspace tunggal juga berhenti berfungsi ketika akun layanan dihapus dari workspace tersebut atau workspace tersebut diarsipkan |
-| **Kunci workspace** (lama) | Tidak ada siapa pun: kunci ini milik workspace tempat kunci tersebut dibuat | Workspace tersebut | Kunci kedaluwarsa, dinonaktifkan atau dihapus, atau workspace-nya diarsipkan, terlepas dari apakah pembuatnya meninggalkan organisasi |
+Setiap permintaan ke Claude API membawa kredensial, yang memberi tahu API siapa yang memanggil, seperti Anda atau “service account” (akun layanan) di organisasi Anda. Halaman ini membantu Anda memilih kredensial yang digunakan kode Anda untuk memanggil Claude, misalnya untuk mengirim pesan. Metode di halaman ini ditujukan untuk akun dan organisasi di Claude Console (`platform.claude.com`).
 
-Kunci pribadi dan kunci akun layanan didukung identitas: masing-masing dimiliki oleh pengguna atau akun layanan yang sudah dikelola organisasi Anda, dan setiap permintaan bertindak sebagai identitas tersebut. Ketika identitas tersebut dihapus dari organisasi, kunci berhenti berfungsi. Ini berarti kunci tidak secara tidak sengaja tetap aktif lebih lama dari orang atau workload yang memilikinya. Utamakan kunci-kunci ini dibandingkan kunci workspace untuk integrasi baru.
-
-Jika alat yang hanya Anda jalankan meminta kunci, gunakan kunci pribadi. Kunci pribadi yang dibagikan bertindak sebagai satu orang dan berhenti berfungsi ketika orang tersebut keluar dari organisasi. Untuk beban kerja yang dibagikan atau otomatis (CI, layanan produksi), minta admin organisasi membuat akun layanan sehingga beban kerja memiliki identitasnya sendiri.
-
-Kunci API workspace berfungsi tetapi bersifat lawas. Utamakan kunci yang didukung identitas atau [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation). Untuk bermigrasi, lihat [Mengganti kunci API workspace](https://platform.claude.com/docs/id/manage-claude/authentication#replacing-workspace-api-keys).
-
-### Membuat dan menggunakan kunci
-
-* **Membuat kunci:** Di Claude Console, buka halaman [Kunci API](https://platform.claude.com/settings/keys) (`platform.claude.com/settings/keys`) lalu klik **Buat kunci**. Beri nama kunci dan pilih [masa kedaluwarsa](https://platform.claude.com/docs/id/manage-claude/authentication#key-expiration). Atur **Akun tertaut** ke diri Anda sendiri untuk kunci pribadi, atau ke akun layanan untuk kunci yang digunakan bersama oleh banyak pengguna. Anda juga dapat membatasi cakupan kunci ke workspace tertentu, sehingga Anda tidak perlu mengatur ID workspace secara manual dalam permintaan berikutnya.
-* **Menggunakan kunci:** Kirimkan sebagai `Authorization: Bearer <key>` pada permintaan HTTP langsung, atau atur variabel lingkungan `ANTHROPIC_API_KEY` dan [SDK klien](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) akan mengambilnya secara otomatis.
-
-```http
-POST /v1/messages
-Authorization: Bearer YOUR_API_KEY
-anthropic-version: 2026-10-21
-content-type: application/json
-```
-
-Anda juga dapat mengirimkan kunci dalam header lawas `x-api-key: YOUR_API_KEY` sebagai pengganti `Authorization`.
-
-Simpan kunci API di pengelola rahasia, rotasi secara berkala, dan nonaktifkan atau hapus kunci apa pun yang Anda curigai telah bocor. Di halaman [Kunci API](https://platform.claude.com/settings/keys) di Claude Console, **Nonaktifkan** dapat dibatalkan (Admin API melaporkan `status` kunci sebagai `"inactive"`, dan **Aktifkan kembali** mengembalikannya ke `"active"`), sedangkan **Hapus** bersifat permanen: kunci diarsipkan dan tetap muncul di [Daftar Kunci API](https://platform.claude.com/docs/id/api/organization/api_keys/list) dengan `status: "archived"`. Kunci yang sudah kedaluwarsa hanya dapat dihapus. Anda juga dapat mengatur [masa kedaluwarsa](https://platform.claude.com/docs/id/manage-claude/authentication#key-expiration) saat membuat kunci untuk membatasi berapa lama kredensial yang bocor tetap dapat digunakan. Untuk membatasi di mana kunci yang bocor dapat berfungsi, aktifkan [IP allowlisting](https://platform.claude.com/docs/id/manage-claude/ip-allowlist).
-
-<CodeGroup>
-  ```bash cURL
-  curl https://api.anthropic.com/v1/messages \
-    -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "content-type: application/json" \
-    -d '{
-      "model": "claude-opus-5-5",
-      "max_tokens": 1024,
-      "messages": [{"role": "user", "content": "Hello, Claude"}]
-    }'
-  ```
-
-  ```bash CLI
-  # Lihat /docs/en/cli-sdks-libraries/cli/authentication#api-key untuk varian zsh, bash, dan Windows
-  export ANTHROPIC_API_KEY=sk-ant-api03-...
-  ```
-
-  ```python Python
-  client = Anthropic(api_key="my-anthropic-api-key")
-  # atau, dengan ANTHROPIC_API_KEY yang diatur di environment:
-  client = Anthropic()
-  ```
-
-  ```typescript TypeScript
-  const client = new Anthropic({ apiKey: "my-anthropic-api-key" });
-  // atau, dengan ANTHROPIC_API_KEY yang sudah diatur di environment:
-  // const client = new Anthropic();
-  ```
-
-  ```csharp C#
-  AnthropicClient client = new() { ApiKey = "my-anthropic-api-key" };
-  // Atau, dengan ANTHROPIC_API_KEY yang diatur di environment:
-  // AnthropicClient client = new();
-  ```
-
-  ```go Go
-  client := anthropic.NewClient(
-  	option.WithAPIKey("my-anthropic-api-key"), // defaults to os.LookupEnv("ANTHROPIC_API_KEY")
-  )
-  ```
-
-  ```java Java
-  // Eksplisit
-  AnthropicClient client = AnthropicOkHttpClient.builder()
-      .apiKey("my-anthropic-api-key")
-      .build();
-
-  // Dari ANTHROPIC_API_KEY (atau properti sistem anthropic.apiKey)
-  AnthropicClient clientFromEnv = AnthropicOkHttpClient.fromEnv();
-  ```
-
-  ```php PHP
-  // Membaca ANTHROPIC_API_KEY dari environment
-  $client = new Client();
-  // Atau berikan kunci secara eksplisit:
-  $client = new Client(apiKey: 'my-anthropic-api-key');
-  ```
-
-  ```ruby Ruby
-  anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
-  # atau, dengan ANTHROPIC_API_KEY diatur di environment:
-  anthropic = Anthropic::Client.new
-  ```
-</CodeGroup>
-
-### Memilih workspace
-
-Kunci API yang dibuat untuk workspace tertentu hanya berfungsi di workspace tersebut, dan permintaan API yang menggunakan kunci ini dapat menghilangkan ID workspace.
-
-Jika kunci API Anda tidak dibatasi cakupannya ke sebuah workspace, Anda harus menentukan ID workspace di header `anthropic-workspace-id` untuk setiap permintaan. Lihat contoh berikut tentang cara mengatur header ini dalam permintaan atau di SDK.
-
-[Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) menerima kunci pribadi atau kunci akun layanan hanya jika kunci tersebut tidak dibatasi cakupannya ke workspace tertentu.
-
-Anda dapat menemukan ID workspace di kolom **ID** pada halaman [Ruang kerja](https://platform.claude.com/settings/workspaces) (`platform.claude.com/settings/workspaces`) di Claude Console, atau dengan memanggil endpoint [Daftar Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/list). Daftar Workspace menyertakan workspace default hanya jika Anda meneruskan `include_default=true`; ID-nya juga ada di [header respons](https://platform.claude.com/docs/id/manage-claude/workspaces#identify-the-workspace-behind-an-api-response) `anthropic-workspace-id` dari setiap permintaan yang berjalan di sana.
-
-<CodeGroup>
-  ```bash cURL
-  # Wajib di setiap permintaan untuk kunci yang tidak dibatasi ke satu workspace.
-  # Hilangkan header anthropic-workspace-id untuk kunci yang dibatasi ke satu workspace.
-  curl https://api.anthropic.com/v1/messages \
-    -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-workspace-id: wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ" \
-    -H "content-type: application/json" \
-    -d '{
-      "model": "claude-opus-5-5",
-      "max_tokens": 1024,
-      "messages": [{"role": "user", "content": "Hello, Claude"}]
-    }'
-  ```
-
-  ```bash CLI
-  # Wajib di setiap perintah untuk kunci yang tidak dibatasi ke suatu workspace.
-  # Hilangkan --workspace-id untuk kunci yang dibatasi ke satu workspace.
-  ant messages create \
-    --workspace-id wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ \
-    --model claude-opus-5-5 \
-    --max-tokens 1024 \
-    --message '{role: user, content: "Hello, Claude"}'
-  ```
-
-  ```python Python
-  client = Anthropic()  # reads ANTHROPIC_API_KEY
-
-  # Wajib pada setiap permintaan untuk kunci yang tidak dibatasi ke satu workspace.
-  # Hilangkan extra_headers untuk kunci yang dibatasi ke satu workspace.
-  message = client.messages.create(
-      model="claude-opus-5-5",
-      max_tokens=1024,
-      messages=[{"role": "user", "content": "Hello, Claude"}],
-      extra_headers={"anthropic-workspace-id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"},
-  )
-  print(message.content)
-
-  # Atau atur sekali untuk setiap permintaan dari klien ini:
-  workspace_client = Anthropic(
-      default_headers={"anthropic-workspace-id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"},
-  )
-  ```
-
-  ```typescript TypeScript
-  const client = new Anthropic(); // reads ANTHROPIC_API_KEY
-
-  // Wajib pada setiap permintaan untuk kunci yang tidak dibatasi pada satu workspace.
-  // Hilangkan argumen kedua untuk kunci yang dibatasi pada satu workspace.
-  const message = await client.messages.create(
-    {
-      model: "claude-opus-5-5",
-      max_tokens: 1024,
-      messages: [{ role: "user", content: "Hello, Claude" }]
-    },
-    { headers: { "anthropic-workspace-id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ" } }
-  );
-  console.log(message.content);
-
-  // Atau atur sekali untuk setiap permintaan dari klien ini:
-  const workspaceClient = new Anthropic({
-    defaultHeaders: { "anthropic-workspace-id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ" }
-  });
-  ```
-
-  ```csharp C#
-  AnthropicClient client = new(); // reads ANTHROPIC_API_KEY
-
-  MessageCreateParams parameters = new()
-  {
-      Model = Model.ClaudeOpus5_5,
-      MaxTokens = 1024,
-      Messages = [new UserMessageParam { Content = "Hello, Claude" }],
-  };
-
-  // Wajib disertakan pada setiap permintaan untuk kunci yang tidak dibatasi ke workspace.
-  // Panggil client.Messages.Create(parameters) secara langsung untuk kunci yang dibatasi ke satu workspace.
-  var message = await client
-      .WithOptions(options =>
-          options with
-          {
-              ExtraHeaders = new Dictionary<string, string>
-              {
-                  ["anthropic-workspace-id"] = "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
-              },
-          }
-      )
-      .Messages.Create(parameters);
-  Console.WriteLine(message);
-
-  // Atau atur sekali untuk setiap permintaan dari klien ini:
-  AnthropicClient workspaceClient = new(new ClientOptions
-  {
-      ExtraHeaders = new Dictionary<string, string>
-      {
-          ["anthropic-workspace-id"] = "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ",
-      },
-  });
-  ```
-
-  ```go Go
-  client := anthropic.NewClient() // reads ANTHROPIC_API_KEY
-
-  // Wajib di setiap permintaan untuk kunci yang tidak dicakup ke sebuah workspace.
-  // Hilangkan opsi ini untuk kunci yang dicakup ke satu workspace.
-  message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
-  	MaxTokens: 1024,
-  	Messages: []anthropic.MessageParam{
-  		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
-  	},
-  }, option.WithHeader("anthropic-workspace-id", "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"))
-  if err != nil {
-  	log.Fatal(err)
-  }
-  fmt.Println(message.Content)
-
-  // Atau atur sekali untuk setiap permintaan dari klien ini:
-  workspaceClient := anthropic.NewClient(
-  	option.WithHeader("anthropic-workspace-id", "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"),
-  )
-  ```
-
-  ```java Java
-  AnthropicClient client = AnthropicOkHttpClient.fromEnv(); // reads ANTHROPIC_API_KEY
-
-  // Wajib di setiap permintaan untuk kunci yang tidak dibatasi ke satu workspace.
-  // Hilangkan putAdditionalHeader untuk kunci yang dibatasi ke satu workspace.
-  Message message = client.messages().create(MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
-      .maxTokens(1024)
-      .addUserMessage("Hello, Claude")
-      .putAdditionalHeader("anthropic-workspace-id", "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
-      .build());
-
-  IO.println(message.content());
-
-  // Atau atur sekali untuk setiap permintaan dari klien ini:
-  AnthropicClient workspaceClient = AnthropicOkHttpClient.builder()
-      .fromEnv()
-      .putHeader("anthropic-workspace-id", "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
-      .build();
-  ```
-
-  ```php PHP
-  $client = new Client(); // reads ANTHROPIC_API_KEY
-
-  // Wajib di setiap permintaan untuk kunci yang tidak dibatasi ke satu workspace.
-  // Hilangkan requestOptions untuk kunci yang dibatasi ke satu workspace.
-  $message = $client->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
-      maxTokens: 1024,
-      messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-      requestOptions: [
-          'extraHeaders' => ['anthropic-workspace-id' => 'wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ'],
-      ],
-  );
-
-  echo json_encode($message->content), PHP_EOL;
-  ```
-
-  ```ruby Ruby
-  client = Anthropic::Client.new # reads ANTHROPIC_API_KEY
-
-  # Wajib pada setiap permintaan untuk kunci yang tidak dibatasi pada satu workspace.
-  # Hilangkan request_options untuk kunci yang dibatasi pada satu workspace.
-  message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
-    max_tokens: 1024,
-    messages: [{ role: "user", content: "Hello, Claude" }],
-    request_options: { extra_headers: { "anthropic-workspace-id" => "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ" } }
-  )
-
-  puts message.content
-  ```
-</CodeGroup>
-
-Jika permintaan yang dibuat dengan kunci yang tidak dibatasi cakupannya ke workspace menghilangkan header, API mengembalikan 400 `invalid_request_error`:
-
-```json JSON
-{
-  "type": "error",
-  "error": {
-    "type": "invalid_request_error",
-    "message": "This API key is not scoped to a workspace, so this request must include the anthropic-workspace-id header with the ID of the workspace to use. Add the header, or use an API key that is scoped to a workspace."
-  },
-  "request_id": "req_011CSHoEeqs5C35K2UUqR7Fy"
-}
-```
-
-Nilai header yang bukan ID workspace yang valid mengembalikan 400 `invalid_request_error` dengan pesan `anthropic-workspace-id header must be a valid workspace ID.` Jika workspace tidak ada, atau pengguna atau akun layanan kunci tidak memiliki akses ke sana, API mengembalikan 404 `not_found_error` dengan pesan ``Workspace `<id>` not found.``, respons yang sama seperti untuk workspace yang tidak dikenal.
-
-Workload Identity Federation memilih workspace saat pertukaran token sebagai gantinya; lihat [referensi WIF](https://platform.claude.com/docs/id/manage-claude/wif-reference) untuk detailnya.
-
-### Kedaluwarsa kunci
-
-Saat Anda membuat kunci API dari halaman [Kunci API](https://platform.claude.com/settings/keys) di Claude Console, Anda memilih masa kedaluwarsa: preset (3 jam, 1 hari, 7 hari, atau 30 hari), durasi kustom, atau **Tidak pernah** untuk kunci yang Anda simpan di pengelola rahasia dan rotasi sendiri. Jika organisasi Anda memiliki kebijakan masa kedaluwarsa maksimum, Console membatasi preset dan durasi kustom hingga batas maksimum kebijakan tersebut, dan **Tidak pernah** tidak tersedia. Masa kedaluwarsa diatur pada saat pembuatan dan tidak dapat diubah setelahnya. Pilihan masa kedaluwarsa yang sama berlaku saat Anda [membuat kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys) di Claude Console.
-
-Anthropic mengirim email kepada pembuat kunci saat kedaluwarsa mendekat: 7 hari sebelum kedaluwarsa untuk kunci yang dibuat dengan masa pakai minimal 14 hari, dan 1 hari sebelumnya untuk kunci dengan masa pakai minimal 7 hari. Kunci dengan masa pakai lebih pendek kedaluwarsa tanpa email peringatan.
-
-Setelah kunci kedaluwarsa, permintaan yang dibuat dengannya mengembalikan `401 authentication_error`. Buat kunci baru untuk memulihkan akses; kunci yang kedaluwarsa tidak dapat diaktifkan kembali.
-
-Tabel kunci API di Console menampilkan masa kedaluwarsa setiap kunci, dan Admin API melaporkan timestamp `expires_at` setiap kunci pada endpoint [Daftar Kunci API](https://platform.claude.com/docs/id/api/organization/api_keys/list) dan [Ambil Kunci API](https://platform.claude.com/docs/id/api/organization/api_keys/retrieve), sehingga Anda dapat mengaudit dan merotasi kunci sebelum kedaluwarsa. Field ini bernilai `null` untuk kunci tanpa masa kedaluwarsa.
-
-Kedaluwarsa membatasi masa pakai kredensial yang bocor, tetapi bukan pengganti kebersihan rahasia. Terlepas dari kedaluwarsa, simpan kunci di pengelola rahasia dan nonaktifkan atau hapus kunci apa pun yang Anda curigai telah bocor.
-
-### Mengganti kunci API workspace
-
-Jika Anda memiliki kunci workspace, Anda mungkin ingin menggantinya dengan [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation) atau kunci pribadi atau akun layanan. Ini memberikan keamanan dan observabilitas yang lebih baik.
-
-Lihat [referensi WIF](https://platform.claude.com/docs/id/manage-claude/wif-reference) untuk detail tentang cara mengonfigurasi Workload Identity Federation, yang lebih disarankan dibandingkan kunci berumur panjang.
-
-Untuk mengganti kunci workspace dengan kunci pribadi atau akun layanan:
-
-1. **Tentukan jenis kunci.** Alat Anda sendiri sebaiknya menggunakan kunci pribadi. Workload bersama atau yang berjalan tanpa pengawasan sebaiknya menggunakan kunci akun layanan.
-2. **Buat akun layanan** jika diperlukan. Anda mungkin perlu meminta admin organisasi untuk membuatnya di halaman [Akun layanan](https://platform.claude.com/settings/service-accounts) (`platform.claude.com/settings/service-accounts`) di Claude Console dan menambahkannya ke workspace yang relevan.
-3. **Buat kunci baru.** Buat kunci khusus untuk workspace integrasi tersebut kecuali integrasi memerlukan beberapa workspace.
-4. **Terapkan kunci baru.** Ganti kunci lama di mana pun integrasi membacanya, biasanya variabel lingkungan `ANTHROPIC_API_KEY` atau entri pengelola rahasia. Untuk kunci yang tidak dibatasi cakupannya ke sebuah workspace, kirimkan juga header `anthropic-workspace-id` seperti yang ditunjukkan di [Memilih workspace](https://platform.claude.com/docs/id/manage-claude/authentication#select-a-workspace).
-5. **Hapus kunci lama.** Pastikan permintaan berhasil, lalu hapus kunci workspace di halaman [Kunci API](https://platform.claude.com/settings/keys) di Claude Console.
-
-### Aplikasi berbasis browser
-
-Panggil Claude API dari back end Anda sendiri, bukan dari kode yang berjalan di browser pengguna Anda. Siapa pun yang menggunakan halaman web dapat membaca kunci API di dalam kode halaman tersebut. Biasanya, front end web Anda memanggil back end Anda, yang menyimpan kunci tersebut dan memanggil Claude API.
-
-Permintaan yang dikirim langsung dari browser adalah permintaan “cross-origin” (lintas asal), atau CORS. API hanya menerima permintaan tersebut jika menyertakan header `anthropic-dangerous-direct-browser-access: true`. TypeScript SDK mengirim header ini saat Anda mengatur `dangerouslyAllowBrowser` ke `true`. Untuk kasus di mana mengekspos kunci dengan cara ini dapat diterima, lihat [Dukungan runtime](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript#runtime-support) dalam panduan TypeScript SDK.
-
-Organisasi yang mengaktifkan [“zero data retention” (retensi data nol), atau ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope), atau [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) tidak dapat memanggil API secara langsung dari browser, bahkan dengan header tersebut. Pengaturan organisasi lainnya dapat memiliki efek yang sama, dan tidak ada pengaturan yang mengizinkan permintaan browser untuk organisasi-organisasi ini. API mengembalikan 401 `authentication_error` yang pesannya diawali dengan `CORS requests are not allowed for this Organization`, meskipun kunci API tersebut valid. Organisasi Claude Console yang ditautkan ke organisasi induk Claude Enterprise mewarisi pengaturan Compliance API dari organisasi induk. Oleh karena itu, pembatasan ini dapat berlaku bahkan ketika pengaturan Claude Console Anda tidak menampilkan bagian Compliance API.
-
-Pembatasan ini hanya berlaku untuk permintaan yang menyertakan header `Origin`, yang ditambahkan oleh browser dan biasanya tidak ditambahkan oleh klien HTTP sisi server. Permintaan dari back end Anda sendiri tidak terpengaruh. Jika back end Anda meneruskan permintaan yang berasal dari browser, buat back end Anda membuat permintaan baru ke Claude API. Jangan meneruskan permintaan browser apa adanya. Permintaan tersebut masih menyertakan header `Origin` dari browser, dan API akan menolaknya dengan cara yang sama.
+Untuk mengelola organisasi, seperti mengundang anggota atau membaca penggunaan, lihat [Kunci dan token Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys).
+
+## Pilih jalur Anda
+
+Pilih berdasarkan tempat kode Anda berjalan:
+
+<CardGroup cols={2}>
+  <Card title="Masuk melalui CLI" image="https://platform.claude.com/docs/images/authentication/cli-sign-in.svg" imageHeight={32} href="https://platform.claude.com/docs/id/manage-claude/authentication#sign-in-with-the-cli">
+    Di komputer Anda sendiri, saat Anda bekerja
+
+    Dibatasi cakupannya ke satu workspace, sebagai Anda
+  </Card>
+
+  <Card title="Workload Identity Federation" image="https://platform.claude.com/docs/images/authentication/workload-identity-federation.svg" imageHeight={32} href="https://platform.claude.com/docs/id/manage-claude/workload-identity-federation">
+    Di CI atau di server atau klaster yang memiliki penyedia identitas
+
+    Dibatasi cakupannya ke satu workspace, sebagai akun layanan
+  </Card>
+
+  <Card title="App Attest" image="https://platform.claude.com/docs/images/authentication/app-attest.svg" imageHeight={32} href="https://platform.claude.com/docs/id/manage-claude/app-attest">
+    Di aplikasi iOS atau macOS
+
+    Menjangkau Messages dan penghitungan token di satu workspace
+  </Card>
+
+  <Card title="Kunci API pengembang" image="https://platform.claude.com/docs/images/authentication/developer-api-key.svg" imageHeight={32} href="https://platform.claude.com/docs/id/manage-claude/api-keys">
+    Di server tanpa penyedia identitas atau di alat yang meminta kunci
+
+    Menjangkau satu workspace atau beberapa
+  </Card>
+</CardGroup>
+
+Masuk melalui CLI, Workload Identity Federation, dan App Attest memberikan kode Anda token akses berumur pendek untuk satu workspace di organisasi Anda (lihat [Workspace](https://platform.claude.com/docs/id/manage-claude/workspaces)). Tidak ada kunci yang perlu dibuat, disalin, atau dirotasi.
+
+Dengan Workload Identity Federation, kode Anda bertindak sebagai akun layanan: identitas bernama di organisasi Anda yang bukan seseorang. Untuk informasi lebih lanjut, lihat [Akun layanan](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#service-accounts) di halaman Workload Identity Federation.
+
+Untuk aplikasi web, lihat [Aplikasi berbasis browser](https://platform.claude.com/docs/id/manage-claude/authentication#browser-based-applications) di halaman ini.
+
+Di platform cloud, gunakan kredensial platform tersebut:
+
+* [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws)
+* [Claude Models on Google Cloud](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/overview)
+* [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
+* [Claude di Amazon Bedrock (`bedrock-mantle`)](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), untuk Messages API di `/anthropic/v1/messages`
+* [Claude di Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), untuk API `InvokeModel` dan `Converse` serta untuk klien SDK seperti `AnthropicBedrock`
+
+## Masuk melalui CLI
+
+Di komputer Anda sendiri, Anda dapat masuk dengan CLI `ant` alih-alih membuat kunci.
+
+<Steps>
+  <Step title="Instal CLI">
+    <Tabs noDeepLinks>
+      <Tab title="Homebrew (macOS)">
+        ```bash
+        brew install anthropics/tap/ant
+        ```
+      </Tab>
+
+      <Tab title="curl (Linux/WSL)">
+        Untuk lingkungan Linux, unduh biner rilis secara langsung.
+
+        ```bash
+        VERSION=2.14.1
+        OS=$(uname -s | tr '[:upper:]' '[:lower:]')
+        case $(uname -m) in
+          x86_64) ARCH=amd64 ;;
+          aarch64) ARCH=arm64 ;;
+        esac
+        curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
+          | sudo tar -xz -C /usr/local/bin ant
+        ```
+
+        Anda dapat menemukan semua rilis di [halaman rilis GitHub](https://github.com/anthropics/anthropic-cli/releases).
+      </Tab>
+
+      <Tab title="go install">
+        Anda juga dapat menginstal CLI dari kode sumber menggunakan `go install`, yang memerlukan Go 1.26.10 atau yang lebih baru.
+
+        ```bash
+        go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
+        ```
+
+        `go install` menempatkan biner di `$(go env GOPATH)/bin`. Tambahkan direktori tersebut ke `PATH` Anda jika belum ada:
+
+        ```bash
+        export PATH="$PATH:$(go env GOPATH)/bin"
+        ```
+      </Tab>
+    </Tabs>
+
+    Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan langkah-langkah Linux. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
+  </Step>
+
+  <Step title="Masuk">
+    ```bash CLI
+    ant auth login
+    ```
+
+    Browser Anda akan terbuka. Saat pertama kali masuk, pilih organisasi jika Anda tergabung dalam lebih dari satu organisasi, lalu pilih workspace.
+  </Step>
+</Steps>
+
+CLI kemudian menyimpan token akses di komputer Anda untuk workspace yang Anda pilih. Cara kode Anda mengirim token bergantung pada alatnya:
+
+* **SDK dan CLI:** Keduanya menemukan token dengan sendirinya. Klien yang dibuat tanpa argumen akan menggunakannya (di Java, dengan `fromEnv()`).
+* **cURL:** Tambahkan `-H "Authorization: Bearer $(ant auth print-credentials --access-token)"` ke setiap permintaan. Setiap kali dijalankan, `ant auth print-credentials` memperbarui token terlebih dahulu jika token sudah kedaluwarsa atau akan segera kedaluwarsa. Untuk contohnya, lihat [Mengautentikasi permintaan curl dengan kredensial CLI](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/scripting#authenticate-curl-requests-with-cli-credentials) di halaman pembuatan skrip dan otomatisasi CLI.
+
+Jika `ant auth print-credentials` memperingatkan bahwa token tidak dapat diperbarui, jalankan `ant auth login` lagi.
+
+Jika kredensial lain juga diatur, lihat [Kredensial mana yang digunakan](https://platform.claude.com/docs/id/manage-claude/authentication#which-credential-is-used).
+
+Untuk berganti workspace atau organisasi, lihat [Opsi autentikasi CLI](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication). Halaman tersebut juga membahas cara masuk di komputer tanpa browser.
 
 ## Workload Identity Federation
 
-“Workload Identity Federation” (federasi identitas workload), atau WIF, memungkinkan workload melakukan autentikasi dengan token identitas berumur pendek yang diterbitkan oleh “identity provider” (penyedia identitas), atau IdP, yang sudah Anda percayai. IdP tersebut mencakup AWS IAM, Google Cloud, dan penerbit OIDC apa pun yang sesuai standar (seperti GitHub Actions, akun layanan Kubernetes, SPIFFE, Microsoft Entra ID, atau Okta). Workload menukarkan JWT yang diterbitkan IdP-nya di `POST /v1/oauth/token` dengan token akses Claude API berumur pendek, dan SDK memperbarui token tersebut secara otomatis sebelum kedaluwarsa. Tidak ada string `sk-ant-api...` yang perlu dibuat, didistribusikan, atau dirotasi.
+“Workload Identity Federation” (federasi identitas workload), atau WIF, memungkinkan kode di CI, di server, atau di klaster memanggil API tanpa rahasia yang disimpan. WIF memerlukan “identity provider” (penyedia identitas): layanan yang memberikan workload Anda token bertanda tangan yang menyatakan identitasnya. GitHub Actions, AWS, Google Cloud, dan Kubernetes semuanya melakukan ini, dan banyak platform menyebut token ini sebagai token OIDC. Untuk cara WIF menggunakan token ini, lihat halaman [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation).
 
-Federasi menghilangkan kunci Claude API berumur panjang dari lingkungan Anda, yang membatasi kerusakan yang dapat ditimbulkan oleh kredensial yang bocor dan memungkinkan Anda mengelola akses dengan kontrol IdP yang sama yang sudah Anda gunakan untuk sumber daya cloud. Federasi, dengan sendirinya, tidak menjamin keamanan end-to-end: rantai kepercayaan hanya sekuat konfigurasi penyedia identitas Anda, dan rahasia berumur panjang satu langkah lebih awal dalam rantai tersebut (misalnya, kredensial cloud statis yang dapat membuat token IdP) masih dapat melemahkannya. Padukan federasi dengan kontrol penyedia Anda, seperti daftar IP yang diizinkan, MFA, dan pencatatan audit.
+Jika host Anda tidak memberikan token semacam itu kepada kode Anda, gunakan [kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys).
 
-Untuk mengonfigurasi federasi, Anda membuat tiga sumber daya di Claude Console (akun layanan, penerbit federasi, dan aturan federasi) lalu mengarahkan SDK Anda ke aturan tersebut. Lihat [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation) untuk panduan pengaturan lengkap.
+Admin organisasi menyiapkan WIF di Claude Console. Untuk menyiapkannya, ikuti panduan untuk penyedia identitas Anda, seperti [Menggunakan WIF dengan GitHub Actions](https://platform.claude.com/docs/id/manage-claude/wif-providers/github-actions). Untuk penyedia lainnya, lihat [Penyedia identitas](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#identity-providers). Untuk fungsi setiap bagian penyiapan, lihat [Menyiapkan federasi](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#set-up-federation).
 
 ## App Attest
 
-App Attest mengautentikasi aplikasi iOS dan macOS yang memanggil Claude API langsung dari perangkat. Setiap instalasi membuktikan bahwa ia adalah build asli dan tidak dimodifikasi dari aplikasi yang Anda daftarkan di Claude Console, menggunakan layanan App Attest dari Apple. Anthropic kemudian menerbitkan token akses berumur pendek untuk perangkat tersebut yang menagihkan penggunaan ke workspace Anda. Token dibatasi cakupannya ke workspace Anda, kedaluwarsa setelah 1 jam, dan hanya mengotorisasi panggilan [Messages API](https://platform.claude.com/docs/id/api/messages/create).
+App Attest memungkinkan aplikasi iOS atau macOS memanggil Claude langsung dari perangkat, tanpa kunci di dalam aplikasi.
 
-Untuk mendaftarkan aplikasi Anda dan mendapatkan client ID, lihat [App Attest untuk aplikasi iOS dan macOS](https://platform.claude.com/docs/id/manage-claude/app-attest).
+Untuk mendaftarkan aplikasi Anda dan mempelajari cara kerja App Attest, lihat [App Attest untuk aplikasi iOS dan macOS](https://platform.claude.com/docs/id/manage-claude/app-attest).
 
-## Langkah selanjutnya
+## Kunci API
 
-<CardGroup cols={2}>
-  <Card title="Siapkan Workload Identity Federation" icon="lock" href="https://platform.claude.com/docs/id/manage-claude/workload-identity-federation">
-    Konfigurasikan penerbit, aturan, dan akun layanan, lalu tukar token
-  </Card>
+Kunci API adalah rahasia yang Anda buat dan kirim bersama setiap permintaan.
 
-  <Card title="Panduan penyedia identitas" icon="cloud" href="https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#identity-providers">
-    Panduan langkah demi langkah untuk AWS, Google Cloud, Azure, GitHub Actions, Kubernetes, SPIFFE, dan Okta
-  </Card>
+Ada dua jenis kunci API, masing-masing dinamai berdasarkan tugas utamanya:
 
-  <Card title="Referensi WIF" icon="book" href="https://platform.claude.com/docs/id/manage-claude/wif-reference">
-    Variabel lingkungan, aturan validasi, konfigurasi profil, dan referensi kesalahan
-  </Card>
+| Kunci | Digunakan dengan |
+| ----- | ----- |
+| **Kunci API pengembang** | API yang memanggil Claude, seperti Messages, Files, dan Managed Agents |
+| **Kunci Admin API** | API yang mengelola dan membuat laporan tentang organisasi, seperti [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) dan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) |
 
-  <Card title="App Attest untuk aplikasi iOS dan macOS" icon="fingerprint" href="https://platform.claude.com/docs/id/manage-claude/app-attest">
-    Biarkan instalasi asli aplikasi Anda memanggil Claude API tanpa mengirimkan kunci API
-  </Card>
+Kunci Admin API tidak dapat memanggil Claude. Claude Console menyebut kunci API pengembang sebagai “API key” (kunci API) dan mencantumkan kunci-kunci ini di halaman **Kunci API**.
 
-  <Card title="SDK klien" icon="code" href="https://platform.claude.com/docs/id/cli-sdks-libraries/overview">
-    Python, TypeScript, C#, Go, Java, PHP, Ruby, dan CLI
-  </Card>
-</CardGroup>
+Untuk membuat kunci API pengembang, lihat [Dapatkan kunci API Claude Anda](https://platform.claude.com/docs/id/get-api-key). Untuk jenis-jenis kunci API pengembang, seperti kunci pribadi dan kunci akun layanan, serta cara mengirimkannya, lihat [Kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys).
+
+## Kredensial mana yang digunakan
+
+Jika `ANTHROPIC_API_KEY` diatur, SDK dan CLI akan menggunakannya dan tidak mencari kredensial masuk melalui CLI atau Workload Identity Federation. Kredensial yang diteruskan kode Anda ke SDK didahulukan daripada variabel tersebut.
+
+Untuk berhenti menggunakan kunci, ikuti langkah-langkah berikut:
+
+1. Hapus pengaturan `ANTHROPIC_API_KEY` di mana pun kode Anda berjalan.
+2. Untuk memeriksa kredensial mana yang sekarang digunakan CLI, jalankan `ant auth status` (lihat [Periksa status autentikasi](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#check-authentication-status) di halaman opsi autentikasi CLI).
+
+Untuk urutan semua kredensial, termasuk `ANTHROPIC_AUTH_TOKEN` dan kredensial yang diteruskan dalam kode, lihat [Prioritas kredensial](https://platform.claude.com/docs/id/manage-claude/wif-reference#credential-precedence) di halaman referensi WIF.
+
+## Aplikasi berbasis browser
+
+Panggil Claude API dari back end Anda sendiri, bukan dari kode yang berjalan di browser pengguna Anda. Siapa pun yang menggunakan halaman web dapat membaca kredensial di dalam kode halaman tersebut. Biasanya, front end web Anda memanggil back end Anda, yang menyimpan kredensial tersebut dan memanggil Claude API.
+
+### Permintaan yang dikirim dari browser
+
+Permintaan yang dikirim langsung dari browser adalah permintaan “cross-origin” (lintas asal), atau CORS. API hanya menerima permintaan tersebut jika permintaan itu menyertakan header `anthropic-dangerous-direct-browser-access: true`. TypeScript SDK mengirim header ini saat Anda mengatur `dangerouslyAllowBrowser` ke `true`. Untuk kasus di mana mengekspos kunci dengan cara ini dapat diterima, lihat [Dukungan runtime](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript#runtime-support) dalam panduan TypeScript SDK.
+
+Beberapa pengaturan organisasi dan workspace memblokir permintaan browser, bahkan dengan header tersebut. Pengaturan ini mencakup hal-hal berikut:
+
+* [“Zero data retention” (retensi data nol), atau ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope)
+* [Kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek) yang terpasang pada workspace
+
+Tidak ada pengaturan Claude Console yang dapat mengesampingkan pemblokiran ini. Untuk permintaan yang diblokir, API mengembalikan 401 `authentication_error`, meskipun kredensial tersebut valid. Pesan kesalahannya diawali dengan `CORS requests are not allowed for this Organization`.
+
+Aturan header `anthropic-dangerous-direct-browser-access` dan pemblokiran tersebut hanya berlaku untuk permintaan yang menyertakan header `Origin`. Browser menambahkan header tersebut, dan klien HTTP sisi server biasanya tidak.
+
+Jika back end Anda meneruskan permintaan yang berasal dari browser, buat back end Anda membuat permintaan baru ke Claude API. Permintaan yang diteruskan apa adanya tetap membawa header `Origin` dari browser, sehingga API memperlakukannya sebagai permintaan dari browser.

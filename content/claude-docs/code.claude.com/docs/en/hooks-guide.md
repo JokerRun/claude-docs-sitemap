@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/hooks-guide
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 603ffb7d10e9009bda884cf1db11d9b587ea583c03ceccc85525411e408b8bc5
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 21112b93f2403bfb06a5f551788e7bfa475fecc852dbfd84ded1f4bc8628631a
 ---
 
 > ## Documentation Index
@@ -779,7 +779,15 @@ The tabs below show a few more matchers on different event types.
 
 The `if` field uses [permission rule syntax](https://code.claude.com/docs/en/permissions.md) to filter hooks by tool name and arguments together.
 
-For example, this configuration runs a hook only when Claude uses `git` commands rather than all Bash commands:
+Add a pattern in parentheses, such as `Bash(git *)`, after these tool names:
+
+* **`Bash`, `PowerShell`, [`Monitor`](https://code.claude.com/docs/en/hooks#match-monitor-commands)**: matches the command
+* **`Read`, `Edit`, `Write`, `NotebookEdit`**: matches the file path. To cover `Edit` and `Write`, use two handlers: `"Edit(*.ts)"` and `"Write(*.ts)"`
+* **`Grep`, `Glob`**: matches the call's `pattern` argument
+
+For other tools, use the tool's full name alone and check the input in your script.
+
+The following configuration runs a hook when Claude uses `git` commands:
 
 ```json theme={null}
 {
@@ -812,7 +820,7 @@ Whether your hook command runs depends on the shape of your `if` pattern and the
 
 When Claude Code can't split the Bash input into subcommands, it runs your hook regardless of the pattern. The [Bash matching table](https://code.claude.com/docs/en/hooks.md#bash-if-matching) covers the command shapes Claude Code can and can't narrow by subcommand. Because the filter is best-effort, use the [permission system](https://code.claude.com/docs/en/permissions.md) rather than a hook to enforce a hard allow or deny.
 
-The `if` field accepts the same patterns as permission rules: `"Bash(git *)"`, `"Edit(*.ts)"`, and so on. To match multiple tool names, use separate handlers each with its own `if` value, or match at the `matcher` level where pipe alternation is supported.
+To match multiple tool names, use separate handlers each with its own `if` value, or match at the `matcher` level where pipe alternation is supported.
 
 > [!NOTE]
 >
@@ -844,7 +852,7 @@ For decisions that require judgment rather than deterministic rules, use `type: 
 
 The model's only job is to return its decision as JSON:
 
-* `"ok": true`: the action proceeds
+* `"ok": true`: the action passes this hook
 * `"ok": false`: what happens depends on the event:
   * `Stop` and `SubagentStop`: the `reason` is fed back to Claude so it keeps working, unless the response also sets `"impossible": true` to mark the condition as one that can never be satisfied, in which case Claude Code allows the stop and the turn ends
   * `PreToolUse`: the tool call is denied; by default the turn ends and the deny `reason` appears in the chat as a warning line. Set `continueOnBlock: true` on the hook to instead return the `reason` to Claude as the tool error, so it can adjust and continue

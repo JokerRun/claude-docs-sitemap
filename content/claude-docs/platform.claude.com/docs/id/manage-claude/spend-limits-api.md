@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/spend-limits-api
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: c9c7c896aabc1621d5d7fe75200dfbe58bf4290b3e33889214c522595513ee72
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 035f86b76384364006afd071705cee105a4f3420439f55fbe3b5d3851c6a0e8c
 ---
 
 ---
@@ -16,10 +16,12 @@ Spend Limits API memungkinkan Anda menetapkan “spend limit” (batas pengeluar
 Untuk *pelaporan* penggunaan dan biaya per pengguna dan per rentang waktu, lihat [API Analitik](https://platform.claude.com/docs/id/manage-claude/analytics-api) atau [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api).
 
 <Check>
-  **Diperlukan kunci Admin API dengan cakupan**
+  **Diperlukan kunci Admin API Enterprise**
 
-  Endpoint ini memerlukan kunci Admin API dengan “scope” (cakupan) `read:spend_limits` (untuk endpoint `GET`) atau cakupan `write:spend_limits` (untuk endpoint `POST` dan `DELETE`). Lihat [Membuat kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization) untuk mengetahui di mana pemilik utama Anda membuatnya dan cakupan mana yang harus dipilih. Sertakan kunci tersebut di header `x-api-key` pada setiap permintaan, bersama dengan header [`anthropic-version`](https://platform.claude.com/docs/id/api/versioning).
+  Endpoint ini memerlukan kunci Admin API Enterprise. Endpoint `GET` memerlukan “scope” (cakupan) `read:spend_limits`, dan endpoint `POST` serta `DELETE` memerlukan cakupan `write:spend_limits`.
 </Check>
+
+Pemilik utama Anda membuat kunci tersebut di claude.ai dan memilih cakupannya. Lihat [Membuat kunci untuk organisasi Claude Enterprise](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization) di halaman kunci dan token Admin API. Dalam permintaan cURL, sertakan kunci tersebut di header `x-api-key`, bersama dengan header `anthropic-version` ([Versi API](https://platform.claude.com/docs/id/api/versioning)).
 
 <Note>
   Spend Limits API hanya tersedia untuk organisasi Claude Enterprise. API ini tidak tersedia untuk organisasi Claude Platform (Claude Console).
@@ -32,14 +34,14 @@ API ini menyediakan delapan endpoint pada dua sumber daya:
 | Sumber daya | Endpoint | Digunakan untuk |
 | ----- | ----- | ----- |
 | **Batas pengeluaran** | `GET /v1/organizations/spend_limits/effective`<br />`GET /v1/organizations/spend_limits/{spend_limit_id}`<br />`POST /v1/organizations/spend_limits`<br />`DELETE /v1/organizations/spend_limits/{spend_limit_id}` | Membaca batas pengeluaran efektif setiap anggota dan pengeluaran periode berjalan; menetapkan atau menghapus override per pengguna. |
-| **Permintaan kenaikan batas pengeluaran** | `GET /v1/organizations/spend_limit_increase_requests`<br />`GET /v1/organizations/spend_limit_increase_requests/{id}`<br />`POST /v1/organizations/spend_limit_increase_requests/{id}/approve`<br />`POST /v1/organizations/spend_limit_increase_requests/{id}/deny` | Mendaftar permintaan anggota untuk batas pengeluaran yang lebih tinggi, beserta konteks yang diperlukan untuk memutuskan; menyetujui atau menolak setiap permintaan. |
+| **Permintaan kenaikan batas pengeluaran** | `GET /v1/organizations/spend_limit_increase_requests`<br />`GET /v1/organizations/spend_limit_increase_requests/{id}`<br />`POST /v1/organizations/spend_limit_increase_requests/{id}/approve`<br />`POST /v1/organizations/spend_limit_increase_requests/{id}/deny` | Menampilkan daftar permintaan anggota untuk batas pengeluaran yang lebih tinggi, beserta konteks yang diperlukan untuk memutuskan; menyetujui atau menolak setiap permintaan. |
 
 ## Prasyarat
 
 Organisasi Anda harus menggunakan paket Claude Enterprise. Lihat [How am I billed for my Enterprise plan?](https://support.claude.com/en/articles/11526368) untuk mengetahui apakah paket Anda berbasis penggunaan atau berbasis kursi.
 
 * **Paket Enterprise berbasis penggunaan:** Anda tidak perlu menyiapkan [kredit penggunaan](https://support.claude.com/en/articles/12005970).
-* **Paket Enterprise berbasis kursi:** Aktifkan kredit penggunaan di [pengaturan Organisasi claude.ai](https://claude.ai/admin-settings/usage). Tombol pengaturannya berlabel **Turn on usage credits** atau **Enable extra usage**. Untuk langkah-langkahnya, lihat [Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970). Jika Anda tidak dapat mengaktifkan tombol tersebut, mintalah bantuan kepada pemilik utama Anda, pemilik organisasi, atau tim akun Anthropic Anda.
+* **Paket Enterprise berbasis kursi:** Aktifkan kredit penggunaan di [Pengaturan organisasi claude.ai](https://claude.ai/admin-settings/usage). Tombol pengaturannya berlabel **Turn on usage credits** atau **Enable extra usage**. Untuk langkah-langkahnya, lihat [Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970). Jika Anda tidak dapat mengaktifkan tombol tersebut, mintalah bantuan kepada pemilik utama Anda, pemilik organisasi, atau tim akun Anthropic Anda.
 
 SDK menyediakan endpoint ini di bawah `client.beta.organization.spend_limits` (typescript: `client.beta.organization.spendLimits`; csharp, go: `client.Beta.Organization.SpendLimits`; java: `client.beta().organization().spendLimits()`; php: `$client->beta->organization->spendLimits`), dan CLI `ant` di bawah `ant beta:organization:spend-limits`. Keduanya mengirimkan header `anthropic-version` untuk Anda. Contoh-contoh membaca kunci Admin API dari variabel lingkungan `ANTHROPIC_API_KEY`. SDK dan CLI mengambil halaman berikutnya untuk Anda saat Anda menelusuri hasil, sehingga `limit` menetapkan ukuran halaman, bukan total (lihat [Paginasi](https://platform.claude.com/docs/id/manage-claude/spend-limits-api#pagination)).
 
@@ -206,7 +208,7 @@ Sebuah **spend limit increase request** (permintaan kenaikan batas pengeluaran) 
 | Status | Arti |
 | ----- | ----- |
 | `pending` | Menunggu tindakan admin. Permintaan biasanya membawa `spend_summary` langsung sehingga Anda dapat melihat batas pengeluaran efektif anggota saat ini dan pengeluaran periode berjalan saat mengambil keputusan; `spend_summary` mungkin bernilai `null` jika tidak dapat dihitung. |
-| `approved` | Permintaan diselesaikan dengan persetujuan: baik admin menyetujuinya secara eksplisit, tindakan admin lain menaikkan batas pengeluaran anggota, atau dukungan Anthropic menaikkan batas pengeluaran atas nama organisasi. `spend_summary` bernilai `null`. |
+| `approved` | Permintaan diselesaikan dengan persetujuan: baik admin menyetujuinya secara eksplisit, tindakan lain oleh admin menaikkan batas pengeluaran anggota, atau dukungan Anthropic menaikkan batas pengeluaran atas nama organisasi. `spend_summary` bernilai `null`. |
 | `denied` | Admin menolak. `spend_summary` bernilai `null`. Anggota dapat langsung mengirim permintaan baru; hanya permintaan `pending` yang memblokir permintaan baru. Admin tetap dapat menaikkan batas pengeluaran anggota secara langsung kapan saja. |
 
 Baik `approved` maupun `denied` bersifat terminal. Seorang anggota memiliki paling banyak satu permintaan `pending` pada satu waktu.
@@ -227,7 +229,7 @@ Kedelapan endpoint berbagi satu “rate limit” (batas laju) per organisasi seb
 
 `GET /v1/organizations/spend_limits/effective` dan `GET /v1/organizations/spend_limit_increase_requests` dipaginasi dengan **kursor opaque**. Permintaan pertama mengembalikan hingga `limit` baris ditambah kursor `next_page`; teruskan kursor tersebut tanpa perubahan sebagai parameter `page` pada permintaan berikutnya, dan ulangi hingga `next_page` bernilai `null`.
 
-**Jangan mengubah parameter query di tengah urutan.** Cursor terikat pada filter yang menerbitkannya. Jika Anda mengubah `user_ids[]`, `period[]`, `status[]`, atau `actor_ids[]` dan meneruskan cursor lama, Anda akan mendapatkan 400 dengan *“cursor does not match current query parameters”*. Mulailah urutan baru dari halaman pertama.
+**Jangan mengubah parameter query di tengah urutan.** Kursor terikat pada filter yang menerbitkannya. Jika Anda mengubah `user_ids[]`, `period[]`, `status[]`, atau `actor_ids[]` dan meneruskan kursor lama, Anda akan mendapatkan 400 dengan *“cursor does not match current query parameters”*. Mulailah urutan baru dari halaman pertama.
 
 ## Serialisasi parameter daftar
 
@@ -243,11 +245,11 @@ Respons error mengikuti bentuk standar yang didokumentasikan di [Error Claude AP
 
 ## Batas pengeluaran
 
-### Mendaftar batas pengeluaran efektif setiap anggota
+### Menampilkan daftar batas pengeluaran efektif setiap anggota
 
 `GET /v1/organizations/spend_limits/effective` mengembalikan satu baris per anggota saat ini, yang mencerminkan batas pengeluaran efektif setiap anggota, `source`-nya dalam hierarki cakupan, dan `period_to_date_spend` mereka. Memerlukan cakupan `read:spend_limits`.
 
-Untuk detail parameter lengkap dan skema respons, lihat [Mendaftar batas pengeluaran efektif](https://platform.claude.com/docs/id/api/beta/organization/spend_limits/effective/list) di referensi API.
+Untuk detail parameter lengkap dan skema respons, lihat [Menampilkan daftar batas pengeluaran efektif](https://platform.claude.com/docs/id/api/beta/organization/spend_limits/effective/list) di referensi API.
 
 <CodeGroup>
   ```bash cURL
@@ -647,7 +649,7 @@ Untuk detail parameter lengkap dan skema respons, lihat [Membuat batas pengeluar
 
 ### Menghapus override per pengguna
 
-`DELETE /v1/organizations/spend_limits/{spend_limit_id}` menghapus override per pengguna, setelah itu anggota kembali ke default tingkat kursi, grup, atau organisasi yang diwarisi. Baris tingkat seat-tier, grup, dan organisasi tidak dapat dihapus melalui endpoint ini. Memerlukan cakupan `write:spend_limits`.
+`DELETE /v1/organizations/spend_limits/{spend_limit_id}` menghapus override per pengguna, setelah itu anggota kembali ke default tingkat seat-tier, grup, atau organisasi yang diwarisi. Baris tingkat seat-tier, grup, dan organisasi tidak dapat dihapus melalui endpoint ini. Memerlukan cakupan `write:spend_limits`.
 
 Untuk detail parameter lengkap dan skema respons, lihat [Menghapus batas pengeluaran](https://platform.claude.com/docs/id/api/beta/organization/spend_limits/delete) di referensi API.
 
@@ -732,11 +734,11 @@ Untuk detail parameter lengkap dan skema respons, lihat [Menghapus batas pengelu
 
 ## Permintaan kenaikan batas pengeluaran
 
-### Mendaftar permintaan kenaikan
+### Menampilkan daftar permintaan kenaikan
 
-`GET /v1/organizations/spend_limit_increase_requests` mendaftar permintaan, yang terbaru lebih dulu. Filter berdasarkan `status[]` (`pending`, `approved`, `denied`) dan `actor_ids[]`. Daftar ini mengecualikan permintaan yang pemohonnya bukan lagi anggota organisasi. Memerlukan cakupan `read:spend_limits`.
+`GET /v1/organizations/spend_limit_increase_requests` menampilkan daftar permintaan, yang terbaru lebih dulu. Filter berdasarkan `status[]` (`pending`, `approved`, `denied`) dan `actor_ids[]`. Daftar ini mengecualikan permintaan yang pemohonnya bukan lagi anggota organisasi. Memerlukan cakupan `read:spend_limits`.
 
-Untuk detail parameter lengkap dan skema respons, lihat [Mendaftar permintaan kenaikan batas pengeluaran](https://platform.claude.com/docs/id/api/beta/organization/spend_limits/increase_requests/list) di referensi API.
+Untuk detail parameter lengkap dan skema respons, lihat [Menampilkan daftar permintaan kenaikan batas pengeluaran](https://platform.claude.com/docs/id/api/beta/organization/spend_limits/increase_requests/list) di referensi API.
 
 <CodeGroup>
   ```bash cURL
@@ -1192,9 +1194,13 @@ Untuk detail parameter lengkap dan skema respons, lihat [Menolak permintaan kena
 
 ## Contoh alur kerja
 
-Beberapa alur kerja ini menggabungkan Spend Limits API dengan endpoint biaya dari [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api). Endpoint biaya dirancang untuk pelaporan pengeluaran seluruh organisasi dalam rentang tanggal. `GET /spend_limits/effective` mengembalikan batas yang saat ini berlaku untuk setiap anggota. Mulailah penyisiran dengan endpoint biaya untuk menemukan anggota mana yang perlu dilihat, lalu baca batas mereka saat ini dengan `/effective`.
+Beberapa alur kerja ini menggabungkan Spend Limits API dengan endpoint biaya dari [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api). Endpoint biaya melaporkan pengeluaran organisasi Anda dalam rentang tanggal dan dapat mengelompokkannya berdasarkan anggota. Mulailah dari sana untuk menemukan anggota mana yang perlu dilihat. Kemudian, baca batas pengeluaran yang berlaku untuk masing-masing anggota tersebut dengan `GET /v1/organizations/spend_limits/effective`.
 
-Endpoint Spend Limits memerlukan cakupan `spend_limits` dan endpoint biaya memerlukan `read:analytics`. Contoh-contoh menggunakan satu kunci Admin API yang memiliki cakupan dari setiap API yang dipanggil. Pemilik utama [memilih cakupan ini saat membuat kunci](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#choose-scopes-for-a-claude-enterprise-key). Semua nilai moneter pada keduanya adalah string desimal dalam satuan minor (sen). Kedua API dipaginasi dengan kursor opaque. Tetapkan `limit` secara eksplisit dan telusuri `next_page` hingga bernilai `null` untuk mencakup seluruh organisasi.
+Endpoint biaya juga memerlukan `read:analytics`. Contoh-contoh menggunakan satu kunci Admin API yang memiliki cakupan dari setiap API yang dipanggil. Pemilik utama [memilih cakupan ini saat membuat kunci](https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes#choose-scopes-for-a-claude-enterprise-key).
+
+Semua nilai moneter pada kedua API adalah string desimal dalam satuan minor, seperti sen. Lihat [Jumlah dan mata uang](https://platform.claude.com/docs/id/manage-claude/spend-limits-api#amounts-and-currency).
+
+Kedua API dipaginasi dengan kursor opaque. Tetapkan `limit` secara eksplisit dan telusuri setiap halaman untuk mencakup seluruh organisasi. Untuk endpoint Spend Limits, lihat [Paginasi](https://platform.claude.com/docs/id/manage-claude/spend-limits-api#pagination).
 
 ### Mengotomatiskan alur peninjauan permintaan kenaikan
 
@@ -1611,7 +1617,7 @@ Temukan anggota yang mendekati batas mereka sehingga Anda dapat menaikkannya seb
      ```
    </CodeGroup>
 
-   Setiap baris berisi `group.actor.user_id`, `group.actor.email_address`, dan `cost.amount` (pengeluaran anggota dalam sen). Telusuri `next_page` untuk mencakup seluruh organisasi.
+   Setiap baris berisi `group.actor.user_id`, `group.actor.email_address`, dan `cost.amount` (pengeluaran anggota dalam satuan minor dari `cost.currency` baris tersebut, seperti sen).
 
 2. Untuk pembelanja teratas (atau semua orang di atas ambang dolar), ambil batas efektif dalam batch:
 
@@ -1957,7 +1963,7 @@ Munculkan anggota yang pengeluarannya melonjak dari minggu ke minggu.
      ```
    </CodeGroup>
 
-   Dengan `time_bucket_width` ditetapkan, setiap anggota mencakup satu baris untuk setiap hari yang memiliki penggunaan. Telusuri halaman melalui `next_page` untuk mengumpulkan seluruh rangkaian data setiap anggota.
+   Dengan `time_bucket_width` ditetapkan, setiap anggota memiliki satu baris untuk setiap hari yang memiliki penggunaan. Telusuri setiap halaman untuk mengumpulkan seluruh rangkaian data setiap anggota.
 
 2. Kelompokkan baris berdasarkan `group.actor.user_id`. Untuk setiap anggota, jumlahkan 7 hari terbaru dan 7 hari sebelumnya. Tandai anggota yang minggu terbarunya melebihi minggu sebelumnya sebesar kelipatan yang Anda pilih (misalnya, tiga kali). Biaya untuk hari-hari terbaru masih dapat berubah. Untuk perbandingan yang dapat diulang, tetapkan `ending_at` pada atau sebelum `data_refreshed_at` yang sudah Anda lihat (lihat [Kesegaran data](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#data-freshness)).
 
@@ -1965,7 +1971,7 @@ Munculkan anggota yang pengeluarannya melonjak dari minggu ke minggu.
 
 ### Menaikkan sementara batas pengeluaran anggota selama insiden
 
-Berikan ruang bagi penanggap insiden untuk bekerja selama insiden masih terbuka: naikkan batas pengeluaran mereka saat insiden dimulai, dan kembalikan setelah insiden ditutup. Batasi kenaikan ini berdasarkan sistem manajemen insiden Anda, misalnya, dengan mewajibkan ID insiden aktif yang menugaskan anggota tersebut.
+Berikan ruang bagi penanggap insiden untuk bekerja selama insiden masih terbuka: naikkan batas pengeluaran mereka saat insiden dimulai, dan kembalikan setelah insiden ditutup. Batasi kenaikan ini berdasarkan sistem manajemen insiden Anda, misalnya, dengan mewajibkan ID insiden aktif tempat anggota tersebut ditugaskan.
 
 1. Baca batas anggota saat ini, dan catat untuk rollback:
 
@@ -2372,11 +2378,11 @@ Berikan ruang bagi penanggap insiden untuk bekerja selama insiden masih terbuka:
 
 Tidak. `POST /v1/organizations/spend_limits` menulis override tetapi membiarkan permintaan pending tidak tersentuh. Gunakan `POST /v1/organizations/spend_limit_increase_requests/{id}/approve` untuk menyelesaikan permintaan dan menulis override dalam satu panggilan.
 
-### Apa yang terjadi ketika saya menghapus override per pengguna?
+### Apa yang terjadi ketika Anda menghapus override per pengguna?
 
 Anggota kembali ke apa pun yang akan mereka warisi dari hierarki: default grup, seat-tier, atau organisasi mereka. Jika tidak ada default di tingkat mana pun, anggota tersebut tanpa batas.
 
-### Dapatkah saya menetapkan default seat-tier atau seluruh organisasi melalui API ini?
+### Dapatkah Anda menetapkan default seat-tier atau seluruh organisasi melalui API ini?
 
 Tidak. Hanya override per pengguna yang dapat ditulis melalui API ini. Default tingkat seat-tier, grup, dan organisasi dikonfigurasi di pengaturan Organisasi claude.ai.
 

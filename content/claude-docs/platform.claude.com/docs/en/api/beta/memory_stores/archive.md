@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/archive
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: ac80470f03462cf68af781adbccd279f6d596d0073c5c6f97befe63a30ad0cff
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 752b141b39fc7a0e0ea8f32b8509e642ac021ec38a34573e12cd2126822f9e8f
 ---
 
 ---
@@ -133,6 +133,8 @@ Archive a Memory Store
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

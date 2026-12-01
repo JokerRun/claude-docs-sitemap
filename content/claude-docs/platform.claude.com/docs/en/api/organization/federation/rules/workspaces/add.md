@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/federation/rules/workspaces/add
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: e18ffabdcac01ba7c040ef7817019dfd302acfb36562d4322bb813deae61010f
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 1b6ae99d8e3658d731302e8919d22e902e2ab56c916e2c15f133abf2f3cd5602
 ---
 
 ---
@@ -95,7 +95,7 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }'
 ```
 

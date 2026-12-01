@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/update
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 7457dc8843d1c976599df69fd625f8927edb0fb1f610fbb7ff2ba0eee96abdb3
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 9edff91aada1cab3ef1ee1a0d1243b5f46987cc33304f76146ebca9e08e36fcc
 ---
 
 ---
@@ -131,6 +131,8 @@ Update Agent
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

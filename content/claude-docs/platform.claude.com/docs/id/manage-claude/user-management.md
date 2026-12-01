@@ -1,26 +1,26 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-management
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 40d8a31be57b2016268dd829060a0443f6c2ae6f54b715ec8646b747076d1592
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 1d37b600e4c271ba423e8956a2b654db6a3545a4d76076669249f18c0c8c4e48
 ---
 
 ---
 title: Manajemen pengguna
 url: https://platform.claude.com/docs/id/manage-claude/user-management
-description: "Kelola orang-orang di organisasi Claude Enterprise Anda dengan Admin API: daftarkan anggota dan ubah peran, kirim dan tarik undangan, kelola grup, dan baca peran kustom."
+description: "Kelola orang-orang di organisasi Claude Enterprise Anda dengan Admin API: tampilkan daftar anggota dan ubah peran, kirim dan tarik undangan, kelola grup, dan baca peran kustom."
 ---
 
-Halaman ini membahas pengelolaan orang-orang di organisasi **Claude Enterprise** (claude.ai) Anda secara terprogram, menggunakan [Admin API](https://platform.claude.com/docs/id/api/beta/organization):
+Halaman ini membahas pengelolaan orang-orang di organisasi **Claude Enterprise** (claude.ai) Anda secara terprogram, menggunakan [endpoint Admin API](https://platform.claude.com/docs/id/api/beta/organization):
 
 * Mencantumkan anggota dan mencarinya berdasarkan alamat email
 * Mengubah peran anggota
-* Menghapus anggota, atau mengeluarkan mereka dari semua sesi di mana pun tanpa menghapus mereka (beta)
+* Menghapus anggota atau mengeluarkan mereka dari semua sesi di mana pun tanpa menghapus mereka (dalam beta)
 * Mengirim dan menarik kembali undangan
 * Mengelola grup enterprise Anda beserta keanggotaannya
 * Membaca peran kustom organisasi Anda
 
-Untuk organisasi Claude Console (Claude Platform), lihat [panduan Admin API untuk Claude Console](https://platform.claude.com/docs/id/manage-claude/admin-api).
+Untuk organisasi Claude Console (Claude Platform), lihat halaman [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api).
 
 ## Endpoint mana yang dapat digunakan organisasi Anda?
 
@@ -28,21 +28,32 @@ Admin API adalah satu set endpoint di bawah `https://api.anthropic.com/v1/organi
 
 | Endpoint | Claude Console (Claude Platform) | Claude Enterprise (claude.ai) |
 | ----- | ----- | ----- |
-| [Anggota](https://platform.claude.com/docs/id/manage-claude/user-management#members) dan [undangan](https://platform.claude.com/docs/id/manage-claude/user-management#invites) | Tersedia; lihat [panduan Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) | Tersedia (halaman ini) |
+| [Anggota](https://platform.claude.com/docs/id/manage-claude/user-management#members) dan [undangan](https://platform.claude.com/docs/id/manage-claude/user-management#invites) | Tersedia; lihat halaman [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) | Tersedia (halaman ini) |
 | [Grup](https://platform.claude.com/docs/id/manage-claude/user-management#groups) | Tidak tersedia | Tersedia (halaman ini) |
 | [Peran kustom](https://platform.claude.com/docs/id/manage-claude/user-management#custom-roles) | Tidak tersedia | Tersedia, hanya-baca (halaman ini) |
 | [Plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api) dan [Claude Tag](https://platform.claude.com/docs/id/manage-claude/claude-tag-api) | Tidak tersedia | Tersedia dalam beta |
 | [Batas pengeluaran](https://platform.claude.com/docs/id/manage-claude/spend-limits-api) | Tidak tersedia | Tersedia |
 | Laporan penggunaan dan biaya | Tersedia; lihat [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) | Tersedia melalui [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) dan [Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api) |
-| [Workspace](https://platform.claude.com/docs/id/manage-claude/workspaces), [kunci API](https://platform.claude.com/docs/id/manage-claude/admin-api#api-keys), [batas laju](https://platform.claude.com/docs/id/manage-claude/rate-limits-api), dan endpoint lain dalam [panduan Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) | Tersedia | Tidak tersedia |
+| [Workspace](https://platform.claude.com/docs/id/manage-claude/workspaces), [kunci API](https://platform.claude.com/docs/id/manage-claude/admin-api#api-keys), [batas laju](https://platform.claude.com/docs/id/manage-claude/rate-limits-api), dan endpoint lain di halaman [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) | Tersedia | Tidak tersedia |
 
 Anggota dan undangan menggunakan endpoint yang sama untuk kedua jenis organisasi; halaman ini mendokumentasikan perilakunya di Claude Enterprise, termasuk [peran organisasi](https://platform.claude.com/docs/id/manage-claude/user-management#organization-roles) Claude Enterprise. Endpoint grup dan peran kustom hanya ada untuk Claude Enterprise.
 
 <Check>
-  **Memerlukan kunci Admin API dengan scope**
+  **Memerlukan kunci Admin API Enterprise**
 
-  Endpoint ini memerlukan kunci Admin API dengan scope yang sesuai dengan permintaan. Endpoint `GET` anggota dan undangan, serta semua endpoint peran kustom, memerlukan `read:members` (tidak ada scope peran terpisah). Endpoint `POST` dan `DELETE` anggota dan undangan memerlukan `write:members`. Endpoint `GET` grup memerlukan `read:rbac_groups`, dan endpoint `POST` dan `DELETE` grup memerlukan `write:rbac_groups`. Menetapkan peran `managed`, atau grup pada undangan, memerlukan `write:rbac_groups` selain `write:members`. Kunci yang membawa scope `read:org_audit` (scope hanya-baca untuk integrasi audit keamanan) juga dapat memanggil setiap endpoint `GET` di halaman ini dan endpoint baca [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api). Lihat [Membuat kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization) untuk mengetahui di mana membuatnya dan scope mana yang harus dipilih. Kirimkan kunci di header `x-api-key` pada setiap permintaan, bersama dengan header [`anthropic-version`](https://platform.claude.com/docs/id/api/versioning).
+  Untuk organisasi Claude Enterprise, endpoint ini memerlukan kunci Admin API Enterprise dengan scope yang sesuai dengan permintaan.
 </Check>
+
+Scope bergantung pada endpoint:
+
+* Endpoint `GET` anggota dan undangan memerlukan `read:members`, dan endpoint peran kustom menerimanya.
+* Endpoint `POST` dan `DELETE` anggota dan undangan memerlukan `write:members`.
+* Endpoint `GET` grup memerlukan `read:rbac_groups`.
+* Endpoint `POST` dan `DELETE` grup memerlukan `write:rbac_groups`.
+
+Kunci dengan scope hanya-baca `read:org_audit` juga dapat memanggil setiap endpoint `GET` di halaman ini. Lihat [Lintas beberapa API](https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes#across-several-apis) di halaman scope kunci Admin API Enterprise.
+
+Untuk mengetahui di mana membuat kunci, lihat [Membuat kunci untuk organisasi Claude Enterprise](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization) di halaman kunci dan token Admin API. Untuk mengetahui apa yang diizinkan setiap scope, lihat [Scope kunci Admin API Enterprise](https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes#admin-api-user-management). Dalam permintaan cURL, kirimkan kunci di header `x-api-key`, bersama dengan header `anthropic-version` ([Versi API](https://platform.claude.com/docs/id/api/versioning)).
 
 ## Ikhtisar
 
@@ -50,7 +61,7 @@ Halaman ini membahas lima sumber daya:
 
 | Sumber daya | Endpoint | Digunakan untuk |
 | ----- | ----- | ----- |
-| **Anggota** | `GET /v1/organizations/users`<br />`GET /v1/organizations/users/{user_id}`<br />`POST /v1/organizations/users/{user_id}`<br />`DELETE /v1/organizations/users/{user_id}`<br />`POST /v1/organizations/users/{user_id}/sign_out` (beta) | Mendaftar anggota organisasi atau mencari satu anggota berdasarkan email; mengubah peran anggota; menghapus anggota; mengeluarkan anggota dari semua sesi di mana pun. |
+| **Anggota** | `GET /v1/organizations/users`<br />`GET /v1/organizations/users/{user_id}`<br />`POST /v1/organizations/users/{user_id}`<br />`DELETE /v1/organizations/users/{user_id}`<br />`POST /v1/organizations/users/{user_id}/sign_out` (beta) | Menampilkan daftar anggota organisasi atau mencari satu anggota berdasarkan email; mengubah peran anggota; menghapus anggota; mengeluarkan anggota dari semua sesi di mana pun. |
 | **Undangan** | `POST /v1/organizations/invites`<br />`GET /v1/organizations/invites`<br />`GET /v1/organizations/invites/{invite_id}`<br />`DELETE /v1/organizations/invites/{invite_id}` | Mengundang seseorang ke organisasi, melacak status undangan, dan menariknya sebelum diterima. |
 | **Grup** | `GET /v1/organizations/rbac_groups`<br />`GET /v1/organizations/rbac_groups/{rbac_group_id}`<br />`POST /v1/organizations/rbac_groups`<br />`POST /v1/organizations/rbac_groups/{rbac_group_id}`<br />`DELETE /v1/organizations/rbac_groups/{rbac_group_id}` | Membaca grup enterprise Anda dan peran kustom yang terlampir pada masing-masing; membuat, mengganti nama, dan menghapus grup. |
 | **Anggota grup** | `GET /v1/organizations/rbac_groups/{rbac_group_id}/members`<br />`POST /v1/organizations/rbac_groups/{rbac_group_id}/members`<br />`DELETE /v1/organizations/rbac_groups/{rbac_group_id}/members/{user_id}` | Membaca anggota grup; menambah dan menghapus anggota. |
@@ -60,7 +71,7 @@ Peran kustom dan lampirannya ke grup dikelola di [pengaturan organisasi claude.a
 
 ## Mulai cepat
 
-Atur variabel lingkungan `ANTHROPIC_API_KEY` ke kunci Admin API Anda. Contoh-contoh di halaman ini membaca kunci dari variabel tersebut. SDK dan CLI `ant` mengirimkan header `Authorization` dan `anthropic-version` untuk Anda.
+Atur variabel lingkungan `ANTHROPIC_API_KEY` ke kunci Admin API Anda. Contoh-contoh di halaman ini membaca kunci dari variabel tersebut. SDK dan [CLI `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart) mengirimkan kunci dan header `anthropic-version` untuk Anda.
 
 Tampilkan daftar anggota organisasi, yang terbaru terlebih dahulu:
 
@@ -223,7 +234,7 @@ Respons error mengikuti bentuk standar yang didokumentasikan di [Error Claude AP
 
 ## Anggota
 
-### Mendaftar anggota
+### Menampilkan daftar anggota
 
 `GET /v1/organizations/users` mengembalikan anggota organisasi, yang paling baru ditambahkan terlebih dahulu. Filter berdasarkan `email` untuk mencari anggota tertentu; pencocokan tidak peka huruf besar/kecil dan menoleransi varian umum dari alamat yang sama (misalnya, `jane+hiring@example.com` cocok dengan `jane@example.com`). Memerlukan scope `read:members`.
 
@@ -625,7 +636,7 @@ Untuk detail parameter lengkap dan skema respons, lihat [Keluarkan pengguna](htt
 
 ### Mengeluarkan anggota dari semua sesi di mana saja
 
-`POST /v1/organizations/users/{user_id}/sign_out` mengeluarkan anggota dari Claude di setiap browser dan perangkat, tanpa menghapus mereka dari organisasi. Gunakan ini ketika perangkat anggota hilang atau dicuri, selama insiden keamanan, atau saat Anda menyelidiki sebuah akun sebelum memutuskan apakah akan menghapus anggota tersebut. Memerlukan scope `write:members`.
+`POST /v1/organizations/users/{user_id}/sign_out` mengeluarkan anggota dari sesi Claude mereka di setiap browser dan perangkat, tanpa menghapus mereka dari organisasi. Gunakan ini ketika perangkat anggota hilang atau dicuri, selama insiden keamanan, atau saat Anda menyelidiki sebuah akun sebelum memutuskan apakah akan menghapus anggota tersebut. Memerlukan scope `write:members`.
 
 <Note>
   Endpoint ini berstatus **beta** untuk organisasi Claude Enterprise.
@@ -635,11 +646,11 @@ Untuk detail parameter lengkap dan skema respons, lihat [Keluarkan pengguna](htt
   Jika versi SDK atau CLI `ant` Anda tidak memiliki endpoint ini, kirim permintaan melalui HTTP dengan header ini.
 </Note>
 
-Pengeluaran sesi ini menjangkau seluruh akun Claude milik orang tersebut, termasuk sesi mereka di organisasi lain dan pada paket individu. Anggota tetap mempertahankan kursi dan perannya serta dapat masuk kembali saat itu juga. Untuk mencegah seseorang masuk, [hapus mereka](https://platform.claude.com/docs/id/manage-claude/user-management#remove-a-member) atau, jika organisasi Anda mewajibkan single sign-on, nonaktifkan akun mereka di penyedia identitas Anda. Menonaktifkan akun menghentikan proses masuk baru tetapi tetap mempertahankan mereka di daftar anggota Anda. Jika Anda menghapus seseorang dan membiarkan akun penyedia identitas mereka tetap aktif, penyediaan otomatis dapat menambahkan mereka kembali saat mereka masuk berikutnya. Jika penyedia identitas Anda mengelola keanggotaan, Anda hanya dapat menghapus anggota di sana.
+Proses keluar ini menjangkau seluruh akun Claude milik orang tersebut, termasuk sesi mereka di organisasi lain dan pada paket individu. Anggota tetap mempertahankan kursi dan perannya serta dapat masuk kembali saat itu juga. Untuk mencegah seseorang masuk, [hapus mereka](https://platform.claude.com/docs/id/manage-claude/user-management#remove-a-member) atau, jika organisasi Anda mewajibkan single sign-on, nonaktifkan akun mereka di penyedia identitas Anda. Menonaktifkan akun menghentikan proses masuk baru tetapi tetap mempertahankan mereka di daftar anggota Anda. Jika Anda menghapus seseorang dan membiarkan akun penyedia identitas mereka tetap aktif, penyediaan otomatis dapat menambahkan mereka kembali saat mereka masuk berikutnya. Jika penyedia identitas Anda mengelola keanggotaan, Anda hanya dapat menghapus anggota di sana.
 
 Buat kunci sebelum Anda membutuhkannya. Lihat [Membuat kunci untuk organisasi Claude Enterprise](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization). Kunci `write:members` hanya berfungsi di organisasi tempat kunci tersebut dibuat, sehingga setiap organisasi yang tertaut memerlukan kuncinya sendiri. Pemilik utama organisasi tersebut yang membuatnya. Untuk mencari anggota berdasarkan alamat email dengan kunci yang sama, pilih juga scope `read:members`.
 
-Permintaan ini tidak memiliki body. Teruskan `id` anggota, yang dikembalikan oleh [Mendaftar anggota](https://platform.claude.com/docs/id/manage-claude/user-management#list-members):
+Permintaan ini tidak memiliki body. Teruskan `id` anggota, yang dikembalikan oleh [Menampilkan daftar anggota](https://platform.claude.com/docs/id/manage-claude/user-management#list-members):
 
 <CodeGroup>
   ```bash cURL
@@ -729,7 +740,7 @@ Permintaan yang berhasil mengembalikan 200 beserta data anggota, yang peran dan 
 }
 ```
 
-Jika Anda belum memiliki kunci, seorang pemilik dapat menggunakan tindakan **Keluar dari semua perangkat** di halaman Anggota pada [pengaturan organisasi claude.ai](https://claude.ai/admin-settings) sebagai gantinya. Tindakan ini mengakhiri sesi, perangkat tepercaya, dan token OAuth yang sama, serta menghapus registrasi notifikasi push yang sama. Pemilik tidak dapat menggunakannya pada akunnya sendiri: mereka mengeluarkan sesi mereka sendiri dari pengaturan akun mereka di claude.ai.
+Jika Anda belum memiliki kunci, seorang pemilik dapat menggunakan tindakan **Keluar dari semua perangkat** di halaman Anggota pada [pengaturan organisasi claude.ai](https://claude.ai/admin-settings) sebagai gantinya. Tindakan ini mengakhiri sesi, perangkat tepercaya, dan token OAuth yang sama, serta menghapus registrasi notifikasi push yang sama. Pemilik tidak dapat menggunakannya pada akunnya sendiri: mereka keluar dari sesi mereka sendiri melalui pengaturan akun mereka di claude.ai.
 
 #### Apa yang diakhiri oleh permintaan ini
 
@@ -739,9 +750,9 @@ Permintaan ini mengakhiri semua hal berikut untuk anggota:
 * **Perangkat tepercaya:** Setiap browser, komputer, atau ponsel yang didaftarkan orang tersebut sebagai tepercaya untuk tindakan sensitif. Orang tersebut harus mendaftarkan setiap perangkat lagi.
 * **Token OAuth yang diterbitkan untuk organisasi ini:** Aplikasi mana pun yang memegangnya, seperti Claude Code atau aplikasi pihak ketiga. Aplikasi tersebut harus masuk kembali. Token hampir selalu langsung berhenti berfungsi, dan paling lama dalam satu jam.
 
-Permintaan ini juga menghapus catatan browser tempat orang tersebut memilih untuk melewati verifikasi dua langkah Claude, sehingga proses masuk berikutnya di sana akan meminta langkah kedua lagi. Permintaan ini juga menghapus registrasi notifikasi push yang disimpan Claude untuk ponsel, aplikasi desktop, dan browser orang tersebut, sehingga Claude berhenti mengirimkan notifikasi ke perangkat tersebut. Penghapusan ini berjalan secara asinkron: biasanya selesai dalam satu menit, tetapi dalam kasus yang jarang dapat memakan waktu lebih lama. Respons 200 tidak mengonfirmasi kedua langkah ini.
+Permintaan ini juga menghapus catatan browser tempat orang tersebut memilih untuk melewati verifikasi dua langkah Claude, sehingga proses masuk berikutnya di sana akan meminta langkah kedua lagi. Permintaan ini juga menghapus registrasi notifikasi push yang disimpan Claude untuk ponsel, aplikasi desktop, dan browser orang tersebut, sehingga Claude berhenti mengirimkan notifikasi ke perangkat tersebut. Penghapusan ini berjalan secara asinkron: biasanya selesai dalam satu menit, tetapi dalam kasus yang jarang dapat memakan waktu lebih lama. Respons 200 tidak mengonfirmasi satu pun dari kedua langkah ini.
 
-Hanya token OAuth yang terbatas pada organisasi ini. Sesi, perangkat tepercaya, dan registrasi notifikasi push adalah milik akun orang tersebut, sehingga pengeluaran sesi ini juga menjangkau organisasi mereka yang lain dan paket individu apa pun.
+Hanya token OAuth yang terbatas pada organisasi ini. Sesi, perangkat tepercaya, dan registrasi notifikasi push adalah milik akun orang tersebut, sehingga proses keluar ini juga menjangkau organisasi mereka yang lain dan paket individu apa pun.
 
 Permintaan ini tidak menghapus apa pun yang sudah tersimpan di perangkat.
 
@@ -749,17 +760,17 @@ Permintaan ini tidak menghapus apa pun yang sudah tersimpan di perangkat.
 
 Permintaan ini tidak mengakhiri hal-hal berikut:
 
-* **Kunci API:** Kunci tersebut tetap berfungsi, termasuk kunci Admin API yang dibuat oleh orang tersebut. Untuk menghentikan kunci Admin API, hapus kunci tersebut di bagian **Kunci** pada [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access).
+* **Kunci API:** Kunci tersebut tetap berfungsi, termasuk kunci Admin API yang dibuat oleh orang tersebut. Untuk menghentikan kunci Admin API Enterprise, hapus kunci tersebut di bagian **Kunci** pada halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**).
 * **Token OAuth untuk organisasi lain:** Untuk mengakhirinya, kirim permintaan di setiap organisasi dengan kunci organisasi tersebut. Orang tersebut memiliki `id` yang sama di setiap organisasi. Token OAuth yang diterbitkan untuk akun orang tersebut dan bukan untuk sebuah organisasi juga tetap berfungsi, dan permintaan ini tidak dapat mengakhirinya.
-* **Sesi cloud dan routine Claude Code:** Sesi yang berjalan di infrastruktur Anthropic, seperti Claude Code di web, atau di salah satu [lingkungan self-hosted](https://code.claude.com/docs/en/self-hosted-environments) Anda tetap berjalan. Pekerjaan yang sedang berlangsung saat Anda mengirim permintaan, atau yang dimulai segera setelahnya, dapat gagal. Sesi tersebut kemudian mendapatkan kredensial baru tanpa orang tersebut masuk kembali, dan terus berjalan. [Routine](https://code.claude.com/docs/en/routines) milik orang tersebut yang berjalan sesuai jadwal atau pada event GitHub tetap memulai sesi baru. Tindakan **Keluar dari semua perangkat** juga membiarkan hal-hal ini tetap berjalan.
+* **Sesi cloud dan routine Claude Code:** Sesi yang berjalan di infrastruktur Anthropic atau di salah satu [lingkungan self-hosted](https://code.claude.com/docs/en/self-hosted-environments) Anda tetap berjalan. Pekerjaan yang sedang berlangsung saat Anda mengirim permintaan, atau yang dimulai segera setelahnya, dapat gagal, tetapi sesi tetap berlanjut. [Routine](https://code.claude.com/docs/en/routines) milik orang tersebut yang berjalan sesuai jadwal atau pada event GitHub tetap memulai sesi baru. Tindakan **Keluar dari semua perangkat** juga membiarkan hal-hal ini tetap berjalan.
 * **Komputer yang ditautkan ke Cowork:** Komputer tersebut tetap tertaut.
 * **Proses masuk yang sedang berlangsung:** Proses masuk yang sudah berjalan dapat selesai selama permintaan, atau hingga 5 menit setelahnya. Jika [ekspor log audit](https://platform.claude.com/docs/id/manage-claude/compliance-api#export-audit-logs) atau [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) menunjukkan orang tersebut masuk setelah permintaan, kirim permintaan lagi. Proses masuk ke aplikasi seperti Claude Code tidak dicatat di sana, jadi jika orang tersebut sedang masuk ke salah satunya, kirim permintaan lagi setelah 5 menit.
 
-#### Siapa yang tidak dapat Anda keluarkan
+#### Siapa yang tidak dapat Anda keluarkan dari sesi mereka
 
-Permintaan ini tidak dapat mengeluarkan pemilik utama organisasi: permintaan mengembalikan 400 dengan kode error `cannot_sign_out_primary_owner`. Tidak seorang pun di organisasi Anda dapat mengeluarkan pemilik utama, termasuk di halaman Anggota. Pemilik utama mengeluarkan sesi mereka sendiri dari pengaturan akun mereka di claude.ai.
+Permintaan ini tidak dapat mengeluarkan pemilik utama organisasi dari sesi mereka: permintaan mengembalikan 400 dengan kode error `cannot_sign_out_primary_owner`. Tidak seorang pun di organisasi Anda dapat mengeluarkan pemilik utama dari sesi mereka, termasuk di halaman Anggota. Pemilik utama keluar dari sesi mereka sendiri melalui pengaturan akun mereka di claude.ai.
 
-Kunci dengan scope `write:members` dapat mengeluarkan semua orang lainnya. Itu termasuk pemilik, anggota yang peran kustomnya mencakup izin untuk mengelola pemilik, dan anggota dengan peran `membership_admin`. Pemilik dan pemilik utama dapat melakukan hal yang sama dengan tindakan **Keluar dari semua perangkat** di halaman Anggota. Hanya peran anggota di organisasi ini yang diperhitungkan, sehingga Anda dapat mengeluarkan seseorang yang merupakan pemilik utama dari organisasi lain.
+Kunci dengan scope `write:members` dapat mengeluarkan semua orang lainnya dari sesi mereka. Itu termasuk pemilik, anggota yang peran kustomnya mencakup izin untuk mengelola pemilik, dan anggota dengan peran `membership_admin`. Pemilik dan pemilik utama dapat melakukan hal yang sama dengan tindakan **Keluar dari semua perangkat** di halaman Anggota. Hanya peran anggota di organisasi ini yang diperhitungkan, sehingga Anda dapat mengeluarkan seseorang dari sesi mereka meskipun orang itu merupakan pemilik utama dari organisasi lain.
 
 Kunci tetap berfungsi setelah orang yang membuatnya berganti peran atau meninggalkan organisasi. Lihat [Apa yang terjadi pada kunci Admin API ketika orang yang membuatnya keluar?](https://platform.claude.com/docs/id/manage-claude/user-management#what-happens-to-an-admin-api-key-when-the-person-who-created-it-leaves).
 
@@ -767,14 +778,14 @@ Kunci tetap berfungsi setelah orang yang membuatnya berganti peran atau meningga
 
 | Status | Arti |
 | ----- | ----- |
-| 200 | Pengeluaran sesi telah selesai. Aman untuk dicoba ulang: permintaan yang tidak menemukan apa pun lagi untuk diakhiri juga mengembalikan 200, dan permintaan kedua mengakhiri sesi, perangkat tepercaya, atau token OAuth apa pun yang diperoleh orang tersebut sejak permintaan pertama. |
-| 400 `cannot_sign_out_primary_owner` | Anggota tersebut adalah pemilik utama, yang tidak dapat dikeluarkan. Lihat [Siapa yang tidak dapat Anda keluarkan](https://platform.claude.com/docs/id/manage-claude/user-management#who-you-cant-sign-out). |
+| 200 | Proses keluar telah selesai. Aman untuk dicoba ulang: permintaan yang tidak menemukan apa pun lagi untuk diakhiri juga mengembalikan 200, dan permintaan kedua mengakhiri sesi, perangkat tepercaya, atau token OAuth apa pun yang diperoleh orang tersebut sejak permintaan pertama. |
+| 400 `cannot_sign_out_primary_owner` | Anggota tersebut adalah pemilik utama, yang tidak dapat dikeluarkan dari sesi mereka. Lihat [Siapa yang tidak dapat Anda keluarkan dari sesi mereka](https://platform.claude.com/docs/id/manage-claude/user-management#who-you-cant-sign-out). |
 | 400 `organization_not_enrolled_in_beta` | Endpoint ini tidak tersedia untuk organisasi Anda. |
 | 400 | Permintaan tidak menyertakan nilai `anthropic-beta`, yang disebutkan dalam pesan, atau `id` di path tidak diawali dengan `user_`. |
 | 401 | Kunci tidak ada, tidak valid, atau telah dihapus, atau kunci dibuat untuk organisasi induk dan tidak terikat pada satu organisasi. |
 | 403 | Kunci tidak memiliki scope `write:members`. |
 | 404 | Tidak ada anggota dengan ID tersebut di organisasi Anda. |
-| 429 | Organisasi melebihi [batas laju](https://platform.claude.com/docs/id/manage-claude/user-management#rate-limits) yang digunakan bersama oleh endpoint Admin API. Header `retry-after` menunjukkan kapan harus mencoba ulang. Pengeluaran sesi tidak memiliki batas terpisah. |
+| 429 | Organisasi melebihi [batas laju](https://platform.claude.com/docs/id/manage-claude/user-management#rate-limits) yang digunakan bersama oleh endpoint Admin API. Header `retry-after` menunjukkan kapan harus mencoba ulang. Proses keluar tidak memiliki batas terpisah. |
 | 503 | Layanan yang diperlukan permintaan untuk sementara tidak tersedia. Apa yang sudah diakhiri oleh permintaan tetap berakhir. Kirim permintaan lagi untuk mengakhiri sisanya. |
 
 Respons error mengikuti bentuk standar yang didokumentasikan di [Error Claude API](https://platform.claude.com/docs/id/api/errors), dengan kode error di `error.details.error_code`:
@@ -793,9 +804,9 @@ Respons error mengikuti bentuk standar yang didokumentasikan di [Error Claude AP
 }
 ```
 
-#### Tempat pengeluaran sesi dicatat
+#### Tempat proses keluar dicatat
 
-Setiap pengeluaran sesi yang selesai dicatat sebagai `org_user_trusted_devices_revoked`, event yang sama yang dicatat oleh tindakan **Keluar dari semua perangkat**. Event ini muncul di [ekspor log audit](https://platform.claude.com/docs/id/manage-claude/compliance-api#export-audit-logs) yang diunduh pemilik di claude.ai. Jika organisasi Anda memiliki Compliance API, event ini juga muncul di [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed), dengan jumlah perangkat tepercaya dan sesi yang diakhiri oleh permintaan. Permintaan yang berhenti di tengah jalan juga muncul di Activity Feed, dengan `completed` diatur ke `false`, dan tidak muncul di log audit.
+Setiap proses keluar yang selesai dicatat sebagai `org_user_trusted_devices_revoked`, event yang sama yang dicatat oleh tindakan **Keluar dari semua perangkat**. Event ini muncul di [ekspor log audit](https://platform.claude.com/docs/id/manage-claude/compliance-api#export-audit-logs) yang diunduh pemilik di claude.ai. Jika organisasi Anda memiliki Compliance API, event ini juga muncul di [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed), dengan jumlah perangkat tepercaya dan sesi yang diakhiri oleh permintaan. Permintaan yang berhenti di tengah jalan juga muncul di Activity Feed, dengan `completed` diatur ke `false`, dan tidak muncul di log audit.
 
 ## Undangan
 
@@ -964,9 +975,9 @@ Untuk detail parameter lengkap dan skema respons, lihat [Buat undangan](https://
 }
 ```
 
-### Mendaftar undangan
+### Menampilkan daftar undangan
 
-`GET /v1/organizations/invites` mengembalikan undangan organisasi, yang terbaru terlebih dahulu, di seluruh status `pending`, `accepted`, dan `expired`. Untuk mendaftar hanya undangan dengan status tertentu, kirimkan `statuses[]` satu kali untuk setiap status, misalnya `statuses[]=pending`. Memerlukan scope `read:members`.
+`GET /v1/organizations/invites` mengembalikan undangan organisasi, yang terbaru terlebih dahulu, di seluruh status `pending`, `accepted`, dan `expired`. Untuk menampilkan hanya undangan dengan status tertentu, kirimkan `statuses[]` satu kali untuk setiap status, misalnya `statuses[]=pending`. Memerlukan scope `read:members`.
 
 Untuk detail parameter lengkap dan skema respons, lihat [Daftar undangan](https://platform.claude.com/docs/id/api/organization/invites/list) di referensi API.
 
@@ -1246,7 +1257,7 @@ Untuk detail parameter lengkap dan skema respons, lihat [Hapus undangan](https:/
 
 Grup yang dibuat langsung oleh enterprise Anda, di [pengaturan organisasi claude.ai](https://claude.ai/admin-settings) atau melalui API ini (`source_type: "direct"`), mendukung setiap endpoint di bagian ini. Grup yang disediakan oleh penyedia identitas Anda (`source_type: "scim"`) dapat dibaca tetapi tidak dapat diubah: mengganti nama atau menghapus grup SCIM, atau mengubah keanggotaannya, mengembalikan 400, karena penyedia identitas Anda yang memilikinya.
 
-### Mendaftar grup
+### Menampilkan daftar grup
 
 `GET /v1/organizations/rbac_groups` mengembalikan grup enterprise Anda, termasuk grup yang dikelola penyedia identitas (`scim`). Memerlukan scope `read:rbac_groups`.
 
@@ -1786,7 +1797,7 @@ Untuk detail parameter lengkap dan skema respons, lihat [Hapus grup](https://pla
 }
 ```
 
-### Mendaftar anggota grup
+### Menampilkan daftar anggota grup
 
 `GET /v1/organizations/rbac_groups/{rbac_group_id}/members` mengembalikan anggota grup (masing-masing dengan `user_id` dan email mereka), yang terlama terlebih dahulu. Hanya anggota saat ini dari organisasi-organisasi enterprise Anda yang dikembalikan, sehingga satu halaman mungkin berisi lebih sedikit dari `limit` entri sementara `has_more` bernilai `true`. Memerlukan scope `read:rbac_groups`.
 
@@ -2167,11 +2178,11 @@ Untuk detail parameter lengkap dan skema respons, lihat [Menghapus anggota grup]
 
 ## Peran kustom
 
-Peran kustom bersifat hanya-baca melalui API: endpoint ini mengatalogkan peran kustom organisasi Anda (yang didefinisikan di [pengaturan organisasi claude.ai](https://claude.ai/admin-settings) atau disediakan oleh Anthropic) dan izin yang diberikan setiap peran. Pembacaan peran kustom menggunakan scope `read:members` (tidak ada scope peran terpisah) dan berfungsi dengan kunci tingkat organisasi, dan katalog yang dikembalikan adalah milik organisasi Anda sendiri.
+Peran kustom bersifat hanya-baca melalui API: endpoint ini mengatalogkan peran kustom organisasi Anda (yang didefinisikan di [pengaturan organisasi claude.ai](https://claude.ai/admin-settings) atau disediakan oleh Anthropic) dan izin yang diberikan setiap peran. Pembacaan peran kustom menerima scope `read:members` dan berfungsi dengan kunci tingkat organisasi, dan katalog yang dikembalikan adalah milik organisasi Anda sendiri.
 
 Baca nama peran dari field `display_name`-nya. Untuk peran yang disediakan oleh Anthropic, `display_name` dapat berbeda dari label yang ditampilkan claude.ai, dan Anthropic mungkin mengubah namanya. Untuk menyimpan referensi permanen ke suatu peran, simpan `id`-nya.
 
-### Mendaftar peran
+### Menampilkan daftar peran
 
 `GET /v1/organizations/rbac_roles` mengembalikan peran kustom organisasi Anda. Memerlukan scope `read:members`.
 
@@ -2379,7 +2390,7 @@ Untuk detail parameter lengkap dan skema respons, lihat [Dapatkan peran](https:/
   ```
 </CodeGroup>
 
-### Mendaftar izin peran
+### Menampilkan daftar izin peran
 
 `GET /v1/organizations/rbac_roles/{rbac_role_id}/permissions` mengembalikan izin peran. Setiap izin memasangkan `resource` (tempat izin berlaku: fitur produk organisasi, alat konektor, scope OAuth konektor, satu konektor, atau setiap konektor) dengan `action` (apa yang diberikan pada sumber daya tersebut). Baris untuk fitur yang tidak diaktifkan untuk organisasi Anda dihilangkan, sehingga satu halaman mungkin berisi lebih sedikit dari `limit` baris sementara `has_more` bernilai `true`. Memerlukan scope `read:members`.
 
@@ -2630,23 +2641,23 @@ Untuk detail parameter lengkap dan skema respons, lihat [Daftar izin peran](http
 
 2. Hapus mereka dengan `DELETE /v1/organizations/users/{user_id}`, menggunakan `id` dari respons. Kursi mereka, jika ada, kembali ke kumpulan.
 
-3. Jika orang tersebut belum bergabung, pencarian tidak mengembalikan anggota; daftarkan undangan dan tarik undangan `pending` mereka sebagai gantinya.
+3. Jika orang tersebut belum bergabung, pencarian tidak mengembalikan anggota; tampilkan daftar undangan dan tarik undangan `pending` mereka sebagai gantinya.
 
 ### Menanggapi perangkat yang hilang atau dicuri
 
-Sebelum Anda membutuhkan alur kerja ini, buat kunci dengan scope `write:members` dan `read:members` untuk [endpoint pengeluaran sesi](https://platform.claude.com/docs/id/manage-claude/user-management#sign-a-member-out-everywhere). Jika Anda belum memiliki kunci, seorang pemilik dapat menggunakan tindakan **Keluar dari semua perangkat** di halaman Anggota pada [pengaturan organisasi claude.ai](https://claude.ai/admin-settings) sebagai pengganti langkah 2 hingga 4. Pemilik tidak dapat menggunakannya pada akunnya sendiri: mereka mengeluarkan sesi mereka sendiri dari pengaturan akun mereka di claude.ai.
+Sebelum Anda membutuhkan alur kerja ini, buat kunci dengan scope `write:members` dan `read:members` untuk [endpoint proses keluar dari sesi](https://platform.claude.com/docs/id/manage-claude/user-management#sign-a-member-out-everywhere). Jika Anda belum memiliki kunci, seorang pemilik dapat menggunakan tindakan **Keluar dari semua perangkat** di halaman Anggota pada [pengaturan organisasi claude.ai](https://claude.ai/admin-settings) sebagai pengganti langkah 2 hingga 4. Pemilik tidak dapat menggunakannya pada akunnya sendiri: mereka keluar dari sesi mereka sendiri melalui pengaturan akun mereka di claude.ai.
 
-1. Pertama, keluarkan orang tersebut dari penyedia identitas Anda, atau nonaktifkan akun mereka di sana. Jika tidak, siapa pun yang memegang perangkat yang hilang dapat masuk ke Claude lagi melalui sesi penyedia identitas di perangkat tersebut atau kotak surat orang tersebut.
+1. Pertama, keluarkan orang tersebut dari sesi mereka di penyedia identitas Anda, atau nonaktifkan akun mereka di sana. Jika tidak, siapa pun yang memegang perangkat yang hilang dapat masuk ke Claude lagi melalui sesi penyedia identitas di perangkat tersebut atau kotak surat orang tersebut.
 
 2. Cari anggota berdasarkan alamat email, seperti pada langkah 1 di [Offboarding karyawan yang keluar](https://platform.claude.com/docs/id/manage-claude/user-management#offboard-a-departing-employee). Pencocokan email menoleransi varian dari alamat yang sama, jadi periksa apakah respons tersebut adalah orang yang tepat.
 
-3. Keluarkan mereka dengan `POST /v1/organizations/users/{user_id}/sign_out`, menggunakan `id` dari respons. [Mengeluarkan anggota dari semua sesi di mana saja](https://platform.claude.com/docs/id/manage-claude/user-management#sign-a-member-out-everywhere) mencantumkan header yang diperlukan permintaan dan apa yang diakhirinya.
+3. Keluarkan mereka dari sesi mereka dengan `POST /v1/organizations/users/{user_id}/sign_out`, menggunakan `id` dari respons. [Mengeluarkan anggota dari semua sesi di mana saja](https://platform.claude.com/docs/id/manage-claude/user-management#sign-a-member-out-everywhere) mencantumkan header yang diperlukan permintaan dan apa yang diakhirinya.
 
-4. Jika permintaan mengembalikan 503, kirim lagi hingga mengembalikan 200. Jika mengembalikan 400 dengan `cannot_sign_out_primary_owner`, lihat [Siapa yang tidak dapat Anda keluarkan](https://platform.claude.com/docs/id/manage-claude/user-management#who-you-cant-sign-out).
+4. Jika permintaan mengembalikan 503, kirim lagi hingga mengembalikan 200. Jika mengembalikan 400 dengan `cannot_sign_out_primary_owner`, lihat [Siapa yang tidak dapat Anda keluarkan dari sesi mereka](https://platform.claude.com/docs/id/manage-claude/user-management#who-you-cant-sign-out).
 
 5. Periksa [ekspor log audit](https://platform.claude.com/docs/id/manage-claude/compliance-api#export-audit-logs) atau [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) untuk proses masuk setelah permintaan pertama. Jika Anda menemukannya, atau orang tersebut sedang masuk ke aplikasi seperti Claude Code, kirim permintaan lagi setelah 5 menit. Jika Anda tidak dapat mengirim permintaan, gunakan tindakan **Keluar dari semua perangkat** lagi sebagai gantinya. Ini juga mengeluarkan anggota dari sesi apa pun yang telah mereka mulai sejak saat itu, jadi beri tahu mereka terlebih dahulu.
 
-6. Konfirmasikan pengeluaran sesi [di tempat pencatatannya](https://platform.claude.com/docs/id/manage-claude/user-management#where-the-sign-out-is-recorded), dan tinjau [apa yang tidak diakhiri oleh permintaan ini](https://platform.claude.com/docs/id/manage-claude/user-management#what-the-request-doesnt-end).
+6. Konfirmasikan proses keluar dari sesi [di tempat pencatatannya](https://platform.claude.com/docs/id/manage-claude/user-management#where-the-sign-out-is-recorded), dan tinjau [apa yang tidak diakhiri oleh permintaan ini](https://platform.claude.com/docs/id/manage-claude/user-management#what-the-request-doesnt-end).
 
 ### Mengaudit keanggotaan grup
 
@@ -2664,7 +2675,7 @@ Untuk alur kerja yang menggabungkan keanggotaan grup dengan kenaikan batas penge
 
 Tidak. Endpoint anggota dan undangan adalah endpoint `/v1/organizations/` yang sama yang digunakan organisasi Claude Console; halaman ini mendokumentasikan perilakunya di Claude Enterprise. Endpoint grup dan peran kustom adalah bagian dari API yang sama dan hanya ada untuk organisasi Claude Enterprise. [Tabel ketersediaan](https://platform.claude.com/docs/id/manage-claude/user-management#which-endpoints-can-your-organization-use) menunjukkan endpoint mana yang dapat dipanggil oleh setiap jenis organisasi.
 
-### Dapatkah API menetapkan peran owner atau admin keanggotaan?
+### Dapatkah API menetapkan peran pemilik atau admin keanggotaan?
 
 Tidak. API hanya menetapkan `user` dan `managed`, saat pembuatan undangan dan pembaruan peran. Peran administratif ditetapkan di pengaturan organisasi claude.ai, dan anggota yang memegangnya tidak dapat diubah atau dihapus melalui API.
 
@@ -2680,19 +2691,21 @@ Pada paket dengan kumpulan kursi terbatas, ya: undangan `pending` menahan satu k
 
 Jika penyedia identitas Anda menyediakan pengguna secara otomatis (JIT atau SCIM), pembuatan undangan mengembalikan 400. Jika penyedia identitas mengelola peran (SSO lanjutan atau penyediaan SCIM lanjutan), pembaruan peran mengembalikan 400. Jika penyedia identitas mengelola keanggotaan (penyediaan SCIM), penghapusan anggota mengembalikan 400. Operasi baca tetap berfungsi. Begitu pula [mengeluarkan anggota dari semua sesi di mana pun](https://platform.claude.com/docs/id/manage-claude/user-management#sign-a-member-out-everywhere), apa pun mode single sign-on yang digunakan organisasi Anda.
 
-### Apakah mengeluarkan anggota mencegah mereka masuk kembali?
+### Apakah mengeluarkan anggota dari sesi mereka mencegah mereka masuk kembali?
 
-Tidak. [Mengeluarkan anggota](https://platform.claude.com/docs/id/manage-claude/user-management#sign-a-member-out-everywhere) mengakhiri sesi masuk, perangkat tepercaya, dan token OAuth mereka untuk organisasi Anda, tetapi mereka dapat masuk kembali saat itu juga. Untuk mencegah seseorang masuk, [hapus mereka](https://platform.claude.com/docs/id/manage-claude/user-management#remove-a-member) atau, jika organisasi Anda mewajibkan single sign-on, nonaktifkan akun mereka di penyedia identitas Anda. Menonaktifkan akun saja mungkin tidak mengakhiri sesi yang sudah terbuka, jadi pertama-tama keluarkan orang tersebut dari penyedia identitas Anda, lalu keluarkan mereka dari Claude, kemudian hapus mereka atau nonaktifkan akun mereka.
+Tidak. [Mengeluarkan anggota dari sesi mereka](https://platform.claude.com/docs/id/manage-claude/user-management#sign-a-member-out-everywhere) mengakhiri sesi masuk, perangkat tepercaya, dan token OAuth mereka untuk organisasi Anda, tetapi mereka dapat masuk kembali saat itu juga. Untuk mencegah seseorang masuk, [hapus mereka](https://platform.claude.com/docs/id/manage-claude/user-management#remove-a-member) atau, jika organisasi Anda mewajibkan single sign-on, nonaktifkan akun mereka di penyedia identitas Anda. Menonaktifkan akun saja mungkin tidak mengakhiri sesi yang sudah terbuka, jadi pertama-tama akhiri sesi orang tersebut di penyedia identitas Anda, lalu keluarkan mereka dari sesi Claude, kemudian hapus mereka atau nonaktifkan akun mereka.
 
-### Apa yang terjadi pada kunci Admin API ketika orang yang membuatnya keluar?
+### Apa yang terjadi pada kunci Admin API ketika orang yang membuatnya keluar dari organisasi?
 
-Kunci tetap berfungsi. Kunci Admin API dicakup ke organisasi, bukan ke pengguna individu, dan kunci yang dibuat di claude.ai tidak kedaluwarsa. Menghapus pembuatnya dari organisasi atau mencabut penyediaannya melalui penyedia identitas Anda mengakhiri akses mereka sendiri, tetapi tidak mengakhiri kunci yang mereka buat. Menurunkan peran mereka juga tidak mengubah kunci: setiap kunci tetap aktif dengan scope aslinya. Saat Anda melakukan offboarding terhadap seseorang yang membuat kunci Admin API, hapus kunci tersebut di bagian **Kunci** pada [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access) dan buat penggantinya.
+Kunci tetap berfungsi. Kunci Admin API adalah milik organisasi, bukan milik pengguna individu, dan kunci yang dibuat di claude.ai tidak kedaluwarsa. Menghapus pembuatnya dari organisasi atau mencabut penyediaannya melalui penyedia identitas Anda mengakhiri akses mereka sendiri, tetapi tidak mengakhiri kunci yang mereka buat. Menurunkan peran mereka juga tidak mengubah kunci: setiap kunci tetap aktif dengan scope aslinya.
+
+Rahasia kunci tetap berfungsi bagi siapa pun yang memiliki salinannya. Saat Anda melakukan offboarding terhadap seseorang yang membuat kunci Admin API, buat kunci pengganti dan alihkan integrasi Anda ke kunci tersebut, seperti yang dijelaskan di [Mengganti kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#replace-an-admin-api-key). Kemudian hapus kunci lama di bagian **Kunci** pada halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**).
 
 ## Lihat juga
 
 <CardGroup cols={2}>
-  <Card title="Membuat kunci Admin API" href="https://platform.claude.com/docs/id/manage-claude/admin-api-keys">
-    Tempat membuat kunci dengan scope dan scope mana yang harus dipilih.
+  <Card title="Kunci dan token Admin API" href="https://platform.claude.com/docs/id/manage-claude/admin-api-keys">
+    Tempat membuat kunci Admin API Enterprise dan scope mana yang harus dipilih.
   </Card>
 
   <Card title="Compliance API" href="https://platform.claude.com/docs/id/manage-claude/compliance-api">

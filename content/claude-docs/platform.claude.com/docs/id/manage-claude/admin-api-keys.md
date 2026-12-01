@@ -1,40 +1,60 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/admin-api-keys
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: d14ad0c80412ef9ef1abf746857f03d90d09b22ae973910031209f6d5d03e0dd
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 3ac33e7886aa694c117a6069f82b53127578e2b88bd08d62d4ae93c2271e2d49
 ---
 
 ---
-title: Membuat kunci Admin API
+title: Kunci dan token Admin API
 url: https://platform.claude.com/docs/id/manage-claude/admin-api-keys
-description: Buat kunci Admin API untuk organisasi Claude Console atau Claude Enterprise Anda.
+description: "Dapatkan kredensial yang digunakan program untuk mengelola organisasi Claude Console atau Claude Enterprise Anda: kunci Admin API atau token dengan scope org:admin."
 ---
 
-Kunci Admin API mengautentikasi panggilan ke API yang mengelola dan melaporkan organisasi Anda, seperti [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) dan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api). Satu kunci dapat berfungsi dengan beberapa API ini.
+**Apakah ini kunci yang Anda butuhkan?** Kunci dan token Admin API digunakan untuk mengelola organisasi. Untuk memanggil Claude, misalnya untuk mengirim pesan, lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication).
 
-## Kunci mana yang Anda butuhkan?
+Program yang memegang kunci atau token Admin API dapat mengelola organisasi Anda. Bergantung pada kredensialnya, program tersebut dapat mengelola anggota, undangan, dan workspace melalui [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api), membaca catatan aktivitas melalui [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api), atau melaporkan penggunaan dan biaya melalui [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api). Halaman ini membantu Anda memilih kredensial dan mendapatkannya.
 
-Kunci yang Anda butuhkan bergantung pada produk Claude mana yang digunakan organisasi Anda: Claude Console (Claude Platform) atau Claude Enterprise.
+Kredensial yang Anda gunakan bergantung pada tempat Anda mengelola organisasi Anda: di Claude Console (`platform.claude.com`) atau di Claude Enterprise (`claude.ai`).
 
-| Organisasi | Claude Console | Claude Enterprise |
+| Organisasi | Gunakan | Yang dijangkaunya |
 | ----- | ----- | ----- |
-| **Alamat masuk** | `platform.claude.com` | `claude.ai` |
-| **Tempat membuatnya** | Halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) di Claude Console | [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access) |
-| **Prefiks kunci** | `sk-ant-admin01-...` | `sk-ant-api01-...` |
-| **Siapa yang dapat membuatnya** | Anggota organisasi dengan peran **admin** | **Pemilik utama:** scope apa pun<br />**Pemilik organisasi:** hanya scope Compliance API, untuk organisasinya sendiri |
-| **Scope** | Tidak ada yang perlu dipilih: setiap kunci memiliki akses penuh ke endpoint yang menerimanya | [Pilih scope](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#choose-scopes-for-a-claude-enterprise-key) saat Anda membuat kunci. Kunci hanya berfungsi dengan API yang dicakup oleh scope Anda |
-| **Berfungsi dengan** | [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api)<br />[Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api)<br />[Activity Feed Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed)<br />[API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access), untuk kunci yang dibuat selama API tersebut tersedia<br />[Usage and Cost API](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) (lama)<br />[Rate Limits API](https://platform.claude.com/docs/id/manage-claude/rate-limits-api)<br />[Claude Code Analytics API](https://platform.claude.com/docs/id/manage-claude/claude-code-analytics-api) | [Manajemen pengguna](https://platform.claude.com/docs/id/manage-claude/user-management) Admin API<br />[Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api)<br />[Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api)<br />[Usage and Cost API](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) (lama)<br />[Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api)<br />[Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api)<br />[Claude Tag API](https://platform.claude.com/docs/id/manage-claude/claude-tag-api)<br />[Spend Limits API](https://platform.claude.com/docs/id/manage-claude/spend-limits-api) |
+| Organisasi Claude Console | Kunci Admin API Console atau token dengan “scope” (cakupan) `org:admin` | Seluruh organisasi |
+| Organisasi Claude Enterprise | Kunci Admin API Enterprise | Apa yang diizinkan oleh scope-nya |
 
-Sebagian besar kunci hanya menjangkau organisasi tempat Anda membuatnya. Beberapa kunci, seperti kunci dengan scope Compliance API, grup, atau audit, dapat menjangkau lebih jauh jika perusahaan Anda menautkan organisasinya di bawah [organisasi induk](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need). Jika perusahaan Anda menggunakan Claude Console dan Claude Enterprise, buat satu kunci di masing-masing.
+Di Claude Models on Google Cloud (Anthropic managed) atau Claude Platform on AWS, gunakan kredensial platform tersebut alih-alih kunci Admin API. Untuk endpoint Admin API yang dapat Anda panggil di platform tersebut, lihat [Platform cloud](https://platform.claude.com/docs/id/manage-claude/admin-api#cloud-platforms) di halaman Admin API. Untuk Activity Feed di platform tersebut, lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api).
+
+Ada dua jenis kunci API, masing-masing dinamai berdasarkan tugas utamanya:
+
+| Kunci | Digunakan dengan |
+| ----- | ----- |
+| **Kunci API pengembang** | API yang memanggil Claude, seperti Messages, Files, dan Managed Agents |
+| **Kunci Admin API** | API yang mengelola dan membuat laporan tentang organisasi, seperti [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) dan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) |
+
+Kunci Admin API tidak dapat memanggil Claude. Claude Console menyebut kunci API pengembang sebagai “API key” (kunci API) dan mencantumkan kunci-kunci ini di halaman **Kunci API**.
+
+## Organisasi Claude Console
+
+Akun Console individual tidak dapat membuat kunci Admin API. Untuk menggunakan Admin API, siapkan organisasi, sebagaimana dijelaskan di bagian [Ketersediaan](https://platform.claude.com/docs/id/manage-claude/admin-api#availability) pada halaman Admin API. Di dalam organisasi, gunakan salah satu dari dua kredensial untuk mengelola seluruh organisasi:
+
+* **Kunci Admin API Console** cocok untuk pekerjaan otomatis tanpa “[identity provider](https://platform.claude.com/docs/id/manage-claude/authentication#workload-identity-federation)” (penyedia identitas) atau untuk alat yang hanya menerima kunci. Kunci ini adalah secret tersimpan yang dimiliki oleh organisasi, bukan oleh seseorang. Lihat [Membuat kunci untuk organisasi Claude Console](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-console-organization).
+* **Token dengan scope `org:admin`** cocok untuk seseorang di terminal atau pekerjaan otomatis yang platformnya memiliki penyedia identitas. Token ini berumur pendek dan bertindak sebagai seseorang atau “service account” (akun layanan). Dengan hanya scope ini, token tidak dapat memanggil Claude. Lihat [Mendapatkan token akses dengan scope `org:admin`](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#get-a-token-with-the-org-admin-scope).
+
+Keduanya berbeda di beberapa hal:
+
+* Hanya kunci Admin API Console, bukan token, yang dapat membaca Activity Feed Compliance API. Lihat [Mengkueri Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed).
+* Hanya token dengan scope `org:admin` yang dapat mengelola akun layanan dan federasi.
 
 ## Membuat kunci untuk organisasi Claude Console
 
-Akun Claude Console individual tidak dapat membuat kunci ini, jadi [siapkan organisasi](https://platform.claude.com/docs/id/manage-claude/admin-api#availability) terlebih dahulu. Untuk menggunakan kunci dengan Activity Feed, [aktifkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) sebelum Anda membuatnya.
+Sebelum Anda memulai:
+
+* Anda memerlukan peran admin di organisasi Claude Console. Lihat bagian [Peran dan izin organisasi](https://platform.claude.com/docs/id/manage-claude/admin-api#organization-roles-and-permissions) pada halaman Admin API.
+* Jika kunci perlu membaca Activity Feed, aktifkan Compliance API sebelum Anda membuat kunci, sebagaimana dijelaskan di [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api). Kunci yang dibuat sebelum itu tidak dapat membaca feed, jadi ganti dengan kunci baru.
 
 <Steps>
   <Step title="Buka pengaturan Kunci admin">
-    Masuk ke Claude Console sebagai [admin organisasi](https://platform.claude.com/docs/id/manage-claude/admin-api#organization-roles-and-permissions). Buka halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) (`platform.claude.com/settings/admin-keys`).
+    Masuk ke Claude Console dan buka halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) (`platform.claude.com/settings/admin-keys`).
   </Step>
 
   <Step title="Buat kunci">
@@ -42,85 +62,198 @@ Akun Claude Console individual tidak dapat membuat kunci ini, jadi [siapkan orga
       Kunci yang Anda buat selama [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda juga dapat membaca pesan yang ditandai milik organisasi tersebut dan merespons Safety Cases-nya. Anda tidak dapat mengecualikan akses ini, jadi batasi siapa yang dapat membuat dan memegang kunci.
     </Warning>
 
-    Klik **Buat kunci admin**, beri nama, pilih [masa kedaluwarsa kunci](https://platform.claude.com/docs/id/manage-claude/authentication#key-expiration), lalu klik **Tambahkan**.
+    Klik **Buat kunci admin**, beri nama kunci, pilih [kedaluwarsa kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-expiration), lalu klik **Tambahkan**.
   </Step>
 
   <Step title="Salin dan simpan secret">
-    Salin secret yang ditampilkan (diawali dengan `sk-ant-admin01-`) dan simpan di pengelola secret Anda. Secret lengkap hanya ditampilkan satu kali.
+    Salin secret yang ditampilkan, yang diawali dengan `sk-ant-admin01-`, dan simpan di pengelola secret Anda. Secret lengkap hanya ditampilkan satu kali.
   </Step>
 </Steps>
 
+### Apa saja yang dapat digunakan dengan kunci Admin API Console
+
+Kunci Admin API Console mengelola organisasi Claude Console tempat kunci tersebut dibuat. Kunci ini tidak memiliki scope untuk dipilih, sehingga program yang memegangnya dapat memanggil API berikut:
+
+| API | Gunakan untuk |
+| ----- | ----- |
+| [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) | Mengelola anggota, undangan, workspace, dan [kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys) |
+| [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) | Melaporkan penggunaan token dan biaya |
+| [API Penggunaan dan Biaya](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) (lama) | Melaporkan penggunaan dan biaya |
+| [Rate Limits API](https://platform.claude.com/docs/id/manage-claude/rate-limits-api) | Membaca batas laju organisasi Anda dan menetapkan batas workspace |
+| [Claude Code Analytics API](https://platform.claude.com/docs/id/manage-claude/claude-code-analytics-api) | Melaporkan produktivitas Claude Code |
+| [Activity Feed Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) | Membaca peristiwa aktivitas di seluruh organisasi |
+
+Kunci yang Anda buat selama [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda juga menjangkau API tersebut.
+
+## Mendapatkan token akses dengan scope `org:admin`
+
+Cara Anda mendapatkan token bergantung pada siapa yang melakukan panggilan:
+
+* **Seseorang di terminal:** Masuk dengan CLI `ant` dan scope `org:admin`, seperti yang ditunjukkan oleh perintah berikut.
+* **Pekerjaan otomatis yang platformnya memiliki penyedia identitas:** Gunakan [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation). Seorang admin membuat aturan federasi yang memberikan scope `org:admin`. Lihat bagian [Bootstrap workload untuk mengelola WIF](https://platform.claude.com/docs/id/manage-claude/wif-admin-api#bootstrap-a-workload-to-manage-wif) pada halaman Mengelola WIF dengan Admin API.
+
+Seseorang memerlukan peran admin untuk masuk dengan scope `org:admin`. Untuk peran yang diperlukan akun layanan, lihat [Batas izin](https://platform.claude.com/docs/id/manage-claude/wif-reference#permission-boundaries) di halaman referensi WIF.
+
+Anda memerlukan versi terbaru CLI `ant`. Untuk memeriksa versi Anda, bandingkan output `ant --version` dengan rilis terbaru di [halaman rilis GitHub](https://github.com/anthropics/anthropic-cli/releases) CLI tersebut. Untuk menginstal versi terbaru, gunakan salah satu metode berikut:
+
+<Tabs noDeepLinks>
+  <Tab title="Homebrew (macOS)">
+    ```bash
+    brew install anthropics/tap/ant
+    ```
+  </Tab>
+
+  <Tab title="curl (Linux/WSL)">
+    Untuk lingkungan Linux, unduh biner rilis secara langsung.
+
+    ```bash
+    VERSION=2.14.1
+    OS=$(uname -s | tr '[:upper:]' '[:lower:]')
+    case $(uname -m) in
+      x86_64) ARCH=amd64 ;;
+      aarch64) ARCH=arm64 ;;
+    esac
+    curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
+      | sudo tar -xz -C /usr/local/bin ant
+    ```
+
+    Anda dapat menemukan semua rilis di [halaman rilis GitHub](https://github.com/anthropics/anthropic-cli/releases).
+  </Tab>
+
+  <Tab title="go install">
+    Anda juga dapat menginstal CLI dari kode sumber menggunakan `go install`, yang memerlukan Go 1.26.10 atau yang lebih baru.
+
+    ```bash
+    go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
+    ```
+
+    `go install` menempatkan biner di `$(go env GOPATH)/bin`. Tambahkan direktori tersebut ke `PATH` Anda jika belum ada:
+
+    ```bash
+    export PATH="$PATH:$(go env GOPATH)/bin"
+    ```
+  </Tab>
+</Tabs>
+
+Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan langkah-langkah Linux. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
+
+Tidak seperti proses masuk biasa yang berlaku dalam satu workspace, proses masuk admin dapat membuat perubahan di seluruh organisasi Anda.
+
+Perintah berikut mengubah variabel lingkungan, jadi jalankan perintah tersebut di shell yang Anda khususkan untuk administrasi. Perintah ini menampilkan daftar profil Anda, menghapus pengaturan `ANTHROPIC_API_KEY`, masuk dengan profil terpisah yang memiliki cakupan `org:admin`, lalu mengekspor token. Flag `--admin` pada perintah `ant auth login` menambahkan cakupan `org:admin` ke cakupan yang sudah diminta oleh proses masuk.
+
+Proses masuk ini juga menjadikan profil `admin` sebagai profil aktif CLI. Shell Anda yang lain juga menggunakannya. Hingga Anda beralih kembali, klien di shell tersebut yang menggunakan profil aktif, seperti CLI `ant`, dapat berjalan sebagai admin.
+
+```bash CLI
+# Tampilkan daftar profil Anda. Tanda bintang menandai profil yang aktif.
+# Catat profil tersebut agar Anda dapat beralih kembali nanti:
+ant profile list
+
+# Hapus variabel kunci API.
+# Selama variabel tersebut disetel, SDK dan CLI menggunakan kunci tersebut, bukan token:
+unset ANTHROPIC_API_KEY
+
+ant auth login --profile admin --admin
+export ANTHROPIC_AUTH_TOKEN=$(ant auth print-credentials \
+  --profile admin --access-token)
+```
+
+Di shell ini, SDK dan CLI `ant` mengirimkan token yang diekspor pada setiap panggilan, apa pun profil yang aktif.
+
+Untuk webhook organisasi, masuklah dengan cara lain, seperti yang dijelaskan di bagian [Masuk untuk webhook organisasi](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#sign-in-for-organization-webhooks).
+
+### Memperbarui token akses dan membersihkan
+
+Token di `ANTHROPIC_AUTH_TOKEN` berumur pendek, dan tidak ada yang memperbaruinya di sana. Ketika permintaan mulai mengembalikan 401, ikuti langkah-langkah berikut:
+
+1. Jalankan ulang perintah `export`, yang akan mendapatkan token baru jika token lama sudah kedaluwarsa.
+2. Jika permintaan masih mengembalikan 401, masuk lagi dengan perintah `ant auth login` yang sama dengan yang Anda gunakan, lalu jalankan ulang perintah `export`.
+
+Setelah Anda menyelesaikan pekerjaan admin, batalkan perubahan yang dibuat oleh perintah masuk. Apa yang harus dijalankan untuk profil aktif bergantung pada apakah Anda memiliki profil selain profil yang Anda gunakan untuk masuk:
+
+* **Anda memiliki profil lain:** Beralih kembali ke profil yang aktif sebelum Anda masuk. Jika profil tersebut adalah `default`, jalankan `ant profile activate default`.
+* **Anda tidak memiliki profil lain:** `ant auth logout --all` mencabut token di server dan menghapus setiap profil dan kredensial. Jalankan perintah ini agar profil yang Anda gunakan untuk masuk tidak tetap menjadi profil yang aktif.
+
+Jika Anda beralih kembali, profil yang Anda gunakan untuk masuk tetap menyimpan kredensialnya di disk. Jika Anda tidak akan memerlukan kredensial tersebut untuk sesi admin berikutnya, jalankan `ant auth logout --profile` dengan nama profil tersebut, seperti `admin`. Perintah itu mencabut tokennya di server dan menghapus kredensialnya.
+
+Perintah `unset` dan `export` hanya mengubah variabel lingkungan di shell tempat Anda menjalankannya. Untuk membatalkannya, lakukan salah satu dari berikut ini:
+
+* Tutup shell tersebut.
+* Untuk tetap menggunakan shell tersebut, hapus pengaturan `ANTHROPIC_AUTH_TOKEN`, dan atur kembali `ANTHROPIC_API_KEY` jika Anda menggunakannya.
+
+### Masuk untuk webhook organisasi
+
+Endpoint [webhook organisasi](https://platform.claude.com/docs/id/manage-claude/organization-webhooks) menerima token `org:admin`. Token harus dicakup ke workspace default atau tidak ke workspace mana pun. Lihat bagian [Sebelum Anda memulai](https://platform.claude.com/docs/id/manage-claude/organization-webhooks#before-you-begin) pada halaman tersebut. Untuk mendapatkan token yang tidak dicakup ke workspace, jalankan perintah masuk yang ada sebelumnya di halaman ini dengan dua perubahan:
+
+* Pada perintah `ant auth login`, berikan `--scope "org:admin"` sebagai pengganti `--admin`.
+* Gunakan nama profil lain, seperti `webhooks`, pada perintah `ant auth login` dan `ant auth print-credentials`.
+
+Dengan hanya scope `org:admin`, profil tersebut tidak dapat memanggil Claude atau menjalankan perintah Anda yang biasa.
+
+## Organisasi Claude Enterprise
+
+Di organisasi Claude Enterprise, Admin API dan Compliance API menerima kunci Admin API Enterprise. Begitu pula setiap API lain yang tercantum di halaman [Scope kunci Admin API Enterprise](https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes).
+
 ## Membuat kunci untuk organisasi Claude Enterprise
 
+Kunci yang hanya memiliki scope Compliance API juga disebut Compliance Access Key. Kunci yang hanya memiliki `read:analytics` juga disebut kunci Analytics API.
+
+Sebelum Anda memulai:
+
+* Anda memerlukan peran pemilik utama atau pemilik organisasi di organisasi Claude Enterprise. Lihat bagian [Peran organisasi](https://platform.claude.com/docs/id/manage-claude/user-management#organization-roles) pada halaman Manajemen pengguna.
+* Pemilik utama dapat memilih scope apa pun. Pemilik organisasi hanya dapat memilih scope Compliance API dan hanya pada kunci untuk organisasinya sendiri. Lihat [Siapa yang dapat memilih scope mana](https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes#who-can-select-which-scopes) di halaman Scope kunci Admin API Enterprise.
+* Jika kunci memerlukan scope Compliance API, aktifkan Compliance API terlebih dahulu, sebagaimana dijelaskan di [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api).
+* Jika kunci memerlukan `read:analytics`, dapatkan akses ke Claude Enterprise Analytics API terlebih dahulu. Lihat [Mendapatkan akses ke Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api).
+
+### Akses kunci
+
+Saat Anda memilih scope Compliance API di claude.ai, formulir kunci dapat menampilkan opsi **Akses kunci**:
+
+* **Hanya organisasi ini:** Kunci ditujukan untuk organisasi Anda. Opsi ini dipilih secara default.
+* **Semua organisasi:** Scope Compliance API kunci menjangkau semua organisasi yang ditautkan. Hanya pemilik utama yang dapat memilih opsi ini. Kunci tersebut kemudian hanya dapat memiliki scope Compliance API, grup, dan audit.
+
+### Membuat kunci di claude.ai
+
 <Steps>
+  <Step title="Pilih scope">
+    Buat daftar setiap scope yang dibutuhkan program Anda. Untuk apa yang diizinkan oleh suatu scope, lihat [Scope kunci Admin API Enterprise](https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes). Anda tidak dapat menambahkan scope ke kunci di kemudian hari.
+  </Step>
+
   <Step title="Buka pengaturan API">
-    Masuk ke claude.ai sebagai [pemilik utama atau pemilik organisasi](https://platform.claude.com/docs/id/manage-claude/user-management#organization-roles). Buka [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access) dan temukan bagian **Kunci**.
+    Masuk ke claude.ai dan buka [pengaturan API](https://claude.ai/admin-settings/api-access) organisasi Anda, di **Pengaturan organisasi** > **API**. Temukan bagian **Kunci**.
+  </Step>
+
+  <Step title="Beri nama kunci dan pilih scope-nya">
+    Klik **Buat kunci** dan beri nama kunci. Jika kunci memerlukan scope Compliance API, pilih scope tersebut terlebih dahulu.
+
+    Jika **Akses kunci** muncul, pilih organisasi mana yang dijangkau kunci. Lihat [Akses kunci](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#key-access).
+
+    Kemudian, pilih scope lain yang diperlukan.
   </Step>
 
   <Step title="Buat kunci">
-    Klik **Buat kunci**, beri nama kunci, dan pilih scope yang Anda butuhkan dari [tabel scope](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#choose-scopes-for-a-claude-enterprise-key). Pemilik utama dapat menggabungkan scope dari API yang berbeda (misalnya, `read:analytics` dan `read:spend_limits`) pada satu kunci.
-
-    Jika opsi **Akses kunci** muncul saat Anda memilih scope Compliance API, **Hanya organisasi ini** dipilih secara default. Untuk menjangkau setiap organisasi di bawah organisasi induk Anda, pilih **Semua organisasi**. Kunci seperti itu hanya dapat memiliki scope Compliance API, grup, dan audit.
-
     Klik **Buat**. Jika kunci memiliki scope `delete:compliance_user_data`, klik juga **Konfirmasi dan buat kunci**.
   </Step>
 
   <Step title="Salin dan simpan secret">
-    Salin secret yang ditampilkan (diawali dengan `sk-ant-api01-`) dan simpan di pengelola secret Anda. Secret lengkap hanya ditampilkan satu kali.
+    Salin secret yang ditampilkan, yang diawali dengan `sk-ant-api01-`, dan simpan di pengelola secret Anda. Secret lengkap hanya ditampilkan satu kali.
   </Step>
 </Steps>
 
-## Memilih scope untuk kunci Claude Enterprise
+## Menggunakan kunci atau token akses
 
-Saat Anda membuat kunci Claude Enterprise, pilih setiap scope yang diperlukan oleh API yang akan Anda panggil. Scope ditetapkan saat pembuatan; untuk menambahkan scope di kemudian hari, buat kunci baru. Kunci yang hanya memiliki scope Compliance API juga disebut Compliance Access Key. Kunci yang hanya memiliki `read:analytics` juga disebut kunci Analytics API.
+Kirim kunci atau token dalam header `Authorization` sebagai `Bearer <credential>`. Kunci juga berfungsi dalam header `x-api-key`. Halaman masing-masing API memiliki contoh permintaan lengkap.
 
-| Untuk memanggil... | Pilih scope ini |
-| ----- | ----- |
-| [Manajemen pengguna](https://platform.claude.com/docs/id/manage-claude/user-management) Admin API: mendaftar dan mencari anggota serta undangan; membaca peran kustom dan izinnya | `read:members` |
-| [Manajemen pengguna](https://platform.claude.com/docs/id/manage-claude/user-management) Admin API: mengubah peran anggota, menghapus anggota, [mengeluarkan anggota dari semua sesi di mana pun](https://platform.claude.com/docs/id/manage-claude/user-management#sign-a-member-out-everywhere) (beta), serta membuat dan menarik undangan (untuk menetapkan peran `managed` pada perubahan peran atau undangan, pilih juga `write:rbac_groups`) | `write:members` |
-| [Manajemen pengguna](https://platform.claude.com/docs/id/manage-claude/user-management) Admin API: membaca grup dan anggotanya | `read:rbac_groups` |
-| [Manajemen pengguna](https://platform.claude.com/docs/id/manage-claude/user-management) Admin API: membuat, mengganti nama, dan menghapus grup; menambahkan dan menghapus anggota grup; bersama `write:members`, menetapkan peran `managed` (pada undangan atau perubahan peran) atau menetapkan grup pada undangan | `write:rbac_groups` |
-| [Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api): membaca plugin, versi, pengaturan instalasi, pembagian, dan marketplace; mengunduh file plugin, termasuk file plugin pribadi anggota; memvalidasi marketplace sebelum Anda menghubungkannya | `read:plugins` |
-| [Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api): mengunggah plugin dan versi; memilih versi yang disajikan kepada anggota; menghapus plugin, termasuk plugin pribadi anggota; menetapkan dan menghapus pengaturan instalasi; menetapkan pengaturan instalasi default marketplace; memvalidasi marketplace sebelum Anda menghubungkannya (untuk membaca plugin, pilih juga `read:plugins`) | `write:plugins` |
-| [Claude Tag API](https://platform.claude.com/docs/id/manage-claude/claude-tag-api): membaca pengaturan Claude Tag pada channel Slack dan workspace Slack; mencantumkan Paket akses dan tempat paket tersebut dilampirkan (tidak ada scope lain yang memberikan akses baca ke Claude Tag API) | `read:claude_tag` |
-| [Claude Tag API](https://platform.claude.com/docs/id/manage-claude/claude-tag-api): menyiapkan dan menghapus channel; mengubah pengaturan; melampirkan dan melepaskan Paket akses (untuk juga dapat membaca, pilih juga `read:claude_tag`) | `write:claude_tag` |
-| [Spend Limits API](https://platform.claude.com/docs/id/manage-claude/spend-limits-api): membaca batas pengeluaran efektif anggota dan permintaan kenaikan | `read:spend_limits` |
-| [Spend Limits API](https://platform.claude.com/docs/id/manage-claude/spend-limits-api): menetapkan atau menghapus batas pengeluaran per pengguna; menyetujui atau menolak permintaan kenaikan | `write:spend_limits` |
-| [Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api): laporan keterlibatan, adopsi, biaya, dan penggunaan; [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api): laporan penggunaan token dan biaya; [Usage and Cost API](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) (lama): laporan penggunaan dan biaya | `read:analytics` |
-| [Activity Feed Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed): peristiwa aktivitas di seluruh organisasi | `read:compliance_activities` |
-| [Endpoint chat, file, dan proyek Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-content-data) serta [endpoint sesi Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-sessions): membaca chat, file, proyek, transkrip sesi, dan [pengguna organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#list-organization-users); bersama dengan `read:compliance_org_data`, juga siapa yang membuat [atestasi Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#who-attested-and-comments), jika endpoint mengembalikannya: ID pengguna | `read:compliance_user_data` |
-| [Endpoint chat, file, dan proyek Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-content-data): menghapus chat, file, dan proyek | `delete:compliance_user_data` |
-| [Endpoint organisasi Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-org-data): membaca metadata organisasi dan pengaturan efektif, serta [Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference) organisasi; [Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api): setiap endpoint `GET`, termasuk unduhan file | `read:compliance_org_data` |
-| Endpoint baca [manajemen pengguna](https://platform.claude.com/docs/id/manage-claude/user-management) Admin API, setiap endpoint baca Compliance API, dan setiap endpoint `GET` [Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api), termasuk unduhan file, dengan satu scope hanya-baca (untuk integrasi audit keamanan; tidak mencakup Spend Limits API atau Analytics API) | `read:org_audit` |
+Jika kunci tidak memiliki scope yang diperlukan endpoint, panggilan gagal dengan `403 Forbidden`. Pesan kesalahan menyebutkan scope yang diterima endpoint.
 
-Scope Compliance API memerlukan [Compliance API yang sudah diaktifkan](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) sebelum Anda dapat membuat kunci dengan scope tersebut. Scope `read:analytics` memerlukan [akses ke Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api).
+## Mengganti kunci Admin API
 
-Scope `read:plugins` dan `write:plugins` memerlukan organisasi yang dapat menggunakan [Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api), dan scope tersebut hanya berlaku pada organisasi tempat Anda membuat kunci. Kunci dengan `read:org_audit` atau `read:compliance_org_data` hanya dapat membaca Plugins API di organisasi yang dapat menggunakannya. Lihat [Scope Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api#scopes). Untuk membaca plugin organisasi lain, lihat [Membaca organisasi lain di bawah induk yang sama](https://platform.claude.com/docs/id/manage-claude/plugins-api#reading-another-organization-under-the-same-parent).
+Kunci Admin API Enterprise tidak kedaluwarsa. Untuk mengganti kunci dari jenis mana pun, ikuti langkah-langkah berikut:
 
-## Menggunakan kunci
+1. **Buat kunci baru.** Ikuti langkah-langkah di halaman ini untuk jenis organisasi Anda.
 
-Sertakan kunci dalam header `x-api-key` pada setiap permintaan. Lihat dokumentasi masing-masing API untuk contoh permintaan lengkap.
+2. **Alihkan program Anda ke kunci baru.** Periksa bahwa panggilannya berhasil.
 
-Panggilan ke endpoint di luar scope kunci akan mengembalikan `403 Forbidden`. Pesan kesalahan menyebutkan scope yang diterima endpoint.
+3. **Hapus kunci lama.** Tempat Anda menghapusnya bergantung pada jenisnya:
 
-Baik kunci Claude Console maupun kunci Claude Enterprise tidak berfungsi dengan endpoint akun layanan, penerbit federasi, atau aturan federasi milik Admin API. Endpoint tersebut hanya menerima token bearer OAuth dengan scope `org:admin`. Lihat [Token bearer OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token).
-
-## Langkah selanjutnya
-
-<CardGroup cols={2}>
-  <Card title="Admin API" href="https://platform.claude.com/docs/id/manage-claude/admin-api">
-    Kelola anggota organisasi, workspace, dan kunci API.
-  </Card>
-
-  <Card title="Spend Limits API" href="https://platform.claude.com/docs/id/manage-claude/spend-limits-api">
-    Tetapkan batas pengeluaran per anggota dan tinjau permintaan kenaikan untuk organisasi Claude Enterprise Anda.
-  </Card>
-
-  <Card title="Analytics API" href="https://platform.claude.com/docs/id/manage-claude/analytics-api">
-    Buat laporan produktivitas Claude Code atau keterlibatan dan adopsi Claude Enterprise.
-  </Card>
-
-  <Card title="Compliance API" href="https://platform.claude.com/docs/id/manage-claude/compliance-api">
-    Audit aktivitas serta ambil atau hapus konten pengguna di seluruh organisasi Anda.
-  </Card>
-</CardGroup>
+   * **Kunci Admin API Console:** Hapus di halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) di Claude Console.
+   * **Kunci Admin API Enterprise:** Hapus di [pengaturan API](https://claude.ai/admin-settings/api-access) organisasi Anda di claude.ai, di **Pengaturan organisasi** > **API**.

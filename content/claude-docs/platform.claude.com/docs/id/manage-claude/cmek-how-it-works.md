@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-how-it-works
-fetched_at: 2026-11-22T02:13:35.406200Z
-sha256: 3593c367cffcbbca2a26619d6b7a6c27dc3e56c554c1da7d37b65d8f7a22c8a1
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: f2db018c0fc2f08b3e1cf95d9d224bdbab80a61ad0d85182feda4a0025a4aa9b
 ---
 
 ---
@@ -25,11 +25,22 @@ Anthropic tidak menyimpan salinan kunci Anda. Lihat [Apa yang dilakukan setiap t
 
 ## Apa yang dilindungi oleh satu kunci
 
-Di Claude Platform dan Claude Platform on AWS, sebuah kunci melindungi sebuah workspace, dan satu kunci dapat melayani beberapa workspace. Di Claude Enterprise, sebuah kunci melindungi seluruh organisasi, yang hanya dapat memiliki satu kunci. [Data mana yang dilindungi oleh kunci Anda](https://platform.claude.com/docs/id/manage-claude/cmek#what-cmek-protects) bergantung pada produk Anda.
+Apa yang dilindungi oleh satu kunci bergantung pada produk Anda:
 
-Di Claude Platform dan Claude Enterprise, kunci Anda memuat ID organisasi Anthropic Anda, yang mengaitkan kunci tersebut dengan organisasi Anda. Bergantung pada KMS Anda, ID tersebut dimasukkan ke dalam kondisi kebijakan kunci, label, atau tag. Kunci tanpa ID tersebut gagal dalam verifikasi. Kunci yang dibagikan antar-organisasi memuat setiap ID.
+* **Claude Platform, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed):** Sebuah kunci melindungi sebuah workspace, dan satu kunci dapat melayani beberapa workspace.
+* **Claude Enterprise:** Sebuah kunci melindungi seluruh organisasi, yang hanya dapat memiliki satu kunci.
+
+[Data mana yang dilindungi oleh kunci Anda](https://platform.claude.com/docs/id/manage-claude/cmek#what-cmek-protects) juga bergantung pada produk Anda.
 
 Kebijakan kunci AWS KMS dapat [menyebutkan workspace](https://platform.claude.com/docs/id/manage-claude/cmek-aws-kms-workspaces) berdasarkan ID kompartemennya. ID kompartemen adalah UUID yang diberikan Anthropic kepada setiap workspace untuk enkripsi, bukan ID workspace yang diawali dengan `wrkspc_`.
+
+## Bagaimana kunci Anda terikat dengan organisasi Anda
+
+Kunci Anda membawa ID organisasi Anthropic Anda, yang mengikat kunci tersebut dengan organisasi Anda. Bergantung pada KMS Anda, ID tersebut ditempatkan dalam kondisi kebijakan kunci, label, atau tag. [Halaman penyiapan Anda](https://platform.claude.com/docs/id/manage-claude/cmek#set-it-up) menunjukkan tempatnya. Di Claude Platform dan Claude Enterprise, kunci yang digunakan bersama oleh beberapa organisasi membawa ID setiap organisasi.
+
+Kunci tanpa ID tersebut gagal dalam pemeriksaan Anthropic saat Anda mengklik **Verifikasi** (**Tambahkan** di Claude Enterprise).
+
+Di Claude Platform on AWS, [kebijakan kunci](https://platform.claude.com/docs/id/manage-claude/cmek-claude-platform-on-aws#prepare-the-key-policy) menyebutkan akun AWS Anda, bukan ID organisasi Anda.
 
 ## Tempat kunci Anda berada
 

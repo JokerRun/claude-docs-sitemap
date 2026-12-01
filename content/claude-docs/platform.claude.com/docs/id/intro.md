@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/intro
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: b1b821671e423c3c61d132f16ba00e3027123da4273e8cc55385aecb8308386d
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 99bbe4edb534a43b007a9f0499b6c3995572a6b3ad73b28ba7a365bb737478bd
 ---
 
 ---
@@ -48,8 +48,8 @@ Ikuti langkah-langkah berikut untuk membangun integrasi Claude yang berfungsi.
     [Buka quickstart](https://platform.claude.com/docs/id/get-started)
   </Step>
 
-  <Step title="Amankan kredensial Anda">
-    Tetapkan masa kedaluwarsa saat Anda membuat kunci API. Jauhkan kunci tersebut dari kontrol sumber, kode sisi klien, dan prompt. Periksa apakah beban kerja Anda dapat menggunakan Workload Identity Federation sebagai pengganti kunci statis.
+  <Step title="Pilih cara autentikasi">
+    Pilih kredensial berdasarkan tempat kode Anda berjalan. Di mesin Anda sendiri, masuk melalui CLI. Di CI atau di server dengan penyedia identitas, gunakan Workload Identity Federation. Gunakan kunci API pengembang jika keduanya tidak memungkinkan, misalnya dengan alat yang memerlukan kunci.
 
     [Baca panduan autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication)
   </Step>

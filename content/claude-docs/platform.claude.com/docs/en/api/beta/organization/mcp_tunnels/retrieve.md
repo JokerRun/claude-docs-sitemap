@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/retrieve
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: c4973f12f24dd8e5f44ed84c9f544185e1570099d027f04b53bd78b77fe8fc67
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 2af8072f296680c6750cc0ad7929444061565fd1cb220957f7835804ca785096
 ---
 
 ---
@@ -136,6 +136,8 @@ Retrieve a single tunnel in the caller's organization by ID.
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -239,6 +241,6 @@ curl https://api.anthropic.com/v1/organizations/tunnels/$TUNNEL_ID \
   "display_name": "Production",
   "domain": "a1b2c3d4.tunnel.anthropic.com",
   "type": "tunnel",
-  "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
 }
 ```

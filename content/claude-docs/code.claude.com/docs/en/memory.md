@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/memory
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 7e52db857de441b381a3ee7ce1182a4267f6bbddee08000574e61e54fc335eac
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 94d4ed02f1998e6e0b63e707e37b488cf58d93ac07eae448e1e5a0b6a638b4c4
 ---
 
 > ## Documentation Index
@@ -449,7 +449,9 @@ If you set Claude Code up to read `AGENTS.md` before it did so on its own, here'
 
 ### Share one file with other coding tools
 
-When Claude isn't reading your `AGENTS.md` directly, you can still keep it as the one file every tool shares by putting an `@AGENTS.md` import in a `CLAUDE.md` next to it. Do this when your project also has a `CLAUDE.md`, when you've set **Project instructions** to `claude-md`, or in sessions that [can't load `AGENTS.md`](#when-agents-md-support-is-unavailable). Add any Claude-specific instructions below the import, and Claude reads the imported file first, then the rest:
+When Claude isn't reading your `AGENTS.md` directly, you can still keep it as the one file every tool shares by putting an `@AGENTS.md` import in a `CLAUDE.md` next to it. Do this when your project also has a `CLAUDE.md`, when you've set **Project instructions** to `claude-md`, or in sessions that [can't load `AGENTS.md`](#when-agents-md-support-is-unavailable).
+
+Add any Claude-specific instructions below the import:
 
 ```markdown CLAUDE.md theme={null}
 @AGENTS.md

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/files/download
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 25c9155b17ba3e1857fb36cdee96c7fd6e0ef3cc19dd81d8cf6fe535108c4527
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 3ee260c6905a496e808d465e38ea11b4bce612d2e5cc865cb4bc0bd0f06dd2fe
 ---
 
 ---
@@ -131,6 +131,8 @@ Download File
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

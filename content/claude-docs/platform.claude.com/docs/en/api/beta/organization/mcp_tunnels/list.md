@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/list
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 0a22f3b0d5af8f58917925cff846e3c3a352d416b0948d05f36da87f14a85b66
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: ae1cd713f4b776e2a1897f4fc4ad089676fc0299b898ed89562c2eecc0031794
 ---
 
 ---
@@ -159,6 +159,8 @@ archived tunnels are excluded unless `include_archived` is set.
 
   - `"efs-2026-10-01"`
 
+  - `"google-managed-data-controls-2026-09-01"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -268,7 +270,7 @@ curl https://api.anthropic.com/v1/organizations/tunnels \
       "display_name": "Production",
       "domain": "a1b2c3d4.tunnel.anthropic.com",
       "type": "tunnel",
-      "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+      "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
     }
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="

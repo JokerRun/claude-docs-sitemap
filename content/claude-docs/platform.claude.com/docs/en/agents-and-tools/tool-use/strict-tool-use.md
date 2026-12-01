@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: d1860641d6e52337e74382f861863d7bbf4d9a722d2b9af710ddde4cfc4f446c
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 920da5d9fd0580e564c696c414016b5e526e04c9e207138f58a4e4b3269cab5f
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable

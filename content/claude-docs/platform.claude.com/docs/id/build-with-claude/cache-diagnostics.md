@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/cache-diagnostics
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: cc5156325c1d68b61b3a74086fc96949a6fda46fd01066298c32f241b3a84a4e
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 83ad23b2b13ab111de2a9503335307e0f5005ad064c257084df138803a0b0a89
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Claude Models on Google Cloud (Anthropic managed): stable

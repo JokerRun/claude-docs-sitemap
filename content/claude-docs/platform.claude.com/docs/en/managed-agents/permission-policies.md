@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/permission-policies
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: a38b9a3873574d1f599317d15482b89c7eede78f20412d39b4f852254d1bedd4
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 8e54ef2fd8013c24995b909ec6ac317448f7d8d79a81286fe2257a7e40fb4bd3
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta

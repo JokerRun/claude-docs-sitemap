@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/service_accounts
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: c1fc454f2a0b41d5bd5102149e1bfe399e07fe9bd8e507ffc3b870d44ac56a3f
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: dc25d4f6e5bb6c3fc71432976907d2fe176404e48db3b8084e456d42d256ff64
 ---
 
 ---
@@ -642,6 +642,10 @@ those rules first or change their target to another service account.
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=http).
 
 Each code below is the value of `error.details.error_code` in the response body.
+
+- `api_key_requester_unconfirmed` (HTTP status 403)
+
+  The API could not confirm that this request came from your organization, so it refused a change to an API key. If you were updating an API key, the key did not change. If you were archiving a service account, it is archived, but some of its API keys are not. If you were removing a user, they are still a member, but they may be signed out and some of their API keys may be turned off. It is safe to send the same request again. If the error continues, contact Anthropic support and give them the `request_id` from this response.
 
 - `sandbox_egress_restricted` (HTTP status 403)
 

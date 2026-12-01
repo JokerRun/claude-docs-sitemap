@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/opus-5-5/migration-guide
-fetched_at: 2026-11-19T02:13:30.221159Z
-sha256: 97b28f89bf50a2ed19a0c67e3a29f6318031bd5edc2c1e9c9bf42a1cda00f4bc
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: abef596a2e5b6c0bb1178154b8cc0588d96fc58b5fb1f054f660987ae26207ef
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Beralih ke Claude Opus 5.5 dari model Opus sebelumnya atau Claude S
 ---
 
 <Note>
-  Panduan ini membahas migrasi kode [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). Jika Anda menggunakan [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview), tidak ada perubahan yang diperlukan selain memperbarui nama model.
+  Panduan ini membahas migrasi kode [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). Jika Anda menggunakan [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview), Anda biasanya hanya perlu mengubah field `model` agen Anda. Bagian [Migrasi antar versi model](https://platform.claude.com/docs/id/managed-agents/migration#migrating-between-model-versions) di halaman Migrasi pada dokumentasi Managed Agents berisi detailnya.
 </Note>
 
 Biarkan Claude Code memigrasikan kode Anda
@@ -289,7 +289,7 @@ Telusuri grup-grup ini dari atas ke bawah dan berhentilah setelah grup yang meny
 * Atur `effort` secara eksplisit: defaultnya adalah `medium`, sedangkan default Claude Opus 5 adalah `high`.
 * Ganti tipe `tool_choice` `any` dan `tool` dengan `auto` ditambah penggunaan alat ketat atau output terstruktur.
 * Jika Anda menggunakan versi alat penggunaan komputer yang lebih lama, deklarasikan `computer_toolset_20260801` sebagai gantinya, jangan lagi sertakan header beta versi tersebut, dan perbarui loop agen Anda untuk toolset tersebut. Di Amazon Bedrock, `computer_20251124` juga berfungsi. Lihat [perubahan yang merusak kompatibilitas pada penggunaan komputer](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#computer-use-toolset).
-* Jika router atau fallback dapat memindahkan percakapan keluar dari Claude Opus 5.5, perkirakan bahwa model baru tersebut akan berjalan tanpa blok pemikiran dari Claude Opus 5.5. Claude Fable 5.1 dan Claude Mythos 5.1 mempertahankannya di Claude API. Claude Fable 5.2 dan Claude Mythos 5.2 mempertahankannya di Claude API dan Claude Models on Google Cloud (Google managed). Claude Opus 5.5 sendiri membaca pemikiran dari Claude Opus 5 dan dari [model Claude Opus, Claude Sonnet, dan Claude Haiku sebelumnya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#earlier-models). Di Claude API dan Claude Models on Google Cloud (Google managed), model ini juga membaca pemikiran dari Claude Sonnet 5.5 dan Claude Haiku 5.5. Model ini tidak membaca pemikiran dari model Claude Fable atau Claude Mythos.
+* Jika router atau fallback mengganti model, periksa [peralihan model mana yang mempertahankan blok pemikiran](https://platform.claude.com/docs/id/models/opus-5-5/whats-new-opus-5-5#thinking-blocks-are-tied-to-the-model-that-produced-them). Pada peralihan lainnya, API membuang blok-blok tersebut tanpa error.
 * Baca blok konten berdasarkan `type`, dan kirim kembali blok `thinking` tanpa modifikasi dalam loop penggunaan alat.
 * Jika antarmuka Anda merender teks di antara pemanggilan alat, atur `display: "updates"` (beta) atau `"summarized"` dan render blok `thinking` yang tidak kosong.
 * Jika kode Anda mengedit giliran sebelumnya, prompt `system`, atau `tools` di tengah percakapan, ikuti [Pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking).
@@ -330,7 +330,7 @@ Telusuri grup-grup ini dari atas ke bawah dan berhentilah setelah grup yang meny
 * Sesuaikan ulang `max_tokens` untuk memperhitungkan tokenisasi yang diperbarui, termasuk pemicu compaction.
 * Uji ulang estimasi jumlah token di sisi klien.
 * Jika aplikasi Anda mengirim gambar, anggarkan ulang untuk [dukungan gambar resolusi tinggi](https://platform.claude.com/docs/id/build-with-claude/vision#high-resolution-image-support-on-claude-opus-4-7) (hingga sekitar 3x lebih banyak token gambar per gambar resolusi penuh). Lakukan downsample sebelum mengirim jika Anda tidak memerlukan fidelitas tambahan.
-* Jika Anda menggunakan koordinat penunjukan atau bounding-box dari model, hapus konversi faktor skala apa pun; koordinat bersifat 1:1 dengan piksel gambar sebenarnya di Claude Opus 4.7 dan model yang lebih baru.
+* Jika kode Anda menskalakan ulang koordinat titik atau bounding box, [gunakan batas sisi panjang dan batas token visual Claude Opus 5.5](https://platform.claude.com/docs/id/build-with-claude/vision-coordinates#rescale-coordinates-when-you-cannot-pre-resize).
 * Tinjau [perubahan perilaku](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#behavior-changes) yang dimulai di Claude Opus 4.7.
 * Jika produk Anda melakukan pekerjaan keamanan yang sah, ajukan permohonan ke [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet) untuk mendapatkan akses ke pembatasan yang lebih rendah pada konten siber.
 
@@ -340,7 +340,7 @@ Telusuri grup-grup ini dari atas ke bawah dan berhentilah setelah grup yang meny
 * Verifikasi bahwa parsing JSON pemanggilan alat menggunakan parser JSON standar.
 * Pindah dari `client.beta.messages.create()` (csharp: `client.Beta.Messages.Create()`; go: `client.Beta.Messages.New()`; java: `client.beta().messages().create()`; php: `$client->beta->messages->create()`; cli: `ant beta:messages create`) ke `client.messages.create()` (csharp: `client.Messages.Create()`; go: `client.Messages.New()`; java: `client.messages().create()`; php: `$client->messages->create()`; cli: `ant messages create`): pemikiran adaptif dan effort tidak memerlukan namespace beta.
 * Hapus header beta `effort-2025-11-24` (parameter effort tidak memerlukannya).
-* Hapus header beta `fine-grained-tool-streaming-2025-05-14`.
+* Ganti header beta `fine-grained-tool-streaming-2025-05-14` dengan `eager_input_streaming: true` pada setiap alat yang ditentukan pengguna yang memerlukan streaming fine-grained.
 * Hapus header beta `interleaved-thinking-2025-05-14` (pemikiran adaptif mengaktifkan pemikiran berselang secara otomatis).
 * Migrasikan `output_format` ke `output_config.format` (jika berlaku).
 
@@ -904,7 +904,7 @@ Setiap blok pemikiran juga mencatat model mana yang menghasilkannya. Router atau
 
 Claude Opus 5.5 mendukung penggunaan komputer melalui toolset `computer_toolset_20260801`. Di Amazon Bedrock, Claude Opus 5.5 juga menerima alat `computer_20251124` dengan header beta `computer-use-2025-11-24`. Claude Opus 5.5 mengembalikan error 400 untuk versi alat penggunaan komputer apa pun yang tidak diterimanya, seperti `computer_20251124` di Claude API. Model ini tidak menerima `computer_20250124` di platform mana pun. Di Claude API, pesan error diawali dengan `'claude-opus-5-5' does not support tool types: computer_20251124.` lalu mencantumkan tipe alat yang diterima model.
 
-Integrasi yang menggunakan toolset tidak memerlukan perubahan. Untuk memindahkan integrasi `computer_20251124` ke toolset, jangan lagi sertakan header beta dan kirim entri `computer_toolset_20260801` tanpa `name` atau dimensi tampilan. Dalam loop agen Anda, tangani setiap blok `tool_use` anggota dalam satu giliran dan sertakan kembali `toolset_name` di setiap hasil. Baca aksi dari `name` setiap blok, bukan dari `input.action`. [Migrasi dari `computer_20251124`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124) mencantumkan perubahan loop agen.
+Integrasi yang menggunakan toolset tidak memerlukan perubahan. Untuk memindahkan integrasi `computer_20251124` ke toolset, jangan lagi sertakan header beta dan kirim entri `computer_toolset_20260801` tanpa `name` atau dimensi tampilan. Dalam loop agen Anda, tangani setiap blok `tool_use` anggota dalam satu giliran dan sertakan kembali `toolset_name`-nya pada hasil yang sesuai. Baca aksi dari `name` setiap blok, bukan dari `input.action`. [Migrasi dari `computer_20251124`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124) mencantumkan setiap perubahan.
 
 Sebelum. Claude Opus 5 menerima permintaan ini, dan Claude Opus 5.5 menolaknya dengan error 400 di Claude API:
 
@@ -1165,7 +1165,9 @@ Sesudah:
 
 ### Teks di antara pemanggilan alat dikembalikan dalam blok pemikiran
 
-Di Claude Opus 5, teks yang ditulis model di antara pemanggilan alat dikembalikan sebagai blok `text`. Di Claude Opus 5.5, seperti di Claude Fable 5.1, narasi tersebut dikembalikan sebagai [blok `thinking` progress-update](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates), paling banyak satu sebelum setiap pemanggilan alat. Pada `thinking.display` default `"omitted"`, field `thinking` mereka kosong. Tidak ada permintaan yang gagal, tetapi aplikasi yang melakukan streaming teks tersebut kepada penggunanya sebagai pembaruan kemajuan menjadi diam di antara pemanggilan alat. Untuk memulihkan pembaruan tersebut, bacalah dari blok `thinking` dan atur nilai `display` yang mengembalikan teksnya: `"updates"` (beta, header `thinking-display-updates-2026-08-18`) mengembalikan pembaruan kemajuan sementara penalaran tetap tersembunyi, dan `"summarized"` mengembalikan keduanya, bercampur menjadi satu. Kemudian render setiap blok `thinking` yang tidak kosong sebelum blok `tool_use` yang didahuluinya, dan kirimkan kembali blok-blok tersebut tanpa perubahan bersama sisa giliran asisten. Lihat [Pembaruan kemajuan yang ditampilkan ke pengguna](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#user-facing-progress-updates).
+Di Claude Opus 5, teks yang ditulis model di antara pemanggilan alat dikembalikan sebagai blok `text`. Di Claude Opus 5.5, narasi tersebut dikembalikan sebagai [blok `thinking` pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates), paling banyak satu sebelum setiap pemanggilan alat. Pada `thinking.display` default `"omitted"`, field `thinking` mereka kosong. Tidak ada permintaan yang gagal, tetapi aplikasi yang melakukan streaming teks tersebut kepada penggunanya sebagai pembaruan progres berhenti menampilkannya.
+
+Untuk memulihkan pembaruan tersebut, atur nilai `display` dan baca ringkasannya dari blok `thinking`. Nilai `"updates"` mengembalikan ringkasan tersebut sementara penalaran tetap tersembunyi, dan `"summarized"` mengembalikan keduanya, bercampur menjadi satu. Nilai `"updates"` masih dalam beta dan memerlukan header beta `thinking-display-updates-2026-08-18`. Kemudian, render setiap blok `thinking` yang tidak kosong sebelum blok `tool_use` yang didahuluinya, dan kirimkan kembali blok-blok tersebut tanpa perubahan bersama sisa giliran asisten. Lihat [Pembaruan progres untuk pengguna](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#user-facing-progress-updates).
 
 ### Classifier keamanan dan fallback
 
@@ -1265,16 +1267,11 @@ Kemudian terapkan perubahan berikut, yang mulai berlaku di Claude Opus 4.7. ID m
      ```
 
      ```bash CLI
-     ant messages create <<'YAML'
-     model: claude-opus-4-6
-     max_tokens: 16000
-     thinking:
-       type: enabled
-       budget_tokens: 10000
-     messages:
-       - role: user
-         content: "..."
-     YAML
+     ant messages create \
+       --model claude-opus-4-6 \
+       --max-tokens 16000 \
+       --thinking '{type: enabled, budget_tokens: 10000}' \
+       --message '{role: user, content: "..."}'
      ```
 
      ```python Python
@@ -1396,17 +1393,12 @@ Kemudian terapkan perubahan berikut, yang mulai berlaku di Claude Opus 4.7. ID m
      ```
 
      ```bash CLI
-     ant messages create <<'YAML'
-     model: claude-opus-5-5
-     max_tokens: 16000
-     thinking:
-       type: adaptive
-     output_config:
-       effort: high
-     messages:
-       - role: user
-         content: "..."
-     YAML
+     ant messages create \
+       --model claude-opus-5-5 \
+       --max-tokens 16000 \
+       --thinking '{type: adaptive}' \
+       --output-config '{effort: high}' \
+       --message '{role: user, content: "..."}'
      ```
 
      ```python Python
@@ -1541,8 +1533,8 @@ Claude Opus 4.7 memperkenalkan perbedaan perilaku dari Claude Opus 4.6 yang buka
 
    Dukungan resolusi tinggi bersifat otomatis. Rencanakan dua hal:
 
-   * Gambar resolusi penuh dapat menggunakan hingga sekitar 3x lebih banyak token gambar dibandingkan pada model sebelumnya (hingga 4.784 token untuk setiap gambar, dibandingkan batas sebelumnya sekitar 1.600 token). Anggarkan ulang `max_tokens` dan ekspektasi biaya untuk beban kerja yang banyak menggunakan gambar, atau lakukan downsample sebelum mengirim jika Anda tidak memerlukan fidelitas tambahan.
-   * Koordinat penunjukan dan bounding-box yang dikembalikan oleh model bersifat 1:1 dengan piksel gambar sebenarnya pada Claude Opus 4.7, sehingga tidak diperlukan konversi faktor skala.
+   * Gambar resolusi penuh dapat menggunakan hingga sekitar 3x lebih banyak token gambar dibandingkan pada model sebelumnya (hingga 4.784 token untuk setiap gambar, dibandingkan batas sebelumnya sekitar 1.600 token). Tinjau kembali estimasi biaya untuk beban kerja yang banyak menggunakan gambar, atau lakukan downsample sebelum mengirim jika Anda tidak memerlukan fidelitas tambahan.
+   * Koordinat dipetakan langsung ke gambar Anda hanya jika Claude tidak memperkecil skalanya. Jika kode Anda menskalakan ulang koordinat titik atau bounding box, [gunakan batas sisi panjang dan batas token visual Claude Opus 5.5](https://platform.claude.com/docs/id/build-with-claude/vision-coordinates#rescale-coordinates-when-you-cannot-pre-resize). Batas lain dapat membuat koordinat salah tanpa error.
 
    Lihat [Dukungan gambar resolusi tinggi pada Claude Opus 4.7](https://platform.claude.com/docs/id/build-with-claude/vision#high-resolution-image-support-on-claude-opus-4-7) untuk detailnya.
 
@@ -1570,7 +1562,7 @@ Butir pertama wajib pada Claude Opus 5.5; sisanya direkomendasikan.
 
 2. **Hapus header beta effort:** Parameter effort tidak memerlukan header beta. Hapus beta `effort-2025-11-24` dari permintaan Anda.
 
-3. **Hapus header beta streaming alat fine-grained:** Streaming alat fine-grained tidak memerlukan header beta. Hapus beta `fine-grained-tool-streaming-2025-05-14` dari permintaan Anda.
+3. **Ganti header beta streaming alat fine-grained:** Atur `eager_input_streaming: true` pada setiap alat yang ditentukan pengguna yang memerlukan streaming fine-grained, dan hapus beta `fine-grained-tool-streaming-2025-05-14` dari permintaan Anda.
 
 4. **Hapus header beta pemikiran berselang:** Dengan pemikiran adaptif, pemikiran berselang bersifat otomatis pada setiap model yang mendukung pemikiran adaptif. Hapus beta `interleaved-thinking-2025-05-14` dari permintaan Anda.
 

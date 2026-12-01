@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/agent-skills/quickstart
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 9173334acce3e1d3230d98daa6e7e0ecdd01be8329df0a977b62f33d76daef34
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 0d8d33052835963464321e47674ec11d9a5c2e0c1066f6458388e04deb21310e
 ---
 
 ---
@@ -25,6 +25,8 @@ Anda memerlukan [SDK klien](https://platform.claude.com/docs/id/cli-sdks-librari
   <Step title="Pilih cara autentikasi">
     Masuk dengan CLI direkomendasikan untuk pengembangan lokal.
 
+    Untuk kode yang berjalan di CI atau di server dengan penyedia identitas, siapkan [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation) sebagai gantinya. Untuk cara autentikasi lainnya, lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication).
+
     Follow the steps for one of the following options.
   </Step>
 </Steps>
@@ -44,7 +46,7 @@ Anda memerlukan [SDK klien](https://platform.claude.com/docs/id/cli-sdks-librari
         Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
         ```bash
-        VERSION=2.14.0
+        VERSION=2.14.1
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -71,14 +73,18 @@ Anda memerlukan [SDK klien](https://platform.claude.com/docs/id/cli-sdks-librari
         ```
       </Tab>
     </Tabs>
+
+    Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan langkah-langkah Linux. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
   </Step>
 
   <Step title="Masuk" stepNumber={4}>
-    ```bash
+    ```bash CLI
     ant auth login
     ```
 
-    Setelah login selesai, SDK dan CLI akan mengambil kredensial Anda secara otomatis.
+    Browser Anda akan terbuka. Saat pertama kali masuk, pilih organisasi jika Anda tergabung dalam lebih dari satu organisasi, lalu pilih workspace.
+
+    Setelah Anda masuk, SDK dan CLI akan menggunakan kredensial Anda secara otomatis kecuali `ANTHROPIC_API_KEY` telah diatur (lihat [Kredensial mana yang digunakan](https://platform.claude.com/docs/id/manage-claude/authentication#which-credential-is-used)).
   </Step>
 </Steps>
 
@@ -86,15 +92,17 @@ Anda memerlukan [SDK klien](https://platform.claude.com/docs/id/cli-sdks-librari
 
 <Steps continued>
   <Step title="Buat kunci API" stepNumber={3}>
-    Buat [kunci API](https://platform.claude.com/settings/keys) di Claude Console.
+    Buat kunci API dengan mengikuti langkah-langkah di [Dapatkan kunci Claude API Anda](https://platform.claude.com/docs/id/get-api-key#create-an-api-key).
   </Step>
 
   <Step title="Atur variabel lingkungan" stepNumber={4}>
-    SDK dan CLI membaca kunci Anda dari `ANTHROPIC_API_KEY`:
+    Tetapkan kunci tersebut sebagai variabel lingkungan untuk sesi shell Anda saat ini:
 
     ```bash
-    export ANTHROPIC_API_KEY="your-api-key-here"
+    export ANTHROPIC_API_KEY="sk-ant-..."
     ```
+
+    SDK dan CLI membaca `ANTHROPIC_API_KEY` secara otomatis. Untuk menetapkannya bagi setiap shell baru atau di Windows, lihat [Kunci API](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#api-key) di halaman opsi autentikasi CLI.
   </Step>
 </Steps>
 
@@ -113,7 +121,7 @@ Untuk menjalankan contoh CLI, instal CLI:
     Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
     ```bash
-    VERSION=2.14.0
+    VERSION=2.14.1
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -140,6 +148,8 @@ Untuk menjalankan contoh CLI, instal CLI:
     ```
   </Tab>
 </Tabs>
+
+Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan langkah-langkah Linux. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
 
 ## Ikhtisar Agent Skills
 

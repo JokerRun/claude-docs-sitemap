@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-providers/gcp
-fetched_at: 2026-11-07T02:12:06.793583Z
-sha256: 2dbcfca7b2b738c158746194a80e86b25c5fc1701006d44ae47f5c2ff5b9c4fc
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 6a11387fcbc5f507cd7be58b8106e8570edfb5924d06052459c9026b22fb9665
 ---
 
 ---
@@ -14,6 +14,8 @@ description: Federasikan workload Google Cloud (Cloud Run, Cloud Functions, App 
 Setiap lingkungan komputasi Google Cloud yang memiliki akses ke server metadata instance dapat meminta token identitas yang ditandatangani Google untuk akun layanan yang terpasang padanya. Lingkungan ini mencakup Cloud Run, Cloud Functions, App Engine, Compute Engine (GCE), dan Google Kubernetes Engine (GKE) dengan Workload Identity. Issuer token tersebut adalah `https://accounts.google.com`, dan Anthropic dapat memvalidasinya secara langsung melalui OpenID Connect (OIDC) discovery standar, tanpa memerlukan konfigurasi Google Cloud tambahan.
 
 Panduan ini menunjukkan cara mendaftarkan issuer Google ke Anthropic dan mengikat akun layanan Google ke akun layanan Anthropic. Panduan ini kemudian menunjukkan cara membuat workload Anda menukarkan token identitasnya dengan token akses Claude API yang berumur pendek.
+
+Jika Anda menggunakan Claude Models on Google Cloud (Anthropic managed), Anda tidak memerlukan penyiapan ini. Sebagai gantinya, lakukan autentikasi dengan [kredensial Google Cloud](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication).
 
 ## Prasyarat
 

@@ -1,14 +1,14 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/home
-fetched_at: 2026-11-10T02:13:26.049428Z
-sha256: 681d016c45a8bd10ccf89d8d477728b8b9beb48a1dc32b8300f9353d789c01ae
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 02f2379c105b28b777a5ced75aa63ff69b4ecec304f21579e455fc0033b9edcd
 ---
 
 ---
 title: Documentation
 url: https://platform.claude.com/docs/en/home
-description: Claude API Documentation
+description: Claude API documentation
 ---
 
 <HomePage>
@@ -256,8 +256,8 @@ with Claude"
             Quickstart
           </HomeJourneyLink>
 
-          <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">
-            Get API key in Claude Console
+          <HomeJourneyLink icon="lock" href="https://platform.claude.com/docs/en/manage-claude/authentication">
+            Connect to the API
           </HomeJourneyLink>
 
           <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/en/models/overview">
@@ -338,8 +338,8 @@ with Claude"
         </HomeJourneyStep>
 
         <HomeJourneyStep title="Operate">
-          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/en/manage-claude/workspaces">
-            Workspaces and admin
+          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/en/manage-claude/administering-claude">
+            Administering Claude
           </HomeJourneyLink>
 
           <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">
@@ -362,8 +362,8 @@ with Claude"
             Quickstart
           </HomeJourneyLink>
 
-          <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">
-            Get API key in Claude Console
+          <HomeJourneyLink icon="lock" href="https://platform.claude.com/docs/en/manage-claude/authentication">
+            Connect to the API
           </HomeJourneyLink>
 
           <HomeJourneyLink icon="message" href="https://platform.claude.com/docs/en/managed-agents/onboarding">
@@ -396,8 +396,8 @@ with Claude"
         </HomeJourneyStep>
 
         <HomeJourneyStep title="Operate">
-          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/en/manage-claude/workspaces">
-            Workspaces and admin
+          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/en/manage-claude/administering-claude">
+            Administering Claude
           </HomeJourneyLink>
 
           <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">

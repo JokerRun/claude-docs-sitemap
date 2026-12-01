@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/create
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: de5e6cc913502bdf3abcfdb03bda6ec455460d58ee72edaffba23fca82e73fb6
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: cffcea67e50b3e4213338862d5ac796f929eda82a6f10fc500b20c7dc8dfcdea
 ---
 
 ---
@@ -141,6 +141,8 @@ manage rules whose `oauth_scope` is `workspace:developer` or
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -432,7 +434,7 @@ curl https://api.anthropic.com/v1/organizations/federation_rules \
             "service_account_id": "svac_01SDCCSbTxrXDpWc1phhtcfK",
             "type": "service_account"
           },
-          "workspace_id": "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
+          "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"
         }'
 ```
 

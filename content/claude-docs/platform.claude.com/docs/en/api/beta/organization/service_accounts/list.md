@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/list
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 1620a538a02886f760c0191320c349fbee55e0310cfd3d8691ebea12abc9c910
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: a37f1487c18dd039ba7782d146fdd3e4d8414fa4370c56fbbfcbc055819284ea
 ---
 
 ---
@@ -149,6 +149,8 @@ archived service accounts.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
 
   - `"user-profiles-billing-2026-10-01"`
 

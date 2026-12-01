@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: a4b2a98328bdd2111b94e5ca434cfbc81bd7e01dcd40f8e4b908aec852e3de1d
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 8e34316e6bb8b8671f1babc15304c7cce1b54d81d8ac2a284f368312b1f2068b
 ---
 
 ---
@@ -17,7 +17,7 @@ description: Nonaktifkan Anthropic Human Review dan periksa catatan akses Anthro
 
 Pemantauan keselamatan otomatis Anthropic memeriksa prompt dan respons Anda, dan tim kecil khusus di Anthropic dapat meninjau temuannya. Hal ini disebut Anthropic Human Review, dan secara default aktif untuk workspace baru yang menggunakan penyimpanan yang dikelola Anthropic.
 
-Di Claude Platform, Enterprise Data Controls memungkinkan Anda [menonaktifkan Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) pada penyimpanan yang dikelola Anthropic. [Enterprise Frontier Safeguards (EFS)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) memungkinkan Anda [menggunakan penyimpanan Anda sendiri](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-owned-storage) dan [melakukan peninjauan Anda sendiri](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases). Organisasi enterprise yang memenuhi syarat di Claude Platform dapat memperoleh keduanya dengan menyetujui ketentuan dari halaman [Programs](https://platform.claude.com/settings/programs) di Claude Console. Sebelum Anda menyetujuinya, baca [Apa yang berubah saat Anda mendapatkan akses](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#get-access).
+Di Claude Platform, Enterprise Data Controls memungkinkan Anda [menonaktifkan Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) pada penyimpanan yang dikelola Anthropic. [Enterprise Frontier Safeguards (EFS)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) memungkinkan Anda [menggunakan penyimpanan Anda sendiri](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-owned-storage) dan [melakukan peninjauan Anda sendiri](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases). Organisasi enterprise yang memenuhi syarat di Claude Platform dapat memperoleh keduanya dengan menyetujui ketentuan dari halaman [Programs](https://platform.claude.com/settings/programs) di Claude Console. Sebelum Anda menyetujuinya, baca [Apa yang berubah saat Anda mendapatkan akses](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#what-getting-access-changes).
 
 [Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) memberi Anda catatan setiap kali seseorang di Anthropic melihat data Anda. Access Transparency tidak mencakup setiap bagian data di organisasi Anda. Lihat [apa yang tidak dicakup Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-does-not-cover).
 
@@ -48,7 +48,7 @@ Untuk informasi lebih lanjut, lihat [Menyiapkan Enterprise Frontier Safeguards d
 
 Access Transparency memberi Anda catatan setiap kali seseorang di Anthropic melihat data Anda. Catatan ini muncul sebagai event `anthropic_access` di Activity Feed Compliance API Anda. Untuk batasan tentang apa yang dicatat, lihat [cakupan Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-covers).
 
-Bagi pelanggan Claude Platform yang menggunakan Enterprise Frontier Safeguards atau Enterprise Data Controls, Access Transparency menjadi aktif untuk seluruh organisasi Anda saat pertama kali Anda mulai menghubungkan bucket, memasang kunci yang dikelola pelanggan, atau menonaktifkan Anthropic Human Review. Setelah aktif, Access Transparency mulai mencatat dalam 2 jam.
+Jika Anda menggunakan Enterprise Frontier Safeguards atau Enterprise Data Controls di Claude Platform atau Claude Models on Google Cloud (Anthropic managed), Access Transparency menjadi aktif untuk seluruh organisasi Anda saat pertama kali Anda mulai menghubungkan bucket, memasang kunci yang dikelola pelanggan, atau menonaktifkan Anthropic Human Review. Setelah aktif, Access Transparency mulai mencatat dalam 2 jam.
 
 Compliance API harus aktif agar Anda dapat membaca event ini.
 

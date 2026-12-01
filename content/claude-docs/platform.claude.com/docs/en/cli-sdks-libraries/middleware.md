@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/middleware
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 8a2493a446be61b133f2683c14386fd5e333e9ff67cf29caa59ab8c79c4827f3
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 88b0684e629ef2ac6e395519a73749982246b9da89c3647f0adff98f1a31effd
 ---
 
 ---
@@ -29,7 +29,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable

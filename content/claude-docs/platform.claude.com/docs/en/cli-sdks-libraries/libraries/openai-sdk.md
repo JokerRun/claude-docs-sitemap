@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: e8c37194ca1ce3c4a275f11487e7cc59ca91f7c897e0c51344fa0affc13a0960
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 7446be973730c8bd7d481b51b44266a4fe2752c087026980de9458f914566ee7
 ---
 
 ---
@@ -30,7 +30,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
 ---
@@ -57,7 +56,7 @@ To use the OpenAI SDK compatibility feature, you need to:
 
    * Update your base URL to point to the Claude API.
    * Replace your API key with a [Claude API key](https://platform.claude.com/settings/keys) from the Claude Console.
-   * If your key is a [personal or service account key](https://platform.claude.com/docs/en/manage-claude/authentication#key-types) that isn’t scoped to a workspace, also send the `anthropic-workspace-id` header on every request (for example, `default_headers` in the Python SDK or `defaultHeaders` in TypeScript); see [Select a workspace](https://platform.claude.com/docs/en/manage-claude/authentication#select-a-workspace).
+   * If your key is a [personal or service account key](https://platform.claude.com/docs/en/manage-claude/api-keys#key-types) scoped to the organization, also send the `anthropic-workspace-id` header on every request. For example, set it as a default header on the client. See [Select a workspace](https://platform.claude.com/docs/en/manage-claude/api-keys#select-a-workspace) on the Developer API keys page.
    * Update your model name to use a [Claude model](https://platform.claude.com/docs/en/models/overview).
 
 3. Review the following sections for what features are supported.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 9e8a22a48bb546c6fa06665c35826357b36c6cdaf818175532fbde95791a30f9
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 01d8e7182ec997601ffd48ae7761bd7776c5b8721b1f799a2c7070038ab2a8fd
 ---
 
 ---
@@ -22,19 +22,19 @@ API Safety Cases menyajikan Safety Cases melalui HTTP. API ini sedang dalam beta
 Untuk mendapatkan akses ke API Safety Cases:
 
 1. **Aktifkan Compliance API.** Compliance API harus aktif untuk organisasi Anda. Jika nonaktif, lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) untuk mengaktifkannya.
-2. **Buat kunci Admin API.** Sebagai admin organisasi, buat [kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-console-organization) di Claude Console. Tidak ada scope yang perlu dipilih. Kunci Admin API mendapatkan akses ke API Safety Cases hanya jika Anda membuatnya saat API tersebut tersedia untuk organisasi Anda. Kunci Admin API yang Anda buat sebelumnya tidak akan pernah mendapatkan akses ini. Jika Anda menonaktifkan Compliance API, API Safety Cases menolak permintaan kunci Anda dengan error 400.
+2. **Buat kunci Admin API Console.** Sebagai admin organisasi, [buat kunci tersebut](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-console-organization) di Claude Console. Tidak ada scope yang perlu dipilih. Kunci tersebut mendapatkan akses ke API Safety Cases hanya jika Anda membuatnya saat API tersebut tersedia untuk organisasi Anda. Kunci Admin API Console yang Anda buat sebelumnya tidak akan pernah mendapatkan akses ini. Jika Anda menonaktifkan Compliance API, API Safety Cases menolak permintaan kunci Anda dengan error 400.
 
 Untuk menguji kunci tersebut, [tampilkan daftar Safety Cases Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#poll) dengan kunci tersebut:
 
 | Respons | Artinya dan yang perlu dilakukan |
 | ----- | ----- |
 | 200, bahkan dengan daftar kosong | Kunci Anda dapat menampilkan daftar Safety Cases. Anda hanya mendapatkan Safety Cases untuk workspace tanpa Anthropic Human Review. |
-| 401, 403, atau 404 | Kunci Anda tidak dapat menampilkan daftar Safety Cases. Periksa bahwa Anda mengirimkan kunci tersebut secara utuh, lalu buat kunci Admin API lain dan coba lagi. |
+| 401, 403, atau 404 | Kunci Anda tidak dapat menampilkan daftar Safety Cases. Periksa bahwa Anda mengirimkan kunci tersebut secara utuh, lalu buat kunci Admin API Console lain dan coba lagi. |
 | 403 atau 404 dengan kunci baru | API tidak tersedia untuk organisasi Anda. |
 
-Hapus kunci Admin API yang tidak Anda perlukan.
+Hapus kunci Admin API Console yang tidak Anda perlukan.
 
-Kunci tersebut hanya menjangkau Safety Cases dan pesan milik organisasinya sendiri, bahkan di bawah organisasi induk. Kunci ini adalah kunci Admin API penuh. Selama API tersedia untuk organisasi Anda, setiap kunci Admin API yang Anda buat mendapatkan akses ini. Karena itu, batasi siapa yang dapat membuat dan memegang kunci-kunci ini. Kunci milik organisasi uji tidak mendapatkan akses ini.
+Kunci tersebut hanya menjangkau Safety Cases dan pesan milik organisasinya sendiri, bahkan di bawah organisasi induk. Kunci ini adalah kunci Admin API Console penuh. Selama API tersedia untuk organisasi Anda, setiap kunci Admin API Console yang Anda buat mendapatkan akses ini. Karena itu, batasi siapa yang dapat membuat dan memegang kunci-kunci ini. Kunci milik organisasi uji tidak mendapatkan akses ini.
 
 Kunci tersebut mendapatkan ketiga scope berikut:
 
@@ -46,7 +46,7 @@ Kunci tersebut mendapatkan ketiga scope berikut:
 
 Kunci lain juga dapat membaca data ini:
 
-* **Safety Cases dan Safety Notices:** Di tempat API tersedia, kunci dengan [`read:org_audit`](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#choose-scopes-for-a-claude-enterprise-key) hanya dapat membaca Safety Cases dan Safety Notices milik organisasinya sendiri. Kunci tersebut hanya dapat melakukannya jika organisasi tersebut memiliki organisasi induk.
+* **Safety Cases dan Safety Notices:** Di tempat API tersedia, kunci dengan [`read:org_audit`](https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes#across-several-apis) hanya dapat membaca Safety Cases dan Safety Notices milik organisasinya sendiri. Kunci tersebut hanya dapat melakukannya jika organisasi tersebut memiliki organisasi induk.
 * **Pesan yang ditandai:** Di beberapa organisasi, kunci dengan `read:org_audit` juga dapat membaca pesan yang ditandai, begitu pula kunci dengan `read:compliance_user_data`. Beberapa kunci ini menjangkau pesan yang ditandai dari setiap organisasi di bawah organisasi induknya.
 
 Kirimkan header [`anthropic-version`](https://platform.claude.com/docs/id/api/versioning) pada setiap permintaan. Permintaan tanpa header tersebut dapat mengembalikan error 400. Setelah error 429 atau 503, coba lagi permintaan tersebut nanti.
@@ -57,16 +57,162 @@ Periksa API Safety Cases secara berkala untuk Safety Cases baru, agar Anda dapat
 
 Pada eksekusi pertama Anda, jangan sertakan `updated_at[gte]`. Kemudian, simpan `updated_at` terbesar yang telah Anda baca, dan kirimkan sebagai `updated_at[gte]` pada eksekusi berikutnya:
 
-```bash cURL
-curl --fail-with-body -sS -G \
-  "https://api.anthropic.com/v1/compliance/review/cases" \
-  --data-urlencode "updated_at[gte]=2026-11-23T18:15:34Z" \
-  -d "order_by=updated_at" \
-  -d "order=asc" \
-  -d "limit=100" \
-  -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
-  -H "anthropic-version: 2026-10-21"
-```
+<CodeGroup>
+  ```bash cURL
+  curl --fail-with-body -sS -G \
+    "https://api.anthropic.com/v1/compliance/review/cases" \
+    --data-urlencode "updated_at[gte]=2026-11-23T18:15:34Z" \
+    -d "order_by=updated_at" \
+    -d "order=asc" \
+    -d "limit=100" \
+    -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
+    -H "anthropic-version: 2026-10-21"
+  ```
+
+  ```bash CLI
+  # Mengambil halaman berikutnya sesuai kebutuhan, jadi `--limit` menentukan ukuran halaman, bukan total.
+  ANTHROPIC_API_KEY="$ANTHROPIC_ADMIN_KEY" ant beta:compliance:review:cases list \
+    --updated-at-gte 2026-11-23T18:15:34Z \
+    --order-by updated_at \
+    --order asc \
+    --limit 100
+  ```
+
+  ```python Python
+  client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_ADMIN_KEY"])
+
+  cases = client.beta.compliance.review.cases.list(
+      updated_at_gte="2026-11-23T18:15:34Z",
+      order_by="updated_at",
+      order="asc",
+      limit=100,
+  )
+
+  # Otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan total.
+  for case in cases:
+      print(case.id, case.status.type, case.updated_at)
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_ADMIN_KEY });
+
+  const cases = await client.beta.compliance.review.cases.list({
+    "updated_at[gte]": "2026-11-23T18:15:34Z",
+    order_by: "updated_at",
+    order: "asc",
+    limit: 100
+  });
+
+  // Otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan total.
+  for await (const reviewCase of cases) {
+    console.log(reviewCase.id, reviewCase.status.type, reviewCase.updated_at);
+  }
+  ```
+
+  ```csharp C#
+  using Anthropic.Models.Beta.Compliance.Review;
+  using Anthropic.Models.Beta.Compliance.Review.Cases;
+
+  AnthropicClient client = new() { ApiKey = Environment.GetEnvironmentVariable("ANTHROPIC_ADMIN_KEY") };
+
+  var page = await client.Beta.Compliance.Review.Cases.List(
+      new()
+      {
+          UpdatedAtGte = DateTimeOffset.Parse("2026-11-23T18:15:34Z"),
+          OrderBy = BetaComplianceReviewCaseOrderBy.UpdatedAt,
+          Order = BetaComplianceReviewOrder.Asc,
+          Limit = 100,
+      }
+  );
+
+  // Otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan total.
+  await foreach (var reviewCase in page.Paginate())
+  {
+      Console.WriteLine($"{reviewCase.ID} {reviewCase.Status.Type.Raw()} {reviewCase.UpdatedAt}");
+  }
+  ```
+
+  ```go Go
+  client := anthropic.NewClient(option.WithAPIKey(os.Getenv("ANTHROPIC_ADMIN_KEY")))
+
+  cases := client.Beta.Compliance.Review.Cases.ListAutoPaging(
+  	context.Background(),
+  	anthropic.BetaComplianceReviewCaseListParams{
+  		UpdatedAtGte: anthropic.Time(time.Date(2026, time.November, 23, 18, 15, 34, 0, time.UTC)),
+  		OrderBy:      anthropic.BetaComplianceReviewCaseOrderByUpdatedAt,
+  		Order:        anthropic.BetaComplianceReviewOrderAsc,
+  		Limit:        anthropic.Int(100),
+  	},
+  )
+
+  // Otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan total.
+  for cases.Next() {
+  	reviewCase := cases.Current()
+  	fmt.Println(reviewCase.ID, reviewCase.Status.Type, reviewCase.UpdatedAt)
+  }
+  if err := cases.Err(); err != nil {
+  	log.Fatal(err)
+  }
+  ```
+
+  ```java Java
+  import com.anthropic.models.beta.compliance.review.BetaComplianceReviewOrder;
+  import com.anthropic.models.beta.compliance.review.cases.BetaComplianceReviewCaseOrderBy;
+  import com.anthropic.models.beta.compliance.review.cases.CaseListParams;
+  import java.time.OffsetDateTime;
+
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.builder()
+          .apiKey(System.getenv("ANTHROPIC_ADMIN_KEY"))
+          .build();
+
+      var params = CaseListParams.builder()
+          .updatedAtGte(OffsetDateTime.parse("2026-11-23T18:15:34Z"))
+          .orderBy(BetaComplianceReviewCaseOrderBy.UPDATED_AT)
+          .order(BetaComplianceReviewOrder.ASC)
+          .limit(100)
+          .build();
+      var cases = client.beta().compliance().review().cases().list(params);
+
+      // Otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan total.
+      for (var reviewCase : cases.autoPager()) {
+          IO.println(reviewCase.id() + " " + reviewCase.status().type() + " " + reviewCase.updatedAt());
+      }
+  }
+  ```
+
+  ```php PHP
+  $client = new Client(apiKey: getenv('ANTHROPIC_ADMIN_KEY') ?: null);
+
+  $cases = $client->beta->compliance->review->cases->list(
+      updatedAtGte: new \DateTimeImmutable('2026-11-23T18:15:34Z'),
+      orderBy: 'updated_at',
+      order: 'asc',
+      limit: 100,
+  );
+
+  // Otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan total.
+  foreach ($cases->pagingEachItem() as $case) {
+      echo $case->id, ' ', $case->status->type, ' ', $case->updatedAt->format(\DateTimeInterface::ATOM), PHP_EOL;
+  }
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new(api_key: ENV.fetch("ANTHROPIC_ADMIN_KEY"))
+
+  cases = client.beta.compliance.review.cases.list(
+    updated_at_gte: Time.utc(2026, 11, 23, 18, 15, 34),
+    order_by: :updated_at,
+    order: :asc,
+    limit: 100
+  )
+
+  # Otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan total.
+  cases.auto_paging_each do |review_case|
+    puts "#{review_case.id} #{review_case.status.type} #{review_case.updated_at}"
+  end
+  ```
+</CodeGroup>
 
 ```json Response
 {
@@ -110,7 +256,7 @@ Safety Case yang ditutup memiliki `status.type` yang diatur ke `closed`, dan `st
 | `window_ended` | Anthropic tidak menerima tanggapan yang valid dalam 7 hari kalender sejak `created_at`. |
 | `ended_by_anthropic` | Anthropic mengakhiri Safety Case sebelum itu. |
 
-Anthropic dapat menambahkan field, nilai `policy_categories`, tipe `enforcement_action`, dan alasan penutupan, jadi terimalah nilai yang tidak Anda kenali.
+Anthropic dapat menambahkan field, nilai `policy_categories`, tipe `enforcement_action`, dan alasan penutupan, jadi terimalah field, nilai, tipe, dan alasan yang tidak Anda kenali.
 
 ### Polling untuk Safety Notices
 
@@ -169,68 +315,143 @@ Anthropic juga dapat menulis Safety Cases ke bucket di akun cloud Anda sendiri, 
 
 Ambil setiap `item_id` di `transcripts`. Apakah Anda dapat membaca pesan yang Anda kirim dengan profil pengguna bergantung pada kuncinya:
 
-* **Kunci Admin API dari Claude Console** tidak dapat membaca pesan seperti itu. Permintaan tersebut mengembalikan error 404. Anthropic menulis [transkrip](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-case-files#transcript) pesan tersebut ke bucket kasus workspace, jika workspace tersebut memilikinya.
-* **Kunci lain** dapat membaca pesan seperti itu di beberapa organisasi (lihat [Dapatkan akses](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access)). Dengan kunci tersebut, kirimkan ID profil pengguna di header `anthropic-user-profile-id`. Untuk pesan lainnya, jangan sertakan header tersebut. ID yang salah atau tidak ada akan mengembalikan error 404, begitu pula ID pada pesan yang Anda kirim tanpa profil pengguna.
+* **Kunci Admin API Console** tidak dapat membaca pesan seperti itu. Permintaan tersebut mengembalikan error 404. Anthropic menulis [transkrip](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-case-files#transcript) pesan tersebut ke bucket kasus workspace, jika workspace tersebut memilikinya.
+* **Kunci lain** dapat membaca pesan seperti itu di beberapa organisasi (lihat [Dapatkan akses](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access)). Dengan kunci tersebut, kirimkan ID profil pengguna di header `anthropic-user-profile-id`. Untuk pesan lainnya, jangan sertakan header tersebut. ID yang tidak disertakan atau ID profil pengguna lain akan mengembalikan error 404, begitu pula ID pada pesan yang Anda kirim tanpa profil pengguna.
 
-```bash cURL
-curl --fail-with-body -sS \
-  "https://api.anthropic.com/v1/compliance/safeguards/items/msg_01XFDUDYJgAACzvnptvVoYEL" \
-  -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
-  -H "anthropic-version: 2026-10-21"
-```
+<CodeGroup>
+  ```bash cURL
+  curl --fail-with-body -sS \
+    "https://api.anthropic.com/v1/compliance/review/items/msg_01XFDUDYJgAACzvnptvVoYEL" \
+    -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
+    -H "anthropic-version: 2026-10-21"
+  ```
+
+  ```bash CLI
+  ANTHROPIC_API_KEY="$ANTHROPIC_ADMIN_KEY" ant beta:compliance:review:items retrieve \
+    --item-id msg_01XFDUDYJgAACzvnptvVoYEL
+  ```
+
+  ```python Python
+  client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_ADMIN_KEY"])
+
+  item = client.beta.compliance.review.items.retrieve("msg_01XFDUDYJgAACzvnptvVoYEL")
+
+  print(item.to_json())
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_ADMIN_KEY });
+
+  const item = await client.beta.compliance.review.items.retrieve(
+    "msg_01XFDUDYJgAACzvnptvVoYEL"
+  );
+
+  console.log(JSON.stringify(item, null, 2));
+  ```
+
+  ```csharp C#
+  AnthropicClient client = new() { ApiKey = Environment.GetEnvironmentVariable("ANTHROPIC_ADMIN_KEY") };
+
+  var item = await client.Beta.Compliance.Review.Items.Retrieve("msg_01XFDUDYJgAACzvnptvVoYEL");
+
+  Console.WriteLine(item);
+  ```
+
+  ```go Go
+  client := anthropic.NewClient(option.WithAPIKey(os.Getenv("ANTHROPIC_ADMIN_KEY")))
+
+  item, err := client.Beta.Compliance.Review.Items.Get(
+  	context.Background(),
+  	"msg_01XFDUDYJgAACzvnptvVoYEL",
+  	anthropic.BetaComplianceReviewItemGetParams{},
+  )
+  if err != nil {
+  	log.Fatal(err)
+  }
+
+  fmt.Println(item.RawJSON())
+  ```
+
+  ```java Java
+  AnthropicClient client = AnthropicOkHttpClient.builder()
+      .apiKey(System.getenv("ANTHROPIC_ADMIN_KEY"))
+      .build();
+
+  var item = client.beta().compliance().review().items().retrieve("msg_01XFDUDYJgAACzvnptvVoYEL");
+
+  IO.println(item);
+  ```
+
+  ```php PHP
+  $client = new Client(apiKey: getenv('ANTHROPIC_ADMIN_KEY') ?: null);
+
+  $item = $client->beta->compliance->review->items->retrieve('msg_01XFDUDYJgAACzvnptvVoYEL');
+
+  echo json_encode($item, JSON_PRETTY_PRINT), PHP_EOL;
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new(api_key: ENV.fetch("ANTHROPIC_ADMIN_KEY"))
+
+  item = client.beta.compliance.review.items.retrieve("msg_01XFDUDYJgAACzvnptvVoYEL")
+
+  puts item.to_json
+  ```
+</CodeGroup>
 
 Respons memuat pesan tersebut serta pengirim yang dicatat oleh Anthropic:
 
 ```json Response
 {
-  "type": "compliance_safeguards_review_item",
+  "type": "compliance_review_item",
   "id": "msg_01XFDUDYJgAACzvnptvVoYEL",
-  "organization_uuid": "abcdef01-2345-6789-abcd-ef0123456789",
-  "sampled_at": "2026-11-23T17:58:12.482913Z",
+  "organization_id": "abcdef01-2345-6789-abcd-ef0123456789",
+  "created_at": "2026-11-23T17:58:12.482913Z",
   "content_expires_at": "2026-12-21T17:58:12.482913Z",
-  "product_surface": "api",
-  "model": "claude-opus-5-5",
   "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
-  "api_key_id": null,
-  "user": { "id": "user_01JkWm4Rt7YpXc2NvBq9sZdH", "email_address": "user@example.com" },
+  "actor": {
+    "type": "user_actor",
+    "user_id": "user_01JkWm4Rt7YpXc2NvBq9sZdH",
+    "email_address": "user@example.com"
+  },
   "user_profile_id": null,
-  "refs": {
-    "batch_id": null,
-    "local_session_id": null,
-    "claude_chat_id": null,
-    "claude_chat_message_id": null,
-    "remote_session_id": null,
-    "remote_session_event_id": null,
-    "agent_session_id": null
-  },
-  "content": {
-    "request": {
-      "model": "claude-opus-5-5",
-      "max_tokens": 1024,
-      "messages": [{ "role": "user", "content": "Hello, Claude" }]
+  "read_reason": { "type": "safeguards_review" },
+  "details": {
+    "type": "message",
+    "model": "claude-opus-5-5",
+    "content": {
+      "type": "create_message",
+      "request": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 1024,
+        "messages": [{ "role": "user", "content": "Hello, Claude" }]
+      },
+      "response": {
+        "id": "msg_01XFDUDYJgAACzvnptvVoYEL",
+        "type": "message",
+        "role": "assistant",
+        "content": [{ "type": "text", "text": "Hello! How can I help you today?" }]
+      }
     },
-    "response": {
-      "id": "msg_01XFDUDYJgAACzvnptvVoYEL",
-      "type": "message",
-      "role": "assistant",
-      "content": [{ "type": "text", "text": "Hello! How can I help you today?" }]
-    }
-  },
-  "content_unavailable_reason": null
+    "content_unavailable_reason": null
+  }
 }
 ```
 
-`content` memuat permintaan dan respons yang disimpan. Ini bukan salinan persis: Anthropic memotong beberapa URL menjadi host-nya, menyamarkan token server MCP, menghapus blok thinking, dan dapat mengganti gambar atau dokumen dengan gambar yang diubah ukurannya atau placeholder.
+`details.content` memuat permintaan dan respons yang disimpan. Ini bukan salinan persis: Anthropic memotong beberapa URL menjadi host-nya, menyamarkan token server MCP, menghapus blok thinking, dan dapat mengganti gambar atau dokumen dengan gambar yang diubah ukurannya atau placeholder. `details.content.response` bernilai `null` jika tidak ada respons yang disimpan.
 
-Anthropic mencatat satu pengirim untuk setiap pesan:
+Anthropic mencatat satu pengirim untuk setiap pesan, di `actor`:
 
-| Pengirim | `user` | `api_key_id` |
-| ----- | ----- | ----- |
-| [Kunci pribadi](https://platform.claude.com/docs/id/manage-claude/authentication#key-types) atau proses masuk pengguna | ID dan alamat email akun tersebut | `null` |
-| Kunci workspace | `null` | ID kunci tersebut |
-| Akun layanan, atau tidak ada pengirim yang dicatat | `null` | `null` |
+| Pengirim | `actor` |
+| ----- | ----- |
+| [Kunci pribadi](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) atau proses masuk pengguna | `user_actor`, dengan `user_id` dan `email_address` akun tersebut |
+| Kunci workspace | `api_actor`, dengan `api_key_id` kunci tersebut |
+| Akun layanan | `service_account_actor`, dengan `service_account_id`-nya |
+| Tidak ada pengirim yang dicatat | `null` |
 
-`user` mengidentifikasi akun tersebut, bukan orang yang menulis prompt. Untuk menemukan orang tersebut, gunakan log Anda sendiri (lihat [Catat ID pesan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases#log-message-ids)). `email_address` selalu bernilai `null` di organisasi tanpa organisasi induk, dan dapat bernilai `null` di organisasi lainnya.
+`user_actor` mengidentifikasi akun tersebut, bukan orang yang menulis prompt. Untuk menemukan orang tersebut, gunakan log Anda sendiri (lihat [Catat ID pesan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases#log-message-ids)). `email_address` selalu bernilai `null` di organisasi tanpa organisasi induk, dan dapat bernilai `null` di organisasi lainnya.
+
+Anthropic dapat menambahkan tipe `actor`, `read_reason`, dan `content_unavailable_reason` lain, jadi terimalah tipe yang tidak Anda kenali.
 
 Safety Case dapat mencantumkan pesan yang tidak dapat Anda baca. Tabel ini menunjukkan apa yang dapat dikembalikan oleh permintaan:
 
@@ -238,10 +459,11 @@ Safety Case dapat mencantumkan pesan yang tidak dapat Anda baca. Tabel ini menun
 | ----- | ----- | ----- |
 | Error 404 | Misalnya, pesan telah kedaluwarsa atau tidak lagi ditandai. | Error 404 dapat bersifat sementara, jadi coba lagi nanti sebelum Anda menganggap pesan tidak dapat dibaca. |
 | Error 404 untuk setiap pesan | Hal ini terjadi jika Anthropic belum mengaktifkan pembacaan pesan untuk organisasi Anda, atau jika organisasi Anda tidak lagi memiliki persetujuan Anthropic untuk menonaktifkan Anthropic Human Review. | Lihat [Menghubungi untuk mendapatkan bantuan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases#get-help). Error 404 dapat bersifat sementara, jadi coba lagi nanti sebelum Anda menganggap pesan tidak dapat dibaca. |
-| Error 503 | Error ini dapat bersifat sementara. | Coba lagi nanti sebelum Anda menganggap pesan tidak dapat dibaca. |
-| Pesan, dengan `content` yang diatur ke `null` | Anthropic tidak memiliki salinan teksnya. `content_unavailable_reason` bernilai `not_captured` atau `use_ref`, dan Anthropic dapat menambahkan nilai lain. | Dengan `use_ref`, `refs` dapat memuat ID yang menyebutkan percakapan tersebut. Baca percakapan tersebut melalui endpoint Compliance API untuk ID itu, dengan kunci yang memiliki akses ke percakapan tersebut. |
+| Error 503 | Error ini dapat bersifat sementara. | Coba lagi nanti sebelum Anda menganggap pesan tidak dapat dibaca. Jika error berlanjut dan workspace memiliki kunci yang dikelola pelanggan, periksa kunci tersebut. |
+| Error 400 dengan `error.details.error_code` yang diatur ke `cmek_key_disabled`, `storage_bucket_unreadable`, atau `customer_storage_refusal_unattributed` | Kunci yang dikelola pelanggan Anda menolak pembacaan, bucket Anda menolaknya, atau Anthropic tidak dapat mengetahui yang mana. | Lihat [`cmek_key_disabled`](https://platform.claude.com/docs/id/manage-claude/cmek-troubleshooting#cmek-key-disabled) atau [Jika bucket Anda berhenti berfungsi](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#if-your-bucket-stops-working), lalu coba lagi. Jika tidak ada yang berubah di pihak Anda, lihat [Menghubungi untuk mendapatkan bantuan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases#get-help). |
+| Pesan, dengan `details.content` yang diatur ke `null` | Anthropic tidak dapat mengembalikan teksnya. `details.content_unavailable_reason.type` bernilai `not_captured` jika tidak ada salinan yang disimpan, atau `stored_copy_unavailable` jika Anthropic tidak dapat mengembalikan salinan yang disimpan. `details.model` juga dapat bernilai `null`. | Gunakan log Anda sendiri (lihat [Catat ID pesan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases#log-message-ids)). |
 
-Baca dan simpan setiap pesan segera setelah Safety Case tiba, dan tidak lebih lambat dari `content_expires_at`. Waktu tersebut paling lama 28 hari setelah `sampled_at`, dan Safety Case yang masih terbuka tidak memperpanjangnya. Pesan dapat berhenti dapat dibaca sebelum waktu tersebut.
+Baca dan simpan setiap pesan segera setelah Safety Case tiba, dan tidak lebih lambat dari `content_expires_at`. Waktu tersebut paling lama 28 hari setelah `created_at`, dan Safety Case yang masih terbuka tidak memperpanjangnya. Pesan dapat berhenti dapat dibaca sebelum waktu tersebut.
 
 ## Menanggapi Safety Case
 
@@ -253,17 +475,131 @@ Setelah Anda menyelidiki Safety Case, kirimkan tanggapan untuk memberi tahu Anth
 
 Kirimkan satu permintaan dalam 7 hari kalender sejak `created_at` Safety Case:
 
-```bash cURL
-curl --fail-with-body -sS \
-  "https://api.anthropic.com/v1/compliance/review/cases/rvc_01Hq3Zt8KpWv5NcR2yLbXs7D/respond" \
-  -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
-  -H "anthropic-version: 2026-10-21" \
-  -H "content-type: application/json" \
-  -d '{
-    "determination": "violation",
-    "policy_categories": ["cyber"]
-  }'
-```
+<CodeGroup>
+  ```bash cURL
+  curl --fail-with-body -sS \
+    "https://api.anthropic.com/v1/compliance/review/cases/rvc_01Hq3Zt8KpWv5NcR2yLbXs7D/respond" \
+    -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "content-type: application/json" \
+    -d '{
+      "determination": "violation",
+      "policy_categories": ["cyber"]
+    }'
+  ```
+
+  ```bash CLI
+  ANTHROPIC_API_KEY="$ANTHROPIC_ADMIN_KEY" ant beta:compliance:review:cases respond \
+    --case-id rvc_01Hq3Zt8KpWv5NcR2yLbXs7D \
+    --determination violation \
+    --policy-category cyber
+  ```
+
+  ```python Python
+  client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_ADMIN_KEY"])
+
+  case = client.beta.compliance.review.cases.respond(
+      "rvc_01Hq3Zt8KpWv5NcR2yLbXs7D",
+      determination="violation",
+      policy_categories=["cyber"],
+  )
+
+  print(case.status.type)
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_ADMIN_KEY });
+
+  const reviewCase = await client.beta.compliance.review.cases.respond(
+    "rvc_01Hq3Zt8KpWv5NcR2yLbXs7D",
+    { determination: "violation", policy_categories: ["cyber"] }
+  );
+
+  console.log(reviewCase.status.type);
+  ```
+
+  ```csharp C#
+  using Anthropic.Models.Beta.Compliance.Review.Cases;
+
+  AnthropicClient client = new() { ApiKey = Environment.GetEnvironmentVariable("ANTHROPIC_ADMIN_KEY") };
+
+  var reviewCase = await client.Beta.Compliance.Review.Cases.Respond(
+      "rvc_01Hq3Zt8KpWv5NcR2yLbXs7D",
+      new()
+      {
+          Determination = BetaComplianceReviewDetermination.Violation,
+          PolicyCategories = [BetaComplianceReviewViolatedPolicyCategory.Cyber],
+      }
+  );
+
+  Console.WriteLine(reviewCase.Status.Type.Raw());
+  ```
+
+  ```go Go
+  client := anthropic.NewClient(option.WithAPIKey(os.Getenv("ANTHROPIC_ADMIN_KEY")))
+
+  reviewCase, err := client.Beta.Compliance.Review.Cases.Respond(
+  	context.Background(),
+  	"rvc_01Hq3Zt8KpWv5NcR2yLbXs7D",
+  	anthropic.BetaComplianceReviewCaseRespondParams{
+  		Determination: anthropic.BetaComplianceReviewDeterminationViolation,
+  		PolicyCategories: []anthropic.BetaComplianceReviewViolatedPolicyCategory{
+  			anthropic.BetaComplianceReviewViolatedPolicyCategoryCyber,
+  		},
+  	},
+  )
+  if err != nil {
+  	log.Fatal(err)
+  }
+
+  fmt.Println(reviewCase.Status.Type)
+  ```
+
+  ```java Java
+  import com.anthropic.models.beta.compliance.review.cases.BetaComplianceReviewDetermination;
+  import com.anthropic.models.beta.compliance.review.cases.BetaComplianceReviewViolatedPolicyCategory;
+  import com.anthropic.models.beta.compliance.review.cases.CaseRespondParams;
+
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.builder()
+          .apiKey(System.getenv("ANTHROPIC_ADMIN_KEY"))
+          .build();
+
+      var params = CaseRespondParams.builder()
+          .caseId("rvc_01Hq3Zt8KpWv5NcR2yLbXs7D")
+          .determination(BetaComplianceReviewDetermination.VIOLATION)
+          .addPolicyCategory(BetaComplianceReviewViolatedPolicyCategory.CYBER)
+          .build();
+      var reviewCase = client.beta().compliance().review().cases().respond(params);
+
+      IO.println(reviewCase.status().type());
+  }
+  ```
+
+  ```php PHP
+  $client = new Client(apiKey: getenv('ANTHROPIC_ADMIN_KEY') ?: null);
+
+  $case = $client->beta->compliance->review->cases->respond(
+      'rvc_01Hq3Zt8KpWv5NcR2yLbXs7D',
+      determination: 'violation',
+      policyCategories: ['cyber'],
+  );
+
+  echo $case->status->type, PHP_EOL;
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new(api_key: ENV.fetch("ANTHROPIC_ADMIN_KEY"))
+
+  review_case = client.beta.compliance.review.cases.respond(
+    "rvc_01Hq3Zt8KpWv5NcR2yLbXs7D",
+    determination: :violation,
+    policy_categories: [:cyber]
+  )
+
+  puts review_case.status.type
+  ```
+</CodeGroup>
 
 `determination` wajib diisi, `policy_categories` wajib diisi bersama `violation`, dan `verdicts` bersifat opsional:
 

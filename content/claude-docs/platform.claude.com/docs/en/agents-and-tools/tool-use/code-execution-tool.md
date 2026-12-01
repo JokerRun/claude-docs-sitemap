@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: be21d585f3299264b2d136fd250af397557765d43c90b5956adb16bc399f38aa
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: fe87b215fa0c68d1aee531f46c67e9295fa2baa4877ed53cdd1623b5aab66823
 ---
 
 ---
@@ -33,7 +33,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Claude Platform on AWS: stable

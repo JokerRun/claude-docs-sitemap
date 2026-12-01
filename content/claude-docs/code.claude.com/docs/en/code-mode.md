@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-mode
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 710b6ec0b9bc4661645ff875ae5eb266a93651cfe419ea950c01dd0915ffd732
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: b8d08ce7ef96ef8d1df00fb316d1db01700a72419fdcd9c918f760be090b12ae
 ---
 
 > ## Documentation Index
@@ -287,7 +287,7 @@ To hide part of the output, return a changed copy of `tool_response` as [`update
 
 * **Change the text**: redact `result`, `stdout`, `stderr`, and `error`. Handle a `result` that's missing or `null`, and expect `error` only when the code failed or was stopped
 * **Keep the shape**: return `code`, `stdout`, and `stderr` as strings, and return `error` as a string or leave it out. If you break this shape, Claude gets the original output
-* **Remove images, PDFs, and page errors**: if the copy has `images`, `documents`, or `imagePagesFailed` to hide, set that field to `[]`. The `imagePagesFailed` field lists the file path and error for each PDF page that couldn't be shown
+* **Remove images, PDFs, and page errors**: to hide `images`, `documents`, or `imagePagesFailed`, set that field to `[]` and return the copy each time the hook runs. The `imagePagesFailed` field lists the file path and error for each PDF page that couldn't be shown
 * **Remove the path to long output**: on v2.1.331 or later, omit `uncutOutputNote` from the copy. The field gives Claude a path to the uncut text
 
 To hide the deploy token in the `notes.txt` result, print this JSON:

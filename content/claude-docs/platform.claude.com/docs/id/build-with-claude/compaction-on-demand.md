@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: f9a0844368a531a1a45ac5dd6f0aa4ac598f17f1725c59d9036b43c1c5dc363c
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 606b20849b99ea2a5933ca9a7d0f9ce5c743de9c78d96842013e9737b0ccdd1c
 ---
 
 ---
@@ -852,6 +852,7 @@ Anda kini memiliki loop yang berfungsi untuk melakukan compaction pada percakapa
 ## Batasan dan interaksi dengan fitur lain
 
 * **Compaction ambang batas dan pengeditan konteks.** Anda tidak dapat mengirim `compaction` dan `context_management` dalam permintaan yang sama. Compaction ambang batas (`compact_20260112`) tidak dapat berjalan pada permintaan yang membawa blok bertanda tangan.
+* **Thread pesan.** Compaction sesuai permintaan tidak tersedia dengan thread pesan (lihat [Fitur yang tidak didukung oleh thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#unsupported)). Di Claude API, Claude Platform on AWS, dan Claude di Microsoft Foundry, sebuah thread menerima satu bentuk compaction ambang batas (lihat [Thread pesan](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#message-threads) di halaman Compaction pada ambang batas token).
 * **Caching prompt.** `cache_control` pada blok menempatkan breakpoint setelah ringkasan.
 * **Pesan sistem di tengah percakapan dan perubahan alat.** Pesan `role: "system"` di dalam rentang yang diringkas juga ikut diringkas, sehingga instruksi teksnya tidak lagi berlaku setelah blok menggantikannya. Level [effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) yang diatur oleh pesan tersebut juga tidak terbawa: hingga pesan berikutnya mengatur level, giliran berjalan dengan `output_config.effort` tingkat atas dari permintaan, atau default model jika Anda tidak mengaturnya. Jika sebuah instruksi atau level effort masih penting, nyatakan lagi dalam pesan `role: "system"`. Kirim pesan itu tepat setelah giliran `user` baru Anda berikutnya, dan biarkan tetap ada di riwayat Anda sejak saat itu. Untuk [perubahan alat](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#mid-conversation-tool-changes), dan untuk posisi pesan tersebut ketika Anda mempertahankan giliran setelah blok, lihat [Mengubah prompt sistem atau alat](https://platform.claude.com/docs/id/build-with-claude/compaction-thinking-blocks#change-the-system-prompt-or-tools).
 * **Anggaran tugas.** Jangan kirim nilai `remaining` dari [anggaran tugas](https://platform.claude.com/docs/id/build-with-claude/task-budgets) (`output_config.task_budget.remaining`) bersama `compaction` atau pada permintaan yang membawa blok. Melakukannya akan mengembalikan error 400.

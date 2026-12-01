@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/choosing-an-environment
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 52bfa9b1ecd87eea2ae274b690af849189d692169b73be5158793f234c0b1ddb
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: 66491562b6a94f04d34fc39741eb25cb543fadeba9e33a8090efce66c5765939
 ---
 
 ---
@@ -37,7 +37,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta
@@ -97,13 +96,20 @@ Anda juga melepaskan fitur-fitur lingkungan cloud berikut:
 * [Kredensial variabel lingkungan](https://platform.claude.com/docs/id/managed-agents/vaults#add-a-credential) di vault.
 * [Runtime dan paket pra-instal](https://platform.claude.com/docs/id/managed-agents/cloud-sandboxes-reference) pada sandbox cloud. Sandbox yang di-host sendiri memiliki apa pun yang disediakan worker Anda.
 
-## Perbedaan pada Claude Platform on AWS
+## Perbedaan pada platform cloud
 
-Jika Anda menggunakan Claude Managed Agents melalui Claude Platform on AWS, Anthropic tetap mengoperasikan layanannya. Di sana, memory store tidak tersedia di sandbox yang di-host sendiri, worker tidak menggunakan kunci lingkungan, dan tunnel MCP tidak tersedia. Lihat [Claude Managed Agents di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#claude-managed-agents) dan [Fitur yang tidak didukung](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#features-not-supported).
+Anthropic mengoperasikan layanannya saat Anda menggunakan Claude Managed Agents melalui platform cloud berikut. Panduan setiap platform menjelaskan apa yang berbeda di sana:
 
-## Perbedaan pada Claude Models on Google Cloud (Anthropic managed)
+* [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#feature-support)
+* [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#feature-support)
 
-Jika Anda menggunakan Claude Managed Agents melalui Claude Models on Google Cloud (Anthropic managed), Anthropic tetap mengoperasikan layanannya. Di sana, memory store tidak tersedia di sandbox yang di-host sendiri, dan tunnel MCP tidak tersedia. Worker melakukan autentikasi dengan kredensial Google Cloud, bukan kunci lingkungan. Anda menulis worker Anda sendiri, karena worker bawaan di CLI `ant` serta SDK Python, TypeScript, dan Go tidak berfungsi di sana. Lihat [Dukungan fitur](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#feature-support) dalam panduan Claude Models on Google Cloud (Anthropic managed).
+Di kedua platform, perbedaan berikut memengaruhi pilihan Anda:
+
+* Di sandbox yang di-host sendiri, worker menggunakan kredensial platform, bukan kunci lingkungan. Lihat [Autentikasi worker di platform cloud](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes#worker-authentication-on-cloud-platforms).
+* Hanya sesi di lingkungan cloud yang dapat menggunakan memory store.
+* Tunnel MCP hanya tersedia di Claude API, opsi mana pun yang Anda pilih.
+
+Di Claude Models on Google Cloud (Anthropic managed), Anda juga menulis worker Anda sendiri, bukan menjalankan [worker bawaan](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-workers).
 
 ## Beralih dari lingkungan cloud ke sandbox yang di-host sendiri
 
@@ -113,6 +119,4 @@ Untuk beralih ke sandbox yang di-host sendiri, Anda mempertahankan agen, membuat
 * **Apa yang baru:** Lingkungan `self_hosted`, kunci lingkungan yang Anda buat di Claude Console, dan worker yang Anda jalankan. [Panduan memulai cepat sandbox yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes#quickstart) mencakup ketiganya.
 * **Apa yang berhenti berfungsi:** Fitur-fitur yang tercantum di [Apa yang Anda tanggung dan lepaskan dengan sandbox yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/choosing-an-environment#what-you-take-on-and-give-up-with-a-self-hosted-sandbox).
 
-Di Claude Platform on AWS, memory store tidak terbawa ke sandbox yang di-host sendiri, dan worker tidak menggunakan kunci lingkungan. Lihat [Perbedaan pada Claude Platform on AWS](https://platform.claude.com/docs/id/managed-agents/choosing-an-environment#differences-on-claude-platform-on-aws).
-
-Di Claude Models on Google Cloud (Anthropic managed), memory store tidak tersedia di sandbox yang di-host sendiri, dan Anda menulis worker Anda sendiri, yang tidak menggunakan kunci lingkungan. Lihat [Perbedaan pada Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/managed-agents/choosing-an-environment#differences-on-claude-models-on-google-cloud-anthropic-managed).
+Jika Anda menggunakan Managed Agents melalui platform cloud, memory store tidak ikut terbawa, dan worker tidak menggunakan kunci lingkungan. Lihat [Perbedaan pada platform cloud](https://platform.claude.com/docs/id/managed-agents/choosing-an-environment#differences-on-cloud-platforms).

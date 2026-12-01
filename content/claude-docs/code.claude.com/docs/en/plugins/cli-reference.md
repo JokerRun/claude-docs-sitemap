@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/cli-reference
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 0ef3cee6478f58c53309e7d4628a9cfdad0127db5d4ed68543b22952fe3b43a9
+fetched_at: 2026-12-01T02:18:06.133953Z
+sha256: c3fc1456513e0eb9c12281ae65841fbedf252f21d20ebd368d33c0dcada6fb14
 ---
 
 > ## Documentation Index
@@ -299,7 +299,7 @@ Before v2.1.281, the command used `user` when you omitted `--scope`, so updating
 
 #### Update by bare name
 
-You can pass a bare plugin name, which the command matches against your installed plugins. When installed plugins from different marketplaces share the name, the command refuses the update and lists the qualified `plugin-name@marketplace-name` commands to run instead. Updating by bare name requires Claude Code v2.1.246 or later.
+You can pass a bare plugin name, which the command matches against your installed plugins. When installed plugins from different marketplaces share the name, the command refuses the update and lists the qualified `plugin-name@marketplace-name` commands to run instead.
 
 #### Retry an unfinished dependency install
 
