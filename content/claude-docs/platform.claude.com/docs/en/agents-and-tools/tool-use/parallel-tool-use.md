@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 5b751633b8b5944750420d19af3743836a8d99c163bc4496018ed66fa9a33224
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: d5a0dbab8fccacc0f18f82e7f338a83d9c1a5332407336ab8711e9c4fe2f2257
 ---
 
 ---
@@ -1648,4 +1648,4 @@ Parallel tool use is available or in beta, depending on the API.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Beta | All supported platforms |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |

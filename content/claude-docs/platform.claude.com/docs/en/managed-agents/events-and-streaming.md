@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/events-and-streaming
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: a575c1b49bb3c242316d6e3d771aac8ada0cd0336cdc9a117a4f6512a740e52a
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 30d9b4c0c60ac273688062b8c18843ddb29a7c68c70c4f91856b7d9477ac5a55
 ---
 
 ---
@@ -39,6 +39,7 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock: beta
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---

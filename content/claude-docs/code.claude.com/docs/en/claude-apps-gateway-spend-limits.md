@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-apps-gateway-spend-limits
-fetched_at: 2026-11-11T02:12:04.616753Z
-sha256: 0cd60cadc3fda9d8f2882dbeb78616eb5e17597f4a26a75d0e184044a1eeb165
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: c6068636762a19e472d58ff1325b08700218854b353ddedf2e125838b67615ee
 ---
 
 > ## Documentation Index
@@ -85,7 +85,7 @@ The meter picks each request's rates in this order:
 
 Whichever rate applies, the meter then multiplies the amount by [`pricing.multiplier`](https://code.claude.com/docs/en/claude-apps-gateway-config#pricing), default `1`. Requires a gateway server running Claude Code v2.1.227 or later.
 
-Client aborts are billed too. When a stream ends without the upstream's final usage frame, the meter bills a floor estimate of about four characters per output token for the text already sent to the client, so aborting requests early doesn't evade a cap.
+When a stream ends without the upstream's final usage frame, the meter bills a floor estimate of about four characters per output token for text already sent to the client.
 
 #### Long-prompt rates
 

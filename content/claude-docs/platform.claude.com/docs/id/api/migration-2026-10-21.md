@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/migration-2026-10-21
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 23597f681de2bd01c679a11a3558fcfbd67a089cb7d82ffe1e70e0820ccf27a8
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: b58a42126f02f3d1d5243bc9bbb131fb4a4b2d0f873a0ecd947161449b2b557e
 ---
 
 ---
@@ -535,8 +535,8 @@ Ini memengaruhi SDK C#, Go, Java, PHP, dan Ruby serta satu flag CLI. Pada versi 
     * `BetaManagedAgentsEventParamsOfUserToolConfirmation`
     * `BetaManagedAgentsEventParamsOfUserDefineOutcome`
     * `BetaManagedAgentsDeploymentInitialEventParamsOfUserDefineOutcome`
-    * `BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsAgents`
-    * `BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsAdvisors`
+    * `BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsAgents` (`BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsAgent` di versi terbaru)
+    * `BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsAdvisors` (`BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsAdvisor` di versi terbaru)
 
     Empat constructor berikut tidak menerima argumen lain, sehingga telah dihapus. Atur field union ke pointer ke struct kosong, seperti `BetaManagedAgentsEventParamsUnion{OfUserInterrupt: &anthropic.BetaManagedAgentsUserInterruptEventParams{}}`:
 
@@ -544,6 +544,15 @@ Ini memengaruhi SDK C#, Go, Java, PHP, dan Ruby serta satu flag CLI. Pada versi 
     * `BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsMultiagentSelfs`
     * `BetaManagedAgentsCredentialNetworkingParamsOfUnrestricted`
     * `BetaOutputBehaviorParamOfCreateNew`
+
+    [Versi terbaru Go SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/go#installation) menghapus huruf `s` yang berlebih dari enam nama field union beta di bawah ini, serta dari constructor yang dinamai berdasarkan dua nama pertama. Empat lainnya tidak memiliki constructor di v2. Versi v2 yang lebih lama mempertahankan `s` tersebut, jadi jika Go melaporkan salah satu nama ini sebagai `undefined` atau sebagai `unknown field`, coba ejaan lainnya.
+
+    * `OfBetaManagedAgentsAgents` menjadi `OfBetaManagedAgentsAgent`.
+    * `OfBetaManagedAgentsAdvisors` menjadi `OfBetaManagedAgentsAdvisor`.
+    * `OfBetaManagedAgentsMultiagentSelfs` menjadi `OfBetaManagedAgentsMultiagentSelf`.
+    * `OfBetaManagedAgentsAgentWithOverridess` menjadi `OfBetaManagedAgentsAgentWithOverrides`.
+    * `OfBetaManagedAgentsModelConfigsEffortBetaManagedAgentsEffortLevel` menjadi `OfBetaManagedAgentsModelConfigEffortBetaManagedAgentsEffortLevel`.
+    * `OfContainers` menjadi `OfContainer` di union beta. `MessageCreateParamsContainerUnion` tetap mempertahankan `OfContainers`.
   </Tab>
 
   <Tab title="Java">

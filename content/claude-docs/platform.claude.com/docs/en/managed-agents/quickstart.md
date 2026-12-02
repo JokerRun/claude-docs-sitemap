@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/quickstart
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: be4cf9b7531f68db5f47b80a695df1ee4295ab66b4c5bd2abaebedb104282bd1
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 5940ff5eaa0aec8a2590cc814ecf9013d7acda470d530eb8feb47235fc4ded07
 ---
 
 ---
@@ -39,6 +39,7 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock: beta
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
@@ -96,7 +97,7 @@ The examples use the Claude API. If you use one of the following cloud platforms
         For Linux environments, download the release binary directly.
 
         ```bash
-        VERSION=2.14.1
+        VERSION=2.15.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -171,7 +172,7 @@ To run the CLI examples, install the CLI:
     For Linux environments, download the release binary directly.
 
     ```bash
-    VERSION=2.14.1
+    VERSION=2.15.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -220,7 +221,7 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.15.0")
+        implementation("com.anthropic:anthropic-java:3.16.0")
         ```
       </Tab>
 
@@ -229,7 +230,7 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.15.0</version>
+            <version>3.16.0</version>
         </dependency>
         ```
       </Tab>

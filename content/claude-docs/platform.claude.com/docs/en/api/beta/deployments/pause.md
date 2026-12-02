@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/pause
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 4bb9fe112617fb7ca80e7e6cb86beeccc1fee9f3fbb1715f4d4d34ac1f3772ad
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 174e5b02b912e58209b6149ec14aa8dabd6b4c1b4298ed136fc32e2360fc341c
 ---
 
 ---
@@ -698,7 +698,7 @@ Pause Deployment
 
         Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is $25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied.
 
-        pattern: ^(0|[1-9]\d*)$
+        maxLength: 19, pattern: ^(0|[1-9]\d*)$
 
       - `currency: BetaCurrency`
 

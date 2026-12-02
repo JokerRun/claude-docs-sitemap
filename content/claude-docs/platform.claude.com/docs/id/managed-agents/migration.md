@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/migration
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 5979b379115ba45faf951a3a995dcb19b0c95de24295bb72fc14d7e59057b09b
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: ec6585d4dc2a763285bc931cc4767416e3bfe0735b1fc57148bc8b609dd5aa57
 ---
 
 ---
@@ -39,6 +39,7 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock: beta
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
@@ -399,7 +400,7 @@ Jika Anda membangun agen dengan memanggil `client.messages.create()` (csharp: `c
 
   	session, err := client.Beta.Sessions.New(ctx, anthropic.BetaSessionNewParams{
   		Agent: anthropic.BetaSessionNewParamsAgentUnion{
-  			OfBetaManagedAgentsAgents: &anthropic.BetaManagedAgentsAgentParams{
+  			OfBetaManagedAgentsAgent: &anthropic.BetaManagedAgentsAgentParams{
   				ID:      agent.ID,
   				Version: anthropic.Int(agent.Version),
   			},
@@ -929,7 +930,7 @@ Jika Anda membangun dengan [Claude Agent SDK](https://code.claude.com/docs/id/ag
 
   session, err := client.Beta.Sessions.New(ctx, anthropic.BetaSessionNewParams{
   	Agent: anthropic.BetaSessionNewParamsAgentUnion{
-  		OfBetaManagedAgentsAgents: &anthropic.BetaManagedAgentsAgentParams{
+  		OfBetaManagedAgentsAgent: &anthropic.BetaManagedAgentsAgentParams{
   			ID:      agent.ID,
   			Version: anthropic.Int(agent.Version),
   		},

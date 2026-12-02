@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/define-outcomes
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 4f595b681271b302efac8e9caa9b7452dabca1f0d50287809e65392c8ceacefe
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: a6b3cabe299f53080800f604df795c779d6b7752327eb17063cd2ee15c9f0660
 ---
 
 ---
@@ -913,7 +913,7 @@ Outcomes are in beta on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Beta | All supported platforms |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Required beta headers
 

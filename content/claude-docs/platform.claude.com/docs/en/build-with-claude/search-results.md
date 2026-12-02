@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/search-results
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: ff0ec7944a72bb9a738f3e4da1a7f34e7687a1021175295374ae35a7fb062e21
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: f842783a5c7750978eede138d3838d15da9107591f6106e9e4c7b7f3011375c7
 ---
 
 ---
@@ -2238,7 +2238,7 @@ Search results are available on every model and eligible for zero data retention
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Available | All supported platforms |
+| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Data handling
 

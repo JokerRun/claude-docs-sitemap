@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: a94b7f00101293f93aa21d595d85756e1127f58f847232c5bbc884d4b7bccb6e
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 9c4a6e8028cae87d5e23e2dc72e66939282467cda093445ed3dda099f36c12cc
 ---
 
 ---
@@ -39,6 +39,9 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock:
+      availability: beta
+      note: On Amazon Bedrock, the agent's `multiagent` block takes only the `coordinator` type. The `multiagent_20261001` type and advisor models are not available.
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
@@ -653,7 +656,7 @@ Create the researcher, which declares the GitHub MCP server, and the agent that 
   			Subagents: anthropic.BetaManagedAgentsMultiagentSubagentsParamsUnion{
   				OfEnabled: &anthropic.BetaManagedAgentsMultiagentSubagentsEnabledParams{
   					PredefinedAgents: []anthropic.BetaManagedAgentsMultiagentPredefinedAgentParamsUnion{{
-  						OfBetaManagedAgentsAgents: &anthropic.BetaManagedAgentsAgentParams{
+  						OfBetaManagedAgentsAgent: &anthropic.BetaManagedAgentsAgentParams{
   							ID: researcher.ID,
   						},
   					}},
@@ -1400,7 +1403,10 @@ Multiagent orchestration is in beta on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Beta | All supported platforms |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Beta<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) |
+
+1. On Amazon Bedrock, the agent’s `multiagent` block takes only the `coordinator` type. The `multiagent_20261001` type and advisor models are not available.
 
 ### Required beta headers
 

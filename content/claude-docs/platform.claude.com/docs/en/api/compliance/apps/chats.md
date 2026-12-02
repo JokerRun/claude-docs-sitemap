@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/chats
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: 18185836e559f8f6b0610646106435bcad39cff5f0f46eecec870f8e89a6bbe2
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: a9b33b75618c8fe17bf57a8853decb4ee578045dcf352cde2763ff9e384bbdaf
 ---
 
 ---
@@ -92,7 +92,7 @@ no time filter) with the default `order_by`. `user_ids[]` with
 
 - `project_ids: optional array of string`
 
-  Filter by project IDs (accepts `claude_proj_...`). Enumerate IDs via `GET /v1/compliance/apps/projects`. Requires user_ids[]; not supported for org-wide queries.
+  Filter by project IDs. Enumerate IDs via `GET /v1/compliance/apps/projects`. A project whose `is_coordinated` is true holds no chats, so its ID adds none. Requires user_ids[]; not supported for org-wide queries.
 
 - `updated_at: optional object`
 
@@ -936,7 +936,7 @@ download the bytes.
 
 - `claude_file_id: string`
 
-  The file ID (tagged ID, e.g., claude_file_abc123). Also use this endpoint for any id in `chat_messages[].generated_files[].id` that starts with `claude_file_`.
+  The file ID (tagged ID, e.g., claude_file_abc123). Also use this endpoint for any id in `chat_messages[].generated_files[].id` that starts with `claude_file_`, and for the id of any `project_file` that a project's attachments endpoint returns.
 
 #### Headers
 
@@ -1074,7 +1074,7 @@ Downloads the binary content of a file referenced in chat messages.
 
 - `claude_file_id: string`
 
-  The file ID (tagged ID, e.g., claude_file_abc123). Also use this endpoint for any id in `chat_messages[].generated_files[].id` that starts with `claude_file_`.
+  The file ID (tagged ID, e.g., claude_file_abc123). Also use this endpoint for any id in `chat_messages[].generated_files[].id` that starts with `claude_file_`, and for the id of any `project_file` that a project's attachments endpoint returns.
 
 #### Headers
 

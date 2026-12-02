@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/memory
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 8f4f32cb7669db2b7178aa3fb700edb71ca7c8296dbe8980084b824d05449113
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 71c34cb8779105a4b5f0f30ff076c28cca62e2250677952d8cd0e0445f73b322
 ---
 
 ---
@@ -11,7 +11,6 @@ url: https://platform.claude.com/docs/id/managed-agents/memory
 description: Berikan agen Anda memori persisten yang bertahan lintas sesi menggunakan memory store.
 featureMetadata:
   status: beta
-  betaHeader: agent-memory-2026-07-22
   zdr:
     eligibility: not-eligible
     note: Tidak memiliki kelayakan ZDR, kecuali untuk Managed Agents yang di-host sendiri. Sesi adalah sumber daya stateful; transkrip tetap tersimpan hingga Anda menghapusnya.
@@ -38,6 +37,9 @@ featureMetadata:
     Claude API:
       availability: beta
       note: Mengirim `managed-agents-2026-04-01` bersama `agent-memory-2026-07-22` pada panggilan memory store akan menghasilkan error 400.
+    Amazon Bedrock:
+      availability: beta
+      note: Di Amazon Bedrock, permintaan memory store menggunakan header beta `managed-agents-2026-04-01`, bukan `agent-memory-2026-07-22`. Agen menjangkau store melalui alat memori yang dijalankan oleh layanan, bukan melalui direktori yang di-mount di sandbox. Untuk menyiapkannya, ikuti dokumentasi AWS.
     Claude Platform on AWS:
       availability: beta
       note: Di Claude Platform on AWS, sesi pada environment yang di-host sendiri tidak dapat melampirkan memory store. Mengirim `managed-agents-2026-04-01` bersama `agent-memory-2026-07-22` pada panggilan memory store akan menghasilkan error 400.
@@ -49,7 +51,7 @@ featureMetadata:
 Setiap sesi Managed Agents dimulai dengan konteks baru secara default. Ketika sebuah sesi berakhir, semua state yang telah dibangun agen akan hilang. Memory store (penyimpanan memori) memungkinkan agen membawa informasi lintas sesi: preferensi pengguna, konvensi proyek, kesalahan sebelumnya, dan konteks domain.
 
 <Note>
-  Jangan menggabungkan `agent-memory-2026-07-22` dengan `managed-agents-2026-04-01` pada permintaan memory store: mengirim keduanya akan mengembalikan error `400`. Jika kode Anda menetapkan header beta secara eksplisit, ganti `managed-agents-2026-04-01` dengan `agent-memory-2026-07-22` pada panggilan memory store alih-alih menambahkan beta kedua. Endpoint sesi, termasuk melampirkan memory store ke sesi, tetap menggunakan `managed-agents-2026-04-01`.
+  Jangan menggabungkan `agent-memory-2026-07-22` dengan `managed-agents-2026-04-01` pada permintaan memory store: mengirim keduanya akan mengembalikan error `400`. Jika kode Anda menetapkan header beta secara eksplisit, ganti `managed-agents-2026-04-01` dengan `agent-memory-2026-07-22` pada panggilan memory store alih-alih menambahkan beta kedua. Endpoint sesi, termasuk melampirkan memory store ke sesi, menggunakan `managed-agents-2026-04-01`. Di Amazon Bedrock, permintaan memory store juga menggunakan `managed-agents-2026-04-01`. Jangan kirim `agent-memory-2026-07-22` di sana.
 
   `GET /v1/memory_stores/{memory_store_id}/memories` berperilaku sama di bawah header mana pun: hasil dikembalikan dalam urutan yang stabil dan ditentukan server, serta `path_prefix` dan `depth` berlaku dengan cara yang sama.
 </Note>
@@ -1390,10 +1392,12 @@ Memory store dalam versi beta di semua model.
 | Beta<sup>1</sup> | Claude API |
 | Beta<sup>2</sup> | [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) |
 | Beta<sup>3</sup> | [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Beta<sup>4</sup> | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) |
 
 1. Mengirim `managed-agents-2026-04-01` bersama `agent-memory-2026-07-22` pada panggilan memory store akan menghasilkan error 400.
 2. Di Claude Platform on AWS, sesi pada environment yang di-host sendiri tidak dapat melampirkan memory store. Mengirim `managed-agents-2026-04-01` bersama `agent-memory-2026-07-22` pada panggilan memory store akan menghasilkan error 400.
 3. Di Claude Models on Google Cloud (Anthropic managed), memory store tidak didukung untuk sesi pada environment yang di-host sendiri. Mengirim `managed-agents-2026-04-01` bersama `agent-memory-2026-07-22` pada panggilan memory store akan menghasilkan error 400.
+4. Di Amazon Bedrock, permintaan memory store menggunakan header beta `managed-agents-2026-04-01`, bukan `agent-memory-2026-07-22`. Agen menjangkau store melalui alat memori yang dijalankan oleh layanan, bukan melalui direktori yang di-mount di sandbox. Untuk menyiapkannya, ikuti dokumentasi AWS.
 
 ### Header beta yang diperlukan
 
@@ -1401,7 +1405,10 @@ Memory store dalam versi beta di semua model.
 
 Header beta memungkinkan Anda mengakses fitur eksperimental dan kemampuan model baru sebelum menjadi bagian dari API standar.
 
-* `agent-memory-2026-07-22`
+| Header | Platform cloud |
+| ----- | ----- |
+| `agent-memory-2026-07-22` | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| `managed-agents-2026-04-01` | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) |
 
 ### Penanganan data
 

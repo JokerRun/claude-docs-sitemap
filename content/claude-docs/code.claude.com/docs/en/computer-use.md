@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/computer-use
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 44455ed3eac31ca19485fba47616e015c13bba62115de1f544e46733c45c2cc3
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 6ccafc322d8da2a93710a1296499f404fd47426c6bd1008c372e67ffc074f905
 ---
 
 > ## Documentation Index
@@ -15,7 +15,7 @@ sha256: 44455ed3eac31ca19485fba47616e015c13bba62115de1f544e46733c45c2cc3
 
 > [!NOTE]
 >
-> Computer use is a research preview on macOS for Pro, Max, and Ultra plans. It's rolling out to eligible Team and Enterprise organizations, where you need Claude Code v2.1.332 or later and an Owner must turn it on. It requires an interactive session.
+> Computer use is a research preview on macOS for Pro, Max, and Ultra plans. It is not available on Team or Enterprise plans. It requires an interactive session.
 
 Computer use lets Claude open apps, control your screen, and work on your machine the way you would. From the CLI, Claude can compile a Swift app, launch it, click through every button, and screenshot the result, all in the same conversation where it wrote the code.
 
@@ -203,7 +203,7 @@ macOS sometimes requires a restart of the requesting process after you grant Scr
 The server only appears on eligible setups. Check that:
 
 * You're on macOS. Computer use in the CLI is not available on Linux or Windows. On Windows, use [computer use in Desktop](https://code.claude.com/docs/en/desktop.md#let-claude-use-your-computer) instead.
-* Your plan [includes computer use](https://code.claude.com/docs/en/feature-availability.md#availability-by-subscription-plan). Run `/status` to confirm your subscription. On Team or Enterprise, you need v2.1.332 or later. If it's still missing, ask an Owner whether your organization and role have it.
+* Your plan [includes computer use](https://code.claude.com/docs/en/feature-availability.md#availability-by-subscription-plan). Run `/status` to confirm your subscription.
 * You're authenticated through claude.ai. Computer use is not available with third-party providers like Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry. If you access Claude exclusively through a third-party provider, you need a separate claude.ai account to use this feature.
 * You're in an interactive session. Computer use is not available in non-interactive mode with the `-p` flag.
 

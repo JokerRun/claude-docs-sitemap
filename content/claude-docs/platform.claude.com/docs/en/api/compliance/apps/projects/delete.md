@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/projects/delete
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: 851dfcb31b1248c81cb6f847f90a228b0f7c22ee2335c44be221bd15e1d4c708
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 01a4ca10d05e3a5c1c448f89783fb4f9063913767cedabb9cfb8677d1e8a7470
 ---
 
 ---
@@ -29,7 +29,7 @@ Project must have no attached chats - returns 409 if chats exist.
 
 - `project_id: string`
 
-  The project ID (tagged ID, e.g., claude_proj_abc123)
+  The project ID, as the list endpoint returns it (e.g., claude_proj_abc123)
 
 ## Headers
 

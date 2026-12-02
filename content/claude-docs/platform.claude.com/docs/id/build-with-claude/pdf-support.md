@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/pdf-support
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 00bf660dd9c4b700bc6804cf6094372ca3de3d09f66db4875b3c4c72c920574e
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 5e7354db5d2efff057de82763d60fca65a5b80984354476094dd2271d94f5343
 ---
 
 ---
@@ -2022,7 +2022,10 @@ Dukungan PDF tersedia di semua model dan layak untuk retensi data nol dan kesiap
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Tersedia | Semua platform yang didukung |
+| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Tersedia<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) |
+
+1. Hanya sumber base64.
 
 ### Penanganan data
 

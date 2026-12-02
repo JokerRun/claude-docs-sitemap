@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/files
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 1b428879a08d8d459d0b63b1f55d6c85cfdad0074958580d60df99d60e514111
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 34f514a3f4e1e7d671b8430ef82f5c59da1f823b68680480bc66760893e17361
 ---
 
 ---
@@ -1179,7 +1179,7 @@ Files API tersedia di semua model.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Tersedia | Semua platform yang didukung |
+| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Penanganan data
 

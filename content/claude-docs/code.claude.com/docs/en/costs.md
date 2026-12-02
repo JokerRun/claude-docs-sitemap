@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/costs
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 9a2f16861fbf16c26ac7e8964d1a25707a893b55d55f940ecd38ab17319bfd55
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 0a604e0f9b6355f56022419b9464656a1fd341662a75159f12e1d081dae356b0
 ---
 
 > ## Documentation Index
@@ -261,7 +261,7 @@ To keep agent team costs manageable:
 
 ## Reduce token usage
 
-Token costs scale with context size: the more context Claude processes, the more tokens you use. Claude Code automatically optimizes costs through [prompt caching](https://code.claude.com/docs/en/prompt-caching.md), which reduces costs for repeated content like system prompts, and auto-compaction, which summarizes conversation history when approaching context limits.
+Token costs scale with context size: the more context Claude processes, the more tokens you use. Claude Code automatically optimizes costs through [prompt caching](https://code.claude.com/docs/en/prompt-caching.md), which reduces costs for repeated content like system prompts, and auto-compaction, which summarizes conversation history when it approaches the [auto-compact window](https://code.claude.com/docs/en/model-config.md#set-the-auto-compact-window).
 
 The following strategies help you keep context small and reduce per-message costs.
 

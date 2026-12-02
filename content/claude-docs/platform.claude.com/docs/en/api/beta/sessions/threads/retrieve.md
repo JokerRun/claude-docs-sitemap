@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/threads/retrieve
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 723e6c36aa2d313173d80a3dd36c906de7538738fbc75f8ca264bcab11ce4bfa
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: efc171b4c5f7379d7cc2019cd6633574968994cd9ac2361cb3e74d3e0fee9231
 ---
 
 ---
@@ -309,18 +309,6 @@ Get Session Thread
             **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
             Powerful intelligence for long-running agents and coding
-
-          - `"claude-sonnet-4-5"`
-
-            **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-            High-performance model for agents and coding
-
-          - `"claude-sonnet-4-5-20250929"`
-
-            **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-            High-performance model for agents and coding
 
           - `string`
 
@@ -1000,7 +988,7 @@ Get Session Thread
 
         Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is $25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied.
 
-        pattern: ^(0|[1-9]\d*)$
+        maxLength: 19, pattern: ^(0|[1-9]\d*)$
 
       - `currency: BetaCurrency`
 

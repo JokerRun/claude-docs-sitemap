@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/projects/attachments/list
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: f91c24ced6b9b9ed753fa7b6c296751642702c1a2fa9fb7760a52e7893b13773
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 4bd6c7996be19653e13359df51b5c7baa93d3a4d341cc9c2d4cd7a85a4d59955
 ---
 
 ---
@@ -29,7 +29,7 @@ GET /v1/compliance/apps/projects/documents/{claude_proj_doc_id} endpoint.
 
 - `project_id: string`
 
-  The project ID (tagged ID, e.g., claude_proj_abc123)
+  The project ID, as the list endpoint returns it (e.g., claude_proj_abc123)
 
 ## Query parameters
 
@@ -71,7 +71,7 @@ GET /v1/compliance/apps/projects/documents/{claude_proj_doc_id} endpoint.
 
     - `id: string`
 
-      File identifier (e.g., 'claude_file_abcd')
+      File identifier (e.g., 'claude_file_abcd'). Opaque: in a project whose `is_coordinated` is true it starts with `claude_proj_file_`, and each save of the file gives it a new `id` and `created_at`, after which the old `id` is not found.
 
     - `created_at: string`
 
@@ -81,7 +81,7 @@ GET /v1/compliance/apps/projects/documents/{claude_proj_doc_id} endpoint.
 
     - `filename: string`
 
-      Display name of the file (e.g., 'document.pdf')
+      Display name of the file (e.g., 'document.pdf'). In a project whose `is_coordinated` is true, its path from the project's root.
 
     - `md5: string or null`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/budgets
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: c282a9bbaed24b4543f21e9bc9f36a48ad3c5225b979c4576297b4def5964ffe
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: b05e98978384a929db6f76cbd719934c3d4f58558c97bbd9ba08b1eb51545ff6
 ---
 
 ---
@@ -477,7 +477,7 @@ Session budgets are in beta on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Beta | All supported platforms |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Required beta headers
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/overview
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 33254be292c23f469f1ccd1306d0ccc457f4a98f45c09a4db3cbaada5bea7d48
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 51f9af3f5aa5cb83bcd4e656ad6a07cdfa029b40124a410f34123b6e065ca166
 ---
 
 ---
@@ -112,7 +112,7 @@ Akses Claude melalui AWS, Google Cloud, atau Microsoft Azure:
 | Microsoft Foundry | Microsoft Azure (dioperasikan Anthropic) | [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
 
 <Note>
-  Claude Managed Agents tersedia melalui Claude API pihak pertama, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), dan [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed). Untuk ketersediaan fitur di seluruh platform, lihat [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview).
+  Claude Managed Agents tersedia melalui Claude API pihak pertama, [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#claude-managed-agents), [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), dan [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed). Untuk ketersediaan fitur di seluruh platform, lihat [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview).
 </Note>
 
 ## Format permintaan dan respons

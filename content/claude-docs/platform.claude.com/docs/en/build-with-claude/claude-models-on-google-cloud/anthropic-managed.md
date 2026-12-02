@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 4d4a3ec626b65b770add0892478a99baa9d44123e61dc5cf9b0faf8ce441188d
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 98699448bf02bbd3103127a6e5746cbe4f2336776c27134cdf3038396d0bf56c
 ---
 
 ---
@@ -184,8 +184,8 @@ Install the package that provides the client:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.15.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.15.0")
+        implementation("com.anthropic:anthropic-java:3.16.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.16.0")
         ```
       </Tab>
 
@@ -194,12 +194,12 @@ Install the package that provides the client:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.15.0</version>
+            <version>3.16.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.15.0</version>
+            <version>3.16.0</version>
         </dependency>
         ```
       </Tab>

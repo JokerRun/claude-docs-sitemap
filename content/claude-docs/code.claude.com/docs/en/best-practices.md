@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/best-practices
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 75d3f1ba978742e7899e4601592d0da6f7807333f2d771ae99b758a1e6c4dbdd
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 21bfef124fc61cfbea2c352b9da448351a94c480b75b2f372dbdbc4d9c4a17e2
 ---
 
 > ## Documentation Index
@@ -494,7 +494,7 @@ Ask Claude to `have the reviewer compare the rate limiter against SPEC.md` and t
 
 ### Keep cost and context down
 
-With a 1M-token window on most current models and compaction near the top of it, you'll rarely run out of context. You can still *pay* for context you don't need, though. Every request sends the whole conversation, so a session that's collected three unrelated tasks re-reads all three on every turn of the fourth. That's [discounted while the cache is warm](https://code.claude.com/docs/en/costs.md#why-usage-climbs-in-a-long-session) and full price once it expires.
+With a 1M-token window on most current models and [auto-compaction](https://code.claude.com/docs/en/model-config.md#default-auto-compact-thresholds) before it fills, you'll rarely run out of context. You can still *pay* for context you don't need, though. Every request sends the whole conversation, so a session that's collected three unrelated tasks re-reads all three on every turn of the fourth. That's [discounted while the cache is warm](https://code.claude.com/docs/en/costs.md#why-usage-climbs-in-a-long-session) and full price once it expires.
 
 [`/usage`](https://code.claude.com/docs/en/costs) is the first place to look. On Pro, Max, Ultra, Team, and Enterprise it breaks your usage down by skill, subagent, plugin, and MCP server. It also flags patterns like long context or frequent cache misses once one of them passes 10% of your usage. From there, the usual fixes:
 

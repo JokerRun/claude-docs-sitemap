@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/update
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: dbc9ef10b6944cb78468fd9a4b15509818c7c62ae3f77baf921eeca07f8f499b
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: e6814daac46bf3c3f4b995f78cee2c1ad686e4b447207de838fe45367b820bbf
 ---
 
 ---
@@ -222,7 +222,7 @@ Update Deployment
 
       Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is $25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied.
 
-      pattern: ^(0|[1-9]\d*)$
+      maxLength: 19, pattern: ^(0|[1-9]\d*)$
 
     - `currency: BetaCurrency`
 
@@ -1104,7 +1104,7 @@ Update Deployment
 
         Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is $25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied.
 
-        pattern: ^(0|[1-9]\d*)$
+        maxLength: 19, pattern: ^(0|[1-9]\d*)$
 
       - `currency: BetaCurrency`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/event-deltas
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: ba9cb9f606656648034b1e6688c88302f05c232f8e4337da27cfbcb295cb3076
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 301b0151f8dc19d13af47d430fa6801b21f00e99b759891453011ef156f4582b
 ---
 
 ---
@@ -39,6 +39,7 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock: beta
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---

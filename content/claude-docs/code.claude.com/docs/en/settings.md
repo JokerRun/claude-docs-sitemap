@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/settings
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: eac72951a9a13ef6ba12b8432e3e86b8d0ae74e6ff276de7446dfec5eea86048
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 7a7e2ec2936d24ea7c629e851cffd736946d0b9dbe29f51ce27508288e3c5c80
 ---
 
 > ## Documentation Index
@@ -265,9 +265,9 @@ You can get your value back: add `"spinnerTipsEnabled": false` to `.claude/setti
 
 #### Organization settings override everything
 
-Your organization's managed settings set it to `true`. Nothing you put in user, project, or local settings turns tips off, and neither does `--settings`. Managed is the top level.
+If your organization's managed settings set the `spinnerTipsEnabled` key to `true`, that value overrides user, project, and local settings and the `--settings` flag.
 
-You can't get your value back. Run `/status` to see which managed source applies, and ask your administrator if the policy should change.
+To turn the tips off, ask your administrator to change the managed value. Run `/status` to see which managed source applies.
 
 #### The command line overrides your files for one session
 

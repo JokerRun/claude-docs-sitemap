@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/create
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 022720a869f035e83dbc6156620f4afde509c951772219491059cb57c945dcfe
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: bc7f14edc92d33c5ee450de1c12be0a224d4892d1ba47e92ebe456c3a1399cce
 ---
 
 ---
@@ -448,7 +448,7 @@ Create Deployment
 
       Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is $25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied.
 
-      pattern: ^(0|[1-9]\d*)$
+      maxLength: 19, pattern: ^(0|[1-9]\d*)$
 
     - `currency: BetaCurrency`
 
@@ -1098,7 +1098,7 @@ Create Deployment
 
         Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is $25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied.
 
-        pattern: ^(0|[1-9]\d*)$
+        maxLength: 19, pattern: ^(0|[1-9]\d*)$
 
       - `currency: BetaCurrency`
 

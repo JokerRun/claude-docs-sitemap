@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/sessions/remote/list
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: 54c1a010de51b2bae403c2b4eb9224dd037950400da8c93cb3c0515294e11457
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 2b0eac255bf59d8101218583b7a7ca3b38ec0feeaa86714b0b0283a1cab194bc
 ---
 
 ---
@@ -82,6 +82,12 @@ returned, and the error does not say which organization it is.
 
   Opaque pagination token from a previous response's `next_page` field. Pass this to retrieve the next page of results. Clients should treat this value as an opaque string and not attempt to parse or interpret its contents, as the format may change without notice.
 
+- `project_ids: optional array of string`
+
+  Filter to the sessions of up to 10 projects. Takes only the ID of a project whose `is_coordinated` is true; any other project's ID is a 400. Also a 400 when the projects hold more than 5,000 sessions between them. Requires exactly one organization; cannot be combined with `user_ids[]`.
+
+  maxItems: 10
+
 - `user_ids: optional array of string`
 
   Filter to sessions owned by specific users (max 10 per request). Agent-owned sessions are excluded when this filter is set.
@@ -112,7 +118,7 @@ returned, and the error does not say which organization it is.
 
   - `claude_project_id: string or null`
 
-    ID of the project the session is bound to. Null when the session has no project binding.
+    ID of the project the session is bound to, as the projects endpoints return it. Null when the session has no project binding.
 
   - `created_at: string`
 
@@ -126,7 +132,11 @@ returned, and the error does not say which organization it is.
 
   - `product_surface: string or null`
 
-    The Claude product the session was created from. Currently `cowork_remote`, for Cowork sessions started on claude.ai web or mobile, and `claude_tag`, for Claude Tag sessions started in Slack. More values will appear as other surfaces launch, so treat any unrecognized value as an unclassified surface rather than an error. Null for sessions created before this field was recorded, for surfaces that do not stamp it, and for unrecognized tag values.
+    The Claude product the session was created from. Currently `cowork_remote`, for Cowork sessions started on claude.ai web or mobile, `claude_tag`, for Claude Tag sessions started in Slack, and `claude_projects`, for the sessions of a project whose `is_coordinated` is true. More values will appear as other surfaces launch, so treat any unrecognized value as an unclassified surface rather than an error. Null for sessions created before this field was recorded, for surfaces that do not stamp it, and for unrecognized tag values.
+
+  - `scheduled_task_id: string or null`
+
+    ID of the scheduled task whose run started the session, prefixed `trig_`. The task may no longer exist. Null when no task is recorded, even if a task started or ran in the session.
 
   - `started_by_user: object or null`
 
@@ -190,7 +200,8 @@ curl https://api.anthropic.com/v1/compliance/apps/sessions/remote \
       "created_at": "2026-01-02T03:04:05.000000Z",
       "updated_at": "2026-01-02T03:04:05.000000Z",
       "product_surface": "cowork_remote",
-      "claude_project_id": "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH"
+      "claude_project_id": "claude_proj_01Nm7PqRsTuVwXyZaBcDeFgH",
+      "scheduled_task_id": "trig_01A0000000000000000000000"
     }
   ],
   "next_page": "page_AAE..."

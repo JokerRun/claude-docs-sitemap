@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: b1fe34a0ad0adad1bbf0610fe8e284b62fd5f31b59c9bddebd233ca5abbc8cad
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 3414fdc2423d760ba4edacda2654bd9b616c311433c1962c2183401bfb70a2b2
 ---
 
 ---
@@ -140,8 +140,8 @@ Kebijakan ini memblokir penggunaan token jangka panjang, bukan pembuatannya. Unt
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.15.0")
-        implementation("com.anthropic:anthropic-java-bedrock:3.15.0")
+        implementation("com.anthropic:anthropic-java:3.16.0")
+        implementation("com.anthropic:anthropic-java-bedrock:3.16.0")
         ```
       </Tab>
 
@@ -150,12 +150,12 @@ Kebijakan ini memblokir penggunaan token jangka panjang, bukan pembuatannya. Unt
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.15.0</version>
+            <version>3.16.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-bedrock</artifactId>
-            <version>3.15.0</version>
+            <version>3.16.0</version>
         </dependency>
         ```
       </Tab>
@@ -419,13 +419,34 @@ Untuk daftar fitur lengkap beserta ketersediaannya di Amazon Bedrock, lihat [Ikh
 * [Sitasi](https://platform.claude.com/docs/id/build-with-claude/citations)
 * [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs)
 
+### Claude Managed Agents
+
+[Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) tersedia di Amazon Bedrock, tempat AWS mengoperasikan dan menagihnya. Anda mengirim permintaan ke Amazon Bedrock dan menandatanganinya dengan kredensial AWS Anda. Alat bawaan agen berjalan di akun AWS Anda sendiri atau di mesin Anda sendiri.
+
+Untuk menyiapkan akun AWS Anda, membuat agen, dan menjalankan sesi, lihat [dokumentasi AWS untuk Amazon Bedrock](https://docs.aws.amazon.com/bedrock/). Dokumentasi AWS juga mencantumkan perbedaan API di Amazon Bedrock dibandingkan layanan yang di-host Anthropic.
+
+Claude Managed Agents di Amazon Bedrock bekerja dengan layanan AWS lainnya. Saat alat bawaan agen berjalan di Amazon Bedrock AgentCore Runtime di akun AWS Anda, setiap sesi mendapatkan container-nya sendiri. Agen mengakses alat MCP melalui Amazon Bedrock AgentCore Gateway, yang mengontrol akses dengan peran IAM yang Anda tentukan. Anda dapat menggunakan Amazon EventBridge untuk menjalankan agen sesuai jadwal. Untuk detail integrasi, lihat dokumentasi AWS.
+
+Tabel di bawah [Region](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#regions) mencakup Messages API. Bagian yang sama mencantumkan region AWS tempat Claude Managed Agents tersedia.
+
+#### Default kebijakan izin
+
+Di Amazon Bedrock, toolset agen dan toolset MCP mendapatkan [kebijakan izin](https://platform.claude.com/docs/id/managed-agents/permission-policies) default-nya sendiri, yang sama untuk keduanya. Sebuah toolset tidak memiliki kebijakan izin ketika [kolom `default_config`](https://platform.claude.com/docs/id/managed-agents/permission-policies#set-a-policy-for-a-toolset)-nya tidak menyebutkan kebijakan apa pun atau dihilangkan.
+
+* Toolset agen atau toolset MCP yang dikirim oleh sebuah permintaan tanpa kebijakan izin mendapatkan [kebijakan `auto`](https://platform.claude.com/docs/id/managed-agents/permission-policies#let-the-server-evaluate-each-call-with-auto), atau `always_ask` jika `auto` tidak tersedia.
+* Dalam respons terhadap permintaan yang mengirim toolset tersebut, `default_config.permission_policy`-nya menunjukkan kebijakan mana dari keduanya yang didapatkan toolset.
+* [Entri `configs`](https://platform.claude.com/docs/id/managed-agents/permission-policies#override-an-individual-tool-policy) yang tidak menyebutkan kebijakan mendapatkan kebijakan yang dimiliki `default_config` toolset-nya saat toolset disimpan.
+* Saat Anda membaca kembali agen, entri tersebut menampilkan kebijakan itu. Jika Anda mengirim kembali alat-alat tersebut dan hanya mengubah `default_config`, entri tetap memiliki kebijakan itu. Entri yang dikirim lagi tanpa kebijakan akan mengambil kebijakan yang saat itu dimiliki `default_config`.
+* Dengan `always_ask`, tidak ada panggilan yang berjalan tanpa persetujuan Anda, dan dengan `auto`, suatu panggilan dapat menunggu persetujuan tersebut atau ditolak. Klien yang ditulis untuk Claude API, tempat panggilan toolset agen tidak dijeda secara default, sebaiknya menangani permintaan konfirmasi di sini: lihat [Merespons permintaan konfirmasi](https://platform.claude.com/docs/id/managed-agents/permission-policies#respond-to-confirmation-requests).
+* Dengan `auto`, panggilan dari alat yang ditambahkan server MCP di kemudian hari dievaluasi seperti panggilan lainnya dan dapat berjalan tanpa persetujuan Anda. Jika seseorang harus menyetujui panggilan sebuah toolset, tetapkan `default_config.permission_policy`-nya ke `always_ask`. Tetapkan juga `always_ask` pada setiap entri `configs` yang menampilkan kebijakan lain saat Anda membaca kembali agen, karena kebijakan milik entri itu sendiri menimpa kebijakan toolset-nya.
+* Untuk agen yang Anda buat di konsol Amazon Bedrock, lihat [dokumentasi AWS](https://docs.aws.amazon.com/bedrock/) untuk nilai yang ditetapkan konsol.
+
 ### Fitur yang tidak didukung
 
 * Sumber input (sumber URL untuk gambar dan dokumen, Files API)
 * Alat sisi server (eksekusi kode, pencarian web, pengambilan web, advisor)
 * Infrastruktur agen (Agent Skills, konektor MCP, pemanggilan alat terprogram)
 * Endpoint API (Message Batches, Models, Admin, Compliance, Usage and Cost)
-* Claude Managed Agents
 * Fallback sisi server ([parameter `fallbacks`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback); gunakan [pola fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback) sebagai gantinya)
 
 ## Region
@@ -466,6 +487,23 @@ Endpoint global tersedia untuk Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5
 | `us-east-2` | AS Timur (Ohio) | Global, US, Hanya dalam region |
 | `us-west-1` | AS Barat (California Utara) | Global, US |
 | `us-west-2` | AS Barat (Oregon) | Global, US, Hanya dalam region |
+
+Claude Managed Agents tersedia di region AWS berikut:
+
+* `ap-northeast-1`
+* `ap-northeast-2`
+* `ap-south-1`
+* `ap-southeast-1`
+* `ap-southeast-2`
+* `ca-central-1`
+* `eu-central-1`
+* `eu-north-1`
+* `eu-west-1`
+* `eu-west-2`
+* `sa-east-1`
+* `us-east-1`
+* `us-east-2`
+* `us-west-2`
 
 ## Kuota
 

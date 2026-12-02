@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/quickstart
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 75c6a4055173bbd80e5579f16a898975a148818cc6366b4ad80178759891e434
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 6c068bb2ddab94c640ce0866c2eae1f0cfb4f3200a54c867bdd536a2ea0da3d5
 ---
 
 ---
@@ -39,6 +39,7 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock: beta
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
@@ -96,7 +97,7 @@ Contoh-contoh ini menggunakan Claude API. Jika Anda menggunakan salah satu platf
         Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
         ```bash
-        VERSION=2.14.1
+        VERSION=2.15.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -171,7 +172,7 @@ Untuk menjalankan contoh CLI, instal CLI:
     Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
     ```bash
-    VERSION=2.14.1
+    VERSION=2.15.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -220,7 +221,7 @@ Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.15.0")
+        implementation("com.anthropic:anthropic-java:3.16.0")
         ```
       </Tab>
 
@@ -229,7 +230,7 @@ Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.15.0</version>
+            <version>3.16.0</version>
         </dependency>
         ```
       </Tab>

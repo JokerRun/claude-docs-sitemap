@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/flagged-cases
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 1eb10643a1e0553443f8c0d2a31dec4f39e85179bc87b44c9765f4d98ace19b7
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 884e9864b7b6ceccba09bb25f0390eec7d51ceb0430e238ed084fd0be9e1f62a
 ---
 
 ---
@@ -103,7 +103,7 @@ You can respond in either of two ways. Use one of them for each Safety Case, bec
 Write a [response file](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-case-files#response-file) to the bucket that holds your Safety Cases. Its path depends on your storage provider:
 
 * **Amazon S3:** `review-responses/<case_id>.json`
-* **Google Cloud Storage bucket connected in the Claude Console:** `<organization ID>/review-responses/<case_id>.json`
+* **Google Cloud Storage bucket set up with the Terraform file from the Claude Console:** `<organization ID>/review-responses/<case_id>.json`
 
 Check the file against [Rules for a valid file](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-case-files#response-file-rules), because only a valid file counts.
 

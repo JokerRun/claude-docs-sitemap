@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/skills
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 6003af89f29e9ed959e2f4c08c04583d6bbeb9d69fe8f641de84908a25659114
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 3a01c8a0ea8ef9437165029e3aa90033cf8e3ea6685b160c93677b4a7e878228
 ---
 
 ---
@@ -39,6 +39,7 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock: beta
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---

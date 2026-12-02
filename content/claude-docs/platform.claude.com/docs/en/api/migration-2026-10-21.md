@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/migration-2026-10-21
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: ec665e13cc31279dc2d1d385ef37efc85b5ea44db91b3384ea40d91e249a8260
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 5c25bbf5a65e3ecd9d48800871613a6253c8c2eca17a6411d2af3fe578504286
 ---
 
 ---
@@ -535,8 +535,8 @@ This affects the C#, Go, Java, PHP, and Ruby SDKs and one CLI flag. In earlier v
     * `BetaManagedAgentsEventParamsOfUserToolConfirmation`
     * `BetaManagedAgentsEventParamsOfUserDefineOutcome`
     * `BetaManagedAgentsDeploymentInitialEventParamsOfUserDefineOutcome`
-    * `BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsAgents`
-    * `BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsAdvisors`
+    * `BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsAgents` (`BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsAgent` in the latest version)
+    * `BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsAdvisors` (`BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsAdvisor` in the latest version)
 
     These four took no other argument, so they are gone. Set the union’s field to a pointer to the empty struct, such as `BetaManagedAgentsEventParamsUnion{OfUserInterrupt: &anthropic.BetaManagedAgentsUserInterruptEventParams{}}`:
 
@@ -544,6 +544,15 @@ This affects the C#, Go, Java, PHP, and Ruby SDKs and one CLI flag. In earlier v
     * `BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsMultiagentSelfs`
     * `BetaManagedAgentsCredentialNetworkingParamsOfUnrestricted`
     * `BetaOutputBehaviorParamOfCreateNew`
+
+    The [latest version of the Go SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/go#installation) drops a stray `s` from the six beta union field names below, and from the constructors named after the first two. The other four have no constructor in v2. Older v2 versions keep the `s`, so if Go reports one of these names as `undefined` or as an `unknown field`, try the other spelling.
+
+    * `OfBetaManagedAgentsAgents` becomes `OfBetaManagedAgentsAgent`.
+    * `OfBetaManagedAgentsAdvisors` becomes `OfBetaManagedAgentsAdvisor`.
+    * `OfBetaManagedAgentsMultiagentSelfs` becomes `OfBetaManagedAgentsMultiagentSelf`.
+    * `OfBetaManagedAgentsAgentWithOverridess` becomes `OfBetaManagedAgentsAgentWithOverrides`.
+    * `OfBetaManagedAgentsModelConfigsEffortBetaManagedAgentsEffortLevel` becomes `OfBetaManagedAgentsModelConfigEffortBetaManagedAgentsEffortLevel`.
+    * `OfContainers` becomes `OfContainer` in the beta unions. `MessageCreateParamsContainerUnion` keeps `OfContainers`.
   </Tab>
 
   <Tab title="Java">

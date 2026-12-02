@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/pdf-support
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: bbf2bba2674f6c1ba89a60d1be461db1102384aa6ae316ab48ce7c5ef4d8cfa5
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 20238194ffe644d92728df592566ed4caa105f7ca965145e22b3b13dc1082c28
 ---
 
 ---
@@ -2022,7 +2022,10 @@ PDF support is available on every model and eligible for zero data retention and
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Available | All supported platforms |
+| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Available<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) |
+
+1. Base64 sources only.
 
 ### Data handling
 

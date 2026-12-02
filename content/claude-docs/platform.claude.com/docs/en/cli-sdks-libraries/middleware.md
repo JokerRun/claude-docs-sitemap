@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/middleware
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 88b0684e629ef2ac6e395519a73749982246b9da89c3647f0adff98f1a31effd
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 4372fcc6eb58f2994ab5b66b3c2f581091261c43b84bf3a6a76718f0af1f4fde
 ---
 
 ---
@@ -239,4 +239,4 @@ SDK middleware is available or in beta, depending on the API.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Beta | All supported platforms |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |

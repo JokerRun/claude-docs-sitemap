@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/voice-dictation
-fetched_at: 2026-11-26T02:13:38.275404Z
-sha256: 87a15cabf43071927fe9b3d6988ce695761b733a3e3799ecc1b3973eed11bbff
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 316a0a93899ce1427029c52d5adcb64eca6cae9761aae9c597d21406f1c2d08d
 ---
 
 > ## Documentation Index
@@ -100,6 +100,8 @@ After the second tap, Claude Code inserts the transcript and submits the prompt 
 * **Fewer words**: the transcript is inserted but not submitted, so an accidental tap does not send a stray word.
 
 The three-word threshold counts words for languages written without spaces. Japanese, Chinese, and Thai transcripts count individual words, so they auto-submit in tap mode and in hold mode with `autoSubmit`.
+
+In [shell mode](https://code.claude.com/docs/en/interactive-mode.md#shell-mode-with-prefix), Claude Code inserts the transcript and waits for you to press `Enter`, both in tap mode and with the `autoSubmit` setting on. Requires Claude Code v2.1.333 or later.
 
 You tap once to start or resume a recording, and it can stop without a second tap:
 

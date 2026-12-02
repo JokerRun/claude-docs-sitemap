@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: fbf345a132d97572d41ad4b4efaf6025c3f0cb0c34c49d27fdefd0c6bfe5b542
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 5a94c6987d236f23e9a41017abf14efcc9756dd0c729ca3baaab4f05893bf5b1
 ---
 
 ---
@@ -319,8 +319,8 @@ Klien memerlukan region untuk menandatangani permintaan dengan SigV4 dan untuk m
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.15.0")
-        implementation("com.anthropic:anthropic-java-aws:3.15.0")
+        implementation("com.anthropic:anthropic-java:3.16.0")
+        implementation("com.anthropic:anthropic-java-aws:3.16.0")
         ```
       </Tab>
 
@@ -329,12 +329,12 @@ Klien memerlukan region untuk menandatangani permintaan dengan SigV4 dan untuk m
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.15.0</version>
+            <version>3.16.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-aws</artifactId>
-            <version>3.15.0</version>
+            <version>3.16.0</version>
         </dependency>
         ```
       </Tab>

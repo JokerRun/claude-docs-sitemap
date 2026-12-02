@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-case-files
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 104ea336292dfb5f21dda72c5970540ebd1d454e627654f8a0ab768fe71b7e8e
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 72af12f616862753b4da1b531454c2b43f21f88f90196c7384f670789d7a09fd
 ---
 
 ---
@@ -28,7 +28,7 @@ Anthropic can also write Safety Notices about your Safety Cases.
 Some details depend on your storage provider:
 
 * **Amazon S3:** The paths, permissions, and expiry settings on this page are for Amazon S3.
-* **Google Cloud Storage:** In a bucket connected in the Claude Console, each path starts with a folder named after your Anthropic organization ID (see [Use your Cloud Storage bucket in a workspace](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-use-your-bucket-in-a-workspace)).
+* **Google Cloud Storage:** In a bucket set up with the Terraform file from the Claude Console, each path starts with a folder named after your Anthropic organization ID (see [Use your Cloud Storage bucket in a workspace](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-use-your-bucket-in-a-workspace)).
 
 ## What’s in the bucket
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/chats/files/download
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: 1cc675761ed0386e77b72011714a2c93358e993c7ac43a3e7bb33c3e5b03c3d9
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: dfeb7914dd4a626fef6975bc5e47f270e98e24dcae7bf8f665e2f0c9d3406010
 ---
 
 ---
@@ -20,7 +20,7 @@ Downloads the binary content of a file referenced in chat messages.
 
 - `claude_file_id: string`
 
-  The file ID (tagged ID, e.g., claude_file_abc123). Also use this endpoint for any id in `chat_messages[].generated_files[].id` that starts with `claude_file_`.
+  The file ID (tagged ID, e.g., claude_file_abc123). Also use this endpoint for any id in `chat_messages[].generated_files[].id` that starts with `claude_file_`, and for the id of any `project_file` that a project's attachments endpoint returns.
 
 ## Headers
 

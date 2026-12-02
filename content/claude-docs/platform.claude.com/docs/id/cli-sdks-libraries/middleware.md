@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/middleware
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: d93afa4d875ca5ab97f256663f144b66a7d058a29662b0e966db6e6376778424
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 0d05840f20865c6e504ad8e5dab27021254e074b00a14c85da57e1cb2a1461e7
 ---
 
 ---
@@ -239,4 +239,4 @@ Middleware SDK tersedia atau dalam versi beta, tergantung pada API.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Beta | Semua platform yang didukung |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |

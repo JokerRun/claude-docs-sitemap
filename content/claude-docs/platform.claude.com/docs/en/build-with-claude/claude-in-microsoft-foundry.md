@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 5d46623660f2af9c68709f32d27eb5e321884c6f278c48412b00a06e16ecfec1
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 3097d1cb47352fae1f27ee8c1cf859780724f19c21a1a90382f2155dfa142828
 ---
 
 ---
@@ -83,8 +83,8 @@ Anthropic’s [client SDKs](https://platform.claude.com/docs/en/cli-sdks-librari
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.15.0")
-        implementation("com.anthropic:anthropic-java-foundry:3.15.0")
+        implementation("com.anthropic:anthropic-java:3.16.0")
+        implementation("com.anthropic:anthropic-java-foundry:3.16.0")
         ```
       </Tab>
 
@@ -93,12 +93,12 @@ Anthropic’s [client SDKs](https://platform.claude.com/docs/en/cli-sdks-librari
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.15.0</version>
+            <version>3.16.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-foundry</artifactId>
-            <version>3.15.0</version>
+            <version>3.16.0</version>
         </dependency>
         ```
       </Tab>

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/search-results
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 97e09c1537e379bf2c047bc6f90093d95fd6eaaf73aee5a6336d139e76b3b290
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 7d8a3788b9200b2e0e3c175071269c1bdbbb14acf63de72429b9beb28d637979
 ---
 
 ---
@@ -2238,7 +2238,7 @@ Hasil pencarian tersedia di semua model dan layak untuk retensi data nol dan kes
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Tersedia | Semua platform yang didukung |
+| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Penanganan data
 

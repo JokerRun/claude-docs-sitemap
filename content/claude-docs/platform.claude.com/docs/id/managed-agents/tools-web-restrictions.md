@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/tools-web-restrictions
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 26cde0eb6a095462e191b4cf95172bfc17cdf937324a8bf8e2bdeadc0770db2e
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 14f0554fbd9f5958644a01ddf0716b0b6b4e8d98f131b7ebfe421f8b54070917
 ---
 
 ---
@@ -577,7 +577,7 @@ Pembatasan domain web tersedia atau dalam versi beta, tergantung pada API.
 
 | Status | Platform cloud | Model |
 | ----- | ----- | ----- |
-| Beta | Semua platform yang didukung | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [Semua model](https://platform.claude.com/docs/id/models/overview) |
 
 ### Header beta yang diperlukan
 

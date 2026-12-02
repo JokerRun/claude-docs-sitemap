@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/session-threads
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: d936aefb689693a32573737323ef45bf376e3fe3b6dfce88cb58506f5286b1cb
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 210f697774c1726a623351c65c1b48c1509eb7c074368a04704025babbee4051
 ---
 
 ---
@@ -39,6 +39,7 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock: beta
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
@@ -823,7 +824,8 @@ Thread sesi dalam versi beta di semua model.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Beta | Semua platform yang didukung |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Beta | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) |
 
 ### Header beta yang diperlukan
 

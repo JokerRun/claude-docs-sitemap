@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/files
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: d7238035b9244d35a0786df34e617701384696e7ba0e2bddd9f071dfc2d8d43e
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: b37052a97b638088a11582b470c30633251c460ff29d59008ff9cb2360384c31
 ---
 
 ---
@@ -39,6 +39,7 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock: beta
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---

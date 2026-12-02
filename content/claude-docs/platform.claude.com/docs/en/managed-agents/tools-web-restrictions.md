@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 32f2e7f318443b03b8d35021207c7928868a3908b9f71b3920cf727e5e7f5d8c
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 776efc1c7fbcc0ad7c1fb8d8b3dc67c965784576a9aded9e45c63bafef0a3b87
 ---
 
 ---
@@ -577,7 +577,7 @@ Web domain restrictions are available or in beta, depending on the API.
 
 | Status | Cloud platforms | Models |
 | ----- | ----- | ----- |
-| Beta | All supported platforms | [All models](https://platform.claude.com/docs/en/models/overview) |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 

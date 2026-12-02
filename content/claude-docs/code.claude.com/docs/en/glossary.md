@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/glossary
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 59e8f4a98ee537a69d42c53b6bd9793845cfd29b8ee50f61105b6a987cfa23c7
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 8dcc96f4f7c7d2aa00e79c3b02f59c220f74450175a232b1f499299aee450edd
 ---
 
 > ## Documentation Index
@@ -130,7 +130,7 @@ Learn more: [Commands](https://code.claude.com/docs/en/commands.md) · [Skills](
 
 ### Compaction
 
-Automatic summarization of your conversation when the [context window](#context-window) approaches its limit. Project-root CLAUDE.md and auto memory survive compaction, but instructions given only in conversation may not. Run `/compact` to trigger manually, optionally with a focus like `/compact focus on the API changes`.
+Automatic summarization of your conversation when it approaches the [auto-compact window](https://code.claude.com/docs/en/model-config.md#context-window-and-auto-compaction). Project-root CLAUDE.md and auto memory survive compaction, but instructions given only in conversation may not. Run `/compact` to trigger manually, optionally with a focus like `/compact focus on the API changes`.
 
 Learn more: [What survives compaction](https://code.claude.com/docs/en/context-window.md#what-survives-compaction) · [When context fills up](https://code.claude.com/docs/en/how-claude-code-works.md#when-context-fills-up) · [When Claude Code compacts a conversation you leave idle](https://code.claude.com/docs/en/settings-reference.md#idlecompaction)
 
@@ -316,7 +316,7 @@ Learn more: [Extend Claude with skills](https://code.claude.com/docs/en/skills.m
 
 ### Subagent
 
-A specialized AI assistant that runs in its own context window with a custom system prompt, specific tool access, and independent permissions. It works on a delegated task and returns a summary to the main conversation. Use subagents to keep large explorations out of your primary context or to run parallel research. A subagent stays inside the session that spawned it. To pass findings between separate sessions you run yourself, use [cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging.md).
+A specialized AI assistant that runs in its own context window with a custom system prompt, specific tool access, and your permission rules. It works on a delegated task and returns a summary to the main conversation. Use subagents to keep large explorations out of your primary context or run parallel research. A subagent stays inside the session that spawned it. To pass findings between separate sessions, use [cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging.md).
 
 Built-in subagents include Explore, Plan, and general-purpose.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/release-notes/overview
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: efab02ed0d66ffc2cd57bf957325d09ba60ae80035b26d2f06cfb85e1ecc9519
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 3652d000b82a8ac83f76120718793767566f3c9453dbec452b36f69a72098625
 ---
 
 ---
@@ -18,6 +18,10 @@ Catatan rilis Claude Platform mencantumkan perubahan pada Claude API, SDK klien,
 
   Untuk pembaruan Claude Code, lihat [CHANGELOG.md lengkap](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) di repositori `claude-code`.
 </Tip>
+
+### 1 Desember 2026
+
+* Kami telah meluncurkan [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) dalam versi beta di Amazon Bedrock. AWS mengoperasikannya dan menagih penggunaan Anda, dan AWS IAM mengontrol akses. Lihat [Claude di Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#claude-managed-agents).
 
 ### 30 November 2026
 

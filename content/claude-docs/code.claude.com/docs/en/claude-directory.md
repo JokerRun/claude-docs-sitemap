@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-directory
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 8302bad7d41c2a7cab0693b221c8eee7dd3ec8c136cca193469198948652bf8a
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: d3e9268150117a04ce10badb0150dc7947b4af0c219bc1678caffabbe5c57578
 ---
 
 > ## Documentation Index
@@ -384,6 +384,7 @@ Apart from the rows that say otherwise, the retention cleanup sweep doesn't remo
 | `history.jsonl` | Prompts you've typed, with timestamp and project path. Used for up-arrow recall, `Ctrl+R` history search, and `!` shell-command completion. Each sweep removes the entries older than `cleanupPeriodDays` when the [HIPAA configuration applies to your sessions](https://code.claude.com/docs/en/hipaa-setup.md#check-how-developers-sign-in-and-connect). |
 | `stats-cache.json` | Aggregated token and cost counts shown by `/usage` |
 | `remote-settings.json` | Cached copy of [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md) for your organization, or `{}` when your organization has configured none. Only present when the session [fetches them](https://code.claude.com/docs/en/server-managed-settings.md#platform-availability). Claude Code checks for updates at startup and hourly during a session. Claude Code deletes it when you log out. |
+| `remote-settings-consent.json` | Per-organization or per-gateway hash of the server-managed settings that need approval, such as hooks, that you [approved](https://code.claude.com/docs/en/server-managed-settings.md#approval-memory) or Claude Code [applied without asking](https://code.claude.com/docs/en/server-managed-settings.md#security-approval-dialogs) |
 | `cache/changelog.md` | Cached copy of the Claude Code changelog, shown by `/release-notes`. Refreshed in the background. |
 | `policy-limits.json` | Cached feature policy settings for your organization. Only present for some account types. Refreshed automatically. A `policy-limits.json.stamp.json` sidecar records which account or API key the cache belongs to. Claude Code deletes both files when you log out. |
 

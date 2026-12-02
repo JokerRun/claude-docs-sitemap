@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agents
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: ec345f9aa9b340e82601f3466453ac61b305706e774fadc04b94a982315e9b72
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 9a1af6d1ee11f44d720777c195d176ccc4310f78e23cc9adae6c84190ce65fad
 ---
 
 > ## Documentation Index
@@ -58,7 +58,7 @@ The right approach depends on who coordinates the work, whether the workers need
 The command for checking on running work depends on which approach you used:
 
 * For background sessions, `claude agents` opens [agent view](https://code.claude.com/docs/en/agent-view.md): one screen showing every session, its state, and which ones need your input.
-* For subagents in the current session, named background subagents appear in the @-mention typeahead with their status. The `/agents` command prints a notice pointing to the subagent file locations. To [create and edit custom subagents](https://code.claude.com/docs/en/sub-agents.md#configure-subagents), ask Claude or edit the files directly. Despite the similar name, `/agents` is separate from `claude agents`.
+* For a [named](https://code.claude.com/docs/en/sub-agents.md#subagent-names) background subagent in the current session, type `@` and the first letter of its name to see its status. To [create and edit custom subagents](https://code.claude.com/docs/en/sub-agents.md#configure-subagents), ask Claude or edit the files in `.claude/agents/` or `~/.claude/agents/`.
 * For anything running in the background of the current session, `/tasks` lists each item and lets you check on, attach to, or stop it. The list also includes subagents that have finished.
 * For dynamic workflows, `/workflows` lists running and completed runs, the phase each is in, and how many agents have finished.
 

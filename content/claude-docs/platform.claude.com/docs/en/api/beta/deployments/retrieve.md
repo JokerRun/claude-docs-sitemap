@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/retrieve
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: e7f2bdd8e28a1e7880d0d24159966db192e89f77820d7b4f55ef25b9082079de
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 1aed1665646a9d6b24219f6d2eae1e9bd7329814e9034a7d15c61050417ff9e2
 ---
 
 ---
@@ -698,7 +698,7 @@ Get Deployment
 
         Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is $25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied.
 
-        pattern: ^(0|[1-9]\d*)$
+        maxLength: 19, pattern: ^(0|[1-9]\d*)$
 
       - `currency: BetaCurrency`
 

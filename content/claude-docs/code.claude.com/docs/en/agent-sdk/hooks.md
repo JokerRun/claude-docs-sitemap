@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/hooks
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 3bb9e043eee8ceabc27331e3f45b0f23ed556fe1f9ec87671e5955660d2824bd
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 618031948d5639d82b4806ce6bd03cb79dcd7fa4426e31cbc0c653c85248a865
 ---
 
 > ## Documentation Index
@@ -837,7 +837,7 @@ When a callback exceeds its timeout, Claude Code cancels it and discards its out
 * `WorktreeCreate`: worktree creation fails with an error.
 * `Notification`, `PreCompact`, and `PostModelSwitch`: Claude Code logs the failure and continues. To block compaction when a `PreCompact` callback times out, set [`onFailure: "block"`](#block-the-action-when-a-callback-fails).
 
-The first time a `Stop` or `SessionStart` callback times out in the main session, Claude Code also adds an [`SDKInformationalMessage`](https://code.claude.com/docs/en/agent-sdk/typescript#sdkinformationalmessage) to the message stream saying the app driving the session didn't respond. Later timeouts don't repeat that message while your app stays unresponsive.
+The first time a `Stop` or `SessionStart` callback times out in the main session, your message stream also includes an [`SDKInformationalMessage`](https://code.claude.com/docs/en/agent-sdk/typescript#sdkinformationalmessage) object saying the app driving the session didn't respond. While your app stays unresponsive, at most one such message arrives per hook type.
 
 If you interrupt the query while a callback is pending, Claude Code cancels the pending tool call. Before v2.1.208, the tool call could still proceed if you interrupted during a pending `PreToolUse` callback.
 

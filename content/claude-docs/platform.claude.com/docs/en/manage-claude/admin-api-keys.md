@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/admin-api-keys
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: ee6faf744a3c15817df9d40171f086c9ad6ca5e2700f7b9fd0c61606ed6b7145
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: e8de70ecc798755eff25acbe359d81d034c8d888d2405e752fdebf566128c11f
 ---
 
 ---
@@ -107,7 +107,7 @@ You need the latest version of the `ant` CLI. To check yours, compare the output
     For Linux environments, download the release binary directly.
 
     ```bash
-    VERSION=2.14.1
+    VERSION=2.15.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;

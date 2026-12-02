@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-view
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 6f55d3d596eb820cf31cd2f61c2bc02bb2d9b2691da541bbc4641dd01a9be12a
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 25b04816578d90cbf1b0ff72fca975a9d412c5e5ddbe67d544c57863e42ab281
 ---
 
 > ## Documentation Index
@@ -251,8 +251,6 @@ While you're attached, [commands](https://code.claude.com/docs/en/commands.md), 
 While you're attached, `/install-github-app` and the [`/mcp`](https://code.claude.com/docs/en/mcp) settings list work normally, since a human at the terminal can complete their dialogs. When nobody is attached, these commands can't open their dialogs, so the session appears under `Needs input` in agent view with a row such as `open this session to manage MCP servers`, and the transcript reply says the same. Attach and run the command again to continue; the needs-input row clears when you attach. `/mcp reconnect <server>`, `/mcp enable`, and `/mcp disable` work without attaching either way.
 
 Attached sessions always render in [fullscreen mode](https://code.claude.com/docs/en/fullscreen.md), regardless of your `tui` setting, because a background session has no terminal scrollback to append to. Scroll with `PgUp`, `PgDn`, or the mouse wheel, and press `Ctrl+O` for transcript mode. Your terminal's native scroll and tmux copy mode show only the current viewport, the same as when you run any fullscreen application.
-
-An attached session doesn't [report its status to your terminal](https://code.claude.com/docs/en/terminal-config.md#see-session-status-in-your-terminal).
 
 Press `←` on an empty prompt, or run `/exit`, to detach and return to agent view, whether you opened the session from agent view or with `claude attach <id>` from your shell.
 
@@ -675,7 +673,7 @@ Give the value after the command, or type the command alone to choose one from a
 
 * **Model**: `/model <name>`, for example `/model opus`
 * **[Effort level](https://code.claude.com/docs/en/model-config.md#adjust-effort-level)**: `/effort` with `low`, `medium`, `high`, `xhigh`, or `max`, for example `/effort high`. To start sessions in [ultracode](https://code.claude.com/docs/en/workflows.md#let-claude-decide-with-ultracode), open agent view from your shell with [`claude agents --effort ultracode`](#dispatch-defaults) instead; the dispatch input doesn't accept `/effort ultracode`
-* **Fast mode**: `/fast on` or `/fast off`. First use `/model` to pick one of the [models that support fast mode](https://code.claude.com/docs/en/fast-mode.md). The session starts in fast mode only if fast mode is [available to you](https://code.claude.com/docs/en/fast-mode.md#requirements). The hint under the input, not the header, confirms whether new sessions get fast mode.
+* **Fast mode**: `/fast on` or `/fast off`. First use `/model` to pick one of the [models that support fast mode](https://code.claude.com/docs/en/fast-mode.md). A session you dispatch starts in fast mode only if fast mode is [available to you](https://code.claude.com/docs/en/fast-mode.md#requirements). To check whether new sessions get fast mode, read the hint under the dispatch input, not the agent view header.
 
 To undo a choice, give `default` as the value, for example `/effort default`.
 

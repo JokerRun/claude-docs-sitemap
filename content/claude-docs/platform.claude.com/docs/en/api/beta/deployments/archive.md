@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/archive
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 4dc613bb5fe2f5b7177e44717b5a1ca561bb556959611f6402b126d4f61de343
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: d0bc1dd2791e127c90cef1ff94e1d9943864fe8f28ffbb6c8ad9345ad50d47bf
 ---
 
 ---
@@ -698,7 +698,7 @@ Archive Deployment
 
         Amount in minor units of the currency, as an integer decimal string with no leading zeros: "2500" is $25.00 and "50" is fifty cents. A string rather than a number so no float rounding is ever applied.
 
-        pattern: ^(0|[1-9]\d*)$
+        maxLength: 19, pattern: ^(0|[1-9]\d*)$
 
       - `currency: BetaCurrency`
 

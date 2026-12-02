@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/release-notes/overview
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 5b3d00ae11b2623b06e0477e89a2ba88c07698732f6d6e203058ed595e7a746c
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: ab643ccb529a5d213c7d9c78494add6c7c959bc517b781e27b675a38a59fb648
 ---
 
 ---
@@ -18,6 +18,10 @@ The Claude Platform release notes list changes to the Claude API, the client SDK
 
   For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) in the `claude-code` repository.
 </Tip>
+
+### December 1, 2026
+
+* We’ve launched [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) in beta on Amazon Bedrock. AWS operates it and bills your usage, and AWS IAM controls access. See [Claude in Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#claude-managed-agents).
 
 ### November 30, 2026
 

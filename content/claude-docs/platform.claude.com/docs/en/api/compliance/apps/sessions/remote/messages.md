@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/sessions/remote/messages
-fetched_at: 2026-11-18T02:14:00.973041Z
-sha256: 1b2c5de74e79e46de1d8e4e72a6902e6a360bad3069a5cb4bfe0bee41d52cc24
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 8960b275f841acc86197c768dc4689bf5bad546ae225a602505803d7e1fc897a
 ---
 
 ---
@@ -240,7 +240,7 @@ until those settings change.
 
   - `claude_project_id: string or null`
 
-    ID of the project the session is bound to. Null when the session has no project binding.
+    ID of the project the session is bound to, as the projects endpoints return it. Null when the session has no project binding.
 
   - `created_at: string`
 
@@ -254,7 +254,11 @@ until those settings change.
 
   - `product_surface: string or null`
 
-    The Claude product the session was created from. Currently `cowork_remote`, for Cowork sessions started on claude.ai web or mobile, and `claude_tag`, for Claude Tag sessions started in Slack. More values will appear as other surfaces launch, so treat any unrecognized value as an unclassified surface rather than an error. Null for sessions created before this field was recorded, for surfaces that do not stamp it, and for unrecognized tag values.
+    The Claude product the session was created from. Currently `cowork_remote`, for Cowork sessions started on claude.ai web or mobile, `claude_tag`, for Claude Tag sessions started in Slack, and `claude_projects`, for the sessions of a project whose `is_coordinated` is true. More values will appear as other surfaces launch, so treat any unrecognized value as an unclassified surface rather than an error. Null for sessions created before this field was recorded, for surfaces that do not stamp it, and for unrecognized tag values.
+
+  - `scheduled_task_id: string or null`
+
+    ID of the scheduled task whose run started the session, prefixed `trig_`. The task may no longer exist. Null when no task is recorded, even if a task started or ran in the session.
 
   - `started_by_user: object or null`
 
@@ -327,6 +331,7 @@ curl https://api.anthropic.com/v1/compliance/apps/sessions/remote/$CLAUDE_REMOTE
     "created_at": "2019-12-27T18:11:19.117Z",
     "organization_uuid": "organization_uuid",
     "product_surface": "product_surface",
+    "scheduled_task_id": "scheduled_task_id",
     "started_by_user": {
       "id": "id",
       "email_address": "email_address"

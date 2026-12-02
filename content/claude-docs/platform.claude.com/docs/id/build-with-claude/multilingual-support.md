@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/multilingual-support
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 19207066e793b750119898b0bc09a2422c1c6430852b2672629762b8ff63cba9
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 7ae72bf9a2c3193f794c45a0994803348f20cbffbe1163d4d83e579ab9107a93
 ---
 
 ---
@@ -271,4 +271,4 @@ Dukungan multibahasa tersedia di semua model.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Tersedia | Semua platform yang didukung |
+| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/vision
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 1c90887ae86e94cd35ad3be9066da17f8f60b74db30b5c6ee250a274cbfc199b
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 2d4ea2502e4669b3a8083e3b893bd1703c122839471124b08011eb303397134c
 ---
 
 ---
@@ -34,7 +34,7 @@ featureMetadata:
     Claude API: stable
     Amazon Bedrock:
       availability: stable
-      note: Hanya sumber gambar base64; batas per gambar 5 MB (ter-encode base64) dan ukuran total permintaan yang lebih kecil.
+      note: Hanya sumber gambar base64; batas per gambar 5 MB (ter-encode base64) dan ukuran total permintaan yang lebih kecil. Hanya sumber base64.
     Amazon Bedrock (bedrock-runtime):
       availability: stable
       note: Hanya sumber gambar base64; batas per gambar 5 MB (ter-encode base64) dan ukuran total permintaan yang lebih kecil.
@@ -1456,4 +1456,7 @@ Vision (gambar) tersedia di semua model.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Tersedia | Semua platform yang didukung |
+| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Tersedia<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) |
+
+1. Hanya sumber base64.

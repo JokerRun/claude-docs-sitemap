@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/secure-deployment
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: f46d543b93b00fb1d976fa64e232937a444be8984a528091853c234ed69432ee
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: d2e7265a4584b15e245fa9d57a9f52b0437ed72e9be74847b7a1dcf78080be55
 ---
 
 ---
@@ -39,6 +39,7 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock: beta
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---

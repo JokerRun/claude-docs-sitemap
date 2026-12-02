@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/budgets
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: a960098a0e0fd90c523f3cd7bf2a7ba75414e3a1848559422d6a18f50c1b54e5
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 7f7a2396db0b9092a7fd8b41ebc01cc1ad11a9bffdf03d3364c095bcebec753f
 ---
 
 ---
@@ -477,7 +477,7 @@ Anggaran sesi dalam versi beta di semua model.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Beta | Semua platform yang didukung |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Header beta yang diperlukan
 

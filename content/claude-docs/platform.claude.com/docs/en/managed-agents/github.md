@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/github
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 0c3694b1b5cb2670765c6cccb71d96a9d0a07a753d89d4705543486dbbae8ac0
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: a356e2ba41bc490c9c1201ff97ca7ca6cde5cde25fe63b07846004de8aa559e7
 ---
 
 ---
@@ -983,7 +983,7 @@ GitHub access is in beta on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Beta | All supported platforms |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Required beta headers
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/messages/batches/results
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: aac95873087cbbb3f2852669c00d02fa89aea66c459d5f72f5f0f63b8a4ce8d1
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: a84e6e871feff6836a494f63111cee585930eb0236dd81e930ebbe13a74f122a
 ---
 
 ---
@@ -1014,18 +1014,6 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
             **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
             Powerful intelligence for long-running agents and coding
-
-          - `"claude-sonnet-4-5"`
-
-            **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-            High-performance model for agents and coding
-
-          - `"claude-sonnet-4-5-20250929"`
-
-            **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-            High-performance model for agents and coding
 
           - `string`
 

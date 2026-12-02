@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance/review/items/retrieve
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 8ac3057c6fdde6de95fd925b63986a0b144097a6c94554b08365a39c44b19367
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 40de49025ab32080f7e79cb73f418ece83df95bf418f96cd34f61c3ffaecaeea
 ---
 
 ---
@@ -3096,18 +3096,6 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
                                 **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
 
                                 Powerful intelligence for long-running agents and coding
-
-                              - `"claude-sonnet-4-5"`
-
-                                **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                                High-performance model for agents and coding
-
-                              - `"claude-sonnet-4-5-20250929"`
-
-                                **Deprecated**: Will reach end-of-life on November 30, 2026. Please migrate to claude-sonnet-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                                High-performance model for agents and coding
 
                               - `string`
 

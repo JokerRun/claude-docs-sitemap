@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/files
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 705e66efff4082704a0f54033d3b654446ede8f311d1291c240bbef5f8f492f9
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 83e83f347594ec5c24532a7905881df6aec9820c8f325f9fa7fc36425641f4f6
 ---
 
 ---
@@ -1179,7 +1179,7 @@ The Files API is available on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Available | All supported platforms |
+| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Data handling
 

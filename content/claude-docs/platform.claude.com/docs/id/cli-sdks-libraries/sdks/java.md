@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/java
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: f7e2006802c08db662e9ddb503f58f1385f543018d90837eac6f68e6dca4b545
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 688c8b0838e931b5cfc79da0b185adbbf3483d9878cfc45faa113064a2beba12
 ---
 
 ---
@@ -22,7 +22,7 @@ Anthropic Java SDK menyediakan akses yang mudah ke Claude API dari aplikasi yang
 <Tabs>
   <Tab title="Gradle">
     ```kotlin
-    implementation("com.anthropic:anthropic-java:3.15.0")
+    implementation("com.anthropic:anthropic-java:3.16.0")
     ```
   </Tab>
 
@@ -31,7 +31,7 @@ Anthropic Java SDK menyediakan akses yang mudah ke Claude API dari aplikasi yang
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java</artifactId>
-        <version>3.15.0</version>
+        <version>3.16.0</version>
     </dependency>
     ```
   </Tab>
@@ -44,8 +44,8 @@ Integrasi platform cloud dan helper MCP sisi klien tersedia sebagai artefak add-
 <Tabs>
   <Tab title="Gradle">
     ```kotlin
-    implementation("com.anthropic:anthropic-java:3.15.0")
-    implementation("com.anthropic:anthropic-java-mcp:3.15.0")
+    implementation("com.anthropic:anthropic-java:3.16.0")
+    implementation("com.anthropic:anthropic-java-mcp:3.16.0")
     ```
   </Tab>
 
@@ -54,12 +54,12 @@ Integrasi platform cloud dan helper MCP sisi klien tersedia sebagai artefak add-
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java</artifactId>
-        <version>3.15.0</version>
+        <version>3.16.0</version>
     </dependency>
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java-mcp</artifactId>
-        <version>3.15.0</version>
+        <version>3.16.0</version>
     </dependency>
     ```
   </Tab>

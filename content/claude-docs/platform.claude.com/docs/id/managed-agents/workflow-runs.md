@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/workflow-runs
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 988866ec4beb9fe336f83360145b0f5dfcd05b1f419b1201168f5ce63e866c48
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 1241a57d012ab7198b5d484b37f7fc0ffdd113ef2b02c6b6605c20900c9d49ba
 ---
 
 ---
@@ -869,7 +869,7 @@ Alur kerja dinamis dalam versi beta di semua model.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Beta | Semua platform yang didukung |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Header beta yang diperlukan
 

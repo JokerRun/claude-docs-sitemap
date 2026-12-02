@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/choosing-an-environment
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 66491562b6a94f04d34fc39741eb25cb543fadeba9e33a8090efce66c5765939
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: a9a6f4f74b7d9a6174e139fe69d326674b4ae32a39a5c0cde01e0793126efbc6
 ---
 
 ---
@@ -39,6 +39,7 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock: beta
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
@@ -95,6 +96,10 @@ Anda juga melepaskan fitur-fitur lingkungan cloud berikut:
 * [Penemuan skill dari repositori](https://platform.claude.com/docs/id/managed-agents/skills#load-skills-from-a-github-repository).
 * [Kredensial variabel lingkungan](https://platform.claude.com/docs/id/managed-agents/vaults#add-a-credential) di vault.
 * [Runtime dan paket pra-instal](https://platform.claude.com/docs/id/managed-agents/cloud-sandboxes-reference) pada sandbox cloud. Sandbox yang di-host sendiri memiliki apa pun yang disediakan worker Anda.
+
+## Perbedaan pada Amazon Bedrock
+
+Jika Anda menggunakan Claude Managed Agents melalui Amazon Bedrock, AWS yang mengoperasikan layanannya. Alat bawaan agen berjalan di akun AWS Anda sendiri atau di mesin Anda sendiri. Untuk menyiapkannya, ikuti dokumentasi AWS. Lihat [Claude Managed Agents](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#claude-managed-agents) di panduan Claude di Amazon Bedrock.
 
 ## Perbedaan pada platform cloud
 

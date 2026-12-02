@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/projects/collaborators/list
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: b4c6ca0eda6c563831a9829f349a2bd61e49d461c2ab1eec10402035f64bdfb7
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: b8358a9e32c36903208e31b25270edceee5c65f924f1a1bc1fb80da31ec227ec
 ---
 
 ---
@@ -25,7 +25,7 @@ role.
 
 - `project_id: string`
 
-  The project ID (tagged ID, e.g., claude_proj_abc123)
+  The project ID, as the list endpoint returns it (e.g., claude_proj_abc123)
 
 ## Query parameters
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/parallel-tool-use
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 59d858d2aeee045e37abe39b3a13f6624edce3fc8f92bc21cabc870af13c8dba
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: cf09979af5d81f8e412a3c960a68ab27a9462ca397ffada718520d4c43a392b1
 ---
 
 ---
@@ -1648,4 +1648,4 @@ Penggunaan alat paralel tersedia atau dalam versi beta, tergantung pada API.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Beta | Semua platform yang didukung |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |

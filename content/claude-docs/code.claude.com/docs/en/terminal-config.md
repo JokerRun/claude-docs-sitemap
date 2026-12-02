@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/terminal-config
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: ff6b0f2d6dc9561d9f98590ad3c06654b8440ea389a53aa7b30e80417b6e4b91
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: ec11841e74d6c9ab97030687cde4866932314b2ce5a91232ae237fbe6acc6042
 ---
 
 > ## Documentation Index
@@ -132,7 +132,7 @@ If it does and you see no status for a session, check for each of these causes:
 
 * **Claude Code version**: status reporting requires Claude Code v2.1.295 or later. Run `claude --version` in your shell to check.
 * **tmux**: inside tmux, Claude Code checks tmux for support instead of your terminal, and [`allow-passthrough`](#configure-tmux) has no effect on that. Start the session outside tmux.
-* **Background session**: a [background session](https://code.claude.com/docs/en/agent-view.md) doesn't report its status to your terminal, even while you're attached to it. Agent view shows its status instead.
+* **Background session**: [attach to the session](https://code.claude.com/docs/en/agent-view.md#attach-to-a-session) to see its status in your terminal, or check its row in [agent view](https://code.claude.com/docs/en/agent-view.md). Status reporting while you're attached requires Claude Code v2.1.326 or later. If the session still runs an earlier version after you update, run [`claude respawn <id>`](https://code.claude.com/docs/en/agent-view#manage-sessions-from-the-shell) in your shell to restart it.
 * **[`CLAUDE_CODE_DISABLE_TERMINAL_TITLE`](https://code.claude.com/docs/en/env-vars#variables)**: if you set this variable to `1`, Claude Code doesn't check for support or report status. Unset it.
 
 The tab title doesn't start with a status glyph in a terminal that reports support for the protocol. The terminal shows the session's state itself, so Claude Code leaves out the glyph it puts in front of the title in other terminals.

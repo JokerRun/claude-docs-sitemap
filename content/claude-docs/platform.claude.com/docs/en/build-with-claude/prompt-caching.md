@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 2ade8f3e7cf2ede51023f206530caf31fba64c15c0da92be55e6796504e3145d
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 183c35d1765fd4799419385d6c738a0c5a300e86a10f0ae672391f6e06cb529e
 ---
 
 ---
@@ -3519,7 +3519,7 @@ Prompt caching is available or in beta, depending on the API, and eligible for z
 
 | Status | Cloud platforms | Models |
 | ----- | ----- | ----- |
-| Beta | All supported platforms | [All models](https://platform.claude.com/docs/en/models/overview) |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Data handling
 

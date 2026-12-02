@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/chats/list
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: f3946e0297386df9efb05007339dfbc926367292583156627be6a7b64f2e3f35
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: c62cd54d46405c64aecbb4adf9a6adca914dffb333604dcc48a0fbc1ee1a0be9
 ---
 
 ---
@@ -90,7 +90,7 @@ no time filter) with the default `order_by`. `user_ids[]` with
 
 - `project_ids: optional array of string`
 
-  Filter by project IDs (accepts `claude_proj_...`). Enumerate IDs via `GET /v1/compliance/apps/projects`. Requires user_ids[]; not supported for org-wide queries.
+  Filter by project IDs. Enumerate IDs via `GET /v1/compliance/apps/projects`. A project whose `is_coordinated` is true holds no chats, so its ID adds none. Requires user_ids[]; not supported for org-wide queries.
 
 - `updated_at: optional object`
 

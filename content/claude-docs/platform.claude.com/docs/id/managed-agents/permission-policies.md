@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/permission-policies
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 92a618a8993456197149f7de0bae0d383010f3dcee2b90dc23517cabc1993da1
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 3ec4fb1a937dff0121d28f44f430b54dc673fd639bcee0b11dcadaeda8006999
 ---
 
 ---
@@ -39,11 +39,16 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock:
+      availability: beta
+      note: Di Amazon Bedrock, toolset agen atau toolset MCP yang dikirim oleh sebuah permintaan tanpa kebijakan izin mendapatkan `auto`, atau `always_ask` jika `auto` tidak tersedia. Lihat [Default kebijakan izin](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#permission-policy-defaults).
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
 
 “Permission policies” (kebijakan izin) berlaku untuk alat yang dieksekusi server: toolset agen bawaan dan toolset MCP. Sebuah kebijakan menentukan apakah panggilan sebuah alat berjalan secara otomatis, menunggu persetujuan Anda, atau diteruskan ke server, yang mengevaluasi setiap panggilan. Alat kustom dijalankan di aplikasi Anda, di bawah kendali Anda, sehingga kebijakan izin tidak berlaku untuk alat kustom.
+
+Di Amazon Bedrock, sebagian dari apa yang dijelaskan di halaman ini bekerja secara berbeda: lihat [Claude Managed Agents](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#claude-managed-agents) di halaman Claude di Amazon Bedrock.
 
 ## Jenis kebijakan izin
 
@@ -235,7 +240,7 @@ Saat membuat agen, Anda dapat menerapkan kebijakan ke setiap alat dalam `agent_t
 
 ### Izin toolset MCP
 
-Toolset MCP secara default menggunakan `always_ask`. Ini memastikan bahwa alat baru yang ditambahkan ke server MCP tidak berjalan di aplikasi Anda tanpa persetujuan. Untuk menyetujui secara otomatis alat dari server MCP tepercaya, tetapkan `default_config.permission_policy` (java, php: `defaultConfig.permissionPolicy`; csharp, go: `DefaultConfig.PermissionPolicy`) pada entri `mcp_toolset`.
+Toolset MCP secara default menggunakan `always_ask`. Jika seseorang harus menyetujui panggilan alat yang ditambahkan server MCP di kemudian hari, tetapkan `default_config.permission_policy` (java, php: `defaultConfig.permissionPolicy`; csharp, go: `DefaultConfig.PermissionPolicy`) toolset tersebut ke `always_ask`. Untuk menyetujui secara otomatis alat dari server MCP tepercaya, tetapkan `default_config.permission_policy` (java, php: `defaultConfig.permissionPolicy`; csharp, go: `DefaultConfig.PermissionPolicy`) pada entri `mcp_toolset`.
 
 `mcp_server_name` (java, php: `mcpServerName`; csharp: `McpServerName`; go: `MCPServerName`) harus cocok dengan `name` (csharp, go: `Name`) dari sebuah server dalam array `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`).
 
@@ -1347,7 +1352,10 @@ Kebijakan izin dalam versi beta di semua model.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Beta | Semua platform yang didukung |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Beta<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) |
+
+1. Di Amazon Bedrock, toolset agen atau toolset MCP yang dikirim oleh sebuah permintaan tanpa kebijakan izin mendapatkan `auto`, atau `always_ask` jika `auto` tidak tersedia. Lihat [Default kebijakan izin](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#permission-policy-defaults).
 
 ### Header beta yang diperlukan
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/github
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: e84b18712d75c3ccc05214e39d47e63ad640abd157b33248868f8163db3a827f
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: b66c375dd35b4a0c07ca312b297700de0558023299836d53fffec959455011f9
 ---
 
 ---
@@ -983,7 +983,7 @@ Akses GitHub dalam versi beta di semua model.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Beta | Semua platform yang didukung |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Header beta yang diperlukan
 

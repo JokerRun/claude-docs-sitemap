@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/thinking
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 6b9a179b3b3632fd8a9f10b03256415942b53fe1baafe2a6a95266967962f470
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 2c257c2e7303bf92713153721d6d93551b17456b81037589daf82e66fad63b90
 ---
 
 ---
@@ -1331,7 +1331,7 @@ Pemikiran tersedia di semua model dan layak untuk retensi data nol dan kesiapan 
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Tersedia | Semua platform yang didukung |
+| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Penanganan data
 

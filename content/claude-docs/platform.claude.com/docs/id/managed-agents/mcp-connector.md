@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/mcp-connector
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 7b552c5f468a0e9bc29a7a1f675e607a9900a14a6d505261c72788a5ca259ead
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 92259f99475ff9f719e0a7c7eb8ee84725909b1f6ae8fa9e303dbee67f1f6e68
 ---
 
 ---
@@ -39,6 +39,7 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock: beta
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
@@ -51,6 +52,8 @@ Konfigurasi MCP dibagi menjadi dua langkah:
 2. **Pembuatan sesi** menyediakan autentikasi untuk server tersebut dengan mereferensikan vault yang telah didaftarkan sebelumnya (lihat [Autentikasi dengan vault](https://platform.claude.com/docs/id/managed-agents/vaults)).
 
 Pemisahan ini menjaga rahasia agar tidak masuk ke dalam definisi agen yang dapat digunakan ulang, sekaligus memungkinkan setiap sesi melakukan autentikasi dengan kredensialnya sendiri.
+
+Di Amazon Bedrock, sebagian dari apa yang dijelaskan di halaman ini bekerja secara berbeda: lihat [Claude Managed Agents](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#claude-managed-agents) di halaman Claude di Amazon Bedrock.
 
 ## Mendeklarasikan server MCP pada agen
 

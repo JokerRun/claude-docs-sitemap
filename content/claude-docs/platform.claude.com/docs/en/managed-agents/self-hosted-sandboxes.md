@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 4a04c85d03a734f12a1f4df71531599f50341c68063e5a7b97d0a3fd914600c0
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 69adcae500376c7f20363471a89ca04f01898041395d8c503e35e3eab6d0baa6
 ---
 
 ---
@@ -229,7 +229,7 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
         For Linux environments, download the release binary directly.
 
         ```bash
-        VERSION=2.14.1
+        VERSION=2.15.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;

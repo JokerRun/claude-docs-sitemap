@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/tools
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: f03e7167a90f488cfb0f1325e0b847081292f54cb5c1aa7cb040a04c360cda18
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 61d38d6c992faeb8065796b5173ae058661ba98b2bba2a134bca6cce48cff72e
 ---
 
 ---
@@ -39,6 +39,9 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock:
+      availability: beta
+      note: On Amazon Bedrock, the web fetch and web search tools are not available.
     Claude Platform on AWS: beta
 ---
 
@@ -547,6 +550,9 @@ Agent toolset is in beta on every model.
 | Status | Cloud platforms |
 | ----- | ----- |
 | Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) |
+| Beta<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) |
+
+1. On Amazon Bedrock, the web fetch and web search tools are not available.
 
 ### Required beta headers
 

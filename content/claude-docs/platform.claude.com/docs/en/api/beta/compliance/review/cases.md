@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance/review/cases
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 047d0c09c0d41fb3d0fb5e6cc92b3a6402c92a4dc96759af5b85aa4d17b3c057
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 6c6f8b53f736b4be3d0a13de3aa6e291b6c8c7a020e5cb6d972e11fd7dca1816
 ---
 
 ---
@@ -1483,6 +1483,8 @@ curl https://api.anthropic.com/v1/compliance/review/cases/$CASE_ID/respond \
 
 - `BetaComplianceReviewPolicyCategory = "cyber" or "bio" or "chem" or 16 more`
 
+  Anthropic's label for why messages were flagged. `radnuc` is radiological or nuclear weapons, `cgw` is conventional weapons, `mgw` is military-grade weapons systems, `io` is influence operations, and `frontier_llm` is use of the model to accelerate frontier AI research and development in restricted ways. `benign` means reviewed and found within acceptable use, and `undetermined` means that the reviewed records do not support a category judgment. New values can appear, so accept a value that you don't know.
+
   - `"cyber"`
 
   - `"bio"`
@@ -1598,6 +1600,8 @@ curl https://api.anthropic.com/v1/compliance/review/cases/$CASE_ID/respond \
 ### Beta Compliance Review Violated Policy Category
 
 - `BetaComplianceReviewViolatedPolicyCategory = "cyber" or "bio" or "chem" or 14 more`
+
+  A policy category that you can report as violated. `radnuc` is radiological or nuclear weapons, `cgw` is conventional weapons, `mgw` is military-grade weapons systems, `io` is influence operations, and `frontier_llm` is use of the model to accelerate frontier AI research and development in restricted ways.
 
   - `"cyber"`
 

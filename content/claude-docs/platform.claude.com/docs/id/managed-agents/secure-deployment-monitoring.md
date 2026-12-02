@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/secure-deployment-monitoring
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 41579b4a30f19de840027edb9cc1d839e38298b259e3e9c27cecefe6abcfeab4
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 690dfff5a9f37801469fb45f052bcb0ca7e7690afa4f120d4d1b7f1374664e95
 ---
 
 ---
@@ -39,6 +39,7 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock: beta
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---

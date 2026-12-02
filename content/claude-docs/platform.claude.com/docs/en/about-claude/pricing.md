@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/about-claude/pricing
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 07b5df43b34efa361864324ca5366778060bd6eff36bb5540f3eb33ee856d566
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: d7d8f6037d8a19fe23a5aa2b568ef3aac642a4bcfde4571a927cb01370d9c84d
 ---
 
 ---
@@ -459,6 +459,8 @@ On Claude Platform on AWS, session token and runtime charges convert to Claude C
 
 For pricing of [self-hosted Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/self-hosted), contact your Anthropic account team.
 
+On Amazon Bedrock, AWS bills Claude Managed Agents usage, and the rates in this section don’t apply. See [Cloud platform pricing](https://platform.claude.com/docs/en/about-claude/pricing#cloud-platform-pricing).
+
 ### Tokens
 
 All tokens consumed by a Claude Managed Agents session are billed at the rates shown in [Model pricing](https://platform.claude.com/docs/en/about-claude/pricing#model-pricing). These pricing rules also apply:
@@ -474,7 +476,7 @@ The following Messages API modifiers do **not** apply to Claude Managed Agents s
 | Modifier | Why it doesn’t apply |
 | ----- | ----- |
 | [Batch API discount](https://platform.claude.com/docs/en/about-claude/pricing#batch-processing) | Sessions are stateful and interactive. There is no batch mode. |
-| [Cloud platform pricing](https://platform.claude.com/docs/en/about-claude/pricing#cloud-platform-pricing) | Not available on partner-operated cloud platforms. |
+| [Cloud platform pricing](https://platform.claude.com/docs/en/about-claude/pricing#cloud-platform-pricing) | Not available on partner-operated cloud platforms, except Amazon Bedrock. There, AWS bills sessions, and the Claude Managed Agents rates on this page don’t apply. |
 
 ### Session runtime
 

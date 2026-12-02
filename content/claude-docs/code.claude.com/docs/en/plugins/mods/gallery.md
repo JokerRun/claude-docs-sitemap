@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/mods/gallery
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: f6c9a1a892ce8304bc3261ed6518050d08af0b8343af33d76159071203074057
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: d4858b1d7b24ca082a32a1f8be10002926c1a36024d01391d0b538451eb2ba15
 ---
 
 > ## Documentation Index
@@ -93,7 +93,7 @@ At the Claude Code prompt, run `/gallery`. A pane opens with `Plain text` in it.
 
 **3. Swap in a sample**
 
-Copy a sample from this page. In `register.js`, paste it over `Text({ children: ['Plain text'] })`, so that it follows `return`, and save the file. Run `/gallery` again to see the new sample.
+Copy a sample from this page. In `register.js`, paste it over `Text({ children: ['Plain text'] })`, so that it follows the `return` keyword, and save the file. Run `/gallery` again to see the new sample.
 
 ## Pick an element
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/agent-skills/overview
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 26ee495762fe4a03e7aef9ae718fbad7d9bd859f24f294591702cdb016965019
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: f25b4be1f98b8810240ae23e460de3c927f510eb9378f8945eb5be613f8b97b8
 ---
 
 ---
@@ -395,7 +395,7 @@ Agent Skills tersedia di semua model.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Tersedia | Semua platform yang didukung |
+| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Penanganan data
 

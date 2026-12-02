@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/auto-mode-config
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 49c78ccd2522b1f2cf2c39939502bbf05f2fe7888550a324ecab1ce528977a05
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 01ce21391a65f7ac043209204cefb12323660588d2687bbee96360d99cbc9fa4
 ---
 
 > ## Documentation Index
@@ -94,9 +94,7 @@ For most organizations, `autoMode.environment` is the only field you need to set
   * **Organization**
   * **Primary use of Claude Code**: defaults to software development
   * **Cloud provider(s)**
-  * **Repository visibility**: a repository is assumed private unless its remote host and name indicate otherwise, or the classifier reads a visibility check earlier in the conversation showing it is public.
-
-    In the classifier requests sent by Claude Code itself, the classifier reads your messages and the commands Claude runs, not their output. The evidence has to be something the classifier can read, such as your own message naming the repository as public; the output of a `gh repo view` on its own doesn't reach it.
+  * **Repository visibility**: a repository is assumed private unless the classifier has evidence that it's public, such as its remote host and name. To tell the classifier yourself, name the repository as public in this entry or in your message.
   * **Internal sharing / snippet hosting**: public paste and gist services are treated as outside the trust boundary until you name one
   * **Org-specific CLIs**
   * **Secrets management**

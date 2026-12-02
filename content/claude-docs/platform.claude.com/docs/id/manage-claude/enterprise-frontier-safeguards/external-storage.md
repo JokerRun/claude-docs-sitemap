@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 4afe718de4efca64bca61bc36f77ae9fff4980fd1271186035130d4a305ad300
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: c5f6154f129231da068889350b38e3e7a51d6d47e72cce004ae80a284c2b6447
 ---
 
 ---
@@ -965,7 +965,7 @@ Sebelum workspace menangani lalu lintas yang perlu Anda simpan di bucket Anda, k
 
 Perubahan tidak langsung berlaku. Selama Anda menunggu, hal-hal berikut merupakan hal yang wajar, bahkan saat penyiapan berhasil:
 
-* **Waktu tunggu.** Saat workspace baru, atau workspace yang menggunakan penyimpanan yang dikelola Anthropic, mulai menggunakan bucket Anda, perubahan biasanya berlaku dalam 10 menit, tetapi dapat memakan waktu lebih lama.
+* **Waktu tunggu.** Saat workspace baru, atau workspace yang menggunakan penyimpanan yang dikelola Anthropic, mulai menggunakan bucket Anda, perubahan biasanya berlaku dalam 10 menit, tetapi dapat memakan waktu lebih lama. <Where cloud="claude" label="Claude Platform">Jika permintaan Messages API ke workspace baru mengembalikan error 503 dengan kode `storage_not_ready`, coba lagi setelah satu menit.</Where>
 * **Tidak ada objek baru.** Hingga perubahan berlaku, data keselamatan tersegel Anda dari permintaan workspace tersebut mungkin dikirim ke penyimpanan yang dikelola Anthropic, dan objek baru mungkin belum muncul di bawah `slab/` atau `safeguards-data/slab/`.
 * **Status Active tanpa objek.** Bucket Anda dapat ditampilkan sebagai **Active** di **Storage destinations** sebelum perubahan berlaku, jadi **Active** tidak berarti objek sudah masuk.
 * **Anthropic Human Review.** Jika perubahan juga menonaktifkan Anthropic Human Review, hal itu dapat memakan waktu hingga 2 jam. Hingga saat itu, tim peninjau Anthropic mungkin masih meninjau data workspace tersebut.
@@ -1351,7 +1351,7 @@ Untuk meninjau Safety Cases di bucket Anda, tim Anda perlu menampilkan daftar da
 
 Sebelum ruang kerja menangani lalu lintas yang perlu disimpan di bucket Anda, pastikan objek baru tiba. Lalu, tunggu 10 menit lagi, karena server Anthropic tidak semuanya menerapkan perubahan secara bersamaan. Hingga saat itu, kirim hanya permintaan uji, karena data keselamatan tersegel ruang kerja mungkin masuk ke penyimpanan yang dikelola Anthropic. Jika ruang kerja lain sudah mengirim data ke bucket ini, objek baru tidak menunjukkan bahwa perubahan ini telah berlaku, jadi tanyakan kepada tim akun Anthropic Anda sebelum Anda mengirim lalu lintas nyata.
 
-Kirim permintaan uji tanpa data sensitif ke ruang kerja tersebut. <Where cloud="claude" label="Claude Platform">Gunakan kredensial untuk ruang kerja tersebut.</Where> Lalu, tampilkan daftar isi `slab/` dengan `bucket_name` dan `organization_id` dari perintah apply Anda:
+Kirim permintaan uji tanpa data sensitif ke ruang kerja tersebut. <Where cloud="claude" label="Claude Platform">Gunakan kredensial untuk ruang kerja tersebut. Jika permintaan Messages API ke ruang kerja baru mengembalikan error 503 dengan kode `storage_not_ready`, coba lagi setelah satu menit.</Where> Lalu, tampilkan daftar isi `slab/` dengan `bucket_name` dan `organization_id` dari perintah apply Anda:
 
 ```bash
 gcloud storage ls gs://acme-claude-retention/8a3f2c1e-5b7d-4e9a-a1c6-2f4e8d0b7c35/safeguards-data/slab/

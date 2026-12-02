@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/vision
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 0c65067253121187c2534336c7e12699534e7a2ff66545046f9f71c36e2bd9c7
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: ec7b3b0885559efc12d901872490ad2ae6a70b7b26ceb959fb49440ad5cfd062
 ---
 
 ---
@@ -34,7 +34,7 @@ featureMetadata:
     Claude API: stable
     Amazon Bedrock:
       availability: stable
-      note: Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size.
+      note: Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size. Base64 sources only.
     Amazon Bedrock (bedrock-runtime):
       availability: stable
       note: Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size.
@@ -1456,4 +1456,7 @@ Vision (images) is available on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Available | All supported platforms |
+| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Available<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) |
+
+1. Base64 sources only.

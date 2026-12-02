@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 10a944074daf437fa94b8c250729257ca2e9f25e6eea94377cd6eb244fea0c4f
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 8dfa546d7cda4eaa37c1e1a028fcc432d37761e97588c30321574c948002f66f
 ---
 
 ---
@@ -39,6 +39,9 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock:
+      availability: beta
+      note: Di Amazon Bedrock, blok `multiagent` agen hanya menerima tipe `coordinator`. Tipe `multiagent_20261001` dan model advisor tidak tersedia.
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
@@ -653,7 +656,7 @@ Buat researcher, yang mendeklarasikan server MCP GitHub, dan agen yang mendelega
   			Subagents: anthropic.BetaManagedAgentsMultiagentSubagentsParamsUnion{
   				OfEnabled: &anthropic.BetaManagedAgentsMultiagentSubagentsEnabledParams{
   					PredefinedAgents: []anthropic.BetaManagedAgentsMultiagentPredefinedAgentParamsUnion{{
-  						OfBetaManagedAgentsAgents: &anthropic.BetaManagedAgentsAgentParams{
+  						OfBetaManagedAgentsAgent: &anthropic.BetaManagedAgentsAgentParams{
   							ID: researcher.ID,
   						},
   					}},
@@ -1400,7 +1403,10 @@ Orkestrasi multiagen dalam versi beta di semua model.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Beta | Semua platform yang didukung |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Beta<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) |
+
+1. Di Amazon Bedrock, blok `multiagent` agen hanya menerima tipe `coordinator`. Tipe `multiagent_20261001` dan model advisor tidak tersedia.
 
 ### Header beta yang diperlukan
 

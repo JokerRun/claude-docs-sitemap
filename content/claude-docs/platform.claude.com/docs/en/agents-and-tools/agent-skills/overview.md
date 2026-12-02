@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 3ec9a62fc12f38a72be28d98cb0ff44c404b168dc39a4b01c20e25ced90bfbfa
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 29342e76285612e3c962022c23580b0e08981f604703a20aaf21d72ebf15e160
 ---
 
 ---
@@ -395,7 +395,7 @@ Agent Skills are available on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Available | All supported platforms |
+| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Data handling
 

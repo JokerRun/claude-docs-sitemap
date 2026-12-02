@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/workflow-runs
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: fdf5fc5646048b179a6964b4a2f604dc4da93f6057259c033a22d5abcf5c6948
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 5f9b282c41ce4f04586bd2f2501802f4bb1d46a9aad3453bc1582abe192a5c24
 ---
 
 ---
@@ -869,7 +869,7 @@ Dynamic workflows are in beta on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Beta | All supported platforms |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Required beta headers
 

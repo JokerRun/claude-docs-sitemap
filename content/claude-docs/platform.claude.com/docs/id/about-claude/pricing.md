@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/pricing
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 5665756308a57a44bb23ddcb040a8707d33ec3a9e9d16ea497f6c47f86906305
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: 6744dfb4db59ffdc1c37ed92d24c0d59c1e2c01a2ce9a06388758681f89b6f6f
 ---
 
 ---
@@ -459,6 +459,8 @@ Di Claude Platform on AWS, biaya token dan runtime sesi dikonversi menjadi Claud
 
 Untuk harga [Claude Managed Agents yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted), hubungi tim akun Anthropic Anda.
 
+Di Amazon Bedrock, AWS menagih penggunaan Claude Managed Agents, dan tarif di bagian ini tidak berlaku. Lihat [Harga platform cloud](https://platform.claude.com/docs/id/about-claude/pricing#cloud-platform-pricing).
+
 ### Token
 
 Semua token yang dikonsumsi oleh sesi Claude Managed Agents ditagih dengan tarif yang ditampilkan di [Harga model](https://platform.claude.com/docs/id/about-claude/pricing#model-pricing). Aturan harga berikut juga berlaku:
@@ -474,7 +476,7 @@ Pengubah Messages API berikut **tidak** berlaku untuk sesi Claude Managed Agents
 | Pengubah | Mengapa tidak berlaku |
 | ----- | ----- |
 | [Diskon Batch API](https://platform.claude.com/docs/id/about-claude/pricing#batch-processing) | Sesi bersifat stateful dan interaktif. Tidak ada mode batch. |
-| [Harga platform cloud](https://platform.claude.com/docs/id/about-claude/pricing#cloud-platform-pricing) | Tidak tersedia di platform cloud yang dioperasikan mitra. |
+| [Harga platform cloud](https://platform.claude.com/docs/id/about-claude/pricing#cloud-platform-pricing) | Tidak tersedia di platform cloud yang dioperasikan mitra, kecuali Amazon Bedrock. Di sana, AWS menagih sesi, dan tarif Claude Managed Agents di halaman ini tidak berlaku. |
 
 ### Runtime sesi
 

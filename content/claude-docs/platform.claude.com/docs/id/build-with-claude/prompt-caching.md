@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-caching
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 02f4497668732ec5ea42f451b814cf95af207f159fdd69e0601c6e9adfd65290
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: a0204726c1258c9d2ac2f780e29e0ec60a9679812158a768686972cf1fffe040
 ---
 
 ---
@@ -3519,7 +3519,7 @@ Caching prompt tersedia atau dalam versi beta, tergantung pada API, dan layak un
 
 | Status | Platform cloud | Model |
 | ----- | ----- | ----- |
-| Beta | Semua platform yang didukung | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [Semua model](https://platform.claude.com/docs/id/models/overview) |
 
 ### Penanganan data
 

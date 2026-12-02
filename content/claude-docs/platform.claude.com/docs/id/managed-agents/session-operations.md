@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/session-operations
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 679f91c8d58bd6ef788dd765706cfc700287f25fcb87b146d1bb0e0e449bbdeb
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: acccf87e1fb8182f32f67e208869c2772ea8f3375fe07d2c270f36d1c9bb8b66
 ---
 
 ---
@@ -39,6 +39,7 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock: beta
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---

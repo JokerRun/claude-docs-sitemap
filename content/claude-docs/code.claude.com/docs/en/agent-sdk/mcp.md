@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/mcp
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 458574239098f76cfc90e9cd3c609b29a68e3c1fd8e2be071f6abb1eaa266e0a
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: f9e80266eb2645dfb67ddae8dd5e2a8e56219f71a517c54f5988f61d230c7150
 ---
 
 > ## Documentation Index
@@ -907,7 +907,7 @@ To change the token limit, set the [`MAX_MCP_OUTPUT_TOKENS`](https://code.claude
 ## Related resources
 
 * **[Custom tools guide](https://code.claude.com/docs/en/agent-sdk/custom-tools.md)**: Build your own MCP server that runs in-process with your SDK application
-* **[Permissions](https://code.claude.com/docs/en/agent-sdk/permissions.md)**: Control which MCP tools your agent can use with `allowedTools` and `disallowedTools`
+* **[Permissions](https://code.claude.com/docs/en/agent-sdk/permissions.md)**: Pre-approve MCP tools with `allowedTools` and deny them with `disallowedTools`
 * **[TypeScript SDK reference](https://code.claude.com/docs/en/agent-sdk/typescript.md)**: Full API reference including MCP configuration options
 * **[Python SDK reference](https://code.claude.com/docs/en/agent-sdk/python.md)**: Full API reference including MCP configuration options
 * **[MCP server directory](https://github.com/modelcontextprotocol/servers)**: Browse available MCP servers for databases, APIs, and more

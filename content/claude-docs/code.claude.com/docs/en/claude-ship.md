@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-ship
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: b743c1e09f652a2dde769a9237f6c4aaf14306dc1ac7e78bb609c68755f55aba
+fetched_at: 2026-12-02T02:18:14.112616Z
+sha256: ada29662f9ede0d0569bb154e33d2bd218edbb6ae085be9cb520488fcc110d7f
 ---
 
 > ## Documentation Index
@@ -103,7 +103,7 @@ Turn off Approvals before Code Review, because a policy can start billed reviews
 2. [Turn off PR Steward](https://code.claude.com/docs/en/pr-steward-setup.md#turn-off-pr-steward)
 3. [Turn off Code Review](https://code.claude.com/docs/en/code-review-setup.md#turn-off-code-review-or-remove-a-repository)
 
-These steps leave the `/ship` and `/steward` commands on. See [how to turn them off](https://code.claude.com/docs/en/ship-command.md#turn-off-%2Fship-and-%2Fsteward-for-your-organization).
+After you turn off the agents, the `/ship` and `/steward` commands stay on. See [how to turn them off](https://code.claude.com/docs/en/ship-command.md#turn-off-%2Fship-and-%2Fsteward-for-your-organization).
 
 ## Related resources
 
