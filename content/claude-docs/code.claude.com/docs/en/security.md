@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/security
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 179e1c9991f5806789e7381949a8c00a9daeb4875bda6d53146c9ebf0a877a09
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 803f31135797b5b662aae1a7bd7f5a51dee7a51894c0bb122a9d3989b20bd1b1
 ---
 
 > ## Documentation Index
@@ -33,11 +33,11 @@ You and your organization configure these permissions directly. For detailed per
 To mitigate risks in agentic systems:
 
 * **Sandboxed Bash tool**: [Sandbox](https://code.claude.com/docs/en/sandboxing.md) Bash commands with filesystem and network isolation. Configure with `/sandbox`
-* **Working directory boundary**: In Manual mode, Claude Code asks you before its file tools read or write outside the folder where it was started and its subfolders. The boundary is a permission prompt, so a Bash command you approve can still write anywhere your user account can
+* **Working directory boundary**: In Manual mode, Claude Code asks you before its file tools read or write outside the folder where it was started and its subfolders. It reads and writes some of its own files, such as auto memory files, without asking. The boundary is a permission prompt, so a Bash command you approve can still write anywhere your user account can
   * To read a folder without the prompt, add it as an [additional directory](https://code.claude.com/docs/en/permissions.md#working-directories)
   * To restrict Bash commands at the operating system level, turn on [sandboxing](https://code.claude.com/docs/en/sandboxing.md#filesystem-isolation)
 * **Prompt fatigue mitigation**: Support for allowlisting frequently used safe commands per-user, per-codebase, or per-organization
-* **Accept Edits mode**: Auto-approves file edits and a fixed set of filesystem Bash commands like `mkdir`, `touch`, `rm`, `mv`, `cp`, and `sed` for paths in the working directory. Other Bash commands and out-of-scope paths still prompt
+* **Accept Edits mode**: Auto-approves file edits and a fixed set of filesystem Bash commands like `mkdir`, `touch`, `rm`, `mv`, `cp`, and `sed` for paths in the working directory. On your computer, other Bash commands that aren't read-only and out-of-scope paths still prompt. For a cloud session, see [permission modes](https://code.claude.com/docs/en/permission-modes.md#switch-permission-modes)
 
 ### User responsibility
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/sessions
-fetched_at: 2026-10-24T02:19:09.817678Z
-sha256: 456f033eff0db40bef3d41724e8ee7260cd156256727d73859c4ee108c7e35d8
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 967089c63413ba0a72affe209eea5433906c44f2e73ffb9b5647828d4494e5f5
 ---
 
 > ## Documentation Index
@@ -398,7 +398,7 @@ You should see that `forkedId` differs from the original session ID. Resuming th
 
 ## Resume across hosts
 
-Session files are local to the machine that created them. To resume a session on a different host (CI workers, ephemeral containers, serverless), pick the approach that fits:
+Session files are local to the machine that created them. To resume a session on a different host (CI workers, ephemeral containers, serverless), pass a session store or move the session file. You can also pass results into a fresh session:
 
 * **Pass a session store.** Attach a [`sessionStore` / `session_store` adapter](https://code.claude.com/docs/en/agent-sdk/session-storage) so the SDK mirrors transcripts to your own backend and another host can resume them. The store lookup key derives from the working directory, so resume from a `cwd` matching the original run's.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/fable-5-1/overview
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: a546393feeb5c822ffcfcb50c6a453edceaa2c4bc3000143fe40e7a8e3123ad7
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 3bdfcb123f7b6f2ec435ab0f6a209e04ea11c23dca0fc1d81f80573168c91d73
 ---
 
 ---
@@ -50,6 +50,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $10 / MTo
 | :---- | :---- |
 | Claude API | `claude-fable-5-1` |
 | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) | `anthropic.claude-fable-5-1` |
+| [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy) | `global.anthropic.claude-fable-5-1` |
 | [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed) | `claude-fable-5-1` |
 | [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) | `claude-fable-5-1` |
 | [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) | `claude-fable-5-1` |
@@ -87,7 +88,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $10 / MTo
 | [Status](https://platform.claude.com/docs/id/about-claude/model-deprecations) | Active (legacy) |
 | Released | September 1, 2026 |
 | Retirement | Not sooner than September 1, 2027 |
-| Platforms | Claude API, [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry), [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Platforms | Claude API, [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry), [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ## Sumber daya
 

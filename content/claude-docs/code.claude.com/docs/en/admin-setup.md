@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/admin-setup
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 26919ab6d8e20f4284c0b19921390db84c12d2eaeade1f57efa5ee0e7287656a
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: f74ec84e98cd9c621519fd460ef20aa5bf22af3a65daf83d467cdd3f344f16a7
 ---
 
 > ## Documentation Index
@@ -94,7 +94,7 @@ Processes inside the WSL 2 utility VM aren't visible to Windows-side endpoint de
 
 ## Decide what to enforce
 
-Managed settings can lock down tools, sandbox execution, restrict MCP servers and plugin sources, and control which hooks run. Each row is a control surface with the setting keys that drive it.
+Managed settings can lock down tools, turn on sandboxing, restrict MCP servers and plugin sources, and control which hooks run. Each row is a control surface with the setting keys that drive it.
 
 | Control | What it does | Key settings |
 | :- | :- | :- |

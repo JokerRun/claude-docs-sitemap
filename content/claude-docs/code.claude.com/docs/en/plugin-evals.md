@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugin-evals
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: df1ae38591bc368fe3a2aad2ec99d199ed52e96417b0a4600a242b3e094da156
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 671829399d5061bf75fcf5e5a4fd62e9bc34705c8780a89cf0a8635fb2721c29
 ---
 
 > ## Documentation Index
@@ -351,9 +351,9 @@ Put the target before `--tag`, `--allow-tools`, `--disallow-tools`, and `--json`
 
 Runs never stop to ask for permission. Built-in tools that need a grant you didn't give, such as `Bash`, `Write`, `Edit`, `WebFetch`, and `WebSearch`, are removed from the session, so Claude can't call them at all.
 
-A run pre-approves the read-only tools the case lists in `allowed_tools`, from `Read`, `Glob`, `Grep`, `NotebookRead`, `Skill`, `AskUserQuestion`, `Agent`, `TodoWrite`, and the task tools `TaskCreate`, `TaskGet`, `TaskList`, `TaskUpdate`, and `TaskStop`, plus whatever you grant with `--allow-tools`. That grant applies to every case in the run.
+A run pre-approves the read-only tools the case lists in `allowed_tools`, from `Read`, `Glob`, `Grep`, `Skill`, `Agent`, `TodoWrite`, and the task tools `TaskCreate`, `TaskGet`, `TaskList`, `TaskUpdate`, and `TaskStop`.
 
-To let cases use `Bash`, `Write`, `Edit`, `WebFetch`, or `WebSearch`, grant them with `--allow-tools`:
+To let cases use `Bash`, `Write`, `Edit`, `WebFetch`, or `WebSearch`, grant them with `--allow-tools`, which applies to every case in the run:
 
 ```bash theme={null}
 claude plugin eval . --allow-tools Write Edit "Bash(npm test *)"

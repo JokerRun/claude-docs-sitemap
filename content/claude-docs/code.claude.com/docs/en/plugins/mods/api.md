@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/mods/api
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: edc250578731457892114db2e8624121b36bf7190ceb62e4220dfc45d6122bf5
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: cdc0a667f3a1ceaf7b7006c2469afcd7694f06fe9d3a25cf242f3f2046f515ff
 ---
 
 > ## Documentation Index
@@ -171,7 +171,7 @@ Put the static content that your calls share at the start of `prompt` unless you
 
 #### Check for cache hits
 
-The result of `$.model.complete` has a `usage` object with the API's [cache fields](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#tracking-cache-performance). `usage.cache_creation_input_tokens` counts the tokens the call wrote to the cache, and `usage.cache_read_input_tokens` counts the tokens it read from the cache. Expect a write on the first call and reads on later calls within the TTL.
+The result of `$.model.complete` has a `usage` object with the API's [cache fields](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#tracking-cache-performance). `usage.cache_creation_input_tokens` counts the tokens the call wrote to the cache, and `usage.cache_read_input_tokens` counts the tokens it read from the cache. When caching works, the first call writes tokens and later calls within the TTL read them.
 
 If every call writes and none reads, the prefix differs between calls or the calls are further apart than the TTL. For a prefix that differs, see [Choose between `prompt` and `system`](#choose-between-prompt-and-system).
 

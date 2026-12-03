@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/mcp-connector
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 92259f99475ff9f719e0a7c7eb8ee84725909b1f6ae8fa9e303dbee67f1f6e68
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 48445cbbc1f3a4a242e44c5072518fe1ecbefdabf51e7298adfffad2d248e8bc
 ---
 
 ---
@@ -17,7 +17,7 @@ featureMetadata:
   betaHeader: managed-agents-2026-04-01
   zdr:
     eligibility: not-eligible
-    note: Tidak memiliki kelayakan ZDR, kecuali untuk Managed Agents yang di-host sendiri. Sesi adalah sumber daya stateful; transkrip tetap tersimpan hingga Anda menghapusnya.
+    note: Tidak memiliki kelayakan ZDR, kecuali untuk Managed Agents yang di-host sendiri di bawah Legacy ZDR. Sesi adalah sumber daya stateful; transkrip tetap tersimpan hingga Anda menghapusnya.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -53,7 +53,7 @@ Konfigurasi MCP dibagi menjadi dua langkah:
 
 Pemisahan ini menjaga rahasia agar tidak masuk ke dalam definisi agen yang dapat digunakan ulang, sekaligus memungkinkan setiap sesi melakukan autentikasi dengan kredensialnya sendiri.
 
-Di Amazon Bedrock, sebagian dari apa yang dijelaskan di halaman ini bekerja secara berbeda: lihat [Claude Managed Agents](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#claude-managed-agents) di halaman Claude di Amazon Bedrock.
+Di Amazon Bedrock, sebagian dari apa yang dijelaskan di halaman ini bekerja secara berbeda: lihat [Claude Managed Agents untuk Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock).
 
 ## Mendeklarasikan server MCP pada agen
 

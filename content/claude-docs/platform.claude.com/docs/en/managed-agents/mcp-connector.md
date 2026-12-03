@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/mcp-connector
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 0213dffeaac2092d82fd291b3dc788bbe38ad76834e146be34e60f911d6e9435
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: a55c636782a2b640e09fd1134fc2d19bee76e0b0c73795183a52eb102379fa4e
 ---
 
 ---
@@ -17,7 +17,7 @@ featureMetadata:
   betaHeader: managed-agents-2026-04-01
   zdr:
     eligibility: not-eligible
-    note: Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them.
+    note: Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -53,7 +53,7 @@ MCP configuration is split across two steps:
 
 This separation keeps secrets out of reusable agent definitions while letting each session authenticate with its own credentials.
 
-On Amazon Bedrock, some of what this page describes works differently: see [Claude Managed Agents](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#claude-managed-agents) on the Claude in Amazon Bedrock page.
+On Amazon Bedrock, some of what this page describes works differently: see [Claude Managed Agents for Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock).
 
 ## Declare MCP servers on the agent
 

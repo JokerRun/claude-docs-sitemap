@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/claude-code/routines-fire
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: e019d675f3c0524a0603fc2a95b691adefc7a49483bebacb7fc6e2a4d3c7b7ef
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: daa67079ee4941011783ee8ef73aae3b49040de7d437d4efc5d81914895237a3
 ---
 
 ---
@@ -19,7 +19,7 @@ description: Start a Claude Code routine session on demand by sending an authent
 
 This endpoint is the HTTP entry point. POSTing to it starts a new run of an existing routine and returns the resulting session ID and URL. Typical callers are alerting systems, CI pipelines, and internal tools that need to start a Claude Code session programmatically.
 
-Calling this endpoint requires a claude.ai account on a Pro, Max, Ultra, Team, or Enterprise plan with [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web) enabled. Authenticate with a per-routine bearer token created in the Claude Code web UI rather than a Claude API key.
+Calling this endpoint requires a claude.ai account on a Pro, Max, Ultra, Team, or Enterprise plan with [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web) enabled. Authenticate with a per-routine bearer token created in the Claude Code web UI rather than Claude Platform credentials.
 
 ## Differences from the Claude Platform
 
@@ -27,8 +27,8 @@ The routine fire endpoint belongs to the Claude Code product surface, which diff
 
 | Aspect | This endpoint | Claude Platform APIs |
 | ----- | ----- | ----- |
-| Authentication | `Authorization: Bearer` with a per-routine token (`sk-ant-oat01-...`) created at [claude.ai/code/routines](https://claude.ai/code/routines) | A Claude API key from Claude Console, sent as `Authorization: Bearer` |
-| Token scope | One routine only; no read access | Workspace-level |
+| Authentication | `Authorization: Bearer` with a per-routine token (`sk-ant-oat01-...`) created at [claude.ai/code/routines](https://claude.ai/code/routines) | [Access token or Developer API key](https://platform.claude.com/docs/en/manage-claude/authentication), sent as `Authorization: Bearer` |
+| Token scope | One routine only; no read access | Workspace or organization |
 | SDK support | None | Available in all [client SDKs](https://platform.claude.com/docs/en/cli-sdks-libraries/overview) |
 | Billing | Claude Code subscription usage on claude.ai | Claude Platform usage |
 | Path namespace | `/v1/claude_code/...` | `/v1/...` |
@@ -158,7 +158,7 @@ To learn how routine usage interacts with subscription limits and extra usage bi
 
 ## SDK support
 
-This endpoint is not in the Anthropic SDKs. Its token model differs from API key authentication, and typical callers such as CI jobs and alerting webhooks send the request directly.
+This endpoint is not in the SDK. Its token model differs from Claude Platform authentication, and typical callers such as CI jobs and alerting webhooks send the request directly.
 
 ## See also
 

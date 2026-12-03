@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/how-claude-code-works
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 2817f38dc67f306f40034083a0dc1e5b1c6a6a033267bd2faaf379c87470b716
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 281ca94a2feaf8773f8df0ab9b7c9323f5ac766310dded77a7084333eb9a0f29
 ---
 
 > ## Documentation Index
@@ -172,7 +172,7 @@ Choose a permission mode to set what Claude can do without asking you. Press `Sh
 
 * **Auto**: a classifier reviews most actions in the background and blocks the risky ones instead of asking you. With Claude Code v2.1.283 or later, it's the [built-in starting permission mode](https://code.claude.com/docs/en/permission-modes.md#which-mode-a-session-starts-in) for interactive terminal and VS Code sessions. On earlier versions, it's the built-in starting permission mode only on Pro, Max, Ultra, and Team plans.
 * **Manual**: Claude asks before file edits and shell commands
-* **Accept edits**: Claude edits files and runs common filesystem commands like `mkdir` and `mv` without asking, still asks for other commands
+* **Accept edits**: Claude edits files and runs common filesystem commands like `mkdir` and `mv` without asking, and outside a cloud session still asks for other commands that aren't read-only
 * **Plan**: Claude explores and proposes a plan without editing your source files
 
 You can also allow specific commands in `.claude/settings.json` so Claude doesn't ask each time. This is useful for trusted commands like `npm test` or `git status`. Settings can be scoped from organization-wide policies down to personal preferences. See [Permissions](https://code.claude.com/docs/en/permissions.md) for details.

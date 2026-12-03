@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/tools-reference
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 085163b701fcca1c5d93e61b85ac79bc534ec602bb9ee03f3a1365e3fa0a9ab2
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 57449e49aef768429a3b0c2c83626d68ef0a2c0b21c777b2e99da923af3ee8dd
 ---
 
 > ## Documentation Index
@@ -185,7 +185,7 @@ Claude Code streams a command's output to a working file as the command runs; a 
 
 | Result | What Claude gets |
 | :- | :- |
-| Valid | Inline up to roughly 30,000 characters by default; past that, the path of a file saved to the session directory and truncated past 64 MiB, plus a preview of up to the first 2,000 characters, and Claude reads or searches the file when it needs the rest |
+| Valid | Inline up to roughly 30,000 characters by default. Past that, the path of a file saved to the session directory and truncated past 64 MiB, plus a preview of up to 2,000 characters. The preview shows the start of the output, or its start and end in some [cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md). Claude reads or searches the file when it needs the rest |
 | Failure | Inline up to roughly 10,000 characters; past that, a head-and-tail excerpt of that size cut from the read-back window, with no file path |
 
 A command that exits 1 counts as a valid result for the Bash tool only when Claude Code recognizes exit code 1 as a benign outcome for that command: `grep`, `rg`, `egrep`, `fgrep`, `find`, `diff`, `test`, and `[`, plus `git diff` and `git grep`. Every other command that exits 1 counts as a failure, even when exit 1 is a benign informational outcome: no matches for `pgrep` and `jq -e`, files that differ for `cmp`.

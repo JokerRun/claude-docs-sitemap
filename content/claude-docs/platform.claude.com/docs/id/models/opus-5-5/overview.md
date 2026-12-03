@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/opus-5-5/overview
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 3430cb29ade6d5ad63ebc3ec1caf473bfcad8d09d3f3112bba59efe9d9d4a525
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 97838b3715e74e13e3b7ad2f7e0e56d5fc7ca5b6658a2a97875aad1ef3884efc
 ---
 
 ---
@@ -50,6 +50,7 @@ Claude Opus 5.5 dibuat untuk pekerjaan coding agentik dan pekerjaan pengetahuan 
 | :---- | :---- |
 | Claude API | `claude-opus-5-5` |
 | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) | `anthropic.claude-opus-5-5` |
+| [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy) | `global.anthropic.claude-opus-5-5` |
 | [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed) | `claude-opus-5-5` |
 | [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) | `claude-opus-5-5` |
 | [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) | `claude-opus-5-5` |
@@ -89,7 +90,7 @@ Claude Opus 5.5 dibuat untuk pekerjaan coding agentik dan pekerjaan pengetahuan 
 | [Status](https://platform.claude.com/docs/id/about-claude/model-deprecations) | Active (latest) |
 | Released | September 22, 2026 |
 | Retirement | Not sooner than September 22, 2027 |
-| Platforms | Claude API, [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry), [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Platforms | Claude API, [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry), [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ## Perlu diketahui
 

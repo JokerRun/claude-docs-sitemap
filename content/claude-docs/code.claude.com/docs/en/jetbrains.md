@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/jetbrains
-fetched_at: 2026-11-04T02:12:37.489821Z
-sha256: 488a0cba98c2e6dfcd168cbe39bff43c5e374e02b1889ec708a712ec38992a01
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 322ed08be9ed9c4b1197f334a4f401e4cb83c14402de519f9798e7799ecbfb2d
 ---
 
 > ## Documentation Index
@@ -96,7 +96,7 @@ Configure the Claude Code plugin by going to **Settings → Tools → Claude Cod
 
 * **Claude command**: specify a custom command to run Claude, for example `claude`, `/usr/local/bin/claude`, or `npx @anthropic-ai/claude-code`
 * **Suppress notification for when Claude Command is not found**: skip notifications about not finding the Claude command
-* **Enable using Option+Enter for multi-line prompts**: on macOS only. When enabled, Option+Enter inserts new lines in Claude Code prompts. Disable if the Option key is being captured unexpectedly. Requires a terminal restart.
+* **Enable using Option+Enter for multi-line prompts**: on macOS only. If the Option key is captured unexpectedly, turn off this setting and clear the **Use Option as Meta key** checkbox in **Settings > Tools > Terminal**. Requires a terminal restart.
 * **Enable automatic updates**: automatically check for and install plugin updates, applied on restart
 
 > [!TIP]

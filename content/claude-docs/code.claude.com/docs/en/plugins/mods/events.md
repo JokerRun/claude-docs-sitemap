@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/mods/events
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: d79df26e79bc5e0476c7e308a4b16965099cde5e866d16412248f64be76e6e6b
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 6a3c75a5f30451b7288dbf8bedd7d5f8f8a4ced5f3dce337e8c1a8a175f5ae7a
 ---
 
 > ## Documentation Index
@@ -142,7 +142,7 @@ To act after a tool has run, `await next(e)`, do your work, and return what `nex
 on('tool.call', { tool: ['Edit', 'Write'] }, async ($, e, next) => {
   // Wait for the permission check and the tool, and keep what they produced
   const result = await next(e)
-  // A refused call comes back as { deny }, and a failed one has isError set
+  // A refused or failed call has deny or isError set
   const changed = !result.deny && !result.isError
   if (changed && e.file_path.endsWith('.mdx')) $.ui.log('Claude changed ' + e.file_path)
   // Return the result as it came, so Claude reads what the tool returned

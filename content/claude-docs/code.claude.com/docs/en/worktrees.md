@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/worktrees
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 6037dcfa4e9eaa8d2820902c9e07aa6ffa592cef39a94e9f5a17437ddac7e831
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: d6d94248905dada018ccb22e439ce44927cc06cdddb2d1a2ca8c7fc78ec27249
 ---
 
 > ## Documentation Index
@@ -166,7 +166,6 @@ When you [background](https://code.claude.com/docs/en/agent-view.md#send-the-ses
 * The worktree still holds work: changed or untracked files, or unpushed commits. Your gitignored files don't count, so copy out any you need.
 * A checked-out submodule in the worktree holds changed or untracked files, or Claude Code can't inspect the worktree's submodules. This check requires Claude Code v2.1.274 or later.
 * One of the [git config errors that block worktree creation](#git-lfs-content-is-missing-from-a-worktree-claude-code-created) applies.
-* The worktree belongs to a `--worktree` session you haven't backgrounded, whatever its age.
 * You created the worktree with `git worktree add` outside `.claude/worktrees/`.
 
 #### Worktree locks and manual removal
@@ -366,7 +365,7 @@ Claude Code skips the repository's own filter drivers when it creates a worktree
 
 To get the real files, run `git lfs pull` inside the worktree.
 
-If worktree creation fails with one of these errors, match the error to its fix:
+Worktree creation can fail with these errors, each with its own fix:
 
 * **`Could not read the repository git config to neutralize filter drivers`**: Claude Code couldn't read the repository's `.git/config`, for example because of its permissions. Fix that and retry.
 * **`The repository git config defines a filter driver whose name cannot be neutralized (contains "=" or a newline)`**: rename or remove that filter driver in `.git/config` and retry.

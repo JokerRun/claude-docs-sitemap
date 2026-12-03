@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/agent-setup
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 6227959b3fac62f4705d638eeed5bb7ad8c0e235246a61cc8340f76f54f81045
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 788bbae12e9e6069a19912b5d120b4437b9c055bea52c8d1b0afc74d5452aa33
 ---
 
 ---
@@ -17,7 +17,7 @@ featureMetadata:
   betaHeader: managed-agents-2026-04-01
   zdr:
     eligibility: not-eligible
-    note: Tidak memiliki kelayakan ZDR, kecuali untuk Managed Agents yang di-host sendiri. Sesi adalah sumber daya stateful; transkrip tetap tersimpan hingga Anda menghapusnya.
+    note: Tidak memiliki kelayakan ZDR, kecuali untuk Managed Agents yang di-host sendiri di bawah Legacy ZDR. Sesi adalah sumber daya stateful; transkrip tetap tersimpan hingga Anda menghapusnya.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -48,7 +48,7 @@ Agen adalah konfigurasi yang dapat digunakan ulang dan memiliki versi yang mende
 
 Buat agen sekali sebagai sumber daya yang dapat digunakan ulang dan rujuk agen tersebut berdasarkan ID setiap kali Anda [memulai sesi](https://platform.claude.com/docs/id/managed-agents/sessions). Agen memiliki versi dan lebih mudah dikelola di banyak sesi.
 
-Di Amazon Bedrock, sebagian dari apa yang dijelaskan di halaman ini bekerja secara berbeda: lihat [Claude Managed Agents](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#claude-managed-agents) di halaman Claude di Amazon Bedrock.
+Di Amazon Bedrock, sebagian dari apa yang dijelaskan di halaman ini bekerja secara berbeda: lihat [Claude Managed Agents untuk Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock).
 
 ## Bidang konfigurasi agen
 
@@ -914,7 +914,7 @@ Header beta memungkinkan Anda mengakses fitur eksperimental dan kemampuan model 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
 | Status | Tidak layak | Tidak layak |
-| Detail | Tidak memiliki kelayakan ZDR, kecuali untuk Managed Agents yang di-host sendiri. Sesi adalah sumber daya stateful; transkrip tetap tersimpan hingga Anda menghapusnya. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/managed-agents/self-hosted-data-and-access#how-long-data-is-kept) | Tidak memiliki kelayakan HIPAA. Berlaku untuk semua subfitur Managed Agents. |
+| Detail | Tidak memiliki kelayakan ZDR, kecuali untuk Managed Agents yang di-host sendiri di bawah Legacy ZDR. Sesi adalah sumber daya stateful; transkrip tetap tersimpan hingga Anda menghapusnya. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/managed-agents/self-hosted-data-and-access#how-long-data-is-kept) | Tidak memiliki kelayakan HIPAA. Berlaku untuk semua subfitur Managed Agents. |
 
 Endpoint yang berlaku:
 

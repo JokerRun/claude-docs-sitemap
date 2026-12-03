@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/cross-session-messaging
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 3b9f66fbe9df24e4fe56f0a70a4b69e9b6dba203d9a7b981d153f3d821be4965
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: b225bf20da43fcce96f43706d4bdf4930a12185be946431ecf8968e815c3d75d
 ---
 
 > ## Documentation Index
@@ -287,7 +287,7 @@ Set [`isolatePeerMachines`](https://code.claude.com/docs/en/settings-reference#i
 }
 ```
 
-With this set, Claude Code asks for your approval before Claude's message to a session beyond this machine leaves, even in `bypassPermissions` mode, which skips ordinary permission prompts. A `true` from any settings scope applies, so a checked-in project file can turn the requirement on but not off. Claude Code doesn't prompt for messages between sessions on the same machine.
+With this set, Claude Code asks for your approval before Claude's message to a session beyond this machine leaves, even in `bypassPermissions` mode, which skips ordinary permission prompts. A `true` from any settings scope applies, so a checked-in project file can turn the requirement on but not off.
 
 ### Turn off cross-session messaging
 

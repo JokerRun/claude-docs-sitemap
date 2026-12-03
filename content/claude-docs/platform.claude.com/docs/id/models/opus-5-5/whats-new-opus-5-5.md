@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/opus-5-5/whats-new-opus-5-5
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 0360c761fa2804a7bb7aad4be25af5123e8b7b98d2fc22264d993373db012473
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 73127d59f772314065cd94947cfb61a2278c0332913ec90a4cb2f36f7c036fcc
 ---
 
 ---
@@ -130,8 +130,15 @@ Claude Opus 5.5 berharga $4 USD per juta token input dan $20 USD per juta token 
 Claude Opus 5.5 tersedia di:
 
 * **Claude API:** semua pelanggan, sebagai `claude-opus-5-5`
-* **AWS:** [Claude di Amazon Bedrock (`bedrock-mantle`)](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), sebagai `anthropic.claude-opus-5-5`, dan [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), sebagai `claude-opus-5-5`
+
+* **AWS:**
+
+  * [Claude di Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), sebagai `global.anthropic.claude-opus-5-5` atau dengan [prefiks regional](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids)
+  * [Claude di Amazon Bedrock (`bedrock-mantle`)](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), sebagai `anthropic.claude-opus-5-5`
+  * [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), sebagai `claude-opus-5-5`
+
 * **Google Cloud:** [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), sebagai `claude-opus-5-5`, dan [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), sebagai `claude-opus-5-5`
+
 * **Microsoft Foundry:** [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry), sebagai `claude-opus-5-5`
 
 ## Migrasi dari Claude Opus 5

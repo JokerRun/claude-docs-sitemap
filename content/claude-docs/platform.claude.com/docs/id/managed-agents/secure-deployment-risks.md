@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/secure-deployment-risks
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: cf00d12613a4cd78dd58a2b74508e07f90f16cb2af97f1955aa4d6496c47f2b5
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: c8f18376ddb83910719da3fe7c5976781980badada59b1e2bb13ccd893bfe0ea
 ---
 
 ---
@@ -17,7 +17,7 @@ featureMetadata:
   betaHeader: managed-agents-2026-04-01
   zdr:
     eligibility: not-eligible
-    note: Tidak memiliki kelayakan ZDR, kecuali untuk Managed Agents yang di-host sendiri. Sesi adalah sumber daya stateful; transkrip tetap tersimpan hingga Anda menghapusnya.
+    note: Tidak memiliki kelayakan ZDR, kecuali untuk Managed Agents yang di-host sendiri di bawah Legacy ZDR. Sesi adalah sumber daya stateful; transkrip tetap tersimpan hingga Anda menghapusnya.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 98699448bf02bbd3103127a6e5746cbe4f2336776c27134cdf3038396d0bf56c
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 823d46bc4062cf61fe99771e332658009fb7fcde29631944e32d6b6f42d91436
 ---
 
 ---
@@ -615,7 +615,9 @@ The [Messages API](https://platform.claude.com/docs/en/api/messages/create), the
 * [Vision (images)](https://platform.claude.com/docs/en/build-with-claude/vision)
 * [Web domain restrictions](https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions)
 * [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool)
+  * [Dynamic filtering](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool#dynamic-filtering)
 * [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)
+  * [Dynamic filtering](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool#dynamic-filtering)
 
 ### Claude Managed Agents
 

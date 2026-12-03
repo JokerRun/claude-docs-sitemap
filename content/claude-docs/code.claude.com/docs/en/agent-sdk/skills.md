@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/skills
-fetched_at: 2026-11-20T02:13:34.557439Z
-sha256: 2f354b9ef0092b59ee87feb47048d185030bfbc566e323d84643dc68dc061cbe
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: c304fc7149de6d1fa0c75247b62687b8e942582ba5ddc5f7828c53ad1958fc87
 ---
 
 > ## Documentation Index
@@ -266,7 +266,7 @@ asyncio.run(main())
 
 The `/clear` command resets the conversation to an empty context, so subsequent prompts start with no prior conversation history. The previous conversation remains on disk. You can return to that conversation by passing its session ID to the [`resume` option](https://code.claude.com/docs/en/agent-sdk/sessions#resume-by-id).
 
-`/clear` is useful in [streaming input mode](https://code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode.md), where you send multiple prompts over a single connection. For one-shot `query()` calls, each call already starts with empty context, so sending `/clear` has no practical effect. Start a new `query()` instead.
+`/clear` is useful in [streaming input mode](https://code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode.md), where you send multiple prompts over a single connection. For one-shot calls, start a fresh `query()` instead, which begins with empty context.
 
 ## Create skills
 

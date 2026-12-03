@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/best-practices
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 21bfef124fc61cfbea2c352b9da448351a94c480b75b2f372dbdbc4d9c4a17e2
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 80e091a30b4ad797914d401b3566cbb9a77fd395663bd1b62ddf4658343ad189
 ---
 
 > ## Documentation Index
@@ -348,12 +348,12 @@ The migrations rule becomes a [`PreToolUse` hook](https://code.claude.com/docs/e
 }
 ```
 
-With this saved, asking Claude what's in `.env` fails, through the `Read` tool and through `cat .env` alike.
+To check the `deny` rules, ask Claude to open `.env` with the `Read` tool. Claude Code blocks the call.
 
 Rules match tool calls, not intent, so it's worth knowing where the edges are:
 
-* The `Read` rule *does* catch `cat .env`, because Claude Code recognizes the [common file-reading commands](https://code.claude.com/docs/en/permissions.md#read-and-edit).
-* It won't catch a script that opens the file.
+* Claude Code also applies the `Read` rule to [some Bash commands](https://code.claude.com/docs/en/permissions.md#what-read-and-edit-rules-cover), such as `cat .env`.
+* The rule doesn't apply to a script that opens the file.
 * A `WebFetch` deny rule for a domain does nothing about `curl` to that same domain, unless the sandbox is on.
 
 For an OS-level limit on filesystem or network access, turn on the [sandbox](https://code.claude.com/docs/en/sandboxing.md) with `/sandbox` in a session. It confines Claude's shell commands on macOS, Linux, and WSL2 and [picks up your `Read` deny rules and `WebFetch(domain:...)` rules](https://code.claude.com/docs/en/sandboxing#permission-rules) too, so for anything security-related you want both.

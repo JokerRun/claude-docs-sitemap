@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/measure
-fetched_at: 2026-11-20T02:13:34.557439Z
-sha256: c24bbbadf8795a1cc7dd84141ad136f7ff43db9630f748b6907cc6182e1b44ad
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: c0dd167e94fc7b0a79949b1f7b50176d2fe7630680afeee66d69d4d869d4c93e
 ---
 
 > ## Documentation Index
@@ -72,7 +72,7 @@ Each part of the output answers a different question:
 
 If you maintain the plugin, these changes reduce what it adds to every session. If you only use it, your options are to disable or uninstall it; see [Manage installed plugins](https://code.claude.com/docs/en/plugins/install.md#manage-installed-plugins).
 
-The always-on figure counts each component's name plus its `description` and `when_to_use` frontmatter. To lower it:
+The always-on figure counts each component's name plus its `description` and `when_to_use` frontmatter. You can lower it in the following ways:
 
 * Shorten skill and agent descriptions.
 * Split a large plugin so users install only the components they need.

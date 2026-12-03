@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: d494ca4d9e0cc71dc2241ee530cb85dfcc60960ff0ee553cfd014983a9bb10bd
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: c8db5e8ea2eba535b4d2bae0510c9b35b127033159f474131754301b239cbcf1
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Konten web yang diambil dikembalikan dalam respons API. Pemfilteran dinamis untuk web fetch tidak memenuhi syarat kelayakan ZDR atau HIPAA. Penerbit situs web mungkin menyimpan data permintaan (seperti URL yang diambil dan metadata permintaan) sesuai kebijakan mereka sendiri.
+    note: 'Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). `web_fetch_20260209` dan versi yang lebih baru secara default tidak memiliki kelayakan Legacy ZDR atau EFS ZDR karena menggunakan pemfilteran dinamis. Untuk menonaktifkan pemfilteran dinamis, atur `"allowed_callers": ["direct"]` pada alat. Konten web yang diambil dikembalikan dalam respons API. Penerbit situs web mungkin menyimpan data permintaan (seperti URL yang diambil dan metadata permintaan) sesuai kebijakan mereka sendiri.'
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -1102,7 +1102,7 @@ Alat web fetch tersedia di semua model dan layak untuk retensi data nol.
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
 | Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Tidak layak |
-| Detail | Konten web yang diambil dikembalikan dalam respons API. Pemfilteran dinamis untuk web fetch tidak memenuhi syarat kelayakan ZDR atau HIPAA. Penerbit situs web mungkin menyimpan data permintaan (seperti URL yang diambil dan metadata permintaan) sesuai kebijakan mereka sendiri. | — |
+| Detail | `web_fetch_20260209` dan versi yang lebih baru secara default tidak memiliki kelayakan Legacy ZDR atau EFS ZDR karena menggunakan pemfilteran dinamis. Untuk menonaktifkan pemfilteran dinamis, atur `"allowed_callers": ["direct"]` pada alat. Konten web yang diambil dikembalikan dalam respons API. Penerbit situs web mungkin menyimpan data permintaan (seperti URL yang diambil dan metadata permintaan) sesuai kebijakan mereka sendiri. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools#zdr-and-allowed-callers) | — |
 
 Endpoint yang berlaku:
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/llm-gateway-protocol
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 101b1c2f9d40f8e5d2c5e4d669a9ba38734afeed871f9d0e69d7937d191ac60b
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 0f15acf323f34b8ca6973ec7d7ad01951dd7f2f6eac8420626d1507256c47520
 ---
 
 > ## Documentation Index
@@ -192,7 +192,7 @@ Claude Code reads these response headers to detect stalled streams, to decide wh
 
 Claude Code prepends a short attribution block to the system prompt containing the client version and a fingerprint derived from the conversation. The `api.anthropic.com` endpoint strips the block before processing when it arrives unchanged as the first system block, so it doesn't affect first-party prompt caching. Any other upstream receives it as part of the prompt.
 
-The strip is positional, so it only works when the gateway forwards the `system` array unchanged. To keep the block out of the prompt without losing other system content:
+The strip is positional, so it only works when the gateway forwards the `system` array unchanged. To keep the block out of the prompt without losing other system content, do the following:
 
 * Forward the `system` array exactly as received, keeping the block first. Prepending another system block or reordering the array defeats the strip, and the block then reaches the model and the prompt cache key.
 * Keep the block in its own array entry, and don't convert `system` to a single string. The endpoint treats a merged block that starts with the attribution header as attribution in its entirety and drops everything merged into it, including the rest of the system prompt.

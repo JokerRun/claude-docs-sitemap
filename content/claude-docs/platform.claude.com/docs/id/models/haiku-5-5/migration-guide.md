@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: cb57ddffc20edca20fb34d115786cad5d697088233f70505d84f438a8fe30b18
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: cb97f7ed3186aa3b0c4ee24ad977ec611df4df4a7e1e541243df4337282dc208
 ---
 
 ---
@@ -60,13 +60,14 @@ Ganti ID model Claude Haiku 4.5 dengan ID Claude Haiku 5.5 untuk platform Anda.
 | Platform | Claude Haiku 4.5 | Claude Haiku 5.5 |
 | ----- | ----- | ----- |
 | Claude API | `claude-haiku-4-5-20251001` atau `claude-haiku-4-5` | `claude-haiku-5-5` |
-| Amazon Bedrock | `anthropic.claude-haiku-4-5` | `anthropic.claude-haiku-5-5` |
+| Amazon Bedrock (`bedrock-runtime`) | `global.anthropic.claude-haiku-4-5-20251001-v1:0` | `global.anthropic.claude-haiku-5-5` |
+| Amazon Bedrock (`bedrock-mantle`) | `anthropic.claude-haiku-4-5` | `anthropic.claude-haiku-5-5` |
 | Claude Platform on AWS | `claude-haiku-4-5` | `claude-haiku-5-5` |
 | Claude Models on Google Cloud (Anthropic managed) | `claude-haiku-4-5-20251001` | `claude-haiku-5-5` |
 | Claude Models on Google Cloud (Google managed) | `claude-haiku-4-5@20251001` | `claude-haiku-5-5` |
 | Microsoft Foundry | `claude-haiku-4-5` | `claude-haiku-5-5` |
 
-`claude-haiku-5-5` adalah ID model tetap tanpa akhiran tanggal dan tanpa alias terpisah.
+`claude-haiku-5-5` adalah ID model tetap tanpa akhiran tanggal dan tanpa alias terpisah. Di `bedrock-runtime`, kedua model juga menerima [prefiks regional](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids) sebagai pengganti `global.`. Untuk region tempat setiap endpoint Amazon Bedrock melayani Claude Haiku 5.5, lihat [kartu model AWS untuk Claude Haiku 5.5](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-haiku-5-5.html).
 
 ## Hitung ulang token
 
@@ -166,7 +167,7 @@ Untuk perubahan yang memicu error dan apa yang harus dilakukan sebagai gantinya,
 
 ## Migrasi ke Claude Haiku 5.5 dari Claude Haiku 3.5 dan model Haiku sebelumnya
 
-Claude Haiku 3.5 telah dipensiunkan di Claude API, Amazon Bedrock, dan Claude Models on Google Cloud (Google managed). Claude Haiku 3 telah dipensiunkan di Claude API dan Claude Models on Google Cloud (Google managed). Lihat [Penghentian model](https://platform.claude.com/docs/id/about-claude/model-deprecations).
+Claude Haiku 3.5 dan Claude Haiku 3 telah dipensiunkan di Claude API, Amazon Bedrock, dan Claude Models on Google Cloud (Google managed). Lihat [Penghentian model](https://platform.claude.com/docs/id/about-claude/model-deprecations).
 
 Dari model mana pun di antara keduanya, terapkan terlebih dahulu setiap bagian sebelumnya, lalu perubahan berikut:
 

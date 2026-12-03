@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: fa383d0dd8139361f55b87c82bf5022b454a00cece65bcc81b172320c9c942f1
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 59d5464fad72d1efee16e5e08d01088d04f0b4f4a48e895dc346016ad774606f
 ---
 
 ---
@@ -751,7 +751,7 @@ const response = await client.beta.messages.create({
   * **Alat internal:** Jika aplikasi hanya digunakan dalam lingkungan internal yang terkontrol di mana penggunanya tepercaya, risiko terpaparnya kredensial dapat dimitigasi.
   * **Tujuan pengembangan atau debugging:** Mengaktifkan fitur ini untuk sementara mungkin dapat diterima, asalkan kredensial berumur pendek, tidak juga digunakan di lingkungan produksi, atau sering dirotasi.
 
-  Bahkan dalam kasus-kasus ini, dukungan browser hanya berfungsi jika organisasi Anda dapat memanggil Claude API secara langsung dari browser. Organisasi yang mengaktifkan “zero data retention” (retensi data nol), atau ZDR, atau Compliance API tidak dapat melakukannya, dan permintaan browser mereka akan gagal dengan error 401. Lihat [Aplikasi berbasis browser](https://platform.claude.com/docs/id/manage-claude/authentication#browser-based-applications).
+  Bahkan dalam kasus-kasus ini, dukungan browser hanya berfungsi jika organisasi Anda dapat memanggil Claude API secara langsung dari browser. Organisasi yang memiliki “zero data retention” (retensi data nol), atau ZDR, tidak dapat melakukannya, dan permintaan browser mereka akan gagal dengan error 401. Lihat [Aplikasi berbasis browser](https://platform.claude.com/docs/id/manage-claude/authentication#browser-based-applications).
 </Accordion>
 
 ## Integrasi platform

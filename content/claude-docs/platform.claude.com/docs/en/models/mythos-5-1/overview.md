@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/models/mythos-5-1/overview
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: f5adad27124089e0e8398d09e11e9c52cd4466f0e8ae8c1855917fe90042a3cd
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: c688812a38b137332e89f1349d7d39ff4f569c7e4d97fa704a76ca0b990d8490
 ---
 
 ---
@@ -48,6 +48,7 @@ Claude Mythos 5.1 is available only to organizations verified through Anthropicâ
 | :---- | :---- |
 | Claude API | `claude-mythos-5-1` |
 | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) | `anthropic.claude-mythos-5-1` |
+| [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy) | `global.anthropic.claude-mythos-5-1` |
 | [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed) | `claude-mythos-5-1` |
 | [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry) | `claude-mythos-5-1` |
 | [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | `claude-mythos-5-1` |
@@ -84,7 +85,7 @@ Claude Mythos 5.1 is available only to organizations verified through Anthropicâ
 | [Status](https://platform.claude.com/docs/en/about-claude/model-deprecations) | Active (verification required) |
 | Released | September 1, 2026 |
 | Retirement | Not sooner than September 1, 2027 |
-| Platforms | Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Platforms | Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ## Resources
 

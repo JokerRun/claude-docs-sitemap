@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/auto-mode-config
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 01ce21391a65f7ac043209204cefb12323660588d2687bbee96360d99cbc9fa4
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 99a7d90ad78be2be7c609296c969395c439e1d7c3a1c8c3774041986cea4ef18
 ---
 
 > ## Documentation Index
@@ -409,7 +409,7 @@ Notices read like `bash blocked by auto mode · /permissions · Auto mode: [Data
 
 The text beneath the call tells you whether there is anything to fix. A dim `Not run · auto mode's check had no usable answer` row, or text that reports a problem with the classifier itself, such as `Auto mode could not evaluate this action`, means Claude Code blocked the call without a verdict from the classifier. For a `Not run` row, press `Ctrl+O` to read the full message, then see [Auto mode cannot determine the safety of an action](https://code.claude.com/docs/en/errors.md#auto-mode-cannot-determine-the-safety-of-an-action) or [The server returned no safety verdict](https://code.claude.com/docs/en/errors.md#the-server-returned-no-safety-verdict) for what to do.
 
-Otherwise, a `Blocked by auto mode` line means the classifier judged the call unsafe. To let the call through, take the step that matches what Claude was trying to reach or do:
+Otherwise, a `Blocked by auto mode` line means the classifier judged the call unsafe. To let the call through, try an environment entry, an `allow` rule, or a retry:
 
 * A destination Claude needs throughout the task, such as a package registry, an internal domain, or a repository host: add it to `autoMode.environment`.
 * A command you want allowed from now on: add an `allow` rule.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/apple-foundation-models
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 098211fac421e9a38ad3f5887b726a02acc69814527cb3852b68930ae12c8d47
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 539d001592e713407938a9ec7f1cd4f5843f88f4591abf24745c80674328c319
 ---
 
 ---
@@ -50,7 +50,8 @@ Requests go directly from your app to the Claude API; Apple is not in the reques
 
 * iOS 27, macOS 27, visionOS 27, or watchOS 27 (all in beta): the OS releases whose Foundation Models framework supports server-side language models
 * Xcode 27 (beta)
-* A Claude API key from the [Claude Console](https://platform.claude.com/) for development. See [Authentication](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/apple-foundation-models#authentication) for production options.
+* To ship: [App Attest, or a proxy on your own back end](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/apple-foundation-models#authentication)
+* To develop without App Attest, which doesn’t work in the Simulator: a [Developer API key scoped to one workspace](https://platform.claude.com/docs/en/manage-claude/api-keys#scope) from the [Claude Console](https://platform.claude.com/)
 
 ## Install the package
 
@@ -95,7 +96,7 @@ For a complete working program, the repository includes [`Examples/ClaudeExample
 
 ## Choosing a model
 
-Model identifiers are values of `ClaudeModel`. Use a compiled-in constant, or construct one with explicit capabilities for an ID that isn’t compiled in yet (see [Capabilities](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/apple-foundation-models#capabilities)):
+Model identifiers are values of `ClaudeModel`. Use a compiled-in constant, or construct one with explicit capabilities for an ID that isn’t compiled in (see [Capabilities](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/apple-foundation-models#capabilities)):
 
 ```swift
 ClaudeLanguageModel(name: .opus5_5, auth: auth)
@@ -148,9 +149,7 @@ ClaudeLanguageModel(
 )
 ```
 
-<Note>
-  App Attest requires a physical device. The Simulator, and hardware without a Secure Enclave, cannot perform App Attest. Use `.apiKey` while iterating in the Simulator, and `.appAttest` when running on a device.
-</Note>
+App Attest requires a physical device. The Simulator and hardware without a Secure Enclave can’t perform it. Use `.apiKey` while iterating in the Simulator and `.appAttest` when running on a device.
 
 To set up App Attest, you need your Apple Developer Team ID and the admin role in your Claude Console organization. Configure your Xcode project and register your app in the [Claude Console](https://platform.claude.com/):
 
@@ -181,23 +180,23 @@ For production, route requests through your own back end with `.proxied`. The re
 ClaudeLanguageModel(
   name: .sonnet5,
   auth: .proxied(headers: ["X-App-Token": "..."]),
-  baseURL: URL(string: "https://api.yourapp.com/claude")!
+  baseURL: URL(string: "https://api.example.com/claude")!
 )
 ```
 
-Your proxy receives standard [Messages API](https://platform.claude.com/docs/en/api/messages/create) requests, attaches your API key as `Authorization: Bearer <key>`, and forwards them to `https://api.anthropic.com`.
+Your proxy receives standard [Messages API](https://platform.claude.com/docs/en/api/messages/create) requests and attaches a [Workload Identity Federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation) access token or a Developer API key as `Authorization: Bearer <credential>`. It forwards them to `https://api.anthropic.com`.
 
-### API key (development)
+### Developer API key (development)
 
-Pass an API key directly while developing:
+<Warning>
+  Anyone can extract the key from a shipped app and make requests billed to your account. Use `.apiKey` only in development, and switch to App Attest or a proxy before release.
+</Warning>
+
+Pass a [Developer API key scoped to one workspace](https://platform.claude.com/docs/en/manage-claude/api-keys#scope):
 
 ```swift
 ClaudeLanguageModel(name: .sonnet5, auth: .apiKey("YOUR_API_KEY"))
 ```
-
-<Warning>
-  A key bundled into an app is extractable from the shipping binary, and anyone who extracts it can make requests billed to your account. Use `.apiKey` for development only, and switch to App Attest or a proxy before release.
-</Warning>
 
 ## Streaming
 
@@ -271,7 +270,7 @@ do {
   let response = try await session.respond(to: prompt)
   print(response.content)
 } catch ClaudeError.missingCredential {
-  // Prompt for an API key.
+  // Prompt for a Developer API key.
 } catch let error as LanguageModelError {
   // Framework-shaped errors (rate limits, guardrails, context-window overflow, decoding).
 } catch {

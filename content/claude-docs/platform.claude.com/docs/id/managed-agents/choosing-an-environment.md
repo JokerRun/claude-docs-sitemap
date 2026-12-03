@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/choosing-an-environment
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: a9a6f4f74b7d9a6174e139fe69d326674b4ae32a39a5c0cde01e0793126efbc6
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 69bde1e960d7f538d39b13e849e33eadf4a059a82ad6ab980b6dd2d4c8e5a39b
 ---
 
 ---
@@ -17,7 +17,7 @@ featureMetadata:
   betaHeader: managed-agents-2026-04-01
   zdr:
     eligibility: not-eligible
-    note: Tidak memiliki kelayakan ZDR, kecuali untuk Managed Agents yang di-host sendiri. Sesi adalah sumber daya stateful; transkrip tetap tersimpan hingga Anda menghapusnya.
+    note: Tidak memiliki kelayakan ZDR, kecuali untuk Managed Agents yang di-host sendiri di bawah Legacy ZDR. Sesi adalah sumber daya stateful; transkrip tetap tersimpan hingga Anda menghapusnya.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -99,7 +99,7 @@ Anda juga melepaskan fitur-fitur lingkungan cloud berikut:
 
 ## Perbedaan pada Amazon Bedrock
 
-Jika Anda menggunakan Claude Managed Agents melalui Amazon Bedrock, AWS yang mengoperasikan layanannya. Alat bawaan agen berjalan di akun AWS Anda sendiri atau di mesin Anda sendiri. Untuk menyiapkannya, ikuti dokumentasi AWS. Lihat [Claude Managed Agents](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#claude-managed-agents) di panduan Claude di Amazon Bedrock.
+Jika Anda menggunakan Claude Managed Agents melalui Amazon Bedrock, AWS yang mengoperasikan layanannya. Alat bawaan agen berjalan di akun AWS Anda sendiri atau di mesin Anda sendiri. Untuk menyiapkannya, ikuti dokumentasi AWS. Lihat [Claude Managed Agents untuk Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock).
 
 ## Perbedaan pada platform cloud
 

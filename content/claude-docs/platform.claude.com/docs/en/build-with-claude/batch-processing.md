@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/batch-processing
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: a4a2cc62e6cf0b091b9620a7b886a8af446ad2c932a18758a3d0c156376193fd
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: bf017f2c154e74eb2fab8c91936421d00887539861bb82ef71c3fba6cbf47871
 ---
 
 ---
@@ -133,7 +133,7 @@ The Batches API offers significant cost savings. All usage is charged at 50 perc
 | Claude Sonnet 5 | $1 / MTok | $5 / MTok |
 | Claude Sonnet 4.6 | $1.50 / MTok | $7.50 / MTok |
 | Claude Sonnet 4.5 ([retired, except on Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | $1.50 / MTok | $7.50 / MTok |
-| Claude Sonnet 4 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | $1.50 / MTok | $7.50 / MTok |
+| Claude Sonnet 4 ([retired, except on Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | $1.50 / MTok | $7.50 / MTok |
 | Claude Haiku 5.5 (for prompts up to 100,000 tokens) | $0.05 / MTok | $0.25 / MTok |
 | Claude Haiku 5.5 (for prompts over 100,000 tokens) | $0.25 / MTok | $1.25 / MTok |
 | Claude Haiku 4.5 | $0.50 / MTok | $2.50 / MTok |

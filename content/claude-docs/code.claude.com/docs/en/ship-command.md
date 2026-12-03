@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/ship-command
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 70206106f47387a372af8514b79f8e1db5cf6570961300746fc212b05432b487
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 7f3444bf289dd19c8c44964af2571b1d2b7b2f7a0e5b5bcef1ac0e38415d1262
 ---
 
 > ## Documentation Index
@@ -110,7 +110,7 @@ For other cases where `/ship` leaves the commit or the push to you, see [/ship c
 
 To skip the review and start a watch, type `/steward` at the Claude Code prompt. Use it on your own open pull request, or to start again after a watch ends. Before you leave a watch alone, see [Code that a watch runs on your computer](#code-that-a-watch-runs-on-your-computer).
 
-`/steward` is separate from [PR Steward](https://code.claude.com/docs/en/pr-steward.md), the agent that an organization sets up. Where PR Steward is already working on your pull request, no watch starts.
+`/steward` is separate from [PR Steward](https://code.claude.com/docs/en/pr-steward.md), the agent that an organization sets up. If your pull request has a PR Steward label, [take over from PR Steward](https://code.claude.com/docs/en/ship-command-troubleshooting.md#your-pull-request-or-branch-isn’t-ready-for-a-watch) before you start a watch.
 
 ## What Claude does during a watch
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/interactive-mode
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 0f3dda7df448659f7aab4edf3e385aec57fd2ad8ee2588bd98ad4ab7bbd017f7
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 355af0d2a58b428f207b0af293722b71ff44805437c27608a44afac02dc7b5ac
 ---
 
 > ## Documentation Index
@@ -467,7 +467,7 @@ To turn prompt suggestions off across an organization, set `promptSuggestionEnab
 "You should know" looks for one thing you should know but might have missed, such as a tradeoff Claude chose without calling it out or a result that may be off. When it finds one, it shows a short note above the prompt input:
 
 ```text theme={null}
-✦ Heads up · There was a change to how folder sharing starts in June, which may have bumped usage metrics artificially.
+  Heads up · There was a change to how folder sharing starts in June, which may have bumped usage metrics artificially.
   1: Learn more   2: Knew this already   0: Dismiss
 ```
 

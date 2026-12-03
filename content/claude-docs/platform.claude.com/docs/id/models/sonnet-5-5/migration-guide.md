@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: af0e8780b0efb37244df56e9baeb236215ce0deb745800754202bae0f6793c9c
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: e4e89e3445feb69329681db711011ea911acda54eb24d8626fb1e6c79836196f
 ---
 
 ---
@@ -154,26 +154,22 @@ Permintaan ini berfungsi di Claude Sonnet 5.5 sebagaimana tertulis. Permintaan i
   ```
 
   ```java Java
-  import com.anthropic.models.messages.OutputConfig;
+  AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  void main() {
-      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+  MessageCreateParams params = MessageCreateParams.builder()
+      .model(Model.CLAUDE_SONNET_5_5)
+      .maxTokens(4096L)
+      .addUserMessage("Analyze the trade-offs between microservices and monolithic architectures")
+      .outputConfig(OutputConfig.builder()
+          .effort(OutputConfig.Effort.MEDIUM)
+          .build())
+      .build();
 
-      MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_SONNET_5_5)
-          .maxTokens(4096L)
-          .addUserMessage("Analyze the trade-offs between microservices and monolithic architectures")
-          .outputConfig(OutputConfig.builder()
-              .effort(OutputConfig.Effort.MEDIUM)
-              .build())
-          .build();
-
-      Message response = client.messages().create(params);
-      response.stopReason().ifPresent(reason -> IO.println("Stop reason: " + reason));
-      response.content().stream()
-          .flatMap(block -> block.text().stream())
-          .forEach(textBlock -> IO.println(textBlock.text()));
-  }
+  Message response = client.messages().create(params);
+  response.stopReason().ifPresent(reason -> IO.println("Stop reason: " + reason));
+  response.content().stream()
+      .flatMap(block -> block.text().stream())
+      .forEach(textBlock -> IO.println(textBlock.text()));
   ```
 
   ```php PHP
@@ -1225,7 +1221,7 @@ Ganti setiap prefill sesuai dengan tujuannya:
 
 ### Migrasi dari Claude Sonnet 4 atau sebelumnya
 
-Claude Sonnet 4 sudah dihentikan di Claude API tetapi tersedia di Claude Models on Google Cloud (Google managed) dan Amazon Bedrock. Claude 3.7 Sonnet sudah dihentikan. Dari salah satu model tersebut, pertama terapkan setiap bagian sebelumnya, lalu perubahan berikut:
+Pertama, terapkan setiap bagian sebelumnya. Kemudian, lakukan perubahan berikut:
 
 * **Versi alat:** Gunakan `text_editor_20250728`, dengan nama alat `str_replace_based_edit_tool` dan tanpa perintah `undo_edit`. Gunakan `code_execution_20260521`. Lihat [alat editor teks](https://platform.claude.com/docs/id/agents-and-tools/tool-use/text-editor-tool) dan [alat eksekusi kode](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool#upgrade-to-latest-tool-version).
 * **Alasan berhenti:** Tangani `refusal`. Claude 4.5 dan model yang lebih baru juga berhenti dengan `model_context_window_exceeded` pada batas jendela konteks. Lihat [Alasan berhenti dan fallback](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons).

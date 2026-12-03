@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/errors
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 256c88cf90ae092b089591c14d2457ecd2975ed6c1b1724f8aafdfa95cd045da
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: d47cb902c0c84cc38bc45e4e0668391020fe264458a5761dfd68a746e93f83b3
 ---
 
 ---
@@ -45,7 +45,7 @@ API mengikuti format kode error HTTP yang dapat diprediksi:
 
   Untuk membedakan batas pengeluaran dari batas laju dalam kode, periksa [kode error](https://platform.claude.com/docs/id/api/errors#error-codes).
 
-* 500 - `api_error`: Terjadi error tak terduga di dalam sistem Anthropic. Coba ulang hanya jika header `x-should-retry` pada respons tidak bernilai `false` (lihat [Percobaan ulang](https://platform.claude.com/docs/id/api/errors#retries)). Jika error berlanjut, hubungi dukungan dengan menyertakan [ID permintaan](https://platform.claude.com/docs/id/api/errors#request-id). Jika tipe error-nya justru `timeout_error`, lihat entri 504.
+* 500 - `api_error`: Terjadi error tak terduga di dalam sistem Anthropic. Jangan coba ulang jika header `x-should-retry` pada respons bernilai `false` (lihat [Percobaan ulang](https://platform.claude.com/docs/id/api/errors#retries)). Jika error berlanjut, hubungi dukungan dengan menyertakan [ID permintaan](https://platform.claude.com/docs/id/api/errors#request-id). Jika tipe error-nya justru `timeout_error`, lihat entri 504.
 
 * 504 - `timeout_error`: Permintaan mengalami timeout saat diproses. API juga mengembalikan `timeout_error` dengan kode status lain, seperti 500 ketika permintaan mencapai batas waktu server sebelum respons dimulai. Untuk permintaan Messages API yang berjalan lama, gunakan [Messages API dengan streaming](https://platform.claude.com/docs/id/build-with-claude/streaming). Lihat [Permintaan panjang](https://platform.claude.com/docs/id/api/errors#long-requests) untuk opsi lainnya.
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/github-actions
-fetched_at: 2026-11-20T02:13:34.557439Z
-sha256: 584a1e56f0aacc3ea5a0d98ad3a0eb1e473c475ce51fdc3f22f59e538218f1a2
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: becd68f0328c253ec67bb31e1d56c0d001b29844159de218b8a7bd52cacb4514
 ---
 
 > ## Documentation Index
@@ -120,7 +120,7 @@ Copy [examples/claude.yml](https://github.com/anthropics/claude-code-action/blob
 
 ### Set up for an organization
 
-With quick setup or manual setup, you configure one repository at a time. To roll the Claude Code GitHub Action out across an organization:
+With quick setup or manual setup, you configure one repository at a time. To roll the Claude Code GitHub Action out across an organization, do the following:
 
 * Install the [Claude GitHub App](https://github.com/apps/claude) once at the organization level, choosing all repositories or a selected list
 * Store the authentication secret as an organization-level Actions secret so each repository doesn't need its own copy

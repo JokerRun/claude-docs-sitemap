@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 119fc402253e2b9940049310d7c870f1275126f42b9b20bb1d7e52e1297fcb35
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: b6eb4a59c979d86543007d0d3de8f6f1a794236a76a803fe4e7dd46f475a2c0e
 ---
 
 ---
@@ -31,7 +31,7 @@ featureMetadata:
 
 Setiap permintaan yang mengirimkan kembali “thinking blocks” (blok pemikiran) ke [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes) menjalani “prefix check” (pemeriksaan prefiks). Pemeriksaan prefiks gagal jika `system`, `tools`, atau pesan sebelumnya berubah setelah Claude menghasilkan sebuah blok. Pemeriksaan prefiks juga gagal jika sebuah blok pemikiran yang berada di antara blok lainnya dihilangkan atau dipindahkan.
 
-Gagal dalam pemeriksaan prefiks mungkin menghasilkan error 400 dan mungkin juga tidak, [tergantung pada modelnya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), jadi [tangani kedua kasus](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#handle-either-outcome).
+Gagal dalam pemeriksaan prefiks mungkin menghasilkan error 400 dan mungkin juga tidak, [tergantung pada modelnya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes). Pendekatan yang defensif adalah [menangani kedua kasus](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#handle-either-outcome).
 
 ## Siapa yang terpengaruh oleh pemeriksaan prefiks
 
@@ -92,6 +92,13 @@ Jika tabel menyebutkan “Kemungkinan error 400,” ada dua kasus: permintaan ya
 
 Pada model-model tersebut, Anda dapat [memeriksa kasus mana yang didapatkan sebuah permintaan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#check-which-case), tetapi [tangani kedua kasus](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#handle-either-outcome).
 
+Di dua platform, error 400 pada model-model tersebut bergantung pada kapan akun atau proyek pertama kali menggunakan model Claude mana pun di platform tersebut:
+
+* **Amazon Bedrock:** berlaku untuk akun AWS yang pertama kali menggunakan Claude di Bedrock pada atau setelah 31 Agustus 2026
+* **Claude Models on Google Cloud (Google managed):** berlaku untuk proyek Google Cloud yang pertama kali menggunakan Claude di sana pada atau setelah 31 Agustus 2026
+
+Pada model-model tersebut, akun dan proyek yang pertama kali menggunakan Claude di platform tersebut sebelum tanggal itu dapat mendapatkan salah satu dari kedua kasus.
+
 <Tip>
   Kode yang mengikuti [tiga kebiasaan integrasi append-only](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) tidak menyebabkan kegagalan dalam pemeriksaan prefiks.
 </Tip>
@@ -143,7 +150,7 @@ Sebuah perubahan bisa sekecil satu kata dalam deskripsi alat. Mengubah, menyisip
 | ----- | ----- |
 | `"error"` | API menolak permintaan dengan error 400 yang menyebutkan blok tidak valid pertama |
 | `"drop_block"` | API tidak menyertakan blok yang tidak valid, dan permintaan berhasil. Anda tidak ditagih untuk blok tersebut, tetapi [tidak menyertakannya dapat menimbulkan biaya lebih besar](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#drop-block-cost) |
-| Tidak disertakan, atau `null` | [Tergantung pada modelnya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes) |
+| Tidak disertakan atau `null` | [Tergantung pada modelnya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes) |
 
 Blok yang gagal dalam pemeriksaan prefiks tetap tidak valid pada setiap permintaan berikutnya yang mengirimkannya, selama perubahan tersebut masih ada. Pengaturan ini berlaku pada satu permintaan yang membawanya. Dengan pemikiran dinonaktifkan (`"disabled"` atau `"between_tools"`), mengirimkannya menghasilkan error 400 pada setiap model.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/differences
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 025a725728a411ebfe13bfb5c5d8954aa177c31b3565253a4869da1cbd80c743
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: c78d49945f4863b00aa61784c99f86184200b68f2bce0e7f1ee3eaf81f05c9d5
 ---
 
 ---
@@ -146,13 +146,17 @@ Dokumentasi penyedia Anda menyebutkan model dan region mana yang mendukung setia
 
 ### Model yang menerima mode cepat
 
-Secara default, katalog model server mencantumkan empat model sebagai model yang menerima mode cepat: Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, dan Claude Opus 4.6. Pada Claude Opus 4.6, Claude API menerima permintaan tersebut tetapi [menjalankannya pada kecepatan standar](https://platform.claude.com/docs/id/build-with-claude/fast-mode#checking-which-speed-was-used). Nilai `inference.provider` berikut merupakan pengecualian:
+Secara default, katalog model server mencantumkan tiga model sebagai model yang menerima mode cepat: Claude Opus 5.5, Claude Opus 5, dan Claude Opus 4.6. Pada Claude Opus 4.6, Claude API menerima permintaan tersebut tetapi [menjalankannya pada kecepatan standar](https://platform.claude.com/docs/id/build-with-claude/fast-mode#checking-which-speed-was-used). Nilai `inference.provider` berikut merupakan pengecualian:
 
 * **`foundry`:** Katalog hanya mencantumkan Claude Opus 5.5.
 * **`gateway` dengan `format: vertex-raw-predict`:** Katalog tidak mencantumkan model apa pun.
 * **`vertex`:** Katalog tidak mencantumkan model apa pun, dan tidak ada pengaturan yang dapat mengubahnya.
 
 Untuk mengubah apa yang dicantumkan katalog, lihat [Entri model](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#model-entries).
+
+### Mode cepat pada Claude Opus 4.8
+
+Claude API tidak menerima [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode) pada Claude Opus 4.8. Pada rilis 0.16.0 atau yang lebih lama, setiap giliran dari agen atau sesi yang disimpan dengan mode cepat pada model ini berakhir dengan error. Sesi yang [bekerja menuju sebuah outcome](https://platform.claude.com/docs/id/managed-agents/define-outcomes) berakhir, dan Anda tidak dapat melanjutkannya. Untuk memperbaikinya, [tingkatkan server](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade) ke versi terbaru.
 
 ## Jika Anda sudah menjalankan sandbox yang di-host sendiri
 

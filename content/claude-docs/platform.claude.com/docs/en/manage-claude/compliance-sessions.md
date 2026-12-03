@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/compliance-sessions
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: b47d8bcc6fb0a59ac51251370e3b3a6b4335f7c5579de8577abc9568840abb09
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: d31a8c0b56e7bf745034df820e78a95b9c9c799961b6e90950ab86f6a87c663e
 ---
 
 ---
@@ -333,7 +333,7 @@ Transcript content honors the retention period described under [Sessions on user
 
 Cowork sessions started on claude.ai web or mobile and Claude Tag sessions started in Slack run in the cloud in Anthropic-managed environments; Claude Tag sessions can also run on a self-hosted runner pool. The Compliance API exposes these remote sessions through two endpoints: `GET /v1/compliance/apps/sessions/remote` lists session metadata, and `GET /v1/compliance/apps/sessions/remote/{session_id}/messages` returns one session’s transcript. Both require the `read:compliance_user_data` scope, and both count against the shared Compliance API rate limit plus a second request budget specific to these endpoints; see [429 Too Many Requests](https://platform.claude.com/docs/en/manage-claude/compliance-errors#429-too-many-requests).
 
-The list endpoint defaults to organization-wide scope: leave off `organization_ids[]` to include every claude.ai organization your key can read, or pass up to 500 values to narrow the scope. To scope the list to specific users instead, pass 1–10 `user_ids[]` values (obtain the IDs from [List organization users](https://platform.claude.com/docs/en/manage-claude/compliance-org-data#list-organization-users)); the filter matches the session’s owning user, so agent-owned sessions, including agent-owned Claude Tag sessions, are excluded whenever `user_ids[]` is set. Bound the results in time with `created_at` range parameters (`gte`, `gt`, `lt`, `lte`, in RFC 3339 format). There is no `updated_at` filter. The following request lists sessions created since a given date.
+The list endpoint defaults to organization-wide scope: leave off `organization_ids[]` to include every claude.ai organization your key can read, or pass up to 500 values to narrow the scope. To scope the list to specific users instead, pass 1–10 `user_ids[]` values. Obtain the IDs from [List organization users](https://platform.claude.com/docs/en/manage-claude/compliance-org-data#list-organization-users). The filter matches the session’s owning user, so agent-owned sessions, including agent-owned Claude Tag sessions, are excluded whenever `user_ids[]` is set. Bound the results in time with `created_at` range parameters (`gte`, `gt`, `lt`, `lte`, in RFC 3339 format). There is no `updated_at` or `scheduled_task_id` filter. The following request lists sessions created since a given date.
 
 ```bash cURL
 curl --fail-with-body -sS -G \
@@ -360,7 +360,8 @@ curl --fail-with-body -sS -G \
       "created_at": "2026-07-01T17:04:05Z",
       "updated_at": "2026-07-01T18:00:41Z",
       "product_surface": "cowork_remote",
-      "claude_project_id": "claude_proj_01KGp4eZNug9ri4kE35RSppq"
+      "claude_project_id": "claude_proj_01KGp4eZNug9ri4kE35RSppq",
+      "scheduled_task_id": null
     },
     {
       "id": "cse_01TkNpRsUvWxYzAbCdEfGhJ4",
@@ -375,7 +376,8 @@ curl --fail-with-body -sS -G \
       "created_at": "2026-06-28T09:15:22Z",
       "updated_at": "2026-06-28T09:47:10Z",
       "product_surface": "cowork_remote",
-      "claude_project_id": null
+      "claude_project_id": null,
+      "scheduled_task_id": "trig_01HnRsTuVwXyZaBcDeFgHjK7"
     }
   ],
   "next_page": "page_AAEfMk93cXpYdGxrZXk"
@@ -386,7 +388,9 @@ Results are sorted in reverse chronological order (newest first) by `created_at`
 
 A session is owned by either a user or an agent, never both. For user-owned sessions, `user` carries the owner’s ID and email address (`email_address` is `null` when the user is no longer a member of an organization your key can read) and `agent_id` is `null`. For agent-owned sessions (for example, a Claude Tag session started by a Slack mention), `user` is `null` and `agent_id` carries the agent’s ID (prefix `cagt_`). On those sessions, `started_by_user` identifies the human who started the session when one is recorded, so it can be `null` on a Claude Tag session. On user-owned sessions, `started_by_user` is `null`.
 
-Each run of a Cowork scheduled task in the cloud takes place in a session that has the same owner as the task. When a user creates the task in Cowork, those sessions are user-owned: `user` identifies that user, and `agent_id` and `started_by_user` are `null`. A `user_ids[]` filter that names that user matches these sessions. A run can start a new session or continue an existing one. When a run continues an existing session, that session’s `created_at` is when the session began, not when the run took place. No session field marks a session as a scheduled run or carries the task’s name or schedule.
+Each run of a Cowork scheduled task in the cloud takes place in a session that has the same owner as the task. When a user creates the task in Cowork, those sessions are user-owned: `user` identifies that user, and `agent_id` and `started_by_user` are `null`. A `user_ids[]` filter that names that user matches these sessions. A run can start a new session or continue an existing one. When a run continues an existing session, that session’s `created_at` is when the session began, not when the run took place.
+
+`scheduled_task_id` (prefix `trig_`) is the ID of the task whose run started the session; the task might no longer exist. It is `null` when no task is recorded, even if a task started or ran in the session. A run that continues an existing session does not change the session’s `scheduled_task_id`. No session field carries the task’s name or schedule.
 
 `claude_project_id` is the ID of the claude.ai [project](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#retrieve-projects-and-attachments) the session belongs to (prefix `claude_proj_` or, in the new projects experience, `chan_`), or `null` when the session is not in a project.
 
@@ -433,7 +437,8 @@ curl --fail-with-body -sS -G \
       "created_at": "2026-12-01T16:20:11Z",
       "updated_at": "2026-12-01T16:42:57Z",
       "product_surface": "claude_projects",
-      "claude_project_id": "chan_01Hq7ZkXw3Tn5vB8mRc2LdPy"
+      "claude_project_id": "chan_01Hq7ZkXw3Tn5vB8mRc2LdPy",
+      "scheduled_task_id": null
     }
   ],
   "next_page": null
@@ -468,7 +473,8 @@ curl --fail-with-body -sS \
     "created_at": "2026-07-01T17:04:05Z",
     "updated_at": "2026-07-01T18:00:41Z",
     "product_surface": "cowork_remote",
-    "claude_project_id": null
+    "claude_project_id": null,
+    "scheduled_task_id": null
   },
   "data": [
     {
@@ -504,7 +510,7 @@ curl --fail-with-body -sS \
 }
 ```
 
-The response embeds a `session` envelope alongside the paginated `data` array. On this endpoint the envelope always has `user.email_address`, `started_by_user`, and `claude_project_id` set to `null`; get those values from the list endpoint instead.
+The response embeds a `session` envelope alongside the paginated `data` array. On this endpoint, the envelope always has `user.email_address`, `started_by_user`, and `claude_project_id` set to `null`; get those values from the list endpoint instead. The envelope’s `scheduled_task_id` has the same value as on the list endpoint.
 
 Messages are returned oldest first by default; pass `order=desc` to reverse. Pagination uses the same `page`/`next_page` scheme as the list endpoint, with a `limit` default of 100 and a max of 1,000. A page can end early when the response reaches its size limit, so a page with fewer than `limit` messages does not mean you have reached the end; keep paginating until `next_page` is `null`.
 

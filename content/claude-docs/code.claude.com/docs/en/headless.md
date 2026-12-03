@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/headless
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 5ee4097d3a4461d8b450bd445594dad3d5891339413eee17f3a8a3c07efc7915
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 0baba0269a87afa9e274cef06f2d934d5656db6e64327f08a3836d55349adf9c
 ---
 
 > ## Documentation Index
@@ -427,6 +427,10 @@ claude -p "Continue that review" --resume "$session_id"
 You can run the two commands from different directories: Claude Code [finds the session by its ID](https://code.claude.com/docs/en/sessions.md#where-the-session-picker-looks) in any project on this machine.
 
 In place of the session ID, you can pass `--resume` the absolute path to a session's `.jsonl` [transcript file](https://code.claude.com/docs/en/sessions.md#where-transcripts-are-stored), and Claude Code continues the conversation stored in that file.
+
+### Change when a session compacts
+
+If you haven't set an auto-compact window, `claude -p` and Agent SDK sessions use `auto`, a size that Anthropic tunes per model. For the size on current models, see [Compaction near 400K on a 1M model](https://code.claude.com/docs/en/model-config.md#compaction-near-400k-on-a-1m-model). To opt out of `auto`, [set the auto-compact window](https://code.claude.com/docs/en/model-config.md#set-the-auto-compact-window) in your settings.
 
 ## Next steps
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/glossary
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 8dcc96f4f7c7d2aa00e79c3b02f59c220f74450175a232b1f499299aee450edd
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 40854ae950749c5aaf5bd6c1cd383d5b4ceb6ea2ad2a864e86563a8bcdb3555f
 ---
 
 > ## Documentation Index
@@ -262,7 +262,7 @@ Learn more: [Plugins](https://code.claude.com/docs/en/plugins/overview.md)
 
 ### Project trust
 
-A dialog accepting a directory before Claude Code loads its configuration. Acceptance is saved per project directory, except your home directory, where trust is held for the current session only and the prompt reappears on each launch. Until you trust a directory, Claude Code holds back some of the content its repository supplies, such as project allow rules and marketplaces from `.claude/settings.json`. [What runs before you trust a folder](https://code.claude.com/docs/en/permissions.md#what-runs-before-you-trust-a-folder) lists each kind of content, including what a `-p` session runs without a dialog.
+The approval you give a directory in the [workspace trust dialog](https://code.claude.com/docs/en/security.md#additional-safeguards). Until you trust a directory, Claude Code holds back some of the content its repository supplies, such as project allow rules and marketplaces from `.claude/settings.json`. To see what Claude Code holds back, and what a `-p` session runs without the dialog, read [What runs before you trust a folder](https://code.claude.com/docs/en/permissions.md#what-runs-before-you-trust-a-folder).
 
 Learn more: [The `.claude` directory](https://code.claude.com/docs/en/claude-directory)
 

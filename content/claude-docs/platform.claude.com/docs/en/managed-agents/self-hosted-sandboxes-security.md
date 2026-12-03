@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-security
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 43361e31dd5e89851ab31d8170f3a328faf2ae26af55993132e3cfa7975c6fe6
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 55b6ec0df602bca3ed03568bb0b09998af368a05b5b2fe8bd197e83bf8f97b8d
 ---
 
 ---
@@ -17,7 +17,7 @@ featureMetadata:
   betaHeader: managed-agents-2026-04-01
   zdr:
     eligibility: not-eligible
-    note: Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them.
+    note: Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2

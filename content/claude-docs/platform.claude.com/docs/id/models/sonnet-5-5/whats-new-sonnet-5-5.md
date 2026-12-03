@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/sonnet-5-5/whats-new-sonnet-5-5
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 2c5ebb2828f8206d3d074ef71a06d47b1a1fe8ebd13eddbd9a8bf45a56399682
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 506d6e03d439696151870ff24c7f726e5608c829b7334fae79cc71f9e041b552
 ---
 
 ---
@@ -152,8 +152,15 @@ Claude Sonnet 5.5 memiliki harga yang sama dengan Claude Sonnet 5, kecuali untuk
 Claude Sonnet 5.5 tersedia di:
 
 * **Claude API:** semua pelanggan, sebagai `claude-sonnet-5-5`
-* **AWS:** [Claude di Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), sebagai `anthropic.claude-sonnet-5-5`, dan [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), sebagai `claude-sonnet-5-5`
+
+* **AWS:**
+
+  * [Claude di Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), sebagai `global.anthropic.claude-sonnet-5-5` atau dengan [prefiks regional](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids)
+  * [Claude di Amazon Bedrock (`bedrock-mantle`)](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), sebagai `anthropic.claude-sonnet-5-5` di region yang dicantumkan [kartu model AWS untuk Claude Sonnet 5.5](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-5.html) untuk endpoint tersebut
+  * [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), sebagai `claude-sonnet-5-5`
+
 * **Google Cloud:** [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), sebagai `claude-sonnet-5-5`, dan [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), sebagai `claude-sonnet-5-5`
+
 * **Microsoft Foundry:** [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry), sebagai `claude-sonnet-5-5`
 
 ## Migrasi dari Claude Sonnet 5

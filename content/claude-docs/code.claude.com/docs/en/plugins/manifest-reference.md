@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/manifest-reference
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 19e530135fb672dfdb8eb64e1c6b55aa7c5effa28b5256c3229107117932bb67
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 7b23d4eec809e10dc23a7c57eab48982a539a48fa5fd5b4fa8d83480cebf52df
 ---
 
 > ## Documentation Index
@@ -678,7 +678,7 @@ The `strict` field decides whether the entry may add components to a plugin that
 
 The entry either serves as the manifest, adds components to it, or conflicts with it:
 
-* **No `plugin.json`**: the entry is the manifest, regardless of `strict`. Entry `hooks` loads only in the inline object form. For a file path or array there, the `/plugin` **Errors** tab shows a `not yet supported in a marketplace entry` error
+* **No `plugin.json`**: the entry is the manifest, regardless of the `strict` field. Write the entry's `hooks` field as an inline object. If you write a file path or array instead, the `/plugin` **Errors** tab shows an error such as `not yet supported in a marketplace entry`
 * **`plugin.json` present, `strict` unset or `true`**: Claude Code loads the manifest and appends the entry's `commands`, `agents`, `skills`, `outputStyles`, and `themes` to it. For `hooks`, the entry's matchers for an event replace the manifest's matchers for that same event, and events only the manifest declares keep theirs
 * **`plugin.json` present, `strict: false`**: an entry that declares any of `commands`, `agents`, `skills`, `hooks`, `outputStyles`, or `themes` is a conflict, and the plugin fails to load with `Plugin <name> has conflicting manifests`
 

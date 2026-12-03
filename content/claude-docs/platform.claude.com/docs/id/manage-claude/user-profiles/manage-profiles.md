@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: adc391719aaa61397344165b6b39838b5430d710601c2580088f0254cce9cbfe
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 9db57cef029065d5bea8901cfa43c3e2df376adb7d80e50181fa040390a508f5
 ---
 
 ---
@@ -36,15 +36,13 @@ Ada dua cara untuk memeriksa:
 
 Respons daftar mungkin tidak berisi profil pengguna sama sekali atau berisi lebih sedikit profil pengguna daripada `limit` sebelum daftar berakhir, jadi terus minta halaman berikutnya hingga `next_page` bernilai `null`.
 
-Untuk mengetahui kapan sebuah tindakan dibuka atau berakhir, tampilkan daftar profil pengguna Anda secara berkala. Bandingkan `enforcement_status` dan `enforcement_actions` dengan apa yang Anda lihat terakhir kali. Jika sebuah profil pengguna keluar dari daftar, profil pengguna tersebut tidak memiliki tindakan terbuka atau telah dihapus. Jangan mengandalkan `updated_at` untuk mendeteksi perubahan, karena perubahan pada field-field ini tidak selalu memperbaruinya.
+Untuk mengetahui kapan sebuah tindakan dibuka atau berakhir, tampilkan daftar profil pengguna Anda secara berkala. Bandingkan `enforcement_status` dan `enforcement_actions` dengan apa yang Anda lihat terakhir kali. Jika sebuah profil pengguna keluar dari daftar, profil pengguna tersebut tidak menunjukkan tindakan terbuka atau telah dihapus.
 
 Anthropic tidak mengirimkan event webhook untuk perubahan ini.
 
 ### Baca field penegakan
 
-Setiap profil pengguna dalam respons pembuatan, pengambilan, pembaruan, atau daftar membawa dua field, `enforcement_status` dan `enforcement_actions`. Jika sebuah respons tidak memiliki satu pun dari keduanya, lihat [Jika field penegakan tidak ada](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#if-the-enforcement-fields-are-missing). Di Claude Platform on AWS, field-field tersebut tidak melaporkan tindakan (lihat [Jika Anda menggunakan Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#if-you-use-claude-platform-on-aws)).
-
-Anthropic yang menetapkan kedua field tersebut, sehingga jika permintaan pembuatan atau pembaruan menyertakan salah satunya, API mengembalikan `400`.
+Setiap profil pengguna dalam respons pembuatan, pengambilan, pembaruan, atau daftar membawa dua field, `enforcement_status` dan `enforcement_actions`.
 
 Contoh berikut menunjukkan kedua field ini pada profil pengguna yang diambil dan menghilangkan sebagian besar field lainnya:
 
@@ -68,13 +66,11 @@ Contoh berikut menunjukkan kedua field ini pada profil pengguna yang diambil dan
 
 `enforcement_status` merangkum tindakan yang terbuka dalam satu nilai:
 
-* `unrestricted`: Tidak ada tindakan yang terbuka.
-* `restricted`: Setidaknya satu tindakan terbuka dan tidak ada satu pun yang merupakan pemblokiran.
+* `unrestricted`: Profil pengguna tidak menunjukkan tindakan yang terbuka.
+* `restricted`: Setidaknya satu tindakan terbuka dan tidak ada satu pun yang merupakan pemblokiran. Jika sebuah pembatasan memiliki tanggal berakhir, Anda tidak perlu berhenti melayani pelanggan akhir. Pembatasan seperti itu mungkin hanya mencakup sebagian model.
 * `banned`: Sebuah pemblokiran sedang terbuka.
 
-`enforcement_status` terpisah dari `external_user_details.account_status`, yang mencatat keputusan Anda sendiri tentang akun tersebut.
-
-`enforcement_actions` mencantumkan tindakan yang terbuka dan kosong jika tidak ada. Sebuah tindakan keluar dari daftar setelah berakhir, jadi jika Anda memerlukan riwayat, simpan tindakan yang Anda baca. Setiap tindakan memiliki field berikut:
+`enforcement_actions` mencantumkan tindakan yang terbuka dan kosong jika tidak ada. Setiap tindakan memiliki field berikut:
 
 * `type`: `restriction` atau `ban`.
 * `id`: ID tindakan, yang diawali dengan `enac_`.
@@ -83,7 +79,11 @@ Contoh berikut menunjukkan kedua field ini pada profil pengguna yang diambil dan
 * `opened_at`: Kapan Anthropic membuka tindakan tersebut.
 * `expires_at`: Kapan tindakan tersebut berakhir dengan sendirinya. Nilainya `null` jika tindakan tersebut tidak memiliki tanggal berakhir.
 
-Anthropic dapat menambahkan nilai ke field-field ini, jadi pastikan kode Anda dapat menangani [nilai yang tidak dikenalinya](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#if-a-field-has-a-value-that-you-dont-recognize).
+Anthropic dapat menambahkan nilai ke field-field ini, jadi pastikan kode Anda dapat menangani [nilai yang tidak dikenalinya](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#if-a-field-has-a-value-that-you-dont-recognize). Sebuah tindakan keluar dari daftar `enforcement_actions` setelah berakhir, jadi jika Anda memerlukan riwayat, simpan tindakan yang Anda baca.
+
+Bahkan ketika `enforcement_status` bernilai `unrestricted`, Anthropic dapat menolak permintaan yang membawa ID profil pengguna tersebut karena alasan yang tidak ditunjukkan oleh field penegakan. Jika Anda bertanya kepada Anthropic tentang permintaan yang ditolak, sertakan [ID permintaan](https://platform.claude.com/docs/id/api/errors#request-id)-nya dan ID profil pengguna tersebut.
+
+Di Claude Platform on AWS, field penegakan tidak selalu melaporkan tindakan (lihat [Jika Anda menggunakan Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#if-you-use-claude-platform-on-aws)). Jika sebuah respons tidak memiliki `enforcement_status` maupun `enforcement_actions`, lihat [Jika field penegakan tidak ada](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#if-the-enforcement-fields-are-missing).
 
 ## Perbarui profil pengguna
 
@@ -93,21 +93,23 @@ Perbarui profil pengguna ketika detail atau status akun pelanggan akhir berubah,
 * Setiap field yang Anda kirim di [`external_user_details`](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#what-to-tell-anthropic-about-an-end-customer) menggantikan nilai yang tersimpan. Anda tidak dapat mengosongkan nilai, karena API menolak `null` dengan `400`.
 * `metadata` digabungkan per kunci. Kunci yang Anda kirim menimpa nilai yang tersimpan, string kosong menghapus kunci tersebut, dan kunci yang tidak Anda kirim tetap seperti semula.
 
-Contoh cURL di halaman ini mengirim token akses, seperti token [workload identity federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#authenticate-from-your-workload), dari `ANTHROPIC_AUTH_TOKEN`. Karena variabel tersebut lebih diutamakan daripada variabel lingkungan federasi dan profil federasi, tetapkan variabel itu hanya di shell tempat Anda menjalankan contoh-contoh tersebut.
-
 Contoh berikut menandai akun sebagai ditangguhkan dan menghapus kunci metadata `trial_cohort`:
 
 <CodeGroup>
-  ```bash cURL
-  curl "https://api.anthropic.com/v1/user_profiles/$PROFILE_ID" \
-    -H "Authorization: Bearer $ANTHROPIC_AUTH_TOKEN" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "content-type: application/json" \
-    -d '{
-      "external_user_details": {"account_status": "suspended"},
-      "metadata": {"trial_cohort": ""}
-    }'
-  ```
+  <CodeGroupItem>
+    Contoh ini dan contoh serupa lainnya di halaman ini mengirim token akses dari `ANTHROPIC_AUTH_TOKEN`, seperti token [workload identity federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#authenticate-from-your-workload). Tetapkan variabel tersebut hanya di shell tempat Anda menjalankannya. SDK dan CLI juga membacanya, dan variabel tersebut lebih diutamakan daripada variabel lingkungan federasi dan profil federasi.
+
+    ```bash cURL
+    curl "https://api.anthropic.com/v1/user_profiles/$PROFILE_ID" \
+      -H "Authorization: Bearer $ANTHROPIC_AUTH_TOKEN" \
+      -H "anthropic-version: 2026-10-21" \
+      -H "content-type: application/json" \
+      -d '{
+        "external_user_details": {"account_status": "suspended"},
+        "metadata": {"trial_cohort": ""}
+      }'
+    ```
+  </CodeGroupItem>
 
   ```bash CLI
   ant user-profiles update \
@@ -223,14 +225,16 @@ Contoh berikut menandai akun sebagai ditangguhkan dan menghapus kunci metadata `
   ```
 </CodeGroup>
 
+`enforcement_status` terpisah dari `external_user_details.account_status`, yang mencatat keputusan Anda sendiri tentang akun tersebut. Anthropic yang menetapkan `enforcement_status` dan `enforcement_actions`, sehingga jika permintaan pembuatan atau pembaruan menyertakan salah satu dari field tersebut, API mengembalikan `400`.
+
 ## Hapus profil pengguna
 
 [`DELETE /v1/user_profiles/{id}`](https://platform.claude.com/docs/id/api/user_profiles/delete) menghapus profil pengguna beserta detail yang Anda berikan untuknya, termasuk `name`, `external_user_details`, dan `metadata`. Operasi ini tidak menghapus catatan kepercayaan dan keamanan yang disimpan Anthropic tentang ID profil pengguna tersebut. Anda dapat menghapus profil pengguna di Claude API dan Claude Platform on AWS.
 
 Hapus profil pengguna ketika pelanggan akhir menutup akunnya atau meminta Anda menghapus datanya:
 
-* **Pelanggan pergi:** Berhentilah mengirim ID profil pengguna pada permintaan mereka, lalu hapus profil pengguna tersebut.
-* **Pelanggan tetap bersama Anda setelah permintaan penghapusan data:** Buat profil pengguna baru, alihkan permintaan mereka ke ID profil pengguna baru tersebut, lalu hapus profil pengguna yang lama.
+* **Pelanggan akhir pergi:** Berhentilah mengirim ID profil pengguna pada permintaan mereka, lalu hapus profil pengguna tersebut.
+* **Pelanggan akhir tetap bersama Anda setelah permintaan penghapusan data:** Buat profil pengguna baru, alihkan permintaan mereka ke ID profil pengguna baru tersebut, lalu hapus profil pengguna yang lama.
 
 Jika pelanggan tetap bersama Anda dan sebuah workspace memiliki profil pengguna lama yang dilampirkan, workspace tersebut menolak permintaan yang membawa ID baru. Sebelum Anda beralih, lihat [Jika workspace memiliki profil pengguna yang dilampirkan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-a-workspace-has-a-profile-attached).
 
@@ -334,6 +338,10 @@ Perlakukan nilai yang tidak Anda kenali sebagai berikut:
 | `enforcement_actions[].reason` | `unspecified` |
 | `enforcement_actions[].action` | `null` |
 
+### Jika Anda memeriksa `updated_at` untuk mendeteksi perubahan
+
+Jangan mengandalkan `updated_at` untuk mendeteksi perubahan, karena perubahan pada `enforcement_status` dan `enforcement_actions` tidak selalu memperbaruinya. Untuk mengetahui apa yang sebaiknya dibandingkan, lihat [Temukan profil pengguna yang memiliki tindakan terbuka](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#find-profiles-that-have-an-open-action).
+
 ### Jika field penegakan tidak ada
 
 Jika sebuah respons tidak memiliki `enforcement_status` maupun `enforcement_actions`, periksa header `anthropic-beta` pada permintaan. Beta `user-profiles-2026-09-04` dan beta profil pengguna mana pun yang lebih awal menghilangkan kedua field tersebut dan membuat filter daftar `enforcement_status[]` mengembalikan `400`. Hapus beta tersebut, tetapi pertahankan beta lainnya.
@@ -342,4 +350,4 @@ Dengan SDK atau CLI, panggil `client.user_profiles` (typescript: `client.userPro
 
 ### Jika Anda menggunakan Claude Platform on AWS
 
-Di [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), field penegakan tidak melaporkan tindakan: `enforcement_status` selalu `unrestricted`, dan `enforcement_actions` selalu kosong. Anthropic juga tidak menolak permintaan di sana karena adanya tindakan yang terbuka.
+Di [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), jangan mengandalkan field penegakan untuk melaporkan tindakan. Profil pengguna di sana dapat menunjukkan tindakan yang terbuka, atau dapat menunjukkan `unrestricted` dan `enforcement_actions` yang kosong meskipun ada tindakan yang terbuka.

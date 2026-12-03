@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/cli-hints
-fetched_at: 2026-10-24T02:19:09.817678Z
-sha256: 3ffe67731f851b2c1b3ed0bc4f4dcea4a1cdbccd675575840610e8f883c75c66
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 440eea747eb12314d2d2ceaa4025229c97155fc94f88846c0dfef2c3d2dc9e5a
 ---
 
 > ## Documentation Index
@@ -127,5 +127,5 @@ The dialog names the first word of the shell command Claude ran, so users can sp
 
 ## Next steps
 
-* [Publish and distribute a plugin](https://code.claude.com/docs/en/plugins/publish.md): the routes for distributing a plugin, including the official marketplace, which the hint requires
+* [Publish and distribute a plugin](https://code.claude.com/docs/en/plugins/publish.md): share a plugin through your own marketplace or Anthropic's directory
 * [Plugin commands reference](https://code.claude.com/docs/en/plugins/cli-reference.md#plugin-install): the shell command that installs the same plugin outside a session

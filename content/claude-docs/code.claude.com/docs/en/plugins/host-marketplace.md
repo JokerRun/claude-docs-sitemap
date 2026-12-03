@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/host-marketplace
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: c19bf146ea0cab4117f5cf4b4448996b19a0a0c37c44e49610b3711fc1e17f5c
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 835f3d435093816e6ab026e6aa3ce1015d2ef50ba134eb58f64b84c946b7a6f4
 ---
 
 > ## Documentation Index
@@ -93,7 +93,7 @@ ln -s ../../shared-plugin/skills/foo ./skills/foo
 
 ## Distribute through organization settings
 
-On a Team or Enterprise plan, you can also distribute the marketplace through [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory) on claude.ai instead of hosting it somewhere users add it themselves. Organization sync reads the repository through your organization's GitHub or GitLab connection on claude.ai, so your users' git credentials aren't involved.
+On a Team or Enterprise plan, you can also distribute the marketplace through [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=marketplaces), or the **Marketplaces** page in the newer layout. Organization sync reads the repository through your organization's GitHub or GitLab connection on claude.ai, so your users' git credentials aren't involved.
 
 Organization sync is stricter about the repository than `/plugin marketplace add` is:
 
@@ -120,7 +120,7 @@ Tell users what each protocol needs on their machine:
 
 For a GitHub Enterprise Server host, users need git access to that host from their machine. See [Plugin marketplaces on GHES](https://code.claude.com/docs/en/github-enterprise-server.md#plugin-marketplaces-on-ghes) for what each Claude Code surface needs to reach a GHES-hosted marketplace.
 
-If you distribute through [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=inventory) on claude.ai instead, your users' git credentials aren't involved. See [Distribute through organization settings](#distribute-through-organization-settings).
+If you [distribute through organization settings](#distribute-through-organization-settings) on claude.ai instead, your users' git credentials aren't involved.
 
 ### Serve users who have no git-host account
 
@@ -294,7 +294,7 @@ In your shell, run `claude plugin validate .` after editing the map. It rejects 
 
 ### Uninstall removed plugins from users' machines
 
-To uninstall a removed plugin from users' machines rather than leave a copy behind, set `"forceRemoveDeletedPlugins": true` at the top level of `marketplace.json`. Without the field, a removed plugin stays installed and reports `Plugin "<name>" not found in marketplace` when a session loads it. With it, Claude Code does the following at each session start:
+To uninstall a removed plugin from users' machines rather than leave a copy behind, set `"forceRemoveDeletedPlugins": true` at the top level of `marketplace.json`. After a user's copy of your marketplace [picks up your changes](#turn-on-auto-update), Claude Code does the following when it starts a session on that user's machine:
 
 1. Compares what users installed from your marketplace against the entries and the `renames` map, and treats any plugin that is neither listed nor renamed as removed.
 2. Uninstalls each removed plugin from the user, project, and local scopes. Plugins that only managed settings installed stay in place.

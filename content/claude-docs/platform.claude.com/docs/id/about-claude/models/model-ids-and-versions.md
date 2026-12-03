@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/models/model-ids-and-versions
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: b8a0445c805bed8f1dad898d13af263f9bd2039d20067c8664e4d382ad2c31e1
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 564d3c9c47ec8090e3291e8bd811f6b3dfe99c0120e584cf40d6477a42dadb14
 ---
 
 ---
@@ -39,7 +39,7 @@ Contohnya: `anthropic.claude-sonnet-4-6`, `anthropic.claude-sonnet-5`, `anthropi
 
 Claude Opus 4.6 adalah ID model Bedrock terakhir yang menyertakan sufiks `-v1` (`anthropic.claude-opus-4-6-v1`). Anthropic menghapus sufiks tersebut mulai dari Claude Sonnet 4.6.
 
-Di endpoint `bedrock-runtime`, model yang disajikan AWS melalui inferensi lintas wilayah, termasuk Claude Fable 5.2 dan Claude Mythos 5.2, menggunakan ID profil inferensi: ID model dasar dengan prefiks seperti `global.` atau `us.`, misalnya `global.anthropic.claude-fable-5-2`. Lihat [ID model API](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids).
+Di endpoint `bedrock-runtime`, berikan ID profil inferensi: ID model dasar dengan prefiks seperti `global.` atau `us.`, misalnya `global.anthropic.claude-opus-5-5`. Untuk prefiks setiap model, lihat bagian [ID model API](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids) di halaman Claude di Amazon Bedrock (`bedrock-runtime`).
 
 Di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) dan [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), formatnya sama dengan Claude API.
 

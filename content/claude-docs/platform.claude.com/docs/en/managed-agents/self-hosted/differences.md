@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/differences
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: bab0355f9e0057b7b5768b6b64e5f5f9c9f4eea1d05791ead9fb1eace8ac95fb
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: ec2612bd790adb3dcd8b4453f1409f1ce45c086a3e0e8007520dd54b6e4cd2e2
 ---
 
 ---
@@ -146,13 +146,17 @@ Your provider’s documentation says which models and regions support each featu
 
 ### Models that accept fast mode
 
-By default, the server’s model catalog lists four models as ones that accept fast mode: Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, and Claude Opus 4.6. On Claude Opus 4.6, the Claude API accepts the request but [runs it at standard speed](https://platform.claude.com/docs/en/build-with-claude/fast-mode#checking-which-speed-was-used). These values of `inference.provider` are exceptions:
+By default, the server’s model catalog lists three models as ones that accept fast mode: Claude Opus 5.5, Claude Opus 5, and Claude Opus 4.6. On Claude Opus 4.6, the Claude API accepts the request but [runs it at standard speed](https://platform.claude.com/docs/en/build-with-claude/fast-mode#checking-which-speed-was-used). These values of `inference.provider` are exceptions:
 
 * **`foundry`:** The catalog lists Claude Opus 5.5 alone.
 * **`gateway` with `format: vertex-raw-predict`:** The catalog lists no model.
 * **`vertex`:** The catalog lists no model, and no setting changes that.
 
 To change what the catalog lists, see [Model entries](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#model-entries).
+
+### Fast mode on Claude Opus 4.8
+
+The Claude API doesn’t accept [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) on Claude Opus 4.8. On release 0.16.0 or earlier, every turn of an agent or session saved with fast mode on this model ends with an error. A session [working toward an outcome](https://platform.claude.com/docs/en/managed-agents/define-outcomes) ends, and you can’t resume it. To fix this, [upgrade the server](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade) to the latest version.
 
 ## If you already run self-hosted sandboxes
 

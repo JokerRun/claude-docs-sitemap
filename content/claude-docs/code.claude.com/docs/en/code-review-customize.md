@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-review-customize
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 41fc62841b48af1f4c6019c2f53ac1b12767d148c0bb55066f3b237af6958fe4
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: e9c38a59452d7d24917a4d05044d2f8fa79074308f9bd4aec9b6b761d1680507
 ---
 
 > ## Documentation Index
@@ -55,7 +55,7 @@ Before you rely on a subdirectory file, protect your default branch and check [w
 
 ### When a subdirectory REVIEW\.md doesn't apply
 
-Code Review doesn't apply a `REVIEW.md` in or below a subdirectory with one of these names, whatever the subdirectory holds. A subdirectory name matches only as a whole, in any letter case and at any depth, so `Tests` matches and `integration-tests` doesn't:
+If a `REVIEW.md` is in or below a subdirectory named in this list, Code Review skips it. Each name matches a whole subdirectory name at any depth, ignoring case, so `Tests` matches and `integration-tests` doesn't:
 
 * **Tests**: `test`, `tests`, `__tests__`, `testdata`, `fixtures`, `__fixtures__`, `golden`, `corpus`, `snapshots`, `__snapshots__`
 * **Examples**: `example`, `examples`, `sample`, `samples`, `demo`, `demos`

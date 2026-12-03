@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/memory
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 94d4ed02f1998e6e0b63e707e37b488cf58d93ac07eae448e1e5a0b6a638b4c4
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: c9a0bf8cf37990625ad0a6d89e5a402d775e88455e531201caf563998e81875d
 ---
 
 > ## Documentation Index
@@ -592,7 +592,7 @@ These are the most common issues with CLAUDE.md and auto memory, along with step
 
 CLAUDE.md content is delivered as a user message after the system prompt, not as part of the system prompt itself. Claude reads it and tries to follow it, but there's no guarantee of strict compliance, especially for vague or conflicting instructions.
 
-To debug:
+These steps can help when Claude isn't following an instruction:
 
 * Run `/context all` and check the list under **Memory files** to verify the CLAUDE.md and CLAUDE.local.md files that should load at launch. If one is missing there, Claude can't see it. Use `/memory` to open and edit the files.
 * If an `Instruction file not loaded` notice appears, see [what it means and what to do about it](https://code.claude.com/docs/en/errors.md#instruction-file-not-loaded).

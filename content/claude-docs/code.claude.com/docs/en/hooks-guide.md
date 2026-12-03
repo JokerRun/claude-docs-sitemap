@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/hooks-guide
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: f478af24f8297c4f9f65caccc7fd95cb59277a60b2b9ffdf1eafce27dc23d899
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 7289f0a01294accc6071643f163904677da02969f8e64dd903d54f8802cc38d6
 ---
 
 > ## Documentation Index
@@ -859,7 +859,7 @@ The model's only job is to return its decision as JSON:
   * `PostToolUse`: by default the turn ends and the `reason` appears in the chat as a warning line. Set `continueOnBlock: true` to feed the `reason` back to Claude and continue the turn instead
   * `PostToolBatch`, `UserPromptSubmit`, and `UserPromptExpansion`: the turn ends and the `reason` appears in the chat as a warning line
 
-This example uses a `Stop` hook to ask the model whether all requested tasks are complete. If the model returns `"ok": false` because the condition isn't met yet, Claude keeps working and uses the `reason` as its next instruction:
+This example uses a `Stop` hook to ask the model whether all requested tasks are complete. If the model returns `"ok": false` because some requested tasks aren't complete yet, Claude receives the `reason` and keeps working:
 
 ```json theme={null}
 {

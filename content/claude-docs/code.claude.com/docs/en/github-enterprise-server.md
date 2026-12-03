@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/github-enterprise-server
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: e96d85c2fb28e33549c68472eaad230f14b03b940ac8009d2bc111ab73855bc0
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: cf48a67f0a2d653a5db380eea98314284148bfad2804760301125e1467e4d86c
 ---
 
 > ## Documentation Index
@@ -74,7 +74,7 @@ The manifest configures the GitHub App with the permissions and webhook events b
 | Checks | Read and write | Posting Code Review check runs |
 | Actions | Read | Reading CI status for auto-fix |
 | Commit statuses | Read | Reading CI status from providers that report commit statuses instead of check runs |
-| Repository hooks | Read and write | Creating a webhook on a plugin marketplace repository when **Sync automatically** is turned on for a marketplace in [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=marketplaces) |
+| Repository hooks | Read and write | Creating a webhook on a plugin marketplace repository when the **Sync automatically** setting is turned on for a marketplace in [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=marketplaces), or the **Marketplaces** page in the newer layout |
 | Metadata | Read | Required by GitHub for all apps |
 | Organization members | Read | Matching the Claude GitHub App on github.com, which uses it to check a connecting user's organization role when linking an installation |
 
@@ -230,7 +230,7 @@ If reviews or Anthropic-hosted cloud sessions time out, your GHES instance may n
 
 ### Connection test passes but a second test fails
 
-The second test connects to your GHES instance the way Anthropic-hosted cloud sessions do. Find your message to see whether to check your firewall or try again:
+The second test connects to your GHES instance the way Anthropic-hosted cloud sessions do. Whether to check your firewall or try again depends on the message:
 
 * **`Connection test passed, but a second test failed.`**: if your instance is behind a firewall, allow all of Anthropic's [outbound IP addresses](https://platform.claude.com/docs/en/api/ip-addresses#outbound-ip-addresses), because a connection test can pass even when your firewall blocks some of them. You can also try again in a few minutes.
 * **`Connection test passed, but a second test could not run.`**: try again in a few minutes.

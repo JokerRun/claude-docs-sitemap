@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: b8f46160fcb350fa5501e04278fd5b2319571659e8fa3474ca6978e098858c50
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 22ef7178646bae1420b5b4bdd04929e95c39f3b0bbad81d9cfb203ae02472fd4
 ---
 
 ---
@@ -39,7 +39,7 @@ For example: `anthropic.claude-sonnet-4-6`, `anthropic.claude-sonnet-5`, `anthro
 
 Claude Opus 4.6 is the last Bedrock model ID to include the `-v1` suffix (`anthropic.claude-opus-4-6-v1`). Anthropic dropped the suffix starting with Claude Sonnet 4.6.
 
-On the `bedrock-runtime` endpoint, models that AWS serves through cross-region inference, including Claude Fable 5.2 and Claude Mythos 5.2, take an inference profile ID: the base model ID with a prefix such as `global.` or `us.`, for example `global.anthropic.claude-fable-5-2`. See [API model IDs](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids).
+On the `bedrock-runtime` endpoint, pass an inference profile ID: the base model ID with a prefix such as `global.` or `us.`, for example `global.anthropic.claude-opus-5-5`. For each model’s prefixes, see the [API model IDs](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids) section of Claude on Amazon Bedrock (`bedrock-runtime`).
 
 On [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) and [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), the format matches the Claude API.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/events-and-streaming
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 30d9b4c0c60ac273688062b8c18843ddb29a7c68c70c4f91856b7d9477ac5a55
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 29b5d588c6a7bcf1ce6ac991462b53e608c13d540b21135cd5763d4b9b283fdb
 ---
 
 ---
@@ -17,7 +17,7 @@ featureMetadata:
   betaHeader: managed-agents-2026-04-01
   zdr:
     eligibility: not-eligible
-    note: Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them.
+    note: Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2

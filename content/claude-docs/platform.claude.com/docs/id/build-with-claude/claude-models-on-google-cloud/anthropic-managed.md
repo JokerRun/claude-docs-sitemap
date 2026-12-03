@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: e873e87ae91858ea636a3ce81bafdb7707b5dde72d5168b3aeaa7f1b34779ecd
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: e0a2d4d87728a24f062a56b46337a4225b1a4b92885304749ed8818850e3cfde
 ---
 
 ---
@@ -615,7 +615,9 @@ Untuk memeriksa model mana yang mendukung suatu fitur, lihat bagian **Ketersedia
 * [Vision (gambar)](https://platform.claude.com/docs/id/build-with-claude/vision)
 * [Pembatasan domain web](https://platform.claude.com/docs/id/managed-agents/tools-web-restrictions)
 * [Alat web fetch](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool)
+  * [Dynamic filtering](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool#dynamic-filtering)
 * [Alat pencarian web](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool)
+  * [Dynamic filtering](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool#dynamic-filtering)
 
 ### Claude Managed Agents
 

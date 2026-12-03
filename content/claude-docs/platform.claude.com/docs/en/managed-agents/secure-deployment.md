@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/secure-deployment
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: aeafd22dd47d57fbbe1b555e2fb3cebe3a7b021cd43bf5cd724a494985c0d739
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: c73bdf52a4bf74c4454b0d8fe9548a8c76918e32286d35bd556cf73ea4959169
 ---
 
 ---
@@ -17,7 +17,7 @@ featureMetadata:
   betaHeader: managed-agents-2026-04-01
   zdr:
     eligibility: not-eligible
-    note: Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them.
+    note: Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2

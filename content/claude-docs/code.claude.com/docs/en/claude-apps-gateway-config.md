@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-apps-gateway-config
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: e06a8c3f321062f7e1a17c1dcb513344e1ed007e6e9da7edbfe10739e78b5884
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 3ce641c423efcfad34b3a64e35f2d81d140f1d8f888de06fbcefa700f238a42b
 ---
 
 > ## Documentation Index
@@ -1687,11 +1687,7 @@ When the developer signs out, or signs in to a different gateway, exports to the
 
 #### When a destination fails
 
-The gateway doesn't buffer, retry, or store telemetry, so it drops an export that doesn't reach a destination rather than delivering it late. Each destination succeeds or fails on its own, and the exporting client receives a success response either way, so a failed delivery appears only in the gateway's log.
-
-After five consecutive failed deliveries to a destination, the gateway pauses forwarding to it in 30-second stretches, logging each pause, until a delivery succeeds. Any error response, timeout, or connection error counts as a failed delivery, except `400`, `413`, `415`, `422`, and `431`, which mean the collector refused that export's payload as malformed or too large.
-
-A refused payload neither advances nor resets the failure count: the gateway keeps forwarding to the destination and logs a warning naming it and the status, on the destination's first refusal and every hundredth after.
+The gateway doesn't buffer, retry, or store telemetry, so it drops an export that doesn't reach a destination. The gateway logs a warning when a destination fails, and the exporting client receives a success response either way.
 
 ### HTTP tuning
 

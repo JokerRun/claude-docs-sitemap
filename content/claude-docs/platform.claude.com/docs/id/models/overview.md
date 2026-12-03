@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/overview
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 13b8f7ee88540d7d67531dff45a4416036d1fa3c5fd01c51db9831494c927659
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 8b8939574a610419aca9454a8e18bd1eab4e9cdbd1d9c629b700753dfed668f8
 ---
 
 ---
@@ -96,7 +96,7 @@ Model yang lebih lama mungkin masih tersedia, tetapi jika memungkinkan, Anda seb
 | [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview) | 1M tokens | 128K tokens | $2 / MTok | $10 / MTok |
 | [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview) | 1M tokens | 128K tokens | $3 / MTok | $15 / MTok |
 | Claude Sonnet 4.5 ([retired, except on Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | 200K tokens | 64K tokens | $3 / MTok | $15 / MTok |
-| Claude Sonnet 4 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | 200K tokens | 64K tokens | $3 / MTok | $15 / MTok |
+| Claude Sonnet 4 ([retired, except on Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/about-claude/model-deprecations)) | 200K tokens | 64K tokens | $3 / MTok | $15 / MTok |
 | [Claude Haiku 4.5](https://platform.claude.com/docs/id/models/haiku-4-5/overview) | 200K tokens | 64K tokens | $1 / MTok | $5 / MTok |
 
 * **MTok:** Million tokens. $5 / MTok is $5 for every million tokens.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/files
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 83e83f347594ec5c24532a7905881df6aec9820c8f325f9fa7fc36425641f4f6
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 5076e31cbb42b896672caae863ec3c91e0104fa74b6d46e67fa59f5ba82e1325
 ---
 
 ---
@@ -478,7 +478,7 @@ The following examples read a text file and send its contents as plain text:
 
 <CodeGroup>
   ```bash cURL
-  # Encode the file's text as a JSON string so that quotes and line breaks are safe
+  # Encode the text of the file as a JSON string so that quotes and line breaks are safe
   TEXT_JSON=$(jq -Rs . document.txt)
 
   curl https://api.anthropic.com/v1/messages \
@@ -1043,7 +1043,7 @@ Deleting an expired file with `DELETE /v1/files/{file_id}` removes its metadata 
 
 Where you audit Files API requests depends on how you make them.
 
-When the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) is on for your organization, its [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) records these operations made with a Claude API key or from the Claude Console:
+When your organization’s [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) is on, its [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) records these operations from the Claude Console, a [CLI sign-in](https://platform.claude.com/docs/en/manage-claude/authentication#sign-in-with-the-cli), or a [Developer API key](https://platform.claude.com/docs/en/manage-claude/api-keys):
 
 | Operation | Request | Activity type |
 | ----- | ----- | ----- |

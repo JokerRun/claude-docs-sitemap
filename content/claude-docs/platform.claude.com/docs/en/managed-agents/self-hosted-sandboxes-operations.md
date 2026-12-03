@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-operations
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: f258d604d2bdd706d7f874edd5986dca2c108907d6a0acbfa2096ac6171fba00
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 0fc644dd8558adea3198a50bd3248c1fb6f5a8d85d0c950f920ac75da05350ee
 ---
 
 ---
@@ -17,7 +17,7 @@ featureMetadata:
   betaHeader: managed-agents-2026-04-01
   zdr:
     eligibility: not-eligible
-    note: Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them.
+    note: Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -191,7 +191,7 @@ For the credentials that replace the organization API key and the environment ke
 
 Use `POST /v1/environments/{environment_id}/work/{work_id}/stop` (python, typescript, ruby: `client.beta.environments.work.stop()`; go, csharp: `client.Beta.Environments.Work.Stop()`; java: `client.beta().environments().work().stop()`; php: `$client->beta->environments->work->stop()`; cli: `ant beta:environments:work stop`) to ask the worker handling a specific session to shut it down.
 
-By default the work item moves to `stopping`. The worker detects this on its next lease heartbeat, cancels the session’s in-flight tool call, and confirms the shutdown. The work item then becomes `stopped`. A Python SDK worker instead lets the in-flight tool call complete first, which can take up to 2.5 minutes.
+By default, the work item moves to `stopping`. The worker detects this on its next lease heartbeat, cancels the session’s in-flight tool calls, and confirms the shutdown. The work item then becomes `stopped`. A Python SDK worker can’t cancel a synchronous custom tool (one defined with `@beta_tool`). It first waits up to 150 seconds in total for such calls to finish. Then, it leaves any unfinished tool running and posts an error result for its call.
 
 Pass `force: true` (python: `force=True`; csharp: `Force = true`; go: `BetaSelfHostedWorkStopRequest: anthropic.BetaSelfHostedWorkStopRequestParam{Force: anthropic.Bool(true)}`; java: `.force(true)`; cli: `--force`) to mark the work item `stopped` immediately instead of waiting for the worker’s confirmation. A forced stop doesn’t end an in-flight tool call any sooner, because the worker still detects the stop on its next heartbeat.
 
@@ -390,6 +390,6 @@ Without a timeout on the MCP client, a hung call to a [wrapped MCP server](https
 
 | SDK | Backstop | Fires after |
 | ----- | ----- | ----- |
-| Python | The worker’s own tool call limit | About 2.5 minutes |
+| Python | The worker’s tool call limit | 325 seconds |
 | TypeScript | The MCP SDK’s default request timeout | About a minute |
-| Go | The worker cancels a tool call that outlives its default limit | 120 seconds |
+| Go | The worker’s tool call limit | 325 seconds |

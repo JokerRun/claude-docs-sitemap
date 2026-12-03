@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 5236a776317b42d54a3e959a925f2d0722517122f572093a56b70208354f0b80
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 80f916ebacdb2a9e179490bdf59d14ecef9a49a55944ace26a41d3848008bbb1
 ---
 
 ---
@@ -21,7 +21,7 @@ Di Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, kedua [jen
 
 ## Jika Anda menggunakan Amazon Bedrock
 
-* **Tempat Anda membuat profil pengguna:** Di organisasi di Claude API. Organisasi di Claude Platform on AWS juga dapat digunakan, tetapi profil penggunanya [tidak melaporkan pembatasan atau pemblokiran](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#claude-platform-on-aws).
+* **Tempat Anda membuat profil pengguna:** Di organisasi di Claude API, kecuali jika Anda [membuatnya di Claude Platform on AWS sebagai gantinya](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#if-you-create-profiles-on-claude-platform-on-aws).
 * **Apa yang Anda tautkan terlebih dahulu:** Setiap akun AWS yang mengirim permintaan dengan ID profil pengguna ke Amazon Bedrock. Tautkan masing-masing ke organisasi tempat Anda membuat profil pengguna. Untuk langkah-langkahnya, lihat [Menautkan akun AWS atau proyek Google Cloud](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal#link-an-aws-account-or-google-cloud-project). Anda tidak perlu menautkan akun yang hanya Anda gunakan untuk penggunaan Anda sendiri.
 * **Tempat ID dikirim:** Di field `user_profile_id` pada tingkat teratas body permintaan, bukan di header `anthropic-user-profile-id`. Kirim ID tersebut hanya pada [permintaan yang dapat membawa ID profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#amazon-bedrock-models). Lihat [Cara setiap platform memeriksa ID](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#how-each-platform-checks-the-id).
 
@@ -54,7 +54,7 @@ Berikut adalah tempat ID berada di body `bedrock-mantle`. Untuk body `bedrock-ru
 
 Cara ID dimasukkan ke body bergantung pada cara Anda memanggil Amazon Bedrock:
 
-* **Klien SDK standar:** Jangan kirim ID profil pengguna ke Amazon Bedrock melalui klien yang Anda gunakan untuk Claude API. Klien tersebut menempatkan ID di header, apa pun base URL yang Anda berikan kepadanya.
+* **Klien SDK untuk Claude API:** Jangan kirim ID profil pengguna ke Amazon Bedrock melalui klien ini. Klien ini menempatkan ID di header, apa pun base URL yang Anda berikan kepadanya.
 * **Klien SDK untuk `bedrock-mantle`:** Gunakan versi terbaru [klien `bedrock-mantle`](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#install-an-sdk), yang Anda buat dengan `AnthropicBedrockMantle` (csharp: `AnthropicBedrockMantleClient`; go: `bedrock.NewMantleClient()`; java: `BedrockMantleBackend`; php: `MantleClient`; ruby: `Anthropic::BedrockMantleClient`). Teruskan ID di [argumen profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#attribute-each-request) milik SDK, dan klien akan menempatkannya di body.
 * **Klien SDK untuk `bedrock-runtime`:** Jika Anda memanggil `InvokeModel` melalui `AnthropicBedrock` (csharp: `AnthropicBedrockClient`; go: `bedrock.WithLoadDefaultConfig()`; java: `BedrockBackend`; php: `Bedrock\Client`; ruby: `Anthropic::BedrockClient`), [versi terbaru SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/overview#latest-versions) akan menempatkan [argumen profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#attribute-each-request) di body permintaan untuk Anda. Versi sebelumnya tidak melakukannya, sehingga kecuali jika Anda sendiri yang menambahkan ID tersebut, permintaan tersebut tidak diatribusikan. Di TypeScript dan C#, versi yang diperhitungkan adalah versi paket Bedrock, yaitu `@anthropic-ai/bedrock-sdk` atau `Anthropic.Bedrock`. Untuk model bernomor 4.6 atau lebih rendah, atau untuk menambahkan ID dengan versi sebelumnya, lihat [Jika Anda menggunakan SDK versi sebelumnya di `bedrock-runtime`](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#if-you-use-an-earlier-sdk-on-bedrock-runtime).
 * **`InvokeModel` yang dipanggil langsung:** Letakkan ID model di URL permintaan (`modelId` di AWS SDK) alih-alih di body. Body juga memerlukan field `anthropic_version`, seperti `"anthropic_version": "bedrock-2023-05-31"`.
@@ -66,7 +66,7 @@ Jika Anda memulai dari contoh di [Membuat permintaan](https://platform.claude.co
 * **Tempat Anda membuat profil pengguna:** Di organisasi Anda di [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), menggunakan base URL dan autentikasi platform tersebut. Principal yang memanggil memerlukan [tindakan IAM profil pengguna](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#user-profiles).
 * **Apa yang Anda tautkan terlebih dahulu:** Tidak ada, jika Anda membuat profil pengguna di organisasi ini. Jika organisasi lain yang membuatnya, lihat [Jika permintaan mengembalikan `400`](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-a-request-returns-a-400).
 * **Tempat ID dikirim:** Di header `anthropic-user-profile-id`, yang ditetapkan oleh [argumen profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#attribute-each-request) milik SDK.
-* **Pembatasan dan pemblokiran:** Tidak dilaporkan. Untuk apa yang ditampilkan field penegakan sebagai gantinya, lihat [Mengelola profil pengguna di Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#if-you-use-claude-platform-on-aws).
+* **Pembatasan dan pemblokiran:** Field penegakan tidak selalu melaporkannya. Untuk apa yang ditampilkan field ini, lihat [Mengelola profil pengguna di Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#if-you-use-claude-platform-on-aws).
 
 ## Jika Anda menggunakan Claude Models on Google Cloud (Anthropic managed)
 
@@ -76,7 +76,7 @@ Jika Anda memulai dari contoh di [Membuat permintaan](https://platform.claude.co
 
 ## Jika Anda menggunakan Claude Models on Google Cloud (Google managed)
 
-* **Tempat Anda membuat profil pengguna:** Di organisasi di Claude API. Organisasi di Claude Platform on AWS juga dapat digunakan, tetapi profil penggunanya [tidak melaporkan pembatasan atau pemblokiran](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#claude-platform-on-aws).
+* **Tempat Anda membuat profil pengguna:** Di organisasi di Claude API, kecuali jika Anda [membuatnya di Claude Platform on AWS sebagai gantinya](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#if-you-create-profiles-on-claude-platform-on-aws).
 * **Apa yang Anda tautkan terlebih dahulu:** Setiap proyek Google Cloud yang mengirim permintaan dengan ID profil pengguna ke [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed). Tautkan masing-masing ke organisasi tempat Anda membuat profil pengguna. Untuk langkah-langkahnya, lihat [Menautkan akun AWS atau proyek Google Cloud](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal#link-an-aws-account-or-google-cloud-project). Anda tidak perlu menautkan proyek yang hanya Anda gunakan untuk penggunaan Anda sendiri.
 * **Tempat ID dikirim:** Di header `anthropic-user-profile-id`, bukan di body permintaan. Lihat [Cara setiap platform memeriksa ID](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#how-each-platform-checks-the-id).
 
@@ -91,6 +91,10 @@ Detail berikut berlaku untuk deployment [Claude di Microsoft Foundry](https://pl
 * **Tempat ID dikirim:** Di header `anthropic-user-profile-id`, setelah penautan tersedia. Sampai saat itu, permintaan yang membawa ID profil pengguna dari organisasi Claude API Anda mengembalikan `400`.
 
 ## Aturan dan kasus khusus
+
+### Jika Anda membuat profil pengguna di Claude Platform on AWS untuk platform lain
+
+Di Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, Anda dapat membuat profil pengguna di organisasi di Claude Platform on AWS alih-alih di organisasi di Claude API. Namun, profil pengguna di Claude Platform on AWS [tidak selalu melaporkan pembatasan atau pemblokiran](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#claude-platform-on-aws).
 
 ### Jika Anda menggunakan SDK versi sebelumnya di `bedrock-runtime`
 

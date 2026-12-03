@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/custom-tools
-fetched_at: 2026-11-20T02:13:34.557439Z
-sha256: b07693fa054e2dfa05152f984f16332c405b2cba4c21f6318b5de68348eeb640
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 40608c8ab50d134103a2f6f5679a65357c84eb3c9f2c81f1389d28daaabb17a9
 ---
 
 > ## Documentation Index
@@ -181,7 +181,6 @@ async def main():
         prompt="What's the temperature in San Francisco?",
         options=options,
     ):
-        # ResultMessage is the final message after all tool calls complete
         if isinstance(message, ResultMessage) and message.subtype == "success":
             print(message.result)
 
@@ -199,7 +198,6 @@ for await (const message of query({
     allowedTools: ["mcp__weather__get_temperature"]
   }
 })) {
-  // "result" is the final message after all tool calls complete
   if (message.type === "result" && message.subtype === "success") {
     console.log(message.result);
   }

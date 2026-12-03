@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/token-counting
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 0045a9a336a6401b2f13cd6c0be0213f2d573377c76e428aa0862d695317615c
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 08c8a548ac725fff695a2f08786ef5c3c2285115d91b8804b544dd23b9a7d4fd
 ---
 
 ---
@@ -36,7 +36,9 @@ featureMetadata:
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock: stable
-    Amazon Bedrock (bedrock-runtime): stable
+    Amazon Bedrock (bedrock-runtime):
+      availability: stable
+      note: Melalui API `CountTokens` Amazon Bedrock.
     Claude Platform on AWS: stable
     Claude Models on Google Cloud (Anthropic managed): stable
     Claude Models on Google Cloud (Google managed): stable
@@ -73,7 +75,7 @@ Kirim gambar dan PDF sebagai base64 untuk menghitungnya. Untuk permintaan yang m
 
 ### Model yang didukung
 
-Semua [model aktif](https://platform.claude.com/docs/id/models/overview) mendukung penghitungan token.
+Semua [model aktif](https://platform.claude.com/docs/id/models/overview) mendukung penghitungan token di Claude API. Untuk platform cloud, lihat [Ketersediaan penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting#feature-availability).
 
 <Note>
   Model Claude 4.7 dan yang lebih baru serta Claude Mythos Preview menggunakan tokenizer yang lebih baru. Teks input yang sama menghasilkan sekitar 30 persen lebih banyak token dibandingkan model sebelumnya. Peningkatan pastinya bergantung pada konten dan bentuk beban kerja. Hitung ulang prompt terhadap model yang Anda rencanakan untuk digunakan daripada menggunakan kembali jumlah yang diukur terhadap model sebelumnya.
@@ -1197,7 +1199,7 @@ Blok gambar tersemat yang menetapkan [`"oversized_image": "error"`](https://plat
 
   ```python Python
   import base64
-  import anthropic
+  # ...
 
   client = anthropic.Anthropic()
 
@@ -1491,7 +1493,7 @@ Jika Anda memerlukan batas yang lebih tinggi, lihat [Meminta batas yang lebih ti
 
 ## Ketersediaan
 
-Penghitungan token tersedia di semua model dan layak untuk retensi data nol dan kesiapan HIPAA.
+Penghitungan token tersedia di model tertentu dan layak untuk retensi data nol dan kesiapan HIPAA.
 
 ### Dukungan API
 
@@ -1499,9 +1501,12 @@ Penghitungan token tersedia di semua model dan layak untuk retensi data nol dan 
 
 * Ketersediaan: Tersedia
 
-| Status | Model |
-| ----- | ----- |
-| Tersedia | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| Status | Platform cloud | Model |
+| ----- | ----- | ----- |
+| Tersedia | Claude API, [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| Tersedia<sup>1</sup> | [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy) | [Claude Haiku 4.5](https://platform.claude.com/docs/id/models/haiku-4-5/overview), [Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview), [Claude Opus 4.5](https://platform.claude.com/docs/id/models/opus-4-5/overview) |
+
+1. Melalui API `CountTokens` Amazon Bedrock.
 
 #### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/fast-mode
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 80fbc73f929a1d413ef0d0a87a299b6688ef493da5bd72fa857c9697b16d418b
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 4d6338df8c85705af0f4d885d83662045bafe371dbde5a9b912e453b5969431f
 ---
 
 > ## Documentation Index
@@ -226,7 +226,7 @@ In both cases, set `CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK=1`, which skips the che
 
 > [!NOTE]
 >
-> The skip variables change only the client-side check. When your organization has fast mode disabled, the API rejects fast mode requests whether or not they're set. Claude Code then retries the request at standard speed, turns fast mode off, and `/fast` reports that your organization has disabled fast mode.
+> The `CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK` and `CLAUDE_CODE_SKIP_FAST_MODE_NETWORK_ERRORS` variables change only the client-side availability check. If the API rejects a fast mode request because your organization has fast mode disabled, Claude Code retries the request at standard speed and turns fast mode off. `/fast` then reports that your organization has disabled fast mode.
 
 ### Require per-session opt-in
 

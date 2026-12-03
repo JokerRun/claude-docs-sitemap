@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/overview
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 5ce74eb435ed412ae99c230dbea78c0e1d34600e5d23247e845405f1d8d218e2
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 76bf23b85fec77f7d543cc3d2eb5c89e4c6065c71d4b250ded096c2841952eba
 ---
 
 ---
@@ -81,7 +81,9 @@ Features of the Claude Platform that work across its APIs. Each feature’s page
 | [Vision (images)](https://platform.claude.com/docs/en/build-with-claude/vision) | Claude can read and analyze images that you send to it. |
 | [Web domain restrictions](https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions) | Lists of allowed or blocked domains that control which sites the web search and web fetch tools can reach. |
 | [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool) | A server tool that lets Claude get the full content of web pages and PDF documents at given URLs. |
+| ↳ [Dynamic filtering](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool#dynamic-filtering) | Claude writes and runs code that filters fetched content before it reaches the context window. |
 | [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) | A server tool that lets Claude search the web for current information. |
+| ↳ [Dynamic filtering](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool#dynamic-filtering) | Claude writes and runs code that filters search results before they reach the context window. |
 
 ## Messages API features
 

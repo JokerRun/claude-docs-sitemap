@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/hosting
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 5e298625f8918366ec9d8bdc650da6a8692d297afc7fa43bb4426bbe6103f21d
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 3e842678b2a756f917cfbcfeef079f79350398b83d2001d3cd4faf364aebecdb
 ---
 
 > ## Documentation Index
@@ -276,7 +276,7 @@ Anthropic token cost typically dominates container infrastructure cost by an ord
 
 Default SDK behavior reads settings and `CLAUDE.md` memory files from the filesystem. In a shared container that serves multiple tenants, those files can leak one tenant's context into another tenant's session.
 
-To isolate tenants inside a shared container:
+To isolate tenants inside a shared container, do the following:
 
 * Pass `settingSources: []` in TypeScript or `setting_sources=[]` in Python to skip user, project, and local settings.
 * Set `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` in `env`. [Auto memory](https://code.claude.com/docs/en/memory.md#auto-memory) at `~/.claude/projects/<project>/memory/` loads into the system prompt regardless of `settingSources`. See [What settingSources does not control](https://code.claude.com/docs/en/agent-sdk/claude-code-features.md#what-settingsources-does-not-control) for the other inputs that load unconditionally.

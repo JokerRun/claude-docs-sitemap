@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/approvals-setup
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: f56b666a558b50c22eea17c554a2141a94b1b03ce2e8f318b54de6ff28010422
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 23197b46ecba7d1c54f2d40ab779c7b2fb45999c068b20b4347a8181357a82d8
 ---
 
 > ## Documentation Index
@@ -17,7 +17,7 @@ sha256: f56b666a558b50c22eea17c554a2141a94b1b03ce2e8f318b54de6ff28010422
 
 ## Prerequisites
 
-Setting up and enforcing Approvals takes each of these:
+To set up and enforce Approvals, you need:
 
 * A Claude organization that [qualifies](https://code.claude.com/docs/en/approvals.md#availability), with [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) to pay for the model runs that a policy starts
 * The [Claude GitHub App](https://github.com/apps/claude), installed on the repository and [linked to your Claude organization](https://code.claude.com/docs/en/admin-setup.md#connected-github-accounts)
@@ -99,7 +99,7 @@ Merge when Claude comments that it "found the policy file in this change valid".
 
 **3. Open another pull request**
 
-Open one into the default branch that isn't a draft. A **Claude Approvals** check appears with a title that starts **(observe mode)**.
+Open a non-draft pull request into the default branch. A **Claude Approvals** check appears with a title that starts **(observe mode)**.
 
 If nothing appears, see [No Claude Approvals check appeared](https://code.claude.com/docs/en/approvals-troubleshooting.md#no-claude-approvals-check-appeared).
 

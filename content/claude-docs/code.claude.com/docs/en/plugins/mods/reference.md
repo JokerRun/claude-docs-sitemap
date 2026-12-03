@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/mods/reference
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 9e6c46ca27005b77753740e33df94d578f59300fe6dbc4e8f049b748a7b74156
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 39016ab4e42e5361f956fbac4eb095dd90249f7b64ba34e14e3638937c283b6c
 ---
 
 > ## Documentation Index
@@ -190,6 +190,7 @@ Hooks and mods API calls run under time and size limits. Claude Code skips a hoo
 | Limit | Value |
 | :- | :- |
 | A hook's own execution time for one event, not counting time inside `next` or a mods API call other than `$.clock.sleep` | 10 seconds, or 50 milliseconds for a `prompt.edit` hook |
+| Combined execution time of all `ui.key` hooks for one key press, mods API calls included | 50 milliseconds. The `ui.key` event requires Claude Code v2.1.333 or later. |
 | A `.catch` handler's execution time | 1 second |
 | Time a `ui.render` or `plugin.register` hook waits on mods API calls for one event | 30 seconds for `ui.render`. 10 seconds for `plugin.register`, not counting `$.ui.ask`. The `ui.render` limit and the `$.ui.ask` exemption require Claude Code v2.1.326 or later. |
 | All `session.end` hooks together | As long as the [SessionEnd hook budget](https://code.claude.com/docs/en/hooks.md#sessionend-input), 1.5 seconds unless you change it, counted from when your settings `SessionEnd` hooks finish |

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts
-fetched_at: 2026-11-17T02:14:14.952467Z
-sha256: 34d99ce0a9340cdc69bb3a7447e8cd359719eb03d1419675c49c388772fa8f2c
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: d374e71289b3ad67fc9a7230f89e8d12898ca3d5d3c7246851c0ba3f7eada623
 ---
 
 > ## Documentation Index
@@ -333,9 +333,11 @@ In the TypeScript SDK, you can pass a custom prompt as an array of strings inste
 
 > [!NOTE]
 >
-> Claude Code splits the prompt only when it calls the Claude API directly or runs on [Claude Platform on AWS](https://code.claude.com/docs/en/claude-platform-on-aws.md). In every other configuration, such as Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry, or an [LLM gateway](https://code.claude.com/docs/en/llm-gateway-connect.md), it sends the whole prompt as one block, the same as passing one string. The same happens whenever you set [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](https://code.claude.com/docs/en/llm-gateway-protocol#disable-pre-release-capabilities).
+> Outside the Claude API and [Claude Platform on AWS](https://code.claude.com/docs/en/claude-platform-on-aws.md), such as on Amazon Bedrock or an [LLM gateway](https://code.claude.com/docs/en/llm-gateway-connect.md), splitting the prompt requires Claude Code v2.1.334 or later. You also need v2.1.334 or later when pre-release capabilities are off, such as after you set [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](https://code.claude.com/docs/en/llm-gateway-protocol#disable-pre-release-capabilities). The TypeScript Agent SDK bundles Claude Code v2.1.334 or later from v0.3.334.
 
-To split the prompt, import `SYSTEM_PROMPT_DYNAMIC_BOUNDARY` from `@anthropic-ai/claude-agent-sdk` and pass it as its own array element between the two parts. The SDK sends the strings before the marker as one text block and the strings after it as a second block, each with its own cache breakpoint. In the example below, a support agent loads its triage instructions from a file and receives details about one ticket on each request, so the instructions stay cached while the ticket details change:
+To split the prompt, import `SYSTEM_PROMPT_DYNAMIC_BOUNDARY` from `@anthropic-ai/claude-agent-sdk` and pass it as its own array element between the static part and the per-request part. The SDK sends the strings before the marker as one text block and the strings after it as a second block, each with its own cache breakpoint.
+
+In the example below, a support agent loads its triage instructions from a file and receives details about one ticket on each request:
 
 ```typescript TypeScript theme={null}
 import { readFile } from "node:fs/promises";

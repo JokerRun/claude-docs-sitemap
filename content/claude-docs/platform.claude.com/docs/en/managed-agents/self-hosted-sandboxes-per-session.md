@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-per-session
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 51f7996b82d468e827bc1fac838d162c870eb2487aaa2e6bbd25c07f11a7fdb6
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 976899adda8a7134725424d60f40a32dc3c52bd13dd206d67e3cf27eee40f9bd
 ---
 
 ---
@@ -17,7 +17,7 @@ featureMetadata:
   betaHeader: managed-agents-2026-04-01
   zdr:
     eligibility: not-eligible
-    note: Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them.
+    note: Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2

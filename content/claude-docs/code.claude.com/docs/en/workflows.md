@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/workflows
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: c9c492efe2a00956c94c8237803b91734e79dc866b604c86c215e9bc25cad83d
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 3e2dd128db042b9d25a8228ddaca63ca4558ecf6d5f562c21248c030f2fcc906
 ---
 
 > ## Documentation Index
@@ -372,7 +372,7 @@ The runtime applies the following constraints:
 | Up to 16 concurrent agents by default, fewer when Claude Code has fewer CPUs available, including inside a CPU-limited container. To change the limit, set [`CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS`](https://code.claude.com/docs/en/env-vars#variables) to a value from 1 to 256, which requires Claude Code v2.1.269 or later | Bounds local resource use |
 | In a fan-out, agents that share the first agent's prompt-cache prefix start up to 5 seconds after it by default | All but the first read the [prefix the first agent cached](#prompt-caching-in-a-fan-out) instead of each processing it uncached |
 | Up to 4,096 items in a single `parallel()` or `pipeline()` call: the runtime rejects a longer list with an error | A silent cap would drop part of the workload without telling the script |
-| 1,000 agents total per run | Prevents runaway loops |
+| 1,000 `agent()` calls per run | Prevents runaway loops |
 
 ## Manage runs
 
@@ -441,7 +441,7 @@ An agent restarts at most five times, counting any restart you ask for with `r`.
 * `agent lost its reply on all 6 attempts`: every attempt's response stream went silent and Claude Code gave up waiting on it. Lengthening the stall window doesn't help, since a [streaming idle watchdog](https://code.claude.com/docs/en/network-config.md#streaming-idle-watchdogs) ended the response first and `CLAUDE_STREAM_IDLE_TIMEOUT_MS` sets that watchdog's timeout
 * `agent abandoned after 6 attempts`: the attempts ended in different ways, which the error lists in order
 
-To give an agent more time to produce output before the window ends:
+You can give one agent or every agent more time to produce output before the window ends:
 
 * **One agent**: pass `stallMs` in milliseconds on its `agent()` call, such as `agent(prompt, { stallMs: 1800000 })` for 30 minutes
 * **Every agent**: set [`CLAUDE_ASYNC_AGENT_STALL_TIMEOUT_MS`](https://code.claude.com/docs/en/env-vars#variables), which also applies to subagents outside workflows
@@ -468,7 +468,7 @@ The warning is advisory: it doesn't pause or limit the run. Two settings change 
 
 Claude Code picks each workflow agent's model in the same [order it uses for subagents](https://code.claude.com/docs/en/sub-agents.md#choose-a-model). A model the script names for a stage counts as the per-invocation model in that order. When nothing else assigns one, the agent runs on your session's model.
 
-To control the model cost:
+You can control the model cost in the following ways:
 
 * Check `/model` before a large run if you usually switch to a smaller model for routine work
 * Ask Claude to use a smaller model for stages that don't need the strongest one when you describe the task
@@ -498,7 +498,7 @@ Changes take effect on the next prompt. The [runtime agent caps](#behavior-and-l
 
 Workflows are available in the CLI, the Desktop app, the IDE extensions, [non-interactive mode](https://code.claude.com/docs/en/headless.md) with `claude -p`, and the [Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview.md). The same disable settings apply on every surface.
 
-To turn workflows off for yourself:
+You can turn workflows off for yourself in `/config`, in your settings, or with an environment variable:
 
 * Toggle Dynamic workflows off in `/config`. Persists across sessions.
 * Set `"disableWorkflows": true` in `~/.claude/settings.json`. Persists across sessions.

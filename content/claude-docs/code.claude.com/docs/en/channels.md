@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/channels
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 3ac820d016bcdc7def2479644336235e57a1e8dc0465950533b92ff345752694
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 4b9b0056966a0d7aabcc2ef35c0c83a3ec1702e87028708efeb34ba79bdc2c28
 ---
 
 > ## Documentation Index
@@ -86,7 +86,7 @@ Each supported channel is a plugin that requires [Bun](https://bun.sh). For a ha
 > /telegram:access pair <code>
 > ```
 >
-> Then lock down access so only your account can send messages:
+> Then lock down access so only your account can send direct messages:
 >
 > ```
 > /telegram:access policy allowlist
@@ -165,7 +165,7 @@ Each supported channel is a plugin that requires [Bun](https://bun.sh). For a ha
 > /discord:access pair <code>
 > ```
 >
-> Then lock down access so only your account can send messages:
+> Then lock down access so only your account can send direct messages:
 >
 > ```
 > /discord:access policy allowlist

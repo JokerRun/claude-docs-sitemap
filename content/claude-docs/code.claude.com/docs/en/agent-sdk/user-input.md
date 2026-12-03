@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/user-input
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 2511caac61389af0855eea952f93a361592db16b052cebfbd878299ded3fa04a
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 082a1c1dd1b03ddac3c22713c4a009332839a5335abf6872d39d14c8d4243a38
 ---
 
 > ## Documentation Index
@@ -625,10 +625,7 @@ For multi-select questions, pass an array of labels or join them with `", "`. Fo
 
 #### Support free-text input
 
-Claude's predefined options won't always cover what users want. To let users type their own answer:
-
-* Display an additional "Other" choice after Claude's options that accepts text input
-* Use the user's custom text as the answer value (not the word "Other")
+Claude's predefined options won't always cover what users want. To let users type their own answer, display an additional "Other" choice after Claude's options that accepts text input. Use the user's custom text as the answer value (not the word "Other").
 
 See the [complete example](#complete-example) below for a full implementation.
 

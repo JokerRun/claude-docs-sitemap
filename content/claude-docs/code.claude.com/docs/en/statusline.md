@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/statusline
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 6269d7c4672009123dc633035201d37f8403f84d67ff28f18c1d322eddeec43c
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: a2a6afbd8ab716521482cdb131a72eea6def318a98ad79ac01eade6873dfc75c
 ---
 
 > ## Documentation Index
@@ -174,7 +174,7 @@ To fit your status line to the terminal, read the size that Claude Code passes t
 
 To keep a line from being cut off with `…`, make it at least four columns narrower than the terminal. Those four columns leave room for the spacing Claude Code adds on each side.
 
-This Bash example calculates the widest your output can be:
+This Bash example subtracts those four columns from the terminal width:
 
 ```bash theme={null}
 max_width=$((COLUMNS - 4))

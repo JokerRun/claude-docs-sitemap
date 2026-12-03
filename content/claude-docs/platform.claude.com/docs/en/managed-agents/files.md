@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/files
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: e44217bfd6614abb70fc03f6626731edee119e723ee8d5202fec949e282317db
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 3f34b1c54f67bc83578b761e3afb1a20afda0c89f189f52d31e210a2c28eee3f
 ---
 
 ---
@@ -17,7 +17,7 @@ featureMetadata:
   betaHeader: managed-agents-2026-04-01
   zdr:
     eligibility: not-eligible
-    note: Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them.
+    note: Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2

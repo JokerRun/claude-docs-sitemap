@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/terminal-config
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: ec11841e74d6c9ab97030687cde4866932314b2ce5a91232ae237fbe6acc6042
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 68ad8b7567a8e5eca3b073487657628ebb346dee090f988e1bbc0613e3619aca
 ---
 
 > ## Documentation Index
@@ -226,7 +226,7 @@ The reference below covers the tokens you can set in `overrides`. The interactiv
 > | `inactive` | Secondary text such as hints, timestamps, and disabled items |
 > | `subtle` | Faint borders, dividers, and symbols |
 > | `suggestion` | Autocomplete suggestions and selection highlight in pickers |
-> | `permission` | Dialog borders, including permission prompts and pickers |
+> | `permission` | Permission prompt borders |
 > | `remember` | Memory and `CLAUDE.md` indicators |
 >
 > #### Status colors
@@ -247,7 +247,7 @@ The reference below covers the tokens you can set in `overrides`. The interactiv
 > | Token | Controls |
 > | :- | :- |
 > | `promptBorder` | Input box border |
-> | `planMode` | Plan mode accent, plan messages, and plan-mode dialogs |
+> | `planMode` | Plan mode accent and plan messages |
 > | `autoAccept` | Accept-edits mode accent |
 > | `bashBorder` | Input box border when entering a `!` shell command |
 > | `ide` | IDE connection indicator |

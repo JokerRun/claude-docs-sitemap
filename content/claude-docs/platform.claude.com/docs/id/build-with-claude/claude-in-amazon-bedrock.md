@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 3414fdc2423d760ba4edacda2654bd9b616c311433c1962c2183401bfb70a2b2
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: d264b7b1fc4d4747c714ba6505d2eff03bf78078e860c805923509af1bd77cf5
 ---
 
 ---
@@ -16,6 +16,8 @@ Panduan ini memandu Anda dalam menyiapkan dan melakukan panggilan API ke Claude 
 <Note>
   Halaman ini membahas Claude di Amazon Bedrock, yang menyajikan Claude melalui Messages API di `/anthropic/v1/messages` pada endpoint `bedrock-mantle`. Endpoint tersebut berjalan pada infrastruktur yang dikelola AWS. API `InvokeModel` dan `Converse`, pada endpoint `bedrock-runtime`, didokumentasikan di [Claude di Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy). Untuk alternatif yang dioperasikan Anthropic di AWS dengan penagihan AWS Marketplace, lihat [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws).
 </Note>
+
+Untuk menjalankan agen di Amazon Bedrock, lihat [Claude Managed Agents untuk Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock).
 
 ## Akses
 
@@ -56,7 +58,7 @@ Untuk akses terfederasi identitas dengan sesi maksimum 12 jam:
   </Step>
 
   <Step title="Developer: autentikasi dan ambil peran">
-    Lakukan autentikasi melalui penyedia identitas perusahaan Anda, lalu ambil peran IAM tersebut. AWS STS menerbitkan kredensial sementara yang digunakan SDK atau CLI untuk menandatangani permintaan.
+    Lakukan autentikasi melalui penyedia identitas perusahaan Anda, lalu ambil peran IAM tersebut. AWS STS menerbitkan kredensial sementara yang Anda gunakan untuk menandatangani permintaan.
   </Step>
 </Steps>
 
@@ -204,7 +206,7 @@ Untuk kredensial, klien menggunakan apa yang Anda teruskan saat membuatnya. Jika
   </Tab>
 
   <Tab title="CLI">
-    CLI `ant` tidak mendukung Amazon Bedrock. Gunakan cURL atau SDK.
+    CLI `ant` tidak menandatangani permintaan untuk endpoint `bedrock-mantle`. Gunakan cURL atau SDK. Untuk memanggil endpoint `bedrock-runtime` dari CLI, lihat [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests) di halaman endpoint tersebut.
   </Tab>
 
   <Tab title="Python">
@@ -421,25 +423,9 @@ Untuk daftar fitur lengkap beserta ketersediaannya di Amazon Bedrock, lihat [Ikh
 
 ### Claude Managed Agents
 
-[Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) tersedia di Amazon Bedrock, tempat AWS mengoperasikan dan menagihnya. Anda mengirim permintaan ke Amazon Bedrock dan menandatanganinya dengan kredensial AWS Anda. Alat bawaan agen berjalan di akun AWS Anda sendiri atau di mesin Anda sendiri.
-
-Untuk menyiapkan akun AWS Anda, membuat agen, dan menjalankan sesi, lihat [dokumentasi AWS untuk Amazon Bedrock](https://docs.aws.amazon.com/bedrock/). Dokumentasi AWS juga mencantumkan perbedaan API di Amazon Bedrock dibandingkan layanan yang di-host Anthropic.
-
-Claude Managed Agents di Amazon Bedrock bekerja dengan layanan AWS lainnya. Saat alat bawaan agen berjalan di Amazon Bedrock AgentCore Runtime di akun AWS Anda, setiap sesi mendapatkan container-nya sendiri. Agen mengakses alat MCP melalui Amazon Bedrock AgentCore Gateway, yang mengontrol akses dengan peran IAM yang Anda tentukan. Anda dapat menggunakan Amazon EventBridge untuk menjalankan agen sesuai jadwal. Untuk detail integrasi, lihat dokumentasi AWS.
+Claude Managed Agents tersedia di Amazon Bedrock, dengan klien dan penyiapannya sendiri. Untuk keduanya serta default kebijakan izinnya, lihat [Claude Managed Agents untuk Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock).
 
 Tabel di bawah [Region](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#regions) mencakup Messages API. Bagian yang sama mencantumkan region AWS tempat Claude Managed Agents tersedia.
-
-#### Default kebijakan izin
-
-Di Amazon Bedrock, toolset agen dan toolset MCP mendapatkan [kebijakan izin](https://platform.claude.com/docs/id/managed-agents/permission-policies) default-nya sendiri, yang sama untuk keduanya. Sebuah toolset tidak memiliki kebijakan izin ketika [kolom `default_config`](https://platform.claude.com/docs/id/managed-agents/permission-policies#set-a-policy-for-a-toolset)-nya tidak menyebutkan kebijakan apa pun atau dihilangkan.
-
-* Toolset agen atau toolset MCP yang dikirim oleh sebuah permintaan tanpa kebijakan izin mendapatkan [kebijakan `auto`](https://platform.claude.com/docs/id/managed-agents/permission-policies#let-the-server-evaluate-each-call-with-auto), atau `always_ask` jika `auto` tidak tersedia.
-* Dalam respons terhadap permintaan yang mengirim toolset tersebut, `default_config.permission_policy`-nya menunjukkan kebijakan mana dari keduanya yang didapatkan toolset.
-* [Entri `configs`](https://platform.claude.com/docs/id/managed-agents/permission-policies#override-an-individual-tool-policy) yang tidak menyebutkan kebijakan mendapatkan kebijakan yang dimiliki `default_config` toolset-nya saat toolset disimpan.
-* Saat Anda membaca kembali agen, entri tersebut menampilkan kebijakan itu. Jika Anda mengirim kembali alat-alat tersebut dan hanya mengubah `default_config`, entri tetap memiliki kebijakan itu. Entri yang dikirim lagi tanpa kebijakan akan mengambil kebijakan yang saat itu dimiliki `default_config`.
-* Dengan `always_ask`, tidak ada panggilan yang berjalan tanpa persetujuan Anda, dan dengan `auto`, suatu panggilan dapat menunggu persetujuan tersebut atau ditolak. Klien yang ditulis untuk Claude API, tempat panggilan toolset agen tidak dijeda secara default, sebaiknya menangani permintaan konfirmasi di sini: lihat [Merespons permintaan konfirmasi](https://platform.claude.com/docs/id/managed-agents/permission-policies#respond-to-confirmation-requests).
-* Dengan `auto`, panggilan dari alat yang ditambahkan server MCP di kemudian hari dievaluasi seperti panggilan lainnya dan dapat berjalan tanpa persetujuan Anda. Jika seseorang harus menyetujui panggilan sebuah toolset, tetapkan `default_config.permission_policy`-nya ke `always_ask`. Tetapkan juga `always_ask` pada setiap entri `configs` yang menampilkan kebijakan lain saat Anda membaca kembali agen, karena kebijakan milik entri itu sendiri menimpa kebijakan toolset-nya.
-* Untuk agen yang Anda buat di konsol Amazon Bedrock, lihat [dokumentasi AWS](https://docs.aws.amazon.com/bedrock/) untuk nilai yang ditetapkan konsol.
 
 ### Fitur yang tidak didukung
 

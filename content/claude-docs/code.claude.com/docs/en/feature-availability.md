@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/feature-availability
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 7dffe323a3a15124dde030920ad80bf021d94f83612b09a7114f27c314c3dd3b
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: d8aa82f9707d192f728241d633fee4028b459556f3e12d6561ff843a2147f6ca
 ---
 
 > ## Documentation Index
@@ -65,6 +65,7 @@ These require signing in with a claude.ai account and are not reachable with an 
 * [Computer use](https://code.claude.com/docs/en/computer-use.md): Pro, Max, and Ultra plans
 * [Artifacts](https://code.claude.com/docs/en/artifacts.md): Pro, Max, Ultra, Team, and Enterprise plans
 * [Voice dictation](https://code.claude.com/docs/en/voice-dictation.md)
+* The [`/access` command](https://code.claude.com/docs/en/commands#all-commands)
 
 Desktop is the partial exception: [gateway routing can be configured in the app or by an administrator](https://code.claude.com/docs/en/llm-gateway-connect.md#desktop-app). [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/overview) also runs the Code tab on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry, or a self-hosted LLM gateway. It also runs the Code tab on the [Claude API](https://claude.com/docs/third-party/claude-desktop/claude-api) with an Anthropic Console API key. For per-plan availability of these features, see [Availability by subscription plan](#availability-by-subscription-plan).
 

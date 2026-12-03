@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/secure-deployment
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 9f32895207bc0f0d7d5af179780ce77d1f393e4257b9148bbadff447671e2940
+fetched_at: 2026-12-03T02:18:59.576933Z
+sha256: 244a2d30a466f9104261d54cfc438c891172b75c098194218d2d581af02940bb
 ---
 
 > ## Documentation Index
@@ -89,7 +89,7 @@ The main advantage is simplicity: no Docker configuration, container images, or 
 
 **How it works:**
 
-* **Filesystem**: Uses OS primitives (`bubblewrap` on Linux, `sandbox-exec` on macOS) to restrict read/write access to configured paths
+* **Filesystem**: Uses OS primitives (`bubblewrap` on Linux, `sandbox-exec` on macOS) to block writes outside allowed paths and reads of denied paths
 * **Network**: Runs commands in their own network namespace (Linux) or under a Seatbelt profile (macOS) and routes their traffic through a built-in proxy that allows the configured domains. A connection to an outside host that skips the proxy fails.
 * **Configuration**: JSON-based allowlists for domains and filesystem paths
 
