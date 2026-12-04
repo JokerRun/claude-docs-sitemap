@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 82aa207ded81121ae299716f66b2363f6fa55454d0c8d0ed5f9cb67393b956de
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: b62a0d5898d74c76dcd2fcf1d89e4fec2690d0bd0408dd7d7c85f59dff7acc04
 ---
 
 ---
@@ -67,7 +67,7 @@ Pada [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude
 
 Filter berdasarkan organisasi, aktor, jenis aktivitas, atau jendela waktu `created_at` menggunakan sub-parameter bertitik `created_at.gte`, `.gt`, `.lte`, dan `.lt`. Lihat [referensi API](https://platform.claude.com/docs/id/api/compliance/activities/list) untuk tipe dan nilai yang diterima setiap parameter.
 
-Parameter yang dapat diulang menggunakan sintaks kueri kurung-array: berikan `activity_types[]=...`, `actor_ids[]=...`, atau `organization_ids[]=...` satu kali untuk setiap nilai.
+Parameter yang dapat diulang menggunakan sintaks kueri kurung-array: berikan `activity_types[]=...`, `actor_ids[]=...`, atau `organization_ids[]=...` satu kali untuk setiap nilai. Permintaan yang memfilter berdasarkan `organization_ids[]` tidak mengembalikan [aktivitas yang dimiliki oleh akun](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed#activities-that-belong-to-an-account).
 
 ```bash cURL
 curl --fail-with-body -sS -G \
@@ -156,7 +156,7 @@ Setiap entri dalam `data` adalah Activity dengan bentuk tingkat atas berikut:
 | ----- | ----- | ----- |
 | `id` | string | Pengidentifikasi unik untuk aktivitas. |
 | `created_at` | string RFC 3339 | Waktu aktivitas terjadi. |
-| `organization_id` | string atau null | Organisasi tempat aktivitas terjadi, atau `null` untuk peristiwa yang tidak terkait dengan organisasi. |
+| `organization_id` | string atau null | Organisasi tempat aktivitas terjadi, atau `null` untuk peristiwa yang tidak terkait dengan organisasi, seperti [aktivitas yang dimiliki oleh akun](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed#activities-that-belong-to-an-account). |
 | `organization_uuid` | string atau null | Cakupan yang sama dengan `organization_id`, dinyatakan sebagai UUID. |
 | `actor` | union Actor | Siapa atau apa yang melakukan aktivitas. Lihat tabel aktor berikut. |
 | `type` | string | Jenis aktivitas, misalnya `claude_chat_created`. |
@@ -180,7 +180,7 @@ Aktivitas `claude_*_viewed` berarti aplikasi Claude memuat konten, bukan berarti
 
 Tidak adanya aktivitas `*_deleted` tidak berarti konten tersebut masih ada. Ketika kebijakan retensi organisasi Anda menghapus chat, proyek, atau artifact yang dipublikasikan, Activity Feed tidak mencatat aktivitas `claude_chat_deleted`, `claude_project_deleted`, atau `claude_published_artifact_deleted`. Perubahan kebijakan oleh admin dicatat sebagai pembaruan `data_retention_periods` dalam `claude_organization_settings_updated`.
 
-Aktivitas `ccr_session_deleted` mencatat penghapusan sesi di cloud. Aktivitas ini dapat memerlukan waktu berjam-jam atau berhari-hari untuk muncul setelah Compliance API atau kebijakan retensi Anda menghapus chat sesi tersebut. `created_at`-nya adalah waktu penghapusan, jadi untuk mengumpulkannya, kueri kembali jendela waktu yang lebih lama dan lakukan deduplikasi berdasarkan `id`.
+Aktivitas `ccr_session_deleted` mencatat penghapusan sesi di cloud. Aktivitas ini dapat memerlukan waktu berjam-jam atau berhari-hari untuk muncul setelah Compliance API atau kebijakan retensi Anda menghapus chat sesi tersebut. `created_at`-nya adalah waktu penghapusan, jadi untuk mengumpulkannya, kueri kembali jendela waktu yang lebih lama dan lakukan deduplikasi berdasarkan `id`. Sesi yang dihapus karena pengguna menghapus tugas terjadwal tidak mendapatkan aktivitas tersebut; lihat [Batasan untuk tugas terjadwal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#limits-for-scheduled-tasks).
 
 Aktivitas seperti `claude_organization_settings_updated` mencatat perubahan yang disimpan seseorang pada suatu pengaturan. Ketika Anthropic mengubah nilai default suatu pengaturan, Activity Feed tidak mencatat aktivitas apa pun. Untuk nilai pengaturan saat ini, panggil [Mendapatkan pengaturan organisasi efektif](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#get-effective-organization-settings).
 
@@ -189,6 +189,32 @@ Aktivitas tentang file, dokumen proyek, atau artifact tidak menyertakan nama ata
 <Note>
   **Bangun handler yang kompatibel ke depan.** Teruskan nilai `type` dan `actor.type` yang tidak dikenali, dan abaikan field yang tidak diharapkan handler Anda, sehingga integrasi Anda tetap berfungsi ketika jenis aktivitas baru dirilis.
 </Note>
+
+## Aktivitas yang dimiliki oleh akun
+
+Beberapa aktivitas dimiliki oleh akun anggota alih-alih oleh satu organisasi, sehingga `organization_id`-nya bernilai `null`. Activity Feed mencatatnya hanya untuk anggota yang alamat emailnya berada pada domain yang telah diverifikasi oleh [organisasi induk](https://platform.claude.com/docs/id/manage-claude/compliance-api#how-the-compliance-api-works) Anda. Aktivitas tersebut adalah:
+
+* Proses masuk melalui tautan email atau login sosial: `magic_link_login_succeeded`, `social_login_succeeded`
+* Proses keluar: `user_logged_out`
+* Penghapusan akun: `account_deleted`
+* Perangkat tepercaya: `trusted_device_enrolled`, `trusted_device_credential_rotated`, `trusted_device_revoked`
+* “Step-up verification” (verifikasi step-up): `step_up_authentication_succeeded`, `step_up_authentication_failed`, `step_up_credential_enrolled`
+* Persetujuan: `user_consent_recorded`, `user_consent_revoked`
+* Perubahan pada pengaturan pribadi: `claude_user_settings_updated`
+
+Beberapa aktivitas `user_consent_recorded` dan `claude_user_settings_updated` memiliki `organization_id`. Aktivitas tersebut dimiliki oleh organisasi itu, dan bagian ini tidak berlaku untuk aktivitas tersebut. Aktivitas masuk SSO (`sso_login_*`) tidak termasuk dalam daftar ini.
+
+Hingga sekitar pukul 17:00 UTC pada 13 November 2026, feed juga dapat mencatat aktivitas ini untuk anggota pada domain lain. Aktivitas tersebut tetap berada di feed.
+
+Hanya [kunci untuk organisasi induk](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) yang mengembalikan aktivitas ini. Organisasi tanpa organisasi induk tidak menerimanya.
+
+Untuk mencatat aktivitas ini bagi anggota pada domain lain, verifikasi domain tersebut.
+
+<Warning>
+  Jika organisasi induk Anda mewajibkan SSO, domain yang baru diverifikasi juga mewajibkannya, untuk produk yang sama. Setiap orang dengan alamat email pada domain tersebut, baik anggota maupun bukan, kemudian harus masuk dengan SSO. Dalam hal ini, siapa pun yang tidak disiapkan di penyedia identitas Anda tidak dapat masuk.
+</Warning>
+
+Untuk memverifikasi domain, ikuti langkah **Verify your domain(s)** di [Menyiapkan single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso). Setiap subdomain dihitung secara terpisah: memverifikasi `example.com` tidak mencakup `eu.example.com`. Pencatatan dimulai saat Anda memverifikasi domain, dan feed tidak melakukan backfill aktivitas sebelumnya. Feed tidak mencatat aktivitas ini untuk anggota yang domainnya tidak dapat Anda verifikasi, seperti `gmail.com`.
 
 ## Langkah selanjutnya
 

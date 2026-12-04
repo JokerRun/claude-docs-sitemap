@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 776efc1c7fbcc0ad7c1fb8d8b3dc67c965784576a9aded9e45c63bafef0a3b87
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 351ba5597602377f16cf4c9711261d3c6bcbbdabd84217a0399c92f01f660b4e
 ---
 
 ---
@@ -399,6 +399,36 @@ The following example creates an agent that limits `web_search` to two sites and
       puts JSON.pretty_generate(tool.configs.map(&:to_h))
     end
   end
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "research_agent" {
+    name  = "Research Agent"
+    model = { id = "claude-opus-5-5" }
+    tools = [
+      {
+        agent_toolset_20260401 = {
+          configs = [
+            {
+              web_search = {
+                allowed_domains = ["docs.example.com", "arxiv.org"]
+                user_location = {
+                  country  = "US"
+                  timezone = "America/Los_Angeles"
+                }
+              }
+            },
+            {
+              web_fetch = {
+                blocked_domains    = ["ads.example.com"]
+                max_content_tokens = 50000
+              }
+            },
+          ]
+        }
+      },
+    ]
+  }
   ```
 </CodeGroup>
 

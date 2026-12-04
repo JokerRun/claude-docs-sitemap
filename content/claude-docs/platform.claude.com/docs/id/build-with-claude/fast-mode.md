@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/fast-mode
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: cb823a067a04f2258a043360559e2b81db9ddfe0724dc1765d512c6c2bd6786b
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: a0f0e6e7d8f95cacd87b46e467aa82ad20b33b5f8364cd907a9469bb8d8abcc4
 ---
 
 ---
@@ -234,7 +234,7 @@ Respons menyertakan header yang menunjukkan status batas laju mode cepat Anda:
 | `anthropic-fast-output-tokens-remaining` | Sisa token output mode cepat |
 | `anthropic-fast-output-tokens-reset` | Waktu ketika batas token output mode cepat direset |
 
-Untuk melihat batas laju mode cepat Anda, buka halaman [Batas laju](https://platform.claude.com/usage/limits) di Claude Console.
+Untuk melihat batas laju mode cepat Anda, buka halaman [Batas laju](https://platform.claude.com/spending/rate-limits) di Claude Console.
 
 Mode cepat juga memiliki [“ramp limits” (batas ramp)](https://platform.claude.com/docs/id/api/rate-limits#ramp-limits) tersendiri. Setelah peningkatan tajam dalam penggunaan mode cepat, permintaan dapat mengembalikan error `429` meskipun Anda masih berada di bawah batas laju mode cepat Anda.
 

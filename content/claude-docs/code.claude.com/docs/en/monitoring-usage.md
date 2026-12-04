@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/monitoring-usage
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 60624136e5fe08806e9fa94d22ad64b7de101157cbf01f4c348852e4aef669b5
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: fc41d328186872a36b707205fd921de0ceff664e78779a7d529dce2883094ae9
 ---
 
 > ## Documentation Index
@@ -436,7 +436,7 @@ Add to your `.claude/settings.json`, replacing the path with your own script:
 }
 ```
 
-The value can be the path to an executable file, including a path that contains spaces, or a shell command line with arguments. On Windows, the value always runs through the shell, so quote a path that contains spaces inside the JSON value.
+Set the `otelHeadersHelper` key to the absolute path of an executable file or to a shell command line with arguments. On Windows, quote a path that contains spaces inside the JSON value.
 
 #### Script requirements
 
@@ -1744,7 +1744,7 @@ Without `OTEL_LOG_TOOL_DETAILS`, these events drop the identifying detail:
 
 Rows for `safety_event` apply only to a session on v2.1.307 through v2.1.311 that [still sends the event](#safety-event).
 
-When building detection rules, look up the signal you want to monitor and query your backend for the corresponding event and attributes:
+For detection rules, the following table lists signals with the event and attributes to query:
 
 | Signal | Event | Key attributes |
 | - | - | - |

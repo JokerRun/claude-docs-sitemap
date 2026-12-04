@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/spend-limits-api
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 035f86b76384364006afd071705cee105a4f3420439f55fbe3b5d3851c6a0e8c
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: f901f68e073b7730ec51a044650100743916891aa1e5c4aa6737cf73f0601a24
 ---
 
 ---
@@ -1965,7 +1965,7 @@ Munculkan anggota yang pengeluarannya melonjak dari minggu ke minggu.
 
    Dengan `time_bucket_width` ditetapkan, setiap anggota memiliki satu baris untuk setiap hari yang memiliki penggunaan. Telusuri setiap halaman untuk mengumpulkan seluruh rangkaian data setiap anggota.
 
-2. Kelompokkan baris berdasarkan `group.actor.user_id`. Untuk setiap anggota, jumlahkan 7 hari terbaru dan 7 hari sebelumnya. Tandai anggota yang minggu terbarunya melebihi minggu sebelumnya sebesar kelipatan yang Anda pilih (misalnya, tiga kali). Biaya untuk hari-hari terbaru masih dapat berubah. Untuk perbandingan yang dapat diulang, tetapkan `ending_at` pada atau sebelum `data_refreshed_at` yang sudah Anda lihat (lihat [Kesegaran data](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#data-freshness)).
+2. Kelompokkan baris berdasarkan `group.actor.user_id`. Untuk setiap anggota, jumlahkan 7 hari terbaru dan 7 hari sebelumnya. Tandai anggota yang minggu terbarunya melebihi minggu sebelumnya sebesar kelipatan yang Anda pilih (misalnya, tiga kali). Biaya untuk hari-hari terbaru masih dapat berubah, dan hari terakhir mungkin belum lengkap (lihat [Kesegaran data](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#data-freshness)). Untuk mengecualikan hari tersebut, tetapkan kedua tanggal 1 hari lebih awal pada langkah 1.
 
 3. Tindak lanjuti anggota yang ditandai: sesuaikan batas dengan `POST /v1/organizations/spend_limits`, atau hubungi anggota tersebut.
 

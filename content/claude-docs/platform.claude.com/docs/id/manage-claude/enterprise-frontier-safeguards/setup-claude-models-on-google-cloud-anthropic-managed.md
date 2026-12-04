@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 8bb6f62814ca798c49bafa71b9bf68147d306a4bddb8f77062ccf0ad1dba2eb3
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 7f0ac9ce9fbf3d4ce57766d44d38d25f9492398dd117858f7723f62f6b73c8f9
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Aktifkan Enterprise Frontier Safeguards untuk sebuah workspace di C
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards saat ini dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
 </Warning>
 
 Untuk menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (EFS), buka Claude Console dari Google Cloud console. EFS berlaku untuk setiap permintaan ke setiap model di workspace tempat Anda mengaktifkannya. Untuk memutuskan workspace mana yang sebaiknya menggunakannya, lihat [Rencanakan penyiapan Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed#plan-your-setup).
@@ -102,7 +102,7 @@ Mintalah akses kepada tim akun Anthropic Anda jika Anda tidak dapat membuka Veri
 
 ## 1. Tambahkan sumber daya cloud
 
-Untuk menggunakan Enterprise Frontier Safeguards, Anda memerlukan bucket Anda sendiri. Kunci enkripsi Anda sendiri bersifat opsional. Tanpa kunci tersebut, sebuah workspace menggunakan kunci yang dikelola Anthropic. Untuk menambahkan bucket dan kunci Anda, buka halaman [Retensi data](https://platform.claude.com/settings/privacy) di Claude Console dan pilih **Organisasi** di bagian atas halaman.
+Untuk menggunakan Enterprise Frontier Safeguards, Anda memerlukan bucket Anda sendiri. Kunci enkripsi Anda sendiri bersifat opsional. Tanpa kunci tersebut, sebuah workspace menggunakan kunci yang dikelola Anthropic. Untuk menambahkan bucket dan kunci Anda, buka halaman [Retensi data](https://platform.claude.com/data-controls/retention) di Claude Console dan pilih **Organisasi** di bagian atas halaman.
 
 Untuk menggunakan kunci Anda sendiri, buat [kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek-google-cloud-kms) di Google Cloud KMS, lalu daftarkan ke Anthropic di bawah **Encryption keys**. Ikuti tab **Claude Platform** dan berhenti sebelum **Lampirkan kunci ke workspace**. Gunakan kunci yang berbeda dari kunci milik bucket Anda sendiri, yang Anda buat bersama bucket tersebut.
 
@@ -126,7 +126,7 @@ Untuk mengaktifkan Enterprise Frontier Safeguards, buat sebuah workspace. Kemudi
   </Step>
 
   <Step title="Pilih Enterprise Frontier Safeguards">
-    Buka halaman [Retensi data](https://platform.claude.com/settings/privacy) di Claude Console. Di bagian atas halaman, beralihlah dari **Organisasi** ke workspace yang Anda buat untuk EFS. Kemudian, pilih kartu **Enterprise Frontier Safeguards**. Tetaplah di halaman ini untuk langkah-langkah selanjutnya, dan jangan simpan hingga langkah terakhir.
+    Buka halaman [Retensi data](https://platform.claude.com/data-controls/retention) di Claude Console. Di bagian atas halaman, beralihlah dari **Organisasi** ke workspace yang Anda buat untuk EFS. Kemudian, pilih kartu **Enterprise Frontier Safeguards**. Tetaplah di halaman ini untuk langkah-langkah selanjutnya, dan jangan simpan hingga langkah terakhir.
 
     Jika Anda tidak dapat memilih kartu tersebut, periksa bahwa bucket Anda lolos **Test setup**. Jika lolos, hubungi tim akun Anthropic Anda.
   </Step>
@@ -145,7 +145,7 @@ Untuk mengaktifkan Enterprise Frontier Safeguards, buat sebuah workspace. Kemudi
     Jika Claude Console tidak menampilkan **Safety Case and Transcript storage**, hubungi tim akun Anthropic Anda sebelum Anda menyimpan. Jika Claude Console menolak bucket Anda, hubungi mereka sebelum Anda menghubungkan bucket lain. Setelah Anda menyimpan bucket di bawah **Safety Case and Transcript storage**, Anda tidak dapat mengosongkan pengaturan tersebut selama workspace menggunakan EFS.
 
     <Warning>
-      Pastikan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) aktif sebelum Anda mengirim permintaan, dan biarkan tetap aktif. Permintaan yang Anda kirim saat API tersebut nonaktif mungkin tidak memiliki transkrip, bahkan setelah Anda mengaktifkannya. Di tab lain, temukan tombol **Compliance API** di halaman [Kepatuhan](https://platform.claude.com/settings/security).
+      Pastikan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) aktif sebelum Anda mengirim permintaan, dan biarkan tetap aktif. Permintaan yang Anda kirim saat API tersebut nonaktif mungkin tidak memiliki transkrip, bahkan setelah Anda mengaktifkannya. Di tab lain, temukan tombol **Compliance API** di halaman [Kepatuhan](https://platform.claude.com/data-controls/compliance).
     </Warning>
   </Step>
 

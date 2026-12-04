@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/approvals-setup
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 23197b46ecba7d1c54f2d40ab779c7b2fb45999c068b20b4347a8181357a82d8
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 387cb1ed24cd8dabf510fb52dddecb33c0dd26a99f662f9342d27e91f6071728
 ---
 
 > ## Documentation Index
@@ -192,7 +192,7 @@ To keep Approvals on and stop the check from blocking, first stop requiring it o
 
 ### Ways to turn off Approvals
 
-To turn off Approvals, find the scope that you want in this table:
+The following table shows how to turn off Approvals for a repository or an organization:
 
 | Scope | How to turn off Approvals |
 | :- | :- |

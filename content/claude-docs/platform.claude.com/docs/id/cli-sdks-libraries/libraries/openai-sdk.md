@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 3807ace9faf4eafa46bb623706606e4d3979140966e8da505eb05aab427a7dcc
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: d28034415e9aad904be94b465951dc13fca189d7779b01708a9987b1c5033af3
 ---
 
 ---
@@ -55,7 +55,7 @@ Untuk menggunakan fitur kompatibilitas OpenAI SDK, Anda perlu:
 2. Mengubah hal-hal berikut:
 
    * Perbarui base URL Anda agar mengarah ke Claude API.
-   * Ganti kunci API Anda dengan [kunci Claude API](https://platform.claude.com/settings/keys) dari Claude Console.
+   * Ganti kunci OpenAI Anda dengan [kunci API pengembang](https://platform.claude.com/keys/api-keys) dari Claude Console.
    * Jika kunci Anda adalah [kunci akun pribadi atau akun layanan](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) yang cakupannya adalah organisasi, kirimkan juga header `anthropic-workspace-id` pada setiap permintaan. Misalnya, tetapkan header tersebut sebagai header default pada klien. Lihat [Memilih workspace](https://platform.claude.com/docs/id/manage-claude/api-keys#select-a-workspace) di halaman kunci API pengembang.
    * Perbarui nama model Anda untuk menggunakan [model Claude](https://platform.claude.com/docs/id/models/overview).
 
@@ -70,7 +70,7 @@ Untuk menggunakan fitur kompatibilitas OpenAI SDK, Anda perlu:
   from openai import OpenAI
 
   client = OpenAI(
-      api_key=os.environ.get("ANTHROPIC_API_KEY"),  # Your Claude API key
+      api_key=os.environ.get("ANTHROPIC_API_KEY"),  # Your Developer API key
       base_url="https://api.anthropic.com/v1/",  # the Claude API endpoint
   )
 
@@ -89,7 +89,7 @@ Untuk menggunakan fitur kompatibilitas OpenAI SDK, Anda perlu:
   import OpenAI from "openai";
 
   const openai = new OpenAI({
-    apiKey: process.env.ANTHROPIC_API_KEY, // Your Claude API key
+    apiKey: process.env.ANTHROPIC_API_KEY, // Your Developer API key
     baseURL: "https://api.anthropic.com/v1/" // Claude API endpoint
   });
 
@@ -112,7 +112,7 @@ Untuk menggunakan fitur kompatibilitas OpenAI SDK, Anda perlu:
   ChatClient chatClient = new(
       model: "claude-opus-5-5", // Claude model name
       credential: new ApiKeyCredential(
-          Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")), // Your Claude API key
+          Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")), // Your Developer API key
       options: new OpenAIClientOptions()
       {
           Endpoint = new Uri("https://api.anthropic.com/v1/") // the Claude API endpoint
@@ -139,7 +139,7 @@ Untuk menggunakan fitur kompatibilitas OpenAI SDK, Anda perlu:
 
   func main() {
   	client := openai.NewClient(
-  		option.WithAPIKey(os.Getenv("ANTHROPIC_API_KEY")),   // Your Claude API key
+  		option.WithAPIKey(os.Getenv("ANTHROPIC_API_KEY")),   // Your Developer API key
   		option.WithBaseURL("https://api.anthropic.com/v1/"), // the Claude API endpoint
   	)
 
@@ -164,22 +164,20 @@ Untuk menggunakan fitur kompatibilitas OpenAI SDK, Anda perlu:
   import com.openai.models.chat.completions.ChatCompletion;
   import com.openai.models.chat.completions.ChatCompletionCreateParams;
 
-  public class QuickStart {
-      public static void main(String[] args) {
-          OpenAIClient client = OpenAIOkHttpClient.builder()
-              .apiKey(System.getenv("ANTHROPIC_API_KEY")) // Your Claude API key
-              .baseUrl("https://api.anthropic.com/v1/") // the Claude API endpoint
-              .build();
+  void main() {
+      OpenAIClient client = OpenAIOkHttpClient.builder()
+          .apiKey(System.getenv("ANTHROPIC_API_KEY")) // Your Developer API key
+          .baseUrl("https://api.anthropic.com/v1/") // the Claude API endpoint
+          .build();
 
-          ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
-              .model("claude-opus-5-5") // Claude model name
-              .addSystemMessage("You are a helpful assistant.")
-              .addUserMessage("Who are you?")
-              .build();
+      ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
+          .model("claude-opus-5-5") // Claude model name
+          .addSystemMessage("You are a helpful assistant.")
+          .addUserMessage("Who are you?")
+          .build();
 
-          ChatCompletion completion = client.chat().completions().create(params);
-          System.out.println(completion.choices().get(0).message().content().orElse(""));
-      }
+      ChatCompletion completion = client.chat().completions().create(params);
+      IO.println(completion.choices().get(0).message().content().orElse(""));
   }
   ```
 
@@ -191,7 +189,7 @@ Untuk menggunakan fitur kompatibilitas OpenAI SDK, Anda perlu:
   require "openai"
 
   openai = OpenAI::Client.new(
-    api_key: ENV["ANTHROPIC_API_KEY"], # Your Claude API key
+    api_key: ENV["ANTHROPIC_API_KEY"], # Your Developer API key
     base_url: "https://api.anthropic.com/v1/" # the Claude API endpoint
   )
 
@@ -231,13 +229,13 @@ Jika Anda telah menyesuaikan prompt Anda secara ekstensif, kemungkinan besar pro
 
 Sebagian besar input ke OpenAI SDK dipetakan secara jelas dan langsung ke parameter Claude API, tetapi satu perbedaan yang mencolok adalah penanganan prompt sistem / developer. Kedua prompt ini dapat ditempatkan di sepanjang percakapan chat di OpenAI API. Lapisan kompatibilitas mengambil semua pesan sistem/developer dan menggabungkannya dengan satu baris baru (`\n`) di antaranya. String lengkap ini kemudian diberikan sebagai field `system` tingkat atas, sebelum setiap pesan.
 
-### Dukungan thinking
+### Dukungan pemikiran
 
-Pada model Claude 5 dan Claude Mythos Preview, [pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking) aktif secara default, sehingga Anda dapat menghilangkan field `thinking`. Untuk menggunakan thinking pada model lain melalui lapisan kompatibilitas, tetapkan field `thinking` pada body permintaan ke `{"type": "enabled", "budget_tokens": N}`. `N` harus minimal 1.024 dan kurang dari `max_tokens` atau `max_completion_tokens`, mana pun yang Anda tetapkan.
+Pada model Claude 5 dan Claude Mythos Preview, [pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking) aktif secara default, sehingga Anda dapat menghilangkan field `thinking`. Untuk menggunakan pemikiran pada model lain melalui lapisan kompatibilitas, tetapkan field `thinking` pada body permintaan ke `{"type": "enabled", "budget_tokens": N}`. `N` harus minimal 1.024 dan kurang dari `max_tokens` atau `max_completion_tokens`, mana pun yang Anda tetapkan.
 
 Lapisan kompatibilitas berbeda dari Claude API native dalam hal-hal berikut:
 
-* Respons tidak menyertakan thinking Claude. Claude API native dapat mengembalikan [pemikiran yang diringkas](https://platform.claude.com/docs/id/build-with-claude/thinking#summarized-thinking).
+* Respons tidak menyertakan pemikiran Claude. Claude API native dapat mengembalikan [pemikiran yang diringkas](https://platform.claude.com/docs/id/build-with-claude/thinking#summarized-thinking).
 * Menetapkan `thinking` ke `{"type": "adaptive"}` mengembalikan error 400.
 * Pada [model yang menolak `enabled`](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#rejected-configurations) di Claude API native, lapisan kompatibilitas mengonversi `enabled` menjadi pemikiran adaptif. Pada model-model tersebut, `budget_tokens` wajib diisi tetapi tidak berpengaruh.
 

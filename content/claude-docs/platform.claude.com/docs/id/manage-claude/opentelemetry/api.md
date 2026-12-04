@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry/api
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: fa17cfba7bea6f31aa3975d5eb24c9cbb465bbfdb3b09597b7554f4070ef7c04
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: afd4e7350490620ac73586cdc8c9ee0de7eb61c49919d8176b1cb5cfc5f4aafe
 ---
 
 ---
@@ -57,7 +57,7 @@ API memancarkan span untuk permintaan Messages API dan sesi Managed Agents Anda.
   Saat Anda menambahkan tujuan telemetri, Anthropic akan mengirimkan trace aktivitas Claude Platform di organisasi Anda ke endpoint OTLP/HTTP penyedia pihak ketiga yang Anda tentukan, sesuai dengan ketentuan penyedia dan kontrol akses Anda. Setelah dikirimkan, data disimpan oleh layanan yang Anda pilih, di luar Anthropic, di bawah kontrol retensi dan akses layanan tersebut.
 </Info>
 
-1. Di Console, buka [halaman pengaturan OpenTelemetry](https://platform.claude.com/settings/telemetry-destinations) organisasi Anda dan klik **Tambahkan tujuan**.
+1. Di Console, buka [halaman pengaturan OpenTelemetry](https://platform.claude.com/settings/opentelemetry) organisasi Anda dan klik **Tambahkan tujuan**.
 
 2. Konfigurasikan tujuan:
 
@@ -230,6 +230,31 @@ Anda juga dapat menambahkan tujuan melalui [Admin API](https://platform.claude.c
 
   puts destination.id
   ```
+
+  <CodeGroupItem>
+    ```hcl Terraform
+    variable "observability_api_key" {
+      type      = string
+      sensitive = true
+      ephemeral = true
+    }
+
+    resource "anthropic_beta_telemetry_destination" "otel" {
+      endpoint_url = "https://gateway.example.com/otlp"
+      headers_wo = {
+        authorization = "Bearer ${var.observability_api_key}"
+      }
+      # Naikkan nilainya untuk mengirim header yang berubah
+      headers_wo_version = 1
+      traces = {
+        content_mode = "metadata_only"
+      }
+      workspaces = {
+        all = {}
+      }
+    }
+    ```
+  </CodeGroupItem>
 </CodeGroup>
 
 Permintaan create menerima pengaturan Console kecuali **Penyedia**, jadi masukkan sendiri URL endpoint dan header platform observabilitas Anda. Atur `traces.max_content_bytes` (csharp, go: `Traces.MaxContentBytes`; java, php: `traces.maxContentBytes`), dalam byte, agar sesuai dengan yang diterima platform observabilitas Anda (lihat [Batas konten](https://platform.claude.com/docs/id/manage-claude/opentelemetry#content-limits)). Untuk mencantumkan, mengubah, atau menghapus tujuan, atau untuk menambahkan atau menghapus satu workspace, gunakan metode lain dari [API tujuan telemetri](https://platform.claude.com/docs/id/api/beta/organization/telemetry_destinations).
@@ -242,7 +267,7 @@ Tujuan menerima span dari workspace yang dicakupnya. Pilih workspace tersebut sa
 * **Yang dipilih:** Hanya workspace yang Anda pilih.
 * **Semua kecuali:** Seperti **Semua**, tetapi tanpa workspace yang Anda pilih.
 
-Untuk **Yang dipilih** atau **Semua kecuali**, pilih workspace di kotak pencarian yang muncul di bawah opsi. Untuk mengubah workspace suatu tujuan nanti, buka menu **Tindakan lainnya** miliknya di [halaman pengaturan OpenTelemetry](https://platform.claude.com/settings/telemetry-destinations) di Console saat filter **Ruang kerja** menampilkan **Semua**. Klik **Edit**, lalu pilih opsi **Ruang kerja** lain atau ubah workspace di kotak pencarian.
+Untuk **Yang dipilih** atau **Semua kecuali**, pilih workspace di kotak pencarian yang muncul di bawah opsi. Untuk mengubah workspace suatu tujuan nanti, buka menu **Tindakan lainnya** miliknya di [halaman pengaturan OpenTelemetry](https://platform.claude.com/settings/opentelemetry) di Console saat filter **Ruang kerja** menampilkan **Semua**. Klik **Edit**, lalu pilih opsi **Ruang kerja** lain atau ubah workspace di kotak pencarian.
 
 Jika Anda memiliki peran developer di organisasi dan peran Admin Ruang Kerja di sebuah workspace, Anda dapat menambahkan workspace tersebut ke tujuan **Yang dipilih** atau menghapusnya dari tujuan itu. Atur filter **Ruang kerja** ke workspace tersebut, lalu buka menu **Tindakan lainnya** tujuan. Di Claude Platform on AWS, Console tidak memiliki peran Admin Ruang Kerja. Di sana, [kebijakan IAM](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions) Anda yang menentukan siapa yang dapat menambahkan workspace ke tujuan atau menghapusnya dari tujuan itu.
 
@@ -251,7 +276,7 @@ API mengirimkan span ke setiap tujuan aktif yang mencakup [workspace tempat perm
 ## 3. Periksa bahwa span tiba
 
 1. Di Console, pilih workspace yang dicakup oleh tujuan tersebut dan kirim permintaan Messages API di [Playground](https://platform.claude.com/playground). Anda juga dapat mengirim permintaan Messages API dari aplikasi Anda atau memulai sesi Managed Agents di workspace tersebut. Untuk memulai sesi, Anda dapat mengikuti langkah-langkah di [Memulai dengan Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/quickstart).
-2. Di Console, pada [halaman pengaturan OpenTelemetry](https://platform.claude.com/settings/telemetry-destinations), periksa bahwa kolom **Pengiriman** dari tujuan menampilkan **Sehat**. Ini dapat memakan waktu sekitar satu menit.
+2. Di Console, pada [halaman pengaturan OpenTelemetry](https://platform.claude.com/settings/opentelemetry), periksa bahwa kolom **Pengiriman** dari tujuan menampilkan **Sehat**. Ini dapat memakan waktu sekitar satu menit.
 3. Di platform observabilitas Anda, filter berdasarkan `service.name` = `claude-platform` untuk menemukan span dari permintaan tersebut.
 
 Jika kolom menampilkan **Gagal**, arahkan penunjuk ke atasnya untuk melihat kesalahan terakhir. Untuk menemukan kemungkinan penyebabnya, lihat [Kesalahan pengiriman](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#delivery-errors).
@@ -680,7 +705,7 @@ API menonaktifkan tujuan ketika:
 * Endpoint mengirimkan redirect `3xx`.
 * Semua pengiriman gagal selama 24 jam.
 
-Selama tujuan dinonaktifkan, API membuang span-nya, dan span tersebut tidak dikirim setelah Anda mengaktifkannya kembali. Untuk melanjutkan ekspor, perbaiki penyebabnya dan periksa perbaikannya dengan **Uji** di menu **Tindakan lainnya** milik tujuan tersebut. Kemudian, di [halaman pengaturan OpenTelemetry](https://platform.claude.com/settings/telemetry-destinations) di Console, klik **Aktifkan** di menu yang sama saat filter **Ruang kerja** menampilkan **Semua**. Ekspor dimulai lagi dalam sekitar satu menit. Hingga pengiriman berikutnya, kolom **Pengiriman** masih dapat menampilkan **Gagal** dengan error yang lama.
+Selama tujuan dinonaktifkan, API membuang span-nya, dan span tersebut tidak dikirim setelah Anda mengaktifkannya kembali. Untuk melanjutkan ekspor, perbaiki penyebabnya dan periksa perbaikannya dengan **Uji** di menu **Tindakan lainnya** milik tujuan tersebut. Kemudian, di [halaman pengaturan OpenTelemetry](https://platform.claude.com/settings/opentelemetry) di Console, klik **Aktifkan** di menu yang sama saat filter **Ruang kerja** menampilkan **Semua**. Ekspor dimulai lagi dalam sekitar satu menit. Hingga pengiriman berikutnya, kolom **Pengiriman** masih dapat menampilkan **Gagal** dengan error yang lama.
 
 Untuk mengubah sebuah tujuan, buka menu **Tindakan lainnya** miliknya saat filter **Ruang kerja** menampilkan **Semua**. Kemudian klik **Edit**, **Nonaktifkan**, **Aktifkan**, atau **Hapus**. Pengiriman berhenti dalam waktu sekitar satu menit setelah Anda menonaktifkan atau menghapus sebuah tujuan. Jika Anda mengubah host dari **URL endpoint OTLP**, masukkan kembali nilai header. Jika tujuan memiliki **URL endpoint trace OTLP**, berikan host baru yang sama, atau kosongkan.
 

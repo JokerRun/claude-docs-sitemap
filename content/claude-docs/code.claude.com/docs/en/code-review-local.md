@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-review-local
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 62eab7161fea76a15e274b5642895a819b0e7a2e3002a33eba682f654f71d0a5
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: ef34167117a97eab62dbd8bba83b2c7e03d32af0df03cdce7b00f678f40dc1d9
 ---
 
 > ## Documentation Index
@@ -48,7 +48,9 @@ Ask Claude to fix what the review found. With `--fix` or `--comment`, Claude app
 
 ## Choose what to review
 
-To review something other than your current branch, type a target after the effort level and any flags. Claude receives that text as the review target. A target can be a pull request number, a branch name, a file path, or a Git revision range. Find what you want reviewed in the first column and type what the second column shows:
+To review something other than your current branch, type a target after the effort level and any flags. Claude receives that text as the review target. A target can be a pull request number, a branch name, a file path, or a Git revision range.
+
+The following table shows what to type for common targets:
 
 | To point the review at | Type |
 | :- | :- |

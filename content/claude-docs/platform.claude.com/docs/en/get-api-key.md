@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/get-api-key
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: b67645c435f8ad14e5e2b20c6aa70b326f13322f6250ec1d609b3e6933eefa8e
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: c068287a2c4522b4154d9401cbb0ae68a0c8af6819a2a31588471c9b9a9f78c0
 ---
 
 ---
@@ -29,7 +29,7 @@ Your role must allow you to create a key. To check which roles can, see [Who can
   </Step>
 
   <Step title="Open the API keys page">
-    In the Claude Console, open the [API keys](https://platform.claude.com/settings/keys) page (`platform.claude.com/settings/keys`).
+    In the Claude Console, open the [API keys](https://platform.claude.com/keys/api-keys) page (`platform.claude.com/keys/api-keys`).
   </Step>
 
   <Step title="Create a key">

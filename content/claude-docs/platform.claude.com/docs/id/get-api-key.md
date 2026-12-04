@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/get-api-key
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: a9911d42e0b6c4bb18b2d494471855ae9ffb26eb219337883334eea870723e3e
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 963aed9d16801ff466d1c2df1b1b84c1e6cb1a9185a1e865a0f903db97d6b3c4
 ---
 
 ---
@@ -29,7 +29,7 @@ Peran Anda harus mengizinkan Anda membuat kunci. Untuk memeriksa peran mana yang
   </Step>
 
   <Step title="Buka halaman Kunci API">
-    Di Claude Console, buka halaman [Kunci API](https://platform.claude.com/settings/keys) (`platform.claude.com/settings/keys`).
+    Di Claude Console, buka halaman [Kunci API](https://platform.claude.com/keys/api-keys) (`platform.claude.com/keys/api-keys`).
   </Step>
 
   <Step title="Buat kunci">

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/memory
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 721bcf232825c09cbdfc9a6ae923ad5fd2572da0f52a3c99e3dd2fdca9aa6b0a
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: a8d72a0530fe353632a8657c4d9c6b8ec597f0122b6320f2b491bc2c544c4dfb
 ---
 
 ---
@@ -164,6 +164,13 @@ Give the store a `name` (csharp, go: `Name`) and a `description` (csharp, go: `D
   )
   puts store.id # memstore_01Hx...
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_memory_store" "user_preferences" {
+    name        = "User Preferences"
+    description = "Per-user preferences and project context."
+  }
+  ```
 </CodeGroup>
 
 The memory store `id` (csharp, go: `ID`) (`memstore_...`) is what you pass when attaching the store to a session.
@@ -249,6 +256,19 @@ Pre-load a store with reference material before any agent runs:
     path: "/formatting_standards.md",
     content: "All reports use GAAP formatting. Dates are ISO-8601..."
   )
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_memory" "formatting_standards" {
+    memory_store_id = anthropic_beta_memory_store.user_preferences.id
+    path            = "/formatting_standards.md"
+    content         = "All reports use GAAP formatting. Dates are ISO-8601..."
+
+    # Agents edit memories during sessions; keep their changes.
+    lifecycle {
+      ignore_changes = [content]
+    }
+  }
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/session-observability
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 39b05fa7302cc14f114bc1faaf8098bf3ffedf711a3162033b62e8f51fc84817
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 69459e2e46cfc7cb70edea8ab9ca4aaa321966296d23fa02893ac917f3022a20
 ---
 
 ---
@@ -128,7 +128,7 @@ Untuk menerapkan batas pengeluaran, tetapkan anggaran sesi alih-alih melakukan p
 
 ### Menemukan penggunaan sesi di seluruh organisasi Anda
 
-Penggunaan sesi dihitung ke dalam total organisasi Anda di halaman [Penggunaan](https://platform.claude.com/usage) (`platform.claude.com/usage`) dan halaman [Biaya](https://platform.claude.com/cost) (`platform.claude.com/cost`) di Claude Console. Untuk melihat penggunaan token per agen, atur **Kelompokkan berdasarkan** ke **Agen** di halaman **Penggunaan**.
+Penggunaan sesi dihitung ke dalam total organisasi Anda di halaman [Penggunaan](https://platform.claude.com/spending/api-usage) (`platform.claude.com/spending/api-usage`) dan halaman [Biaya](https://platform.claude.com/spending/cost) (`platform.claude.com/spending/cost`) di Claude Console. Untuk melihat penggunaan token per agen, atur **Kelompokkan berdasarkan** ke **Agen** di halaman **Penggunaan**.
 
 Untuk melihat penggunaan sesi berdasarkan agen atau berdasarkan sesi, gunakan [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) dan kelompokkan berdasarkan `agent_id` atau `session_id`. Penggunaan sesi juga muncul di [laporan penggunaan](https://platform.claude.com/docs/id/api/beta/organization/usage_report/retrieve_messages) dari [API Penggunaan dan Biaya](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) lama. Untuk melihat akun mana yang menjadi tempat penggunaan tersebut dilaporkan, kelompokkan laporan tersebut berdasarkan salah satu field berikut:
 

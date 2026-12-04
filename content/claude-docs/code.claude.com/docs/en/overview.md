@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/overview
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: c7a21c8546eabeca62c8650a6029aaaed7e60b749bdb9ce408a9898f5269ce2c
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: d2160902b6c55f5efed8a85e30b6ab68d072e2f93498f0a66e908bbe4b24f6fc
 ---
 
 > ## Documentation Index
@@ -29,7 +29,7 @@ Claude Code runs on several surfaces: the terminal, IDE extensions, a desktop ap
 > >
 > > **macOS, Linux, WSL:**
 > >
-> > ```bash theme={null}
+> > ```bash theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
 > > curl -fsSL https://claude.ai/install.sh | bash
 > > ```
 > >
@@ -37,13 +37,13 @@ Claude Code runs on several surfaces: the terminal, IDE extensions, a desktop ap
 > >
 > > **Windows PowerShell:**
 > >
-> > ```powershell theme={null}
+> > ```powershell theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
 > > irm https://claude.ai/install.ps1 | iex
 > > ```
 > >
 > > **Windows CMD:**
 > >
-> > ```batch theme={null}
+> > ```batch theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
 > > curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
 > > ```
 > >
@@ -61,7 +61,7 @@ Claude Code runs on several surfaces: the terminal, IDE extensions, a desktop ap
 >
 > > [tab] Homebrew
 > >
-> > ```bash theme={null}
+> > ```bash theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
 > > brew install --cask claude-code
 > > ```
 > >
@@ -73,7 +73,7 @@ Claude Code runs on several surfaces: the terminal, IDE extensions, a desktop ap
 >
 > > [tab] WinGet
 > >
-> > ```powershell theme={null}
+> > ```powershell theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
 > > winget install Anthropic.ClaudeCode
 > > ```
 > >
@@ -216,7 +216,7 @@ Here are some of the ways you can use Claude Code:
 > * Step away from your desk and keep working from your phone or any browser with [Remote Control](https://code.claude.com/docs/en/remote-control.md)
 > * Message [Dispatch](https://code.claude.com/docs/en/desktop.md#sessions-from-dispatch) a task from your phone and open the Desktop session it creates
 > * Start a long-running task on the [web](https://code.claude.com/docs/en/claude-code-on-the-web.md) or the [Claude mobile app](https://code.claude.com/docs/en/mobile.md), then pull it into your terminal with `claude --teleport`. Teleport requires a claude.ai subscription.
-> * Run `/desktop` to continue your current terminal session in the [Desktop app](https://code.claude.com/docs/en/desktop.md), where you can review diffs visually. The `/desktop` handoff requires a claude.ai subscription. Available on macOS and x64 Windows.
+> * Run `/desktop` to continue your current terminal session in the [Desktop app](https://code.claude.com/docs/en/desktop.md), where you can review diffs visually. The command requires a claude.ai subscription and a [supported platform](https://code.claude.com/docs/en/desktop.md#coming-from-the-cli).
 > * Route tasks from team chat on Team and Enterprise plans: mention `@Claude` in [Slack](https://claude.com/docs/claude-tag/overview) with a bug report and get a pull request back
 
 ## Use Claude Code everywhere

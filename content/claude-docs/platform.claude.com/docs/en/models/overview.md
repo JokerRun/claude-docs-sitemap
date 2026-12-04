@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/models/overview
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: efbc082b433bb6c77f870ec8a53eb0e3aae5b7e442148dfda6e317a34a7649a0
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 62d3894188fde287da26970411392b07a8581c45804dc36c7a732bd60c6c9615
 ---
 
 ---
@@ -134,8 +134,8 @@ Current Claude models excel in:
 Whether you’re a developer looking to integrate Claude into your applications or a user wanting to experience the power of AI firsthand, the following resources can help.
 
 <CardGroup cols={3}>
-  <Card title="Intro to Claude" icon="check" href="https://platform.claude.com/docs/en/intro">
-    Explore Claude’s capabilities and development flow.
+  <Card title="Start building with Claude" icon="check" href="https://platform.claude.com/docs/en/home">
+    Choose a model, pick how you build, and install an SDK.
   </Card>
 
   <Card title="Quickstart" icon="lightning" href="https://platform.claude.com/docs/en/get-started">

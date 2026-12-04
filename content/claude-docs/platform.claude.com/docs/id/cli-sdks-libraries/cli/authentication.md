@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: e539f0ac8434d72b47fa9560710997ffe5df2795cc140e683529d3604e666eb5
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: c1e5d4ce8b5e44ec432e76e3f0b0039b48aee3091d932b618286014114531934
 ---
 
 ---
@@ -92,7 +92,7 @@ Perintah `unset` dan `export` hanya mengubah variabel lingkungan di shell tempat
 
 ## Kunci API
 
-CLI juga membaca kunci API Anda dari variabel lingkungan `ANTHROPIC_API_KEY`. Dapatkan kunci dari [Claude Console](https://platform.claude.com/settings/keys).
+CLI juga membaca kunci API Anda dari variabel lingkungan `ANTHROPIC_API_KEY`. Dapatkan kunci dari [Claude Console](https://platform.claude.com/keys/api-keys).
 
 <Tabs>
   <Tab title="zsh">

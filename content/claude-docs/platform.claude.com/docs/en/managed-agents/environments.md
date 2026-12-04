@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/environments
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: fae7bfb3c9f1df05f318e7863f3289a2d126c6212d3296bfc54d359dd7447f56
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: de5f426117ddabd19d7b695df10a017571b3c4ad2938283f4a75822e2ca6a994
 ---
 
 ---
@@ -178,6 +178,21 @@ This page covers `type: cloud` environments. To run sandboxes on your own infras
   )
 
   puts "Environment ID: #{environment.id}"
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_environment" "python_dev" {
+    name = "python-dev"
+    config = {
+      cloud = {
+        networking = {
+          limited = {
+            allow_package_managers = true
+          }
+        }
+      }
+    }
+  }
   ```
 </CodeGroup>
 
@@ -427,6 +442,25 @@ The `packages` (csharp, go: `Packages`) field installs packages into the sandbox
     }
   )
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_environment" "data_analysis" {
+    name = "data-analysis"
+    config = {
+      cloud = {
+        packages = {
+          pip = ["pandas", "numpy", "scikit-learn"]
+          npm = ["express"]
+        }
+        networking = {
+          limited = {
+            allow_package_managers = true
+          }
+        }
+      }
+    }
+  }
+  ```
 </CodeGroup>
 
 Supported package managers:
@@ -611,6 +645,23 @@ The following example creates an environment with `limited` networking:
       }
     }
   )
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_environment" "api_access" {
+    name = "api-access"
+    config = {
+      cloud = {
+        networking = {
+          limited = {
+            allowed_hosts          = ["api.example.com"]
+            allow_mcp_servers      = true
+            allow_package_managers = true
+          }
+        }
+      }
+    }
+  }
   ```
 </CodeGroup>
 

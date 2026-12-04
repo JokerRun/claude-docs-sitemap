@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/permission-policies
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: ceff12d84d71ad913ee2543b3068b9b26765dc42919067ea2aa2ebc2e5214872
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 18902bbf06677f69ec6c26c562a08a8e153c3cc6fdba4c2f74402feea301032e
 ---
 
 ---
@@ -233,6 +233,22 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
       }
     ]
   )
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "coding_assistant" {
+    name  = "Coding Assistant"
+    model = { id = "claude-opus-5-5" }
+    tools = [
+      {
+        agent_toolset_20260401 = {
+          default_config = {
+            permission_policy = "always_ask"
+          }
+        }
+      },
+    ]
+  }
   ```
 </CodeGroup>
 
@@ -472,6 +488,27 @@ This example connects a GitHub MCP server and allows its tools to run without co
     ]
   )
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "dev_assistant" {
+    name  = "Dev Assistant"
+    model = { id = "claude-opus-5-5" }
+    mcp_servers = [
+      { url = { name = "github", url = "https://mcp.example.com/github" } },
+    ]
+    tools = [
+      { agent_toolset_20260401 = {} },
+      {
+        mcp_toolset = {
+          mcp_server_name = "github"
+          default_config = {
+            permission_policy = "always_allow"
+          }
+        }
+      },
+    ]
+  }
+  ```
 </CodeGroup>
 
 ## Override an individual tool policy
@@ -663,6 +700,25 @@ Use the `configs` (csharp, go: `Configs`) array to override the default for indi
       ]
     }
   ]
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "bash_review_assistant" {
+    name  = "Coding Assistant"
+    model = { id = "claude-opus-5-5" }
+    tools = [
+      {
+        agent_toolset_20260401 = {
+          default_config = {
+            permission_policy = "always_allow"
+          }
+          configs = [
+            { bash = { permission_policy = "always_ask" } },
+          ]
+        }
+      },
+    ]
+  }
   ```
 </CodeGroup>
 
@@ -993,6 +1049,36 @@ The following example sets `auto` as the default for the agent toolset and for t
       }
     ]
   )
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "ops_agent" {
+    name  = "Ops Agent"
+    model = { id = "claude-opus-5-5" }
+    mcp_servers = [
+      { url = { name = "github", url = "https://mcp.example.com/github" } },
+    ]
+    tools = [
+      {
+        agent_toolset_20260401 = {
+          default_config = {
+            permission_policy = "auto"
+          }
+          configs = [
+            { bash = { permission_policy = "always_ask" } },
+          ]
+        }
+      },
+      {
+        mcp_toolset = {
+          mcp_server_name = "github"
+          default_config = {
+            permission_policy = "auto"
+          }
+        }
+      },
+    ]
+  }
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/api-and-data-retention
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: d17c02e8fb9cb9783af35ecb4b06991b9cc628bec4dada65b3125a3649ecd35c
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 0e35b6983f3cb1686a06b81fb16fa34bd2b1ab919c67afba5820b9690b5a3152
 ---
 
 ---
@@ -68,6 +68,8 @@ Claude API mendukung integrasi yang siap HIPAA untuk organisasi yang menangani �
 ### Apa yang dicakup kesiapan HIPAA
 
 * **Claude API:** Kesiapan HIPAA berlaku untuk Claude API (`api.anthropic.com`) bagi fitur yang memenuhi syarat yang tercantum dalam [tabel kelayakan fitur](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility).
+* **Claude Platform on AWS:** Kesiapan HIPAA berlaku untuk [fitur yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility) yang didukung oleh Claude Platform on AWS. Untuk persyaratan dan penyiapan, lihat [Kesiapan HIPAA di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#hipaa-readiness).
+* **Claude Models on Google Cloud (Anthropic managed):** Kesiapan HIPAA berlaku untuk [fitur yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility) yang didukung oleh Claude Models on Google Cloud (Anthropic managed). Untuk persyaratan dan penyiapan, lihat [Kesiapan HIPAA di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#hipaa-readiness).
 * **Claude di Microsoft Foundry:** [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) (Hosted on Anthropic atau Hosted on Azure) adalah layanan yang memenuhi syarat bagi pelanggan yang memiliki BAA dengan Anthropic serta konfigurasi HIPAA yang diaktifkan pada langganan Azure. Minta konfigurasi HIPAA melalui tim akun Anthropic Anda. Untuk persyaratan dan fitur yang tercakup, lihat [Panduan Implementasi HIPAA](https://trust.anthropic.com/resources).
 
 ### Apa yang tidak dicakup kesiapan HIPAA
@@ -108,17 +110,25 @@ Ada dua cara untuk menyiapkan akses API yang siap HIPAA. Organisasi yang memenuh
 
 #### Aktifkan di Console (BAA standar)
 
+Konfigurasi HIPAA mandiri tidak tersedia untuk organisasi dengan pengaturan ZDR. Untuk cara BAA berlaku bagi organisasi dengan ZDR, lihat [Panduan Implementasi HIPAA](https://trust.anthropic.com/resources).
+
+Untuk persyaratan tambahan di platform cloud, lihat [Kesiapan HIPAA di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#hipaa-readiness) atau [Kesiapan HIPAA di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#hipaa-readiness).
+
 <Steps>
   <Step title="Buka pengaturan HIPAA organisasi Anda">
-    Di Claude Console, buka halaman [Privasi data](https://platform.claude.com/settings/data-privacy) (`platform.claude.com/settings/data-privacy`). Admin organisasi dengan izin pengelolaan HIPAA akan melihat kartu **Kepatuhan HIPAA** di sana. Jika alamat tersebut justru membuka halaman lain, kartu tersebut ada di halaman itu. Jika halaman tersebut memiliki menu dropdown di bagian atas dan Anda tidak melihat kartu tersebut, pilih **Organisasi** dari menu itu. Jika organisasi Anda memenuhi syarat tetapi Anda tidak dapat membuka halaman tersebut atau menemukan opsinya, minta admin organisasi untuk menyelesaikan langkah-langkah ini.
+    Di Claude Console, buka halaman [Privasi data](https://platform.claude.com/data-controls/privacy) (`platform.claude.com/data-controls/privacy`). Admin organisasi dengan izin pengelolaan HIPAA akan melihat kartu **Kepatuhan HIPAA** di sana. Jika alamat tersebut justru membuka halaman lain, kartu tersebut ada di halaman itu. Jika halaman tersebut memiliki menu dropdown di bagian atas dan Anda tidak melihat kartu tersebut, pilih **Organisasi** dari menu itu. Jika organisasi Anda memenuhi syarat tetapi Anda tidak dapat membuka halaman tersebut atau menemukan opsinya, minta admin organisasi untuk menyelesaikan langkah-langkah ini.
   </Step>
 
   <Step title="Tinjau dan tandatangani BAA">
+    <Warning>
+      Setelah Anda mengaktifkan kesiapan HIPAA untuk organisasi Anda, konfigurasi tersebut bersifat permanen. Administrator tidak dapat menonaktifkannya.
+    </Warning>
+
     Unduh Business Associate Agreement dan Panduan Implementasi HIPAA, lalu terima perjanjian tersebut sebagai perwakilan hukum resmi organisasi Anda. Setiap langkah menjadi tersedia setelah Anda mengunduh dokumen sebelumnya, dan pengaktifan Anda terikat pada versi BAA persis yang Anda unduh.
   </Step>
 
-  <Step title="Pengaktifan berlaku">
-    Setelah kesiapan HIPAA diaktifkan untuk organisasi Anda, konfigurasinya bersifat permanen dan tidak dapat dinonaktifkan oleh administrator. API secara otomatis memberlakukan pembatasan fitur, dengan mengembalikan error untuk permintaan yang menggunakan fitur yang tidak memenuhi syarat. Lihat [Penanganan error HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-error-handling) untuk error tersebut dan pengecualian alat sisi klien.
+  <Step title="Tunggu hingga kesiapan HIPAA berlaku">
+    Kontrol kesiapan HIPAA dapat memerlukan waktu hingga satu jam untuk berlaku setelah Anda menerima perjanjian. API secara otomatis memberlakukan pembatasan fitur, dengan mengembalikan error untuk permintaan yang menggunakan fitur yang tidak memenuhi syarat. Lihat [Penanganan error HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-error-handling) untuk error tersebut dan pengecualian alat sisi klien.
   </Step>
 </Steps>
 
@@ -163,7 +173,7 @@ Organisasi dengan pengaturan Legacy ZDR dapat menyediakan model-model ini di wor
 
 <Steps>
   <Step title="Buka pengaturan retensi data workspace">
-    Di Claude Console, buka halaman [Retensi data](https://platform.claude.com/settings/privacy) (`platform.claude.com/settings/privacy`) dan pilih workspace dari menu dropdown di bagian atas halaman.
+    Di Claude Console, buka halaman [Retensi data](https://platform.claude.com/data-controls/retention) (`platform.claude.com/data-controls/retention`) dan pilih workspace dari menu dropdown di bagian atas halaman.
   </Step>
 
   <Step title="Aktifkan retensi data 30 hari">
@@ -189,6 +199,8 @@ Setiap kolom kelayakan menggunakan tiga nilai:
 
   * Dalam kesiapan HIPAA, API memblokir permintaan yang menyertakan fitur tersebut dan mengembalikan error `400`.
   * Dalam Legacy ZDR dan EFS ZDR, jangan mengandalkan API untuk memblokir fitur tersebut. Setiap data yang ditangani fitur tersebut berada di luar pengaturan Anda dan mengikuti kebijakan retensi yang didokumentasikan untuk fitur itu.
+
+Kelayakan ZDR tidak sama dengan cakupan berdasarkan BAA Anda. Misalnya, alat web fetch ditandai “Ya” untuk ZDR dan “Tidak” untuk HIPAA, dan [Panduan Implementasi HIPAA](https://trust.anthropic.com/resources) menandainya sebagai tidak tercakup. Pengaturan ZDR tidak memblokir fitur semacam itu, sehingga permintaan yang berhasil bukanlah bukti cakupan. Sebelum Anda mengirim PHI melalui suatu fitur, periksa panduan tersebut, bukan hanya tabel-tabel ini, untuk mengetahui apa yang dicakup oleh BAA Anda.
 
 ### Fitur platform
 
@@ -221,9 +233,9 @@ Bagian ini mencantumkan fitur yang terkait dengan [Messages API](https://platfor
 | [Penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting) | `/v1/messages/count_tokens` | Ya | Ya | Hitung token sebelum mengirim permintaan. |
 | [Alat pencarian alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-search-tool) | `/v1/messages` dengan alat `tool_search` | Ya | Tidak | Alat sisi server yang dijalankan oleh Anthropic; definisi alat dalam permintaan dicari di memori per panggilan dan tidak ada yang disimpan setelah respons. |
 | [Alat web fetch](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool) | `/v1/messages` dengan alat `web_fetch` | Ya | Tidak | `web_fetch_20260209` dan versi yang lebih baru secara default tidak memiliki kelayakan Legacy ZDR atau EFS ZDR karena menggunakan pemfilteran dinamis. Untuk menonaktifkan pemfilteran dinamis, atur `"allowed_callers": ["direct"]` pada alat. Konten web yang diambil dikembalikan dalam respons API. Penerbit situs web mungkin menyimpan data permintaan (seperti URL yang diambil dan metadata permintaan) sesuai kebijakan mereka sendiri. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools#zdr-and-allowed-callers) |
-| ↳ [Dynamic filtering](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool#dynamic-filtering) | `/v1/messages` with `web_fetch_20260209` or later | Tidak | Tidak | Relies on code execution. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool#data-retention) |
+| ↳ [Pemfilteran dinamis](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool#dynamic-filtering) | `/v1/messages` dengan `web_fetch_20260209` atau yang lebih baru | Tidak | Tidak | Bergantung pada eksekusi kode. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool#data-retention) |
 | [Alat pencarian web](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool) | `/v1/messages` dengan alat `web_search` | Ya | Ya | `web_search_20260209` dan versi yang lebih baru secara default tidak memiliki kelayakan Legacy ZDR, EFS ZDR, atau kesiapan HIPAA karena menggunakan pemfilteran dinamis. Untuk menonaktifkan pemfilteran dinamis, atur `"allowed_callers": ["direct"]` pada alat. Hasil pencarian web real-time dikembalikan dalam respons API. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools#zdr-and-allowed-callers) |
-| ↳ [Dynamic filtering](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool#dynamic-filtering) | `/v1/messages` with `web_search_20260209` or later | Tidak | Tidak | Relies on code execution. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool#data-retention) |
+| ↳ [Pemfilteran dinamis](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool#dynamic-filtering) | `/v1/messages` dengan `web_search_20260209` atau yang lebih baru | Tidak | Tidak | Bergantung pada eksekusi kode. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool#data-retention) |
 
 ### Fitur Messages API
 
@@ -292,15 +304,18 @@ Bahkan dengan pengaturan ZDR atau HIPAA yang berlaku, Anthropic dapat menyimpan 
   </Accordion>
 
   <Accordion title="Bagaimana cara meminta akses API yang siap HIPAA?">
-    Organisasi yang memenuhi syarat dapat mengaktifkan kesiapan HIPAA langsung di Claude Console: admin organisasi meninjau dan menandatangani BAA standar Anthropic di halaman [Privasi data](https://platform.claude.com/settings/data-privacy) (`platform.claude.com/settings/data-privacy`). Jika Anda tidak dapat membuka halaman tersebut atau menemukan opsinya, minta admin organisasi untuk mengaktifkan kesiapan HIPAA untuk Anda. Untuk langkah-langkahnya, lihat [Memulai dengan kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#getting-started-with-hipaa-readiness). Jika organisasi Anda memerlukan BAA hasil negosiasi, hubungi [tim penjualan Anthropic](https://claude.com/contact-sales). Jika admin organisasi tidak dapat mengaktifkan kesiapan HIPAA di Console, lihat [Dapatkan bantuan pengaktifan di Console](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#get-help-enabling-in-the-console).
+    Organisasi yang memenuhi syarat dapat mengaktifkan kesiapan HIPAA langsung di Claude Console: admin organisasi meninjau dan menandatangani BAA standar Anthropic di halaman [Privasi data](https://platform.claude.com/data-controls/privacy) (`platform.claude.com/data-controls/privacy`). Jika Anda tidak dapat membuka halaman tersebut atau menemukan opsinya, minta admin organisasi untuk mengaktifkan kesiapan HIPAA untuk Anda. Untuk langkah-langkahnya, lihat [Memulai dengan kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#getting-started-with-hipaa-readiness). Jika organisasi Anda memerlukan BAA hasil negosiasi, hubungi [tim penjualan Anthropic](https://claude.com/contact-sales). Jika admin organisasi tidak dapat mengaktifkan kesiapan HIPAA di Console, lihat [Dapatkan bantuan pengaktifan di Console](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#get-help-enabling-in-the-console).
   </Accordion>
 
   <Accordion title="Apakah ini berlaku untuk Amazon Bedrock atau Google Cloud?">
-    [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) mengikuti kebijakan retensi data yang sama dengan Claude API pihak pertama, dan Anthropic adalah pemroses datanya. ZDR tersedia di sana berdasarkan permintaan. Di Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, penyedia cloud adalah pemroses data; lihat kebijakan retensi data dan kepatuhan platform tersebut untuk kontrol yang setara.
+    Hal ini bergantung pada siapa pemroses datanya:
+
+    * **[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed):** Anthropic adalah pemroses data, dan kebijakan retensi datanya sama dengan Claude API pihak pertama. ZDR tersedia berdasarkan permintaan. Kesiapan HIPAA juga tersedia. Untuk persyaratannya, lihat [Kesiapan HIPAA di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#hipaa-readiness).
+    * **Claude Models on Google Cloud (Google managed) dan Amazon Bedrock:** Penyedia cloud adalah pemroses data. Lihat kebijakan retensi data dan kepatuhan platform tersebut untuk kontrol yang setara.
   </Accordion>
 
   <Accordion title="Apakah Claude Platform on AWS memenuhi syarat untuk ZDR atau kesiapan HIPAA?">
-    Claude Platform on AWS mengikuti kebijakan retensi data yang sama dengan Claude API pihak pertama. ZDR tersedia berdasarkan permintaan; hubungi perwakilan akun Anthropic Anda untuk mengaktifkannya. Lihat [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) untuk detailnya.
+    Claude Platform on AWS mengikuti kebijakan retensi data yang sama dengan Claude API pihak pertama. ZDR tersedia berdasarkan permintaan; hubungi perwakilan akun Anthropic Anda untuk mengaktifkannya. Kesiapan HIPAA juga tersedia. Untuk persyaratannya, lihat [Kesiapan HIPAA di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#hipaa-readiness).
   </Accordion>
 
   <Accordion title="Apakah Claude Code memenuhi syarat untuk ZDR?">

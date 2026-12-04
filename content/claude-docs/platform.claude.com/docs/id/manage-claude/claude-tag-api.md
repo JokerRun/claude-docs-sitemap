@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/claude-tag-api
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 4b74566440b321180c3eb10d97bf9e4c89c1f4fa8ec44d584f075113a47fe10e
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 39bb8078b31aa726227b7c9c3e7d94d3e552f44cd54b6919735e0722c8f89ec2
 ---
 
 ---
@@ -11,44 +11,47 @@ url: https://platform.claude.com/docs/id/manage-claude/claude-tag-api
 description: "Kelola Claude Tag di Slack untuk organisasi Claude Enterprise Anda dari sistem Anda sendiri: baca dan ubah pengaturan pada channel dan workspace Slack, lihat pengaturan mana yang berlaku dan alasannya, serta lampirkan Paket akses."
 ---
 
-[Claude Tag](https://claude.com/docs/claude-tag/overview) adalah Claude yang bekerja sebagai rekan tim di Slack: seseorang menyebut Claude di sebuah channel dan Claude menjawab di thread. Claude Tag API memungkinkan Anda membaca dan mengubah, dari sistem Anda sendiri, pengaturan Claude Tag yang tanpa API ini diatur secara manual oleh pemilik organisasi di [claude.ai > Pengaturan organisasi > Claude Tag](https://claude.ai/admin-settings/claude-tag). Gunakan API ini untuk mengaktifkan Claude channel demi channel dari alur kerja persetujuan, menyimpan konfigurasi Anda dalam “version control” (kontrol versi), atau mengaudit apa yang berlaku di setiap channel.
+[Claude Tag](https://claude.com/docs/claude-tag/overview) adalah Claude yang bekerja sebagai rekan tim di Slack: seseorang menyebut Claude di sebuah channel dan Claude menjawab di thread. Claude Tag API memungkinkan Anda membaca dan mengubah pengaturan Claude Tag untuk channel dan workspace Slack dari sistem Anda sendiri. Tanpa API ini, orang mengubahnya secara manual. Misalnya, pemilik organisasi menggunakan halaman [pengaturan Claude Tag](https://claude.ai/admin-settings/claude-tag) di claude.ai (**Pengaturan organisasi** > **Claude Tag**). Gunakan API ini untuk mengaktifkan Claude channel demi channel dari alur kerja persetujuan, menyimpan konfigurasi Anda dalam “version control” (kontrol versi), atau mengaudit apa yang berlaku di setiap channel.
 
 Claude Tag adalah produk claude.ai. API ini mengelolanya untuk organisasi Claude Enterprise dan tidak ada hubungannya dengan workspace Claude Platform, penggunaan API, atau Claude Console.
 
 <Check>
-  **Diperlukan kunci Admin API dengan cakupan (scope)**
+  **Diperlukan kunci Admin API Enterprise**
 
-  Endpoint ini memerlukan kunci Admin API dengan cakupan `read:claude_tag` (untuk endpoint `GET`) atau cakupan `write:claude_tag` (untuk endpoint `POST` dan `DELETE`); lihat [Cakupan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#scopes). Lihat [Membuat kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization) untuk mengetahui di mana pemilik utama Anda membuatnya.
+  Endpoint ini memerlukan kunci Admin API Enterprise. Endpoint `GET` memerlukan scope `read:claude_tag`, dan endpoint `POST` serta `DELETE` memerlukan scope `write:claude_tag`. Untuk detailnya, lihat [Scope](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#scopes).
 </Check>
 
-<Note>
-  Claude Tag API berstatus **beta** dan hanya tersedia untuk organisasi Claude Enterprise. API ini tidak tersedia untuk organisasi Claude Platform (Claude Console).
+Claude Tag API berstatus **beta** dan hanya tersedia untuk organisasi Claude Enterprise. API ini tidak tersedia untuk organisasi Claude Platform (Claude Console).
 
-  Setiap permintaan harus menyertakan [header beta](https://platform.claude.com/docs/id/api/beta-headers) `anthropic-beta: experimental-claude-tag-2026-10-21` (SDK dan CLI `ant` mengirimkannya untuk Anda). Permintaan tanpa header tersebut mengembalikan `404`, persis seolah-olah endpoint tersebut tidak ada.
-</Note>
+Setiap permintaan harus menyertakan [header beta](https://platform.claude.com/docs/id/api/beta-headers) `anthropic-beta: experimental-claude-tag-2026-10-21` (SDK dan CLI `ant` mengirimkannya untuk Anda). Permintaan tanpa header tersebut mengembalikan `404`, persis seolah-olah endpoint tersebut tidak ada.
 
 ## Endpoint
 
 API ini menyediakan 14 endpoint di empat resource:
 
-| Sumber daya | Endpoint |
+| Resource | Endpoint |
 | ----- | ----- |
 | **Channel Slack:** menyiapkan channel, mencantumkan channel dari sebuah workspace atau menemukan satu channel berdasarkan ID Slack-nya, membaca satu channel, mengubah pengaturannya, menghapusnya | `POST /v1/organizations/claude_tag/slack_channels`<br />`GET /v1/organizations/claude_tag/slack_channels`<br />`GET /v1/organizations/claude_tag/slack_channels/{id}`<br />`POST /v1/organizations/claude_tag/slack_channels/{id}`<br />`DELETE /v1/organizations/claude_tag/slack_channels/{id}` |
 | **Workspace Slack:** mencantumkan workspace Anda atau menemukan satu workspace berdasarkan ID Slack-nya, membaca satu workspace, mengubah pengaturannya | `GET /v1/organizations/claude_tag/slack_workspaces`<br />`GET /v1/organizations/claude_tag/slack_workspaces/{id}`<br />`POST /v1/organizations/claude_tag/slack_workspaces/{id}` |
-| **Bundle:** mencantumkan Paket akses organisasi Anda, membaca satu bundle (hanya-baca) | `GET /v1/organizations/claude_tag/bundles`<br />`GET /v1/organizations/claude_tag/bundles/{bundle_id}` |
-| **Target bundle:** mencantumkan di mana sebuah Bundle dilampirkan, melampirkannya ke channel atau workspace, membaca satu lampiran, melepaskannya | `GET /v1/organizations/claude_tag/bundles/{bundle_id}/targets`<br />`POST /v1/organizations/claude_tag/bundles/{bundle_id}/targets`<br />`GET /v1/organizations/claude_tag/bundles/{bundle_id}/targets/{target_id}`<br />`DELETE /v1/organizations/claude_tag/bundles/{bundle_id}/targets/{target_id}` |
+| **Bundle:** mencantumkan Paket akses organisasi Anda, membaca satu Bundle (hanya-baca) | `GET /v1/organizations/claude_tag/bundles`<br />`GET /v1/organizations/claude_tag/bundles/{bundle_id}` |
+| **Target Bundle:** mencantumkan di mana sebuah Bundle dilampirkan, melampirkannya ke channel atau workspace, membaca satu lampiran, melepaskannya | `GET /v1/organizations/claude_tag/bundles/{bundle_id}/targets`<br />`POST /v1/organizations/claude_tag/bundles/{bundle_id}/targets`<br />`GET /v1/organizations/claude_tag/bundles/{bundle_id}/targets/{target_id}`<br />`DELETE /v1/organizations/claude_tag/bundles/{bundle_id}/targets/{target_id}` |
 
-Rilis ini mencakup Slack. Menghubungkan dan memutuskan workspace Slack atau Enterprise Grid, default Slack organisasi Anda, membuat dan mengedit Paket akses, batas pengeluaran, serta setiap pengaturan Claude Tag selain lima pengaturan di [Pengaturan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#settings) tetap dilakukan di claude.ai.
+API ini mencakup Slack. Tugas-tugas berikut tetap dilakukan di claude.ai:
+
+* Menghubungkan atau memutuskan koneksi workspace Slack atau Enterprise Grid
+* Mengubah default Slack organisasi Anda
+* Membuat Paket akses, atau mengubah apa pun pada sebuah Paket akses selain instruksinya
+* Menetapkan batas pengeluaran Claude Tag
 
 ## Prasyarat
 
 * Organisasi Anda harus menggunakan paket Claude Enterprise, dengan [Claude Tag yang sudah disiapkan](https://claude.com/docs/claude-tag/admins/setup-overview) dan setidaknya satu workspace Slack atau Enterprise Grid yang terhubung.
-* Pemilik utama Anda membuat kunci Admin API dengan cakupan `read:claude_tag`, cakupan `write:claude_tag`, atau keduanya di [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access). Lihat [Membuat kunci untuk organisasi Claude Enterprise](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization).
-* Setiap permintaan membawa tiga header: `x-api-key`, `anthropic-version: 2026-10-21` (lihat [Versi API](https://platform.claude.com/docs/id/api/versioning)), dan `anthropic-beta: experimental-claude-tag-2026-10-21`.
+* Pemilik utama Anda membuat kunci Admin API Enterprise di halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**). Kunci tersebut memerlukan scope `read:claude_tag`, scope `write:claude_tag`, atau keduanya. Lihat [Membuat kunci untuk organisasi Claude Enterprise](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization).
+* Setiap permintaan cURL membawa header `x-api-key`, `anthropic-version: 2026-10-21`, dan `anthropic-beta: experimental-claude-tag-2026-10-21`. Permintaan dengan body JSON juga membawa `content-type: application/json`. Untuk nilai header `anthropic-version`, lihat [Versi API](https://platform.claude.com/docs/id/api/versioning).
 
 Di Python, TypeScript, C#, Go, Java, PHP, dan Ruby, SDK menyediakan endpoint ini di bawah `client.beta.organization.claude_tag` (typescript: `client.beta.organization.claudeTag`; csharp, go: `client.Beta.Organization.ClaudeTag`; java: `client.beta().organization().claudeTag()`; php: `$client->beta->organization->claudeTag`), dan [CLI `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart) di bawah `ant beta:organization:claude-tag`; keduanya mengirimkan header `anthropic-version` dan `anthropic-beta` untuk Anda. Contoh di halaman ini membaca kunci Admin API dari variabel lingkungan `ANTHROPIC_API_KEY`. Ketika SDK atau CLI mengambil halaman berikutnya untuk Anda, `limit` menetapkan ukuran halaman, bukan total (lihat [Paginasi](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#pagination)).
 
-Kunci API adalah milik organisasi dan tetap berfungsi setelah orang yang membuatnya keluar. Jangan bagikan kunci tersebut atau memasukkannya ke kontrol sumber.
+Kunci API adalah milik organisasi dan tetap berfungsi setelah orang yang membuatnya keluar. Jangan membagikan kunci tersebut atau memasukkannya ke kontrol sumber.
 
 ## Mulai cepat
 
@@ -129,7 +132,7 @@ Cantumkan workspace Slack organisasi Anda di Claude Tag:
 
   $workspaces = $client->beta->organization->claudeTag->slackWorkspaces->list();
 
-  // Hanya halaman ini; untuk berikutnya, panggil list() lagi dengan page: $workspaces->nextPage.
+  // Hanya halaman ini; untuk halaman berikutnya, panggil list() lagi dengan page: $workspaces->nextPage.
   foreach ($workspaces->getItems() as $workspace) {
       echo "{$workspace->id}: {$workspace->slack->workspaceID}\n";
   }
@@ -189,9 +192,9 @@ Pengaturan yang bernilai `null` di `settings` tidak ditetapkan pada workspace in
 | Scope | Memberikan |
 | ----- | ----- |
 | `read:claude_tag` | Setiap endpoint `GET` di halaman ini. |
-| `write:claude_tag` | Setiap endpoint `POST` dan `DELETE` di halaman ini. Scope ini tidak memberikan akses baca, meskipun respons terhadap perubahan berisi sumber daya yang diubah. |
+| `write:claude_tag` | Setiap endpoint `POST` dan `DELETE` di halaman ini. Scope ini tidak memberikan akses baca, meskipun respons terhadap perubahan berisi resource yang diubah. |
 
-Sebuah kunci dapat membawa kedua cakupan. Integrasi yang mencari sebuah channel lalu mengubahnya memerlukan keduanya. Tidak ada cakupan lain yang memberikan akses ke endpoint ini, dan kunci yang dibuat di Claude Console tidak berfungsi di sini.
+Sebuah kunci dapat membawa kedua scope. Integrasi yang mencari sebuah channel lalu mengubahnya memerlukan keduanya. Tidak ada scope lain yang memberikan akses ke endpoint ini, dan kunci yang dibuat di Claude Console tidak berfungsi di sini.
 
 Kunci harus dimiliki oleh organisasi secara keseluruhan. Organisasi selalu merupakan organisasi pemilik kunci, dan tidak ada permintaan yang menyebutkan organisasi. Header `anthropic-workspace-id` diabaikan, karena tidak ada apa pun di sini yang dimiliki oleh workspace Claude Platform.
 
@@ -215,7 +218,7 @@ Kunci harus dimiliki oleh organisasi secara keseluruhan. Organisasi selalu merup
 
 Sebuah channel atau workspace **sudah disiapkan** ketika Claude Tag menyimpan catatan pengaturan untuknya. Hanya channel atau workspace yang sudah disiapkan yang memiliki `id`, dan hanya itu yang dicantumkan: Slack, bukan API ini, yang menyimpan daftar lengkap channel sebuah workspace.
 
-* Sebuah **workspace** disiapkan ketika pemilik organisasi menghubungkannya di claude.ai. Ketika pemilik menghubungkan Slack Enterprise Grid, workspace-workspace dalam Grid tersebut disiapkan tidak lama kemudian. Penggunaan pertama Claude di sebuah workspace, atau channel pertama yang Anda [siapkan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#set-up-a-channel) di dalamnya, menyiapkan workspace yang belum disiapkan. Tidak ada endpoint lain yang menyiapkan workspace, dan tidak ada yang menghapusnya.
+* Sebuah **workspace** disiapkan ketika pemilik organisasi menghubungkannya di claude.ai. Ketika pemilik menghubungkan Slack Enterprise Grid, workspace-workspace dalam Grid tersebut disiapkan tidak lama kemudian. Penggunaan pertama Claude di sebuah workspace, atau channel pertama yang Anda [siapkan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#set-up-a-channel) di dalamnya, menyiapkan workspace tersebut jika belum disiapkan. Tidak ada endpoint lain yang menyiapkan workspace, dan tidak ada yang menghapusnya.
 * Sebuah **channel** disiapkan di claude.ai, oleh penggunaan pertama Claude di dalamnya, atau dengan [Menyiapkan channel](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#set-up-a-channel).
 
 Organisasi Anda memiliki sebuah workspace selama koneksinya ke workspace tersebut aktif, dan memiliki channel-channel di dalamnya. Slack Enterprise Grid mengelompokkan beberapa workspace di bawah satu perusahaan. Selama koneksi organisasi Anda ke sebuah Grid aktif, organisasi Anda juga memiliki setiap workspace di Grid tersebut yang belum dihubungkan oleh organisasi lain. Workspace seperti itu sama dengan workspace lainnya: setelah disiapkan, ia memiliki `id`, dicantumkan, dan dapat dibaca, diubah, dan diberi Bundle, serta channel-channelnya dapat dicantumkan. Grid itu sendiri bukan resource dari API ini dan tidak memiliki `id`. Channel atau workspace yang bukan milik Anda mengembalikan `404` yang sama seperti yang tidak ada.
@@ -233,7 +236,7 @@ Anda mengenali sebuah channel dari ID yang ditampilkan Slack kepada Anda. Cari `
 | Resource channel Slack | `slch_` | `id` pada channel; `slack_channel_id` di body permintaan dan respons |
 | Resource workspace Slack | `slws_` | `id` pada workspace; `slack_workspace_id` di body permintaan dan respons |
 | Bundle | `capp_` | `id` pada Bundle; `{bundle_id}` di path |
-| Target bundle | `btgt_` | `id` pada target Bundle; `{target_id}` di path |
+| Target Bundle | `btgt_` | `id` pada target Bundle; `{target_id}` di path |
 | ID workspace milik Slack sendiri | `T`, atau `E` untuk ID milik Grid itu sendiri (lihat [Channel dan workspace yang sudah disiapkan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#set-up-channels-and-workspaces)) | `slack.workspace_id`; parameter query `slack_workspace_id` |
 | ID channel milik Slack sendiri | `C` atau `G` | `slack.channel_id`; parameter query `slack_channel_id` |
 
@@ -243,30 +246,30 @@ Anda mengenali sebuah channel dari ID yang ditampilkan Slack kepada Anda. Cari `
 
 ID channel Slack dalam parameter query atau body permintaan yang tidak diawali `C` atau `G` mengembalikan `400`, demikian pula setiap ID Slack yang memiliki karakter selain huruf kapital dan angka setelah huruf pertamanya atau lebih panjang dari 32 karakter.
 
-Sebuah `id` tidak berubah selama channel atau workspace tersebut disiapkan, apa pun yang Anda ubah padanya, dengan satu pengecualian yang dijelaskan di [Mode hanya-baca](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#read-only-mode). Channel atau workspace yang dihapus lalu disiapkan kembali memiliki `id` baru, dan `id` lama tetap mengembalikan `404`. Ketika `id` yang tersimpan mengembalikan `404` tanpa `error_code`, [cantumkan workspace Anda](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#list-workspaces) dengan kunci dan header yang sama. Permintaan tersebut tidak menyebutkan channel atau workspace apa pun, jadi jika mengembalikan `200`, `id` tersebut sudah tidak ada: temukan kembali channel atau workspace tersebut berdasarkan ID Slack-nya. Status lain apa pun tidak mengatakan apa-apa tentang `id` tersebut: pertahankan nilai `id` yang tersimpan dan lihat [Respons kesalahan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#error-responses).
+Sebuah `id` tidak berubah selama channel atau workspace tersebut disiapkan, apa pun yang Anda ubah padanya, dengan satu pengecualian yang dijelaskan di [Mode hanya-baca](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#read-only-mode). Channel atau workspace yang dihapus lalu disiapkan kembali memiliki `id` baru, dan `id` lama tetap mengembalikan `404`. Ketika `id` yang tersimpan mengembalikan `404` tanpa `error_code`, [cantumkan workspace Anda](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#list-workspaces) dengan kunci dan header yang sama. Permintaan tersebut tidak menyebutkan channel atau workspace apa pun, jadi jika mengembalikan `200`, `id` tersebut sudah tidak ada: temukan kembali channel atau workspace tersebut berdasarkan ID Slack-nya. Status lain apa pun tidak mengatakan apa-apa tentang `id` tersebut: pertahankan nilai `id` yang tersimpan dan lihat [Respons error](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#error-responses).
 
 ### Pengaturan
 
-Setiap tingkat pengaturan menyimpan lima pengaturan yang sama, semuanya opsional:
+Setiap level pengaturan menyimpan lima pengaturan yang sama, semuanya opsional:
 
 | Pengaturan | Tipe | Deskripsi |
 | ----- | ----- | ----- |
 | `enabled` | boolean | Apakah Claude aktif. |
 | `instructions` | string | Panduan tetap yang dibaca Claude di setiap sesi. Paling banyak 8.192 karakter setelah spasi di awal dan akhir dipangkas. Teks kosong menghapus pengaturan ini. |
 | `model` | string | Model yang digunakan saat sesi baru dimulai: sebuah [ID model](https://platform.claude.com/docs/id/models/overview) yang dapat digunakan organisasi Anda dengan Claude Tag. Paling banyak 128 karakter. |
-| `environment_id` | string | Lingkungan cloud tempat sesi berjalan, dengan prefiks `env_`. Lingkungan ini harus aktif dan dimiliki oleh organisasi Anda. |
+| `environment_id` | string | Lingkungan tempat sesi berjalan: lingkungan aktif milik organisasi Anda, dengan prefiks `env_`, atau pool runner self-hosted milik organisasi Anda yang boleh digunakan oleh setiap anggota, dengan prefiks `ccpool_`. |
 | `guest_policy` | object | Apa yang dilakukan Claude di sebuah channel selama ada tamu Slack di dalamnya, untuk semua orang di channel: `{"type": "allow"}` (Claude menjawab), `{"type": "restrict"}` (Claude tidak menjawab), atau `{"type": "channel_only"}` (Claude menjawab hanya dengan Bundle yang dilampirkan ke channel itu sendiri; jika `channel_only` tidak tersedia untuk organisasi Anda, permintaan yang menetapkannya mengembalikan `400`). Lihat [Membatasi channel dengan tamu](https://claude.com/docs/claude-tag/admins/restrict-access#restrict-guest-channels) untuk maknanya di channel yang dibagikan melalui Slack Connect atau di seluruh Enterprise Grid. |
 
 `model` dan `environment_id` diperiksa saat Anda menuliskannya dan tidak diperiksa lagi: jika model atau lingkungan tersebut kemudian berubah, respons tetap mengembalikan nilai yang tersimpan.
 
-Jika pemilik organisasi telah menempatkan sebuah tingkat pengaturan pada pool runner self-hosted di claude.ai, `environment_id`-nya mengembalikan ID pool tersebut, yang diawali dengan `ccpool_`. API ini tidak dapat menetapkan pool runner, dan mengembalikan `400` untuk permintaan yang mengubah atau menghapus `environment_id` pada tingkat pengaturan yang menyimpan pool runner.
+Pool runner yang hanya boleh digunakan oleh sebagian anggota (pool terbatas) dipilih oleh pemilik organisasi di claude.ai, dan pembacaan level pengaturan yang berada pada pool tersebut mengembalikan ID `ccpool_`-nya seperti yang lain. Permintaan yang akan menempatkan sebuah level pengaturan pada pool tersebut, atau yang mengubah atau menghapus `environment_id` pada level pengaturan yang menyimpannya, mengembalikan `400` dengan `error_code: "runner_pool_restricted"`. Pool yang tidak dimiliki organisasi Anda mengembalikan `404` yang sama seperti lingkungan yang tidak dikenal.
 
 ### Nilai tersimpan dan nilai warisan
 
 Pengaturan ada di tiga level: channel, workspace tempat channel berada, dan default Slack organisasi Anda, yang ditetapkan oleh pemilik organisasi di claude.ai. Setiap level hanya menyimpan apa yang ditetapkan padanya. `settings` dari objek channel atau workspace dapat berisi salah satu dari dua hal:
 
 * **Apa yang disimpannya.** Inilah isi respons kecuali Anda meminta sebaliknya. Pengaturan yang tidak ditetapkan pada channel atau workspace bernilai `null`. Gunakan ini untuk membandingkan dengan konfigurasi yang Anda simpan di tempat lain.
-* **Apa yang berlaku di dalamnya**, setelah setiap tingkat diperhitungkan. Untuk mendapatkannya, tambahkan parameter query `include_inherited=true` ke permintaan `GET` apa pun yang mengembalikan channel atau workspace, termasuk kedua daftarnya. Gunakan ini untuk melakukan audit, atau untuk mengetahui mengapa Claude berperilaku seperti itu di satu channel. Parameter ini bernilai default `false`, dan nilai yang bukan boolean mengembalikan `400`. Permintaan yang menyiapkan channel atau mengubah pengaturan tidak menerima parameter ini dan mengembalikan `400` jika Anda mengirimkannya; responsnya memuat apa yang disimpan.
+* **Apa yang berlaku di dalamnya**, setelah setiap level diperhitungkan. Untuk mendapatkannya, tambahkan parameter query `include_inherited=true` ke permintaan `GET` apa pun yang mengembalikan channel atau workspace, termasuk kedua endpoint daftar. Gunakan ini untuk melakukan audit, atau untuk mengetahui mengapa Claude berperilaku seperti itu di satu channel. Parameter ini bernilai default `false`, dan nilai yang bukan boolean mengembalikan `400`. Permintaan yang menyiapkan channel atau mengubah pengaturan tidak menerima parameter ini dan mengembalikan `400` jika Anda mengirimkannya; responsnya memuat apa yang disimpan.
 
 Dalam kedua kasus, `sources` menyebutkan, untuk setiap pengaturan, level asal nilai di `settings`. Tanpa `include_inherited`, sumber dari pengaturan yang disimpan channel atau workspace menyebutkan channel atau workspace itu sendiri, dan pengaturan yang tidak disimpannya tidak memiliki sumber: `null`, atau daftar kosong untuk `instructions`. Dengan `include_inherited=true`, setiap pengaturan kecuali `instructions` memiliki sumber, dan pengaturan yang tidak ditetapkan oleh level mana pun memiliki sumber `{"type": "default"}`; ketika tidak ada level yang menetapkan `instructions`, nilainya `null` dan daftar sumbernya kosong. Jadi, untuk membedakan nilai yang ditetapkan channel atau workspace itu sendiri dari nilai yang diwarisinya, lihat sumbernya, bukan apakah nilainya `null`.
 
@@ -324,7 +327,7 @@ Sebuah sumber adalah salah satu dari:
 | `slack_channel` | Channel, disebutkan di `slack_channel_id`. |
 | `slack_workspace` | Workspace, disebutkan di `slack_workspace_id`. |
 | `slack_parent_channel` | Induk dari sebuah channel kode, disebutkan di `slack_channel_id`. Channel kode adalah channel yang dimulai dari channel lain. Selama induknya adalah channel publik di workspace yang sama, induk tersebut berada di antara channel dan workspace dan hanya menyumbangkan `instructions` dan `environment_id`. |
-| `slack_grid_channel` | Channel Slack yang sama seperti yang disiapkan di bawah workspace lain dari Slack Enterprise Grid-nya, disebutkan dengan ID milik Slack sendiri di bawah `slack`. Ini hanya menyumbangkan `enabled`: ketika baik channel maupun workspace-nya tidak menetapkan `enabled`, nilai `true` yang disimpan untuk channel tersebut di bawah workspace lain dari Grid yang berlaku. |
+| `slack_grid_channel` | Channel Slack yang sama seperti yang disiapkan di bawah workspace lain dari Slack Enterprise Grid-nya, disebutkan dengan ID milik Slack sendiri di bawah `slack`. Ini hanya menyumbangkan `enabled`: ketika baik channel maupun workspace-nya tidak menetapkan `enabled`, yang berlaku adalah nilai `true` yang disimpan untuk channel tersebut di bawah workspace lain dari Grid. |
 | `slack_default` | Default Slack organisasi Anda, yang tidak memiliki ID. |
 | `default` | Tidak ada level yang menetapkan nilai, sehingga default bawaan yang berlaku. |
 
@@ -336,11 +339,11 @@ Dengan `include_inherited=true`, permintaan gagal dengan `503` jika sebuah level
 
 Kedua endpoint pembaruan dan [Menyiapkan channel](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#set-up-a-channel) menerima objek `settings` dengan aturan yang sama:
 
-* **Pengaturan yang Anda abaikan tidak berubah.** `{"settings": {"enabled": false}}` menonaktifkan Claude dan membiarkan empat pengaturan lainnya apa adanya.
+* **Pengaturan yang tidak Anda sertakan tidak berubah.** `{"settings": {"enabled": false}}` menonaktifkan Claude dan membiarkan empat pengaturan lainnya apa adanya.
 * **Pengaturan yang Anda kirim sebagai `null` dihapus**, sehingga level tersebut kembali mewarisinya.
 * **Semua atau tidak sama sekali.** Jika ada satu nilai dalam permintaan yang ditolak, tidak ada pengaturan dalam permintaan tersebut yang disimpan.
 * **Aman untuk diulang.** Setiap perubahan meninggalkan resource dalam keadaan yang sama seperti yang ditinggalkan oleh permintaan identik pertama, sehingga tidak ada endpoint yang menerima `Idempotency-Key`. Permintaan yang tidak mengubah apa pun tidak menulis apa pun dan tidak mencatat event Activity Feed.
-* **Penulisan terakhir yang menang.** Tidak ada permintaan yang menerima prasyarat. Dua pemanggil yang masing-masing membaca sebuah resource lalu mengubah pengaturan yang sama akan saling menimpa. `409` hanya dikembalikan ketika perubahan lain tumpang tindih dengan permintaan Anda saat permintaan tersebut berjalan; tidak ada yang diminta untuk diubah atau dihapus oleh permintaan Anda yang dilakukan, kecuali bahwa permintaan penyiapan mungkin sudah menyiapkan channel, jadi baca kembali resource tersebut dan kirim ulang perubahan jika masih diperlukan.
+* **Penulisan terakhir yang menang.** Tidak ada permintaan yang menerima prasyarat. Dua pemanggil yang masing-masing membaca sebuah resource lalu mengubah pengaturan yang sama akan saling menimpa. `409` hanya dikembalikan ketika perubahan lain tumpang tindih dengan permintaan Anda saat permintaan tersebut berjalan; tidak satu pun perubahan atau penghapusan yang diminta oleh permintaan Anda telah dilakukan, kecuali bahwa permintaan penyiapan mungkin sudah menyiapkan channel, jadi baca kembali resource tersebut dan kirim ulang perubahan jika masih diperlukan.
 
 Perubahan pada `guest_policy` di sebuah channel dapat mengakhiri sesi yang sedang berjalan di channel tersebut. Sesi-sesi itu berakhir di latar belakang, dan respons tidak menunggunya.
 
@@ -353,10 +356,10 @@ Selama mode nonaktif, orang dan kunci mengubah pengaturan yang sama serta melamp
 Selama mode aktif, claude.ai dan Slack menolak:
 
 * Mengubah salah satu dari lima pengaturan pada channel, workspace, atau default Slack (yang juga tidak diubah oleh kunci mana pun)
-* Menyiapkan channel, menghapus channel, menambahkan workspace dari Enterprise Grid yang terhubung, atau memutuskan workspace atau Grid di claude.ai
+* Menyiapkan channel, menghapus channel, menambahkan workspace dari Enterprise Grid yang terhubung, atau memutuskan koneksi workspace atau Grid di claude.ai
 * Melampirkan Bundle ke channel atau workspace, melepaskannya, atau menghapus Bundle yang dilampirkan ke salah satunya
 
-Beberapa hal tetap dapat dilakukan dalam kedua keadaan: pemilik tetap dapat menghubungkan workspace atau Grid baru, membuat dan mengedit Bundle, serta mengubah pengaturan Claude Tag yang tidak dikelola API ini. Penggunaan pertama Claude tetap menyiapkan channel, atau workspace Grid yang belum disiapkan, menghapus channel di Slack tetap menghapusnya, dan meng-uninstall aplikasi Slack Claude tetap memutuskan workspace atau Grid tersebut.
+Beberapa hal tetap dapat dilakukan dalam kedua keadaan: pemilik tetap dapat menghubungkan workspace atau Grid baru, membuat dan mengedit Bundle, serta mengubah pengaturan Claude Tag yang tidak dikelola API ini. Penggunaan pertama Claude tetap menyiapkan channel, atau workspace Grid yang belum disiapkan, menghapus channel di Slack tetap menghapusnya, dan meng-uninstall aplikasi Slack Claude tetap memutuskan koneksi workspace atau Grid tersebut.
 
 Selama mode ini nonaktif, menyiapkan di claude.ai sebuah channel yang sudah disiapkan dapat menggantikan catatan channel tersebut, tetapi hanya channel yang belum menyimpan apa pun: channel yang disiapkan oleh penggunaan pertama Claude, atau yang disiapkan API ini tanpa `settings`, dan yang sejak itu belum ada yang menyimpan pengaturan atau melampirkan Bundle padanya. Channel tersebut kemudian memiliki `id` baru, dan `id` lama mengembalikan `404`. Channel lainnya mempertahankan `id`-nya hingga dihapus.
 
@@ -372,7 +375,7 @@ Setiap anggota dapat mengundang Claude ke channel publik. Untuk menjaga Claude t
 
 1. Minta pemilik organisasi untuk menonaktifkan Claude di mana saja di claude.ai, dengan toggle **Enable Claude Tag in Slack** di bawah **Akses Slack default**, yang menyimpan `enabled` sebagai `false` pada default Slack organisasi Anda. [Mode hanya-baca](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#read-only-mode) harus nonaktif saat mereka melakukannya.
 2. Ketika sistem persetujuan Anda menyetujui sebuah channel, [siapkan channel tersebut](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#set-up-a-channel) dengan `"settings": {"enabled": true}`. Permintaan ini menerima ID milik Slack sendiri dan mengembalikan channel bahkan jika sudah disiapkan, sehingga aman untuk diulang.
-3. Dalam proses yang sama, [lampirkan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#attach-a-bundle) Bundle yang disetujui untuk tim tersebut, sehingga sesi pertama channel sudah memiliki alatnya.
+3. Dalam proses yang sama, [lampirkan Bundle](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#attach-a-bundle) yang disetujui untuk tim tersebut, sehingga sesi pertama channel sudah memiliki alatnya.
 
 ### Simpan konfigurasi dalam kontrol versi
 
@@ -384,7 +387,7 @@ Setiap anggota dapat mengundang Claude ke channel publik. Untuk menjaga Claude t
 ### Audit apa yang berlaku di semua tempat
 
 1. [Cantumkan workspace Anda](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#list-workspaces), lalu [cantumkan channel setiap workspace](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#list-channels), keduanya dengan `include_inherited=true` agar setiap item berisi apa yang berlaku di dalamnya. Jika organisasi Anda menghubungkan Enterprise Grid, cantumkan juga channel yang disimpan di bawah ID Slack milik Grid itu sendiri. Lihat [Channel dan workspace yang sudah disiapkan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#set-up-channels-and-workspaces).
-2. Tandai apa yang dilarang oleh kebijakan Anda, seperti channel di mana `enabled` bernilai `true` tanpa persetujuan yang tercatat, atau di mana `guest_policy` bernilai `allow`.
+2. Tandai apa yang dilarang oleh kebijakan Anda, seperti channel yang `enabled`-nya bernilai `true` tanpa persetujuan yang tercatat, atau yang `guest_policy`-nya bernilai `allow`.
 3. [Cantumkan Bundle Anda](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#list-bundles), lalu [target setiap Bundle](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#list-a-bundles-targets), untuk melihat di mana akses ke sistem sensitif dilampirkan.
 
 ## Channel Slack
@@ -399,13 +402,13 @@ Objek channel menggambarkan satu channel Slack:
 | `settings` | Apa yang disimpan channel itu sendiri, atau, dengan `include_inherited=true`, apa yang berlaku di dalamnya. Selalu ada, dengan kelima [pengaturan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#settings); pengaturan yang tidak ditetapkan bernilai `null`. Lihat [Nilai tersimpan dan nilai warisan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#stored-and-inherited-values). |
 | `sources` | Untuk setiap pengaturan, level asal nilai di `settings`. Selalu ada. |
 | `created_at` | Kapan channel disiapkan. |
-| `updated_at` | Kapan catatan Claude Tag tentang channel terakhir berubah. Nilai ini bergerak pada setiap perubahan pengaturan, di sini, di claude.ai, atau di Slack, dan juga dapat bergerak karena perubahan yang tidak ditampilkan respons mana pun di sini. Anggap nilai yang lebih baru sebagai alasan untuk membaca channel lagi, bukan sebagai bukti bahwa sebuah pengaturan berubah. Melampirkan atau melepaskan Bundle tidak dengan sendirinya menggerakkannya. |
+| `updated_at` | Kapan catatan Claude Tag tentang channel terakhir berubah. Nilai ini berubah pada setiap perubahan pengaturan, di sini, di claude.ai, atau di Slack, dan juga dapat berubah karena perubahan yang tidak ditampilkan respons mana pun di sini. Anggap nilai yang lebih baru sebagai alasan untuk membaca channel lagi, bukan sebagai bukti bahwa sebuah pengaturan berubah. Melampirkan atau melepaskan Bundle tidak dengan sendirinya mengubah nilai ini. |
 
 `id` yang bukan pengidentifikasi `slch_` yang valid mengembalikan `400`. `id` valid yang tidak menyebutkan channel organisasi Anda mengembalikan `404`.
 
 ### Menyiapkan channel
 
-`POST /v1/organizations/claude_tag/slack_channels` menyiapkan channel Slack dan mengembalikannya. `slack.workspace_id` dan `slack.channel_id` wajib diisi dan merupakan ID milik Slack sendiri. `settings` bersifat opsional dan mengikuti [Mengubah pengaturan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#changing-settings). Jika channel sudah disiapkan, permintaan mengembalikan channel yang ada dan menerapkan `settings`; responsnya `200` dalam kedua kasus. Memerlukan cakupan `write:claude_tag`.
+`POST /v1/organizations/claude_tag/slack_channels` menyiapkan channel Slack dan mengembalikannya. `slack.workspace_id` dan `slack.channel_id` wajib diisi dan merupakan ID milik Slack sendiri. `settings` bersifat opsional dan mengikuti [Mengubah pengaturan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#changing-settings). Jika channel sudah disiapkan, permintaan mengembalikan channel yang ada dan menerapkan `settings`; responsnya `200` dalam kedua kasus. Memerlukan scope `write:claude_tag`.
 
 <CodeGroup>
   ```bash cURL
@@ -564,11 +567,11 @@ Objek channel menggambarkan satu channel Slack:
 
 Sebelum channel disiapkan, aplikasi Slack Claude mengonfirmasi dengan Slack bahwa channel tersebut berada di workspace, tidak diarsipkan, dan terlihat oleh aplikasi. Channel yang gagal dalam pemeriksaan tersebut mengembalikan `404`, demikian pula workspace yang tidak memiliki aplikasi Slack Claude terinstal. Untuk workspace yang dimiliki organisasi Anda melalui Enterprise Grid, aplikasi harus diinstal di Grid.
 
-Menyiapkan channel dan menerapkan `settings` adalah dua langkah. Ketika permintaan ini menyiapkan channel lalu `settings` ditolak dengan `400`, `404`, atau `409`, responsnya adalah penolakan tersebut dan channel tetap disiapkan tanpa ada yang tersimpan (setelah `409`, kecuali jika perubahan yang tumpang tindih menghapus atau menggantikannya). Penolakan tersebut membawa `error_code` yang diawali `slack_channel_set_up_` dan `id` channel baru di `error.details.slack_channel_id` (lihat [Respons kesalahan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#error-responses)). Perbaiki `settings` dan kirimkan dalam [pembaruan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#update-a-channel) ke `id` tersebut, atau kirim ulang permintaan penyiapan. Jika channel sudah disiapkan, `settings` yang ditolak mengembalikan kesalahan yang sama seperti [pembaruan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#update-a-channel), dan channel mempertahankan apa yang disimpannya. `500` atau `503` dalam kedua kasus tidak membawa `error_code` dan tidak mengatakan apakah channel sudah disiapkan atau `settings` sudah tersimpan: kirim ulang permintaan penyiapan.
+Menyiapkan channel dan menerapkan `settings` adalah dua langkah. Ketika permintaan ini menyiapkan channel lalu `settings` ditolak dengan `400`, `404`, atau `409`, responsnya adalah penolakan tersebut dan channel tetap disiapkan tanpa ada yang tersimpan (setelah `409`, kecuali jika perubahan yang tumpang tindih menghapus atau menggantikannya). Penolakan tersebut membawa `error_code` yang diawali `slack_channel_set_up_` dan `id` channel baru di `error.details.slack_channel_id` (lihat [Respons error](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#error-responses)). Perbaiki `settings` dan kirimkan dalam [pembaruan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#update-a-channel) ke `id` tersebut, atau kirim ulang permintaan penyiapan. Jika channel sudah disiapkan, `settings` yang ditolak mengembalikan kesalahan yang sama seperti [pembaruan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#update-a-channel), dan channel mempertahankan apa yang disimpannya. `500` atau `503` dalam kedua kasus tidak membawa `error_code` dan tidak mengatakan apakah channel sudah disiapkan atau `settings` sudah tersimpan: kirim ulang permintaan penyiapan.
 
 ### Mencantumkan channel
 
-`GET /v1/organizations/claude_tag/slack_channels` mencantumkan channel yang sudah disiapkan dari satu workspace, dari yang terbaru berdasarkan `created_at`. `slack_workspace_id` wajib diisi dan merupakan ID milik Slack sendiri untuk workspace tersebut. Tambahkan `include_inherited=true` agar setiap channel berisi apa yang berlaku di dalamnya (lihat [Nilai tersimpan dan nilai warisan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#stored-and-inherited-values)). Sebuah halaman dapat berisi channel lebih sedikit dari `limit`, atau tidak sama sekali, sementara `next_page` masih ditetapkan, jadi terus minta halaman hingga `next_page` bernilai `null` (lihat [Paginasi](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#pagination)). Memerlukan cakupan `read:claude_tag`.
+`GET /v1/organizations/claude_tag/slack_channels` mencantumkan channel yang sudah disiapkan dari satu workspace, dari yang terbaru berdasarkan `created_at`. `slack_workspace_id` wajib diisi dan merupakan ID milik Slack sendiri untuk workspace tersebut. Tambahkan `include_inherited=true` agar setiap channel berisi apa yang berlaku di dalamnya (lihat [Nilai tersimpan dan nilai warisan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#stored-and-inherited-values)). Sebuah halaman dapat berisi channel lebih sedikit dari `limit`, atau tidak sama sekali, sementara `next_page` masih ditetapkan, jadi terus minta halaman hingga `next_page` bernilai `null` (lihat [Paginasi](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#pagination)). Memerlukan scope `read:claude_tag`.
 
 <CodeGroup>
   ```bash cURL
@@ -679,7 +682,7 @@ Menyiapkan channel dan menerapkan `settings` adalah dua langkah. Ketika perminta
   ```
 </CodeGroup>
 
-Responsnya adalah `{"data": [...], "next_page": ...}`, di mana setiap item adalah objek channel. `slack_workspace_id` yang menyebutkan workspace yang bukan milik organisasi Anda mengembalikan `404`, demikian pula workspace yang dimilikinya hanya melalui Enterprise Grid hingga workspace tersebut disiapkan (lihat [Channel dan workspace yang sudah disiapkan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#set-up-channels-and-workspaces)).
+Responsnya adalah `{"data": [...], "next_page": ...}`, yang setiap itemnya adalah objek channel. `slack_workspace_id` yang menyebutkan workspace yang bukan milik organisasi Anda mengembalikan `404`, demikian pula workspace yang dimilikinya hanya melalui Enterprise Grid hingga workspace tersebut disiapkan (lihat [Channel dan workspace yang sudah disiapkan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#set-up-channels-and-workspaces)).
 
 ### Menemukan channel berdasarkan ID Slack-nya
 
@@ -805,7 +808,7 @@ Mengirimkan ID `slch_` sebagai `slack_channel_id` mengembalikan `400`.
 
 ### Mendapatkan channel
 
-`GET /v1/organizations/claude_tag/slack_channels/{id}` mengembalikan objek channel, yang berisi apa yang disimpan channel. Untuk membaca apa yang berlaku di dalamnya, lihat [Membaca apa yang berlaku di sebuah channel](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#read-what-applies-in-a-channel). Memerlukan cakupan `read:claude_tag`.
+`GET /v1/organizations/claude_tag/slack_channels/{id}` mengembalikan objek channel, yang berisi apa yang disimpan channel. Untuk membaca apa yang berlaku di dalamnya sebagai gantinya, lihat [Membaca apa yang berlaku di sebuah channel](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#read-what-applies-in-a-channel). Memerlukan scope `read:claude_tag`.
 
 <CodeGroup>
   ```bash cURL
@@ -896,7 +899,7 @@ Mengirimkan ID `slch_` sebagai `slack_channel_id` mengembalikan `400`.
 
 ### Membaca apa yang berlaku di sebuah channel
 
-Permintaan yang sama dengan `include_inherited=true` mengembalikan objek channel dengan `settings` berisi apa yang berlaku di channel, dan `sources` yang menyatakan asal setiap nilai. [Nilai tersimpan dan nilai warisan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#stored-and-inherited-values) menunjukkan respons lengkap; `enabled` dan `guest_policy` tidak pernah `null` di dalamnya. Jika sebuah level tidak dapat dibaca, permintaan gagal dengan `503` alih-alih menjawab tanpa level tersebut. Memerlukan cakupan `read:claude_tag`.
+Permintaan yang sama dengan `include_inherited=true` mengembalikan objek channel dengan `settings` berisi apa yang berlaku di channel, dan `sources` yang menyatakan asal setiap nilai. [Nilai tersimpan dan nilai warisan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#stored-and-inherited-values) menunjukkan respons lengkap; `enabled` dan `guest_policy` tidak pernah `null` di dalamnya. Jika sebuah level tidak dapat dibaca, permintaan gagal dengan `503` alih-alih menjawab tanpa level tersebut. Memerlukan scope `read:claude_tag`.
 
 <CodeGroup>
   ```bash cURL
@@ -1235,7 +1238,7 @@ Hapus instruksi channel, sehingga hanya instruksi yang diwarisi yang berlaku:
 
 ### Menghapus channel
 
-`DELETE /v1/organizations/claude_tag/slack_channels/{id}` menghapus sebuah channel dari Claude Tag. Ini adalah penghapusan yang sama dengan yang dilakukan pemilik organisasi di claude.ai, dengan efek yang sama. Ini tidak menghapus, mengarsipkan, atau mengubah channel di Slack, maupun pesan apa pun di dalamnya. Memerlukan scope `write:claude_tag`.
+`DELETE /v1/organizations/claude_tag/slack_channels/{id}` menghapus sebuah channel dari Claude Tag. Ini adalah penghapusan yang dilakukan pemilik organisasi di claude.ai, dengan efek yang sama. Ini tidak menghapus, mengarsipkan, atau mengubah channel di Slack, maupun pesan apa pun di dalamnya. Memerlukan scope `write:claude_tag`.
 
 <Warning>
   Penghapusan tidak dapat dibatalkan. Ini menghapus apa yang disimpan Claude Tag untuk channel tersebut:
@@ -1253,7 +1256,7 @@ Pemeriksaan ini melindungi dari penghapusan keliru terhadap channel yang sedang 
 * Untuk menjauhkan Claude dari sebuah channel, biarkan channel tetap disiapkan dengan `enabled` ditetapkan ke `false` alih-alih menghapusnya, atau pastikan bahwa apa yang akan diwarisinya, yang tidak tersentuh oleh penghapusan, tetap menonaktifkan Claude.
 * Agar sebuah channel tidak menyimpan apa pun namun tetap mempertahankan sesi dan memorinya, hapus setiap pengaturan dan lepaskan setiap Bundle sebagai gantinya.
 
-Dua jenis channel sama sekali tidak dapat dihapus di sini, baik Claude aktif maupun nonaktif di dalamnya, dan mengembalikan `400` tanpa `error_code`: [pesan langsung grup](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#group-direct-messages), dan channel yang menyimpan konfigurasi yang tidak dikelola API ini, seperti pool runner atau pengaturan yang hanya dimiliki claude.ai. Hal-hal ini diperiksa sebelum `enabled`, sehingga menonaktifkan Claude tidak membantu; pemilik organisasi menghapus jenis kedua di claude.ai.
+Dua jenis channel sama sekali tidak dapat dihapus di sini, baik Claude aktif maupun nonaktif di dalamnya, dan mengembalikan `400` tanpa `error_code`: [pesan langsung grup](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#group-direct-messages), dan channel yang menyimpan konfigurasi yang tidak dikelola API ini, seperti pool runner terbatas atau pengaturan yang hanya dimiliki claude.ai. Hal-hal ini diperiksa sebelum `enabled`, sehingga menonaktifkan Claude tidak membantu; pemilik organisasi menghapus jenis kedua di claude.ai.
 
 <CodeGroup>
   ```bash cURL
@@ -1359,11 +1362,11 @@ Objek workspace menggambarkan satu workspace Slack. Objek ini memiliki field yan
 
 ### Mencantumkan workspace
 
-`GET /v1/organizations/claude_tag/slack_workspaces` mencantumkan workspace yang sudah disiapkan yang dimiliki organisasi Anda, dari yang terbaru berdasarkan `created_at`. [Mulai cepat](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#quick-start) menunjukkan permintaan dan responsnya. Untuk menemukan satu workspace berdasarkan ID milik Slack sendiri, tambahkan `slack_workspace_id`: `data` berisi workspace tersebut, atau kosong jika belum disiapkan, dan workspace yang bukan milik organisasi Anda mengembalikan `404`. Workspace yang dimilikinya hanya melalui Enterprise Grid juga mengembalikan `404` hingga disiapkan. Tambahkan `include_inherited=true` agar setiap workspace berisi apa yang berlaku di dalamnya (lihat [Nilai tersimpan dan nilai warisan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#stored-and-inherited-values)). Memerlukan cakupan `read:claude_tag`.
+`GET /v1/organizations/claude_tag/slack_workspaces` mencantumkan workspace yang sudah disiapkan yang dimiliki organisasi Anda, dari yang terbaru berdasarkan `created_at`. [Mulai cepat](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#quick-start) menunjukkan permintaan dan responsnya. Untuk menemukan satu workspace berdasarkan ID milik Slack sendiri, tambahkan `slack_workspace_id`: `data` berisi workspace tersebut, atau kosong jika belum disiapkan, dan workspace yang bukan milik organisasi Anda mengembalikan `404`. Workspace yang dimilikinya hanya melalui Enterprise Grid juga mengembalikan `404` hingga disiapkan. Tambahkan `include_inherited=true` agar setiap workspace berisi apa yang berlaku di dalamnya (lihat [Nilai tersimpan dan nilai warisan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#stored-and-inherited-values)). Memerlukan scope `read:claude_tag`.
 
 ### Mendapatkan workspace
 
-`GET /v1/organizations/claude_tag/slack_workspaces/{id}` mengembalikan objek workspace, yang berisi apa yang disimpan workspace, atau, dengan `include_inherited=true` di query seperti pada [Membaca apa yang berlaku di sebuah channel](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#read-what-applies-in-a-channel), apa yang berlaku di dalamnya. Memerlukan cakupan `read:claude_tag`.
+`GET /v1/organizations/claude_tag/slack_workspaces/{id}` mengembalikan objek workspace, yang berisi apa yang disimpan workspace, atau, dengan `include_inherited=true` di query seperti pada [Membaca apa yang berlaku di sebuah channel](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#read-what-applies-in-a-channel), apa yang berlaku di dalamnya. Memerlukan scope `read:claude_tag`.
 
 <CodeGroup>
   ```bash cURL
@@ -1454,7 +1457,7 @@ Objek workspace menggambarkan satu workspace Slack. Objek ini memiliki field yan
 
 ### Memperbarui workspace
 
-`POST /v1/organizations/claude_tag/slack_workspaces/{id}` mengubah pengaturan workspace dan mengembalikan objek workspace. `settings` wajib diisi dan mengikuti [Mengubah pengaturan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#changing-settings). Apa yang Anda tetapkan di sini berlaku di setiap channel workspace yang tidak menetapkan nilainya sendiri, kecuali `instructions`, yang ditambahkan oleh setiap channel dengan miliknya sendiri alih-alih diganti. Memerlukan cakupan `write:claude_tag`.
+`POST /v1/organizations/claude_tag/slack_workspaces/{id}` mengubah pengaturan workspace dan mengembalikan objek workspace. `settings` wajib diisi dan mengikuti [Mengubah pengaturan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#changing-settings). Apa yang Anda tetapkan di sini berlaku di setiap channel workspace yang tidak menetapkan nilainya sendiri, kecuali `instructions`, yang oleh setiap channel ditambahi dengan instruksinya sendiri alih-alih digantikan. Memerlukan scope `write:claude_tag`.
 
 <CodeGroup>
   ```bash cURL
@@ -2218,7 +2221,7 @@ Lampiran ke sebuah channel memiliki kondisi yang menentukan kapan lampiran itu b
 
 ### Mendapatkan target Bundle
 
-`GET /v1/organizations/claude_tag/bundles/{bundle_id}/targets/{target_id}` mengembalikan target Bundle. `target_id` yang bukan pengidentifikasi `btgt_` yang valid mengembalikan `400`. `target_id` valid yang dimiliki Bundle lain, sudah dilepaskan, atau menyebutkan channel atau workspace yang tidak lagi disiapkan mengembalikan `404`. Memerlukan cakupan `read:claude_tag`.
+`GET /v1/organizations/claude_tag/bundles/{bundle_id}/targets/{target_id}` mengembalikan target Bundle. `target_id` yang bukan pengidentifikasi `btgt_` yang valid mengembalikan `400`. `target_id` valid yang dimiliki Bundle lain, sudah dilepaskan, atau menyebutkan channel atau workspace yang tidak lagi disiapkan mengembalikan `404`. Memerlukan scope `read:claude_tag`.
 
 <CodeGroup>
   ```bash cURL
@@ -2327,7 +2330,7 @@ Lampiran ke sebuah channel memiliki kondisi yang menentukan kapan lampiran itu b
 
 ### Melepaskan Bundle
 
-`DELETE /v1/organizations/claude_tag/bundles/{bundle_id}/targets/{target_id}` melepaskan Bundle. Pelepasan berulang mengembalikan `404`, jadi setelah `503`, pelepasan yang dikirim ulang dan mengembalikan `404` berarti target Bundle sudah tidak ada. Memerlukan cakupan `write:claude_tag`.
+`DELETE /v1/organizations/claude_tag/bundles/{bundle_id}/targets/{target_id}` melepaskan Bundle. Pelepasan berulang mengembalikan `404`, jadi setelah `503`, pelepasan yang dikirim ulang dan mengembalikan `404` berarti target Bundle sudah tidak ada. Memerlukan scope `write:claude_tag`.
 
 <CodeGroup>
   ```bash cURL
@@ -2454,7 +2457,7 @@ Permintaan dibatasi untuk setiap organisasi, dalam dua anggaran yang digunakan b
 | Pembacaan | Setiap `GET` | 120 | 2 per detik |
 | Perubahan | Setiap `POST` dan `DELETE` | 60 | 1 per detik |
 
-Permintaan yang melebihi anggaran mengembalikan **429 Too Many Requests** dengan header `retry-after`: tunggu selama jumlah detik tersebut, lalu kirim ulang permintaan. Permintaan yang sampai ke tahap anggarannya, apa pun hasilnya, mendapatkan header `anthropic-ratelimit-requests-limit`, `anthropic-ratelimit-requests-remaining`, dan `anthropic-ratelimit-requests-reset` untuk anggaran tersebut; permintaan yang ditolak sebelum tahap itu, misalnya karena kunci, cakupan, atau header-nya, atau karena API, perubahan, atau penyimpanan baru tidak diaktifkan untuk organisasi Anda, tidak mendapatkan header tersebut.
+Permintaan yang melebihi anggaran mengembalikan **429 Too Many Requests** dengan header `retry-after`: tunggu selama jumlah detik tersebut, lalu kirim ulang permintaan. Permintaan yang sampai ke tahap anggarannya, apa pun hasilnya, mendapatkan header `anthropic-ratelimit-requests-limit`, `anthropic-ratelimit-requests-remaining`, dan `anthropic-ratelimit-requests-reset` untuk anggaran tersebut; permintaan yang ditolak sebelum tahap itu, misalnya karena kunci, scope, atau header-nya, atau karena API, perubahan, atau penyimpanan baru tidak diaktifkan untuk organisasi Anda, tidak mendapatkan header tersebut.
 
 ## Paginasi
 
@@ -2464,15 +2467,15 @@ Endpoint daftar menggunakan **kursor opak**. Permintaan pertama mengembalikan hi
 
 ## Respons error
 
-Respons kesalahan mengikuti bentuk standar yang didokumentasikan di [Kesalahan Claude API](https://platform.claude.com/docs/id/api/errors). Sebutkan `request_id` dari body respons saat menghubungi dukungan.
+Respons error mengikuti bentuk standar yang didokumentasikan di [Error Claude API](https://platform.claude.com/docs/id/api/errors). Sebutkan `request_id` dari body respons saat menghubungi dukungan.
 
 | Status | Arti |
 | ----- | ----- |
 | 400 | Input tidak valid, atau operasi tidak berlaku untuk channel, workspace, atau Bundle ini (lihat bagian masing-masing endpoint). |
 | 401 | Header `x-api-key` tidak ada, atau kunci tidak dikenali. |
-| 403 | Kunci bukan kunci dengan cakupan tingkat organisasi, tidak memiliki cakupan yang diperlukan, atau organisasi Anda tidak dapat membuat perubahan ini. |
-| 404 | Resource tidak ditemukan, atau bukan milik organisasi Anda. Juga dikembalikan ketika permintaan menghilangkan nilai `anthropic-beta`, atau API tidak diaktifkan untuk organisasi Anda, sehingga endpoint terbaca sebagai tidak ada. |
-| 409 | Sesuatu yang lain mengubah atau menghapus resource saat permintaan berjalan. Tidak ada yang diminta oleh permintaan yang dilakukan: tidak ada pengaturan yang disimpan, tidak ada yang dilampirkan, dilepaskan, atau dihapus. Satu-satunya pengecualian adalah permintaan penyiapan, yang mungkin telah menyiapkan channel sebelum `settings`-nya mengalami konflik (`slack_channel_set_up_settings_conflict`). Baca kembali resource tersebut dan kirim ulang permintaan jika masih diperlukan. |
+| 403 | Kunci bukan kunci dengan scope tingkat organisasi, tidak memiliki scope yang diperlukan, atau organisasi Anda tidak dapat membuat perubahan ini. |
+| 404 | Resource tidak ditemukan, atau bukan milik organisasi Anda. Juga dikembalikan ketika permintaan menghilangkan beta API ini, atau API tidak diaktifkan untuk organisasi Anda, sehingga endpoint terbaca sebagai tidak ada. |
+| 409 | Sesuatu yang lain mengubah atau menghapus resource saat permintaan berjalan. Tidak ada satu pun yang diminta dalam permintaan itu yang dijalankan: tidak ada pengaturan yang disimpan, tidak ada yang dilampirkan, dilepaskan, atau dihapus. Satu-satunya pengecualian adalah permintaan penyiapan, yang mungkin telah menyiapkan channel sebelum `settings`-nya mengalami konflik (`slack_channel_set_up_settings_conflict`). Baca kembali resource tersebut dan kirim ulang permintaan jika masih diperlukan. |
 | 429 | “Rate limit” (batas laju) terlampaui. Lihat [Pembatasan laju](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#rate-limiting). |
 | 500 | Kesalahan internal. |
 | 503 | Sementara. Pada sebuah perubahan, status ini tidak mengatakan apakah perubahan sudah disimpan. Setiap perubahan aman untuk diulang, jadi kirim ulang permintaan tanpa diubah. Jika `DELETE` yang dikirim ulang kemudian mengembalikan `404`, channel atau target Bundle sudah tidak ada. |
@@ -2496,18 +2499,19 @@ Ketika satu status memiliki beberapa penyebab yang akan Anda tangani secara berb
 
 | `error_code` | Status | Arti dan apa yang harus dilakukan |
 | ----- | ----- | ----- |
-| `organization_level_scoped_api_key_required` | 403 | Kredensial bukan kunci Admin API dengan cakupan yang dimiliki organisasi secara keseluruhan. Mintalah satu kepada pemilik utama Anda. |
+| `organization_level_scoped_api_key_required` | 403 | Kredensial bukan kunci Admin API Enterprise yang dimiliki organisasi secara keseluruhan. Mintalah satu kepada pemilik utama Anda. |
 | `api_key_scope_missing` | 403 | Kunci tidak memiliki `read:claude_tag` atau `write:claude_tag`, mana pun yang diperlukan endpoint. |
 | `claude_tag_writes_not_enabled` | 403 | Organisasi Anda dapat membaca melalui API ini tetapi tidak diaktifkan untuk melakukan perubahan. |
-| `compliance_configuration_restricted` | 403 | Organisasi Anda memiliki konfigurasi kepatuhan di mana Claude Tag tidak menyimpan hal baru apa pun, seperti zero data retention. Menyiapkan channel, memperbarui pengaturan (bahkan untuk menghapusnya), dan melampirkan Bundle ditolak. Melepaskan Bundle dan menghapus channel tidak ditolak, dan organisasi seperti itu dapat [menghapus](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#remove-a-channel) channel bahkan saat Claude aktif di dalamnya. |
-| `environment_not_found` | 404 | `environment_id` tidak menyebutkan lingkungan yang dapat digunakan organisasi Anda di sini. `id` di path tidak bermasalah. |
+| `compliance_configuration_restricted` | 403 | Organisasi Anda memiliki konfigurasi kepatuhan yang membuat Claude Tag tidak menyimpan hal baru apa pun, seperti zero data retention. Menyiapkan channel, memperbarui pengaturan (bahkan untuk menghapusnya), dan melampirkan Bundle ditolak. Melepaskan Bundle dan menghapus channel tidak ditolak, dan organisasi seperti itu dapat [menghapus channel](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#remove-a-channel) bahkan saat Claude aktif di dalamnya. |
+| `environment_not_found` | 404 | `environment_id` tidak menyebutkan lingkungan atau pool runner yang dapat digunakan organisasi Anda di sini. `id` di path tidak bermasalah. |
 | `environment_archived` | 400 | `environment_id` menyebutkan lingkungan yang diarsipkan. |
+| `runner_pool_restricted` | 400 | Permintaan akan menempatkan sebuah level pengaturan pada pool runner terbatas, atau mengubah atau menghapus `environment_id` pada level pengaturan yang menyimpannya. Pemilik organisasi melakukan perubahan tersebut di claude.ai. Lihat [Pengaturan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#settings). |
 | `slack_channel_set_up_settings_refused` | 400 | Permintaan menyiapkan channel, lalu `settings` ditolak. `details.slack_channel_id` adalah channel tersebut. Lihat [Menyiapkan channel](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#set-up-a-channel). |
 | `slack_channel_set_up_environment_not_found` | 404 | Permintaan menyiapkan channel, lalu `environment_id` tidak ditemukan. `details.slack_channel_id` adalah channel tersebut. Lihat [Menyiapkan channel](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#set-up-a-channel). |
 | `slack_channel_set_up_settings_conflict` | 409 | Permintaan menyiapkan channel, lalu perubahan lain tumpang tindih dengan `settings`. Tidak ada bagian dari `settings` yang disimpan. `details.slack_channel_id` adalah channel tersebut. Lihat [Menyiapkan channel](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#set-up-a-channel). |
 | `slack_channel_enabled` | 400 | Claude aktif di channel (`enabled` terselesaikan menjadi `true`), sehingga channel tidak dapat dihapus. Tetapkan `enabled` ke `false` terlebih dahulu. Lihat [Menghapus channel](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#remove-a-channel). |
 
-Kode baru dapat ditambahkan. Perlakukan kode yang tidak Anda kenali seperti Anda memperlakukan statusnya. `404` tanpa `error_code` memiliki salah satu dari dua penyebab. Entah sesuatu yang disebutkan permintaan tidak ditemukan (`id` di path, atau channel atau workspace Slack di body atau query), atau setiap endpoint terbaca sebagai tidak ada karena permintaan menghilangkan nilai `anthropic-beta` atau API tidak diaktifkan untuk organisasi Anda. Untuk membedakannya, [cantumkan workspace Anda](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#list-workspaces) dengan kunci dan header yang sama: permintaan tersebut tidak menyebutkan apa pun, sehingga hanya mengembalikan `404` pada kasus kedua.
+Kode baru dapat ditambahkan. Perlakukan kode yang tidak Anda kenali seperti Anda memperlakukan statusnya. `404` tanpa `error_code` memiliki salah satu dari dua penyebab. Entah sesuatu yang disebutkan permintaan tidak ditemukan (`id` di path, atau channel atau workspace Slack di body atau query), atau setiap endpoint terbaca sebagai tidak ada karena permintaan menghilangkan beta API ini atau API tidak diaktifkan untuk organisasi Anda. Untuk membedakannya, [cantumkan workspace Anda](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#list-workspaces) dengan kunci dan header yang sama: permintaan tersebut tidak menyebutkan apa pun, sehingga hanya mengembalikan `404` pada kasus kedua.
 
 ## Event Activity Feed
 
@@ -2521,7 +2525,7 @@ Setiap perubahan melalui API ini dicatat di [Activity Feed Compliance API](https
 | `ccr_agent_proxy_profile_bound` | Sebuah Bundle dilampirkan. |
 | `ccr_agent_proxy_profile_unbound` | Sebuah Bundle dilepaskan. |
 
-Event menyebutkan channel atau workspace dengan pengidentifikasi milik feed itu sendiri, `agent_id` (dengan prefiks `cagt_`), yang tidak ada di respons mana pun dari API ini, sehingga Anda belum dapat mencocokkan event dengan `id` channel atau workspace. Kedua event Bundle menyebutkan Bundle di `profile_id` dan channel atau workspace, dengan `agent_id` yang sama, di `scope_id`.
+Event menyebutkan channel atau workspace dengan pengidentifikasi milik feed itu sendiri, `agent_id` (dengan prefiks `cagt_`). Tidak ada respons dari API ini yang memuat pengidentifikasi tersebut, sehingga Anda tidak dapat mencocokkan event dengan `id` sebuah channel atau workspace. Kedua event Bundle menyebutkan Bundle di `profile_id` dan channel atau workspace, dengan `agent_id` yang sama, di `scope_id`.
 
 Event `ccr_agent_updated` mencantumkan apa yang berubah di `updated_fields`, menggunakan nama-nama milik feed itu sendiri:
 
@@ -2533,14 +2537,14 @@ Event `ccr_agent_updated` mencantumkan apa yang berubah di `updated_fields`, men
 | `environment_id` | `default_environment_id` |
 | `guest_policy` | `guest_policy` |
 
-`updated_fields` juga dapat berisi `is_virtual`, yang tidak menyebutkan pengaturan apa pun. Nilai ini muncul di samping nama pengaturan yang berubah dalam event untuk perubahan melalui API ini yang merupakan hal pertama yang disimpan siapa pun pada channel atau workspace: channel yang disiapkan oleh penggunaan pertama Claude, atau yang disiapkan API ini tanpa `settings`, atau workspace di mana Claude belum pernah digunakan, dan yang belum pernah ada yang menyimpan pengaturan atau melampirkan Bundle padanya, di sini atau di claude.ai. `model` yang digunakan channel kode saat dimulai tidak dihitung sebagai tersimpan. Melampirkan Bundle hanya mencatat `ccr_agent_proxy_profile_bound`.
+`updated_fields` juga dapat berisi `is_virtual`, yang tidak menyebutkan pengaturan apa pun. Nilai ini muncul di samping nama pengaturan yang berubah dalam event untuk perubahan melalui API ini yang merupakan hal pertama yang disimpan siapa pun pada channel atau workspace: channel yang disiapkan oleh penggunaan pertama Claude, atau yang disiapkan API ini tanpa `settings`, atau workspace tempat Claude belum pernah digunakan, dan belum pernah ada yang menyimpan pengaturan atau melampirkan Bundle padanya, di sini atau di claude.ai. `model` yang digunakan channel kode saat dimulai tidak dihitung sebagai tersimpan. Melampirkan Bundle hanya mencatat `ccr_agent_proxy_profile_bound`.
 
 Pembacaan, permintaan yang tidak mengubah apa pun, dan permintaan yang ditolak sebelum apa pun disimpan tidak mencatat apa pun. Permintaan penyiapan yang menyiapkan sebuah channel dan yang `settings`-nya kemudian ditolak akan mencatat `ccr_agent_created`.
 
 ## Lihat juga
 
 <CardGroup cols={2}>
-  <Card title="Membuat kunci Admin API" href="https://platform.claude.com/docs/id/manage-claude/admin-api-keys">
+  <Card title="Kunci dan token Admin API" href="https://platform.claude.com/docs/id/manage-claude/admin-api-keys">
     Tempat pemilik utama Anda membuat kunci dengan scope tertentu.
   </Card>
 
@@ -2552,7 +2556,7 @@ Pembacaan, permintaan yang tidak mengubah apa pun, dan permintaan yang ditolak s
     Jejak audit dari setiap perubahan yang dilakukan di sini dan di claude.ai.
   </Card>
 
-  <Card title="Plugins API" href="https://platform.claude.com/docs/id/manage-claude/plugins-api">
+  <Card title="API Plugin" href="https://platform.claude.com/docs/id/manage-claude/plugins-api">
     Kelola plugin di organisasi Claude Enterprise Anda.
   </Card>
 </CardGroup>

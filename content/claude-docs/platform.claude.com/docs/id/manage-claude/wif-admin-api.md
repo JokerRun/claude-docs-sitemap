@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-admin-api
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 94e5ea58514bb15ee70dffeba8db31dac8b0b72d66994324c29911c88ae92d2f
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 0df4462677ca6e73d31b4de2533443069e6503705820d4e1f812b5996e49a49f
 ---
 
 ---
@@ -42,7 +42,7 @@ Satu aturan yang dibuat di Console sudah cukup untuk menempatkan sisa konfiguras
 
 <Steps>
   <Step title="Buat aturan org:admin di Console">
-    Di Claude Console, buka halaman [Identitas beban kerja](https://platform.claude.com/settings/workload-identity-federation) (`platform.claude.com/settings/workload-identity-federation`) dan pilih **Hubungkan beban kerja**. Buat satu aturan federasi bagi workload otomatisasi Anda, misalnya workflow GitHub Actions di repositori infrastruktur Anda. Di bawah **Opsi aturan lanjutan**, atur scope OAuth aturan ke `org:admin`. Wizard kemudian membuat akun layanan baru dengan peran organisasi Admin, atau meminta Anda memilih akun layanan admin yang sudah ada sebagai target.
+    Di Claude Console, buka halaman [Identitas beban kerja](https://platform.claude.com/keys/workload-identity) (`platform.claude.com/keys/workload-identity`) dan pilih **Hubungkan beban kerja**. Buat satu aturan federasi bagi workload otomatisasi Anda, misalnya workflow GitHub Actions di repositori infrastruktur Anda. Di bawah **Opsi aturan lanjutan**, atur scope OAuth aturan ke `org:admin`. Wizard kemudian membuat akun layanan baru dengan peran organisasi Admin, atau meminta Anda memilih akun layanan admin yang sudah ada sebagai target.
 
     <Warning>
       Cocokkan aturan dengan satu identitas workload yang persis, bukan pola yang luas. `subject_prefix` adalah pencocokan persis kecuali diakhiri dengan `*`. Untuk GitHub Actions, sematkan subject ke branch yang dilindungi, seperti `repo:my-org/my-repo:ref:refs/heads/main`. Wildcard di akhir seperti `repo:my-org/my-repo:*` juga cocok dengan run `pull_request`, termasuk run yang dipicu dari fork. Dengan pola tersebut, siapa pun yang dapat membuka pull request terhadap repositori tersebut dapat mencetak token `org:admin`. Lihat [Membatasi workflow yang dapat melakukan autentikasi](https://platform.claude.com/docs/id/manage-claude/wif-providers/github-actions#restrict-which-workflows-can-authenticate).

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/cmek-google-cloud-kms
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 17534d7c186fff678f83e7191167d8ad55a6bc8cb5c0f4e05ac9cc0ddc3772f9
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 831ccf35c9c0ba7d5cdd40a741bd486c8828fa0cb7786ff77988e77581d1c381
 ---
 
 ---
@@ -207,7 +207,7 @@ On Claude Models on Google Cloud (Anthropic managed), follow the steps in the **
   <Tab title="Claude Platform">
     <Steps>
       <Step title="Open the encryption key settings">
-        In the Claude Console, open [Encryption keys](https://platform.claude.com/settings/privacy#encryption-keys) on the Data retention page. If the section isn’t there, select **Organization** from the dropdown menu at the top.
+        In the Claude Console, open [Encryption keys](https://platform.claude.com/data-controls/retention#encryption-keys) on the Data retention page. If the section isn’t there, select **Organization** from the dropdown menu at the top.
       </Step>
 
       <Step title="Add the key">

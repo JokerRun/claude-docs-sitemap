@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/webhooks
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: c83e409ccb23e1e2941d8fbb4b3c2a4bad7f77b767908bcc5350f7b7ed44d317
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 97fbf68101443aa1c4ead2974d4a7d3e5718b0a98d310b5b9cb24dd87f795ce5
 ---
 
 ---
@@ -133,7 +133,7 @@ Webhook events return the event `type` and `id`, not the full object. When you r
 
 ## Register an endpoint
 
-In the Claude Console, go to the [Webhooks](https://platform.claude.com/settings/workspaces/default/webhooks) page (`platform.claude.com/settings/workspaces/default/webhooks`). Each endpoint belongs to one workspace. Select the workspace you want in the workspace picker.
+In the Claude Console, go to the [Webhooks](https://platform.claude.com/settings/webhooks?workspace=default) page (`platform.claude.com/settings/webhooks?workspace=default`). Each endpoint belongs to one workspace. Select the workspace you want in the workspace picker.
 
 A webhook endpoint consists of:
 

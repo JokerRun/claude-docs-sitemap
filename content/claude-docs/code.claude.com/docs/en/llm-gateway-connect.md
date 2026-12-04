@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/llm-gateway-connect
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: cf561ea099b6611d0590e564535133f7e16a2649ec86532fccafa2cf0958e4d3
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 6416e58d2a994b187c46a0bd7d94bdc61ef19cf4d6a3c4014b6097c626d1062c
 ---
 
 > ## Documentation Index
@@ -13,7 +13,7 @@ sha256: cf561ea099b6611d0590e564535133f7e16a2649ec86532fccafa2cf0958e4d3
 
 > Point Claude Code at your organization's LLM gateway. Check whether your admin already configured it, or set the base URL and credential yourself, then verify the connection and fix gateway errors.
 
-An [LLM gateway](https://code.claude.com/docs/en/llm-gateway) is a proxy your organization runs between Claude Code and the model provider. When your organization uses one, Claude Code authenticates to the gateway with a credential your organization issues instead of your personal claude.ai login.
+An [LLM gateway](https://code.claude.com/docs/en/llm-gateway) is a proxy your organization runs between Claude Code and the model provider. While a [gateway credential](https://code.claude.com/docs/en/llm-gateway#subscriptions-and-gateways) from your organization is active, Claude Code uses it instead of your personal claude.ai login.
 
 This page is for developers running Claude Code through a gateway their organization operates. It covers two paths: [checking whether your administrator already configured it for you](#check-for-an-existing-configuration), and [configuring it yourself](#configure-claude-code-yourself) when they haven't.
 
@@ -169,11 +169,11 @@ Run `/status` to confirm which credential source is active. If startup shows an 
 
 ## Configure each surface
 
-The CLI reads the environment variables and settings files above. The other surfaces are the VS Code extension, the desktop app, GitHub Actions, the Agent SDK, and the cloud surfaces such as Claude Tag and the web. The sections below cover whether those settings reach each one.
+The CLI reads the variables you set [in your shell](#set-as-shell-environment-variables) or [in a settings file](#set-in-a-settings-file). The other surfaces are the VS Code extension, the desktop app, GitHub Actions, the Agent SDK, and the cloud surfaces such as Claude Tag and the web.
 
 ### VS Code extension
 
-Set the gateway variables for the [VS Code extension](https://code.claude.com/docs/en/vs-code.md) in `claudeCode.environmentVariables`, in VS Code's own user settings opened with the **Preferences: Open User Settings (JSON)** command. The extension checks credentials from this setting before launching, so it's the reliable place for the gateway credential; values in `~/.claude/settings.json` reach the spawned process but not the extension's own login check.
+To set the gateway variables for the [VS Code extension](https://code.claude.com/docs/en/vs-code.md), run the **Preferences: Open User Settings (JSON)** command and add them to the `claudeCode.environmentVariables` setting:
 
 ```json theme={null}
 {

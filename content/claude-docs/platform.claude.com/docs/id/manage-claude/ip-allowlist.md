@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/ip-allowlist
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 5202fd5b55e87547cbe2c1c38233addf5684e5adb113422c37901f8430c50ccb
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: d94877348dbfc8cf957e15b74afccbab2357dc94487637bd56459f11765ed929
 ---
 
 ---
@@ -75,7 +75,7 @@ Di web dan di aplikasi desktop, pengguna yang diblokir melihat halaman berjudul 
   <Step title="Aktifkan toggle">
     Buka halaman pengaturan organisasi Anda:
 
-    * **Claude Platform:** Halaman [Keamanan](https://platform.claude.com/settings/identity) di Claude Console
+    * **Claude Platform:** Halaman [Keamanan](https://platform.claude.com/settings/security) di Claude Console
     * **Claude Enterprise:** Halaman [pengaturan Organisasi dan Akses](https://claude.ai/admin-settings/organization#ip-allowlist) di claude.ai (**Pengaturan organisasi** > **Organisasi dan Akses**)
 
     Aktifkan toggle **Daftar IP yang diizinkan**. Tidak ada yang berubah sampai Anda menyimpan.
@@ -108,5 +108,5 @@ Di organisasi Claude Enterprise, admin tidak dapat mengubah daftar, sehingga “
 
 1. **Hubungkan kembali dari jaringan yang tercantum:** Hubungkan ke jaringan kantor atau VPN Anda, lalu klik **Try again**. Jika tidak ada tombol **Try again**, muat ulang halaman.
 2. **Minta bantuan admin atau pemilik lain:** Admin atau pemilik yang berada di jaringan yang tercantum dapat menambahkan alamat Anda.
-3. **Perbaiki daftar dari lokasi Anda:** Jika Anda adalah admin atau pemilik dan kotak centang di bawah [Sisakan jalan untuk masuk kembali](https://platform.claude.com/docs/id/manage-claude/ip-allowlist#avoid-locking-yourself-out) dipilih, Anda tetap dapat mengakses halaman pengaturan. Buka Claude Console atau Claude di browser dan klik **Buka daftar IP yang diizinkan**, atau buka halaman [Keamanan](https://platform.claude.com/settings/identity) ([Organisasi dan Akses](https://claude.ai/admin-settings/organization#ip-allowlist) di claude.ai). Klik **Tambahkan** untuk menambahkan alamat Anda saat ini, atau nonaktifkan allowlist, lalu klik **Simpan** dan konfirmasi. Akses dapat memerlukan waktu hingga 15 menit untuk pulih.
+3. **Perbaiki daftar dari lokasi Anda:** Jika Anda adalah admin atau pemilik dan kotak centang di bawah [Sisakan jalan untuk masuk kembali](https://platform.claude.com/docs/id/manage-claude/ip-allowlist#avoid-locking-yourself-out) dipilih, Anda tetap dapat mengakses halaman pengaturan. Buka Claude Console atau Claude di browser dan klik **Buka daftar IP yang diizinkan**, atau buka halaman [Keamanan](https://platform.claude.com/settings/security) ([Organisasi dan Akses](https://claude.ai/admin-settings/organization#ip-allowlist) di claude.ai). Klik **Tambahkan** untuk menambahkan alamat Anda saat ini, atau nonaktifkan allowlist, lalu klik **Simpan** dan konfirmasi. Akses dapat memerlukan waktu hingga 15 menit untuk pulih.
 4. **Hubungi Anthropic:** Jika tidak ada admin atau pemilik yang dapat mengakses halaman tersebut, minta [dukungan Anthropic](https://support.claude.com) untuk menonaktifkan allowlist.

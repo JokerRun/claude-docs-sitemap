@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/quickstart
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 0b4067b067fbd159f61413766f98ff2785e5c31083c0ff3278e920dd450f94e2
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: a72ffdeb6678d796a1fda305f00b8572fb0553ea0eda492fdafb2b2782b40a91
 ---
 
 ---
@@ -97,7 +97,7 @@ Contoh-contoh ini menggunakan Claude API. Jika Anda menggunakan salah satu platf
         Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
         ```bash
-        VERSION=2.15.0
+        VERSION=2.16.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -172,7 +172,7 @@ Untuk menjalankan contoh CLI, instal CLI:
     Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
     ```bash
-    VERSION=2.15.0
+    VERSION=2.16.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -221,7 +221,7 @@ Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.16.0")
+        implementation("com.anthropic:anthropic-java:3.17.0")
         ```
       </Tab>
 
@@ -230,7 +230,7 @@ Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.16.0</version>
+            <version>3.17.0</version>
         </dependency>
         ```
       </Tab>
@@ -577,6 +577,48 @@ Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL
 
         Simpan `agent.id` yang dikembalikan. Anda akan mereferensikannya di setiap sesi yang Anda buat.
       </CodeGroupItem>
+
+      <CodeGroupItem>
+        ```hcl Terraform
+        terraform {
+          required_providers {
+            anthropic = {
+              source = "anthropics/anthropic"
+            }
+          }
+        }
+
+        provider "anthropic" {
+          organization_id = "00000000-0000-0000-0000-000000000000" # Replace with your organization ID
+        }
+
+        resource "anthropic_beta_agent" "coding_assistant" {
+          name   = "Coding Assistant"
+          model  = { id = "claude-opus-5-5" }
+          system = "You are a helpful coding assistant. Write clean, well-documented code."
+          tools = [
+            {
+              agent_toolset_20260401 = {
+                configs = [
+                  { web_search = { enabled = false } },
+                  { web_fetch = { enabled = false } },
+                ]
+              }
+            },
+          ]
+        }
+
+        output "agent_id" {
+          value = anthropic_beta_agent.coding_assistant.id
+        }
+
+        output "agent_version" {
+          value = anthropic_beta_agent.coding_assistant.version
+        }
+        ```
+
+        `terraform apply` mencetak ID agen sebagai output `agent_id`. Anda akan mereferensikannya di setiap sesi yang Anda buat.
+      </CodeGroupItem>
     </CodeGroup>
 
     Tipe alat `agent_toolset_20260401` mengaktifkan alat agen bawaan (bash, operasi file, pencarian web, dan lainnya). Contoh ini menonaktifkan pencarian web dan pengambilan web karena tugas dalam panduan ini, yaitu menulis skrip Python singkat, tidak menggunakan web. Berikan agen [hanya alat yang dibutuhkannya](https://platform.claude.com/docs/id/managed-agents/secure-deployment#give-the-agent-the-smallest-tool-set). Lihat [Alat](https://platform.claude.com/docs/id/managed-agents/tools) untuk daftar lengkap dan opsi konfigurasi per alat.
@@ -765,6 +807,29 @@ Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL
         ```
 
         Simpan juga `environment.id` yang dikembalikan.
+      </CodeGroupItem>
+
+      <CodeGroupItem>
+        ```hcl Terraform
+        resource "anthropic_beta_environment" "quickstart_env" {
+          name = "quickstart-env"
+          config = {
+            cloud = {
+              networking = {
+                limited = {
+                  allow_package_managers = true
+                }
+              }
+            }
+          }
+        }
+
+        output "environment_id" {
+          value = anthropic_beta_environment.quickstart_env.id
+        }
+        ```
+
+        `terraform apply` mencetak ID lingkungan sebagai output `environment_id`.
       </CodeGroupItem>
     </CodeGroup>
 

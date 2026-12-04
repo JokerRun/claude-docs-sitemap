@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/agent-setup
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 788bbae12e9e6069a19912b5d120b4437b9c055bea52c8d1b0afc74d5452aa33
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 23453b6b8e2db96d00ae5bc2a271359ae882c40dd1d9f9e4b963a82cc887ded7
 ---
 
 ---
@@ -184,6 +184,17 @@ Contoh-contoh ini menggunakan curl, CLI `ant`, atau SDK. Jika Anda belum menyiap
     tools: [{type: "agent_toolset_20260401"}]
   )
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "coding_assistant" {
+    name   = "Coding Assistant"
+    model  = { id = "claude-opus-5-5" }
+    system = "You are a helpful coding agent."
+    tools = [
+      { agent_toolset_20260401 = {} },
+    ]
+  }
+  ```
 </CodeGroup>
 
 Respons menggemakan konfigurasi Anda dan menambahkan bidang `id`, `type`, `version`, `created_at`, `updated_at`, dan `archived_at`, serta mengisi bidang `model` yang Anda hilangkan, seperti `effort`, dengan nilai default-nya. `version` dimulai dari 1 dan bertambah setiap kali pembaruan mengubah agen.
@@ -361,6 +372,21 @@ Contoh berikut menyematkan agen ke inferensi AS. Respons membawa nilai `inferenc
 
   puts "Inference geo: #{agent.model.inference_geo}"
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "geo_pinned_assistant" {
+    name = "Geo-pinned assistant"
+    model = {
+      id            = "claude-opus-5-5"
+      inference_geo = "us"
+    }
+    system = "You are a helpful assistant."
+  }
+
+  output "inference_geo" {
+    value = anthropic_beta_agent.geo_pinned_assistant.model.inference_geo
+  }
+  ```
 </CodeGroup>
 
 Untuk mengubah atau menghapus penyematan nanti, perbarui objek `model` (csharp, go: `Model`) milik agen. Memberikan `model` (csharp, go: `Model`) tanpa `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) akan menghapus penyematan tersebut, seperti dijelaskan di bawah [Semantik pembaruan](https://platform.claude.com/docs/id/managed-agents/agent-setup#update-semantics).
@@ -482,6 +508,17 @@ Untuk memindahkan agen dari model yang akan dipensiunkan, lihat [Ketika model di
   )
 
   puts "New version: #{updated_agent.version}"
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "coding_assistant" {
+    name   = "Coding Assistant"
+    model  = { id = "claude-opus-5-5" }
+    system = "You are a helpful coding agent. Always write tests."
+    tools = [
+      { agent_toolset_20260401 = {} },
+    ]
+  }
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/onboarding
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 6c55e46a12491a7aec609be427992d197408d0b3891aeffb5d468da45a557d04
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 202fb3aae2ffa1019632c143edfa9e0b32095abfa57fef8184f92ac3fafe0a3d
 ---
 
 ---
@@ -42,11 +42,11 @@ featureMetadata:
     Claude Platform on AWS: beta
 ---
 
-[Claude Console](https://platform.claude.com/workspaces/default/agent-quickstart/) menyediakan antarmuka visual untuk membuat dan mengonfigurasi agen. Antarmuka ini memungkinkan Anda melakukan iterasi konfigurasi secara interaktif sebelum menulis kode.
+[Claude Console](https://platform.claude.com/workspaces/default/agents/create/) menyediakan antarmuka visual untuk membuat dan mengonfigurasi agen. Antarmuka ini memungkinkan Anda melakukan iterasi konfigurasi secara interaktif sebelum menulis kode.
 
 ## Cara membangun agen
 
-[Antarmuka visual](https://platform.claude.com/workspaces/default/agent-quickstart/) di Claude Console memandu Anda melalui setiap kolom definisi agen:
+[Antarmuka visual](https://platform.claude.com/workspaces/default/agents/create/) di Claude Console memandu Anda melalui setiap kolom definisi agen:
 
 * **Model dan prompt sistem:** Pilih model dan tulis “system prompt” (prompt sistem) di editor lebar penuh.
 * **Server MCP:** Tambahkan server MCP jarak jauh melalui URL dan autentikasi agen Anda agar dapat mengambil tindakan atas nama Anda.

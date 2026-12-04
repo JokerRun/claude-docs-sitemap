@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/claude_api_primer
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: e449315f810c9a58c5e87f78c1500128480edf27e9969a4f125eee5192b94233
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: ed91b0340141bf3a9f512b9c24b04c4f0c801bd1a5639433f890388b67764a8d
 ---
 
 ---
@@ -109,7 +109,7 @@ Pesan `assistant` sebelumnya tidak harus berasal dari Claude. Anda dapat menulis
   ```
 </CodeGroup>
 
-Dengan [thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads), yang masih dalam tahap beta, API dapat menyimpan percakapan, sehingga setiap permintaan berikutnya hanya mengirimkan pesan-pesan baru. Thread kedaluwarsa 5 menit setelah permintaan terakhirnya dan dihapus paling lambat 1 jam setelah penggunaan terakhirnya.
+Dengan [thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads), yang masih dalam tahap beta, API dapat menyimpan percakapan sehingga setiap permintaan berikutnya hanya mengirimkan pesan-pesan baru. Thread bersifat best-effort dan berumur pendek. Rancang aplikasi Anda dengan asumsi bahwa thread kedaluwarsa 5 menit setelah respons terakhir yang disimpan API. API menghapus setiap thread paling lambat 1 jam setelah penggunaan terakhirnya. Simpan sendiri salinan percakapan tersebut. Jika permintaan berikutnya mengembalikan error 404 dengan `error.details.error_code` yang diatur ke `thread_not_found`, kirim ulang seluruh percakapan dan mulai thread baru.
 
 ### Mengisi awal respons Claude
 

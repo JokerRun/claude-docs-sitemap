@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/host-marketplace
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 835f3d435093816e6ab026e6aa3ce1015d2ef50ba134eb58f64b84c946b7a6f4
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 34797c5ee197d97726ac3961624a988fdfce72dd9712f52e398585ce129c8f2e
 ---
 
 > ## Documentation Index
@@ -401,12 +401,7 @@ For an [inline plugin entry](https://code.claude.com/docs/en/settings-reference.
 
 ## Depend on and recommend other plugins
 
-An entry can declare dependencies on other plugins.
-
-* **Version ranges**: a dependency can carry a semver range.
-* **Cross-marketplace dependencies**: a dependency from another marketplace installs only when your marketplace lists that marketplace in `allowCrossMarketplaceDependenciesOn`.
-
-For version ranges, the `<plugin>--v<version>` git-tag convention they resolve against, and cross-marketplace trust, see [Plugin dependencies](https://code.claude.com/docs/en/plugins/dependencies.md).
+An entry can declare dependencies on other plugins. For version ranges, the `<plugin>--v<version>` git-tag convention they resolve against, and dependencies on another marketplace's plugins, see [Plugin dependencies](https://code.claude.com/docs/en/plugins/dependencies.md).
 
 To have Claude Code suggest a plugin when a project matches it, add a `relevance` block to the entry with the signals that identify the project. Users see these suggestions only when an admin lists your marketplace in `pluginSuggestionMarketplaces`. For the signals and the enablement step, see [Plugin relevance](https://code.claude.com/docs/en/plugins/relevance.md).
 

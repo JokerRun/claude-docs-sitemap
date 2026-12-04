@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/workflows
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 3e2dd128db042b9d25a8228ddaca63ca4558ecf6d5f562c21248c030f2fcc906
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 491c5045ceb5eaa965fc893f26e5a5a1b3a78c5da58b457b1c0bf75bec5d31c9
 ---
 
 > ## Documentation Index
@@ -259,7 +259,7 @@ use a workflow to audit every route handler under src/routes/ for missing authen
 Run a checker, fix what failed, and repeat until it passes or stops making progress.
 
 ```text wrap theme={null}
-use a workflow to run npx tsc --noEmit and keep fixing the reported errors until the type check passes or two rounds in a row make no progress
+use a workflow to run tsc --noEmit and keep fixing the reported errors until the type check passes or two rounds in a row make no progress
 ```
 
 ### Migrate many files in parallel

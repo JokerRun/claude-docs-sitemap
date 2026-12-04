@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/hooks-guide
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 7289f0a01294accc6071643f163904677da02969f8e64dd903d54f8802cc38d6
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: e0c8fb313c522f27411c65d71bb15a40ec35a7967384fe5698d6e888fda98e5e
 ---
 
 > ## Documentation Index
@@ -1000,7 +1000,7 @@ The hook is configured but never executes.
 
 ### Hook error in output
 
-You see a message like "PreToolUse hook error: ..." in the transcript.
+You see a message such as `PreToolUse:Bash hook failed` or `PreToolUse:Bash hook error: ...` in the transcript.
 
 * Your script exited with a non-zero code unexpectedly. Test it manually by piping sample JSON:
   ```bash theme={null}
@@ -1076,10 +1076,10 @@ When your hook returns `permissionDecision` or `additionalContext` at the top le
 
 Press `Ctrl+O` to open the transcript view and look for the hook's outcome:
 
-* **Success**: you see nothing, unless the hook's JSON surfaces something, such as `systemMessage` or Stop hook feedback.
+* **Success**: look for any `systemMessage` text from your hook on [events that show it](https://code.claude.com/docs/en/hooks.md#json-output). For a `Stop` hook's `additionalContext` field, look for a `Stop hook says` line.
   * To confirm the hook ran, check for its effect, like a reformatted file
 * **Blocking error**: on most events you see the message that came with the block, for example `Blocked: rm commands are not allowed`. On a few events, such as `ConfigChange` and `Elicitation`, you see no message. [Exit code 2](https://code.claude.com/docs/en/hooks.md#exit-code-2) covers where the message comes from.
-* **Non-blocking error**: a `<hook name> hook error` notice with `Failed with non-blocking status code:` means your hook didn't stop the action. You don't see this notice when a command hook on an event such as `Notification` fails.
+* **Non-blocking error**: if you see a `PreToolUse:<tool> hook failed` notice with your hook's stderr under it, your hook didn't stop the call. On some events, such as `Notification`, you see no notice when a command hook fails.
 
 To look up the outcome for a combination of exit code and stdout on an event such as `PreToolUse`, see [Exit code output](https://code.claude.com/docs/en/hooks.md#exit-code-output) in the reference. Check the same section for events with their own exit code rules, such as `WorktreeCreate`.
 

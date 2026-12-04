@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/workspaces
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 16ce98d9e5852c52f4d1cd93b483884d7af6b83c58fceb2cacf2b78bbb354ffd
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 60fb8dd5c8a02b395e89bea301b781d565ca1378a5d22678060e2cb679ec983a
 ---
 
 ---
@@ -40,7 +40,7 @@ Workspace Claude Code menjaga lalu lintas Claude Code terpisah dari beban kerja 
 
 * Claude Code membuat kunci API per-pengguna di workspace ini saat masuk. Anda tidak dapat membuat kunci di dalamnya secara manual dari Console.
 * Kunci Claude Code berhenti bekerja jika pemiliknya dihapus dari workspace atau organisasi, tidak seperti kunci workspace.
-* Penggunaan Claude Code dibatasi lajunya secara terpisah, dan admin dapat membatasi porsinya dari batas organisasi di bawah [Batas laju di Claude Console](https://platform.claude.com/usage/limits).
+* Penggunaan Claude Code dibatasi lajunya secara terpisah, dan admin dapat membatasi porsinya dari batas organisasi di bawah [Batas laju di Claude Console](https://platform.claude.com/spending/rate-limits).
 * Ini adalah satu-satunya workspace yang mendukung batas pengeluaran bulanan per-pengguna.
 
 <Warning>
@@ -56,7 +56,7 @@ Anggota dapat memiliki peran yang berbeda di setiap workspace, memungkinkan kont
 | Pengguna Ruang Kerja | Hanya menggunakan playground |
 | Developer Terbatas Workspace | Membuat dan mengelola kunci API, menggunakan API (dengan beberapa batasan di Claude Console, yang tercantum setelah tabel ini) |
 | Pengembang Ruang Kerja | Membuat dan mengelola kunci API, menggunakan API |
-| Admin Ruang Kerja | Kontrol penuh atas pengaturan dan anggota workspace |
+| Admin Ruang Kerja | Mengelola pengaturan dan anggota workspace (menambahkan akun layanan juga memerlukan peran developer atau admin organisasi) |
 | Penagihan ruang kerja | Melihat informasi penagihan workspace (diwarisi dari peran penagihan organisasi) |
 
 Batasan berikut hanya berlaku untuk antarmuka Claude Console, bukan untuk API. Di Console, Developer Terbatas Workspace tidak dapat:
@@ -64,16 +64,22 @@ Batasan berikut hanya berlaku untuk antarmuka Claude Console, bukan untuk API. D
 * Membuka atau memulai sesi, membuka memory store, atau mengelola deployment untuk [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
 * Mengunduh atau menghapus file di halaman [File](https://platform.claude.com/files)
 
+Batasan ini membantu mencegah anggota melihat konten sesi secara tidak sengaja. Batasan ini bukan kontrol keamanan. Dengan kunci API atau [`ant auth login`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#interactive-login), Developer Terbatas Workspace memiliki akses yang sama dengan Pengembang Ruang Kerja. Di Admin API, peran Developer Terbatas Workspace adalah `workspace_restricted_developer`.
+
 ### Pewarisan peran
 
 * **Admin organisasi** secara otomatis menerima akses Admin Ruang Kerja ke semua workspace.
 * **Anggota penagihan organisasi** secara otomatis menerima akses Penagihan Ruang Kerja ke semua workspace.
 * **Pengguna dan developer organisasi** harus ditambahkan secara eksplisit ke setiap workspace.
-* **Akun layanan** ditambahkan ke workspace di halaman [Akun layanan](https://platform.claude.com/settings/service-accounts) (`platform.claude.com/settings/service-accounts`) di Claude Console: pilih **Tambahkan ke ruang kerja** di menu akun tersebut atau di halamannya sendiri. Untuk melihat akun-akun dalam satu workspace, filter daftar berdasarkan workspace.
+* **Akun layanan** ditambahkan ke workspace di halaman [Akun layanan](https://platform.claude.com/keys/service-accounts) (`platform.claude.com/keys/service-accounts`) di Claude Console: pilih **Tambahkan ke ruang kerja** di menu akun tersebut atau di halamannya sendiri. Untuk melihat akun-akun dalam satu workspace, filter daftar berdasarkan workspace. Untuk menambahkannya, Anda harus merupakan admin organisasi, atau developer organisasi yang merupakan Admin Ruang Kerja di workspace tersebut.
 
 <Note>
   Peran Penagihan Ruang Kerja tidak dapat ditetapkan secara manual. Peran ini diwarisi dari memiliki peran penagihan organisasi.
 </Note>
+
+### Pembuatan kunci berdasarkan peran
+
+Developer Terbatas Workspace, Pengembang Ruang Kerja, dan Admin Ruang Kerja dapat membuat dua [jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) di workspace mereka: kunci pribadi dan kunci workspace lawas. [Workspace Claude Code](https://platform.claude.com/docs/id/manage-claude/workspaces#claude-code-workspace) merupakan pengecualian. [Peran organisasi](https://platform.claude.com/docs/id/manage-claude/admin-api#organization-roles-and-permissions) seorang anggota menentukan apakah mereka dapat membuat kunci akun layanan, kunci untuk workspace default, atau kunci yang dicakupkan ke organisasi. Lihat [Siapa yang dapat membuat kunci apa](https://platform.claude.com/docs/id/manage-claude/api-keys#who-can-create-which-key) di halaman kunci API pengembang.
 
 ### Akses di platform cloud
 
@@ -1072,8 +1078,8 @@ Anda dapat menetapkan batas pengeluaran dan batas laju khusus untuk setiap works
 
 Batas workspace dapat menjaga workspace tetap di bawah batas organisasi Anda, tetapi tidak dapat menaikkan batas tersebut:
 
-* **Batas pengeluaran:** Batasi pengeluaran bulanan untuk sebuah workspace. Untuk menetapkannya, buka [Batas pengeluaran di Claude Console](https://platform.claude.com/settings/spend-limits) (`platform.claude.com/settings/spend-limits`). Di bawah **Batas ruang kerja**, pilih workspace dari menu dropdown. Lalu klik **Tetapkan batas** atau **Sesuaikan batas** di samping **Batas pengeluaran bulanan**. Jika Anthropic menagih organisasi Anda secara langsung, Anda juga dapat menyiapkan peringatan email untuk saat pengeluaran mencapai jumlah yang Anda pilih: klik **Tambahkan notifikasi** atau **Edit** di samping **Notifikasi email**.
-* **Batas laju:** Membatasi permintaan per menit, token input per menit, atau token output per menit. Untuk menetapkannya, buka [Batas laju di Claude Console](https://platform.claude.com/usage/limits), pilih workspace dari menu dropdown **Ruang kerja**, dan klik **Edit** di samping model.
+* **Batas pengeluaran:** Batasi pengeluaran bulanan untuk sebuah workspace. Untuk menetapkannya, buka [Batas pengeluaran di Claude Console](https://platform.claude.com/spending/spend-limits) (`platform.claude.com/spending/spend-limits`). Di bawah **Batas ruang kerja**, pilih workspace dari menu dropdown. Lalu klik **Tetapkan batas** atau **Sesuaikan batas** di samping **Batas pengeluaran bulanan**. Jika Anthropic menagih organisasi Anda secara langsung, Anda juga dapat menyiapkan peringatan email untuk saat pengeluaran mencapai jumlah yang Anda pilih: klik **Tambahkan notifikasi** atau **Edit** di samping **Notifikasi email**.
+* **Batas laju:** Membatasi permintaan per menit, token input per menit, atau token output per menit. Untuk menetapkannya, buka [Batas laju di Claude Console](https://platform.claude.com/spending/rate-limits), pilih workspace dari menu dropdown **Ruang kerja**, dan klik **Edit** di samping model.
 
 <Note>
   - Batas pengeluaran pada workspace default tidak tersedia di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) maupun [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws).

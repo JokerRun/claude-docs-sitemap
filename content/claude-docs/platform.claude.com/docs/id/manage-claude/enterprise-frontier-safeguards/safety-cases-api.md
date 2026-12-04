@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 01d8e7182ec997601ffd48ae7761bd7776c5b8721b1f799a2c7070038ab2a8fd
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: ad85a42047898afa4b6e556f4e6a498a6640033ba9f26f2e061b671a23447a66
 ---
 
 ---
@@ -14,7 +14,7 @@ description: Cantumkan, baca, dan tanggapi Safety Cases melalui HTTP dengan Comp
 API Safety Cases menyajikan Safety Cases melalui HTTP. API ini sedang dalam beta. Anda dapat memilih [bucket kasus](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary) untuk setiap workspace di bawah **Safety Case and Transcript storage**. Tanpa bucket, Anda tidak mendapatkan Safety Cases untuk pesan dengan profil pengguna. API ini merupakan bagian dari [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api), dan hanya tersedia di Claude Platform. Untuk mempelajari cara tim Anda meninjau dan menanggapi Safety Case, lihat [Tinjau Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases).
 
 <Warning>
-  Enterprise Frontier Safeguards saat ini dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
 </Warning>
 
 ## Dapatkan akses

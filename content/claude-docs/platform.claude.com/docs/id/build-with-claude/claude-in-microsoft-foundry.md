@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: c76f10bedecd2abbbd967495c6fba3465888401281b017285e582f7416d5ea24
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: f0cde1872eb381c06b0ef6b12e1154f53af686cf79acaafca631960d851f8b70
 ---
 
 ---
@@ -83,8 +83,8 @@ Sebelum memulai, pastikan Anda memiliki:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.16.0")
-        implementation("com.anthropic:anthropic-java-foundry:3.16.0")
+        implementation("com.anthropic:anthropic-java:3.17.0")
+        implementation("com.anthropic:anthropic-java-foundry:3.17.0")
         ```
       </Tab>
 
@@ -93,12 +93,12 @@ Sebelum memulai, pastikan Anda memiliki:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.16.0</version>
+            <version>3.17.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-foundry</artifactId>
-            <version>3.16.0</version>
+            <version>3.17.0</version>
         </dependency>
         ```
       </Tab>

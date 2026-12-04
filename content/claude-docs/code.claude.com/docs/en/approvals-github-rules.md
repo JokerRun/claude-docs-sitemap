@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/approvals-github-rules
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 099d4f89d607a0fe599dea8006c86c0766d05308e856080582bb3bfe9e76599e
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: f447dfd8cd09d5806fd9d97727eb10caaac1ecb13eff2cd7722dcef6a6afa92d
 ---
 
 > ## Documentation Index
@@ -70,7 +70,7 @@ For paths that need more people, copy the rule, narrow `paths`, and raise `count
 
 ## Required reviews and CODEOWNERS
 
-Check how each GitHub setting works beside your policy, and what to set:
+The following table shows how GitHub's review settings work with your Approvals policy, and what to set:
 
 | GitHub setting | How it works with Approvals | What to do |
 | :- | :- | :- |

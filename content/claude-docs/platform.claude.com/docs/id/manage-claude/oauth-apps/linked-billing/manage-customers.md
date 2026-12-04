@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/manage-customers
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 569517228386fbb0e180b266e5e19377cbf5a65c0cf5569f7c1637b315c7f8e8
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 888174f24da068c8f08a08325b192985c412c9d3fb280a5011771b0b096d26dc
 ---
 
 ---
@@ -26,7 +26,7 @@ Setelah pelanggan menautkan, Anda mengelola mereka dari Claude Console dan dari 
 
 ## Melihat pelanggan dan penggunaan
 
-Buka halaman [User profiles](https://platform.claude.com/user-profiles) di Console. Tab **Overview** aplikasi Anda juga mencantumkan pelanggan yang ditautkan. Untuk setiap profil pengguna, halaman User profiles mencantumkan **Requests**, **Tokens**, dan **Your spend** selama 28 hari terakhir. Klik sebuah profil untuk melihat penggunaannya selama 7, 28, atau 90 hari terakhir.
+Buka halaman [User profiles](https://platform.claude.com/customers/user-profiles) di Console. Tab **Overview** aplikasi Anda juga mencantumkan pelanggan yang ditautkan. Untuk setiap profil pengguna, halaman User profiles mencantumkan **Requests**, **Tokens**, dan **Your spend** selama 28 hari terakhir. Klik sebuah profil untuk melihat penggunaannya selama 7, 28, atau 90 hari terakhir.
 
 * Profil dengan koneksi aktif bertuliskan **Linked**, profil yang koneksinya telah berakhir bertuliskan **Unlinked**, dan profil yang tidak pernah ditautkan bertuliskan **Not linked**. Hanya anggota dengan peran Admin yang melihat status-status ini dan **Unlink**.
 * **Your spend** adalah biaya Anda sendiri untuk permintaan profil tersebut, sebelum Anthropic menerapkan kredit apa pun.
@@ -373,7 +373,7 @@ Untuk menagih pelanggan melalui organisasi Claude mereka yang lain, batalkan tau
 
 Mulailah ketika orang dengan peran Admin atau Billing di organisasi lain siap untuk menyetujui. Kemudian:
 
-1. Kecuali pelanggan sudah membatalkan tautan aplikasi Anda di halaman [Linked platforms](https://platform.claude.com/linked-platforms) mereka, [batalkan tautan pelanggan](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/manage-customers#unlink-a-customer).
+1. Kecuali pelanggan sudah membatalkan tautan aplikasi Anda di halaman [Linked platforms](https://platform.claude.com/keys/linked-platforms) mereka, [batalkan tautan pelanggan](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/manage-customers#unlink-a-customer).
 2. [Arahkan mereka untuk menyetujui](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#send-them-to-approve) kembali dengan profil pengguna dan scope yang sama, dan minta orang tersebut menyetujui untuk organisasi lain.
 3. Simpan `connection_id` baru sebagai pengganti yang sebelumnya, dan simpan token OAuth baru jika Anda menggunakannya. Profil kemudian ditampilkan sebagai **Linked** lagi, melalui organisasi lain.
 
@@ -392,11 +392,11 @@ Untuk memindahkan pelanggan:
 2. Alih-alih menggunakan kunci mereka, tagihkan permintaan mereka sebagai akun layanan operator Anda, dan atur `bill_to: "user_profile"` di [`billing_policy`](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#bill-a-request).
 3. Hapus kunci API yang tersimpan, dan beri tahu pelanggan bahwa Anda telah melakukannya.
 
-Permintaan mereka kemudian menambah **Requests** profil mereka di halaman [User profiles](https://platform.claude.com/user-profiles) Anda. Permintaan tersebut tidak menambah apa pun ke **Your spend**.
+Permintaan mereka kemudian menambah **Requests** profil mereka di halaman [User profiles](https://platform.claude.com/customers/user-profiles) Anda. Permintaan tersebut tidak menambah apa pun ke **Your spend**.
 
 ## Menentukan seberapa sering memeriksa apakah pelanggan ditautkan
 
-Pelanggan dapat membatalkan tautan aplikasi Anda kapan saja di halaman [Linked platforms](https://platform.claude.com/linked-platforms) mereka, dan Anthropic tidak memberi tahu Anda. Tentukan kapan produk Anda mengetahuinya:
+Pelanggan dapat membatalkan tautan aplikasi Anda kapan saja di halaman [Linked platforms](https://platform.claude.com/keys/linked-platforms) mereka, dan Anthropic tidak memberi tahu Anda. Tentukan kapan produk Anda mengetahuinya:
 
 * **Ketika permintaan ditolak:** Temukan [penyebab penolakan](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/errors#while-billing), dan [periksa apakah pelanggan masih ditautkan](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/manage-customers#check-a-links-status).
 * **Sebelum Anda menagih:** Periksa ketika pelanggan memulai sesuatu di produk Anda yang ditagihkan kepada mereka.

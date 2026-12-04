@@ -1,31 +1,36 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/overview
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 9f7f251a046a9463cfd4f2d519c38bf9732488b218d9899605b03beb8881a0fc
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 3ea157276e74d7622b646e15a99a19fe34d048ee3cb40fc65ec9535768c5e53a
 ---
 
 ---
 title: SDK, CLI, dan library
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/overview
-description: "Alat resmi untuk membangun dengan Claude API: SDK klien dalam tujuh bahasa, CLI ant, dan library khusus framework."
+description: "Alat resmi untuk membangun dengan Claude API: SDK klien dalam tujuh bahasa, CLI ant, provider Terraform, dan library khusus framework."
 ---
 
-Anthropic menyediakan tiga jenis alat resmi untuk membangun dengan Claude API:
+Anthropic menyediakan empat jenis alat resmi untuk membangun dengan Claude API:
 
 * **CLI:** Alat baris perintah `ant` untuk scripting shell dan penggunaan interaktif.
 * **SDK klien:** Klien Messages API serbaguna untuk Python, TypeScript, C#, Go, Java, PHP, dan Ruby. SDK ini juga mencakup [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) dan sebagian besar [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api). Setiap SDK menyediakan antarmuka yang idiomatis, keamanan tipe, serta dukungan bawaan untuk streaming, percobaan ulang, penanganan kesalahan, dan [tracing OpenTelemetry](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk).
+* **Provider Terraform:** [Provider Terraform](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform) `anthropics/anthropic` untuk mengelola sumber daya Claude Platform, seperti workspace dan agen, sebagai kode.
 * **Library dan integrasi:** Paket dan lapisan kompatibilitas yang mengekspos Claude di dalam permukaan API framework lain, alih-alih langsung melalui Messages API.
 
 <Info>
   Untuk spesifikasi API lengkap, lihat [referensi API](https://platform.claude.com/docs/id/api/overview).
 </Info>
 
-## CLI
+## CLI dan Terraform
 
 <CardGroup cols={3}>
   <Card title="ant CLI" href="https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart">
     Scripting shell, flag bertipe, transformasi respons
+  </Card>
+
+  <Card title="Terraform" href="https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform">
+    Pengelolaan deklaratif sumber daya Claude Platform
   </Card>
 </CardGroup>
 
@@ -67,14 +72,14 @@ Setiap versi mayor SDK klien mengirimkan satu [versi API](https://platform.claud
 
 | Alat | Versi terbaru | Paket |
 | ----- | ----- | ----- |
-| ant CLI | `2.15.0` | [`github.com/anthropics/anthropic-cli`](https://github.com/anthropics/anthropic-cli/releases) |
-| Python | `2.16.0` | [`anthropic` di PyPI](https://pypi.org/project/anthropic/) |
-| TypeScript | `1.16.0` | [`@anthropic-ai/sdk`](https://www.npmjs.com/package/@anthropic-ai/sdk) |
-| C# | `13.16.0` | [`Anthropic`](https://www.nuget.org/packages/Anthropic) |
-| Go | `2.17.0` | [`github.com/anthropics/anthropic-sdk-go/v2`](https://pkg.go.dev/github.com/anthropics/anthropic-sdk-go/v2) |
-| Java | `3.16.0` | [`com.anthropic:anthropic-java`](https://central.sonatype.com/artifact/com.anthropic/anthropic-java) |
-| PHP | `1.16.0` | [`anthropic-ai/sdk`](https://packagist.org/packages/anthropic-ai/sdk) |
-| Ruby | `2.16.0` | [`anthropic` di RubyGems](https://rubygems.org/gems/anthropic) |
+| ant CLI | `2.16.0` | [`github.com/anthropics/anthropic-cli`](https://github.com/anthropics/anthropic-cli/releases) |
+| Python | `2.17.0` | [`anthropic` di PyPI](https://pypi.org/project/anthropic/) |
+| TypeScript | `1.17.0` | [`@anthropic-ai/sdk`](https://www.npmjs.com/package/@anthropic-ai/sdk) |
+| C# | `13.17.0` | [`Anthropic`](https://www.nuget.org/packages/Anthropic) |
+| Go | `2.18.0` | [`github.com/anthropics/anthropic-sdk-go/v2`](https://pkg.go.dev/github.com/anthropics/anthropic-sdk-go/v2) |
+| Java | `3.17.0` | [`com.anthropic:anthropic-java`](https://central.sonatype.com/artifact/com.anthropic/anthropic-java) |
+| PHP | `1.17.0` | [`anthropic-ai/sdk`](https://packagist.org/packages/anthropic-ai/sdk) |
+| Ruby | `2.17.0` | [`anthropic` di RubyGems](https://rubygems.org/gems/anthropic) |
 
 Versi yang sama tersedia dalam format JSON di `https://platform.claude.com/docs/sdk-versions.json`.
 

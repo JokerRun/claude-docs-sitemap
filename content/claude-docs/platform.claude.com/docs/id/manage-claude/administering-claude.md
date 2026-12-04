@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/administering-claude
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 629544d501a3ba979267294925bcfc794f32fb58cefc5c3c6e5e8ae13ed176a3
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: e2c9cc2c77be11fd79928d924d825e4b22fdbcb8bf39fc8e478e1fba3017cb35
 ---
 
 ---
@@ -32,7 +32,7 @@ Pada platform cloud, kontrol akses akun cloud Anda, seperti “identity and acce
 * **Workspace:** “Workspace” (ruang kerja) default tersedia di setiap organisasi. Anda dapat menambahkan lebih banyak, misalnya satu untuk setiap tim atau lingkungan. Workspace yang Anda tambahkan dapat memiliki anggotanya sendiri serta batas pengeluaran dan batas laju sendiri. Setiap permintaan ke Claude berjalan di satu workspace, dan file serta batch yang dibuat oleh permintaan tersebut tetap berada di sana.
 * **Kunci:** [Kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys) memanggil Claude di satu atau beberapa workspace. Kunci Admin API Console mengelola seluruh organisasi, dan hanya admin yang dapat membuatnya. Lihat [Kunci dan token Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys).
 * **Akun layanan:** “Service account” (akun layanan) adalah identitas untuk sebuah program, bukan untuk seseorang. Kode yang menggunakan Workload Identity Federation atau kunci akun layanan bertindak sebagai akun layanan. Lihat bagian [Akun layanan](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#service-accounts) di halaman Workload Identity Federation.
-* **Penggunaan dan biaya:** [Halaman Penggunaan](https://platform.claude.com/usage) dan [halaman Biaya](https://platform.claude.com/cost) di Claude Console menunjukkan apa yang digunakan dan dibelanjakan organisasi.
+* **Penggunaan dan biaya:** [Halaman Penggunaan](https://platform.claude.com/spending/api-usage) dan [halaman Biaya](https://platform.claude.com/spending/cost) di Claude Console menunjukkan apa yang digunakan dan dibelanjakan organisasi.
 * **Kepatuhan:** Kunci Admin API Console yang dibuat setelah [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) diaktifkan dapat membaca catatan aktivitas melalui API tersebut. Lihat [Mengkueri Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed).
 * **Data:** [Residensi data](https://platform.claude.com/docs/id/manage-claude/data-residency) menentukan di mana inferensi berjalan dan di mana data disimpan. Lihat [API dan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention) untuk mengetahui berapa lama Anthropic menyimpan data, termasuk “zero data retention” (retensi data nol).
 

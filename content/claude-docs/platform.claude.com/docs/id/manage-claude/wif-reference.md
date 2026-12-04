@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-reference
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 92ad7066268bc73cb89c157550c28d60d0bc8606c0ba482cd46aec9804440aa1
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 98174c6251f33752c68fd5479ef567e63e920707c52560f8b032c6de5597577c
 ---
 
 ---
@@ -239,7 +239,7 @@ claims.sub.startsWith("repo:acme-corp/") && claims.ref in ["refs/heads/main", "r
 | 401 | `authentication_error` | `federation_rule_id` tidak ada atau telah diarsipkan, atau JWT tidak diotorisasi untuknya (satu error mencakup kasus-kasus ini untuk mencegah enumerasi). | Konfirmasi ID aturan di Claude Console dan pastikan aturan belum diarsipkan. |
 | 401 | `authentication_error` | Aturan federasi diaktifkan untuk semua workspace atau untuk lebih dari satu workspace, dan permintaan tidak menyertakan `workspace_id`. Entri riwayat autentikasi menunjukkan alasan `workspace_id_required`. | Atur `ANTHROPIC_WORKSPACE_ID` (atau field body `workspace_id` pada permintaan mentah) ke ID `wrkspc_...` yang Anda inginkan sebagai cakupan token. Dengan CLI `ant`, atur `workspace_id` dalam profil federasi dan atur `ANTHROPIC_PROFILE` ke nama profil tersebut. Lihat [Permintaan pertukaran token](https://platform.claude.com/docs/id/manage-claude/wif-reference#token-exchange-request). |
 
-Setiap penolakan assertion mengembalikan `401` `authentication_error` opak yang sama dengan pesan tetap `Authentication failed`, terlepas dari pemeriksaan mana yang gagal. Error yang dapat dibedakan akan memungkinkan pemanggil menyelidiki konfigurasi aturan. [Riwayat autentikasi](https://platform.claude.com/settings/workload-identity-federation?tab=history) di Claude Console mencatat alasan penolakan pada entri percobaan. Misalnya, riwayat menampilkan `match_subject_prefix` saat klaim `sub` tidak memenuhi `subject_prefix` aturan, atau `workspace_id_required` saat aturan mencakup beberapa workspace dan permintaan tidak menyebutkan satu pun. Permintaan yang ditolak sebelum organisasi aturan dikonfirmasi (keluarga `400 invalid_request_error` di tabel sebelumnya) tidak meninggalkan entri riwayat. Pesan responsnya menyebutkan masalahnya secara langsung. `401` tanpa entri riwayat yang cocok biasanya berarti Anthropic tidak mengenali `federation_rule_id`.
+Setiap penolakan assertion mengembalikan `401` `authentication_error` opak yang sama dengan pesan tetap `Authentication failed`, terlepas dari pemeriksaan mana yang gagal. Error yang dapat dibedakan akan memungkinkan pemanggil menyelidiki konfigurasi aturan. [Riwayat autentikasi](https://platform.claude.com/keys/workload-identity?tab=history) di Claude Console mencatat alasan penolakan pada entri percobaan. Misalnya, riwayat menampilkan `match_subject_prefix` saat klaim `sub` tidak memenuhi `subject_prefix` aturan, atau `workspace_id_required` saat aturan mencakup beberapa workspace dan permintaan tidak menyebutkan satu pun. Permintaan yang ditolak sebelum organisasi aturan dikonfirmasi (keluarga `400 invalid_request_error` di tabel sebelumnya) tidak meninggalkan entri riwayat. Pesan responsnya menyebutkan masalahnya secara langsung. `401` tanpa entri riwayat yang cocok biasanya berarti Anthropic tidak mengenali `federation_rule_id`.
 
 ### Kegagalan umum di sisi SDK
 
@@ -256,7 +256,7 @@ Setiap penolakan assertion mengembalikan `401` `authentication_error` opak yang 
 Respons `401` `authentication_error` sengaja dibuat buram, dan pesannya selalu `Authentication failed`. Alasan penolakan muncul di riwayat autentikasi, bukan di respons.
 
 <Tip>
-  Mulailah dengan [halaman riwayat autentikasi](https://platform.claude.com/settings/workload-identity-federation?tab=history) di Claude Console. Percobaan pertukaran terbaru menampilkan issuer dan aturan yang dievaluasi Anthropic, klaim JWT yang diperiksanya, dan langkah validasi mana yang gagal. Informasi ini biasanya membuat pemeriksaan-pemeriksaan berikut tidak diperlukan.
+  Mulailah dengan [halaman riwayat autentikasi](https://platform.claude.com/keys/workload-identity?tab=history) di Claude Console. Percobaan pertukaran terbaru menampilkan issuer dan aturan yang dievaluasi Anthropic, klaim JWT yang diperiksanya, dan langkah validasi mana yang gagal. Informasi ini biasanya membuat pemeriksaan-pemeriksaan berikut tidak diperlukan.
 </Tip>
 
 Salah satu kegagalan buram yang umum adalah assertion yang diputar ulang (replay). Assertion yang membawa klaim `jti` hanya dapat [ditukarkan sekali](https://platform.claude.com/docs/id/manage-claude/wif-reference#jwt-verification). Workload yang mengirim ulang JWT yang sama (loop percobaan ulang, atau penyegaran yang membaca ulang token yang belum dirotasi) gagal pada pertukaran kedua. Halaman riwayat autentikasi menampilkan percobaan ini dengan alasan `jti_reused`. Untuk memperbaikinya, cetak assertion baru untuk setiap pertukaran.

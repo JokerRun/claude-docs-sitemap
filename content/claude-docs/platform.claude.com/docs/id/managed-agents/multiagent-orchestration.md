@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 50f5d434dbfd00678c90c9d07d97cb13b385da9db600b3fe518cf2f3f2ff9106
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 02242b2c24d11a506e86d9ce4a7cb604b7e60668f26549e5d2f19ce9e26cd02e
 ---
 
 ---
@@ -368,6 +368,41 @@ Saat [mendefinisikan agen Anda](https://platform.claude.com/docs/id/managed-agen
       }
     }
   )
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "reviewer" {
+    name   = "reviewer"
+    model  = { id = "claude-haiku-5-5" }
+    system = "You are a code reviewer."
+  }
+
+  resource "anthropic_beta_agent" "test_writer" {
+    name   = "test-writer"
+    model  = { id = "claude-haiku-5-5" }
+    system = "You write unit tests."
+  }
+
+  resource "anthropic_beta_agent" "engineering_lead" {
+    name  = "Engineering Lead"
+    model = { id = "claude-opus-5-5" }
+    tools = [
+      { agent_toolset_20260401 = {} },
+    ]
+    multiagent = {
+      multiagent_20261001 = {
+        subagents = {
+          enabled = {
+            predefined_agents = [
+              { agent = { id = anthropic_beta_agent.reviewer.id, version = anthropic_beta_agent.reviewer.version } },
+              { agent = { id = anthropic_beta_agent.test_writer.id, version = anthropic_beta_agent.test_writer.version } },
+            ]
+          }
+        }
+      }
+    }
+    system = "You coordinate engineering work. Delegate code review to the reviewer agent and test writing to the test agent."
+  }
   ```
 </CodeGroup>
 
@@ -760,6 +795,42 @@ Buat researcher, yang mendeklarasikan server MCP GitHub, dan agen yang mendelega
     }
   )
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "researcher" {
+    name  = "researcher"
+    model = { id = "claude-haiku-5-5" }
+    mcp_servers = [
+      { url = { name = "github", url = "https://api.githubcopilot.com/mcp/" } },
+    ]
+    tools = [
+      {
+        mcp_toolset = {
+          mcp_server_name = "github"
+        }
+      },
+    ]
+  }
+
+  resource "anthropic_beta_agent" "lead" {
+    name  = "lead"
+    model = { id = "claude-opus-5-5" }
+    tools = [
+      { agent_toolset_20260401 = {} },
+    ]
+    multiagent = {
+      multiagent_20261001 = {
+        subagents = {
+          enabled = {
+            predefined_agents = [
+              { agent = { id = anthropic_beta_agent.researcher.id, version = anthropic_beta_agent.researcher.version } },
+            ]
+          }
+        }
+      }
+    }
+  }
+  ```
 </CodeGroup>
 
 Kemudian buat sesi dengan vault yang menyimpan kredensial GitHub:
@@ -1089,6 +1160,29 @@ Contoh ini juga menonaktifkan pencarian web dan web fetch, karena peninjauan kon
     multiagent: {type: "multiagent_20261001", workflows: {type: "enabled"}}
   )
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "contract_reviewer" {
+    name   = "Contract Reviewer"
+    model  = { id = "claude-opus-5-5" }
+    system = "You review contracts. When you're asked to review more than a few contracts, start a workflow run that reads them in parallel and combines the findings. Review one or two contracts yourself, without a run."
+    tools = [
+      {
+        agent_toolset_20260401 = {
+          configs = [
+            { web_search = { enabled = false } },
+            { web_fetch = { enabled = false } },
+          ]
+        }
+      },
+    ]
+    multiagent = {
+      multiagent_20261001 = {
+        workflows = { enabled = {} }
+      }
+    }
+  }
+  ```
 </CodeGroup>
 
 Agar workflow dapat menggunakan agen yang sudah Anda buat, cantumkan agen-agen tersebut di `workflows.predefined_agents`. Pengaturan `subagents` dan `advisor` ditempatkan di blok `multiagent` yang sama. Untuk mencantumkan subagen, lihat [Delegasikan ke subagen](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#delegate-to-subagents). Untuk mengatur advisor, lihat [Berikan advisor pada sesi](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#give-the-session-an-advisor). Agen ini memungkinkan workflow menggunakan satu agen yang Anda buat, mencantumkan dua subagen, dan memiliki advisor:
@@ -1310,6 +1404,23 @@ Pengaturan `advisor` (csharp, go: `Advisor`) yang aktif di blok `multiagent` (cs
     }
   )
   puts agent.id
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "backend_engineer" {
+    name   = "Backend engineer"
+    model  = { id = "claude-sonnet-5" }
+    system = "You implement backend features end to end. Consult the advisor before major backend design decisions."
+    multiagent = {
+      multiagent_20261001 = {
+        advisor = {
+          enabled = {
+            model = "claude-opus-5-5"
+          }
+        }
+      }
+    }
+  }
   ```
 </CodeGroup>
 

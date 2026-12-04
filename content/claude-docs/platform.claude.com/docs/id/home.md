@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/home
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: dedcae7f5ee5b4ccdf216e21ab4e711c56a7cb87e9cfabbde445357e83463735
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 7caf0e602c951e664a6f02ad7950b7026fd58756b37732078cff4f29547a3c75
 ---
 
 ---
@@ -22,7 +22,7 @@ dengan Claude"
       Mulai cepat
     </HomeQuickChip>
 
-    <HomeQuickChip icon="Key" href="https://platform.claude.com/settings/keys">
+    <HomeQuickChip icon="Key" href="https://platform.claude.com/keys/api-keys">
       Dapatkan kunci API di Claude Console
     </HomeQuickChip>
 
@@ -342,7 +342,7 @@ dengan Claude"
             Mengelola Claude
           </HomeJourneyLink>
 
-          <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">
+          <HomeJourneyLink icon="lock" href="https://platform.claude.com/keys/api-keys">
             Kunci API di Claude Console
           </HomeJourneyLink>
 
@@ -400,7 +400,7 @@ dengan Claude"
             Mengelola Claude
           </HomeJourneyLink>
 
-          <HomeJourneyLink icon="lock" href="https://platform.claude.com/settings/keys">
+          <HomeJourneyLink icon="lock" href="https://platform.claude.com/keys/api-keys">
             Kunci API di Claude Console
           </HomeJourneyLink>
 

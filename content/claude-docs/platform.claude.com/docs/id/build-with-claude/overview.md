@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/overview
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 975c420965c827c9801688a108b35794deabbcab443a60dbb7e607395ffc758b
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 1abb571d75970431365a6d91b2566fff70978e9d694559d30aad728544bf65c4
 ---
 
 ---
@@ -81,9 +81,9 @@ Fitur-fitur Claude Platform yang berfungsi di seluruh API-nya. Halaman setiap fi
 | [Vision (gambar)](https://platform.claude.com/docs/id/build-with-claude/vision) | Claude dapat membaca dan menganalisis gambar yang Anda kirimkan. |
 | [Pembatasan domain web](https://platform.claude.com/docs/id/managed-agents/tools-web-restrictions) | Daftar domain yang diizinkan atau diblokir yang mengontrol situs mana yang dapat dijangkau oleh alat pencarian web dan alat web fetch. |
 | [Alat web fetch](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool) | Alat server yang memungkinkan Claude mengambil konten lengkap halaman web dan dokumen PDF pada URL yang diberikan. |
-| ↳ [Dynamic filtering](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool#dynamic-filtering) | Claude writes and runs code that filters fetched content before it reaches the context window. |
+| ↳ [Pemfilteran dinamis](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool#dynamic-filtering) | Claude menulis dan menjalankan kode yang memfilter konten yang diambil sebelum konten tersebut mencapai jendela konteks. |
 | [Alat pencarian web](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool) | Alat server yang memungkinkan Claude mencari informasi terkini di web. |
-| ↳ [Dynamic filtering](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool#dynamic-filtering) | Claude writes and runs code that filters search results before they reach the context window. |
+| ↳ [Pemfilteran dinamis](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool#dynamic-filtering) | Claude menulis dan menjalankan kode yang memfilter hasil pencarian sebelum hasil tersebut mencapai jendela konteks. |
 
 ## Fitur Messages API
 

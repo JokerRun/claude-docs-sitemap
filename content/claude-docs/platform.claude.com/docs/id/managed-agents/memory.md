@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/memory
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 15d5f5067b8d56c34b31a8b726989fc93be2daafb9ef673a65350d24b1763c3e
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: c709f82f7052410362f7b9efdfeaa090595af9fdaf2ee283a6d8bd3db7574c47
 ---
 
 ---
@@ -164,6 +164,13 @@ Berikan store sebuah `name` (csharp, go: `Name`) dan `description` (csharp, go: 
   )
   puts store.id # memstore_01Hx...
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_memory_store" "user_preferences" {
+    name        = "User Preferences"
+    description = "Per-user preferences and project context."
+  }
+  ```
 </CodeGroup>
 
 `id` (csharp, go: `ID`) memory store (`memstore_...`) adalah yang Anda teruskan saat melampirkan store ke sesi.
@@ -249,6 +256,19 @@ Muat store terlebih dahulu dengan materi referensi sebelum agen apa pun berjalan
     path: "/formatting_standards.md",
     content: "All reports use GAAP formatting. Dates are ISO-8601..."
   )
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_memory" "formatting_standards" {
+    memory_store_id = anthropic_beta_memory_store.user_preferences.id
+    path            = "/formatting_standards.md"
+    content         = "All reports use GAAP formatting. Dates are ISO-8601..."
+
+    # Agen mengedit memori selama sesi; pertahankan perubahan mereka.
+    lifecycle {
+      ignore_changes = [content]
+    }
+  }
   ```
 </CodeGroup>
 

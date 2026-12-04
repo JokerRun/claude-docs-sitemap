@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: c8de7d73ac34e582bde9e67e1769c850a26381ca37f2a17f32966a165b4e4ac7
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 694e19592c515cb3f9b40f40c03cb17f328559d5d83e7a183947bd99a016527d
 ---
 
 ---
@@ -694,7 +694,7 @@ data: {"type": "content_block_start", "index": 2, "content_block": {"type": "web
 
 You can include the web search tool in the [Message Batches API](https://platform.claude.com/docs/en/build-with-claude/batch-processing). Web search tool calls through the Message Batches API are priced the same as those in regular Messages API requests.
 
-To protect shared capacity, the Batches API throttles web search requests for each organization, so large batches with many searches might take longer to complete. You can see your organization’s web search rate limit on the [Rate limits](https://platform.claude.com/usage/limits) page in the Claude Console. To request a higher limit, contact sales from that page.
+To protect shared capacity, the Batches API throttles web search requests for each organization, so large batches with many searches might take longer to complete. You can see your organization’s web search rate limit on the [Rate limits](https://platform.claude.com/spending/rate-limits) page in the Claude Console. To request a higher limit, contact sales from that page.
 
 ## Usage and pricing
 

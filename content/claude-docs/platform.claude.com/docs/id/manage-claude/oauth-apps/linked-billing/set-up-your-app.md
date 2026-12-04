@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/set-up-your-app
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 2386cee1d1dcadd6a01cc67a6ac960b7909058e3e143f4be862bcebb23ef88dd
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 8bd0928e523ceb404aad3c502891ff5771d2db5c843ed877069d4e8c1778d8c8
 ---
 
 ---
@@ -57,7 +57,7 @@ Jika penyedia identitas Anda tidak termasuk dalam [penyedia identitas](https://p
 
 Aplikasi adalah pendaftaran produk Anda di Anthropic. Aplikasi ini mengaitkan redirect URI Anda, yaitu alamat di produk Anda yang menerima browser setelah pelanggan memberikan persetujuan, dengan client ID.
 
-1. Di halaman [OAuth apps](https://platform.claude.com/settings/oauth-apps) di Console, klik **Create**.
+1. Di halaman [OAuth apps](https://platform.claude.com/customers/oauth-apps) di Console, klik **Create**.
 
 2. Masukkan nama aplikasi dan redirect URI Anda.
 

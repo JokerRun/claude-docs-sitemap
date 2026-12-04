@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/overview
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: bb94737c30dd2760e0c0343d9103b8df68b782c2af86c8b074778f5626d50817
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: a5c147db097743aa09e420c7af5b02df2d484d48a1aa9a1f524f51c44f5b9d4f
 ---
 
 ---
@@ -137,7 +137,7 @@ Lihat [Alat](https://platform.claude.com/docs/id/managed-agents/tools) untuk daf
 
 Untuk memulai, Anda memerlukan:
 
-1. Sebuah [kunci API Claude](https://platform.claude.com/settings/keys) dari Claude Console.
+1. Sebuah [kunci API Claude](https://platform.claude.com/keys/api-keys) dari Claude Console.
 2. Header beta `managed-agents-2026-04-01` pada semua permintaan.
 3. Akses ke Claude Managed Agents (diaktifkan secara default untuk semua akun API).
 

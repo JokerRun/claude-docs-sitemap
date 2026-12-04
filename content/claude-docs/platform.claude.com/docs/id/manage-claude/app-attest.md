@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/app-attest
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: ffe01de83e3c172fa005e1264ee5e7bcf31b6f1b378f849b39b517974d94eb4d
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 4255e1f4a06b55923bbc30df212f2b1474dcac323e8be69ce6990c0282ccea8d
 ---
 
 ---
@@ -34,7 +34,7 @@ Token dibatasi cakupannya pada workspace Anda, kedaluwarsa setelah 1 jam, dan ha
 Untuk menyiapkan App Attest, Anda memerlukan Apple Developer Team ID Anda dan peran admin di organisasi Claude Console Anda. Konfigurasikan proyek Xcode Anda dan daftarkan aplikasi Anda di [Claude Console](https://platform.claude.com/):
 
 1. Di Xcode, tambahkan kapabilitas **App Attest** ke target aplikasi Anda di bawah **Signing & Capabilities**.
-2. Di Claude Console, buka halaman [App integrations](https://platform.claude.com/settings/app-integrations) (`platform.claude.com/settings/app-integrations`) dan klik **Create app integration**.
+2. Di Claude Console, buka halaman [App integrations](https://platform.claude.com/keys/app-integrations) (`platform.claude.com/keys/app-integrations`) dan klik **Create app integration**.
 3. Masukkan nama. Dari menu dropdown **Ruang kerja**, pilih workspace yang akan ditagih untuk penggunaan aplikasi tersebut. Setiap integrasi aplikasi dimiliki oleh satu workspace, yang tidak dapat Anda ubah nanti.
 4. Masukkan Apple Developer Team ID Anda dan satu atau lebih bundle ID (hingga 32), lalu klik **Create app integration**.
 5. Salin client ID (`clid_...`) dari tab **Ringkasan** integrasi tersebut.
@@ -44,7 +44,7 @@ Untuk menyiapkan App Attest, Anda memerlukan Apple Developer Team ID Anda dan pe
 
 Untuk menghentikan aplikasi yang telah disusupi atau sudah tidak digunakan lagi, cabut integrasinya. Pencabutan bersifat permanen dan mencakup setiap bundle ID dalam integrasi tersebut. Pencabutan akan mencabut token-token integrasi yang masih berlaku, dan perangkat tidak dapat lagi meminta token baru.
 
-1. Di Claude Console, buka halaman [App integrations](https://platform.claude.com/settings/app-integrations) (`platform.claude.com/settings/app-integrations`).
+1. Di Claude Console, buka halaman [App integrations](https://platform.claude.com/keys/app-integrations) (`platform.claude.com/keys/app-integrations`).
 2. Temukan integrasi tersebut. Daftar ini mencakup setiap workspace di organisasi Anda, dan kolom **Ruang kerja** menunjukkan workspace tempat setiap integrasi berada. Untuk mempersempit daftar ke satu workspace, pilih workspace tersebut di filter **Ruang kerja**.
 3. Di ujung baris integrasi, buka menu **Tindakan lainnya** (tiga titik) dan pilih **Cabut**, lalu konfirmasi.
 

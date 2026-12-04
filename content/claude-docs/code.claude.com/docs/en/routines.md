@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/routines
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 0d639c5ca6360cf35225ac48ba461ffd103a1bc1cedfc9e20d5da0b10fc9b130
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 5c9e33ad941194174b854e4c1c3fb41a986820ae1e89cc3b93551918b494be8c
 ---
 
 > ## Documentation Index
@@ -529,7 +529,7 @@ If a task's model [requires usage credits](https://code.claude.com/docs/en/model
 
 ### Warnings under History
 
-When a warning under **History** begins with "The last run" or "This didn't run", find it in the first column and do what its row says. The warning clears once a later run starts.
+The following table gives the next step for warnings under **History** that begin with "The last run" or "This didn't run". The warning clears once a later run starts.
 
 | Warning | What to do |
 | :- | :- |

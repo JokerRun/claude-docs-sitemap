@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 5b77545d2c5a1cc81065da7b28c7b92f8a061809d6e5bffb7ef67d777e691738
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: a5a1edf47a257a987a85453c98f559667ee1ea39daf9d10d94a340cf66e13206
 ---
 
 ---
@@ -1549,13 +1549,13 @@ Pertama, periksa di Claude Console bahwa pelanggan sudah ditautkan:
 * Halaman User profiles Anda menampilkan profil pelanggan sebagai **Linked**. Hanya anggota dengan peran Admin yang melihat status ini.
 * Tab **Overview** aplikasi Anda mencantumkan pelanggan di bawah **Linked customers**, dengan ID koneksi yang Anda simpan.
 
-Kemudian, periksa tagihan di Console, karena permintaan tertagih yang berhasil mengembalikan respons normal yang tidak menyebutkan siapa yang membayar. Halaman [Linked platforms](https://platform.claude.com/linked-platforms) pelanggan uji terbuka untuk anggota organisasi tersebut dengan peran Admin atau Billing.
+Kemudian, periksa tagihan di Console, karena permintaan tertagih yang berhasil mengembalikan respons normal yang tidak menyebutkan siapa yang membayar. Halaman [Linked platforms](https://platform.claude.com/keys/linked-platforms) pelanggan uji terbuka untuk anggota organisasi tersebut dengan peran Admin atau Billing.
 
 | Di mana | Apa yang ditampilkan | Seberapa cepat |
 | ----- | ----- | ----- |
-| Halaman [Linked platforms](https://platform.claude.com/linked-platforms) pelanggan uji | Pengeluaran aplikasi Anda bulan ini, dibandingkan dengan batasnya | Dalam sekitar satu menit |
+| Halaman [Linked platforms](https://platform.claude.com/keys/linked-platforms) pelanggan uji | Pengeluaran aplikasi Anda bulan ini, dibandingkan dengan batasnya | Dalam sekitar satu menit |
 | Halaman Linked platforms pelanggan uji | Biaya dan penggunaan aplikasi Anda bulan ini | Setiap beberapa jam |
-| Halaman [User profiles](https://platform.claude.com/user-profiles) Anda | **Requests** dan **Tokens** menghitung permintaan. **Your spend** tidak. | Sekitar sekali per jam, meskipun permintaan dapat memerlukan beberapa jam untuk muncul |
+| Halaman [User profiles](https://platform.claude.com/customers/user-profiles) Anda | **Requests** dan **Tokens** menghitung permintaan. **Your spend** tidak. | Sekitar sekali per jam, meskipun permintaan dapat memerlukan beberapa jam untuk muncul |
 
 Ketika pengujian berhasil, [publikasikan aplikasi Anda](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish#publish-the-app) agar pelanggan Anda dapat menautkannya.
 

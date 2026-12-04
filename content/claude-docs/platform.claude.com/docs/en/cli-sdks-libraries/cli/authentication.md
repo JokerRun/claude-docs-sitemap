@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: f5bcf1fe25ecfeba0283b1203c49de971e02e54235df4fca00e39e930ea1291d
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 65c14f613ced893a1fbad49dc72b01ffcf6f4cf1f27511ae7b0b973668405319
 ---
 
 ---
@@ -92,7 +92,7 @@ The `unset` and `export` commands changed environment variables only in the shel
 
 ## API key
 
-The CLI also reads your API key from the `ANTHROPIC_API_KEY` environment variable. Get a key from the [Claude Console](https://platform.claude.com/settings/keys).
+The CLI also reads your API key from the `ANTHROPIC_API_KEY` environment variable. Get a key from the [Claude Console](https://platform.claude.com/keys/api-keys).
 
 <Tabs>
   <Tab title="zsh">

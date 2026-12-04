@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-azure-key-vault
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: bf13456e9f2c1c0cb7fa0179d08abc60fe3dd68e24848b91cc13f64b3913db96
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 0fa8c97f65a849d6a8197af1c5515ebe700f046e8d66257b7ea1f501bd153cb2
 ---
 
 ---
@@ -222,7 +222,7 @@ Untuk membuat skrip bagian ini di Claude Platform, [gunakan Admin API](https://p
   <Tab title="Claude Platform">
     <Steps>
       <Step title="Buka pengaturan kunci enkripsi">
-        Di Claude Console, buka [Kunci enkripsi](https://platform.claude.com/settings/privacy#encryption-keys) di halaman Retensi data. Jika bagian tersebut tidak ada, pilih **Organisasi** dari menu dropdown di bagian atas.
+        Di Claude Console, buka [Kunci enkripsi](https://platform.claude.com/data-controls/retention#encryption-keys) di halaman Retensi data. Jika bagian tersebut tidak ada, pilih **Organisasi** dari menu dropdown di bagian atas.
       </Step>
 
       <Step title="Tambahkan kunci">

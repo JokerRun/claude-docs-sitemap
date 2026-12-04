@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/cmek-aws-kms
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 945a03b03124efb21d1d6dcb65a8d5f3226a328ff458eaa546f6157de46dd2ab
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 97c363f41d15b6141bb707f69de25a60eec634b862135b3c7a5ecfa0f1de2c30
 ---
 
 ---
@@ -173,7 +173,7 @@ To script this part on Claude Platform, [use the Admin API](https://platform.cla
   <Tab title="Claude Platform">
     <Steps>
       <Step title="Open the encryption key settings">
-        In the Claude Console, open [Encryption keys](https://platform.claude.com/settings/privacy#encryption-keys) on the Data retention page. If the section isn’t there, select **Organization** from the dropdown menu at the top.
+        In the Claude Console, open [Encryption keys](https://platform.claude.com/data-controls/retention#encryption-keys) on the Data retention page. If the section isn’t there, select **Organization** from the dropdown menu at the top.
       </Step>
 
       <Step title="Add the key">

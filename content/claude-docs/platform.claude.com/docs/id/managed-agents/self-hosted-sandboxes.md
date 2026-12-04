@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 66fec912028487bd5af6807a3d1abaef5cfb89c7d04f67ee07acabf9ff574f5a
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 2f94c8c2f26af1fd7880a86d9209bc63db5133359f6a16688990c39c29c8a046
 ---
 
 ---
@@ -201,6 +201,15 @@ Langkah-langkah ini menggunakan Claude API dan worker `ant`. Untuk mengetahui ap
       )
       puts environment.id
       ```
+
+      ```hcl Terraform
+      resource "anthropic_beta_environment" "self_hosted" {
+        name = "self-hosted"
+        config = {
+          self_hosted = {}
+        }
+      }
+      ```
     </CodeGroup>
   </Step>
 
@@ -229,7 +238,7 @@ Langkah-langkah ini menggunakan Claude API dan worker `ant`. Untuk mengetahui ap
         Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
         ```bash
-        VERSION=2.15.0
+        VERSION=2.16.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/working-with-messages
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: b26cd193e5ed3190837152f7da98d42069a38e083e6af701f9314e7f74ce60e8
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 6e2d1111d8660cc7ac0198d086afde08e33e4c9235a7fefe40710900b4ab7f09
 ---
 
 ---
@@ -359,7 +359,7 @@ Pesan `assistant` sebelumnya tidak harus berasal dari Claude. Anda dapat menulis
 }
 ```
 
-Dengan [thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads), dalam beta, API dapat menyimpan percakapan, sehingga setiap permintaan berikutnya hanya mengirimkan pesan baru. Thread kedaluwarsa 5 menit setelah permintaan terakhirnya dan dihapus paling lambat 1 jam setelah penggunaan terakhirnya.
+Dengan [thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads), dalam beta, API dapat menyimpan percakapan sehingga setiap permintaan berikutnya hanya mengirimkan pesan baru. Thread bersifat best-effort dan berumur pendek, sehingga aplikasi Anda tetap menyimpan seluruh percakapan. Rancang aplikasi Anda dengan asumsi bahwa thread kedaluwarsa 5 menit setelah respons terakhir yang disimpan API. API menghapus setiap thread paling lambat 1 jam setelah penggunaan terakhirnya (lihat [Berapa lama thread bertahan](https://platform.claude.com/docs/id/build-with-claude/message-threads#lifetime)).
 
 ### Peran sistem dalam pesan
 

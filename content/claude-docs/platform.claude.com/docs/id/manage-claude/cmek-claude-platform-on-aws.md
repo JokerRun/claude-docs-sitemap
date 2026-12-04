@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-claude-platform-on-aws
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: e6260c4ca75917c112f43bd1080be2ff3f8b4c928b88feb9463a6952200f28d5
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 912c575c29040a785db03cbbedba87f5a74fd790e12046f98eaf9bf4aa3c18bb
 ---
 
 ---
@@ -33,7 +33,7 @@ Jika sidebar Claude Console Anda tidak menampilkan **Akun dikelola oleh AWS**, i
 
 * Anda memiliki workspace tanpa kunci yang dilampirkan, idealnya workspace baru, karena [data yang sudah ada tetap berada di bawah kunci Anthropic](https://platform.claude.com/docs/id/manage-claude/cmek-how-it-works#when-your-key-takes-effect). Anda memerlukan ID kompartemen workspace tersebut untuk contoh kebijakan kunci.
 
-Di Claude Console, buka halaman [Retensi data](https://platform.claude.com/settings/privacy) dan pilih workspace dari menu dropdown di bagian atas. Salin **ID Kompartemen** di bawah **Kunci enkripsi**. Endpoint [Dapatkan Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/retrieve) mengembalikannya sebagai `compartment_id`.
+Di Claude Console, buka halaman [Retensi data](https://platform.claude.com/data-controls/retention) dan pilih workspace dari menu dropdown di bagian atas. Salin **ID Kompartemen** di bawah **Kunci enkripsi**. Endpoint [Dapatkan Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/retrieve) mengembalikannya sebagai `compartment_id`.
 
 ## Di AWS: buat kunci
 
@@ -192,7 +192,7 @@ Masuk ke Claude Console melalui AWS. Untuk membuat skrip bagian ini sebagai gant
 
 <Steps>
   <Step title="Buka pengaturan kunci enkripsi">
-    Di Claude Console, buka [Kunci enkripsi](https://platform.claude.com/settings/privacy#encryption-keys) di halaman Retensi data. Jika bagian tersebut tidak ada, pilih **Organisasi** dari menu dropdown di bagian atas.
+    Di Claude Console, buka [Kunci enkripsi](https://platform.claude.com/data-controls/retention#encryption-keys) di halaman Retensi data. Jika bagian tersebut tidak ada, pilih **Organisasi** dari menu dropdown di bagian atas.
   </Step>
 
   <Step title="Tambahkan kunci">

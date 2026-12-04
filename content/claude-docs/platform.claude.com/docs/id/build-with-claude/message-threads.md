@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/message-threads
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 9e3e299a5a1350b85c3439d8abc89d9a83680d2d2c57d237d12d035b6b47144a
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 5f5e8a97d0ca68c0df0a0eade5df95087f364b6815194ac321548b86c981a86a
 ---
 
 ---
@@ -53,9 +53,21 @@ Thread pesan menyimpan percakapan di server untuk waktu yang singkat. Anda mengi
 
 * **Buat.** Kirim permintaan pertama Anda seperti yang Anda lakukan saat ini, dengan seluruh percakapan, `system`, dan `tools`. Tambahkan `"thread": {"type": "create"}` ke permintaan. API menyimpan percakapan, termasuk balasan Claude, di bawah `id` respons.
 * **Lanjutkan.** Kirim hanya pesan-pesan sejak respons sebelumnya, lalu tambahkan `"thread": {"type": "continue", "previous_message_id": "<previous id>"}`. Jangan sertakan `system` dan `tools` dalam permintaan. Thread mempertahankan nilai-nilai dari permintaan create. Gunakan setiap `id` respons baru untuk giliran berikutnya.
-* **Putar ulang.** Thread bersifat best-effort. Thread kedaluwarsa 5 menit setelah permintaan terakhirnya, dan API menghapusnya paling lambat 1 jam setelah penggunaan terakhirnya. Setiap respons yang disimpan API memulai ulang waktu 5 menit tersebut. Jika API tidak lagi dapat melanjutkan thread, permintaan continue akan mengembalikan error 404. Kirim kembali seluruh percakapan dalam permintaan create baru, dan lanjutkan dari `id` respons yang baru. Helper thread SDK melakukan pemutaran ulang ini untuk Anda (lihat [Cara kerja helper SDK](https://platform.claude.com/docs/id/build-with-claude/message-threads#sdk-helper-handles)). Setelah respons dari model fallback, lihat [Menggunakan fallback dengan thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#fallbacks).
+* **Putar ulang.** Jika API tidak lagi dapat melanjutkan thread, permintaan continue akan mengembalikan error 404 dengan kode `thread_not_found`. Kirim seluruh percakapan, termasuk pesan-pesan baru Anda, dalam permintaan create baru dengan `system` dan `tools`. Kemudian, lanjutkan dari `id` respons yang baru. Untuk penyebab dan langkah-langkah lengkapnya, lihat [Memulihkan ketika thread tidak dapat dilanjutkan](https://platform.claude.com/docs/id/build-with-claude/message-threads#recover). Helper thread SDK melakukan pemutaran ulang ini untuk Anda (lihat [Cara kerja helper SDK](https://platform.claude.com/docs/id/build-with-claude/message-threads#sdk-helper-handles)).
 
 Aplikasi Anda tetap menjadi sumber kebenaran untuk percakapan. Simpan salinan Anda sendiri dari setiap pesan, dan bangun [jalur pemutaran ulang](https://platform.claude.com/docs/id/build-with-claude/message-threads#recover) sejak awal. Tidak ada respons, baik untuk permintaan create maupun continue, yang menyatakan apakah API menyimpan giliran tersebut. Anda baru mengetahuinya pada permintaan continue berikutnya. Helper thread SDK menyimpan salinan ini di memori selama objek helper tersebut ada, dan tidak menyimpan salinan tersebut di tempat lain. Jika percakapan harus bertahan lebih lama dari proses Anda, simpan salinan Anda sendiri.
+
+### Berapa lama thread bertahan
+
+Thread bersifat best-effort dan berumur pendek. Setiap kali API menyimpan respons, API menetapkan berapa lama thread disimpan. Anda tidak dapat menetapkan waktu tersebut sendiri.
+
+* **Jadikan 5 menit sebagai patokan.** Perkirakan thread kedaluwarsa 5 menit setelah respons terakhir yang disimpan API.
+* **Jangan mengandalkan waktu yang lebih lama.** API mungkin menetapkan waktu yang lebih lama. Waktu tersebut paling lama 1 jam, dan mungkin berbeda dari satu respons ke respons berikutnya.
+* **Bersiaplah untuk waktu yang lebih singkat.** Thread mungkin berakhir dalam kurun 5 menit tersebut.
+
+Anda tidak memerlukan timer. Kirim permintaan continue. Jika permintaan tersebut mengembalikan `thread_not_found`, putar ulang percakapan (lihat [Memulihkan ketika thread tidak dapat dilanjutkan](https://platform.claude.com/docs/id/build-with-claude/message-threads#recover)).
+
+Berapa pun waktu yang ditetapkan API, API menghapus setiap thread paling lambat 1 jam setelah penggunaan terakhirnya. Lihat [Retensi data](https://platform.claude.com/docs/id/build-with-claude/message-threads#data-retention).
 
 ## Menggunakan thread dengan SDK
 

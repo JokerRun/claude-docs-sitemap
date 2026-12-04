@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: e0a2d4d87728a24f062a56b46337a4225b1a4b92885304749ed8818850e3cfde
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 7352ed1c5718b961f536b95560f3bff81f7424bf3c7065192477d0f0347f4d98
 ---
 
 ---
@@ -58,7 +58,7 @@ Jika Anda memiliki diskon yang sudah ada, hubungi perwakilan akun Anthropic atau
     4. Isi nama organisasi, jenis entitas, negara, dan tujuan penggunaan.
     5. Terima Ketentuan Layanan Komersial dan Kebijakan Penggunaan Anthropic.
 
-    Alamat kontak hanya digunakan untuk penyiapan dan pemberitahuan layanan. Untuk cara orang membuka Claude Console setelah penyiapan, lihat [Menggunakan Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console).
+    Anthropic menggunakan alamat kontak untuk penyiapan dan pemberitahuan layanan. Jika Anda [mengaktifkan kesiapan HIPAA](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#hipaa-readiness), Anthropic juga mencatat alamat ini bersama penerimaan Anda atas “Business Associate Agreement” (Perjanjian Rekanan Bisnis), atau BAA. Untuk cara orang membuka Claude Console setelah penyiapan, lihat [Menggunakan Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console).
   </Step>
 
   <Step title="Membuka Claude Console">
@@ -184,8 +184,8 @@ Instal paket yang menyediakan klien tersebut:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.16.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.16.0")
+        implementation("com.anthropic:anthropic-java:3.17.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.17.0")
         ```
       </Tab>
 
@@ -194,12 +194,12 @@ Instal paket yang menyediakan klien tersebut:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.16.0</version>
+            <version>3.17.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.16.0</version>
+            <version>3.17.0</version>
         </dependency>
         ```
       </Tab>
@@ -540,7 +540,7 @@ Bagian-bagian berikut mencantumkan fitur yang tersedia di Claude Models on Googl
 * **[Fitur Messages API](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#messages-api-features):** Kemampuan model, alat, manajemen konteks, file, dan skill
 * **[Fitur Claude Managed Agents](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#claude-managed-agents):** Agen, sesi, sandbox, dan deployment terjadwal
 * **[Claude Code](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#claude-code):** Penyiapan dan ketersediaan fitur
-* **[Administrasi dan kepatuhan](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#administration-and-compliance):** Workspace, profil pengguna, laporan penggunaan dan biaya, batas laju, pengaturan Compliance API dan Activity Feed, kunci enkripsi, dan zero data retention
+* **[Administrasi dan kepatuhan](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#administration-and-compliance):** Workspace, profil pengguna, laporan penggunaan dan biaya, batas laju, pengaturan Compliance API dan Activity Feed, kunci enkripsi, zero data retention, dan kesiapan HIPAA
 
 Untuk fitur yang tidak didukung, lihat bagian [Fitur yang tidak didukung](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#features-not-supported). Jika tidak ada satu pun dari bagian ini yang mencantumkan fitur yang Anda butuhkan, tanyakan kepada perwakilan akun Anthropic Anda apakah fitur tersebut tersedia.
 
@@ -615,9 +615,9 @@ Untuk memeriksa model mana yang mendukung suatu fitur, lihat bagian **Ketersedia
 * [Vision (gambar)](https://platform.claude.com/docs/id/build-with-claude/vision)
 * [Pembatasan domain web](https://platform.claude.com/docs/id/managed-agents/tools-web-restrictions)
 * [Alat web fetch](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool)
-  * [Dynamic filtering](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool#dynamic-filtering)
+  * [Pemfilteran dinamis](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool#dynamic-filtering)
 * [Alat pencarian web](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool)
-  * [Dynamic filtering](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool#dynamic-filtering)
+  * [Pemfilteran dinamis](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool#dynamic-filtering)
 
 ### Claude Managed Agents
 
@@ -674,6 +674,7 @@ Hal-hal berikut juga tersedia di Claude Models on Google Cloud (Anthropic manage
 * [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) melalui API (lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access))
 * [Kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek) (CMEK), dengan kunci Google Cloud KMS
 * [Zero data retention](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#data-retention) (retensi data nol), atau ZDR, berdasarkan permintaan
+* [Kesiapan HIPAA](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#hipaa-readiness)
 
 Endpoint workspace, penggunaan, biaya, dan batas laju serta Activity Feed menggunakan [base URL tanpa workspace](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests). Dari tiga [peran IAM](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) yang telah ditentukan sebelumnya, hanya `roles/claude.admin` yang mengizinkan panggilan penggunaan dan biaya.
 
@@ -684,7 +685,7 @@ Selama [Compliance API](https://platform.claude.com/docs/id/manage-claude/compli
 Untuk mengubah pengaturan Compliance API untuk organisasi Anthropic yang dibuat oleh penyiapan, ikuti langkah-langkah berikut:
 
 1. [Buka Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console).
-2. Buka [Kepatuhan di Claude Console](https://platform.claude.com/settings/security) (`platform.claude.com/settings/security`).
+2. Buka [Kepatuhan di Claude Console](https://platform.claude.com/data-controls/compliance) (`platform.claude.com/data-controls/compliance`).
 3. Gunakan toggle **Compliance API**.
 
 #### Kunci enkripsi yang dikelola pelanggan
@@ -694,6 +695,29 @@ Untuk menggunakan kunci Google Cloud KMS Anda sendiri dengan organisasi Anthropi
 1. Hubungi perwakilan akun Anthropic Anda untuk mengaktifkan CMEK bagi organisasi tersebut. Untuk detailnya, lihat [Siapa yang dapat menggunakan CMEK](https://platform.claude.com/docs/id/manage-claude/cmek#availability).
 2. [Buka Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console).
 3. Ikuti [Menyiapkan CMEK dengan Google Cloud KMS](https://platform.claude.com/docs/id/manage-claude/cmek-google-cloud-kms) untuk membuat, menambahkan, memverifikasi, dan melampirkan kunci. Untuk langkah-langkah di Claude Console, gunakan tab **Claude Platform** di halaman tersebut.
+
+#### Kesiapan HIPAA
+
+Kesiapan HIPAA tersedia di Claude Models on Google Cloud (Anthropic managed). Untuk mengaktifkannya di Claude Console, Anda memerlukan hal-hal berikut:
+
+* **Harga yang dinegosiasikan:** Organisasi Anda memerlukan harga yang dinegosiasikan dengan Anthropic yang masih aktif. Setelah harga Anda berlaku, kartu **Kepatuhan HIPAA** di Claude Console dapat memerlukan waktu satu hari atau lebih untuk muncul.
+* **Organisasi tanpa ZDR:** Jika organisasi Anda memiliki pengaturan zero data retention (ZDR), siapkan organisasi terpisah di proyek Google Cloud lain. Organisasi terpisah tersebut juga memerlukan harga yang dinegosiasikan dengan Anthropic yang masih aktif.
+* **Peran `roles/claude.admin`:** [Buka Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console) dengan peran ini.
+
+Jika organisasi Anda tidak memenuhi persyaratan ini atau kartu **Kepatuhan HIPAA** masih tidak muncul, hubungi perwakilan akun Anthropic Anda atau [tim penjualan Anthropic](https://claude.com/contact-sales).
+
+Kesiapan HIPAA berlaku untuk seluruh organisasi Anda, dan tidak terbawa dari organisasi Anthropic lain. Sebelum Anda mengaktifkannya, periksa [tabel kelayakan fitur](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility) dan [Apa yang tidak dicakup kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#what-hipaa-readiness-does-not-cover). Untuk persyaratan, fitur yang tercakup, dan hal yang perlu dikonfirmasi dengan perwakilan akun Anthropic Anda, lihat [Panduan Implementasi HIPAA](https://trust.anthropic.com/resources).
+
+<Warning>
+  Setelah Anda mengaktifkan kesiapan HIPAA untuk organisasi Anda, konfigurasi tersebut bersifat permanen. Administrator tidak dapat menonaktifkannya.
+</Warning>
+
+Untuk menerima “Business Associate Agreement” (Perjanjian Rekanan Bisnis), atau BAA, milik Anthropic, ikuti langkah-langkah di [Aktifkan di Console (BAA standar)](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#enable-in-the-console-standard-baa).
+
+Saat Anda menerima BAA, Anthropic mengirimkan catatan penerimaan Anda melalui email ke alamat email yang dimasukkan selama [penyiapan akun](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#set-up-your-account). Perhatikan hal-hal berikut:
+
+* **Salinan untuk alamat kedua:** Sebelum Anda menerima BAA, Anda dapat memasukkan satu alamat lagi dalam domain yang sama dengan alamat penyiapan akun. Jika alamat penyiapan akun menggunakan penyedia email publik, Anda tidak dapat menambahkan alamat kedua.
+* **Kunci enkripsi yang dikelola pelanggan:** Jika ada workspace yang memiliki [kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek), Anthropic mungkin tidak mengirimkan catatan tersebut melalui email. Setelah Anda menerima perjanjian, unduh BAA dari kartu tersebut sebagai gantinya.
 
 ### Akses ke fitur beta
 
@@ -719,7 +743,9 @@ Ukuran “context window” (jendela konteks) di Claude Models on Google Cloud (
 
 Anthropic mengelola “rate limit” (batas laju) untuk Claude Models on Google Cloud (Anthropic managed). Untuk cara batas laju diukur dan dilaporkan, lihat [Batas laju](https://platform.claude.com/docs/id/api/rate-limits).
 
-Untuk melihat batas laju organisasi Anda, [buka Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console) dan buka [Batas laju di Claude Console](https://platform.claude.com/usage/limits) (`platform.claude.com/usage/limits`). Badge di halaman tersebut menampilkan **Tingkat Custom** untuk setiap organisasi di Claude Models on Google Cloud (Anthropic managed), apa pun [tingkat penggunaannya](https://platform.claude.com/docs/id/api/rate-limits#about-rate-limits).
+Claude Models on Google Cloud (Anthropic managed) juga tunduk pada [“ramp limits” (batas ramp)](https://platform.claude.com/docs/id/api/rate-limits#ramp-limits), yang membatasi seberapa cepat penggunaan token organisasi Anthropic Anda pada sebuah model dapat bertambah.
+
+Untuk melihat batas laju organisasi Anda, [buka Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console) dan buka [Batas laju di Claude Console](https://platform.claude.com/spending/rate-limits) (`platform.claude.com/spending/rate-limits`). Badge di halaman tersebut menampilkan **Tingkat Custom** untuk setiap organisasi di Claude Models on Google Cloud (Anthropic managed), apa pun [tingkat penggunaannya](https://platform.claude.com/docs/id/api/rate-limits#about-rate-limits).
 
 Untuk membaca batas Anda dari kode, gunakan [Rate Limits API](https://platform.claude.com/docs/id/manage-claude/rate-limits-api).
 
@@ -747,7 +773,7 @@ Untuk meminta batas yang lebih tinggi, gunakan formulir di Claude Console:
 
 Dukungan Anthropic meninjau permintaan Anda dan membalas ke alamat email kontak tersebut. Organisasi Anda dapat mengirim satu permintaan setiap 24 jam.
 
-Jika organisasi Anda memiliki pengaturan Zero Data Retention (ZDR) atau telah [mengaktifkan kunci enkripsi yang dikelola pelanggan (CMEK)](https://platform.claude.com/docs/id/manage-claude/cmek#availability), organisasi tersebut tidak dapat menggunakan formulir. Halaman tersebut menampilkan **Hubungi penjualan**, atau formulir menampilkan error saat Anda mengirim permintaan. Sebagai gantinya, hubungi perwakilan akun Anthropic Anda atau [hubungi tim penjualan](https://claude.com/contact-sales).
+Organisasi Anda tidak dapat menggunakan formulir jika telah mengaktifkan kesiapan HIPAA, memiliki pengaturan zero data retention (ZDR), atau telah [mengaktifkan kunci enkripsi yang dikelola pelanggan (CMEK)](https://platform.claude.com/docs/id/manage-claude/cmek#availability). Halaman tersebut menampilkan **Hubungi penjualan**, atau formulir menampilkan error saat Anda mengirim permintaan. Sebagai gantinya, hubungi perwakilan akun Anthropic Anda atau [hubungi tim penjualan](https://claude.com/contact-sales).
 
 Organisasi lain mana pun juga dapat menghubungi perwakilan akunnya atau tim penjualan.
 

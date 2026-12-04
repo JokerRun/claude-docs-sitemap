@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: c0e2b066ea972ce266f259dfdb7c2095668dffcca2af6aec60e5fcbc61047382
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 9d57e8ee72c0451cf777508523cb783396dc347ac6964da97d2725d6287f93c1
 ---
 
 ---
@@ -166,7 +166,7 @@ Plan your checks and your move to production around these times:
 | Sealed Safety Data | Prompts, responses, and model reasoning, encrypted in Anthropic’s format. Your team can’t read it, even in your own bucket. See [What’s stored, and where](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-owned-storage#what-is-stored). |
 | Transcript | A readable copy of a prompt and response, for your team to read. |
 | Safety Correspondence | Safety Cases, Safety Notices, and your Safety Case Responses. Never prompts and responses. |
-| Safety data bucket | The bucket in your own cloud account that a workspace uses for Sealed Safety Data. You select it under **Sealed Safety Data storage** on the workspace’s [Data retention](https://platform.claude.com/settings/privacy) page. EFS requires one. |
+| Safety data bucket | The bucket in your own cloud account that a workspace uses for Sealed Safety Data. You select it under **Sealed Safety Data storage** on the workspace’s [Data retention](https://platform.claude.com/data-controls/retention) page. EFS requires one. |
 | Case bucket | The bucket where Anthropic sends a workspace’s Transcripts and Safety Cases, in a form that your team can read. You select it under [**Safety Case and Transcript storage**](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-owned-storage#the-two-storage-settings). EFS requires one on Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS. One bucket can be both the Safety data bucket and the Case bucket, so plan to use one for both. |
 | Legacy ZDR | [ZDR](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) with real-time safeguards but without automated safety monitoring. Anthropic doesn’t store prompts or responses after the API response is returned, except where needed to comply with law or combat misuse. |
 | Anthropic-managed storage | Storage that Anthropic runs, used by workspaces on the **Anthropic managed** card. |
@@ -177,7 +177,7 @@ Plan your checks and your move to production around these times:
 | Human Review | Also called Anthropic Human Review. On Claude Platform with Anthropic-managed storage, if the Claude Console shows **Who reviews flagged cases?**, **Anthropic** turns it on and **My organization** turns it off. With it on, a small, specialized team at Anthropic can review what automated safety monitoring finds. With EFS, it’s always off. See [where you can turn off Anthropic Human Review](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review). |
 | Access Transparency | A record, through the Compliance API, of access to your data by Anthropic personnel, for everything [Access Transparency covers](https://platform.claude.com/docs/en/manage-claude/access-transparency#what-access-transparency-covers). |
 | Safety Case | A record that Anthropic may open when automated safety monitoring finds a potential violation of Anthropic’s Usage Policy in a workspace without Anthropic Human Review. It lists the related Transcripts by identifier. [Review Safety Cases](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/flagged-cases) says which workspaces get one. |
-| Storage destination | A bucket that you connect under **Storage destinations** on the [Data retention](https://platform.claude.com/settings/privacy) page in the Claude Console. You select one for a workspace under **Sealed Safety Data storage** or **Safety Case and Transcript storage**. |
+| Storage destination | A bucket that you connect under **Storage destinations** on the [Data retention](https://platform.claude.com/data-controls/retention) page in the Claude Console. You select one for a workspace under **Sealed Safety Data storage** or **Safety Case and Transcript storage**. |
 | Anthropic-managed key | The key Anthropic uses to encrypt your data when you don’t attach your own. |
 
 ## Reference

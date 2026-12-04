@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/computer-use
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 6ccafc322d8da2a93710a1296499f404fd47426c6bd1008c372e67ffc074f905
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 9eabbd1edaca8c70abe7c74ed4589cbe3f874f518cb90a17b90f7865e90a7394
 ---
 
 > ## Documentation Index
@@ -83,7 +83,7 @@ Enabling the `computer-use` server doesn't grant Claude access to every app on y
 * Any extra permissions requested, such as clipboard access
 * How many other apps will be hidden while Claude works
 
-Choose **Allow for this session** or **Deny**. Approvals last for the current session. You can approve multiple apps at once when Claude requests them together.
+Choose **Allow for this session** or **Deny**.
 
 Apps with broad reach show an extra warning in the prompt so you know what approving them grants:
 

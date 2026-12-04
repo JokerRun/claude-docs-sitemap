@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/claude_api_primer
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: e4a48c4baf83d2dfd7248be5df86090e8588d41fe1a5dcf6bb7a55099818f6a0
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 5e5ffa344e308df44026090b45527b09bcadf647134981005785b809de555524
 ---
 
 ---
@@ -109,7 +109,7 @@ Earlier `assistant` messages don’t have to come from Claude. You can write the
   ```
 </CodeGroup>
 
-With [message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads), in beta, the API can keep the conversation, so that each later request sends only the new messages. A thread expires 5 minutes after its last request and is deleted no more than 1 hour after its last use.
+With [message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads), in beta, the API can keep the conversation so that each later request sends only the new messages. A thread is best-effort and short-lived. Plan for it to expire 5 minutes after the last response that the API stored. The API deletes every thread no more than 1 hour after its last use. Keep your own copy of the conversation. If a later request returns a 404 error with `error.details.error_code` set to `thread_not_found`, send the full conversation again and start a new thread.
 
 ### Prefilling Claude’s response
 

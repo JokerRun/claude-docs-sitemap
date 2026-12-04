@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 5c0e742eec2beb27a07698e6162bac3d30a4f13a89c001d649c18496978cb4fa
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 978b388545644af9b553eeb32bd36ac64a2601fe1b04b8fbd43defe06881d45f
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Aktifkan Enterprise Frontier Safeguards untuk workspace Claude Plat
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards saat ini dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
 </Warning>
 
 Anda menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (EFS) di Claude Console, yang Anda buka dari AWS Console. EFS berlaku untuk setiap permintaan ke setiap model dalam workspace tempat Anda mengaktifkannya. Untuk menentukan workspace mana yang sebaiknya menggunakannya, lihat [Rencanakan penyiapan Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws#plan-your-setup).
@@ -78,7 +78,7 @@ Jika organisasi Anda memiliki perjanjian Legacy Zero Data Retention (ZDR), ikuti
 1. [Tambahkan bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws#add-cloud-resources), pastikan bucket tersebut lulus **Test setup**, lalu kembali ke daftar ini.
 2. Baca [Aktifkan EFS untuk workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws#turn-on-efs-for-a-workspace).
 3. Buat workspace di halaman [Ruang kerja](https://platform.claude.com/settings/workspaces). Saat Anda membuatnya, pilih kartu **Enterprise Frontier Safeguards** dan bucket Anda di bawah kedua pengaturan penyimpanan. Jika Anda tidak dapat memilih kartu tersebut atau bucket Anda, atau Claude Console tidak selesai membuat workspace, hubungi tim akun Anthropic Anda.
-4. Untuk menggunakan kunci Anda sendiri, [buat dan daftarkan kunci tersebut](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws#add-cloud-resources), lalu lampirkan di halaman [Retensi data](https://platform.claude.com/settings/privacy) workspace.
+4. Untuk menggunakan kunci Anda sendiri, [buat dan daftarkan kunci tersebut](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws#add-cloud-resources), lalu lampirkan di halaman [Retensi data](https://platform.claude.com/data-controls/retention) workspace.
 5. Lanjutkan ke [Periksa penyiapan Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws#check-your-setup).
 
 Jika tidak, sebelum Anda memulai, buat workspace di halaman [Ruang kerja](https://platform.claude.com/settings/workspaces), dan jangan pilih kartu **Enterprise Frontier Safeguards**. Kartu tersebut memerlukan bucket Anda, yang Anda tambahkan setelah Anda membuat workspace. Jangan kirim permintaan apa pun ke workspace hingga Anda [mengaktifkan EFS untuknya](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws#turn-on-efs-for-a-workspace).
@@ -122,7 +122,7 @@ Mintalah akses kepada tim akun Anthropic Anda jika Anda tidak dapat membuka Veri
 
 ## 1. Tambahkan sumber daya cloud
 
-Untuk menggunakan Enterprise Frontier Safeguards, Anda memerlukan bucket Anda sendiri. Kunci enkripsi Anda sendiri bersifat opsional. Tanpa kunci tersebut, workspace menggunakan kunci yang dikelola Anthropic. Untuk menambahkan bucket dan kunci Anda, buka halaman [Retensi data](https://platform.claude.com/settings/privacy) di Claude Console dan pilih **Organisasi** di bagian atas halaman.
+Untuk menggunakan Enterprise Frontier Safeguards, Anda memerlukan bucket Anda sendiri. Kunci enkripsi Anda sendiri bersifat opsional. Tanpa kunci tersebut, workspace menggunakan kunci yang dikelola Anthropic. Untuk menambahkan bucket dan kunci Anda, buka halaman [Retensi data](https://platform.claude.com/data-controls/retention) di Claude Console dan pilih **Organisasi** di bagian atas halaman.
 
 Untuk menggunakan kunci Anda sendiri, buat [kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek-claude-platform-on-aws) di AWS KMS, di region workspace, lalu daftarkan kunci tersebut ke Anthropic di bawah **Kunci enkripsi**. Contoh kebijakan kunci di panduan yang ditautkan memerlukan ID kompartemen workspace, jadi buat workspace terlebih dahulu.
 
@@ -130,7 +130,7 @@ Untuk menyiapkan bucket Anda untuk [penyimpanan milik pelanggan](https://platfor
 
 ## 2. Aktifkan EFS untuk workspace
 
-Untuk mengaktifkan Enterprise Frontier Safeguards untuk workspace, buka halaman [Retensi data](https://platform.claude.com/settings/privacy) di Claude Console. Untuk workspace tersebut, pilih **Enterprise Frontier Safeguards** dan penyimpanan Anda, tambahkan kunci Anda sendiri jika Anda menginginkannya, lalu simpan satu kali.
+Untuk mengaktifkan Enterprise Frontier Safeguards untuk workspace, buka halaman [Retensi data](https://platform.claude.com/data-controls/retention) di Claude Console. Untuk workspace tersebut, pilih **Enterprise Frontier Safeguards** dan penyimpanan Anda, tambahkan kunci Anda sendiri jika Anda menginginkannya, lalu simpan satu kali.
 
 <Steps>
   <Step title="Pilih Enterprise Frontier Safeguards">
@@ -164,7 +164,7 @@ Untuk mengaktifkan Enterprise Frontier Safeguards untuk workspace, buka halaman 
     Setelah workspace menggunakan bucket Anda, bucket tersebut terikat ke organisasi ini, dan Anda tidak dapat menghapus tujuan penyimpanannya. Anggap keterikatan tersebut bersifat permanen.
 
     <Warning>
-      Pastikan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) aktif sebelum Anda mengirim permintaan, dan biarkan tetap aktif. Permintaan yang Anda kirim saat API tersebut nonaktif mungkin tidak memiliki transkrip, bahkan setelah Anda mengaktifkannya. Di tab lain, temukan tombol **Compliance API** di halaman [Kepatuhan](https://platform.claude.com/settings/security).
+      Pastikan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) aktif sebelum Anda mengirim permintaan, dan biarkan tetap aktif. Permintaan yang Anda kirim saat API tersebut nonaktif mungkin tidak memiliki transkrip, bahkan setelah Anda mengaktifkannya. Di tab lain, temukan tombol **Compliance API** di halaman [Kepatuhan](https://platform.claude.com/data-controls/compliance).
     </Warning>
   </Step>
 
@@ -183,7 +183,7 @@ Untuk mengaktifkan Enterprise Frontier Safeguards untuk workspace, buka halaman 
 
 Kirim permintaan uji tanpa data sensitif ke workspace. Objek baru muncul di bawah `slab/` atau `safeguards-data/slab/` di bucket yang Anda pilih di bawah **Sealed Safety Data storage**, setelah [pilihan bucket Anda berlaku](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage?cloud=aws#how-long-changes-take). Tunggu 10 menit setelah objek baru pertama sebelum Anda mengirim lalu lintas sungguhan. Jika workspace lain sudah mengirim data ke bucket ini, objek baru tidak menunjukkan bahwa perubahan ini telah berlaku, jadi tanyakan kepada tim akun Anthropic Anda sebelum Anda mengirim lalu lintas sungguhan.
 
-Di halaman [Ruang kerja](https://platform.claude.com/settings/workspaces), pilih workspace dan pastikan **Cases, transcripts** di bawah **Data retention** menampilkan bucket yang Anda pilih di bawah **Safety Case and Transcript storage**. Jika nilai tersebut tidak ada atau menampilkan bucket lain, hubungi tim akun Anthropic Anda sebelum Anda mengirim lalu lintas sungguhan. Jika nilai tersebut menampilkan **Not copied to your storage**, pilih bucket Anda di bawah **Safety Case and Transcript storage** di halaman [Retensi data](https://platform.claude.com/settings/privacy) workspace, lalu klik **Save**.
+Di halaman [Ruang kerja](https://platform.claude.com/settings/workspaces), pilih workspace dan pastikan **Cases, transcripts** di bawah **Data retention** menampilkan bucket yang Anda pilih di bawah **Safety Case and Transcript storage**. Jika nilai tersebut tidak ada atau menampilkan bucket lain, hubungi tim akun Anthropic Anda sebelum Anda mengirim lalu lintas sungguhan. Jika nilai tersebut menampilkan **Not copied to your storage**, pilih bucket Anda di bawah **Safety Case and Transcript storage** di halaman [Retensi data](https://platform.claude.com/data-controls/retention) workspace, lalu klik **Save**.
 
 ## Periksa siapa yang mengakses bucket dan kunci Anda
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/analytics-api
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 12b19845d4c5d7a445a0cff7b532f1aad67ddd93720a64ffab11edc1ddd6141a
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 9686740bf23782047ccd9cbd1b4dbc1d44c24d99fd20c6588685807821c4e3a3
 ---
 
 ---
@@ -22,7 +22,7 @@ The two APIs use different key types, created in different places by different r
 
 | API | Key type | Created in | Who can create it | What it covers |
 | ----- | ----- | ----- | ----- | ----- |
-| **Claude Code Analytics API** | Console Admin API key | [Admin keys](https://platform.claude.com/settings/admin-keys) page in the Claude Console | Organization admin | Daily Claude Code metrics for each user: sessions, lines of code, commits, pull requests, tool acceptance, and estimated cost by model |
+| **Claude Code Analytics API** | Console Admin API key | [Admin keys](https://platform.claude.com/keys/admin-keys) page in the Claude Console | Organization admin | Daily Claude Code metrics for each user: sessions, lines of code, commits, pull requests, tool acceptance, and estimated cost by model |
 | **Claude Enterprise Analytics API** | Analytics API key | [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**Organization settings** > **API**) | Primary owner | Organization-wide engagement and adoption (user activity, active-user summaries, project, skill, and connector usage), plus cost and usage reports |
 
 The two key types differ in what they can call:

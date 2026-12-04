@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/skills-guide
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 0ae7e589158ad28024388b8de9c60a25d28bfd354befef5701ae5573b6e82133
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 7f4d96f5999c3e9f89d0e15ac43b1f2574079cb3b595176787cee7c7cf7f394c
 ---
 
 ---
@@ -883,7 +883,7 @@ Untuk menyediakan file input yang akan dikerjakan oleh Skills, [unggah file ters
   file_info = client.files.retrieve_metadata(file_id)
   puts "Filename: #{file_info.filename}, Size: #{file_info.size_bytes} bytes"
 
-  # Daftar semua file
+  # Tampilkan daftar semua file
   client.files.list.auto_paging_each do |file|
     puts "#{file.filename} - #{file.created_at}"
   end
@@ -1986,7 +1986,7 @@ Gabungkan beberapa Skills dalam satu permintaan untuk menangani alur kerja yang 
   **Skills kustom dapat diakses oleh seluruh workspace Anda, tidak dibatasi pada satu pengguna akhir, percakapan, atau sesi.** Setiap kunci API yang memiliki akses ke sebuah workspace dapat membaca, menggunakan, dan menghapus setiap Skill kustom yang diunggah ke workspace tersebut. Setiap akun layanan, dan setiap pengguna yang peran organisasinya mengizinkan akses API, dapat menggunakan workspace default selain workspace mana pun tempat Anda menambahkan mereka. Karena itu, simpan Skills yang harus tetap terpisah di workspace-nya sendiri dan akses hanya dengan [kunci yang dibatasi pada workspace tersebut](https://platform.claude.com/docs/id/manage-claude/workspaces#api-keys-and-resource-scoping).
 </Warning>
 
-Jika Anda membangun platform multitenant di atas Skills API, buat [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces) terpisah untuk setiap tenant. Workspace adalah batas isolasi untuk Skills kustom, sehingga satu workspace untuk setiap tenant memberikan isolasi ketat bagi Skills tenant tersebut dari setiap tenant lainnya. Setiap organisasi dapat memiliki hingga 1.000 workspace secara default (lihat [Cara kerja workspace](https://platform.claude.com/docs/id/manage-claude/workspaces#how-workspaces-work)). Jika Anda memerlukan lebih banyak untuk isolasi tenant, hubungi tim akun Anda.
+Jika Anda membangun platform multitenant di atas Skills API, buat [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces) terpisah untuk setiap tenant. Workspace adalah batas isolasi untuk Skills kustom, sehingga satu workspace untuk setiap tenant memberikan isolasi ketat bagi Skills tenant tersebut dari setiap tenant lainnya. Setiap organisasi dapat memiliki hingga 1.000 workspace secara default (lihat [Cara kerja workspaces](https://platform.claude.com/docs/id/manage-claude/workspaces#how-workspaces-work)). Jika Anda memerlukan lebih banyak untuk isolasi tenant, hubungi tim akun Anda.
 
 Di platform berikut, IAM penyedia cloud Anda mengontrol akses ke workspace:
 
@@ -2202,7 +2202,7 @@ File diidentifikasi berdasarkan nama file yang Anda lampirkan (akhiran `;filenam
 
       Skill skill = client.skills().create(params);
 
-      // Opsi 2: Menggunakan file individual (nama file berjalur mempertahankan struktur direktori Skill)
+      // Opsi 2: Menggunakan file individual (nama file dengan path mempertahankan struktur direktori Skill)
       SkillCreateParams params2 = SkillCreateParams.builder()
           .addFile(MultipartField.<InputStream>builder()
               .value(Files.newInputStream(Path.of("financial_skill/SKILL.md")))
@@ -2335,7 +2335,7 @@ Ambil semua Skills yang tersedia untuk workspace Anda, termasuk Skills bawaan An
   for skill in client.skills.list():
       print(f"{skill.id}: {skill.display_name} (source: {skill.source.type})")
 
-  # Daftar hanya Skill kustom
+  # Daftar Skill kustom saja
   custom_skills = client.skills.list(source="custom")
   ```
 
@@ -2362,7 +2362,7 @@ Ambil semua Skills yang tersedia untuk workspace Anda, termasuk Skills bawaan An
       Console.WriteLine($"{skill.ID}: {skill.DisplayName} (source: {skill.Source.Type})");
   }
 
-  // Daftar hanya Skill kustom
+  // Daftar Skill kustom saja
   var customSkills = await client.Skills.List(new SkillListParams { Source = "custom" });
   ```
 
@@ -2409,7 +2409,7 @@ Ambil semua Skills yang tersedia untuk workspace Anda, termasuk Skills bawaan An
           System.out.println(skill.id() + ": " + skill.displayName() + " (source: " + skill.source().type() + ")");
       }
 
-      // Daftar hanya Skills kustom
+      // Daftar Skills kustom saja
       SkillListParams customParams = SkillListParams.builder()
           .source("custom")
           .build();
@@ -2426,7 +2426,7 @@ Ambil semua Skills yang tersedia untuk workspace Anda, termasuk Skills bawaan An
       echo "{$skill->id}: {$skill->displayName} (source: {$skill->source->type})\n";
   }
 
-  // Daftar hanya Skills kustom
+  // Daftar Skills kustom saja
   $customSkills = $client->skills->list(
       source: 'custom',
   );
@@ -2621,7 +2621,7 @@ Skills mendukung pembuatan versi untuk mengelola pembaruan dengan aman:
 
 * Versi menggunakan format tanggal: `20251013`
 * Versi baru dirilis seiring pembaruan dilakukan
-* Tentukan versi yang tepat untuk stabilitas
+* Tentukan versi yang persis untuk stabilitas
 
 **Skills Kustom:**
 
@@ -2629,7 +2629,7 @@ Skills mendukung pembuatan versi untuk mengelola pembaruan dengan aman:
 * Gunakan `"latest"` untuk selalu mendapatkan versi terbaru
 * Buat versi baru saat memperbarui file Skill
 
-Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Skill setiap kali. File yang Anda hilangkan tidak akan dibawa, dan `name` dalam `SKILL.md` versi baru harus cocok dengan nama Skill yang sudah ada. Contoh berikut mengunggah ulang bundle `financial_skill/` lengkap dari [Membuat Skill](https://platform.claude.com/docs/id/build-with-claude/skills-guide#creating-a-skill).
+Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Skill setiap kali. File yang tidak Anda sertakan tidak akan dibawa ke versi baru, dan `name` dalam `SKILL.md` versi baru harus cocok dengan nama Skill yang sudah ada. Contoh berikut mengunggah ulang bundel `financial_skill/` lengkap dari [Membuat Skill](https://platform.claude.com/docs/id/build-with-claude/skills-guide#creating-a-skill).
 
 <CodeGroup>
   ```bash cURL
@@ -3359,7 +3359,7 @@ Kemudian gunakan bersama Skill Excel untuk membuat model keuangan. Berikan ID Sk
   ```python Python
   client = anthropic.Anthropic()
 
-  # Skill analisis DCF kustom (ID diperoleh dari respons create Skills API)
+  # Skill analisis DCF kustom (ID diperoleh dari respons pembuatan Skills API)
   dcf_skill_id = "skill_01AbCdEfGhIjKlMnOpQrStUv"
 
   # Gunakan bersama Excel untuk membuat model keuangan
@@ -3386,7 +3386,7 @@ Kemudian gunakan bersama Skill Excel untuk membuat model keuangan. Berikan ID Sk
   ```typescript TypeScript
   const client = new Anthropic();
 
-  // Skill analisis DCF kustom (ID diperoleh dari respons create Skills API)
+  // Skill analisis DCF kustom (ID diperoleh dari respons pembuatan Skills API)
   const dcfSkillId = "skill_01AbCdEfGhIjKlMnOpQrStUv";
 
   // Gunakan bersama Excel untuk membuat model keuangan
@@ -3450,7 +3450,7 @@ Kemudian gunakan bersama Skill Excel untuk membuat model keuangan. Berikan ID Sk
   ```go Go
   client := anthropic.NewClient()
 
-  // Skill analisis DCF kustom (ID diperoleh dari respons create Skills API)
+  // Skill analisis DCF kustom (ID diperoleh dari respons pembuatan Skills API)
   dcfSkillID := "skill_01AbCdEfGhIjKlMnOpQrStUv"
 
   // Gunakan bersama Excel untuk membuat model keuangan
@@ -3494,7 +3494,7 @@ Kemudian gunakan bersama Skill Excel untuk membuat model keuangan. Berikan ID Sk
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-      // Skill analisis DCF kustom (ID diperoleh dari respons create Skills API)
+      // Skill analisis DCF kustom (ID diperoleh dari respons pembuatan Skills API)
       String dcfSkillId = "skill_01AbCdEfGhIjKlMnOpQrStUv";
 
       // Gunakan bersama Skill Excel untuk membuat model keuangan
@@ -3527,7 +3527,7 @@ Kemudian gunakan bersama Skill Excel untuk membuat model keuangan. Berikan ID Sk
   ```php PHP
   $client = new Client();
 
-  // Skill analisis DCF kustom (ID diperoleh dari respons create Skills API)
+  // Skill analisis DCF kustom (ID diperoleh dari respons pembuatan Skills API)
   $dcfSkillId = 'skill_01AbCdEfGhIjKlMnOpQrStUv';
 
   // Gunakan bersama Excel untuk membuat model keuangan
@@ -3553,7 +3553,7 @@ Kemudian gunakan bersama Skill Excel untuk membuat model keuangan. Berikan ID Sk
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  # Skill analisis DCF kustom (ID diperoleh dari respons create Skills API)
+  # Skill analisis DCF kustom (ID diperoleh dari respons pembuatan Skills API)
   dcf_skill_id = "skill_01AbCdEfGhIjKlMnOpQrStUv"
 
   # Gunakan bersama Excel untuk membuat model keuangan
@@ -3906,7 +3906,7 @@ Tab SDK di bagian ini menunjukkan nilai `container` yang perlu disertakan dalam 
 
 ### Pertimbangan caching prompt
 
-Jika Anda menggunakan [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching), mengubah daftar Skills dalam container Anda akan merusak cache. Skills dirender ke dalam prompt sistem dalam urutan tetap, sehingga daftar yang sama menghasilkan prefiks yang dapat di-cache yang sama:
+Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching), mengubah daftar Skills dalam container Anda akan merusak cache. Skills dirender ke dalam prompt sistem dalam urutan tetap, sehingga daftar yang sama menghasilkan prefiks yang dapat di-cache yang sama:
 
 <CodeGroup>
   ```bash cURL
@@ -4050,7 +4050,7 @@ Jika Anda menggunakan [caching prompt](https://platform.claude.com/docs/id/build
   ```csharp C#
   AnthropicClient client = new();
 
-  // Skill dirender ke dalam prompt sistem dengan urutan tetap yang ramah cache
+  // Skills dirender ke dalam prompt sistem dengan urutan tetap yang ramah cache
   var parameters1 = new MessageCreateParams
   {
       Model = Model.ClaudeOpus5_5,
@@ -4296,7 +4296,7 @@ Jika Anda menggunakan [caching prompt](https://platform.claude.com/docs/id/build
   ```
 </CodeGroup>
 
-Untuk performa caching terbaik, jaga agar daftar Skills Anda, termasuk urutannya, konsisten di seluruh permintaan. Mengunci versi Skill kustom juga membantu: dengan `"latest"`, menerbitkan versi baru dapat membatalkan prefiks yang di-cache jika versi tersebut mengubah deskripsi Skill.
+Untuk performa caching terbaik, jaga agar daftar Skills Anda, termasuk urutannya, konsisten di seluruh permintaan. Menyematkan versi Skill kustom juga membantu: dengan `"latest"`, menerbitkan versi baru dapat membatalkan prefiks yang di-cache jika versi tersebut mengubah deskripsi Skill.
 
 ### Penanganan error
 
@@ -4551,7 +4551,7 @@ Skills API telah keluar dari beta dan tidak memerlukan header beta. Migrasi dari
 | Pengidentifikasi versi dalam URL | String epoch-mikrodetik | ID versi (`skver_...`). ID yang diambil di bawah beta dengan prefiks `skill_version_` diterima sebagai input. |
 | Objek versi | Menyertakan `directory` (selalu sama dengan `name` Skill) | Tanpa field `directory` |
 | `source` | String, `"custom"` atau `"anthropic"` | Objek, misalnya `{"type": "custom"}`; nilai katalog contoh adalah `"anthropic_example"` |
-| Respons list | `{ data, has_more, next_page }` | `{ data, next_page }`; `limit` dari 1 hingga 1.000 (default 20) |
+| Respons daftar | `{ data, has_more, next_page }` | `{ data, next_page }`; `limit` dari 1 hingga 1.000 (default 20) |
 | Urutan daftar versi | Terlama lebih dulu | Terbaru lebih dulu, `limit` default 20. Kursor halaman dari satu bentuk tidak valid pada bentuk lainnya. |
 | Menghapus Skill | Mengembalikan error 400 selama masih ada versi | Menghapus Skill dan semua versinya |
 | Menghapus satu-satunya versi Skill | Diizinkan, menyisakan Skill tanpa versi | Mengembalikan error 400; unggah versi pengganti terlebih dahulu, atau hapus Skill |
@@ -4569,11 +4569,11 @@ Untuk bermigrasi:
   Setelah bermigrasi, menghapus Skill melalui `client.skills` (csharp, go: `client.Skills`; java: `client.skills()`; php: `$client->skills`) atau `client.beta.skills` (csharp, go: `client.Beta.Skills`; java: `client.beta().skills()`; php: `$client->beta->skills`) juga menghapus semua versinya dalam satu panggilan.
 </Warning>
 
-Skill yang semua versinya dihapus di bawah beta tidak memiliki versi terkini untuk dikembalikan: `GET /v1/skills/{skill_id}` mengembalikan error 400 dan Skill tersebut dihilangkan dari respons list sampai Anda mengunggah versi ke dalamnya. Anda masih dapat menghapusnya.
+Skill yang semua versinya dihapus di bawah beta tidak memiliki versi terkini untuk dikembalikan: `GET /v1/skills/{skill_id}` mengembalikan error 400 dan Skill tersebut dihilangkan dari respons daftar sampai Anda mengunggah versi ke dalamnya. Anda masih dapat menghapusnya.
 
 ### Namespace beta SDK
 
-Mulai dari Python SDK 1.2.0, TypeScript SDK 0.122.0, Go SDK 1.68.0, Java SDK 2.59.0, PHP SDK 0.45.0, Ruby SDK 1.67.0, dan C# SDK 12.44.0, `client.beta.skills` (csharp, go: `client.Beta.Skills`; java: `client.beta().skills()`; php: `$client->beta->skills`) tidak lagi mengirimkan `skills-2025-10-02` dan mengembalikan bentuk yang sama seperti `client.skills` (csharp, go: `client.Skills`; java: `client.skills()`; php: `$client->skills`), dengan nama tipe beta (`BetaSkill`, `BetaSkillVersion` (php: `SkillVersion`), `BetaDeletedSkill`, `BetaDeletedSkillVersion` (php: `DeletedSkillVersion`)). Namespace ini menerima nama beta melalui `betas` (csharp, go: `Betas`; java: `.addBeta()`) untuk fitur Skills yang masih dalam beta. Dalam tipe Messages beta, tipe referensi Skill kontainer diganti namanya dari `BetaSkill` menjadi `BetaContainerSkill` (field yang sama: `type`, `skill_id`, `version`); `BetaSkill` kini menamai resource Skill, selaras dengan `Skill` dan `ContainerSkill` dalam tipe non-beta. Rilis SDK sebelumnya memiliki tipe sesuai bentuk beta; jika Anda bergantung pada tipe tersebut, tetap gunakan rilis sebelumnya sampai Anda bermigrasi.
+Mulai dari Python SDK 1.2.0, TypeScript SDK 0.122.0, Go SDK 1.68.0, Java SDK 2.59.0, PHP SDK 0.45.0, Ruby SDK 1.67.0, dan C# SDK 12.44.0, `client.beta.skills` (csharp, go: `client.Beta.Skills`; java: `client.beta().skills()`; php: `$client->beta->skills`) tidak lagi mengirimkan `skills-2025-10-02` dan mengembalikan bentuk yang sama seperti `client.skills` (csharp, go: `client.Skills`; java: `client.skills()`; php: `$client->skills`), dengan nama tipe beta (`BetaSkill`, `BetaSkillVersion` (php: `SkillVersion`), `BetaDeletedSkill`, `BetaDeletedSkillVersion` (php: `DeletedSkillVersion`)). Namespace ini menerima nama beta melalui `betas` (csharp, go: `Betas`; java: `.addBeta()`) untuk fitur Skills yang masih dalam beta. Dalam tipe Messages beta, tipe referensi Skill container diganti namanya dari `BetaSkill` menjadi `BetaContainerSkill` (field yang sama: `type`, `skill_id`, `version`); `BetaSkill` kini menamai resource Skill, selaras dengan `Skill` dan `ContainerSkill` dalam tipe non-beta. Rilis SDK sebelumnya memiliki tipe sesuai bentuk beta; jika Anda bergantung pada tipe tersebut, tetap gunakan rilis sebelumnya sampai Anda bermigrasi.
 
 ## Retensi data
 
@@ -4583,7 +4583,7 @@ Untuk kelayakan ZDR di semua fitur, lihat [API dan retensi data](https://platfor
 
 ## Pencatatan audit
 
-Jika organisasi Anda mengaktifkan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api), [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed)-nya mencatat pembuatan dan penghapusan Skills serta versi Skill yang dilakukan dengan kunci API Claude atau dari Claude Console. Operasi yang terjadi saat Compliance API nonaktif tidak dicatat dan tidak dapat dipulihkan kemudian, jadi [siapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access) sebelum Anda mengandalkan jejak audit ini.
+Jika organisasi Anda mengaktifkan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api), [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed)-nya mencatat pembuatan dan penghapusan Skills serta versi Skill. Ini mencakup perubahan dari Claude Console, “CLI sign-in” ([masuk melalui CLI](https://platform.claude.com/docs/id/manage-claude/authentication#sign-in-with-the-cli)), atau “Developer API key” ([kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys)). Operasi yang terjadi saat Compliance API nonaktif tidak dicatat dan tidak dapat dipulihkan. Ikuti panduan [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access) sebelum Anda mengandalkan jejak audit ini.
 
 Pada platform berikut, aktifkan log penyedia cloud untuk mengaudit permintaan Skills API:
 
@@ -4602,6 +4602,6 @@ Pada platform berikut, aktifkan log penyedia cloud untuk mengaudit permintaan Sk
   </Card>
 
   <Card title="Alat eksekusi kode" icon="terminal" href="https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool">
-    Jalankan kode Python dan Bash dalam kontainer sandbox untuk menganalisis data, menghasilkan file, dan melakukan iterasi pada solusi.
+    Jalankan kode Python dan Bash dalam container sandbox untuk menganalisis data, menghasilkan file, dan melakukan iterasi pada solusi.
   </Card>
 </CardGroup>

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 18ce1da98553a57cb0c42ecd7e7660f7f8889ece2a6f45b7fad296ccef874a56
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: bdc7b465a1e2976f10bb5cf4365b0014ecc5197caf2bf613750e0960ff800441
 ---
 
 ---
@@ -173,7 +173,7 @@ Body permintaan adalah objek JSON dengan field berikut:
 
 | Field | Tipe | Deskripsi |
 | ----- | ----- | ----- |
-| `type` | string | Event hook: `"prompt"` atau `"tool_call"` (lihat [Frame panggilan alat](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#the-tool-call-frame)). Tipe event lain akan diperkenalkan di masa mendatang, jadi tangani nilai yang tidak dikenali dengan baik (lihat [Kompatibilitas ke depan](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#forward-compatibility)). |
+| `type` | string | Event hook: `"prompt"` atau `"tool_call"` (lihat [Frame panggilan alat](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#the-tool-call-frame)). Tangani nilai yang tidak dikenali dengan baik (lihat [Kompatibilitas ke depan](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#forward-compatibility)). |
 | `request_id` | string | Pengidentifikasi opaque per frame untuk korelasi. Sama dengan header `webhook-id`. |
 | `tenant_id` | string atau null | Pengidentifikasi opaque untuk organisasi pemilik permintaan. |
 | `actor` | object | Principal yang menjadi atribusi permintaan, dibedakan berdasarkan `type` (`"user"` adalah satu-satunya nilai yang dikirim saat ini): `id` (pengidentifikasi bertag, stabil di seluruh permintaan untuk akun yang sama) dan `email_address` (jika tersedia). Baik `id` maupun `email_address` dapat bernilai null. |
@@ -253,7 +253,9 @@ Perlakukan `source.application` sebagai metadata perutean yang bersifat saran, b
 
 ## Frame panggilan alat
 
-Ketika Claude menghasilkan panggilan alat, Anthropic mengirimkan satu frame panggilan alat yang mencantumkannya. Panggilan ke beberapa alat milik claude.ai sendiri mungkin dihilangkan, dan respons yang semua panggilan alatnya dihilangkan tidak menghasilkan frame panggilan alat; lihat [Ketersediaan](https://platform.claude.com/docs/id/manage-claude/inference-hooks#availability). Satu putusan mencakup seluruh frame: Anda tidak dapat mengizinkan sebagian panggilan alat dan menolak yang lain. Frame dikirim ke endpoint yang sama dengan frame prompt, dengan header, tanda tangan, dan field tingkat atas yang sama. Panggilan alat yang dibuat oleh kode yang dijalankan Claude di alat eksekusi kode dikirim dengan cara yang sama, dalam frame panggilan alat terpisah, sebelum dijalankan.
+Ketika Claude menghasilkan panggilan alat, Anthropic mengirimkan satu frame panggilan alat yang mencantumkannya. Satu putusan mencakup seluruh frame: Anda tidak dapat mengizinkan sebagian panggilan alat dan menolak yang lain. Frame dikirim ke endpoint yang sama dengan frame prompt, dengan header, tanda tangan, dan field tingkat atas yang sama. Kode yang dijalankan Claude di alat eksekusi kode juga dapat membuat panggilan alat. Anthropic mengirimkan panggilan tersebut dalam frame panggilan alat terpisah sebelum dijalankan.
+
+Beberapa panggilan alat mungkin dihilangkan, dan respons yang hanya berisi panggilan seperti itu tidak menghasilkan frame panggilan alat. Lihat [Ketersediaan di ikhtisar Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks#availability).
 
 Frame ini berbeda dari frame prompt dalam tiga hal:
 
@@ -263,59 +265,30 @@ Frame ini berbeda dari frame prompt dalam tiga hal:
 
 Jika `session_id` ditetapkan, nilainya sama pada kedua frame. Frame panggilan alat memiliki `request_id` sendiri, yang bersifat opaque seperti milik frame prompt.
 
-`tool_info` menyatakan siapa yang menjalankan atau menyediakan alat, bukan apa yang dapat dijangkau alat tersebut. Ini adalah salah satu dari empat jenis, yang dibedakan oleh field `type`-nya, dan setiap jenis membawa field-nya sendiri. Anthropic mengirimkan jenis pertama dari berikut ini yang sesuai dengan alat. Jenis baru dapat muncul: terima `type` yang tidak Anda kenali, dan untuk jenis seperti itu andalkan hanya `type`.
+Frame ini berisi argumen setiap panggilan, bukan hasilnya. Hasil hanya mencapai server Anda ketika dikirim kembali ke Claude dalam blok `tool_result` pada frame prompt yang dikirim kemudian. Beberapa hasil diganti dengan placeholder.
 
-Field opsional yang tidak berlaku akan dihilangkan, tidak pernah `null`, sehingga `tool_info` bisa hanya berupa `{"type": "client"}`. `tool_name` dipilih oleh siapa pun yang mendefinisikan alat, dan `toolset_name` milik server oleh siapa pun yang menulis permintaan atau memberi nama konektor. Jangan perlakukan keduanya sebagai batas kepercayaan.
+### Apa yang disampaikan `tool_info` kepada Anda
 
-### Alat platform
+`tool_info` menyatakan siapa yang menjalankan atau menyediakan alat, bukan apa yang dapat dijangkau alat tersebut. Hanya `type` yang ada pada setiap alat. Field yang tidak berlaku atau tidak diketahui akan dihilangkan, tidak pernah `null`, sehingga `tool_info` bisa hanya berupa `{"type": "client"}`.
 
-Alat platform adalah alat yang dijalankan oleh Claude API itu sendiri saat melayani permintaan, seperti pencarian web atau eksekusi kode.
-
-| Field | Ada | Deskripsi |
+| Field | Ada pada | Deskripsi |
 | ----- | ----- | ----- |
-| `type` | Selalu | `"platform"` |
-| `tool_type` | Selalu | Tipe alat berversi, seperti `web_search_20250305`. Cocokkan secara persis; jangan mem-parse nama atau tanggal darinya. |
-| `toolset_name` | Opsional | Grup alat tempat alat tersebut berada. |
+| `type` | Setiap alat | Salah satu nilai dalam tabel berikutnya. Nilai baru dapat muncul. Kembalikan putusan, bukan error, untuk nilai yang tidak Anda kenali. Jangan mengharapkan field lain bersamanya. |
+| `tool_type` | Setiap alat platform dan sebagian alat klien | Tipe berversi dari alat yang didefinisikan Anthropic, seperti `web_search_20250305`. Cocokkan secara persis; jangan mem-parse nama atau tanggal darinya. |
+| `toolset_name` | Sebagian alat | Nama untuk server atau grup alat tempat alat tersebut berada. Nama ini bukan pengidentifikasi yang stabil. |
+| `origin` | Sebagian alat pihak ketiga | Skema, host, dan port non-default dari URL server. Ini dapat berupa alamat privat atau lokal, termasuk `localhost`. `origin` yang tidak ada berarti tidak diketahui, bukan aman. |
+| `verified_origin` | Setiap alat yang memiliki `origin` | `true` hanya ketika Anthropic sendiri yang terhubung ke server tersebut. `false` hanya berarti Anthropic belum mengonfirmasi origin tersebut. |
 
-### Alat aplikasi
+`type` memiliki salah satu nilai berikut:
 
-Alat aplikasi adalah alat yang disediakan sendiri oleh aplikasi Anthropic yang membuat permintaan, seperti alat milik claude.ai sendiri.
+| Nilai | Arti |
+| ----- | ----- |
+| `"platform"` | Claude API menjalankan alat saat melayani permintaan. |
+| `"application"` | Anthropic menjalankan alat sebagai bagian dari aplikasi yang membuat permintaan. |
+| `"third_party"` | Alat berada pada server yang diketahui Anthropic, seperti konektor atau server MCP. Ini tidak berarti Anthropic telah memeriksa server tersebut. |
+| `"client"` | Alat lainnya, biasanya alat yang dijalankan oleh aplikasi yang memanggil Claude. |
 
-| Field | Ada | Deskripsi |
-| ----- | ----- | ----- |
-| `type` | Selalu | `"application"` |
-| `toolset_name` | Opsional | Grup alat tempat alat tersebut berada. |
-
-Blok `tool_use` untuk alat pencarian web yang disediakan sendiri oleh claude.ai:
-
-```json
-{
-  "type": "tool_use",
-  "id": "toolu_01LmNoPqRsTuVwXyZaBcDeFg",
-  "tool_name": "web_search",
-  "input": {
-    "query": "comparable deals for unannounced 4.2B USD Acme Corp acquisition"
-  },
-  "tool_info": {
-    "type": "application"
-  }
-}
-```
-
-claude.ai tidak selalu menamai alat ini `web_search`, jadi jangan mencocokkan berdasarkan nama saja. `input` selalu menyertakan kueri pencarian dan dapat berisi field lain.
-
-### Alat pihak ketiga
-
-Alat pihak ketiga adalah alat pada server yang diketahui Anthropic, seperti konektor claude.ai atau server MCP yang disebutkan permintaan di `mcp_servers`. Ini tidak berarti Anthropic telah memeriksa server tersebut. Dalam mode suara, panggilan ke alat konektor claude.ai justru merupakan `"client"`.
-
-| Field | Ada | Deskripsi |
-| ----- | ----- | ----- |
-| `type` | Selalu | `"third_party"` |
-| `toolset_name` | Opsional | Untuk server di `mcp_servers`, nama yang diberikan permintaan kepada server. Untuk server lain, seperti konektor claude.ai, nama server, yang disalin dari `tool_name`. |
-| `origin` | Opsional | Skema, host, dan port non-default dari URL server. Ini dapat berupa alamat privat atau lokal, termasuk `localhost`. `origin` yang tidak ada berarti tidak diketahui, bukan aman. |
-| `verified_origin` | Setiap kali `origin` ada | `true` hanya ketika server Anthropic sendiri yang terhubung ke server tersebut. Perlakukan `false` sebagai origin yang belum dikonfirmasi Anthropic. |
-
-Blok `tool_use` untuk alat pada server MCP yang dinamai `crm` oleh permintaan di `mcp_servers`:
+Contoh blok `tool_use` untuk alat pada server MCP:
 
 ```json
 {
@@ -334,75 +307,15 @@ Blok `tool_use` untuk alat pada server MCP yang dinamai `crm` oleh permintaan di
 }
 ```
 
-Blok `tool_use` untuk alat pada konektor Gmail, yang dipanggil dalam chat claude.ai:
+### Tulis aturan yang tetap berfungsi
 
-```json
-{
-  "type": "tool_use",
-  "id": "toolu_01DeFgHiJkLmNoPqRsTuVwXy",
-  "tool_name": "mcp__Gmail__search_threads",
-  "input": {
-    "query": "from:cfo@example.com newer_than:30d"
-  },
-  "tool_info": {
-    "type": "third_party",
-    "toolset_name": "Gmail",
-    "origin": "https://gmail.mcp.example.com",
-    "verified_origin": false
-  }
-}
-```
+Protokol mendefinisikan field di halaman ini. Protokol tidak mendefinisikan nilai apa yang dibawa oleh alat tertentu. `tool_name`, field `input`, dan nilai `tool_info` suatu alat dapat berbeda antar produk Claude dan antar percakapan, serta dapat berubah seiring waktu. Praktik berikut menjaga aturan Anda tetap berfungsi:
 
-Untuk konektor claude.ai, `verified_origin` dapat bernilai `false` bahkan ketika server Anthropic sendiri yang terhubung ke server tersebut.
-
-Nama yang disalin dari `tool_name` dapat berbeda dari nama yang dilihat pengguna: `mcp__Google_Drive__search_files` menghasilkan `Google_Drive`, bukan `Google Drive`. Nama ini juga dapat diakhiri dengan sufiks pendek (`Gmail-1a2b3c4d`), misalnya ketika konektor lain milik pengguna memiliki nama yang sama. Nama ini bukan pengidentifikasi yang stabil dan tidak membuktikan server mana tempat alat berada. Ketika `tool_name` tidak memiliki nama server di dalamnya, `toolset_name` dihilangkan.
-
-### Alat klien
-
-Alat klien adalah alat lainnya, biasanya alat yang dijalankan oleh aplikasi yang memanggil Claude. Alat yang didefinisikan Anthropic tetapi dijalankan oleh aplikasi pemanggil, seperti bash atau penggunaan komputer, juga merupakan alat klien, dan membawa tipe berversinya di `tool_type`. Panggilan ke alat yang tidak dideklarasikan oleh permintaan juga merupakan `"client"`.
-
-Alat pada server MCP yang dihubungkan Claude Code secara langsung dari komputer pengguna, seperti server MCP lokal, adalah alat klien. `tool_info`-nya adalah `{"type": "client"}`, dan `tool_name`-nya adalah nama yang diberikan Claude Code, dalam bentuk `mcp__<server>__<tool>`.
-
-Deny menghentikan panggilan sebelum Claude Code menjalankannya. Pertukaran antara Claude Code dan server lokal tidak melewati Anthropic, sehingga server keamanan AI Anda hanya melihat hasil alat ketika Claude Code mengirimkannya kembali. Teksnya kemudian berada di blok `tool_result` pada frame prompt berikutnya.
-
-| Field | Ada | Deskripsi |
-| ----- | ----- | ----- |
-| `type` | Selalu | `"client"` |
-| `tool_type` | Opsional | Tipe alat berversi, seperti `bash_20250124`, ketika Anthropic mendefinisikan alat tersebut. Cocokkan secara persis; jangan mem-parse nama atau tanggal darinya. |
-| `toolset_name` | Opsional | Grup alat tempat alat tersebut berada, seperti `browser`. |
-
-Blok `tool_use` untuk alat yang dideklarasikan oleh aplikasi pemanggil:
-
-```json
-{
-  "type": "tool_use",
-  "id": "toolu_01AbCdEfGhIjKlMnOpQrStUv",
-  "tool_name": "read_file",
-  "input": {
-    "path": "reports/q3.txt"
-  },
-  "tool_info": {
-    "type": "client"
-  }
-}
-```
-
-Blok `tool_use` untuk bash, yang didefinisikan Anthropic dan dijalankan oleh aplikasi pemanggil:
-
-```json
-{
-  "type": "tool_use",
-  "id": "toolu_01HiJkLmNoPqRsTuVwXyZaBc",
-  "tool_name": "bash",
-  "input": {
-    "command": "ls -la reports/"
-  },
-  "tool_info": {
-    "type": "client",
-    "tool_type": "bash_20250124"
-  }
-}
-```
+* **Pindai seluruh `input` untuk konten sensitif.** Cara ini berfungsi apa pun label alatnya.
+* **Tolak ketika salah satu nilai cocok.** Aturan yang memerlukan beberapa nilai untuk cocok akan meloloskan panggilan ketika salah satunya berbeda atau tidak ada.
+* **Jangan mengizinkan hanya berdasarkan nama atau `tool_info.type`.** Alat lain dapat memiliki nilai yang sama. Hanya `origin` dengan `verified_origin` bernilai `true` yang mengonfirmasi alamat server.
+* **Pilih putusan untuk panggilan yang tidak cocok dengan aturan mana pun.** Bersiaplah menerima nama yang belum pernah Anda lihat.
+* **Periksa aturan Anda terhadap lalu lintas Anda sendiri.** Catat nilai `tool_name` dan `tool_info` yang Anda terima dan tinjau secara berkala.
 
 ## Mengembalikan putusan
 
@@ -849,7 +762,7 @@ Timeout, status non-200 (termasuk redirect), body respons yang tidak dapat di-pa
 
 Kegagalan webhook berkelanjutan yang disebabkan oleh server keamanan AI Anda akan memicu circuit breaker yang menghentikan penegakan: Anthropic berhenti menghubungi server Anda, dan penanganan kegagalan berlaku untuk setiap permintaan.
 
-Mulai 3 menit setelah pemicuan, Anthropic memeriksa apakah server Anda telah pulih. Paling sering sekitar sekali per menit, Anthropic mengirimkan ke server Anda permintaan uji sintetis yang sama dengan yang dikirim **Uji koneksi** (`source.application` adalah `config-test`). Permintaan tersebut ditandatangani seperti permintaan lainnya dan tidak membawa konten pengguna. Respons seperti biasa. Putusan yang valid, allow atau deny, mereset breaker dan penegakan dilanjutkan; kegagalan webhook membuat breaker tetap terpicu, dan pemeriksaan berlanjut. Administrator juga dapat mereset breaker kapan saja, dan perubahan konfigurasi oleh administrator menghentikan pemeriksaan otomatis; lihat [Circuit breaker di Mengonfigurasi Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#circuit-breaker).
+Mulai 3 menit setelah pemicuan, Anthropic memeriksa apakah server Anda telah pulih. Paling banyak sekitar sekali per menit, Anthropic mengirimkan ke server Anda permintaan uji sintetis yang sama dengan yang dikirim **Uji koneksi** (`source.application` adalah `config-test`). Permintaan tersebut ditandatangani seperti permintaan lainnya dan tidak membawa konten pengguna. Tanggapi seperti biasa. Putusan yang valid, allow atau deny, mereset breaker dan penegakan dilanjutkan; kegagalan webhook membuat breaker tetap terpicu, dan pemeriksaan berlanjut. Pemilik dapat mengaktifkan kembali **Terapkan keputusan** kapan saja. Perubahan konfigurasi oleh Pemilik menghentikan pemeriksaan otomatis; lihat [Circuit breaker di Mengonfigurasi Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#circuit-breaker).
 
 Frame prompt dan frame panggilan alat berbagi satu circuit breaker, dan kegagalan pada salah satunya dihitung terhadapnya.
 
@@ -867,7 +780,7 @@ Permintaan ke server keamanan AI Anda berasal dari `160.79.106.0/24`, yang merup
 
 Protokol berkembang tanpa merusak server yang ditulis dengan benar. Server Anda harus mengabaikan:
 
-* Field tingkat atas yang tidak dikenal pada kedua frame.
+* Field yang tidak dikenal di mana pun dalam frame.
 * Kunci yang tidak dikenal di `metadata`.
 * Nilai `source.application` baru.
 * Nilai `actor.type` baru. `actor` adalah union yang dibedakan berdasarkan `type`, dan `"user"` adalah satu-satunya jenis yang dikirim saat ini; jenis di masa mendatang hanya menjamin bahwa `type` ada.
@@ -876,7 +789,7 @@ Protokol berkembang tanpa merusak server yang ditulis dengan benar. Server Anda 
 
 Jangan pernah menolak permintaan karena tipe blok atau field yang tidak dikenali; baca field yang Anda ketahui dan lewati sisanya.
 
-Tipe event hook lain akan diperkenalkan di masa mendatang. Tipe event baru adalah tambahan yang tidak dapat ditangani server Anda dengan sekadar melewati field: permintaan tetap memerlukan putusan. Ketika `type` tingkat atas adalah nilai yang tidak Anda kenali, kembalikan putusan allow alih-alih status error; respons error adalah [kegagalan webhook](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#webhook-failures), dan kegagalan berkelanjutan memicu [circuit breaker](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#circuit-breaker).
+Frame dengan tipe event baru adalah tambahan yang tidak dapat ditangani server Anda dengan sekadar melewati field: permintaan tetap memerlukan putusan. Ketika `type` tingkat atas adalah nilai yang tidak Anda kenali, kembalikan putusan allow alih-alih status error; respons error adalah [kegagalan webhook](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#webhook-failures), dan kegagalan berkelanjutan memicu [circuit breaker](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#circuit-breaker).
 
 ## Merancang integrasi Anda
 

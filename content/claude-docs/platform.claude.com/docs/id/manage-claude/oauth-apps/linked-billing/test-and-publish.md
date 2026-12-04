@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: b3411ca62019bb16161961d4b7646327c801f089a413bd2bca9780683a11dd88
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 9e3516d547c114fc48ef438df60860b2f10d08635f10d8546c86e61b2170670f
 ---
 
 ---
@@ -43,7 +43,7 @@ featureMetadata:
 
 Aplikasi [Linked billing](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing) yang baru dimulai dalam tahap pengujian, di mana hanya [pengguna uji](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish#manage-test-users) yang Anda tentukan yang dapat menautkan organisasi mereka ke aplikasi tersebut. Untuk membukanya bagi pelanggan Anda, Anda membuktikan domain Anda dan [memublikasikan aplikasi](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish#publish-the-app), lalu Anthropic meninjaunya. Halaman ini juga membahas cara [batas atas pengeluaran bekerja selama Anda menguji](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish#caps-while-testing) serta cara mengubah atau menghapus aplikasi.
 
-Halaman [OAuth apps](https://platform.claude.com/settings/oauth-apps) di Claude Console menampilkan status setiap aplikasi:
+Halaman [OAuth apps](https://platform.claude.com/customers/oauth-apps) di Claude Console menampilkan status setiap aplikasi:
 
 | Status | Artinya |
 | ----- | ----- |
@@ -66,7 +66,7 @@ Hingga aplikasi Anda aktif, pengaturan **Who can link**-nya bertuliskan **Test u
 
 Pengujian menggunakan uang sungguhan: Anthropic menagih organisasi setiap pengguna uji untuk permintaan yang Anda tagihkan kepadanya, sama seperti pelanggan lainnya. Pengguna uji [menautkan organisasi](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer) tempat mereka memiliki peran Admin atau Billing. Organisasi tersebut tidak boleh organisasi yang memiliki aplikasi. Untuk menguji aplikasi sendiri, tambahkan alamat Anda sendiri dan tautkan organisasi Claude kedua milik Anda.
 
-1. Buka aplikasi dari halaman [OAuth apps](https://platform.claude.com/settings/oauth-apps) di Console.
+1. Buka aplikasi dari halaman [OAuth apps](https://platform.claude.com/customers/oauth-apps) di Console.
 2. Pada tab **Settings**, temukan daftar **Test users** di bawah **Who can link**.
 3. Masukkan alamat email akun Claude milik pengguna uji dan klik **Add**. Ulangi untuk setiap pengguna uji.
 4. Klik **Save changes**.
@@ -155,7 +155,7 @@ Console memeriksa domain yang telah dibuktikan untuk aplikasi dalam pengujian ha
 Permintaan yang menagih pelanggan ditolak, setiap token OAuth dicabut, dan client ID berhenti berfungsi. Anthropic tidak mengirim email kepada pelanggan Anda, jadi beri tahu mereka terlebih dahulu. Untuk menghapus aplikasi:
 
 1. Pada tab **Settings** aplikasi, simpan atau buang setiap perubahan yang belum disimpan.
-2. Di bawah **Danger zone**, klik **Delete app** dan konfirmasikan dengan **Delete app**. Menu baris aplikasi di halaman [OAuth apps](https://platform.claude.com/settings/oauth-apps) juga memiliki **Delete**.
+2. Di bawah **Danger zone**, klik **Delete app** dan konfirmasikan dengan **Delete app**. Menu baris aplikasi di halaman [OAuth apps](https://platform.claude.com/customers/oauth-apps) juga memiliki **Delete**.
 
 Untuk menawarkan Linked billing lagi, buat aplikasi baru, dan minta setiap pelanggan menautkannya. Aplikasi baru dimulai dalam tahap pengujian dengan client ID baru, dan batas atas pengeluaran pelanggan tidak terbawa.
 

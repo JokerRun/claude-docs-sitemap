@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 823d46bc4062cf61fe99771e332658009fb7fcde29631944e32d6b6f42d91436
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 26549a73f4e59ae55d6444b39c4fa0a76cdc6b04bb55dff3d74d8d50cebb2e9b
 ---
 
 ---
@@ -184,8 +184,8 @@ Install the package that provides the client:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.16.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.16.0")
+        implementation("com.anthropic:anthropic-java:3.17.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.17.0")
         ```
       </Tab>
 
@@ -194,12 +194,12 @@ Install the package that provides the client:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.16.0</version>
+            <version>3.17.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.16.0</version>
+            <version>3.17.0</version>
         </dependency>
         ```
       </Tab>
@@ -685,7 +685,7 @@ While the [Compliance API](https://platform.claude.com/docs/en/manage-claude/com
 To change the Compliance API setting for the Anthropic organization that setup creates, follow these steps:
 
 1. [Open the Claude Console](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console).
-2. Go to [Compliance in the Claude Console](https://platform.claude.com/settings/security) (`platform.claude.com/settings/security`).
+2. Go to [Compliance in the Claude Console](https://platform.claude.com/data-controls/compliance) (`platform.claude.com/data-controls/compliance`).
 3. Use the **Compliance API** toggle.
 
 #### Customer-managed encryption keys
@@ -745,7 +745,7 @@ Anthropic manages rate limits for Claude Models on Google Cloud (Anthropic manag
 
 Claude Models on Google Cloud (Anthropic managed) is also subject to [ramp limits](https://platform.claude.com/docs/en/api/rate-limits#ramp-limits), which cap how fast your Anthropic organization’s token usage on a model can grow.
 
-To see your organization’s rate limits, [open the Claude Console](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console) and go to [Rate limits in the Claude Console](https://platform.claude.com/usage/limits) (`platform.claude.com/usage/limits`). The badge on that page shows **Custom tier** for every organization on Claude Models on Google Cloud (Anthropic managed), whatever its [usage tier](https://platform.claude.com/docs/en/api/rate-limits#about-rate-limits).
+To see your organization’s rate limits, [open the Claude Console](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console) and go to [Rate limits in the Claude Console](https://platform.claude.com/spending/rate-limits) (`platform.claude.com/spending/rate-limits`). The badge on that page shows **Custom tier** for every organization on Claude Models on Google Cloud (Anthropic managed), whatever its [usage tier](https://platform.claude.com/docs/en/api/rate-limits#about-rate-limits).
 
 To read your limits from code, use the [Rate Limits API](https://platform.claude.com/docs/en/manage-claude/rate-limits-api).
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/webhooks
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: d1475cf142b69c4c0cc388308942724eaa12bb15899caf990d2a6518b9d7420e
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 4d525079b14058b03f269853d908733bbdf0cd1acbf4fad9a3e6991c0a97f123
 ---
 
 ---
@@ -133,7 +133,7 @@ Event webhook mengembalikan `type` dan `id` event, bukan objek lengkapnya. Saat 
 
 ## Mendaftarkan endpoint
 
-Di Claude Console, buka halaman [Webhook](https://platform.claude.com/settings/workspaces/default/webhooks) (`platform.claude.com/settings/workspaces/default/webhooks`). Setiap endpoint dimiliki oleh satu workspace. Pilih workspace yang Anda inginkan di pemilih workspace.
+Di Claude Console, buka halaman [Webhook](https://platform.claude.com/settings/webhooks?workspace=default) (`platform.claude.com/settings/webhooks?workspace=default`). Setiap endpoint dimiliki oleh satu workspace. Pilih workspace yang Anda inginkan di pemilih workspace.
 
 Endpoint webhook terdiri dari:
 

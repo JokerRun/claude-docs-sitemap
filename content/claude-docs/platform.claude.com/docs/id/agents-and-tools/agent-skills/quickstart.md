@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/agent-skills/quickstart
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 62dca66a7956d45c3279d990f45f0e1b6dcea2eaddbb74e76928b6d316f765db
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: a7a100dc1f496968cef69f070fa093fe2af566c4f24efa8f1ef11bdacb815465
 ---
 
 ---
@@ -46,7 +46,7 @@ Anda memerlukan [SDK klien](https://platform.claude.com/docs/id/cli-sdks-librari
         Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
         ```bash
-        VERSION=2.15.0
+        VERSION=2.16.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -121,7 +121,7 @@ Untuk menjalankan contoh CLI, instal CLI:
     Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
     ```bash
-    VERSION=2.15.0
+    VERSION=2.16.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;

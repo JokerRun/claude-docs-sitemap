@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/api-keys
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 427a1d985bf76f7c8699e44688b9fc8e2ed8761a9a5ecc7925fe5549249cb639
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: c4b1a92bf9220084dd938da100fa67e4f2caca4afa2e78cb6b885c97dd5061c8
 ---
 
 ---
@@ -42,7 +42,7 @@ Kunci pribadi atau kunci akun layanan dibatasi cakupannya ke satu workspace atau
 
 ## Kedaluwarsa kunci
 
-Anda memilih masa kedaluwarsa kunci saat membuatnya di halaman [Kunci API](https://platform.claude.com/settings/keys) (`platform.claude.com/settings/keys`) di Claude Console, dan Anda tidak dapat mengubah masa kedaluwarsa tersebut setelahnya. Pilihannya adalah:
+Anda memilih masa kedaluwarsa kunci saat membuatnya di halaman [Kunci API](https://platform.claude.com/keys/api-keys) (`platform.claude.com/keys/api-keys`) di Claude Console, dan Anda tidak dapat mengubah masa kedaluwarsa tersebut setelahnya. Pilihannya adalah:
 
 * Preset: 3 jam, 1 hari, 7 hari, atau 30 hari
 * Tanggal dan waktu kustom
@@ -69,11 +69,11 @@ Workspace default tidak memiliki daftar anggota, sehingga developer dan admin or
 
 Untuk mengetahui apa yang diizinkan setiap peran, lihat [Peran dan izin organisasi](https://platform.claude.com/docs/id/manage-claude/admin-api#organization-roles-and-permissions) di halaman Admin API dan [Peran dan izin workspace](https://platform.claude.com/docs/id/manage-claude/workspaces#workspace-roles-and-permissions) di halaman Workspace.
 
-Admin organisasi dapat menonaktifkan pembuatan kunci di halaman [Keamanan](https://platform.claude.com/settings/identity) di Claude Console. **Izinkan pembuatan kunci API baru** mengontrol seluruh organisasi. **Izinkan pembuatan kunci API baru di ruang kerja default** hanya mengontrol kunci yang dibatasi ke workspace default.
+Admin organisasi dapat menonaktifkan pembuatan kunci di halaman [Keamanan](https://platform.claude.com/settings/security) di Claude Console. **Izinkan pembuatan kunci API baru** mengontrol seluruh organisasi. **Izinkan pembuatan kunci API baru di ruang kerja default** hanya mengontrol kunci yang dibatasi ke workspace default.
 
 Jika Anda tidak dapat membuat kunci yang Anda perlukan, apa yang harus dilakukan bergantung pada penyebabnya:
 
-* **Anda memiliki peran user organisasi:** Gunakan workspace tempat Anda menjadi Workspace Developer, Workspace Limited Developer, atau Workspace Admin. Di halaman [Kunci API](https://platform.claude.com/settings/keys), klik **Buat kunci**. Jika dialog terlebih dahulu menawarkan cara lain untuk terhubung, klik **Di tempat lain** atau **Lanjutkan dengan kunci API**. Kemudian, atur **Cakupan** ke workspace tersebut.
+* **Anda memiliki peran user organisasi:** Gunakan workspace tempat Anda menjadi Workspace Developer, Workspace Limited Developer, atau Workspace Admin. Di halaman [Kunci API](https://platform.claude.com/keys/api-keys), klik **Buat kunci**. Jika dialog terlebih dahulu menawarkan cara lain untuk terhubung, klik **Di tempat lain** atau **Lanjutkan dengan kunci API**. Kemudian, atur **Cakupan** ke workspace tersebut.
 * **Buat kunci tidak ada atau dinonaktifkan, atau Console menyatakan Anda tidak memiliki izin:** Minta bantuan admin organisasi. Mereka dapat mengubah peran Anda, mengubah pengaturan pembuatan kunci, atau membuat kunci akun layanan untuk beban kerja Anda.
 
 ## Membuat dan menggunakan kunci
@@ -396,7 +396,7 @@ Header itu sendiri juga dapat menyebabkan kesalahan:
 
 ## Menjaga keamanan kunci
 
-Simpan kunci API di pengelola rahasia, rotasikan secara berkala, dan nonaktifkan atau hapus kunci apa pun yang Anda curigai telah bocor. Halaman [Kunci API](https://platform.claude.com/settings/keys) di Claude Console memiliki dua cara untuk menghentikan kunci:
+Simpan kunci API di pengelola rahasia, rotasikan secara berkala, dan nonaktifkan atau hapus kunci apa pun yang Anda curigai telah bocor. Halaman [Kunci API](https://platform.claude.com/keys/api-keys) di Claude Console memiliki dua cara untuk menghentikan kunci:
 
 * **Nonaktifkan** dapat dibatalkan: **Aktifkan kembali** mengaktifkan kunci lagi. Anda tidak dapat mengaktifkan kembali kunci selama **Izinkan pembuatan kunci API baru** dinonaktifkan (lihat [Siapa yang dapat membuat kunci apa](https://platform.claude.com/docs/id/manage-claude/api-keys#who-can-create-which-key)).
 * **Hapus** bersifat permanen.
@@ -415,20 +415,20 @@ Pengganti kunci workspace bergantung pada tempat kode berjalan:
 * **Kode yang Anda jalankan di komputer Anda sendiri:** Gunakan masuk melalui CLI. Lihat bagian [Masuk melalui CLI](https://platform.claude.com/docs/id/manage-claude/authentication#sign-in-with-the-cli) di halaman Autentikasi.
 * **Kode lainnya:** Gunakan kunci pribadi atau kunci akun layanan.
 
-Jika Anda memerlukan akun layanan baru, admin organisasi membuatnya di halaman [Akun layanan](https://platform.claude.com/settings/service-accounts) di Claude Console. Admin juga menambahkannya ke workspace.
+Jika Anda memerlukan akun layanan baru, admin organisasi membuatnya di halaman [Akun layanan](https://platform.claude.com/keys/service-accounts) di Claude Console. Admin juga menambahkannya ke workspace.
 
 Untuk mengganti kunci workspace dengan kunci pribadi atau kunci akun layanan:
 
 1. **Tentukan jenis kunci.** Bagian [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) di halaman ini menjelaskan mana yang harus digunakan.
 2. **Buat kunci baru.** Batasi cakupannya ke workspace kunci lama kecuali integrasi memerlukan lebih dari satu workspace. Untuk kunci akun layanan, minta admin organisasi untuk membuatnya.
 3. **Terapkan kunci baru.** Ganti kunci lama di mana pun integrasi membacanya, biasanya variabel lingkungan `ANTHROPIC_API_KEY` atau entri pengelola rahasia. Untuk kunci yang dibatasi ke organisasi, kirimkan juga header `anthropic-workspace-id` (lihat [Memilih workspace](https://platform.claude.com/docs/id/manage-claude/api-keys#select-a-workspace)).
-4. **Pensiunkan kunci lama.** Nonaktifkan kunci workspace di halaman [Kunci API](https://platform.claude.com/settings/keys) di Claude Console. Pastikan permintaan masih berhasil, lalu hapus kunci tersebut.
+4. **Pensiunkan kunci lama.** Nonaktifkan kunci workspace di halaman [Kunci API](https://platform.claude.com/keys/api-keys) di Claude Console. Pastikan permintaan masih berhasil, lalu hapus kunci tersebut.
 
 ## Mengelola kunci dengan Admin API
 
 Admin organisasi yang mengotomatiskan pengelolaan kunci dapat menggunakan endpoint di [referensi Admin API](https://platform.claude.com/docs/id/api/organization), seperti [Daftar Kunci API](https://platform.claude.com/docs/id/api/organization/api_keys/list) dan [Ambil Kunci API](https://platform.claude.com/docs/id/api/organization/api_keys/retrieve). Untuk kredensial yang diterima endpoint ini, lihat [Autentikasi Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication). Untuk mendapatkan kunci Admin API Console, lihat [Membuat kunci untuk organisasi Claude Console](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-console-organization).
 
-Endpoint ini mengembalikan petunjuk rahasia kunci yang sebagian disembunyikan, tidak pernah mengembalikan rahasia itu sendiri. Untuk mendapatkan kunci, buat kunci di halaman [Kunci API](https://platform.claude.com/settings/keys) di Claude Console.
+Endpoint ini mengembalikan petunjuk rahasia kunci yang sebagian disembunyikan, tidak pernah mengembalikan rahasia itu sendiri. Untuk mendapatkan kunci, buat kunci di halaman [Kunci API](https://platform.claude.com/keys/api-keys) di Claude Console.
 
 ## Kasus khusus
 

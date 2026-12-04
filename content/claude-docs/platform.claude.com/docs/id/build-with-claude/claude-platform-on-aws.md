@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 5a94c6987d236f23e9a41017abf14efcc9756dd0c729ca3baaab4f05893bf5b1
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 3c9320e3893c85eb174ca4d88a7aaf8c323f2ca8e24dab3a84a9617109004cbe
 ---
 
 ---
@@ -47,7 +47,7 @@ Jika Anda memerlukan Claude yang dioperasikan AWS, lihat [Claude di Amazon Bedro
 
 [AWS PrivateLink](https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html) didukung untuk menghubungkan VPC Anda ke endpoint Claude Platform on AWS (lihat [Terhubung melalui AWS PrivateLink](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#connect-through-aws-privatelink)).
 
-**Kapan memilih Bedrock:** Organisasi di industri yang teregulasi yang memerlukan FedRAMP High atau yang memerlukan AWS sebagai satu-satunya pemroses data sebaiknya menggunakan [Claude di Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock). Bedrock berjalan sepenuhnya di infrastruktur yang dikendalikan AWS dengan AWS sebagai pihak yang mengoperasikan.
+**Kapan memilih Bedrock:** Sebagian organisasi di industri yang teregulasi memerlukan FedRAMP High atau memerlukan AWS sebagai satu-satunya pemroses data. Organisasi-organisasi ini sebaiknya menggunakan [Claude di Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock). Bedrock berjalan sepenuhnya di infrastruktur yang dikendalikan AWS dengan AWS sebagai pihak yang mengoperasikan.
 
 **Penawaran mana yang Anda gunakan?** Claude tersedia melalui beberapa produk yang berbeda:
 
@@ -101,7 +101,7 @@ Penyiapan Claude Platform on AWS terdiri dari empat fase: mendaftar di halaman l
   <Step title="Masuk ke Claude Console">
     Akses ke Claude Console difederasikan melalui AWS IAM:
 
-    1. Ambil peran IAM (assume role) dengan izin `aws-external-anthropic:AssumeConsole`. Lihat [Akses Console](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#console-access).
+    1. Ambil peran IAM (assume role) dengan izin `aws-external-anthropic:AssumeConsole`. Lihat [Akses konsol](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#console-access).
     2. Di halaman layanan **Claude Platform on AWS**, pilih **Admin** atau **Developer** lalu klik **Sign in**. AWS Console menerbitkan JWT dan mengarahkan Anda ke `platform.claude.com`. Saat pertama kali masuk, platform menyediakan pengguna Claude Console Anda secara just-in-time.
 
     Saat Anda masuk melalui AWS Console, Claude Console dicakupkan ke organisasi Claude Platform on AWS Anda. Indikator **Akun dikelola oleh AWS** muncul di kiri bawah sidebar Claude Console.
@@ -319,8 +319,8 @@ Klien memerlukan region untuk menandatangani permintaan dengan SigV4 dan untuk m
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.16.0")
-        implementation("com.anthropic:anthropic-java-aws:3.16.0")
+        implementation("com.anthropic:anthropic-java:3.17.0")
+        implementation("com.anthropic:anthropic-java-aws:3.17.0")
         ```
       </Tab>
 
@@ -329,12 +329,12 @@ Klien memerlukan region untuk menandatangani permintaan dengan SigV4 dan untuk m
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.16.0</version>
+            <version>3.17.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-aws</artifactId>
-            <version>3.16.0</version>
+            <version>3.17.0</version>
         </dependency>
         ```
       </Tab>
@@ -382,6 +382,8 @@ Model berikut tersedia di Claude Platform on AWS:
 ID model identik dengan Claude API pihak pertama. Tidak ada ARN gaya Bedrock atau prefiks `anthropic.`.
 
 Model baru biasanya diluncurkan di Claude Platform on AWS pada hari yang sama dengan Claude API pihak pertama.
+
+Claude Platform on AWS mengikuti jadwal siklus hidup Claude API pihak pertama. Untuk tanggal penghentian dan pensiun, lihat [Penghentian model](https://platform.claude.com/docs/id/about-claude/model-deprecations).
 
 Biarkan Claude Code memigrasikan kode Anda ke model yang lebih baru
 
@@ -598,13 +600,36 @@ Lihat [tabel perbandingan](https://platform.claude.com/docs/id/build-with-claude
 
 ### Claude Managed Agents
 
-[Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) tersedia di Claude Platform on AWS, termasuk [agent](https://platform.claude.com/docs/id/managed-agents/agent-setup), [environment](https://platform.claude.com/docs/id/managed-agents/environments), [session](https://platform.claude.com/docs/id/managed-agents/sessions), [deployment terjadwal](https://platform.claude.com/docs/id/managed-agents/scheduled-deployments), [vault kredensial](https://platform.claude.com/docs/id/managed-agents/vaults), [memory store](https://platform.claude.com/docs/id/managed-agents/memory), [webhook](https://platform.claude.com/docs/id/managed-agents/webhooks), [orkestrasi multiagen](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration), dan [sandbox self-hosted](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes).
+[Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) tersedia di Claude Platform on AWS, termasuk [agent](https://platform.claude.com/docs/id/managed-agents/agent-setup), [environment](https://platform.claude.com/docs/id/managed-agents/environments), [session](https://platform.claude.com/docs/id/managed-agents/sessions), [deployment terjadwal](https://platform.claude.com/docs/id/managed-agents/scheduled-deployments), [vault kredensial](https://platform.claude.com/docs/id/managed-agents/vaults), [memory store](https://platform.claude.com/docs/id/managed-agents/memory), [webhook](https://platform.claude.com/docs/id/managed-agents/webhooks), [orkestrasi multiagen](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration), dan [sandbox yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes).
 
 Session dan worker self-hosted di Claude Platform on AWS berbeda dari Claude Managed Agents pihak pertama dalam tiga hal:
 
 * **Autentikasi ulang sesi otonom:** Sebuah sesi dapat berjalan secara otonom, tanpa [event pengguna](https://platform.claude.com/docs/id/managed-agents/reference#event-types) apa pun, hingga 6 jam. Setelah 6 jam, sesi memerlukan autentikasi ulang sebelum dilanjutkan. Untuk mengautentikasi ulang, kirim event dengan peran pengguna apa pun ke sesi tersebut (lihat [Aliran event sesi](https://platform.claude.com/docs/id/managed-agents/events-and-streaming)). Claude Managed Agents pihak pertama tidak memiliki batas runtime sesi otonom.
 * **[Memory store di sandbox self-hosted](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-memory):** Sesi yang berjalan di environment self-hosted tidak dapat melampirkan memory store; sesi yang menyertakannya akan ditolak saat pembuatan. Sesi di environment cloud melampirkan memory store seperti biasa. Pada Claude Managed Agents pihak pertama, sesi di environment cloud maupun self-hosted dapat melampirkan memory store.
 * **[Autentikasi worker pada environment self-hosted](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes#prerequisites):** Worker mengautentikasi dengan AWS IAM (SigV4) atau [kunci API yang dibuat di AWS Console](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#api-key-authentication), bukan kunci lingkungan. Kunci lingkungan yang dibuat di Claude Console tidak berfungsi dengan endpoint Claude Platform on AWS.
+
+### Kesiapan HIPAA
+
+Kesiapan HIPAA tersedia di Claude Platform on AWS. Untuk mengaktifkannya di Claude Console, Anda memerlukan hal-hal berikut:
+
+* **Penawaran privat:** Organisasi Anda memerlukan [penawaran privat](https://platform.claude.com/docs/id/about-claude/pricing#private-offers) aktif untuk Claude Platform on AWS. Setelah Anda menerima penawaran tersebut, kartu **Kepatuhan HIPAA** di Claude Console dapat memerlukan satu hari atau lebih untuk muncul.
+* **Organisasi tanpa ZDR:** Jika organisasi Anda memiliki pengaturan Zero Data Retention (ZDR), siapkan organisasi terpisah di akun AWS lain. Organisasi terpisah tersebut juga memerlukan penawaran privat aktif.
+* **Peran Admin:** [Masuk ke Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#signing-in) dengan peran ini.
+
+Jika organisasi Anda tidak memenuhi persyaratan ini atau kartu **Kepatuhan HIPAA** masih tidak muncul, hubungi perwakilan akun Anthropic Anda atau [tim penjualan Anthropic](https://claude.com/contact-sales).
+
+Kesiapan HIPAA berlaku untuk seluruh organisasi Anda, dan tidak terbawa dari organisasi Anthropic lain. Sebelum Anda mengaktifkannya, periksa [tabel kelayakan fitur](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility) dan [Apa yang tidak dicakup kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#what-hipaa-readiness-does-not-cover). Untuk persyaratan, fitur yang tercakup, dan hal yang perlu dikonfirmasi dengan perwakilan akun Anthropic Anda, lihat [Panduan Implementasi HIPAA](https://trust.anthropic.com/resources).
+
+<Warning>
+  Setelah Anda mengaktifkan kesiapan HIPAA untuk organisasi Anda, konfigurasi tersebut bersifat permanen. Administrator tidak dapat menonaktifkannya.
+</Warning>
+
+Untuk menerima “Business Associate Agreement” (Perjanjian Rekanan Bisnis), atau BAA, milik Anthropic, ikuti langkah-langkah di [Aktifkan di Console (BAA standar)](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#enable-in-the-console-standard-baa).
+
+Saat Anda menerima BAA, Anthropic mengirimkan catatan penerimaan Anda melalui email ke alamat email yang dimasukkan selama [penyiapan akun](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#set-up-your-account). Perhatikan hal-hal berikut:
+
+* **Salinan untuk alamat kedua:** Sebelum Anda menerima BAA, Anda dapat memasukkan satu alamat lagi dalam domain yang sama dengan alamat penyiapan akun. Jika alamat penyiapan akun menggunakan penyedia email publik, Anda tidak dapat menambahkan alamat kedua.
+* **Kunci enkripsi yang dikelola pelanggan:** Jika ada workspace yang memiliki [kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek), Anthropic mungkin tidak mengirimkan catatan tersebut melalui email. Setelah Anda menerima perjanjian, unduh BAA dari kartu tersebut sebagai gantinya.
 
 ### Fitur yang tidak didukung
 
@@ -798,7 +823,7 @@ Kontrol geografi inferensi tingkat workspace (`allowed_inference_geos` dan `defa
 
 ## Workspace
 
-Permintaan inferensi dan sumber daya di Claude Platform on AWS menargetkan sebuah workspace. Anda meneruskan ID workspace di header `anthropic-workspace-id` pada panggilan API ini. ID workspace menggunakan format bertag `wrkspc_` diikuti oleh pengenal alfanumerik (misalnya, `wrkspc_01AbCdEf23GhIj`). Lihat [Dapatkan ID workspace Anda](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#obtain-your-workspace-id) jika Anda belum memilikinya.
+Permintaan inferensi dan sumber daya di Claude Platform on AWS menargetkan sebuah workspace. Anda meneruskan ID workspace di header `anthropic-workspace-id` pada panggilan API ini. ID workspace menggunakan format bertag `wrkspc_` diikuti oleh pengenal alfanumerik (misalnya, `wrkspc_01AbCdEf23GhIj`). Lihat [Mendapatkan ID workspace Anda](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#obtain-your-workspace-id) jika Anda belum memilikinya.
 
 ### Cakupan workspace
 
@@ -828,9 +853,9 @@ Claude Platform on AWS menggunakan Claude Console standar di [platform.claude.co
 
 ### Masuk
 
-Akses ke Claude Console difederasikan melalui AWS IAM. Lihat [Siapkan akun Anda](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#set-up-your-account) untuk alur masuk pertama kali selengkapnya. Singkatnya:
+Akses ke Claude Console difederasikan melalui AWS IAM. Lihat [Menyiapkan akun Anda](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#set-up-your-account) untuk alur masuk pertama kali selengkapnya. Singkatnya:
 
-1. Ambil peran IAM (assume role) dengan izin `aws-external-anthropic:AssumeConsole`. Lihat [Akses Console](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#console-access).
+1. Ambil peran IAM (assume role) dengan izin `aws-external-anthropic:AssumeConsole`. Lihat [Akses konsol](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#console-access).
 2. Buka halaman Claude Platform on AWS di [AWS Console](https://console.aws.amazon.com/).
 3. Pilih **Admin** atau **Developer** lalu klik **Sign in**. AWS Console menerbitkan JWT dan mengarahkan Anda ke `platform.claude.com`. Saat masuk pertama kali, platform menyediakan pengguna Claude Console Anda secara just-in-time.
 
@@ -847,7 +872,8 @@ Kolom **Melalui gateway AWS** menunjukkan apakah halaman membaca dan menulis dat
 | **Batas laju** | Ya | Tidak (kecuali tombol **Minta batas lebih tinggi**) | Lihat batas laju. Dengan peran Admin, Anda juga dapat meminta batas yang lebih tinggi; lihat [Batas laju dan kuota](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#rate-limits-and-quotas). |
 | **Log** | Ya (peran Admin) | Tidak | Lihat metadata per permintaan seperti waktu, model, workspace, jumlah token, dan status. Entri log tidak menyertakan prompt atau respons. |
 | **Ruang kerja** | Ya | Ya (kecuali batas pengeluaran) | Lihat workspace per region. Dengan peran Admin, Anda juga dapat membuat, mengganti nama, dan mengarsipkan workspace. |
-| **Kunci enkripsi** | Ya | Ya | Bagian dari halaman [Retensi data](https://platform.claude.com/settings/privacy#encryption-keys) (`platform.claude.com/settings/privacy`) di Claude Console, ditampilkan saat **Organisasi** dipilih di menu dropdown di bagian atas halaman. Daftarkan kunci AWS KMS di sana (peran Admin), seperti dijelaskan dalam [Menyiapkan CMEK di Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/cmek-claude-platform-on-aws). Untuk melampirkan kunci terdaftar ke workspace, pilih workspace dari menu dropdown tersebut, lalu pilih kunci di bawah **Kunci enkripsi**. |
+| **Kunci enkripsi** | Ya | Ya | Bagian dari halaman [Retensi data](https://platform.claude.com/data-controls/retention#encryption-keys) (`platform.claude.com/data-controls/retention`) di Claude Console, ditampilkan saat **Organisasi** dipilih di menu dropdown di bagian atas halaman. Daftarkan kunci AWS KMS di sana (peran Admin), seperti dijelaskan dalam [Menyiapkan CMEK di Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/cmek-claude-platform-on-aws). Untuk melampirkan kunci terdaftar ke workspace, pilih workspace dari menu dropdown tersebut, lalu pilih kunci di bawah **Kunci enkripsi**. |
+| **Kepatuhan HIPAA** | Ya (peran Admin) | Tidak | Kartu di [Retensi data di Claude Console](https://platform.claude.com/data-controls/retention) (`platform.claude.com/data-controls/retention`), untuk organisasi dengan penawaran privat aktif. Lihat [cara mengaktifkan kesiapan HIPAA](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#hipaa-readiness). |
 | **File** | Ya | Ya | Lihat dan kelola file yang diunggah. |
 | **Skills** | Ya | Ya | Lihat dan kelola Agent Skills. |
 | **Batch** | Ya | Ya | Lihat dan kelola job pemrosesan batch. |
@@ -874,13 +900,15 @@ Organisasi baru di Claude Platform on AWS ditempatkan pada tier Start. Anthropic
 
 Tier penggunaan adalah tingkatan tetap: setiap tier memasangkan batas laju dengan [batas atas pengeluaran bulanan](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#spend-limits), dan berpindah ke tier yang lebih tinggi menaikkan keduanya. Untuk detail tier dan batas per model, lihat [Batas laju](https://platform.claude.com/docs/id/api/rate-limits).
 
+Claude Platform on AWS juga tunduk pada [“ramp limits” (batas ramp)](https://platform.claude.com/docs/id/api/rate-limits#ramp-limits), yang membatasi seberapa cepat penggunaan token organisasi Anda pada suatu model dapat bertumbuh.
+
 Organisasi di Claude Platform on AWS dapat berpindah ke tier penggunaan yang lebih tinggi secara otomatis seiring terbentuknya riwayat faktur AWS Marketplace yang telah dibayar. Lencana di halaman **Batas laju** menampilkan **Tingkat Custom** untuk setiap organisasi di Claude Platform on AWS, apa pun tier penggunaannya.
 
 Untuk meminta batas yang lebih tinggi atau tier yang lebih tinggi, gunakan formulir di Claude Console:
 
 1. [Masuk ke Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#signing-in) dengan peran Admin.
 
-2. Buka [Batas laju di Claude Console](https://platform.claude.com/usage/limits) (`platform.claude.com/usage/limits`) dan klik **Minta batas lebih tinggi**.
+2. Buka [Batas laju di Claude Console](https://platform.claude.com/spending/rate-limits) (`platform.claude.com/spending/rate-limits`) dan klik **Minta batas lebih tinggi**.
 
    <Frame caption="Tombol berada di kanan atas halaman Rate limits (Batas laju).">
      ![Header halaman Rate limits (Batas laju) di Claude Console, dengan lencana Custom tier (Tingkat Custom) dan tombol Request higher limits (Minta batas lebih tinggi).](https://platform.claude.com/docs/images/rate-limits/request-higher-limits-button.png)
@@ -904,12 +932,12 @@ Dukungan Anthropic meninjau permintaan Anda dan membalas ke alamat email kontak 
 
 **Minta batas lebih tinggi** melalui [gateway AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#available-pages), sehingga principal IAM yang Anda gunakan untuk masuk juga memerlukan tindakan IAM berikut. Keduanya bercakupan akun, jadi berikan keduanya dengan `"Resource": "*"` (lihat [Kebijakan IAM](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#iam-policies)):
 
-* **Melihat tombol:** `aws-external-anthropic:ListAccountRateLimitIncreaseRequests`. Tanpa tindakan ini, halaman menampilkan **Hubungi penjualan** sebagai gantinya, tanpa pesan error.
+* **Melihat tombol:** `aws-external-anthropic:ListAccountRateLimitIncreaseRequests`. Tanpa tindakan ini, halaman menampilkan **Hubungi tim penjualan** sebagai gantinya, tanpa pesan error.
 * **Mengirim permintaan:** `aws-external-anthropic:CreateAccountRateLimitIncreaseRequest`. Tanpa tindakan ini, formulir menampilkan error saat Anda mengirim permintaan.
 
 Kebijakan terkelola `AnthropicFullAccess` memberikan kedua tindakan tersebut. Untuk kebijakan lain, termasuk kebijakan terkelola AWS lainnya, baca dokumen kebijakannya: setiap tindakan memerlukan pernyataan dengan `"Resource": "*"` yang mengizinkannya. Pernyataan untuk ARN workspace tidak memberikannya, bahkan dengan wildcard `List*` atau `Create*`.
 
-Jika organisasi Anda memiliki pengaturan Zero Data Retention (ZDR) atau telah [mengaktifkan kunci enkripsi yang dikelola pelanggan (CMEK)](https://platform.claude.com/docs/id/manage-claude/cmek#availability), organisasi Anda tidak dapat menggunakan formulir tersebut. Bahkan dengan kedua tindakan IAM, halaman menampilkan **Hubungi penjualan**, atau formulir menampilkan error saat Anda mengirim permintaan. Sebagai gantinya, hubungi perwakilan akun Anthropic Anda atau [dukungan Anthropic](https://support.claude.com) dengan detail yang sama.
+Jika organisasi Anda telah mengaktifkan kesiapan HIPAA, memiliki pengaturan Zero Data Retention (ZDR), atau telah [mengaktifkan kunci enkripsi yang dikelola pelanggan (CMEK)](https://platform.claude.com/docs/id/manage-claude/cmek#availability), organisasi Anda tidak dapat menggunakan formulir tersebut. Bahkan dengan kedua tindakan IAM, halaman menampilkan **Hubungi tim penjualan**, atau formulir menampilkan error saat Anda mengirim permintaan. Sebagai gantinya, hubungi perwakilan akun Anthropic Anda atau [dukungan Anthropic](https://support.claude.com) dengan detail yang sama.
 
 Organisasi lain juga dapat menghubungi perwakilan akunnya atau dukungan Anthropic.
 
@@ -923,7 +951,7 @@ Untuk harga CCU, mekanisme konversi, penerapan diskon, dan tarif token per model
 
 Tier penggunaan Start, Build, dan Scale masing-masing memiliki batas atas pengeluaran bulanan; lihat [batas atas pengeluaran per tier](https://platform.claude.com/docs/id/api/rate-limits#spend-limits) untuk nilai saat ini. Ketika penggunaan organisasi Anda untuk bulan kalender mencapai batas atas tier-nya, permintaan API gagal dengan HTTP 429 (lihat [error batas atas pengeluaran](https://platform.claude.com/docs/id/api/rate-limits#reaching-your-spend-cap)). Mencoba ulang tidak akan berhasil hingga pukul 00:00 UTC pada hari pertama bulan berikutnya, atau hingga organisasi Anda berpindah ke tier yang lebih tinggi. Untuk menaikkan batas atas, atau untuk memulihkan akses lebih cepat, minta tier yang lebih tinggi (lihat [Batas laju dan kuota](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#rate-limits-and-quotas)).
 
-Dengan peran Admin, Anda juga dapat menetapkan batas pengeluaran bulanan sendiri di bawah batas atas, dalam dolar AS berdasarkan harga daftar. Pertama, [buka Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#using-the-claude-console) dan buka [Batas pengeluaran di Claude Console](https://platform.claude.com/settings/spend-limits) (`platform.claude.com/settings/spend-limits`). Batas memerlukan setidaknya satu penerima email. Tambahkan satu penerima ke **Penerima email** di bawah **Batas organisasi**, yang mencakup kedua jenis batas. Untuk batas workspace, satu penerima di bawah **Batas ruang kerja** sudah cukup. Lalu tetapkan batasnya:
+Dengan peran Admin, Anda juga dapat menetapkan batas pengeluaran bulanan sendiri di bawah batas atas, dalam dolar AS berdasarkan harga daftar. Pertama, [buka Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#using-the-claude-console) dan buka [Batas pengeluaran di Claude Console](https://platform.claude.com/spending/spend-limits) (`platform.claude.com/spending/spend-limits`). Batas memerlukan setidaknya satu penerima email. Tambahkan satu penerima ke **Penerima email** di bawah **Batas organisasi**, yang mencakup kedua jenis batas. Untuk batas workspace, satu penerima di bawah **Batas ruang kerja** sudah cukup. Lalu tetapkan batasnya:
 
 * **Batas pengeluaran organisasi:** Di bawah **Batas organisasi**, klik **Tetapkan batas** atau **Sesuaikan batas** di samping **Batas pengeluaran bulanan**.
 * **Batas pengeluaran workspace:** Di bawah **Batas ruang kerja**, pilih workspace dari menu dropdown. Lalu klik **Tetapkan batas** atau **Sesuaikan batas** di samping **Batas pengeluaran bulanan**.
@@ -1164,8 +1192,8 @@ Selisih migrasi bergantung pada integrasi Bedrock mana yang Anda gunakan sebelum
 | **Base URL** | `bedrock-mantle.{region}.api.aws` | `bedrock-runtime.{region}.amazonaws.com` | `aws-external-anthropic.{region}.api.aws` |
 | **Format API** | Messages API di `/anthropic/v1/messages` | Bedrock Converse / InvokeModel | Claude API (`/v1/{endpoint}`) |
 | **ID model** | anthropic.claude-haiku-4-5 | anthropic.claude-haiku-4-5-20251001-v1:0 (dengan awalan profil inferensi `us.` atau `global.`) | claude-haiku-4-5 |
-| **Klien SDK** | `AnthropicBedrockMantle` | `AnthropicBedrock` / Bedrock SDK | Klien khusus platform (lihat [Instal SDK](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#install-an-sdk)), dalam beta |
-| **Paket SDK** | `anthropic[bedrock]` (typescript: `@anthropic-ai/bedrock-sdk`; csharp: `Anthropic.Bedrock`; go: `github.com/anthropics/anthropic-sdk-go/v2/bedrock`; java: `com.anthropic:anthropic-java-bedrock`; php: `anthropic-ai/sdk`; ruby: `anthropic`) | `anthropic[bedrock]` (typescript: `@anthropic-ai/bedrock-sdk`; csharp: `Anthropic.Bedrock`; go: `github.com/anthropics/anthropic-sdk-go/bedrock`; java: `com.anthropic:anthropic-java-bedrock`; php: `anthropic-ai/sdk`; ruby: `anthropic`), atau AWS SDK | `anthropic[aws]` (typescript: `@anthropic-ai/aws-sdk`; csharp: `Anthropic.Aws`; go: `github.com/anthropics/anthropic-sdk-go/v2/aws`; java: `com.anthropic:anthropic-java-aws`; php: `anthropic-ai/sdk`; ruby: `anthropic`) (lihat [Instal SDK](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#install-an-sdk)) |
+| **Klien SDK** | `AnthropicBedrockMantle` | `AnthropicBedrock` / Bedrock SDK | Klien khusus platform (lihat [Menginstal SDK](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#install-an-sdk)), dalam beta |
+| **Paket SDK** | `anthropic[bedrock]` (typescript: `@anthropic-ai/bedrock-sdk`; csharp: `Anthropic.Bedrock`; go: `github.com/anthropics/anthropic-sdk-go/v2/bedrock`; java: `com.anthropic:anthropic-java-bedrock`; php: `anthropic-ai/sdk`; ruby: `anthropic`) | `anthropic[bedrock]` (typescript: `@anthropic-ai/bedrock-sdk`; csharp: `Anthropic.Bedrock`; go: `github.com/anthropics/anthropic-sdk-go/bedrock`; java: `com.anthropic:anthropic-java-bedrock`; php: `anthropic-ai/sdk`; ruby: `anthropic`), atau AWS SDK | `anthropic[aws]` (typescript: `@anthropic-ai/aws-sdk`; csharp: `Anthropic.Aws`; go: `github.com/anthropics/anthropic-sdk-go/v2/aws`; java: `com.anthropic:anthropic-java-aws`; php: `anthropic-ai/sdk`; ruby: `anthropic`) (lihat [Menginstal SDK](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#install-an-sdk)) |
 | **Nama layanan SigV4 dan namespace tindakan IAM** | `bedrock-mantle` | `bedrock` | `aws-external-anthropic`, ditambah dua tindakan STS (lihat [Kebijakan IAM](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#iam-policies)) |
 | **Kunci API, jika Anda menggunakannya** | Kunci API Amazon Bedrock | Kunci API Amazon Bedrock | [Kunci API Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#api-key-authentication) baru, ditambah izin IAM untuk menggunakannya |
 | **Format streaming** | SSE | AWS EventStream | SSE (sama seperti Claude API) |
@@ -1202,7 +1230,7 @@ Jika Anda menggunakan Claude di Amazon Bedrock, format body permintaan sudah ber
 
 ### Pertimbangan komersial
 
-* **Ketentuan layanan Anthropic:** Menggunakan Claude Platform on AWS memerlukan penerimaan Ketentuan Layanan Komersial dan Kebijakan Penggunaan Anthropic. Jika organisasi Anda belum menerimanya (misalnya, jika Anda hanya menggunakan Claude melalui Bedrock), Anda akan diminta selama penyiapan akun. Lihat [Siapkan akun Anda](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#set-up-your-account).
+* **Ketentuan layanan Anthropic:** Menggunakan Claude Platform on AWS memerlukan penerimaan Ketentuan Layanan Komersial dan Kebijakan Penggunaan Anthropic. Jika organisasi Anda belum menerimanya (misalnya, jika Anda hanya menggunakan Claude melalui Bedrock), Anda akan diminta untuk menerimanya saat penyiapan akun. Lihat [Menyiapkan akun Anda](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#set-up-your-account).
 * **Diskon dan penawaran privat:** Diskon yang dinegosiasikan dan penawaran privat AWS Marketplace tidak berpindah secara otomatis antara Bedrock dan Claude Platform on AWS. Bekerja samalah dengan perwakilan akun Anthropic Anda untuk menyiapkan ketentuan komersial untuk Claude Platform on AWS.
 
 ## Kebijakan IAM
@@ -1271,7 +1299,7 @@ Kebijakan berikut mengizinkan inferensi real-time sambil memblokir pemrosesan ba
 Tindakan `GetBatchInference` mengotorisasi rute metadata batch dan rute hasil batch. Menolaknya akan memblokir kedua pembacaan tersebut. Untuk kebijakan khusus Deny yang cocok untuk beban kerja yang sensitif terhadap ZDR, lihat [Penguncian fitur untuk workspace yang sensitif terhadap ZDR](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#feature-lockdown-for-a-zdr-sensitive-workspace).
 
 <Note>
-  `ListWorkspaces` memiliki cakupan akun, sehingga muncul di pernyataan Allow terpisah dengan `"Resource": "*"`. Menentukan ARN workspace pada tindakan bercakupan akun tidak berpengaruh (lihat [Otomatisasi penyediaan](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#provisioning-automation)).
+  `ListWorkspaces` memiliki cakupan akun, sehingga muncul di pernyataan Allow terpisah dengan `"Resource": "*"`. Menentukan ARN workspace pada tindakan bercakupan akun tidak berpengaruh (lihat [Otomatisasi provisioning](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#provisioning-automation)).
 
   Kebijakan ini mengasumsikan autentikasi AWS SigV4. Jika principal mengautentikasi dengan kunci API, tambahkan juga `aws-external-anthropic:CallWithBearerToken` ke pernyataan Allow `"Resource": "*"` yang memuat `ListWorkspaces`. `CallWithBearerToken` adalah tindakan lapisan autentikasi tanpa rute yang tidak terikat ke ARN workspace. Lihat [Isolasi workspace per pelanggan](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#per-customer-workspace-isolation) untuk kebijakan yang memberikannya.
 </Note>

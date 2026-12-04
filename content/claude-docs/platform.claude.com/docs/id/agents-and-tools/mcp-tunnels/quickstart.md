@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/quickstart
-fetched_at: 2026-11-06T02:14:07.030986Z
-sha256: 0918c6e21c09d22ad1354d0a5cea6afa70e066e703bcc7786f7fa8dd478f3fd3
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: ac6561a09158d0e5564fa5e9c8cb374dcf35ea87cea551650ab1e4e7f24e155e
 ---
 
 ---
@@ -29,7 +29,7 @@ Sebuah [tunnel stack](https://platform.claude.com/docs/id/agents-and-tools/mcp-t
 
 <Steps>
   <Step title="Buat tunnel">
-    Di Claude Console, buka halaman [Tunnel MCP](https://platform.claude.com/settings/workspaces/default/mcp-tunnels) (`platform.claude.com/settings/workspaces/default/mcp-tunnels`). Setiap tunnel dimiliki oleh satu workspace. Pilih workspace yang Anda inginkan di pemilih workspace pada sidebar. Klik **Terowongan baru** dan beri nama. Biarkan **Siapkan akses programatik** nonaktif; panduan mulai cepat ini menggunakan penyediaan kredensial manual.
+    Di Claude Console, buka halaman [Tunnel MCP](https://platform.claude.com/workspaces/default/resources/mcp-tunnels) (`platform.claude.com/workspaces/default/resources/mcp-tunnels`). Setiap tunnel dimiliki oleh satu workspace. Pilih workspace yang Anda inginkan di pemilih workspace pada sidebar. Klik **Terowongan baru** dan beri nama. Biarkan **Siapkan akses programatik** nonaktif; panduan mulai cepat ini menggunakan penyediaan kredensial manual.
 
     Setelah dibuat, buka tunnel tersebut. Salin dua nilai dari bagian **Koneksi**:
 

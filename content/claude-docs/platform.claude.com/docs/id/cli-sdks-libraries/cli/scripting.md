@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/scripting
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 73406bcf0a14e12f3b5b8174728d9c9fe688fd21b5e295eebbc15eba7e968f0b
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 4187c91d376a5928f90b21756f762a99a3f6f90a41914b12aa3af0678965ce6a
 ---
 
 ---
@@ -15,15 +15,15 @@ Halaman ini membahas alur kerja berorientasi tugas yang dibangun di atas CLI `an
 
 ## Mengelola versi sumber daya API
 
-Untuk menyimpan agen, lingkungan, dan sumber daya Claude Managed Agents lainnya sebagai file di repositori Anda, lihat [Mengelola sumber daya sebagai kode dengan ant apply](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/apply).
+Untuk menyimpan agen, lingkungan, dan sumber daya Claude Managed Agents lainnya sebagai file di repositori Anda, lihat [Kelola sumber daya sebagai kode dengan ant apply](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/apply).
 
 ### Menjalankan agen yang telah diterapkan dari shell
 
 Setelah agen dan lingkungan tersedia, Anda dapat menjalankan sesi dari shell:
 
 <Steps>
-  <Step title="Memulai sesi">
-    Berikan ID agen dan ID lingkungan ke perintah pembuatan sesi. Setelah `ant apply`, baca ID tersebut dari `claude-lock.json`: setiap entri di bawah `resources` memiliki `id`, dan untuk proyek di [Mengelola sumber daya sebagai kode dengan ant apply](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/apply) entrinya adalah `./agents/summarizer.md` dan `./environments/cloud.yaml`.
+  <Step title="Mulai sesi">
+    Berikan ID agen dan ID lingkungan ke perintah pembuatan sesi. Setelah `ant apply`, baca ID tersebut dari `claude-lock.json`: setiap entri di bawah `resources` memiliki `id`, dan untuk proyek di [Kelola sumber daya sebagai kode dengan ant apply](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/apply) entrinya adalah `./agents/summarizer.md` dan `./environments/cloud.yaml`.
 
     ```bash
     ant beta:sessions create \
@@ -52,7 +52,7 @@ Setelah agen dan lingkungan tersedia, Anda dapat menjalankan sesi dari shell:
   </Step>
 
   <Step title="Baca percakapan">
-    Setelah agen membalas, tampilkan daftar event. `--transform` dijalankan terhadap setiap event yang terdaftar, sehingga perintah ini mencetak teks dari setiap pesan secara berurutan. `--format auto` menggantikan penjelajah interaktif yang secara default dibuka oleh perintah list di terminal:
+    Setelah agen membalas, tampilkan daftar event. `--transform` dijalankan terhadap setiap event dalam daftar, sehingga perintah ini mencetak teks dari setiap pesan secara berurutan. `--format auto` menggantikan penjelajah interaktif yang secara default dibuka oleh perintah list di terminal:
 
     ```bash
     ant beta:sessions:events list \
@@ -103,17 +103,17 @@ Agent not found.
 
 ## Menggunakan CLI dari Claude Code
 
-[Claude Code](https://code.claude.com/docs/id/overview) dapat menggunakan CLI `ant` secara langsung tanpa konfigurasi tambahan. Dengan CLI yang sudah terinstal dan terautentikasi, Anda dapat meminta Claude Code untuk mengoperasikan sumber daya API Anda secara langsung. Misalnya:
+[Claude Code](https://code.claude.com/docs/id/overview) dapat menjalankan CLI `ant` untuk Anda. Dengan CLI yang sudah [terinstal dan terautentikasi](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart), Anda dapat meminta Claude Code untuk mengoperasikan sumber daya API Anda secara langsung. Misalnya:
 
 * “Tampilkan daftar sesi agen terbaru saya dan rangkum mana saja yang mengalami error.”
 * “Unggah setiap PDF di `./reports` ke Files API dan cetak ID yang dihasilkan.”
 * “Ambil event untuk sesi `session_01...` dan beri tahu saya di mana agen tersebut macet.”
 
-Claude Code menjalankan perintah `ant`, mengurai output terstruktur, dan menalar hasilnya (tanpa memerlukan kode integrasi khusus).
+Claude Code menjalankan perintah `ant`, mengurai output terstruktur, dan menggunakan hasilnya untuk menyelesaikan permintaan Anda (tanpa memerlukan kode integrasi khusus).
 
 ## Mengautentikasi permintaan curl dengan kredensial CLI
 
-Skrip yang memanggil API dengan `curl` atau klien HTTP lain dapat menggunakan kredensial yang disimpan oleh [`ant auth login`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart#authentication) alih-alih “API key” (kunci API) statis. Token akses OAuth ditempatkan di header `Authorization` sebagai bearer token; header `x-api-key` hanya untuk kunci API statis.
+Untuk memanggil API dengan `curl` atau klien HTTP lain, gunakan kredensial [`ant auth login`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart#authentication) Anda alih-alih [kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys). Token akses OAuth ditempatkan di header `Authorization` sebagai bearer token, dan `x-api-key` hanya untuk kunci API. Di CI, gunakan [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation).
 
 `ant auth print-credentials --access-token` mencetak token akses profil aktif, dengan memperbaruinya terlebih dahulu jika sudah kedaluwarsa atau hampir kedaluwarsa:
 
@@ -129,4 +129,4 @@ curl https://api.anthropic.com/v1/messages \
   }'
 ```
 
-Jalankan [`ant auth status`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#check-authentication-status) untuk memastikan organisasi dan workspace mana yang sedang Anda gunakan untuk login; perintah ini memberi peringatan ketika sebuah variabel environment menimpa login Anda. Untuk urutan lengkap sumber kredensial, lihat [Prioritas kredensial](https://platform.claude.com/docs/id/manage-claude/wif-reference#credential-precedence).
+Jalankan [`ant auth status`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#check-authentication-status) untuk memastikan organisasi dan workspace mana yang sedang Anda gunakan untuk login; perintah ini memberi peringatan ketika sebuah variabel lingkungan menimpa login Anda. Untuk urutan lengkap sumber kredensial, lihat [Prioritas kredensial](https://platform.claude.com/docs/id/manage-claude/wif-reference#credential-precedence).

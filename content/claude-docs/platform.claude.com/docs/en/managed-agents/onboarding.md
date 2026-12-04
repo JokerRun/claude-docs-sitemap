@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/onboarding
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: d50270b40b6ecedf2444ea4591ddccfbb0f8e02ef580c604ad6de0e9cc8c20e6
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: d21225b184c064e89814c06a8b2155c751cdad54f22ecfc630e375fe83fb7900
 ---
 
 ---
@@ -42,11 +42,11 @@ featureMetadata:
     Claude Platform on AWS: beta
 ---
 
-The [Claude Console](https://platform.claude.com/workspaces/default/agent-quickstart/) provides a visual interface for creating and configuring agents. It lets you iterate on configuration interactively before writing code.
+The [Claude Console](https://platform.claude.com/workspaces/default/agents/create/) provides a visual interface for creating and configuring agents. It lets you iterate on configuration interactively before writing code.
 
 ## How to build an agent
 
-The [visual interface](https://platform.claude.com/workspaces/default/agent-quickstart/) in the Claude Console walks you through each field of an agent definition:
+The [visual interface](https://platform.claude.com/workspaces/default/agents/create/) in the Claude Console walks you through each field of an agent definition:
 
 * **Model and system prompt:** Pick a model and write the system prompt in a full-width editor.
 * **MCP servers:** Add remote MCP servers by URL and authenticate your agent to take action on your behalf.

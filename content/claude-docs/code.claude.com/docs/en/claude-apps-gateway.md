@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-apps-gateway
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 8f2a93e12ba713fe500e9f111fc10bf76fc5e29f38d283491a6686679831b82c
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 64e2917391f16241d1310395dd39c2100de1c3614c088f709d5840b5b1eeb019
 ---
 
 > ## Documentation Index
@@ -448,7 +448,7 @@ The hooks lock and `allowManagedPermissionRulesOnly`'s effect on the developer's
 Each lock makes Claude Code ignore the developer's own entries for that setting, so include your organization's allowlists next to the locks:
 
 * **Network domains**: locking with an empty managed domain list blocks all sandboxed outbound traffic.
-* **MCP servers**: locking with no `allowedMcpServers` in any admin source or in the parent-supplied settings loads every server that `deniedMcpServers` doesn't block.
+* **MCP servers**: the lock blocks servers only when a managed source or the parent-supplied settings include an `allowedMcpServers` list.
 * **Read paths**: `allowRead` entries only re-allow paths inside `denyRead` regions, so pair them with a managed `denyRead`.
 
 #### Settings the locks don't cover

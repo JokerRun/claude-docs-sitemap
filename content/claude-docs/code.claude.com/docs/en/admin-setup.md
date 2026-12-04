@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/admin-setup
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: f74ec84e98cd9c621519fd460ef20aa5bf22af3a65daf83d467cdd3f344f16a7
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 655f4c7a7304b5253e2669c500aa347368c7e91fb31d6fd0fcfdc62673d0cb7f
 ---
 
 > ## Documentation Index
@@ -190,7 +190,9 @@ To take an account off the allowed list and keep its link, select it under **All
 
 ## Set up usage visibility
 
-Choose monitoring based on what you need to report on. The dashboards, APIs, and spend controls differ between Claude for Teams or Enterprise plans and Claude Console organizations, so check the Availability column before you plan your reporting around a capability.
+Choose monitoring based on what you need to report on. The dashboards, APIs, and spend controls differ between Claude for Teams or Enterprise plans and Claude Console organizations.
+
+The following table shows what each monitoring capability gives you and where it's available:
 
 | Capability | What you get | Availability | Where to start |
 | :- | :- | :- | :- |

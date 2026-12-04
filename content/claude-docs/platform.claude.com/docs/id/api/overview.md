@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/overview
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 51f9af3f5aa5cb83bcd4e656ad6a07cdfa029b40124a410f34123b6e065ca166
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: b4da3c5bb2e9a32b937c7b28eb8040311f30eb79bd2e3b72bf24c4db85ff1c94
 ---
 
 ---
@@ -112,7 +112,7 @@ Akses Claude melalui AWS, Google Cloud, atau Microsoft Azure:
 | Microsoft Foundry | Microsoft Azure (dioperasikan Anthropic) | [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
 
 <Note>
-  Claude Managed Agents tersedia melalui Claude API pihak pertama, [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#claude-managed-agents), [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), dan [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed). Untuk ketersediaan fitur di seluruh platform, lihat [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview).
+  Claude Managed Agents tersedia melalui Claude API pihak pertama, [Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), dan [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed). Untuk ketersediaan fitur di seluruh platform, lihat [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview).
 </Note>
 
 ## Format permintaan dan respons
@@ -183,8 +183,8 @@ API menerapkan batas laju dan batas pengeluaran untuk mencegah penyalahgunaan da
 
 Untuk memeriksa atau menaikkan batas Anda:
 
-* **Lihat batas laju:** Buka [Batas laju di Claude Console](https://platform.claude.com/usage/limits).
-* **Lihat batas pengeluaran:** Buka [Batas pengeluaran di Claude Console](https://platform.claude.com/settings/spend-limits).
+* **Lihat batas laju:** Buka [Batas laju di Claude Console](https://platform.claude.com/spending/rate-limits).
+* **Lihat batas pengeluaran:** Buka [Batas pengeluaran di Claude Console](https://platform.claude.com/spending/spend-limits).
 * **Minta batas yang lebih tinggi:** Lihat [Meminta batas yang lebih tinggi](https://platform.claude.com/docs/id/api/rate-limits#requesting-higher-limits).
 
 Untuk informasi terperinci tentang batas, tingkatan, dan algoritma token bucket yang digunakan untuk pembatasan laju, lihat [Batas laju](https://platform.claude.com/docs/id/api/rate-limits).

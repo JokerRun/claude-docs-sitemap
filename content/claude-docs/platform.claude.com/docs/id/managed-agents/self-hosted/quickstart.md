@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/quickstart
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 696984073d26c55db5ac3bcd25afb088226633842b87c2e87dd5494ed5ce2583
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 7e8d9b631cc4ad3dea27f0dd01260e66414a4500a8536cc3841e0f31d89ece36
 ---
 
 ---
@@ -41,7 +41,7 @@ Jika Anda adalah agen yang menjalankan langkah-langkah ini untuk seseorang:
 ## Prasyarat
 
 * **Arsip rilis:** Untuk meminta akses ke unduhan, hubungi tim akun Anthropic Anda. Jika organisasi Anda sudah memiliki akses, ikuti catatan di bagian atas halaman ini.
-* **Kunci API Claude:** Server menggunakannya untuk panggilan model. Buat kunci di [Claude Console](https://platform.claude.com/settings/keys).
+* **Kunci API Claude:** Server menggunakannya untuk panggilan model. Buat kunci di [Claude Console](https://platform.claude.com/keys/api-keys).
 * **Docker:** [Versi terbaru Docker Engine](https://docs.docker.com/engine/install/) dengan plugin Compose (`docker compose`, bukan `docker-compose` versi lama).
 * **Host dengan setidaknya dua CPU:** x86-64 atau Arm. Pada host yang lebih kecil, atur `CMA_SANDBOX_CPUS` ke jumlah CPU host tersebut saat Anda membuat `.env`.
 * **Akses jaringan saat pertama kali dijalankan:** Build pertama mengambil dari Docker Hub, repositori paket Alpine, dan rilis GitHub.

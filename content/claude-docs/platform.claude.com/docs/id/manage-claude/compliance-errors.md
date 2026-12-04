@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-errors
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 5627559f4e6ac77b5e2fed1ba1d3010a4e8a764ccf4d4d36b4b545672207337c
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: b1b34e4c8e8aab7a1875940490fd3bc8d623633086fa715170cfcd765e41d299
 ---
 
 ---
@@ -47,7 +47,7 @@ Tabel berikut memberi tahu Anda apakah perlu mencoba ulang. Setiap bagian beriku
 
 ## 400 Bad Request
 
-Permintaan valid secara sintaksis, tetapi server menolak sebuah parameter atau Compliance API tidak diaktifkan untuk organisasi tersebut. Perbaiki penyebab yang disebutkan dalam pesan dan kirim ulang. Ada satu 400 yang berbeda: [Halaman transkrip terlalu besar](https://platform.claude.com/docs/id/manage-claude/compliance-errors#transcript-page-too-large), yang dapat dikembalikan oleh endpoint messages sesi lokal untuk satu halaman dari sesi yang sangat besar bahkan ketika setiap parameter valid; entrinya menjelaskan apa yang harus dilakukan alih-alih mengirim ulang.
+Permintaan valid secara sintaksis, tetapi server menolak sebuah parameter atau sebuah header, atau Compliance API tidak diaktifkan untuk organisasi tersebut. Perbaiki penyebab yang disebutkan dalam pesan dan kirim ulang. Ada satu 400 yang berbeda: [Halaman transkrip terlalu besar](https://platform.claude.com/docs/id/manage-claude/compliance-errors#transcript-page-too-large). Endpoint messages sesi lokal dapat mengembalikannya untuk satu halaman dari sesi yang sangat besar, bahkan ketika setiap parameter valid. Entri untuk error tersebut menjelaskan apa yang harus dilakukan alih-alih mengirim ulang.
 
 ### Compliance API belum diaktifkan
 
@@ -60,6 +60,22 @@ Compliance API is not enabled for this organization
 **Penyebab:** Kunci valid, tetapi Compliance API belum diaktifkan untuk organisasi atau organisasi induk tempat kunci tersebut berada. Setiap endpoint mengembalikan respons ini hingga API diaktifkan, dan akan mengembalikannya lagi jika administrator menonaktifkan API tersebut.
 
 **Perbaikan:** Aktifkan Compliance API dengan mengikuti [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api), lalu kirim ulang permintaan.
+
+### Header versi hilang atau tidak valid
+
+**Tipe:** `invalid_request_error`
+
+```text wrap
+anthropic-version: header is required
+```
+
+```text wrap
+anthropic-version: "2026-10" is not a valid version
+```
+
+**Penyebab:** Pesan pertama berarti bahwa permintaan tidak menyertakan header `anthropic-version`. Hanya beberapa endpoint yang mengembalikan pesan ini, seperti [endpoint Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#request). Untuk perilaku endpoint lainnya, lihat [Pembuatan versi](https://platform.claude.com/docs/id/manage-claude/compliance-api#versioning). Pesan kedua berarti bahwa nilainya kosong atau bukan versi yang tersedia. Setiap endpoint mengembalikan pesan ini, yang menampilkan kembali nilai yang dikirim.
+
+**Perbaikan:** Pada setiap permintaan, atur `anthropic-version` ke versi yang tercantum di [Versi API](https://platform.claude.com/docs/id/api/versioning).
 
 ### Parameter query tidak dikenal
 
@@ -228,7 +244,7 @@ API key has expired.
 **Perbaikan:** Tangani setiap pesan sebagai berikut:
 
 * Untuk `API key is invalid.`, bandingkan nilai yang dikirim klien Anda dengan secret yang Anda simpan saat kunci dibuat. Secret lengkap hanya ditampilkan sekali, jadi jika salinan yang Anda simpan salah, buat kunci baru.
-* Untuk `API key has been deactivated.`, aktifkan kembali kunci jika kunci tersebut hanya dinonaktifkan. Aktifkan kembali Compliance Access Key di halaman [Pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**). Aktifkan kembali kunci Admin API Console di halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) (`platform.claude.com/settings/admin-keys`) di Claude Console. Kunci yang telah dihapus tidak dapat dipulihkan, jadi buat kunci baru.
+* Untuk `API key has been deactivated.`, aktifkan kembali kunci jika kunci tersebut hanya dinonaktifkan. Aktifkan kembali Compliance Access Key di halaman [Pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**). Aktifkan kembali kunci Admin API Console di halaman [Kunci admin](https://platform.claude.com/keys/admin-keys) (`platform.claude.com/keys/admin-keys`) di Claude Console. Kunci yang telah dihapus tidak dapat dipulihkan, jadi buat kunci baru.
 * Untuk `API key has expired.`, buat kunci baru.
 
 Untuk mengalihkan integrasi Anda ke kunci baru, lihat [Mengelola dan merotasi kunci](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#manage-and-rotate-keys).
@@ -273,7 +289,7 @@ Missing required scopes. Got: ['read:compliance_user_data'] Needed one of: ['rea
 **Penyebab:** Kunci tanpa `read:compliance_org_data` digunakan untuk memanggil endpoint organisasi, peran, grup, atau pengaturan efektif, atau endpoint Security posture. Ada dua jalur umum yang menyebabkan error ini:
 
 * Compliance Access Key (`sk-ant-api01-...`) dibuat tanpa scope `read:compliance_org_data`.
-* Kunci Admin API Console (`sk-ant-admin01-...`) digunakan. Kunci yang dibuat di halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) di Claude Console tidak dapat memiliki `read:compliance_org_data`, sehingga tidak dapat membaca metadata organisasi.
+* Kunci Admin API Console (`sk-ant-admin01-...`) digunakan. Kunci yang dibuat di halaman [Kunci admin](https://platform.claude.com/keys/admin-keys) di Claude Console tidak dapat memiliki `read:compliance_org_data`, sehingga tidak dapat membaca metadata organisasi.
 
 **Perbaikan:** [Buat Compliance Access Key baru](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) dengan `read:compliance_org_data` dipilih.
 
@@ -300,7 +316,7 @@ Missing required scopes. Got: ['read:compliance_activities'] Needed one of: ['re
 **Penyebab:** Kunci tanpa `read:compliance_user_data` digunakan untuk memanggil endpoint chat, pesan, file, artifact, proyek, sesi, pengguna organisasi, preferensi pengguna, atau anggota grup. Ada dua jalur umum yang menyebabkan error ini:
 
 * Compliance Access Key (`sk-ant-api01-...`) dibuat tanpa scope `read:compliance_user_data`.
-* Kunci Admin API Console (`sk-ant-admin01-...`) digunakan. Kunci yang dibuat di halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) di Claude Console tidak dapat memiliki `read:compliance_user_data`.
+* Kunci Admin API Console (`sk-ant-admin01-...`) digunakan. Kunci yang dibuat di halaman [Kunci admin](https://platform.claude.com/keys/admin-keys) di Claude Console tidak dapat memiliki `read:compliance_user_data`.
 
 **Perbaikan:** Gunakan [Compliance Access Key](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) yang dibuat di claude.ai dengan `read:compliance_user_data` dipilih. Jika permintaan memang seharusnya hanya untuk Activity Feed, arahkan kunci Admin API ke `GET /v1/compliance/activities` sebagai gantinya.
 
@@ -335,6 +351,7 @@ Not found
 * **Kunci hilang atau salah:** Kirim kunci di header `x-api-key` dan periksa bahwa kunci tersebut diawali dengan `sk-ant-api01-` atau `sk-ant-admin01-`. Lihat [Kunci mana yang Anda perlukan?](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need) untuk jenis-jenis kunci.
 * **`Not found` pada satu path sementara path lain berhasil:** Jika header dan kunci sudah benar, periksa path tersebut terhadap [referensi Compliance API](https://platform.claude.com/docs/id/api/compliance).
 * **Endpoint Security posture:** Lihat [Error di Referensi hasil Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#handle-errors) sebagai gantinya.
+* **Endpoint log transparansi:** Dengan kunci yang valid, `Not found` polos dapat berarti bahwa tidak ada log yang dapat dibaca oleh kunci ini. Lihat [Error di panduan log transparansi](https://platform.claude.com/docs/id/manage-claude/access-transparency-log#errors).
 * **[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) dan [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws):** Gunakan kredensial platform tersebut alih-alih kunci. Lihat [Cara kerja Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api#how-the-compliance-api-works).
 
 ### Chat tidak ditemukan
@@ -615,7 +632,7 @@ The delete was not run, and nothing was deleted.
     Pertanyaan umum tentang akses, cakupan, retensi, dan integrasi.
   </Card>
 
-  <Card title="Error" href="https://platform.claude.com/docs/id/api/errors">
+  <Card title="Error Claude API" href="https://platform.claude.com/docs/id/api/errors">
     Katalog error untuk seluruh platform dan semantik percobaan ulang.
   </Card>
 </CardGroup>

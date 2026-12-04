@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/overview
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 8e3f2ff5a5206d90383298fb93c0ce63f0d036ee01fa4022b2d5035e6f47a48e
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 513c1c570458f69b95d9c4c1fdb376e756fbcee77799b237258c6731b1757215
 ---
 
 ---
@@ -183,8 +183,8 @@ The API enforces rate limits and spend limits to prevent misuse and manage capac
 
 To check or raise your limits:
 
-* **View rate limits:** Go to [Rate limits in the Claude Console](https://platform.claude.com/usage/limits).
-* **View spend limits:** Go to [Spend limits in the Claude Console](https://platform.claude.com/settings/spend-limits).
+* **View rate limits:** Go to [Rate limits in the Claude Console](https://platform.claude.com/spending/rate-limits).
+* **View spend limits:** Go to [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits).
 * **Request higher limits:** See [Requesting higher limits](https://platform.claude.com/docs/en/api/rate-limits#requesting-higher-limits).
 
 For detailed information about limits, tiers, and the token bucket algorithm used for rate limiting, see [Rate limits](https://platform.claude.com/docs/en/api/rate-limits).

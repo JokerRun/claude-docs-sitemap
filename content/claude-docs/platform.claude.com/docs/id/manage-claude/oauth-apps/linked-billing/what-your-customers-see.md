@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/what-your-customers-see
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: bb2387d84eac91ccd67d5dcd1e20bac17b0adab7fecfbffbd1ddb6f0de7b8b72
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 7bcb5a4c906a0ec67387b0c973fd38313d009d9a3edfc988b6cb012f3db0eab8
 ---
 
 ---
@@ -45,7 +45,7 @@ Dengan [Linked billing](https://platform.claude.com/docs/id/manage-claude/oauth-
 
 ## Cara kerjanya
 
-Misalnya, seorang Admin di Acme menyetujui aplikasi Anda di halaman persetujuan Claude dan menetapkan “spend cap” (batas atas pengeluaran) bulanan sebesar $200 USD untuknya. Kemudian, Acme dapat mengubah batas tersebut atau membatalkan tautan aplikasi Anda di halaman [Linked platforms](https://platform.claude.com/linked-platforms) miliknya. Anthropic mengirim email kepada anggota Admin dan Billing Acme ketika koneksi dibuat dan ketika Acme membatalkan tautan aplikasi Anda. Anthropic juga mengirim email kepada mereka ketika pengeluaran mencapai 80 persen dari batas.
+Misalnya, seorang Admin di Acme menyetujui aplikasi Anda di halaman persetujuan Claude dan menetapkan “spend cap” (batas atas pengeluaran) bulanan sebesar $200 USD untuknya. Kemudian, Acme dapat mengubah batas tersebut atau membatalkan tautan aplikasi Anda di halaman [Linked platforms](https://platform.claude.com/keys/linked-platforms) miliknya. Anthropic mengirim email kepada anggota Admin dan Billing Acme ketika koneksi dibuat dan ketika Acme membatalkan tautan aplikasi Anda. Anthropic juga mengirim email kepada mereka ketika pengeluaran mencapai 80 persen dari batas.
 
 ### Menyetujui aplikasi Anda
 
@@ -71,7 +71,7 @@ Dalam kasus-kasus berikut, persetujuan berlangsung secara berbeda:
 
 ### Setelah penautan
 
-Koneksi dimiliki oleh seluruh organisasi Claude pelanggan, bukan oleh orang yang menyetujuinya, sehingga koneksi tetap ada jika orang tersebut keluar. Pelanggan mengelolanya di halaman [Linked platforms](https://platform.claude.com/linked-platforms) di Claude Console mereka. Di sana, anggota dengan peran Admin atau Billing dapat melihat biaya aplikasi Anda bulan ini. Mereka juga dapat menetapkan batas atas pengeluaran untuknya. Untuk membatalkan tautannya, mereka mengklik aplikasi Anda, lalu **Unlink**, dan mengonfirmasi di kotak dialog.
+Koneksi dimiliki oleh seluruh organisasi Claude pelanggan, bukan oleh orang yang menyetujuinya, sehingga koneksi tetap ada jika orang tersebut keluar. Pelanggan mengelolanya di halaman [Linked platforms](https://platform.claude.com/keys/linked-platforms) di Claude Console mereka. Di sana, anggota dengan peran Admin atau Billing dapat melihat biaya aplikasi Anda bulan ini. Mereka juga dapat menetapkan batas atas pengeluaran untuknya. Untuk membatalkan tautannya, mereka mengklik aplikasi Anda, lalu **Unlink**, dan mengonfirmasi di kotak dialog.
 
 Koneksi berakhir dengan cara-cara berikut, dan beberapa di antaranya mengirim email kepada anggota Admin dan Billing pelanggan:
 
@@ -91,7 +91,7 @@ Jika aplikasi Anda masih ada dan tidak ada koneksi baru yang menggantikan koneks
 
 Batas atas pengeluaran aplikasi Anda adalah jumlah dalam dolar AS yang membatasi apa yang dapat ditagihkan aplikasi Anda kepada pelanggan setiap bulan. Halaman persetujuan menyebutnya monthly spend limit. Dua pengaturan lain mudah tertukar dengannya:
 
-* **Monthly spend limit organisasi:** Ini membatasi seluruh penggunaan organisasi dan ditetapkan di bawah [Spend limits](https://platform.claude.com/settings/billing#spend-limits). Batas aplikasi Anda bisa lebih tinggi darinya.
+* **Monthly spend limit organisasi:** Ini membatasi seluruh penggunaan organisasi dan ditetapkan di bawah [Spend limits](https://platform.claude.com/spending/billing#spend-limits). Batas aplikasi Anda bisa lebih tinggi darinya.
 * **Batas default pelanggan:** Ini berlaku sepenuhnya untuk setiap aplikasi tertaut yang tidak memiliki batasnya sendiri.
 
 Batas aplikasi Anda atau batas organisasi dapat menolak permintaan yang Anda tagihkan kepada pelanggan, dengan error [`linked_organization_spend_limit_reached`](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/errors#linked-organization-spend-limit-reached). Begitu pula kurangnya [kredit yang dapat membayar](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#which-credits-can-pay). Error tersebut tidak menyebutkan yang mana. Batas aplikasi Anda bekerja dengan cara ini:

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/analytics-api
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 0e561801531a3b49e990b5952b8b7a0bfb377b54a13cc578d332e04576881a1a
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 9a74e5d97cc35601f3080d9de357e2a854e2606c31657f57da7bbfbc78798f25
 ---
 
 ---
@@ -22,7 +22,7 @@ Kedua API tersebut menggunakan jenis kunci yang berbeda, yang dibuat di tempat b
 
 | API | Jenis kunci | Dibuat di | Siapa yang dapat membuatnya | Cakupan |
 | ----- | ----- | ----- | ----- | ----- |
-| **Claude Code Analytics API** | Kunci Admin API Console | Halaman [Kunci admin](https://platform.claude.com/settings/admin-keys) di Claude Console | Admin organisasi | Metrik Claude Code harian untuk setiap pengguna: sesi, baris kode, commit, pull request, penerimaan alat, dan estimasi biaya per model |
+| **Claude Code Analytics API** | Kunci Admin API Console | Halaman [Kunci admin](https://platform.claude.com/keys/admin-keys) di Claude Console | Admin organisasi | Metrik Claude Code harian untuk setiap pengguna: sesi, baris kode, commit, pull request, penerimaan alat, dan estimasi biaya per model |
 | **Claude Enterprise Analytics API** | Kunci Analytics API | Halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**) | Pemilik utama | Keterlibatan dan adopsi di seluruh organisasi (aktivitas pengguna, ringkasan pengguna aktif, penggunaan proyek, skill, dan konektor), ditambah laporan biaya dan penggunaan |
 
 Kedua jenis kunci tersebut berbeda dalam hal apa yang dapat dipanggilnya:
@@ -97,10 +97,10 @@ Data Claude Enterprise Analytics API tersedia untuk tanggal pada atau setelah 1 
 
 **Endpoint keterlibatan dan adopsi** (aktivitas pengguna, ringkasan, proyek, skill, konektor) mengembalikan snapshot per hari untuk tanggal yang Anda tentukan. Data untuk hari tertentu biasanya tersedia sekitar pukul 13:00–13:30 UTC pada hari berikutnya (jeda 1 hari). Sebelum itu, hari terbaru yang tersedia biasanya 2 hari sebelum tanggal UTC saat ini. Data datang lebih lambat pada hari ketika pipeline data hulu berjalan terlambat, dan kesegaran pastinya bervariasi per kueri. Alih-alih mengasumsikan waktu tetap, periksa respons error: meminta tanggal yang belum tersedia akan mengembalikan error 400 yang menyebutkan hari terbaru yang tersedia. Jika data belum tersedia jauh melewati jeda yang biasa, hal ini biasanya menandakan kegagalan pipeline data di sisi Anthropic; hubungi dukungan jika kesenjangan tersebut berlanjut.
 
-**Endpoint biaya dan penggunaan** mengikuti model kesegaran yang berbeda. Data biasanya tersedia dalam 4 jam setelah penggunaan yang mendasarinya, tetapi mungkin memerlukan waktu hingga 24 jam. Nilai dapat direvisi seiring datangnya peristiwa yang terlambat dan berjalannya rekonsiliasi, hingga sekitar 7 hari setelah akhir bulan kalender. Misalnya, nilai untuk 1 Oktober dapat berubah hingga sekitar 7 November. Untuk total setingkat faktur, kueri hanya bulan-bulan yang berakhir setidaknya 7 hari yang lalu.
+**Endpoint biaya dan penggunaan** mengikuti model kesegaran yang berbeda. Data biasanya tersedia dalam 4 jam setelah penggunaan yang mendasarinya, tetapi mungkin memerlukan waktu hingga 24 jam. Nilai dapat berubah di kemudian hari, dan tidak ada tanggal tetap yang setelahnya nilai suatu bulan menjadi final. Lihat [Kesegaran data](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#data-freshness).
 
 <Note>
-  Respons biaya dan penggunaan menyertakan timestamp `data_refreshed_at`. Jika Anda menghilangkan `ending_at`, nilai default-nya adalah 31 hari setelah `starting_at` atau waktu saat ini, mana pun yang lebih awal. Rentang tersebut dapat melewati `data_refreshed_at`, dan data setelah waktu itu belum lengkap. Untuk hasil yang stabil di seluruh panggilan berulang, atur `ending_at` ke nilai pada atau sebelum `data_refreshed_at` yang dikembalikan sebelumnya.
+  Respons biaya dan penggunaan menyertakan timestamp `data_refreshed_at`. Jika Anda menghilangkan `ending_at`, nilai default-nya adalah waktu saat ini atau 31 hari setelah `starting_at`, mana pun yang lebih awal. Rentang tersebut dapat melewati `data_refreshed_at`, dan data setelah waktu itu belum lengkap. Data sebelumnya pun mungkin juga belum lengkap.
 </Note>
 
 ## Bagaimana metrik didefinisikan

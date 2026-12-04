@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-google-cloud-kms
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: eb0be2a963e1e922c71ecbaea0ffdcb2d29985ba8ee0aab2cddfa11e8cad5df6
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 113071f57dc998136d49ba5a67a5b66d7096a4950d8cf33369bcd8e4f921b562
 ---
 
 ---
@@ -207,7 +207,7 @@ Di Claude Models on Google Cloud (Anthropic managed), ikuti langkah-langkah di t
   <Tab title="Claude Platform">
     <Steps>
       <Step title="Buka pengaturan kunci enkripsi">
-        Di Claude Console, buka [Kunci enkripsi](https://platform.claude.com/settings/privacy#encryption-keys) di halaman Retensi data. Jika bagian tersebut tidak ada, pilih **Organisasi** dari menu dropdown di bagian atas.
+        Di Claude Console, buka [Kunci enkripsi](https://platform.claude.com/data-controls/retention#encryption-keys) di halaman Retensi data. Jika bagian tersebut tidak ada, pilih **Organisasi** dari menu dropdown di bagian atas.
       </Step>
 
       <Step title="Tambahkan kunci">

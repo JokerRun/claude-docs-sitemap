@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: ef5d44e697bf183843c5e10696faeef31ff786308df07c353aa8fd4598d84f57
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: cfd386dcf073858d48170a5128a1872e55cf2dea35984fe3822c0c886d4a94b8
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Enkripsi data Anda menggunakan kunci yang Anda simpan di layanan ma
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards saat ini dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
 </Warning>
 
 Dengan “customer-managed key” (kunci yang dikelola pelanggan), atau CMEK, Anthropic mengenkripsi data Anda menggunakan kunci yang Anda simpan di layanan manajemen kunci milik Anda sendiri: AWS KMS, Google Cloud KMS, atau Azure Key Vault. Dalam waktu sekitar satu jam setelah [menonaktifkan kunci Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#revoke-your-key), Anthropic tidak dapat lagi mendekripsi data yang dilindungi oleh kunci Anda.
@@ -69,7 +69,7 @@ Jangan gunakan kunci yang sama untuk keduanya. Kunci mana yang mengenkripsi isi 
 
     Untuk melampirkan kunci Anda, ikuti langkah-langkah berikut untuk setiap workspace yang akan menggunakannya:
 
-    1. Buka halaman [Retensi data](https://platform.claude.com/settings/privacy) di Claude Console dan pilih workspace di bagian atas.
+    1. Buka halaman [Retensi data](https://platform.claude.com/data-controls/retention) di Claude Console dan pilih workspace di bagian atas.
     2. Pilih kunci Anda di bawah **Kunci enkripsi** dan simpan.
 
     Jika workspace menggunakan penyimpanan yang dikelola Anthropic, tidak ada lagi yang perlu dilakukan.

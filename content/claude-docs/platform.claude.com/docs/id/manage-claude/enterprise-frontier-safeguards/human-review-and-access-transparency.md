@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 8e34316e6bb8b8671f1babc15304c7cce1b54d81d8ac2a284f368312b1f2068b
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 55d53d95772aa5182574a58bedb917b82f23fb13f2beccd9168a7f5bfff3ac7a
 ---
 
 ---
@@ -38,9 +38,9 @@ Jika Anda telah mengonfigurasi Enterprise Frontier Safeguards untuk sebuah works
 
 Layanan Claude Managed Agents dari Anthropic tidak menjalankan sesi atau [dreams](https://platform.claude.com/docs/id/managed-agents/dreams) di workspace yang Anthropic Human Review-nya nonaktif. Sesi yang sudah ada di workspace tersebut berhenti menerima pesan baru. [Batch API](https://platform.claude.com/docs/id/build-with-claude/batch-processing) juga menolak batch baru di workspace tersebut. Untuk menjalankan sesi, dreams, atau batch, buat semuanya di workspace yang Anthropic Human Review-nya aktif.
 
-Untuk mengonfigurasi Anthropic Human Review untuk sebuah workspace, buka halaman [Retensi data](https://platform.claude.com/settings/privacy) sebagai Admin organisasi. Perubahan dapat memerlukan waktu hingga 2 jam untuk diterapkan. Workspace yang menggunakan Enterprise Frontier Safeguards selalu memiliki Anthropic Human Review nonaktif. Di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS, menggunakan Enterprise Frontier Safeguards adalah satu-satunya cara untuk menonaktifkannya.
+Untuk mengonfigurasi Anthropic Human Review untuk sebuah workspace, buka halaman [Retensi data](https://platform.claude.com/data-controls/retention) sebagai Admin organisasi. Perubahan dapat memerlukan waktu hingga 2 jam untuk diterapkan. Workspace yang menggunakan Enterprise Frontier Safeguards selalu memiliki Anthropic Human Review nonaktif. Di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS, menggunakan Enterprise Frontier Safeguards adalah satu-satunya cara untuk menonaktifkannya.
 
-Anda dapat memberlakukan pengaturan Anthropic Human Review di seluruh workspace baru Anda dengan [menetapkan kebijakan workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#set-organization-defaults) di halaman [Retensi data](https://platform.claude.com/settings/privacy) organisasi Anda.
+Anda dapat memberlakukan pengaturan Anthropic Human Review di seluruh workspace baru Anda dengan [menetapkan kebijakan workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#set-organization-defaults) di halaman [Retensi data](https://platform.claude.com/data-controls/retention) organisasi Anda.
 
 Untuk informasi lebih lanjut, lihat [Menyiapkan Enterprise Frontier Safeguards di Claude Platform](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console), [Aktifkan EFS di Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws#turn-on-efs-for-a-workspace), atau [Aktifkan EFS di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed#turn-on-efs-for-a-workspace).
 
@@ -92,7 +92,7 @@ Berikut cara membaca respons tersebut:
 * **Sebuah event `anthropic_access`:** Seseorang di Anthropic melihat data Anda. [Kode alasan](https://platform.claude.com/docs/id/manage-claude/access-transparency#reason-codes) menjelaskan alasannya.
 * **Error 400, `Compliance API is not enabled for this organization`:** Compliance API nonaktif. Aktifkan dengan toggle **Compliance API**, tunggu sekitar 1 menit, lalu kirim ulang permintaan Activity Feed.
 
-Untuk mengaktifkan Compliance API, gunakan toggle **Compliance API** di halaman [Compliance](https://platform.claude.com/settings/security) di Claude Console. Principal IAM Anda memerlukan action `aws-external-anthropic:UpdateComplianceSettings` pada `Resource: "*"`. Policy `AnthropicFullAccess` mencakup action ini.
+Untuk mengaktifkan Compliance API, gunakan toggle **Compliance API** di halaman [Compliance](https://platform.claude.com/data-controls/compliance) di Claude Console. Principal IAM Anda memerlukan action `aws-external-anthropic:UpdateComplianceSettings` pada `Resource: "*"`. Policy `AnthropicFullAccess` mencakup action ini.
 
 ## Langkah selanjutnya
 

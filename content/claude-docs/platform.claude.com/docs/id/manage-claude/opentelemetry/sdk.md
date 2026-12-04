@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 2c64a379ea3483a6c74b6b91abd8f400572f3161a0058eb29f0a6422a0a38c69
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: b5331259c42d09be9cc7f96358c94f95de13d13290466366d71ca8c7ee996171
 ---
 
 ---
@@ -109,7 +109,7 @@ Instal atau tingkatkan ke versi terbaru Anthropic SDK:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.16.0")
+        implementation("com.anthropic:anthropic-java:3.17.0")
         ```
       </Tab>
 
@@ -118,7 +118,7 @@ Instal atau tingkatkan ke versi terbaru Anthropic SDK:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.16.0</version>
+            <version>3.17.0</version>
         </dependency>
         ```
       </Tab>

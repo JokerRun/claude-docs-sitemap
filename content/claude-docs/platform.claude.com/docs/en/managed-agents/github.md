@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/github
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: da829f5e6696c05699571ca10708f2677de2d94da2b80b6b27b2e0f649ccc91c
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 2577a922736a2fbfc75bcabb5d084e6fa52ca2cff7a189283a943f63fe66c04e
 ---
 
 ---
@@ -315,6 +315,32 @@ First, create an agent that declares the GitHub MCP server. The agent definition
       }
     ]
   )
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "code_reviewer" {
+    name  = "Code Reviewer"
+    model = { id = "claude-opus-5-5" }
+    mcp_servers = [
+      { url = { name = "github", url = "https://api.githubcopilot.com/mcp/" } },
+    ]
+    tools = [
+      {
+        agent_toolset_20260401 = {
+          configs = [
+            { web_search = { enabled = false } },
+            { web_fetch = { enabled = false } },
+          ]
+        }
+      },
+      {
+        mcp_toolset = {
+          mcp_server_name = "github"
+        }
+      },
+    ]
+    system = "You are a code review assistant with access to GitHub."
+  }
   ```
 </CodeGroup>
 

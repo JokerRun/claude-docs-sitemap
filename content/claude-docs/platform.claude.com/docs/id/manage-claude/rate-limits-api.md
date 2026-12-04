@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/rate-limits-api
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 4a635386dc054446164b7f7ba98464e62c4abc0eb8739d761b0b0b0f6f4aa121
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 26cc9f24f8553ba552373f9af72b776aad48d4d7a0a10d54f88a80eba7dc83a4
 ---
 
 ---
@@ -17,7 +17,7 @@ description: Baca batas laju API organisasi Anda secara terprogram dan atur bata
 
 Jika perusahaan Anda memiliki organisasi Claude Console, Anda dapat menggunakan Admin API dengan organisasi tersebut; lihat halaman [Kunci dan token Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys). Akun Console individu harus terlebih dahulu menyiapkan organisasi di halaman [Pengaturan organisasi](https://platform.claude.com/settings/organization) (`platform.claude.com/settings/organization`) di Claude Console.
 
-Rate Limits API menyediakan akses terprogram ke “rate limit” (batas laju) yang dikonfigurasi untuk organisasi Anda dan workspace-nya. Ini adalah informasi yang sama dengan yang ditampilkan di [halaman Batas laju di Claude Console](https://platform.claude.com/usage/limits). Anda juga dapat menggunakannya untuk mengatur dan menghapus batas laju sebuah workspace.
+Rate Limits API menyediakan akses terprogram ke “rate limit” (batas laju) yang dikonfigurasi untuk organisasi Anda dan workspace-nya. Ini adalah informasi yang sama dengan yang ditampilkan di [halaman Batas laju di Claude Console](https://platform.claude.com/spending/rate-limits). Anda juga dapat menggunakannya untuk mengatur dan menghapus batas laju sebuah workspace.
 
 Gunakan API ini untuk:
 
@@ -1409,7 +1409,7 @@ Secara default, respons workspace hanya mencantumkan override, sehingga grup yan
 
 ### Bisakah Anda memperbarui batas laju dengan API ini?
 
-**Untuk workspace:** Ya. Endpoint [Atur Batas Laju Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/rate_limits/update) mengatur atau menghapus override workspace untuk satu grup batas laju. Berikan `id` tingkat atas dari entri yang sesuai dalam [respons endpoint organisasi](https://platform.claude.com/docs/id/manage-claude/rate-limits-api#list-all-organization-rate-limits) sebagai `rate_limit_id`, bukan `id` `rlg_` di dalam `group`-nya. Nilai yang lebih rendah antara override workspace dan batas tingkat organisasi yang berlaku, dan perubahan berlaku dalam waktu sekitar satu jam. Untuk badan permintaan dan contohnya, lihat [Mengatur batas laju workspace](https://platform.claude.com/docs/id/manage-claude/rate-limits-api#set-workspace-rate-limits). Anda juga dapat mengatur batas laju workspace di [halaman Batas laju di Claude Console](https://platform.claude.com/usage/limits): pilih workspace dari menu dropdown **Ruang kerja**, lalu klik **Edit** di samping sebuah model.
+**Untuk workspace:** Ya. Endpoint [Atur Batas Laju Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/rate_limits/update) mengatur atau menghapus override workspace untuk satu grup batas laju. Berikan `id` tingkat atas dari entri yang sesuai dalam [respons endpoint organisasi](https://platform.claude.com/docs/id/manage-claude/rate-limits-api#list-all-organization-rate-limits) sebagai `rate_limit_id`, bukan `id` `rlg_` di dalam `group`-nya. Nilai yang lebih rendah antara override workspace dan batas tingkat organisasi yang berlaku, dan perubahan berlaku dalam waktu sekitar satu jam. Untuk badan permintaan dan contohnya, lihat [Mengatur batas laju workspace](https://platform.claude.com/docs/id/manage-claude/rate-limits-api#set-workspace-rate-limits). Anda juga dapat mengatur batas laju workspace di [halaman Batas laju di Claude Console](https://platform.claude.com/spending/rate-limits): pilih workspace dari menu dropdown **Ruang kerja**, lalu klik **Edit** di samping sebuah model.
 
 **Untuk organisasi:** Tidak. Untuk meminta batas yang lebih tinggi, lihat [Meminta batas yang lebih tinggi](https://platform.claude.com/docs/id/api/rate-limits#requesting-higher-limits).
 

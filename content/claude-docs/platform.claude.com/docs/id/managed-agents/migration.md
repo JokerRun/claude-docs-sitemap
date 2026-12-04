@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/migration
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 828f51051f00a1d121268405079005c6f2d9fafdf8846d028f3ae125d827fdbc
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 8534818aa32e7f5949e71ef5e1cbd5b963d5ade0cbc132ced5a1e1f8480b9e6d
 ---
 
 ---
@@ -1372,6 +1372,17 @@ Ketika model Claude baru dirilis, migrasi integrasi Claude Managed Agents biasan
     version: agent.version,
     model: "claude-opus-5-5"
   )
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "task_runner" {
+    name  = "Task Runner"
+    model = { id = "claude-opus-5-5" } # change this, then terraform apply
+    tools = [
+      { agent_toolset_20260401 = {} },
+    ]
+    system = "You are a task automation agent. Complete the task you are given end to end."
+  }
   ```
 </CodeGroup>
 

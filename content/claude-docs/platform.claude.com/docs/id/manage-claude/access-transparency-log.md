@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/access-transparency-log
-fetched_at: 2026-11-22T02:13:35.406200Z
-sha256: ce929387bfb8464e9341b3f5b7a63ea6b1ea39dcbea7578336c29326d8ecca9b
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 36c605995b153eff02792c9b92c97df809e30c4037677058b8af8c6f48b6e591
 ---
 
 ---
@@ -101,7 +101,7 @@ Setiap permintaan membaca tepat satu log organisasi:
 * Kunci tingkat organisasi induk harus menyertakan `organization_id`, yang menyebutkan satu organisasi anak.
 * `organization_id` menerima ID bertag `org_...` atau UUID organisasi.
 
-`404` berarti tidak ada log yang dapat dibaca oleh kunci ini. Organisasi di luar scope kunci, organisasi yang tidak ada, dan organisasi yang lognya belum dibuat sengaja dibuat tidak dapat dibedakan. Log organisasi yang sejak itu berhenti menggunakan Access Transparency tidak termasuk kasus ini: log tersebut tetap disajikan.
+Dengan kunci yang valid, `404` dapat berarti tidak ada log yang dapat dibaca oleh kunci ini. Organisasi di luar scope kunci, organisasi yang tidak ada, dan organisasi yang lognya belum dibuat sengaja dibuat tidak dapat dibedakan. Log organisasi yang sejak itu berhenti menggunakan Access Transparency tidak termasuk kasus ini: log tersebut tetap disajikan.
 
 ### Error
 
@@ -109,11 +109,11 @@ Error menggunakan envelope error JSON standar Compliance API di setiap endpoint,
 
 | Status | Arti pada permukaan ini |
 | ----- | ----- |
-| `400` | `organization_id` salah format atau dihilangkan saat menggunakan kunci organisasi induk, Compliance API tidak diaktifkan, parameter query tidak dikenal, atau validasi per-endpoint gagal |
-| `401` | Kunci API tidak ada atau tidak valid |
+| `400` | Salah satu dari hal berikut benar. Nilai `anthropic-version` kosong atau bukan versi yang tersedia. `organization_id` salah format, atau dihilangkan saat menggunakan kunci organisasi induk. Compliance API tidak diaktifkan. Parameter query tidak dikenal. Salah satu parameter milik endpoint itu sendiri tidak valid |
+| `401` | Kunci tidak valid, dinonaktifkan, atau kedaluwarsa. Lihat [401 Unauthorized](https://platform.claude.com/docs/id/manage-claude/compliance-errors#401-unauthorized) |
 | `403` | Kunci tidak memiliki scope yang diperlukan |
-| `404` | Tidak ada log yang dapat dibaca oleh kunci ini, atau kasus per-endpoint “tidak tercakup” dan “di luar pohon” |
-| `429` | Terkena batas laju. Endpoint ini berbagi [batas laju](https://platform.claude.com/docs/id/manage-claude/compliance-api) per-organisasi-induk milik Compliance API. Patuhi `retry-after` |
+| `404` | Tidak ada kunci yang dikirim, atau kunci bukan Compliance Access Key atau kunci Admin API ([Permintaan tidak terautentikasi](https://platform.claude.com/docs/id/manage-claude/compliance-errors#request-not-authenticated)). Dengan kunci yang valid, tidak ada log yang dapat dibaca olehnya, atau posisi yang diminta tidak tersedia |
+| `429` | Terkena batas laju. Endpoint ini berbagi [batas laju](https://platform.claude.com/docs/id/manage-claude/compliance-api) Compliance API untuk setiap organisasi induk. Patuhi `retry-after` |
 | `503` | Log untuk sementara tidak tersedia. Coba lagi dengan backoff |
 
 ### Caching
@@ -522,7 +522,7 @@ Bukti terkuat yang dapat Anda miliki adalah catatan Anda sendiri tentang apa yan
   </Accordion>
 
   <Accordion title="Bisakah saya menghitung bukti sendiri alih-alih memanggil endpoint bukti?">
-    Ya. Hash tile adalah antarmuka utama, dan klien tlog-tiles yang mendukung kunci note ECDSA dapat menghitung bukti inklusi dan bukti konsistensi darinya. Endpoint bukti hanyalah kemudahan. Klien generik memerlukan wrapper tipis untuk mengirim header `x-api-key` dan, untuk kunci organisasi induk, parameter `organization_id`.
+    Ya. Hash tile adalah antarmuka utama, dan klien tlog-tiles yang mendukung kunci note ECDSA dapat menghitung bukti inklusi dan bukti konsistensi darinya. Endpoint bukti hanyalah kemudahan. Klien generik memerlukan wrapper tipis untuk mengirim header `x-api-key` dan `anthropic-version` dan, untuk kunci organisasi induk, parameter `organization_id`.
   </Accordion>
 
   <Accordion title="Bagaimana jika organisasi saya berhenti menggunakan Access Transparency?">

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/batch-processing
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 09e77d6f5032d146c1e23f9617910ce69e204ab7650ee65b39ceeaf40863ba20
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: c314a5f7ddf57a186673c1cf55ff2ed449bbf271417e3750ab07d5b706d7b88a
 ---
 
 ---
@@ -475,7 +475,7 @@ Ketika batch pertama kali dibuat, respons memiliki status pemrosesan `in_progres
 
 ### Melacak batch Anda
 
-Field [`processing_status`](https://platform.claude.com/docs/id/api/messages/batches/retrieve#message_batch.processing_status) pada Message Batch menunjukkan tahap pemrosesan batch tersebut. Statusnya dimulai sebagai `in_progress`, lalu diperbarui menjadi `ended` setelah semua permintaan dalam batch selesai diproses dan hasilnya siap. Anda dapat memantau status batch Anda dengan mengunjungi [Console](https://platform.claude.com/settings/workspaces/default/batches), atau menggunakan endpoint pengambilan.
+Field [`processing_status`](https://platform.claude.com/docs/id/api/messages/batches/retrieve#message_batch.processing_status) pada Message Batch menunjukkan tahap pemrosesan batch tersebut. Statusnya dimulai sebagai `in_progress`, lalu diperbarui menjadi `ended` setelah semua permintaan dalam batch selesai diproses dan hasilnya siap. Anda dapat memantau status batch Anda dengan mengunjungi [Console](https://platform.claude.com/workspaces/default/messages/batches), atau menggunakan endpoint pengambilan.
 
 (See the `messages/batches/retrieve` method in [the API reference](https://platform.claude.com/docs/id/api/messages/batches/retrieve).)
 

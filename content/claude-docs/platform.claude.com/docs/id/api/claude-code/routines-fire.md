@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/claude-code/routines-fire
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 8e685e7746d4c21a91cd7dd5a397f02926ddb8df88aaf0ff7a79bae9a5162565
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: dbffc093501b112eee3dea480370dab38ffc8ffa9c2147a21ed567e11e1b8907
 ---
 
 ---
@@ -19,7 +19,7 @@ description: Mulai sesi routine Claude Code sesuai permintaan dengan mengirim pe
 
 Endpoint ini adalah titik masuk HTTP. Mengirim POST ke endpoint ini memulai eksekusi baru dari routine yang sudah ada dan mengembalikan ID sesi serta URL yang dihasilkan. Pemanggil yang umum adalah sistem peringatan, pipeline CI, dan alat internal yang perlu memulai sesi Claude Code secara terprogram.
 
-Memanggil endpoint ini memerlukan akun claude.ai dengan paket Pro, Max, Ultra, Team, atau Enterprise yang telah mengaktifkan [Claude Code di web](https://code.claude.com/docs/id/claude-code-on-the-web). Lakukan autentikasi dengan “bearer token” (token pembawa) per routine yang dibuat di UI web Claude Code, bukan dengan kunci API Claude.
+Memanggil endpoint ini memerlukan akun claude.ai dengan paket Pro, Max, Ultra, Team, atau Enterprise yang telah mengaktifkan [Claude Code di web](https://code.claude.com/docs/id/claude-code-on-the-web). Lakukan autentikasi dengan “bearer token” (token pembawa) per routine yang dibuat di UI web Claude Code, bukan dengan kredensial Claude Platform.
 
 ## Perbedaan dari Claude Platform
 
@@ -27,8 +27,8 @@ Endpoint pemicu routine termasuk dalam permukaan produk Claude Code, yang berbed
 
 | Aspek | Endpoint ini | API Claude Platform |
 | ----- | ----- | ----- |
-| Autentikasi | `Authorization: Bearer` dengan token per-routine (`sk-ant-oat01-...`) yang dibuat di [claude.ai/code/routines](https://claude.ai/code/routines) | Kunci API Claude dari Claude Console, dikirim sebagai `Authorization: Bearer` |
-| Cakupan token | Hanya satu routine; tanpa akses baca | Tingkat workspace |
+| Autentikasi | `Authorization: Bearer` dengan token per-routine (`sk-ant-oat01-...`) yang dibuat di [claude.ai/code/routines](https://claude.ai/code/routines) | [Token akses atau kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/authentication), dikirim sebagai `Authorization: Bearer` |
+| Cakupan token | Hanya satu routine; tanpa akses baca | Workspace atau organisasi |
 | Dukungan SDK | Tidak ada | Tersedia di semua [SDK klien](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) |
 | Penagihan | Penggunaan langganan Claude Code di claude.ai | Penggunaan Claude Platform |
 | Namespace path | `/v1/claude_code/...` | `/v1/...` |
@@ -72,7 +72,7 @@ curl -X POST https://api.anthropic.com/v1/claude_code/routines/$ROUTINE_ID/fire 
       -d "{\"text\": \"CI failed: $GITHUB_WORKFLOW run $GITHUB_RUN_ID on $GITHUB_REF\"}"
 ```
 
-Permintaan kembali setelah sesi dibuat. Permintaan ini tidak melakukan streaming output sesi atau menunggu sesi selesai.
+Permintaan mengembalikan respons setelah sesi dibuat. Permintaan ini tidak melakukan streaming output sesi atau menunggu sesi selesai.
 
 ### Header
 
@@ -137,7 +137,7 @@ Error menggunakan [amplop error](https://platform.claude.com/docs/id/api/errors)
 | 403 | `permission_error` | Akun atau organisasi tidak memiliki akses ke endpoint ini. |
 | 404 | `not_found_error` | Routine tidak ada. |
 | 429 | `rate_limit_error` | Batas pemicuan per jam untuk routine atau akun telah tercapai. Respons menyertakan header `Retry-After` yang menunjukkan kapan jendela waktu direset. |
-| 500 | `api_error` | Terjadi error server yang tidak terduga. Coba lagi dengan exponential backoff. Jika error terus terjadi, hubungi dukungan dengan menyertakan ID permintaan. |
+| 500 | `api_error` | Terjadi error server yang tidak terduga. Coba lagi dengan “exponential backoff” (jeda yang bertambah secara eksponensial); jika error terus terjadi, hubungi dukungan dengan menyertakan ID permintaan. |
 | 503 | `overloaded_error` | Layanan sedang kelebihan beban untuk sementara. Coba lagi setelah jeda singkat. Claude Platform mengembalikan 529 untuk tipe error ini, sedangkan endpoint ini mengembalikan 503. |
 
 ## Autentikasi
@@ -158,7 +158,7 @@ Untuk mempelajari bagaimana penggunaan routine berinteraksi dengan batas langgan
 
 ## Dukungan SDK
 
-Endpoint ini tidak tersedia di SDK Anthropic. Model tokennya berbeda dari autentikasi kunci API, dan pemanggil yang umum seperti job CI dan webhook peringatan mengirim permintaan secara langsung.
+Endpoint ini tidak tersedia di SDK. Model tokennya berbeda dari autentikasi Claude Platform, dan pemanggil yang umum seperti job CI dan webhook peringatan mengirim permintaan secara langsung.
 
 ## Lihat juga
 

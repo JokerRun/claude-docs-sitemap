@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/environments
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: b08726c2432f7acb1934160a1f5ae4214d45d51c315fe81e144a6ca7c98dfbff
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 4e3fe77685bbb56cedf02eaffeb843f160b0a92bcc497987072c65ee05260ec0
 ---
 
 ---
@@ -178,6 +178,21 @@ Halaman ini membahas environment `type: cloud`. Untuk menjalankan sandbox di inf
   )
 
   puts "Environment ID: #{environment.id}"
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_environment" "python_dev" {
+    name = "python-dev"
+    config = {
+      cloud = {
+        networking = {
+          limited = {
+            allow_package_managers = true
+          }
+        }
+      }
+    }
+  }
   ```
 </CodeGroup>
 
@@ -427,6 +442,25 @@ Field `packages` (csharp, go: `Packages`) menginstal paket ke dalam sandbox sebe
     }
   )
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_environment" "data_analysis" {
+    name = "data-analysis"
+    config = {
+      cloud = {
+        packages = {
+          pip = ["pandas", "numpy", "scikit-learn"]
+          npm = ["express"]
+        }
+        networking = {
+          limited = {
+            allow_package_managers = true
+          }
+        }
+      }
+    }
+  }
+  ```
 </CodeGroup>
 
 Manajer paket yang didukung:
@@ -611,6 +645,23 @@ Contoh berikut membuat environment dengan jaringan `limited`:
       }
     }
   )
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_environment" "api_access" {
+    name = "api-access"
+    config = {
+      cloud = {
+        networking = {
+          limited = {
+            allowed_hosts          = ["api.example.com"]
+            allow_mcp_servers      = true
+            allow_package_managers = true
+          }
+        }
+      }
+    }
+  }
   ```
 </CodeGroup>
 

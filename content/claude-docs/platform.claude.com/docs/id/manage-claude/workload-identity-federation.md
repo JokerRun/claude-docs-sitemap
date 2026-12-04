@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/workload-identity-federation
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 7b27c85a5618fa59c0012c65c93d63addf2833c45f47151fae501e63a286498a
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 0a7673397c49156df2bcb5b74713913fd7ab787e4d52b844182e2b119d40b065
 ---
 
 ---
@@ -70,7 +70,7 @@ Wizard **Hubungkan beban kerja** membuat ketiga sumber daya (issuer, akun layana
 
 <Steps>
   <Step title="Buka Hubungkan beban kerja">
-    Di Claude Console, buka halaman [Identitas beban kerja](https://platform.claude.com/settings/workload-identity-federation) (`platform.claude.com/settings/workload-identity-federation`) dan pilih **Hubungkan beban kerja**.
+    Di Claude Console, buka halaman [Identitas beban kerja](https://platform.claude.com/keys/workload-identity) (`platform.claude.com/keys/workload-identity`) dan pilih **Hubungkan beban kerja**.
   </Step>
 
   <Step title="Pilih penyedia Anda">
@@ -370,7 +370,7 @@ Untuk mengalihkan workload yang ada dari kunci API statis ke federasi tanpa down
 1. **Konfigurasikan federasi secara paralel.** Selesaikan langkah-langkah di [Menyiapkan federasi](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#set-up-federation) dan pastikan aturan federasi cocok dengan token workload Anda. Biarkan `ANTHROPIC_API_KEY` yang ada tetap di tempatnya untuk saat ini.
 2. **Periksa kredensial mana yang menang.** Jalankan `ant auth status` dari dalam workload (atau periksa log debug SDK). Karena `ANTHROPIC_API_KEY` berada di atas tingkat federasi dalam rantai prioritas, kunci API masih menang pada tahap ini.
 3. **Hapus pengaturan `ANTHROPIC_API_KEY` di semua tempat ia diinjeksikan.** Hapus dari rahasia CI, lingkungan container, dan profil shell (lihat peringatan sebelumnya). Jalankan ulang `ant auth status` dan pastikan sumber federasi kini yang digunakan.
-4. **Hapus kunci API.** Setelah workload berjalan dengan token terfederasi, hapus kunci tersebut di halaman [Kunci API](https://platform.claude.com/settings/keys) (`platform.claude.com/settings/keys`) di Claude Console.
+4. **Hapus kunci API.** Setelah workload berjalan dengan token terfederasi, hapus kunci tersebut di halaman [Kunci API](https://platform.claude.com/keys/api-keys) (`platform.claude.com/keys/api-keys`) di Claude Console.
 
 ## Masa berlaku dan pembaruan token
 
@@ -383,7 +383,7 @@ SDK menyimpan token dalam cache dan memperbaruinya dengan jadwal dua tingkat:
 
 Karena SDK membaca ulang `ANTHROPIC_IDENTITY_TOKEN_FILE` pada setiap pertukaran, SDK secara otomatis mengambil token terproyeksi yang telah dirotasi (token service-account Kubernetes, misalnya, dirotasi jauh sebelum `exp`-nya).
 
-Secara default, token identitas yang membawa klaim `jti` hanya dapat digunakan sekali. Setiap pertukaran harus menyajikan JWT yang belum pernah ditukar sebelumnya. Menyajikan JWT yang sama lagi akan gagal dengan alasan `jti_reused` di [halaman riwayat autentikasi](https://platform.claude.com/settings/workload-identity-federation?tab=history) di Claude Console. Jika workload Anda mengambil tokennya sendiri dari penyedia identitas Anda, buat JWT baru untuk setiap pertukaran alih-alih menggunakan ulang yang ada di cache. Loop percobaan ulang adalah penyebab umum penggunaan ulang. SDK membaca ulang `ANTHROPIC_IDENTITY_TOKEN_FILE` pada setiap pertukaran, sehingga file harus berisi token baru sebelum setiap pembaruan. Pembaruan yang membaca ulang token yang belum dirotasi gagal dengan cara yang sama, begitu pula proses yang dimulai ulang yang menyajikan token yang sudah ditukar. Merotasi token jauh di dalam masa berlaku token yang dicetak akan menjaga file tetap mendahului jadwal pembaruan. Jika sumber token Anda tidak dapat merotasi token sesering itu, Anda dapat menonaktifkan `check_jti` untuk penerbit tersebut sebagai upaya terakhir. Ini menghapus perlindungan replay untuk setiap aturan pada penerbit tersebut. Lihat [Verifikasi JWT](https://platform.claude.com/docs/id/manage-claude/wif-reference#jwt-verification) untuk detailnya.
+Secara default, token identitas yang membawa klaim `jti` hanya dapat digunakan sekali. Setiap pertukaran harus menyajikan JWT yang belum pernah ditukar sebelumnya. Menyajikan JWT yang sama lagi akan gagal dengan alasan `jti_reused` di [halaman riwayat autentikasi](https://platform.claude.com/keys/workload-identity?tab=history) di Claude Console. Jika workload Anda mengambil tokennya sendiri dari penyedia identitas Anda, buat JWT baru untuk setiap pertukaran alih-alih menggunakan ulang yang ada di cache. Loop percobaan ulang adalah penyebab umum penggunaan ulang. SDK membaca ulang `ANTHROPIC_IDENTITY_TOKEN_FILE` pada setiap pertukaran, sehingga file harus berisi token baru sebelum setiap pembaruan. Pembaruan yang membaca ulang token yang belum dirotasi gagal dengan cara yang sama, begitu pula proses yang dimulai ulang yang menyajikan token yang sudah ditukar. Merotasi token jauh di dalam masa berlaku token yang dicetak akan menjaga file tetap mendahului jadwal pembaruan. Jika sumber token Anda tidak dapat merotasi token sesering itu, Anda dapat menonaktifkan `check_jti` untuk penerbit tersebut sebagai upaya terakhir. Ini menghapus perlindungan replay untuk setiap aturan pada penerbit tersebut. Lihat [Verifikasi JWT](https://platform.claude.com/docs/id/manage-claude/wif-reference#jwt-verification) untuk detailnya.
 
 ## Penyedia identitas
 

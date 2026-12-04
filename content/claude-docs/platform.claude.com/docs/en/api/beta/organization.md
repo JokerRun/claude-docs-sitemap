@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: cd55d908116a3246f248bfe4bb362bb6a73ba89c420c0de4d1862755a1a1c222
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 4f884749712940267e2a997a3b6f339a7b9060654a3f81157c83ea49eb874a4e
 ---
 
 ---
@@ -459,7 +459,7 @@ curl https://api.anthropic.com/v1/organizations/api_keys \
 
 **GET** `/v1/organizations/api_keys/{api_key_id}`
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](https://platform.claude.com/settings/keys) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](https://platform.claude.com/keys/api-keys) in the Claude Console.
 
 #### Path parameters
 

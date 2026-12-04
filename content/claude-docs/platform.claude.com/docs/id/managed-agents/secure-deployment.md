@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/secure-deployment
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 9148eed09afa7dd81480a8b94d2af0e6f5cf5334cff50cdb9d861f7d9300e4c6
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 867792291fd4abd426a617be19fc2f395736de772a4c9db7f3e4f581735f0b97
 ---
 
 ---
@@ -57,7 +57,7 @@ Panduan ini mencantumkan pengaturan yang membatasi apa yang dapat dijangkau dan 
 | [Berikan agen set alat terkecil](https://platform.claude.com/docs/id/managed-agents/secure-deployment#give-the-agent-the-smallest-tool-set) | `default_config.enabled` (java, php: `defaultConfig.enabled`; csharp, go: `DefaultConfig.Enabled`) pada toolset agen | `false`, lalu aktifkan alat yang dibutuhkan agen |
 | [Jauhkan input tidak tepercaya dari alat yang kuat](https://platform.claude.com/docs/id/managed-agents/secure-deployment#keep-untrusted-input-away-from-powerful-tools) | Alat dan kredensial mana yang dimiliki agen saat membaca input tidak tepercaya | Tidak ada agen pembaca input tidak tepercaya yang memiliki alat dengan `always_allow` yang menulis file, menjalankan perintah, atau mengubah catatan |
 | [Tetapkan batas dan cara untuk menghentikan](https://platform.claude.com/docs/id/managed-agents/secure-deployment#set-limits-and-a-way-to-stop) | `budget` (csharp, go: `Budget`) pada setiap sesi dan deployment | Batas yang disesuaikan dengan perkiraan biaya satu kali eksekusi |
-| [Batasi tempat kunci Claude API Anda dapat digunakan](https://platform.claude.com/docs/id/managed-agents/secure-deployment#limit-where-your-claude-api-keys-work) | Allowlist IP organisasi Anda, yang membatasi dari mana permintaan Anda dapat berasal | Opsional. Cocok jika permintaan Anda berasal dari alamat IP publik tetap yang Anda kendalikan. Tambahkan setiap jaringan terlebih dahulu, karena jaringan yang tidak Anda cantumkan akan kehilangan akses ke endpoint yang dicakup dan Claude Console |
+| [Batasi alamat IP asal permintaan Anda](https://platform.claude.com/docs/id/managed-agents/secure-deployment#limit-the-ip-addresses-your-requests-can-come-from) | Allowlist IP organisasi Anda, yang disiapkan oleh admin organisasi | Opsional. Pertimbangkan jika Anda menggunakan [Claude API pihak pertama](https://platform.claude.com/docs/id/api/overview#claude-api-vs-cloud-platforms) dan permintaan organisasi Anda berasal dari alamat IP publik tetap yang Anda kendalikan. Alamat yang terlewat dapat kehilangan akses |
 | [Secara opsional, minta peninjau offline membaca setiap transkrip](https://platform.claude.com/docs/id/managed-agents/secure-deployment-monitoring#optionally-have-an-offline-reviewer-read-every-transcript) | Job tinjauan offline yang Anda jalankan untuk membaca event setiap sesi | Opsional. Peninjauan terjadwal atas setiap sesi yang menjadi idle atau dihentikan |
 | [Pantau sesi dan tinjau retensi](https://platform.claude.com/docs/id/managed-agents/secure-deployment-monitoring#monitor-sessions-and-review-retention) | Webhook dan penghapusan sesi | Peringatan saat sesi menjadi idle, mencapai anggarannya, atau dihentikan, serta pemeriksaan mengapa sesi menjadi idle. Simpan event yang ingin Anda pertahankan di log Anda sendiri, dan hapus sesi yang tidak lagi Anda perlukan |
 
@@ -878,11 +878,16 @@ Anggaran membatasi pengeluaran, tetapi tidak membatasi apa yang dilakukan agen s
 
 Lihat [Anggaran sesi](https://platform.claude.com/docs/id/managed-agents/budgets), [Operasi sesi](https://platform.claude.com/docs/id/managed-agents/session-operations#archiving-a-session), dan [Deployment terjadwal](https://platform.claude.com/docs/id/managed-agents/scheduled-deployments#managing-deployment-lifecycle).
 
-## Batasi tempat kunci Claude API Anda dapat digunakan
+## Batasi alamat IP asal permintaan Anda
 
-Jika permintaan Anda berasal dari alamat IP publik tetap yang Anda kendalikan, admin organisasi dapat mengaktifkan “IP allowlisting” ([allowlist IP](https://platform.claude.com/docs/id/manage-claude/ip-allowlist)), yang masih dalam versi beta. [Endpoint yang dicakup](https://platform.claude.com/docs/id/manage-claude/ip-allowlist#where-the-allowlist-applies), termasuk endpoint untuk agen, sesi, dan vault, kemudian menolak permintaan kunci API dan Workload Identity Federation dari alamat yang tidak tercantum. Hal ini membuat kunci yang bocor jauh lebih sulit digunakan.
+Pertimbangkan “IP allowlisting” ([allowlist IP](https://platform.claude.com/docs/id/manage-claude/ip-allowlist)), yang masih dalam versi beta, jika permintaan organisasi Anda berasal dari alamat IP publik tetap yang Anda kendalikan. Jika fitur ini aktif, [endpoint yang dicakup](https://platform.claude.com/docs/id/manage-claude/ip-allowlist#where-the-allowlist-applies), termasuk endpoint untuk agen, sesi, dan vault, menolak permintaan dari alamat yang tidak tercantum. Pada endpoint Managed Agents yang dicakup, hal ini mencakup permintaan dengan kunci API atau dengan token akses dari [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation). Hal ini membuat kunci atau token yang bocor jauh lebih sulit digunakan pada endpoint tersebut.
 
-Allowlist mencakup seluruh organisasi Anda dan Claude Console, sehingga admin harus terlebih dahulu [menambahkan setiap jaringan yang digunakan organisasi Anda](https://platform.claude.com/docs/id/manage-claude/ip-allowlist#avoid-locking-yourself-out). Yang berikut ini mudah terlewat:
+Allowlist berlaku untuk seluruh organisasi Anda, sehingga alamat yang tidak dicantumkan akan kehilangan akses ke endpoint yang dicakup dan Claude Console. Untuk [menghindari terkunci](https://platform.claude.com/docs/id/manage-claude/ip-allowlist#avoid-locking-yourself-out), ikuti langkah-langkah berikut:
+
+1. Kumpulkan alamat atau rentang IPv4 dan IPv6 publik tempat lalu lintas keluar, untuk setiap jaringan yang digunakan organisasi Anda. Alamat rumah dan seluler dapat berubah tanpa pemberitahuan.
+2. Minta admin organisasi [menambahkan semuanya sebelum menyimpan allowlist](https://platform.claude.com/docs/id/manage-claude/ip-allowlist#turn-on-the-allowlist).
+
+Pada langkah 1, alamat-alamat berikut mudah terlewat:
 
 | Tambahkan alamat dari | Jika tidak dicantumkan |
 | ----- | ----- |
@@ -894,7 +899,7 @@ Perhatikan poin-poin berikut:
 
 * **Agen:** Allowlist mencakup permintaan Anda, bukan agen itu sendiri. Sesi dalam environment cloud tidak memiliki alamat yang dapat ditambahkan, bahkan ketika sesi tersebut dimulai oleh deployment terjadwal. Anda tetap perlu [membatasi jaringan](https://platform.claude.com/docs/id/managed-agents/secure-deployment#limit-the-network).
 * **Kunci di sandbox:** Jangan mengandalkan allowlist untuk membatasi agen yang memegang kunci Claude API atau token akses Claude API. [Jauhkan keduanya dari agen](https://platform.claude.com/docs/id/managed-agents/secure-deployment#keep-credentials-in-vaults), bahkan jika disimpan di vault.
-* **Platform:** Allowlist IP tidak tersedia di Claude Models on Google Cloud (Anthropic managed) atau Claude Platform on AWS.
+* **Platform:** Untuk Managed Agents, allowlist IP hanya berfungsi di [Claude API pihak pertama](https://platform.claude.com/docs/id/api/overview#claude-api-vs-cloud-platforms).
 
 Lihat [Keterbatasan allowlist IP](https://platform.claude.com/docs/id/manage-claude/ip-allowlist#limitations).
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/sessions
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 967089c63413ba0a72affe209eea5433906c44f2e73ffb9b5647828d4494e5f5
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 0902a0dbab5be8a9837ea07de4b73b0996e347c4ad7f9d1137e5f4ab00ef499c
 ---
 
 > ## Documentation Index
@@ -166,7 +166,7 @@ async def main():
 
     try:
         async for message in query(
-            prompt="Analyze the auth module and suggest improvements",
+            prompt="Analyze the auth module and suggest how to refactor it to use JWT",
             options=ClaudeAgentOptions(
                 allowed_tools=["Read", "Glob", "Grep"],
             ),
@@ -195,7 +195,7 @@ let sessionId: string | undefined;
 
 try {
   for await (const message of query({
-    prompt: "Analyze the auth module and suggest improvements",
+    prompt: "Analyze the auth module and suggest how to refactor it to use JWT",
     options: { allowedTools: ["Read", "Glob", "Grep"] }
   })) {
     if (message.type === "result") {

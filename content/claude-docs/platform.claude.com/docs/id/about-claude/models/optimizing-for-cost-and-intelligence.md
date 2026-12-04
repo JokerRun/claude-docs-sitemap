@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/models/optimizing-for-cost-and-intelligence
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: c5d8a7f96ebcbd77f785f29c8f5f3f67a7dc6493ca2ec0b47386f21ec6138dbb
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: b390148b073698e9b91a12e1c5eff314d3ebe4b2d17d75baf270d7e2b1119a12
 ---
 
 ---
@@ -64,7 +64,7 @@ Aktifkan [caching prompt](https://platform.claude.com/docs/id/build-with-claude/
 * Caching tidak menghentikan pengiriman ulang, tetapi setiap pengiriman ulang hanya berbiaya sekitar sepersepuluh (seperdua puluh pada Claude Opus 5.5 dan Claude Sonnet 5.5, seperempat puluh pada Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, dan Claude Mythos 5.1) dan diproses lebih cepat.
 * Prefiks ditagih dengan [tarif cache-read](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#pricing) alih-alih harga input, dan setiap giliran membayar tarif cache-write 1,25x hanya untuk bagian yang baru.
 
-[Thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads), dalam beta, menghentikan pengiriman ulang selama sebuah thread berlangsung, yaitu hingga 5 menit berlalu sejak permintaan terakhir pada thread tersebut. Thread menurunkan waktu hingga token pertama, bukan biaya: model tetap membaca seluruh percakapan, jadi tetap sertakan `cache_control` pada setiap permintaan. Thread tidak mendukung compaction sesuai permintaan atau sebagian besar pengeditan konteks. Di Claude API, Claude Platform on AWS, dan Claude di Microsoft Foundry, thread menerima satu bentuk compaction ambang batas (lihat [Fitur yang tidak didukung oleh thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#unsupported)).
+[Thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads), dalam beta, menghentikan pengiriman ulang selama sebuah thread berlangsung. Thread menurunkan waktu hingga token pertama, bukan biaya: model tetap membaca seluruh percakapan, jadi tetap sertakan `cache_control` pada setiap permintaan. Thread tidak mendukung compaction sesuai permintaan atau sebagian besar pengeditan konteks. Di Claude API, Claude Platform on AWS, dan Claude di Microsoft Foundry, thread menerima satu bentuk compaction ambang batas (lihat [Fitur yang tidak didukung oleh thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#unsupported)).
 
 **Seperti apa kondisi yang baik.**
 

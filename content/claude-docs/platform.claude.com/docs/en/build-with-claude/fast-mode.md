@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/fast-mode
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 97d8811f5b66d0fa79ad4e2aa63bc6a8317f700a733981a1340010d8a580cb65
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 3e06911b025310e02f7bad835149fad2e70ff073d1b7d65c0ba1d48303a8b6ff
 ---
 
 ---
@@ -234,7 +234,7 @@ The response includes headers that indicate your fast mode rate limit status:
 | `anthropic-fast-output-tokens-remaining` | Remaining fast mode output tokens |
 | `anthropic-fast-output-tokens-reset` | Time when the fast mode output token limit resets |
 
-To see your fast mode rate limits, go to the [Rate limits](https://platform.claude.com/usage/limits) page in the Claude Console.
+To see your fast mode rate limits, go to the [Rate limits](https://platform.claude.com/spending/rate-limits) page in the Claude Console.
 
 Fast mode also has its own [ramp limits](https://platform.claude.com/docs/en/api/rate-limits#ramp-limits). After a sharp increase in fast mode usage, requests can return a `429` error even while you’re under your fast mode rate limit.
 

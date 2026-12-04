@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/about-claude/pricing
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 8da6d0ec05a9edc167797b6f81cfdd220e07609aaeb41c341a40772f09a5a3d8
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 2ec9b952fd042b0036ff7201eda3d6276a5c963cdf828d335824aa65b6d7ee95
 ---
 
 ---
@@ -555,7 +555,7 @@ For enterprise customers with specific needs:
 * Dedicated support
 * Custom terms
 
-To discuss enterprise pricing options, email [sales@anthropic.com](mailto:sales@anthropic.com) or [contact sales from the Claude Console](https://platform.claude.com/usage/limits).
+To discuss enterprise pricing options, email [sales@anthropic.com](mailto:sales@anthropic.com) or [contact sales from the Claude Console](https://platform.claude.com/spending/rate-limits).
 
 ## Billing and payment
 
@@ -574,7 +574,7 @@ Tokens are pieces of text that models process. How many tokens the same text pro
 
 The Claude API has no free tier or self-serve trial, and new accounts don’t include free credits. To get started, do one of the following:
 
-* Buy credits on the [Billing](https://platform.claude.com/settings/billing) page (`platform.claude.com/settings/billing`) in the Claude Console. The minimum purchase is $5 USD.
+* Buy credits on the [Billing](https://platform.claude.com/spending/billing) page (`platform.claude.com/spending/billing`) in the Claude Console. The minimum purchase is $5 USD.
 * If you have a Claude Max, Ultra, or Team plan, claim the monthly API credits it includes. See [API credits for Max, Ultra, and Team plans](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers).
 * If you’re evaluating the Claude API for enterprise use, [contact sales](https://claude.com/contact-sales) about a trial.
 
@@ -584,6 +584,6 @@ Batch API and prompt caching discounts can be combined. For example, using both 
 
 ### What payment methods are accepted?
 
-Major credit cards are accepted for standard accounts. To buy credits or manage your payment methods, go to the [Billing](https://platform.claude.com/settings/billing) page (`platform.claude.com/settings/billing`) in the Claude Console. Enterprise customers can arrange invoicing and other payment methods.
+Major credit cards are accepted for standard accounts. To buy credits or manage your payment methods, go to the [Billing](https://platform.claude.com/spending/billing) page (`platform.claude.com/spending/billing`) in the Claude Console. Enterprise customers can arrange invoicing and other payment methods.
 
 For additional questions about pricing, contact [support@anthropic.com](mailto:support@anthropic.com).

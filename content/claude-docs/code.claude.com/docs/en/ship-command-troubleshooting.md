@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/ship-command-troubleshooting
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 9294616a45050ae17adbb7ff6c57dcc9e67e33f51a6c0b8037a45ab0ba17997e
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 55c5aba970236aed2b663f4185f67ba9a7dce981f7a24075547559f7550fa883
 ---
 
 > ## Documentation Index
@@ -15,7 +15,9 @@ sha256: 9294616a45050ae17adbb7ff6c57dcc9e67e33f51a6c0b8037a45ab0ba17997e
 
 [`/ship`](https://code.claude.com/docs/en/ship-command) is a Claude Code command that opens a GitHub pull request for your change and has Claude review it. Claude then keeps working on the pull request from your session. This ongoing work is called a watch. `/steward` starts a watch on a pull request that's already open.
 
-Find what happened in the first column, or search for words from the message that Claude Code printed:
+To find a message that Claude Code printed, search this page for its words.
+
+The following table lists problems with `/ship` and `/steward` and the section that covers each:
 
 | What happened | Go to |
 | :- | :- |
@@ -50,7 +52,7 @@ If you see `Skill "ship-local" is disabled via skillOverrides`, or the same mess
 
 ### /ship or /steward printed a message and didn't start
 
-Find the opening words of the message:
+This table lists messages that `/ship` or `/steward` prints without starting, by their opening words, and what to do:
 
 | Message | What to do |
 | :- | :- |
@@ -137,7 +139,7 @@ Check the pull request and your checkout first:
 | :- | :- |
 | On GitHub, the branch has no pull request, and `/steward` doesn't open one | See [/ship committed or pushed nothing](#%2Fship-committed-or-pushed-nothing) |
 | The pull request's branch isn't checked out in this session | Check it out |
-| The pull request carries one of [PR Steward](https://code.claude.com/docs/en/pr-steward.md)'s labels, such as `claude-pr-steward-watching` | To take over, remove the label and pull the branch, as Claude's message says |
+| The pull request has a [PR Steward](https://code.claude.com/docs/en/pr-steward.md) label, such as `claude-pr-steward-watching` | To take over the pull request, [stop PR Steward](https://code.claude.com/docs/en/pr-steward-pull-requests.md#start-or-stop-pr-steward-on-one-pull-request) and pull the branch |
 
 ### A session setting blocks a watch
 
@@ -177,7 +179,7 @@ A watch is Claude's ongoing work on your pull request, which starts after `/ship
 
 To start the watch again, type the command that the line gives, if it gives one. To check whether a watch is still running, type [`/tasks`](https://code.claude.com/docs/en/ship-command#check-whether-a-watch-is-running) at the Claude Code prompt while Claude is idle.
 
-Find the words that follow "because" in that line:
+Each reason in this table can follow "because" in the `Stopped watching` line:
 
 | Reason | What happened |
 | :- | :- |

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/model-deprecations
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 4f70d322fddf70b513526f2525b8c9461b9658486b46e124c8616da5a25e401c
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 542b77c0562e8d2bd44d4fd7f80aac55077f7e3e4f282ef47e354c058a808f48
 ---
 
 ---
@@ -46,7 +46,7 @@ Sebelum suatu model dipensiunkan, Anthropic mengumumkan pensiunnya di halaman in
 
 Untuk membantu mengidentifikasi penggunaan model yang dihentikan, Anda dapat mengakses audit penggunaan API Anda. Ikuti langkah-langkah berikut:
 
-1. Buka halaman [Penggunaan](https://platform.claude.com/usage) di Claude Console.
+1. Buka halaman [Penggunaan](https://platform.claude.com/spending/api-usage) di Claude Console.
 2. Klik **Ekspor**.
 3. Tinjau CSV yang diunduh untuk melihat penggunaan yang dirinci berdasarkan kunci API dan model.
 

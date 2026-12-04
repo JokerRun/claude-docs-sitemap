@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-review
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: efc5986bf01ff5dfdc399f8de299a05a76429c85228cba9bb95f2940f209dc33
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 5cb470b96b489fc675a2e262c99014f4f14c4bd2c0d6dcc7fca26dce05c9acf5
 ---
 
 > ## Documentation Index
@@ -105,7 +105,7 @@ A review reaches your repository through the Claude GitHub App that an Owner [in
 
 ## Compare ways to get a review
 
-To find the options open to you, check the **Who can use it** column against your plan and code host:
+The following table compares the ways to get a review by what starts one, where it runs, and who can use it:
 
 | Option | What starts a review | Where it runs | Who can use it |
 | :- | :- | :- | :- |

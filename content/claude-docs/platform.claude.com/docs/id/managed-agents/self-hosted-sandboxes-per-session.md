@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-per-session
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 31bdf3ae1e8ae023bbb1e6c575a9a5403b88f3d1c8cf59440a16b144fb9d01e1
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: a8f797ea4127e0edba81cdb470ccb78eadd2ebd4164a1ee7ae9b93b7d4a479b2
 ---
 
 ---
@@ -68,14 +68,18 @@ Chart ini berjalan di GKE, Amazon EKS, dan cluster lainnya. Siapkan hal-hal beri
 
 * **Di cluster:** Controller [Agent Sandbox](https://github.com/kubernetes-sigs/agent-sandbox) (di GKE, add-on Agent Sandbox), node yang menjalankan gVisor, dan plugin jaringan yang menerapkan NetworkPolicy.
 * **Di namespace Anda sendiri:** Label Pod Security Standard Restricted, Secret berisi ID environment dan [kunci environment](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes#run-your-first-session), serta sertifikat TLS dispatcher.
+* **Di GKE:** GKE 1.35, atau 1.36.3-gke.1767000 atau versi 1.36 yang lebih baru, serta [pengecualian pemeliharaan](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/maintenance-windows-and-exclusions#configuring_a_maintenance_exclusion) yang memblokir upgrade versi minor.
 
 [Panduan instalasi di GitHub](https://github.com/anthropics/anthropic-cli/blob/main/sandboxes/kubernetes/README.md) berisi langkah-langkah penyiapan untuk setiap jenis cluster. Panduan ini juga membahas upgrade dan rotasi kunci.
+
+Di GKE, sandbox dapat gagal setelah upgrade otomatis ke versi minor berikutnya. Pengecualian tersebut berlaku paling lama hingga akhir dukungan untuk versi minor cluster. Sebelum pengecualian berakhir, lakukan sendiri upgrade cluster dengan langkah-langkah di [Upgrading a GKE cluster](https://github.com/anthropics/anthropic-cli/blob/main/sandboxes/kubernetes/README.md#upgrading-a-gke-cluster) dalam panduan instalasi.
 
 Simpan pengaturan Anda sebagai `cma-values.yaml`. Instalasi akan gagal tanpa tiga pengaturan dalam file ini:
 
 <File filename="cma-values.yaml">
   ```yaml
   platform: gke             # or eks, or generic for any other cluster
+  # A GKE cluster on Cloud DNS or with NodeLocal DNSCache also needs a gke setting.
   egress:
     # The chart already blocks the private ranges. List your other addresses
     # that sandboxes must not reach.
@@ -86,14 +90,20 @@ Simpan pengaturan Anda sebagai `cma-values.yaml`. Instalasi akan gagal tanpa tig
   ```
 </File>
 
-Panduan instalasi mencantumkan pengaturan yang bergantung pada cluster Anda, seperti `gke.dns` di GKE Autopilot. Panduan ini juga menjelaskan kapan `egress.clusterIsPrivate: true` menggantikan `egress.clusterCIDRs`.
+Di GKE, penyiapan DNS cluster Anda menentukan apakah file ini juga memerlukan pengaturan `gke` tingkat atas. Cluster Autopilot memerlukannya, begitu pula cluster Standard baru secara default. Pada cluster Standard baru dengan penyiapan default, instalasi berhasil tanpanya, tetapi sandbox tidak dapat me-resolve nama host.
+
+* **Cloud DNS untuk GKE, dengan atau tanpa NodeLocal DNSCache:** `gke: {dns: cloudDns}`. Cluster Autopilot menggunakan Cloud DNS. Untuk cluster Standard, field **DNS provider** di halaman cluster di konsol Google Cloud menunjukkan penyedianya.
+* **kube-dns dengan [NodeLocal DNSCache](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/nodelocal-dns-cache):** `gke: {dns: nodeLocalCache, kubeDnsUpstreamIP: <address>}`. Untuk mencetak alamatnya, jalankan `kubectl -n kube-system get svc kube-dns-upstream -o jsonpath='{.spec.clusterIP}'`. Cluster Standard baru memiliki penyiapan ini secara default. Cluster kube-dns menjalankan cache tersebut jika `kubectl -n kube-system get pods` mencantumkan pod `node-local-dns`.
+* **kube-dns tanpa cache:** Pengaturan `gke` tidak diperlukan.
+
+Panduan instalasi mencantumkan pengaturan lain yang bergantung pada cluster Anda. Panduan ini juga menjelaskan kapan `egress.clusterIsPrivate: true` menggantikan `egress.clusterCIDRs`.
 
 Kemudian, instal chart:
 
 ```bash
 helm install cma \
   oci://us-docker.pkg.dev/anthropic-public-registry/sandboxes/charts/cma-sandboxes \
-  --version 0.1.0 \
+  --version 0.1.1 \
   --namespace cma \
   -f cma-values.yaml \
   --wait
@@ -130,7 +140,7 @@ Poller di host mengklaim pekerjaan dan memanggil skrip Anda sekali untuk setiap 
     <File filename="Dockerfile">
       ```dockerfile
       FROM your-base-image
-      ARG ANT_VERSION=2.15.0
+      ARG ANT_VERSION=2.16.0
       ARG TARGETARCH
       RUN ARCH=$([ "$TARGETARCH" = "arm64" ] && echo arm64 || echo amd64) && \
           curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${ANT_VERSION}/ant_${ANT_VERSION}_linux_${ARCH}.tar.gz" \

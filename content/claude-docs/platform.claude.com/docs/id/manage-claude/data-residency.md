@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/data-residency
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: ea7ddd3d1f511908f19ee6760ad701ce174ef477fe6c64cd15acd4d35fa37a11
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: d211e635c0af8c7e3477db927c492633bd5f2357fdc5a3dd99c52e483eb5e1a7
 ---
 
 ---
@@ -273,7 +273,7 @@ Pengaturan workspace juga mendukung pembatasan geografi inferensi yang tersedia:
 
 Untuk mengubah pengaturan ini di Claude Console:
 
-1. Buka halaman [Residensi data](https://platform.claude.com/settings/data-residency) (`platform.claude.com/settings/data-residency`). Jika yang terbuka adalah halaman **Kontrol data**, temukan bagian **Residensi data** di halaman tersebut.
+1. Buka halaman [Residensi data](https://platform.claude.com/data-controls/residency) (`platform.claude.com/data-controls/residency`). Jika yang terbuka adalah halaman **Kontrol data**, temukan bagian **Residensi data** di halaman tersebut.
 2. Pilih workspace dari menu dropdown di samping judul **Residensi data**.
 3. Di bawah **Geografi inferensi**, pilih geo yang diizinkan dari menu dropdown **Diizinkan** dan geo cadangan dari menu dropdown **Default**.
 4. Klik **Simpan**, lalu klik **Konfirmasi**.

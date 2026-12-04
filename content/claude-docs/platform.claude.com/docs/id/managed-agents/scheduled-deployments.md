@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/scheduled-deployments
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 633313d0375227413521518b91f448f81a951fb9e564506387aef2c9666c859b
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: ea3e6a12313a47d4ccd7e98c676369fc7558b136d4a5ef25d0c8c15153874eee
 ---
 
 ---
@@ -252,6 +252,32 @@ Contoh berikut membuat deployment:
     }
   )
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_deployment" "weekly_compliance_scan" {
+    name = "Weekly compliance scan"
+    agent = {
+      agent = { id = "agent_011CYm1BLqPXpQRk5khsSXrs" }
+      # atau { id = anthropic_beta_agent.<name>.id, version = anthropic_beta_agent.<name>.version }
+    }
+    environment_id = "env_01595EKxaaTTGwwY3kyXdtbs" # or anthropic_beta_environment.<name>.id
+    schedule = {
+      cron = {
+        expression = "0 20 * * 5"
+        timezone   = "America/New_York"
+      }
+    }
+    initial_events = [
+      {
+        user_message = {
+          content = [
+            { text = { text = "Run the weekly compliance scan." } },
+          ]
+        }
+      },
+    ]
+  }
+  ```
 </CodeGroup>
 
 Respons mencakup objek deployment dengan `schedule.upcoming_runs_at` yang terisi waktu-waktu pemicuan berikutnya, untuk mengonfirmasi bahwa jadwal Anda telah diatur dengan benar.
@@ -283,7 +309,7 @@ Lihat referensi [Buat Deployment](https://platform.claude.com/docs/id/api/beta/d
 
 ### Semantik cron dan zona waktu
 
-* **Ekspresi:** Cron POSIX standar (`minute hour day-of-month month day-of-week`). Anda dapat membuat dan memvalidasi ekspresi cron ini di [Claude Console](https://platform.claude.com/workspaces/default/deployments).
+* **Ekspresi:** Cron POSIX standar (`minute hour day-of-month month day-of-week`). Anda dapat membuat dan memvalidasi ekspresi cron ini di [Claude Console](https://platform.claude.com/workspaces/default/agents/deployments).
 * **Zona waktu:** Pengidentifikasi zona waktu IANA (misalnya, `"America/Los_Angeles"`).
 * **Waktu musim panas (DST):** Jadwal cron menggunakan pencocokan waktu jam dinding secara literal, sehingga `"0 20 * * *"` di `America/New_York` dipicu pada pukul 20.00 waktu lokal terlepas dari apakah EST atau EDT sedang berlaku.
 

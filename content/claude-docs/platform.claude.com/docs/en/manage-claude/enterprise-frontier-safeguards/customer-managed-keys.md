@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 5d920a6ccae463c88cd63699f5d2abd8ad47b04e6bb10aa6341347f5fe398769
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: fe9e30732eee9be9c3d656406db9a7ff6eba08d3ce933197f87d8ca6a54e842d
 ---
 
 ---
@@ -69,7 +69,7 @@ Don’t use the same key for both. Which keys encrypt what’s in your bucket de
 
     To attach your key, follow these steps for each workspace that will use it:
 
-    1. Go to the [Data retention](https://platform.claude.com/settings/privacy) page in the Claude Console and select the workspace at the top.
+    1. Go to the [Data retention](https://platform.claude.com/data-controls/retention) page in the Claude Console and select the workspace at the top.
     2. Select your key under **Encryption key** and save.
 
     If the workspace uses Anthropic-managed storage, there’s nothing more to do.

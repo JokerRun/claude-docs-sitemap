@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 545bc4d4c6c1782dc583e8240fb50f19e9eda5d70e332f38687c64183d815c3a
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 24d095c23e90942e5d25215ba8f27dc11513cc48865ca9d25511dddccab84c00
 ---
 
 ---
@@ -201,7 +201,7 @@ Start a worker that polls the queue continuously. It authenticates with the [env
 
 <Steps>
   <Step title="Subscribe to session webhooks">
-    In the [Claude Console](https://platform.claude.com/settings/workspaces/default/webhooks), define a webhook endpoint that listens for `session.status_run_started` events. See [Subscribe to webhooks](https://platform.claude.com/docs/en/managed-agents/webhooks) for details.
+    In the [Claude Console](https://platform.claude.com/settings/webhooks?workspace=default), define a webhook endpoint that listens for `session.status_run_started` events. See [Subscribe to webhooks](https://platform.claude.com/docs/en/managed-agents/webhooks) for details.
   </Step>
 
   <Step title="Export the webhook signing key">

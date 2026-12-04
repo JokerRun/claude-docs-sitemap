@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-providers/github-actions
-fetched_at: 2026-11-07T02:12:06.793583Z
-sha256: eb329f03f4022360556b9ab5c3f616cd0f3fa661317c6fe611f6040f058c6510
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 1352b4a3c1c93edc4d88d54bf3485efa82213ab29533a4da278b37b51124ca8c
 ---
 
 ---
@@ -75,7 +75,7 @@ Lihat [referensi klaim subjek OIDC GitHub](https://docs.github.com/en/actions/de
 
 ## Mengonfigurasi Anthropic
 
-Di Claude Console, buka halaman [Identitas beban kerja](https://platform.claude.com/settings/workload-identity-federation) (`platform.claude.com/settings/workload-identity-federation`), klik **Hubungkan beban kerja**, dan pilih tile **GitHub Actions**. Wizard akan memandu Anda mendaftarkan penerbit, membuat akun layanan, dan membuat aturan federasi.
+Di Claude Console, buka halaman [Identitas beban kerja](https://platform.claude.com/keys/workload-identity) (`platform.claude.com/keys/workload-identity`), klik **Hubungkan beban kerja**, dan pilih tile **GitHub Actions**. Wizard akan memandu Anda mendaftarkan penerbit, membuat akun layanan, dan membuat aturan federasi.
 
 Wizard membuat sumber daya ini untuk Anda. Gunakan nilai-nilai berikut, baik Anda memasukkannya di wizard maupun mengirimkannya ke [Admin API](https://platform.claude.com/docs/id/manage-claude/wif-admin-api):
 
@@ -322,7 +322,7 @@ Setiap token identitas yang diterbitkan GitHub kedaluwarsa sekitar 5 menit setel
 
 ## Memverifikasi penyiapan
 
-Penukaran yang berhasil mengembalikan `access_token` yang diawali dengan `sk-ant-oat01-` dan nilai `expires_in` dalam detik. Penukaran yang ditolak mengembalikan `401` `authentication_error` yang buram dengan pesan tetap `Authentication failed`, apa pun pemeriksaan yang gagal. Dalam sebagian besar kasus, entri percobaan tersebut di [halaman riwayat autentikasi](https://platform.claude.com/settings/workload-identity-federation?tab=history) di Claude Console menampilkan alasan penolakan. [Memecahkan masalah pertukaran yang gagal](https://platform.claude.com/docs/id/manage-claude/wif-reference#troubleshoot-a-failed-exchange) menelusuri pemeriksaan-pemeriksaan tersebut secara berurutan. Penyebab paling umum dari sisi GitHub Actions adalah format klaim `sub` yang tidak cocok, karena segmen akhirnya bervariasi di antara event `ref:...`, `environment:...`, dan `pull_request`. Entri riwayat kemudian menampilkan alasan `match_subject_prefix`.
+Penukaran yang berhasil mengembalikan `access_token` yang diawali dengan `sk-ant-oat01-` dan nilai `expires_in` dalam detik. Penukaran yang ditolak mengembalikan `401` `authentication_error` yang buram dengan pesan tetap `Authentication failed`, apa pun pemeriksaan yang gagal. Dalam sebagian besar kasus, entri percobaan tersebut di [halaman riwayat autentikasi](https://platform.claude.com/keys/workload-identity?tab=history) di Claude Console menampilkan alasan penolakan. [Memecahkan masalah pertukaran yang gagal](https://platform.claude.com/docs/id/manage-claude/wif-reference#troubleshoot-a-failed-exchange) menelusuri pemeriksaan-pemeriksaan tersebut secara berurutan. Penyebab paling umum dari sisi GitHub Actions adalah format klaim `sub` yang tidak cocok, karena segmen akhirnya bervariasi di antara event `ref:...`, `environment:...`, dan `pull_request`. Entri riwayat kemudian menampilkan alasan `match_subject_prefix`.
 
 ## Membatasi workflow yang dapat melakukan autentikasi
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/api-credits-for-subscribers
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 5b2bbea2ae8af55fc34aa35a975f6d75b54eaf28df3eb7fe786832c29df537d5
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 6365a4c72abb643964721fb559d922eb8c66aed39667294fb31e06576a523f4a
 ---
 
 ---
@@ -73,7 +73,7 @@ Jika Anda belum memiliki organisasi Claude Console, buat terlebih dahulu di Cons
   </Step>
 
   <Step title="Mulai membangun">
-    Kredit Anda muncul di bagian **Kredit promosi** pada halaman [Penagihan](https://platform.claude.com/settings/billing) (`platform.claude.com/settings/billing`) di Console. Buat kunci API dan kirim permintaan pertama Anda. Lihat [Memulai](https://platform.claude.com/docs/id/get-started).
+    Kredit Anda muncul di bagian **Kredit promosi** pada halaman [Penagihan](https://platform.claude.com/spending/billing) (`platform.claude.com/spending/billing`) di Console. Kirim permintaan pertama Anda di organisasi yang ditautkan. Lihat [Memulai dengan Claude](https://platform.claude.com/docs/id/get-started).
   </Step>
 </Steps>
 
@@ -102,8 +102,8 @@ Kredit API ini hanya dapat digunakan di Claude Platform. Tabel berikut menunjukk
 * **Waktu.** Kredit masuk setiap siklus penagihan, tidak lama setelah pembayaran paket Anda diproses. Pada paket tahunan, kredit masuk setiap bulan.
 * **Urutan.** Kredit yang disertakan digunakan terlebih dahulu, kemudian kredit yang Anda beli. Auto-reload (isi ulang otomatis) hanya didasarkan pada saldo yang Anda beli. Isi ulang terjadi ketika saldo tersebut mencapai ambang batas Anda, meskipun kredit yang disertakan masih tersisa.
 * **Kedaluwarsa.** Kredit yang tidak terpakai kedaluwarsa pada akhir setiap siklus penagihan (atau setiap bulan untuk paket tahunan) dan tidak diakumulasikan ke periode berikutnya.
-* **Berbagi.** Setiap kunci API dan workspace di organisasi yang ditautkan menggunakan saldo yang sama. Untuk membatasi pengeluaran pada suatu proyek, berikan proyek tersebut workspace tersendiri dan atur [batas pengeluaran](https://platform.claude.com/docs/id/manage-claude/workspaces#setting-workspace-limits) workspace tersebut.
-* **Visibilitas.** Kredit Anda muncul di bagian **Kredit promosi** pada halaman [Penagihan](https://platform.claude.com/settings/billing) (`platform.claude.com/settings/billing`) di Console, beserta jumlah dan tanggal kedaluwarsanya.
+* **Berbagi.** Semua penggunaan [produk yang dicakup](https://platform.claude.com/docs/id/about-claude/api-credits-for-subscribers#what-the-credits-cover) di organisasi yang ditautkan menggunakan saldo yang sama. Untuk membatasi pengeluaran pada suatu proyek, berikan proyek tersebut workspace tersendiri dan atur [batas pengeluaran](https://platform.claude.com/docs/id/manage-claude/workspaces#setting-workspace-limits) workspace tersebut.
+* **Visibilitas.** Kredit Anda muncul di bagian **Kredit promosi** pada halaman [Penagihan](https://platform.claude.com/spending/billing) (`platform.claude.com/spending/billing`) di Console, beserta jumlah dan tanggal kedaluwarsanya.
 * **Paket Claude Anda.** Kredit tidak mengubah batas penggunaan Anda di Claude atau Claude Code.
 
 ## Batas pengeluaran dan batas laju
@@ -117,7 +117,7 @@ Kredit tidak mengubah cara kerja [batas laju dan batas pengeluaran](https://plat
 ### Ketika kredit habis
 
 * **Jika organisasi memiliki kredit lain**, permintaan tetap berjalan menggunakan kredit yang dibeli. Auto-reload, jika diaktifkan, menambahkan kredit ke saldo yang dibeli.
-* **Jika organisasi tidak memiliki kredit tersisa**, permintaan API berhenti hingga kredit API bulanan Anda berikutnya masuk. Penggunaan tidak pernah ditagihkan ke paket Claude Anda. Untuk terus membangun, beli kredit atau aktifkan auto-reload di halaman [Penagihan](https://platform.claude.com/settings/billing) (`platform.claude.com/settings/billing`) di Console.
+* **Jika organisasi tidak memiliki kredit tersisa**, permintaan API berhenti hingga kredit API bulanan Anda berikutnya masuk. Penggunaan tidak pernah ditagihkan ke paket Claude Anda. Untuk terus membangun, beli kredit atau aktifkan auto-reload di halaman [Penagihan](https://platform.claude.com/spending/billing) (`platform.claude.com/spending/billing`) di Console.
 * **Jika organisasi Anda ditagih melalui tim penjualan Anthropic**, penggunaan di luar kredit API ditagih seperti biasa.
 
 Ketika saldo habis, permintaan mengembalikan:
@@ -126,10 +126,10 @@ Ketika saldo habis, permintaan mengembalikan:
 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.
 ```
 
-Jika suatu organisasi hanya memiliki kredit ini dan mengirim permintaan yang tidak dicakupnya, seperti sesi Claude Code, Claude Code menampilkan:
+Jika suatu organisasi hanya memiliki kredit ini dan mengirim permintaan yang tidak dicakup oleh kredit tersebut, seperti sesi Claude Code, Claude Code menampilkan:
 
 ```text wrap
-Credit balance too low · Add funds: https://platform.claude.com/settings/billing
+Credit balance too low · Add funds: https://platform.claude.com/spending/billing
 ```
 
 ## Jika paket Anda berubah
@@ -148,7 +148,7 @@ Biaya bulanan Anda terutama bergantung pada model yang Anda pilih dan seberapa s
 * Pilih model yang sesuai untuk setiap tugas. Untuk mempelajari caranya, lihat [Memilih model yang tepat](https://platform.claude.com/docs/id/about-claude/models/choosing-a-model).
 * Gunakan [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) untuk konteks yang berulang.
 * Gunakan [Message Batches API](https://platform.claude.com/docs/id/build-with-claude/batch-processing) untuk pekerjaan yang tidak memerlukan respons segera. Biayanya 50 persen lebih murah.
-* Periksa [harga](https://platform.claude.com/docs/id/about-claude/pricing) dan pantau pengeluaran di halaman [Biaya](https://platform.claude.com/cost) di Claude Console.
+* Periksa [harga](https://platform.claude.com/docs/id/about-claude/pricing) dan pantau pengeluaran di halaman [Biaya](https://platform.claude.com/spending/cost) di Claude Console.
 
 ## Terkait
 

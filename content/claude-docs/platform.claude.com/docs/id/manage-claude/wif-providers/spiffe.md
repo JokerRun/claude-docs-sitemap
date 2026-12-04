@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-providers/spiffe
-fetched_at: 2026-11-12T02:13:38.637181Z
-sha256: 0fccd0e177be54d43d1e573cc2feec83c539290672f32d3d94fe4a25945285ef
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: f91aaf096645f1dfb5bbd362eff623e6a03d512451c476aa0edc74f17bfd5af3
 ---
 
 ---
@@ -130,7 +130,7 @@ Di Kubernetes, jalankan spiffe-helper sebagai container sidecar yang berbagi vol
 
 ## Konfigurasi Anthropic
 
-Di Claude Console, buka halaman [Identitas beban kerja](https://platform.claude.com/settings/workload-identity-federation) (`platform.claude.com/settings/workload-identity-federation`), klik **Hubungkan beban kerja**, dan pilih **Custom OIDC**. Wizard akan memandu Anda mendaftarkan issuer, membuat akun layanan, dan membuat aturan federasi.
+Di Claude Console, buka halaman [Identitas beban kerja](https://platform.claude.com/keys/workload-identity) (`platform.claude.com/keys/workload-identity`), klik **Hubungkan beban kerja**, dan pilih **Custom OIDC**. Wizard akan memandu Anda mendaftarkan issuer, membuat akun layanan, dan membuat aturan federasi.
 
 Wizard membuat sumber daya ini untuk Anda. Gunakan nilai-nilai berikut, baik Anda memasukkannya di wizard maupun mengirimkannya ke [Admin API](https://platform.claude.com/docs/id/manage-claude/wif-admin-api):
 
@@ -478,7 +478,7 @@ spire-agent api fetch jwt \
   | jq -rR 'split(".")[1] | gsub("-";"+") | gsub("_";"/") | @base64d | fromjson'
 ```
 
-Flag `-output json` mengembalikan respons SVID dan respons bundle sebagai array JSON dua elemen, sehingga `jq -r '.[0].svids[0].svid'` mengekstrak token mentah. Jika versi SPIRE Anda tidak memiliki flag `-output`, perintah tersebut mencetak blok berlabel. Dalam hal itu, salurkan output default melalui `awk '/^[[:space:]]*eyJ/{print $1; exit}'` untuk mengekstrak baris token. Periksa bahwa `iss` adalah URL OIDC Discovery Provider yang Anda daftarkan, `sub` adalah SPIFFE ID dari workload, dan `aud` berisi `https://api.anthropic.com`. Kemudian jalankan contoh di [Memperoleh dan menggunakan token](https://platform.claude.com/docs/id/manage-claude/wif-providers/spiffe#acquire-and-use-the-token). Pertukaran yang berhasil mengembalikan `access_token` yang diawali dengan `sk-ant-oat01-`. Jika pertukaran gagal dengan respons `401` `authentication_error` yang opak (pesan `Authentication failed`), periksa [halaman riwayat autentikasi](https://platform.claude.com/settings/workload-identity-federation?tab=history) di Claude Console untuk alasan penolakan. Kemudian lihat [Memecahkan masalah pertukaran yang gagal](https://platform.claude.com/docs/id/manage-claude/wif-reference#troubleshoot-a-failed-exchange). Penyebab paling umum di sisi SPIRE adalah ketidakcocokan antara `jwt_issuer` milik SPIRE Server dan URL yang Anda daftarkan sebagai penerbit federasi.
+Flag `-output json` mengembalikan respons SVID dan respons bundle sebagai array JSON dua elemen, sehingga `jq -r '.[0].svids[0].svid'` mengekstrak token mentah. Jika versi SPIRE Anda tidak memiliki flag `-output`, perintah tersebut mencetak blok berlabel. Dalam hal itu, salurkan output default melalui `awk '/^[[:space:]]*eyJ/{print $1; exit}'` untuk mengekstrak baris token. Periksa bahwa `iss` adalah URL OIDC Discovery Provider yang Anda daftarkan, `sub` adalah SPIFFE ID dari workload, dan `aud` berisi `https://api.anthropic.com`. Kemudian jalankan contoh di [Memperoleh dan menggunakan token](https://platform.claude.com/docs/id/manage-claude/wif-providers/spiffe#acquire-and-use-the-token). Pertukaran yang berhasil mengembalikan `access_token` yang diawali dengan `sk-ant-oat01-`. Jika pertukaran gagal dengan respons `401` `authentication_error` yang opak (pesan `Authentication failed`), periksa [halaman riwayat autentikasi](https://platform.claude.com/keys/workload-identity?tab=history) di Claude Console untuk alasan penolakan. Kemudian lihat [Memecahkan masalah pertukaran yang gagal](https://platform.claude.com/docs/id/manage-claude/wif-reference#troubleshoot-a-failed-exchange). Penyebab paling umum di sisi SPIRE adalah ketidakcocokan antara `jwt_issuer` milik SPIRE Server dan URL yang Anda daftarkan sebagai penerbit federasi.
 
 ## Membatasi cakupan aturan Anda
 

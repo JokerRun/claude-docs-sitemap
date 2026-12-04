@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/quickstart
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: f75a085f0a0da13d5053e14a47772924cd843c0d08bec1820c27658fe6f61b60
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: a76648f8cc00ce0189cf77d8a59485e06a21fe4a22e772c6c86f3667208f461f
 ---
 
 ---
@@ -41,7 +41,7 @@ If you’re an agent that runs these steps for a person:
 ## Prerequisites
 
 * **The release archive:** To request access to the download, contact your Anthropic account team. If your organization already has access, follow the note at the top of this page.
-* **A Claude API key:** The server uses it for model calls. Create one in the [Claude Console](https://platform.claude.com/settings/keys).
+* **A Claude API key:** The server uses it for model calls. Create one in the [Claude Console](https://platform.claude.com/keys/api-keys).
 * **Docker:** The [latest version of Docker Engine](https://docs.docker.com/engine/install/) with the Compose plugin (`docker compose`, not the older `docker-compose`).
 * **A host with at least two CPUs:** x86-64 or Arm. On a smaller host, set `CMA_SANDBOX_CPUS` to its CPU count when you create `.env`.
 * **Network access on first start:** The first build pulls from Docker Hub, the Alpine package repositories, and GitHub releases.

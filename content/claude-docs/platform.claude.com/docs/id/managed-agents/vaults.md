@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/vaults
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 8f4608568502fe23f1cd89bdcae76018097f7bc73a2e7641b8569a66594e87b7
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 37c1727813df06d4d023a5310cebba8f3a1dda56579b2a69562f4e2ffa38b18f
 ---
 
 ---
@@ -143,6 +143,12 @@ Vault adalah kumpulan `credentials` yang terkait dengan seorang pengguna akhir. 
     metadata: {external_user_id: "usr_abc123"}
   )
   puts vault.id # "vlt_01ABC..."
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_vault" "service_accounts" {
+    display_name = "Service accounts"
+  }
   ```
 </CodeGroup>
 
@@ -390,6 +396,53 @@ Untuk mendapatkan perilaku yang sama dengan sandbox yang di-host sendiri, Anda d
         }
       )
       ```
+
+      ```hcl Terraform
+      # Memerlukan Terraform 1.11 atau lebih baru untuk argumen write-only.
+      variable "slack_access_token" {
+        type      = string
+        sensitive = true
+        ephemeral = true
+      }
+
+      variable "slack_refresh_token" {
+        type      = string
+        sensitive = true
+        ephemeral = true
+      }
+
+      variable "slack_client_secret" {
+        type      = string
+        sensitive = true
+        ephemeral = true
+      }
+
+      resource "anthropic_beta_vault_credential" "slack" {
+        vault_id     = anthropic_beta_vault.service_accounts.id
+        display_name = "Slack"
+
+        auth = {
+          mcp_oauth = {
+            mcp_server_url          = "https://mcp.slack.com/mcp"
+            access_token_wo         = var.slack_access_token
+            access_token_wo_version = 1
+            refresh = {
+              token_endpoint           = "https://slack.com/api/oauth.v2.user.access"
+              client_id                = "1234567890.0987654321"
+              scope                    = "channels:read chat:write"
+              refresh_token_wo         = var.slack_refresh_token
+              refresh_token_wo_version = 1
+              token_endpoint_auth = {
+                client_secret_post = {
+                  client_secret_wo         = var.slack_client_secret
+                  client_secret_wo_version = 1
+                }
+              }
+            }
+          }
+        }
+      }
+      ```
     </CodeGroup>
 
     Atur `refresh.token_endpoint` (java, php: `refresh.tokenEndpoint`; csharp, go: `Refresh.TokenEndpoint`) ke endpoint token dari alur OAuth yang menerbitkan refresh token, karena Anthropic mengirimkan setiap permintaan refresh ke URL tersebut dan field ini tidak dapat diubah setelah kredensial dibuat.
@@ -509,6 +562,28 @@ Untuk mendapatkan perilaku yang sama dengan sandbox yang di-host sendiri, Anda d
           token: "lin_api_your_linear_key"
         }
       )
+      ```
+
+      ```hcl Terraform
+      # Memerlukan Terraform 1.11 atau lebih baru untuk argumen write-only.
+      variable "linear_api_key" {
+        type      = string
+        sensitive = true
+        ephemeral = true
+      }
+
+      resource "anthropic_beta_vault_credential" "linear" {
+        vault_id     = anthropic_beta_vault.service_accounts.id
+        display_name = "Linear API key"
+
+        auth = {
+          static_bearer = {
+            mcp_server_url   = "https://mcp.linear.app/mcp"
+            token_wo         = var.linear_api_key
+            token_wo_version = 1
+          }
+        }
+      }
       ```
     </CodeGroup>
   </Tab>
@@ -713,6 +788,36 @@ Untuk mendapatkan perilaku yang sama dengan sandbox yang di-host sendiri, Anda d
         env_credential.auth.injection_location => {header:, body:}
         puts "header: #{header}, body: #{body}" # header: true, body: false
       end
+      ```
+
+      ```hcl Terraform
+      # Memerlukan Terraform 1.11 atau lebih baru untuk argumen write-only.
+      variable "notion_api_key" {
+        type      = string
+        sensitive = true
+        ephemeral = true
+      }
+
+      resource "anthropic_beta_vault_credential" "notion" {
+        vault_id     = anthropic_beta_vault.service_accounts.id
+        display_name = "Notion API key for sandbox"
+
+        auth = {
+          environment_variable = {
+            secret_name             = "NOTION_API_KEY"
+            secret_value_wo         = var.notion_api_key
+            secret_value_wo_version = 1
+            injection_location = {
+              header = true
+            }
+            networking = {
+              limited = {
+                allowed_hosts = ["api.notion.com"]
+              }
+            }
+          }
+        }
+      }
       ```
     </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-aws-kms
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: a3abd62aa6c337bf18812a27a6b0047ab66ca7732d175d73f9a8184d090c5be8
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: f85963fae39506f5840ecd12f0a05fa5d015c5ecdba0f855bcd6034fa9e2da03
 ---
 
 ---
@@ -173,7 +173,7 @@ Untuk membuat skrip bagian ini di Claude Platform, [gunakan Admin API](https://p
   <Tab title="Claude Platform">
     <Steps>
       <Step title="Buka pengaturan kunci enkripsi">
-        Di Claude Console, buka [Kunci enkripsi](https://platform.claude.com/settings/privacy#encryption-keys) di halaman Retensi data. Jika bagian tersebut tidak ada, pilih **Organisasi** dari menu dropdown di bagian atas.
+        Di Claude Console, buka [Kunci enkripsi](https://platform.claude.com/data-controls/retention#encryption-keys) di halaman Retensi data. Jika bagian tersebut tidak ada, pilih **Organisasi** dari menu dropdown di bagian atas.
       </Step>
 
       <Step title="Tambahkan kunci">

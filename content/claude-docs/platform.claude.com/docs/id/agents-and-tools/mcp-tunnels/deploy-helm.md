@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-helm
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: fac332a73c384826aa708013346414f61a37160d42b0c9d19bf2198d9d473feb
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: cacd3ac56eecab5ea87d73a5439d036cb06f66c7c9c394a60e4413cb7fa3c65e
 ---
 
 ---
@@ -192,7 +192,7 @@ Langkah-langkah Instalasi berikut menunjukkan di mana menambahkan rute yang sesu
 
         Komponen setup berjalan sebagai Job hook pre-install Helm, sehingga `helm install` akan menunggu hingga Job selesai. Jika berhasil, Helm menghapus Job secara otomatis. Jika `helm install` gagal dengan error hook, lihat [Kegagalan autentikasi komponen setup](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/troubleshooting#setup-component-authentication-failures).
 
-        Ketika `tunnel.id` kosong, komponen setup membuat tunnel di workspace yang ditargetkan oleh aturan federasi Anda (workspace default organisasi kecuali Anda mengatur `api.wif.workspaceId`) dan menyimpan ID serta domain-nya di Secret `mcp-tunnel`. Temukan domain yang Anda perlukan untuk [verifikasi](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-helm#verify-the-deployment) di halaman detail tunnel, yang Anda buka dari halaman [Tunnel MCP](https://platform.claude.com/settings/workspaces/default/mcp-tunnels) (`platform.claude.com/settings/workspaces/default/mcp-tunnels`) di Console. Di pemilih workspace pada sidebar, pilih workspace yang berisi tunnel tersebut. Anda juga dapat membaca domain dari Secret:
+        Ketika `tunnel.id` kosong, komponen setup membuat tunnel di workspace yang ditargetkan oleh aturan federasi Anda (workspace default organisasi kecuali Anda mengatur `api.wif.workspaceId`) dan menyimpan ID serta domain-nya di Secret `mcp-tunnel`. Temukan domain yang Anda perlukan untuk [verifikasi](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-helm#verify-the-deployment) di halaman detail tunnel, yang Anda buka dari halaman [Tunnel MCP](https://platform.claude.com/workspaces/default/resources/mcp-tunnels) (`platform.claude.com/workspaces/default/resources/mcp-tunnels`) di Console. Di pemilih workspace pada sidebar, pilih workspace yang berisi tunnel tersebut. Anda juga dapat membaca domain dari Secret:
 
         ```bash
         kubectl -n mcp-tunnel get secret mcp-tunnel \

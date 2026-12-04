@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/troubleshooting
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 1c70574d682cea58ca73a078d9ea0c6051103feff21cbd3faed2bd9f19ced661
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: c1758827c9d738034025cbfdb5b428e6ef7cb3f5020054ffbf4c49de392299f1
 ---
 
 > ## Documentation Index
@@ -13,7 +13,9 @@ sha256: 1c70574d682cea58ca73a078d9ea0c6051103feff21cbd3faed2bd9f19ced661
 
 > Fix high CPU or memory usage, hangs, auto-compact thrashing, and search problems in Claude Code, and find the right page for other issues.
 
-This page covers performance, stability, and search problems once Claude Code is running. For other issues, start with the page that matches where you're stuck:
+This page covers performance, stability, and search problems once Claude Code is running.
+
+The following table shows which page covers other issues:
 
 | Symptom | Go to |
 | :- | :- |

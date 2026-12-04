@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/github
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 04da9f934462c4835763ed26deee79e39f874f7c71eadaa1cb2fcb9aab9046c9
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: ae6376e2ffac4bef5550147e2364d6667affde7a88079ea74ce5c66d591fc229
 ---
 
 ---
@@ -315,6 +315,32 @@ Pertama, buat agen yang mendeklarasikan server GitHub MCP. Definisi agen menyimp
       }
     ]
   )
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "code_reviewer" {
+    name  = "Code Reviewer"
+    model = { id = "claude-opus-5-5" }
+    mcp_servers = [
+      { url = { name = "github", url = "https://api.githubcopilot.com/mcp/" } },
+    ]
+    tools = [
+      {
+        agent_toolset_20260401 = {
+          configs = [
+            { web_search = { enabled = false } },
+            { web_fetch = { enabled = false } },
+          ]
+        }
+      },
+      {
+        mcp_toolset = {
+          mcp_server_name = "github"
+        }
+      },
+    ]
+    system = "You are a code review assistant with access to GitHub."
+  }
   ```
 </CodeGroup>
 

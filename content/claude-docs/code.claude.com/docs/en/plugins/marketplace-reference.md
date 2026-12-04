@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/marketplace-reference
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 1a154da1defefb023aeabfdcc5471961ac4eec599db15da95481c856b93d6e20
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: c1cea488a80f50a42f0b6f2440e6b759b2fe4bcdebf46e7fe4281d9959b76afb
 ---
 
 > ## Documentation Index
@@ -76,7 +76,7 @@ The table lists every key Claude Code reads from `marketplace.json`. `name`, `ow
 | `metadata.description`, `metadata.version` | string | Alternate location for `description` and `version` |
 | `metadata.pluginRoot` | string | Directory that bare plugin source names resolve under. See [Relative path plugin source](#relative-path-plugin-source) |
 | `forceRemoveDeletedPlugins` | boolean | When `true`, a plugin you remove from `plugins` is uninstalled on users' machines. See [Host and maintain a marketplace](https://code.claude.com/docs/en/plugins/host-marketplace.md) |
-| `allowCrossMarketplaceDependenciesOn` | array of strings | Marketplace names whose plugins may be installed as dependencies of this marketplace's plugins. When you install a plugin, only the list in that plugin's own marketplace applies, for its whole dependency chain. See [Plugin dependencies](https://code.claude.com/docs/en/plugins/dependencies.md) |
+| `allowCrossMarketplaceDependenciesOn` | array of strings | Marketplace names whose plugins may be installed as dependencies. See [Depend on a plugin from another marketplace](https://code.claude.com/docs/en/plugins/dependencies.md#depend-on-a-plugin-from-another-marketplace) |
 | `renames` | object | Map from a former plugin `name` to its current name, or to `null` for a plugin you removed. See [Host and maintain a marketplace](https://code.claude.com/docs/en/plugins/host-marketplace.md) |
 
 ## Plugin entries

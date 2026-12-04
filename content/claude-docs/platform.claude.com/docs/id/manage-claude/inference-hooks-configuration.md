@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 72615f83c7b3639df0bee7d8ba0c6a4579658dd45653728dc5114df4be814ecf
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: c6e061028e1e0706329331d6d59ae1bcc9e6068645f1f65ff234525562decfb7
 ---
 
 ---
@@ -114,7 +114,7 @@ Untuk menggunakan mode bayangan, atur **Mode** ke **Mode bayangan** di bawah **P
 
 ## Pengecualian
 
-Di bawah **Who is inspected (Siapa yang diperiksa)**, dengan **Limit by role (batasi berdasarkan peran)** diaktifkan, pilih peran yang anggotanya tidak dicakup oleh Inference hooks: prompt mereka tidak pernah dikirim ke server keamanan AI Anda. Hanya peran kustom yang dibuat oleh organisasi Anda yang dapat dikecualikan; peran bawaan tidak ditawarkan. Pilih peran tersebut di pemilih peran, yang placeholder-nya berbunyi **Pilih peran untuk dikecualikan**, dan kelola siapa yang memegang setiap peran dari halaman admin peran (**Kelola peran**); mengubah pengecualian memerlukan izin manajemen identitas. Daftar ini kosong secara default, dan tanpa peran yang dikecualikan, setiap permintaan yang diatur akan diperiksa, kecuali **Periksa** diatur ke **Only selected roles (hanya peran yang dipilih)**.
+Di bawah **Who is inspected (Siapa yang diperiksa)**, dengan **Limit by role (batasi berdasarkan peran)** diaktifkan, pilih peran yang akan dikecualikan dari Inference hooks. Anggota yang diberi peran yang dikecualikan hanya dikecualikan dari pemeriksaan jika anggota tersebut diatur ke **Peran khusus**. Hanya peran kustom yang dibuat oleh organisasi Anda yang dapat dikecualikan; peran bawaan tidak ditawarkan. Pilih peran tersebut di pemilih peran, yang placeholder-nya berbunyi **Pilih peran untuk dikecualikan**, dan kelola siapa yang memegang setiap peran dari halaman admin peran (**Kelola peran**); mengubah pengecualian memerlukan izin manajemen identitas. Daftar ini kosong secara default, dan tanpa peran yang dikecualikan, setiap permintaan yang diatur akan diperiksa, kecuali **Periksa** diatur ke **Only selected roles (hanya peran yang dipilih)**.
 
 Pengecualian berlaku untuk sesi interaktif pengguna. Perubahan pada daftar pengecualian dicatat di [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) organisasi Anda sebagai perubahan izin peran (`rbac_role_permission_added` dan `rbac_role_permission_removed`).
 

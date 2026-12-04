@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/chrome
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 7f8f2538d799ff9de78c2219888ba846b0858eb697c7e2494f535d4a7ebbea57
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: f6e0e179713d8bdebf1eaa07317a452a6d3847f4b43b04934f4a010e3efa3eee
 ---
 
 > ## Documentation Index
@@ -137,7 +137,7 @@ To let Claude act on a site, approve it when Claude Code asks. In [auto mode](ht
 
 In a VS Code session, when Claude Code asks before a browser action, the prompt appears as a card in the chat panel.
 
-In a session that connected to your browser at start because [Enabled by default](#enable-chrome-by-default) is on, Claude Code asks you before browser actions on a site you haven't allowed, in Manual, Edit automatically, Auto, and Bypass permissions modes. In Auto and Bypass permissions modes, this applies until you type `@browser` in that session.
+In a session that connected to your browser at start because [Enabled by default](#enable-chrome-by-default) is on, Claude Code asks you before browser actions on a site you haven't allowed, in Manual, Accept edits, Auto, and Bypass permissions modes. In Auto and Bypass permissions modes, this applies until you type `@browser` in that session.
 
 ### Browser tools in plan mode
 

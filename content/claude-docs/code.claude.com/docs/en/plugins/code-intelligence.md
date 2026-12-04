@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/code-intelligence
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: f7e85be389ed6ac470f3eb7e7644780b81926526746d728ff070766b742e30a3
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 546c57a3d14cea5a48b0c12146980370db2b148df3f3124bb21ca0f96e000db6
 ---
 
 > ## Documentation Index
@@ -31,7 +31,7 @@ A code intelligence plugin tells Claude Code which command starts the language s
 
 **1. Install the language server binary**
 
-Find your language in the table below and install the binary in its row. If your language isn't listed, see [Add a language without an official plugin](#add-a-language-without-an-official-plugin).
+Install the binary for your language. The following table lists languages with their plugin and binary. If your language isn't listed, see [Add a language without an official plugin](#add-a-language-without-an-official-plugin).
 
 | Language | Plugin | Binary |
 | :- | :- | :- |

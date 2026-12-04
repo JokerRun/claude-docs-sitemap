@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/apple-foundation-models
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: f4af98a19d3dad2e019ff4637dc5455c03b7b2c629151f70e64d2668be00bc35
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 3ba2e9fe55b118f331dfc8e7226354103a80674ebaeb371bbead5d671c860bb7
 ---
 
 ---
@@ -50,7 +50,8 @@ Permintaan dikirim langsung dari aplikasi Anda ke Claude API; Apple tidak berada
 
 * iOS 27, macOS 27, visionOS 27, atau watchOS 27 (semuanya dalam beta): rilis OS yang framework Foundation Models-nya mendukung model bahasa sisi server
 * Xcode 27 (beta)
-* Kunci API Claude dari [Claude Console](https://platform.claude.com/) untuk pengembangan. Lihat [Autentikasi](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/apple-foundation-models#authentication) untuk opsi produksi.
+* Untuk merilis: [App Attest, atau proxy di back end Anda sendiri](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/apple-foundation-models#authentication)
+* Untuk pengembangan tanpa App Attest, yang tidak berfungsi di Simulator: [“Developer API key” (kunci API pengembang) dengan cakupan satu workspace](https://platform.claude.com/docs/id/manage-claude/api-keys#scope), yang diperoleh dari [Claude Console](https://platform.claude.com/)
 
 ## Instal paket
 
@@ -95,7 +96,7 @@ Untuk program lengkap yang berfungsi, repositori menyertakan [`Examples/ClaudeEx
 
 ## Memilih model
 
-Pengidentifikasi model adalah nilai dari `ClaudeModel`. Gunakan konstanta yang sudah dikompilasi, atau buat satu dengan kapabilitas eksplisit untuk ID yang belum dikompilasi (lihat [Kapabilitas](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/apple-foundation-models#capabilities)):
+Pengidentifikasi model adalah nilai dari `ClaudeModel`. Gunakan konstanta yang sudah dikompilasi, atau buat satu dengan kapabilitas eksplisit untuk ID yang tidak dikompilasi ke dalam paket (lihat [Kapabilitas](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/apple-foundation-models#capabilities)):
 
 ```swift
 ClaudeLanguageModel(name: .opus5_5, auth: auth)
@@ -105,7 +106,7 @@ Konstanta mencerminkan ID model API (`.opus5` adalah `claude-opus-5`) dan membaw
 
 ### Kapabilitas
 
-Setiap `ClaudeModel` mendeklarasikan apa yang diterimanya: parameter sampling, tingkat effort, pemikiran adaptif, output terstruktur, dan input gambar. Paket menggunakan ini untuk menentukan field permintaan mana yang dikirim, karena mengirim field yang ditolak model merupakan error fatal. Konstanta membawa kapabilitas yang tepat. Untuk ID yang belum dikompilasi, deklarasikan apa yang diterima model (sengaja tidak ada pintasan yang menebak):
+Setiap `ClaudeModel` mendeklarasikan apa yang diterimanya: parameter sampling, tingkat effort, “adaptive thinking” (pemikiran adaptif), output terstruktur, dan input gambar. Paket menggunakan ini untuk menentukan field permintaan mana yang dikirim, karena mengirim field yang ditolak model merupakan error fatal. Konstanta membawa kapabilitas yang tepat. Untuk ID yang tidak dikompilasi ke dalam paket, deklarasikan apa yang diterima model (sengaja tidak ada pintasan yang menebak):
 
 ```swift
 let model = ClaudeModel(
@@ -148,14 +149,12 @@ ClaudeLanguageModel(
 )
 ```
 
-<Note>
-  App Attest memerlukan perangkat fisik. Simulator, dan perangkat keras tanpa Secure Enclave, tidak dapat melakukan App Attest. Gunakan `.apiKey` saat beriterasi di Simulator, dan `.appAttest` saat berjalan di perangkat.
-</Note>
+App Attest memerlukan perangkat fisik. Simulator dan perangkat keras tanpa Secure Enclave tidak dapat melakukannya. Gunakan `.apiKey` saat beriterasi di Simulator dan `.appAttest` saat berjalan di perangkat.
 
 Untuk menyiapkan App Attest, Anda memerlukan Apple Developer Team ID Anda dan peran admin di organisasi Claude Console Anda. Konfigurasikan proyek Xcode Anda dan daftarkan aplikasi Anda di [Claude Console](https://platform.claude.com/):
 
 1. Di Xcode, tambahkan kapabilitas **App Attest** ke target aplikasi Anda di bawah **Signing & Capabilities**.
-2. Di Claude Console, buka halaman [App integrations](https://platform.claude.com/settings/app-integrations) (`platform.claude.com/settings/app-integrations`) dan klik **Create app integration**.
+2. Di Claude Console, buka halaman [App integrations](https://platform.claude.com/keys/app-integrations) (`platform.claude.com/keys/app-integrations`) dan klik **Create app integration**.
 3. Masukkan nama. Dari menu dropdown **Ruang kerja**, pilih workspace yang akan ditagih untuk penggunaan aplikasi tersebut. Setiap integrasi aplikasi dimiliki oleh satu workspace, yang tidak dapat Anda ubah nanti.
 4. Masukkan Apple Developer Team ID Anda dan satu atau lebih bundle ID (hingga 32), lalu klik **Create app integration**.
 5. Salin client ID (`clid_...`) dari tab **Ringkasan** integrasi tersebut.
@@ -167,7 +166,7 @@ Token dibatasi cakupannya pada workspace Anda, kedaluwarsa setelah 1 jam, dan ha
 
 Untuk menghentikan aplikasi yang telah disusupi atau sudah tidak digunakan lagi, cabut integrasinya. Pencabutan bersifat permanen dan mencakup setiap bundle ID dalam integrasi tersebut. Pencabutan akan mencabut token-token integrasi yang masih berlaku, dan perangkat tidak dapat lagi meminta token baru.
 
-1. Di Claude Console, buka halaman [App integrations](https://platform.claude.com/settings/app-integrations) (`platform.claude.com/settings/app-integrations`).
+1. Di Claude Console, buka halaman [App integrations](https://platform.claude.com/keys/app-integrations) (`platform.claude.com/keys/app-integrations`).
 2. Temukan integrasi tersebut. Daftar ini mencakup setiap workspace di organisasi Anda, dan kolom **Ruang kerja** menunjukkan workspace tempat setiap integrasi berada. Untuk mempersempit daftar ke satu workspace, pilih workspace tersebut di filter **Ruang kerja**.
 3. Di ujung baris integrasi, buka menu **Tindakan lainnya** (tiga titik) dan pilih **Cabut**, lalu konfirmasi.
 
@@ -181,23 +180,23 @@ Untuk produksi, rutekan permintaan melalui back end Anda sendiri dengan `.proxie
 ClaudeLanguageModel(
   name: .sonnet5,
   auth: .proxied(headers: ["X-App-Token": "..."]),
-  baseURL: URL(string: "https://api.yourapp.com/claude")!
+  baseURL: URL(string: "https://api.example.com/claude")!
 )
 ```
 
-Proxy Anda menerima permintaan [Messages API](https://platform.claude.com/docs/id/api/messages/create) standar, melampirkan kunci API Anda sebagai `Authorization: Bearer <key>`, dan meneruskannya ke `https://api.anthropic.com`.
+Proxy Anda menerima permintaan [Messages API](https://platform.claude.com/docs/id/api/messages/create) standar dan melampirkan token akses [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation) atau kunci API pengembang sebagai `Authorization: Bearer <credential>`. Proxy tersebut meneruskannya ke `https://api.anthropic.com`.
 
-### Kunci API (pengembangan)
+### Kunci API pengembang (pengembangan)
 
-Teruskan kunci API secara langsung saat mengembangkan:
+<Warning>
+  Siapa pun dapat mengekstrak kunci dari aplikasi yang dirilis dan membuat permintaan yang ditagihkan ke akun Anda. Gunakan `.apiKey` hanya dalam pengembangan, dan beralihlah ke App Attest atau proxy sebelum rilis.
+</Warning>
+
+Teruskan [kunci API pengembang dengan cakupan satu workspace](https://platform.claude.com/docs/id/manage-claude/api-keys#scope):
 
 ```swift
 ClaudeLanguageModel(name: .sonnet5, auth: .apiKey("YOUR_API_KEY"))
 ```
-
-<Warning>
-  Kunci yang dibundel ke dalam aplikasi dapat diekstrak dari biner yang dirilis, dan siapa pun yang mengekstraknya dapat membuat permintaan yang ditagihkan ke akun Anda. Gunakan `.apiKey` hanya untuk pengembangan, dan beralihlah ke App Attest atau proxy sebelum rilis.
-</Warning>
 
 ## Streaming
 
@@ -212,7 +211,7 @@ for try await partial in stream {
 
 ## Output terstruktur
 
-Anotasi sebuah tipe dengan `@Generable` dan minta dengan `generating:`. Model mengembalikan nilai dari tipe tersebut melalui [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs):
+Beri anotasi pada sebuah tipe dengan `@Generable` dan minta dengan `generating:`. Model mengembalikan nilai dari tipe tersebut melalui [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs):
 
 ```swift
 @Generable
@@ -252,7 +251,7 @@ let model = ClaudeLanguageModel(
 )
 ```
 
-`.webSearch` dan `.webFetch` menerima `allowedDomains`, `blockedDomains`, dan `maxUses` opsional. Aktivitas alat server muncul dalam transkrip sebagai segmen kustom `ClaudeServerToolSegment`.
+`.webSearch` dan `.webFetch` menerima parameter opsional `allowedDomains`, `blockedDomains`, dan `maxUses`. Aktivitas alat server muncul dalam transkrip sebagai segmen kustom `ClaudeServerToolSegment`.
 
 <Note>
   `serverTools` dikonfigurasi pada `ClaudeLanguageModel` dan bukan pada `LanguageModelSession` karena tipe sesi adalah milik Apple. Untuk menggunakan set alat server yang berbeda untuk setiap percakapan, buat beberapa instance `ClaudeLanguageModel`.
@@ -264,14 +263,14 @@ Model yang kapabilitasnya mencakup input gambar mendeklarasikan kapabilitas visi
 
 ## Penanganan error
 
-Paket memetakan error Claude API ke kasus `LanguageModelError` milik Apple jika ada yang sesuai: luapan jendela konteks muncul sebagai `.contextSizeExceeded`, HTTP 429 sebagai `.rateLimited`, permintaan yang melewati timeout yang dikonfigurasi sebagai `.timeout`. Error penyedia yang tidak memiliki padanan di framework muncul sebagai `ClaudeError`. Gunakan pattern matching untuk mengarahkan alur produk:
+Paket memetakan error Claude API ke kasus `LanguageModelError` milik Apple jika ada yang sesuai: luapan “context window” (jendela konteks) muncul sebagai `.contextSizeExceeded`, HTTP 429 sebagai `.rateLimited`, permintaan yang melewati timeout yang dikonfigurasi sebagai `.timeout`. Error penyedia yang tidak memiliki padanan di framework muncul sebagai `ClaudeError`. Gunakan pattern matching untuk mengarahkan alur produk:
 
 ```swift
 do {
   let response = try await session.respond(to: prompt)
   print(response.content)
 } catch ClaudeError.missingCredential {
-  // Meminta kunci API.
+  // Meminta kunci API pengembang.
 } catch let error as LanguageModelError {
   // Error berbentuk framework (batas laju, guardrail, luapan jendela konteks, decoding).
 } catch {
@@ -285,7 +284,7 @@ Pola yang umum adalah menangkap `.rateLimited` dan beralih ke `SystemLanguageMod
 
 Paket menampilkan kapabilitas Messages API yang dapat diekspresikan oleh protokol penyedia Foundation Models. Fitur yang tidak memiliki representasi dalam protokol Apple tidak tersedia melaluinya, termasuk:
 
-* Kontrol caching prompt (paket menerapkan caching prompt secara otomatis; TTL cache dan penempatan breakpoint tidak dapat dikonfigurasi)
+* Kontrol “prompt caching” (caching prompt) (paket menerapkan caching prompt secara otomatis; TTL cache dan penempatan breakpoint tidak dapat dikonfigurasi)
 * Stop sequence
 * Pemrosesan batch
 * Files API

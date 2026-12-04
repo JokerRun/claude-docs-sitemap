@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/claude-code-analytics-api
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: f18446e186b746ec9196511d3cb22e3b2e6b15cbf3cb042a19e77d3181cbac1f
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 7c7f3d8d6e9120b51b1a81049c4e074489d5347bb54c2423c5b620b74f6c7ca4
 ---
 
 ---
@@ -17,7 +17,7 @@ description: Akses analitik penggunaan Claude Code dan metrik produktivitas orga
 
 Jika perusahaan Anda memiliki organisasi Claude Console, Anda dapat menggunakan Admin API dengan organisasi tersebut; lihat halaman [Kunci dan token Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys). Akun Console individu harus terlebih dahulu menyiapkan organisasi di halaman [Pengaturan organisasi](https://platform.claude.com/settings/organization) (`platform.claude.com/settings/organization`) di Claude Console.
 
-Claude Code Analytics Admin API menyediakan akses terprogram ke metrik penggunaan harian teragregasi untuk pengguna Claude Code, memungkinkan organisasi menganalisis produktivitas developer dan membangun dashboard kustom. API ini memberikan detail lebih banyak dibandingkan [dashboard Analytics](https://platform.claude.com/claude-code) dasar di Claude Console, tanpa kompleksitas integrasi OpenTelemetry.
+Claude Code Analytics Admin API menyediakan akses terprogram ke metrik penggunaan harian teragregasi untuk pengguna Claude Code, memungkinkan organisasi menganalisis produktivitas developer dan membangun dashboard kustom. API ini memberikan detail lebih banyak dibandingkan [dashboard Analytics](https://platform.claude.com/spending/claude-code) dasar di Claude Console, tanpa kompleksitas integrasi OpenTelemetry.
 
 API ini memungkinkan Anda untuk memantau, menganalisis, dan mengoptimalkan adopsi Claude Code dengan lebih baik:
 
@@ -297,7 +297,7 @@ Claude Code Analytics API membantu Anda memahami dan mengoptimalkan alur kerja p
 
 * [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api)
 * [Referensi Admin API](https://platform.claude.com/docs/id/api/beta/organization)
-* [Dashboard Claude Code Analytics](https://platform.claude.com/claude-code) di Claude Console
+* [Dashboard Claude Code Analytics](https://platform.claude.com/spending/claude-code) di Claude Console
 * [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) - Lacak penggunaan token dan biaya di seluruh organisasi Anda
 * [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) - Ambil data audit dan aktivitas
 * [Manajemen identitas dan akses](https://code.claude.com/docs/en/iam)

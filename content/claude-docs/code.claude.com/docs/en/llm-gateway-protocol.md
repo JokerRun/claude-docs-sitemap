@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/llm-gateway-protocol
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 0f15acf323f34b8ca6973ec7d7ad01951dd7f2f6eac8420626d1507256c47520
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: f243b5a10b78bc7f52ac303a7806eac4602e70fbd31e9c1a0f462793a4a0fba3
 ---
 
 > ## Documentation Index
@@ -266,7 +266,7 @@ Look for the two retries in your gateway's log:
 1. The same body again
 2. The same body without those blocks, sent only if your gateway answers the first retry with another `400` or `422` that Claude Code doesn't recognize
 
-Find your gateway's response to the retries in the first column:
+The following table shows what Claude Code does after your gateway accepts or rejects the retries, and what you do:
 
 | Your gateway | What follows | What you do |
 | :- | :- | :- |

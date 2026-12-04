@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-providers/okta
-fetched_at: 2026-11-07T02:12:06.793583Z
-sha256: a0b5aa80af7014551bccb0ed30a4cb30fd8fcdc42cbecc666ebf234b230150ec
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: a8b05128691ac585effba1ac1ae82ae83bfd5ffddc59b495857c842631c358ab
 ---
 
 ---
@@ -48,7 +48,7 @@ Untuk aplikasi layanan yang menggunakan `client_credentials`, Okta menetapkan kl
 
 ## Mengonfigurasi Anthropic
 
-Di Claude Console, buka halaman [Identitas beban kerja](https://platform.claude.com/settings/workload-identity-federation) (`platform.claude.com/settings/workload-identity-federation`), klik **Hubungkan beban kerja**, lalu pilih **Custom OIDC**. Wizard akan memandu Anda mendaftarkan issuer, membuat akun layanan, dan membuat aturan federasi.
+Di Claude Console, buka halaman [Identitas beban kerja](https://platform.claude.com/keys/workload-identity) (`platform.claude.com/keys/workload-identity`), klik **Hubungkan beban kerja**, lalu pilih **Custom OIDC**. Wizard akan memandu Anda mendaftarkan issuer, membuat akun layanan, dan membuat aturan federasi.
 
 Wizard membuat sumber daya ini untuk Anda. Gunakan nilai-nilai berikut, baik Anda memasukkannya di wizard maupun mengirimkannya ke [Admin API](https://platform.claude.com/docs/id/manage-claude/wif-admin-api):
 
@@ -505,7 +505,7 @@ Di SDK, teruskan token Okta Anda ke `identity_token_provider` (typescript: `iden
 
 ## Memverifikasi penyiapan
 
-Pertukaran yang berhasil mengembalikan `access_token` yang diawali dengan `sk-ant-oat01-` dan nilai `expires_in` dalam detik. Jika pertukaran gagal dengan respons `401` `authentication_error` yang buram (pesan `Authentication failed`), periksa [halaman riwayat autentikasi](https://platform.claude.com/settings/workload-identity-federation?tab=history) di Claude Console untuk alasan penolakan. Kemudian lihat [Memecahkan masalah pertukaran yang gagal](https://platform.claude.com/docs/id/manage-claude/wif-reference#troubleshoot-a-failed-exchange). Penyebab paling umum di sisi Okta adalah ketidakcocokan `issuer_url`. `issuer_url` harus menyertakan jalur `/oauth2/<auth-server-id>`, dan server otorisasi org Okta tidak dapat digunakan.
+Pertukaran yang berhasil mengembalikan `access_token` yang diawali dengan `sk-ant-oat01-` dan nilai `expires_in` dalam detik. Jika pertukaran gagal dengan respons `401` `authentication_error` yang buram (pesan `Authentication failed`), periksa [halaman riwayat autentikasi](https://platform.claude.com/keys/workload-identity?tab=history) di Claude Console untuk alasan penolakan. Kemudian lihat [Memecahkan masalah pertukaran yang gagal](https://platform.claude.com/docs/id/manage-claude/wif-reference#troubleshoot-a-failed-exchange). Penyebab paling umum di sisi Okta adalah ketidakcocokan `issuer_url`. `issuer_url` harus menyertakan jalur `/oauth2/<auth-server-id>`, dan server otorisasi org Okta tidak dapat digunakan.
 
 ## Membatasi cakupan aturan Anda
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-workers
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 4a56ee1e683da5ed71b160ffeeb520955ed6d73398cdf215a3f6aa20f667966d
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 2f461ff6b9b2bb85801772cd01520db5e47481e23fef4fa150ce549c6005da6f
 ---
 
 ---
@@ -201,7 +201,7 @@ Mulai worker yang melakukan polling antrean secara terus-menerus. Worker ini mel
 
 <Steps>
   <Step title="Berlangganan webhook sesi">
-    Di [Claude Console](https://platform.claude.com/settings/workspaces/default/webhooks), tentukan endpoint webhook yang mendengarkan event `session.status_run_started`. Lihat [Berlangganan webhook](https://platform.claude.com/docs/id/managed-agents/webhooks) untuk detailnya.
+    Di [Claude Console](https://platform.claude.com/settings/webhooks?workspace=default), tentukan endpoint webhook yang mendengarkan event `session.status_run_started`. Lihat [Berlangganan webhook](https://platform.claude.com/docs/id/managed-agents/webhooks) untuk detailnya.
   </Step>
 
   <Step title="Ekspor kunci penandatanganan webhook">

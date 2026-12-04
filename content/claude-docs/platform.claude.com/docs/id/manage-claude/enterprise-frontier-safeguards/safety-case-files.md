@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-case-files
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 974cb05dc7b5d18cecdaf8cbf2d931dd530327ca97d83a26f4eaa45ec12b81cd
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 98ee2175e7a639f344c4fe72c6c8deb587e9fc25b9aaa2e13143701c0b01960c
 ---
 
 ---
@@ -12,7 +12,7 @@ description: File yang ditulis Anthropic ke bucket kasus Anda, serta file respon
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards saat ini dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
 </Warning>
 
 Halaman ini menjelaskan file Safety Case dan transkrip di [bucket kasus](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary) Anda beserta format masing-masing. Anda memilih bucket tersebut di bawah **Safety Case and Transcript storage**. Untuk menyiapkan bucket tersebut, lihat [Menyiapkan penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage). Untuk mempelajari cara tim Anda meninjau dan menanggapi Safety Case, lihat [Tinjau Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases).
@@ -28,7 +28,7 @@ Anthropic juga dapat menulis Safety Notices tentang Safety Cases Anda.
 Beberapa detail bergantung pada penyedia penyimpanan Anda:
 
 * **Amazon S3:** Path, izin, dan pengaturan kedaluwarsa di halaman ini berlaku untuk Amazon S3.
-* **Google Cloud Storage:** Di bucket yang terhubung di Claude Console, setiap path diawali dengan folder yang dinamai sesuai ID organisasi Anthropic Anda (lihat [Menggunakan bucket Cloud Storage Anda di workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-use-your-bucket-in-a-workspace)).
+* **Google Cloud Storage:** Di bucket yang disiapkan dengan file Terraform dari Claude Console, setiap path diawali dengan folder yang dinamai sesuai ID organisasi Anthropic Anda (lihat [Gunakan bucket Cloud Storage Anda di workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-use-your-bucket-in-a-workspace)).
 
 ## Isi bucket
 

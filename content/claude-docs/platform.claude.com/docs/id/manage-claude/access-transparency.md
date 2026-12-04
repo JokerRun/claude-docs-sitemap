@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/access-transparency
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: f7da7f5d97d1cffda17910532a69e3b9eb9fdc221859def18a5a2f0fe6d3c462
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 946fef7fcb038ca1ffc6dcb2bae0b52c8bdf39955820fb814fbdeaef90d01b31
 ---
 
 ---
@@ -83,7 +83,7 @@ Persetujuan tersebut tidak mengubah pengaturan Compliance API Anda. Anthropic me
 1. [Aktifkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api).
 2. Baca [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) dengan [Compliance Access Key atau kunci Admin API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need). Buat kunci Admin API setelah Anda mengaktifkan Compliance API, karena kunci yang dibuat sebelumnya tidak dapat membaca feed.
 
-Di Claude Platform on AWS, masuk ke Claude Console dari AWS Console dengan peran Admin. Aktifkan sakelar **Compliance API** di halaman [Kepatuhan](https://platform.claude.com/settings/security). Kemudian, baca feed. Kebijakan IAM Anda harus mengizinkan `UpdateComplianceSettings` untuk sakelar dan [`ListComplianceActivities`](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#compliance) untuk feed. Kebijakan `AnthropicFullAccess` mencakup keduanya.
+Di Claude Platform on AWS, masuk ke Claude Console dari AWS Console dengan peran Admin. Aktifkan sakelar **Compliance API** di halaman [Kepatuhan](https://platform.claude.com/data-controls/compliance). Kemudian, baca feed. Kebijakan IAM Anda harus mengizinkan `UpdateComplianceSettings` untuk sakelar dan [`ListComplianceActivities`](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#compliance) untuk feed. Kebijakan `AnthropicFullAccess` mencakup keduanya.
 
 Tidak setiap organisasi yang menggunakan CMEK memiliki Access Transparency. Misalnya, fitur ini mungkin tidak diaktifkan dalam kasus-kasus berikut:
 

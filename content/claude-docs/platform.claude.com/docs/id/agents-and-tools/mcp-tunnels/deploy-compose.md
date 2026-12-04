@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-compose
-fetched_at: 2026-11-06T02:14:07.030986Z
-sha256: d4c5538506152cc08cb9e9d45b0974dc070bda282937d911679f3df6df94860a
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 61cdc02c578294b20676cfc49984c295e6438c8f2a21dce311260f569473fd0d
 ---
 
 ---
@@ -25,7 +25,7 @@ Anda memerlukan:
 
 * **Cara bagi host untuk mengautentikasi ke Tunnels API.**
 
-  * **Akses terprogram (direkomendasikan).** Aktifkan **Siapkan akses programatik** saat membuat tunnel agar komponen setup dapat mengautentikasi melalui Workload Identity Federation. Jika Anda membiarkan komponen setup membuat tunnel, buat aturan federasi langsung di halaman [Identitas beban kerja](https://platform.claude.com/settings/workload-identity-federation) (`platform.claude.com/settings/workload-identity-federation`) di Claude Console sebagai gantinya. Catat ID aturan federasi (`fdrl_...`) dan ID organisasi Anda.
+  * **Akses terprogram (direkomendasikan).** Aktifkan **Siapkan akses programatik** saat membuat tunnel agar komponen setup dapat mengautentikasi melalui Workload Identity Federation. Jika Anda membiarkan komponen setup membuat tunnel, buat aturan federasi langsung di halaman [Identitas beban kerja](https://platform.claude.com/keys/workload-identity) (`platform.claude.com/keys/workload-identity`) di Claude Console sebagai gantinya. Catat ID aturan federasi (`fdrl_...`) dan ID organisasi Anda.
   * **Manual.** Lewati akses terprogram. Anda akan [mendapatkan token tunnel dari Console](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console#get-the-connection-details), membuat CA dan sertifikat server sendiri, dan [mendaftarkan CA di Console](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console#add-a-ca-certificate).
 
 * **Host dengan Docker dan Docker Compose** yang terinstal. Alur manual juga memerlukan `openssl` (1.1.1 atau lebih baru).

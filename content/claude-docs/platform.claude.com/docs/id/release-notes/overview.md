@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/release-notes/overview
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: ac5a10bc85de1999ad4574a63a29562a86000bd27df30bce8adcce797f95f8de
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 06709f3dae93da5028b48e72ceee4e9ac82beff6e89cac2adf482df87b7b9f5d
 ---
 
 ---
@@ -19,6 +19,10 @@ Catatan rilis Claude Platform mencantumkan perubahan pada Claude API, SDK klien,
   Untuk pembaruan Claude Code, lihat [CHANGELOG.md lengkap](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) di repositori `claude-code`.
 </Tip>
 
+### 3 Desember 2026
+
+* Kami telah meluncurkan [provider Terraform](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform) dalam versi beta, sehingga Anda dapat mengelola sumber daya Claude Platform sebagai kode. Provider ini mengelola sumber daya organisasi, seperti workspace, service account, issuer Workload Identity Federation, dan aturan federasi. Provider ini juga mengelola sumber daya Claude Managed Agents, seperti agen, environment, vault, dan skill. Di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#claude-models-on-google-cloud-anthropic-managed) dan [Claude Platform on AWS](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#claude-platform-on-aws), Anda dapat mengelola [banyak dari sumber daya ini](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior#resources-on-each-cloud-platform). Di [Claude Managed Agents on Amazon Bedrock](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#claude-managed-agents-on-amazon-bedrock), Anda dapat mengelola agen, memory store, dan memori. Instal dari Terraform Registry dengan alamat sumber `anthropics/anthropic`.
+
 ### 1 Desember 2026
 
 * Kami telah meluncurkan [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) dalam versi beta di Amazon Bedrock. AWS mengoperasikannya dan menagih penggunaan Anda, dan AWS IAM mengontrol akses. Lihat [Claude Managed Agents untuk Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock).
@@ -34,44 +38,44 @@ Catatan rilis Claude Platform mencantumkan perubahan pada Claude API, SDK klien,
 
 ### 23 November 2026
 
-* A fix is live for an undercount of web searches in the [List User Activity](https://platform.claude.com/docs/en/api/beta/organization/analytics/users/list) endpoint of the [Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api). The top-level `web_search_count` did not count every search tool that Claude uses in chats, so it left out some searches. It now includes them, so it can be higher. Most of the added searches come from [Chat and Cowork unified](https://platform.claude.com/docs/en/manage-claude/analytics-api#how-metrics-are-defined).
-* The web search fix applies to data for November 17, 2026 (UTC), and later, so counts that you already pulled for those days can change. It does not recount earlier days.
-* A fix is live for an undercount in the [Get Connector Usage](https://platform.claude.com/docs/en/api/beta/organization/analytics/connectors/list) endpoint of the [Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api). In chats that the [session counting change](https://platform.claude.com/docs/en/release-notes/overview#analytics-api-chat-session-counting) reached, `individual_auth_distinct_user_count` and `managed_auth_distinct_user_count` left out users who used a connector. For most organizations, these counts now include most of those users. They can be higher, and can show a number where they used to be `null`.
-* The connector fix applies to data for November 19, 2026 (UTC), and later, so counts that you already pulled for those days can change. It does not recount earlier days.
-* On November 24, 2026, a fix for an undercount of project activity in the [Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api) will go live. The [Get Chat Project Usage](https://platform.claude.com/docs/en/api/beta/organization/analytics/apps/chat/projects/list) endpoint leaves out some messages in project chats. One example is messages sent after a chat moves into a Cowork cloud session. After the fix, it will count most of those messages. `message_count`, `distinct_conversation_count`, and `distinct_user_count` can then be higher, and more projects can appear in the results.
-* The [List User Activity](https://platform.claude.com/docs/en/api/beta/organization/analytics/users/list) endpoint will change in the same way when you filter by `project_id`. `message_count` and `distinct_conversation_count` can be higher, `last_activity_date` can be later, and more users can appear. Without the filter, some of these messages count in `chat_cowork_unified_metrics.sessions.message_count`. So the chat `message_count` for a user can be higher with the filter than without it.
-* The project fix will apply to data for November 20, 2026 (UTC), and later, so counts that you already pulled for those days can change. It does not recount earlier days.
+* Perbaikan kini telah diterapkan untuk jumlah pencarian web yang kurang terhitung di endpoint [List User Activity](https://platform.claude.com/docs/id/api/beta/organization/analytics/users/list) pada [Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api). `web_search_count` tingkat atas tidak menghitung setiap alat pencarian yang digunakan Claude dalam chat, sehingga beberapa pencarian tidak terhitung. Sekarang pencarian tersebut sudah disertakan, sehingga jumlahnya bisa lebih tinggi. Sebagian besar pencarian yang ditambahkan berasal dari [Chat and Cowork unified](https://platform.claude.com/docs/id/manage-claude/analytics-api#how-metrics-are-defined).
+* Perbaikan pencarian web ini berlaku untuk data tanggal 17 November 2026 (UTC) dan seterusnya, sehingga jumlah yang sudah Anda ambil untuk hari-hari tersebut dapat berubah. Perbaikan ini tidak menghitung ulang hari-hari sebelumnya.
+* Perbaikan telah diterapkan untuk penghitungan yang terlalu rendah di endpoint [Get Connector Usage](https://platform.claude.com/docs/id/api/beta/organization/analytics/connectors/list) pada [Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api). Dalam chat yang terdampak oleh [perubahan penghitungan sesi](https://platform.claude.com/docs/id/release-notes/overview#analytics-api-chat-session-counting), `individual_auth_distinct_user_count` dan `managed_auth_distinct_user_count` tidak menyertakan pengguna yang menggunakan konektor. Untuk sebagian besar organisasi, jumlah ini sekarang menyertakan sebagian besar pengguna tersebut. Jumlahnya bisa lebih tinggi, dan dapat menampilkan angka di tempat yang sebelumnya bernilai `null`.
+* Perbaikan konektor ini berlaku untuk data tanggal 19 November 2026 (UTC) dan seterusnya, sehingga jumlah yang sudah Anda ambil untuk hari-hari tersebut dapat berubah. Perbaikan ini tidak menghitung ulang hari-hari sebelumnya.
+* Pada 24 November 2026, perbaikan untuk penghitungan aktivitas proyek yang kurang dari seharusnya di [Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api) akan mulai berlaku. Endpoint [Get Chat Project Usage](https://platform.claude.com/docs/id/api/beta/organization/analytics/apps/chat/projects/list) tidak menyertakan sebagian pesan dalam chat proyek. Salah satu contohnya adalah pesan yang dikirim setelah chat berpindah ke sesi cloud Cowork. Setelah perbaikan, endpoint ini akan menghitung sebagian besar pesan tersebut. `message_count`, `distinct_conversation_count`, dan `distinct_user_count` kemudian dapat menjadi lebih tinggi, dan lebih banyak proyek dapat muncul dalam hasil.
+* Endpoint [List User Activity](https://platform.claude.com/docs/id/api/beta/organization/analytics/users/list) akan berubah dengan cara yang sama saat Anda memfilter berdasarkan `project_id`. `message_count` dan `distinct_conversation_count` dapat menjadi lebih tinggi, `last_activity_date` dapat menjadi lebih akhir, dan lebih banyak pengguna dapat muncul. Tanpa filter tersebut, sebagian pesan ini dihitung dalam `chat_cowork_unified_metrics.sessions.message_count`. Jadi, `message_count` chat seorang pengguna dapat lebih tinggi dengan filter dibandingkan tanpa filter.
+* Perbaikan untuk proyek ini akan berlaku untuk data tanggal 20 November 2026 (UTC) dan seterusnya, sehingga jumlah yang sudah Anda ambil untuk hari-hari tersebut dapat berubah. Perbaikan ini tidak menghitung ulang hari-hari sebelumnya.
 * Kami telah mengumumkan penghentian model Claude Opus 4.5 (`claude-opus-4-5-20251101` dan `claude-opus-4-5`), yang dijadwalkan dipensiunkan di Claude API pada 22 Januari 2027. Kami menyarankan untuk bermigrasi ke Claude Opus 5.5. Lihat [Migrasi dari Claude Opus 4.5 atau sebelumnya](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#migrating-from-claude-opus-45). Untuk memeriksa tanggal yang berlaku di platform lain, lihat [Penghentian model](https://platform.claude.com/docs/id/about-claude/model-deprecations).
 * Kami telah meluncurkan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (EFS) dalam versi beta di Claude Platform, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed). EFS adalah “Zero Data Retention” (retensi data nol), atau ZDR, untuk organisasi yang memenuhi syarat yang menggunakan [model Claude yang paling mumpuni](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Anthropic tidak menyimpan prompt dan respons Anda. Salinan terenkripsi dari prompt dan respons tersebut, yang disebut “Sealed Safety Data” (data keselamatan tersegel), dikirim ke sebuah bucket di akun cloud Anda sendiri. Workspace yang menggunakan penyimpanan yang dikelola Anthropic tidak termasuk EFS, karena Anthropic menyimpan data keselamatan tersegel milik workspace tersebut. Untuk mendapatkan akses, lihat [Panduan penyiapan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console).
 * Kami telah menambahkan dua jenis event ke [webhook organisasi](https://platform.claude.com/docs/id/manage-claude/organization-webhooks#customer-owned-storage-events), yang berstatus beta. Kami mengirim `external_storage.failed` ketika bucket yang Anda gunakan sebagai [penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-owned-storage) gagal dalam pemeriksaan harian kami, dan `external_storage.recovered` ketika bucket tersebut kembali lolos pemeriksaan.
 
 ### 20 November 2026
 
-* The [Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api) has a new rule for when a chat in [Chat and Cowork unified](https://platform.claude.com/docs/en/manage-claude/analytics-api#how-metrics-are-defined) counts as a session.
+* [Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api) memiliki aturan baru tentang kapan sebuah chat di [Chat and Cowork unified](https://platform.claude.com/docs/id/manage-claude/analytics-api#how-metrics-are-defined) dihitung sebagai sesi.
 
-  * **New rule:** A session starts the first time on a UTC day that Claude successfully runs a Bash command, creates a file, or edits a file in the chat. It ends when that day ends.
-  * **Previous rule:** A chat counted as a session after it moved into a Cowork cloud session (a sandbox where Claude runs code), including on later days. Uploading some types of files could cause that move.
-  * **Rollout:** The change reaches chats gradually, and existing chats can change later than new ones. Until then, a chat follows the previous rule. Activity from before then is not recounted. The API does not show which rule a chat follows.
+  * **Aturan baru:** Sebuah sesi dimulai pada saat pertama kali dalam satu hari UTC ketika Claude berhasil menjalankan perintah Bash, membuat file, atau mengedit file di dalam chat tersebut. Sesi berakhir ketika hari tersebut berakhir.
+  * **Aturan sebelumnya:** Sebuah chat dihitung sebagai sesi setelah chat tersebut berpindah ke sesi cloud Cowork (sandbox tempat Claude menjalankan kode), termasuk pada hari-hari berikutnya. Mengunggah beberapa jenis file dapat menyebabkan perpindahan tersebut.
+  * **Peluncuran:** Perubahan ini menjangkau chat secara bertahap, dan chat yang sudah ada dapat berubah lebih lambat daripada chat yang baru. Hingga saat itu, sebuah chat mengikuti aturan sebelumnya. Aktivitas dari sebelum saat itu tidak dihitung ulang. API tidak menunjukkan aturan mana yang diikuti oleh sebuah chat.
 
-* In [List User Activity](https://platform.claude.com/docs/en/api/beta/organization/analytics/users/list), these counts can change. `chat` and `sessions` are the objects in `chat_cowork_unified_metrics`.
+* Di [List User Activity](https://platform.claude.com/docs/id/api/beta/organization/analytics/users/list), jumlah-jumlah berikut dapat berubah. `chat` dan `sessions` adalah objek di dalam `chat_cowork_unified_metrics`.
 
-  * **Sessions:** `sessions.distinct_session_count` can be higher, or lower for some users.
-  * **Messages:** They count in `chat` before the session starts and in `sessions` after. `message_count` can be higher or lower in each.
-  * **Chats:** `chat.distinct_conversation_count` can be higher. A chat counts there on each day that it gets a message, even one that counts in `sessions`.
-  * **Tool actions and file edits:** They count in `sessions` during the session. `action_count` and `file_edit_count` can be higher or lower.
-  * **Connectors:** In most chats, `connectors_used_count` and `distinct_connectors_used_count` split the same way as messages. Added up across both objects, each can be higher or lower.
-  * **Skills and plugins:** Their use counts in `sessions`, even on a day with no session.
-  * **Artifacts:** Counts can move between `chat` and `sessions`.
+  * **Sesi:** `sessions.distinct_session_count` dapat menjadi lebih tinggi, atau lebih rendah untuk sebagian pengguna.
+  * **Pesan:** Pesan dihitung di `chat` sebelum sesi dimulai dan di `sessions` sesudahnya. `message_count` dapat menjadi lebih tinggi atau lebih rendah di masing-masing objek.
+  * **Chat:** `chat.distinct_conversation_count` dapat menjadi lebih tinggi. Sebuah chat dihitung di sana pada setiap hari chat tersebut menerima pesan, bahkan pesan yang dihitung di `sessions`.
+  * **Tindakan alat dan edit file:** Keduanya dihitung di `sessions` selama sesi berlangsung. `action_count` dan `file_edit_count` dapat menjadi lebih tinggi atau lebih rendah.
+  * **Konektor:** Di sebagian besar chat, `connectors_used_count` dan `distinct_connectors_used_count` terbagi dengan cara yang sama seperti pesan. Jika dijumlahkan di kedua objek, masing-masing dapat menjadi lebih tinggi atau lebih rendah.
+  * **Skill dan plugin:** Penggunaannya dihitung di `sessions`, bahkan pada hari tanpa sesi.
+  * **Artifacts:** Jumlahnya dapat berpindah antara `chat` dan `sessions`.
 
-* For chats that the change reached, the API does not get the names of some skills and plugins that Anthropic did not make, such as your own.
+* Untuk chat yang telah dijangkau oleh perubahan ini, API tidak mendapatkan nama beberapa skill dan plugin yang tidak dibuat oleh Anthropic, seperti milik Anda sendiri.
 
-  * **List User Activity:** `distinct_skills_used_count` can leave out these skills. Added up across both objects, it can be lower.
-  * **[Get Skill Usage](https://platform.claude.com/docs/en/api/beta/organization/analytics/skills/list):** Spend for these skills can leave out these chats. `estimated_overage_spend` can be lower, and `attributed_list_price` can be lower or `null`.
-  * **[Get Plugin Usage](https://platform.claude.com/docs/en/api/beta/organization/analytics/plugins/list):** These plugins can appear under the `plugin_name` value `third-party`.
+  * **List User Activity:** `distinct_skills_used_count` dapat tidak menyertakan skill ini. Jika dijumlahkan di kedua objek, nilainya dapat menjadi lebih rendah.
+  * **[Get Skill Usage](https://platform.claude.com/docs/id/api/beta/organization/analytics/skills/list):** Pengeluaran untuk skill ini dapat tidak menyertakan chat tersebut. `estimated_overage_spend` dapat menjadi lebih rendah, dan `attributed_list_price` dapat menjadi lebih rendah atau `null`.
+  * **[Get Plugin Usage](https://platform.claude.com/docs/id/api/beta/organization/analytics/plugins/list):** Plugin ini dapat muncul di bawah nilai `plugin_name` `third-party`.
 
-* In [Get Connector Usage](https://platform.claude.com/docs/en/api/beta/organization/analytics/connectors/list), `individual_auth_distinct_user_count` and `managed_auth_distinct_user_count` can leave out some users of chats that the change reached, so they can be lower.
+* Di [Get Connector Usage](https://platform.claude.com/docs/id/api/beta/organization/analytics/connectors/list), `individual_auth_distinct_user_count` dan `managed_auth_distinct_user_count` dapat tidak menyertakan sebagian pengguna chat yang telah dijangkau oleh perubahan ini, sehingga nilainya dapat menjadi lebih rendah.
 
-* Other counts from the connector, skill, and plugin usage endpoints can be higher or lower.
+* Jumlah lain dari endpoint penggunaan konektor, skill, dan plugin dapat menjadi lebih tinggi atau lebih rendah.
 
 ### 17 November 2026
 
@@ -84,7 +88,7 @@ Catatan rilis Claude Platform mencantumkan perubahan pada Claude API, SDK klien,
 
 ### 13 November 2026
 
-* The Compliance API [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) no longer records activities that belong to a member’s account for every member. It records them only when the member’s email address is on a domain that your parent organization has verified. These activities include sign-outs, account deletions, and sign-ins by email link or social login. Activities recorded before this change stay in the feed, and SSO sign-ins are recorded as before. To record these activities for members on other domains, verify those domains. See [Activities that belong to an account](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed#activities-that-belong-to-an-account) for the full list and for how verifying a domain can affect SSO.
+* [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) pada Compliance API tidak lagi mencatat aktivitas yang dimiliki oleh akun anggota untuk setiap anggota. Feed ini hanya mencatatnya ketika alamat email anggota tersebut berada pada domain yang telah diverifikasi oleh organisasi induk Anda. Aktivitas ini mencakup proses keluar, penghapusan akun, serta proses masuk melalui tautan email atau login sosial. Aktivitas yang dicatat sebelum perubahan ini tetap ada di feed, dan proses masuk SSO tetap dicatat seperti sebelumnya. Untuk mencatat aktivitas ini bagi anggota pada domain lain, verifikasi domain-domain tersebut. Lihat [Aktivitas yang dimiliki oleh akun](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed#activities-that-belong-to-an-account) untuk daftar lengkapnya dan untuk mengetahui bagaimana verifikasi domain dapat memengaruhi SSO.
 
 ### 12 November 2026
 

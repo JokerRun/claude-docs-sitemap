@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 44ef92108d3dc39caa1412f3680c21b54b664f917b3cd4c22851641996cae904
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: daae7d8ddc06d2935beab72fe21df4004639f9ad9c096a588afca79d408390e8
 ---
 
 ---
@@ -17,7 +17,7 @@ description: Kueri penggunaan token dan biaya untuk organisasi Claude Console at
 
 Jika perusahaan Anda memiliki organisasi Claude Console, Anda dapat menggunakan Admin API dengan organisasi tersebut; lihat halaman [Kunci dan token Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys). Akun Console individu harus terlebih dahulu menyiapkan organisasi di halaman [Pengaturan organisasi](https://platform.claude.com/settings/organization) (`platform.claude.com/settings/organization`) di Claude Console.
 
-Usage and Cost Analytics API melaporkan riwayat penggunaan token dan biaya untuk organisasi Anda, yang dirinci berdasarkan dimensi yang Anda pilih, seperti model, workspace, kunci API, atau pengguna atau akun layanan di balik setiap permintaan. Untuk organisasi Claude Console, data ini serupa dengan yang ditampilkan oleh halaman [Penggunaan](https://platform.claude.com/usage) dan [Biaya](https://platform.claude.com/cost) di Claude Console.
+Usage and Cost Analytics API melaporkan riwayat penggunaan token dan biaya untuk organisasi Anda, yang dirinci berdasarkan dimensi yang Anda pilih, seperti model, workspace, kunci API, atau pengguna atau akun layanan di balik setiap permintaan. Untuk organisasi Claude Console, data ini serupa dengan yang ditampilkan oleh halaman [Penggunaan](https://platform.claude.com/spending/api-usage) dan [Biaya](https://platform.claude.com/spending/cost) di Claude Console.
 
 API ini memiliki dua endpoint:
 
@@ -266,9 +266,9 @@ Jika Anda memanggil endpoint ini dengan kunci Admin API, berikan layanan yang me
 
 * **Setiap baris memiliki tiga bagian:** `starting_at` dan `ending_at` memberikan periode yang dicakup baris tersebut, `group` menampung setiap dimensi, dan `usage` (atau `cost` pada endpoint biaya) menampung metrik.
 * **Dimensi bernilai null kecuali dikelompokkan:** Sebuah dimensi di `group` bernilai `null` kecuali Anda mencantumkannya di `group_by[]`. Dimensi yang dikelompokkan juga bernilai `null` pada baris yang tidak memiliki nilai untuknya, seperti `model` pada penggunaan eksekusi kode. `group_by[]` menerima hingga lima dimensi.
-* **Satu baris untuk setiap kombinasi:** Setiap baris adalah satu kombinasi dari dimensi yang dikelompokkan, dan setiap kombinasi yang memiliki penggunaan atau biaya muncul tepat satu kali di seluruh halaman sebuah kueri. Tanpa `group_by[]` dan tanpa `time_bucket_width`, respons berupa satu baris yang menjumlahkan seluruh rentang.
+* **Baris adalah kombinasi:** Setiap baris adalah satu kombinasi dari dimensi yang dikelompokkan. Tanpa `group_by[]` dan tanpa `time_bucket_width`, respons berupa satu baris yang menjumlahkan seluruh rentang.
 * **Bucket waktu bersifat opsional:** Atur `time_bucket_width` ke `1m`, `1h`, atau `1d` untuk membagi setiap kombinasi berdasarkan bucket UTC; `starting_at` dan `ending_at` setiap baris kemudian menjadi batas bucket-nya. Bucket tanpa penggunaan atau biaya tidak menghasilkan baris.
-* **Diurutkan berdasarkan peringkat secara default:** Baris diurutkan berdasarkan metrik `order_by` di seluruh rentang, dari yang terbesar terlebih dahulu secara default (`order=asc` membalikkannya). Untuk membangun deret waktu, atur `time_bucket_width` dan `order_by=time`. Baris kemudian dikembalikan satu bucket waktu demi satu bucket waktu, dengan bucket terbaru terlebih dahulu secara default (`order=asc` menempatkan yang terlama terlebih dahulu), dan baris terbesar terlebih dahulu di dalam setiap bucket. Isi bucket yang kosong dengan nol.
+* **Diurutkan berdasarkan peringkat secara default:** Metrik `order_by` mengurutkan baris berdasarkan peringkat di seluruh rentang, dari yang terbesar terlebih dahulu secara default. `order=asc` membalikkan urutannya. Untuk membangun deret waktu, atur `time_bucket_width` dan `order_by=time`. Baris kemudian dikembalikan satu bucket waktu demi satu bucket waktu, dengan bucket terbaru terlebih dahulu secara default. `order=asc` menempatkan yang terlama terlebih dahulu. Di dalam setiap bucket, baris terbesar muncul terlebih dahulu. Bucket-bucket terbaru mungkin juga tidak memiliki baris karena datanya belum tiba (lihat [Kesegaran data](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#data-freshness)).
 * **Filter bekerja bersama pengelompokan:** Sebagian besar dimensi yang dapat Anda kelompokkan memiliki filter daftar yang sesuai dalam notasi kurung siku, seperti `models[]=claude-opus-5-5`. Ulangi parameter untuk meneruskan beberapa nilai, hingga 100. Beberapa nilai untuk filter yang sama digabungkan dengan OR, dan filter yang berbeda digabungkan dengan AND. Filter dan `group_by[]` bersifat independen; Anda dapat memfilter berdasarkan dimensi apa pun dengan atau tanpa mengelompokkannya, atau sebaliknya.
 
 Dimensi seperti `model` dan `actor` berlaku untuk setiap organisasi. Beberapa, seperti `api_key_id`, hanya berlaku untuk organisasi Claude Console, dan yang lainnya, seperti `slack_channel_id`, hanya berlaku untuk organisasi Claude Enterprise. Dimensi yang tidak berlaku untuk organisasi Anda bernilai `null` di setiap baris dan filternya tidak cocok dengan apa pun; pengecualiannya adalah `rbac_group_id`, yang justru mengembalikan error ketika tim tidak tersedia untuk organisasi Anda. Referensi API [penggunaan](https://platform.claude.com/docs/id/api/beta/organization/analytics/usage/list) dan [biaya](https://platform.claude.com/docs/id/api/beta/organization/analytics/cost/list) mencantumkan setiap dimensi, filter, dan nilai.
@@ -794,7 +794,7 @@ Objek `group` memuat setiap dimensi dan disingkat di sini. Dengan `group_by[]=co
 
 ## Kesegaran data
 
-Setiap respons menyertakan timestamp `data_refreshed_at`, dan penggunaan setelah waktu tersebut hilang atau parsial. Ketika belum ada data yang tersedia untuk bagian mana pun dari rentang yang diminta, `data_refreshed_at` bernilai `null` dan `data` kosong. Data biasanya diperbarui dalam 4 jam setelah penggunaan yang mendasarinya dan dapat memakan waktu hingga 24 jam. Nilai dapat direvisi saat peristiwa yang terlambat tiba dan rekonsiliasi berjalan, hingga sekitar 7 hari setelah akhir bulan kalender. Misalnya, nilai untuk 1 Oktober dapat berubah hingga sekitar 7 November. Untuk hasil yang stabil di seluruh panggilan berulang, atur `ending_at` pada atau sebelum `data_refreshed_at` yang sudah Anda lihat; untuk total final, kueri hanya bulan-bulan yang berakhir setidaknya 7 hari yang lalu. Setiap halaman dari kueri berpaginasi membaca snapshot data yang sama, sehingga `data_refreshed_at` identik di seluruh halaman.
+Setiap respons menyertakan timestamp `data_refreshed_at`. Penggunaan setelah waktu tersebut hilang atau parsial, dan penggunaan sebelumnya mungkin juga demikian. Ketika tidak ada data yang tersedia untuk bagian mana pun dari rentang yang diminta, `data_refreshed_at` bernilai `null` dan `data` kosong. Data biasanya diperbarui dalam 4 jam setelah penggunaan yang mendasarinya dan dapat memakan waktu hingga 24 jam. Nilai dapat berubah di kemudian hari, dan tidak ada tanggal tetap yang setelahnya nilai suatu bulan menjadi final.
 
 ## Di platform cloud
 
@@ -833,7 +833,7 @@ Bagian ini ditujukan untuk organisasi yang memanggil [Usage and Cost API](https:
 * **Workspace dan kunci API:** Usage and Cost Analytics API mengembalikan `null` untuk `workspace_id` dan `api_key_id` (lihat [Bagaimana hasil dibentuk](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#how-results-are-shaped)), sehingga baris tabel tentang workspace default tidak berlaku.
 * **Total penggunaan:** `/v1/organizations/usage_report/messages` tidak menyertakan penggunaan dari beberapa produk Claude, seperti Cowork, obrolan teks di Claude, dan Claude Code di terminal. Usage and Cost Analytics API menghitung penggunaan tersebut, sehingga totalnya bisa lebih tinggi.
 
-Untuk mereproduksi laporan harian lama, minta `time_bucket_width=1d` dengan `group_by[]` yang sama, telusuri halaman dengan `limit=1000`, lalu kelompokkan baris berdasarkan `starting_at` dan isi hari yang hilang dengan nol. Tambahkan `order_by=time&order=asc` untuk mendapatkan hari-hari secara berurutan. Penggunaan harian berdasarkan model selama 1 minggu, sebelumnya:
+Untuk mereproduksi laporan harian lama, minta `time_bucket_width=1d` dengan `group_by[]` yang sama dan telusuri halaman dengan `limit=1000`. Lalu, kelompokkan baris berdasarkan `starting_at` dan isi hari yang hilang dengan nol, kecuali hari-hari terbaru, yang datanya mungkin belum tiba (lihat [Kesegaran data](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#data-freshness)). Tambahkan `order_by=time&order=asc` untuk mendapatkan hari-hari secara berurutan. Bandingkan penggunaan harian berdasarkan model selama 1 minggu, sebelumnya:
 
 ```bash cURL
 curl --globoff "https://api.anthropic.com/v1/organizations/usage_report/messages?\

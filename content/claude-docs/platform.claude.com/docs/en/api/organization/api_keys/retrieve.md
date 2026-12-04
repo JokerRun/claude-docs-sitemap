@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/api_keys/retrieve
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 3e261e95e5ce79770b8bd053d9df54d1504845de620454c7e73dfad3ed202f79
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 1c8e41b468aea166cd69676606b89a96426979c0adc134d8461e77ec760db2ac
 ---
 
 ---
@@ -14,7 +14,7 @@ url: https://platform.claude.com/docs/en/api/organization/api_keys/retrieve
 
 **GET** `/v1/organizations/api_keys/{api_key_id}`
 
-Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](https://platform.claude.com/settings/keys) in the Claude Console.
+Retrieve information about a single API key in your organization, looked up by its ID. This Admin API endpoint requires an Admin API key, is intended for programmatic key management, and never returns the key's secret value. To view or create your own API keys, go to [API keys](https://platform.claude.com/keys/api-keys) in the Claude Console.
 
 ## Path parameters
 

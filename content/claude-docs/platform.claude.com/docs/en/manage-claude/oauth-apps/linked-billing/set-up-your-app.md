@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/set-up-your-app
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: c532ff0cff10e750eed3161c2774ff24b51ea59dc00c438271b349073854b009
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 227e840886db1c582056942186bedcac7bccb0176ada0ed944d856d0dd4bdd67
 ---
 
 ---
@@ -57,7 +57,7 @@ If your identity provider isn’t among the [identity providers](https://platfor
 
 The app is your product’s registration with Anthropic. It ties your redirect URI, the address in your product that receives the browser after a customer approves, to a client ID.
 
-1. On the [OAuth apps](https://platform.claude.com/settings/oauth-apps) page in the Console, click **Create**.
+1. On the [OAuth apps](https://platform.claude.com/customers/oauth-apps) page in the Console, click **Create**.
 
 2. Enter your app’s name and redirect URI.
 

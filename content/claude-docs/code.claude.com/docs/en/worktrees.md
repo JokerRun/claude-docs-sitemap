@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/worktrees
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: d6d94248905dada018ccb22e439ce44927cc06cdddb2d1a2ca8c7fc78ec27249
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 158d5c1ceff4a2d73bb86796df7fd94a7e8e73314d28127e0f70b21a16aeef42
 ---
 
 > ## Documentation Index
@@ -118,7 +118,7 @@ While a session is isolated in a worktree, Claude Code blocks the tool calls the
 
 The same enforcement covers every subagent Claude spawns from the isolated session. It applies whether the session is interactive or started in the [background](https://code.claude.com/docs/en/agent-view.md#how-file-edits-are-isolated). [Subagents that run in their own worktree](#isolate-subagents-with-worktrees) carry the same checks.
 
-Claude Code applies four checks:
+Claude Code applies these checks:
 
 * **File edits**: Claude Code blocks an `Edit`, `Write`, or `NotebookEdit` that targets a path in the main checkout. To change a file in the main checkout, edit it yourself or start an interactive session there.
 * **Command working directory**: Claude Code blocks a Bash, PowerShell, or Monitor command whose working directory resolves to the main checkout, or whose working directory it can't verify stays outside it.

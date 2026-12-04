@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-review-customize
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: e9c38a59452d7d24917a4d05044d2f8fa79074308f9bd4aec9b6b761d1680507
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: be70dc212b47b3ada88b9e1344d6741d3938886c143535d5a358c418bb50a094
 ---
 
 > ## Documentation Index
@@ -233,7 +233,7 @@ For a ruleset to count, set it to restrict updates or to require pull requests w
 
 #### What a review reads for each branch setup
 
-Find your repository's situation in the first column of the table below.
+The following table shows which copy of `REVIEW.md` and which files a review reads for each branch protection setup.
 
 | Branch protection | Copy read | Files read |
 | :- | :- | :- |

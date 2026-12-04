@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/rate-limits
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: fbfa83305cb0cec9e3b1d5b80441c25d122d09108e02eaa68bcfde5af6774b75
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: ef13671c88e11de2cf9d823b7a86c412faf6c0eeeece0d3abff10bde30d87c98
 ---
 
 ---
@@ -27,7 +27,7 @@ API menerapkan batas yang dikonfigurasi oleh layanan di tingkat organisasi, teta
 * Batas dirancang untuk mencegah penyalahgunaan API, sekaligus meminimalkan dampak pada pola penggunaan pelanggan yang umum.
 * Batas ditentukan berdasarkan **tingkat penggunaan** (“usage tier”). Organisasi ditempatkan pada suatu tingkat secara otomatis berdasarkan riwayat penggunaan dan status akun, serta dapat berpindah ke tingkat yang lebih tinggi seiring waktu saat mereka menggunakan API.
 * Organisasi baru dan organisasi dengan riwayat penggunaan terbatas mungkin memulai di tingkat Evaluation, dengan batas di bawah batas standar yang ditampilkan di halaman ini selagi riwayat akun dibangun. Batas awal ini merupakan bagian dari cara Anthropic mencegah penipuan dan penyalahgunaan, dan batas tersebut meningkat secara otomatis seiring organisasi Anda membangun riwayat penggunaan.
-* Batas ditetapkan di tingkat organisasi. Anda dapat melihat tingkat dan batas organisasi Anda saat ini di halaman [Batas laju](https://platform.claude.com/usage/limits) (`platform.claude.com/usage/limits`) di [Claude Console](https://platform.claude.com/). Di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS, halaman tersebut menampilkan **Tingkat Custom** untuk setiap organisasi, apa pun tingkat penggunaannya.
+* Batas ditetapkan di tingkat organisasi. Anda dapat melihat tingkat dan batas organisasi Anda saat ini di halaman [Batas laju](https://platform.claude.com/spending/rate-limits) (`platform.claude.com/spending/rate-limits`) di [Claude Console](https://platform.claude.com/). Di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS, halaman tersebut menampilkan **Tingkat Custom** untuk setiap organisasi, apa pun tingkat penggunaannya.
 * Anda mungkin mencapai batas laju dalam interval waktu yang lebih pendek. Misalnya, laju 60 permintaan per menit (RPM) mungkin diberlakukan sebagai 1 permintaan per detik. Lonjakan permintaan singkat dapat melampaui batas dan memicu error batas laju.
 * Batas berikut adalah batas standar untuk setiap tingkat. Jika Anda memerlukan batas yang lebih tinggi, lihat [Meminta batas yang lebih tinggi](https://platform.claude.com/docs/id/api/rate-limits#requesting-higher-limits).
 * API menggunakan [algoritma token bucket](https://en.wikipedia.org/wiki/Token_bucket) untuk melakukan pembatasan laju. Ini berarti kapasitas Anda terus diisi ulang hingga batas maksimum Anda, bukan direset pada interval tetap.
@@ -39,7 +39,7 @@ API menerapkan batas yang dikonfigurasi oleh layanan di tingkat organisasi, teta
   **[Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws):** Batas pengeluaran bulanan yang sama berlaku, dan permintaan berhenti pada batas tersebut dengan cara yang sama. Penagihan dan kenaikan tingkat bekerja secara berbeda; lihat [Batas pengeluaran di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#spend-limits).
 </Note>
 
-Masing-masing tingkat Start, Build, dan Scale memiliki batas pengeluaran bulanan (“monthly spend cap”). Batas ini adalah jumlah maksimum yang dapat dibelanjakan organisasi Anda untuk API setiap bulan kalender. Anda dapat melihat batas pengeluaran bulanan organisasi Anda dan menetapkan batas Anda sendiri di [Batas pengeluaran di Claude Console](https://platform.claude.com/settings/spend-limits) (`platform.claude.com/settings/spend-limits`).
+Masing-masing tingkat Start, Build, dan Scale memiliki batas pengeluaran bulanan (“monthly spend cap”). Batas ini adalah jumlah maksimum yang dapat dibelanjakan organisasi Anda untuk API setiap bulan kalender. Anda dapat melihat batas pengeluaran bulanan organisasi Anda dan menetapkan batas Anda sendiri di [Batas pengeluaran di Claude Console](https://platform.claude.com/spending/spend-limits) (`platform.claude.com/spending/spend-limits`).
 
 | Tingkat penggunaan | Batas pengeluaran bulanan |
 | ----- | ----- |
@@ -75,7 +75,7 @@ Anda juga dapat menetapkan batas pengeluaran Anda sendiri di bawah batas tingkat
 
 <Steps>
   <Step title="Buka batas pengeluaran Anda">
-    Buka [Batas pengeluaran di Claude Console](https://platform.claude.com/settings/spend-limits) (`platform.claude.com/settings/spend-limits`).
+    Buka [Batas pengeluaran di Claude Console](https://platform.claude.com/spending/spend-limits) (`platform.claude.com/spending/spend-limits`).
   </Step>
 
   <Step title="Buka editor batas pengeluaran">
@@ -125,11 +125,11 @@ Berikut yang dihitung terhadap ITPM:
 
 **Contoh:** Dengan batas ITPM 2.000.000 dan tingkat cache hit 80 persen, Anda secara efektif dapat memproses total 10.000.000 token input per menit (2 juta tidak di-cache + 8 juta di-cache), karena token yang di-cache tidak dihitung terhadap batas laju Anda. Token yang di-cache tersebut ditagih dengan [tarif baca cache](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#pricing), sebagian kecil dari harga input dasar.
 
-Untuk mendapatkan throughput tertinggi dalam batas laju Anda, cache konten yang berulang seperti instruksi sistem dan prompt, dokumen konteks besar, definisi alat, dan riwayat percakapan; lihat [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) untuk panduan. Dengan caching yang efektif, Anda dapat meningkatkan throughput aktual Anda secara substansial tanpa menaikkan batas laju Anda. Pantau tingkat cache hit Anda di halaman [Penggunaan](https://platform.claude.com/usage) di Claude Console untuk menyempurnakan strategi caching Anda.
+Untuk mendapatkan throughput tertinggi dalam batas laju Anda, cache konten yang berulang seperti instruksi sistem dan prompt, dokumen konteks besar, definisi alat, dan riwayat percakapan; lihat [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) untuk panduan. Dengan caching yang efektif, Anda dapat meningkatkan throughput aktual Anda secara substansial tanpa menaikkan batas laju Anda. Pantau tingkat cache hit Anda di halaman [Penggunaan](https://platform.claude.com/spending/api-usage) di Claude Console untuk menyempurnakan strategi caching Anda.
 
 Batas laju OTPM dievaluasi secara real time saat token output dihasilkan, dengan hanya menghitung token aktual yang dihasilkan. Parameter `max_tokens` tidak diperhitungkan dalam kalkulasi batas laju OTPM, sehingga tidak ada kerugian terkait batas laju jika menetapkan nilai `max_tokens` yang lebih tinggi.
 
-Setiap baris dalam tabel-tabel berikut memiliki batas RPM, ITPM, dan OTPM tersendiri. Beberapa baris mencakup beberapa model yang berbagi satu batas; lihat catatan setelah tabel-tabel tersebut. Anda dapat memeriksa “rate limit” (batas laju) dan perilaku Anda saat ini di halaman [Batas laju](https://platform.claude.com/usage/limits) di Claude Console, atau membaca batas yang dikonfigurasi dan menetapkan batas workspace secara terprogram dengan [Rate Limits API](https://platform.claude.com/docs/id/manage-claude/rate-limits-api).
+Setiap baris dalam tabel-tabel berikut memiliki batas RPM, ITPM, dan OTPM tersendiri. Beberapa baris mencakup beberapa model yang berbagi satu batas; lihat catatan setelah tabel-tabel tersebut. Anda dapat memeriksa “rate limit” (batas laju) dan perilaku Anda saat ini di halaman [Batas laju](https://platform.claude.com/spending/rate-limits) di Claude Console, atau membaca batas yang dikonfigurasi dan menetapkan batas workspace secara terprogram dengan [Rate Limits API](https://platform.claude.com/docs/id/manage-claude/rate-limits-api).
 
 <Note>
   Batas laju dibagikan di semua nilai `inference_geo`. Permintaan dengan `inference_geo: "us"` dan `inference_geo: "global"` mengambil dari kumpulan batas laju yang sama.
@@ -182,7 +182,7 @@ Setiap baris dalam tabel-tabel berikut memiliki batas RPM, ITPM, dan OTPM tersen
   </Tab>
 
   <Tab title="Tingkat Custom">
-    Jika Anda memerlukan batas yang lebih tinggi dari tingkat Scale, hubungi tim penjualan melalui halaman [Batas laju](https://platform.claude.com/usage/limits) di Claude Console. Di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS, gunakan **Minta batas lebih tinggi** di halaman tersebut jika Anda melihatnya.
+    Jika Anda memerlukan batas yang lebih tinggi dari tingkat Scale, hubungi tim penjualan melalui halaman [Batas laju](https://platform.claude.com/spending/rate-limits) di Claude Console. Di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS, gunakan **Minta batas lebih tinggi** di halaman tersebut jika Anda melihatnya.
   </Tab>
 </Tabs>
 
@@ -234,7 +234,7 @@ Message Batches API memiliki set batas lajunya sendiri, yang dibagikan di semua 
   </Tab>
 
   <Tab title="Tingkat Custom">
-    Jika Anda memerlukan batas yang lebih tinggi dari tingkat Scale, hubungi tim penjualan melalui halaman [Batas laju](https://platform.claude.com/usage/limits) di Claude Console. Di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS, gunakan **Minta batas lebih tinggi** di halaman tersebut jika Anda melihatnya.
+    Jika Anda memerlukan batas yang lebih tinggi dari tingkat Scale, hubungi tim penjualan melalui halaman [Batas laju](https://platform.claude.com/spending/rate-limits) di Claude Console. Di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS, gunakan **Minta batas lebih tinggi** di halaman tersebut jika Anda melihatnya.
   </Tab>
 </Tabs>
 
@@ -257,13 +257,13 @@ Saat Anda menggunakan [mode cepat](https://platform.claude.com/docs/id/build-wit
 
 Claude Fable 5.2, Claude Mythos 5.2, dan Claude Opus 5.5 memiliki batas laju mode cepat default. Batas default tersebut berlaku di tingkat Start, Build, dan Scale. Anda tidak perlu meminta akses mode cepat untuk model-model ini. Organisasi di tingkat Evaluation dapat menggunakan mode cepat dengan model-model ini setelah mereka berpindah ke tingkat Start, Build, atau Scale.
 
-Untuk melihat batas laju mode cepat Anda, buka halaman [Batas laju](https://platform.claude.com/usage/limits) di Claude Console. Ketika Anda melampaui batas laju mode cepat Anda, API mengembalikan error `429` dengan header `retry-after`.
+Untuk melihat batas laju mode cepat Anda, buka halaman [Batas laju](https://platform.claude.com/spending/rate-limits) di Claude Console. Ketika Anda melampaui batas laju mode cepat Anda, API mengembalikan error `429` dengan header `retry-after`.
 
 Respons menyertakan header `anthropic-fast-*` yang menunjukkan status batas laju mode cepat Anda. Lihat [Batas laju mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#rate-limits) untuk detail tentang header ini.
 
 ### Memantau batas laju Anda di Console
 
-Anda dapat memantau penggunaan batas laju Anda di halaman [Penggunaan](https://platform.claude.com/usage) di [Claude Console](https://platform.claude.com/).
+Anda dapat memantau penggunaan batas laju Anda di halaman [Penggunaan](https://platform.claude.com/spending/api-usage) di [Claude Console](https://platform.claude.com/).
 
 Selain menyediakan grafik token dan permintaan, halaman **Penggunaan** menyediakan dua grafik batas laju terpisah. Gunakan grafik ini untuk melihat ruang yang Anda miliki untuk berkembang, mengidentifikasi kapan Anda mungkin mencapai puncak penggunaan, memahami batas laju apa yang perlu diminta, dan mempelajari cara meningkatkan tingkat caching Anda. Grafik tersebut memvisualisasikan sejumlah metrik untuk batas laju tertentu (misalnya, untuk setiap model):
 
@@ -280,7 +280,7 @@ Selain menyediakan grafik token dan permintaan, halaman **Penggunaan** menyediak
 
 ## Meminta batas yang lebih tinggi
 
-Untuk meminta batas laju yang lebih tinggi atau batas pengeluaran bulanan yang lebih tinggi, gunakan **Minta kenaikan tingkat** di halaman [Batas laju](https://platform.claude.com/usage/limits) di Claude Console. Dukungan Anthropic juga dapat menaikkan batas; untuk kebutuhan mendesak, hubungi [dukungan Anthropic](https://support.claude.com).
+Untuk meminta batas laju yang lebih tinggi atau batas pengeluaran bulanan yang lebih tinggi, gunakan **Minta kenaikan tingkat** di halaman [Batas laju](https://platform.claude.com/spending/rate-limits) di Claude Console. Dukungan Anthropic juga dapat menaikkan batas; untuk kebutuhan mendesak, hubungi [dukungan Anthropic](https://support.claude.com).
 
 <Note>
   **[Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws):** Di halaman **Batas laju**, tombol untuk batas laju dan batas pengeluaran adalah **Minta batas lebih tinggi**. Untuk menggunakannya, Anda memerlukan [peran Admin](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#signing-in) di Claude Console serta tindakan IAM `ListAccountRateLimitIncreaseRequests` dan `CreateAccountRateLimitIncreaseRequest`. Untuk hal-hal yang perlu disertakan, siapa yang tidak dapat menggunakan tombol tersebut, dan cara lain untuk meminta, lihat [Batas laju dan kuota di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#rate-limits-and-quotas).

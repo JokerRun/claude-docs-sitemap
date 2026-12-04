@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 9cb5fbc62f5ea011aa7f752f58f22f665f785b68ecc9bcd3d6118233ef904fb0
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: fe27ad8e347db2525c7f9d2f24e5f391cc64e7397efcdfe1aca2eb16e85e777e
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Cara tim Anda menerima, menyelidiki, dan menanggapi Safety Cases ya
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards saat ini dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
 </Warning>
 
 Pemantauan keselamatan otomatis memeriksa prompt dan respons Anda untuk mencari tanda-tanda penyalahgunaan serius, seperti upaya mengembangkan kemampuan siber ofensif atau biologis. Enterprise Frontier Safeguards mengharuskan [Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) dinonaktifkan. Saat fitur tersebut nonaktif, potensi pelanggaran Kebijakan Penggunaan Anthropic yang ditemukan pemantauan keselamatan otomatis dapat menjadi Safety Case untuk ditinjau oleh tim Anda sendiri. Anthropic memperkirakan Safety Cases akan jarang terjadi bagi sebagian besar organisasi.
@@ -103,7 +103,7 @@ Anda dapat menanggapi dengan salah satu dari dua cara. Gunakan salah satunya unt
 Tulis [file respons](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-case-files#response-file) ke bucket yang menyimpan Safety Cases Anda. Path-nya bergantung pada penyedia penyimpanan Anda:
 
 * **Amazon S3:** `review-responses/<case_id>.json`
-* **Bucket Google Cloud Storage yang terhubung di Claude Console:** `<organization ID>/review-responses/<case_id>.json`
+* **Bucket Google Cloud Storage yang disiapkan dengan file Terraform dari Claude Console:** `<organization ID>/review-responses/<case_id>.json`
 
 Periksa file tersebut berdasarkan [Aturan untuk file yang valid](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-case-files#response-file-rules), karena hanya file yang valid yang dihitung.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 4a1ee4b401a01bbe6f8b981e26d568c5f931aa3b77c32738acbbc3a284b56d76
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 6478ae9b2662705f68ea37bcd598226569fccae7fa8d1cd271288b1b63b1fc8a
 ---
 
 ---
@@ -46,7 +46,7 @@ You need a [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/o
         For Linux environments, download the release binary directly.
 
         ```bash
-        VERSION=2.15.0
+        VERSION=2.16.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -121,7 +121,7 @@ To run the CLI examples, install the CLI:
     For Linux environments, download the release binary directly.
 
     ```bash
-    VERSION=2.15.0
+    VERSION=2.16.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;

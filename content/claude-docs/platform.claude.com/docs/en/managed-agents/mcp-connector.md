@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/mcp-connector
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: a55c636782a2b640e09fd1134fc2d19bee76e0b0c73795183a52eb102379fa4e
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: a998841a4a66b62e267a674013a132e2639178a76fd4063b273348d1e45e35c8
 ---
 
 ---
@@ -244,6 +244,24 @@ Each declared server also needs a matching `mcp_toolset` entry in the `tools` (c
     ]
   )
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "github_assistant" {
+    name  = "GitHub Assistant"
+    model = { id = "claude-opus-5-5" }
+    mcp_servers = [
+      { url = { name = "github", url = "https://api.githubcopilot.com/mcp/" } },
+    ]
+    tools = [
+      { agent_toolset_20260401 = {} },
+      {
+        mcp_toolset = {
+          mcp_server_name = "github"
+        }
+      },
+    ]
+  }
+  ```
 </CodeGroup>
 
 <Tip>
@@ -284,6 +302,24 @@ By default, all tools that the MCP server exposes are enabled. To enable only sp
 }
 ```
 
+With the Terraform provider, this entry goes in the `tools` argument of an `anthropic_beta_agent` resource:
+
+```hcl
+tools = [
+  {
+    mcp_toolset = {
+      mcp_server_name = "github"
+      default_config  = { enabled = false }
+      configs = [
+        { name = "get_issue", enabled = true },
+        { name = "list_issues", enabled = true },
+        { name = "add_issue_comment", enabled = true },
+      ]
+    }
+  },
+]
+```
+
 This pattern is useful when a server exposes many tools but the agent only needs a few, or when you want tools added by the server operator to stay off until you review them.
 
 To disable specific tools while keeping the rest enabled, omit `default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`) and set `enabled: false` on individual entries:
@@ -294,6 +330,21 @@ To disable specific tools while keeping the rest enabled, omit `default_config` 
   "mcp_server_name": "github",
   "configs": [{ "name": "delete_repository", "enabled": false }]
 }
+```
+
+With the Terraform provider, this entry goes in the `tools` argument of an `anthropic_beta_agent` resource:
+
+```hcl
+tools = [
+  {
+    mcp_toolset = {
+      mcp_server_name = "github"
+      configs = [
+        { name = "delete_repository", enabled = false },
+      ]
+    }
+  },
+]
 ```
 
 See [Configuring the toolset](https://platform.claude.com/docs/en/managed-agents/tools#configuring-the-toolset) for the general `default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`) / `configs` (csharp, go: `Configs`) pattern, and [MCP toolset permissions](https://platform.claude.com/docs/en/managed-agents/permission-policies#mcp-toolset-permissions) for setting `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) on MCP tools and handling confirmation requests.

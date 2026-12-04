@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/tools
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 0aff9378d0ad09b441621396454f1ff71dd1c31d4429927bc20da9b1eb6301f1
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 8d6ce938c364c93657fc9ed80dda46b7238d4fc3ec31b4920ece1a4043caf6c2
 ---
 
 ---
@@ -230,6 +230,22 @@ The following example enables the toolset and disables `web_fetch`:
     ]
   )
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "coding_assistant" {
+    name  = "Coding Assistant"
+    model = { id = "claude-opus-5-5" }
+    tools = [
+      {
+        agent_toolset_20260401 = {
+          configs = [
+            { web_fetch = { enabled = false } },
+          ]
+        }
+      },
+    ]
+  }
+  ```
 </CodeGroup>
 
 ### Disabling specific tools
@@ -246,6 +262,21 @@ To disable a tool, set `enabled: false` in its `configs` entry:
 }
 ```
 
+With the Terraform provider, this entry goes in the `tools` argument of an `anthropic_beta_agent` resource:
+
+```hcl
+tools = [
+  {
+    agent_toolset_20260401 = {
+      configs = [
+        { web_fetch = { enabled = false } },
+        { web_search = { enabled = false } },
+      ]
+    }
+  },
+]
+```
+
 ### Enabling only specific tools
 
 The `default_config` object sets the baseline for every tool in the set, and per-tool `configs` entries override it. To start with everything off and enable only what you need, set `default_config.enabled` to `false`:
@@ -260,6 +291,23 @@ The `default_config` object sets the baseline for every tool in the set, and per
     { "name": "write", "enabled": true }
   ]
 }
+```
+
+With the Terraform provider, this entry goes in the `tools` argument of an `anthropic_beta_agent` resource:
+
+```hcl
+tools = [
+  {
+    agent_toolset_20260401 = {
+      default_config = { enabled = false }
+      configs = [
+        { bash = { enabled = true } },
+        { read = { enabled = true } },
+        { write = { enabled = true } },
+      ]
+    }
+  },
+]
 ```
 
 ### Restricting web search and web fetch
@@ -493,6 +541,31 @@ The following example creates an agent with one custom tool, `get_weather`, and 
       }
     ]
   )
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "weather_agent" {
+    name  = "Weather Agent"
+    model = { id = "claude-opus-5-5" }
+    tools = [
+      {
+        custom = {
+          name        = "get_weather"
+          description = "Get current weather for a location"
+          input_schema = jsonencode({
+            type = "object"
+            properties = {
+              location = {
+                type        = "string"
+                description = "City name"
+              }
+            }
+            required = ["location"]
+          })
+        }
+      },
+    ]
+  }
   ```
 </CodeGroup>
 

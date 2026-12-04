@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/permission-modes
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 9cb7f4b99cf2e48d0b81cc8f254f08c238a0d32c4250e0c71615df05105abefa
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 62ab71fd96850a41e3823f3f6cf03e2f735c5f63bae3836da5b1e2cf369c859b
 ---
 
 > ## Documentation Index
@@ -211,7 +211,7 @@ Each interface has its own control for switching permission modes during a sessi
 > | UI label | Mode |
 > | :- | :- |
 > | Manual | `default` |
-> | Edit automatically | `acceptEdits` |
+> | Accept edits | `acceptEdits` |
 > | Plan | `plan` |
 > | Auto | `auto` |
 > | Bypass permissions | `bypassPermissions` |
@@ -219,7 +219,7 @@ Each interface has its own control for switching permission modes during a sessi
 > **As a default**: to pin the permission mode conversations start in, set `claudeCode.initialPermissionMode` in your VS Code user settings to `default`, `manual`, `acceptEdits`, `plan`, or `bypassPermissions`. The setting doesn't accept `auto`; to start in Auto, leave it unset and pick **Auto** from the mode indicator once, as item 2 below describes. The extension starts each new conversation in the first of these that applies:
 >
 > 1. `claudeCode.initialPermissionMode`
-> 2. The mode you last picked from the mode indicator, if it was Manual, Edit automatically, or Auto. Picking Plan or Bypass permissions applies to that conversation only
+> 2. The mode you last picked from the mode indicator, if it was Manual, Accept edits, or Auto. Picking Plan or Bypass permissions applies to that conversation only
 > 3. `permissions.defaultMode` from [managed settings](https://code.claude.com/docs/en/managed-settings.md) or `~/.claude/settings.json`
 > 4. The [built-in default](#which-mode-a-session-starts-in) for your plan, provider, and organization settings
 >
@@ -401,7 +401,7 @@ To skip asking the server and always use Claude Code's own classifier requests, 
 
 By default, classifier requests go to Claude Sonnet 5. If `/status` shows `Auto mode server` as `Enabled`, they're sent only for calls outside [the server's review](#server-side-classifier-review).
 
-Find the first row in this table that matches your session. You get that row's model in place of Sonnet 5.
+The following table lists some sessions whose classifier model can differ from Sonnet 5. If more than one row matches, the first applies.
 
 | Your session | Classifier model |
 | - | - |
@@ -925,7 +925,9 @@ Even with an allow rule for `rm`, Claude Code handles the command as a [critical
 
 #### Paths that get the mounted drive prompt
 
-Match the target of your recursive `rm` or `/*` removal against these path shapes, where each placeholder such as `<drive>` or `<name>` stands for exactly one path segment:
+This table lists the path shapes that trigger the mounted drive prompt as the target of a recursive `rm` or `/*` removal.
+
+Each placeholder, such as `<drive>` or `<name>`, stands for exactly one path segment:
 
 | Under | Path shapes that get the prompt | Examples |
 | :- | :- | :- |

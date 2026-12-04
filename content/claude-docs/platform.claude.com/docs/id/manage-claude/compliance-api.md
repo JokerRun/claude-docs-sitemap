@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-api
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 409a2be9fa2e0752a794d9b38a754740744b852995a2001a1589d3506162fc41
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: fde4dbda33337e7457d88f6c04469e03273d76ebad0321ca77d26d87aa1ab0af
 ---
 
 ---
@@ -82,7 +82,9 @@ Semua endpoint `/v1/compliance/*` berbagi “rate limit” (batas laju) sebesar 
 
 ## Pembuatan versi
 
-Kirim header `anthropic-version` pada setiap permintaan; lihat [Versi API](https://platform.claude.com/docs/id/api/versioning) untuk versi yang tersedia.
+Anda harus mengirim header `anthropic-version` pada setiap permintaan. Atur header tersebut ke versi yang tersedia, misalnya, `2026-10-21`; lihat [Versi API](https://platform.claude.com/docs/id/api/versioning) untuk daftarnya.
+
+Jika nilai `anthropic-version` kosong atau bukan versi yang tersedia, setiap endpoint mengembalikan [400 `invalid_request_error`](https://platform.claude.com/docs/id/manage-claude/compliance-errors#missing-or-invalid-version-header). Jika permintaan tidak menyertakan header tersebut, beberapa endpoint mengembalikan 400 `invalid_request_error`, dan endpoint lainnya memprosesnya sebagai versi `2023-06-01`. Selalu kirim header tersebut agar kode yang sama berfungsi di setiap endpoint.
 
 ***
 

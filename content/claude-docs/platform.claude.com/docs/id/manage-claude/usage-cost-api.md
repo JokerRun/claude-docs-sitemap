@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/usage-cost-api
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: fd9b60f679ca23d838941037937b57de3242e68be82383503dfd84200d890032
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 77133e7fc4a2418fbd265d38944805e04836bd3f5ed79f5e32bb86d7e5b4d670
 ---
 
 ---
@@ -21,7 +21,7 @@ Jika perusahaan Anda memiliki organisasi Claude Console, Anda dapat menggunakan 
   Usage and Cost API (`/v1/organizations/usage_report/messages` dan `/v1/organizations/cost_report`) adalah API lama (legacy) dan didukung untuk organisasi Claude Console. Untuk integrasi baru, gunakan [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api), yang melaporkan penggunaan dan biaya dengan lebih banyak dimensi pengelompokan dan pemfilteran. Untuk memindahkan integrasi yang sudah ada, lihat [Migrasi dari Usage and Cost API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#migrate-from-usage-cost-api).
 </Note>
 
-Usage and Cost API menyediakan akses terprogram dan terperinci ke data historis penggunaan dan biaya API untuk organisasi Anda. Data ini serupa dengan yang ditampilkan Claude Console di halaman [Penggunaan](https://platform.claude.com/usage) (`platform.claude.com/usage`) dan halaman [Biaya](https://platform.claude.com/cost) (`platform.claude.com/cost`).
+Usage and Cost API menyediakan akses terprogram dan terperinci ke data historis penggunaan dan biaya API untuk organisasi Anda. Data ini serupa dengan yang ditampilkan Claude Console di halaman [Penggunaan](https://platform.claude.com/spending/api-usage) (`platform.claude.com/spending/api-usage`) dan halaman [Biaya](https://platform.claude.com/spending/cost) (`platform.claude.com/spending/cost`).
 
 API ini memungkinkan Anda untuk memantau, menganalisis, dan mengoptimalkan implementasi Claude Anda dengan lebih baik:
 

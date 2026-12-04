@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: ef11944a0f86712c4ceb6b0ce3fccc8fcbb42aba30e1e59ea5f89b2927e71fef
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 0ca3f93749b5d8e96735042fe9e60a08856e701e3fca7d539a16ba90c1b4823b
 ---
 
 ---
@@ -22,7 +22,7 @@ The Anthropic Java SDK provides convenient access to the Claude API from applica
 <Tabs>
   <Tab title="Gradle">
     ```kotlin
-    implementation("com.anthropic:anthropic-java:3.16.0")
+    implementation("com.anthropic:anthropic-java:3.17.0")
     ```
   </Tab>
 
@@ -31,7 +31,7 @@ The Anthropic Java SDK provides convenient access to the Claude API from applica
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java</artifactId>
-        <version>3.16.0</version>
+        <version>3.17.0</version>
     </dependency>
     ```
   </Tab>
@@ -44,8 +44,8 @@ Cloud platform integrations and the client-side MCP helpers ship as separate add
 <Tabs>
   <Tab title="Gradle">
     ```kotlin
-    implementation("com.anthropic:anthropic-java:3.16.0")
-    implementation("com.anthropic:anthropic-java-mcp:3.16.0")
+    implementation("com.anthropic:anthropic-java:3.17.0")
+    implementation("com.anthropic:anthropic-java-mcp:3.17.0")
     ```
   </Tab>
 
@@ -54,12 +54,12 @@ Cloud platform integrations and the client-side MCP helpers ship as separate add
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java</artifactId>
-        <version>3.16.0</version>
+        <version>3.17.0</version>
     </dependency>
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java-mcp</artifactId>
-        <version>3.16.0</version>
+        <version>3.17.0</version>
     </dependency>
     ```
   </Tab>

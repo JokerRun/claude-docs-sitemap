@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: b615f0490cff598f16e5616405aedbb5efa509ed9f07c29548bcf3287eee046d
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 5ac70003153bb30b492ee092c4931f3ba12fc369963afa61b4b2b2fc006bbd63
 ---
 
 ---
@@ -694,7 +694,7 @@ data: {"type": "content_block_start", "index": 2, "content_block": {"type": "web
 
 Anda dapat menyertakan alat pencarian web dalam [Message Batches API](https://platform.claude.com/docs/id/build-with-claude/batch-processing). Panggilan alat pencarian web melalui Message Batches API dikenakan harga yang sama dengan yang ada di permintaan Messages API biasa.
 
-Untuk melindungi kapasitas bersama, Batches API membatasi permintaan pencarian web untuk setiap organisasi, sehingga batch besar dengan banyak pencarian mungkin membutuhkan waktu lebih lama untuk selesai. Anda dapat melihat batas laju pencarian web organisasi Anda di halaman [Batas laju](https://platform.claude.com/usage/limits) di Claude Console. Untuk meminta batas yang lebih tinggi, hubungi tim penjualan dari halaman tersebut.
+Untuk melindungi kapasitas bersama, Batches API membatasi permintaan pencarian web untuk setiap organisasi, sehingga batch besar dengan banyak pencarian mungkin membutuhkan waktu lebih lama untuk selesai. Anda dapat melihat batas laju pencarian web organisasi Anda di halaman [Batas laju](https://platform.claude.com/spending/rate-limits) di Claude Console. Untuk meminta batas yang lebih tinggi, hubungi tim penjualan dari halaman tersebut.
 
 ## Penggunaan dan harga
 

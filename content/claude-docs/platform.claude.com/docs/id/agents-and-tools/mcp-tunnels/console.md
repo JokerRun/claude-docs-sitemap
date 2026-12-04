@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 1be53100c2892eafa4e84afaea9e49dc4518f26b14613a3809450e4331714ecc
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: e2f985152bd951eed81d10fb30039112d5a27bf179c4cedc37d3167476ed2b27
 ---
 
 ---
@@ -32,7 +32,7 @@ Halaman ini membahas sisi Console dari deployment MCP tunnels: membuat tunnel, m
 
 <Steps>
   <Step title="Buka halaman Tunnel MCP">
-    Di Claude Console, buka halaman [Tunnel MCP](https://platform.claude.com/settings/workspaces/default/mcp-tunnels) (`platform.claude.com/settings/workspaces/default/mcp-tunnels`). Tunnel memiliki cakupan workspace; tunnel baru menjadi milik workspace yang sedang dipilih di Console. Pilih workspace yang Anda inginkan di pemilih workspace pada sidebar.
+    Di Claude Console, buka halaman [Tunnel MCP](https://platform.claude.com/workspaces/default/resources/mcp-tunnels) (`platform.claude.com/workspaces/default/resources/mcp-tunnels`). Tunnel memiliki cakupan workspace; tunnel baru menjadi milik workspace yang sedang dipilih di Console. Pilih workspace yang Anda inginkan di pemilih workspace pada sidebar.
   </Step>
 
   <Step title="Beri nama tunnel">
@@ -44,7 +44,7 @@ Halaman ini membahas sisi Console dari deployment MCP tunnels: membuat tunnel, m
 
     Akses programatik bergantung pada [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation); baca halaman tersebut terlebih dahulu jika issuer federasi, aturan, dan service account belum familier bagi Anda. Untuk mengaktifkan toggle, Anda memerlukan:
 
-    1. **Issuer OIDC yang terdaftar** untuk penyedia identitas tempat stack Anda menyajikan token (seperti klaster Kubernetes, AWS IAM, Google Cloud, atau GitHub Actions). Daftarkan satu di tab **Penerbit** pada halaman [Identitas beban kerja](https://platform.claude.com/settings/workload-identity-federation) (`platform.claude.com/settings/workload-identity-federation`) di Claude Console jika organisasi Anda belum memilikinya.
+    1. **Issuer OIDC yang terdaftar** untuk penyedia identitas tempat stack Anda menyajikan token (seperti klaster Kubernetes, AWS IAM, Google Cloud, atau GitHub Actions). Daftarkan satu di tab **Penerbit** pada halaman [Identitas beban kerja](https://platform.claude.com/keys/workload-identity) (`platform.claude.com/keys/workload-identity`) di Claude Console jika organisasi Anda belum memilikinya.
     2. **Aturan federasi dengan cakupan `workspace:manage_tunnels`.** Mengaktifkan toggle akan menampilkan pemilih **Aturan federasi**. Pilih aturan yang sudah ada dengan cakupan tersebut, atau klik **Buat aturan federasi** untuk membuatnya secara inline.
     3. **Akun layanan dari aturan tersebut ditambahkan ke workspace ini.** Tunnels API melakukan otorisasi berdasarkan keanggotaan workspace akun layanan. Jika Anda membuat tunnel di workspace selain workspace default organisasi, [tambahkan akun layanan ke workspace tersebut](https://platform.claude.com/docs/id/manage-claude/workspaces#role-inheritance) dan berikan ID workspace saat deploy (`api.wif.workspaceId` untuk Helm, `ANTHROPIC_WORKSPACE_ID` untuk Compose).
 
@@ -65,7 +65,7 @@ Halaman ini membahas sisi Console dari deployment MCP tunnels: membuat tunnel, m
 
     | Dengan akses programatik | Tanpa akses programatik |
     | ----- | ----- |
-    | **ID aturan federasi** (`fdrl_...`) dari aturan yang Anda pilih. Aturan ini berada di tingkat organisasi, tidak disimpan di tunnel; temukan di tab **Aturan** pada halaman [Identitas beban kerja](https://platform.claude.com/settings/workload-identity-federation?tab=rules) (`platform.claude.com/settings/workload-identity-federation?tab=rules`) di Claude Console. | **Token tunnel**, ditampilkan dengan ikon mata di sebelah **Token** pada halaman detail. Perlakukan sebagai secret. Lihat [Mendapatkan detail koneksi](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console#get-the-connection-details). |
+    | **ID aturan federasi** (`fdrl_...`) dari aturan yang Anda pilih. Aturan ini berada di tingkat organisasi, tidak disimpan di tunnel; temukan di tab **Aturan** pada halaman [Identitas beban kerja](https://platform.claude.com/keys/workload-identity?tab=rules) (`platform.claude.com/keys/workload-identity?tab=rules`) di Claude Console. | **Token tunnel**, ditampilkan dengan ikon mata di sebelah **Token** pada halaman detail. Perlakukan sebagai secret. Lihat [Mendapatkan detail koneksi](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console#get-the-connection-details). |
     | **ID organisasi** (sebuah UUID), yang ditampilkan di halaman [Organisasi](https://platform.claude.com/settings/organization) (`platform.claude.com/settings/organization`) di Claude Console. | **Sertifikat CA** yang Anda buat dan [daftarkan pada tunnel](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console#add-a-ca-certificate). |
 
     Dengan akses programatik, stack Anda mengambil token tunnel melalui Tunnels API, membuat CA dan sertifikat server secara lokal (kunci privat tidak pernah meninggalkan lingkungan Anda), dan hanya mendaftarkan sertifikat publik CA ke Anthropic. Anda tetap bertanggung jawab untuk mengamankan kunci privat dan memperbarui sertifikat server sebelum kedaluwarsa.
@@ -163,7 +163,7 @@ Setelah stack Anda berjalan, tambahkan server MCP yang di-tunnel ke agen saat An
 
 Pengarsipan segera menghentikan tunnel dari menerima koneksi dan bersifat permanen.
 
-Di Claude Console, buka halaman [Tunnel MCP](https://platform.claude.com/settings/workspaces/default/mcp-tunnels) (`platform.claude.com/settings/workspaces/default/mcp-tunnels`). Di pemilih workspace pada sidebar, pilih workspace yang menampung tunnel tersebut. Buka menu baris untuk tunnel dan pilih **Arsipkan**. Tunnel yang diarsipkan tetap terlihat saat Anda memfilter daftar berdasarkan **Diarsipkan** atau **Semua**.
+Di Claude Console, buka halaman [Tunnel MCP](https://platform.claude.com/workspaces/default/resources/mcp-tunnels) (`platform.claude.com/workspaces/default/resources/mcp-tunnels`). Di pemilih workspace pada sidebar, pilih workspace yang menampung tunnel tersebut. Buka menu baris untuk tunnel dan pilih **Arsipkan**. Tunnel yang diarsipkan tetap terlihat saat Anda memfilter daftar berdasarkan **Diarsipkan** atau **Semua**.
 
 ## Langkah selanjutnya
 

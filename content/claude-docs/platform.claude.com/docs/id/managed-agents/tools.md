@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/tools
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: ab4d55dbbcfc6ee893132236e3a1b14c57af50c8c2141798cc8ee40546928c6e
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 4e763904a3b4260e85dbc30040c5ee13dcfde171c2e7b835c41c1f014da93dc1
 ---
 
 ---
@@ -230,6 +230,22 @@ Contoh berikut mengaktifkan toolset dan menonaktifkan `web_fetch`:
     ]
   )
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "coding_assistant" {
+    name  = "Coding Assistant"
+    model = { id = "claude-opus-5-5" }
+    tools = [
+      {
+        agent_toolset_20260401 = {
+          configs = [
+            { web_fetch = { enabled = false } },
+          ]
+        }
+      },
+    ]
+  }
+  ```
 </CodeGroup>
 
 ### Menonaktifkan alat tertentu
@@ -246,6 +262,21 @@ Untuk menonaktifkan alat, tetapkan `enabled: false` dalam entri `configs`-nya:
 }
 ```
 
+Dengan provider Terraform, entri ini ditempatkan di argumen `tools` dari resource `anthropic_beta_agent`:
+
+```hcl
+tools = [
+  {
+    agent_toolset_20260401 = {
+      configs = [
+        { web_fetch = { enabled = false } },
+        { web_search = { enabled = false } },
+      ]
+    }
+  },
+]
+```
+
 ### Mengaktifkan hanya alat tertentu
 
 Objek `default_config` menetapkan baseline untuk setiap alat dalam set, dan entri `configs` per alat menimpanya. Untuk memulai dengan semuanya nonaktif dan hanya mengaktifkan yang Anda butuhkan, tetapkan `default_config.enabled` ke `false`:
@@ -260,6 +291,23 @@ Objek `default_config` menetapkan baseline untuk setiap alat dalam set, dan entr
     { "name": "write", "enabled": true }
   ]
 }
+```
+
+Dengan provider Terraform, entri ini ditempatkan di argumen `tools` dari resource `anthropic_beta_agent`:
+
+```hcl
+tools = [
+  {
+    agent_toolset_20260401 = {
+      default_config = { enabled = false }
+      configs = [
+        { bash = { enabled = true } },
+        { read = { enabled = true } },
+        { write = { enabled = true } },
+      ]
+    }
+  },
+]
 ```
 
 ### Membatasi pencarian web dan web fetch
@@ -493,6 +541,31 @@ Contoh berikut membuat agen dengan satu alat kustom, `get_weather`, dan tanpa al
       }
     ]
   )
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "weather_agent" {
+    name  = "Weather Agent"
+    model = { id = "claude-opus-5-5" }
+    tools = [
+      {
+        custom = {
+          name        = "get_weather"
+          description = "Get current weather for a location"
+          input_schema = jsonencode({
+            type = "object"
+            properties = {
+              location = {
+                type        = "string"
+                description = "City name"
+              }
+            }
+            required = ["location"]
+          })
+        }
+      },
+    ]
+  }
   ```
 </CodeGroup>
 

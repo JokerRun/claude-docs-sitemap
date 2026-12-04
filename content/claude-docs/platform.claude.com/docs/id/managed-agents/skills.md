@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/skills
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 710ceb25704e67505940f25f7c8a7e13bd12e6afe60f7757f04f8575730712fb
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 9d808ee173dd03d848d3a8c4a28552c4ab2b6c482906844aaf732d0afd5f501e
 ---
 
 ---
@@ -230,6 +230,22 @@ Contoh-contoh ini menghilangkan field opsional `display_name` (java, php: `displ
   puts "Created skill: #{skill.id}"
   puts "Latest version: #{skill.latest_version_id}"
   ```
+
+  ```hcl Terraform
+  # Publishes skills/pr-summary/ (SKILL.md at its root) as one skill.
+  # Paths are relative to skills/, so the skill's top-level directory
+  # is pr-summary/, matching the `name` in SKILL.md's frontmatter.
+  resource "anthropic_skill" "pr_summary" {
+    # ...
+    dynamic "file" {
+      for_each = fileset("${path.module}/skills", "pr-summary/**")
+      content {
+        path   = file.value
+        source = "${path.module}/skills/${file.value}"
+      }
+    }
+  }
+  ```
 </CodeGroup>
 
 Untuk mencantumkan, mengambil, menghapus, dan membuat versi skill kustom, lihat [Mengelola skill kustom](https://platform.claude.com/docs/id/build-with-claude/skills-guide#managing-custom-skills). Untuk skema permintaan dan respons lengkap, lihat referensi API [Buat Skill](https://platform.claude.com/docs/id/api/skills/create). Bundel skill diunggah langsung ke Skills API, bukan melalui [Files API](https://platform.claude.com/docs/id/build-with-claude/files).
@@ -413,6 +429,27 @@ Setiap entri dalam array `skills` (csharp, go: `Skills`) menggunakan field berik
       {type: "custom", skill_id: "skill_01AbCdEfGhIjKlMnOpQrStUv", version: "latest"}
     ]
   )
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "financial_analyst" {
+    name  = "Financial Analyst"
+    model = { id = "claude-opus-5-5" }
+    skills = [
+      {
+        anthropic = {
+          skill_id = "xlsx"
+        }
+      },
+      {
+        custom = {
+          skill_id = "skill_01AbCdEfGhIjKlMnOpQrStUv" # or anthropic_skill.pr_summary.id
+          version  = "latest"
+        }
+      },
+    ]
+    system = "You are a financial analysis agent."
+  }
   ```
 </CodeGroup>
 

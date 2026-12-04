@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-data-retention
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 004a17c840415268666e9967e1a47b916255af717001edd040b9973907b14990
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 8fb9f8b1c6c0d30cd07a6cd49c975137cc9246a9d9954b08d4dcffceae99893f
 ---
 
 ---
@@ -11,7 +11,7 @@ url: https://platform.claude.com/docs/id/manage-claude/cmek-data-retention
 description: Mengapa workspace dengan kunci menyimpan data, apa artinya bagi ZDR, dan apa yang dapat dipreservasi Anthropic di luar kunci Anda.
 ---
 
-Di Claude Platform, “customer-managed encryption keys” (kunci enkripsi yang dikelola pelanggan), atau CMEK, dan [retensi data nol lama (Legacy ZDR)](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention) tidak dapat berbagi workspace. Di Claude Enterprise, organisasi dapat menggunakan CMEK dan ZDR Claude Code bersama-sama, tetapi organisasi tersebut kemudian [tidak dapat mengaktifkan Claude Docs atau Claude Sheets](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise#turned-off-or-changed).
+Di Claude Platform, “customer-managed encryption keys” (kunci enkripsi yang dikelola pelanggan), atau CMEK, dan [retensi data nol lama (Legacy ZDR)](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention) tidak dapat berbagi workspace. Di Claude Enterprise, organisasi dapat menggunakan CMEK dan ZDR Claude Code bersama-sama.
 
 Namun, di Claude Platform, Anda dapat melampirkan kunci ke workspace yang menggunakan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (EFS). EFS adalah ZDR, dan data keselamatan tersegel milik workspace tersebut ditulis ke penyimpanan milik Anda. EFS dalam tahap beta. Untuk langkah-langkahnya, lihat [Melampirkan kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#attach-a-customer-managed-key) di panduan EFS.
 

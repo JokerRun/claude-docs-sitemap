@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: f3ad557547dcdc0b19f2cd12761ad65cda66822f09689de2cea151f32c76fc8e
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: a905814854359493cbe4569571a277639c4012263248cab35e6557d6deee579e
 ---
 
 ---
@@ -44,7 +44,7 @@ Jangan buat profil pengguna untuk workspace. Profil pengguna dimiliki oleh selur
 
 Buat satu profil pengguna untuk setiap pelanggan akhir sebelum permintaan pertama yang Anda kirim dengan ID profil pengguna tersebut. Onboarding adalah tempat yang umum untuk melakukannya. Karena `POST /v1/user_profiles` tidak “idempotent” (idempoten), setiap panggilan membuat profil pengguna baru, bahkan ketika `reference_id` (ID Anda sendiri untuk pelanggan akhir) cocok dengan profil pengguna yang sudah ada. Simpan ID yang dikembalikannya dan gunakan kembali.
 
-Jika Anda sudah memiliki pelanggan akhir tanpa profil pengguna, lihat [panduan tentang mendaftarkan basis pelanggan yang sudah ada](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#register-existing-end-customers) nanti di bagian ini.
+Jika Anda sudah memiliki pelanggan akhir tanpa profil pengguna, lihat [Daftarkan basis pelanggan yang sudah ada](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#register-existing-end-customers).
 
 ### Apa yang perlu diberitahukan kepada Anthropic tentang pelanggan akhir
 
@@ -72,7 +72,7 @@ Contoh ini membuat profil pengguna untuk perusahaan yang membeli akses API dari 
 
 <CodeGroup>
   <CodeGroupItem>
-    Contoh ini dan contoh serupa lainnya di halaman ini mengirim token akses dari `ANTHROPIC_AUTH_TOKEN`, seperti token [workload identity federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#authenticate-from-your-workload). Tetapkan variabel tersebut hanya di shell tempat Anda menjalankannya, karena variabel tersebut lebih diutamakan daripada variabel lingkungan federasi dan profil federasi.
+    Contoh ini dan contoh serupa lainnya di halaman ini mengirim token akses dari `ANTHROPIC_AUTH_TOKEN`, seperti token [workload identity federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#authenticate-from-your-workload). Tetapkan variabel tersebut hanya di shell tempat Anda menjalankannya. SDK dan CLI juga membacanya, dan variabel tersebut lebih diutamakan daripada variabel lingkungan federasi dan profil federasi.
 
     ```bash cURL
     curl https://api.anthropic.com/v1/user_profiles \

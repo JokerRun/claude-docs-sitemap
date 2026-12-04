@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/working-with-messages
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: a2d429b9a509f96ef7cee69169b88c61edb42e12ed617088dcc187195d9945df
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 461b0beba02f449e30e925938e4a5369fa474e5b42ed42e073439554a3156261
 ---
 
 ---
@@ -359,7 +359,7 @@ Earlier `assistant` messages don’t have to come from Claude. You can write the
 }
 ```
 
-With [message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads), in beta, the API can keep the conversation, so that each later request sends only the new messages. A thread expires 5 minutes after its last request and is deleted no more than 1 hour after its last use.
+With [message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads), in beta, the API can keep the conversation so that each later request sends only the new messages. A thread is best-effort and short-lived, so your application still keeps the whole conversation. Plan for a thread to expire 5 minutes after the last response that the API stored. The API deletes every thread no more than 1 hour after its last use (see [How long a thread lasts](https://platform.claude.com/docs/en/build-with-claude/message-threads#lifetime)).
 
 ### System role in messages
 

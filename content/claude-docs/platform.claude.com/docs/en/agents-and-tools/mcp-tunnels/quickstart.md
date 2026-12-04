@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/quickstart
-fetched_at: 2026-10-31T02:12:10.366891Z
-sha256: b91e248ad850b3b526aadcacf27caf5c9e16e3cb0de81e59ed951061a0c5702a
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 19a0c47655291b270adbb0a26eebe572fd547987920efb16fb5bd785f8bc1374
 ---
 
 ---
@@ -29,7 +29,7 @@ A two-container [tunnel stack](https://platform.claude.com/docs/en/agents-and-to
 
 <Steps>
   <Step title="Create a tunnel">
-    In the Claude Console, go to the [MCP tunnels](https://platform.claude.com/settings/workspaces/default/mcp-tunnels) page (`platform.claude.com/settings/workspaces/default/mcp-tunnels`). Each tunnel belongs to one workspace. Select the workspace you want in the workspace picker in the sidebar. Click **New tunnel** and give it a name. Leave **Set up programmatic access** off; this quickstart uses manual credential provisioning.
+    In the Claude Console, go to the [MCP tunnels](https://platform.claude.com/workspaces/default/resources/mcp-tunnels) page (`platform.claude.com/workspaces/default/resources/mcp-tunnels`). Each tunnel belongs to one workspace. Select the workspace you want in the workspace picker in the sidebar. Click **New tunnel** and give it a name. Leave **Set up programmatic access** off; this quickstart uses manual credential provisioning.
 
     After it’s created, open the tunnel. Copy two values from the **Connection** section:
 

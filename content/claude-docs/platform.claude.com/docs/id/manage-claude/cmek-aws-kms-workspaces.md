@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-aws-kms-workspaces
-fetched_at: 2026-11-06T02:14:07.030986Z
-sha256: fbaf730ecc4e889b7a782bff8dd78d1ebba8d524b147ea26d8f48c07f470443a
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: d334691a38cfafc8e3ddf2b133aae4d998278398fa4bd7fb3e0ada216f14ebd2
 ---
 
 ---
@@ -17,7 +17,7 @@ Tambahkan [ID kompartemen](https://platform.claude.com/docs/id/manage-claude/cme
 
 ## Salin ID kompartemen workspace
 
-Di Claude Console, buka halaman [Retensi data](https://platform.claude.com/settings/privacy) dan pilih workspace dari menu dropdown di bagian atas. Salin **ID Kompartemen** di bawah **Kunci enkripsi**. Endpoint [Dapatkan Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/retrieve) mengembalikannya sebagai `compartment_id`.
+Di Claude Console, buka halaman [Retensi data](https://platform.claude.com/data-controls/retention) dan pilih workspace dari menu dropdown di bagian atas. Salin **ID Kompartemen** di bawah **Kunci enkripsi**. Endpoint [Dapatkan Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/retrieve) mengembalikannya sebagai `compartment_id`.
 
 Organisasi Claude Enterprise memiliki satu ID kompartemen. Salin dari kunci Anda di bawah **Kunci enkripsi** di [claude.ai > Pengaturan organisasi > Data dan privasi](https://claude.ai/admin-settings/data-privacy-controls).
 

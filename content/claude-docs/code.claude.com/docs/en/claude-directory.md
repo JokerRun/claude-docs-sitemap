@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-directory
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 839440d58d7acd7e7d1dcdb76d285133d824cba49460652e0690b7333568b690
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 1fcf83054054e99439a8b08490feac272a025a4ff0cf8c7738f55b0a8d939115
 ---
 
 > ## Documentation Index
@@ -224,7 +224,9 @@ The explorer covers files you author and edit. A few related files live elsewher
 
 ## Choose the right file
 
-Different kinds of customization live in different files. Use this table to find where a change belongs.
+Different kinds of customization live in different files.
+
+The following table shows where common changes belong:
 
 | You want to | Edit | Scope | Reference |
 | :- | :- | :- | :- |

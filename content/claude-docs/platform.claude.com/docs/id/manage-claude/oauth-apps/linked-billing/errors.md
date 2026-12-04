@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/errors
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 71d11e80ac28eff7344a8bed164ee973c15e848a88a18a4151060e30c0adc8bc
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: a87118a7a0ecd465e8b406716fae2e5045cf6e06ac783ee7b526e5be42b1fea8
 ---
 
 ---
@@ -74,7 +74,7 @@ Untuk penyebab-penyebab ini, `error_description` bertuliskan `the user declined 
 
 Setiap organisasi pelanggan hanya dapat memiliki satu koneksi ke aplikasi Anda pada satu waktu, demikian pula setiap profil Anda. `error_description` menyebutkan mana dari dua penyebab ini yang berlaku:
 
-1. **Organisasi sudah memiliki koneksi**, melalui profil Anda yang lain. Ini adalah penyebab yang umum, dan `error_description` diawali dengan `This organization already has an active connection`. Di [halaman User profiles](https://platform.claude.com/user-profiles) Anda, cari profil lain dari pelanggan ini yang ditampilkan sebagai **Linked**. Anthropic tidak menampilkan organisasi mana yang ditautkan ke sebuah profil, jadi konfirmasikan dengan pelanggan bahwa itu milik mereka.
+1. **Organisasi sudah memiliki koneksi**, melalui profil Anda yang lain. Ini adalah penyebab yang umum, dan `error_description` diawali dengan `This organization already has an active connection`. Di [halaman User profiles](https://platform.claude.com/customers/user-profiles) Anda, cari profil lain dari pelanggan ini yang ditampilkan sebagai **Linked**. Anthropic tidak menampilkan organisasi mana yang ditautkan ke sebuah profil, jadi konfirmasikan dengan pelanggan bahwa itu milik mereka.
 
    * **Anda menemukannya:** Tagih pelanggan melalui profil tersebut, atau [batalkan tautan profil tersebut](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/manage-customers#unlink-a-customer) dan arahkan pelanggan untuk menyetujui lagi dengan profil yang ditolak.
    * **Tidak ada profil pelanggan ini yang ditautkan:** Orang tersebut mungkin telah memilih organisasi milik pelanggan Anda yang lain. Arahkan mereka untuk menyetujui lagi, dan minta mereka memeriksa organisasi mana yang mereka pilih.
@@ -167,7 +167,7 @@ Periksa penyebab-penyebab ini secara berurutan:
 
 2. **Pelanggan belum menautkan melalui aplikasi ini.** [Status koneksi](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/manage-customers#check-a-links-status) bertuliskan `not_connected`. Profil yang hanya ditautkan melalui aplikasi Anda yang lain, seperti [aplikasi uji terpisah](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/set-up-your-app#if-you-run-several-apps), tidak ditautkan ke aplikasi ini. Sampai pelanggan [menautkan melalui aplikasi ini](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#send-them-to-approve), permintaan hanya dapat menagih Anda, dengan `bill_to: "self"`.
 
-3. **Koneksi telah berakhir.** Status koneksi bertuliskan `disconnected`, dan profil ditampilkan sebagai **Unlinked** di [halaman User profiles](https://platform.claude.com/user-profiles) Anda. `last_revoked_reason.type` dari status tersebut menyebutkan alasannya. Sampai pelanggan [menautkan lagi](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/manage-customers#link-a-customer-again), permintaan hanya dapat menagih Anda, dengan `bill_to: "self"`.
+3. **Koneksi telah berakhir.** Status koneksi bertuliskan `disconnected`, dan profil ditampilkan sebagai **Unlinked** di [halaman User profiles](https://platform.claude.com/customers/user-profiles) Anda. `last_revoked_reason.type` dari status tersebut menyebutkan alasannya. Sampai pelanggan [menautkan lagi](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/manage-customers#link-a-customer-again), permintaan hanya dapat menagih Anda, dengan `bill_to: "self"`.
 
 4. **Status koneksi bertuliskan `connected`, dan permintaan tetap ditolak.**
 
@@ -191,7 +191,7 @@ Periksa penyebab-penyebab ini secara berurutan:
 3. **Organisasi pelanggan.** Anda tidak dapat melihat statusnya dari sisi Anda, jadi tanyakan kepada pelanggan bagaimana organisasi mereka membayar penggunaan Claude API.
 
    * **Tidak memenuhi syarat:** Organisasi harus [membayar Anthropic secara langsung](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#eligible-customers). Beberapa organisasi yang ditagih melalui marketplace cloud dapat menautkan, lalu setiap permintaan yang Anda tagihkan kepada mereka menerima kesalahan ini.
-   * **Belum ada penagihan yang disiapkan:** Organisasi baru dapat menautkan sebelum penagihannya disiapkan. Sampai saat itu, organisasi tersebut menerima kesalahan ini, bukan `402` karena kehabisan kredit. Minta pelanggan membeli kredit di [halaman Billing](https://platform.claude.com/settings/billing) mereka lalu kirim permintaan lagi. Pembelian dapat memerlukan waktu untuk diterapkan, jadi jika Anda masih menerima kesalahan ini atau [`linked_organization_spend_limit_reached`](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/errors#linked-organization-spend-limit-reached), coba lagi nanti.
+   * **Belum ada penagihan yang disiapkan:** Organisasi baru dapat menautkan sebelum penagihannya disiapkan. Sampai saat itu, organisasi tersebut menerima kesalahan ini, bukan `402` karena kehabisan kredit. Minta pelanggan membeli kredit di [halaman Billing](https://platform.claude.com/spending/billing) mereka lalu kirim permintaan lagi. Pembelian dapat memerlukan waktu untuk diterapkan, jadi jika Anda masih menerima kesalahan ini atau [`linked_organization_spend_limit_reached`](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/errors#linked-organization-spend-limit-reached), coba lagi nanti.
 
 4. **Sesuatu yang hanya dapat dilihat Anthropic.** Pelanggan ditampilkan sebagai **Linked**, dan permintaan Anda benar. Kirim ID permintaan yang ditolak ke [dukungan Anthropic](https://support.claude.com/en/articles/9015913-how-to-get-support) atau ke tim akun Anthropic Anda jika Anda memilikinya.
 
@@ -199,9 +199,9 @@ Periksa penyebab-penyebab ini secara berurutan:
 
 Minta seseorang dengan peran Admin atau Billing di pihak pelanggan untuk memeriksa hal-hal berikut di Claude Console. Respons tidak menyebutkan mana yang berlaku:
 
-* **Batas atas pengeluaran mereka untuk aplikasi Anda:** Di halaman aplikasi Anda di bawah [Linked platforms](https://platform.claude.com/linked-platforms), mereka dapat menetapkan atau menaikkannya. Batas yang ditetapkan di sana menggantikan batas default yang mereka tetapkan untuk semua platform tertaut.
-* **Batas pengeluaran bulanan organisasi mereka:** Di bawah [Spend limits](https://platform.claude.com/settings/billing#spend-limits), mereka dapat menaikkannya.
-* **Saldo kredit mereka:** Di [halaman Billing](https://platform.claude.com/settings/billing) mereka, mereka dapat membeli kredit. Pembelian dapat memerlukan waktu untuk diterapkan, sehingga permintaan segera setelahnya masih dapat menerima kesalahan ini. Jika demikian, coba lagi nanti. Beberapa kredit tidak dapat membayar permintaan ini: lihat [Kredit mana yang dapat membayar](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#which-credits-can-pay). Oleh karena itu, saldo di atas $0 USD masih dapat menerima kesalahan ini.
+* **Batas atas pengeluaran mereka untuk aplikasi Anda:** Di halaman aplikasi Anda di bawah [Linked platforms](https://platform.claude.com/keys/linked-platforms), mereka dapat menetapkan atau menaikkannya. Batas yang ditetapkan di sana menggantikan batas default yang mereka tetapkan untuk semua platform tertaut.
+* **Batas pengeluaran bulanan organisasi mereka:** Di bawah [Spend limits](https://platform.claude.com/spending/billing#spend-limits), mereka dapat menaikkannya.
+* **Saldo kredit mereka:** Di [halaman Billing](https://platform.claude.com/spending/billing) mereka, mereka dapat membeli kredit. Pembelian dapat memerlukan waktu untuk diterapkan, sehingga permintaan segera setelahnya masih dapat menerima kesalahan ini. Jika demikian, coba lagi nanti. Beberapa kredit tidak dapat membayar permintaan ini: lihat [Kredit mana yang dapat membayar](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#which-credits-can-pay). Oleh karena itu, saldo di atas $0 USD masih dapat menerima kesalahan ini.
 
 Selama aplikasi Anda belum aktif, batas tidak dapat melebihi $50 USD. Penolakan pada $50 USD kemudian berlangsung hingga bulan berikutnya dimulai (UTC): lihat [Batas atas selama pengujian](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish#caps-while-testing).
 
@@ -212,7 +212,7 @@ Organisasi yang sudah menyiapkan penagihan tetapi tidak memiliki kredit menerima
 Apa yang harus dilakukan bergantung pada kapan kesalahan tiba:
 
 * **Sebelum balasan dimulai:** Anthropic tidak dapat menagih organisasi pelanggan, misalnya karena organisasi tersebut ditangguhkan. Respons tidak menyebutkan alasannya. Minta pelanggan memeriksa akun Claude mereka dan status penagihan mereka dengan Anthropic.
-* **Setelah Claude memulai balasan:** Biasanya, kredit organisasi habis, meskipun penangguhan juga dapat memotong balasan. Minta pelanggan membeli kredit di [halaman Billing](https://platform.claude.com/settings/billing) mereka atau memeriksa akun mereka.
+* **Setelah Claude memulai balasan:** Biasanya, kredit organisasi habis, meskipun penangguhan juga dapat memotong balasan. Minta pelanggan membeli kredit di [halaman Billing](https://platform.claude.com/spending/billing) mereka atau memeriksa akun mereka.
 
 Permintaan yang tidak di-stream menerima HTTP `402` dalam kedua kasus, jadi ikuti keduanya. Pelanggan yang tidak memiliki kredit saat permintaan tiba akan menerima [`linked_organization_spend_limit_reached`](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/errors#linked-organization-spend-limit-reached) sebagai gantinya.
 

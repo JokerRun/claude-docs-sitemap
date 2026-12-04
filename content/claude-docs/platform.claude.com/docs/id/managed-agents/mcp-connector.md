@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/mcp-connector
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 48445cbbc1f3a4a242e44c5072518fe1ecbefdabf51e7298adfffad2d248e8bc
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: a90e87f0a7e7ac0b5b90ed6fc858269a1f066aa008987602b991979613e08313
 ---
 
 ---
@@ -244,6 +244,24 @@ Setiap server yang dideklarasikan juga memerlukan entri `mcp_toolset` yang sesua
     ]
   )
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "github_assistant" {
+    name  = "GitHub Assistant"
+    model = { id = "claude-opus-5-5" }
+    mcp_servers = [
+      { url = { name = "github", url = "https://api.githubcopilot.com/mcp/" } },
+    ]
+    tools = [
+      { agent_toolset_20260401 = {} },
+      {
+        mcp_toolset = {
+          mcp_server_name = "github"
+        }
+      },
+    ]
+  }
+  ```
 </CodeGroup>
 
 <Tip>
@@ -284,6 +302,24 @@ Secara default, semua alat yang diekspos oleh server MCP diaktifkan. Untuk menga
 }
 ```
 
+Dengan provider Terraform, entri ini ditempatkan di argumen `tools` dari resource `anthropic_beta_agent`:
+
+```hcl
+tools = [
+  {
+    mcp_toolset = {
+      mcp_server_name = "github"
+      default_config  = { enabled = false }
+      configs = [
+        { name = "get_issue", enabled = true },
+        { name = "list_issues", enabled = true },
+        { name = "add_issue_comment", enabled = true },
+      ]
+    }
+  },
+]
+```
+
 Pola ini berguna ketika sebuah server mengekspos banyak alat tetapi agen hanya membutuhkan beberapa, atau ketika Anda ingin alat yang ditambahkan oleh operator server tetap nonaktif sampai Anda meninjaunya.
 
 Untuk menonaktifkan alat tertentu sambil tetap mengaktifkan sisanya, hilangkan `default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`) dan atur `enabled: false` pada entri individual:
@@ -294,6 +330,21 @@ Untuk menonaktifkan alat tertentu sambil tetap mengaktifkan sisanya, hilangkan `
   "mcp_server_name": "github",
   "configs": [{ "name": "delete_repository", "enabled": false }]
 }
+```
+
+Dengan provider Terraform, entri ini ditempatkan di argumen `tools` dari resource `anthropic_beta_agent`:
+
+```hcl
+tools = [
+  {
+    mcp_toolset = {
+      mcp_server_name = "github"
+      configs = [
+        { name = "delete_repository", enabled = false },
+      ]
+    }
+  },
+]
 ```
 
 Lihat [Mengonfigurasi toolset](https://platform.claude.com/docs/id/managed-agents/tools#configuring-the-toolset) untuk pola umum `default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`) / `configs` (csharp, go: `Configs`), dan [izin toolset MCP](https://platform.claude.com/docs/id/managed-agents/permission-policies#mcp-toolset-permissions) untuk mengatur `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) pada alat MCP dan menangani permintaan konfirmasi.

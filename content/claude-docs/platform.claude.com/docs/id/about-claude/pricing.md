@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/pricing
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: f1511da2383c80e4eb26dbece5e5fc74bd1aad8f5953ae2997d60ec6c74a18f2
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 779a14fbb10b598b587583b1eaf1b0f6ca333dab03b902cca8661f5a2af4b8e6
 ---
 
 ---
@@ -101,7 +101,7 @@ Untuk harga resmi di [Claude Models on Google Cloud (Google managed)](https://pl
 | **Pajak** | Pengukuran sebelum pajak; AWS Marketplace menangani pajak |
 | **Visibilitas biaya** | Rincian real-time di Claude Console (diakses melalui AWS Console); AWS Cost Explorer menampilkan CCU agregat |
 
-**CCU:** Claude Consumption Unit. CCU adalah satuan ukuran yang digunakan semata-mata untuk penagihan Platform Marketplace. Jika Pelanggan mengakses Layanan melalui Platform Marketplace tertentu (misalnya, Claude Platform on AWS), penggunaan akan ditagih dalam Claude Consumption Units (“CCU”) alih-alih per MTok. Seratus (100) CCU mewakili $1,00 USD biaya terutang untuk Layanan, dihitung berdasarkan harga yang berlaku di [bagian API pada halaman harga Claude](https://claude.com/pricing#api), setelah penerapan diskon apa pun.
+**CCU:** Claude Consumption Unit. CCU adalah satuan ukuran yang digunakan semata-mata untuk penagihan Platform Marketplace. Jika Pelanggan mengakses Layanan melalui Platform Marketplace tertentu (misalnya, Claude Platform on AWS), penggunaan ditagih dalam Claude Consumption Units (“CCU”) alih-alih per MTok. Seratus (100) CCU mewakili $1,00 USD biaya terutang untuk Layanan, dihitung berdasarkan harga yang berlaku di [bagian API pada halaman harga Claude](https://claude.com/pricing#api), setelah penerapan diskon apa pun.
 
 ### Geografi inferensi
 
@@ -130,7 +130,7 @@ Saat Anda mendaftar di halaman layanan **Claude Platform on AWS** di AWS Console
 | **Pajak** | Pengukuran sebelum pajak; Azure Marketplace menangani pajak |
 | **Visibilitas biaya** | Azure Cost Management menampilkan CCU agregat |
 
-**CCU:** Claude Consumption Unit. CCU adalah satuan ukuran yang digunakan semata-mata untuk penagihan Platform Marketplace. Jika Pelanggan mengakses Layanan melalui Platform Marketplace tertentu (misalnya, Claude Platform on AWS, Claude in Microsoft Foundry), penggunaan akan ditagih dalam Claude Consumption Units (“CCU”) alih-alih per MTok. Seratus (100) CCU mewakili $1,00 USD biaya terutang untuk Layanan, dihitung berdasarkan harga yang berlaku di [bagian API pada halaman harga Claude](https://claude.com/pricing#api), setelah penerapan diskon apa pun.
+**CCU:** Claude Consumption Unit. CCU adalah satuan ukuran yang digunakan semata-mata untuk penagihan Platform Marketplace. Jika Pelanggan mengakses Layanan melalui Platform Marketplace tertentu (misalnya, Claude Platform on AWS, Claude in Microsoft Foundry), penggunaan ditagih dalam Claude Consumption Units (“CCU”) alih-alih per MTok. Seratus (100) CCU mewakili $1,00 USD biaya terutang untuk Layanan, dihitung berdasarkan harga yang berlaku di [bagian API pada halaman harga Claude](https://claude.com/pricing#api), setelah penerapan diskon apa pun.
 
 ### Geografi inferensi
 
@@ -555,7 +555,7 @@ Untuk pelanggan enterprise dengan kebutuhan khusus:
 * Dukungan khusus
 * Ketentuan khusus
 
-Untuk mendiskusikan opsi harga enterprise, kirim email ke [sales@anthropic.com](mailto:sales@anthropic.com) atau [hubungi tim penjualan dari Claude Console](https://platform.claude.com/usage/limits).
+Untuk mendiskusikan opsi harga enterprise, kirim email ke [sales@anthropic.com](mailto:sales@anthropic.com) atau [hubungi tim penjualan dari Claude Console](https://platform.claude.com/spending/rate-limits).
 
 ## Penagihan dan pembayaran
 
@@ -574,7 +574,7 @@ Token adalah potongan teks yang diproses oleh model. Berapa banyak token yang di
 
 Claude API tidak memiliki tingkat gratis atau uji coba swalayan, dan akun baru tidak menyertakan kredit gratis. Untuk memulai, lakukan salah satu hal berikut:
 
-* Beli kredit di halaman [Penagihan](https://platform.claude.com/settings/billing) (`platform.claude.com/settings/billing`) di Claude Console. Pembelian minimum adalah $5 USD.
+* Beli kredit di halaman [Penagihan](https://platform.claude.com/spending/billing) (`platform.claude.com/spending/billing`) di Claude Console. Pembelian minimum adalah $5 USD.
 * Jika Anda memiliki paket Claude Max, Ultra, atau Team, klaim kredit API bulanan yang disertakan dalam paket tersebut. Lihat [Kredit API untuk paket Max, Ultra, dan Team](https://platform.claude.com/docs/id/about-claude/api-credits-for-subscribers).
 * Jika Anda sedang mengevaluasi Claude API untuk penggunaan enterprise, [hubungi tim penjualan](https://claude.com/contact-sales) tentang uji coba.
 
@@ -584,6 +584,6 @@ Diskon Batch API dan caching prompt dapat digabungkan. Misalnya, menggunakan ked
 
 ### Metode pembayaran apa yang diterima?
 
-Kartu kredit utama diterima untuk akun standar. Untuk membeli kredit atau mengelola metode pembayaran Anda, buka halaman [Penagihan](https://platform.claude.com/settings/billing) (`platform.claude.com/settings/billing`) di Claude Console. Pelanggan enterprise dapat mengatur faktur dan metode pembayaran lainnya.
+Kartu kredit utama diterima untuk akun standar. Untuk membeli kredit atau mengelola metode pembayaran Anda, buka halaman [Penagihan](https://platform.claude.com/spending/billing) (`platform.claude.com/spending/billing`) di Claude Console. Pelanggan enterprise dapat mengatur faktur dan metode pembayaran lainnya.
 
 Untuk pertanyaan tambahan tentang harga, hubungi [support@anthropic.com](mailto:support@anthropic.com).

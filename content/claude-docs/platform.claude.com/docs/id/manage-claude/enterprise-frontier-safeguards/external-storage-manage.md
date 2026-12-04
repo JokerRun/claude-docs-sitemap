@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 8bd287de6b0733d9cb55d8051896b60901d58568145559be00591c565224e931
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 7e8cfec6d2a3a9bef2d38ba1dc866a0da4e59a5cb2b431cdbbaea6e7db39a3fe
 ---
 
 ---
@@ -12,14 +12,14 @@ description: Periksa status bucket Anda, perbaiki bucket jika berhenti berfungsi
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards saat ini dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
 </Warning>
 
 Gunakan halaman ini setelah sebuah workspace menggunakan [penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-owned-storage) dengan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (EFS). Halaman ini menjelaskan cara memeriksa status bucket Anda, memperbaiki bucket jika berhenti berfungsi, serta mengubah atau berhenti menggunakannya.
 
 ## Status bucket
 
-Temukan status setiap bucket di bawah **Storage destinations** di halaman [Retensi data](https://platform.claude.com/settings/privacy) di Claude Console, dengan **Organization** dipilih di bagian atas:
+Temukan status setiap bucket di bawah **Storage destinations** di halaman [Retensi data](https://platform.claude.com/data-controls/retention) di Claude Console, dengan **Organization** dipilih di bagian atas:
 
 | Status | Arti |
 | ----- | ----- |
@@ -192,7 +192,7 @@ Jika peran-peran Anda memiliki nama tetap, seperti `anthropic-efs-ingest`, pulih
 
 <Where bucket="gcs" label="Google Cloud Storage">
 
-Lihat [Jika bucket Cloud Storage Anda berhenti berfungsi](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-if-your-bucket-stops-working).
+Lihat [Jika bucket Cloud Storage Anda berhenti berfungsi](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-if-your-bucket-stops-working).<Where method="api" label="Admin API"> Untuk mendapatkan status bucket Anda, lihat [Periksa status bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-api-check).</Where>
 
 </Where>
 
@@ -235,7 +235,7 @@ Untuk berhenti menggunakan bucket Anda, lepaskan bucket tersebut dari setiap wor
 
 <Steps>
   <Step title="Lepaskan bucket Anda dari setiap workspace">
-    Di halaman [Retensi data](https://platform.claude.com/settings/privacy) workspace tersebut, pilih kartu selain **Enterprise Frontier Safeguards**, lalu simpan. Secara default, kartu **Anthropic managed** mengaktifkan kembali [Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review). [Glosarium](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary) menjelaskan setiap kartu.
+    Di halaman [Retensi data](https://platform.claude.com/data-controls/retention) workspace tersebut, pilih kartu selain **Enterprise Frontier Safeguards**, lalu simpan. Secara default, kartu **Anthropic managed** mengaktifkan kembali [Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review). [Glosarium](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary) menjelaskan setiap kartu.
 
     Untuk menghentikan hanya transkrip dan Safety Cases, pilih **Not copied to your storage** di bawah **Safety Case and Transcript storage** sebagai gantinya. Jika bucket tersebut masih menerima data keselamatan tersegel, jangan ikuti sisa langkah-langkah ini.
   </Step>
@@ -284,7 +284,7 @@ Untuk berhenti menggunakan bucket Anda, ikuti langkah-langkah berikut secara ber
 3. Hapus External Storage-nya.
 4. [Hapus akses Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#api-remove-access).
 
-Untuk melepas bucket Anda dari workspace, atur setiap field penyimpanan yang menyebut bucket Anda ke tipe `internal`. Field-field tersebut adalah `inference_data_privacy.safeguards_storage` dan `inference_data_privacy.transcripts_storage`, dan Anda dapat mengatur keduanya dalam permintaan yang sama. Jika Anda mengatur `safeguards_storage` ke tipe `internal`, workspace beralih ke penyimpanan yang dikelola Anthropic dan keluar dari EFS. Anthropic mungkin menolak pelepasan yang membiarkan [Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) tetap nonaktif, sehingga permintaan berikut juga mengatur `inference_data_privacy.human_review` ke tipe `enabled`, yang mengaktifkan kembali Anthropic Human Review:
+Untuk melepas bucket Anda dari workspace, atur setiap field penyimpanan yang menyebut bucket Anda ke tipe `internal`. Field-field tersebut adalah `inference_data_privacy.safeguards_storage` dan `inference_data_privacy.transcripts_storage`, dan Anda dapat mengatur keduanya dalam permintaan yang sama. Jika Anda mengatur `safeguards_storage` ke tipe `internal`, workspace keluar dari EFS. Setelah perubahan berlaku, data keselamatan tersegel yang baru dari workspace tersebut dikirim ke penyimpanan yang dikelola Anthropic, kecuali workspace tersebut kembali ke Legacy Zero Data Retention (ZDR). Anthropic mungkin menolak pelepasan yang membiarkan [Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) tetap nonaktif. Oleh karena itu, permintaan berikut juga mengatur `inference_data_privacy.human_review` ke tipe `enabled`, yang mengaktifkan kembali Anthropic Human Review:
 
 <CodeGroup>
   ```bash cURL
@@ -618,7 +618,7 @@ Sebelum Anda menghapusnya, lakukan hal berikut:
 
 <Where method="console" label="Claude Console">
 
-Di bawah **Storage destinations** di halaman [Retensi data](https://platform.claude.com/settings/privacy), pilih **Delete** di menu baris tersebut. Jika Claude Console menolak penghapusan, pesannya menjelaskan alasannya. Jika baris tersebut masih tercantum setelah beberapa menit, pilih **Finish deleting** di menunya. Jika masih tercantum setelah satu jam, hubungi tim akun Anthropic Anda. Setelah baris tersebut hilang, ikuti langkah terakhir di [Berhenti menggunakan bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#stop-using-your-bucket) untuk menghapus akses Anthropic. Anda kemudian dapat menghapus bucket Anda.
+Di bawah **Storage destinations** di halaman [Retensi data](https://platform.claude.com/data-controls/retention), pilih **Delete** di menu baris tersebut. Jika Claude Console menolak penghapusan, pesannya menjelaskan alasannya. Jika baris tersebut masih tercantum setelah beberapa menit, pilih **Finish deleting** di menunya. Jika masih tercantum setelah satu jam, hubungi tim akun Anthropic Anda. Setelah baris tersebut hilang, ikuti langkah terakhir di [Berhenti menggunakan bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#stop-using-your-bucket) untuk menghapus akses Anthropic. Anda kemudian dapat menghapus bucket Anda.
 
 </Where>
 
@@ -698,6 +698,8 @@ Setiap kali Anthropic mengambil alih salah satu peran Anda, AWS CloudTrail menca
   </Accordion>
 
   <Accordion title="Permintaan activate mengembalikan pemeriksaan yang gagal">
+    <Where bucket="s3" label="Amazon S3">
+
     Jika suatu pemeriksaan gagal, permintaan mengembalikan error 400 dengan `error.details.error_code` bernilai `storage_verification_failed`. `error.details.failed_checks` mencantumkan setiap masalah sebagai objek dengan `check`, `role`, dan `message`. Perbaiki setiap masalah yang dicantumkan `failed_checks` dan panggil activate lagi. Pemeriksaan `already_registered` memiliki cara perbaikan tersendiri, yang dijelaskan nanti di bagian ini.
 
     Jika `message` pertama diawali dengan “Anthropic could not assume the verify role”, periksa hal-hal berikut secara berurutan:
@@ -714,10 +716,24 @@ Setiap kali Anthropic mengambil alih salah satu peran Anda, AWS CloudTrail menca
 
     [Permintaan attach](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach) juga dapat gagal dengan pemeriksaan `already_registered`. Jika pemeriksaan gagal untuk `safeguards_storage`, cara memperbaikinya sama. Jika pemeriksaan gagal untuk `transcripts_storage`, hubungi tim akun Anthropic Anda. Jika peran Anda memiliki nama tetap, kegagalan `already_registered` saat attach juga dapat berarti bahwa organisasi lain telah menggunakan akun AWS ini.
 
+    Jika Anthropic menolak ID akun AWS, nama bucket, atau region bucket Anda, permintaan activate mengembalikan error 400 tanpa `error.details.error_code`. `message`-nya menyatakan apa yang harus dilakukan.
+
     Jika permintaan activate atau [permintaan attach](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach) mengembalikan error 503 tanpa `error.details.error_code`, Anthropic tidak dapat menjalankan pemeriksaannya, jadi coba lagi dalam beberapa menit. Jika hal ini terus terjadi, beri tahu tim akun Anthropic Anda.
+
+    </Where>
+
+    <Where bucket="gcs" label="Google Cloud Storage">
+
+    Jika suatu pemeriksaan gagal, permintaan mengembalikan error 400 dengan `error.details.error_code` bernilai `storage_verification_failed`. Lakukan apa yang dinyatakan oleh setiap `message` di `error.details.failed_checks`. Jika Anda menjalankan apply lagi, tunggu 10 menit. Lalu, kirim permintaan lagi. Jika sebuah `message` meminta Anda membuat External Storage baru, aktifkan External Storage yang baru tersebut sebagai gantinya. Untuk kegagalan yang umum, lihat [Jika proses apply atau Test setup gagal](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#if-an-apply-fails) dan [Memperbarui bucket dari file penyiapan sebelumnya](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#update-a-bucket).
+
+    Jika Anthropic menolak region, nomor proyek, atau nama bucket Anda, permintaan mengembalikan error 400 tanpa `error.details.error_code`. `message`-nya menyatakan apa yang harus dilakukan.
+
+    Jika permintaan mengembalikan error 503 tanpa `error.details.error_code`, Anthropic tidak dapat menjalankan pemeriksaannya, jadi coba lagi dalam beberapa menit. Jika hal ini terus terjadi, beri tahu tim akun Anthropic Anda.
+
+    </Where>
   </Accordion>
 
-  <Accordion title="Permintaan lampirkan mengembalikan error tentang persetujuan Anthropic">
+  <Accordion title="Permintaan attach mengembalikan error tentang persetujuan Anthropic">
     Anthropic dapat menyetujui penyimpanan milik pelanggan untuk seluruh organisasi Anda atau untuk workspace tertentu. Permintaan ini dapat mengembalikan dua error terkait persetujuan tersebut, dan dalam kedua kasus tidak ada yang diubah. Mendaftarkan bucket Anda dan mengaktifkannya dapat mengembalikan dua kode yang sama. Tidak ada workspace yang terlibat pada langkah-langkah tersebut, sehingga pesannya menyangkut persetujuan organisasi Anda, bukan persetujuan workspace.
 
     | Yang Anda terima | Artinya | Yang harus dilakukan |
@@ -730,10 +746,10 @@ Setiap kali Anthropic mengambil alih salah satu peran Anda, AWS CloudTrail menca
     Permintaan attach juga dapat mengembalikan `approval_required`. Untuk mendapatkan persetujuan Anthropic untuk menonaktifkan Anthropic Human Review, lihat [Menyiapkan Enterprise Frontier Safeguards di Claude Platform](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#get-access).
   </Accordion>
 
-  <Accordion title="Permintaan lampirkan menolak bucket Anda di transcripts_storage">
+  <Accordion title="Permintaan attach menolak bucket Anda di transcripts_storage">
     Permintaan mengembalikan error 400. Pemeriksaan yang gagal tidak mengubah apa pun, sehingga `safeguards_storage` dalam permintaan yang sama juga tidak dilampirkan. Apa yang harus dilakukan bergantung pada error-nya:
 
-    * Jika `error.details.error_code` bernilai `storage_verification_failed` dan `error.details.failed_checks` berisi satu objek yang `check`-nya bernilai `transcripts_support`, mengirim permintaan lagi tidak membantu. `message` objek tersebut menjelaskan alasannya. [Pemecahan masalah untuk penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#troubleshooting) menjelaskan apa yang harus dilakukan.
+    * Jika `error.details.error_code` bernilai `storage_verification_failed` dan `error.details.failed_checks` berisi satu objek yang `check`-nya bernilai `transcripts_support`, <Where bucket="s3" label="Amazon S3">mengirim permintaan lagi tidak membantu. `message` objek tersebut menjelaskan alasannya. [Pemecahan masalah untuk penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#troubleshooting) menjelaskan apa yang harus dilakukan.</Where> <Where bucket="gcs" label="Google Cloud Storage">lakukan apa yang dinyatakan oleh `message` objek tersebut, lalu kirim permintaan lagi.</Where>
     * Jika `check` bernilai `already_registered`, atau error menyatakan bahwa penyimpanan belum dapat dilampirkan untuk transkrip, hubungi tim akun Anthropic Anda.
     * Untuk pemeriksaan lainnya, perbaiki apa yang dinyatakan oleh `message`-nya dan kirim permintaan lagi.
 
@@ -741,6 +757,8 @@ Setiap kali Anthropic mengambil alih salah satu peran Anda, AWS CloudTrail menca
   </Accordion>
 
   <Accordion title="Kunci enkripsi default bucket Anda berubah">
+    <Where bucket="s3" label="Amazon S3">
+
     Jika kunci enkripsi default bucket Anda berubah setelah Anda mengaktifkan bucket dan belum ada workspace yang menggunakan bucket tersebut, Anthropic menolak pelampiran, karena Anthropic memeriksa bucket lagi pada saat itu. Untuk menggunakan kunci lain dengan peran IAM yang Anda buat dengan tooling Anda sendiri, ikuti langkah-langkah berikut:
 
     1. Hapus External Storage ini.
@@ -750,6 +768,18 @@ Setiap kali Anthropic mengambil alih salah satu peran Anda, AWS CloudTrail menca
     5. Daftarkan bucket Anda lagi dan aktifkan.
 
     Template CloudFormation dan file Terraform dari Anthropic menyiapkan peran untuk satu kunci dan tidak memiliki cara yang didukung untuk menggunakan kunci lain. Untuk penyiapan dengan nama peran tetap, seperti `anthropic-efs-ingest`, jangan daftarkan bucket yang sama lagi. Buat bucket baru dengan file dari bagian [Dapatkan file penyiapan Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage?method=api#get-the-setup-file).
+
+    </Where>
+
+    <Where bucket="gcs" label="Google Cloud Storage">
+
+    File penyiapan mengatur kunci default bucket Anda, jadi jangan mengubahnya. Setiap kali Anda melampirkan bucket Anda ke sebuah workspace, Anthropic memeriksa bahwa kunci default adalah kunci yang dimiliki bucket saat Anda mengaktifkannya. Jika tidak, permintaan attach mengembalikan error 400 dengan `error.details.error_code` bernilai `storage_verification_failed` dan pemeriksaan `encryption` di `error.details.failed_checks`.
+
+    Untuk mengembalikan kunci tersebut, jalankan apply lagi dari folder yang sama dengan nilai-nilai yang sama. Pastikan rencana tidak menghancurkan apa pun. Lalu, kirim permintaan attach lagi. Objek yang ditulis dengan kunci lain tetap terenkripsi dengan kunci tersebut, jadi biarkan kunci itu tetap aktif.
+
+    Jika Anda tidak dapat mengembalikan kunci tersebut atau ingin menggunakan kunci lain, hubungi tim akun Anthropic Anda. Lakukan ini sebelum Anda mendaftarkan bucket baru dengan nama baru dan menerapkan file penyiapan baru dari folder kosong yang baru.
+
+    </Where>
   </Accordion>
 
   <Accordion title="Hanya sebagian perubahan permintaan workspace yang tersimpan">

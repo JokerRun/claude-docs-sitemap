@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/apply
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: d3d029a7d4e4256c1c53d99036f1f268741a2bfe7b880ccf8b240a9abdfaf586
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 9283de079a3128628ffbfc22f384da190d841bdd322f2d453fc4827ecc829ef9
 ---
 
 ---
@@ -314,7 +314,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: main # the tip of main, so a queued run has the previous run's lockfile commit
-      - uses: anthropics/setup-ant@v1 # installs the ant CLI
+      - name: Install the ant CLI
+        run: |
+          VERSION=2.16.0
+          curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_linux_amd64.tar.gz" \
+            | sudo tar -xz -C /usr/local/bin ant
       - name: Fetch GitHub OIDC token
         run: |
           curl -fsS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 54101fed451b6d30244c10e6e2b3da491438f23fd6f91eba36a20986337dba78
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 8c8e8d366c9e92a60b2fb9a6ff66416aca27007af61f50fe2fd061ac069dc391
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Aktifkan Enterprise Frontier Safeguards untuk workspace Claude Plat
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards saat ini dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
 </Warning>
 
 Anda menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (EFS) di Claude Console. EFS berlaku untuk setiap permintaan ke setiap model dalam [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces) tempat Anda mengaktifkannya. Untuk menentukan workspace mana yang sebaiknya menggunakannya, lihat [Rencanakan penyiapan Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#plan-your-setup).
@@ -30,8 +30,6 @@ Penyiapan terdiri dari lima bagian:
 Rencanakan penyiapan Anda terlebih dahulu, karena Anda tidak dapat membatalkan beberapa pilihan.
 
 Pertama, tentukan [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces) mana yang menggunakan Enterprise Frontier Safeguards. Di Claude Platform, EFS mencakup [setiap permintaan ke setiap model dalam sebuah workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview#workspace-scope). Untuk menggunakan EFS hanya untuk sebagian lalu lintas, gunakan workspace terpisah. Workspace default tidak dapat menggunakan EFS.
-
-Jika organisasi Anda memiliki perjanjian Legacy Zero Data Retention (ZDR), gunakan workspace baru untuk EFS, dan pilih kartu **Enterprise Frontier Safeguards** saat Anda membuatnya. Di Claude Console, Anda tidak dapat memilih kartu tersebut untuk workspace yang sudah ada pada **Legacy ZDR**.
 
 Kemudian, periksa langkah mana yang dapat Anda batalkan dan apa lagi yang diubah oleh setiap langkah. Hanya [kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys) yang bersifat opsional.
 
@@ -115,7 +113,7 @@ Jika organisasi Anda memiliki akses, halaman [Program](https://platform.claude.c
 
 ## 2. Tambahkan sumber daya cloud
 
-Untuk menggunakan Enterprise Frontier Safeguards, Anda memerlukan bucket Anda sendiri. Kunci enkripsi Anda sendiri bersifat opsional. Tanpa kunci tersebut, workspace menggunakan kunci yang dikelola Anthropic. Untuk menambahkan bucket dan kunci Anda, buka halaman [Retensi data](https://platform.claude.com/settings/privacy) di Claude Console dan pilih **Organisasi** di bagian atas halaman.
+Untuk menggunakan Enterprise Frontier Safeguards, Anda memerlukan bucket Anda sendiri. Kunci enkripsi Anda sendiri bersifat opsional. Tanpa kunci tersebut, workspace menggunakan kunci yang dikelola Anthropic. Untuk menambahkan bucket dan kunci Anda, buka halaman [Retensi data](https://platform.claude.com/data-controls/retention) di Claude Console dan pilih **Organisasi** di bagian atas halaman.
 
 Untuk menggunakan kunci Anda sendiri, buat [kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys) di layanan manajemen kunci Anda sendiri, lalu daftarkan kunci tersebut ke Anthropic di bawah **Kunci enkripsi**.
 
@@ -128,7 +126,7 @@ Bucket Anda dapat digunakan oleh workspace setelah **Test setup** lulus.
 
 ## 3. Aktifkan EFS untuk workspace
 
-Untuk mengaktifkan Enterprise Frontier Safeguards untuk workspace, buka halaman [Retensi data](https://platform.claude.com/settings/privacy) di Claude Console. Pilih **Enterprise Frontier Safeguards** untuk workspace terlebih dahulu, lalu penyimpanan Anda, lalu kunci Anda sendiri jika Anda menginginkannya, lalu simpan.
+Untuk mengaktifkan Enterprise Frontier Safeguards untuk workspace, buka halaman [Retensi data](https://platform.claude.com/data-controls/retention) di Claude Console. Pilih **Enterprise Frontier Safeguards** untuk workspace terlebih dahulu, lalu penyimpanan Anda, lalu kunci Anda sendiri jika Anda menginginkannya, lalu simpan.
 
 Dengan EFS, Anthropic Human Review selalu nonaktif, sehingga organisasi Anda bertanggung jawab untuk meninjau setiap [Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases) yang dikirim Anthropic kepada Anda. Saat Anda menyimpan, Claude Console menonaktifkan [Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) untuk workspace tersebut.
 
@@ -136,21 +134,21 @@ Tentukan siapa di tim Anda yang meninjau Safety Cases. Untuk mempelajari bagaima
 
 <Steps>
   <Step title="Pilih Enterprise Frontier Safeguards">
-    Jika organisasi Anda memiliki pengaturan Legacy Zero Data Retention (ZDR), Anda perlu membuat workspace baru untuk menggunakan EFS. Claude Console menandai kartu **Enterprise Frontier Safeguards** sebagai **Ineligible** untuk workspace yang sudah ada pada **Legacy ZDR**. Untuk menggunakan EFS, pilih kartu tersebut saat Anda membuat workspace baru. Pertahankan lalu lintas Anda pada workspace lama hingga Anda menyelesaikan [Periksa penyiapan Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#check-your-setup).
-
-    Untuk memilih kartu tersebut saat Anda membuat workspace, baca terlebih dahulu sisa bagian ini. Kemudian, buat workspace di halaman [Ruang kerja](https://platform.claude.com/settings/workspaces) dan pilih **Enterprise Frontier Safeguards**, penyimpanan Anda, dan kunci Anda jika Anda menggunakannya. Kemudian, lanjutkan ke [Periksa penyiapan Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#check-your-setup).
+    Untuk memilih kartu **Enterprise Frontier Safeguards** saat Anda membuat workspace, baca terlebih dahulu sisa bagian ini. Kemudian, buat workspace di halaman [Ruang kerja](https://platform.claude.com/settings/workspaces) dan pilih **Enterprise Frontier Safeguards**, penyimpanan Anda, dan kunci Anda jika Anda menggunakannya. Kemudian, lanjutkan ke [Periksa penyiapan Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#check-your-setup).
 
     Jika Anda tidak dapat memilih bucket Anda saat membuat workspace, pastikan bucket tersebut telah lulus **Test setup**. Jika itu tidak membantu, atau Claude Console tidak menyelesaikan pembuatan workspace, hubungi tim akun Anthropic Anda.
 
-    Untuk memilih kartu tersebut untuk workspace yang sudah Anda miliki, beralihlah dari **Organisasi** ke workspace tersebut di bagian atas halaman [Retensi data](https://platform.claude.com/settings/privacy). Anda tidak dapat memilih **Enterprise Frontier Safeguards** untuk workspace default, yang selalu mengikuti pengaturan retensi data organisasi Anda.
+    Untuk memilih kartu tersebut untuk workspace yang sudah Anda miliki, beralihlah dari **Organisasi** ke workspace tersebut di bagian atas halaman [Retensi data](https://platform.claude.com/data-controls/retention). Anda tidak dapat memilih **Enterprise Frontier Safeguards** untuk workspace default, yang selalu mengikuti pengaturan retensi data organisasi Anda.
 
-    Kemudian, pilih kartu **Enterprise Frontier Safeguards**.
+    Kemudian, pilih kartu **Enterprise Frontier Safeguards**. Jika Claude Console menandai kartu tersebut sebagai **Ineligible**, tooltip pada lencana tersebut menjelaskan alasannya dan apa yang harus dilakukan.
   </Step>
 
   <Step title="Pilih penyimpanan Anda">
     <Warning>
-      Hingga [pilihan bucket Anda berlaku](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take), data keselamatan tersegel mungkin dikirim ke penyimpanan yang dikelola Anthropic, bahkan dari workspace baru, dan bahkan jika organisasi Anda memiliki pengaturan Legacy ZDR. Kirim hanya permintaan uji tanpa data sensitif ke workspace ini hingga 10 menit setelah objek baru pertama masuk ke `slab/` atau `safeguards-data/slab/` di bucket Anda.
+      Hingga [pilihan bucket Anda berlaku](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take), data keselamatan tersegel mungkin dikirim ke penyimpanan yang dikelola Anthropic, bahkan dari workspace baru, dan bahkan jika organisasi Anda memiliki pengaturan Legacy Zero Data Retention (ZDR). Kirim hanya permintaan uji tanpa data sensitif ke workspace ini hingga 10 menit setelah objek baru pertama masuk ke `slab/` atau `safeguards-data/slab/` di bucket Anda.
     </Warning>
+
+    Satu pengecualian adalah workspace yang sudah ada pada **Legacy ZDR** yang mendapatkan bucket pertamanya pada langkah ini. Hingga pilihan bucket Anda berlaku, Anthropic tidak menyimpan data workspace tersebut lebih banyak daripada saat berada pada Legacy ZDR.
 
     Pilih bucket Anda di bawah **Sealed Safety Data storage**. Claude Console tidak dapat membuat workspace dengan **Enterprise Frontier Safeguards** tanpa bucket. Secara opsional, pilih bucket tersebut di bawah **Safety Case and Transcript storage** juga, sekarang atau nanti. Workspace memiliki dua pengaturan penyimpanan:
 
@@ -181,7 +179,7 @@ Secara opsional, Anda dapat menetapkan kebijakan tingkat organisasi agar workspa
 
 [Daftarkan kunci](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#add-cloud-resources) atau [tambahkan bucket](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage) sebelum Anda mewajibkannya, atau tidak ada yang dapat membuat workspace yang menyimpan data keselamatan tersegel.
 
-Untuk menetapkan atau mengubah kebijakan, pilih **Organisasi** di bagian atas halaman [Retensi data](https://platform.claude.com/settings/privacy) di Claude Console, lalu temukan **Policy for new workspaces**.
+Untuk menetapkan atau mengubah kebijakan, pilih **Organisasi** di bagian atas halaman [Retensi data](https://platform.claude.com/data-controls/retention) di Claude Console, lalu temukan **Policy for new workspaces**.
 
 Kebijakan ini berlaku untuk workspace baru dan tidak mengubah workspace yang sudah ada. Untuk mengubah workspace yang sudah ada, lihat [Aktifkan EFS untuk workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). Jika permintaan untuk membuat atau mengubah workspace melanggar kebijakan, Anthropic menolaknya.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-owned-storage
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 54494148fb6c515af5c9abf30ed55971e90e960e822cfc5baed32bb3964cea0e
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 7ca0105cf7dc8e2d2d1ec12530b8e57fb67ecd6fef15ef15236ef4a06b189630
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Simpan data di sebuah bucket di akun cloud Anda sendiri.
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards saat ini dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
 </Warning>
 
 <Where cloud="aws" label="Claude Platform on AWS">
@@ -94,22 +94,18 @@ Anthropic tidak mengenakan biaya untuk penyimpanan milik pelanggan, tetapi penye
 
   </Where>
 
-  <Where bucket="s3" label="Amazon S3">
-
   <Where cloud="claude" label="Claude Platform">
 
   <Card title="Menyiapkan penyimpanan milik pelanggan dengan Admin API" icon="code" href="https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage?method=api">
-    Buat skrip untuk bagian Claude Console dengan Admin API, tempat External Storage adalah catatan Anthropic tentang bucket Anda.
+    Daftarkan, aktifkan, dan lampirkan bucket Anda dengan Admin API. Anda tetap mendapatkan file penyiapan dari Claude Console.
   </Card>
-
-  </Where>
 
   </Where>
 </CardGroup>
 
 ## Apa yang disimpan, dan di mana
 
-Ketiga kategori data berbeda dalam hal siapa yang dapat membacanya dan apa yang terjadi jika Anthropic tidak dapat menulis ke bucket Anda. <Where cloud="claude" label="Claude Platform"><Where bucket="s3" label="Amazon S3">[Transkrip dan Safety Cases di bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#case-and-transcript-bucket) menjelaskan bucket mana yang dapat menerima transkrip dan Safety Cases.</Where> <Where bucket="gcs" label="Google Cloud Storage">[Gunakan bucket Cloud Storage Anda di ruang kerja](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-use-your-bucket-in-a-workspace) menjelaskan cara memilih bucket Anda untuk transkrip dan Safety Cases.</Where></Where> <Where cloud="aws" label="Claude Platform on AWS">EFS juga mewajibkan bucket Anda untuk transkrip dan Safety Cases.</Where> <Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">EFS juga mewajibkan bucket Anda untuk transkrip dan Safety Cases.</Where>
+Ketiga kategori data berbeda dalam hal siapa yang dapat membacanya dan apa yang terjadi jika Anthropic tidak dapat menulis ke bucket Anda. <Where cloud="claude" label="Claude Platform"><Where bucket="s3" label="Amazon S3">[Transkrip dan Safety Cases di bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#case-and-transcript-bucket) menjelaskan bucket mana yang dapat menerima transkrip dan Safety Cases.</Where> <Where bucket="gcs" label="Google Cloud Storage">[Gunakan bucket Cloud Storage Anda di workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-use-your-bucket-in-a-workspace) menjelaskan cara memilih bucket Anda untuk transkrip dan Safety Cases.</Where></Where> <Where cloud="aws" label="Claude Platform on AWS">EFS juga mewajibkan bucket Anda untuk transkrip dan Safety Cases.</Where> <Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">EFS juga mewajibkan bucket Anda untuk transkrip dan Safety Cases.</Where>
 
 | Kategori data | Siapa yang dapat membacanya | Jika Anthropic tidak dapat menulis ke bucket Anda |
 | ----- | ----- | ----- |
@@ -124,7 +120,7 @@ Safety Cases, Safety Notices, dan Safety Case Responses Anda (secara bersama-sam
 Sebuah workspace yang menggunakan kartu **Enterprise Frontier Safeguards** memiliki dua pengaturan penyimpanan:
 
 * **Sealed Safety Data storage** menentukan ke mana Anthropic mengirim data keselamatan tersegel. Pengaturan ini wajib, dan hanya menawarkan penyimpanan milik Anda sendiri.
-* **Safety Case and Transcript storage** menentukan ke mana Anthropic mengirim transkrip dan Safety Cases. <Where cloud="claude" label="Claude Platform">Pengaturan ini opsional. Tanpa bucket di bawahnya, tim Anda hanya mendapatkan Safety Cases jika organisasi Anda memiliki [akses ke Safety Cases API](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access). **Not copied to your storage** berarti Anthropic tidak menyalinnya ke penyimpanan Anda. <Where bucket="s3" label="Amazon S3">Jika bucket di bawah **Sealed Safety Data storage** [dapat menerimanya](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#case-and-transcript-bucket), Anda juga dapat memilihnya, saat pertama kali menyimpan atau nanti.</Where> <Where bucket="gcs" label="Google Cloud Storage">Jika halaman Data retention menampilkan pengaturan tersebut, Anda dapat memilih bucket yang sama saat pertama kali menyimpan atau nanti. Lihat [Gunakan bucket Cloud Storage Anda di ruang kerja](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-use-your-bucket-in-a-workspace).</Where></Where> <Where cloud="aws" label="Claude Platform on AWS">EFS mewajibkannya. Lihat [Menyiapkan Enterprise Frontier Safeguards di Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws). **Not copied to your storage** berarti Anthropic tidak menyalinnya ke penyimpanan Anda.</Where> <Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">EFS mewajibkannya. Lihat [Menyiapkan Enterprise Frontier Safeguards di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed). **Not copied to your storage** berarti Anthropic tidak menyalinnya ke penyimpanan Anda.</Where>
+* **Safety Case and Transcript storage** menentukan ke mana Anthropic mengirim transkrip dan Safety Cases. <Where cloud="claude" label="Claude Platform">Pengaturan ini opsional. Tanpa bucket di bawahnya, tim Anda hanya mendapatkan Safety Cases jika organisasi Anda memiliki [akses ke Safety Cases API](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access). **Not copied to your storage** berarti Anthropic tidak menyalinnya ke penyimpanan Anda. <Where bucket="s3" label="Amazon S3">Jika bucket di bawah **Sealed Safety Data storage** [dapat menerimanya](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#case-and-transcript-bucket), Anda juga dapat memilihnya, saat pertama kali menyimpan atau nanti.</Where> <Where bucket="gcs" label="Google Cloud Storage">Jika halaman Retensi data menampilkan pengaturan tersebut, Anda dapat memilih bucket yang sama saat pertama kali menyimpan atau nanti. Lihat [Gunakan bucket Cloud Storage Anda di workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-use-your-bucket-in-a-workspace).</Where></Where> <Where cloud="aws" label="Claude Platform on AWS">EFS mewajibkannya. Lihat [Menyiapkan Enterprise Frontier Safeguards di Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws). **Not copied to your storage** berarti Anthropic tidak menyalinnya ke penyimpanan Anda.</Where> <Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">EFS mewajibkannya. Lihat [Menyiapkan Enterprise Frontier Safeguards di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed). **Not copied to your storage** berarti Anthropic tidak menyalinnya ke penyimpanan Anda.</Where>
 
 Transkrip dan Safety Cases dikirim ke bucket yang sama, dan Anda tidak dapat memilih salah satunya tanpa yang lain.
 

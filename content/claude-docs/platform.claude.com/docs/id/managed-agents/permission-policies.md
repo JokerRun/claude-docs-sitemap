@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/permission-policies
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 30e495ef8e6c0b4a8fdb0a0cb21ac4b1036eb606961640df911690889b348b7b
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 3c9b94484e0076af7b9d0efd863c513755a719fdf31eabb5462618977a76a237
 ---
 
 ---
@@ -233,6 +233,22 @@ Saat membuat agen, Anda dapat menerapkan kebijakan ke setiap alat dalam `agent_t
       }
     ]
   )
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "coding_assistant" {
+    name  = "Coding Assistant"
+    model = { id = "claude-opus-5-5" }
+    tools = [
+      {
+        agent_toolset_20260401 = {
+          default_config = {
+            permission_policy = "always_ask"
+          }
+        }
+      },
+    ]
+  }
   ```
 </CodeGroup>
 
@@ -472,6 +488,27 @@ Contoh ini menghubungkan server MCP GitHub dan mengizinkan alat-alatnya berjalan
     ]
   )
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "dev_assistant" {
+    name  = "Dev Assistant"
+    model = { id = "claude-opus-5-5" }
+    mcp_servers = [
+      { url = { name = "github", url = "https://mcp.example.com/github" } },
+    ]
+    tools = [
+      { agent_toolset_20260401 = {} },
+      {
+        mcp_toolset = {
+          mcp_server_name = "github"
+          default_config = {
+            permission_policy = "always_allow"
+          }
+        }
+      },
+    ]
+  }
+  ```
 </CodeGroup>
 
 ## Mengganti kebijakan alat individual
@@ -663,6 +700,25 @@ Gunakan array `configs` (csharp, go: `Configs`) untuk mengganti default untuk al
       ]
     }
   ]
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "bash_review_assistant" {
+    name  = "Coding Assistant"
+    model = { id = "claude-opus-5-5" }
+    tools = [
+      {
+        agent_toolset_20260401 = {
+          default_config = {
+            permission_policy = "always_allow"
+          }
+          configs = [
+            { bash = { permission_policy = "always_ask" } },
+          ]
+        }
+      },
+    ]
+  }
   ```
 </CodeGroup>
 
@@ -993,6 +1049,36 @@ Contoh berikut menetapkan `auto` sebagai default untuk toolset agen dan untuk to
       }
     ]
   )
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "ops_agent" {
+    name  = "Ops Agent"
+    model = { id = "claude-opus-5-5" }
+    mcp_servers = [
+      { url = { name = "github", url = "https://mcp.example.com/github" } },
+    ]
+    tools = [
+      {
+        agent_toolset_20260401 = {
+          default_config = {
+            permission_policy = "auto"
+          }
+          configs = [
+            { bash = { permission_policy = "always_ask" } },
+          ]
+        }
+      },
+      {
+        mcp_toolset = {
+          mcp_server_name = "github"
+          default_config = {
+            permission_policy = "auto"
+          }
+        }
+      },
+    ]
+  }
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/pr-steward-security
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: cb21824419356f35a9f1797cfbd1750d08e0c3e8d92ce381bbe8dce2f7730a82
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 1fab6f2fbcdb1c4852b814e1b2048e7ce7f9ea41b671f049bf7716a7b48f008c
 ---
 
 > ## Documentation Index
@@ -33,7 +33,7 @@ As its GitHub App, a PR Steward session acts on GitHub with these repositories, 
 
 ### PR Steward's session environment
 
-Check where a PR Steward session runs, how it handles permission prompts, and which comments and instruction files it reads:
+The following table shows where a PR Steward session runs, how it handles permission prompts, and which comments and instruction files it reads:
 
 | Topic | How a session works |
 | :- | :- |

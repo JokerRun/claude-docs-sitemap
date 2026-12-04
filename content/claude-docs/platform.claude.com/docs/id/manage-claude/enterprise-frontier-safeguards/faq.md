@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 3a8ac9b06478b15ab6ddb4b8c6086eed80a8790bb406c5386da409ec45cb14af
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: 87a739efd4174241f5f1a2967b93492c15fce03cec4ce9d7100be3000ade6f6f
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Jawaban singkat atas pertanyaan umum tentang Enterprise Frontier Sa
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards saat ini dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
 </Warning>
 
 Untuk menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (EFS), lihat [Panduan penyiapan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console).
@@ -99,7 +99,7 @@ Untuk menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/do
   </Accordion>
 
   <Accordion title="Dapatkah saya mengubah isi bucket saya?">
-    Hanya untuk menulis [file tanggapan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-case-files#response-file) tim Anda, jika bucket Anda menerima [Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary). Jangan menulis apa pun selain itu ke bucket Anda, dan biarkan isi lainnya apa adanya. Untuk bucket Amazon S3, lihat [Berikan tim Anda akses ke bucket](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#let-your-team-read-the-bucket) dan [Apa yang menghapus data dari bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#what-removes-data).
+    Hanya untuk menulis [file respons](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-case-files#response-file) tim Anda, jika bucket Anda menerima [Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary). Jangan menulis apa pun selain itu ke bucket Anda, dan biarkan isi lainnya apa adanya. Untuk bucket Amazon S3, lihat [Berikan tim Anda akses ke bucket](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#let-your-team-read-the-bucket) dan [Apa yang menghapus data dari bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#what-removes-data).
   </Accordion>
 
   <Accordion title="Dapatkah beberapa organisasi Anthropic berbagi satu akun AWS?">
@@ -166,7 +166,7 @@ Rencanakan pemeriksaan Anda dan peralihan Anda ke produksi berdasarkan waktu-wak
 | Data keselamatan tersegel | Prompt, respons, dan penalaran model, yang dienkripsi dalam format Anthropic. Tim Anda tidak dapat membacanya, bahkan di bucket Anda sendiri. Lihat [Apa yang disimpan, dan di mana](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-owned-storage#what-is-stored). |
 | Transkrip | Salinan yang dapat dibaca dari sebuah prompt dan respons, untuk dibaca oleh tim Anda. |
 | Safety Correspondence | Safety Cases, Safety Notices, dan Safety Case Responses Anda. Tidak pernah berisi prompt dan respons. |
-| Bucket data keselamatan (Safety data bucket) | Bucket di akun cloud Anda sendiri yang digunakan sebuah workspace untuk data keselamatan tersegel. Anda memilihnya di bawah **Sealed Safety Data storage** pada halaman [Retensi data](https://platform.claude.com/settings/privacy) workspace tersebut. EFS memerlukannya. |
+| Bucket data keselamatan (Safety data bucket) | Bucket di akun cloud Anda sendiri yang digunakan sebuah workspace untuk data keselamatan tersegel. Anda memilihnya di bawah **Sealed Safety Data storage** pada halaman [Retensi data](https://platform.claude.com/data-controls/retention) workspace tersebut. EFS memerlukannya. |
 | Bucket kasus (Case bucket) | Bucket tempat Anthropic mengirimkan transkrip dan Safety Cases sebuah workspace, dalam bentuk yang dapat dibaca oleh tim Anda. Anda memilihnya di bawah [**Safety Case and Transcript storage**](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-owned-storage#the-two-storage-settings). EFS memerlukannya di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS. Satu bucket dapat berfungsi sebagai bucket data keselamatan sekaligus bucket kasus, jadi rencanakan untuk menggunakan satu bucket untuk keduanya. |
 | Legacy ZDR | [ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention) dengan pengamanan real-time tetapi tanpa pemantauan keselamatan otomatis. Anthropic tidak menyimpan prompt atau respons setelah respons API dikembalikan, kecuali jika diperlukan untuk mematuhi hukum atau memerangi penyalahgunaan. |
 | Penyimpanan yang dikelola Anthropic | Penyimpanan yang dijalankan oleh Anthropic, digunakan oleh workspace pada kartu **Anthropic managed**. |
@@ -177,7 +177,7 @@ Rencanakan pemeriksaan Anda dan peralihan Anda ke produksi berdasarkan waktu-wak
 | Human Review | Disebut juga Anthropic Human Review. Di Claude Platform dengan penyimpanan yang dikelola Anthropic, jika Claude Console menampilkan pertanyaan **Who reviews flagged cases?**, **Anthropic** mengaktifkannya dan **My organization** menonaktifkannya. Saat aktif, tim kecil yang terspesialisasi di Anthropic dapat meninjau temuan pemantauan keselamatan otomatis. Dengan EFS, fitur ini selalu nonaktif. Lihat [di mana Anda dapat menonaktifkan Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review). |
 | Access Transparency | Catatan, melalui Compliance API, tentang akses ke data Anda oleh personel Anthropic, untuk semua yang [dicakup oleh Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-covers). |
 | Safety Case | Catatan yang dapat dibuka oleh Anthropic saat pemantauan keselamatan otomatis menemukan potensi pelanggaran Kebijakan Penggunaan Anthropic di workspace tanpa Anthropic Human Review. Catatan ini mencantumkan transkrip terkait berdasarkan pengidentifikasinya. [Tinjau Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases) menjelaskan workspace mana yang menerimanya. |
-| Tujuan penyimpanan (Storage destination) | Bucket yang Anda hubungkan di bawah **Storage destinations** pada halaman [Retensi data](https://platform.claude.com/settings/privacy) di Claude Console. Anda memilih salah satunya untuk sebuah workspace di bawah **Sealed Safety Data storage** atau **Safety Case and Transcript storage**. |
+| Tujuan penyimpanan (Storage destination) | Bucket yang Anda hubungkan di bawah **Storage destinations** pada halaman [Retensi data](https://platform.claude.com/data-controls/retention) di Claude Console. Anda memilih salah satunya untuk sebuah workspace di bawah **Sealed Safety Data storage** atau **Safety Case and Transcript storage**. |
 | Kunci yang dikelola Anthropic | Kunci yang digunakan Anthropic untuk mengenkripsi data Anda saat Anda tidak melampirkan kunci Anda sendiri. |
 
 ## Referensi

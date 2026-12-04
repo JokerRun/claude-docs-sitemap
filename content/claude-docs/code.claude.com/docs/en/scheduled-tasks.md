@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/scheduled-tasks
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: c8f43ffcb8407b2b77a0021942d89db91f555ad01efe61a83d7ac185cfb8f901
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: d78450ac2ca6c93022f539288d6ded9bc90f412a91400d35fee951b0a88a3249
 ---
 
 > ## Documentation Index
@@ -200,7 +200,7 @@ Unless it runs every five minutes, a recurring task starts each run late by up t
 * **Unevenly spaced runs**: a task with uneven gaps, such as one scheduled for `:00` and `:15` each hour, can run a different number of minutes late at each.
 * **Every five minutes**: a task written `*/5 * * * *` isn't delayed. A run exactly five minutes after the last one would start after a five-minute [prompt cache](https://code.claude.com/docs/en/prompt-caching.md#which-ttl-each-request-gets) had expired, so each run starts 15 seconds sooner.
 
-Find your schedule in the first column of this table to see when each of its runs starts.
+The following table shows when each run starts for common schedules.
 
 | Schedule | When each run starts |
 | :- | :- |

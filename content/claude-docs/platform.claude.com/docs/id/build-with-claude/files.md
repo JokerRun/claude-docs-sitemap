@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/files
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 34f514a3f4e1e7d671b8430ef82f5c59da1f823b68680480bc66760893e17361
+fetched_at: 2026-12-04T02:15:15.330594Z
+sha256: f1a630bd6ee01f2f613f6b7742e135c101b855fa4728cbd268177870524e7231
 ---
 
 ---
@@ -1043,7 +1043,7 @@ Menghapus file yang kedaluwarsa dengan `DELETE /v1/files/{file_id}` akan menghap
 
 Tempat Anda mengaudit permintaan Files API bergantung pada cara Anda membuatnya.
 
-Ketika [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) aktif untuk organisasi Anda, [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed)-nya mencatat operasi berikut yang dilakukan dengan kunci API Claude atau dari Claude Console:
+Ketika [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) organisasi Anda aktif, [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed)-nya mencatat operasi berikut yang dilakukan dari Claude Console, [masuk melalui CLI](https://platform.claude.com/docs/id/manage-claude/authentication#sign-in-with-the-cli), atau [kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys):
 
 | Operasi | Permintaan | Jenis aktivitas |
 | ----- | ----- | ----- |
