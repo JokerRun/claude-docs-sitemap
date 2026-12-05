@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/mods/events
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 142786c13e76e566d038e024cc728375a3684858a13aafe0f6f6d0ced1bb2d16
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 33b566909ab4aba16fd19b24441514a9c6bc3f779cf78d4078c2acc8d85ce6e8
 ---
 
 > ## Documentation Index
@@ -34,7 +34,7 @@ on('tool.call', async ($, e, next) => {
 })
 ```
 
-Before each tool runs, a dim line such as `● my-mod: Claude is about to use Bash` appears in the transcript, where `my-mod` is your plugin's name. The tool runs as it would without the mod.
+Before each tool runs, a dim line such as `my-mod: Claude is about to use Bash` appears in the transcript, where `my-mod` is your plugin's name.
 
 To act after the event, `await next(e)`, do your work, and return the result. This hook logs each tool after it has run:
 

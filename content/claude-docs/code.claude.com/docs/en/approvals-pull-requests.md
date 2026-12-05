@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/approvals-pull-requests
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 6d6fd395790fa498ddf2c4f9ac89bcf1009924320e1c55ae66457d1bea70732a
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: c283da0a151d6ebad42a68ffaca4f05515e90a38f824adc32bcc099380ed4364
 ---
 
 > ## Documentation Index
@@ -77,7 +77,7 @@ With these titles, Approvals passed or didn't evaluate the pull request:
 | :- | :- |
 | **Passed; no approval from Claude** | If GitHub requires an approval, ask a person |
 | **Nothing ran, not blocking: no file is covered** | If someone should review the files that the pull request changes, ask whoever maintains the [policy file](https://code.claude.com/docs/en/approvals-policy.md) to cover them |
-| **Observe mode ended: not evaluated yet** | Push a commit or [rerun the Claude Approvals check](#comment-commands-for-approvals). If it passes, a pull request with auto-merge on or in a merge queue can merge at once |
+| **Observe mode ended: not evaluated yet** | Push a commit or [rerun the Claude Approvals check](#comment-commands-for-approvals). If it passes, a pull request with auto-merge on can merge at once |
 
 If you see **Passed; no approval from Claude**, check for causes such as these:
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_group_default/retrieve
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: bdf95fda9cd9561b25857bc713dc578e3c62ba76912293f1881b7a16056e917e
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 6fb3acb79f2377bbd4e8130be21c1d89b01066596fd7be2818407862d09e6adb
 ---
 
 ---
@@ -186,7 +186,7 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `settings: map[unknown] or null`
 
-    The default settings document, or `null` if none are set or the stored document is damaged and can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. Replacing a damaged document fixes this.
+    The default settings document, or `null` if none are set or the document can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. An unreadable document stays `null` until it is replaced.
 
   - `updated_at: string or null`
 

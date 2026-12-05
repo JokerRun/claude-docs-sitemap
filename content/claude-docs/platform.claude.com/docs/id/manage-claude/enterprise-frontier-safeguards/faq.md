@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 87a739efd4174241f5f1a2967b93492c15fce03cec4ce9d7100be3000ade6f6f
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: a06c4e1b99da85537fe0f947956c10110cf3dc0721af7c9aa6f662d16d337d18
 ---
 
 ---
@@ -41,7 +41,7 @@ Untuk menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/do
   </Accordion>
 
   <Accordion title="Apakah saya harus mengaktifkan EFS untuk seluruh organisasi saya?">
-    Tidak. Di Claude Platform, mendapatkan akses ke EFS tidak mengaktifkan EFS untuk workspace mana pun. Memilih EFS untuk satu workspace tidak mengubah workspace Anda yang lain. Access Transparency merupakan pengecualian: setelah diaktifkan, fitur ini aktif untuk seluruh organisasi Anda, dan Anda tidak dapat menonaktifkannya. Lihat [Periksa Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency). Jika organisasi Anda memiliki perjanjian Legacy ZDR, workspace yang menggunakan **Legacy ZDR** tetap di sana. Untuk menggunakan EFS, buat workspace baru dan gunakan workspace tersebut sebagai pengganti workspace Legacy ZDR Anda.
+    Tidak. Di Claude Platform, mendapatkan akses ke EFS tidak mengaktifkan EFS untuk workspace mana pun. Memilih EFS untuk satu workspace tidak mengubah workspace Anda yang lain. Access Transparency merupakan pengecualian: setelah diaktifkan, fitur ini aktif untuk seluruh organisasi Anda, dan Anda tidak dapat menonaktifkannya. Lihat [Periksa Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency). Jika organisasi Anda memiliki perjanjian Legacy ZDR, workspace yang menggunakan **Legacy ZDR** tetap di sana hingga Anda memindahkannya, seperti yang dijelaskan dalam [Aktifkan EFS untuk workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). Di Claude Models on Google Cloud (Anthropic managed) atau Claude Platform on AWS, buat workspace baru sebagai gantinya, dan pilih **Enterprise Frontier Safeguards** saat Anda membuatnya.
 
     Permintaan dari workspace yang menggunakan **Legacy ZDR** ke model yang [memerlukan retensi data 30 hari](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) akan gagal dengan error 400, kecuali Anthropic telah mengizinkan organisasi Anda untuk menggunakannya di bawah Legacy ZDR. Kirim permintaan tersebut dari workspace yang menggunakan EFS atau penyimpanan yang dikelola Anthropic sebagai gantinya.
   </Accordion>
@@ -151,7 +151,7 @@ Rencanakan pemeriksaan Anda dan peralihan Anda ke produksi berdasarkan waktu-wak
 
 | Perubahan | Berapa lama waktunya |
 | ----- | ----- |
-| Workspace baru, atau workspace yang menggunakan penyimpanan yang dikelola Anthropic, [mulai menggunakan penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take) | Biasanya dalam 10 menit, tetapi dapat memakan waktu lebih lama. Setelah objek baru pertama tiba di bucket Anda, tunggu 10 menit lagi. |
+| Workspace baru, atau workspace tanpa bucket, [mulai menggunakan penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take) | Biasanya dalam 10 menit, tetapi dapat memakan waktu lebih lama. Setelah objek baru pertama tiba di bucket Anda, tunggu 10 menit lagi. |
 | [Access Transparency mulai mencatat](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) setelah diaktifkan | Dalam 2 jam |
 | Event Access Transparency tiba di Activity Feed Anda | Dalam 2 hari kerja setelah akses yang dicatatnya |
 | [Kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#attach-a-customer-managed-key) berlaku pada workspace yang sudah melayani lalu lintas | Hingga satu hari |

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/feature-availability
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: d8aa82f9707d192f728241d633fee4028b459556f3e12d6561ff843a2147f6ca
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: a2f83d669ef7adbbdca91969955979f73d0b15f7ff4208edb066384bd50f14c4
 ---
 
 > ## Documentation Index
@@ -62,7 +62,7 @@ These require signing in with a claude.ai account and are not reachable with an 
 * [Claude Approvals](https://code.claude.com/docs/en/approvals.md): Team and Enterprise plans
 * [Remote Control](https://code.claude.com/docs/en/remote-control.md)
 * [Chrome extension](https://code.claude.com/docs/en/chrome.md)
-* [Computer use](https://code.claude.com/docs/en/computer-use.md): Pro, Max, and Ultra plans
+* [Computer use](https://code.claude.com/docs/en/computer-use.md)
 * [Artifacts](https://code.claude.com/docs/en/artifacts.md): Pro, Max, Ultra, Team, and Enterprise plans
 * [Voice dictation](https://code.claude.com/docs/en/voice-dictation.md)
 * The [`/access` command](https://code.claude.com/docs/en/commands#all-commands)
@@ -354,7 +354,7 @@ In Enterprise organizations with the [HIPAA configuration](https://code.claude.c
 | [Remote Control](https://code.claude.com/docs/en/remote-control.md) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
 | [Channels](https://code.claude.com/docs/en/channels.md) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
 | [Skills from MCP servers](https://code.claude.com/docs/en/mcp.md#requirements-for-skills-from-mcp-servers) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
-| Computer use ([CLI](https://code.claude.com/docs/en/computer-use.md)) | ✓ | ✓ | ✓ | ✗ | ✗ |
+| Computer use ([CLI](https://code.claude.com/docs/en/computer-use.md)) | ✓ | ✓ | ✓ | Owner-enabled | Owner-enabled |
 | Dispatch ([Desktop](https://code.claude.com/docs/en/desktop.md#sessions-from-dispatch)) | Not available to new users | Not available to new users | Not available to new users | Not available to new users | Not available to new users |
 | [Code Review](https://code.claude.com/docs/en/code-review.md) | ✗ | ✗ | ✗ | ✓ | ✓ |
 | [PR Steward](https://code.claude.com/docs/en/pr-steward.md) | ✗ | ✗ | ✗ | ✓ | ✓ |

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/usage-cost-api
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 77133e7fc4a2418fbd265d38944805e04836bd3f5ed79f5e32bb86d7e5b4d670
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 85e158485779a3a9109425382448ba5d2849bf52e6b72842cae44a06da431d3c
 ---
 
 ---
@@ -53,7 +53,7 @@ API yang dapat Anda panggil, beserta kunci yang diterima masing-masing, bergantu
 | Usage and Cost API (lama), yang didokumentasikan di halaman ini | Kunci Admin API atau kredensial Admin API lainnya | Tidak tersedia |
 | Endpoint biaya dan penggunaan [Claude Enterprise Analytics API](https://platform.claude.com/docs/id/api/beta/organization/analytics) (lama) | Tidak tersedia | Kunci API Analytics |
 
-Organisasi induk Claude Enterprise tidak muncul di Claude Console dan tidak memiliki kunci Admin API, sehingga bagi mereka kunci API Analytics adalah satu-satunya jalur untuk mengakses data ini. Lihat [Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api) untuk cara membuat setiap jenis kunci dan paket mana yang berlaku untuk data biaya Claude Enterprise.
+Organisasi induk Claude Enterprise tidak muncul di Claude Console dan tidak memiliki kunci Admin API, sehingga bagi mereka kunci API Analytics adalah satu-satunya jalur untuk mengakses data ini. Dengan Centralized Management, yang masih dalam tahap beta, kunci API dengan cakupan `read:analytics` yang dibuat di tingkat organisasi induk juga dapat membaca penggunaan dan biaya di seluruh organisasi anak dari organisasi induk tersebut dalam satu laporan, melalui Usage and Cost Analytics API; lihat [Melaporkan di seluruh organisasi induk](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#report-across-a-parent-organization). Lihat [Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api) untuk cara membuat setiap jenis kunci dan paket mana yang berlaku untuk data biaya Claude Enterprise.
 
 ## Solusi mitra
 

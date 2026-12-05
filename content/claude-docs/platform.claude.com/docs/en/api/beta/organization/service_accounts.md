@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: f1351419cafd5a43bda12c2ecb36f789e811f6cc9ea0556cdb6832f9593ce1dd
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 27f4dd48b8f8b907b40a6623978db253bf4220d84b56ba679fcc8a7f9f55c434
 ---
 
 ---
@@ -21,12 +21,11 @@ url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts
 Create a service account.
 
 A service account is a named workload identity that federation rules
-target. `organization_role` is `developer` (default) or `admin`; a rule
-may only be created or retargeted to grant `org:admin` scope when the
-target's `organization_role` is `admin`. Creating an `admin`-role service
-account requires an interactive credential (a user OAuth token or a
-Console session) — a workload may only create `developer`-role service
-accounts.
+target. `organization_role` is `developer` (default) or `admin`. A token
+with `org:admin` scope can do only what the service account's roles allow.
+Creating an `admin`-role service account requires an interactive
+credential (a user OAuth token or a Console session) — a workload may only
+create `developer`-role service accounts.
 
 ### Headers
 
@@ -251,7 +250,7 @@ accounts.
 
   - `organization_role: "admin" or "developer"`
 
-    Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+    Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 
     - `"admin"`
 
@@ -533,7 +532,7 @@ archived service accounts.
 
   - `organization_role: "admin" or "developer"`
 
-    Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+    Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 
     - `"admin"`
 
@@ -799,7 +798,7 @@ Retrieve a service account by its ID (`svac_...`).
 
   - `organization_role: "admin" or "developer"`
 
-    Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+    Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 
     - `"admin"`
 
@@ -1077,7 +1076,7 @@ interactive credential (a user OAuth token or a Console session).
 
   - `organization_role: "admin" or "developer"`
 
-    Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+    Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 
     - `"admin"`
 
@@ -1351,7 +1350,7 @@ those rules first or change their target to another service account.
 
   - `organization_role: "admin" or "developer"`
 
-    Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+    Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 
     - `"admin"`
 
@@ -1457,7 +1456,7 @@ curl https://api.anthropic.com/v1/organizations/service_accounts/$SERVICE_ACCOUN
 
   - `organization_role: "admin" or "developer"`
 
-    Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+    Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 
     - `"admin"`
 

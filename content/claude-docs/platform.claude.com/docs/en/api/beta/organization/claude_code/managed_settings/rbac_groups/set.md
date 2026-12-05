@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups/set
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 929621e90adf3a5a03335df6bc7b7c1299ec131195d04db23b3f6326c640987d
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 506f4eb967c9afdcd50cdfd7b6e23bd94367d4920d6dd47456c34628bfdc1e98
 ---
 
 ---
@@ -190,7 +190,7 @@ A write that returns `503` may have applied. Retrying it is safe.
 
 - `settings: map[unknown]`
 
-  The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document. At most 1 MiB as the server stores it, which can be larger than the request body.
+  The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document. At most 1 MiB, measured as compact JSON with non-ASCII characters written as Unicode escapes.
 
 ## Returns
 
@@ -242,7 +242,7 @@ A write that returns `503` may have applied. Retrying it is safe.
 
   - `settings: map[unknown] or null`
 
-    The group's settings document, or `null` if the stored document is damaged and can no longer be read. Replacing it fixes this.
+    The group's settings document, or `null` if it can no longer be read. Replacing it fixes this.
 
   - `updated_at: string`
 

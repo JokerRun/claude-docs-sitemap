@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/create
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 69e130360ec4eb66b8bffe82aa6baad2ea4e0fbfcedbc7d51d73a656337b7677
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: d27fe1a1bbb7697664683348a7cbb23cffa44671d6b6ead7677f78a4f3bbaf2f
 ---
 
 ---
@@ -19,12 +19,11 @@ url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/
 Create a service account.
 
 A service account is a named workload identity that federation rules
-target. `organization_role` is `developer` (default) or `admin`; a rule
-may only be created or retargeted to grant `org:admin` scope when the
-target's `organization_role` is `admin`. Creating an `admin`-role service
-account requires an interactive credential (a user OAuth token or a
-Console session) — a workload may only create `developer`-role service
-accounts.
+target. `organization_role` is `developer` (default) or `admin`. A token
+with `org:admin` scope can do only what the service account's roles allow.
+Creating an `admin`-role service account requires an interactive
+credential (a user OAuth token or a Console session) — a workload may only
+create `developer`-role service accounts.
 
 ## Headers
 
@@ -249,7 +248,7 @@ accounts.
 
   - `organization_role: "admin" or "developer"`
 
-    Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+    Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 
     - `"admin"`
 

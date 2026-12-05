@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/token-counting
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 8dab8203d99f599e755a154a6e0deacc6c57dd59f9301f3d501a589306775743
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 85ff8f3753f2ddeb29bc99aa55f735cf298e8565f65b439bc4238e921a8a0725
 ---
 
 ---
@@ -515,8 +515,6 @@ All [active models](https://platform.claude.com/docs/en/models/overview) support
 
 <CodeGroup>
   ```bash cURL
-  #!/bin/sh
-
   IMAGE_BASE64=$(curl -s "https://platform.claude.com/docs/images/vision-example.jpg" | base64 | tr -d '\n')
 
   curl https://api.anthropic.com/v1/messages/count_tokens \

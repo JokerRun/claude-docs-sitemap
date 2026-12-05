@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/tools-web-restrictions
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 6a7eddd8632c9036f5775e3dd9115628f17cbeba1f52c00e3c24fe90b7c4daec
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: b405e79b319957332c9a24d47f2a5588ebaa3fe9a92493acc72b62eefc850684
 ---
 
 ---
@@ -35,8 +35,10 @@ featureMetadata:
     - claude-opus-4-5-20251101
   supportedPlatforms:
     Claude API: stable
-    Claude Platform on AWS: beta
+    Claude Platform on AWS: stable
     Claude Models on Google Cloud (Anthropic managed): stable
+    Claude Models on Google Cloud (Google managed): stable
+    Microsoft Foundry: stable
 ---
 
 **Dukungan API**: Penggunaan berbeda menurut produk.
@@ -598,7 +600,7 @@ Pembatasan domain web tersedia atau dalam versi beta, tergantung pada API.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Tersedia | Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
 
 #### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
 

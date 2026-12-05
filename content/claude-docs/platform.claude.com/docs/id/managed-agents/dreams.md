@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/dreams
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: bf36bca2e3f04e5109a9211989a7d89df0ab78048a145389164957f6629a95a0
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: e5714da2a355856c67de7daf9a0b88e20c2e2048bf87e797d3dc7888679fe250
 ---
 
 ---
@@ -318,7 +318,7 @@ Ketika `status` (csharp, go: `Status`) mencapai `completed`, entri `memory_store
 
 <CodeGroup>
   ```bash cURL
-  # $output_store_id adalah memory_store_id dari output memory_store milik dream yang telah selesai
+  # Ambil dream yang telah selesai, lalu atur output_store_id ke memory_store_id di outputs-nya
   curl -s https://api.anthropic.com/v1/sessions \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -334,7 +334,7 @@ Ketika `status` (csharp, go: `Status`) mencapai `completed`, entri `memory_store
   ```
 
   ```bash CLI
-  # $output_store_id adalah memory_store_id dari output memory_store milik dream yang telah selesai
+  # Ambil dream yang telah selesai, lalu atur output_store_id ke memory_store_id di outputs-nya
   ant beta:sessions create <<YAML
   agent: $agent_id
   environment_id: $environment_id

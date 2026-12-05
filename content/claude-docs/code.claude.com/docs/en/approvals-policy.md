@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/approvals-policy
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 5ef47baa7bddc4a1cc29db30fb29bf44ce1c7f7a29730138d2378a25ab3e8ad9
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 959fd47614708a0ab220d276935a66fa7ce86f528cf7103edaed0bc6ddd14e3a
 ---
 
 > ## Documentation Index
@@ -75,7 +75,7 @@ Once the change merges, new pull requests get the new rules, and open ones get t
 
 To give a directory its own rules beside the root policy file, add a `.claude/approvals.yml` inside it, such as `services/billing/.claude/approvals.yml`.
 
-For each changed file, Approvals walks up from that file's directory. The deciding policy file is the first enforcing one that covers the changed file and in which a rule with a `verdict` key [applies](#how-rules-combine-into-one-verdict) to that file. A `nested: inherit` rule in a policy file higher up counts as one of the deciding policy file's rules.
+For each changed file, Approvals walks up from that file's directory. The deciding policy file is the first enforcing one that covers the changed file and contains a rule with a `verdict` key that [applies](#how-rules-combine-into-one-verdict) to that file.
 
 * **The nearest policy file decides**: it can ask for less than the root policy file. Above it, only rules marked `nested: inherit` still count.
 * **`paths` start at the directory**: in `services/billing/.claude/approvals.yml`, write `api/**` to match the files under `services/billing/api/`
@@ -316,8 +316,8 @@ Approvals takes the strictest of the verdicts that apply: `blocks` outranks `com
 
 Approvals picks a policy file, then rules, then verdicts:
 
-1. **The policy file**: for each changed file, the [nearest enforcing one](#policy-files-in-subdirectories) that covers it and in which a rule with a `verdict` applies. `nested: inherit` rules in policy files higher up count as its rules.
-2. **The rules**: the ones that apply to each changed file.
+1. **The policy file**: for each changed file, the [nearest enforcing one](#policy-files-in-subdirectories) that covers it and contains a rule with a `verdict` key that applies.
+2. **The rules**: the ones that apply to each changed file, in that policy file or marked `nested: inherit` in a policy file higher up.
 3. **Each rule's verdict**: its own, or its first true [`override`](#override).
 4. **One verdict for the pull request**: the strictest across all changed files. One person can fill a seat in several rules, and the shortest `max_age` applies.
 

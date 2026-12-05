@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/mods/admin
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 01c204597c3a7ec16ad9026098814e19dcd83e52c66cc6037109be19353c55c9
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 2d2bc33db1924ecd20d551ae1eff86673f47053d42cd2b2befd2b9e46e750f34
 ---
 
 > ## Documentation Index
@@ -190,7 +190,7 @@ Don't approve a mod that fails this command, because some failures don't stop it
 | Call | What it means |
 | :- | :- |
 | `$.fs.read`, `$.fs.write` | Reads or writes files anywhere the user can |
-| `$.process.run`, `$.process.spawn` | Starts programs as the user |
+| `$.process.run`, `$.process.spawn`, `$.process.open` | Starts programs as the user. For a mod that calls `$.process.open`, the `calls:` line also lists `$.process.spawn`. |
 | `$.http.fetch` | Makes network requests |
 | `$.env.get`, `$.settings.read` | Reads environment variables and settings, which can hold API keys. An `env reads:` line in the output names each variable. |
 | `$.env.set` | Sets an environment variable for Claude Code and for commands and MCP servers it starts afterward, which can change what those programs run. An `env writes:` line names each variable. |

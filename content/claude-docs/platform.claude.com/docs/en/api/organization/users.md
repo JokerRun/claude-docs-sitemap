@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/users
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 68252553726ec66b02a01d46e8c3cc9b4e7cd963d7b1da2a1bf9853d56b802e7
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: bc25afe2f80b139300dc2e484a8fd0536cbc8d559d6bccf752ac3d1c1259c962
 ---
 
 ---
@@ -136,7 +136,7 @@ curl https://api.anthropic.com/v1/organizations/users \
     {
       "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
       "added_at": "2024-10-30T23:58:27.427722Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "name": "Jane Doe",
       "role": "admin",
       "type": "user"
@@ -234,7 +234,7 @@ curl https://api.anthropic.com/v1/organizations/users/$USER_ID \
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "name": "Jane Doe",
   "role": "admin",
   "type": "user"
@@ -359,7 +359,7 @@ curl https://api.anthropic.com/v1/organizations/users/$USER_ID \
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "name": "Jane Doe",
   "role": "admin",
   "type": "user"

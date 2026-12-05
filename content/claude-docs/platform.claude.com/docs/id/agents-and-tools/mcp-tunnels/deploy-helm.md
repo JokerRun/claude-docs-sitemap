@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-helm
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: cacd3ac56eecab5ea87d73a5439d036cb06f66c7c9c394a60e4413cb7fa3c65e
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 044e471af7ae9b3fdf255cf68cd6acc0e3026f7f4f9d7140adb12114e9c94dbc
 ---
 
 ---
@@ -47,9 +47,9 @@ metadata:
   name: hello-mcp-src
 data:
   hello_server.py: |
-    from mcp.server.fastmcp import FastMCP
+    from mcp.server import MCPServer
 
-    mcp = FastMCP("hello-server", host="0.0.0.0", port=9000)
+    mcp = MCPServer("hello-server")
 
 
     @mcp.tool()
@@ -59,7 +59,7 @@ data:
 
 
     if __name__ == "__main__":
-        mcp.run(transport="streamable-http")
+        mcp.run(transport="streamable-http", host="0.0.0.0", port=9000, stateless_http=True)
 ---
 apiVersion: apps/v1
 kind: Deployment

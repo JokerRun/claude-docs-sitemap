@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/invites/list
-fetched_at: 2026-10-23T02:21:28.653315Z
-sha256: 2111ffef388800456c3b838f517c78cfa216032b875a4e18def9b64bca83cf77
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 7ea6d7854ffa3b9c319c1f688926f09b69e5f056bd0f0b1669d1f227646079f3
 ---
 
 ---
@@ -168,7 +168,7 @@ curl https://api.anthropic.com/v1/organizations/invites \
     {
       "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
       "accepted_at": "2019-12-27T18:11:19.117Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "expires_at": "2024-11-20T23:58:27.427722Z",
       "invited_at": "2024-10-30T23:58:27.427722Z",
       "rbac_group_ids": [

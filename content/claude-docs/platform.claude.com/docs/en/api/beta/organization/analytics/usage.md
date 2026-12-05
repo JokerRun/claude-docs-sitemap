@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/analytics/usage
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 078d074b9174f92cf805826fe521626310accad1f2023d9eb470ce7f93abe413
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: e3ee3f3598745f2138e442ed1e8756f558008782e507c3d074ebc36898c0f1f1
 ---
 
 ---
@@ -793,7 +793,7 @@ curl https://api.anthropic.com/v1/organizations/analytics/usage \
       "group": {
         "actor": {
           "deleted": false,
-          "email_address": "user@emaildomain.com",
+          "email_address": "user@example.com",
           "name": "Jane Doe",
           "type": "user_actor",
           "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/sessions
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 3e4367a32544229c66e32ac027ae4528bd7cd8f9e5d8f9597b91c0855cf41c4b
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 010a304c77cbd05b4eaa4a493a0885f6ea56bcd9850a3c0594f63f1ca25ce918
 ---
 
 ---
@@ -496,8 +496,6 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
   ```
 
   ```bash CLI
-  # `agent` pada respons adalah snapshot yang di-resolve: tiap override mengganti field itu
-  # hanya untuk sesi ini, dan resource agent tetap mempertahankan ID dan versinya.
   ant beta:sessions create <<YAML
   agent:
     type: agent_with_overrides

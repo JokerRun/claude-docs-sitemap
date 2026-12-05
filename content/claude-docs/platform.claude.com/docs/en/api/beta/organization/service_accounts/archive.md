@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/archive
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 5d68c83ae039dd013ad19e701acfc39eaa6e3081d96fdf0ebd7c119cb16b6c36
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 46320b4c0fb129c0c9e2d93932549c2528ad132c4b28fac7fb7b233ed6b1421a
 ---
 
 ---
@@ -230,7 +230,7 @@ those rules first or change their target to another service account.
 
   - `organization_role: "admin" or "developer"`
 
-    Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+    Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 
     - `"admin"`
 

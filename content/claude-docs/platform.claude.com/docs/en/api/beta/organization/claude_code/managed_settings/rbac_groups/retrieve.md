@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups/retrieve
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 1c5e0c87be780cc9b8f1efd8f7895e88d93fd6e619fa1136de42bee1ca90206c
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 83ac29f6030c7e9291be61e1d3205caade33126c56efbdda375ec256cb2f3f50
 ---
 
 ---
@@ -230,7 +230,7 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `settings: map[unknown] or null`
 
-    The group's settings document, or `null` if the stored document is damaged and can no longer be read. Replacing it fixes this.
+    The group's settings document, or `null` if it can no longer be read. Replacing it fixes this.
 
   - `updated_at: string`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/streaming
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 7569c71a0a3ad87a18baaabc22dc8e900641ab3941d36e7de0116be9ee91715c
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: cdc74f3c0a4239e1810c88ab7be37ddee5745c045e72957cc6bdbcbe6fe22b24
 ---
 
 ---
@@ -179,7 +179,7 @@ Jika Anda tidak perlu memproses teks saat teks tersebut tiba, SDK menyediakan ca
 
 <CodeGroup exclude="shell:cURL">
   ```bash CLI
-  # Flag --stream pada CLI ant mengeluarkan satu event per baris dan tidak
+  # Perintah ini mengeluarkan satu event per baris dan tidak
   # mengakumulasikannya menjadi Message akhir. Untuk generasi panjang, lakukan streaming
   # event mentah:
   ant messages create --stream --format jsonl <<'YAML'

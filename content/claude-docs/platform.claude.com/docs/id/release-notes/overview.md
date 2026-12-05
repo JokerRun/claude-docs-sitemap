@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/release-notes/overview
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 06709f3dae93da5028b48e72ceee4e9ac82beff6e89cac2adf482df87b7b9f5d
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 8b2842eafac78ce24b39c4cdbaa50863e14ad765130d33ab108d17197f3e8e9e
 ---
 
 ---
@@ -18,6 +18,10 @@ Catatan rilis Claude Platform mencantumkan perubahan pada Claude API, SDK klien,
 
   Untuk pembaruan Claude Code, lihat [CHANGELOG.md lengkap](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) di repositori `claude-code`.
 </Tip>
+
+### 4 Desember 2026
+
+* [Pemeriksaan file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-file-checks) untuk Inference hooks tersedia dalam versi beta untuk organisasi Claude Enterprise. Server keamanan AI Anda dapat mengizinkan atau menolak beberapa file yang diunggah anggota di claude.ai sebelum file tersebut disimpan.
 
 ### 3 Desember 2026
 

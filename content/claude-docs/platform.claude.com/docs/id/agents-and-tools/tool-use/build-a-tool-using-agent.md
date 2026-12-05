@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/build-a-tool-using-agent
-fetched_at: 2026-11-12T02:13:38.637181Z
-sha256: cf9a0b8ef937028ae9a2d75b6ec61e91ec9e6d56176f56a053cfe42baf3b047b
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: e63d751008310a1d016ed36fbe595c29e6070c3581f1b0e07aaf21fc6477c21a
 ---
 
 ---
@@ -3699,13 +3699,15 @@ SDK menyediakan helper yang mengubah fungsi biasa menjadi alat yang dapat dijala
   import com.anthropic.models.messages.Model;
   import com.fasterxml.jackson.annotation.JsonClassDescription;
   import com.fasterxml.jackson.annotation.JsonPropertyDescription;
+  import io.swagger.v3.oas.annotations.media.Schema;
   import java.util.List;
+  import java.util.Optional;
   import java.util.function.Supplier;
 
-  // Definisikan setiap alat sebagai kelas: field-nya menjelaskan skema input, dan
-  // metode get() berisi implementasinya. Melempar exception akan mengirim
-  // pesan kembali ke Claude sebagai hasil alat dengan is_error diatur.
-  @JsonClassDescription("Create a calendar event with attendees.")
+  // Definisikan setiap alat sebagai kelas: field-nya mendeskripsikan skema input, dan
+  // metode get() berisi implementasinya. Melempar exception mengirim
+  // pesan kembali ke Claude sebagai hasil alat dengan is_error diset.
+  @JsonClassDescription("Create a calendar event with attendees and optional recurrence.")
   static class CreateCalendarEvent implements Supplier<String> {
       @JsonPropertyDescription("Event title")
       public String title;
@@ -3719,6 +3721,10 @@ SDK menyediakan helper yang mengubah fungsi biasa menjadi alat yang dapat dijala
       @JsonPropertyDescription("Email addresses to invite")
       public List<String> attendees;
 
+      // Skema menandai setiap field sebagai wajib. Optional memungkinkan Claude mengirim null.
+      @JsonPropertyDescription("Optional recurrence rule")
+      public Optional<Recurrence> recurrence;
+
       @Override
       public String get() {
           if (attendees != null && attendees.size() > 10) {
@@ -3726,6 +3732,16 @@ SDK menyediakan helper yang mengubah fungsi biasa menjadi alat yang dapat dijala
           }
           return "{\"event_id\": \"evt_123\", \"status\": \"created\", \"title\": \"" + title + "\"}";
       }
+  }
+
+  static class Recurrence {
+      // allowableValues menjadi enum field tersebut dalam skema.
+      @JsonPropertyDescription("How often the event repeats")
+      @Schema(allowableValues = {"daily", "weekly", "monthly"})
+      public String frequency;
+
+      @JsonPropertyDescription("Number of occurrences")
+      public int count;
   }
 
   @JsonClassDescription("List all calendar events on a given date.")
@@ -3749,7 +3765,6 @@ SDK menyediakan helper yang mengubah fungsi biasa menjadi alat yang dapat dijala
           .toolRunner(MessageCreateParams.builder()
               .model(Model.CLAUDE_OPUS_5_5)
               .maxTokens(1024)
-              .addBeta("structured-outputs-2025-11-13")
               .addUserMessage("Check what I have on Monday, March 30, 2026, then schedule a one-hour planning session that day that avoids any conflicts.")
               .addTool(CreateCalendarEvent.class)
               .addTool(ListCalendarEvents.class)

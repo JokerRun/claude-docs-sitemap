@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/user-input
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 082a1c1dd1b03ddac3c22713c4a009332839a5335abf6872d39d14c8d4243a38
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 99bde24192b3aa537a32313e5c5a7612752543e391529615bbcd1fb6a782650e
 ---
 
 > ## Documentation Index
@@ -264,6 +264,9 @@ The `ask_user` and `askUser` helpers in the following snippets stand in for your
 >
 > ```python Python theme={null}
 > async def can_use_tool(tool_name, input_data, context):
+>     if not await ask_user(f"Allow {tool_name}?"):
+>         return PermissionResultDeny(message="User declined")
+>
 >     if tool_name == "Bash":
 >         # User approved, but scope all commands to sandbox
 >         sandboxed_input = {**input_data}
@@ -276,6 +279,10 @@ The `ask_user` and `askUser` helpers in the following snippets stand in for your
 >
 > ```typescript TypeScript theme={null}
 > canUseTool: async (toolName, input) => {
+>   if (!(await askUser(`Allow ${toolName}?`))) {
+>     return { behavior: "deny", message: "User declined" };
+>   }
+>
 >   if (toolName === "Bash") {
 >     // User approved, but scope all commands to sandbox
 >     const sandboxedInput = {
@@ -366,23 +373,28 @@ The `ask_user` and `askUser` helpers in the following snippets stand in for your
 >
 > ```python Python theme={null}
 > async def can_use_tool(tool_name, input_data, context):
->     if tool_name == "Bash" and "rm" in input_data.get("command", ""):
+>     if tool_name == "Bash" and input_data.get("command", "").startswith("rm "):
 >         # User doesn't want to delete, suggest archiving instead
 >         return PermissionResultDeny(
 >             message="User doesn't want to delete files. They asked if you could compress them into an archive instead."
 >         )
+>     if not await ask_user(f"Allow {tool_name}?"):
+>         return PermissionResultDeny(message="User declined")
 >     return PermissionResultAllow(updated_input=input_data)
 > ```
 >
 > ```typescript TypeScript theme={null}
 > canUseTool: async (toolName, input) => {
->   if (toolName === "Bash" && input.command.includes("rm")) {
+>   if (toolName === "Bash" && (input.command as string).startsWith("rm ")) {
 >     // User doesn't want to delete, suggest archiving instead
 >     return {
 >       behavior: "deny",
 >       message:
 >         "User doesn't want to delete files. They asked if you could compress them into an archive instead."
 >     };
+>   }
+>   if (!(await askUser(`Allow ${toolName}?`))) {
+>     return { behavior: "deny", message: "User declined" };
 >   }
 >   return { behavior: "allow", updatedInput: input };
 > };

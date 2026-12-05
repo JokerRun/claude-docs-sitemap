@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 3c9320e3893c85eb174ca4d88a7aaf8c323f2ca8e24dab3a84a9617109004cbe
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: a533ddeccbf968f1caab9e0bbd073ee7d28eb0074a2cc3231cdfd8ca5ca9cff1
 ---
 
 ---
@@ -173,8 +173,9 @@ Anda membuat workspace dari AWS Console setelah menyelesaikan penyiapan akun (li
 Atur variabel lingkungan `ANTHROPIC_AWS_WORKSPACE_ID` dan `AWS_REGION` agar klien SDK membacanya secara otomatis:
 
 ```bash CLI
+# Ganti nilai-nilai ini dengan ID workspace Anda dan region AWS-nya
 export ANTHROPIC_AWS_WORKSPACE_ID='wrkspc_01AbCdEf23GhIj'
-export AWS_REGION='us-west-2'  # Your workspace's AWS region
+export AWS_REGION='us-west-2'
 ```
 
 Teruskan `aws_region` (typescript, php: `awsRegion`; go: `AWSRegion`; java: `.region()`; csharp: `AwsClientOptions.AwsRegion`) saat Anda membuat klien, atau atur `AWS_REGION`. Semua region komersial AWS didukung. Untuk cara klien menemukan region, lihat [Resolusi region](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#region-resolution).

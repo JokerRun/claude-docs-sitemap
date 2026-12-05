@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/files
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 3f34b1c54f67bc83578b761e3afb1a20afda0c89f189f52d31e210a2c28eee3f
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: c399dd02210a0cb955164ce9f7546cd6a13e6d46ba79ed3a15fc99b10aebe6ae
 ---
 
 ---
@@ -55,7 +55,6 @@ First, upload a file using the [Files API](https://platform.claude.com/docs/en/b
   curl --fail-with-body -sS https://api.anthropic.com/v1/files \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: managed-agents-2026-04-01" \
     -F file=@data.csv
   ```
 

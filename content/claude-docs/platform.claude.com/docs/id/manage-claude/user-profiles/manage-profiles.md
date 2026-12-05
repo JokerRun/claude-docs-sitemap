@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 9db57cef029065d5bea8901cfa43c3e2df376adb7d80e50181fa040390a508f5
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: fd043673a7b90279f96a92544bf29b0edf44b4e57da36f25a3656a66cf4d26eb
 ---
 
 ---
@@ -231,12 +231,14 @@ Contoh berikut menandai akun sebagai ditangguhkan dan menghapus kunci metadata `
 
 [`DELETE /v1/user_profiles/{id}`](https://platform.claude.com/docs/id/api/user_profiles/delete) menghapus profil pengguna beserta detail yang Anda berikan untuknya, termasuk `name`, `external_user_details`, dan `metadata`. Operasi ini tidak menghapus catatan kepercayaan dan keamanan yang disimpan Anthropic tentang ID profil pengguna tersebut. Anda dapat menghapus profil pengguna di Claude API dan Claude Platform on AWS.
 
+Penghapusan tidak menghapus workspace Anda atau data yang tersimpan di dalamnya, seperti file dan hasil message batch.
+
 Hapus profil pengguna ketika pelanggan akhir menutup akunnya atau meminta Anda menghapus datanya:
 
 * **Pelanggan akhir pergi:** Berhentilah mengirim ID profil pengguna pada permintaan mereka, lalu hapus profil pengguna tersebut.
 * **Pelanggan akhir tetap bersama Anda setelah permintaan penghapusan data:** Buat profil pengguna baru, alihkan permintaan mereka ke ID profil pengguna baru tersebut, lalu hapus profil pengguna yang lama.
 
-Jika pelanggan tetap bersama Anda dan sebuah workspace memiliki profil pengguna lama yang dilampirkan, workspace tersebut menolak permintaan yang membawa ID baru. Sebelum Anda beralih, lihat [Jika workspace memiliki profil pengguna yang dilampirkan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-a-workspace-has-a-profile-attached).
+Jika profil pengguna dilampirkan ke sebuah workspace, API menolak penghapusan dengan `400` hingga Anda mengarsipkan workspace tersebut. Pengarsipan workspace tidak dapat dibatalkan. Pengarsipan menghentikan semua permintaan melalui workspace tersebut, dan Anda tidak dapat lagi mengakses file atau hasil batch-nya. Sebelum Anda mengganti ID atau menghapus, lihat [Jika profil pengguna dilampirkan ke sebuah workspace](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#if-the-user-profile-is-attached-to-a-workspace).
 
 <Warning>
   Anda tidak dapat membatalkan penghapusan.
@@ -326,6 +328,19 @@ Respons mengulang ID dengan `"type": "user_profile_deleted"`. Jika penghapusan m
 Setelah penghapusan, endpoint profil pengguna mengembalikan `404` untuk ID tersebut. Hingga sekitar 10 menit, permintaan inferensi yang membawa ID yang telah dihapus masih dapat berhasil. Setelah itu, [platform yang memeriksa ID pada setiap permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-a-request-returns-a-400) menolak permintaan tersebut dengan `400`. Claude Models on Google Cloud (Google managed) tidak mencari profil pengguna, sehingga tetap menerima ID tersebut. Hal yang sama berlaku untuk Amazon Bedrock pada [model yang menerima ID profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#amazon-bedrock-models).
 
 ## Aturan dan kasus khusus
+
+### Jika profil pengguna dilampirkan ke sebuah workspace
+
+Arsipkan setiap workspace yang dilampiri profil pengguna tersebut, lalu hapus profil pengguna tersebut. Langkah-langkah berikut menggunakan [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api), yang memerlukan akses admin. Anda juga dapat mengarsipkan workspace di Claude Console.
+
+Jika pelanggan akhir tetap bersama Anda, pertama-tama siapkan workspace baru untuk profil pengguna baru mereka dan pindahkan permintaan mereka ke workspace tersebut. Anda tidak dapat mengubah [profil pengguna yang dilampirkan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-a-workspace-has-a-profile-attached) pada sebuah workspace, dan file serta data lainnya tidak berpindah antar-workspace. Kemudian, ikuti langkah-langkah berikut untuk profil pengguna yang lama.
+
+1. [Tampilkan daftar workspace Anda](https://platform.claude.com/docs/id/api/organization/workspaces/list), baca setiap halaman, dan cari ID profil pengguna tersebut di `user_profile_id`. Di Claude Platform on AWS, tampilkan daftar workspace di setiap akun AWS dan region yang Anda gunakan.
+2. Ambil apa yang masih Anda perlukan dari setiap workspace, dan hapus apa pun yang harus Anda musnahkan. Pengarsipan tidak menghapus file atau hasil message batch milik workspace, dan setelahnya Anda tidak dapat mengunduh atau menghapusnya.
+3. Anda tidak dapat membatalkan langkah ini, dan langkah ini menghentikan semua permintaan melalui workspace tersebut. [Arsipkan setiap workspace](https://platform.claude.com/docs/id/manage-claude/workspaces#archive-a-workspace).
+4. Hapus profil pengguna tersebut. Kirim permintaan melalui workspace yang tidak diarsipkan. Jika API mengembalikan `400`, ikuti pesannya, yang dapat memberikan waktu tunggu sebelum Anda mencoba lagi.
+
+Setelah penghapusan, setiap workspace yang diarsipkan tetap menampilkan ID yang telah dihapus di field `user_profile_id`-nya, dan Anda tidak dapat mengosongkannya.
 
 ### Jika sebuah field memiliki nilai yang tidak Anda kenali
 

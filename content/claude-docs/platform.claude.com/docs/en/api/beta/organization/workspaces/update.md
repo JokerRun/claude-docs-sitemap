@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/update
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 33b1fe9b52885faacb700662d9a8ec37f7203ebcb704398eb87d53522a3b574b
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 49c9170c42f40e313910cb33f03659f666d664ab8542c391af761fbe6b026b64
 ---
 
 ---
@@ -465,6 +465,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `storage_attach_limit_reached` (HTTP status 400)
 
   The Workspace has reached its limit of 100 different External Storage resources attached over its lifetime. Detached storage counts toward the limit until it is deleted.
+
+- `storage_capacity_reached` (HTTP status 400)
+
+  Anthropic has no room for this External Storage at the moment. Contact your Anthropic account team.
 
 - `storage_not_attachable` (HTTP status 400)
 

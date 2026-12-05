@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/sessions
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 41b79367ef1d15bb17e3ba644d826674391b21b03ddb68a96a3dfd8ee1368af2
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 592db9bad7e6738870ae084420836896c1f7bc873691157e62e616c56a89e758
 ---
 
 ---
@@ -496,8 +496,6 @@ The following example starts a session that overrides the model and clears the s
   ```
 
   ```bash CLI
-  # The response's `agent` is the resolved snapshot: each override replaces that
-  # field for this session only, and the agent resource keeps its ID and version.
   ant beta:sessions create <<YAML
   agent:
     type: agent_with_overrides

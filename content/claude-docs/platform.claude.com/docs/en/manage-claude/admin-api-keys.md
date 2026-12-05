@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/admin-api-keys
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: f1d4c1bf88f61d9c41d964528653610a24004846a08f8e49c83527060ce7a05f
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 5f0100583efccccad090d889eb15862b7fe2123ab9dded040053c36b8fef75bb
 ---
 
 ---
@@ -238,6 +238,12 @@ When you select a Compliance API scope in claude.ai, the key form can show **Key
     Copy the displayed secret, which starts with `sk-ant-api01-`, and store it in your secrets manager. The full secret is shown only once.
   </Step>
 </Steps>
+
+## Create a key for a parent organization
+
+A `read:analytics` key at the parent organization level is only available with Centralized Management, which is in beta. The parent organization also needs at least one organization on the Claude Enterprise plan.
+
+A parent organization owner or admin creates the key under **Identity and access** on the [API keys](https://admin.claude.com/api-keys) page of admin.claude.com. Click **Create key**, name the key, and select the `read:analytics` scope to [report usage and cost across the parent organization](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api#report-across-a-parent-organization).
 
 ## Use the key or access token
 

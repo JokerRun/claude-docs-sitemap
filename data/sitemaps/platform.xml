@@ -2275,6 +2275,9 @@
 <loc>https://platform.claude.com/docs/en/managed-agents/reference</loc>
 </url>
 <url>
+<loc>https://platform.claude.com/docs/en/managed-agents/amazon-bedrock</loc>
+</url>
+<url>
 <loc>https://platform.claude.com/docs/de/managed-agents/overview</loc>
 </url>
 <url>
@@ -2435,6 +2438,9 @@
 </url>
 <url>
 <loc>https://platform.claude.com/docs/de/managed-agents/reference</loc>
+</url>
+<url>
+<loc>https://platform.claude.com/docs/de/managed-agents/amazon-bedrock</loc>
 </url>
 <url>
 <loc>https://platform.claude.com/docs/es/managed-agents/overview</loc>
@@ -2599,6 +2605,9 @@
 <loc>https://platform.claude.com/docs/es/managed-agents/reference</loc>
 </url>
 <url>
+<loc>https://platform.claude.com/docs/es/managed-agents/amazon-bedrock</loc>
+</url>
+<url>
 <loc>https://platform.claude.com/docs/fr/managed-agents/overview</loc>
 </url>
 <url>
@@ -2759,6 +2768,9 @@
 </url>
 <url>
 <loc>https://platform.claude.com/docs/fr/managed-agents/reference</loc>
+</url>
+<url>
+<loc>https://platform.claude.com/docs/fr/managed-agents/amazon-bedrock</loc>
 </url>
 <url>
 <loc>https://platform.claude.com/docs/it/managed-agents/overview</loc>
@@ -2923,6 +2935,9 @@
 <loc>https://platform.claude.com/docs/it/managed-agents/reference</loc>
 </url>
 <url>
+<loc>https://platform.claude.com/docs/it/managed-agents/amazon-bedrock</loc>
+</url>
+<url>
 <loc>https://platform.claude.com/docs/ja/managed-agents/overview</loc>
 </url>
 <url>
@@ -3083,6 +3098,9 @@
 </url>
 <url>
 <loc>https://platform.claude.com/docs/ja/managed-agents/reference</loc>
+</url>
+<url>
+<loc>https://platform.claude.com/docs/ja/managed-agents/amazon-bedrock</loc>
 </url>
 <url>
 <loc>https://platform.claude.com/docs/ko/managed-agents/overview</loc>
@@ -3247,6 +3265,9 @@
 <loc>https://platform.claude.com/docs/ko/managed-agents/reference</loc>
 </url>
 <url>
+<loc>https://platform.claude.com/docs/ko/managed-agents/amazon-bedrock</loc>
+</url>
+<url>
 <loc>https://platform.claude.com/docs/pt-BR/managed-agents/overview</loc>
 </url>
 <url>
@@ -3407,6 +3428,9 @@
 </url>
 <url>
 <loc>https://platform.claude.com/docs/pt-BR/managed-agents/reference</loc>
+</url>
+<url>
+<loc>https://platform.claude.com/docs/pt-BR/managed-agents/amazon-bedrock</loc>
 </url>
 <url>
 <loc>https://platform.claude.com/docs/zh-CN/managed-agents/overview</loc>
@@ -3571,6 +3595,9 @@
 <loc>https://platform.claude.com/docs/zh-CN/managed-agents/reference</loc>
 </url>
 <url>
+<loc>https://platform.claude.com/docs/zh-CN/managed-agents/amazon-bedrock</loc>
+</url>
+<url>
 <loc>https://platform.claude.com/docs/zh-TW/managed-agents/overview</loc>
 </url>
 <url>
@@ -3733,6 +3760,9 @@
 <loc>https://platform.claude.com/docs/zh-TW/managed-agents/reference</loc>
 </url>
 <url>
+<loc>https://platform.claude.com/docs/zh-TW/managed-agents/amazon-bedrock</loc>
+</url>
+<url>
 <loc>https://platform.claude.com/docs/id/managed-agents/overview</loc>
 </url>
 <url>
@@ -3893,6 +3923,9 @@
 </url>
 <url>
 <loc>https://platform.claude.com/docs/id/managed-agents/reference</loc>
+</url>
+<url>
+<loc>https://platform.claude.com/docs/id/managed-agents/amazon-bedrock</loc>
 </url>
 <url>
 <loc>https://platform.claude.com/docs/en/manage-claude/administering-claude</loc>
@@ -10840,6 +10873,9 @@
 <loc>https://platform.claude.com/docs/ru/managed-agents/reference</loc>
 </url>
 <url>
+<loc>https://platform.claude.com/docs/ru/managed-agents/amazon-bedrock</loc>
+</url>
+<url>
 <loc>https://platform.claude.com/docs/ru/manage-claude/administering-claude</loc>
 </url>
 <url>
@@ -14644,6 +14680,12 @@
 <loc>https://platform.claude.com/docs/en/api/beta/organization/analytics/apps/chat/projects/list</loc>
 </url>
 <url>
+<loc>https://platform.claude.com/docs/en/api/beta/organization/analytics/projects</loc>
+</url>
+<url>
+<loc>https://platform.claude.com/docs/en/api/beta/organization/analytics/projects/list</loc>
+</url>
+<url>
 <loc>https://platform.claude.com/docs/en/api/beta/organization/analytics/connectors</loc>
 </url>
 <url>
@@ -15259,7 +15301,7 @@
 <loc>https://platform.claude.com/docs/de/cli-sdks-libraries/sdks/terraform/operations</loc>
 </url>
 <url>
-<loc>https://platform.claude.com/docs/de/managed-agents/amazon-bedrock</loc>
+<loc>https://platform.claude.com/docs/de/manage-claude/inference-hooks-file-checks</loc>
 </url>
 <url>
 <loc>https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform</loc>
@@ -15274,7 +15316,7 @@
 <loc>https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/operations</loc>
 </url>
 <url>
-<loc>https://platform.claude.com/docs/en/managed-agents/amazon-bedrock</loc>
+<loc>https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks</loc>
 </url>
 <url>
 <loc>https://platform.claude.com/docs/es/cli-sdks-libraries/sdks/terraform</loc>
@@ -15289,7 +15331,7 @@
 <loc>https://platform.claude.com/docs/es/cli-sdks-libraries/sdks/terraform/operations</loc>
 </url>
 <url>
-<loc>https://platform.claude.com/docs/es/managed-agents/amazon-bedrock</loc>
+<loc>https://platform.claude.com/docs/es/manage-claude/inference-hooks-file-checks</loc>
 </url>
 <url>
 <loc>https://platform.claude.com/docs/fr/cli-sdks-libraries/sdks/terraform</loc>
@@ -15304,7 +15346,7 @@
 <loc>https://platform.claude.com/docs/fr/cli-sdks-libraries/sdks/terraform/operations</loc>
 </url>
 <url>
-<loc>https://platform.claude.com/docs/fr/managed-agents/amazon-bedrock</loc>
+<loc>https://platform.claude.com/docs/fr/manage-claude/inference-hooks-file-checks</loc>
 </url>
 <url>
 <loc>https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform</loc>
@@ -15319,7 +15361,7 @@
 <loc>https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/operations</loc>
 </url>
 <url>
-<loc>https://platform.claude.com/docs/id/managed-agents/amazon-bedrock</loc>
+<loc>https://platform.claude.com/docs/id/manage-claude/inference-hooks-file-checks</loc>
 </url>
 <url>
 <loc>https://platform.claude.com/docs/it/cli-sdks-libraries/sdks/terraform</loc>
@@ -15334,7 +15376,7 @@
 <loc>https://platform.claude.com/docs/it/cli-sdks-libraries/sdks/terraform/operations</loc>
 </url>
 <url>
-<loc>https://platform.claude.com/docs/it/managed-agents/amazon-bedrock</loc>
+<loc>https://platform.claude.com/docs/it/manage-claude/inference-hooks-file-checks</loc>
 </url>
 <url>
 <loc>https://platform.claude.com/docs/ja/cli-sdks-libraries/sdks/terraform</loc>
@@ -15349,7 +15391,7 @@
 <loc>https://platform.claude.com/docs/ja/cli-sdks-libraries/sdks/terraform/operations</loc>
 </url>
 <url>
-<loc>https://platform.claude.com/docs/ja/managed-agents/amazon-bedrock</loc>
+<loc>https://platform.claude.com/docs/ja/manage-claude/inference-hooks-file-checks</loc>
 </url>
 <url>
 <loc>https://platform.claude.com/docs/ko/cli-sdks-libraries/sdks/terraform</loc>
@@ -15364,7 +15406,7 @@
 <loc>https://platform.claude.com/docs/ko/cli-sdks-libraries/sdks/terraform/operations</loc>
 </url>
 <url>
-<loc>https://platform.claude.com/docs/ko/managed-agents/amazon-bedrock</loc>
+<loc>https://platform.claude.com/docs/ko/manage-claude/inference-hooks-file-checks</loc>
 </url>
 <url>
 <loc>https://platform.claude.com/docs/pt-BR/cli-sdks-libraries/sdks/terraform</loc>
@@ -15379,7 +15421,7 @@
 <loc>https://platform.claude.com/docs/pt-BR/cli-sdks-libraries/sdks/terraform/operations</loc>
 </url>
 <url>
-<loc>https://platform.claude.com/docs/pt-BR/managed-agents/amazon-bedrock</loc>
+<loc>https://platform.claude.com/docs/pt-BR/manage-claude/inference-hooks-file-checks</loc>
 </url>
 <url>
 <loc>https://platform.claude.com/docs/ru/cli-sdks-libraries/sdks/terraform</loc>
@@ -15394,7 +15436,7 @@
 <loc>https://platform.claude.com/docs/ru/cli-sdks-libraries/sdks/terraform/operations</loc>
 </url>
 <url>
-<loc>https://platform.claude.com/docs/ru/managed-agents/amazon-bedrock</loc>
+<loc>https://platform.claude.com/docs/ru/manage-claude/inference-hooks-file-checks</loc>
 </url>
 <url>
 <loc>https://platform.claude.com/docs/zh-CN/cli-sdks-libraries/sdks/terraform</loc>
@@ -15409,7 +15451,7 @@
 <loc>https://platform.claude.com/docs/zh-CN/cli-sdks-libraries/sdks/terraform/operations</loc>
 </url>
 <url>
-<loc>https://platform.claude.com/docs/zh-CN/managed-agents/amazon-bedrock</loc>
+<loc>https://platform.claude.com/docs/zh-CN/manage-claude/inference-hooks-file-checks</loc>
 </url>
 <url>
 <loc>https://platform.claude.com/docs/zh-TW/cli-sdks-libraries/sdks/terraform</loc>
@@ -15424,6 +15466,6 @@
 <loc>https://platform.claude.com/docs/zh-TW/cli-sdks-libraries/sdks/terraform/operations</loc>
 </url>
 <url>
-<loc>https://platform.claude.com/docs/zh-TW/managed-agents/amazon-bedrock</loc>
+<loc>https://platform.claude.com/docs/zh-TW/manage-claude/inference-hooks-file-checks</loc>
 </url>
 </urlset>

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/members/list
-fetched_at: 2026-10-31T02:12:10.366891Z
-sha256: 52ca70e5866174a394fca19638bfd48295f3462a2dc1b4013a433a1f8fac34e4
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: a0c4aa9061a1d787162a5c3587bb55ae02cd84388d262966c8637978c3ff0fcf
 ---
 
 ---
@@ -99,7 +99,7 @@ curl https://api.anthropic.com/v1/organizations/rbac_groups/$RBAC_GROUP_ID/membe
   "data": [
     {
       "created_at": "2024-10-30T23:58:27.427722Z",
-      "email": "user@emaildomain.com",
+      "email": "user@example.com",
       "rbac_group_id": "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
       "type": "rbac_group_member",
       "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"

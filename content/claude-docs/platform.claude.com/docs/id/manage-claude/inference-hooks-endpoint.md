@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: bdc7b465a1e2976f10bb5cf4365b0014ecc5197caf2bf613750e0960ff800441
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 962ac0dfc03f6de73318e54d18776c49cf049db1f6f02ebc0fe10ce5da8e515f
 ---
 
 ---
@@ -15,7 +15,7 @@ description: Bangun server keamanan AI yang menerima permintaan Inference hooks 
   Inference hooks hanya tersedia untuk organisasi Claude Enterprise.
 </Note>
 
-Integrasi Inference hooks adalah server keamanan AI, yaitu layanan HTTPS yang dipanggil oleh Anthropic. Untuk setiap permintaan yang diatur, server Anda menerima `POST` bertanda tangan yang berisi transkrip percakapan, lalu merespons dengan “verdict” (putusan) allow atau deny. Halaman ini mendokumentasikan protokol untuk membangun server tersebut: skema permintaan dan putusan, verifikasi tanda tangan, serta kontrak operasional.
+Integrasi Inference hooks adalah server keamanan AI, yaitu layanan HTTPS yang dipanggil oleh Anthropic. Untuk setiap permintaan yang diatur, server Anda menerima `POST` bertanda tangan yang berisi transkrip percakapan, lalu merespons dengan “verdict” (putusan) allow atau deny. Dengan [pemeriksaan file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-file-checks) aktif, server Anda menerima frame file dengan cara yang sama. Halaman ini mendokumentasikan protokol untuk membangun server tersebut: skema permintaan dan putusan, verifikasi tanda tangan, serta kontrak operasional.
 
 Untuk mengaktifkan Inference hooks dan mengarahkannya ke endpoint Anda, lihat [Mengonfigurasi Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration). Untuk mempelajari apa itu Inference hooks dan kapan menggunakannya, lihat [ikhtisar Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks).
 
@@ -165,7 +165,7 @@ Setiap permintaan membawa header tetap berikut, bersama dengan [header permintaa
 | `User-Agent` | `anthropic-dlp/1` |
 | `Accept-Encoding` | `identity` |
 
-Ada dua event hook, yang dibedakan oleh field `type` tingkat atas. Frame prompt dikirim sekali untuk setiap permintaan inferensi yang diatur, sebelum inferensi dimulai. Frame panggilan alat dikirim ketika respons model berisi panggilan alat, sebelum salah satunya dijalankan, di organisasi yang mengaktifkan **Validate tool calls (validasi panggilan alat)**. Dalam kedua kasus, Anthropic menunggu hingga server keamanan AI Anda merespons atau timeout verdict berakhir.
+Ada tiga event hook, yang dibedakan oleh field `type` tingkat atas. Frame prompt dikirim sekali untuk setiap permintaan inferensi yang diatur, sebelum inferensi dimulai. Frame panggilan alat dikirim ketika respons model berisi panggilan alat, sebelum salah satunya dijalankan, di organisasi yang mengaktifkan **Validate tool calls (validasi panggilan alat)**. [Frame file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#the-file-frame) dikirim untuk file yang dicakup oleh pemeriksaan file, sebelum file disimpan, di organisasi yang mengaktifkan **Check files (periksa file)**. Dalam setiap kasus, Anthropic menunggu hingga server keamanan AI Anda merespons atau timeout verdict berakhir. Sebuah organisasi dapat menerima sebagian frame tetapi tidak yang lain, jadi jangan berasumsi bahwa Anda menerima setiap jenis frame.
 
 ## Frame prompt
 
@@ -173,7 +173,7 @@ Body permintaan adalah objek JSON dengan field berikut:
 
 | Field | Tipe | Deskripsi |
 | ----- | ----- | ----- |
-| `type` | string | Event hook: `"prompt"` atau `"tool_call"` (lihat [Frame panggilan alat](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#the-tool-call-frame)). Tangani nilai yang tidak dikenali dengan baik (lihat [Kompatibilitas ke depan](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#forward-compatibility)). |
+| `type` | string | Event hook: `"prompt"`, `"tool_call"` (lihat [Frame panggilan alat](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#the-tool-call-frame)), atau `"file"` (lihat [Frame file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#the-file-frame)). Tangani nilai yang tidak dikenali dengan baik (lihat [Kompatibilitas ke depan](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#forward-compatibility)). |
 | `request_id` | string | Pengidentifikasi opaque per frame untuk korelasi. Sama dengan header `webhook-id`. |
 | `tenant_id` | string atau null | Pengidentifikasi opaque untuk organisasi pemilik permintaan. |
 | `actor` | object | Principal yang menjadi atribusi permintaan, dibedakan berdasarkan `type` (`"user"` adalah satu-satunya nilai yang dikirim saat ini): `id` (pengidentifikasi bertag, stabil di seluruh permintaan untuk akun yang sama) dan `email_address` (jika tersedia). Baik `id` maupun `email_address` dapat bernilai null. |
@@ -231,7 +231,7 @@ Setiap entri di `messages` memiliki `role` berupa `user` atau `assistant` (hasil
 | `text` | `text`: konten teks. |
 | `tool_use` | `id`: pengidentifikasi yang dirujuk oleh hasil alat yang cocok. `tool_name`: nama alat. `input`: argumen yang diteruskan model ke alat. `tool_info`: hanya pada frame panggilan alat (dihilangkan di tempat lain, tidak pernah `null`), objek yang menyatakan siapa yang menjalankan atau menyediakan alat; lihat [Frame panggilan alat](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#the-tool-call-frame). |
 | `tool_result` | `content`: output alat sebagai teks, dengan bagian-bagian digabungkan oleh baris baru; bagian biner seperti gambar diganti dengan penanda placeholder, dan byte mentah tidak pernah dikirim. `is_error`: apakah panggilan alat gagal. `tool_name`: nama alat, sehingga kebijakan dapat mengondisikan pada identitas alat tanpa merujuk silang ke blok sebelumnya. `tool_use_id`: `id` dari blok `tool_use` yang cocok. |
-| `attachment` | `file_name`: nama file atau path asli. `media_type`: tipe media lampiran. `size_bytes`: ukuran file asli. `text`: konten teks lampiran jika tersedia, seperti teks dokumen yang diekstrak, transkrip audio, atau metadata tautan. Byte mentah lampiran tidak pernah dikirim. |
+| `attachment` | `file_name`: nama file atau path asli. `media_type`: tipe media lampiran. `size_bytes`: ukuran file asli. `text`: konten teks lampiran jika tersedia, seperti teks dokumen yang diekstrak, transkrip audio, atau metadata tautan. Frame prompt tidak pernah berisi byte mentah lampiran. |
 
 Selain `type`, `text` pada blok `text`, serta `content` dan `is_error` pada blok `tool_result`, field mana pun dapat bernilai `null` ketika nilainya tidak diketahui; misalnya, gambar tiba sebagai blok `attachment` dengan `file_name` dan `text` bernilai `null`.
 
@@ -239,7 +239,7 @@ Blok dengan `type` yang tidak Anda kenali adalah tambahan yang kompatibel ke dep
 
 ### Isi transkrip
 
-Transkrip adalah percakapan sebagaimana dilihat oleh pengguna akhir, hingga titik inferensi. Isinya meliputi teks transkrip, panggilan alat beserta hasilnya, teks lampiran yang diekstrak, dan giliran sebelumnya. Transkrip tidak pernah menyertakan “system prompt” (prompt sistem), definisi alat, konteks internal Anthropic, penalaran tersembunyi Claude, atau byte file mentah.
+Transkrip adalah percakapan sebagaimana dilihat oleh pengguna akhir, hingga titik inferensi. Isinya meliputi teks transkrip, panggilan alat beserta hasilnya, teks lampiran yang diekstrak, dan giliran sebelumnya. Transkrip tidak pernah menyertakan “system prompt” (prompt sistem), definisi alat, konteks internal Anthropic, penalaran tersembunyi Claude, atau byte file mentah. Hanya [frame file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#the-file-frame) yang dapat berisi byte sebuah file. Jika Claude hanya mendapatkan path file sebuah lampiran, transkrip hanya berisi teks yang dikembalikan alat dari file tersebut.
 
 Giliran yang seluruh bloknya dikecualikan akan dihilangkan sepenuhnya. Karena itu, jangan berasumsi bahwa giliran user dan assistant selalu bergantian secara ketat.
 
@@ -317,6 +317,131 @@ Protokol mendefinisikan field di halaman ini. Protokol tidak mendefinisikan nila
 * **Pilih putusan untuk panggilan yang tidak cocok dengan aturan mana pun.** Bersiaplah menerima nama yang belum pernah Anda lihat.
 * **Periksa aturan Anda terhadap lalu lintas Anda sendiri.** Catat nilai `tool_name` dan `tool_info` yang Anda terima dan tinjau secara berkala.
 
+## Frame file
+
+Ketika seorang anggota mengunggah file yang dicakup oleh [pemeriksaan file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-file-checks), Anthropic mengirimkan frame file sebelum file disimpan atau mencapai Claude. Frame dikirim ke endpoint yang sama dengan frame lainnya, dengan header dan tanda tangan yang sama, dan satu putusan menentukan unggahan tersebut. Pemeriksaan file masih dalam tahap beta, dan hanya organisasi yang mengaktifkan **Check files** yang menerima frame file. **Uji koneksi** tidak mengirimkan frame file.
+
+Frame ini berbeda dari frame prompt dalam hal-hal berikut:
+
+* `type` adalah `"file"`.
+* Frame ini memiliki objek `file`, dan tidak memiliki `messages` maupun `model`.
+* `session_id` adalah pengidentifikasi percakapan yang dikirim aplikasi atau `null` jika tidak ada sesi. Nilai ini bukan bukti bahwa percakapan tersebut ada atau milik anggota tersebut, jadi jangan mendasarkan aturan padanya.
+
+Objek `file` memiliki field berikut:
+
+| Field | Tipe | Deskripsi |
+| ----- | ----- | ----- |
+| `file_name` | string | Nama yang diberikan pemanggil, atau nama yang ditetapkan jalur unggahan sebagai gantinya. Nama yang panjang dapat dipotong, biasanya dengan mempertahankan ekstensi, jadi jangan mengandalkan karakter terakhir sebelum ekstensi. |
+| `media_type` | string | Best effort: dibaca dari byte file jika memungkinkan, jika tidak, tipe yang diklaim pemanggil. `application/octet-stream` jika keduanya tidak memberikan tipe. |
+| `size_bytes` | integer atau null | Ukuran file. Nilainya dapat berupa nilai yang dilaporkan pemanggil, dan bernilai `null` jika Anthropic tidak mengetahui ukurannya saat mengirim frame. |
+| `sensitivity_labels` | object | Apa yang ditemukan Anthropic saat mencari label. Selalu ada. Lihat [Label sensitivitas](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#file-frame-sensitivity-labels). |
+| `content` | object | File itu sendiri, atau alasan file tidak dikirim. Selalu ada. Lihat [Konten file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#file-frame-content). |
+
+Contoh body permintaan, dengan **Send file content** nonaktif:
+
+```json
+{
+  "type": "file",
+  "request_id": "req_def456",
+  "tenant_id": "11111111-1111-1111-1111-111111111111",
+  "session_id": "22222222-2222-2222-2222-222222222222",
+  "actor": {
+    "type": "user",
+    "id": "user_01AbCdEfGhIjKlMnOpQrStUv",
+    "email_address": "alice@example.com"
+  },
+  "source": {
+    "application": "claude-ai"
+  },
+  "metadata": {},
+  "file": {
+    "file_name": "q2-report.docx",
+    "media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size_bytes": 48213,
+    "sensitivity_labels": {
+      "type": "found",
+      "labels": [
+        {
+          "type": "mip",
+          "label_id": "33333333-3333-3333-3333-333333333333",
+          "entra_tenant_id": "44444444-4444-4444-4444-444444444444"
+        }
+      ]
+    },
+    "content": {
+      "type": "not_sent",
+      "reason": "not_enabled"
+    }
+  }
+}
+```
+
+### Label sensitivitas Microsoft Purview (label MIP)
+
+`sensitivity_labels` memiliki `type` berupa `found`, `unreadable`, `not_applicable`, atau `not_checked`. `found` menambahkan `labels`, yaitu daftar berisi 0 hingga 16 label. `unreadable` dan `not_checked` menambahkan `reason`.
+
+| `type` | Artinya | Nilai `reason` |
+| ----- | ----- | ----- |
+| `found` | `labels` mencantumkan hingga 16 label, tanpa urutan tertentu. Daftar kosong berarti Anthropic tidak menemukan label. | Tidak ada field `reason` |
+| `unreadable` | File dapat memuat label, tetapi Anthropic tidak dapat membacanya, karena alasan yang terletak pada file. | `encrypted`, `legacy_binary`, `damaged`, `too_large`, atau `null` |
+| `not_applicable` | Anthropic tidak membaca label dari jenis file ini, seperti gambar atau file teks. | Tidak ada field `reason` |
+| `not_checked` | Anthropic tidak membaca label, atau pembacaan tidak selesai. | `time_limit`, `failed`, `not_supported`, atau `null` |
+
+Setiap `reason` memiliki arti berikut:
+
+| Alasan | Artinya |
+| ----- | ----- |
+| `encrypted` | File dienkripsi atau dilindungi hak akses. Tidak setiap file seperti itu menghasilkan alasan ini. |
+| `legacy_binary` | File berformat Office biner lama dan tidak ada label yang dapat dibaca. File lama dengan label yang dapat dibaca menghasilkan `found`. |
+| `damaged` | File rusak. |
+| `too_large` | Data label file, atau struktur yang memuatnya, melebihi batas yang diizinkan oleh pembacaan. Hal ini tidak berkaitan dengan batas ukuran file Anda. |
+| `time_limit` | Waktu pembacaan habis. Anthropic menunggu 1 detik untuk label. |
+| `failed` | Pembacaan gagal, Anthropic melewatinya, atau Anthropic tidak dapat mengandalkan jawabannya. |
+| `not_supported` | Jalur unggahan tidak membaca label. |
+| `null` | Tidak ada alasan lain yang sesuai. |
+
+[Memeriksa label sensitivitas Microsoft Purview (label MIP) tanpa konten file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#check-labels-only) menjelaskan hal-hal yang perlu dipertimbangkan dalam sebuah aturan.
+
+Label dengan `type` `mip` memiliki field berikut:
+
+| Field | Tipe | Deskripsi |
+| ----- | ----- | ----- |
+| `type` | string | `"mip"`, label Microsoft Purview Information Protection. |
+| `label_id` | string | GUID label, dalam huruf kecil, tanpa kurung kurawal. |
+| `entra_tenant_id` | string atau null | GUID tenant yang disebutkan oleh label, dalam bentuk yang sama. `null` jika label tidak menyebutkan tepat satu tenant sebagai GUID. |
+
+### Konten file
+
+`content` adalah salah satu dari berikut ini:
+
+| `type` | Field |
+| ----- | ----- |
+| `base64` | `data`: seluruh file sebagaimana diterima jalur unggahan, dalam base64 (RFC 4648 bagian 4, dengan padding). |
+| `not_sent` | `reason`: `not_supported` jika jalur unggahan tidak mengirimkan konten, `not_enabled` jika organisasi Anda belum mengaktifkan konten, atau `null` jika keduanya tidak sesuai. |
+
+`sensitivity_labels` tidak bergantung pada apakah `content` berisi file. Dengan `not_sent`, buat keputusan berdasarkan bagian frame lainnya, sesuai kebijakan Anda sendiri. Untuk membuat keputusan hanya berdasarkan label, lihat [Memeriksa label sensitivitas Microsoft Purview (label MIP) tanpa konten file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#check-labels-only).
+
+### Ukuran permintaan
+
+Frame jenis apa pun tidak pernah melebihi 64 MiB. Sebelum Pemilik mengaktifkan **Send file content**, server Anda harus menerima body permintaan hingga batas tersebut. Jika tidak, Pemilik harus menurunkan **Largest file size (MB)** sehingga frame file tetap di bawah batas yang dapat diterima server Anda. Frame dengan konten berukuran sekitar sepertiga lebih besar daripada file, sehingga dengan batas ukuran default 30 MiB, frame dapat mencapai sekitar 40 MiB. Menurunkan batas tersebut tidak membuat frame prompt lebih kecil. Permintaan tidak dikompresi. Frame file tanpa konten berukuran kecil.
+
+Batas default banyak server jauh lebih rendah, seperti yang dijelaskan di [Isi transkrip](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#what-the-transcript-contains). Frame file yang ditolak adalah [kegagalan webhook](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#webhook-failures), sehingga dengan **Izinkan permintaan**, file tersebut berlanjut tanpa diperiksa, dan HTTP `413` dari server Anda adalah kegagalan seperti yang lainnya. Di luar mode bayangan, kegagalan ini dihitung terhadap [circuit breaker](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#circuit-breaker), dan pemicuan breaker juga menghentikan pemeriksaan prompt.
+
+### Perlakukan frame file sebagai tidak tepercaya
+
+* Pemanggil dapat memilih `file_name` dan dapat memengaruhi `media_type` serta `size_bytes`. Nilai-nilai tersebut belum tentu sesuai dengan file. Anthropic juga dapat membersihkan atau memperpendek `file_name`.
+* File di `data` adalah apa yang dikirim pemanggil, tanpa diperiksa. File tersebut dapat memiliki format yang salah atau dibuat untuk merusak parser.
+* `sensitivity_labels` melaporkan apa yang dinyatakan oleh file. Label hanyalah teks di dalam file, sehingga siapa pun yang dapat mengedit file dapat mengubah atau menghapus label tersebut.
+* `actor`, `file_name`, dan `content` dapat berisi data pribadi. Jangan masukkan ke log serbaguna.
+
+### Frame dan file
+
+Jangan menghitung frame sebagai file. Satu file dapat mencapai server Anda lebih dari sekali, dalam frame terpisah, masing-masing dengan `request_id` dan putusannya sendiri. Misalnya, dokumen yang dilampirkan anggota dalam chat atau proyek dapat menghasilkan dua frame, dan tidak ada yang menghubungkan keduanya. Unggahan baru dari file yang sama juga merupakan frame baru. Dasarkan setiap putusan hanya pada isi frame, sehingga file yang sama mendapatkan jawaban yang sama.
+
+Ketika sebuah unggahan menggantikan file yang tersimpan, `file_name` adalah nama file yang tersimpan, dan bagian `file` lainnya menjelaskan file baru. Tidak ada apa pun dalam frame yang membedakan penggantian dari unggahan baru.
+
+Tidak setiap file mencapai server Anda. Anthropic dapat menolak file tanpa mengirim frame, misalnya file yang melebihi batas ukuran Anda, dan dapat membiarkan file berlanjut tanpa frame, misalnya file yang tidak dicakup oleh pemeriksaan file. Jika Anthropic harus mengirim konten tetapi tidak dapat membaca file, Anthropic tidak mengirim frame, dan pengaturan **Penanganan kegagalan** Anda yang menentukan nasib file tersebut.
+
 ## Mengembalikan putusan
 
 Respons dengan HTTP 200 dan body putusan JSON untuk kedua hasil; field `action` yang membedakannya. Untuk mengizinkan permintaan:
@@ -339,8 +464,8 @@ Untuk menolaknya:
 
 | Field | Batasan | Semantik |
 | ----- | ----- | ----- |
-| `action` | `"allow"` atau `"deny"`; wajib | `allow` membiarkan inferensi berlanjut; `deny` menolaknya. |
-| `deny_reason` | string atau null; maksimal 500 karakter, nilai yang lebih panjang dipotong | Ditampilkan kepada pengguna akhir ketika `action` adalah `deny`; diabaikan pada `allow`. |
+| `action` | `"allow"` atau `"deny"`; wajib | `allow` membiarkan inferensi atau file berlanjut; `deny` menolak inferensi atau file tersebut. |
+| `deny_reason` | string atau null; maksimal 500 karakter, nilai yang lebih panjang dipotong | Ditampilkan kepada pengguna akhir ketika `action` adalah `deny`, meskipun pada frame file pesan ini mungkin tidak sampai kepada mereka; diabaikan pada `allow`. |
 | `reference_id` | string atau null; maksimal 50 karakter dari `[A-Za-z0-9._:/-]` | Pengidentifikasi Anda sendiri untuk evaluasi ini. Dicatat pada [aktivitas kepatuhan](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) `inference_hooks_request_denied` milik penolakan tersebut dan tidak pernah ditampilkan kepada pengguna akhir. Jaga agar tetap opaque: tanpa konten permintaan dan tanpa data pribadi. |
 
 Deny tidak pernah dibuang karena masalah format: `deny_reason` yang terlalu panjang dipotong, `reference_id` yang salah format dibuang secara diam-diam, dan `action` tetap dihormati.
@@ -353,6 +478,8 @@ Kebalikannya tidak berlaku. Apa pun selain HTTP 200 dengan putusan yang dapat di
 Anthropic membaca maksimal 64 KiB dari body respons, dan body harus tidak terkompresi. Redirect tidak diikuti, dan cookie diabaikan. Field yang tidak dikenal dalam body verdict diabaikan, sehingga Anda dapat mengembalikan objek yang lebih kaya bersama field yang didokumentasikan di sini.
 
 Frame panggilan alat menggunakan body putusan yang sama, dan setiap aturan di bagian ini berlaku untuknya tanpa perubahan. `allow` membiarkan panggilan alat berjalan dan respons berlanjut; `deny` menghentikan semuanya dan mengakhiri respons dengan error yang sama seperti prompt yang ditolak, termasuk `deny_reason` Anda. Teks yang sudah dikirim sebelum panggilan alat pertama tidak ditarik kembali.
+
+Frame file juga menggunakan body putusan yang sama. `allow` membiarkan file berlanjut. `deny` menolak unggahan tersebut: Anthropic tidak menyimpan file atau meneruskan salinan tersebut ke Claude. Deny mungkin tidak menghentikan teks yang dibaca sendiri oleh aplikasi dan dikirim bersama pesan; lihat [Apa yang tidak dicakup pemeriksaan file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-file-checks#what-a-file-check-doesnt-cover). Tidak seperti pada frame lainnya, `deny_reason` mungkin tidak sampai kepada anggota; lihat [Cara kerja pemeriksaan file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-file-checks#how-a-file-check-works).
 
 ## Memverifikasi tanda tangan
 
@@ -750,27 +877,27 @@ Contoh-contoh berikut adalah implementasi server, sehingga tidak ada tab shell. 
 
 ### Batas waktu dan percobaan ulang
 
-Administrator Anda menetapkan batas waktu putusan antara 1 dan 10.000ms (default 5.000ms). Anggaran waktu ini mencakup seluruh pertukaran: koneksi, TLS handshake, permintaan, dan respons. Batas waktu yang sama berlaku untuk frame panggilan alat.
+Administrator Anda menetapkan batas waktu putusan antara 1 dan 10.000ms (default 5.000ms). Anggaran waktu ini mencakup seluruh pertukaran: koneksi, TLS handshake, permintaan, dan respons. Batas waktu yang sama berlaku untuk frame panggilan alat. Frame file memiliki batas waktunya sendiri, **File verdict timeout (ms)**: juga 1 hingga 10.000ms, dengan default 10.000ms. Batas waktu ini juga mencakup pengiriman frame, sehingga frame besar pada koneksi lambat dapat mengalami timeout.
 
 Anthropic melakukan percobaan ulang tepat satu kali, setelah jeda 100ms, dan hanya ketika upaya koneksi gagal. Percobaan ulang berbagi anggaran timeout yang sama dan membawa `webhook-id` serta tanda tangan yang sama. Setelah server keamanan AI Anda merespons, pertukaran tidak pernah dicoba ulang.
 
 ### Kegagalan webhook
 
-Timeout, status non-200 (termasuk redirect), body respons yang tidak dapat di-parse atau terlalu besar, dan endpoint yang tidak dapat dijangkau semuanya merupakan kegagalan webhook. Kegagalan webhook tidak pernah menjadi deny; sebaliknya, pengaturan [penanganan kegagalan](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration) organisasi Anda menentukan apakah permintaan yang terdampak diblokir atau berlanjut tanpa pemeriksaan.
+Timeout, status non-200 (termasuk redirect), body respons yang tidak dapat di-parse atau terlalu besar, dan endpoint yang tidak dapat dijangkau semuanya merupakan kegagalan webhook. Kegagalan webhook tidak pernah menjadi deny; sebaliknya, pengaturan [penanganan kegagalan](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration) organisasi Anda menentukan apakah permintaan atau file yang terdampak diblokir atau berlanjut tanpa pemeriksaan.
 
 ### Circuit breaker
 
 Kegagalan webhook berkelanjutan yang disebabkan oleh server keamanan AI Anda akan memicu circuit breaker yang menghentikan penegakan: Anthropic berhenti menghubungi server Anda, dan penanganan kegagalan berlaku untuk setiap permintaan.
 
-Mulai 3 menit setelah pemicuan, Anthropic memeriksa apakah server Anda telah pulih. Paling banyak sekitar sekali per menit, Anthropic mengirimkan ke server Anda permintaan uji sintetis yang sama dengan yang dikirim **Uji koneksi** (`source.application` adalah `config-test`). Permintaan tersebut ditandatangani seperti permintaan lainnya dan tidak membawa konten pengguna. Tanggapi seperti biasa. Putusan yang valid, allow atau deny, mereset breaker dan penegakan dilanjutkan; kegagalan webhook membuat breaker tetap terpicu, dan pemeriksaan berlanjut. Pemilik dapat mengaktifkan kembali **Terapkan keputusan** kapan saja. Perubahan konfigurasi oleh Pemilik menghentikan pemeriksaan otomatis; lihat [Circuit breaker di Mengonfigurasi Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#circuit-breaker).
+Mulai 3 menit setelah pemicuan, Anthropic memeriksa apakah server Anda telah pulih. Paling banyak sekitar sekali per menit, Anthropic mengirimkan ke server Anda prompt uji sintetis yang sama dengan yang dikirim **Uji koneksi** (`source.application` adalah `config-test`). Prompt tersebut ditandatangani seperti permintaan lainnya dan tidak membawa konten pengguna. Tanggapi seperti biasa. Putusan yang valid, allow atau deny, mereset breaker dan penegakan dilanjutkan; kegagalan webhook membuat breaker tetap terpicu, dan pemeriksaan berlanjut. Jawab prompt tersebut meskipun server Anda hanya menangani file. Pemilik dapat mengaktifkan kembali **Terapkan keputusan** kapan saja. Perubahan konfigurasi oleh Pemilik menghentikan pemeriksaan otomatis; lihat [Circuit breaker di Mengonfigurasi Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#circuit-breaker).
 
-Frame prompt dan frame panggilan alat berbagi satu circuit breaker, dan kegagalan pada salah satunya dihitung terhadapnya.
+Frame prompt, frame panggilan alat, dan frame file berbagi satu circuit breaker, dan kegagalan pada salah satunya dihitung terhadapnya. Jadi, frame file yang gagal dapat menghentikan semua pemeriksaan, termasuk pemeriksaan pada prompt dan panggilan alat. Prompt uji dari **Uji koneksi** tidak dihitung.
 
 Setiap pemicuan dicatat sebagai aktivitas `inference_hooks_circuit_breaker_tripped` di [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed), satu aktivitas untuk setiap pemicuan. Selama breaker terpicu, tidak ada aktivitas Inference hooks per permintaan yang dicatat, sehingga aktivitas pemicuan adalah satu-satunya catatan feed untuk jendela waktu saat breaker terpicu.
 
 ### Latensi
 
-Penegakan menambahkan waktu bolak-balik server keamanan AI Anda ke “latency” (latensi) setiap permintaan yang diatur di organisasi Anda. Dengan **Validate tool calls** aktif, respons yang menghasilkan frame panggilan alat juga menunggu putusannya, termasuk dalam mode bayangan. Jaga agar putusan tetap cepat, dan lakukan uji beban pada server Anda sebelum meluncurkannya ke organisasi besar.
+Penegakan menambahkan waktu bolak-balik server keamanan AI Anda ke “latency” (latensi) setiap permintaan yang diatur di organisasi Anda. Dengan **Validate tool calls** aktif, respons yang menghasilkan frame panggilan alat juga menunggu putusannya, termasuk dalam mode bayangan. Dengan pemeriksaan file aktif, setiap unggahan yang diperiksa juga menunggu putusannya, termasuk dalam mode bayangan. Jaga agar putusan tetap cepat, dan lakukan uji beban pada server Anda sebelum meluncurkannya ke organisasi besar.
 
 ### Alamat IP sumber
 
@@ -785,11 +912,16 @@ Protokol berkembang tanpa merusak server yang ditulis dengan benar. Server Anda 
 * Nilai `source.application` baru.
 * Nilai `actor.type` baru. `actor` adalah union yang dibedakan berdasarkan `type`, dan `"user"` adalah satu-satunya jenis yang dikirim saat ini; jenis di masa mendatang hanya menjamin bahwa `type` ada.
 * Blok konten dengan `type` yang tidak dikenali.
+* Objek `sensitivity_labels` atau `content` dengan `type` yang tidak dikenali. Perlakukan yang pertama sebagai `not_checked` dan yang kedua sebagai `not_sent`.
+* Label dengan `type` yang tidak dikenali. Hanya `type` yang dijamin ada.
+* Nilai `reason` yang tidak Anda kenali. Perlakukan sebagai `null`.
 * Pesan dengan `role` selain `user` atau `assistant`, yang mungkin ditambahkan pada revisi berikutnya.
 
 Jangan pernah menolak permintaan karena tipe blok atau field yang tidak dikenali; baca field yang Anda ketahui dan lewati sisanya.
 
 Frame dengan tipe event baru adalah tambahan yang tidak dapat ditangani server Anda dengan sekadar melewati field: permintaan tetap memerlukan putusan. Ketika `type` tingkat atas adalah nilai yang tidak Anda kenali, kembalikan putusan allow alih-alih status error; respons error adalah [kegagalan webhook](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#webhook-failures), dan kegagalan berkelanjutan memicu [circuit breaker](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#circuit-breaker).
+
+Server yang mengizinkan frame yang tidak dikenal akan mengizinkan setiap file hingga Anda menambahkan aturan untuk frame file, jadi perbarui server tersebut sebelum Pemilik mengaktifkan **Check files**.
 
 ## Merancang integrasi Anda
 

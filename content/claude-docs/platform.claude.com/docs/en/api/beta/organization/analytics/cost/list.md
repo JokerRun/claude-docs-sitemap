@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/analytics/cost/list
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 138ee75c788be0adcabdb5526ee40fb251a1556ed64cf1e62d662e98706ac8b4
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 353d61a716f3b16e127a1279ca902e9b26667ff13e7935540167bcb5e662afa8
 ---
 
 ---
@@ -797,7 +797,7 @@ curl https://api.anthropic.com/v1/organizations/analytics/cost \
       "group": {
         "actor": {
           "deleted": false,
-          "email_address": "user@emaildomain.com",
+          "email_address": "user@example.com",
           "name": "Jane Doe",
           "type": "user_actor",
           "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"

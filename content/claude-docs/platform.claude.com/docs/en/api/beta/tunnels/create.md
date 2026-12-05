@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/create
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 6a3ffd82f94a5ceb8417c28341077afa15bd786780f222b798e383d351560d5f
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 3830ff6eb9e7f2b3e546696e1c8f6df5640e963327c40aaf1649512405edcf91
 ---
 
 ---
@@ -226,7 +226,9 @@ curl https://api.anthropic.com/v1/tunnels \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: mcp-tunnels-2026-06-22' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
-    -d '{}'
+    -d '{
+          "display_name": "Internal MCP servers"
+        }'
 ```
 
 ### Response (200)

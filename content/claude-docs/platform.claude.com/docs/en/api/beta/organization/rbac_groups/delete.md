@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/delete
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 30e974cde39cfdb4617382d84f8f71ce30a92eea181780021be88c4856392a9f
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 40d7cf0067578847debc10534aa320de65b3e1f0040ff431d08bc2662a0bf346
 ---
 
 ---
@@ -14,7 +14,7 @@ url: https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/delet
 
 **DELETE** `/v1/organizations/rbac_groups/{rbac_group_id}`
 
-Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while an organization in the tenant uses SCIM provisioning.
+Delete an RBAC Group. Groups provisioned by an identity provider (source type `"scim"`) cannot be deleted via the API while a directory is connected.
 
 The RBAC Groups API is available to Claude Enterprise organizations only.
 

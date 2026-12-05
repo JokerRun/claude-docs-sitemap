@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 7e8cfec6d2a3a9bef2d38ba1dc866a0da4e59a5cb2b431cdbbaea6e7db39a3fe
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: c9b29011f4a795066c0125e1b0e7ee65dcf31d54e6a6e4467c6b1edbe2799bb8
 ---
 
 ---
@@ -785,7 +785,7 @@ Setiap kali Anthropic mengambil alih salah satu peran Anda, AWS CloudTrail menca
   <Accordion title="Hanya sebagian perubahan permintaan workspace yang tersimpan">
     Jika respons menyatakan bahwa sebagian perubahan dalam permintaan mungkin telah disimpan dan sebagian lainnya tidak, kirim permintaan yang sama lagi. Perubahan yang sudah disimpan tidak diulang.
 
-    Jangan mengirim ulang permintaan pembuatan yang mengembalikan `workspace_created_incomplete`, karena workspace tersebut sudah ada dan permintaan pembuatan kedua akan membuat workspace kedua. Sebagai gantinya, ikuti pesan dalam respons, yang biasanya meminta Anda memperbarui workspace yang disebutkan oleh `error.details.workspace_id`. Di organisasi yang memiliki pengaturan Legacy Zero Data Retention (ZDR), jika pesan tersebut meminta Anda memperbarui `inference_data_privacy`, arsipkan workspace tersebut dan buat ulang.
+    Jangan mengirim ulang permintaan pembuatan yang mengembalikan `workspace_created_incomplete`, karena workspace tersebut sudah ada dan permintaan pembuatan kedua akan membuat workspace kedua. Sebagai gantinya, ikuti pesan dalam respons, yang biasanya meminta Anda memperbarui workspace yang disebutkan oleh `error.details.workspace_id`. Di organisasi yang memiliki pengaturan Legacy Zero Data Retention (ZDR), jika pesan tersebut meminta Anda memperbarui `inference_data_privacy`, arsipkan workspace tersebut dan buat ulang di Claude Console.
   </Accordion>
 </AccordionGroup>
 

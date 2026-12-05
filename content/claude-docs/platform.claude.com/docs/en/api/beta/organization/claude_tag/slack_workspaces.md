@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 12e5daa8bc6746352e666d196f998662253ab08ed029a976169b69325efa4151
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 18b9df11e5e17de4346677ef854a7796f1540f751eec78a4259e4113c2fe3b9f
 ---
 
 ---
@@ -1482,7 +1482,10 @@ curl https://api.anthropic.com/v1/organizations/claude_tag/slack_workspaces/$ID 
     -H 'anthropic-beta: experimental-claude-tag-2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "settings": {}
+          "settings": {
+            "enabled": true,
+            "instructions": "Keep replies short."
+          }
         }'
 ```
 

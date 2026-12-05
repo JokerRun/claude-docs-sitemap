@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/update
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 4d7aa38b4ffc1f093dff4b4c9d76a4c359259e59518e8127f9e26ce4bd939cfc
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 6c99d3a4c423dfb15e399802e9345f2e154cf8c8f8d356a8939995994d5e8d18
 ---
 
 ---
@@ -246,7 +246,7 @@ interactive credential (a user OAuth token or a Console session).
 
   - `organization_role: "admin" or "developer"`
 
-    Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+    Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 
     - `"admin"`
 

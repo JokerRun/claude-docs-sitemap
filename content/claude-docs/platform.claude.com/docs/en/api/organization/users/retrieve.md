@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/users/retrieve
-fetched_at: 2026-10-31T02:12:10.366891Z
-sha256: 7d2f0cb70f6e7b285911159bd3f6d28803ae7326217fd66a0c016d5e7aa040e5
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 8965c44b34dfa31233985b665f077fa599f3af2e700f0e606926aa6f494c53ba
 ---
 
 ---
@@ -96,7 +96,7 @@ curl https://api.anthropic.com/v1/organizations/users/$USER_ID \
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "name": "Jane Doe",
   "role": "admin",
   "type": "user"

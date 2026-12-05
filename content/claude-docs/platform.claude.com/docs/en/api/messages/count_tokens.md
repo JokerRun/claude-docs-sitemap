@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/messages/count_tokens
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 8abd757aa76b8a88ff638dfbc332bf0d96136f78f6c672ca959865a2de451d97
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: f5df1b2b2e9e0f48be76a83f8a59d8d4dae78710d311bb37644bf6408cc18f72
 ---
 
 ---
@@ -3041,6 +3041,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `organization_on_hold` (HTTP status 400)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
+
+- `organization_url_fetch_disabled` (HTTP status 400)
+
+  Anthropic has turned off URL image and document sources, the `web_fetch` tool and `mcp_servers` for the organization, so the request cannot use them.
 
 - `request_body_encoding_invalid` (HTTP status 400)
 

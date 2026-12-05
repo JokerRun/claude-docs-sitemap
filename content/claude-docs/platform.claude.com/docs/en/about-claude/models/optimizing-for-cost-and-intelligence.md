@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: d8d1f15fbe44bb7124679cf5a645737b7f3633063c469d25893146893e5029e0
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: e8f9015390a17abae5a58df9ad85b0d99da4ad09f926684265a7963a6dc66b04
 ---
 
 ---
@@ -172,10 +172,8 @@ A `max_tokens: 0` request is rejected in the following cases:
 
 <CodeGroup exclude="shell:CLI, python, typescript, csharp, go, java, php, ruby">
   ```bash cURL
-  # Within 4 minutes of the last request's start (time spent generating counts
-  # against the cache's lifetime), re-send that request with max_tokens set to
-  # 0, dropping stream (a max_tokens: 0 request cannot stream). Send the same
-  # headers as the original request, including any anthropic-beta header.
+  # Drop stream, because a max_tokens: 0 request cannot stream.
+  # Send the same headers as the original request, including any anthropic-beta header.
   jq '.max_tokens = 0 | del(.stream)' last_request.json | \
     curl https://api.anthropic.com/v1/messages \
       -H "x-api-key: $ANTHROPIC_API_KEY" \

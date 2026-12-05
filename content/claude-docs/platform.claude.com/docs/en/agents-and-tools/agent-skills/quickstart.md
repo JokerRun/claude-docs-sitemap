@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 6478ae9b2662705f68ea37bcd598226569fccae7fa8d1cd271288b1b63b1fc8a
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: dae25cc388c3bbd7f3aa9bee14ae049c02cc09f48761c32c1b4ba6a5c6a8d8ac
 ---
 
 ---
@@ -535,7 +535,7 @@ The presentation was created in the code execution container and saved as a file
   **CLI sign-in**
 
   ```bash cURL
-  # Extract the file ID. The code execution tool runs the Skill's code through
+  # Extract the file ID. The code execution tool runs the Skill code through
   # its Bash sub-tool, and generated files appear as bash_code_execution_output
   # items inside the bash_code_execution_tool_result block.
   file_id=$(jq -r '
@@ -560,7 +560,7 @@ The presentation was created in the code execution container and saved as a file
   **API key**
 
   ```bash cURL
-  # Extract the file ID. The code execution tool runs the Skill's code through
+  # Extract the file ID. The code execution tool runs the Skill code through
   # its Bash sub-tool, and generated files appear as bash_code_execution_output
   # items inside the bash_code_execution_tool_result block.
   file_id=$(jq -r '
@@ -583,7 +583,7 @@ The presentation was created in the code execution container and saved as a file
   ```
 
   ```bash CLI
-  # Extract the file ID. The code execution tool runs the Skill's code through
+  # Extract the file ID. The code execution tool runs the Skill code through
   # its Bash sub-tool, and generated files appear as bash_code_execution_output
   # items inside the bash_code_execution_tool_result block.
   file_id=$(jq -r '

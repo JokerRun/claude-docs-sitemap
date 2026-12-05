@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/invites/create
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 74186b6674104f61824f1b1d5b78c64b9ae2150e042b65c1f889ab2ea7585575
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: d344bee36f3fd74c76c178d7d26854fe30b8493290f35b6c5d8d0a598cc5d841
 ---
 
 ---
@@ -178,7 +178,7 @@ curl https://api.anthropic.com/v1/organizations/invites \
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "email": "user@emaildomain.com",
+          "email": "user@example.com",
           "role": "user"
         }'
 ```
@@ -189,7 +189,7 @@ curl https://api.anthropic.com/v1/organizations/invites \
 {
   "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
   "accepted_at": "2019-12-27T18:11:19.117Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "expires_at": "2024-11-20T23:58:27.427722Z",
   "invited_at": "2024-10-30T23:58:27.427722Z",
   "rbac_group_ids": [

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/messages/batches
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 82a65bcf0ee9258e54bcbe64b931f22f6bbbb261ff3f3fec7abf46836f13803f
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: b03ba9112300e0349179b6efd9bad66a18a78fd762349908a5633db1285bf68d
 ---
 
 ---
@@ -66,7 +66,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
       The maximum number of tokens to generate before stopping.
 
-      Note that our models may stop _before_ reaching this maximum. This parameter only specifies the absolute maximum number of tokens to generate.
+      Note that our models may stop _before_ reaching this maximum. The limit applies to each call to the requested model. A request that uses server tools can call the model more than once, so `usage.output_tokens` can exceed `max_tokens`.
 
       Set to `0` to populate the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=http#pre-warming-the-cache) without generating a response.
 

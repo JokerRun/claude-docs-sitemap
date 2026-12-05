@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/users/sign_out
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 41c6ba946682f912708d49605cfae5b6731fb6a02c74396c31c0347c36a7f88a
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 6af32b2fcf534c0c257de747c53a8dc967f4f27c9d8a519359e8f8aad3dae1b4
 ---
 
 ---
@@ -288,7 +288,7 @@ curl https://api.anthropic.com/v1/organizations/users/$USER_ID/sign_out \
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
   "added_at": "2024-10-30T23:58:27.427722Z",
-  "email": "user@emaildomain.com",
+  "email": "user@example.com",
   "name": "Jane Doe",
   "role": "admin",
   "type": "user"

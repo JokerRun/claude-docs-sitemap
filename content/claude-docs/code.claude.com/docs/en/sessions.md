@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/sessions
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: b0483b7d3c78dde671db18aff9b5cf440616537927f184d9b5c3a92fd8b0398a
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 67c5318eb8f3916243879ef12754c0f10467806c73d55f7658b5eaf6f16ce330
 ---
 
 > ## Documentation Index
@@ -64,7 +64,7 @@ When Claude Code loads a conversation from its transcript, the resumed session r
 
 > [!NOTE]
 >
-> Don't repeat launch flags when you reopen a [background session](https://code.claude.com/docs/en/agent-view.md#what-persists-across-restarts) while it runs, or when you resume it by full session ID with `--bg` after it stops. In both cases, the session keeps its flags.
+> Don't repeat launch flags when you reopen a [background session](https://code.claude.com/docs/en/agent-view.md#what-persists-across-restarts) while it runs, or when you resume it by full session ID with `--bg` after it stops.
 
 For any other `claude --continue` or `claude --resume`, pass [flags](https://code.claude.com/docs/en/cli-reference.md#cli-flags) such as these again, because Claude Code doesn't restore them:
 

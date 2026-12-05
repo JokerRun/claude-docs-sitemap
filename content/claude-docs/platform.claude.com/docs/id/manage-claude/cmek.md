@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: e631efe2e1c5ccf3f13b2e5b1c206482c446da2380289cf54960df091a554bea
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 4b2f1e79d558dc995de8caf8bdc2df5d5a02cff8071dc675f82ed69347d21428
 ---
 
 ---
@@ -11,10 +11,10 @@ url: https://platform.claude.com/docs/id/manage-claude/cmek
 description: Gunakan kunci yang Anda pegang di cloud Anda sendiri untuk mengenkripsi data yang disimpan oleh Claude.
 ---
 
-Tanyakan Claude Code tentang fitur ini
+Tanyakan Claude tentang fitur ini
 
 ```text
-/claude-api ceritakan tentang kunci enkripsi yang dikelola pelanggan
+Baca https://platform.claude.com/docs/id/manage-claude/cmek dan jelaskan kunci enkripsi yang dikelola pelanggan
 ```
 
 Dengan “customer-managed encryption keys” (kunci enkripsi yang dikelola pelanggan), atau CMEK, Anda membuat kunci di AWS KMS, Google Cloud KMS, atau Azure Key Vault milik Anda sendiri. Anthropic menggunakannya untuk mengenkripsi data tertentu saat diam (at rest). Kunci tersebut tetap berada di bawah kendali Anda, sehingga Anda dapat merotasinya, mengaudit penggunaannya, dan mencabut akses Anthropic.

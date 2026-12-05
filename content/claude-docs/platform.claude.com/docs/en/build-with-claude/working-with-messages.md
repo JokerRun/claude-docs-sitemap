@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/working-with-messages
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 461b0beba02f449e30e925938e4a5369fa474e5b42ed42e073439554a3156261
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: cf05c712020f0ffe294cd615d6a4f9b527ae02202a6dc4a4df486f82e5f42583
 ---
 
 ---
@@ -62,7 +62,6 @@ For complete API specifications, see the [Messages API reference](https://platfo
 
 <CodeGroup>
   ```bash cURL
-  #!/bin/sh
   curl https://api.anthropic.com/v1/messages \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -201,7 +200,6 @@ Earlier `assistant` messages don’t have to come from Claude. You can write the
 
 <CodeGroup>
   ```bash cURL
-  #!/bin/sh
   curl https://api.anthropic.com/v1/messages \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -388,7 +386,6 @@ The following example runs on Claude Opus 4.5 and sets the format of a multiple-
 
 <CodeGroup>
   ```bash cURL
-  #!/bin/sh
   curl https://api.anthropic.com/v1/messages \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -576,7 +573,6 @@ Thinking is on for the example’s model even though the request has no `thinkin
 
 <CodeGroup>
   ```bash cURL
-  #!/bin/sh
   curl https://api.anthropic.com/v1/messages \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -814,8 +810,6 @@ The following example makes two separate requests with the same image, the first
 
 <CodeGroup>
   ```bash cURL
-  #!/bin/sh
-
   # Option 1: base64-encoded image
   IMAGE_BASE64=$(curl "https://platform.claude.com/docs/images/vision-example.jpg" | base64 | tr -d '\n')
 

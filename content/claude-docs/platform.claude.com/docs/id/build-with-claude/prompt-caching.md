@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-caching
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 8bc12a56af75758ab0fc9995c04e4cae017089442993ead0231d5217eea68605
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: cd927ec68315b2016de132c319785f63db360b4e250ffd90cb3a543fb496fd4c
 ---
 
 ---
@@ -1666,10 +1666,7 @@ Cuplikan kode berikut menampilkan berbagai pola caching prompt. Contoh-contoh in
       ```
 
       ```csharp C#
-      AnthropicClient client = new()
-      {
-          ApiKey = Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")
-      };
+      AnthropicClient client = new();
 
       var parameters = new MessageCreateParams
       {
@@ -2686,10 +2683,7 @@ Cuplikan kode berikut menampilkan berbagai pola caching prompt. Contoh-contoh in
       ```
 
       ```csharp C#
-      AnthropicClient client = new()
-      {
-          ApiKey = Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")
-      };
+      AnthropicClient client = new();
 
       var parameters = new MessageCreateParams
       {

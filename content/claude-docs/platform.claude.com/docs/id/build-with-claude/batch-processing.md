@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/batch-processing
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: c314a5f7ddf57a186673c1cf55ff2ed449bbf271417e3750ab07d5b706d7b88a
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: af9079f485a311b0d5f1cdc82646db496abf7205aace6b874da79e86db7aebb9
 ---
 
 ---
@@ -1293,10 +1293,7 @@ Contoh implementasi caching prompt dalam batch:
   using Anthropic.Models.Messages;
   using Anthropic.Models.Messages.Batches;
 
-  AnthropicClient client = new()
-  {
-      ApiKey = Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")
-  };
+  AnthropicClient client = new();
 
   var messageBatch = await client.Messages.Batches.Create(new BatchCreateParams
   {

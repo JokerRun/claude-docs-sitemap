@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/text-editor-tool
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: c246aa137390c1da4572e4a48e745507dff0fee44408293a73ac159f892a06dd
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: b838d5f22778da9832229ee4774e35540f44236c747f49ca78ca6d01dc4bd187
 ---
 
 ---
@@ -737,6 +737,8 @@ Aplikasi Anda kemudian harus membaca file dan mengembalikan isinya kepada Claude
   ```
 
   ```python Python
+  client = anthropic.Anthropic()
+
   response = client.messages.create(
       model="claude-opus-5-5",
       max_tokens=1024,
@@ -1167,6 +1169,8 @@ Aplikasi Anda kemudian harus melakukan pengeditan dan mengembalikan hasilnya:
   ```
 
   ```python Python
+  client = anthropic.Anthropic()
+
   response = client.messages.create(
       model="claude-opus-5-5",
       max_tokens=1024,
@@ -1210,6 +1214,8 @@ Aplikasi Anda kemudian harus melakukan pengeditan dan mengembalikan hasilnya:
   ```
 
   ```typescript TypeScript
+  const client = new Anthropic();
+
   const response = await client.messages.create({
     model: "claude-opus-5-5",
     max_tokens: 1024,
@@ -1908,75 +1914,93 @@ Saat menggunakan alat editor teks, berbagai kesalahan dapat terjadi. Berikut pan
 
     <CodeGroup exclude="shell">
       ```python Python
-      def backup_file(file_path):
+      def backup_file(file_path, backup_dir):
           """Create a backup of a file before editing."""
-          backup_path = f"{file_path}.backup"
+          # Simpan backup_dir di luar direktori yang dapat diedit oleh Claude
+          backup_name = f"{uuid.uuid4()}-{os.path.basename(file_path)}"
           if os.path.exists(file_path):
-              with open(file_path, "r") as src, open(backup_path, "w") as dst:
-                  dst.write(src.read())
+              return shutil.copy(file_path, os.path.join(backup_dir, backup_name))
+          return None
       ```
 
       ```typescript TypeScript
-      async function backupFile(filePath: string): Promise<void> {
-        const backupPath = `${filePath}.backup`;
+      async function backupFile(filePath: string, backupDir: string): Promise<string | null> {
+        // Simpan backupDir di luar direktori yang dapat diedit oleh Claude
+        const backupPath = join(backupDir, `${crypto.randomUUID()}-${basename(filePath)}`);
         try {
           await access(filePath);
-          await copyFile(filePath, backupPath);
         } catch {
-          // File tidak ada; tidak ada yang perlu dicadangkan
+          return null; // File does not exist; nothing to back up
         }
+        await copyFile(filePath, backupPath);
+        return backupPath;
       }
       ```
 
       ```csharp C#
-      static void BackupFile(string filePath)
+      static string? BackupFile(string filePath, string backupDir)
       {
-          var backupPath = $"{filePath}.backup";
+          // Simpan backupDir di luar direktori yang dapat diedit oleh Claude
+          var backupPath = Path.Combine(backupDir, $"{Guid.NewGuid()}-{Path.GetFileName(filePath)}");
           if (File.Exists(filePath))
           {
-              File.Copy(filePath, backupPath, overwrite: true);
+              File.Copy(filePath, backupPath);
+              return backupPath;
           }
+          return null;
       }
       ```
 
       ```go Go
-      func backupFile(filePath string) error {
-      	backupPath := filePath + ".backup"
+      func backupFile(filePath, backupDir string) (string, error) {
+      	// Simpan backupDir di luar direktori yang dapat diedit oleh Claude
+      	backupPath := filepath.Join(backupDir, rand.Text()+"-"+filepath.Base(filePath))
       	data, err := os.ReadFile(filePath)
       	if err != nil {
       		if os.IsNotExist(err) {
-      			return nil
+      			return "", nil
       		}
-      		return err
+      		return "", err
       	}
-      	return os.WriteFile(backupPath, data, 0o644)
+      	return backupPath, os.WriteFile(backupPath, data, 0o600)
       }
       ```
 
       ```java Java
-      static void backupFile(String filePath) throws IOException {
+      static Optional<Path> backupFile(String filePath, String backupDir) throws IOException {
           Path source = Path.of(filePath);
-          Path backupPath = Path.of(filePath + ".backup");
+          // Simpan backupDir di luar direktori yang dapat diedit oleh Claude
+          Path backupPath = Path.of(backupDir, UUID.randomUUID() + "-" + source.getFileName());
           if (Files.exists(source)) {
-              Files.copy(source, backupPath, StandardCopyOption.REPLACE_EXISTING);
+              return Optional.of(Files.copy(source, backupPath));
           }
+          return Optional.empty();
       }
       ```
 
       ```php PHP
-      function backup_file(string $filePath): void
+      function backup_file(string $filePath, string $backupDir): ?string
       {
-          $backupPath = $filePath . '.backup';
-          if (file_exists($filePath)) {
-              copy($filePath, $backupPath);
+          // Simpan $backupDir di luar direktori yang dapat diedit oleh Claude
+          $backupPath = $backupDir . '/' . bin2hex(random_bytes(16)) . '-' . basename($filePath);
+          if (!file_exists($filePath)) {
+              return null;
           }
+          if (!copy($filePath, $backupPath) || !chmod($backupPath, 0600)) {
+              throw new \RuntimeException('Could not back up ' . $filePath);
+          }
+          return $backupPath;
       }
       ```
 
       ```ruby Ruby
-      def backup_file(file_path)
-        backup_path = "#{file_path}.backup"
-        FileUtils.cp(file_path, backup_path) if File.exist?(file_path)
+      def backup_file(file_path, backup_dir)
+        # Simpan backup_dir di luar direktori yang dapat diedit oleh Claude
+        backup_path = File.join(backup_dir, "#{SecureRandom.uuid}-#{File.basename(file_path)}")
+        return unless File.exist?(file_path)
+
+        FileUtils.cp(file_path, backup_path)
+        backup_path
       end
       ```
     </CodeGroup>
@@ -2133,23 +2157,23 @@ Saat menggunakan alat editor teks, berbagai kesalahan dapat terjadi. Berikut pan
       def verify_changes(file_path):
           """Run tests or checks after making changes."""
           try:
-              # Untuk file Python, periksa adanya kesalahan sintaksis
+              # Untuk file Python, periksa kesalahan sintaksis
               if file_path.endswith(".py"):
-                  import ast
-
-                  with open(file_path, "r") as f:
-                      ast.parse(f.read())
+                  with open(file_path, "rb") as f:
+                      ast.parse(f.read(), file_path)
                   return "Syntax check passed"
-          except Exception as e:
-              return f"Verification failed: {str(e)}"
+              return "No checks defined for this file type"
+          except (OSError, SyntaxError, ValueError) as e:
+              return f"Verification failed: {e}"
       ```
 
       ```typescript TypeScript
-      function verifyChanges(filePath: string): string {
+      async function verifyChanges(filePath: string): Promise<string> {
         try {
           // Untuk file Python, periksa kesalahan sintaksis
           if (filePath.endsWith(".py")) {
-            execFileSync("python3", ["-m", "py_compile", filePath]);
+            // -I mencegah Python mengimpor file di direktori kerja
+            await promisify(execFile)("python3", ["-I", "-m", "py_compile", filePath]);
             return "Syntax check passed";
           }
           return "No checks defined for this file type";
@@ -2164,21 +2188,20 @@ Saat menggunakan alat editor teks, berbagai kesalahan dapat terjadi. Berikut pan
       {
           try
           {
-              // Untuk file Python, periksa adanya kesalahan sintaksis
+              // Untuk file Python, periksa apakah ada kesalahan sintaks
               if (filePath.EndsWith(".py"))
               {
-                  var psi = new ProcessStartInfo("python3")
+                  // -I mencegah Python mengimpor file di direktori kerja
+                  var psi = new ProcessStartInfo("python3", ["-I", "-m", "py_compile", filePath])
                   {
                       RedirectStandardError = true,
                   };
-                  psi.ArgumentList.Add("-m");
-                  psi.ArgumentList.Add("py_compile");
-                  psi.ArgumentList.Add(filePath);
                   using var proc = Process.Start(psi)!;
+                  var output = proc.StandardError.ReadToEnd();
                   proc.WaitForExit();
                   if (proc.ExitCode != 0)
                   {
-                      return $"Verification failed: {proc.StandardError.ReadToEnd()}";
+                      return $"Verification failed: {output}";
                   }
                   return "Syntax check passed";
               }
@@ -2193,9 +2216,10 @@ Saat menggunakan alat editor teks, berbagai kesalahan dapat terjadi. Berikut pan
 
       ```go Go
       func verifyChanges(filePath string) string {
-      	// Untuk file Python, periksa apakah ada kesalahan sintaks
+      	// Untuk file Python, periksa kesalahan sintaksis
       	if strings.HasSuffix(filePath, ".py") {
-      		cmd := exec.Command("python3", "-m", "py_compile", filePath)
+      		// -I mencegah Python mengimpor file di direktori kerja
+      		cmd := exec.Command("python3", "-I", "-m", "py_compile", filePath)
       		if out, err := cmd.CombinedOutput(); err != nil {
       			return fmt.Sprintf("Verification failed: %v: %s", err, out)
       		}
@@ -2210,11 +2234,13 @@ Saat menggunakan alat editor teks, berbagai kesalahan dapat terjadi. Berikut pan
           try {
               // Untuk file Python, periksa kesalahan sintaksis
               if (filePath.endsWith(".py")) {
-                  Process proc = new ProcessBuilder("python3", "-m", "py_compile", filePath)
+                  // -I mencegah Python mengimpor file dari direktori kerja
+                  Process proc = new ProcessBuilder("python3", "-I", "-m", "py_compile", filePath)
                       .redirectErrorStream(true)
                       .start();
+                  String output = new String(proc.getInputStream().readAllBytes());
                   if (proc.waitFor() != 0) {
-                      return "Verification failed: " + new String(proc.getInputStream().readAllBytes());
+                      return "Verification failed: " + output;
                   }
                   return "Syntax check passed";
               }
@@ -2228,9 +2254,10 @@ Saat menggunakan alat editor teks, berbagai kesalahan dapat terjadi. Berikut pan
       ```php PHP
       function verify_changes(string $filePath): string
       {
-          // Untuk file Python, periksa kesalahan sintaksis
+          // Untuk file Python, periksa kesalahan sintaks
           if (str_ends_with($filePath, '.py')) {
-              exec('python3 -m py_compile ' . escapeshellarg($filePath) . ' 2>&1', $output, $exitCode);
+              // -I mencegah Python mengimpor file di direktori kerja
+              exec('python3 -I -m py_compile ' . escapeshellarg($filePath) . ' 2>&1', $output, $exitCode);
               if ($exitCode !== 0) {
                   return 'Verification failed: ' . implode("\n", $output);
               }
@@ -2242,16 +2269,20 @@ Saat menggunakan alat editor teks, berbagai kesalahan dapat terjadi. Berikut pan
 
       ```ruby Ruby
       def verify_changes(file_path)
-        # Untuk file Python, periksa apakah ada kesalahan sintaks
+        # Untuk file Python, periksa kesalahan sintaksis
         if file_path.end_with?(".py")
-          if system("python3", "-m", "py_compile", file_path)
+          # -I mencegah Python mengimpor file di direktori kerja
+          output, status = Open3.capture2e("python3", "-I", "-m", "py_compile", file_path)
+          if status.success?
             "Syntax check passed"
           else
-            "Verification failed: syntax error in #{file_path}"
+            "Verification failed: #{output}"
           end
         else
           "No checks defined for this file type"
         end
+      rescue SystemCallError => e
+        "Verification failed: #{e.message}"
       end
       ```
     </CodeGroup>

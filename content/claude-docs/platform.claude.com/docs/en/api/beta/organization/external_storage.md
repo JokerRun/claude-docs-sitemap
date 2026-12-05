@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 1245100cf21fb041dd0b32987d9ac572d83c90fd35b4bd9dec09ed7dd43e637c
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: de13f30ae35130aa22126ef2bf16da425849d447c66a948418989eea3dd17943
 ---
 
 ---
@@ -2635,6 +2635,16 @@ curl https://api.anthropic.com/v1/organizations/external_storage/$EXTERNAL_STORA
 
   - `error_code: "storage_attach_limit_reached"`
 
+### Beta Storage Capacity Reached Error Details
+
+- `BetaStorageCapacityReachedErrorDetails object`
+
+  - `error_code: "storage_capacity_reached"`
+
+  - `field: string`
+
+    The request field at fault.
+
 ### Beta Storage Changed Concurrently Error Details
 
 - `BetaStorageChangedConcurrentlyErrorDetails object`
@@ -2864,6 +2874,22 @@ HTTP status 400
   - `details: BetaStorageAttachLimitReachedErrorDetails`
 
     - `error_code: "storage_attach_limit_reached"`
+
+### storage_capacity_reached
+
+HTTP status 400
+
+- `"storage_capacity_reached"`
+
+  Anthropic has no room for this External Storage at the moment. Contact your Anthropic account team.
+
+  - `details: BetaStorageCapacityReachedErrorDetails`
+
+    - `error_code: "storage_capacity_reached"`
+
+    - `field: string`
+
+      The request field at fault.
 
 ### storage_not_attachable
 

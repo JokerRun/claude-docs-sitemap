@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/prompt-caching
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: d2dd8e126f599d74b5f603a3a44e7e5559f037011199ab94c5e8a333a7b7dc31
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: aa5831cb15003e2d8006196272b7aa7049c599616f0b2b828568fd57a5055174
 ---
 
 > ## Documentation Index
@@ -135,8 +135,6 @@ Without tool search, whether a mid-session server change invalidates the cache d
 | You remove a tool on purpose, such as with a [deny rule](#denying-an-entire-tool) or by disabling its server in `/mcp` | Invalidated | The definition is removed |
 
 When you resume a conversation whose tools load into the prefix, one of its MCP servers can still be connecting as the first request goes out. If the transcript recorded that server's tool definitions, that request includes them as recorded, so it doesn't change when the server finishes connecting with the same tools.
-
-Editing your MCP config does not by itself change the cache. The new config takes effect only after a restart, which is when the server connects or disconnects.
 
 ### Enabling or disabling a plugin
 

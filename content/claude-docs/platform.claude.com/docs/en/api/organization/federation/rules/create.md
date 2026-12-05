@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/federation/rules/create
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 924f0d7284ef2a831ca0612f8d48e699c9f30309bf18305621f32379bd49007d
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 83ac9651b9ddee59ac0be57a5f53fa93366ebf16efdc8945318d8372f2234cb7
 ---
 
 ---
@@ -48,7 +48,7 @@ manage rules whose `oauth_scope` is `workspace:developer` or
 
 - `match: FederationRuleMatch`
 
-  Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient.
+  Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient, and neither is an `iss` entry in `claims` that equals the issuer's own `issuer_url`.
 
   - `audience: optional string or null`
 

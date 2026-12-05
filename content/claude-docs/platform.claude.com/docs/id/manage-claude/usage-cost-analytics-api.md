@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: daae7d8ddc06d2935beab72fe21df4004639f9ad9c096a588afca79d408390e8
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: e5d60a5cefe8977cd2851eb7a8d9bd1f95324ba9736bd42ec720375474332340
 ---
 
 ---
@@ -36,6 +36,8 @@ Gunakan API ini untuk:
 Kredensial yang Anda kirim bergantung pada jenis organisasi Anda. Organisasi Claude Console menggunakan [kunci Admin API Console](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-console-organization) atau [kredensial Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication) lainnya, seperti token OAuth dengan cakupan `org:admin`. Untuk mendapatkan token tersebut, lihat bagian [Token bearer OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) di halaman Admin API.
 
 Organisasi Claude Enterprise menggunakan kunci dengan cakupan `read:analytics`. Pemilik utama mengaktifkan Analytics API di claude.ai, lalu membuat kunci tersebut di sana. Lihat bagian [Mendapatkan akses ke Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api) di halaman Analytics API.
+
+Untuk melaporkan di berbagai organisasi anak dari sebuah organisasi induk, gunakan kunci `read:analytics` yang dibuat di tingkat organisasi induk. Lihat bagian [Melaporkan di seluruh organisasi induk](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#report-across-a-parent-organization).
 
 Pada Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS, permintaan menggunakan kredensial milik platform tersebut sebagai gantinya. Lihat [Di platform cloud](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#on-a-cloud-platform).
 
@@ -271,7 +273,7 @@ Jika Anda memanggil endpoint ini dengan kunci Admin API, berikan layanan yang me
 * **Diurutkan berdasarkan peringkat secara default:** Metrik `order_by` mengurutkan baris berdasarkan peringkat di seluruh rentang, dari yang terbesar terlebih dahulu secara default. `order=asc` membalikkan urutannya. Untuk membangun deret waktu, atur `time_bucket_width` dan `order_by=time`. Baris kemudian dikembalikan satu bucket waktu demi satu bucket waktu, dengan bucket terbaru terlebih dahulu secara default. `order=asc` menempatkan yang terlama terlebih dahulu. Di dalam setiap bucket, baris terbesar muncul terlebih dahulu. Bucket-bucket terbaru mungkin juga tidak memiliki baris karena datanya belum tiba (lihat [Kesegaran data](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#data-freshness)).
 * **Filter bekerja bersama pengelompokan:** Sebagian besar dimensi yang dapat Anda kelompokkan memiliki filter daftar yang sesuai dalam notasi kurung siku, seperti `models[]=claude-opus-5-5`. Ulangi parameter untuk meneruskan beberapa nilai, hingga 100. Beberapa nilai untuk filter yang sama digabungkan dengan OR, dan filter yang berbeda digabungkan dengan AND. Filter dan `group_by[]` bersifat independen; Anda dapat memfilter berdasarkan dimensi apa pun dengan atau tanpa mengelompokkannya, atau sebaliknya.
 
-Dimensi seperti `model` dan `actor` berlaku untuk setiap organisasi. Beberapa, seperti `api_key_id`, hanya berlaku untuk organisasi Claude Console, dan yang lainnya, seperti `slack_channel_id`, hanya berlaku untuk organisasi Claude Enterprise. Dimensi yang tidak berlaku untuk organisasi Anda bernilai `null` di setiap baris dan filternya tidak cocok dengan apa pun; pengecualiannya adalah `rbac_group_id`, yang justru mengembalikan error ketika tim tidak tersedia untuk organisasi Anda. Referensi API [penggunaan](https://platform.claude.com/docs/id/api/beta/organization/analytics/usage/list) dan [biaya](https://platform.claude.com/docs/id/api/beta/organization/analytics/cost/list) mencantumkan setiap dimensi, filter, dan nilai.
+Dimensi seperti `model` dan `actor` berlaku untuk setiap organisasi. Beberapa, seperti `api_key_id`, hanya berlaku untuk organisasi Claude Console, dan yang lainnya, seperti `slack_channel_id`, hanya berlaku untuk organisasi Claude Enterprise. Dimensi yang tidak berlaku untuk organisasi Anda bernilai `null` di setiap baris dan filternya tidak cocok dengan apa pun; pengecualiannya adalah `rbac_group_id`, yang justru mengembalikan error ketika tim tidak tersedia untuk organisasi Anda. `organization_id` dan filter `organization_ids[]`-nya juga justru mengembalikan error, untuk pemanggil mana pun kecuali kunci organisasi induk; lihat [Melaporkan di seluruh organisasi induk](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#report-across-a-parent-organization). Referensi API [penggunaan](https://platform.claude.com/docs/id/api/beta/organization/analytics/usage/list) dan [biaya](https://platform.claude.com/docs/id/api/beta/organization/analytics/cost/list) mencantumkan setiap dimensi, filter, dan nilai.
 
 ### Aktor
 
@@ -806,6 +808,161 @@ Pada Claude Platform on AWS, dimensi-dimensi berikut bernilai `null` pada setiap
 * Dimensi Claude Managed Agents: `agent_id`, `environment_id`, `deployment_id`, dan `session_id`
 
 **Claude Models on Google Cloud (Anthropic managed):** Kedua endpoint tersedia. Panggil endpoint tersebut melalui [base URL tingkat organisasi](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests) dengan kredensial Google Cloud, bukan dengan kunci Admin API. Endpoint `/usage` memerlukan [izin IAM](https://platform.claude.com/docs/id/api/claude-models-on-google-cloud-anthropic-managed-iam-permissions#usage-reports) `usageAnalytics.list`, dan endpoint `/cost` memerlukan `costAnalytics.list`.
+
+## Melaporkan di seluruh organisasi induk
+
+Kedua endpoint dapat melaporkan di berbagai organisasi anak dari sebuah organisasi induk (organisasi yang ditautkan di bawahnya). Gunakan [kunci `read:analytics` yang dibuat di tingkat organisasi induk](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-parent-organization).
+
+Secara default, setiap baris menjumlahkan penggunaan atau biaya di berbagai organisasi anak. Dua parameter, yang hanya dapat digunakan oleh kunci organisasi induk, mengubah hal tersebut:
+
+* **Memisahkan berdasarkan organisasi:** `group_by[]=organization_id` memberikan baris-baris tersendiri untuk setiap organisasi anak.
+* **Memilih organisasi:** `organization_ids[]` membatasi laporan pada organisasi anak yang ID-nya Anda cantumkan. ID yang tidak termasuk dalam organisasi anak dari organisasi induk tidak cocok dengan apa pun.
+
+Permintaan ini mendapatkan biaya bulan Oktober untuk setiap organisasi anak:
+
+<CodeGroup>
+  ```bash cURL
+  curl --globoff "https://api.anthropic.com/v1/organizations/analytics/cost?\
+  starting_at=2026-10-01T00:00:00Z&\
+  ending_at=2026-11-01T00:00:00Z&\
+  group_by[]=organization_id&\
+  limit=100" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "anthropic-beta: analytics-usage-cost-2026-08-24" \
+    -H "x-api-key: $ANTHROPIC_API_KEY"
+  ```
+
+  ```bash CLI
+  ant beta:organization:analytics:cost list \
+    --starting-at 2026-10-01T00:00:00Z \
+    --ending-at 2026-11-01T00:00:00Z \
+    --group-by organization_id \
+    --limit 100
+  ```
+
+  ```python Python
+  client = anthropic.Anthropic()
+
+  rows = client.beta.organization.analytics.cost.list(
+      starting_at="2026-10-01T00:00:00Z",
+      ending_at="2026-11-01T00:00:00Z",
+      group_by=["organization_id"],
+      limit=100,
+  )
+
+  for row in rows:
+      print(f"{row.group.organization_id}: {row.cost.amount} cents")
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic();
+
+  const rows = await client.beta.organization.analytics.cost.list({
+    starting_at: "2026-10-01T00:00:00Z",
+    ending_at: "2026-11-01T00:00:00Z",
+    group_by: ["organization_id"],
+    limit: 100
+  });
+
+  for await (const row of rows) {
+    console.log(`${row.group.organization_id}: ${row.cost.amount} cents`);
+  }
+  ```
+
+  ```csharp C#
+  using Anthropic.Models.Beta.Organization.Analytics.Cost;
+
+  AnthropicClient client = new();
+
+  var page = await client.Beta.Organization.Analytics.Cost.List(
+      new()
+      {
+          StartingAt = DateTimeOffset.Parse("2026-10-01T00:00:00Z"),
+          EndingAt = DateTimeOffset.Parse("2026-11-01T00:00:00Z"),
+          GroupBy = [BetaAnalyticsCostGroupBy.OrganizationID],
+          Limit = 100,
+      }
+  );
+
+  await foreach (var row in page.Paginate())
+  {
+      Console.WriteLine($"{row.Group.OrganizationID}: {row.Cost.Amount} cents");
+  }
+  ```
+
+  ```go Go
+  client := anthropic.NewClient()
+
+  rows := client.Beta.Organization.Analytics.Cost.ListAutoPaging(context.Background(), anthropic.BetaOrganizationAnalyticsCostListParams{
+  	StartingAt: time.Date(2026, time.October, 1, 0, 0, 0, 0, time.UTC),
+  	EndingAt:   anthropic.Time(time.Date(2026, time.November, 1, 0, 0, 0, 0, time.UTC)),
+  	GroupBy:    []anthropic.BetaAnalyticsCostGroupBy{anthropic.BetaAnalyticsCostGroupByOrganizationID},
+  	Limit:      anthropic.Int(100),
+  })
+
+  for rows.Next() {
+  	row := rows.Current()
+  	fmt.Printf("%s: %s cents\n", row.Group.OrganizationID, row.Cost.Amount)
+  }
+  if err := rows.Err(); err != nil {
+  	log.Fatal(err)
+  }
+  ```
+
+  ```java Java
+  import com.anthropic.models.beta.organization.analytics.cost.BetaAnalyticsCostGroupBy;
+  import com.anthropic.models.beta.organization.analytics.cost.CostListParams;
+  import java.time.OffsetDateTime;
+
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+      var params = CostListParams.builder()
+          .startingAt(OffsetDateTime.parse("2026-10-01T00:00:00Z"))
+          .endingAt(OffsetDateTime.parse("2026-11-01T00:00:00Z"))
+          .addGroupBy(BetaAnalyticsCostGroupBy.ORGANIZATION_ID)
+          .limit(100)
+          .build();
+      var rows = client.beta().organization().analytics().cost().list(params);
+
+      for (var row : rows.autoPager()) {
+          IO.println(row.group().organizationId().orElse(null) + ": " + row.cost().amount() + " cents");
+      }
+  }
+  ```
+
+  ```php PHP
+  $client = new Client();
+
+  $rows = $client->beta->organization->analytics->cost->list(
+      startingAt: new \DateTimeImmutable('2026-10-01T00:00:00Z'),
+      endingAt: new \DateTimeImmutable('2026-11-01T00:00:00Z'),
+      groupBy: ['organization_id'],
+      limit: 100,
+  );
+
+  foreach ($rows->pagingEachItem() as $row) {
+      echo "{$row->group->organizationID}: {$row->cost->amount} cents\n";
+  }
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new
+
+  page = client.beta.organization.analytics.cost.list(
+    starting_at: Time.utc(2026, 10, 1),
+    ending_at: Time.utc(2026, 11, 1),
+    group_by: [:organization_id],
+    limit: 100
+  )
+
+  page.auto_paging_each do |row|
+    puts "#{row.group.organization_id}: #{row.cost.amount} cents"
+  end
+  ```
+</CodeGroup>
+
+Laporan mencakup organisasi anak sebagaimana adanya pada saat permintaan dibuat. Laporan menyertakan penggunaan organisasi-organisasi tersebut yang terjadi sebelum mereka bergabung dan mengecualikan seluruh penggunaan organisasi yang telah keluar. Laporan juga tidak menyertakan organisasi anak yang mengaktifkan [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness), dan tidak ada apa pun dalam respons yang menyatakan hal tersebut.
 
 ## Migrasi dari Usage and Cost API
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/models/optimizing-for-cost-and-intelligence
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: b390148b073698e9b91a12e1c5eff314d3ebe4b2d17d75baf270d7e2b1119a12
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 9d946f2f5e81dd69f536da130fffc6d24fe436426ee666e3702a29153608d9c0
 ---
 
 ---
@@ -172,10 +172,8 @@ Permintaan `max_tokens: 0` ditolak dalam kasus berikut:
 
 <CodeGroup exclude="shell:CLI, python, typescript, csharp, go, java, php, ruby">
   ```bash cURL
-  # Dalam 4 menit sejak awal permintaan terakhir (waktu pembuatan dihitung
-  # terhadap masa hidup cache), kirim ulang permintaan itu dengan max_tokens diatur ke
-  # 0, tidak menyertakan stream (permintaan max_tokens: 0 tidak dapat streaming). Kirim header
-  # yang sama dengan permintaan asli, termasuk header anthropic-beta apa pun.
+  # Hapus stream, karena permintaan dengan max_tokens: 0 tidak dapat melakukan streaming.
+  # Kirim header yang sama dengan permintaan asli, termasuk header anthropic-beta jika ada.
   jq '.max_tokens = 0 | del(.stream)' last_request.json | \
     curl https://api.anthropic.com/v1/messages \
       -H "x-api-key: $ANTHROPIC_API_KEY" \

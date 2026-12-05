@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/usage_report
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 9cb41326fa7fc21d334471f27485844e8e9b8fc62717d70415be14a9c451dcbb
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: bb16d45ad86389214b8d9674640ee27f086d81e2ab4a25a66d43578068614ff4
 ---
 
 ---
@@ -681,7 +681,7 @@ curl https://api.anthropic.com/v1/organizations/usage_report/claude_code \
   "data": [
     {
       "actor": {
-        "email_address": "user@emaildomain.com",
+        "email_address": "user@example.com",
         "type": "user_actor"
       },
       "core_metrics": {

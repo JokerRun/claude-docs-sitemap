@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/define-outcomes
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 9f26bd642b71741e398b8d87f99d0f7d541cf3c1ab0d244c36debfbc35f04190
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 82b04a98d02b88f1dc065611a90f2e823e3787fa3e1c0cab365d075c4f86f189
 ---
 
 ---
@@ -94,7 +94,6 @@ Pass the rubric as inline text on `user.define_outcome` (see [Create a session w
   curl -fsSL https://api.anthropic.com/v1/files \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: managed-agents-2026-04-01" \
     -F file=@/tmp/rubric.md
   ```
 
@@ -335,6 +334,9 @@ The following examples create a [session](https://platform.claude.com/docs/en/ma
 
   # Define the outcome: SESSION_ID is the ID from the create response
   # The agent starts working when it receives the event
+  # For an uploaded rubric, set type to file in the rubric object, and replace its content
+  # field with a file_id field that holds the ID from the upload response.
+  # max_iterations is optional. The default is 3 and the maximum is 20.
   curl -fsSL "https://api.anthropic.com/v1/sessions/$SESSION_ID/events" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -349,8 +351,6 @@ The following examples create a [session](https://platform.claude.com/docs/en/ma
         }
       ]
     }'
-  # or: "rubric": {"type": "file", "file_id": "'"$RUBRIC_ID"'"}
-  # "max_iterations" is optional; default 3, max 20
   ```
 
   ```bash CLI
@@ -736,7 +736,6 @@ The agent writes output files to `/mnt/session/outputs/` inside the sandbox. To 
   curl -fsSL "https://api.anthropic.com/v1/files/$FILE_ID/content" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: managed-agents-2026-04-01" \
     -o /tmp/output.txt
   ```
 

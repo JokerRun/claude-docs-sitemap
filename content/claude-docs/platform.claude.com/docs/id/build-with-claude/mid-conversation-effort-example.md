@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/mid-conversation-effort-example
-fetched_at: 2026-11-12T02:13:38.637181Z
-sha256: 617660c4fe71f590e4b76aec009df974134b43fc9fb53879c140024f330760b4
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: c48b62c4e755cb9c1e3076ae2709b50cff591b96c621ce90bd74a2b8cc55ab4d
 ---
 
 ---
@@ -72,7 +72,7 @@ Contoh ini berupa satu file. Konstanta-konstanta mengontrol tingkat effort, bent
   ```
 
   ```typescript TypeScript
-  import { exec } from "node:child_process";
+  import { execFile } from "node:child_process";
   import { createHash } from "node:crypto";
   import { mkdtempDisposable, readFile, rename, writeFile } from "node:fs/promises";
   import { tmpdir } from "node:os";
@@ -930,9 +930,11 @@ Handler bash menjalankan perintah yang diminta dengan batas waktu, menangkap gab
   def run_bash(command: str) -> tuple[str, bool]:
       """Run a shell command and return (output, is_error). No sandbox: example code only."""
       print(f"[bash] {command}", file=sys.stderr)
+      # Hapus kredensial API dan lewati ~/.bashrc, yang bisa mengekspornya lagi.
+      without_keys = ["env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN"]
       try:
           proc = subprocess.run(
-              ["bash", "-c", command],
+              [*without_keys, "bash", "--norc", "-c", command],
               cwd=WORK_DIR,
               capture_output=True,
               text=True,
@@ -984,14 +986,16 @@ Handler bash menjalankan perintah yang diminta dengan batas waktu, menangkap gab
   // Jalankan perintah shell dan kembalikan outputnya. Tanpa sandbox: hanya kode contoh.
   function runBash(command: string): Promise<ToolOutcome> {
     console.error(`[bash] ${command}`);
+    // Hapus kredensial API dan lewati ~/.bashrc, yang bisa mengekspornya lagi.
+    const withoutKeys = ["-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN"];
+    const args = [...withoutKeys, "bash", "--norc", "-c", command];
     const options = {
-      shell: "/bin/bash",
       cwd: WORK_DIR,
       timeout: BASH_TIMEOUT_SECONDS * 1000,
       maxBuffer: 16 * 1024 * 1024
     };
     return new Promise((resolve) => {
-      exec(command, options, (error, stdout, stderr) => {
+      execFile("env", args, options, (error, stdout, stderr) => {
         if (error?.killed) {
           resolve({ output: `command timed out after ${BASH_TIMEOUT_SECONDS}s`, isError: true });
           return;
@@ -1049,9 +1053,10 @@ Handler bash menjalankan perintah yang diminta dengan batas waktu, menangkap gab
   async Task<(string Output, bool IsError)> RunBash(string command)
   {
       Console.Error.WriteLine($"[bash] {command}");
-      using var process = Process.Start(new ProcessStartInfo("bash")
+      // Hapus kredensial API dan lewati ~/.bashrc, yang bisa mengekspornya lagi.
+      using var process = Process.Start(new ProcessStartInfo("/usr/bin/env")
       {
-          ArgumentList = { "-c", command },
+          ArgumentList = { "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN", "bash", "--norc", "-c", command },
           WorkingDirectory = workDir,
           RedirectStandardOutput = true,
           RedirectStandardError = true,
@@ -1143,7 +1148,9 @@ Handler bash menjalankan perintah yang diminta dengan batas waktu, menangkap gab
   	fmt.Fprintf(os.Stderr, "[bash] %s\n", command)
   	ctx, cancel := context.WithTimeout(ctx, bashTimeoutSeconds*time.Second)
   	defer cancel()
-  	cmd := exec.CommandContext(ctx, "bash", "-c", command)
+  	// Hapus kredensial API dan lewati ~/.bashrc, yang bisa mengekspornya lagi.
+  	cmd := exec.CommandContext(ctx, "env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+  		"bash", "--norc", "-c", command)
   	cmd.Dir = workDir
   	combined, err := cmd.CombinedOutput()
   	if errors.Is(ctx.Err(), context.DeadlineExceeded) {
@@ -1222,7 +1229,9 @@ Handler bash menjalankan perintah yang diminta dengan batas waktu, menangkap gab
       System.err.println("[bash] " + command);
       Process process;
       try {
-          process = new ProcessBuilder("bash", "-c", command)
+          // Hapus kredensial API dan lewati ~/.bashrc, yang bisa mengekspornya lagi.
+          process = new ProcessBuilder("env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+                  "bash", "--norc", "-c", command)
               .directory(WORK_DIR.toFile())
               .redirectErrorStream(true)
               .start();
@@ -1307,9 +1316,11 @@ Handler bash menjalankan perintah yang diminta dengan batas waktu, menangkap gab
   {
       fwrite(STDERR, "[bash] {$command}\n");
       // Memerlukan 'timeout' dari GNU coreutils. Di macOS: brew install coreutils, atau ganti dengan gtimeout.
+      // Hapus kredensial API dan lewati ~/.bashrc, yang bisa mengekspornya lagi.
       exec(
           'cd ' . escapeshellarg(WORK_DIR) . ' && timeout ' . BASH_TIMEOUT_SECONDS
-              . ' bash -c ' . escapeshellarg($command) . ' 2>&1',
+              . ' env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN'
+              . ' bash --norc -c ' . escapeshellarg($command) . ' 2>&1',
           $outputLines,
           $exitCode,
       );
@@ -1374,7 +1385,11 @@ Handler bash menjalankan perintah yang diminta dengan batas waktu, menangkap gab
   def run_bash(command)
     warn "[bash] #{command}"
     begin
-      stdin, stdout_and_stderr, wait_thr = Open3.popen2e("bash", "-c", command, pgroup: true, chdir: WORK_DIR)
+      # Hapus kredensial API dan lewati ~/.bashrc, yang bisa mengekspornya lagi.
+      stdin, stdout_and_stderr, wait_thr = Open3.popen2e(
+        "env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+        "bash", "--norc", "-c", command, pgroup: true, chdir: WORK_DIR
+      )
       stdin.close
       reader = Thread.new { stdout_and_stderr.read.scrub }
       # Terapkan batas waktu dengan tenggat jam monotonik agar perintah yang habis waktu
@@ -2940,11 +2955,9 @@ Agen menambahkan pesan pengguna terlebih dahulu, lalu pesan sistem apa pun yang 
 
 <CodeGroup>
   ```bash cURL
-  # Satu giliran mode orkestrasi: pengingat mode ikut dalam array messages sebagai
-  # entri {"role": "system"} yang ditempatkan setelah giliran pengguna yang terkait. Respons
-  # berhenti pada panggilan alat pertama. Loop agen yang mengeksekusi panggilan alat dan
-  # menyebarkan subagen ditampilkan di tab SDK; deskripsi Workflow diringkas
-  # di sini, contoh SDK memuat teks persetujuan tetap yang lengkap.
+  # Satu giliran dengan mode aktif. Respons berhenti pada panggilan alat pertama. Permintaan ini
+  # mempersingkat deskripsi Workflow dan tidak menyertakan loop agen yang menjalankan panggilan alat
+  # dan menyebarkan subagen. Untuk menjalankan contoh lengkap, gunakan Anthropic SDK.
   curl --fail-with-body -sS https://api.anthropic.com/v1/messages \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -2986,11 +2999,9 @@ Agen menambahkan pesan pengguna terlebih dahulu, lalu pesan sistem apa pun yang 
   ```
 
   ```bash CLI
-  # Satu giliran mode orkestrasi: pengingat mode disertakan dalam array messages sebagai
-  # entri berperan system yang ditempatkan setelah giliran pengguna yang terkait. Respons berhenti
-  # pada pemanggilan alat pertama. Loop agen yang mengeksekusi pemanggilan alat dan menyebarkan
-  # subagen ditunjukkan di tab SDK; deskripsi Workflow diringkas di sini,
-  # contoh SDK memuat teks persetujuan tetap (standing consent) selengkapnya.
+  # Satu giliran dengan mode aktif. Respons berhenti pada panggilan alat pertama. Permintaan ini
+  # mempersingkat deskripsi Workflow dan tidak menyertakan loop agen yang menjalankan panggilan alat
+  # dan menyebarkan subagen. Untuk menjalankan contoh lengkap, gunakan Anthropic SDK.
   ant messages create <<'YAML'
   model: claude-opus-5-5
   max_tokens: 64000

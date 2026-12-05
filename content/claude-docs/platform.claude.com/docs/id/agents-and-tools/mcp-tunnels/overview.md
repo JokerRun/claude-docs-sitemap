@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/overview
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 605c652c37c27e797edffe79a1e5fe150438f43cd9eba30aba39ddd3caed5e29
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 3a875899d80186f3b5212c03e2ce335f355e565bf61b3e91910f73589a45b743
 ---
 
 ---
@@ -11,7 +11,7 @@ url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/overview
 description: Hubungkan Claude secara aman ke server MCP yang berjalan di jaringan privat Anda tanpa membuka port masuk atau mengekspos layanan ke internet publik.
 featureMetadata:
   status: research-preview
-  betaHeader: mcp-client-2026-09-15, mcp-client-2025-11-20
+  betaHeader: mcp-client-2026-09-15
   zdr:
     eligibility: not-eligible
     note: Pratinjau riset. Halaman keamanan Tunnel MCP menjelaskan batas aliran data dan detail subprosesor.

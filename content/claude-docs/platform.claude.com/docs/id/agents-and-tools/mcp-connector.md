@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-connector
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: ba570ebc5428c9b502ddf193f870792815acf4afb11fc67ec7758cccef86556b
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 48eeda634ff193d8a3b520c01e96f967bb60b8083b9d93df75da9339f5be1d59
 ---
 
 ---
@@ -11,7 +11,7 @@ url: https://platform.claude.com/docs/id/agents-and-tools/mcp-connector
 description: Hubungkan ke server MCP jarak jauh langsung dari Messages API tanpa klien MCP, dan buat allowlist, denylist, atau konfigurasikan alat satu per satu.
 featureMetadata:
   status: beta
-  betaHeader: mcp-client-2026-09-15, mcp-client-2025-11-20
+  betaHeader: mcp-client-2025-11-20
   zdr:
     eligibility: not-eligible
     note: Data disimpan sesuai kebijakan standar.
@@ -644,9 +644,9 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
       ]
     }'
 
-  # Sematkan daftar: salin alat dari blok tersebut ke toolset. API memakai
-  # persis entri ini dan tidak meminta ke server lagi, jadi respons
-  # tidak memiliki blok mcp_tool_listing.
+  # Sematkan daftar: ganti alat di toolset ini dengan alat dari blok tersebut.
+  # API memakai persis entri ini dan tidak meminta daftar alat ke server
+  # lagi, jadi respons tidak memiliki blok mcp_tool_listing.
   curl https://api.anthropic.com/v1/messages \
     -H "content-type: application/json" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
@@ -708,9 +708,9 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
       content: What tools do you have available?
   YAML
 
-  # Sematkan daftar: salin tools dari blok ke dalam toolset. API memakai
-  # persis entri ini dan tidak bertanya lagi ke server, jadi respons
-  # tidak memiliki blok mcp_tool_listing.
+  # Sematkan daftar: ganti alat di toolset ini dengan alat dari blok tersebut.
+  # API memakai persis entri ini dan tidak meminta daftar alat ke server
+  # lagi, jadi respons tidak memiliki blok mcp_tool_listing.
   ant beta:messages create --beta mcp-client-2026-09-15 <<'YAML'
   model: claude-opus-5-5
   max_tokens: 1024

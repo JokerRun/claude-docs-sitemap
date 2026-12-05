@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: a6bfcc83e1af68facfd1fd241740790f1e8ab71831c5cdb4a576eb2c055af74c
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 6f4a8cdf451d6a673706a1e16d5fdd2c7e662951b0235ab2c960dd7e5802e5b5
 ---
 
 ---
@@ -528,6 +528,10 @@ curl https://api.anthropic.com/v1/organizations/claude_tag/slack_channels \
           "slack": {
             "channel_id": "C0456EFGH",
             "workspace_id": "T0123ABCD"
+          },
+          "settings": {
+            "enabled": true,
+            "instructions": "Keep replies short."
           }
         }'
 ```

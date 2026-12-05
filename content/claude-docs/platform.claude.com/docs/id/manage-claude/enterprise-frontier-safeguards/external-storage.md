@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: e4622cc9abf78ca5005faa9795297339c78366492bb5aa9f840879c5e987f609
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: c6e42bbde29357d13dba310a933f10783d24eb3ceddfb425c3af51849c6a9d01
 ---
 
 ---
@@ -696,7 +696,7 @@ Jika Anthropic menolak ID akun AWS, nama bucket, atau region bucket Anda, permin
 
 <Where method="console" label="Claude Console">
 
-Setelah bucket Anda lolos pengujian, pilih bucket tersebut untuk setiap workspace yang akan menggunakannya. Lakukan ini sebelum workspace menangani lalu lintas yang perlu Anda simpan di bucket Anda, karena [perubahan tidak langsung berlaku](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take). Jika organisasi Anda memiliki pengaturan Legacy Zero Data Retention (ZDR), pilih kartu **Enterprise Frontier Safeguards** dan bucket Anda saat Anda membuat workspace. <Where cloud="aws" label="Claude Platform on AWS">Ikuti langkah-langkah Legacy ZDR di [Siapkan Enterprise Frontier Safeguards di Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws).</Where>
+Setelah bucket Anda lolos pengujian, pilih bucket tersebut untuk setiap workspace yang akan menggunakannya. Lakukan ini sebelum workspace menangani lalu lintas yang perlu Anda simpan di bucket Anda, karena [perubahan tidak langsung berlaku](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take). <Where cloud="aws" label="Claude Platform on AWS">Jika organisasi Anda memiliki pengaturan Legacy Zero Data Retention (ZDR), gunakan workspace baru, lalu pilih kartu **Enterprise Frontier Safeguards** dan bucket Anda saat Anda membuatnya. Ikuti langkah-langkah Legacy ZDR di [Siapkan Enterprise Frontier Safeguards di Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws#before-you-begin).</Where>
 
 </Where>
 
@@ -722,7 +722,7 @@ Tindakan menyimpan akan menonaktifkan Anthropic Human Review, yang [dapat memaka
 
 Lampirkan bucket Anda ke setiap workspace yang seharusnya menggunakannya. Melampirkan memberi tahu Anthropic untuk menyimpan data keselamatan tersegel workspace tersebut di bucket Anda.
 
-Di organisasi yang memiliki pengaturan Legacy Zero Data Retention (ZDR), jangan lampirkan bucket Anda ke workspace yang retensi datanya nonaktif. Sebagai gantinya, [buat workspace dengan bucket Anda yang sudah terlampir](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#api-create-workspace-attached).
+Jika workspace menggunakan [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary), lakukan langkah ini di Claude Console sebagai gantinya, seperti yang dijelaskan di [Aktifkan EFS untuk workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace).
 
 <Warning>
   Sebelum Anda mengirim permintaan ini, pastikan kunci atau token Anda milik organisasi yang workspace-nya akan menggunakan bucket ini. Permintaan attach pertama yang berhasil [mengikat bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#before-you-begin), namanya, kunci KMS-nya, dan peran IAM-nya ke organisasi tersebut. Anggap hal ini permanen.
@@ -941,11 +941,11 @@ Untuk mengirim transkrip dan Safety Cases ke bucket Anda, atur `inference_data_p
 
 #### Buat workspace dengan bucket Anda yang sudah terlampir
 
-Untuk membuat workspace dengan bucket Anda yang sudah terlampir, kirim pengaturan `inference_data_privacy` yang sama ke `POST /v1/organizations/workspaces`. Pelampiran tetap [tidak langsung berlaku](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take). Di organisasi yang memiliki pengaturan Legacy ZDR, retensi data dapat nonaktif untuk workspace baru. Jika nonaktif, tidak ada apa pun yang masuk ke bucket Anda sampai Anda mengaktifkannya. Untuk mengaktifkannya, buka halaman [Retensi data](https://platform.claude.com/data-controls/retention) workspace tersebut di Claude Console, klik **Finish switching**, lalu klik **Accept**. Workspace mulai menyimpan data keselamatan tersegel saat **Accept**, jadi beri waktu agar pelampiran berlaku terlebih dahulu. Kirim hanya permintaan uji sampai 10 menit setelah objek baru pertama masuk.
+Untuk membuat workspace dengan bucket Anda yang sudah terlampir, kirim pengaturan `inference_data_privacy` yang sama ke `POST /v1/organizations/workspaces`. Pelampiran tetap [tidak langsung berlaku](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take). Di organisasi yang memiliki pengaturan Legacy ZDR, buat workspace di Claude Console sebagai gantinya, seperti yang dijelaskan di [Aktifkan EFS untuk workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace).
 
 Jika permintaan pembuatan mengembalikan `approval_required`, `grant_required`, `authorization_check_unavailable`, `human_review_on_with_external_storage`, atau `transcripts_storage_required`, workspace tidak dibuat.
 
-Persetujuan untuk workspace yang dipilih tidak dapat mencakup workspace yang belum ada. Jika permintaan pembuatan mengembalikan `grant_required` di organisasi yang memiliki pengaturan Legacy ZDR, jangan buat workspace tanpa bucket Anda. Hubungi tim akun Anthropic Anda. Di organisasi lainnya, buat workspace tanpa `inference_data_privacy`, minta tim akun Anthropic Anda agar workspace tersebut disetujui, lalu lampirkan bucket Anda seperti yang dijelaskan di [Lampirkan bucket Anda ke workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach).
+Persetujuan untuk workspace yang dipilih tidak dapat mencakup workspace yang belum ada. Jika permintaan pembuatan mengembalikan `grant_required`, buat workspace tanpa `inference_data_privacy`, minta tim akun Anthropic Anda agar workspace tersebut disetujui, lalu lampirkan bucket Anda seperti yang dijelaskan di [Lampirkan bucket Anda ke workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach).
 
 </Where>
 
@@ -970,7 +970,7 @@ Sebelum workspace menangani lalu lintas yang perlu Anda simpan di bucket Anda, k
 Perubahan tidak langsung berlaku. Selama Anda menunggu, hal-hal berikut merupakan hal yang wajar, bahkan saat penyiapan berhasil:
 
 * **Waktu tunggu.** Saat workspace tanpa bucket mulai menggunakan bucket Anda, perubahan biasanya berlaku dalam 10 menit, tetapi dapat memakan waktu lebih lama. <Where cloud="claude" label="Claude Platform">Jika permintaan Messages API ke workspace tersebut mengembalikan error 503 dengan kode `storage_not_ready`, coba lagi setelah satu menit.</Where>
-* **Tidak ada objek baru.** Hingga perubahan berlaku, data keselamatan tersegel Anda dari permintaan workspace tersebut mungkin dikirim ke penyimpanan yang dikelola Anthropic, dan objek baru mungkin belum muncul di bawah `slab/` atau `safeguards-data/slab/`.
+* **Tidak ada objek baru.** Hingga perubahan berlaku, objek baru mungkin belum muncul di bawah `slab/` atau `safeguards-data/slab/`, dan data keselamatan tersegel Anda dari permintaan workspace tersebut mungkin dikirim ke penyimpanan yang dikelola Anthropic. <Where cloud="claude" label="Claude Platform">Satu pengecualian adalah workspace yang sudah ada yang menggunakan [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary) dan mendapatkan bucket pertamanya. Hingga perubahan berlaku, Anthropic tidak menyimpan data workspace tersebut lebih banyak daripada saat di Legacy ZDR.</Where>
 * **Status Active tanpa objek.** Bucket Anda dapat ditampilkan sebagai **Active** di **Storage destinations** sebelum perubahan berlaku, jadi **Active** tidak berarti objek sudah masuk.
 * **Anthropic Human Review.** Jika perubahan juga menonaktifkan Anthropic Human Review, hal itu dapat memakan waktu hingga 2 jam. Hingga saat itu, tim peninjau Anthropic mungkin masih meninjau data workspace tersebut.
 
@@ -1863,13 +1863,13 @@ Jika penghapusan gagal, periksa `error.details.error_code`:
 
 <Where method="console" label="Claude Console">
 
-Setelah bucket Anda lulus pengujian, pilih bucket tersebut untuk setiap workspace yang seharusnya menggunakannya. Jika organisasi Anda memiliki pengaturan Legacy Zero Data Retention (ZDR), pilih kartu **Enterprise Frontier Safeguards** dan bucket Anda saat Anda membuat workspace.
+Setelah bucket Anda lulus pengujian, pilih bucket tersebut untuk setiap workspace yang seharusnya menggunakannya. <Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">Jika organisasi Anda memiliki pengaturan Legacy Zero Data Retention (ZDR), gunakan workspace baru, dan pilih kartu **Enterprise Frontier Safeguards** dan bucket Anda saat Anda membuatnya.</Where>
 
 </Where>
 
 <Where method="api" label="Admin API">
 
-Setelah bucket Anda diaktifkan, lampirkan bucket tersebut ke setiap workspace yang seharusnya menggunakannya. Di organisasi yang memiliki pengaturan Legacy Zero Data Retention (ZDR), jangan lampirkan bucket Anda ke workspace yang retensi datanya nonaktif. Buat workspace dengan bucket Anda yang sudah terlampir: kirim `POST /v1/organizations/workspaces` dengan pengaturan `inference_data_privacy` dari [Lampirkan bucket Anda ke workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-api-attach). Jika retensi data nonaktif untuk workspace baru, tidak ada apa pun yang masuk ke bucket Anda sampai Anda mengaktifkannya. Untuk mengaktifkannya, buka halaman [Retensi data](https://platform.claude.com/data-controls/retention) workspace tersebut di Claude Console, klik **Finish switching**, lalu klik **Accept**. Workspace mulai menyimpan data keselamatan tersegel saat **Accept**, jadi beri waktu agar pelampiran berlaku terlebih dahulu. Kirim hanya permintaan uji sampai 10 menit setelah objek baru pertama masuk. Jika permintaan pembuatan mengembalikan `grant_required`, jangan buat workspace tanpa bucket Anda. Hubungi tim akun Anthropic Anda.
+Setelah bucket Anda diaktifkan, lampirkan bucket tersebut ke setiap workspace yang seharusnya menggunakannya. Jika sebuah workspace menggunakan [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary), lakukan langkah ini di Claude Console sebagai gantinya, seperti yang dijelaskan di [Aktifkan EFS untuk workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace).
 
 </Where>
 
@@ -1890,7 +1890,12 @@ Sebelum Anda mengirim permintaan attach, pastikan kunci atau token Anda milik or
 <Warning>
   Bicarakan dengan tim akun Anthropic Anda sebelum Anda <Where method="console" label="Claude Console">memilih</Where> <Where method="api" label="Admin API">melampirkan</Where> bucket jika:
 
+  <Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">
+
   * **Organisasi Anda menggunakan Legacy Zero Data Retention.** Data keselamatan tersegel [mungkin masuk ke penyimpanan yang dikelola Anthropic pada awalnya](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#confirm-that-objects-arrive).
+
+  </Where>
+
   * **Anda menginginkan lebih dari satu bucket atau banyak workspace.** Anthropic membatasi jumlah masing-masing. Jika Anda melampaui batas, data tidak masuk ke bucket Anda, dan Claude Console tidak menampilkan error.
 </Warning>
 
@@ -2135,7 +2140,7 @@ Untuk meninjau Safety Cases di bucket Anda, tim Anda perlu menampilkan daftar da
 
 ### Pastikan objek tiba
 
-Sebelum workspace menangani lalu lintas yang perlu disimpan di bucket Anda, pastikan objek baru tiba. Lalu, tunggu 10 menit lagi, karena server Anthropic tidak semuanya menerapkan perubahan secara bersamaan. Hingga saat itu, kirim hanya permintaan uji, karena data keselamatan tersegel workspace mungkin masuk ke penyimpanan yang dikelola Anthropic. Jika workspace lain sudah mengirim data ke bucket ini, objek baru tidak menunjukkan bahwa perubahan ini telah berlaku, jadi tanyakan kepada tim akun Anthropic Anda sebelum Anda mengirim lalu lintas sungguhan.
+Sebelum workspace menangani lalu lintas yang perlu disimpan di bucket Anda, pastikan objek baru tiba. Lalu, tunggu 10 menit lagi, karena server Anthropic tidak semuanya menerapkan perubahan secara bersamaan. Hingga saat itu, kirim hanya permintaan uji, karena data keselamatan tersegel workspace mungkin masuk ke penyimpanan yang dikelola Anthropic. <Where cloud="claude" label="Claude Platform">Satu pengecualian adalah workspace yang sudah ada yang menggunakan [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary) dan mendapatkan bucket pertamanya. Hingga perubahan berlaku, Anthropic tidak menyimpan data workspace tersebut lebih banyak daripada saat di Legacy ZDR.</Where> Jika workspace lain sudah mengirim data ke bucket ini, objek baru tidak menunjukkan bahwa perubahan ini telah berlaku, jadi tanyakan kepada tim akun Anthropic Anda sebelum Anda mengirim lalu lintas sungguhan.
 
 Kirim permintaan uji tanpa data sensitif ke workspace tersebut. <Where cloud="claude" label="Claude Platform">Gunakan kredensial untuk workspace tersebut. Jika permintaan Messages API ke workspace tersebut mengembalikan error 503 dengan kode `storage_not_ready`, coba lagi setelah satu menit.</Where> Lalu, tampilkan daftar isi `slab/` dengan `bucket_name` dan `organization_id` dari perintah apply Anda:
 
@@ -2280,7 +2285,7 @@ Sebelum Anda mengubah atau menghapus bucket workspace, [tanggapi Safety Cases ya
 1. Lepaskan setiap workspace dari bucket. Di halaman [Retensi data](https://platform.claude.com/data-controls/retention) setiap workspace, pilih bucket lain di bawah **Sealed Safety Data storage**. Atau, pilih kartu **Anthropic managed** atau, jika tercantum, kartu **Legacy ZDR**. Bicarakan dengan tim akun Anthropic Anda sebelum Anda memilih bucket lain. Jika **Safety Case and Transcript storage** masih menampilkan bucket ini, ubah juga pengaturan tersebut. Lalu, simpan.
 
    * **Jika Anda tidak dapat memilih kartu Anthropic managed,** ubah [kebijakan untuk workspace baru](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#set-organization-defaults) organisasi Anda terlebih dahulu.
-   * Kartu mana pun melepaskan workspace dari EFS, dan kartu **Anthropic managed** dapat [mengaktifkan kembali Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review). Untuk menggunakan EFS lagi setelah **Legacy ZDR**, buat workspace baru dengan kartu **Enterprise Frontier Safeguards**.
+   * [Glosarium](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary) di FAQ menjelaskan setiap kartu. Kartu mana pun melepaskan workspace dari EFS, dan kartu **Anthropic managed** dapat [mengaktifkan kembali Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review). <Where cloud="claude" label="Claude Platform">Untuk menggunakan EFS lagi setelah **Legacy ZDR**, lihat [Aktifkan EFS untuk workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace).</Where> <Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">Untuk menggunakan EFS lagi setelah **Legacy ZDR**, buat workspace baru dengan kartu **Enterprise Frontier Safeguards**.</Where>
 
 </Where>
 
@@ -2290,7 +2295,7 @@ Sebelum Anda mengubah atau menghapus bucket workspace, [tanggapi Safety Cases ya
 
    Jika [kebijakan organisasi Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#set-organization-defaults) mewajibkan penyimpanan milik pelanggan atau mewajibkan Anthropic Human Review dinonaktifkan, ubah kebijakan tersebut terlebih dahulu. Jika tidak, pelepasan dapat mengembalikan `workspace_policy_violation`.
 
-   Atur setiap field penyimpanan yang menyebut bucket Anda ke tipe `internal`: `safeguards_storage`, `transcripts_storage`, atau keduanya dalam satu permintaan. Contoh ini hanya mengatur `safeguards_storage`, jadi jika `transcripts_storage` juga menyebut bucket Anda, tambahkan field tersebut ke permintaan. Dengan `safeguards_storage` bernilai `internal`, workspace menggunakan penyimpanan yang dikelola Anthropic dan keluar dari Enterprise Frontier Safeguards. Dengan kedua field bernilai `internal`, bucket Anda tidak lagi menerima transkrip atau file Safety Case dari workspace tersebut.
+   Atur setiap field penyimpanan yang menyebut bucket Anda ke tipe `internal`: `safeguards_storage`, `transcripts_storage`, atau keduanya dalam satu permintaan. Contoh ini hanya mengatur `safeguards_storage`, jadi jika `transcripts_storage` juga menyebut bucket Anda, tambahkan field tersebut ke permintaan. Dengan `safeguards_storage` bernilai `internal`, workspace keluar dari Enterprise Frontier Safeguards. Setelah perubahan berlaku, data keselamatan tersegel yang baru dari workspace tersebut masuk ke penyimpanan yang dikelola Anthropic, kecuali workspace kembali ke Legacy ZDR. Dengan kedua field bernilai `internal`, bucket Anda tidak lagi menerima transkrip atau file Safety Case dari workspace tersebut.
 
    Contoh ini juga mengatur `human_review` ke tipe `enabled`, karena Anthropic dapat menolak pelepasan yang membiarkan [Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) tetap nonaktif:
 

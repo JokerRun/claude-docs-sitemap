@@ -1,25 +1,25 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 821ba752760c04add8c7be6610eed2906561eac3aec5a10f21a9003551c594d6
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: c76a285e31c05711ec495ba331259c1a6422f1ac602637ee88f909d06a737c9d
 ---
 
 ---
 title: Inference hooks
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks
-description: Kirim setiap prompt yang diatur ke server keamanan AI organisasi Anda untuk mendapatkan putusan izinkan atau tolak sebelum inferensi dilanjutkan.
+description: Kirim prompt dan panggilan alat yang diatur, serta, dalam beta, detail beberapa file yang diunggah, ke server keamanan AI organisasi Anda untuk mendapatkan putusan izinkan atau tolak sebelum Claude menindaklanjutinya.
 ---
 
 <Note>
   Inference hooks hanya tersedia untuk organisasi Claude Enterprise. Mengonfigurasinya memerlukan izin `organization:manage` di claude.ai, yang hanya dimiliki oleh peran Pemilik dan Pemilik utama; lihat [Mengonfigurasi Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration).
 </Note>
 
-Inference hooks memungkinkan organisasi Claude Enterprise merutekan setiap prompt yang diatur melalui “AI security server” (server keamanan AI), yaitu layanan HTTPS yang dioperasikan oleh organisasi atau vendor keamanannya, sebelum inferensi berjalan. Saat pengguna mengirimkan prompt, Anthropic mengirimkan transkrip percakapan ke server keamanan AI Anda dan menunggu putusan izinkan atau tolak; permintaan yang ditolak tidak pernah mencapai model. Tim keamanan dan kepatuhan menggunakan Inference hooks untuk menegakkan kebijakan data secara inline, dan pengembang membangun server keamanan AI yang mengevaluasi setiap permintaan.
+Inference hooks memungkinkan organisasi Claude Enterprise merutekan prompt yang diatur melalui “AI security server” (server keamanan AI), yaitu layanan HTTPS yang dioperasikan oleh organisasi atau vendor keamanannya, sebelum inferensi berjalan. Dalam beta, server juga dapat memeriksa beberapa file yang diunggah: detailnya dan, jika Pemilik mengaktifkan **Send file content**, seluruh file. Saat pengguna mengirimkan prompt, Anthropic mengirimkan transkrip percakapan ke server keamanan AI Anda dan menunggu putusan izinkan atau tolak; permintaan yang ditolak tidak pernah mencapai model. Tim keamanan dan kepatuhan menggunakan Inference hooks untuk menegakkan kebijakan data secara inline, dan pengembang membangun server keamanan AI yang mengevaluasi setiap permintaan.
 
-Karena hook berjalan di server Anthropic, setelah permintaan meninggalkan klien dan sebelum model berjalan, hook ini berlaku secara seragam untuk setiap permintaan yang diatur, di semua produk Claude di organisasi Anda, tanpa perlu menginstal atau menerapkan apa pun di perangkat pengguna.
+Karena hook berjalan di server Anthropic, setelah permintaan meninggalkan klien dan sebelum model berjalan, hook ini berlaku secara seragam untuk setiap permintaan yang diatur, di semua produk Claude di organisasi Anda, tanpa perlu menginstal atau menerapkan apa pun di perangkat pengguna. [Pemeriksaan file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-file-checks), yang masih dalam beta, juga berjalan di server Anthropic, tetapi hanya mencakup sebagian unggahan di claude.ai.
 
-Ada dua event hook. `prompt` dipicu sekali untuk setiap permintaan inferensi yang diatur, sebelum inferensi dimulai. `tool_call` dipicu ketika respons Claude berisi panggilan alat, sebelum salah satunya berjalan, di organisasi yang mengaktifkan **Validate tool calls (validasi panggilan alat)**.
+Ada tiga event hook. `prompt` dipicu sekali untuk setiap permintaan inferensi yang diatur, sebelum inferensi dimulai. `tool_call` dipicu ketika respons Claude berisi panggilan alat, sebelum salah satunya berjalan, di organisasi yang mengaktifkan **Validate tool calls (validasi panggilan alat)**. Keduanya memerlukan **Check prompts and tool calls**, yang aktif secara default; lihat [Memilih apa yang diperiksa](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#choose-what-to-check). `file` dipicu untuk file yang dicakup oleh pemeriksaan file, sebelum file disimpan, di organisasi yang mengaktifkan **Check files**.
 
 ***
 
@@ -38,13 +38,15 @@ Diagram berikut menelusuri satu contoh (permintaan Cowork di mana Claude juga me
 
 Putusan adalah objek JSON kecil: `{"action": "allow"}` memungkinkan permintaan dilanjutkan, dan penolakan membawa alasan yang ditampilkan kepada pengguna. Untuk skema putusan lengkap, lihat [Mengembalikan putusan](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#return-a-verdict).
 
-Server keamanan AI Anda melihat apa yang dilihat pengguna: teks transkrip, panggilan alat beserta hasilnya, dan teks yang diekstrak dari lampiran. Server tersebut tidak pernah menerima byte file atau gambar mentah, prompt sistem, atau konteks internal Anthropic.
+Dalam frame prompt dan panggilan alat, server keamanan AI Anda dapat melihat teks pesan, panggilan alat beserta hasilnya, dan teks yang diekstrak dari lampiran. Frame ini tidak pernah memuat prompt sistem, byte file mentah, atau byte gambar mentah. Frame file memuat metadata dan label sensitivitas file, dan memuat seluruh file hanya jika Pemilik mengaktifkan **Send file content**.
 
 Sistem Inference hooks tidak menyimpan salinan konten prompt atau respons sendiri. Sistem ini hanya menyimpan konfigurasi hook Anda dan metadata tentang aktivitas hook, seperti putusan, stempel waktu, dan pengidentifikasi permintaan. Produk Claude yang Anda gunakan menyimpan prompt dan respons berdasarkan aturan retensi datanya sendiri, baik hook aktif maupun tidak. Misalnya, pesan yang diblokir oleh hook di claude.ai tetap ada dalam percakapan.
 
+Pemeriksaan file mengikuti aturan yang sama. Pemeriksaan file tidak menyimpan salinan file atau frame file-nya setelah putusan, dan catatan milik pemeriksaan file itu sendiri tidak memuat nama file, label, atau konten. Unggahan yang ditolak oleh pemeriksaan tidak disimpan.
+
 Jika server keamanan AI Anda tidak dapat dijangkau, mengembalikan error, atau tidak merespons dalam batas waktu, pengaturan penanganan kegagalan organisasi Anda menentukan hasilnya: blokir permintaan, atau izinkan permintaan berlanjut tanpa inspeksi. Kegagalan berkelanjutan yang disebabkan oleh server Anda akan memicu circuit breaker. Anthropic kemudian berhenti menghubungi server Anda dan menerapkan pengaturan penanganan kegagalan Anda ke setiap permintaan. Breaker dapat direset secara otomatis saat server Anda kembali mengembalikan putusan; lihat [Circuit breaker](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#circuit-breaker).
 
-Penegakan dapat diluncurkan sesuai kecepatan Anda, sehingga tidak ada yang harus diblokir pada hari pertama: “shadow mode” (mode bayangan) mengamati putusan pada lalu lintas langsung tanpa memblokir apa pun, persentase peluncuran memeriksa sebagian permintaan sesuai proporsi yang Anda pilih, dan pengecualian hanya membebaskan anggota yang diatur ke **Peran khusus** dan diberi peran tertentu. Lihat [Mengonfigurasi Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration).
+Penegakan dapat diluncurkan sesuai kecepatan Anda, sehingga tidak ada yang harus diblokir pada hari pertama: “shadow mode” (mode bayangan) mengamati putusan pada lalu lintas langsung tanpa menindaklanjutinya, persentase peluncuran memeriksa sebagian permintaan sesuai proporsi yang Anda pilih, dan pengecualian hanya membebaskan anggota yang diatur ke **Peran khusus** dan diberi peran tertentu. Lihat [Mengonfigurasi Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration).
 
 Untuk skema permintaan dan respons lengkap, verifikasi tanda tangan, dan detail operasional, lihat [Mengembangkan integrasi Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint).
 
@@ -66,6 +68,7 @@ Langkah-langkahnya bergantung pada aplikasi:
 ## Kasus penggunaan
 
 * **“Data loss prevention” (pencegahan kehilangan data), atau DLP.** Teruskan transkrip ke pemindai DLP Anda dan tolak prompt yang memuat materi yang diatur regulasi atau bersifat rahasia. Ini adalah penerapan yang paling umum.
+* **Pemeriksaan label sensitivitas.** Izinkan atau tolak file yang diunggah berdasarkan label sensitivitas Microsoft Purview (label MIP), tanpa mengaktifkan **Send file content**. Lihat [Memeriksa label sensitivitas Microsoft Purview (label MIP) tanpa konten file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#check-labels-only).
 * **Pengarsipan transkrip secara real-time.** Arsipkan setiap transkrip saat tiba dan selalu kembalikan `allow`. Cara ini menjadi alternatif berbasis push untuk polling [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api).
 * **Telemetri prompt.** Ukur cara organisasi Anda menggunakan Claude, tepat pada saat penggunaan.
 * **Mesin kebijakan.** Tegakkan aturan Anda sendiri sebelum inferensi, seperti allowlist model, pembatasan berbasis proyek, atau kontrol jam kerja.
@@ -74,7 +77,8 @@ Langkah-langkahnya bergantung pada aplikasi:
 
 ## Keterbatasan saat ini
 
-* Lampiran direpresentasikan oleh metadata dan teks yang diekstrak. Byte mentah file dan gambar tidak pernah dikirim, sehingga konten yang hanya berupa gambar (misalnya, tangkapan layar dokumen) tidak diinspeksi.
+* Frame prompt dapat memuat metadata dan teks yang diekstrak dari lampiran, tanpa byte file atau gambar mentah. Jadi, pemeriksaan prompt tidak menginspeksi konten yang hanya berupa gambar, misalnya tangkapan layar dokumen.
+* Pemeriksaan file tidak mencakup setiap unggahan atau setiap cara konten mencapai Claude; lihat [Apa yang tidak dicakup oleh pemeriksaan file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-file-checks#what-a-file-check-doesnt-cover).
 * Putusan hanya berupa izinkan atau tolak. Penulisan ulang atau penyuntingan (redaksi) prompt tidak didukung.
 * Organisasi Claude Platform (akses API melalui Platform) berada di luar cakupan.
 
@@ -84,7 +88,7 @@ Langkah-langkahnya bergantung pada aplikasi:
 
 Inference hooks tersedia untuk organisasi Claude Enterprise. Mengonfigurasinya memerlukan izin `organization:manage`, yang hanya dimiliki oleh peran Pemilik dan Pemilik utama.
 
-Satu hook mengatur percakapan di semua produk Claude di organisasi Claude Enterprise Anda, termasuk, namun tidak terbatas pada, claude.ai, Cowork, Claude Code, Claude for Microsoft 365, Claude Tag, dan Claude in Chrome, baik yang berjalan di web, di aplikasi desktop atau seluler, di CLI, maupun di Slack. Inference hooks tidak tersedia di Amazon Bedrock atau Google Cloud.
+Satu hook mengatur percakapan di semua produk Claude di organisasi Claude Enterprise Anda, termasuk, namun tidak terbatas pada, claude.ai, Cowork, Claude Code, Claude for Microsoft 365, Claude Tag, dan Claude in Chrome, baik yang berjalan di web, di aplikasi desktop atau seluler, di CLI, maupun di Slack. Inference hooks tidak tersedia di Amazon Bedrock atau Google Cloud. Pemeriksaan file mencakup lebih sedikit dari ini; lihat [Apa yang dicakup oleh pemeriksaan file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-file-checks#what-a-file-check-covers).
 
 Permintaan yang diatur adalah permintaan inferensi di balik percakapan atau sesi pengguna. Prompt sistem dan definisi alat tidak pernah disertakan dalam apa yang dikirim. Dalam mode suara, prompt dan panggilan alat juga dikirim ke endpoint Anda, meskipun sebagian kecil panggilan alat tidak dikirim, jadi jangan mengandalkan Inference hooks sebagai satu-satunya kontrol Anda untuk suara. Jika endpoint Anda menolak permintaan dalam mode suara, panggilan suara biasanya berakhir dengan pesan error umum, dan alasan penolakan Anda tidak ditampilkan.
 
@@ -115,7 +119,7 @@ Kedua fitur ini melayani tim keamanan, hukum, dan kepatuhan di organisasi Claude
 |  | Inference hooks | Compliance API |
 | ----- | ----- | ----- |
 | Kapan bertindak | Secara inline, sebelum inferensi berjalan | Setelah kejadian |
-| Apa yang dilakukan | Mengizinkan atau menolak setiap permintaan yang diatur secara real-time | Mengambil aktivitas, chat, file, proyek, transkrip sesi, dan pengguna untuk audit dan ekspor |
+| Apa yang dilakukan | Mengizinkan atau menolak setiap permintaan yang diatur dan file yang dicakup secara real-time | Mengambil aktivitas, chat, file, proyek, transkrip sesi, dan pengguna untuk audit dan ekspor |
 | Arah | Anthropic memanggil server keamanan AI Anda | Anda memanggil API Anthropic |
 
 Gunakan Inference hooks untuk menghentikan permintaan sebelum mencapai model, dan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) untuk mengaudit apa yang terjadi setelahnya.
@@ -126,7 +130,11 @@ Gunakan Inference hooks untuk menghentikan permintaan sebelum mencapai model, da
 
 <CardGroup>
   <Card href="https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration" title="Mengonfigurasi Inference hooks">
-    Izinkan Inference hooks untuk organisasi Anda, siapkan dan uji server keamanan AI Anda, pilih penanganan kegagalan, dan tegakkan putusan.
+    Izinkan Inference hooks untuk organisasi Anda, siapkan dan uji server keamanan AI Anda, pilih apa yang diperiksa dan cara kegagalan ditangani, dan tegakkan putusan.
+  </Card>
+
+  <Card href="https://platform.claude.com/docs/id/manage-claude/inference-hooks-file-checks" title="Pemeriksaan file (beta)">
+    Periksa file yang diunggah anggota di claude.ai, dan pelajari apa yang dicakup dan tidak dicakup oleh pemeriksaan file.
   </Card>
 
   <Card href="https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint" title="Mengembangkan integrasi Inference hooks">

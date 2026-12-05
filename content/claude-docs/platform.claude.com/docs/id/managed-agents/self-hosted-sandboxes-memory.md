@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-memory
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: b234a4b692d27c2c1dd1ae06c01cf8f8a58187208819323e9961f8f418e93e35
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 430524253b982c7c7ab99722909765690063ee3edb1101afecdfed6cbc8998e3
 ---
 
 ---
@@ -137,7 +137,7 @@ Saat worker mengklaim item pekerjaan yang sesinya memiliki memory store terlampi
 
 Batas idle secara default adalah 60 detik. [Saat worker selesai menangani sesi](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-reference#when-the-worker-finishes-with-a-session) menjelaskan apa yang dicakup batas tersebut dan cara mengubahnya.
 
-Alat `write` dan `edit` milik agen hanya mengubah salinan lokal, dan worker mengunggah perubahan tersebut pada sinkronisasi berikutnya. Path di bawah `/mnt/memory/` di luar direktori store bukanlah “scratch space” (ruang kerja sementara). Alat file worker menolak menulis ke path tersebut, dan apa pun yang ditulis perintah shell di sana tidak pernah disinkronkan ke store.
+Alat `write` dan `edit` milik agen hanya mengubah salinan lokal. Worker mengunggah perubahan tersebut pada sinkronisasi berikutnya. Worker SDK juga mengunggahnya saat sesi menjadi idle. Path di bawah `/mnt/memory/` di luar direktori store bukanlah “scratch space” (ruang kerja sementara). Alat file worker menolak menulis ke path tersebut. Apa pun yang ditulis perintah shell di sana tidak pernah disinkronkan ke store.
 
 [Versi memori](https://platform.claude.com/docs/id/managed-agents/memory#audit-memory-changes), penghapusan kontennya (redact), serta melihat atau mengedit memori di Claude Console berfungsi seperti pada sesi cloud. Operasi baca dan tulis memori oleh agen muncul di [aliran event](https://platform.claude.com/docs/id/managed-agents/events-and-streaming) sebagai event alat biasa.
 
@@ -162,7 +162,7 @@ Dua opsi `EnvironmentWorker` mengontrol perilaku memori. Atur opsi tersebut di m
 | Contoh (10 detik) | `10` (typescript: `10_000`; go: `10 * time.Second`) |
 | Menonaktifkan dukungan memori | `None` (typescript: `null`; go: `-1`) |
 
-Worker tidak melakukan sinkronisasi berdasarkan timer. Worker memeriksa interval setelah setiap pemanggilan alat yang berjalan di sandbox Anda, seperti `bash`, `read`, atau alat kustom. Pemanggilan tersebut tidak harus menyentuh memori. Tanpa pemanggilan alat, tidak ada yang disinkronkan hingga [sinkronisasi akhir](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-memory#how-the-worker-handles-memory). Perubahan dalam satu sesi baru sampai ke sesi lain yang sedang berjalan setelah keduanya melakukan sinkronisasi, sehingga waktu tunggunya tidak memiliki durasi yang pasti.
+Worker tidak melakukan sinkronisasi berdasarkan timer. Worker memeriksa interval setelah setiap pemanggilan alat yang berjalan di sandbox Anda, seperti `bash`, `read`, atau alat kustom. Pemanggilan tersebut tidak harus menyentuh memori. Saat sesi menjadi idle, worker SDK juga langsung mengunggah file yang berubah, tetapi tidak mengunduh maupun menghapus apa pun. Tanpa pemanggilan alat, tidak ada hal lain yang disinkronkan hingga [sinkronisasi akhir](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-memory#how-the-worker-handles-memory). Perubahan dalam satu sesi baru sampai ke sesi lain yang sedang berjalan setelah keduanya melakukan sinkronisasi, sehingga waktu tunggunya tidak memiliki durasi yang pasti.
 
 Interval yang lebih pendek mempersempit jendela waktu di mana sesi lain melihat memori yang usang, dengan konsekuensi lebih banyak permintaan ke memory store.
 

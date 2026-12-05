@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/fallback-credit
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: efd4facd77eab66725bfda068b219f88a393cbdd6d6846da0b2570d37bb4f3ff
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: a5987b3e7830c8bd0ff47f103d8afdacb559f74eadce5aaa92a5049c2d2d4dc7
 ---
 
 ---
@@ -11,7 +11,7 @@ url: https://platform.claude.com/docs/en/build-with-claude/fallback-credit
 description: Avoid paying the prompt-cache cost twice when you retry a refused request on another model.
 featureMetadata:
   status: beta
-  betaHeader: fallback-credit-2026-07-01, server-side-fallback-2026-07-01, fallback-credit-2026-06-01
+  betaHeader: fallback-credit-2026-07-01
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2

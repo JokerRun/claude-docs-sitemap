@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 5a621cf9bb2933869a49955a12d9dfa09cc604d8260f9b6867a6cd2726444a81
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: efd3b8833a66e6ed43cf492ac8b8f349ad4a1e58a714a68cf0a1d7b8f9cbec00
 ---
 
 ---
@@ -1122,7 +1122,7 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `settings: map[unknown] or null`
 
-    The group's settings document, or `null` if the stored document is damaged and can no longer be read. Replacing it fixes this.
+    The group's settings document, or `null` if it can no longer be read. Replacing it fixes this.
 
   - `updated_at: string`
 
@@ -1354,7 +1354,7 @@ A write that returns `503` may have applied. Retrying it is safe.
 
 - `settings: map[unknown]`
 
-  The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document. At most 1 MiB as the server stores it, which can be larger than the request body.
+  The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document. At most 1 MiB, measured as compact JSON with non-ASCII characters written as Unicode escapes.
 
 #### Returns
 
@@ -1406,7 +1406,7 @@ A write that returns `503` may have applied. Retrying it is safe.
 
   - `settings: map[unknown] or null`
 
-    The group's settings document, or `null` if the stored document is damaged and can no longer be read. Replacing it fixes this.
+    The group's settings document, or `null` if it can no longer be read. Replacing it fixes this.
 
   - `updated_at: string`
 
@@ -1891,7 +1891,7 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `settings: map[unknown] or null`
 
-    The default settings document, or `null` if none are set or the stored document is damaged and can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. Replacing a damaged document fixes this.
+    The default settings document, or `null` if none are set or the document can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. An unreadable document stays `null` until it is replaced.
 
   - `updated_at: string or null`
 
@@ -2104,7 +2104,7 @@ A write that returns `503` may have applied. Retrying it is safe.
 
 - `settings: map[unknown] or null`
 
-  The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document, or `null` clears the default settings. At most 1 MiB as the server stores it, which can be larger than the request body.
+  The whole settings document, a JSON object of Claude Code managed settings. It replaces any stored document, or `null` clears the default settings. At most 1 MiB, measured as compact JSON with non-ASCII characters written as Unicode escapes.
 
 #### Returns
 
@@ -2118,7 +2118,7 @@ A write that returns `503` may have applied. Retrying it is safe.
 
   - `settings: map[unknown] or null`
 
-    The default settings document, or `null` if none are set or the stored document is damaged and can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. Replacing a damaged document fixes this.
+    The default settings document, or `null` if none are set or the document can no longer be read. To tell these apart, `updated_at` is `null` only when none are set. An unreadable document stays `null` until it is replaced.
 
   - `updated_at: string or null`
 

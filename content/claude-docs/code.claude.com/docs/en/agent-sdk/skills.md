@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/skills
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: c304fc7149de6d1fa0c75247b62687b8e942582ba5ddc5f7828c53ad1958fc87
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: bc30319933ebedb5fac484a39afd485c37bda955f49e7f93190fa716dcc4c45e
 ---
 
 > ## Documentation Index
@@ -168,7 +168,7 @@ A skill with [`user-invocable: false`](https://code.claude.com/docs/en/skills#co
 
 ### Dispatch commands by name
 
-Send a command by including it in your prompt string, the same way you send regular text. Dispatch doesn't depend on the `skills` option. Sending `/<name>` runs a user-invocable skill even when your `skills` list omits it. Commands that act on conversation history, such as `/compact`, need prior messages to work with.
+To run a command, start your prompt string with `/<name>`. Dispatch doesn't depend on the `skills` option. Sending `/<name>` runs a user-invocable skill even when your `skills` list omits it. Commands that act on conversation history, such as `/compact`, need prior messages to work with.
 
 A `/<name>` that matches neither a command in the session nor a built-in Claude Code command doesn't fail the query. Claude Code sends the prompt to Claude as an ordinary message, with a note that the command didn't run, so the query spends a model turn and returns Claude's reply. Before v2.1.274, a `/<name>` that matched nothing returned `Unknown command: /<name>` as the result without a model turn.
 

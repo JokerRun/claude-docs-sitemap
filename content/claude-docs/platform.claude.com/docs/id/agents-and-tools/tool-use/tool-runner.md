@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: bff87e7a8d248260b92b6dc66063d0af31097017acbba60d1c4d73e67bee6fa6
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 9aa9ba554d9d237c162cb0dccda603c837e459bad47aae2d49f8d80089f60244
 ---
 
 ---
@@ -444,7 +444,6 @@ Bergantung pada signature alat di SDK, sebuah alat mengembalikan hasilnya sebaga
             .toolRunner(MessageCreateParams.builder()
                 .model(Model.CLAUDE_OPUS_5_5)
                 .maxTokens(1024)
-                .addBeta("structured-outputs-2025-11-13")
                 .addUserMessage("What's the weather like in Paris? Also, what's 15 + 27?")
                 .addTool(getWeather)
                 .addTool(calculateSum)
@@ -608,7 +607,7 @@ Bergantung pada signature alat di SDK, sebuah alat mengembalikan hasilnya sebaga
 
     runner.each_message do |message|
       message.content.each do |block|
-        puts block.text if block.type == :text
+        puts block.text if block.is_a?(Anthropic::Beta::BetaTextBlock)
       end
     end
     ```
@@ -659,8 +658,10 @@ Jika Anda tidak memerlukan pesan perantara, Anda dapat memperoleh pesan akhir se
     const runner = client.beta.messages.toolRunner({
       model: "claude-opus-5-5",
       max_tokens: 1024,
-      tools: [getWeatherTool],
-      messages: [{ role: "user", content: "What's the weather like in Paris?" }]
+      tools: [getWeatherTool, calculateSumTool],
+      messages: [
+        { role: "user", content: "What's the weather like in Paris? Also, what's 15 + 27?" }
+      ]
     });
 
     const finalMessage = await runner;
@@ -683,9 +684,15 @@ Jika Anda tidak memerlukan pesan perantara, Anda dapat memperoleh pesan akhir se
         {
             Model = Model.ClaudeOpus5_5,
             MaxTokens = 1024,
-            Messages = [new BetaUserMessageParam { Content = "What's the weather like in Paris?" }],
+            Messages =
+            [
+                new BetaUserMessageParam
+                {
+                    Content = "What's the weather like in Paris? Also, what's 15 + 27?",
+                },
+            ],
         },
-        [getWeatherTool]
+        [getWeatherTool, calculateSumTool]
     );
 
     var finalMessage = await runner.RunUntilDoneAsync();
@@ -707,14 +714,14 @@ Jika Anda tidak memerlukan pesan perantara, Anda dapat memperoleh pesan akhir se
     ctx := context.Background()
     // ...
     runner := client.Beta.Messages.NewToolRunner(
-    	[]anthropic.BetaTool{getWeather},
+    	[]anthropic.BetaTool{getWeather, calculateSum},
     	anthropic.BetaToolRunnerParams{
     		BetaMessageNewParams: anthropic.BetaMessageNewParams{
     			Model:     anthropic.ModelClaudeOpus5_5,
     			MaxTokens: 1024,
     			Messages: []anthropic.BetaMessageParam{
     				anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(
-    					"What's the weather like in Paris?",
+    					"What's the weather like in Paris? Also, what's 15 + 27?",
     				)),
     			},
     		},
@@ -744,7 +751,6 @@ Jika Anda tidak memerlukan pesan perantara, Anda dapat memperoleh pesan akhir se
         .toolRunner(MessageCreateParams.builder()
             .model(Model.CLAUDE_OPUS_5_5)
             .maxTokens(1024)
-            .addBeta("structured-outputs-2025-11-13")
             .addUserMessage("What's the weather like in Paris? Also, what's 15 + 27?")
             .addTool(getWeather)
             .addTool(calculateSum)
@@ -1024,7 +1030,6 @@ Ketika Anda mengambil alih untuk suatu iterasi, runner tidak menambahkan pesan a
             .initialMessageParams(MessageCreateParams.builder()
                 .model(Model.CLAUDE_OPUS_5_5)
                 .maxTokens(1024)
-                .addBeta("structured-outputs-2025-11-13")
                 .addUserMessage("Give me a detailed weather report for every major US city.")
                 .addTool(getWeather)
                 .build())
@@ -1043,14 +1048,14 @@ Ketika Anda mengambil alih untuk suatu iterasi, runner tidak menambahkan pesan a
             long doubled = Math.min(current * 2, ceiling);
             IO.println("Response truncated at " + current + " tokens, retrying with " + doubled + ".");
 
-            // Memanggil setNextParams() menandai giliran ini sebagai dikelola-pengguna: runner
+            // Memanggil setNextParams() menandai giliran ini sebagai dikelola pengguna: runner
             // TIDAK otomatis menambahkan pesan yang terpotong, sehingga iterasi berikutnya
-            // mengirim ulang prefiks percakapan yang sama dengan anggaran yang lebih besar.
+            // mengirim ulang prefiks percakapan yang sama dengan anggaran lebih besar.
             runner.setNextParams(runner.params().toBuilder()
                 .maxTokens(doubled)
                 .build());
         }
-        // Tidak ada mutasi pada giliran normal: runner otomatis menambahkan dan melanjutkan.
+        // Tanpa mutasi pada giliran normal: runner otomatis menambahkan dan melanjutkan.
     }
     ```
   </Tab>
@@ -1502,9 +1507,9 @@ Anda dapat memodifikasi hasil alat sebelum dikirim kembali ke Claude. Ini bergun
     Untuk mengatur `cache_control` pada hasil alat, bangun `BetaToolResultBlockParam.Content` yang dikembalikan dengan `ofBlocks()` alih-alih `ofString()` dan atur `cacheControl` pada blok teks bagian dalam. Runner saat ini tidak mendukung pengaturan `cache_control` pada blok `tool_result` bagian luar.
 
     ```java
-    @JsonClassDescription("Look up reference documentation for a topic")
+    @JsonClassDescription("Search documents for relevant information")
     static class SearchDocuments {
-        @JsonPropertyDescription("The search query")
+        @JsonPropertyDescription("Search query")
         public String query;
     }
 
@@ -1517,6 +1522,23 @@ Anda dapat memodifikasi hasil alat sebelum dikirim kembali ke Claude. Ini bergun
                     .cacheControl(BetaCacheControlEphemeral.builder().build())
                     .build())));
     });
+
+    void main() {
+        AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+        BetaToolRunner runner = client.beta()
+            .messages()
+            .toolRunner(MessageCreateParams.builder()
+                .model(Model.CLAUDE_OPUS_5_5)
+                .maxTokens(1024)
+                .addUserMessage("Search for information about the climate of San Francisco")
+                .addTool(searchDocuments)
+                .build());
+
+        for (BetaMessage message : runner) {
+            IO.println(message);
+        }
+    }
     ```
   </Tab>
 
@@ -1651,8 +1673,8 @@ Aktifkan streaming untuk memproses respons setiap giliran secara bertahap. Setia
     const runner = client.beta.messages.toolRunner({
       model: "claude-opus-5-5",
       max_tokens: 1024,
-      messages: [{ role: "user", content: "What is the weather in San Francisco?" }],
-      tools: [getWeatherTool],
+      messages: [{ role: "user", content: "What is 15 + 27?" }],
+      tools: [calculateSumTool],
       stream: true
     });
 
@@ -1757,7 +1779,6 @@ Aktifkan streaming untuk memproses respons setiap giliran secara bertahap. Setia
             .toolRunner(MessageCreateParams.builder()
                 .model(Model.CLAUDE_OPUS_5_5)
                 .maxTokens(1024)
-                .addBeta("structured-outputs-2025-11-13")
                 .addUserMessage("What is 15 + 27?")
                 .addTool(calculateSum)
                 .build());

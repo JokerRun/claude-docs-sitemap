@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/quickstart
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: ac6561a09158d0e5564fa5e9c8cb374dcf35ea87cea551650ab1e4e7f24e155e
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: fd49ad5948d40ce4f24b05c8af3e7abac9bf83477a32b32566ef4b7e1f229981
 ---
 
 ---
@@ -122,9 +122,9 @@ Sebuah [tunnel stack](https://platform.claude.com/docs/id/agents-and-tools/mcp-t
       <Tab title="macOS / Linux">
         ```bash
         cat > hello_server.py <<'EOF'
-        from mcp.server.fastmcp import FastMCP
+        from mcp.server import MCPServer
 
-        mcp = FastMCP("hello-server", host="0.0.0.0", port=9000)
+        mcp = MCPServer("hello-server")
 
 
         @mcp.tool()
@@ -134,7 +134,7 @@ Sebuah [tunnel stack](https://platform.claude.com/docs/id/agents-and-tools/mcp-t
 
 
         if __name__ == "__main__":
-            mcp.run(transport="streamable-http")
+            mcp.run(transport="streamable-http", host="0.0.0.0", port=9000, stateless_http=True)
         EOF
         ```
       </Tab>
@@ -142,9 +142,9 @@ Sebuah [tunnel stack](https://platform.claude.com/docs/id/agents-and-tools/mcp-t
       <Tab title="Windows (PowerShell)">
         ```powershell
         @'
-        from mcp.server.fastmcp import FastMCP
+        from mcp.server import MCPServer
 
-        mcp = FastMCP("hello-server", host="0.0.0.0", port=9000)
+        mcp = MCPServer("hello-server")
 
 
         @mcp.tool()
@@ -154,7 +154,7 @@ Sebuah [tunnel stack](https://platform.claude.com/docs/id/agents-and-tools/mcp-t
 
 
         if __name__ == "__main__":
-            mcp.run(transport="streamable-http")
+            mcp.run(transport="streamable-http", host="0.0.0.0", port=9000, stateless_http=True)
         '@ | Set-Content -NoNewline -Encoding ascii -Path hello_server.py
         ```
       </Tab>

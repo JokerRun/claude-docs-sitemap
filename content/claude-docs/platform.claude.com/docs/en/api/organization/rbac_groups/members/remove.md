@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/rbac_groups/members/remove
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 4b2b5d194db2e24f32ae62472bd10cfbb1b2861d7b90b57af19cdcc47f8307d4
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: e66a1430249e27a7b41141d7baf6601ecbea24092662877c460b1cdd3d47aef0
 ---
 
 ---
@@ -14,7 +14,7 @@ url: https://platform.claude.com/docs/en/api/organization/rbac_groups/members/re
 
 **DELETE** `/v1/organizations/rbac_groups/{rbac_group_id}/members/{user_id}`
 
-Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Remove a User from an RBAC Group. Membership of groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 The RBAC Groups API is available to Claude Enterprise organizations only.
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/memory
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: c9a0bf8cf37990625ad0a6d89e5a402d775e88455e531201caf563998e81875d
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: eca68686e3fa7509fd561db7c2c119355f8be94671a40dc57cbb8d5e84c6c4ad
 ---
 
 > ## Documentation Index
@@ -562,7 +562,7 @@ After Claude writes to `MEMORY.md`, Claude Code measures the file against the 20
 
 > [!NOTE]
 >
-> This limit applies only to `MEMORY.md`. Claude gets the whole of each CLAUDE.md file that loads at launch, as long as the file is 4 MiB or smaller. Claude Code skips a file over 4 MiB and loads none of it. Path-scoped rules and CLAUDE.md files in subdirectories have [a smaller per-file limit of their own](#claude-ignores-the-end-of-my-subdirectory-claude-md).
+> This limit applies only to `MEMORY.md`. Claude Code skips a CLAUDE.md file over 4 MiB. Path-scoped rules and CLAUDE.md files in subdirectories have [a smaller per-file limit of their own](#claude-ignores-the-end-of-my-subdirectory-claude-md).
 
 Claude Code doesn't load topic files such as `user_role.md` or `feedback_testing.md` at startup. Claude reads them on demand using its standard file tools when it needs the information.
 

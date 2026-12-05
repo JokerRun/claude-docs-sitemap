@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/working-with-messages
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 6e2d1111d8660cc7ac0198d086afde08e33e4c9235a7fefe40710900b4ab7f09
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 9099eb1e590532c7f371f203e102900d4b085e08bda103ea3b922411eb2370b1
 ---
 
 ---
@@ -62,7 +62,6 @@ Untuk spesifikasi API lengkap, lihat [referensi Messages API](https://platform.c
 
 <CodeGroup>
   ```bash cURL
-  #!/bin/sh
   curl https://api.anthropic.com/v1/messages \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -201,7 +200,6 @@ Pesan `assistant` sebelumnya tidak harus berasal dari Claude. Anda dapat menulis
 
 <CodeGroup>
   ```bash cURL
-  #!/bin/sh
   curl https://api.anthropic.com/v1/messages \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -388,7 +386,6 @@ Contoh berikut berjalan pada Claude Opus 4.5 dan menetapkan format jawaban pilih
 
 <CodeGroup>
   ```bash cURL
-  #!/bin/sh
   curl https://api.anthropic.com/v1/messages \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -576,7 +573,6 @@ Thinking aktif untuk model dalam contoh ini meskipun permintaan tidak memiliki f
 
 <CodeGroup>
   ```bash cURL
-  #!/bin/sh
   curl https://api.anthropic.com/v1/messages \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -814,8 +810,6 @@ Contoh berikut membuat dua permintaan terpisah dengan gambar yang sama, yang per
 
 <CodeGroup>
   ```bash cURL
-  #!/bin/sh
-
   # Opsi 1: gambar yang dienkode base64
   IMAGE_BASE64=$(curl "https://platform.claude.com/docs/images/vision-example.jpg" | base64 | tr -d '\n')
 

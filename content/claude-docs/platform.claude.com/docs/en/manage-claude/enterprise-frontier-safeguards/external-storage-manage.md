@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 575a62c2a7b5bb63171ad37fd738f671d10714e2afd3af96bae3cad3c0f3bfba
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 77d7f3c29b3704f2270de6a2905478404574a257ef1dd7e32590244e497298ee
 ---
 
 ---
@@ -785,7 +785,7 @@ Each time Anthropic assumes one of your roles, AWS CloudTrail records the call i
   <Accordion title="Only some of a workspace request’s changes were saved">
     If the response says some of the request’s changes might have been saved and others not, send the same request again. Changes already saved aren’t repeated.
 
-    Don’t resend a create request that returns `workspace_created_incomplete`, because the workspace already exists and a second create makes a second workspace. Instead, follow the response’s message, which usually says to update the workspace that `error.details.workspace_id` names. In an organization with a Legacy Zero Data Retention (ZDR) arrangement, if the message says to update `inference_data_privacy`, archive the workspace and create it again.
+    Don’t resend a create request that returns `workspace_created_incomplete`, because the workspace already exists and a second create makes a second workspace. Instead, follow the response’s message, which usually says to update the workspace that `error.details.workspace_id` names. In an organization with a Legacy Zero Data Retention (ZDR) arrangement, if the message says to update `inference_data_privacy`, archive the workspace and create it again in the Claude Console.
   </Accordion>
 </AccordionGroup>
 

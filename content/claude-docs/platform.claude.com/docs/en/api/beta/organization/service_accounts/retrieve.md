@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/retrieve
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 8c8e444caccc524e998b33d9f4f5bd6101a58a91da55341305d3ad45d63596fa
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: ab1ce41dcd27b9aaf36cb765e9b142a8af40d348a010d3c75cb2fc1a244c709f
 ---
 
 ---
@@ -225,7 +225,7 @@ Retrieve a service account by its ID (`svac_...`).
 
   - `organization_role: "admin" or "developer"`
 
-    Org-level role. A federation rule may only be created or retargeted to grant `org:admin` scope when this is `admin`. A rule granting `org:admin` whose target is later demoted to `developer` is rejected at token exchange. Rules granting `org:admin` are managed in the Console.
+    Org-level role. A token with `org:admin` scope can do only what the service account's roles allow. Rules granting `org:admin` are managed in the Console.
 
     - `"admin"`
 

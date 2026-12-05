@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 5355731bf189fe74d48d01bbbb3f9d79c175850f146f16fc765c5691b2df8008
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 4bb6a5991fd59ddf08cd9f4b5e390bd3f6d8740076c532c595cc737030e75692
 ---
 
 ---
@@ -11,7 +11,7 @@ url: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview
 description: Securely connect Claude to MCP servers running in your private network without opening inbound ports or exposing services to the public internet.
 featureMetadata:
   status: research-preview
-  betaHeader: mcp-client-2026-09-15, mcp-client-2025-11-20
+  betaHeader: mcp-client-2026-09-15
   zdr:
     eligibility: not-eligible
     note: Research preview. The MCP tunnels security page describes the data-flow boundary and subprocessor details.

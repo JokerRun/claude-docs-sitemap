@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/events-and-streaming
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 5a6439de88a66b32b3d8b7b23fec808a14ecdf5236b2a92e2ccc3fb940fe6740
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 7e97fdcb2c063136febe9c8f86a8c2264aee451f01708fd56a4052c24b61db1f
 ---
 
 ---
@@ -73,7 +73,7 @@ Lakukan “streaming” (streaming) event dari sesi untuk menerima pembaruan rea
   ```
 
   ```bash CLI
-  # Buka stream sebelum Anda mengirim event pertama: hanya event setelahnya yang dikirimkan.
+  # Open the stream before you send the first event: only later events are delivered.
   ant beta:sessions:events stream --session-id "$SESSION_ID"
   ```
 

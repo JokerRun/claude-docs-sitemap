@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-faq
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 84519a1cb88e273e3952caf0ca15dc4fe16667fbeb49db13b0c9ea0310177f13
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: cd6080ffa64a0b2c27b3d455bde76235e0cd571e10570b69afbf24540a1a5900
 ---
 
 ---
@@ -79,11 +79,25 @@ description: Jawaban atas pertanyaan umum tentang akses, cakupan (scope), retens
   </Accordion>
 
   <Accordion title="Apakah sesi di Cowork, Claude Code, serta aplikasi dan add-in Claude lainnya muncul di Compliance API?">
-    Ya. Sesi Cowork di Claude Desktop yang berjalan di mesin pengguna, sesi Claude Code (di terminal, di Claude Desktop, atau di ekstensi IDE), sesi di aplikasi desktop Claude Science, sesi Claude for Microsoft 365 (di Excel, PowerPoint, Word, dan Outlook), sesi di add-in Claude untuk Google Docs, Google Sheets, dan Google Slides, serta chat di ekstensi browser Claude in Chrome direkam selama pengguna masuk dengan akun Claude Enterprise mereka dan tersedia melalui [endpoint sesi lokal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-local-sessions). Sesi Cowork yang dimulai di claude.ai web atau seluler dan sesi Claude Tag yang dimulai di Slack, yang berjalan di cloud dalam lingkungan yang dikelola Anthropic atau, untuk Claude Tag, pada pool runner yang di-host sendiri, tersedia melalui [endpoint sesi jarak jauh](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-remote-sessions). Begitu pula sesi di [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience). Setiap kelompok memiliki endpoint daftar yang mengembalikan metadata sesi dan endpoint pesan yang mengembalikan transkrip sesi (prompt pengguna, respons asisten, serta panggilan alat dan hasilnya). Kelompok lokal menambahkan endpoint ketiga yang mengambil metadata satu sesi. Semua endpoint ini menggunakan Compliance Access Key Anda yang sudah ada dengan `read:compliance_user_data`; tidak diperlukan kunci atau scope baru.
+    Ya, dengan beberapa pengecualian. Dua keluarga endpoint mengembalikannya:
 
-    Sesi lokal direkam saat permintaannya mencapai Claude API, sehingga tidak ada yang diinstal di perangkat, dan aktivitas di perangkat yang tidak pernah mencapai API tidak direkam. Sesi Claude Code yang diautentikasi dengan kunci API pengembang Claude Console, sesi Claude Code yang dijalankan melalui platform cloud pihak ketiga (Amazon Bedrock, Google Cloud, atau Microsoft Foundry), dan [sesi cloud Claude Code](https://code.claude.com/docs/id/claude-code-on-the-web), yang berjalan di infrastruktur cloud alih-alih di mesin pengguna, tidak direkam. Sesi cloud ini bukan sesi jarak jauh, meskipun keduanya berjalan di cloud, kecuali sesi tersebut termasuk dalam proyek di [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience). Endpoint sesi jarak jauh hanya mengembalikan sesi dari Cowork, Claude Tag, dan pengalaman Projects baru. Setiap eksekusi tugas terjadwal Cowork di cloud berlangsung dalam sesi jarak jauh yang memiliki pemilik yang sama dengan tugas tersebut. Ketika pengguna membuat tugas di Cowork, sesi-sesi tersebut dimiliki oleh pengguna: `user` mengidentifikasi pengguna tersebut, dan `agent_id` serta `started_by_user` bernilai `null`. [Endpoint daftar sesi jarak jauh](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-remote-sessions) mengembalikan sesi-sesi ini seperti sesi Cowork lainnya di cloud, dan endpoint pesan mengembalikan transkripnya. Filter `user_ids[]` yang menyebutkan pengguna tersebut cocok dengan sesi-sesi ini. Tidak ada field sesi yang menandai sesi sebagai eksekusi terjadwal atau memuat nama atau jadwal tugas. Setiap eksekusi tugas terjadwal cloud Claude Code (sebelumnya routine) adalah sesi cloud Claude Code, sehingga endpoint sesi tidak mengembalikannya, kecuali eksekusi tersebut berlangsung dalam percakapan atau thread dari proyek di [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience). Organisasi dengan [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness) yang diaktifkan mendapatkan data sesi lokal hanya untuk Cowork dan Claude Code, disimpan selama 30 hari, dan sesi yang tunduk pada [“zero data retention” (retensi data nol), atau ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope) dikecualikan.
+    * **Sesi lokal:** [Endpoint sesi lokal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-local-sessions) mengembalikan sesi (Cowork, Claude Code, dan lainnya) yang dijalankan pengguna di mesin mereka atau di add-in Claude selama masuk dengan akun Claude Enterprise mereka.
+    * **Sesi jarak jauh:** [Endpoint sesi jarak jauh](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-remote-sessions) mengembalikan sesi Cowork yang berjalan di cloud dan sesi Claude Tag yang dimulai di Slack. Endpoint ini juga mengembalikan sesi di [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience).
+
+    Kedua keluarga menggunakan Compliance Access Key Anda yang sudah ada dengan `read:compliance_user_data`.
+
+    Tidak satu pun keluarga mengembalikan [sesi cloud Claude Code](https://code.claude.com/docs/id/claude-code-on-the-web), kecuali sesi tersebut termasuk dalam proyek di pengalaman Projects baru. Untuk produk yang dicakup oleh setiap keluarga dan sesi lain yang tidak dikembalikan oleh keduanya, lihat [Keluarga endpoint dan cakupan](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#endpoint-families-and-coverage).
 
     Endpoint sesi lokal dan jarak jauh sudah stabil untuk sesi Cowork, Claude Code, dan Claude for Microsoft 365. Cakupan untuk sesi di Claude Science, add-in Claude untuk Google Docs, Google Sheets, dan Google Slides, Claude in Chrome, Claude Tag, serta pengalaman Projects baru masih dalam tahap beta.
+  </Accordion>
+
+  <Accordion title="Apakah tugas terjadwal yang berjalan di cloud muncul di Compliance API?">
+    Tergantung pada produknya:
+
+    * **Cowork:** Eksekusi muncul sebagai [sesi jarak jauh](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-remote-sessions) dengan pemilik yang sama dengan tugas tersebut. Field `scheduled_task_id` pada sesi mengidentifikasi tugas yang eksekusinya memulai sesi tersebut.
+    * **Claude Code:** Setiap eksekusi [tugas terjadwal cloud](https://code.claude.com/docs/id/routines) adalah sesi cloud Claude Code, sehingga endpoint sesi tidak mengembalikannya, kecuali eksekusi tersebut berlangsung dalam percakapan atau thread dari proyek di [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience).
+
+    Lihat [Batasan untuk tugas terjadwal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#limits-for-scheduled-tasks).
   </Accordion>
 
   <Accordion title="Apa saja yang termasuk dalam transkrip sesi?">
@@ -97,10 +111,12 @@ description: Jawaban atas pertanyaan umum tentang akses, cakupan (scope), retens
     | Konten file dan nama file | Ya; teks yang dibaca Claude melalui alat muncul dalam transkrip, dengan pemotongan yang sama. Gambar, PDF, dan konten biner atau terstruktur lainnya hanya muncul sebagai blok `text` placeholder. Nama file muncul dalam input dan output pemanggilan alat. | Ya; konten file dan nama file muncul dalam transkrip melalui input dan output pemanggilan alat (hanya teks; konten lain dihilangkan). |
     | Artifacts | Ya; konten yang dihasilkan muncul di dalam input pemanggilan alat dalam transkrip. | Ya; konten yang dihasilkan muncul di dalam input pemanggilan alat dalam transkrip. |
     | Skill | Ya; konten skill muncul ketika klien mengirimkannya sebagai konten pesan, dan tidak dibedakan dari teks pengguna lainnya. | Ya; konten skill muncul dalam transkrip. |
-    | Metadata sesi | Ya; pemilik (`user.id` dan alamat email), organisasi, workspace, `product_surface`, `created_at`, dan `updated_at`, dari endpoint daftar dan ambil. Sesi lokal tidak memiliki `status`. | Ya; pemilik, organisasi, status, stempel waktu, dan `product_surface`, dari endpoint daftar. |
+    | Metadata sesi | Ya; pemilik (`user.id` dan alamat email), organisasi, workspace, `product_surface`, `created_at`, dan `updated_at`, dari endpoint daftar dan ambil. Sesi lokal tidak memiliki `status`. | Ya; pemilik, organisasi, status, stempel waktu, `product_surface`, dan `scheduled_task_id`, dari endpoint daftar. |
     | Blok thinking | Tidak. | Tidak. |
     | Gambar dan konten non-teks lainnya | Tidak; setiap gambar, PDF, atau blok biner atau terstruktur lainnya muncul sebagai blok `text` placeholder (misalnya, `[image content not shown]`) dengan `truncated` diatur ke `true`. Byte file mentah tidak pernah dikembalikan. | Tidak; blok non-teks dihilangkan, dan byte file mentah tidak pernah dikembalikan. |
     | Penggunaan token, biaya, dan latensi | Tidak; penggunaan token dan biaya tersedia melalui [Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api). | Tidak; penggunaan token dan biaya tersedia melalui [Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api). |
+
+    Transkrip sesi jarak jauh tidak menyertakan semua pesan yang diterima Claude, dan tidak semua pesan `user` berasal dari manusia. Lihat [Apa yang tidak disertakan dalam transkrip sesi jarak jauh](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#remote-transcript-gaps).
 
     Lihat [Sesi di mesin pengguna](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-local-sessions) dan [Sesi di cloud](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-remote-sessions) untuk endpoint dan parameternya.
   </Accordion>

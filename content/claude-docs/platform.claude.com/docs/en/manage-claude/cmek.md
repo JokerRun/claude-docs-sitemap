@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/cmek
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 1040accb324f91c6d6c45a1ed4ec0af5e6a4259606a1a5e0bc3fa3e395c3cfbd
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: d053e1d70cc178613cb596ae59b1828caaf13f85312f5cf163134987f211f87d
 ---
 
 ---
@@ -11,10 +11,10 @@ url: https://platform.claude.com/docs/en/manage-claude/cmek
 description: Use a key you hold in your own cloud to encrypt data that Claude stores.
 ---
 
-Ask Claude Code about this feature
+Ask Claude about this feature
 
 ```text
-/claude-api tell me about customer-managed encryption keys
+Read https://platform.claude.com/docs/en/manage-claude/cmek and explain customer-managed encryption keys
 ```
 
 With customer-managed encryption keys (CMEK), you create a key in your own AWS KMS, Google Cloud KMS, or Azure Key Vault. Anthropic uses it to encrypt certain data at rest. The key stays under your control, so you can rotate it, audit its use, and remove Anthropic’s access.

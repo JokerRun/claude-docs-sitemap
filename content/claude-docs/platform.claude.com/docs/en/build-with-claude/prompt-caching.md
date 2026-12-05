@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: db60b2ee9e4693f4f79b43f4f894d82a38a4d60f2970cc74f383286d9521c1b0
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 5f5b4b7e5d81d6f132860b1a943ac0b5640a2a1f790d06036ca2e337acb115d7
 ---
 
 ---
@@ -1666,10 +1666,7 @@ The following code snippets showcase various prompt caching patterns. These exam
       ```
 
       ```csharp C#
-      AnthropicClient client = new()
-      {
-          ApiKey = Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")
-      };
+      AnthropicClient client = new();
 
       var parameters = new MessageCreateParams
       {
@@ -2686,10 +2683,7 @@ The following code snippets showcase various prompt caching patterns. These exam
       ```
 
       ```csharp C#
-      AnthropicClient client = new()
-      {
-          ApiKey = Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY")
-      };
+      AnthropicClient client = new();
 
       var parameters = new MessageCreateParams
       {

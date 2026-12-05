@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 605f0ce0cd5e588cbded09a8500883ac97fd52a8e080d6664b03deaca1502ef6
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 513f6c34bfa734dfe6c00ed0014635ca629740d5a6996ba857a0334eb773c2bd
 ---
 
 ---
@@ -1917,7 +1917,11 @@ curl https://api.anthropic.com/v1/agents \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "model": "claude-opus-5-5",
+          "model": {
+            "id": "claude-opus-5-5",
+            "effort": "high",
+            "speed": "standard"
+          },
           "name": "My First Agent",
           "description": "A general-purpose starter agent.",
           "metadata": {

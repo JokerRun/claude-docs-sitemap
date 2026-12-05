@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: ef10fc68ec5aac894c130aaf6364875ceb4b7ab5694a9a4a3e4836c25bdf0744
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: f944de288aa22888b2fa1ae3e938053d958448676afef031079880e6520a7512
 ---
 
 ---
@@ -1723,11 +1723,11 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
   - `actor: BetaComplianceReviewActor or null`
 
-    For a message, who sent it. Null when no sender was recorded. New types can appear, so accept a type that you don't know.
+    For a message, who it is attributed to. Null when no sender was recorded. New types can appear, so accept a type that you don't know.
 
     - `BetaComplianceReviewUserActor object`
 
-      A signed-in user.
+      A user: the signed-in user who sent the message, the user that the sending API key is linked to, or the creator of a key in a Claude Code Workspace.
 
       - `type: "user_actor"`
 
@@ -1741,7 +1741,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
     - `BetaComplianceReviewAPIActor object`
 
-      An API key.
+      An API key, when the message is attributed to no user or service account.
 
       - `type: "api_actor"`
 

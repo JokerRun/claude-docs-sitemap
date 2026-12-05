@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/create
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 960b89349ee1bfab342afd78d568927fcbcf3d6914b71aa0767e03746c96cb74
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 26ce20db44778216b963b0e200f2c92d448986a13ae29318756986120954a54f
 ---
 
 ---
@@ -461,6 +461,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `organization_not_eligible` (HTTP status 400)
 
   The feature isn't offered to this organization. The error's `message` names the kind of organization or, when it names none, says to contact your Anthropic account team.
+
+- `storage_capacity_reached` (HTTP status 400)
+
+  Anthropic has no room for this External Storage at the moment. Contact your Anthropic account team.
 
 - `storage_not_attachable` (HTTP status 400)
 

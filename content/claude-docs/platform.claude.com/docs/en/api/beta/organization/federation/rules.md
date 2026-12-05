@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 1a0666e63e3236794b4787d837c00b7a1d2e67e8e4ac79bfc977aaa9306f13b1
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 8dfa4a4de690136c783d109a71da9befed244ecbb970c9db53eaf71d01e99aa3
 ---
 
 ---
@@ -196,7 +196,7 @@ manage rules whose `oauth_scope` is `workspace:developer` or
 
 - `match: BetaFederationRuleMatch`
 
-  Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient.
+  Conditions the verified JWT must satisfy for this rule to apply. At least one of `subject_prefix` (other than a wildcard-only value like `*`), `claims`, or `condition` is required; `audience` alone is not sufficient, and neither is an `iss` entry in `claims` that equals the issuer's own `issuer_url`.
 
   - `audience: optional string or null`
 
@@ -2171,7 +2171,9 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
 
   All populated fields must pass; omitted fields are skipped. At least one
   of `subject_prefix` (other than a wildcard-only value like `*`), `claims`,
-  or `condition` is required; `audience` alone is not sufficient.
+  or `condition` is required; `audience` alone is not sufficient, and neither
+  is an `iss` entry in `claims` that equals the issuer's own `issuer_url`,
+  which narrows nothing.
 
   - `audience: optional string or null`
 

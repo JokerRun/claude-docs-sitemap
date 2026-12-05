@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: db03eabe9f3fb42d172a2a85c35e8826782bd8ecfdb22efdde3ce5e3ec7bcce6
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: f3a651d4dde92a3452a5ca7e8f44428fa092b9806147dcc3d33bdc0d5a78c1cb
 ---
 
 ---
@@ -913,7 +913,10 @@ Untuk menggunakan skema JSON dari file, spesifikasi OpenAPI, atau kode yang memb
       messages: [
         {
           role: "user",
-          content: "Extract contact info: John Smith, john@example.com, interested in the Pro plan"
+          content:
+            "Extract the key information from this email: " +
+            "John Smith (john@example.com) is interested in our Enterprise plan " +
+            "and wants to schedule a demo for next Tuesday at 2pm."
         }
       ],
       output_config: {
@@ -922,15 +925,17 @@ Untuk menggunakan skema JSON dari file, spesifikasi OpenAPI, atau kode yang memb
           properties: {
             name: { type: "string" },
             email: { type: "string" },
-            planInterest: { type: "string" }
+            plan_interest: { type: "string" },
+            demo_requested: { type: "boolean" }
           },
-          required: ["name", "email", "planInterest"],
+          required: ["name", "email", "plan_interest", "demo_requested"],
           additionalProperties: false
         } as const)
       }
     });
 
-    // response.parsed_output bertipe { name: string; email: string; planInterest: string } | null
+    // response.parsed_output bertipe
+    // { name: string; email: string; plan_interest: string; demo_requested: boolean } | null
     console.log(response.parsed_output);
     ```
 
@@ -941,7 +946,12 @@ Untuk menggunakan skema JSON dari file, spesifikasi OpenAPI, atau kode yang memb
     Contoh sebelumnya menghasilkan output:
 
     ```text Output wrap
-    { name: 'John Smith', email: 'john@example.com', planInterest: 'Pro' }
+    {
+      name: 'John Smith',
+      email: 'john@example.com',
+      plan_interest: 'Enterprise',
+      demo_requested: true
+    }
     ```
   </Tab>
 
@@ -1073,14 +1083,17 @@ Untuk menggunakan skema JSON dari file, spesifikasi OpenAPI, atau kode yang memb
     void main() throws Exception {
         AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
+        Map<String, Object> properties = new LinkedHashMap<>();
+        properties.put("name", Map.of("type", "string"));
+        properties.put("email", Map.of("type", "string"));
+        properties.put("plan_interest", Map.of("type", "string"));
+        properties.put("demo_requested", Map.of("type", "boolean"));
+
         JsonOutputFormat.Schema schema = JsonOutputFormat.Schema.builder()
             .putAdditionalProperty("type", JsonValue.from("object"))
-            .putAdditionalProperty("properties", JsonValue.from(Map.of(
-                "name", Map.of("type", "string"),
-                "email", Map.of("type", "string"),
-                "plan_interest", Map.of("type", "string"))))
+            .putAdditionalProperty("properties", JsonValue.from(properties))
             .putAdditionalProperty("required", JsonValue.from(
-                List.of("name", "email", "plan_interest")))
+                List.of("name", "email", "plan_interest", "demo_requested")))
             .putAdditionalProperty("additionalProperties", JsonValue.from(false))
             .build();
 
@@ -1094,8 +1107,9 @@ Untuk menggunakan skema JSON dari file, spesifikasi OpenAPI, atau kode yang memb
             .model(Model.CLAUDE_OPUS_5_5)
             .maxTokens(1024)
             .outputConfig(outputConfig)
-            .addUserMessage(
-                "John Smith (john@example.com) is interested in our Enterprise plan.")
+            .addUserMessage("Extract the key information from this email: "
+                + "John Smith (john@example.com) is interested in our Enterprise plan "
+                + "and wants to schedule a demo for next Tuesday at 2pm.")
             .build();
 
         String json = client.messages().create(createParams).content().stream()
@@ -1112,7 +1126,7 @@ Untuk menggunakan skema JSON dari file, spesifikasi OpenAPI, atau kode yang memb
     Contoh sebelumnya menghasilkan output:
 
     ```json Output
-    {"name":"John Smith","email":"john@example.com","plan_interest":"Enterprise"}
+    {"name":"John Smith","email":"john@example.com","plan_interest":"Enterprise","demo_requested":true}
     ```
 
     Untuk contoh yang lebih lengkap yang membangun skema bersarang dengan array dan deskripsi, lihat [`StructuredOutputsRawExample.java`](https://github.com/anthropics/anthropic-sdk-java/blob/main/anthropic-java-example/src/main/java/com/anthropic/example/StructuredOutputsRawExample.java) di repositori SDK.
@@ -1131,7 +1145,8 @@ Untuk menggunakan skema JSON dari file, spesifikasi OpenAPI, atau kode yang memb
             [
                 'role' => 'user',
                 'content' => 'Extract the key information from this email: '
-                    . 'John Smith (john@example.com) is interested in our Enterprise plan.',
+                    . 'John Smith (john@example.com) is interested in our Enterprise plan '
+                    . 'and wants to schedule a demo for next Tuesday at 2pm.',
             ],
         ],
         model: 'claude-opus-5-5',
@@ -1141,8 +1156,9 @@ Untuk menggunakan skema JSON dari file, spesifikasi OpenAPI, atau kode yang memb
                 'name' => ['type' => 'string'],
                 'email' => ['type' => 'string'],
                 'plan_interest' => ['type' => 'string'],
+                'demo_requested' => ['type' => 'boolean'],
             ],
-            'required' => ['name', 'email', 'plan_interest'],
+            'required' => ['name', 'email', 'plan_interest', 'demo_requested'],
             'additionalProperties' => false,
         ])),
     );
@@ -1158,13 +1174,15 @@ Untuk menggunakan skema JSON dari file, spesifikasi OpenAPI, atau kode yang memb
     Contoh sebelumnya menghasilkan output:
 
     ```text Output wrap
-    array(3) {
+    array(4) {
       ["name"]=>
       string(10) "John Smith"
       ["email"]=>
       string(16) "john@example.com"
       ["plan_interest"]=>
       string(10) "Enterprise"
+      ["demo_requested"]=>
+      bool(true)
     }
     ```
   </Tab>
@@ -2452,6 +2470,7 @@ Jika digabungkan, Claude dapat memanggil alat dengan parameter yang dijamin vali
       "tools": [
         {
           "name": "search_flights",
+          "description": "Search for available flights to a destination on a specific date",
           "strict": true,
           "input_schema": {
             "type": "object",
@@ -2489,9 +2508,10 @@ Jika digabungkan, Claude dapat memanggil alat dengan parameter yang dijamin vali
               type: string
         required: [summary, next_steps]
         additionalProperties: false
-  # Penggunaan alat ketat: parameter alat terjamin
+  # Penggunaan alat ketat: parameter alat yang dijamin
   tools:
     - name: search_flights
+      description: Search for available flights to a destination on a specific date
       strict: true
       input_schema:
         type: object
@@ -2533,10 +2553,11 @@ Jika digabungkan, Claude dapat memanggil alat dengan parameter yang dijamin vali
               },
           }
       },
-      # Penggunaan alat ketat: parameter alat yang dijamin
+      # Penggunaan alat ketat: parameter alat yang terjamin
       tools=[
           {
               "name": "search_flights",
+              "description": "Search for available flights to a destination on a specific date",
               "strict": True,
               "input_schema": {
                   "type": "object",
@@ -2641,6 +2662,7 @@ Jika digabungkan, Claude dapat memanggil alat dengan parameter yang dijamin vali
           new Tool
           {
               Name = "search_flights",
+              Description = "Search for available flights to a destination on a specific date",
               Strict = true,
               InputSchema = new InputSchema(new Dictionary<string, JsonElement>
               {
@@ -2683,11 +2705,12 @@ Jika digabungkan, Claude dapat memanggil alat dengan parameter yang dijamin vali
   			},
   		},
   	},
-  	// Penggunaan alat ketat: parameter alat yang terjamin
+  	// Penggunaan alat ketat: parameter alat yang dijamin
   	Tools: []anthropic.ToolUnionParam{
   		{OfTool: &anthropic.ToolParam{
-  			Name:   "search_flights",
-  			Strict: anthropic.Bool(true),
+  			Name:        "search_flights",
+  			Description: anthropic.String("Search for available flights to a destination on a specific date"),
+  			Strict:      anthropic.Bool(true),
   			InputSchema: anthropic.ToolInputSchemaParam{
   				Properties: map[string]any{
   					"destination": map[string]any{"type": "string"},
@@ -2774,10 +2797,11 @@ Jika digabungkan, Claude dapat memanggil alat dengan parameter yang dijamin vali
       model: 'claude-opus-5-5',
       // Output JSON: format respons terstruktur
       outputConfig: ['format' => TripPlan::class],
-      // Penggunaan alat ketat: parameter alat yang terjamin
+      // Penggunaan alat ketat: parameter alat yang dijamin
       tools: [
           [
               'name' => 'search_flights',
+              'description' => 'Search for available flights to a destination on a specific date',
               'strict' => true,
               'input_schema' => [
                   'type' => 'object',
@@ -2829,6 +2853,7 @@ Jika digabungkan, Claude dapat memanggil alat dengan parameter yang dijamin vali
     tools: [
       {
         name: "search_flights",
+        description: "Search for available flights to a destination on a specific date",
         strict: true,
         input_schema: {
           type: "object",

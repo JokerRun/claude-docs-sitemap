@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/organizations
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 50e1fa41958d49898ac7469a7d77776e9b5dd93e5a268c2074674f5cde7517c7
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: fca33987cd34d15ef4646f47bed51726dbcb46a640c35ea5dc8446eddb857833
 ---
 
 ---
@@ -646,7 +646,8 @@ Retrieve the effective settings for an organization.
 
 Returns the settings currently in force for the given organization — the
 enforced state after all policies are applied, which may differ from what
-is configured in the admin console. Settings an organization's
+is configured in the admin console. Limits from a member's role are not
+reflected. Settings an organization's
 administrators cannot change (for example, ones controlled by Anthropic
 policy or not available to the organization) are omitted from the list.
 Settings that report a compliance arrangement with Anthropic are the
@@ -737,7 +738,7 @@ restricted to a single organization.
 
       default: boolean
 
-    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 67 more`
+    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 71 more`
 
       - `"access_transparency_enabled"`
 
@@ -803,6 +804,8 @@ restricted to a single organization.
 
       - `"claude_enterprise_claude_code_zero_data_retention_enabled"`
 
+      - `"claude_for_apple_watch_enabled"`
+
       - `"claude_in_slack_enabled"`
 
       - `"claude_science_auto_mode_enabled"`
@@ -851,6 +854,8 @@ restricted to a single organization.
 
       - `"location_metadata_enabled"`
 
+      - `"managed_mobile_apps_enabled"`
+
       - `"member_usage_dashboard_visible"`
 
       - `"memory_enabled"`
@@ -859,11 +864,15 @@ restricted to a single organization.
 
       - `"project_sharing_enabled"`
 
+      - `"public_mobile_apps_enabled"`
+
       - `"public_projects_enabled"`
 
       - `"skill_sharing_enabled"`
 
       - `"skills_enabled"`
+
+      - `"skills_over_mcp_enabled"`
 
       - `"sso_claude_ai_enforced"`
 

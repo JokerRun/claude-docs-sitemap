@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/update
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 53a5bf1a5e422f600a3f40b7a24f0cb34db8a9ebf93446e2573185032d26e4c7
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 91652fb7021d9536c0b6c62fd635c08fb1151f1b520e93141c781991921443b7
 ---
 
 ---
@@ -14,7 +14,7 @@ url: https://platform.claude.com/docs/en/api/beta/organization/rbac_groups/updat
 
 **POST** `/v1/organizations/rbac_groups/{rbac_group_id}`
 
-Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API while an organization in the tenant uses SCIM provisioning.
+Update an RBAC Group's name. Groups provisioned by an identity provider (source type `"scim"`) cannot be modified via the API.
 
 The RBAC Groups API is available to Claude Enterprise organizations only.
 

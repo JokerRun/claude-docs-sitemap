@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-sessions
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: cdb94c8270bb3980be7dddb4d351d0a2e46e669153186321b9031db0dcbb23c4
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: e1a1d64b9f35edfff5e36d5b92acefe8609254f1312c3feb4053cb8d0f78cec5
 ---
 
 ---
@@ -333,7 +333,7 @@ Konten transkrip mematuhi periode retensi yang dijelaskan di bagian [Sesi di mes
 
 Sesi Cowork yang dimulai di claude.ai web atau seluler dan sesi Claude Tag yang dimulai di Slack berjalan di cloud dalam lingkungan yang dikelola Anthropic; sesi Claude Tag juga dapat berjalan di kumpulan runner yang di-hosting sendiri. Compliance API mengekspos sesi jarak jauh ini melalui dua endpoint: `GET /v1/compliance/apps/sessions/remote` mencantumkan metadata sesi, dan `GET /v1/compliance/apps/sessions/remote/{session_id}/messages` mengembalikan transkrip satu sesi. Keduanya memerlukan cakupan `read:compliance_user_data`, dan keduanya dihitung terhadap batas laju Compliance API bersama ditambah anggaran permintaan kedua yang khusus untuk endpoint ini; lihat [429 Too Many Requests](https://platform.claude.com/docs/id/manage-claude/compliance-errors#429-too-many-requests).
 
-Endpoint list secara default menggunakan cakupan seluruh organisasi: hilangkan `organization_ids[]` untuk menyertakan setiap organisasi claude.ai yang dapat dibaca oleh kunci Anda, atau berikan hingga 500 nilai untuk mempersempit cakupan. Untuk membatasi daftar ke pengguna tertentu, berikan 1–10 nilai `user_ids[]` (dapatkan ID dari [Daftar pengguna organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#list-organization-users)); filter ini mencocokkan pengguna pemilik sesi, sehingga sesi milik agen, termasuk sesi Claude Tag milik agen, dikecualikan setiap kali `user_ids[]` ditetapkan. Batasi hasil berdasarkan waktu dengan parameter rentang `created_at` (`gte`, `gt`, `lt`, `lte`, dalam format RFC 3339). Tidak ada filter `updated_at`. Permintaan berikut mencantumkan sesi yang dibuat sejak tanggal tertentu.
+Endpoint list secara default menggunakan cakupan seluruh organisasi: hilangkan `organization_ids[]` untuk menyertakan setiap organisasi claude.ai yang dapat dibaca oleh kunci Anda, atau berikan hingga 500 nilai untuk mempersempit cakupan. Sebagai gantinya, untuk membatasi daftar ke pengguna tertentu, berikan 1–10 nilai `user_ids[]`. Dapatkan ID dari [Daftar pengguna organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#list-organization-users). Filter ini mencocokkan pengguna pemilik sesi, sehingga sesi milik agen, termasuk sesi Claude Tag milik agen, dikecualikan setiap kali `user_ids[]` ditetapkan. Batasi hasil berdasarkan waktu dengan parameter rentang `created_at` (`gte`, `gt`, `lt`, `lte`, dalam format RFC 3339). Tidak ada filter `updated_at` atau `scheduled_task_id`. Permintaan berikut mencantumkan sesi yang dibuat sejak tanggal tertentu.
 
 ```bash cURL
 curl --fail-with-body -sS -G \
@@ -360,7 +360,8 @@ curl --fail-with-body -sS -G \
       "created_at": "2026-07-01T17:04:05Z",
       "updated_at": "2026-07-01T18:00:41Z",
       "product_surface": "cowork_remote",
-      "claude_project_id": "claude_proj_01KGp4eZNug9ri4kE35RSppq"
+      "claude_project_id": "claude_proj_01KGp4eZNug9ri4kE35RSppq",
+      "scheduled_task_id": null
     },
     {
       "id": "cse_01TkNpRsUvWxYzAbCdEfGhJ4",
@@ -375,7 +376,8 @@ curl --fail-with-body -sS -G \
       "created_at": "2026-06-28T09:15:22Z",
       "updated_at": "2026-06-28T09:47:10Z",
       "product_surface": "cowork_remote",
-      "claude_project_id": null
+      "claude_project_id": null,
+      "scheduled_task_id": "trig_01HnRsTuVwXyZaBcDeFgHjK7"
     }
   ],
   "next_page": "page_AAEfMk93cXpYdGxrZXk"
@@ -386,9 +388,11 @@ Hasil diurutkan dalam urutan kronologis terbalik (terbaru terlebih dahulu) berda
 
 Sebuah sesi dimiliki oleh pengguna atau agen, tidak pernah keduanya. Untuk sesi milik pengguna, `user` memuat ID dan alamat email pemilik (`email_address` bernilai `null` ketika pengguna tidak lagi menjadi anggota organisasi yang dapat dibaca oleh kunci Anda) dan `agent_id` bernilai `null`. Untuk sesi milik agen (misalnya, sesi Claude Tag yang dimulai oleh mention di Slack), `user` bernilai `null` dan `agent_id` memuat ID agen (awalan `cagt_`). Pada sesi tersebut, `started_by_user` mengidentifikasi manusia yang memulai sesi jika tercatat, sehingga nilainya dapat `null` pada sesi Claude Tag. Pada sesi milik pengguna, `started_by_user` bernilai `null`.
 
-Setiap eksekusi tugas terjadwal Cowork di cloud berlangsung dalam sesi yang memiliki pemilik yang sama dengan tugas tersebut. Ketika pengguna membuat tugas di Cowork, sesi-sesi tersebut dimiliki oleh pengguna: `user` mengidentifikasi pengguna tersebut, dan `agent_id` serta `started_by_user` bernilai `null`. Filter `user_ids[]` yang menyebutkan pengguna tersebut mencocokkan sesi-sesi ini. Sebuah eksekusi dapat memulai sesi baru atau melanjutkan sesi yang sudah ada. Ketika eksekusi melanjutkan sesi yang sudah ada, `created_at` sesi tersebut adalah waktu sesi dimulai, bukan waktu eksekusi berlangsung. Tidak ada field sesi yang menandai sesi sebagai eksekusi terjadwal atau memuat nama atau jadwal tugas.
+Setiap eksekusi tugas terjadwal Cowork di cloud berlangsung dalam sesi yang memiliki pemilik yang sama dengan tugas tersebut. Ketika pengguna membuat tugas di Cowork, sesi-sesi tersebut dimiliki oleh pengguna: `user` mengidentifikasi pengguna tersebut, dan `agent_id` serta `started_by_user` bernilai `null`. Filter `user_ids[]` yang menyebutkan pengguna tersebut mencocokkan sesi-sesi ini. Sebuah eksekusi dapat memulai sesi baru atau melanjutkan sesi yang sudah ada. Ketika eksekusi melanjutkan sesi yang sudah ada, `created_at` sesi tersebut adalah waktu sesi dimulai, bukan waktu eksekusi berlangsung.
 
-`claude_project_id` adalah ID [proyek](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#retrieve-projects-and-attachments) claude.ai tempat sesi tersebut berada (awalan `claude_proj_` atau, dalam pengalaman Projects baru, `chan_`), atau `null` ketika sesi tidak berada dalam proyek.
+`scheduled_task_id` (awalan `trig_`) adalah ID tugas yang eksekusinya memulai sesi tersebut; tugas tersebut mungkin sudah tidak ada lagi. Nilainya `null` ketika tidak ada tugas yang tercatat, meskipun ada tugas yang memulai sesi tersebut atau dijalankan di dalamnya. Eksekusi yang melanjutkan sesi yang sudah ada tidak mengubah `scheduled_task_id` sesi tersebut. Tidak ada field sesi yang memuat nama atau jadwal tugas.
+
+`claude_project_id` adalah ID [proyek claude.ai](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#retrieve-projects-and-attachments) tempat sesi tersebut berada (awalan `claude_proj_` atau, dalam pengalaman Projects baru, `chan_`), atau `null` ketika sesi tidak berada dalam proyek.
 
 `status` adalah salah satu dari `pending`, `active`, `paused`, `archived`, atau `failed`. Sebuah sesi berstatus `pending` selama sedang disiapkan; sesi `pending` belum memiliki transkrip, dan endpoint messages mengembalikan 404 untuknya hingga penyiapan selesai. Sesi yang telah dihapus tidak pernah dikembalikan.
 
@@ -433,7 +437,8 @@ curl --fail-with-body -sS -G \
       "created_at": "2026-12-01T16:20:11Z",
       "updated_at": "2026-12-01T16:42:57Z",
       "product_surface": "claude_projects",
-      "claude_project_id": "chan_01Hq7ZkXw3Tn5vB8mRc2LdPy"
+      "claude_project_id": "chan_01Hq7ZkXw3Tn5vB8mRc2LdPy",
+      "scheduled_task_id": null
     }
   ],
   "next_page": null
@@ -445,6 +450,8 @@ Filter ini mengembalikan eksekusi tugas terjadwal yang berlangsung di percakapan
 ### Mengambil transkrip sesi jarak jauh
 
 Endpoint messages mengembalikan transkrip sesi: prompt pengguna, respons asisten, serta panggilan alat dan hasilnya. Blok thinking dan gambar tidak disertakan. Untuk ringkasan cakupan, lihat [FAQ Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-faq#data-coverage-and-retention); untuk tabel yang membandingkan sesi jarak jauh dengan sesi lokal dan logging OpenTelemetry Cowork, lihat [Keluarga endpoint dan cakupan](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#endpoint-families-and-coverage).
+
+Transkrip tidak menyertakan setiap pesan yang diterima Claude, dan tidak setiap pesan `user` berasal dari seseorang. Lihat [Apa yang tidak disertakan dalam transkrip sesi jarak jauh](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#remote-transcript-gaps).
 
 ```bash cURL
 curl --fail-with-body -sS \
@@ -468,7 +475,8 @@ curl --fail-with-body -sS \
     "created_at": "2026-07-01T17:04:05Z",
     "updated_at": "2026-07-01T18:00:41Z",
     "product_surface": "cowork_remote",
-    "claude_project_id": null
+    "claude_project_id": null,
+    "scheduled_task_id": null
   },
   "data": [
     {
@@ -504,7 +512,7 @@ curl --fail-with-body -sS \
 }
 ```
 
-Respons menyematkan envelope `session` di samping array `data` yang dipaginasi. Pada endpoint ini envelope selalu memiliki `user.email_address`, `started_by_user`, dan `claude_project_id` bernilai `null`; dapatkan nilai-nilai tersebut dari endpoint list sebagai gantinya.
+Respons menyematkan envelope `session` di samping array `data` yang dipaginasi. Pada endpoint ini, envelope selalu memiliki `user.email_address`, `started_by_user`, dan `claude_project_id` bernilai `null`; dapatkan nilai-nilai tersebut dari endpoint list sebagai gantinya. `scheduled_task_id` pada envelope memiliki nilai yang sama seperti pada endpoint list.
 
 Pesan dikembalikan dari yang terlama lebih dulu secara default; teruskan `order=desc` untuk membalik urutan. Paginasi menggunakan skema `page`/`next_page` yang sama dengan endpoint list, dengan `limit` default 100 dan maks 1.000. Sebuah halaman dapat berakhir lebih awal ketika respons mencapai batas ukurannya, sehingga halaman dengan pesan kurang dari `limit` tidak berarti Anda telah mencapai akhir; teruslah melakukan paginasi hingga `next_page` bernilai `null`.
 
@@ -513,6 +521,16 @@ Setiap pesan memiliki `role` (`user` atau `assistant`) dan array `content` beris
 Dua parameter membatasi berapa banyak byte dari setiap blok alat yang dikembalikan: `tool_use_input_max_bytes` dan `tool_result_max_bytes`, keduanya default 10.000 byte. Teruskan `-1` untuk maksimum server (sekitar 1 MiB untuk setiap string); `0` mengembalikan [400 Bad Request](https://platform.claude.com/docs/id/manage-claude/compliance-errors#400-bad-request). Blok yang terpotong oleh salah satu batas memiliki `"truncated": true`, dan input `tool_use` yang terpotong bukan lagi JSON yang valid, jadi parse input alat hanya dari blok yang tidak terpotong (atau naikkan batasnya dan ambil ulang).
 
 Endpoint messages mengembalikan [404 Not Found](https://platform.claude.com/docs/id/manage-claude/compliance-errors#404-not-found) untuk sesi `pending`, sesi yang tidak ada atau telah dihapus, dan sesi di organisasi yang tidak dapat dibaca kunci Anda.
+
+### Apa yang tidak disertakan dalam transkrip sesi jarak jauh
+
+Di Claude Tag, pesan dari sesi Claude lain dan postingan Slack dari bot lain dapat mencapai sesi di luar giliran seseorang. Sebagian besar dikembalikan sebagai pesan `user` dengan objek `delivery` yang menyatakan bagaimana masing-masing pesan tiba dan, jika tercatat, siapa pengirimnya.
+
+Transkrip memiliki batasan berikut:
+
+* Tidak setiap pesan `user` berasal dari seseorang, bahkan ketika pesan tersebut tidak memiliki objek `delivery`. Postingan yang dibuat aplikasi melalui akun Slack seseorang dapat muncul sebagai pesan `user`. Begitu pula jawaban Claude dari sesi milik orang tersebut.
+* Beberapa pesan `user` menyertakan teks yang ditulis oleh server Anthropic untuk Claude.
+* Claude tidak menerima setiap postingan Slack, jadi simpan riwayat Slack Anda jika Anda memerlukan setiap postingan.
 
 ## Retensi dan penghapusan
 

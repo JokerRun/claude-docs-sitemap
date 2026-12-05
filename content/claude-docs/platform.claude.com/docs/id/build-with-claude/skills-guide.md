@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/skills-guide
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 7f4d96f5999c3e9f89d0e15ac43b1f2574079cb3b595176787cee7c7cf7f394c
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: e60b9e7f063dabd444b7214084d29588e3b6f984cea7acc65e3c41820a0d4f0c
 ---
 
 ---
@@ -730,7 +730,7 @@ Untuk menyediakan file input yang akan dikerjakan oleh Skills, [unggah file ters
 <CodeGroup>
   ```bash cURL
   # Dapatkan metadata file
-  curl "https://api.anthropic.com/v1/files/$FILE_ID" \
+  curl "https://api.anthropic.com/v1/files/file_011CNha8iCJcU1wXNR6q4V8w" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21"
 
@@ -740,7 +740,7 @@ Untuk menyediakan file input yang akan dikerjakan oleh Skills, [unggah file ters
     -H "anthropic-version: 2026-10-21"
 
   # Hapus file
-  curl -X DELETE "https://api.anthropic.com/v1/files/$FILE_ID" \
+  curl -X DELETE "https://api.anthropic.com/v1/files/file_011CNha8iCJcU1wXNR6q4V8w" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21"
   ```

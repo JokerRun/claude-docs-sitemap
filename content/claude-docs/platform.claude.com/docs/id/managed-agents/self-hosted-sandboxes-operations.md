@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-operations
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 6bcc1a1df8702565599d1abf365e8029e0a8678d5dab8b1b774786be6c2692e1
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 1376acabf6ffe3022a71e5ae82fd5e232c410738ddc796c1de3a4033123825b4
 ---
 
 ---
@@ -191,7 +191,7 @@ Untuk kredensial yang menggantikan kunci API organisasi dan kunci lingkungan di 
 
 Gunakan `POST /v1/environments/{environment_id}/work/{work_id}/stop` (python, typescript, ruby: `client.beta.environments.work.stop()`; go, csharp: `client.Beta.Environments.Work.Stop()`; java: `client.beta().environments().work().stop()`; php: `$client->beta->environments->work->stop()`; cli: `ant beta:environments:work stop`) untuk meminta worker yang menangani sesi tertentu agar mematikannya.
 
-Secara default, item pekerjaan berpindah ke `stopping`. Worker mendeteksi hal ini pada heartbeat lease berikutnya, membatalkan panggilan alat sesi yang sedang berjalan, dan mengonfirmasi penghentian. Item pekerjaan kemudian menjadi `stopped`. Worker SDK Python justru membiarkan panggilan alat yang sedang berjalan selesai terlebih dahulu, yang dapat memakan waktu hingga 2,5 menit.
+Secara default, item pekerjaan berpindah ke `stopping`. Worker mendeteksi hal ini pada heartbeat lease berikutnya, membatalkan panggilan alat sesi yang sedang berjalan, dan mengonfirmasi penghentian. Item pekerjaan kemudian menjadi `stopped`. Worker SDK Python tidak dapat membatalkan alat kustom sinkron (alat yang didefinisikan dengan `@beta_tool`). Worker tersebut terlebih dahulu menunggu hingga total 150 detik agar panggilan ke alat semacam itu selesai. Kemudian, worker membiarkan alat yang belum selesai tetap berjalan dan mengirimkan hasil error untuk panggilannya.
 
 Berikan `force: true` (python: `force=True`; csharp: `Force = true`; go: `BetaSelfHostedWorkStopRequest: anthropic.BetaSelfHostedWorkStopRequestParam{Force: anthropic.Bool(true)}`; java: `.force(true)`; cli: `--force`) untuk menandai item pekerjaan sebagai `stopped` secara langsung alih-alih menunggu konfirmasi dari worker. Penghentian paksa tidak membuat panggilan alat yang sedang berjalan berakhir lebih cepat, karena worker tetap mendeteksi penghentian pada heartbeat berikutnya.
 
@@ -390,6 +390,6 @@ Tanpa timeout pada klien MCP, panggilan yang macet ke [server MCP yang dibungkus
 
 | SDK | Pengaman terakhir | Terpicu setelah |
 | ----- | ----- | ----- |
-| Python | Batas panggilan alat milik worker itu sendiri | Sekitar 2,5 menit |
+| Python | Batas panggilan alat milik worker | 325 detik |
 | TypeScript | Timeout permintaan default dari MCP SDK | Sekitar satu menit |
-| Go | Worker membatalkan panggilan alat yang melampaui batas default-nya | 120 detik |
+| Go | Batas panggilan alat milik worker | 325 detik |

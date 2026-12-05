@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: a905814854359493cbe4569571a277639c4012263248cab35e6557d6deee579e
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: c3115ba1e1cc62fad15fb3825a795537781e8d2ea6434b407e69184600edb790
 ---
 
 ---
@@ -399,7 +399,11 @@ Aturan ini berlaku untuk kredensial yang membuat atau mengelola profil pengguna.
 
 ### Jika workspace memiliki profil pengguna yang dilampirkan
 
-Setelah workspace memiliki profil pengguna yang dilampirkan, setiap permintaan inferensi melalui workspace tersebut harus membawa ID profil pengguna tersebut. API menolak permintaan dengan ID lain atau tanpa ID. Anda melampirkan profil pengguna dengan menetapkan `user_profile_id` di [Buat Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/create) atau [Perbarui Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/update). Hanya penghapusan profil pengguna yang dapat melepas lampiran tersebut.
+Setelah workspace memiliki profil pengguna yang dilampirkan, setiap permintaan inferensi melalui workspace tersebut harus membawa ID profil pengguna tersebut. API menolak permintaan dengan ID lain atau tanpa ID.
+
+Untuk [menghapus profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#delete-a-profile), Anda harus mengarsipkan workspace terlebih dahulu, dan pengarsipan tidak dapat dibatalkan. Lihat [Jika profil pengguna dilampirkan ke sebuah workspace](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#if-the-user-profile-is-attached-to-a-workspace).
+
+Anda melampirkan profil pengguna dengan menetapkan `user_profile_id` di [Buat Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/create) atau [Perbarui Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/update).
 
 ### Jika permintaan mengembalikan `400`
 

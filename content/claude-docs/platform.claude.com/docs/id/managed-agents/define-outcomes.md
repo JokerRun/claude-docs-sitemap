@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/define-outcomes
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: ed1368864312aa278b17e946f7de77ea5919719f7805623580791de43d1503da
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 0a0777dd28196cda209607df4f752cedbfccbb2100e4ad65e60dc0c54865f89f
 ---
 
 ---
@@ -94,7 +94,6 @@ Teruskan rubrik sebagai teks inline pada `user.define_outcome` (lihat [Membuat s
   curl -fsSL https://api.anthropic.com/v1/files \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: managed-agents-2026-04-01" \
     -F file=@/tmp/rubric.md
   ```
 
@@ -322,7 +321,7 @@ Contoh berikut membuat [sesi](https://platform.claude.com/docs/id/managed-agents
 
 <CodeGroup>
   ```bash cURL
-  # Membuat sesi
+  # Buat sesi
   curl -fsSL https://api.anthropic.com/v1/sessions \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -335,6 +334,9 @@ Contoh berikut membuat [sesi](https://platform.claude.com/docs/id/managed-agents
 
   # Definisikan hasil: SESSION_ID adalah ID dari respons pembuatan
   # Agen mulai bekerja saat menerima event
+  # Untuk rubrik yang diunggah, atur type ke file di objek rubric, dan ganti field content-nya
+  # dengan field file_id yang berisi ID dari respons unggahan.
+  # max_iterations bersifat opsional. Default-nya 3 dan maksimumnya 20.
   curl -fsSL "https://api.anthropic.com/v1/sessions/$SESSION_ID/events" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -349,8 +351,6 @@ Contoh berikut membuat [sesi](https://platform.claude.com/docs/id/managed-agents
         }
       ]
     }'
-  # atau: "rubric": {"type": "file", "file_id": "'"$RUBRIC_ID"'"}
-  # "max_iterations" bersifat opsional; default 3, maksimum 20
   ```
 
   ```bash CLI
@@ -725,7 +725,7 @@ Agen menulis file output ke `/mnt/session/outputs/` di dalam sandbox. Untuk meng
 
 <CodeGroup>
   ```bash cURL
-  # Mencantumkan file yang dihasilkan oleh sesi ini
+  # Daftar file yang dihasilkan oleh sesi ini
   # Pemfilteran scope_id memerlukan beta managed-agents
   curl -fsSL "https://api.anthropic.com/v1/files?scope_id=$SESSION_ID" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
@@ -736,7 +736,6 @@ Agen menulis file output ke `/mnt/session/outputs/` di dalam sandbox. Untuk meng
   curl -fsSL "https://api.anthropic.com/v1/files/$FILE_ID/content" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: managed-agents-2026-04-01" \
     -o /tmp/output.txt
   ```
 

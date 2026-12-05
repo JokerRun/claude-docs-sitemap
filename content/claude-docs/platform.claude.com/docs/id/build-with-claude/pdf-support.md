@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/pdf-support
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 5e7354db5d2efff057de82763d60fca65a5b80984354476094dd2271d94f5343
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 697c6016236aa5f20a040cc023042ad75608dabe5e44b84ef956a5e4ba317c1f
 ---
 
 ---
@@ -629,12 +629,16 @@ Kirimkan PDF sebagai data yang dienkode base64 dalam permintaan itu sendiri. Seb
   ```
 
   ```php PHP
+  use Anthropic\Client;
+  use Anthropic\Messages\Model;
+  use GuzzleHttp\Client as GuzzleClient;
+
   $client = new Client();
 
   // Pertama, muat dan enkode PDF
   $pdf_url = 'https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf';
-  $pdf_bytes = file_get_contents($pdf_url)
-      ?: throw new \RuntimeException('Could not fetch the PDF.');
+  // Memerlukan Guzzle: composer require guzzlehttp/guzzle
+  $pdf_bytes = (new GuzzleClient())->get($pdf_url)->getBody()->getContents();
   $pdf_data = base64_encode($pdf_bytes);
 
   // Alternatif: Muat dari file lokal
@@ -675,7 +679,7 @@ Kirimkan PDF sebagai data yang dienkode base64 dalam permintaan itu sendiri. Seb
 
   # Pertama, muat dan enkode PDF
   pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf"
-  pdf_bytes = URI.open(pdf_url, "rb", &:read)
+  pdf_bytes = URI.parse(pdf_url).open("rb", &:read)
   pdf_data = [pdf_bytes].pack("m0") # Encode as base64 without newlines
 
   # Alternatif: Muat dari file lokal
@@ -1317,12 +1321,16 @@ Cache PDF dengan [caching prompt](https://platform.claude.com/docs/id/build-with
   ```
 
   ```php PHP
+  use Anthropic\Client;
+  use Anthropic\Messages\Model;
+  use GuzzleHttp\Client as GuzzleClient;
+
   $client = new Client();
 
   // Muat dan enkode PDF
   $pdf_url = 'https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf';
-  $pdf_bytes = file_get_contents($pdf_url)
-      ?: throw new \RuntimeException('Could not fetch the PDF.');
+  // Memerlukan Guzzle: composer require guzzlehttp/guzzle
+  $pdf_bytes = (new GuzzleClient())->get($pdf_url)->getBody()->getContents();
   $pdf_data = base64_encode($pdf_bytes);
 
   $message = $client->messages->create(
@@ -1358,7 +1366,7 @@ Cache PDF dengan [caching prompt](https://platform.claude.com/docs/id/build-with
 
   # Muat dan enkode PDF
   pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf"
-  pdf_bytes = URI.open(pdf_url, "rb", &:read)
+  pdf_bytes = URI.parse(pdf_url).open("rb", &:read)
   pdf_data = [pdf_bytes].pack("m0") # Encode as base64 without newlines
 
   anthropic = Anthropic::Client.new
@@ -1839,12 +1847,16 @@ Gunakan [Message Batches API](https://platform.claude.com/docs/id/build-with-cla
   ```
 
   ```php PHP
+  use Anthropic\Client;
+  use Anthropic\Messages\Model;
+  use GuzzleHttp\Client as GuzzleClient;
+
   $client = new Client();
 
   // Muat dan enkode PDF
   $pdf_url = 'https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf';
-  $pdf_bytes = file_get_contents($pdf_url)
-      ?: throw new \RuntimeException('Could not fetch the PDF.');
+  // Memerlukan Guzzle: composer require guzzlehttp/guzzle
+  $pdf_bytes = (new GuzzleClient())->get($pdf_url)->getBody()->getContents();
   $pdf_data = base64_encode($pdf_bytes);
 
   $batch = $client->messages->batches->create(
@@ -1910,9 +1922,9 @@ Gunakan [Message Batches API](https://platform.claude.com/docs/id/build-with-cla
   ```ruby Ruby
   require "open-uri"
 
-  # Muat dan enkode PDF
+  # Muat dan encode PDF
   pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf"
-  pdf_bytes = URI.open(pdf_url, "rb", &:read)
+  pdf_bytes = URI.parse(pdf_url).open("rb", &:read)
   pdf_data = [pdf_bytes].pack("m0") # Encode as base64 without newlines
 
   anthropic = Anthropic::Client.new

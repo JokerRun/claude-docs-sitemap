@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/session-operations
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: c9bbed90d665372b87e893931f2608ac532e7dea90506a35a210c25e05d2b495
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: afcca1978e9624e0a2fbe8b14c2d81d05f4e1c3215dd475bb7a10c0e927b0254
 ---
 
 ---
@@ -305,8 +305,8 @@ Kursor `page` bersifat opaque dan mengodekan `order` dari permintaan yang mengha
   ```
 
   ```bash CLI
-  # --format raw mengembalikan satu amplop halaman dengan kursor prev_page dan
-  # next_page-nya; output default melakukan paginasi otomatis dan hanya mengeluarkan sesi.
+  # --format raw mengembalikan satu envelope halaman beserta kursor prev_page dan next_page.
+  # Output default melakukan paginasi otomatis dan hanya menampilkan sesi.
   ant beta:sessions list --agent-id "$AGENT_ID" --limit 1 --format raw
   # Teruskan next_page kembali sebagai --page untuk mengambil halaman berikutnya, atau prev_page untuk kembali.
   ```

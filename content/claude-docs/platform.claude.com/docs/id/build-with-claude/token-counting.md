@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/token-counting
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 08c8a548ac725fff695a2f08786ef5c3c2285115d91b8804b544dd23b9a7d4fd
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 8a75131c1508e95153619f74d86d15108868a0e30bad38091de67a6b86c2fbf6
 ---
 
 ---
@@ -515,8 +515,6 @@ Semua [model aktif](https://platform.claude.com/docs/id/models/overview) menduku
 
 <CodeGroup>
   ```bash cURL
-  #!/bin/sh
-
   IMAGE_BASE64=$(curl -s "https://platform.claude.com/docs/images/vision-example.jpg" | base64 | tr -d '\n')
 
   curl https://api.anthropic.com/v1/messages/count_tokens \

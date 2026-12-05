@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/observability
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: cb7b437966611cd69acd320efcb75743bfac041f1a4622a2ca19876951fc7aa4
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 4a2bff3d2cb551c7da8651112b18c570fcd7cb3ae471e97772f7f0d397fed43b
 ---
 
 > ## Documentation Index
@@ -67,7 +67,7 @@ OTEL_ENV = {
     "OTEL_LOGS_EXPORTER": "otlp",
     # Standard OTLP transport configuration.
     "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
-    "OTEL_EXPORTER_OTLP_ENDPOINT": "http://collector.example.com:4318",
+    "OTEL_EXPORTER_OTLP_ENDPOINT": "https://collector.example.com:4318",
     "OTEL_EXPORTER_OTLP_HEADERS": "Authorization=Bearer your-token",
 }
 
@@ -96,7 +96,7 @@ const otelEnv = {
   OTEL_LOGS_EXPORTER: "otlp",
   // Standard OTLP transport configuration.
   OTEL_EXPORTER_OTLP_PROTOCOL: "http/protobuf",
-  OTEL_EXPORTER_OTLP_ENDPOINT: "http://collector.example.com:4318",
+  OTEL_EXPORTER_OTLP_ENDPOINT: "https://collector.example.com:4318",
   OTEL_EXPORTER_OTLP_HEADERS: "Authorization=Bearer your-token",
 };
 

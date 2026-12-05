@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/compliance-faq
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: cf620bfaa1b4865b97cbe0dd83397a8fefc05b6628faa7775354b6800b606edd
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: d6aebb4773d1062e1633a3b533ea7606938d446488488e0cc4ac865814665734
 ---
 
 ---
@@ -115,6 +115,8 @@ description: Answers to common questions about Compliance API access, scopes, re
     | Thinking blocks | No. | No. |
     | Images and other non-text content | No; each image, PDF, or other binary or structured block appears as a placeholder `text` block (for example, `[image content not shown]`) with `truncated` set to `true`. Raw file bytes are never returned. | No; non-text blocks are omitted, and raw file bytes are never returned. |
     | Token usage, cost, and latency | No; token usage and cost are available through the [Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api). | No; token usage and cost are available through the [Claude Enterprise Analytics API](https://platform.claude.com/docs/en/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api). |
+
+    Remote session transcripts do not include every message that Claude received, and not every `user` message is from a person. See [What remote session transcripts leave out](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#remote-transcript-gaps).
 
     See [Sessions on users’ machines](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#retrieve-local-sessions) and [Sessions in the cloud](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#retrieve-remote-sessions) for the endpoints and parameters.
   </Accordion>

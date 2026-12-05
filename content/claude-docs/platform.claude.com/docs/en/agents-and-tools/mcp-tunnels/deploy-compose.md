@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/deploy-compose
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: be974a28aa3c3237545078e28e6982077b060ec517aaffce519216705c385ce6
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 72aec6a020d8bae3cf83099a19e83023aaab556130385bc4958231758bbca815
 ---
 
 ---
@@ -41,9 +41,9 @@ If you don’t have an MCP server available for testing, use this minimal one:
 ```bash
 mkdir -p mcp-tunnel
 cat > mcp-tunnel/hello_server.py <<'EOF'
-from mcp.server.fastmcp import FastMCP
+from mcp.server import MCPServer
 
-mcp = FastMCP("hello-server", host="0.0.0.0", port=9000)
+mcp = MCPServer("hello-server")
 
 
 @mcp.tool()
@@ -53,7 +53,7 @@ def hello(name: str = "world") -> str:
 
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http")
+    mcp.run(transport="streamable-http", host="0.0.0.0", port=9000, stateless_http=True)
 EOF
 ```
 

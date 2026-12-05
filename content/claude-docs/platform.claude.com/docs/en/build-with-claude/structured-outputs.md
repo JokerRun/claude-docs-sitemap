@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 480c97f5799fd0549689027e519e3691875f3f43852c85ceb81ae8cc66336c7d
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 824f19ffdba42ee48ee3505c860999ff385151f349b25bbd6c4ab3437851b533
 ---
 
 ---
@@ -913,7 +913,10 @@ To use a JSON schema from a file, an OpenAPI spec, or code that builds it at run
       messages: [
         {
           role: "user",
-          content: "Extract contact info: John Smith, john@example.com, interested in the Pro plan"
+          content:
+            "Extract the key information from this email: " +
+            "John Smith (john@example.com) is interested in our Enterprise plan " +
+            "and wants to schedule a demo for next Tuesday at 2pm."
         }
       ],
       output_config: {
@@ -922,15 +925,17 @@ To use a JSON schema from a file, an OpenAPI spec, or code that builds it at run
           properties: {
             name: { type: "string" },
             email: { type: "string" },
-            planInterest: { type: "string" }
+            plan_interest: { type: "string" },
+            demo_requested: { type: "boolean" }
           },
-          required: ["name", "email", "planInterest"],
+          required: ["name", "email", "plan_interest", "demo_requested"],
           additionalProperties: false
         } as const)
       }
     });
 
-    // response.parsed_output is typed as { name: string; email: string; planInterest: string } | null
+    // response.parsed_output is typed as
+    // { name: string; email: string; plan_interest: string; demo_requested: boolean } | null
     console.log(response.parsed_output);
     ```
 
@@ -941,7 +946,12 @@ To use a JSON schema from a file, an OpenAPI spec, or code that builds it at run
     The previous example outputs:
 
     ```text Output wrap
-    { name: 'John Smith', email: 'john@example.com', planInterest: 'Pro' }
+    {
+      name: 'John Smith',
+      email: 'john@example.com',
+      plan_interest: 'Enterprise',
+      demo_requested: true
+    }
     ```
   </Tab>
 
@@ -1073,14 +1083,17 @@ To use a JSON schema from a file, an OpenAPI spec, or code that builds it at run
     void main() throws Exception {
         AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
+        Map<String, Object> properties = new LinkedHashMap<>();
+        properties.put("name", Map.of("type", "string"));
+        properties.put("email", Map.of("type", "string"));
+        properties.put("plan_interest", Map.of("type", "string"));
+        properties.put("demo_requested", Map.of("type", "boolean"));
+
         JsonOutputFormat.Schema schema = JsonOutputFormat.Schema.builder()
             .putAdditionalProperty("type", JsonValue.from("object"))
-            .putAdditionalProperty("properties", JsonValue.from(Map.of(
-                "name", Map.of("type", "string"),
-                "email", Map.of("type", "string"),
-                "plan_interest", Map.of("type", "string"))))
+            .putAdditionalProperty("properties", JsonValue.from(properties))
             .putAdditionalProperty("required", JsonValue.from(
-                List.of("name", "email", "plan_interest")))
+                List.of("name", "email", "plan_interest", "demo_requested")))
             .putAdditionalProperty("additionalProperties", JsonValue.from(false))
             .build();
 
@@ -1094,8 +1107,9 @@ To use a JSON schema from a file, an OpenAPI spec, or code that builds it at run
             .model(Model.CLAUDE_OPUS_5_5)
             .maxTokens(1024)
             .outputConfig(outputConfig)
-            .addUserMessage(
-                "John Smith (john@example.com) is interested in our Enterprise plan.")
+            .addUserMessage("Extract the key information from this email: "
+                + "John Smith (john@example.com) is interested in our Enterprise plan "
+                + "and wants to schedule a demo for next Tuesday at 2pm.")
             .build();
 
         String json = client.messages().create(createParams).content().stream()
@@ -1112,7 +1126,7 @@ To use a JSON schema from a file, an OpenAPI spec, or code that builds it at run
     The previous example outputs:
 
     ```json Output
-    {"name":"John Smith","email":"john@example.com","plan_interest":"Enterprise"}
+    {"name":"John Smith","email":"john@example.com","plan_interest":"Enterprise","demo_requested":true}
     ```
 
     For a more extensive example that builds a nested schema with arrays and descriptions, see [`StructuredOutputsRawExample.java`](https://github.com/anthropics/anthropic-sdk-java/blob/main/anthropic-java-example/src/main/java/com/anthropic/example/StructuredOutputsRawExample.java) in the SDK repository.
@@ -1131,7 +1145,8 @@ To use a JSON schema from a file, an OpenAPI spec, or code that builds it at run
             [
                 'role' => 'user',
                 'content' => 'Extract the key information from this email: '
-                    . 'John Smith (john@example.com) is interested in our Enterprise plan.',
+                    . 'John Smith (john@example.com) is interested in our Enterprise plan '
+                    . 'and wants to schedule a demo for next Tuesday at 2pm.',
             ],
         ],
         model: 'claude-opus-5-5',
@@ -1141,8 +1156,9 @@ To use a JSON schema from a file, an OpenAPI spec, or code that builds it at run
                 'name' => ['type' => 'string'],
                 'email' => ['type' => 'string'],
                 'plan_interest' => ['type' => 'string'],
+                'demo_requested' => ['type' => 'boolean'],
             ],
-            'required' => ['name', 'email', 'plan_interest'],
+            'required' => ['name', 'email', 'plan_interest', 'demo_requested'],
             'additionalProperties' => false,
         ])),
     );
@@ -1158,13 +1174,15 @@ To use a JSON schema from a file, an OpenAPI spec, or code that builds it at run
     The previous example outputs:
 
     ```text Output wrap
-    array(3) {
+    array(4) {
       ["name"]=>
       string(10) "John Smith"
       ["email"]=>
       string(16) "john@example.com"
       ["plan_interest"]=>
       string(10) "Enterprise"
+      ["demo_requested"]=>
+      bool(true)
     }
     ```
   </Tab>
@@ -2452,6 +2470,7 @@ When combined, Claude can call tools with guaranteed-valid parameters AND return
       "tools": [
         {
           "name": "search_flights",
+          "description": "Search for available flights to a destination on a specific date",
           "strict": true,
           "input_schema": {
             "type": "object",
@@ -2492,6 +2511,7 @@ When combined, Claude can call tools with guaranteed-valid parameters AND return
   # Strict tool use: guaranteed tool parameters
   tools:
     - name: search_flights
+      description: Search for available flights to a destination on a specific date
       strict: true
       input_schema:
         type: object
@@ -2537,6 +2557,7 @@ When combined, Claude can call tools with guaranteed-valid parameters AND return
       tools=[
           {
               "name": "search_flights",
+              "description": "Search for available flights to a destination on a specific date",
               "strict": True,
               "input_schema": {
                   "type": "object",
@@ -2641,6 +2662,7 @@ When combined, Claude can call tools with guaranteed-valid parameters AND return
           new Tool
           {
               Name = "search_flights",
+              Description = "Search for available flights to a destination on a specific date",
               Strict = true,
               InputSchema = new InputSchema(new Dictionary<string, JsonElement>
               {
@@ -2686,8 +2708,9 @@ When combined, Claude can call tools with guaranteed-valid parameters AND return
   	// Strict tool use: guaranteed tool parameters
   	Tools: []anthropic.ToolUnionParam{
   		{OfTool: &anthropic.ToolParam{
-  			Name:   "search_flights",
-  			Strict: anthropic.Bool(true),
+  			Name:        "search_flights",
+  			Description: anthropic.String("Search for available flights to a destination on a specific date"),
+  			Strict:      anthropic.Bool(true),
   			InputSchema: anthropic.ToolInputSchemaParam{
   				Properties: map[string]any{
   					"destination": map[string]any{"type": "string"},
@@ -2778,6 +2801,7 @@ When combined, Claude can call tools with guaranteed-valid parameters AND return
       tools: [
           [
               'name' => 'search_flights',
+              'description' => 'Search for available flights to a destination on a specific date',
               'strict' => true,
               'input_schema' => [
                   'type' => 'object',
@@ -2829,6 +2853,7 @@ When combined, Claude can call tools with guaranteed-valid parameters AND return
     tools: [
       {
         name: "search_flights",
+        description: "Search for available flights to a destination on a specific date",
         strict: true,
         input_schema: {
           type: "object",

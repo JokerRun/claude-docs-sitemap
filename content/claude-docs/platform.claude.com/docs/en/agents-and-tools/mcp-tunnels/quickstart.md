@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/quickstart
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 19a0c47655291b270adbb0a26eebe572fd547987920efb16fb5bd785f8bc1374
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: bc733a0132be8a031b144b45f05c021890aa9ea98f1a96a41559ff036e4643ab
 ---
 
 ---
@@ -122,9 +122,9 @@ A two-container [tunnel stack](https://platform.claude.com/docs/en/agents-and-to
       <Tab title="macOS / Linux">
         ```bash
         cat > hello_server.py <<'EOF'
-        from mcp.server.fastmcp import FastMCP
+        from mcp.server import MCPServer
 
-        mcp = FastMCP("hello-server", host="0.0.0.0", port=9000)
+        mcp = MCPServer("hello-server")
 
 
         @mcp.tool()
@@ -134,7 +134,7 @@ A two-container [tunnel stack](https://platform.claude.com/docs/en/agents-and-to
 
 
         if __name__ == "__main__":
-            mcp.run(transport="streamable-http")
+            mcp.run(transport="streamable-http", host="0.0.0.0", port=9000, stateless_http=True)
         EOF
         ```
       </Tab>
@@ -142,9 +142,9 @@ A two-container [tunnel stack](https://platform.claude.com/docs/en/agents-and-to
       <Tab title="Windows (PowerShell)">
         ```powershell
         @'
-        from mcp.server.fastmcp import FastMCP
+        from mcp.server import MCPServer
 
-        mcp = FastMCP("hello-server", host="0.0.0.0", port=9000)
+        mcp = MCPServer("hello-server")
 
 
         @mcp.tool()
@@ -154,7 +154,7 @@ A two-container [tunnel stack](https://platform.claude.com/docs/en/agents-and-to
 
 
         if __name__ == "__main__":
-            mcp.run(transport="streamable-http")
+            mcp.run(transport="streamable-http", host="0.0.0.0", port=9000, stateless_http=True)
         '@ | Set-Content -NoNewline -Encoding ascii -Path hello_server.py
         ```
       </Tab>

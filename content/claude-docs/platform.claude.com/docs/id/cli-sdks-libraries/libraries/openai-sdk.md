@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: d28034415e9aad904be94b465951dc13fca189d7779b01708a9987b1c5033af3
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 4a76fe019e24c2c1d886abdae52909fa8e235a2044cc56071d4fae6091f901ca
 ---
 
 ---
@@ -182,7 +182,7 @@ Untuk menggunakan fitur kompatibilitas OpenAI SDK, Anda perlu:
   ```
 
   <CodeGroupItem language="PHP">
-    OpenAI tidak memiliki SDK PHP resmi. Untuk menggunakan Claude dari PHP, gunakan [Anthropic SDK untuk PHP](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/php) sebagai gantinya.
+    OpenAI tidak memiliki SDK PHP resmi. Untuk menggunakan Claude dari PHP, gunakan [PHP SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/php) Anthropic sebagai gantinya.
   </CodeGroupItem>
 
   ```ruby Ruby
@@ -300,7 +300,7 @@ OpenAI SDK tidak memiliki parameter `thinking`, sehingga contoh berikut mengirim
   ```
 
   <CodeGroupItem language="PHP">
-    OpenAI tidak memiliki SDK PHP resmi. Untuk menggunakan Claude dari PHP, gunakan [Anthropic SDK untuk PHP](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/php) sebagai gantinya.
+    OpenAI tidak memiliki SDK PHP resmi. Untuk menggunakan Claude dari PHP, gunakan [PHP SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/php) Anthropic sebagai gantinya.
   </CodeGroupItem>
 
   ```ruby Ruby

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/monitoring-usage
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: fc41d328186872a36b707205fd921de0ceff664e78779a7d529dce2883094ae9
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 1e6a132d35f34e75e508dea74c73c2e59aed0653717a69500c986314ff299383
 ---
 
 > ## Documentation Index
@@ -71,7 +71,7 @@ Example managed settings configuration:
     "OTEL_METRICS_EXPORTER": "otlp",
     "OTEL_LOGS_EXPORTER": "otlp",
     "OTEL_EXPORTER_OTLP_PROTOCOL": "grpc",
-    "OTEL_EXPORTER_OTLP_ENDPOINT": "http://collector.example.com:4317",
+    "OTEL_EXPORTER_OTLP_ENDPOINT": "https://collector.example.com:4317",
     "OTEL_EXPORTER_OTLP_HEADERS": "Authorization=Bearer example-token"
   }
 }

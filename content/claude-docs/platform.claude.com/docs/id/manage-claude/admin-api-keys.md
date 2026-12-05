@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/admin-api-keys
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 0018f933c2b98da8caabd5cf401c4cce42096435e8abedb0f63de054c3424c27
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 32fe2815a779029bcb25f00ce69872621d9a5f91f581cce5357203039e42b58b
 ---
 
 ---
@@ -238,6 +238,12 @@ Saat Anda memilih scope Compliance API di claude.ai, formulir kunci dapat menamp
     Salin secret yang ditampilkan, yang diawali dengan `sk-ant-api01-`, dan simpan di pengelola secret Anda. Secret lengkap hanya ditampilkan satu kali.
   </Step>
 </Steps>
+
+## Membuat kunci untuk organisasi induk
+
+Kunci `read:analytics` di tingkat organisasi induk hanya tersedia dengan Centralized Management, yang masih dalam tahap beta. Organisasi induk juga memerlukan setidaknya satu organisasi dengan paket Claude Enterprise.
+
+Seorang pemilik atau admin organisasi induk membuat kunci di bawah **Identitas dan akses** pada halaman [Kunci API](https://admin.claude.com/api-keys) di admin.claude.com. Klik **Buat kunci**, beri nama kunci, dan pilih scope `read:analytics` untuk [melaporkan penggunaan dan biaya di seluruh organisasi induk](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#report-across-a-parent-organization).
 
 ## Menggunakan kunci atau token akses
 

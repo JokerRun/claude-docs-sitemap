@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-reference
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 3a3b413b3377efe286b0f08a776c6f299336d472fdd34b35e2321fc09159d17c
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: ba4e554da0d3ad509b4298953b59fb2e9720c30081b30f8615fe11d914f80cba
 ---
 
 ---
@@ -136,6 +136,7 @@ SDK Python, TypeScript, dan Go menyediakan tiga helper dengan tingkat kontrol ya
 | ----- | ----- |
 | `tools` (go: `ToolsFunc`) | Factory yang menerima `AgentToolContext` milik sesi dan mengembalikan daftar alat. Default-nya adalah toolset agen standar. |
 | `max_idle` (typescript: `maxIdleMs`; go: `MaxIdle`) | Berapa lama worker menunggu selama sesi dalam keadaan idle sebelum selesai menangani sesi tersebut. Waktu idle dengan [alasan berhenti `requires_action`](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#respond-when-the-session-goes-idle) tidak dihitung. Default-nya 60 detik. Untuk menunggu 5 menit, atur ke `300` (typescript: `300_000`; go: `anthropic.Ptr(5 * time.Minute)`). Untuk menonaktifkan batas ini, atur ke `None` (typescript: `0`; go: `new(time.Duration)`). |
+| `max_concurrent_calls` (typescript: `maxConcurrentCalls`; go: `MaxConcurrentCalls`) | Berapa banyak pemanggilan alat dari sebuah sesi yang dapat berjalan secara bersamaan. Default-nya 1, sehingga pemanggilan berjalan satu per satu. Dengan nilai yang lebih tinggi, pemanggilan dari [thread sesi](https://platform.claude.com/docs/id/managed-agents/session-threads) yang berbeda berjalan secara bersamaan, sehingga alat Anda harus aman untuk dipanggil secara bersamaan. Pemanggilan dari satu thread tetap berjalan satu per satu. Untuk menonaktifkan batas ini, atur ke `None` (typescript: `null`; go: `-1`). |
 | `memory_sync_interval` (typescript: `memorySyncIntervalMs`; go: `MemorySyncInterval`) | Waktu terpendek antara dua sinkronisasi memory store yang terlampir selama sesi berjalan. Worker memeriksa interval ini setelah setiap pemanggilan alat yang berjalan di sandbox Anda, bukan berdasarkan timer. Default-nya 15 detik. Lihat [Interval sinkronisasi](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-memory#sync-interval). |
 | `memory_sync_deletions` (typescript: `memorySyncDeletions`; go: `MemorySyncDeletions`) | Apakah file yang dihapus agen secara lokal juga dihapus dari store. Lihat [Penghapusan](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-memory#deletions). |
 
@@ -317,7 +318,7 @@ Untuk contoh lengkap, lihat [Meluncurkan sandbox dari poller SDK](https://platfo
 
 ### Tool runner sesi
 
-`client.beta.sessions.events.tool_runner()` (typescript: `client.beta.sessions.events.toolRunner()`; go: `client.Beta.Sessions.Events.NewToolRunner()`) menerima daftar alat sebagai `tools` (go: `Tools`). Untuk membangun daftar tersebut, siapkan `AgentToolContext` sendiri dan panggil `beta_agent_toolset_20260401(env)` (typescript: `betaAgentToolset20260401(ctx)`; go: `agenttoolset.BetaAgentToolset20260401(env)`):
+`client.beta.sessions.events.tool_runner()` (typescript: `client.beta.sessions.events.toolRunner()`; go: `client.Beta.Sessions.Events.NewToolRunner()`) menerima opsi [`max_concurrent_calls` (typescript: `maxConcurrentCalls`; go: `MaxConcurrentCalls`)](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-reference#environment-worker) yang sama seperti `EnvironmentWorker`. Helper ini juga menerima daftar alat sebagai `tools` (go: `Tools`). Untuk membangun daftar tersebut, siapkan `AgentToolContext` sendiri dan panggil `beta_agent_toolset_20260401(env)` (typescript: `betaAgentToolset20260401(ctx)`; go: `agenttoolset.BetaAgentToolset20260401(env)`):
 
 <CodeGroup exclude="shell, csharp, java, php, ruby">
   <CodeGroupItem language="cURL">

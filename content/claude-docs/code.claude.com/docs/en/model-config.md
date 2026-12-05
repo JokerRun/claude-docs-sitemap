@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/model-config
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 36a56a7914af2681338bf63cf43cc4dbc8e73d51e0c2abbef968ca070d8c0d03
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: f996d6bebbe1734f154f29c94a9937b6a6d88a79a65df2398cebadac148f2a4f
 ---
 
 > ## Documentation Index
@@ -627,7 +627,7 @@ To see the level set for your session after a fallback, run `/effort status`. To
 
 Fallback can trigger on the first request of a session, before you send anything unusual, because the first request carries workspace context such as your CLAUDE.md content and git status. A repository that contains security or biology material can trip the classifier on that context alone.
 
-To check whether customizations are the trigger, start a session with `claude --safe-mode`, which disables customizations such as CLAUDE.md, skills, MCP servers, and hooks. Git status and directory names are not customizations and are still included.
+To check whether customizations are the trigger, start a session with `claude --safe-mode`, which [disables your customizations](https://code.claude.com/docs/en/debug-your-config.md#test-against-a-clean-configuration), such as CLAUDE.md, skills, MCP servers, and hooks. Git status and directory names are still included.
 
 #### Ask before switching
 

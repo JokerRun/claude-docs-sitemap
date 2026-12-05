@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 818077d3a650e5405d1428d6002e10b79d5cb00c10391a6ffc69cf78899bc847
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: ba89776b50bae9c13aa3d42b9dabb2abc5cf812f8d3ed74b8e42062a146cb526
 ---
 
 ---
@@ -182,7 +182,7 @@ To use the OpenAI SDK compatibility feature, you need to:
   ```
 
   <CodeGroupItem language="PHP">
-    OpenAI has no official PHP SDK. To use Claude from PHP, use the [Anthropic SDK for PHP](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/php) instead.
+    OpenAI has no official PHP SDK. To use Claude from PHP, use the Anthropic [PHP SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/php) instead.
   </CodeGroupItem>
 
   ```ruby Ruby
@@ -300,7 +300,7 @@ The OpenAI SDK has no `thinking` parameter, so the following example sends it as
   ```
 
   <CodeGroupItem language="PHP">
-    OpenAI has no official PHP SDK. To use Claude from PHP, use the [Anthropic SDK for PHP](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/php) instead.
+    OpenAI has no official PHP SDK. To use Claude from PHP, use the Anthropic [PHP SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/php) instead.
   </CodeGroupItem>
 
   ```ruby Ruby

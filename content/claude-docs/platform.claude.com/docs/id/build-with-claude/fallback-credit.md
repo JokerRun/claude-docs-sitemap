@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/fallback-credit
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 2eb9af5e781ca57c5ec2ee46a232619f25a616f19ab2f06c52b78c20a307794b
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 844fe632737b4e1a393e768d8f75fd46597375ded5fc16e80564939a28d1c4bb
 ---
 
 ---
@@ -11,7 +11,7 @@ url: https://platform.claude.com/docs/id/build-with-claude/fallback-credit
 description: Hindari membayar biaya prompt-cache dua kali saat Anda mencoba ulang permintaan yang ditolak pada model lain.
 featureMetadata:
   status: beta
-  betaHeader: fallback-credit-2026-07-01, server-side-fallback-2026-07-01, fallback-credit-2026-06-01
+  betaHeader: fallback-credit-2026-07-01
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2

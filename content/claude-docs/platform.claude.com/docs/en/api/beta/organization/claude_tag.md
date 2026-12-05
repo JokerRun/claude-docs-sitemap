@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 41e15e3d5d7042929b9735e4ae4c7666a1fde95107c492222a7228c9984f5c4a
+fetched_at: 2026-12-05T02:13:22.434539Z
+sha256: 7a17134bc93bee8af5113da728d9b78bc4f4d6b4fdce752c46969662076cd07c
 ---
 
 ---
@@ -1354,6 +1354,10 @@ curl https://api.anthropic.com/v1/organizations/claude_tag/slack_channels \
           "slack": {
             "channel_id": "C0456EFGH",
             "workspace_id": "T0123ABCD"
+          },
+          "settings": {
+            "enabled": true,
+            "instructions": "Keep replies short."
           }
         }'
 ```
@@ -4631,7 +4635,10 @@ curl https://api.anthropic.com/v1/organizations/claude_tag/slack_workspaces/$ID 
     -H 'anthropic-beta: experimental-claude-tag-2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
-          "settings": {}
+          "settings": {
+            "enabled": true,
+            "instructions": "Keep replies short."
+          }
         }'
 ```
 
