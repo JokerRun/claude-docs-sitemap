@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: de4064d7bcd8925bfb15d30422ba44fcd49fcd2397ca5ea31a71088082a4b643
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: 9dc699a7deada076953d2e5199c6362e94285b3f17d792e286acd0ca18ba66ba
 ---
 
 ---
@@ -2534,7 +2534,7 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID \
 
 HTTP status 400
 
-- `"scan_failed"`
+- `error_code: "scan_failed"`
 
   The version in `plugin_version_id` did not pass its content scan, so it cannot be served.
 
@@ -2548,7 +2548,7 @@ HTTP status 400
 
 HTTP status 409
 
-- `"plugin_name_taken"`
+- `error_code: "plugin_name_taken"`
 
   The marketplace already holds this name. `plugin_id` is the Plugin that holds it, and can be absent.
 
@@ -2562,7 +2562,7 @@ HTTP status 409
 
 HTTP status 409
 
-- `"scan_pending"`
+- `error_code: "scan_pending"`
 
   The content scan of the version in `plugin_version_id` is still running. Retry once the scan finishes.
 
@@ -2576,7 +2576,7 @@ HTTP status 409
 
 HTTP status 409
 
-- `"skill_name_taken"`
+- `error_code: "skill_name_taken"`
 
   One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
 
@@ -2590,7 +2590,7 @@ HTTP status 409
 
 HTTP status 503
 
-- `"registration_pending"`
+- `error_code: "registration_pending"`
 
   The Plugin version was stored but is not yet usable in claude.ai. `plugin_id` and `plugin_version_id` identify what was stored.
 

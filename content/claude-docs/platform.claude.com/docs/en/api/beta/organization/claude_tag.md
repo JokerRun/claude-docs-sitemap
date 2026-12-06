@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 7a17134bc93bee8af5113da728d9b78bc4f4d6b4fdce752c46969662076cd07c
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: da1d9775dd46f9c86d0bf8f61826be4283b022a90efe4a94abfaee2b2c4fac09
 ---
 
 ---
@@ -716,7 +716,7 @@ url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag
 
 HTTP status 400
 
-- `"bundle_attachment_not_supported"`
+- `error_code: "bundle_attachment_not_supported"`
 
   The Bundle has an attachment this API does not support editing, so its instructions can be changed only in claude.ai.
 
@@ -728,7 +728,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"bundle_on_call"`
+- `error_code: "bundle_on_call"`
 
   This Bundle's instructions are managed in claude.ai and can't be changed through the API.
 
@@ -740,7 +740,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"slack_channel_set_up_settings_refused"`
+- `error_code: "slack_channel_set_up_settings_refused"`
 
   The request set the channel up, and `settings` was then refused. The channel stays set up with every setting unset.
 
@@ -758,7 +758,7 @@ HTTP status 400
 
 HTTP status 403
 
-- `"api_key_scope_missing"`
+- `error_code: "api_key_scope_missing"`
 
   The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
 
@@ -770,7 +770,7 @@ HTTP status 403
 
 HTTP status 403
 
-- `"claude_tag_writes_not_enabled"`
+- `error_code: "claude_tag_writes_not_enabled"`
 
   Changes through the Claude Tag API are not enabled for the organization.
 
@@ -782,7 +782,7 @@ HTTP status 403
 
 HTTP status 403
 
-- `"compliance_configuration_restricted"`
+- `error_code: "compliance_configuration_restricted"`
 
   The organization's compliance configuration does not let Claude Tag store anything new.
 
@@ -794,7 +794,7 @@ HTTP status 403
 
 HTTP status 403
 
-- `"organization_level_scoped_api_key_required"`
+- `error_code: "organization_level_scoped_api_key_required"`
 
   The credential is not a scoped API key that is bound at the organization level.
 
@@ -806,7 +806,7 @@ HTTP status 403
 
 HTTP status 404
 
-- `"slack_channel_set_up_environment_not_found"`
+- `error_code: "slack_channel_set_up_environment_not_found"`
 
   `settings.environment_id` names no Environment within the organization's reach, and the request had set the channel up by then. The channel stays set up with every setting unset.
 
@@ -822,7 +822,7 @@ HTTP status 404
 
 HTTP status 409
 
-- `"slack_channel_set_up_settings_conflict"`
+- `error_code: "slack_channel_set_up_settings_conflict"`
 
   The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
 

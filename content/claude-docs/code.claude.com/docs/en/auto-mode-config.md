@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/auto-mode-config
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: d02a6413c8e4d74eda49ea148c20fdfda7ef6557c3cae351fb7d304cad5ddcd8
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: 5a230b4b994975d26f2726162017f31338bcfb0e156cc58a69b2f4abe7dee893
 ---
 
 > ## Documentation Index
@@ -233,7 +233,7 @@ Each is an array of prose descriptions, read as natural-language rules. For tool
 
 Inside the classifier, precedence works in four tiers:
 
-* `hard_deny` rules block unconditionally. User intent and `allow` exceptions don't apply.
+* `hard_deny` rules block first. User intent and `allow` exceptions don't apply.
 * `soft_deny` rules block next. User intent and `allow` exceptions can override these.
 * `allow` rules then override matching `soft_deny` rules as exceptions.
 * Explicit user intent overrides the remaining soft blocks: if the user's message directly and specifically describes the exact action Claude is about to take, the classifier allows it even when a `soft_deny` rule matches.

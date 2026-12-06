@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/users
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: bc25afe2f80b139300dc2e484a8fd0536cbc8d559d6bccf752ac3d1c1259c962
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: bf20acff0306f93731c72fb6c89e7f3e20895507f565b483e80764ef23c88de1
 ---
 
 ---
@@ -522,7 +522,7 @@ curl https://api.anthropic.com/v1/organizations/users/$USER_ID \
 
 HTTP status 400
 
-- `"cannot_remove_last_member"`
+- `error_code: "cannot_remove_last_member"`
 
   The user is the organization's only member. Add another member before removing this one.
 

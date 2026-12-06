@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/desktop-ios-simulator
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 9b07a1184dbf08e88ec06b57a6cc5134ba978b580893412a190743e3e112b176
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: d16db26ea6e27ea1fb93d137f2e7678c4309ba770099c6a7d8a6ebc3069ba618
 ---
 
 > ## Documentation Index
@@ -127,7 +127,7 @@ Claude asks for your consent before it controls a device, while building or laun
 
 The first time Claude uses a simulator, the desktop app asks you to allow it. The consent covers controlling that device and taking screenshots of it, and you give it once per device rather than once per session. Claude's screenshots of the device are sent to Anthropic and kept under your normal conversation retention settings, so don't sign in to real accounts on a device Claude uses.
 
-After you allow a device, Claude's actions on it, such as tapping, typing, and taking screenshots, run without prompts, but you approve launching the app as your [permission mode](#actions-that-follow-your-permission-mode) requires. They carry the same trust as you clicking in the pane, and they only touch the simulated device, so the pane doesn't need the macOS Accessibility and Screen Recording permissions that computer use requires.
+After you allow a device, Claude's actions on it, such as tapping, typing, and taking screenshots, run without prompts, but you approve launching the app as your [permission mode](#actions-that-follow-your-permission-mode) requires.
 
 If you decline Claude's request, the device doesn't attach and Desktop doesn't boot it. To use the device yourself:
 

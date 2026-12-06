@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/rbac_groups
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 5205708469c8fcceab1615f424395b6d97ada61da41b1bd005914fff56aa0296
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: 6fe4e9f87f75d132177d86d05a429d2e38e2f24e3dfd6fcd1187869c3e6b838d
 ---
 
 ---
@@ -580,7 +580,7 @@ curl https://api.anthropic.com/v1/organizations/rbac_groups/$RBAC_GROUP_ID \
 
 HTTP status 404
 
-- `"rbac_group_not_found"`
+- `error_code: "rbac_group_not_found"`
 
   The RBAC Group is not one of the organization's groups.
 

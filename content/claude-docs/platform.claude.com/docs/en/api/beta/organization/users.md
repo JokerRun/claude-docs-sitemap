@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/users
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 0e2791b03f87f75f880789d03620c3405e90b6a52b4e17e37e047ccdf4abd515
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: 1cdfc61d56c9ea241db040a26027111e6e5986598d9dc7d8ad6ef9d1aa8229a6
 ---
 
 ---
@@ -837,7 +837,7 @@ curl https://api.anthropic.com/v1/organizations/users/$USER_ID/sign_out \
 
 HTTP status 400
 
-- `"cannot_sign_out_primary_owner"`
+- `error_code: "cannot_sign_out_primary_owner"`
 
   The member is the organization's primary owner, whom no API key or token can sign out.
 
@@ -849,7 +849,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"cannot_sign_out_self"`
+- `error_code: "cannot_sign_out_self"`
 
   The member is the user the API key or token belongs to.
 
@@ -861,7 +861,7 @@ HTTP status 400
 
 HTTP status 403
 
-- `"cannot_sign_out_managed_member"`
+- `error_code: "cannot_sign_out_managed_member"`
 
   The member has the `managed` role, and this API key or token cannot sign them out. The error message says which keys and tokens can.
 
@@ -873,7 +873,7 @@ HTTP status 403
 
 HTTP status 403
 
-- `"cannot_sign_out_membership_admin"`
+- `error_code: "cannot_sign_out_membership_admin"`
 
   The member is a membership admin, and the person the API key or token belongs to is not allowed to sign out membership admins.
 
@@ -885,7 +885,7 @@ HTTP status 403
 
 HTTP status 403
 
-- `"cannot_sign_out_owner"`
+- `error_code: "cannot_sign_out_owner"`
 
   The member is an owner or has owner permissions, and this API key or token cannot sign them out. In a Claude Enterprise organization, an API key with the `write:members` scope can.
 
@@ -897,7 +897,7 @@ HTTP status 403
 
 HTTP status 403
 
-- `"cannot_sign_out_privileged_member"`
+- `error_code: "cannot_sign_out_privileged_member"`
 
   This OAuth token cannot sign out a membership admin or a member whose roles grant owner, user management, or identity and access management.
 

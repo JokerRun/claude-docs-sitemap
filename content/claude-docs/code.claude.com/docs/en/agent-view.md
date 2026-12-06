@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-view
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: a84372f1f7d0e00300b1bfe7c6d33843ea9df630dc8e64d6567da20ce8f764da
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: 7949790fd8674fb4edd1103001f376ee5355c3031684748594cbe1f2b4c3ba5b
 ---
 
 > ## Documentation Index
@@ -278,7 +278,7 @@ You can then open another session, go back, or exit:
 
 If a tool is running when you press `←`, Claude Code waits up to about ten seconds for it to finish, then moves the session, and Claude continues the response there. Press `←` again to move the session right away. Claude Code waits longer while a [foreground subagent](https://code.claude.com/docs/en/sub-agents.md#run-subagents-in-foreground-or-background) is running or a permission prompt needs your answer.
 
-If you press `←` right after you empty the prompt or move through prompt history, press it again to confirm. If you see `Backgrounding cancelled`, do what the message says, then press `←` again.
+If you see `Backgrounding cancelled`, do what the message says, then press `←` again.
 
 Some work stops when the session moves:
 
@@ -1046,6 +1046,7 @@ Agent view has evolved quickly during research preview. If you are on an older C
 
 | Version | Change |
 | - | - |
+| v2.1.337 | You can open agent view with one press of `←` right after you empty the prompt or move through prompt history. Before this release, you pressed it a second time to confirm. |
 | v2.1.331 | A [`/ship` or `/steward` watch](https://code.claude.com/docs/en/ship-command-troubleshooting#a-session-setting-blocks-a-watch) doesn't start in a background session. Before this release, one can start there. |
 | v2.1.331 | [`/background`](#send-the-session-to-the-background) doesn't move a session to the background while a `/ship` or `/steward` watch is on. Before this release, the session moves and the watch ends. |
 | v2.1.323 | In agent view's input, [`Ctrl+Y`](#keyboard-shortcuts) restores cleared text. |

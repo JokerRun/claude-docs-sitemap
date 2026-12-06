@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 80cd5ce9cb0740b24f7c9eeba443a1ef312d47a3e0b6417d7ae41fbf5d531d5a
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: 3033543c72b4c4664e46a8d36f6e1097275bf81585a44b06842c2b673d7b46ac
 ---
 
 ---
@@ -2863,7 +2863,7 @@ curl https://api.anthropic.com/v1/environments/$ENVIRONMENT_ID/archive \
 
 HTTP status 400
 
-- `"environment_archived"`
+- `error_code: "environment_archived"`
 
   The environment is archived, so it cannot be updated.
 
@@ -2875,7 +2875,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"invalid_config_type_change"`
+- `error_code: "invalid_config_type_change"`
 
   `config.type` differs from the environment's stored type, which cannot change after creation.
 
@@ -2887,7 +2887,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"invalid_metadata"`
+- `error_code: "invalid_metadata"`
 
   `metadata` has too many keys, a key or value that is too long, or a reserved key. The message names each problem.
 
@@ -2899,7 +2899,7 @@ HTTP status 400
 
 HTTP status 403
 
-- `"environment_create_disabled"`
+- `error_code: "environment_create_disabled"`
 
   Anthropic has turned off creating environments for this organization. Existing environments still work.
 
@@ -2911,7 +2911,7 @@ HTTP status 403
 
 HTTP status 403
 
-- `"environment_update_disabled"`
+- `error_code: "environment_update_disabled"`
 
   Anthropic has turned off updating environments for this organization. Existing environments still work as they are.
 
@@ -2923,7 +2923,7 @@ HTTP status 403
 
 HTTP status 404
 
-- `"environment_not_found"`
+- `error_code: "environment_not_found"`
 
   `settings.environment_id` names no Environment within the organization's reach.
 

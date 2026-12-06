@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/approvals-policy
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 959fd47614708a0ab220d276935a66fa7ce86f528cf7103edaed0bc6ddd14e3a
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: 5436a05d76d0280c4fe8c5d9013c5ac974db52f7a3c0f30a1d0c41eea3f09e9c
 ---
 
 > ## Documentation Index
@@ -235,7 +235,7 @@ Write `reuse` in one of these forms:
 | `seats: <condition>` | People's approvals |
 | `<classifier>: <condition>` | That classifier's earlier answer |
 | `reuse: <condition>` | Both: the seats and the classifiers that the rule reads |
-| `false` | Nothing. `unset`, in an override, removes the rule's value |
+| `false` | Nothing, once a push changes one of the rule's files. `unset`, in an override, removes the rule's value |
 
 Before you rely on `reuse`, check these cases:
 

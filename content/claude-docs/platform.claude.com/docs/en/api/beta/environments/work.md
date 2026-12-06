@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: b245451b42b548c83c8cc2851786512ece6015e33b8b9bd8dfb2449ce49da94c
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: 27d17793c19f3661d8b39767c70a14d31a84630f071788d3dc758fb4900a7486
 ---
 
 ---
@@ -2670,7 +2670,7 @@ curl https://api.anthropic.com/v1/environments/$ENVIRONMENT_ID/work/stats \
 
 HTTP status 412
 
-- `"heartbeat_precondition_failed"`
+- `error_code: "heartbeat_precondition_failed"`
 
   `expected_last_heartbeat` does not match the stored heartbeat, so another worker may hold the lease.
 

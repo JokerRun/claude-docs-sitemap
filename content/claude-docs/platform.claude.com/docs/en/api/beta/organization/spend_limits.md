@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/spend_limits
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 243b63b6fbd6ba12eedbd4992e9b3d4e4abe48eb20c4fb605c4984d7b1eec9ee
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: ca68344166a3d6888cce4f136e28adbb1b0626aa0ebe274304baadf54c2b8fd5
 ---
 
 ---
@@ -1492,7 +1492,7 @@ curl https://api.anthropic.com/v1/organizations/spend_limits \
 
 HTTP status 403
 
-- `"spend_limits_admin_api_writes_not_enabled"`
+- `error_code: "spend_limits_admin_api_writes_not_enabled"`
 
   The organization cannot retrieve, set or delete spend limits with an Admin API credential.
 

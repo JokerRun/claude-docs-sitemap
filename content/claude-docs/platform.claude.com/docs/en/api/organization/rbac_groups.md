@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/rbac_groups
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: c9cc6b0ca075be52a10c25f83cc303187d18849f0329504e45ee52f0099c1338
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: 58060969d555dfd27f26f982993c6dc9cd7c9d499cbf1ed1e32d42715d5c0eeb
 ---
 
 ---
@@ -586,7 +586,7 @@ curl https://api.anthropic.com/v1/organizations/rbac_groups/$RBAC_GROUP_ID \
 
 HTTP status 400
 
-- `"rbac_group_grants_owner_access"`
+- `error_code: "rbac_group_grants_owner_access"`
 
   A role attached to an RBAC Group in the request grants owner access, so this API does not add members to that group (directly or through an invite), remove its members, or delete it. Make the change in the organization's admin settings in Claude.
 
@@ -598,7 +598,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"rbac_group_owner_access_unconfirmed"`
+- `error_code: "rbac_group_owner_access_unconfirmed"`
 
   The API could not finish checking whether an RBAC Group in the request grants owner access, so it made no change. Retrying the same request will not help. Make the change in the organization's admin settings in Claude.
 

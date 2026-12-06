@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/api_keys
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: d0a6c2711db75c791a9c2425716fee980d195d0e41b26c8e9c3e1101f8501cb5
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: 8879e12b053969329e80c4902669b7c1c81e0158e20ee877a80b3a6f46d2b357
 ---
 
 ---
@@ -827,7 +827,7 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
 
 HTTP status 400
 
-- `"org_api_key_limit_exceeded"`
+- `error_code: "org_api_key_limit_exceeded"`
 
   The organization has reached its limit of active API keys.
 
@@ -839,7 +839,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"workspace_api_key_limit_exceeded"`
+- `error_code: "workspace_api_key_limit_exceeded"`
 
   The workspace has reached its limit of active API keys.
 

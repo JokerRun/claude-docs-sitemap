@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/github-enterprise-server
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: cf48a67f0a2d653a5db380eea98314284148bfad2804760301125e1467e4d86c
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: ac446cd549b06093d3d4f6b0b196f3236dfef021909338c169f958f93ac78b40
 ---
 
 > ## Documentation Index
@@ -75,10 +75,13 @@ The manifest configures the GitHub App with the permissions and webhook events b
 | Actions | Read | Reading CI status for auto-fix |
 | Commit statuses | Read | Reading CI status from providers that report commit statuses instead of check runs |
 | Repository hooks | Read and write | Creating a webhook on a plugin marketplace repository when the **Sync automatically** setting is turned on for a marketplace in [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=marketplaces), or the **Marketplaces** page in the newer layout |
+| Merge queues | Read | Reading the commits in a merge queue and receiving `merge_group` events |
 | Metadata | Read | Required by GitHub for all apps |
 | Organization members | Read | Matching the Claude GitHub App on github.com, which uses it to check a connecting user's organization role when linking an installation |
 
-The app subscribes to `pull_request`, `issue_comment`, `pull_request_review_comment`, `pull_request_review`, `check_run`, and `status` events.
+An app that the guided setup creates subscribes to `pull_request`, `issue_comment`, `pull_request_review_comment`, `pull_request_review`, `pull_request_review_thread`, `push`, `check_run`, `check_suite`, `status`, `merge_group`, and `release` events. If your GHES instance doesn't offer the Merge queues permission or the `merge_group` event, create the app with the [manual setup](#manual-setup) and omit both. Cloud sessions, Code Review, Claude Security, and plugin marketplaces work without them.
+
+### Update an existing app
 
 GitHub applies a manifest only when the app is created, so an app created from an earlier version of the manifest keeps the permissions and events it was created with. If your app is missing any of the permissions or events above, add them in the app's settings on your GHES instance. GitHub then asks an owner of each installation to approve the new permissions, and the installation keeps its old permissions until they do.
 

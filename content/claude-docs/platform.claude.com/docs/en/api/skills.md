@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/skills
-fetched_at: 2026-11-19T02:13:30.221159Z
-sha256: 96740bee26ca13784add276ed5f906f02ca37a915b65d7b9edad4329daa8e77a
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: b514fd0a75b401a0f4e54d3f66ca9b65442a362a6c2d1163afd3fbc8d6d0cf8f
 ---
 
 ---
@@ -673,7 +673,7 @@ curl https://api.anthropic.com/v1/skills/$SKILL_ID \
 
 HTTP status 409
 
-- `"skill_read_blocked_undecryptable"`
+- `error_code: "skill_read_blocked_undecryptable"`
 
   A custom skill the request names is stored under an encryption key state the workspace cannot currently decrypt.
 

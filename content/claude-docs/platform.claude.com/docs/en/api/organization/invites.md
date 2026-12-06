@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/invites
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 507dec2579d12d42ebc03657d21b1dab5cedc0c9777dd0679334e91d756d844a
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: bb4c37d7b44ddc960a0086dcefd3c39227841ba24186e180f8693ef771d9ea8d
 ---
 
 ---
@@ -686,7 +686,7 @@ curl https://api.anthropic.com/v1/organizations/invites/$INVITE_ID \
 
 HTTP status 400
 
-- `"already_member"`
+- `error_code: "already_member"`
 
   The email address already belongs to a user in the organization. The message names the user.
 
@@ -698,7 +698,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"cannot_invite_emails_with_unverified_domains"`
+- `error_code: "cannot_invite_emails_with_unverified_domains"`
 
   The email address's domain is not one of the verified domains of the organization's parent organization.
 
@@ -710,7 +710,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"email_domain_not_allowed"`
+- `error_code: "email_domain_not_allowed"`
 
   The organization restricts invites to an allowed list of email domains, and the list is empty or does not include the email address's domain.
 
@@ -722,7 +722,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"invite_already_exists"`
+- `error_code: "invite_already_exists"`
 
   A pending invite already exists for the email address. The message names the invite.
 

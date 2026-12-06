@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/external_keys
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 6f7848b7121f780f6ca302a6766b0a1e86357e3e18ac3ef851da41d311e1b4d7
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: e8094efeec2090e6687283730ccf0236c3b9a6fe33e70225ab77db6fd746c5d4
 ---
 
 ---
@@ -1237,7 +1237,7 @@ curl https://api.anthropic.com/v1/organizations/external_keys/$EXTERNAL_KEY_ID/v
 
 HTTP status 400
 
-- `"external_key_in_workspace_policy"`
+- `error_code: "external_key_in_workspace_policy"`
 
   The External Key can't be deleted or reconfigured while the organization's Workspace Policy lists it as an allowed key.
 
@@ -1249,7 +1249,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"external_key_validation_failed"`
+- `error_code: "external_key_validation_failed"`
 
   The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.
 
@@ -1261,7 +1261,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"external_key_validation_timed_out"`
+- `error_code: "external_key_validation_timed_out"`
 
   Anthropic's validation of the External Key did not finish in time, so the request was refused. Wait a moment, then send the request again.
 
@@ -1273,7 +1273,7 @@ HTTP status 400
 
 HTTP status 409
 
-- `"external_key_changed"`
+- `error_code: "external_key_changed"`
 
   The external key changed while the request was validating it. Send the request again.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/workspaces
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: ba044b5334c6204fa9cca5a87991e9ae417e86824b805b7bc6ab42912cfc1656
+fetched_at: 2026-12-06T02:13:35.857937Z
+sha256: 1008e76fe019ed42b1079504c9824c76e64f7e09c6de9b8aa2a3b1dcd77ba60c
 ---
 
 ---
@@ -1381,7 +1381,7 @@ curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/archive
 
 HTTP status 400
 
-- `"key_profile_mismatch"`
+- `error_code: "key_profile_mismatch"`
 
   After this request, the External Key and the Workspace would not have the same user profile. A key and its Workspace must have the same user profile, or both have none.
 
@@ -1393,7 +1393,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"storage_profile_mismatch"`
+- `error_code: "storage_profile_mismatch"`
 
   The Workspace's storage and its user profile don't match: the Workspace and its storage must have the same user profile, or both have none.
 
@@ -1409,7 +1409,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"user_profile_cleared"`
+- `error_code: "user_profile_cleared"`
 
   Deleting a user profile removed it from the Workspace, and a user profile can't be attached to that Workspace again. Create a new Workspace for the user profile.
 
@@ -1421,7 +1421,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"workspace_member_limit_exceeded"`
+- `error_code: "workspace_member_limit_exceeded"`
 
   The workspace has reached the member limit that Anthropic set for it.
 
@@ -1433,7 +1433,7 @@ HTTP status 400
 
 HTTP status 400
 
-- `"workspace_policy_violation"`
+- `error_code: "workspace_policy_violation"`
 
   The request breaks the organization's Workspace Policy. The message says which rule it broke; an organization admin can see and change the policy in the Console.
 
@@ -1449,7 +1449,7 @@ HTTP status 400
 
 HTTP status 409
 
-- `"storage_attached_during_archive"`
+- `error_code: "storage_attached_during_archive"`
 
   The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `org:external-storage:use` permission.
 
@@ -1461,7 +1461,7 @@ HTTP status 409
 
 HTTP status 503
 
-- `"workspace_created_incomplete"`
+- `error_code: "workspace_created_incomplete"`
 
   The Workspace was created, but some of what the request asked for did not take effect, or may not have. Don't send the create again. The error's `message` says what to do with the Workspace at `workspace_id`.
 
