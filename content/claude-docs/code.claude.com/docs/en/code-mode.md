@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-mode
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: a1d8ef7b1e861cf5b5f5f3bff8440827302511f60b0552081736cfb16d8b78b9
+fetched_at: 2026-12-07T02:14:35.917566Z
+sha256: 6dea4556f6c92996a4aab9edc407e8b558989a06f2976f832c46202f500ff14f
 ---
 
 > ## Documentation Index
@@ -49,6 +49,7 @@ Before you turn on Code Mode, check that you can accept these limits:
 * **Resuming**: you can resume a Code Mode session only with Code Mode on. After a Code Mode session has run with a Claude subscription or a Console account, you can't resume it on a cloud provider such as Amazon Bedrock
 * **Auto mode**: auto mode's classifier [reviews the code, not each tool call](#permission-checks)
 * **Long-running code**: unless [code can run in the background](#long-running-code), you wait for it to finish, and it stops after ten minutes
+* **Connectors**: you can't use [file transfers](https://code.claude.com/docs/en/mcp.md#send-files-to-a-connector) to send files
 * **Hooks**: by default, expect a [refused tool call](#tool-call-refused-by-a-hook) when a `PreToolUse` hook doesn't finish, and a [call that can still run](#tool-call-ran-after-a-hook-failed) when the hook fails another way
 * **Unavailable features**: you can't use [Remote Control](https://code.claude.com/docs/en/remote-control.md), [Claude in Chrome](https://code.claude.com/docs/en/chrome.md), or [computer use](https://code.claude.com/docs/en/computer-use.md)
 * **Moving the session**: you can't move the session to the Desktop app or turn it into a [background session](https://code.claude.com/docs/en/agent-view.md), and `/fork` can't start a background copy
