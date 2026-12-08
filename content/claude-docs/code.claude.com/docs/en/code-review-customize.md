@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-review-customize
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: be70dc212b47b3ada88b9e1344d6741d3938886c143535d5a358c418bb50a094
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: e1e3adb75d52125bdf8594b35f7c4ff7a4296ba86477bd5ee6dd866632d57d64
 ---
 
 > ## Documentation Index
@@ -51,7 +51,7 @@ Before you rely on a subdirectory file, protect your default branch and check [w
 
 > [!NOTE]
 >
-> The Code Review service and the local [`/code-review` command](https://code.claude.com/docs/en/code-review-local) are two separate tools, and they read different files. The service reads both `CLAUDE.md` and `REVIEW.md`. The `/code-review` command, which you run inside a Claude Code session on your own machine, reads your `CLAUDE.md` files and not `REVIEW.md`. Put guidance you want applied in both places in `CLAUDE.md`, and keep `REVIEW.md` for rules specific to pull request review.
+> The local [`/code-review` command](https://code.claude.com/docs/en/code-review-local) also follows your root `REVIEW.md`, in Claude Code v2.1.333 or later. For subdirectory files, see [What the review reads and edits](https://code.claude.com/docs/en/code-review-local.md#what-the-review-reads-and-edits).
 
 ### When a subdirectory REVIEW\.md doesn't apply
 

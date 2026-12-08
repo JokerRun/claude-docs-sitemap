@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/workspaces/create
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 99c5a0ff2511b52e17ec0f4576c1f08e81508db8d95c46df1792483d11f79d5b
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: 2b3b6c5a45dcac8efc7162314e0e131ece4245ab718d73d0ddb2f262306cb8e9
 ---
 
 ---
@@ -87,7 +87,7 @@ Create Workspace
 
 - `user_profile_id: optional string or null`
 
-  ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later; only deleting the user profile clears it.
+  ID of a user profile to attach to the Workspace. Every inference request through the Workspace must then name this user profile; the API rejects a request that names none or a different one. The user profile can't be replaced or removed later, and it can't be deleted until every Workspace that has it is archived.
 
 ## Returns
 

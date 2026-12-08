@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/home
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 7b350926dc87141788925ff7fea7a6c0097573ceeeb8a7d9a52175e7de4c224d
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: 48e81d1abf95b3d1e146eb3ae241838d97e7c98311281c74efe81e07a5a99056
 ---
 
 ---
@@ -168,7 +168,7 @@ description: Build with Claude models through the Messages API or Claude Managed
   * [Maven Central](https://central.sonatype.com/artifact/com.anthropic/anthropic-java)
 
   ```kotlin
-  implementation("com.anthropic:anthropic-java:3.17.0")
+  implementation("com.anthropic:anthropic-java:3.18.0")
   ```
 
   ```java Java

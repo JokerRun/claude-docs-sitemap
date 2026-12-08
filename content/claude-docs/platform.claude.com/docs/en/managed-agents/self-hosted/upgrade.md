@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: e3b4b9e9c9f9c46ee42e148510f249e29c17b14c880b65de9f69c93d4f36238c
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: 8e8deaa87066fce6bcdc9d32ec92330f736d125b406d38e9b2e02e11b37587d5
 ---
 
 ---
@@ -84,6 +84,8 @@ If the second line prints `cma-server`, go on. If it prints another name, read [
 
     Use `pg_dump` from the same major version of PostgreSQL as your database server. For `<role>` and `<database>`, use the `user` and `dbname` values of `database.url` in `cma-server-values.yaml`. `pg_dump` prompts for the role’s password.
 
+    If an earlier backup has the name after `-o`, choose another name, because `age` overwrites it.
+
     ```bash
     set -o pipefail
     PGSSLMODE=require pg_dump -h <database-host> -U <role> -d <database> -Fc \
@@ -119,7 +121,7 @@ The steps are the same for every kind of upgrade. Run each `docker compose` comm
 
 <Steps>
   <Step title="Back up the database">
-    Do this before a minor or major upgrade, from the old release’s Compose directory:
+    Do this before every upgrade except a patch. If an earlier backup has the name after `-o`, choose another name, because `age` overwrites it. Run these commands from the old release’s Compose directory:
 
     ```bash
     set -o pipefail

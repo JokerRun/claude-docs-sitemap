@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 14d871451a185b0be2abf3af72a86fbba2fbcdfe331159f4f3b327e2dc7e62a7
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: 34d1b4d66f2597a3974bcb92dae2cafe81c11c283b7d6000c3a0d8f2e71cfc8a
 ---
 
 ---
@@ -56,8 +56,8 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.17.0")
-        implementation("com.anthropic:anthropic-java-vertex:3.17.0")
+        implementation("com.anthropic:anthropic-java:3.18.0")
+        implementation("com.anthropic:anthropic-java-vertex:3.18.0")
         ```
       </Tab>
 
@@ -66,12 +66,12 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.17.0</version>
+            <version>3.18.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-vertex</artifactId>
-            <version>3.17.0</version>
+            <version>3.18.0</version>
         </dependency>
         ```
       </Tab>

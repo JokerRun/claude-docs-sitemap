@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/skills
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 365178ccb761a8dd93ef2b23b5299ac8c3def88430895d74a1fd01423317ccd8
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: 6046d3f29f8cc8256360628eaa1f6720647ef7fbcf81060a0728543ef0a36385
 ---
 
 > ## Documentation Index
@@ -851,7 +851,7 @@ The forked subagent runs in the [background](https://code.claude.com/docs/en/sub
 
 Claude Code also waits for the result, even when the skill doesn't set `background: false`, in cases like these:
 
-* In non-interactive mode, with the `-p` flag or the Agent SDK
+* In the VS Code extension's chat panel, with the `-p` flag, or with the Agent SDK
 * When you set [`CLAUDE_CODE_DISABLE_BACKGROUND_TASKS`](https://code.claude.com/docs/en/env-vars) to `1`, which also turns off other background task features
 * When you invoke a forked skill while an earlier invocation of the same skill is still running
 * When a [session-scoped scheduled task](https://code.claude.com/docs/en/scheduled-tasks.md) fires with the skill as its prompt

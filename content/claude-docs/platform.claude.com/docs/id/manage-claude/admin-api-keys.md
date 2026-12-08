@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/admin-api-keys
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 32fe2815a779029bcb25f00ce69872621d9a5f91f581cce5357203039e42b58b
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: 316627221e4af5c947f822ecade0feb977d2c041ac0973e5ce4ff8f9d21c046b
 ---
 
 ---
@@ -107,7 +107,7 @@ Anda memerlukan versi terbaru CLI `ant`. Untuk memeriksa versi Anda, bandingkan 
     Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
     ```bash
-    VERSION=2.16.0
+    VERSION=2.17.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;

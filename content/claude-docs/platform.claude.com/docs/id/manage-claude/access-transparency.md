@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/access-transparency
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 946fef7fcb038ca1ffc6dcb2bae0b52c8bdf39955820fb814fbdeaef90d01b31
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: c648a8eb38eb25a91c82cc63075ca1a13b4e03a66857e6397285dec1b3c60b93
 ---
 
 ---
@@ -67,7 +67,7 @@ Untuk mengaktifkan Access Transparency:
   </Step>
 </Steps>
 
-Access Transparency diaktifkan di tingkat organisasi dan mencakup semua workspace. Pendaftaran per workspace saat ini tidak tersedia.
+Ketika Anthropic mengaktifkan Access Transparency untuk organisasi Anda, fitur ini mencakup semua workspace.
 
 ### Access Transparency dengan kunci yang dikelola pelanggan
 
@@ -262,10 +262,6 @@ Untuk organisasi yang juga mengaktifkan CMEK, log audit KMS cloud Anda (CloudTra
 
   <Accordion title="Bagaimana saya tahu permintaan mana yang dirujuk oleh event anthropic_access?">
     Gunakan field `resource_details.id`. Field ini berisi ID pesan yang sama (`msg_...`) yang dikembalikan oleh [Messages API](https://platform.claude.com/docs/id/api/messages/create) dalam field `id` pada setiap body respons. Agar ini berguna, catat `id` di sistem Anda sendiri bersama metadata internal Anda, seperti aplikasi, pengguna akhir, atau percakapan yang menghasilkan permintaan tersebut. Ketika sebuah event tiba, gabungkan `resource_details.id`-nya dengan log Anda untuk mengidentifikasi secara tepat permintaan mana yang dilihat.
-  </Accordion>
-
-  <Accordion title="Dapatkah saya mengaktifkan Access Transparency untuk satu workspace saja?">
-    Access Transparency diaktifkan di tingkat organisasi dan mencakup semua workspace.
   </Accordion>
 
   <Accordion title="Bagaimana hubungan Access Transparency dengan CMEK?">

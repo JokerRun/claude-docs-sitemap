@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-sessions
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: e1a1d64b9f35edfff5e36d5b92acefe8609254f1312c3feb4053cb8d0f78cec5
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: f57d35d0cfba938db69e2dc2c285f6a697303f6a2b34e23a69984d486b5eb696
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Daftarkan sesi yang dijalankan pengguna Anda di aplikasi dan agen C
 ---
 
 <Note>
-  Endpoint di halaman ini hanya tersedia untuk organisasi Claude Enterprise, dan cakupan untuk beberapa produk masih dalam tahap beta. Lihat [Keluarga endpoint dan cakupan](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#endpoint-families-and-coverage).
+  Endpoint di halaman ini hanya tersedia untuk organisasi Claude Enterprise, dan cakupan untuk beberapa produk berada dalam tahap beta. Lihat [Keluarga endpoint dan cakupan](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#endpoint-families-and-coverage).
 </Note>
 
 <Check>
@@ -46,7 +46,7 @@ Tabel berikut memetakan setiap produk, beserta tempat produk tersebut berjalan, 
 | Sesi [Claude Tag](https://claude.com/docs/claude-tag/overview) yang dimulai di Slack, berjalan di cloud dalam lingkungan yang dikelola Anthropic atau di pool runner yang di-hosting sendiri | Endpoint sesi jarak jauh | `claude_tag` |
 | Sesi dalam [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience) (percakapan proyek dan thread-nya) | Endpoint sesi jarak jauh | `claude_projects` |
 
-Cakupan sudah stabil untuk sesi Cowork (lokal dan jarak jauh), sesi Claude Code, dan sesi Claude for Microsoft 365. Cakupan untuk setiap produk lain dalam tabel masih dalam tahap beta.
+Cakupan bersifat stabil untuk sesi Cowork (lokal dan jarak jauh), sesi Claude Code, dan sesi Claude for Microsoft 365. Cakupan untuk setiap produk lain dalam tabel berada dalam tahap beta.
 
 `office_agents` saja tidak menunjukkan dari aplikasi mana sesi berasal, dan sesi tersebut dapat berasal dari Claude for Microsoft 365 atau add-in Google. Lihat deskripsi `product_surface` di bagian [Sesi di mesin pengguna](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-local-sessions).
 

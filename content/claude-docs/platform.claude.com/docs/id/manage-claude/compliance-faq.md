@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-faq
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: cd6080ffa64a0b2c27b3d455bde76235e0cd571e10570b69afbf24540a1a5900
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: 89e94b58e49be3a43bd1d381130065d3110a277efd3589920d34d439b8fcd62a
 ---
 
 ---
@@ -50,7 +50,7 @@ description: Jawaban atas pertanyaan umum tentang akses, cakupan (scope), retens
   </Accordion>
 
   <Accordion title="Mengapa kunci Admin API saya mengembalikan 403 pada endpoint chat atau file?">
-    Satu-satunya scope Compliance API pada kunci Admin API adalah `read:compliance_activities`, yang hanya mengotorisasi Activity Feed. Setiap endpoint Compliance API lainnya memerlukan scope yang hanya dapat dimiliki oleh Compliance Access Key yang dibuat di claude.ai. Pengecualiannya adalah [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access): kunci Admin API yang Anda buat saat API tersebut tersedia juga membawa scope API tersebut. Memanggil endpoint konten atau direktori dengan kunci Admin API akan mengembalikan 403 yang menyebutkan scope yang diperlukan oleh kelompok endpoint tersebut: `read:compliance_user_data` untuk chat, file, proyek, lampiran proyek, sesi, pengguna, dan anggota grup, serta `read:compliance_org_data` untuk organisasi, peran, grup, dan pengaturan organisasi efektif. Misalnya, menampilkan daftar chat akan mengembalikan respons berikut.
+    Satu-satunya scope Compliance API pada kunci Admin API adalah `read:compliance_activities`, yang hanya mengotorisasi Activity Feed. Setiap endpoint Compliance API lainnya memerlukan scope yang hanya dapat dimiliki oleh Compliance Access Key yang dibuat di claude.ai. Pengecualiannya adalah [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access): kunci Admin API yang Anda buat saat API tersebut tersedia juga membawa scope API tersebut. Memanggil endpoint konten atau direktori dengan kunci Admin API akan mengembalikan 403 yang menyebutkan scope yang diperlukan oleh keluarga endpoint tersebut: `read:compliance_user_data` untuk chat, file, proyek, lampiran proyek, sesi, pengguna, dan anggota grup, serta `read:compliance_org_data` untuk organisasi, peran, grup, dan pengaturan organisasi efektif. Misalnya, menampilkan daftar chat akan mengembalikan respons berikut.
 
     ```json Response
     {
@@ -88,7 +88,7 @@ description: Jawaban atas pertanyaan umum tentang akses, cakupan (scope), retens
 
     Tidak satu pun keluarga mengembalikan [sesi cloud Claude Code](https://code.claude.com/docs/id/claude-code-on-the-web), kecuali sesi tersebut termasuk dalam proyek di pengalaman Projects baru. Untuk produk yang dicakup oleh setiap keluarga dan sesi lain yang tidak dikembalikan oleh keduanya, lihat [Keluarga endpoint dan cakupan](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#endpoint-families-and-coverage).
 
-    Endpoint sesi lokal dan jarak jauh sudah stabil untuk sesi Cowork, Claude Code, dan Claude for Microsoft 365. Cakupan untuk sesi di Claude Science, add-in Claude untuk Google Docs, Google Sheets, dan Google Slides, Claude in Chrome, Claude Tag, serta pengalaman Projects baru masih dalam tahap beta.
+    Endpoint sesi lokal dan jarak jauh bersifat stabil untuk sesi Cowork, Claude Code, dan Claude for Microsoft 365. Cakupan berada dalam tahap beta untuk sesi di Claude Science, add-in Claude untuk Google Docs, Google Sheets, dan Google Slides, Claude in Chrome, Claude Tag, serta pengalaman Projects baru.
   </Accordion>
 
   <Accordion title="Apakah tugas terjadwal yang berjalan di cloud muncul di Compliance API?">

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/sub-agents
-fetched_at: 2026-12-06T02:13:35.857937Z
-sha256: de17da6fd2e1e615c2b5de0d32e7a6f0f87c2ad09c6e7ae794cdfef66e69d7bb
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: 58dff3ed75d723b1395c5a853a17037febe09e9ff44ff06e3d1662fac551086b
 ---
 
 > ## Documentation Index
@@ -1252,7 +1252,7 @@ autoCompactWindow: 200000
 ---
 ```
 
-Write the value as a plain integer such as `200000`, because in frontmatter Claude Code reads `200k` as 200, which is below the minimum. The subagent still loads and compacts as if the field were absent. To check whether Claude Code ignored your value, run `claude --debug` in your shell and search the [debug log](#supported-frontmatter-fields) for `invalid autoCompactWindow`.
+Write the value as a plain integer such as `200000`. To check whether Claude Code ignored your value, run `claude --debug` in your shell and search the [debug log](#supported-frontmatter-fields) for `invalid autoCompactWindow`.
 
 If the value is `100000` or more and you still see no change, check for these causes:
 

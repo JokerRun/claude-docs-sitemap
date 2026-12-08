@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: c3115ba1e1cc62fad15fb3825a795537781e8d2ea6434b407e69184600edb790
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: 934bac55cfac167facc172ebe551b624a438e6ff28e25d5f6b9ef1cf098c5b5f
 ---
 
 ---
@@ -21,7 +21,7 @@ Jika Anda menggunakan Claude melalui platform cloud, platform tersebut menentuka
 
 Anda memerlukan hal-hal berikut:
 
-* **Organisasi untuk lalu lintas pelanggan akhir:** Pisahkan organisasi ini dari organisasi untuk penggunaan Anda sendiri. Workspace terpisah dalam organisasi yang sama tidak cukup. Hanya organisasi untuk lalu lintas pelanggan akhir yang memerlukan profil pengguna. Untuk membuat organisasi lain di Claude API, lihat “How to create a new organization” di [Buat dan kelola Workspace di Claude Console](https://support.claude.com/en/articles/9796807).
+* **Organisasi untuk lalu lintas pelanggan akhir:** Pisahkan organisasi ini dari organisasi untuk penggunaan Anda sendiri. Workspace terpisah dalam organisasi yang sama tidak cukup. Hanya organisasi untuk lalu lintas pelanggan akhir yang memerlukan profil pengguna. Sebelum Anda membuat organisasi lain, tanyakan kepada tim akun Anda atau, jika Anda tidak memilikinya, [dukungan Anthropic](https://support.claude.com/en/articles/9015913-how-to-get-support).
 * **Kredensial untuk organisasi tersebut:** Untuk membuat dan mengelola profil pengguna, gunakan token [workload identity federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation) atau OAuth dengan scope `workspace:developer`, atau kunci API pengembang. Token workload identity federation adalah token Anthropic berumur pendek yang Anda dapatkan dengan menukarkan token dari penyedia identitas Anda sendiri. Kredensial tersebut juga memerlukan [peran developer atau yang lebih tinggi](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#which-role-a-credential-needs). Seseorang memerlukan peran tersebut di organisasi, karena peran workspace tidak cukup. Untuk mengirim ID profil pengguna, kredensial apa pun dari organisasi tersebut yang dapat memanggil Messages API dapat digunakan. Anda tidak memerlukan kunci Admin API.
 * **Pada deployment Microsoft Foundry yang di-hosting di Anthropic, organisasi yang ditautkan:** Organisasi yang menyimpan resource Foundry Anda harus ditautkan ke organisasi yang menyimpan profil pengguna Anda. Sebelum itu, permintaan Foundry Anda tidak dapat membawa ID profil pengguna tersebut. Lihat [Jika Anda menggunakan Microsoft Foundry](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#microsoft-foundry).
 
@@ -72,7 +72,7 @@ Contoh ini membuat profil pengguna untuk perusahaan yang membeli akses API dari 
 
 <CodeGroup>
   <CodeGroupItem>
-    Contoh ini dan contoh serupa lainnya di halaman ini mengirim token akses dari `ANTHROPIC_AUTH_TOKEN`, seperti token [workload identity federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#authenticate-from-your-workload). Tetapkan variabel tersebut hanya di shell tempat Anda menjalankannya. SDK dan CLI juga membacanya, dan variabel tersebut lebih diutamakan daripada variabel lingkungan federasi dan profil federasi.
+    Contoh ini dan contoh serupa lainnya di halaman ini mengirim token akses dari `ANTHROPIC_AUTH_TOKEN`, seperti [token workload identity federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#authenticate-from-your-workload). Tetapkan variabel tersebut hanya di shell tempat Anda menjalankannya. SDK dan CLI juga membacanya, dan variabel tersebut lebih diutamakan daripada variabel lingkungan federasi dan profil federasi.
 
     ```bash cURL
     curl https://api.anthropic.com/v1/user_profiles \

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-connector
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 48eeda634ff193d8a3b520c01e96f967bb60b8083b9d93df75da9339f5be1d59
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: ee93ba4dbf0eb0513a346d38a7e121d754a056f619b4af4717501bd0ea0f05ab
 ---
 
 ---
@@ -1312,8 +1312,8 @@ Instal Anthropic SDK dan MCP SDK:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.17.0")
-        implementation("com.anthropic:anthropic-java-mcp:3.17.0")
+        implementation("com.anthropic:anthropic-java:3.18.0")
+        implementation("com.anthropic:anthropic-java-mcp:3.18.0")
         ```
       </Tab>
 
@@ -1322,12 +1322,12 @@ Instal Anthropic SDK dan MCP SDK:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.17.0</version>
+            <version>3.18.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-mcp</artifactId>
-            <version>3.17.0</version>
+            <version>3.18.0</version>
         </dependency>
         ```
       </Tab>

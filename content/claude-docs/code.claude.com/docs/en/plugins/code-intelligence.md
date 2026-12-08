@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/code-intelligence
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 546c57a3d14cea5a48b0c12146980370db2b148df3f3124bb21ca0f96e000db6
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: ddb77f3319faeb818e6b2b928686225bce4a515bc268132d5d3c180717fedcae
 ---
 
 > ## Documentation Index
@@ -63,7 +63,7 @@ In the VS Code extension or the desktop app, follow [Install a plugin](https://c
 /plugin install typescript-lsp@claude-plugins-official
 ```
 
-A confirmation message says whether the plugin is active now or needs `/reload-plugins`. If the install fails with `Marketplace "claude-plugins-official" not found`, see the [troubleshooting entry for that error](https://code.claude.com/docs/en/plugins/troubleshooting.md#marketplace-claude-plugins-official-not-found). To control where the plugin is installed, or to run the install from your shell instead of inside Claude Code, see [Install plugins](https://code.claude.com/docs/en/plugins/install.md).
+If the install fails with `Marketplace "claude-plugins-official" not found`, see the [troubleshooting entry for that error](https://code.claude.com/docs/en/plugins/troubleshooting.md#marketplace-claude-plugins-official-not-found). To control where the plugin is installed, or to run the install from your shell instead of inside Claude Code, see [Install plugins](https://code.claude.com/docs/en/plugins/install.md).
 
 **3. Confirm the server starts**
 

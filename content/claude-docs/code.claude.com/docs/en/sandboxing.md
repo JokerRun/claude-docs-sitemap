@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/sandboxing
-fetched_at: 2026-12-06T02:13:35.857937Z
-sha256: bc8359560103b8d57406f113397b128dde9c79bcb3dfd95e9f203e6d0e340525
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: 5a2a513d7a946e80e5f92349dc4dda1bba2c74523b957900d0c17033fabc2017
 ---
 
 > ## Documentation Index
@@ -460,7 +460,7 @@ Masking requires the following:
 
 #### Mask environment variables
 
-To mask an environment variable, set `"mode": "mask"` on its `credentials.envVars` entry. The command and anything it logs never hold the real credential, but its requests still authenticate. When the same variable is listed with `deny` in any scope, `deny` takes precedence.
+To mask an environment variable, set `"mode": "mask"` on its `credentials.envVars` entry. When the same variable is listed with `deny` in any scope, `deny` takes precedence.
 
 This example masks two tokens. `GH_TOKEN` is substituted only on requests to `api.github.com`, while `NPM_TOKEN` has no `injectHosts` and is substituted on requests to every host in `network.allowedDomains`:
 

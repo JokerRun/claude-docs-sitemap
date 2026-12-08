@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/settings
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: cad06e15f5fdf90a0104b7a79c388777c638bbbbba20832d2944e5762957345c
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: 4eb44d9ef6f5a3299d538e3369050516fbbfdf9a97425501d62519fcae304be7
 ---
 
 > ## Documentation Index
@@ -102,7 +102,7 @@ Claude Code reads the shared `.claude/settings.json` from the session's [primary
 
 ### Check what your organization enforces
 
-If your organization manages Claude Code, some settings are decided for you and nothing you put in your own files changes them. To see which, run `/status`: the `Setting sources` line names the managed source that applies to you. Managed settings apply wherever Claude Code runs on this machine; [What a developer can change](https://code.claude.com/docs/en/managed-settings.md#what-a-developer-can-change) covers local admin rights and tools other than Claude Code.
+If your organization manages Claude Code, some settings are decided for you and nothing you put in your own files changes them. To see which, run `/status`: the `Setting sources` line names the managed source that applies to you. [What a developer can change](https://code.claude.com/docs/en/managed-settings.md#what-a-developer-can-change) covers local admin rights and tools other than Claude Code.
 
 Managed settings reach you through the [delivery mechanisms](https://code.claude.com/docs/en/managed-settings.md#delivery-mechanisms) on the managed settings page, most commonly:
 

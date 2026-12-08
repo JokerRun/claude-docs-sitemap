@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/workspaces/list
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: fd1e27cdb8de88fd6edcc295ebf406f4ddc9bc8795ab16dd88d141633e77469a
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: 4fa824535f4da3518fe0910c7838d2387992ca96ea37cdb89ef611eb522496f9
 ---
 
 ---
@@ -49,6 +49,12 @@ List Workspaces
   Defaults to `20`. Ranges from `1` to `1000`.
 
   default: 20, minimum: 1, maximum: 1000
+
+- `user_profile_ids: optional array of string`
+
+  Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `before_id` isn't accepted with this filter; page forward with `after_id`.
+
+  maxItems: 10
 
 ## Headers
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/how-claude-code-works
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 281ca94a2feaf8773f8df0ab9b7c9323f5ac766310dded77a7084333eb9a0f29
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: dced43684e16d83caf78103c5200b9fe30ef913b88e45fc74da8e7b784cc8fb7
 ---
 
 > ## Documentation Index
@@ -31,11 +31,9 @@ The agentic loop is powered by two components: [models](#models) that reason and
 
 ### Models
 
-Claude Code uses Claude models to understand your code and reason about tasks. Claude can read code in any language, understand how components connect, and figure out what needs to change to accomplish your goal. For complex tasks, it breaks work into steps, executes them, and adjusts based on what it learns.
+Claude Code uses [Claude models](https://platform.claude.com/docs/en/models/overview) to understand your code and reason about tasks. Claude can read code in any language, understand how components connect, and figure out what needs to change to accomplish your goal. For complex tasks, it breaks work into steps, executes them, and adjusts based on what it learns.
 
-[Multiple models](https://code.claude.com/docs/en/model-config.md) are available with different tradeoffs. Sonnet handles most coding tasks well. Opus provides stronger reasoning for complex architectural decisions. Switch with `/model` during a session or start with `claude --model <name>`.
-
-When this guide says "Claude chooses" or "Claude decides," it's the model doing the reasoning.
+When this guide says "Claude chooses" or "Claude decides," it's referring to the Claude model. To change or configure models, see [Model configuration](https://code.claude.com/docs/en/model-config.md).
 
 ### Tools
 

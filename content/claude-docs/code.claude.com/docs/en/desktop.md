@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/desktop
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 651bcee979992420033cc43e4d04ccde34c0feafd65323138c90fb64ed5be740
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: 1e330a349f987540d7b998807308c3c115bc49914db2f0fe61a7e0fff950aa8f
 ---
 
 > ## Documentation Index
@@ -2578,7 +2578,9 @@ To run Code tab sessions on remote machines instead of on your virtual desktops,
 
 ## Coming from the CLI?
 
-If you already use the Claude Code CLI, Desktop runs the same underlying engine with a graphical interface. You can run both simultaneously on the same machine, even on the same project. Each keeps its own session list, and you can bring a CLI session into Desktop. They share configuration and project memory via CLAUDE.md files.
+If you already use the Claude Code CLI, Desktop runs the same underlying engine with a graphical interface. You can run both simultaneously on the same machine, even on the same project. Each keeps its own session list, and you can bring a CLI session into Desktop.
+
+The CLI and Desktop share configuration and project memory via CLAUDE.md files. By default, your [auto memory](https://code.claude.com/docs/en/memory.md#storage-location) notes are also available in both when you work in the same repository or folder on your computer. On Windows, notes from a [WSL](https://code.claude.com/docs/en/desktop-wsl.md) session stay separate from notes saved outside WSL.
 
 To move a CLI session into Desktop, run `/desktop` in the terminal. Claude Code saves your session, opens it in the desktop app, and exits.
 

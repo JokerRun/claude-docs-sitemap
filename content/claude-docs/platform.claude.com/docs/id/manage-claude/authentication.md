@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/authentication
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: c68e1a8156381c24d5ac1eb8952cc029f4ea4d6f9bfa2c486e383b07eb9201cd
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: 9e6648c6da267e490ac368adbefab15cdabd1d57e4a6910f90d2becda108e438
 ---
 
 ---
@@ -76,7 +76,7 @@ Di komputer Anda sendiri, Anda dapat masuk dengan CLI `ant` alih-alih membuat ku
         Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
         ```bash
-        VERSION=2.16.0
+        VERSION=2.17.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;

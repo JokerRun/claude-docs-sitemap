@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: fcc598f9dd93ba1a7c169a84b017d95b4df271fff0fbc60a61da67c88360f7af
+fetched_at: 2026-12-08T02:13:37.184887Z
+sha256: 3decb223f01ab3c598998ca5fdb49131c4dcd8781c9bf930a9c259105f8904df
 ---
 
 ---
@@ -21,14 +21,33 @@ Halaman ini menunjukkan tempat pengaturan server Claude Managed Agents yang di-h
 
 Server membaca pengaturannya dari satu file YAML, dan kredensialnya dari lingkungannya.
 
-* **Docker Compose:** File tersebut adalah `compose.config.yaml`, di samping `docker-compose.yml` di dalam arsip yang diekstrak. Edit file tersebut, lalu jalankan `docker compose restart cma-server` dari direktori tersebut.
-* **Kubernetes:** File tersebut adalah nilai `server.config` dari Helm chart server. Edit nilai tersebut di file values Anda, jalankan `helm upgrade`, lalu restart server dengan `kubectl -n cma-server rollout restart deployment -l anthropic.com/role=server`. Lihat [Menerapkan di Kubernetes](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes).
+* **Docker Compose:** File tersebut adalah `compose.config.yaml`, di samping `docker-compose.yml` di dalam arsip yang diekstrak.
+* **Kubernetes:** File tersebut adalah nilai `server.config` dari Helm chart server. Edit nilai tersebut di file values Anda. Lihat [Menerapkan di Kubernetes](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes).
 
 Jika server menolak pengaturan yang ditunjukkan oleh halaman-halaman yang di-host sendiri, [upgrade server](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade). `cma-server.example.yaml`, di tingkat teratas arsip, memberi anotasi pada kunci-kunci umum.
 
 Kredensial tidak pernah dimasukkan ke dalam file. Server membacanya dari variabel lingkungan, atau dari identitas yang dilekatkan cloud Anda ke host.
 
+### Menerapkan perubahan pada file pengaturan
+
+Setelah Anda mengedit file, restart server Anda dan periksa bahwa server tersebut telah dimulai:
+
+<Tabs>
+  <Tab title="Docker Compose">
+    1. Dari direktori yang berisi file tersebut, jalankan `docker compose restart cma-server`.
+    2. Periksa bahwa `docker compose ps cma-server` menampilkan `healthy`. Restart tetap berhasil meskipun server tidak dapat dimulai.
+  </Tab>
+
+  <Tab title="Kubernetes">
+    1. Jalankan `helm upgrade` dengan setiap file values dan nilai `--set` yang digunakan server Anda saat ini, karena Helm dapat menghapus yang tidak Anda sertakan.
+    2. Restart server dengan `kubectl -n cma-server rollout restart deployment -l anthropic.com/role=server`.
+    3. Periksa hasilnya dengan `kubectl -n cma-server rollout status deployment -l anthropic.com/role=server --timeout=5m`, dan segera perbaiki kegagalan. Jika server baru tidak dapat dimulai, server lama mempertahankan pengaturan lama hanya sampai server tersebut di-restart.
+  </Tab>
+</Tabs>
+
 ### Meneruskan kredensial ke stack Compose
+
+Kecuali sebuah halaman menyatakan demikian, jangan tetapkan variabel untuk pengaturan yang seharusnya berada di file pengaturan. Jika file bergantung pada pengaturan tersebut, `docker compose up` dapat gagal dan membuat server tidak berjalan.
 
 Di stack Compose, container server hanya menerima variabel yang ada di daftar `environment:` dari layanan `cma-server` di `docker-compose.yml`. Untuk meneruskan variabel lain:
 
@@ -214,9 +233,9 @@ Untuk menyiapkan token agen, lihat [Identitas agen](https://platform.claude.com/
 | `agent_identity.key_secret`<br />`CMA_AGENT_IDENTITY__KEY_SECRET` | Tidak ada | Nama rahasia yang menyimpan kunci privat PEM di pengelola rahasia Anda, tanpa `secret_store.prefix`. |
 | `agent_identity.kms_key.provider`<br />`CMA_AGENT_IDENTITY__KMS_KEY__PROVIDER` | Tidak ada | Layanan manajemen kunci yang menyimpan kunci penandatanganan, `aws_kms` atau `gcp_kms`. |
 | `agent_identity.kms_key.key`<br />`CMA_AGENT_IDENTITY__KMS_KEY__KEY` | Tidak ada | Wajib dengan `kms_key.provider`. ARN kunci untuk `aws_kms`, atau nama resource dari satu versi kunci untuk `gcp_kms`. |
-| `agent_identity.published_key_files`<br />`CMA_AGENT_IDENTITY__PUBLISHED_KEY_FILES` | Tidak ada | Path kunci publik PEM tambahan untuk set kunci. Server memublikasikan kunci-kunci ini tetapi tidak pernah menandatangani dengannya. Gunakan pengaturan ini saat Anda merotasi kunci penandatanganan. |
+| `agent_identity.published_key_files`<br />`CMA_AGENT_IDENTITY__PUBLISHED_KEY_FILES` | Tidak ada | Path kunci publik PEM tambahan untuk set kunci. Mencantumkan sebuah kunci tidak membuat server menandatangani dengannya. Daftar tersebut baru mencapai host web Anda setelah Anda memberikannya ke `export-issuer` dan memublikasikan file-filenya lagi. Gunakan pengaturan ini saat Anda [merotasi kunci penandatanganan](https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity#set-up-the-issuer). |
 | `agent_identity.token_lifetime`<br />`CMA_AGENT_IDENTITY__TOKEN_LIFETIME` | `5m` | Waktu dari klaim `iat` token hingga klaim `exp`-nya. Token yang sudah dikirim tetap berlaku hingga `exp`-nya. Minimumnya adalah `limits.mcp_call_timeout` ditambah `1m`, dan maksimumnya adalah `15m`. |
-| `agent_identity.jwks_uri`<br />`CMA_AGENT_IDENTITY__JWKS_URI` | `<issuer>/.well-known/jwks.json` | URL yang diberikan dokumen discovery penerbit untuk set kunci. Tetapkan hanya jika Anda meng-host set kunci di tempat lain selain di bawah URL penerbit. |
+| `agent_identity.jwks_uri`<br />`CMA_AGENT_IDENTITY__JWKS_URI` | `<issuer>/.well-known/jwks.json` | URL yang diberikan dokumen discovery issuer untuk set kunci. Tetapkan hanya jika Anda meng-host set kunci di tempat lain selain di bawah URL issuer. Berikan juga ke `export-issuer`. Setelah setiap perubahan kunci, perbarui set kunci di setiap URL yang menyajikan kunci Anda. |
 | `agent_identity.direct.audiences`<br />Hanya file | Tidak ada | Penerima yang dapat memperoleh token. Setiap entri memiliki URL `audience` dan `urls`, yaitu prefiks URL server MCP penerima tersebut. |
 | `agent_identity.actor.enabled`<br />`CMA_AGENT_IDENTITY__ACTOR__ENABLED` | `true` | Apakah server menambahkan klaim `actor_sub` dan `actor_iss` ke token panggilan alat. `actor_sub` adalah subjek pemanggil yang membuat sesi. `actor_iss` adalah `issuer_url` dari entri `auth.issuers` yang digunakan pemanggil untuk masuk. Tidak satu pun dari klaim tersebut berarti bahwa pemanggil menyetujui panggilan tersebut. |
 
