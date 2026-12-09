@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/delete
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: add1e7f210db1e9975abf98231cb671a513f6585a652f2152ac7322e320a9a4a
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 1b133473bf9aaa032a409b62db1f3fe187ac0231628a5643d6ff3a96e52c6ffa
 ---
 
 ---
@@ -136,6 +136,8 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -202,7 +204,6 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
 curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID \
     -X DELETE \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: user-profiles-2026-08-18' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 

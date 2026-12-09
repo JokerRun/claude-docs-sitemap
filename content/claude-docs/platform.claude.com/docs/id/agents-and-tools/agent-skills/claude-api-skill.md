@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/agent-skills/claude-api-skill
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: e33d05fc9f4f99d8834ef89d953a74b05e167339a397170fb7ded410bef8a854
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: f66327d737c5090623b648379d4df3a00f2b6365cc79079c5552761a7b1d4806
 ---
 
 ---
@@ -35,6 +35,7 @@ Saat dipicu, skill ini membekali Claude dengan:
 * **Caching prompt:** Desain stabilitas prefiks, penempatan breakpoint, dan audit terhadap penyebab invalidasi diam-diam
 * **Migrasi model:** Panduan langkah demi langkah untuk bermigrasi ke model Claude yang lebih baru (termasuk perubahan yang merusak kompatibilitas dan pergeseran perilaku pada [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#migrating-from-claude-opus-5), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#migrating-from-claude-sonnet-5), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide), dan [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide))
 * **Migrasi pemikiran yang dipertahankan:** Menemukan, mengukur, dan memperbaiki pengeditan riwayat yang membuat blok `thinking` tidak valid, tersedia melalui subperintah `/claude-api preserved-thinking-migration`
+* **Penyiapan profil pengguna:** Mengubah kode Anda untuk [membuat profil pengguna dan mengatribusikan permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests) bagi pelanggan akhir yang menggunakan Claude melalui produk Anda, tersedia melalui subperintah `/claude-api user-profiles` dari skill yang disertakan bersama versi terbaru Claude Code
 * **Informasi model terkini:** ID model, ukuran “context window” (jendela konteks), dan harga
 * **Kesalahan umum:** Panduan terperinci untuk menghindari kesalahan yang sering terjadi saat berintegrasi dengan API
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 2782be8d36dc5cbd17145b14864afad4405539acea25f522b441fc19cf91f177
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: b746b7fd4710571ec16bfc89b8fa7a6f19d103402f6f162177a16ffe58821fd1
 ---
 
 ---
@@ -129,6 +129,8 @@ Create a Memory Store
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -428,6 +430,8 @@ List Memory Stores
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -683,6 +687,8 @@ Retrieve a Memory Store
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -932,6 +938,8 @@ Update a Memory Store
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1207,6 +1215,8 @@ Delete a Memory Store
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -1411,6 +1421,8 @@ Archive a Memory Store
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1743,6 +1755,8 @@ Create a Memory
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -2068,6 +2082,8 @@ List Memories
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -2375,6 +2391,8 @@ Retrieve a Memory
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -2656,6 +2674,8 @@ Update a Memory
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -2961,6 +2981,8 @@ Delete a Memory
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -3243,6 +3265,8 @@ List Memory Versions
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -3612,6 +3636,8 @@ Retrieve a Memory Version
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -3960,6 +3986,8 @@ Redact a Memory Version
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: b62a0d5898d74c76dcd2fcf1d89e4fec2690d0bd0408dd7d7c85f59dff7acc04
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 2cd7baa61585803b50e864b3b7b609208d103578b7fc254713334a2f814d1975
 ---
 
 ---
@@ -67,7 +67,7 @@ Pada [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude
 
 Filter berdasarkan organisasi, aktor, jenis aktivitas, atau jendela waktu `created_at` menggunakan sub-parameter bertitik `created_at.gte`, `.gt`, `.lte`, dan `.lt`. Lihat [referensi API](https://platform.claude.com/docs/id/api/compliance/activities/list) untuk tipe dan nilai yang diterima setiap parameter.
 
-Parameter yang dapat diulang menggunakan sintaks kueri kurung-array: berikan `activity_types[]=...`, `actor_ids[]=...`, atau `organization_ids[]=...` satu kali untuk setiap nilai. Permintaan yang memfilter berdasarkan `organization_ids[]` tidak mengembalikan [aktivitas yang dimiliki oleh akun](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed#activities-that-belong-to-an-account).
+Parameter yang dapat diulang menggunakan sintaks kueri kurung-array: berikan `activity_types[]=...`, `actor_ids[]=...`, atau `organization_ids[]=...` satu kali untuk setiap nilai. Permintaan yang memfilter berdasarkan `organization_ids[]` tidak mengembalikan [aktivitas yang dimiliki oleh akun](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed#activities-that-belong-to-an-account). Untuk membaca aktivitas masuk dan keluar suatu organisasi, gunakan kunci yang dibatasi untuk organisasi tersebut; lihat [Aktivitas yang disalin ke setiap organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed#activities-copied-to-each-organization).
 
 ```bash cURL
 curl --fail-with-body -sS -G \
@@ -102,7 +102,7 @@ Untuk menelusuri halaman aktivitas:
 
 * Berikan `last_id` dari respons sebagai `after_id` untuk maju ke halaman berikutnya dalam urutan hasil. Karena aktivitas diurutkan dari yang terbaru terlebih dahulu, halaman berikutnya berisi entri yang lebih lama.
 * Berikan `first_id` sebagai `before_id` untuk kembali ke halaman sebelumnya.
-* Berhenti ketika `has_more` bernilai `false`.
+* Berhenti ketika `has_more` bernilai `false`. Sebuah halaman dapat berisi aktivitas yang lebih sedikit dari `limit` meskipun `has_more` bernilai `true`.
 
 Parameter kursor menentukan arah halaman; urutan pengurutan endpoint menentukan arah waktu. Parameter `after_id` yang sama menjangkau aktivitas yang lebih lama di sini. Chat diurutkan dari yang terlama terlebih dahulu; lihat [Mengambil dan menghapus chat, file, dan proyek](https://platform.claude.com/docs/id/manage-claude/compliance-content-data) untuk semantik kursor di sana.
 
@@ -156,7 +156,7 @@ Setiap entri dalam `data` adalah Activity dengan bentuk tingkat atas berikut:
 | ----- | ----- | ----- |
 | `id` | string | Pengidentifikasi unik untuk aktivitas. |
 | `created_at` | string RFC 3339 | Waktu aktivitas terjadi. |
-| `organization_id` | string atau null | Organisasi tempat aktivitas terjadi, atau `null` untuk peristiwa yang tidak terkait dengan organisasi, seperti [aktivitas yang dimiliki oleh akun](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed#activities-that-belong-to-an-account). |
+| `organization_id` | string atau null | Organisasi tempat aktivitas terjadi, atau `null` untuk peristiwa yang tidak terkait dengan organisasi, seperti [aktivitas yang dimiliki oleh akun](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed#activities-that-belong-to-an-account). Pada [salinan aktivitas](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed#activities-copied-to-each-organization), organisasi tujuan aktivitas tersebut disalin. |
 | `organization_uuid` | string atau null | Cakupan yang sama dengan `organization_id`, dinyatakan sebagai UUID. |
 | `actor` | union Actor | Siapa atau apa yang melakukan aktivitas. Lihat tabel aktor berikut. |
 | `type` | string | Jenis aktivitas, misalnya `claude_chat_created`. |
@@ -174,13 +174,15 @@ Field `actor` adalah “discriminated union” (union terdiskriminasi). Diskrimi
 | `system_actor` | Pemrosesan latar belakang otomatis yang dilakukan oleh sistem Anthropic, bertindak tanpa kredensial pengguna atau pelanggan. | `service` (nullable; nama proses otomatis yang melakukan tindakan, jika diketahui) |
 | `scim_directory_sync_actor` | Penyedia identitas (seperti Okta, Microsoft Entra ID, atau JumpCloud) mendorong perubahan melalui sinkronisasi direktori SCIM. | `workos_event_id`, `directory_id`, `idp_connection_type` (nullable; misalnya `OktaSCIMV2`, `AzureSCIMV2`) |
 
-Aktivitas `user_actor` tidak selalu berarti pengguna yang melakukan tindakan tersebut. Proses yang dijalankan Anthropic atas nama pengguna, seperti migrasi memori, saat ini dapat muncul sebagai `user_actor` untuk pengguna tersebut alih-alih sebagai `system_actor`. `ip_address` bernilai `0.0.0.0` tidak membedakannya: `platform_memory_store_created`, `platform_memory_created`, `platform_memory_updated`, dan `platform_memory_deleted` saat ini menampilkan nilai tersebut siapa pun yang melakukannya.
+Aktivitas `user_actor` tidak selalu berarti pengguna yang melakukan tindakan tersebut. Proses yang dijalankan Anthropic atas nama pengguna dapat muncul sebagai `user_actor` untuk pengguna tersebut alih-alih sebagai `system_actor`.
+
+Pada aktivitas memori `platform_memory_store_created`, `platform_memory_created`, `platform_memory_updated`, dan `platform_memory_deleted`, `ip_address` bernilai `0.0.0.0` berarti tidak ada alamat klien yang dicatat. Nilai tersebut tidak menunjukkan apakah pengguna atau Anthropic yang bertindak.
 
 Aktivitas `claude_*_viewed` berarti aplikasi Claude memuat konten, bukan berarti seseorang melihatnya. Jenis seperti `claude_chat_viewed`, `claude_file_viewed`, dan `claude_project_viewed` dicatat setiap kali aplikasi Claude memuat chat, file, atau proyek dari server Anthropic. Pemuatan berulang tidak dideduplikasi. Aplikasi web, desktop, dan seluler memuat konten pada saat yang berbeda, terkadang di latar belakang, dan dapat menampilkan salinan cache tanpa memuatnya. Akibatnya, jumlah aktivitas ini bervariasi menurut platform, dan tidak sesuai dengan jumlah pesan yang dikirim atau layar yang dilihat.
 
 Tidak adanya aktivitas `*_deleted` tidak berarti konten tersebut masih ada. Ketika kebijakan retensi organisasi Anda menghapus chat, proyek, atau artifact yang dipublikasikan, Activity Feed tidak mencatat aktivitas `claude_chat_deleted`, `claude_project_deleted`, atau `claude_published_artifact_deleted`. Perubahan kebijakan oleh admin dicatat sebagai pembaruan `data_retention_periods` dalam `claude_organization_settings_updated`.
 
-Aktivitas `ccr_session_deleted` mencatat penghapusan sesi di cloud. Aktivitas ini dapat memerlukan waktu berjam-jam atau berhari-hari untuk muncul setelah Compliance API atau kebijakan retensi Anda menghapus chat sesi tersebut. `created_at`-nya adalah waktu penghapusan, jadi untuk mengumpulkannya, kueri kembali jendela waktu yang lebih lama dan lakukan deduplikasi berdasarkan `id`. Sesi yang dihapus karena pengguna menghapus tugas terjadwal tidak mendapatkan aktivitas tersebut; lihat [Batasan untuk tugas terjadwal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#limits-for-scheduled-tasks).
+Aktivitas `ccr_session_deleted` mencatat penghapusan sesi di cloud. Aktivitas ini dapat memerlukan waktu berjam-jam atau berhari-hari untuk muncul setelah Compliance API atau kebijakan retensi Anda menghapus chat sesi tersebut. `created_at`-nya adalah waktu penghapusan, jadi untuk mengumpulkannya, kueri kembali jendela waktu sebelumnya dan lakukan deduplikasi berdasarkan `id`. Sesi yang dihapus karena pengguna menghapus tugas terjadwal tidak mendapatkan aktivitas tersebut; lihat [Batasan untuk tugas terjadwal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#limits-for-scheduled-tasks).
 
 Aktivitas seperti `claude_organization_settings_updated` mencatat perubahan yang disimpan seseorang pada suatu pengaturan. Ketika Anthropic mengubah nilai default suatu pengaturan, Activity Feed tidak mencatat aktivitas apa pun. Untuk nilai pengaturan saat ini, panggil [Mendapatkan pengaturan organisasi efektif](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#get-effective-organization-settings).
 
@@ -189,6 +191,29 @@ Aktivitas tentang file, dokumen proyek, atau artifact tidak menyertakan nama ata
 <Note>
   **Bangun handler yang kompatibel ke depan.** Teruskan nilai `type` dan `actor.type` yang tidak dikenali, dan abaikan field yang tidak diharapkan handler Anda, sehingga integrasi Anda tetap berfungsi ketika jenis aktivitas baru dirilis.
 </Note>
+
+## Aktivitas yang disalin ke setiap organisasi
+
+Aktivitas masuk, keluar, dan beberapa perubahan pengaturan dicatat satu kali untuk [organisasi induk](https://platform.claude.com/docs/id/manage-claude/compliance-api#how-the-compliance-api-works) Anda. Feed juga mencatat salinan untuk setiap organisasi tertaut yang terkait dengan aktivitas tersebut. [Kunci yang dibatasi untuk satu organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) membaca salinan milik organisasinya.
+
+Feed hanya menyalin jenis aktivitas berikut:
+
+| Aktivitas | Jenis | Organisasi tertaut yang mendapatkan salinan |
+| ----- | ----- | ----- |
+| Masuk atau keluar | `sso_login_succeeded`, `magic_link_login_succeeded`, `social_login_succeeded`, `user_logged_out` | Organisasi-organisasi milik anggota |
+| Proses masuk yang gagal | `sso_login_failed`, `magic_link_login_failed` | Organisasi-organisasi milik anggota dengan alamat email tersebut |
+| Perubahan pengaturan keamanan | `org_sso_toggled`, `org_domain_sso_enforcement_updated`, `org_connector_domain_guard_updated`, `org_compliance_api_settings_updated` | Setiap organisasi tempat pengaturan tersebut berlaku |
+
+Jika suatu pengaturan diubah dari halaman pengaturan suatu organisasi, organisasi tersebut memiliki aktivitas aslinya alih-alih salinan.
+
+Kunci yang Anda gunakan menentukan apakah permintaan mengembalikan salinan:
+
+* **Kunci untuk satu organisasi:** Permintaan mengembalikan salinan milik organisasi tersebut.
+* **Kunci untuk organisasi induk:** Permintaan tidak pernah mengembalikan salinan, bahkan ketika memfilter berdasarkan `organization_ids[]`. Untuk membaca aktivitas aslinya, hilangkan filter tersebut.
+
+Salinan memiliki `id` sendiri, dan `organization_id`-nya adalah organisasi tujuan salinan tersebut.
+
+Feed tidak melakukan backfill salinan. Aktivitas dari sebelum Desember 2026 tidak memiliki salinan.
 
 ## Aktivitas yang dimiliki oleh akun
 
@@ -206,7 +231,7 @@ Beberapa aktivitas `user_consent_recorded` dan `claude_user_settings_updated` me
 
 Hingga sekitar pukul 17:00 UTC pada 13 November 2026, feed juga dapat mencatat aktivitas ini untuk anggota pada domain lain. Aktivitas tersebut tetap berada di feed.
 
-Hanya [kunci untuk organisasi induk](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) yang mengembalikan aktivitas ini. Organisasi tanpa organisasi induk tidak menerimanya.
+Hanya [kunci untuk organisasi induk](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) yang mengembalikan aktivitas ini. Organisasi tanpa organisasi induk tidak menerimanya. Kunci untuk satu organisasi tertaut justru mengembalikan [salinan aktivitas masuk dan keluar](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed#activities-copied-to-each-organization).
 
 Untuk mencatat aktivitas ini bagi anggota pada domain lain, verifikasi domain tersebut.
 

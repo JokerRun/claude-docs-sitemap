@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/api-and-data-retention
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 0e35b6983f3cb1686a06b81fb16fa34bd2b1ab919c67afba5820b9690b5a3152
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 70fd4308813b255c7777e268a40b360a78607a5cc9a2b5ffef2337225f92725d
 ---
 
 ---
@@ -75,11 +75,21 @@ Claude API mendukung integrasi yang siap HIPAA untuk organisasi yang menangani â
 ### Apa yang tidak dicakup kesiapan HIPAA
 
 * **Produk konsumen Claude:** Paket Claude Free, Pro, Max, dan Ultra.
+
 * **Claude Console:** Penggunaan melalui antarmuka Claude Console (mengaktifkan kesiapan HIPAA dari pengaturan Console didukung; memproses PHI melalui Console tidak tercakup).
+
 * **Platform yang dioperasikan mitra:** Claude Models on Google Cloud (Google managed) dan Amazon Bedrock. Lihat dokumentasi kepatuhan platform tersebut.
+
 * **Integrasi pihak ketiga:** Data yang diproses oleh alat atau layanan eksternal yang terhubung ke aplikasi Anda.
+
 * **Claude Code:** Claude Code tidak tercakup dalam kesiapan HIPAA.
+
+* **[Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (EFS):**
+
+  EFS bukan merupakan [layanan yang memenuhi syarat HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness) dan tidak tercakup dalam Business Associate Agreement (BAA) Anda. Jangan mengirimkan informasi kesehatan yang dilindungi (PHI) ke workspace yang menggunakan EFS.
+
 * **Fitur beta:** Fitur dalam tahap beta umumnya tidak tercakup dalam BAA kecuali secara eksplisit dicantumkan sebagai memenuhi syarat dalam [tabel kelayakan fitur](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility).
+
 * **Konten yang ditandai dan penahanan hukum:** Lihat [Retensi terlepas dari pengaturan](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#retention-regardless-of-arrangement).
 
 ### Panduan penanganan PHI

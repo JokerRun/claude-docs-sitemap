@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-errors
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: b1b34e4c8e8aab7a1875940490fd3bc8d623633086fa715170cfcd765e41d299
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 560bbcfaca076deb904f586bee3bedb973f398e0c3ba3c1b584b29efc0da566a
 ---
 
 ---
@@ -244,7 +244,7 @@ API key has expired.
 **Perbaikan:** Tangani setiap pesan sebagai berikut:
 
 * Untuk `API key is invalid.`, bandingkan nilai yang dikirim klien Anda dengan secret yang Anda simpan saat kunci dibuat. Secret lengkap hanya ditampilkan sekali, jadi jika salinan yang Anda simpan salah, buat kunci baru.
-* Untuk `API key has been deactivated.`, aktifkan kembali kunci jika kunci tersebut hanya dinonaktifkan. Aktifkan kembali Compliance Access Key di halaman [Pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**). Aktifkan kembali kunci Admin API Console di halaman [Kunci admin](https://platform.claude.com/keys/admin-keys) (`platform.claude.com/keys/admin-keys`) di Claude Console. Kunci yang telah dihapus tidak dapat dipulihkan, jadi buat kunci baru.
+* Untuk `API key has been deactivated.`, aktifkan kembali kunci jika kunci tersebut hanya dinonaktifkan. Aktifkan kembali Compliance Access Key di halaman [Pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**). Aktifkan kembali kunci Admin API Console di halaman [Kunci admin](https://platform.claude.com/keys/admin-keys) (`platform.claude.com/keys/admin-keys`) di Claude Console. Jika organisasi induk Anda terdaftar di [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management), pemilik organisasi induk mengaktifkan kembali kunci yang berlaku di semua organisasi melalui [halaman Kunci API di admin.claude.com](https://admin.claude.com/api-keys). Kunci yang telah dihapus tidak dapat dipulihkan, jadi buat kunci baru.
 * Untuk `API key has expired.`, buat kunci baru.
 
 Untuk mengalihkan integrasi Anda ke kunci baru, lihat [Mengelola dan merotasi kunci](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#manage-and-rotate-keys).
@@ -493,7 +493,7 @@ organization `91012d09-e48b-438e-a489-1bebfd8fa6f9` not found in this organizati
 
 **Penyebab:** `GET /v1/compliance/organizations/{organization_id}/settings` mengembalikan 404 ini dalam tiga kasus:
 
-* `organization_id` bukan salah satu organisasi yang ditautkan ke induk Anda.
+* `organization_id` bukan salah satu organisasi yang dicakup oleh kunci Anda.
 * `organization_id` bukan UUID yang valid.
 * Endpoint pengaturan tidak diaktifkan untuk organisasi induk Anda.
 

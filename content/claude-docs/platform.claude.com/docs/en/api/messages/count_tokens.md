@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/messages/count_tokens
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: f5df1b2b2e9e0f48be76a83f8a59d8d4dae78710d311bb37644bf6408cc18f72
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 4346ae4a27efa565675a8cef882de5d41e7c3d4a9cbde1c691cefb3cec855236
 ---
 
 ---
@@ -1161,12 +1161,6 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
   - `"claude-haiku-4-5"`
 
   - `"claude-haiku-4-5-20251001"`
-
-  - `"claude-mythos-preview"`
-
-    **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-    New class of intelligence, strongest in coding and cybersecurity
 
   - `"claude-opus-4-5"`
 

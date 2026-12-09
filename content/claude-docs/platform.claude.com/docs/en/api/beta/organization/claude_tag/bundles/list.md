@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/list
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: f49f2144ef6fee78a7c05f1fb6a402328efe08cf9bce9dd7f46c4d8a8287c50a
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 25e5be5894ec415664361d72dc32aafe2ef838be6711d7b3f31ad132b62a183b
 ---
 
 ---
@@ -139,6 +139,8 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

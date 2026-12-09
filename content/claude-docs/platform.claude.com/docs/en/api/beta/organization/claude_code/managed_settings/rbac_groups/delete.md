@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups/delete
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: f84c28237fed9b722083d9fbc93b18ec2aca47f530502a3a3b82ad0a237aed19
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 73f58646478f2e67b2f9edb339859fc20105d1c595b1ccadd8f9d7adc45f24b5
 ---
 
 ---
@@ -141,6 +141,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

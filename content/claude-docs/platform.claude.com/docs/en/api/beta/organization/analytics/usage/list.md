@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/analytics/usage/list
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: e8a1c5c0c4c002373f71453c33d598c61a0746ea6cd1a3b1a4064ae1078c9c59
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 827daa2520e1352fdb6fb6f7e9b535060583fdd663ec62382b68c77c661a9b03
 ---
 
 ---
@@ -437,6 +437,8 @@ returns a 400 error.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

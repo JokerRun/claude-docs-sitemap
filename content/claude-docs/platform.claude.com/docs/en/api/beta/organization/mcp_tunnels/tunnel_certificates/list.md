@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates/list
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: f0ad8736d199f3e2df359b42f9697f9dbc3ceb35e04d6493de0008cd50cec8cd
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 51879555db8a6b3226ef51541bcbdcdb95043147b590463c1a668a45b2e60567
 ---
 
 ---
@@ -159,6 +159,8 @@ Archived certificates are excluded unless `include_archived` is set.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

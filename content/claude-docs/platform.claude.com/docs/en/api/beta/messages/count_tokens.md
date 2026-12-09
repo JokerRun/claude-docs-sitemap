@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/count_tokens
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 2b39df0351444d8569b0580f49a9414fea609b753a908b887ad2a25d6c66c0ab
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: c47a5121e96f6484e03b762de797bf28eb8d46a0a30492b4f863f59ae6e056d1
 ---
 
 ---
@@ -131,6 +131,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -3214,12 +3216,6 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
                         - `"claude-haiku-4-5"`
 
                         - `"claude-haiku-4-5-20251001"`
-
-                        - `"claude-mythos-preview"`
-
-                          **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                          New class of intelligence, strongest in coding and cybersecurity
 
                         - `"claude-opus-4-5"`
 

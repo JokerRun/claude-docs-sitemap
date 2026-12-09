@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/create_enrollment_url
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: ccdab97277fa7b48658f35276606b9c5aa8b03eead3ee6366e06f01c7d1d4358
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 753f44faf905c902b9b0e943f2de553f171fc4ce67ca50fea0a474e8cd5e3f4c
 ---
 
 ---
@@ -136,6 +136,8 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -210,7 +212,6 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
 curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID/enrollment_url \
     -X POST \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: user-profiles-2026-08-18' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 

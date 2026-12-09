@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: 97fedb798ffc9114a530f21d387b1d1a9ded767e096691eb405beb7a934576c7
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 6e3c67ab93ef1684da7b560c985bc8554e297fdd2594f917dc3141ad573875d1
 ---
 
 ---
@@ -87,6 +87,7 @@ Claude Opus 5.5 menjalankan classifier keamanan, termasuk untuk biologi, keamana
 
 * **Biologi:** Safeguard biologi sama dengan milik Claude Fable 5.1, dan Claude Opus 5 tidak memilikinya. Pertanyaan kesehatan sehari-hari dan edukasi tidak terpengaruh. Jika classifier biologi memblokir pekerjaan ilmu hayati organisasi Anda, ajukan ke [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 * **Keamanan siber:** Menemukan kerentanan dalam kode sumber diizinkan. Aktivitas keamanan siber dual-use berisiko tinggi tidak diizinkan. Jika classifier keamanan siber memblokir pekerjaan keamanan yang sah dari organisasi Anda, ajukan ke [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
+* **Kriptografi:** Safeguard yang sempit dapat mengembalikan penolakan `cyber` untuk riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang sudah usang. Sebagian riset matematika yang tidak berbahaya juga dapat mendapatkannya. Safeguard ini tidak dimaksudkan untuk menolak penggunaan kriptografi dalam perangkat lunak, meskipun safeguard lain mungkin tetap berlaku. Cyber Verification Program tidak mencabutnya.
 * **Ekstraksi penalaran:** Permintaan yang mendorong model untuk mereproduksi penalaran internalnya dalam teks respons mungkin ditolak dengan kategori `reasoning_extraction`. Jika prompt Anda meminta model menulis penalarannya dalam respons, hapus instruksi tersebut, atur `display: "summarized"`, dan baca penalaran yang diringkas dari blok thinking sebagai gantinya; lihat [Prompt yang ditulis untuk thinking yang dinonaktifkan](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#prompts-written-for-thinking-disabled). Anda masih dapat meminta penjelasan singkat tentang jawaban atau ringkasan tindakan yang diambil; lihat [Simpan penalaran dalam blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks).
 
 Penolakan oleh classifier tiba sebagai respons normal dengan `stop_reason: "refusal"` dan objek `stop_details` yang menyebutkan kategorinya. Anda dapat membuat permintaan dicoba ulang secara otomatis pada model fallback, kecuali untuk penolakan `reasoning_extraction`, yang dikembalikan kepada Anda oleh fallback sisi server alih-alih dicoba ulang; lihat [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback).

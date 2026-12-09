@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 3b97961be8fd0f34df25ee35d4a6a9e2f994756fa63348e0e5389b049cbb53ce
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 366e032673cd15cbf90f73e370db737a1e29e6c1e243f4e241dab8245143de27
 ---
 
 ---
@@ -131,6 +131,8 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -372,6 +374,8 @@ Fetches a tunnel by ID.
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -610,6 +614,8 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -847,6 +853,8 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -1076,6 +1084,8 @@ Reveals a tunnel's connector token. The value is fetched live on each call; Anth
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -1285,6 +1295,8 @@ Rotates a tunnel's connector token. Rotation invalidates the current token for n
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1557,6 +1569,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -1807,6 +1821,8 @@ Fetches a tunnel certificate by ID.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -2059,6 +2075,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -2306,6 +2324,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

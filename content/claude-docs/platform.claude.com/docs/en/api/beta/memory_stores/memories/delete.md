@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memories/delete
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: b302981179affbdf07e60bae715ff024c35352fcd64c9473fb9c9188610259bb
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 64536b0d63d2ea3a368bbbb492f4eb505189e8e57cba31fb112597cf2e480b3c
 ---
 
 ---
@@ -145,6 +145,8 @@ Delete a Memory
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

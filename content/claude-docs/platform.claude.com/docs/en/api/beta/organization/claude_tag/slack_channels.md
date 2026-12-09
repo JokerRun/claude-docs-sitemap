@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 6f4a8cdf451d6a673706a1e16d5fdd2c7e662951b0235ab2c960dd7e5802e5b5
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 00242058ba40dfdc998de7085cda9434115d10ea2f143d8e7251d22ddbe97d82
 ---
 
 ---
@@ -129,6 +129,8 @@ Set a Slack channel up for Claude Tag and return it with its identifier. If the 
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -733,6 +735,8 @@ List the set-up Slack channels of one Slack workspace, newest first by `created_
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -1214,6 +1218,8 @@ Get one Slack channel and its settings. By default `settings` holds what the cha
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -1679,6 +1685,8 @@ Change the settings a Slack channel stores. The update is partial: a setting lef
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -2237,6 +2245,8 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

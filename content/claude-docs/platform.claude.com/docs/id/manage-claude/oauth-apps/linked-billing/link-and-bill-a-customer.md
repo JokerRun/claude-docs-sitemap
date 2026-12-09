@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: a5a1edf47a257a987a85453c98f559667ee1ea39daf9d10d94a340cf66e13206
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: e568d9060714ef4f673a5ddc1de11738e7b0fce056ebc883636a47ac409212eb
 ---
 
 ---
@@ -83,6 +83,8 @@ Dua kasus mengubah profil yang Anda buat: [Jika Anda memiliki profil untuk setia
 
 <Frame>
   ![Diagram urutan: pelanggan memberikan persetujuan di auth.claude.com, lalu back end Anda mendapatkan koneksi dan token OAuth](https://platform.claude.com/docs/id/images/linked-billing-link-flow.svg)
+
+  Tiga peserta berdampingan: browser pelanggan, back end Anda, dan auth.claude.com, dengan waktu berjalan ke bawah. Langkah 1: back end Anda membuat profil pengguna sekali dan menyimpan ID-nya. Langkah 2: orang tersebut mengklik tombol tautan, dan browser mengirim klik tersebut ke back end Anda. Back end Anda mengirim pushed authorization request ke auth.claude.com, menerima request\_uri, dan mengalihkan browser ke halaman persetujuan. Di browser, orang tersebut masuk ke auth.claude.com, memilih organisasi, dan memberikan persetujuan. Langkah 3: auth.claude.com mengalihkan browser kembali dengan kode, dan browser mengantarkan kode tersebut ke back end Anda. Back end Anda memeriksa state dan iss, mengirim kode ke auth.claude.com dalam penukaran kode, dan menerima ID koneksi serta token OAuth, lalu menyimpannya.
 </Frame>
 
 ### Membuat profil pengguna

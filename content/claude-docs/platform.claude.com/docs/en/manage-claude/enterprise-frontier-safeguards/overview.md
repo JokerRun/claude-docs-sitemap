@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 30088c7980a043cdd34367ecbbb347a68eeb60bd683cda4c28e21e222a96299a
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 19d71cff75b4a0d59a811681c3a6ee9995ee304ac127e76b174294a677589e9a
 ---
 
 ---
@@ -24,11 +24,42 @@ Use EFS when you want Claude’s most capable models but need to keep your Seale
 
 <Frame>
   ![EFS, Anthropic managed, and Legacy ZDR compared. Enterprise Data Controls covers review and the key on Anthropic managed.](https://platform.claude.com/docs/images/efs-how-it-works-enterprise-data-controls.svg)
+
+  * The three cards
+    * Enterprise Frontier Safeguards
+      * ZDR
+    * Anthropic managed
+      * Default
+    * Legacy ZDR
+  * How the cards differ
+    * Models
+      * Claude's most capable models
+      * Claude's most capable models
+      * Limited model and capability access
+    * Checked by
+      * Automated safety monitoring, run by Anthropic
+      * Automated safety monitoring, run by Anthropic
+      * No automated safety monitoring
+    * Sealed Safety Data Stored in
+      * Your bucket In your cloud account
+      * Anthropic-managed storage
+      * Not retained
+    * Who reviews Safety Cases
+      * Your team
+      * Enterprise Data Controls
+      * A small, specialized team at Anthropic or your team
+    * Encrypted using
+      * Your key (Recommended) or Anthropic-managed key
+      * Anthropic-managed key or your key
 </Frame>
 
 Anthropic doesn’t charge for EFS, and EFS doesn’t change model behavior, API pricing, or rate limits. Your cloud provider bills you for that storage as usual, including reads, writes, and data egress.
 
 EFS covers requests to the Messages API in a workspace configured for EFS regardless of model. It does not cover data that is stored by Claude Platform features for their own use, even within a Messages API request, such as code execution containers, Files API uploads, Batch API results, and Claude Managed Agents sessions. See [Data and retention](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#data-and-retention) in the FAQ.
+
+<Warning>
+  EFS is not a [HIPAA-eligible service](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-readiness) and is not covered under your Business Associate Agreement (BAA). Do not send protected health information (PHI) to a workspace that uses EFS.
+</Warning>
 
 ## Get access
 

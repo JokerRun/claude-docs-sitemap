@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/cost_report
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 0a6e2358bee24a520a44938f89ccfd0171752f255b8f599691184cfed52369da
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: dcde72dde168eb93a852efd5227bc7f3d60aaea3e6f9e77a49f2918afa0916c5
 ---
 
 ---
@@ -170,6 +170,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

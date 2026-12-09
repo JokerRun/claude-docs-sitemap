@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/plugins-api
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 401fd8f61a9966303c5c819f9cd04551c9bce118c6f9f4ba9faf75245b24bec4
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 38a6b1c4f3a00dac06d8f787281ae0a8217ba3c0730eaa8ac978e2f3f4c3eb72
 ---
 
 ---
@@ -230,7 +230,7 @@ Masing-masing cakupan baca berikut dapat mengunduh file plugin di marketplace pr
 
 ### Membaca organisasi lain di bawah induk yang sama
 
-Kunci `read:plugins` dan `write:plugins` hanya membaca dan menulis organisasi tempat kunci tersebut dibuat. Sebagian perusahaan memiliki beberapa organisasi Claude yang ditautkan di bawah satu organisasi induk. Kunci `read:org_audit` atau `read:compliance_org_data` yang dibuat untuk semua organisasi tertaut juga dapat membaca organisasi tertaut mana pun yang memiliki akses ke API ini. Untuk membuat kunci seperti itu, lihat [Akses kunci](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#key-access) di halaman kunci dan token Admin API.
+Kunci `read:plugins` dan `write:plugins` hanya membaca dan menulis organisasi tempat kunci tersebut dibuat. Sebagian perusahaan memiliki beberapa organisasi Claude yang ditautkan di bawah satu organisasi induk. Kunci `read:org_audit` atau `read:compliance_org_data` yang dibuat untuk semua organisasi tertaut juga dapat membaca organisasi tertaut mana pun yang memiliki akses ke API ini. Untuk membuat kunci seperti itu dengan `read:compliance_org_data`, lihat [Kunci di bawah Centralized Management](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#keys-under-centralized-management) di halaman kunci dan token Admin API.
 
 Untuk membaca organisasi tertaut, teruskan ID-nya dalam parameter query `organization_id` pada endpoint `GET` mana pun di halaman ini. ID tersebut adalah UUID organisasi yang ditampilkan di pengaturan claude.ai (bentuk berawalan `org_` juga diterima). Tanpa parameter tersebut, kunci membaca organisasi tempat kunci itu dibuat. Kunci yang tidak memiliki organisasi sendiri harus selalu meneruskan `organization_id`. Operasi tulis tidak menerima `organization_id`.
 

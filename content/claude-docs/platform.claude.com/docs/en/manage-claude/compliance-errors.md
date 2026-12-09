@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/compliance-errors
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 92c91b119c29c4f35da91e0855eab2d8766e1e4d295b964f8ee8a217c686252d
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 3b61ebc87e28e496d2a15176d61661a2fe04af029861a9f00a3c7d0f9af12ebb
 ---
 
 ---
@@ -244,7 +244,7 @@ API key has expired.
 **Fix:** Handle each message as follows:
 
 * For `API key is invalid.`, compare the value your client sends with the secret you stored when you created the key. The full secret is shown only once, so if your stored copy is wrong, create a new key.
-* For `API key has been deactivated.`, re-enable the key if it was only disabled. Re-enable a Compliance Access Key on the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**Organization settings** > **API**). Re-enable a Console Admin API key on the [Admin keys](https://platform.claude.com/keys/admin-keys) page (`platform.claude.com/keys/admin-keys`) in the Claude Console. A deleted key cannot be restored, so create a new key.
+* For `API key has been deactivated.`, re-enable the key if it was only disabled. Re-enable a Compliance Access Key on the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**Organization settings** > **API**). Re-enable a Console Admin API key on the [Admin keys](https://platform.claude.com/keys/admin-keys) page (`platform.claude.com/keys/admin-keys`) in the Claude Console. If your parent organization is enrolled in [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management), a parent organization owner re-enables a key that works across all organizations on the [API keys page of admin.claude.com](https://admin.claude.com/api-keys). A deleted key cannot be restored, so create a new key.
 * For `API key has expired.`, create a new key.
 
 To switch your integration to a new key, see [Manage and rotate keys](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#manage-and-rotate-keys).
@@ -493,7 +493,7 @@ organization `91012d09-e48b-438e-a489-1bebfd8fa6f9` not found in this organizati
 
 **Cause:** `GET /v1/compliance/organizations/{organization_id}/settings` returns this 404 in three cases:
 
-* The `organization_id` is not one of your parent’s linked organizations.
+* The `organization_id` is not one of the organizations that your key covers.
 * The `organization_id` is not a valid UUID.
 * The settings endpoint is not enabled for your parent organization.
 

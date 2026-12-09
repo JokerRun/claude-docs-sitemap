@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates/retrieve
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: efbdd3098560880d0a28bdf1c3939872fdb18020cfb0f5e6e5483d3b6f96deb1
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: f585a2e7c966979bcde496b3b2fbf0cf4a559cec9d6b4f0c2a37bf4148d0ba72
 ---
 
 ---
@@ -141,6 +141,8 @@ Retrieve a single certificate registered on a tunnel by ID.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

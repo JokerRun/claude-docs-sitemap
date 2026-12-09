@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-caching
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: cd927ec68315b2016de132c319785f63db360b4e250ffd90cb3a543fb496fd4c
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 402fc678c0349ccd1e2604510d47451145b32b414bf41e2c275e28f9888948c1
 ---
 
 ---
@@ -904,6 +904,54 @@ Berikut tiga contoh permintaan, yang masing-masing memiliki cache hit dan cache 
 
 <Frame>
   ![Tiga permintaan dengan cache hit dan miss yang berbeda: A, B, dan C menandai di mana pembacaan, penulisan 1 jam, dan penulisan 5 menit berakhir](https://platform.claude.com/docs/id/images/prompt-cache-mixed-ttl.svg)
+
+  * Tiga contoh permintaan
+    * Token input permintaan pertama, secara berurutan
+      * Pembacaan cache
+      * Penulisan cache 1h
+      * Penulisan cache 5m
+      * Sisa prompt
+    * Breakpoint cache permintaan pertama, secara berurutan
+      * hit 1h
+        * (A)
+        * Breakpoint tempat pembacaan cache berakhir
+      * miss 1h
+        * Breakpoint di dalam penulisan cache 1h
+      * miss 1h
+        * Breakpoint di dalam penulisan cache 1h
+      * miss 1h
+        * (B)
+        * Breakpoint tempat penulisan cache 1h berakhir
+      * miss 5m
+        * (C)
+        * Breakpoint tempat penulisan cache 5m berakhir
+    * Token input permintaan kedua, secara berurutan
+      * Penulisan cache 1h
+      * Penulisan cache 5m
+      * Sisa prompt
+    * (A bernilai nol)
+    * Breakpoint cache permintaan kedua, secara berurutan
+      * miss 1h
+        * Breakpoint di dalam penulisan cache 1h
+      * miss 1h
+        * Breakpoint di dalam penulisan cache 1h
+      * miss 1h
+        * Breakpoint di dalam penulisan cache 1h
+      * miss 1h
+        * (B)
+        * Breakpoint tempat penulisan cache 1h berakhir
+      * miss 5m
+        * (C)
+        * Breakpoint tempat penulisan cache 5m berakhir
+    * Token input permintaan ketiga, secara berurutan
+      * Pembacaan cache
+      * Sisa prompt
+    * Breakpoint cache permintaan ketiga, secara berurutan
+      * miss 1h
+        * Breakpoint di dalam pembacaan cache
+      * hit 5m
+        * (A, B, C)
+        * Breakpoint tempat pembacaan cache berakhir
 </Frame>
 
 ***

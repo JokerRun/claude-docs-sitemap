@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/versions/create
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: c7f96a54c68a1bb2e9e56787a0973a37f2947f66d05350ac21a249249c493e80
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: d7abb1a6431ef913f7ae71c0af4fe9dbae721ae0b0a27841e6c4e2e986160f6b
 ---
 
 ---
@@ -135,6 +135,8 @@ Create Skill Version
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

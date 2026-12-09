@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 589657c0ed125f3f3a21f2a12d4d3ed65cd774c065e6595bd045d2f43f6f90b8
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 01e7f034b89a34e1931448cdc417ed73be2da8325bfb9d9570a86993a933a011
 ---
 
 ---
@@ -890,6 +890,29 @@ This diagram shows how the `auto`, `any`, and `tool` options work:
 
 <Frame>
   ![Diagram of three tool\_choice options: auto (a tool or a plain response), any (one of the tools), and tool (the named tool)](https://platform.claude.com/docs/images/tool_choice.svg)
+
+  * Tool choice
+  * tool\_choice options
+    * \{"type": "auto"}
+      * Claude picks one of these
+        * get\_order\_info
+        * send\_email
+        * create\_invoice
+        * respond without calling a tool
+    * \{"type": "any"}
+      * Claude must call one of these tools
+        * get\_order\_info
+        * send\_email
+        * create\_invoice
+      * Not allowed
+        * respond without calling a tool
+    * \{"type": "tool", "name": "send\_email"}
+      * Claude must call this tool
+        * send\_email
+      * Not allowed
+        * get\_order\_info
+        * create\_invoice
+        * respond without calling a tool
 </Frame>
 
 When `tool_choice` is `any` or `tool`, the API makes Claude’s response start with a tool call. As a result, Claude doesn’t emit a natural-language response or explanation before `tool_use` content blocks, even if you ask it to.

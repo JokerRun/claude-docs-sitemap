@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/list
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: b1f8c40797a0c9a1d02454886ee75e7460f4351798ea8d408202278a80ab23e3
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 8a29521c5c3de6872dcb133057e7008dc9b191abaa9f009ed13ea7a9d9868ec4
 ---
 
 ---
@@ -151,6 +151,8 @@ List the set-up Slack channels of one Slack workspace, newest first by `created_
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

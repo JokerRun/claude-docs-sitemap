@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/unpause
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: d14c4a87c682de9632b305401c8cb51a09b944fc490708072561b99ed3a01934
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 9bd5e84d30676a4f5c71807296dde9cad6e6ab369781460198383ef2a9951a2b
 ---
 
 ---
@@ -133,6 +133,8 @@ Unpause Deployment
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

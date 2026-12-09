@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/context-window
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: e383dd2a78b24afa613721dda2099381cc0992a9d74ac51141387de80e500f68
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 4584aaf6af283070e7901c15993d24bfc6d37824a0ed72a78b6bd81dfff7c961
 ---
 
 > ## Documentation Index
@@ -106,6 +106,8 @@ The point where automatic compaction runs depends on your model and configuratio
 ## Check your own session
 
 The visualization uses representative numbers. To see your actual context usage at any point, run `/context` for a live breakdown by category with optimization suggestions, including which CLAUDE.md and auto memory files loaded. Run `/memory` to open and edit those files.
+
+In [fullscreen mode](https://code.claude.com/docs/en/fullscreen.md), run `/context all` to see the per-file list.
 
 ## Related resources
 

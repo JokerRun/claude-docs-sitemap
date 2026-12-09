@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/delete
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 7b479bc535f55bac731effcd52049669a9fc17c2c33909b657dfa699fd643108
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: f30e3f1234809c15a0b631aa315396cb98776430723b9fb660ed8a912811fb25
 ---
 
 ---
@@ -144,6 +144,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/list
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 9c2523045da5db262130256873d910346adf881e9f7b5aaaa5be5fd3ece99ff2
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 8efc952758d973e76b2d96a5341160c7dd5843d0ceeec2da92a5e8df8aca5cca
 ---
 
 ---
@@ -213,6 +213,8 @@ List Sessions
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/create
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 63754f7e9ca20f79f317b0e197f27b788fa54affc1b0331439215539fbc170fe
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 9ec2b12537dafe439a0973144924fe654f839088893695938086479f99dc61e0
 ---
 
 ---
@@ -127,6 +127,8 @@ Create a Memory Store
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

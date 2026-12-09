@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 36086a030aa791102d19d0d45fe9f0f2914b396226feb147eb6177ea27d1f617
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: f791d67f358d5656b5db0eec6902d310c98545ec318a8d4462d77c58a9ce110c
 ---
 
 ---
@@ -84,6 +84,8 @@ Jika baris kedua mencetak `cma-server`, lanjutkan. Jika perintah mencetak nama l
 
     Gunakan `pg_dump` dari versi mayor PostgreSQL yang sama dengan server database Anda. Untuk `<role>` dan `<database>`, gunakan nilai `user` dan `dbname` dari `database.url` di `cma-server-values.yaml`. `pg_dump` meminta kata sandi role.
 
+    Jika cadangan sebelumnya memiliki nama yang ada setelah `-o`, pilih nama lain, karena `age` akan menimpanya.
+
     ```bash
     set -o pipefail
     PGSSLMODE=require pg_dump -h <database-host> -U <role> -d <database> -Fc \
@@ -119,7 +121,7 @@ Langkah-langkahnya sama untuk setiap jenis peningkatan. Jalankan setiap perintah
 
 <Steps>
   <Step title="Cadangkan database">
-    Lakukan ini sebelum peningkatan minor atau mayor, dari direktori Compose rilis lama:
+    Lakukan ini sebelum setiap peningkatan kecuali patch. Jika cadangan sebelumnya memiliki nama yang ada setelah `-o`, pilih nama lain, karena `age` akan menimpanya. Jalankan perintah-perintah ini dari direktori Compose rilis lama:
 
     ```bash
     set -o pipefail
@@ -204,7 +206,7 @@ Perintah `kubectl` di bagian ini menggunakan variabel `$server` dari [Meningkatk
 
 * **Setelah peningkatan patch:** [Terapkan ulang rilis lama](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#deploy-the-old-release-again). Kedua rilis menggunakan skema yang sama.
 
-* **Setelah peningkatan minor atau mayor:** Buka `CHANGELOG.md` di arsip baru. Baca bagian setiap rilis yang muncul setelah rilis yang ingin Anda kembalikan.
+* **Setelah peningkatan minor atau mayor:** Buka `CHANGELOG.md` di arsip baru. Baca bagian setiap rilis yang muncul setelah rilis yang menjadi tujuan Anda kembali. Sebelum perintah pertama Anda, baca juga langkah-langkah yang diberikan atau dirujuk oleh bagian-bagian tersebut untuk kembali ke rilis lama atau memulihkan. Ikuti langkah-langkah di halaman ini, ditambah setiap langkah yang tidak ada di halaman ini, seperti menghentikan dispatcher atau mengatur hak istimewa lagi pada database hasil pemulihan.
 
   * Jika sebuah bagian menyatakan bahwa rilis lama tidak dapat dimulai pada database yang telah dimigrasi, pulihkan cadangan.
   * Jika tidak, terapkan ulang rilis lama. Jika itu gagal dengan `cannot downgrade`, pulihkan cadangan.

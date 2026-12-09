@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks-file-checks
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: e7448e6104a286081c543b9369f7238b3c1bb2e87f3fe4392ad4dd9a06e903c7
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: ccb291eea678b6b517a399b481a762a550bd00a391fa43a02d8c26d68950642b
 ---
 
 ---
@@ -22,7 +22,7 @@ Tim keamanan dapat memeriksa label MIP tanpa memeriksa seluruh file. Lihat [Meme
 Dengan **Check files** dan **Terapkan keputusan** aktif, di luar mode bayangan dan di dalam persentase peluncuran, unggahan yang dicakup melalui langkah-langkah berikut:
 
 1. Anggota melampirkan file di claude.ai.
-2. Jika file melebihi [batas ukuran](https://platform.claude.com/docs/id/manage-claude/inference-hooks-file-checks#what-a-file-check-doesnt-cover) organisasi Anda, Anthropic menolaknya. Tidak ada frame yang dikirim.
+2. Jika file melebihi [batas ukuran](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#choose-what-to-check) organisasi Anda, Anthropic menolaknya secara default. Tidak ada frame file yang dikirim.
 3. Anthropic membaca [label sensitivitas](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#check-labels-only) file tersebut.
 4. Anthropic mengirimkan [frame file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#the-file-frame) ke server keamanan AI Anda. Frame tersebut memuat seluruh file hanya jika **Send file content** aktif. Unggahan menunggu.
 5. Server Anda mengembalikan putusan dalam **File verdict timeout (ms)** yang Anda atur.
@@ -39,13 +39,13 @@ config:
 ---
 flowchart LR
   accTitle: How a file check works
-  accDescr: A member attaches a file. A file over the size limit is refused. Otherwise Anthropic reads its labels and sends a file frame to your server, which returns a verdict that allows or denies the upload.
+  accDescr: A member attaches a file. A file over the size limit gets no check and is refused by default. Otherwise, Anthropic reads its labels and sends a file frame to your server, which returns a verdict that allows or denies the upload.
   s1["1. A member attaches a file"] --> s2["2. Anthropic checks the size limit"]
   s2 --> s3["3. Anthropic reads the labels"]
   s3 --> s4["4. Anthropic sends a file frame, with content only if configured"]
   s4 --> s5["5. Your server returns a verdict"]
   s5 --> s6["6. Allow: proceeds. Deny: refused"]
-  s2 --> refused["Over the limit: refused, no frame sent"]
+  s2 --> refused["Over the limit: refused by default, no file frame sent"]
 ```
 
 Langkah-langkah ini menunjukkan apa yang terjadi ketika server Anda menjawab. Jika server tidak menjawab, **Penanganan kegagalan** menentukan apa yang terjadi; lihat [Menyiapkan Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#set-up-inference-hooks). Pemeriksaan file menggunakan endpoint, signing secret, dan pengaturan **Penanganan kegagalan** yang sama dengan pemeriksaan prompt. [Mode bayangan](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#shadow-mode), persentase peluncuran, dan **Limit by role** juga berlaku untuknya.
@@ -70,7 +70,7 @@ Unggahan yang tidak tercantum di halaman ini mungkin tidak diperiksa. Zero data 
 Pemeriksaan file mencakup sebagian unggahan di claude.ai, dan bukan batasan yang mutlak. Pemeriksaan ini tidak mencakup setiap produk Claude atau setiap cara konten mencapai Claude. Hal-hal berikut tidak diperiksa, atau tidak selalu diperiksa:
 
 * **Produk dan layar selain chat dan proyek.** Claude Code, Cowork, sesi cloud (termasuk chat yang berlanjut sebagai sesi cloud), [versi baru proyek](https://support.claude.com/en/articles/9517075), Files API, Claude Tag, dan Claude in Chrome.
-* **File besar.** Dalam mode bayangan atau di luar persentase peluncuran, file yang dicakup dan melebihi batas ukuran Anda tidak ditolak, dan server Anda tidak mendapatkan frame untuk file tersebut.
+* **File besar.** File yang dicakup dan melebihi batas ukuran Anda tidak mendapatkan frame file, dan Anthropic tidak menolaknya dalam mode bayangan, di luar persentase peluncuran, atau dengan [**Allow with no check**](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#choose-what-to-check).
 * **Konten yang tidak diunggah anggota di claude.ai.** File yang diambil atau dikirim Claude melalui konektor, atau dipindahkan dari komputer yang terhubung. Teks yang disinkronkan dari sumber yang terhubung, seperti Google Drive. File dari Slack, Microsoft Teams, Discord, atau email, serta konten rapat.
 * **File yang dikirim aplikasi sebagai teks.** Aplikasi dapat membaca sendiri file teks biasa atau file kode dan mengirimkan teksnya bersama pesan, seperti yang biasanya dilakukan di pengalaman Claude terpadu. Teks yang ditempel dan teks suara diproses dengan cara yang sama. Teks ini tidak mendapatkan pemeriksaan file, dan dapat disimpan sebelum server Anda menjawab. Hanya pemeriksaan prompt yang dapat melihatnya, dan untuk teks yang panjang, pemeriksaan tersebut mungkin hanya melihat sebagian atau tidak sama sekali, jadi biarkan **Check prompts and tool calls** tetap aktif. Jika aplikasi juga mengunggah salinannya, penolakan atas salinan tersebut mungkin tidak menghentikan teksnya.
 

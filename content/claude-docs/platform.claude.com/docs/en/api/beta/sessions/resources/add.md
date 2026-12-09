@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/resources/add
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 9a3ff7682457f87e73999fd9ca831a03ae9171575f1bdaa9736f737506f1e95a
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: a35aae2605b29df5bae45c89bb06c0868f3f9223a0bc7dc1795bdbc7d8022612
 ---
 
 ---
@@ -131,6 +131,8 @@ Add Session Resource
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

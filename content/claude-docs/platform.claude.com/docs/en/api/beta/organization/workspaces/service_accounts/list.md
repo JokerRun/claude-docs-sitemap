@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/list
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 73cc34bbbff003b4bfeb1999e921ee7b854e40d04d4d2cd4718d95dd42083edc
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: c03405b360b7eed6884f151353899345596323f462f9e075c1c561670d073918
 ---
 
 ---
@@ -154,6 +154,8 @@ omitted from the results.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

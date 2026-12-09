@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/issuers/archive
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: e94f4d7efdd0b81559874dbc025860023b245bd9465cddf2d55423f16b2b9be3
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 322f92b74f2d5d0a56baca41d49154105f12581194050bc864aad948dfdfc6b0
 ---
 
 ---
@@ -140,6 +140,8 @@ issuer cannot be changed), or recreate them against another issuer.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

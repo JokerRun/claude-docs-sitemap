@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/stats
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 3d0236e61b37c63ae0e2f65772b4c2d6fd455b5a751590ee372f25c9c1ae30b3
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 3d2839fd2ab295669c9766612fc5fa601ecc0c2d4352b64b4914a5a2ebdb9a5c
 ---
 
 ---
@@ -131,6 +131,8 @@ Get statistics about the work queue for an environment.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

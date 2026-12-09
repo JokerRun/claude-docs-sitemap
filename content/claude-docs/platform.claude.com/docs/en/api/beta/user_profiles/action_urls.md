@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/action_urls
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 9bd0f2520f678528b149aa144aa0561292a526c0e7531751ef18d7ef559fc584
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: fcc2e19bc309dad10e28acbe5f5117fe0228053d354ef261fcd876f559e86a7d
 ---
 
 ---
@@ -138,6 +138,8 @@ See [Send an end customer a link to the Verification Portal](https://platform.cl
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -224,7 +226,6 @@ See [Send an end customer a link to the Verification Portal](https://platform.cl
 curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID/action_urls \
     -H 'Content-Type: application/json' \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: user-profiles-2026-08-18' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
           "action": {

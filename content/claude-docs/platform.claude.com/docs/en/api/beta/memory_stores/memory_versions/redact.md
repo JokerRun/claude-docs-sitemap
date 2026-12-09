@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/redact
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: c40c4701aaf5259824fdea64135e864266ec9f5b65c1e504c128e7aa251eacac
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: ed8876bfac9c0abc9c27c3a82ec17d3a783dc5d44deb74b106137f85d384b81b
 ---
 
 ---
@@ -137,6 +137,8 @@ Redact a Memory Version
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

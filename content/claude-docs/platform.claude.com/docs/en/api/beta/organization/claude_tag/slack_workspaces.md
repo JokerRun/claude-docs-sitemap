@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 18b9df11e5e17de4346677ef854a7796f1540f751eec78a4259e4113c2fe3b9f
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: b568dd96d348e44ce91e9c33e193c9647fb513daba92b33e8791c05af29b0265
 ---
 
 ---
@@ -149,6 +149,8 @@ List the set-up Slack workspaces the organization owns, newest first by `created
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -634,6 +636,8 @@ Get one Slack workspace and its settings. By default `settings` holds what the w
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -1102,6 +1106,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

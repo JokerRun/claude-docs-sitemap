@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/overview
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 206764da5e2086ebd549b06d263fc1d6da47f781fce2025bfcc6b85e0fc09496
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: a72eb7e5b485811360fb9da6dddb8f1332bfa963a5600dde175c43bfd618067d
 ---
 
 ---
@@ -27,6 +27,8 @@ Seorang pengguna di perusahaan pelanggan Anda mengklik [tombol Link your Claude 
 
 <Frame>
   ![Diagram urutan: orang tersebut menyetujui aplikasi Anda di auth.claude.com, lalu back end Anda menukarkan kode sekali pakai](https://platform.claude.com/docs/id/images/linked-billing-round-trip.svg)
+
+  Tiga peserta berdampingan: browser pelanggan, back end Anda, dan auth.claude.com, dengan waktu berjalan ke bawah. Orang tersebut mengklik tombol tautan, dan browser mengirimkan klik itu ke back end Anda. Back end Anda mengarahkan browser ke halaman persetujuan Claude. Di browser, orang tersebut masuk ke auth.claude.com dan menyetujui aplikasi Anda. Kemudian, auth.claude.com mengarahkan browser kembali dengan kode sekali pakai, dan browser mengantarkan kode tersebut ke back end Anda. Back end Anda mengirimkan kode tersebut ke auth.claude.com dalam penukaran kode dan menerima kembali ID koneksi dan token OAuth.
 </Frame>
 
 Seseorang yang tidak memiliki salah satu peran tersebut tidak dapat memberikan persetujuan: lihat [Apa yang dilihat pelanggan Anda](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/what-your-customers-see#approving-the-link). Jika Anda mengenal OAuth, ini adalah “authorization code flow” (alur kode otorisasi) dengan PKCE.

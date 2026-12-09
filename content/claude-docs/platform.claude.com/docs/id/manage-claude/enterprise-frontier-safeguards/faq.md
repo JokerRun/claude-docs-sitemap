@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: a06c4e1b99da85537fe0f947956c10110cf3dc0721af7c9aa6f662d16d337d18
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 0a09476d6aba155c83b3dd2b2a0814fc115b1df7af39c84bfe5d4f96fe02d307
 ---
 
 ---
@@ -41,7 +41,7 @@ Untuk menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/do
   </Accordion>
 
   <Accordion title="Apakah saya harus mengaktifkan EFS untuk seluruh organisasi saya?">
-    Tidak. Di Claude Platform, mendapatkan akses ke EFS tidak mengaktifkan EFS untuk workspace mana pun. Memilih EFS untuk satu workspace tidak mengubah workspace Anda yang lain. Access Transparency merupakan pengecualian: setelah diaktifkan, fitur ini aktif untuk seluruh organisasi Anda, dan Anda tidak dapat menonaktifkannya. Lihat [Periksa Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency). Jika organisasi Anda memiliki perjanjian Legacy ZDR, workspace yang menggunakan **Legacy ZDR** tetap di sana hingga Anda memindahkannya, seperti yang dijelaskan dalam [Aktifkan EFS untuk workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). Di Claude Models on Google Cloud (Anthropic managed) atau Claude Platform on AWS, buat workspace baru sebagai gantinya, dan pilih **Enterprise Frontier Safeguards** saat Anda membuatnya.
+    Tidak. Di Claude Platform, mendapatkan akses ke EFS tidak mengaktifkan EFS untuk workspace mana pun. Memilih EFS untuk satu workspace tidak mengubah workspace Anda yang lain. Access Transparency merupakan pengecualian di Claude Platform dan Claude Models on Google Cloud (Anthropic managed): fitur ini aktif untuk seluruh organisasi Anda. Anda tidak dapat menonaktifkannya. Lihat [Periksa Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency). Jika organisasi Anda memiliki perjanjian Legacy ZDR, workspace yang menggunakan **Legacy ZDR** tetap di sana hingga Anda memindahkannya, seperti yang dijelaskan dalam [Aktifkan EFS untuk workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). Di Claude Models on Google Cloud (Anthropic managed) atau Claude Platform on AWS, buat workspace baru sebagai gantinya, dan pilih **Enterprise Frontier Safeguards** saat Anda membuatnya.
 
     Permintaan dari workspace yang menggunakan **Legacy ZDR** ke model yang [memerlukan retensi data 30 hari](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) akan gagal dengan error 400, kecuali Anthropic telah mengizinkan organisasi Anda untuk menggunakannya di bawah Legacy ZDR. Kirim permintaan tersebut dari workspace yang menggunakan EFS atau penyimpanan yang dikelola Anthropic sebagai gantinya.
   </Accordion>
@@ -50,6 +50,14 @@ Untuk menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/do
     EFS mencakup permintaan ke Messages API di workspace yang dikonfigurasi untuk EFS, apa pun modelnya. EFS tidak mencakup data yang disimpan oleh fitur Claude Platform untuk penggunaannya sendiri, bahkan dalam permintaan Messages API, seperti container eksekusi kode, unggahan Files API, hasil Batch API, dan sesi Claude Managed Agents. Lihat [API dan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility) untuk setiap fitur.
 
     EFS berlaku sejak konfigurasi mulai berlaku. Data yang ditulis sebelumnya tetap berada di tempat data tersebut ditulis hingga kedaluwarsa.
+  </Accordion>
+
+  <Accordion title="Dapatkah saya mengirim informasi kesehatan yang dilindungi (PHI) ke workspace yang menggunakan EFS?">
+    Tidak.
+
+    EFS bukan merupakan [layanan yang memenuhi syarat HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness) dan tidak tercakup dalam Business Associate Agreement (BAA) Anda. Jangan mengirimkan informasi kesehatan yang dilindungi (PHI) ke workspace yang menggunakan EFS.
+
+    Untuk mengetahui tempat menjalankan beban kerja dengan PHI, lihat [Rencanakan penyiapan Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#plan-your-setup).
   </Accordion>
 
   <Accordion title="Apakah EFS mendukung Batch API?">
@@ -133,7 +141,7 @@ Untuk menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/do
 
 ## EFS di Claude Platform on AWS
 
-Untuk menyiapkan EFS di Claude Platform on AWS, ikuti [Menyiapkan Enterprise Frontier Safeguards di Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws). Kunci enkripsi yang dikelola pelanggan tersedia di sana dengan AWS KMS.
+Untuk menyiapkan EFS di Claude Platform on AWS, ikuti [Menyiapkan Enterprise Frontier Safeguards di Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws). Kunci enkripsi yang dikelola pelanggan tersedia di sana dengan AWS KMS. Access Transparency diaktifkan untuk satu workspace pada satu waktu. Lihat [Periksa Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency).
 
 ## EFS di Claude Models on Google Cloud (Anthropic managed)
 

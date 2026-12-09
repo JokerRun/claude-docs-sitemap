@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: c76a285e31c05711ec495ba331259c1a6422f1ac602637ee88f909d06a737c9d
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 493bd4dbeda239deb2c46fdcb9e6e155a6e2eba20a5e9e62fd090b4173b702d9
 ---
 
 ---
@@ -34,6 +34,36 @@ Diagram berikut menelusuri satu contoh (permintaan Cowork di mana Claude juga me
 
 <Frame>
   ![Diagram alur: prompt, "tool call" (panggilan alat), dan "tool result" (hasil alat) masing-masing diperiksa oleh "AI security server" (server keamanan AI); "response" (respons) tidak diperiksa](https://platform.claude.com/docs/id/images/inference-hooks-flow-2.svg)
+
+  * Alur yang di-hook, disorot
+  * Alur yang disorot diperiksa oleh server keamanan Anda sebelum Inferensi Claude menggunakannya.
+  * Keterangan
+    * Disorot: di-hook. Dikirim ke server AI untuk validasi.
+    * Abu-abu: saat ini tidak di-hook.
+  * Komponen
+    * Aplikasi / Harness Cowork
+    * Inferensi Claude
+      * Di-host Anthropic
+    * Konektor MCP
+      * O365
+  * Langkah, secara berurutan
+    * 1
+      * Prompt
+      * “Cari kalender saya untuk besok”
+      * Di-hook: dari Aplikasi / Harness ke Inferensi Claude
+    * 2 Panggilan alat
+      * “Periksa kalender”
+      * Baru
+      * Memerlukan pengaturan panggilan alat
+      * Di-hook: dari Inferensi Claude ke konektor MCP
+    * 3
+      * Hasil alat
+      * “Kembalikan rapat”
+      * Di-hook: dari konektor MCP ke Inferensi Claude
+    * 4
+      * Respons
+      * “Jadwal untuk besok”
+      * Saat ini tidak di-hook: dari Inferensi Claude ke Aplikasi / Harness
 </Frame>
 
 Putusan adalah objek JSON kecil: `{"action": "allow"}` memungkinkan permintaan dilanjutkan, dan penolakan membawa alasan yang ditampilkan kepada pengguna. Untuk skema putusan lengkap, lihat [Mengembalikan putusan](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#return-a-verdict).
@@ -79,6 +109,8 @@ Langkah-langkahnya bergantung pada aplikasi:
 
 * Frame prompt dapat memuat metadata dan teks yang diekstrak dari lampiran, tanpa byte file atau gambar mentah. Jadi, pemeriksaan prompt tidak menginspeksi konten yang hanya berupa gambar, misalnya tangkapan layar dokumen.
 * Pemeriksaan file tidak mencakup setiap unggahan atau setiap cara konten mencapai Claude; lihat [Apa yang tidak dicakup oleh pemeriksaan file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-file-checks#what-a-file-check-doesnt-cover).
+* Transkrip mungkin hanya memuat bagian dokumen yang dibaca Claude sebagai teks.
+* Prompt sistem tidak pernah dikirim. Konten yang diberikan pengguna di luar pesan, seperti preferensi tersimpan, instruksi proyek, dokumen proyek, atau kode yang dipilih, mungkin tidak diinspeksi.
 * Putusan hanya berupa izinkan atau tolak. Penulisan ulang atau penyuntingan (redaksi) prompt tidak didukung.
 * Organisasi Claude Platform (akses API melalui Platform) berada di luar cakupan.
 

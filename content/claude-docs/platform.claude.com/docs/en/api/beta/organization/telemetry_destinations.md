@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 98c6b1143c029ceeb609be17e6b6dc28502480aaa07d8287ed2655ef2b9a06f7
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: ffb8f4abf2fda4022b0aaf423071a8580de2a6e08ae573a2711c85435c6fdf16
 ---
 
 ---
@@ -20,7 +20,7 @@ Register an OpenTelemetry destination for the organization.
 
 The destination starts in state `enabled`. An organization can have at most 10 destinations, including disabled ones.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=http#add-a-destination) to learn more about adding a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#add-a-destination) to learn more about adding a destination.
 
 ### Headers
 
@@ -133,6 +133,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -274,9 +276,9 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     The full URL of your collector's traces endpoint, for a collector that takes traces on a path other than `/v1/traces`. The API posts traces to it exactly as given and appends nothing.
 
-    The same rules as for `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as `endpoint_url`. At most 2,048 characters.
+    The same rules as for the destination's `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as the destination's `endpoint_url`. At most 2,048 characters.
 
-    On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers.
+    On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to the destination's `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers.
 
     maxLength: 2048
 
@@ -318,7 +320,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
       `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
 
-      See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
+      See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
 
     - `last_error_at: string or null`
 
@@ -418,7 +420,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
       The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
 
-      When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces` appended.
+      When it is `null`, the API posts traces to the destination's `endpoint_url` with `/v1/traces` appended.
 
     - `max_content_bytes: number or null`
 
@@ -513,7 +515,7 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations \
 
 List the organization's destinations, newest first, optionally only those that cover given workspaces.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=http#set-up-api-tracing) to learn more about destinations.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http) to learn more about destinations.
 
 ### Query parameters
 
@@ -645,6 +647,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -717,7 +721,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
       `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
 
-      See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
+      See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
 
     - `last_error_at: string or null`
 
@@ -817,7 +821,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
       The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
 
-      When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces` appended.
+      When it is `null`, the API posts traces to the destination's `endpoint_url` with `/v1/traces` appended.
 
     - `max_content_bytes: number or null`
 
@@ -914,7 +918,7 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations \
 
 Read a destination's configuration, state, and most recent delivery results.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=http#delivery-and-health) to learn how the API delivers spans and when it disables a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-and-health) to learn how the API delivers spans and when it disables a destination.
 
 ### Path parameters
 
@@ -1034,6 +1038,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -1106,7 +1112,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
       `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
 
-      See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
+      See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
 
     - `last_error_at: string or null`
 
@@ -1206,7 +1212,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
       The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
 
-      When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces` appended.
+      When it is `null`, the API posts traces to the destination's `endpoint_url` with `/v1/traces` appended.
 
     - `max_content_bytes: number or null`
 
@@ -1298,7 +1304,7 @@ Send at least one field. Omitted fields keep their stored values, except the reg
 
 If another request changes the destination while the update runs, the API returns a 409 `conflict_error`. Read the destination again, then retry the update.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=http#delivery-and-health) to learn more about changing a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-and-health) to learn more about changing a destination.
 
 ### Path parameters
 
@@ -1417,6 +1423,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1534,9 +1542,9 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     The full URL of your collector's traces endpoint, for a collector that takes traces on a path other than `/v1/traces`. The API posts traces to it exactly as given and appends nothing.
 
-    The same rules as for `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as `endpoint_url`. At most 2,048 characters.
+    The same rules as for the destination's `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as the destination's `endpoint_url`. At most 2,048 characters.
 
-    On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers.
+    On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to the destination's `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers.
 
     maxLength: 2048
 
@@ -1624,7 +1632,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
       `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
 
-      See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
+      See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
 
     - `last_error_at: string or null`
 
@@ -1724,7 +1732,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
       The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
 
-      When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces` appended.
+      When it is `null`, the API posts traces to the destination's `endpoint_url` with `/v1/traces` appended.
 
     - `max_content_bytes: number or null`
 
@@ -1816,7 +1824,7 @@ Delete a destination and its workspace list.
 
 The API stops sending spans to the destination. The spans of the workspaces it covered still go to the other destinations that cover them. A deleted destination can't be read, listed, or restored.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=http#delivery-and-health) to learn more about managing a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-and-health) to learn more about managing a destination.
 
 ### Path parameters
 
@@ -1935,6 +1943,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -2133,6 +2143,8 @@ Send one test span, named `anthropic.test`, to the destination with its register
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -2268,7 +2280,7 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
 
       `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
 
-      See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
+      See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
 
     - `last_error_at: string or null`
 
@@ -2368,7 +2380,7 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
 
       The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
 
-      When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces` appended.
+      When it is `null`, the API posts traces to the destination's `endpoint_url` with `/v1/traces` appended.
 
     - `max_content_bytes: number or null`
 
@@ -2434,7 +2446,7 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
 
   Changes to the destination's configuration or state don't reset these fields. Changes to these fields don't change `updated_at`. The values can lag behind the latest deliveries.
 
-  See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=http#delivery-and-health) to learn how the API delivers spans and when it disables a destination.
+  See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-and-health) to learn how the API delivers spans and when it disables a destination.
 
   - `last_error: string or null`
 
@@ -2444,7 +2456,7 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
 
     `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
 
-    See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
+    See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
 
   - `last_error_at: string or null`
 
@@ -2528,7 +2540,7 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
 
   A caller can set either state. The API also disables an enabled destination on its own in some cases. The `reason` of the disabled state says whether a caller or the API disabled the destination and, when the API did, why.
 
-  See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=http#delivery-and-health) to learn when the API disables a destination.
+  See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-and-health) to learn when the API disables a destination.
 
   - `BetaTelemetryDestinationStateEnabled object`
 
@@ -2760,7 +2772,7 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
 
     The full URL that the API posts traces to, exactly as registered, or `null` if the destination doesn't have one.
 
-    When it is `null`, the API posts traces to `endpoint_url` with `/v1/traces` appended.
+    When it is `null`, the API posts traces to the destination's `endpoint_url` with `/v1/traces` appended.
 
   - `max_content_bytes: number or null`
 
@@ -2800,9 +2812,9 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
 
     The full URL of your collector's traces endpoint, for a collector that takes traces on a path other than `/v1/traces`. The API posts traces to it exactly as given and appends nothing.
 
-    The same rules as for `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as `endpoint_url`. At most 2,048 characters.
+    The same rules as for the destination's `endpoint_url` apply, except that any path is allowed. It must have the same scheme, host, and port as the destination's `endpoint_url`. At most 2,048 characters.
 
-    On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers.
+    On create, `null` is the same as leaving it out. On update, `null` removes it. The API then posts traces to the destination's `endpoint_url` with `/v1/traces` appended. A change of this URL alone keeps the registered headers.
 
     maxLength: 2048
 
@@ -2968,7 +2980,7 @@ List the workspaces on a destination's workspace list, newest entry first.
 
 A destination whose `workspaces.type` is `all` doesn't have a list, so its page is empty. The list includes archived workspaces.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=http#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
 
 #### Path parameters
 
@@ -3100,6 +3112,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -3203,7 +3217,7 @@ Under `include` the workspace's spans start going to the destination. Under `exc
 
 Adding a workspace that is already on the list changes nothing and returns the existing entry. An archived workspace that isn't on the list yet can't be added. A destination whose `workspaces.type` is `all` doesn't have a list, so the API returns 400. To change which workspaces such a destination covers, update its `workspaces`.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=http#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
 
 #### Path parameters
 
@@ -3327,6 +3341,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -3424,7 +3440,7 @@ Under `include` the workspace's spans stop going to the destination. Under `excl
 
 The API returns 404 when the workspace isn't on the list. A destination whose `workspaces.type` is `all` doesn't have a list, so the API returns 400.
 
-See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry?sdk_languages=http#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
+See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#choose-workspaces-for-a-destination) to learn more about choosing the workspaces of a destination.
 
 #### Path parameters
 
@@ -3547,6 +3563,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 934bac55cfac167facc172ebe551b624a438e6ff28e25d5f6b9ef1cf098c5b5f
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 0d84839895da8812322a4a3f77e0eb7e408853d727015969b13a746c85564b02
 ---
 
 ---
@@ -16,6 +16,16 @@ Profil pengguna memberi tahu Anthropic untuk pelanggan akhir mana setiap permint
 Dalam kode yang melayani pelanggan akhir Anda, Anda membuat profil pengguna untuk setiap pelanggan akhir dengan `POST /v1/user_profiles`. Anda menyimpan ID `uprof_` yang bersifat “opaque” (buram) yang dikembalikannya dan mengirimkannya pada setiap permintaan yang Anda buat untuk mereka.
 
 Jika Anda menggunakan Claude melalui platform cloud, platform tersebut menentukan organisasi mana yang menyimpan profil pengguna Anda dan bagaimana Anda mengirim ID-nya. Baca [Menggunakan profil pengguna di platform cloud](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms) sebelum Anda membuat profil pengguna pertama Anda.
+
+Alih-alih menulis kode sendiri, Anda dapat menggunakan subperintah `user-profiles` dari [skill Claude API](https://platform.claude.com/docs/id/agents-and-tools/agent-skills/claude-api-skill) yang disertakan bersama Claude Code. Subperintah ini mengedit kode Anda setelah Anda menyetujui rencananya dan meminta izin sebelum mengirim permintaan API untuk menguji perubahan. Minta seorang engineer untuk meninjau kode baru tersebut. Kode tersebut tidak mengirim ID sampai Anda mengaktifkan pengaturan yang disebutkan oleh subperintah dalam laporan akhirnya.
+
+Setelah Anda memiliki hal-hal yang tercantum di [Sebelum Anda memulai](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#before-you-begin), jalankan `claude update`. Kemudian, jalankan subperintah di Claude Code di repositori yang membangun permintaan Anda:
+
+Biarkan Claude Code menambahkan profil pengguna ke kode Anda
+
+```text
+/claude-api user-profiles
+```
 
 ## Sebelum Anda memulai
 
@@ -80,7 +90,6 @@ Contoh ini membuat profil pengguna untuk perusahaan yang membeli akses API dari 
       -H "anthropic-version: 2026-10-21" \
       -H "content-type: application/json" \
       -d '{
-        "name": "Acme Analytics, Inc.",
         "access_type": "passthrough",
         "external_user_details": {
           "reference_id": "cust-8f2a1c",
@@ -92,7 +101,6 @@ Contoh ini membuat profil pengguna untuk perusahaan yang membeli akses API dari 
 
   ```bash CLI
   ant user-profiles create \
-    --name "Acme Analytics, Inc." \
     --access-type passthrough \
     --external-user-details '{reference_id: cust-8f2a1c, country: US}'
   ```
@@ -101,7 +109,6 @@ Contoh ini membuat profil pengguna untuk perusahaan yang membeli akses API dari 
   client = anthropic.Anthropic()
 
   profile = client.user_profiles.create(
-      name="Acme Analytics, Inc.",
       access_type="passthrough",
       external_user_details={"reference_id": "cust-8f2a1c", "country": "US"},
   )
@@ -113,7 +120,6 @@ Contoh ini membuat profil pengguna untuk perusahaan yang membeli akses API dari 
   const client = new Anthropic();
 
   const profile = await client.userProfiles.create({
-    name: "Acme Analytics, Inc.",
     access_type: "passthrough",
     external_user_details: { reference_id: "cust-8f2a1c", country: "US" }
   });
@@ -126,7 +132,6 @@ Contoh ini membuat profil pengguna untuk perusahaan yang membeli akses API dari 
 
   var profile = await client.UserProfiles.Create(new()
   {
-      Name = "Acme Analytics, Inc.",
       AccessType = UserProfileAccessType.Passthrough,
       ExternalUserDetails = new()
       {
@@ -142,7 +147,6 @@ Contoh ini membuat profil pengguna untuk perusahaan yang membeli akses API dari 
   client := anthropic.NewClient()
 
   profile, err := client.UserProfiles.New(context.Background(), anthropic.UserProfileNewParams{
-  	Name:       anthropic.String("Acme Analytics, Inc."),
   	AccessType: anthropic.UserProfileAccessTypePassthrough,
   	ExternalUserDetails: anthropic.UserProfileExternalUserDetailsParams{
   		ReferenceID: anthropic.String("cust-8f2a1c"),
@@ -165,7 +169,6 @@ Contoh ini membuat profil pengguna untuk perusahaan yang membeli akses API dari 
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = UserProfileCreateParams.builder()
-          .name("Acme Analytics, Inc.")
           .accessType(UserProfileAccessType.PASSTHROUGH)
           .externalUserDetails(UserProfileExternalUserDetailsParams.builder()
               .referenceId("cust-8f2a1c")
@@ -183,7 +186,6 @@ Contoh ini membuat profil pengguna untuk perusahaan yang membeli akses API dari 
   $client = new Client();
 
   $profile = $client->userProfiles->create(
-      name: 'Acme Analytics, Inc.',
       accessType: 'passthrough',
       externalUserDetails: ['referenceID' => 'cust-8f2a1c', 'country' => 'US'],
   );
@@ -195,7 +197,6 @@ Contoh ini membuat profil pengguna untuk perusahaan yang membeli akses API dari 
   client = Anthropic::Client.new
 
   profile = client.user_profiles.create(
-    name: "Acme Analytics, Inc.",
     access_type: :passthrough,
     external_user_details: { reference_id: "cust-8f2a1c", country: "US" }
   )
@@ -210,7 +211,7 @@ Anda menerima profil pengguna baru sebagai respons, yang diringkas di sini:
 {
   "type": "user_profile",
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "name": "Acme Analytics, Inc.",
+  "name": null,
   "access_type": "passthrough",
   "external_user_details": {
     "reference_id": "cust-8f2a1c",
@@ -389,7 +390,7 @@ Untuk menagihkan permintaan suatu profil pengguna ke organisasi Claude milik pel
 
 ### Identifikasi satu orang dalam sebuah perusahaan
 
-Profil pengguna perusahaan mengidentifikasi perusahaan tersebut, bukan orang yang menjadi asal sebuah permintaan. Jika sebuah permintaan berasal dari satu orang yang dapat Anda identifikasi, tetapkan juga [`metadata.user_id`](https://platform.claude.com/docs/id/api/messages/create) pada permintaan Messages ke pengidentifikasi untuk orang tersebut. Field ini berada di objek `metadata` milik permintaan itu sendiri, bukan di field `metadata` pada profil pengguna. Pengidentifikasi ini bersifat opsional.
+Profil pengguna perusahaan mewakili perusahaan tersebut, bukan orang yang menjadi asal sebuah permintaan. Jika sebuah permintaan berasal dari satu orang yang dapat Anda identifikasi, tetapkan juga [`metadata.user_id`](https://platform.claude.com/docs/id/api/messages/create) pada permintaan Messages ke pengidentifikasi untuk orang tersebut. Field ini berada di objek `metadata` milik permintaan itu sendiri, bukan di field `metadata` pada profil pengguna. Pengidentifikasi ini bersifat opsional.
 
 ## Aturan dan kasus khusus
 

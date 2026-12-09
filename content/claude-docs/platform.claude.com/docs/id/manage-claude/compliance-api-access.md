@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-api-access
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 0038cac9d9952baac4965aa7a9d06828ffc562ad3208bded1d8c862af8d5e386
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 5fdcc704ed929cbbc43850144f9cbc6c886311f4eba551c683fe2098140594eb
 ---
 
 ---
@@ -16,10 +16,10 @@ description: Aktifkan Compliance API untuk organisasi Anda, lalu buat Compliance
 </Note>
 
 <Check>
-  **Peran yang diperlukan:** admin organisasi (Claude Console), atau pemilik utama atau pemilik organisasi (claude.ai).
+  **Peran yang diperlukan:** admin organisasi (Claude Console), atau pemilik utama atau pemilik organisasi (claude.ai), atau pemilik organisasi induk (admin.claude.com).
 </Check>
 
-Compliance API menggunakan dua jenis kunci, dan kunci mana yang Anda buat bergantung pada produk Claude yang digunakan organisasi Anda. Pemilik utama dan pemilik organisasi membuat Compliance Access Key di claude.ai; kunci ini membuka akses ke seluruh Compliance API, kecuali sebagian dari [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access). Kunci milik pemilik utama dapat mencakup setiap organisasi di bawah organisasi induk; kunci milik pemilik organisasi hanya mencakup organisasinya sendiri. Admin organisasi membuat kunci Admin API di Claude Console; kunci ini hanya membuka akses ke [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed). Pengecualiannya adalah API Safety Cases: kunci Admin API yang Anda buat saat API tersebut tersedia untuk organisasi Anda juga dapat menjangkaunya. Melalui API tersebut, kunci dapat membaca pesan yang ditandai dan merespons Safety Cases.
+Compliance API menggunakan dua jenis kunci, dan kunci mana yang Anda buat bergantung pada produk Claude yang digunakan organisasi Anda. Pemilik utama dan pemilik organisasi membuat Compliance Access Key di claude.ai; kunci ini membuka akses ke seluruh Compliance API, kecuali sebagian dari [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access). Kunci baru mencakup satu organisasi, kecuali jika dibuat di admin.claude.com. Admin organisasi membuat kunci Admin API di Claude Console; kunci ini hanya membuka akses ke [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed). Pengecualiannya adalah API Safety Cases: kunci Admin API yang Anda buat saat API tersebut tersedia untuk organisasi Anda juga dapat menjangkaunya. Melalui API tersebut, kunci dapat membaca pesan yang ditandai dan merespons Safety Cases.
 
 ## Kunci mana yang Anda perlukan?
 
@@ -47,14 +47,14 @@ Penyiapan dimulai dengan mengaktifkan Compliance API. Langkah selanjutnya bergan
 Menerima ketentuan EFS dan Enterprise Data Controls akan mengaktifkan Compliance API untuk organisasi Anda.
 
 <Warning>
-  Compliance Access Key dengan `read:compliance_user_data` dapat membaca setiap chat, file, proyek, dan transkrip sesi di setiap organisasi tertaut, termasuk konten yang belum pernah dilihat oleh pemilik utama. Kunci dengan `delete:compliance_user_data` dapat menghapus chat, file, proyek, dan artefak kode secara permanen. Perlakukan Compliance Access Key seperti kredensial database produksi: simpan di pengelola rahasia, jangan pernah di kontrol sumber atau konfigurasi forwarder SIEM. Perlakukan kunci Admin API dengan cara yang sama: kunci yang Anda buat saat [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda dapat membaca prompt dan respons dari pesan yang ditandai.
+  Compliance Access Key dengan `read:compliance_user_data` dapat membaca setiap chat, file, proyek, dan transkrip sesi di setiap organisasi yang dicakup kunci tersebut, termasuk konten yang belum pernah dilihat oleh pemilik utama. Kunci dengan `delete:compliance_user_data` dapat menghapus chat, file, proyek, dan artefak kode secara permanen. Perlakukan Compliance Access Key seperti kredensial database produksi: simpan di pengelola rahasia, jangan pernah di kontrol sumber atau konfigurasi forwarder SIEM. Perlakukan kunci Admin API dengan cara yang sama: kunci yang Anda buat saat [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda dapat membaca prompt dan respons dari pesan yang ditandai.
 </Warning>
 
 <Steps>
   <Step title="Aktifkan Compliance API">
     Tempat Anda mengaktifkan Compliance API bergantung pada cara organisasi Anda disiapkan:
 
-    * **Organisasi Claude Enterprise:** Pemilik utama mengaktifkan Compliance API di [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access). Pengaktifan terjadi di tingkat organisasi induk dan berlaku ke setiap organisasi yang ditautkan, baik claude.ai maupun Claude Console.
+    * **Organisasi Claude Enterprise:** Pemilik utama mengaktifkan Compliance API di [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access). Jika organisasi induk Anda terdaftar di [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management), pemilik organisasi induk mengaktifkannya di [halaman Kunci API admin.claude.com](https://admin.claude.com/api-keys) sebagai gantinya. Pengaktifan terjadi di tingkat organisasi induk dan berlaku ke setiap organisasi yang ditautkan, baik claude.ai maupun Claude Console.
     * **Organisasi Claude Console mandiri:** Admin organisasi mengaktifkan toggle **Compliance API** di halaman [Kepatuhan](https://platform.claude.com/data-controls/compliance) (`platform.claude.com/data-controls/compliance`) di Claude Console. Pengaktifan bersifat swalayan untuk organisasi yang memenuhi syarat, dan perubahan berlaku segera. Jika halaman menampilkan error halaman tidak ditemukan, atau tidak menampilkan bagian **Compliance API**, ada tiga kemungkinan penyebab. Anda mungkin tidak memiliki peran admin. Organisasi Anda mungkin tertaut ke organisasi induk. Atau organisasi Anda mungkin tidak memenuhi syarat untuk pengaktifan swalayan. Untuk organisasi yang tertaut, Compliance API diaktifkan dari organisasi induk. Hubungi tim akun Anda atau [dukungan Anthropic](https://support.claude.com) jika Anda tidak yakin penyebab mana yang berlaku.
     * **Organisasi Claude Console yang tertaut ke organisasi induk:** Tidak ada yang perlu diaktifkan di Claude Console. Minta pihak yang mengelola organisasi induk Anda untuk mengaktifkan Compliance API, atau hubungi tim akun Anda.
     * **Organisasi Claude Platform on AWS:** Dengan peran Admin, [buka Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#using-the-claude-console). Kemudian, aktifkan toggle **Compliance API** di halaman [Kepatuhan](https://platform.claude.com/data-controls/compliance). Anda juga dapat memanggil [Perbarui Pengaturan Kepatuhan](https://platform.claude.com/docs/id/api/organization/compliance_settings/update) dengan kredensial AWS. Dengan cara mana pun, principal IAM Anda memerlukan tindakan `UpdateComplianceSettings` pada `Resource: "*"`.
@@ -74,12 +74,12 @@ Menerima ketentuan EFS dan Enterprise Data Controls akan mengaktifkan Compliance
   <Step title="Tentukan cakupan kunci">
     Akses sebuah kunci ditetapkan saat kunci dibuat. Tentukan organisasi mana yang dicakup kunci tersebut:
 
-    * Kunci untuk **organisasi induk** dapat mengakses setiap organisasi di bawah organisasi induk.
+    * Kunci untuk **organisasi induk** dapat mengakses setiap organisasi di bawah organisasi induk. Untuk membuatnya, ikuti [Kunci di bawah Centralized Management](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#keys-under-centralized-management) alih-alih langkah-langkah berikutnya.
     * Kunci untuk **satu organisasi** hanya dapat mengakses organisasi tersebut.
   </Step>
 
   <Step title="Masuk dengan peran yang sesuai">
-    Masuk ke claude.ai. Pemilik utama organisasi dapat membuat kunci dengan cakupan mana pun. Pemilik organisasi hanya dapat membuat kunci yang dibatasi pada organisasinya sendiri.
+    Masuk ke claude.ai. Pemilik utama organisasi atau pemilik organisasi dapat membuat kunci tersebut.
 
     Jika halaman **API** pada langkah berikutnya tidak terlihat, atau scope kepatuhan tidak tersedia saat Anda membuat kunci, ada dua kemungkinan penyebab. Peran Anda tidak dapat membuat Compliance Access Key, atau Compliance API belum diaktifkan untuk organisasi Anda (kembali ke langkah pertama).
   </Step>
@@ -165,7 +165,7 @@ Penghapusan kunci berlaku pada permintaan berikutnya: tidak ada masa tenggang. C
 
 Untuk merotasi kunci tanpa gangguan layanan:
 
-1. Buat kunci baru dengan scope yang sama. Kunci Admin API baru juga mendapatkan scope API Safety Cases selama API tersebut tersedia untuk organisasi Anda.
+1. Buat kunci baru dengan scope yang sama. Untuk mengganti kunci yang juga membaca organisasi lain, lihat [Kunci di bawah Centralized Management](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#keys-under-centralized-management). Kunci Admin API baru juga mendapatkan scope API Safety Cases selama API tersebut tersedia untuk organisasi Anda.
 2. Perbarui integrasi Anda untuk menggunakan kunci baru.
 3. Verifikasi bahwa integrasi berhasil dengan kunci baru.
 4. Hapus kunci lama.

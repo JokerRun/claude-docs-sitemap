@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/test-and-evaluate/develop-tests
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 42f9f186592a1995f9d8a31a3ab1d4a34c5d7d8e5da3c3dac37950251f971d1f
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 62abab333bfffc2dc80eb1ad25229fd0243e27e99e4d3d0a1e8dca7e0a6ce3c8
 ---
 
 ---
@@ -15,6 +15,18 @@ Membangun aplikasi berbasis LLM yang sukses dimulai dengan mendefinisikan kriter
 
 <Frame>
   ![Diagram alir prompt engineering (rekayasa prompt): test cases (kasus uji), preliminary prompt (prompt awal), iterative testing and refinement (pengujian dan penyempurnaan iteratif), final validation (validasi akhir), ship (rilis)](https://platform.claude.com/docs/id/images/how-to-prompt-eng.svg)
+
+  * Langkah-langkah, secara berurutan
+    * Kembangkan kasus uji
+      * Catatan
+        * Jangan lupakan kasus tepi!
+    * Rancang prompt awal
+    * Uji prompt terhadap kasus
+    * Tingkatkan prompt
+      * Langkah ini dan langkah sebelumnya berulang dalam satu siklus
+      * EVAL!
+    * Uji terhadap eval held-out
+    * Rilis prompt yang matang
 </Frame>
 
 ## Tentukan kriteria keberhasilan Anda

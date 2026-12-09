@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-key-lifecycle
-fetched_at: 2026-11-22T02:13:35.406200Z
-sha256: 1f1aec652aba0ec192eef67edf24346bc3174cbd6d7c3463566e5749d9b20202
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: fae7928437f1572e4b8cd90bb9e6930c6d868becb696fc5108fcec2a085882e5
 ---
 
 ---
@@ -17,6 +17,23 @@ Dengan “customer-managed encryption keys” (kunci enkripsi yang dikelola pela
 
 <Frame>
   ![Status kunci: melampirkan bersifat satu arah, kunci yang dinonaktifkan dapat diaktifkan kembali, dan Anthropic tidak dapat memulihkan data setelah kunci dihapus.](https://platform.claude.com/docs/id/images/cmek/key-states.svg)
+
+  * Status kunci
+    * Tidak dilampirkan
+    * Digunakan Claude membaca dan menulis data Anda
+    * Tidak tersedia Permintaan gagal
+    * Dihapus Anthropic tidak dapat memulihkan data Anda
+  * Apa yang memindahkan kunci antarstatus
+    * Lampirkan
+      * Dari Tidak dilampirkan ke Digunakan: lampirkan
+    * Nonaktifkan kunci atau cabut akses (dalam 1 jam)
+      * Dari Digunakan ke Tidak tersedia: nonaktifkan kunci atau cabut akses (dalam 1 jam)
+    * Aktifkan kembali kunci atau pulihkan akses
+      * Dari Tidak tersedia ke Digunakan: aktifkan kembali kunci atau pulihkan akses
+    * Hapus kunci
+      * Dari Digunakan ke Dihapus: hapus kunci
+    * Hapus kunci
+      * Dari Tidak tersedia ke Dihapus: hapus kunci
 </Frame>
 
 | Tindakan | Apa yang terjadi | Dapatkah Anda membatalkannya? |

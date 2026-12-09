@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/providers
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: de5a2d5934a74d06695a8c6923bb7120f0995421b2de2cf5b71e9930a26c37d6
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: fb37638901656d88c191e32a946dfb9f01318040fe8003ff687f7ec87462e4cf
 ---
 
 ---
@@ -139,6 +139,8 @@ Your organization must have proved that it owns the project.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -766,6 +768,8 @@ Your organization must have proved that it owns the project. Only one organizati
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -1326,7 +1330,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 - `authorization_check_unavailable` (HTTP status 503)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 #### Example
 

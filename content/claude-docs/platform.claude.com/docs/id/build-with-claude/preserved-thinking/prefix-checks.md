@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: b6eb4a59c979d86543007d0d3de8f6f1a794236a76a803fe4e7dd46f475a2c0e
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 5ed060e09a17126e5c285baad603e4ad9b3bf55874fa8ba03e4df4ebefb59153
 ---
 
 ---
@@ -60,6 +60,49 @@ Ambil contoh aplikasi yang menaruh tanggal hari ini di prompt sistemnya. Pada te
 
 <Frame>
   ![Pembaruan di bagian akhir membuat semua pemikiran tetap valid; perubahan pada giliran 2, atau pada system, membuat pemikiran setelahnya tidak valid](https://platform.claude.com/docs/id/images/preserved-thinking-add-or-change.svg)
+
+  * Tiga versi percakapan
+    * Tambahkan pembaruan di bagian akhir
+      * Tambahkan pembaruan di bagian akhir
+        * sistem
+          * alat
+        * pesan 1
+          * pemikiran 1, valid
+        * pesan 2
+          * pemikiran 2, valid
+        * pesan 3
+          * pemikiran 3, valid
+        * pesan 4, ditambahkan
+          * pemikiran 4, valid
+    * Ubah pesan giliran 2
+      * Ubah pesan giliran 2
+        * sistem
+          * alat
+        * pesan 1
+          * pemikiran 1, valid
+        * pesan 2, diubah
+          * pemikiran 2, tidak valid
+        * pesan 3
+          * pemikiran 3, tidak valid
+        * pesan 4
+          * pemikiran 4, valid
+    * Ubah system atau tools
+      * Ubah sistem atau alat
+        * sistem
+          * alat
+        * pesan 1
+          * pemikiran 1, tidak valid
+        * pesan 2
+          * pemikiran 2, tidak valid
+        * pesan 3
+          * pemikiran 3, tidak valid
+        * pesan 4
+          * pemikiran 4, valid
+  * Keterangan
+    * pesan Anda
+    * pemikiran, valid
+    * diubah atau ditambahkan
+    * pemikiran, tidak valid
 </Frame>
 
 Sebuah perubahan hanya membuat pemikiran yang sudah ada setelahnya menjadi tidak valid. Pemikiran sebelum perubahan itu dan pemikiran yang dihasilkan Claude sesudahnya tetap valid.

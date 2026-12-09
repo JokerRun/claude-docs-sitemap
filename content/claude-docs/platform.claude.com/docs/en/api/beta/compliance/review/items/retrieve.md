@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance/review/items/retrieve
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 0f0066306e7a8d3f3d20a7c41b3950cff5b8ecd26c3b55b91a64dbf19b79f72c
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 6f6feb6ec8724ad05f19b017e83b96e7cd75890dd2d72de4a76fd26a815cbfa1
 ---
 
 ---
@@ -139,6 +139,8 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -3078,12 +3080,6 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
                               - `"claude-haiku-4-5"`
 
                               - `"claude-haiku-4-5-20251001"`
-
-                              - `"claude-mythos-preview"`
-
-                                **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                                New class of intelligence, strongest in coding and cybersecurity
 
                               - `"claude-opus-4-5"`
 

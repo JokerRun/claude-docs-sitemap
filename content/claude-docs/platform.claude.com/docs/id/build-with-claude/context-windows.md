@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/context-windows
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 8d22960c31146e82a3a452447d5c8eebbfd5ca1d520eebdaff51cb69d3da9e2a
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: bf36c6ed30b88db0eb9f713e90e758a7e11796c19a0f6afc6750bc707124b8a5
 ---
 
 ---
@@ -25,6 +25,36 @@ Diagram berikut mengilustrasikan perilaku jendela konteks standar untuk perminta
 
 <Frame>
   ![Diagram giliran yang terakumulasi dalam "context window" (jendela konteks) hingga percakapan mendekati batas token](https://platform.claude.com/docs/id/images/context-window.svg)
+
+  * 0 token
+  * Jendela konteks dimulai kosong; blok setiap giliran mengisinya dari sini ke bawah
+  * Giliran
+    * Giliran 1
+      * Input giliran 1
+        * Pesan pengguna
+      * Output giliran 1
+        * Respons teks
+      * Input dan output giliran 1 menjadi bagian dari input giliran 2
+    * Giliran 2
+      * Input giliran 2
+        * Pesan pengguna
+        * Respons teks
+        * Pesan pengguna
+      * Output giliran 2
+        * Respons teks
+      * Input dan output giliran 2 menjadi bagian dari input giliran 3
+    * Giliran 3
+      * Input giliran 3
+        * Pesan pengguna
+        * Respons teks
+        * Pesan pengguna
+        * Respons teks
+        * Pesan pengguna
+      * Output giliran 3
+        * Respons teks
+  * Jendela konteks
+  * 1M (atau 200k) token
+  * Batas jendela konteks memotong output giliran 3
 </Frame>
 
 *<sup>1</sup> Antarmuka chat seperti [claude.ai](https://claude.ai/) juga dapat mengelola jendela konteks secara bergulir dengan prinsip “first in, first out” (masuk pertama, keluar pertama).*
@@ -82,6 +112,42 @@ Diagram berikut menunjukkan bagaimana token dikelola saat thinking diaktifkan pa
 
 <Frame>
   ![Pemikiran pada model yang menghapus pemikiran sebelumnya: pemikiran setiap giliran dihasilkan tetapi tidak dibawa ke input giliran berikutnya](https://platform.claude.com/docs/id/images/context-window-thinking.svg)
+
+  * 0 token
+  * Jendela konteks dimulai kosong; blok setiap giliran mengisinya dari sini ke bawah
+  * Giliran
+    * Giliran 1
+      * Input giliran 1
+        * Sistem
+        * Pesan pengguna
+      * Output giliran 1
+        * Pemikiran
+        * Respons teks
+      * Input dan respons teks giliran 1 menjadi bagian dari input giliran 2; blok pemikiran tidak
+    * Giliran 2
+      * Input giliran 2
+        * Sistem
+        * Pesan pengguna
+        * Respons teks
+        * Pesan pengguna
+      * Output giliran 2
+        * Pemikiran
+        * Respons teks
+      * Input dan respons teks giliran 2 menjadi bagian dari input giliran 3; blok pemikiran tidak
+    * Giliran 3
+      * Input giliran 3
+        * Sistem
+        * Pesan pengguna
+        * Respons teks
+        * Pesan pengguna
+        * Respons teks
+        * Pesan pengguna
+      * Output giliran 3
+        * Pemikiran
+        * Respons teks
+  * Jendela konteks
+  * 1M (atau 200k) token
+  * Batas jendela konteks memotong output giliran 3
 </Frame>
 
 * **Penghapusan blok thinking:** Pada model yang menghapus blok thinking sebelumnya, blok thinking (ditampilkan dalam warna abu-abu gelap) dihasilkan selama fase output setiap giliran tetapi tidak dibawa ke depan sebagai token input untuk giliran berikutnya. Anda tidak perlu menghapus blok thinking sendiri: jika Anda mengirimkannya kembali, Claude API menghapusnya secara otomatis.
@@ -97,6 +163,44 @@ Diagram berikut mengilustrasikan bagaimana token dikelola saat Anda menggabungka
 
 <Frame>
   ![Pemikiran dengan alat pada model yang menghapus pemikiran sebelumnya: pemikiran tetap bersama hasil alatnya hingga giliran pengguna berikutnya](https://platform.claude.com/docs/id/images/context-window-thinking-tools.svg)
+
+  * 0 token
+  * Jendela konteks dimulai kosong; blok setiap giliran mengisinya dari sini ke bawah
+  * Giliran
+    * Giliran 1
+      * Input giliran 1
+        * Alat
+        * Pesan pengguna
+      * Output giliran 1
+        * Pemikiran
+        * Respons teks
+        * Penggunaan alat
+      * Input dan output giliran 1, termasuk blok pemikiran, menjadi bagian dari input giliran 2
+    * Giliran 2
+      * Input giliran 2
+        * Alat
+        * Pesan pengguna
+        * Pemikiran
+        * Respons teks
+        * Penggunaan alat
+        * Hasil alat
+      * Output giliran 2
+        * Respons teks
+      * Input dan output giliran 2, tanpa blok pemikiran, menjadi bagian dari input giliran 3
+    * Giliran 3
+      * Input giliran 3
+        * Alat
+        * Pesan pengguna
+        * Respons teks
+        * Penggunaan alat
+        * Hasil alat
+        * Respons teks
+        * Pesan pengguna
+      * Output giliran 3
+        * Pemikiran
+        * Terpotong: tidak ada respons teks
+  * Jendela konteks 1M (atau 200k) token
+  * Batas jendela konteks memotong output giliran 3 selama blok pemikirannya
 </Frame>
 
 <Steps>

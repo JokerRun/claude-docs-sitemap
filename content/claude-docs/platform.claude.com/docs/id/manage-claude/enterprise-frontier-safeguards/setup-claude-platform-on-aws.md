@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 978b388545644af9b553eeb32bd36ac64a2601fe1b04b8fbd43defe06881d45f
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: f140b26a75a0d3c984d79b1d6b3a944247f47657ae0af08f73502f1281ce6d30
 ---
 
 ---
@@ -30,6 +30,12 @@ Rencanakan penyiapan Anda terlebih dahulu, karena Anda tidak dapat membatalkan b
 Pertama, tentukan [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces) mana yang menggunakan Enterprise Frontier Safeguards. Untuk menggunakan EFS hanya untuk sebagian lalu lintas, gunakan workspace terpisah. Workspace default tidak dapat menggunakan EFS.
 
 Jika organisasi Anda memiliki perjanjian Legacy Zero Data Retention (ZDR), gunakan workspace baru untuk EFS, dan pilih kartu **Enterprise Frontier Safeguards** saat Anda membuatnya. Di Claude Console, Anda tidak dapat memilih kartu tersebut untuk workspace yang sudah ada pada **Legacy ZDR**.
+
+<Warning>
+  EFS bukan merupakan [layanan yang memenuhi syarat HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness) dan tidak tercakup dalam Business Associate Agreement (BAA) Anda. Jangan mengirimkan informasi kesehatan yang dilindungi (PHI) ke workspace yang menggunakan EFS.
+</Warning>
+
+Untuk beban kerja yang melibatkan PHI, gunakan organisasi terpisah dengan kesiapan HIPAA diaktifkan.
 
 Kemudian, periksa langkah mana yang dapat Anda batalkan dan apa lagi yang diubah oleh setiap langkah. Hanya [kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys) yang bersifat opsional.
 
@@ -176,6 +182,8 @@ Untuk mengaktifkan Enterprise Frontier Safeguards untuk workspace, buka halaman 
 
   <Step title="Simpan">
     Saat Anda menyimpan, Claude Console menonaktifkan [Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) untuk workspace tersebut. Dengan EFS, Anthropic Human Review selalu nonaktif. Setelah perubahan itu berlaku, [tim kecil yang terspesialisasi di Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#who-at-anthropic-can-access-your-data) tidak lagi meninjau prompt dan respons baru dari workspace. Sejak saat itu, meninjau [Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases) menjadi tugas tim Anda.
+
+    Mengaktifkan EFS juga mengaktifkan [Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) untuk workspace tersebut, kecuali jika fitur itu sudah aktif. Anda tidak dapat menonaktifkan Access Transparency. Jika Compliance API nonaktif, Access Transparency tidak dapat diaktifkan, dan Anthropic menolak tindakan simpan tersebut.
   </Step>
 </Steps>
 

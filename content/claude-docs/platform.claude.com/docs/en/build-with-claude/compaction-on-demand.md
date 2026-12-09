@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 9c4d98e8f0be265cd856200f27cbd69534d7aad1e0e6bd701833a70a50384d89
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: caa13f80213b8608c210277790ac0316562b128a3ce13c6cea2fc36a8e3d6388
 ---
 
 ---
@@ -48,6 +48,24 @@ From then on the block takes the place of the messages it summarizes. It goes fi
 
 <Frame>
   ![A compaction request with four messages returns one compaction block, no reply; the next request opens with it in their place](https://platform.claude.com/docs/images/compaction-on-demand-swap.svg)
+
+  * Two requests and the response between them
+    * Compaction request
+      * four messages
+      * Messages of the compaction request
+        * user 1
+        * asst 1
+        * user 2
+        * asst 2
+    * Response
+      * one block, no reply
+      * Contents of the response
+        * compaction block
+    * Next request
+      * block first
+      * Contents of the next request
+        * compaction block
+        * user 3
 </Frame>
 
 ## Request a summary

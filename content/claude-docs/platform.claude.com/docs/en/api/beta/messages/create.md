@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/create
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 700933a0ce21a636d3d939c7f6c5b128347566659cfcbf48c210eab316c816dc
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 7f78e708e4c54154f42e5878c9bd7b6f8243712e7a398887f99cfe4999de6248
 ---
 
 ---
@@ -131,6 +131,8 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -3226,12 +3228,6 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
                         - `"claude-haiku-4-5"`
 
                         - `"claude-haiku-4-5-20251001"`
-
-                        - `"claude-mythos-preview"`
-
-                          **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                          New class of intelligence, strongest in coding and cybersecurity
 
                         - `"claude-opus-4-5"`
 
@@ -7169,12 +7165,6 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
                     - `"claude-haiku-4-5-20251001"`
 
-                    - `"claude-mythos-preview"`
-
-                      **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                      New class of intelligence, strongest in coding and cybersecurity
-
                     - `"claude-opus-4-5"`
 
                       **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
@@ -8588,6 +8578,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `image_dimensions_too_large` (HTTP status 400)
 
   The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
+
+- `inference_geo_required` (HTTP status 400)
+
+  The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
 
 - `organization_on_hold` (HTTP status 400)
 

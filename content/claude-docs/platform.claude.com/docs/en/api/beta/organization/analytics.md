@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/analytics
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 3482d64be67f955627a9bdc9beada5e4f8aa8479a81877e476371d8c1d578456
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 835ed06f1f7181e439c91069de0b3549fdbf2e570a4f26a3de40aafd43309288
 ---
 
 ---
@@ -4631,8 +4631,7 @@ sorted by project ID. Classic projects are reported by
 `/apps/chat/projects` instead. Use `group_by[]` to break projects out per
 member or per RBAC group, and `filter[]` to scope results; the parameter
 descriptions list the supported dimensions. Available to organizations on
-a Claude Enterprise plan that have these projects turned on; other
-organizations get a 404. Requires an API key with the `read:analytics`
+a Claude Enterprise plan. Requires an API key with the `read:analytics`
 scope.
 
 #### Query parameters
@@ -6145,6 +6144,8 @@ returns a 400 error.
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -6975,6 +6976,8 @@ returns a 400 error.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

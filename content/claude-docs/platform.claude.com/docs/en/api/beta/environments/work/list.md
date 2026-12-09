@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/list
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: a0614081cab277f1e7711f1614afb03fd0c2f409b3a8cf0d3bc3c4b04d4f3b30
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: ae7a9d85ec2fdc760b914ed31cf17392e5980f8408f5932d1b60b8c8c0b76186
 ---
 
 ---
@@ -145,6 +145,8 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

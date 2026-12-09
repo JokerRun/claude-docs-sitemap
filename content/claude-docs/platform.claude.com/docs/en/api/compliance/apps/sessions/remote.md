@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/sessions/remote
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: ab3351ea8da1e9f5bc04ea846318834d502e5f4e09b176681288bffccb2a223d
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 05fa7a84996ae0310dd8e905108073375b1f48ab564118ac4dcf9af5f35bf313
 ---
 
 ---
@@ -48,13 +48,13 @@ returned, and the error does not say which organization it is.
 
   - `gt: optional string`
 
-    Filter remote sessions created after this time (RFC 3339 format)
+    Filter remote sessions created after this time (RFC 3339 format). See `created_at.gte` for polling advice.
 
     format: date-time
 
   - `gte: optional string`
 
-    Filter remote sessions created at or after this time (RFC 3339 format)
+    Filter remote sessions created at or after this time (RFC 3339 format). A session can join the list some time after its `created_at`, behind sessions already returned, so when polling, start each window well before the previous poll began and deduplicate by `id`. An overlap does not cover every such session; omit the time filters to list those too.
 
     format: date-time
 

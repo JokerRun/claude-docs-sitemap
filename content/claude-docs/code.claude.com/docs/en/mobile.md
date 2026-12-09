@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/mobile
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 9cc3d4be3272c953a8a899f6528be8f8573324aea1fc392efe4244d70dd2e384
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: b0b3c5fa260118a3d0d9acb7d9b1fae88ed3e64b1c3940cf706c66b282341585
 ---
 
 > ## Documentation Index
@@ -76,6 +76,36 @@ For requirements, invocation modes, and troubleshooting, see the [Remote Control
 When Remote Control is active, Claude can send push notifications to your phone when a long-running task finishes or when it needs a decision from you. You can also ask for one in your prompt, such as `notify me when the tests finish`. See [mobile push notifications](https://code.claude.com/docs/en/remote-control.md#mobile-push-notifications) for the two `/config` toggles and delivery troubleshooting.
 
 Dispatch sends its own notification when a Code session it spawned finishes or needs your approval, described in [sessions from Dispatch](https://code.claude.com/docs/en/desktop.md#sessions-from-dispatch).
+
+### Start a session from a link
+
+To send someone to the Claude mobile app's new-session page with a prompt, repository, branch, permission mode, or model filled in, add parameters to `https://claude.ai/code/new`.
+
+This link opens the page with `acme/web-gateway` selected, Plan mode on, and a prompt in the box, ready to review and send:
+
+```text theme={null}
+https://claude.ai/code/new?repo=acme/web-gateway&mode=plan&q=Find%20why%20the%20deploy%20failed
+```
+
+URL-encode each value, with spaces written as `%20` rather than `+`.
+
+| Parameter | Value |
+| :- | :- |
+| `q` | Text for the prompt box. The alias `prompt` is also accepted |
+| `repo` | A GitHub repository to select, written `owner/name` |
+| `branch` | A branch of that repository to select. Requires `repo` |
+| `mode` | `plan` to select [Plan mode](https://code.claude.com/docs/en/permission-modes.md#analyze-before-you-edit-with-plan-mode), or `code` to select Accept edits mode for a cloud session and Manual mode for a [Remote Control](#continue-a-local-session-with-remote-control) session |
+| `model` | A model ID such as `claude-sonnet-5-5`. The session runs on that model, and the default model of whoever opens the link doesn't change. Requires the Claude app for iOS, version 1.261109 or later, or for Android, version 1.261118 or later |
+
+The app ignores `model` and keeps the person's default model in any of these cases:
+
+* They can't choose the linked model in their model picker
+* Their organization sets the model for them
+* The linked model supports [Auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode) and their default model doesn't, because the app doesn't let a link give anyone access to Auto mode
+
+On some Android accounts, the app also ignores `mode=code` and any linked model that doesn't support Auto mode.
+
+If the app isn't installed, the link opens in the browser instead, which reads the [prefill parameters for claude.ai/code](https://code.claude.com/docs/en/web-quickstart.md#pre-fill-sessions) and ignores `branch`, `mode`, and `model`.
 
 ## Limitations
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/update
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 17bdbb6df4182e68f64e77816cd441601475a920037d1027c26ff857e3e54664
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 00a398bff9fbf48498b79d5aa764796271737f31e033504af885c3382338a2e6
 ---
 
 ---
@@ -137,6 +137,8 @@ Update a Credential
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

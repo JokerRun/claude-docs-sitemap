@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/cmek-key-lifecycle
-fetched_at: 2026-11-22T02:13:35.406200Z
-sha256: ef9c70d0498648feef647ce10c196d4c8164fb40b2fa12434c4e0f318382d85e
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: bc360fcf79d32157c68ebfc1d20e8ce7554a64999e56088d5203454b6f2c90c7
 ---
 
 ---
@@ -17,6 +17,23 @@ With customer-managed encryption keys (CMEK), your key lives in your key managem
 
 <Frame>
   ![Key states: attaching is one-way, a disabled key can be re-enabled, and Anthropic can't recover data once the key is deleted.](https://platform.claude.com/docs/images/cmek/key-states.svg)
+
+  * Key states
+    * Not attached
+    * In use Claude reads and writes your data
+    * Unavailable Requests fail
+    * Deleted Anthropic can't recover your data
+  * What moves a key between states
+    * Attach
+      * From Not attached to In use: attach
+    * Disable the key or remove access (within 1 hour)
+      * From In use to Unavailable: disable the key or remove access (within 1 hour)
+    * Re-enable the key or restore access
+      * From Unavailable to In use: re-enable the key or restore access
+    * Delete the key
+      * From In use to Deleted: delete the key
+    * Delete the key
+      * From Unavailable to Deleted: delete the key
 </Frame>
 
 | Action | What happens | Can you undo it? |

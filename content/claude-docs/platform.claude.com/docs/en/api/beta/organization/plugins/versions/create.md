@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/versions/create
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 0061cfb3ad44b96e8950bbc8481d71e886901a91e392e487c81d771d5b5b53d1
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 38d112e75694ec5ce901c410ec9de8ef873c1c2fa733074fad687fff997be1d1
 ---
 
 ---
@@ -149,6 +149,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -368,7 +370,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 - `skill_name_taken` (HTTP status 409)
 
-  One of the Plugin's skills has the name of an organization skill. `skill_name` is that name.
+  One of the Plugin's skills has the name of an organization skill that this API does not list. `skill_name` is that name.
 
 - `registration_pending` (HTTP status 503)
 

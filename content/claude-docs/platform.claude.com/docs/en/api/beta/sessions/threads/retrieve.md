@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/threads/retrieve
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: efc171b4c5f7379d7cc2019cd6633574968994cd9ac2361cb3e74d3e0fee9231
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 1998c2265e0b07dce69a6593373a6dca6092e7b009459ed4cc01c684f64f9a74
 ---
 
 ---
@@ -133,6 +133,8 @@ Get Session Thread
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

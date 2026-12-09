@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/resources/delete
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: ae2e68dc7198eadf90d58fe2354772332753bee9a4668d5384de7308bb547b89
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 4ca4f25500e99d9d6f3420adcac43850b22fbe40111d64df3216bfc173516a23
 ---
 
 ---
@@ -133,6 +133,8 @@ Delete Session Resource
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/messages/batches/create
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: d29bb9d8bda0d47b323ec7facd4d4598d5d57e6cff98436188b24aa93ebdbd4b
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: b5470a3843d59efbd0020fd23c8141bc89f1749af57fc054549ba87e68eecf7a
 ---
 
 ---
@@ -1193,12 +1193,6 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
       - `"claude-haiku-4-5"`
 
       - `"claude-haiku-4-5-20251001"`
-
-      - `"claude-mythos-preview"`
-
-        **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-        New class of intelligence, strongest in coding and cybersecurity
 
       - `"claude-opus-4-5"`
 

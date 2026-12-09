@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance/review/cases
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 6c6f8b53f736b4be3d0a13de3aa6e291b6c8c7a020e5cb6d972e11fd7dca1816
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 524cedad96bb0d82e73c748412c141fde8512464c80616d68f69613f1c1b78ad
 ---
 
 ---
@@ -236,6 +236,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -304,7 +306,7 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
     - `type: string`
 
-      The kind of action. New values can appear, so accept a value that you don't know.
+      The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
 
   - `organization_id: string`
 
@@ -577,6 +579,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -645,7 +649,7 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
     - `type: string`
 
-      The kind of action. New values can appear, so accept a value that you don't know.
+      The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
 
   - `organization_id: string`
 
@@ -911,6 +915,8 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -1081,7 +1087,7 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
 
     - `type: string`
 
-      The kind of action. New values can appear, so accept a value that you don't know.
+      The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
 
   - `organization_id: string`
 
@@ -1249,7 +1255,7 @@ curl https://api.anthropic.com/v1/compliance/review/cases/$CASE_ID/respond \
 
     - `type: string`
 
-      The kind of action. New values can appear, so accept a value that you don't know.
+      The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
 
   - `organization_id: string`
 
@@ -1477,7 +1483,7 @@ curl https://api.anthropic.com/v1/compliance/review/cases/$CASE_ID/respond \
 
   - `type: string`
 
-    The kind of action. New values can appear, so accept a value that you don't know.
+    The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
 
 ### Beta Compliance Review Policy Category
 

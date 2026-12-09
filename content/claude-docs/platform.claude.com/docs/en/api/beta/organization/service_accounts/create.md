@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/create
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: d27fe1a1bbb7697664683348a7cbb23cffa44671d6b6ead7677f78a4f3bbaf2f
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: d9795c5b218cf934b5ecd9a74c2adf8d2d39f5c911668e5cf4f9a043f3496612
 ---
 
 ---
@@ -136,6 +136,8 @@ create `developer`-role service accounts.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

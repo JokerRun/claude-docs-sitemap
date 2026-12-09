@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/update
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: edc16557330e907d848c4e7e4aa2b1ee786606f767779b2d672e6b4da27d591c
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: a24815d675c7efaf5db95882eb884f81da3fa0f07dd2969cd91a42618a861cfd
 ---
 
 ---
@@ -131,6 +131,8 @@ Update Workspace
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -520,7 +522,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 - `authorization_check_unavailable` (HTTP status 503)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 - `change_outcome_unknown` (HTTP status 503)
 

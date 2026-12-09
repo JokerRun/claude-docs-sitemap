@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/plugins-api
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 2c2384dd3527f799f1f6fb0f310dd11735067fb5ea8ed94cdfbf4e41dd8eb3d0
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 9cddc10b64459cd40d917dab821b5aeb1a85b164d07cde58275169ad49751d7e
 ---
 
 ---
@@ -230,7 +230,7 @@ Each of these read scopes can download the files of plugins in members’ person
 
 ### Reading another organization under the same parent
 
-`read:plugins` and `write:plugins` keys read and write only the organization they were created in. Some companies have several Claude organizations linked under one parent organization. A `read:org_audit` or `read:compliance_org_data` key created for all linked organizations can also read any linked organization that has access to this API. To create such a key, see [Key access](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#key-access) on the Admin API keys and tokens page.
+`read:plugins` and `write:plugins` keys read and write only the organization they were created in. Some companies have several Claude organizations linked under one parent organization. A `read:org_audit` or `read:compliance_org_data` key created for all linked organizations can also read any linked organization that has access to this API. To create such a key with `read:compliance_org_data`, see [Keys under Centralized Management](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#keys-under-centralized-management) on the Admin API keys and tokens page.
 
 To read a linked organization, pass its ID in the `organization_id` query parameter on any `GET` endpoint on this page. The ID is the organization UUID shown in claude.ai’s settings (its `org_`-prefixed form is accepted too). Without the parameter, the key reads the organization it was created in. A key with no organization of its own must always pass `organization_id`. Writes do not accept `organization_id`.
 

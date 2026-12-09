@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/issuers/retrieve
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 79cb535abaa038cace6d57ab7131441ae9233b481f0f716077a3824a235c1e0f
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: bee6b769ea74cf324afad91aae2ba56e3725df4cca533bd5e51192785143b4f1
 ---
 
 ---
@@ -135,6 +135,8 @@ Retrieve a federation issuer by its ID (`fdis_...`).
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/versions
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: b6970b19e2dcab53d22a4a82fb07443cb1cc6557e9245bf5856088f752aa07cc
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 77ce2396842c692f12da022dcd86d4bbf1c1805342316ae365451df7a1b7e60d
 ---
 
 ---
@@ -137,6 +137,8 @@ Create Skill Version
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -425,6 +427,8 @@ List Skill Versions
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -695,6 +699,8 @@ Download a skill version's content as a zip archive.
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -882,6 +888,8 @@ Get Skill Version
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1139,6 +1147,8 @@ Delete Skill Version
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

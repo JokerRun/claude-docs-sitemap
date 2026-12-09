@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: b85301858274fc0012b91a4c9bceee865d5f58d041799b49720971d46eb8b869
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: bdde9a8dd82b641653c69781e1566735efc5e9318c8ea0386001a9cf8f8c1728
 ---
 
 ---
@@ -156,6 +156,8 @@ omitted from the results.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -401,6 +403,8 @@ accounts cannot be added and are rejected.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -673,6 +677,8 @@ account returns 404.
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -910,6 +916,8 @@ rejected.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -1175,6 +1183,8 @@ membership. Archived workspaces return 400.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

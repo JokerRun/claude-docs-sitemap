@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/agent-skills/best-practices
-fetched_at: 2026-11-06T02:14:07.030986Z
-sha256: be49d293e73a642441827414631ea0cab324a0acc625f3d316d23b1314a331e2
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 0a7e0b6f41e3077f142f74bf4bb3c2d8deed2149851831247918519699f07e47
 ---
 
 ---
@@ -271,12 +271,94 @@ Skill dasar dimulai hanya dengan file `SKILL.md` yang berisi metadata dan instru
 
 <Frame>
   ![File SKILL.md sederhana yang menampilkan YAML frontmatter dan isi markdown](https://platform.claude.com/docs/id/images/agent-skills-simple-file.svg)
+
+  * File SKILL.md sederhana
+  * File
+    * pdf/SKILL.md
+    * Bagian-bagian file, dari atas ke bawah
+      * Frontmatter YAML
+        * \---
+        * name: PDF Processing
+        * description: Comprehensive PDF toolkit for extracting text and tables, merging/splitting documents, and filling-out forms.
+        * \---
+      * Markdown
+        * \## Overview
+        * This guide covers essential PDF processing operations using Python libraries and command-line tools. For advanced features, JavaScript
+        * libraries, and detailed examples, see ./reference.md. If you need to fill out a PDF form, read ./forms.md and follow its instructions.
+        * \## Quick Start
+        * \`\`\`python
+        * from pypdf import PdfReader, PdfWriter
+        * \# Read a PDF
+        * reader = PdfReader("document.pdf")
+        * print(f"Pages: \{len(reader.pages)}")
+        * \# Extract text
+        * text = ""
+        * for page in reader.pages:
+        * text += page.extract\_text()
+        * \`\`\`
 </Frame>
 
 Seiring berkembangnya Skill Anda, Anda dapat membundel konten tambahan yang dimuat Claude hanya saat diperlukan:
 
 <Frame>
   ![Menyertakan file referensi tambahan seperti reference.md dan forms.md.](https://platform.claude.com/docs/id/images/agent-skills-bundling-content.svg)
+
+  * Membundel konten tambahan
+  * File
+    * pdf/SKILL.md
+      * Bagian-bagian file, dari atas ke bawah
+        * Frontmatter YAML
+          * \---
+          * name: PDF Processing
+          * description: Comprehensive PDF toolkit for extracting text and
+          * tables, merging/splitting documents, and filling-out forms.
+          * \---
+        * Markdown
+          * \## Overview
+          * This guide covers essential PDF processing operations using Python
+          * libraries and command-line tools. For advanced features,
+          * JavaScript libraries, and detailed examples, see ./reference.md.
+          * If you need to fill out a PDF form, read ./forms.md and follow its
+          * instructions.
+          * \## Quick Start
+          * \`\`\`python
+          * from pypdf import PdfReader, PdfWriter
+          * \# Read a PDF
+          * reader = PdfReader("document.pdf")
+          * print(f"Pages: \{len(reader.pages)}")
+          * \# Extract text
+          * text = ""
+          * for page in reader.pages:
+          * text += page.extract\_text()
+          * \`\`\`
+          * Path yang disorot ./reference.md merujuk ke file pdf/reference.md
+          * Path yang disorot ./forms.md merujuk ke file pdf/forms.md
+    * pdf/reference.md
+      * Isi file
+        * \# PDF Processing Advanced Reference
+        * This document contains advanced PDF processing features,
+        * detailed examples, and additional libraries not covered
+        * in the main skill instructions.
+        * \## pypdfium2 Library (Apache/BSD License)
+        * \### Overview
+        * pypdfium2 is a Python binding for PDFium (Chromium's PDF
+        * library). It's excellent for fast PDF rendering, image
+        * generation, and serves as ...
+    * pdf/forms.md
+      * Isi file
+        * If you need to fill out a PDF form, first check to see
+        * if the PDF has fillable form fields. Run this script
+        * from this file's directory:
+        * \`python scripts/check\_fillable\_fields \<file.pdf>\`,
+        * and depending on the result go to either the "Fillable
+        * fields" or "Non-fillable fields" and follow those
+        * instructions.
+        * \# Fillable fields
+        * If the PDF has fillable form fields:
+        * \- Run this script from this file's directory:
+        * \`python scripts/extract\_form\_field\_info.py \<input.pdf>
+        * \<fields.json>\`.
+        * ...
 </Frame>
 
 Struktur direktori Skill yang lengkap mungkin terlihat seperti ini:
@@ -950,6 +1032,41 @@ Bahkan jika Claude dapat menulis skrip, skrip yang sudah dibuat sebelumnya menaw
 
 <Frame>
   ![Membundel skrip yang dapat dieksekusi bersama file instruksi](https://platform.claude.com/docs/id/images/agent-skills-executable-scripts.svg)
+
+  * Membundel skrip yang dapat dieksekusi
+  * File
+    * pdf/forms.md
+      * Isi file
+        * If you need to fill out a PDF form, first check
+        * to see if the PDF has fillable form fields.
+        * Run this script from this file's directory:
+        * \`python scripts/check\_fillable\_fields \<file.pdf>\`,
+        * and depending on the result go to either the
+        * "Fillable fields"
+        * or "Non-fillable fields" and follow those
+        * instructions.
+        * \# Fillable fields If the PDF has fillable form
+        * fields:
+        * \- Run this script from this file's directory:
+        * \`python ./extract\_fields.py
+        * \<input.pdf> \<fields.json>\`.
+        * ...
+      * Path yang disorot ./extract\_fields.py merujuk ke file pdf/extract\_fields.py
+    * pdf/extract\_fields.py
+      * Isi file
+        * from pypdf import PdfReader
+        * def write\_field\_info(pdf\_path: str, output\_path: str):
+        * """Extract form fields from PDF and store as JSON."""
+        * reader = PdfReader(pdf\_path)
+        * fields = get\_fields(reader)
+        * with open(output\_path, "w") as f:
+        * json.dump(fields, f)
+        * \# ... omitted ...
+        * if \_\_name\_\_ == "\_\_main\_\_":
+        * if len(sys.argv) != 3:
+        * print(f"Usage: python \{sys.argv\[0]} \<pdf\_path> \<output\_json\_path>")
+        * sys.exit(1)
+        * write\_field\_info(sys.argv\[1], sys.argv\[2])
 </Frame>
 
 Diagram di atas menunjukkan bagaimana skrip yang dapat dieksekusi bekerja bersama file instruksi. File instruksi (`forms.md`) merujuk skrip tersebut, dan Claude dapat menjalankannya tanpa memuat isinya ke dalam konteks.

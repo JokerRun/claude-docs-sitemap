@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/update
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 65b91f2b3f6bf9d67dc5a8b147a15870dabfc4eb2f52e33f7841d54a1759e312
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: cbe5eb9fabe5b7a02def83226f7372ddc452343736f7dda6d27f1a056edc76f3
 ---
 
 ---
@@ -133,6 +133,8 @@ Change the settings a Slack channel stores. The update is partial: a setting lef
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/errors
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: e909529681fcec9ef805606ad7e7810043969329f1c2eff1f3e6a48e5b260c87
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 817670b67e0899be31f0c2ef13138c6553301be1df57864ccb4a792649473dcc
 ---
 
 > ## Documentation Index
@@ -104,6 +104,7 @@ The following table lists error messages and the section or step for each.
 | `Remote Control didn't finish connecting` | [Start a Remote Control session](https://code.claude.com/docs/en/remote-control.md#start-a-remote-control-session) |
 | `Remote Control is disabled by your organization's policy` | [Troubleshoot Remote Control](https://code.claude.com/docs/en/remote-control.md#remote-control-is-disabled-by-your-organizations-policy) |
 | `Remote Control was turned off by your organization's policy` | [Troubleshoot Remote Control](https://code.claude.com/docs/en/remote-control.md#remote-control-was-turned-off-by-your-organizations-policy) |
+| `Trusted devices now required — run /remote-control to start a new session` | [Troubleshoot Remote Control](https://code.claude.com/docs/en/remote-control.md#trusted-devices-now-required) |
 | `Didn't start session <id>` followed by `(its folder was picked on claude.ai)`, or a session title that starts with `Couldn't start —` and mentions a picked folder | If the message or title names a fix, follow it. Otherwise, start a new session without picking a subfolder. |
 | `Session failed: working folder not found:` | [Troubleshoot Remote Control](https://code.claude.com/docs/en/remote-control.md#working-folder-not-found) |
 | `The program file this Remote Control started from is gone` | [Troubleshoot Remote Control](https://code.claude.com/docs/en/remote-control.md#program-file-is-gone) |
@@ -498,6 +499,7 @@ The following table lists error messages and the section or step for each.
 | `cannot read file_path (...) — the file could not be examined, and no one can answer the approval card` | [Tool errors](#reading-a-local-file-from-outside-the-connected-folders) |
 | `WebFetch cannot fetch localhost or other hostnames without a dot` | [Tool errors](#webfetch-cannot-fetch-localhost) |
 | `Claude Code is unable to fetch from ...` | [Tool errors](#claude-code-is-unable-to-fetch-from-a-host) |
+| `No data for <n>s. The site or this network isn't answering.` | If the site is slow, set the [`CLAUDE_CODE_WEBFETCH_SILENCE_MS`](https://code.claude.com/docs/en/env-vars#variables) environment variable to a longer time in milliseconds. |
 | `The safety check for domain ... is rate-limited` | [Tool errors](#webfetch-domain-safety-check-failed) |
 | `The safety check for domain ... is temporarily rate-limited` | [Tool errors](#webfetch-domain-safety-check-failed) |
 | `Unable to verify if domain ... is safe to fetch` | [Tool errors](#webfetch-domain-safety-check-failed) |

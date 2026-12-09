@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 6dae45d19b754d39fdadf8be031fbdb1bdc32078781842e1b9fb0bdb2d5b44d8
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 33465bd2af8eb24bdab4a297f3d2dd58f23ce378e62e12678ba8f740abdbfacd
 ---
 
 ---
@@ -141,6 +141,11 @@ Anda dapat mengatur nilai-nilai berikut di bawah **Check files**, bahkan selama 
 * **Largest file size (MB) (ukuran file terbesar)**: bilangan bulat dari 1 hingga 30, dengan default 30. Anda dapat menurunkan batas ini, dan Anda tidak dapat menaikkannya di atas 30. File yang dicakup dan melebihi batas Anda akan ditolak, kecuali dalam kasus-kasus di bawah [Apa yang tidak dicakup pemeriksaan file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-file-checks#what-a-file-check-doesnt-cover). Di sini 1 MB berarti 1.048.576 byte.
 
 Untuk menyimpan perubahan pada salah satunya, klik **Simpan perubahan** atau tekan Enter. **Buang** membatalkan suntingan Anda.
+
+Juga di bawah **Check files**, **Files over the limit (file yang melebihi batas)** langsung menyimpan pilihan Anda dan menentukan apa yang terjadi pada file yang dicakup dan melebihi batas ukuran Anda:
+
+* **Block (default) (blokir):** menolak file tersebut, kecuali dalam mode bayangan atau di luar persentase peluncuran.
+* **Allow with no check (izinkan tanpa pemeriksaan):** meneruskan file tanpa frame file, sehingga anggota dapat melewati pemeriksaan dengan membuat file lebih besar dari batas.
 
 Menonaktifkan **Check files** juga menonaktifkan **Send file content**, dan batas ukuran file Anda tidak lagi berlaku. Jika Anda mengaktifkannya kembali, **Send file content** tetap nonaktif hingga Anda mengaktifkannya lagi.
 

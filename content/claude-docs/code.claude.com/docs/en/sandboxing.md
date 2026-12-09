@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/sandboxing
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 5a2a513d7a946e80e5f92349dc4dda1bba2c74523b957900d0c17033fabc2017
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 79cce3c28842294263950e0aad20b437661c08acc1f918f2d98ddee84c90baa7
 ---
 
 > ## Documentation Index
@@ -580,12 +580,6 @@ After a sandboxed command ends, a newer top-level `HEAD`, `objects`, or `refs` e
 
 When a `HEAD` file or symlink was there the last time the sandbox built its configuration, a newer `objects` or `refs` folder is instead renamed to `<name>.claude-sandbox-quarantine-<hex>`. Its contents stay intact. To keep a folder or restore a renamed one, see [A folder named `objects` or `refs` disappears after a command](#a-folder-named-objects-or-refs-disappears-after-a-command).
 
-#### Denied paths that pass through a symlink
-
-On macOS, when a denied path passes through a symlink, such as a `~/.claude` that is a link into a dotfiles repository, the sandbox also denies the path's real location. This covers the sandbox's own denials and your literal `denyWrite` and `denyRead` entries.
-
-A `denyWrite` entry that contains `*`, `?`, or `[` is also covered when a folder before the first of those characters is a symlink. For example, `~/.claude/*.json` is also denied under the real location of `~/.claude`.
-
 ### Network isolation
 
 A sandboxed command has no direct route to the network:
@@ -797,7 +791,7 @@ While the sandbox is admin-required, Claude Code takes the settings that loosen 
 These settings still apply while the sandbox is admin-required:
 
 * **In a repository's files**: deny entries and the `autoAllowBashIfSandboxed` value. Set the key in managed settings to keep a repository from changing it
-* **In a developer's own settings**: the settings in the table still apply from `~/.claude/settings.json` or `--settings`, unless a managed-only lock such as `allowManagedDomainsOnly` covers them. Most of them, such as `excludedCommands` and `filesystem.allowWrite`, have no managed-only lock
+* **In a developer's own settings**: the settings in the table still apply from `~/.claude/settings.json` or `--settings`, unless a managed-only lock such as `allowManagedDomainsOnly` covers them. Most of them, such as `filesystem.allowWrite`, have no managed-only lock
 
 The configuration under [Enforce sandboxing with managed settings](#enforce-sandboxing-with-managed-settings) makes the sandbox admin-required. Add the `excludedCommands`, `allowWrite`, and socket entries that your approved tools need to managed settings, because a repository can't supply them.
 

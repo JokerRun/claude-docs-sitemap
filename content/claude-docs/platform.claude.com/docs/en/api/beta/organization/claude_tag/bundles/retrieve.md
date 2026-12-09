@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/retrieve
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: d4333faf81258460aba44c0930bf7e5d689bf7d63d4b1822f32682243adbf6ac
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: a44ee3b978ff66080a489cf4e167e3838c1b9ea94ff60014667ae82cb36b514a
 ---
 
 ---
@@ -133,6 +133,8 @@ Get one Bundle. What the Bundle grants (connectors, repositories and credentials
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

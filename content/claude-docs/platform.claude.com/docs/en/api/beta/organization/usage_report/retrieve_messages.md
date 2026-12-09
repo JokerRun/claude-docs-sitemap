@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/usage_report/retrieve_messages
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 4fe2151e87bd8042247dea1e36d9cff05fcc0023fb19e802c226d0dbc040b2a4
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 6f534fe5e33af8ba4cf9289b3649477ec33e49afe76f80c175f501c35540fd56
 ---
 
 ---
@@ -253,6 +253,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/configuration
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 9073cacfe53fc74c011a78d1c1343e870ba26a8488036ce2c48b5be430166ef1
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 55e3fd0f895db0fa18b8117946fb55d7b78e4a6152ba57a01bc16e7871aa8c6d
 ---
 
 ---
@@ -133,6 +133,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -374,6 +376,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/vaults
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 32a9616592d1db97a00a6562643b5ca6298df18718a23085509f897c509c1b16
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: d5429381515d8d06d2cbd5eb8d975431b1a334cbb84657d5a0264443b35085a4
 ---
 
 ---
@@ -170,7 +170,7 @@ The response is the full vault record:
 
 Two credential categories are supported:
 
-* **MCP credentials** (`mcp_oauth`, `static_bearer`): each credential is keyed by an `mcp_server_url` (java: `mcpServerUrl`; php: `mcpServerURL`; csharp: `McpServerUrl`; go: `MCPServerURL`). When the agent connects to a server at that URL at session runtime, the token is injected automatically.
+* **MCP credentials** (`mcp_oauth`, `static_bearer`, `wag`): each credential is keyed by an `mcp_server_url` (java: `mcpServerUrl`; php: `mcpServerURL`; csharp: `McpServerUrl`; go: `MCPServerURL`). When the agent connects to a server at that URL at session runtime, the token is injected automatically. With `wag`, you store no token, and the agent calls an OAuth-protected server as itself instead of as a user. To set it up, see [Workload authorization grants](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants).
 * **Environment variables** (`environment_variable`): each credential is keyed by a `secret_name` (java, php: `secretName`; csharp, go: `SecretName`) (the environment variable name) and stored in the sandbox as an opaque placeholder. When the agent initiates an outbound request, the opaque placeholder is substituted with the real secret at egress. The agent never sees the secret value. Use this for any service that authenticates through an environment variable, such as CLIs, SDKs, or direct API calls.
 
 The actual credential values you supply (`token` (csharp, go: `Token`), `access_token` (java, php: `accessToken`; csharp, go: `AccessToken`), `refresh_token` (java, php: `refreshToken`; csharp, go: `RefreshToken`), `client_secret` (java, php: `clientSecret`; csharp, go: `ClientSecret`), `secret_value` (java, php: `secretValue`; csharp, go: `SecretValue`)) are treated as sensitive, write-only fields and never returned in API responses.

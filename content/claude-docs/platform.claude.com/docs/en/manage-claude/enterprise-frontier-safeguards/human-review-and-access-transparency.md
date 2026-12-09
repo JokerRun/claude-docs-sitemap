@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 3eeae9f744aac2abbede57389c1dc6c113fd405adcceb0eac0bce2a7b6ca65f0
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 1e10c2d78ded679c0c0e836075478167c76cb13ae10fb2486835340b756c70e3
 ---
 
 ---
@@ -48,7 +48,12 @@ For more, see [Set up Enterprise Frontier Safeguards on Claude Platform](https:/
 
 Access Transparency gives you a record whenever someone at Anthropic views your data. These records come through as `anthropic_access` events in your Compliance API Activity Feed. For the boundaries of what’s recorded, see [what Access Transparency covers](https://platform.claude.com/docs/en/manage-claude/access-transparency#what-access-transparency-covers).
 
-If you use Enterprise Frontier Safeguards or Enterprise Data Controls on Claude Platform or Claude Models on Google Cloud (Anthropic managed), Access Transparency turns on for your entire organization the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review. Once it turns on, it starts recording within 2 hours.
+With Enterprise Frontier Safeguards or Enterprise Data Controls, Access Transparency turns on automatically on these platforms, and you can’t turn it off:
+
+* **Claude Platform or Claude Models on Google Cloud (Anthropic managed):** It turns on for your entire organization the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review.
+* **Claude Platform on AWS:** It turns on for one workspace at a time, when you turn on EFS for the workspace or attach a customer-managed key to it. Your other workspaces get no records unless Access Transparency is on for your entire organization.
+
+After it turns on, it starts recording within 2 hours.
 
 The Compliance API must be on for you to read these events.
 

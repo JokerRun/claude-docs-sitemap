@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/list
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: b19e217e9bd421b45697dec6cd6c33c39285b7d0eb09a777cbae3ff89e290aa2
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: eb356eb9a09875cdca14f85d741b71e112461cfeb90db5aec5a4f33714425bd8
 ---
 
 ---
@@ -154,6 +154,8 @@ unless `include_archived=true`.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

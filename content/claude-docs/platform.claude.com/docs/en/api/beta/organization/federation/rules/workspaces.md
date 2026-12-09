@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/workspaces
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 8d878bce898f5c5f2a1dc3137110458e2c63ef5abcd92ade42b2a6cfaf01f195
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 47d913f099ea79b4a4c5643324674b807f81ec932bf526ed3683be25a3bf9f76
 ---
 
 ---
@@ -146,6 +146,8 @@ other scopes require a Console session.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -404,6 +406,8 @@ rules with `applies_to_all_workspaces` or a legacy single
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -640,6 +644,8 @@ Console session.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

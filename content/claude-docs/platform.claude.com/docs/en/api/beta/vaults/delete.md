@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/delete
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 830d61d01605de97f9ff85df9107396f9a98752fcb36c5db3184faea3dcf2a5d
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: f19459b68ca11d489fd8b5b8f3c2106402d05c983e524a20c6caf90b8f7c2483
 ---
 
 ---
@@ -133,6 +133,8 @@ Delete a Vault
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

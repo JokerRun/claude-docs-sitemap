@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 8c8e8d366c9e92a60b2fb9a6ff66416aca27007af61f50fe2fd061ac069dc391
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 7eb5859a834002b0f555823abebefb33fb55f7fdb26c208087b0302939e430a3
 ---
 
 ---
@@ -30,6 +30,12 @@ Penyiapan terdiri dari lima bagian:
 Rencanakan penyiapan Anda terlebih dahulu, karena Anda tidak dapat membatalkan beberapa pilihan.
 
 Pertama, tentukan [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces) mana yang menggunakan Enterprise Frontier Safeguards. Di Claude Platform, EFS mencakup [setiap permintaan ke setiap model dalam sebuah workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview#workspace-scope). Untuk menggunakan EFS hanya untuk sebagian lalu lintas, gunakan workspace terpisah. Workspace default tidak dapat menggunakan EFS.
+
+<Warning>
+  EFS bukan merupakan [layanan yang memenuhi syarat HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness) dan tidak tercakup dalam Business Associate Agreement (BAA) Anda. Jangan mengirimkan informasi kesehatan yang dilindungi (PHI) ke workspace yang menggunakan EFS.
+</Warning>
+
+Jika cakupan BAA Anda bergantung pada pengaturan [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary), tetap gunakan workspace Legacy ZDR untuk beban kerja yang memproses PHI. Jika tidak, gunakan organisasi terpisah dengan kesiapan HIPAA yang diaktifkan untuk beban kerja tersebut. Untuk memeriksa apa yang dicakup oleh BAA Anda, lihat [Panduan Implementasi HIPAA](https://trust.anthropic.com/resources).
 
 Kemudian, periksa langkah mana yang dapat Anda batalkan dan apa lagi yang diubah oleh setiap langkah. Hanya [kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys) yang bersifat opsional.
 
@@ -140,7 +146,9 @@ Tentukan siapa di tim Anda yang meninjau Safety Cases. Untuk mempelajari bagaima
 
     Untuk memilih kartu tersebut untuk workspace yang sudah Anda miliki, beralihlah dari **Organisasi** ke workspace tersebut di bagian atas halaman [Retensi data](https://platform.claude.com/data-controls/retention). Anda tidak dapat memilih **Enterprise Frontier Safeguards** untuk workspace default, yang selalu mengikuti pengaturan retensi data organisasi Anda.
 
-    Kemudian, pilih kartu **Enterprise Frontier Safeguards**. Jika Claude Console menandai kartu tersebut sebagai **Ineligible**, tooltip pada lencana tersebut menjelaskan alasannya dan apa yang harus dilakukan.
+    Jika workspace tersebut menangani PHI, jangan pindahkan ke EFS. EFS bukan layanan yang memenuhi syarat HIPAA. BAA dengan Anthropic tidak mencakup EFS (lihat [Rencanakan penyiapan Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#plan-your-setup)).
+
+    Jika tidak, pilih kartu **Enterprise Frontier Safeguards**. Jika Claude Console menandai kartu tersebut sebagai **Ineligible**, tooltip pada lencana tersebut menjelaskan alasannya dan apa yang harus dilakukan.
   </Step>
 
   <Step title="Pilih penyimpanan Anda">

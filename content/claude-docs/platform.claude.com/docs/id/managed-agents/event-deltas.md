@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/event-deltas
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: ec3f960b96f564faf83cbd52a100da3dfb03657a6f8f04cc9a4ec53fc3465265
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 59f1d0c139ded1458ee62e1381a3fc4e21cb0f350d4f439c2a5df1dbe39cfc01
 ---
 
 ---
@@ -610,8 +610,8 @@ Path aliran thread diakhiri dengan `/threads/{thread_id}/stream`. `/events/strea
   ```
 
   ```bash CLI
-  # The thread stream takes the same event_deltas parameter as the session stream,
-  # one --event-delta flag for each event type to preview.
+  # Stream thread menerima parameter event_deltas yang sama dengan stream sesi,
+  # satu flag --event-delta untuk setiap tipe event yang dipratinjau.
   ant beta:sessions:threads:events stream \
     --session-id "$SESSION_ID" \
     --thread-id "$THREAD_ID" \

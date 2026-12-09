@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/workspaces/list
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: b09e9ae140cfc44bf9d8c55f0d75018f2377a75ad2efcbd7b14c4438c800d9b7
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 012dfd87f8ce36487da42cdf1138b4afa7ca28c7728fc02862c56b00031ef98c
 ---
 
 ---
@@ -161,6 +161,8 @@ page to recover.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

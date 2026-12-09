@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 962ac0dfc03f6de73318e54d18776c49cf049db1f6f02ebc0fe10ce5da8e515f
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: dee46718cdac533316a69c028215ee56a2e77dacabc26f161067cf7289198ea6
 ---
 
 ---
@@ -178,7 +178,7 @@ Body permintaan adalah objek JSON dengan field berikut:
 | `tenant_id` | string atau null | Pengidentifikasi opaque untuk organisasi pemilik permintaan. |
 | `actor` | object | Principal yang menjadi atribusi permintaan, dibedakan berdasarkan `type` (`"user"` adalah satu-satunya nilai yang dikirim saat ini): `id` (pengidentifikasi bertag, stabil di seluruh permintaan untuk akun yang sama) dan `email_address` (jika tersedia). Baik `id` maupun `email_address` dapat bernilai null. |
 | `source` | object | Aplikasi asal: `application` (lihat [Nilai source](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#source-values)). |
-| `messages` | array | Transkrip percakapan hingga titik inferensi. Lihat [Blok konten](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#content-blocks). |
+| `messages` | array | Transkrip percakapan hingga panggilan model saat ini. Lihat [Blok konten](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#content-blocks). |
 | `session_id` | string atau null | Pengidentifikasi percakapan opaque, jika ada. Jangan mem-parse-nya. Untuk Claude Code, ini adalah pengidentifikasi sesi best-effort yang dinyatakan oleh klien. |
 | `model` | string atau null | Pengidentifikasi model publik untuk permintaan ini, jika tersedia. |
 | `metadata` | object | Map ekstensi cadangan dari kunci string ke nilai string, yang saat ini dikirim kosong. Jangan mengandalkan isinya, dan pastikan server Anda tetap berfungsi baik saat field ini tidak ada, saat ada, maupun saat berisi kunci apa pun. |
@@ -210,9 +210,9 @@ Contoh body permintaan:
         },
         {
           "type": "attachment",
-          "file_name": "q2-report.pdf",
-          "media_type": "application/pdf",
-          "size_bytes": 48213,
+          "file_name": "q2-report.txt",
+          "media_type": "text/plain",
+          "size_bytes": null,
           "text": "Q2 revenue grew 14% quarter over quarter..."
         }
       ]
@@ -239,7 +239,9 @@ Blok dengan `type` yang tidak Anda kenali adalah tambahan yang kompatibel ke dep
 
 ### Isi transkrip
 
-Transkrip adalah percakapan sebagaimana dilihat oleh pengguna akhir, hingga titik inferensi. Isinya meliputi teks transkrip, panggilan alat beserta hasilnya, teks lampiran yang diekstrak, dan giliran sebelumnya. Transkrip tidak pernah menyertakan “system prompt” (prompt sistem), definisi alat, konteks internal Anthropic, penalaran tersembunyi Claude, atau byte file mentah. Hanya [frame file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#the-file-frame) yang dapat berisi byte sebuah file. Jika Claude hanya mendapatkan path file sebuah lampiran, transkrip hanya berisi teks yang dikembalikan alat dari file tersebut.
+Transkrip adalah percakapan hingga panggilan model saat ini. Isinya meliputi teks pesan, panggilan alat beserta hasilnya, teks lampiran yang diekstrak, dan giliran sebelumnya. Transkrip tidak pernah menyertakan “system prompt” (prompt sistem), definisi alat, penalaran tersembunyi Claude, atau byte file mentah. Hanya [frame file](https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint#the-file-frame) yang dapat berisi byte sebuah file. Jika Claude hanya mendapatkan path file sebuah lampiran, transkrip hanya berisi teks yang dikembalikan alat dari file tersebut.
+
+Teks dokumen dapat tiba dalam blok `attachment`, `text`, atau `tool_result`, jadi periksa ketiganya. Untuk konten yang tidak dikirim, lihat [Keterbatasan Inference hooks saat ini](https://platform.claude.com/docs/id/manage-claude/inference-hooks#current-limitations).
 
 Giliran yang seluruh bloknya dikecualikan akan dihilangkan sepenuhnya. Karena itu, jangan berasumsi bahwa giliran user dan assistant selalu bergantian secara ketat.
 
@@ -265,7 +267,7 @@ Frame ini berbeda dari frame prompt dalam tiga hal:
 
 Jika `session_id` ditetapkan, nilainya sama pada kedua frame. Frame panggilan alat memiliki `request_id` sendiri, yang bersifat opaque seperti milik frame prompt.
 
-Frame ini berisi argumen setiap panggilan, bukan hasilnya. Hasil hanya mencapai server Anda ketika dikirim kembali ke Claude dalam blok `tool_result` pada frame prompt yang dikirim kemudian. Beberapa hasil diganti dengan placeholder.
+Frame ini berisi argumen setiap panggilan, bukan hasilnya. Hasil hanya mencapai server Anda ketika dikirim kembali ke Claude pada frame prompt yang dikirim kemudian, biasanya dalam blok `tool_result`. Di Claude Code dan Cowork, hasil yang tiba saat Claude sedang mengerjakan hal lain dapat datang dalam blok `text` dari pesan `user` sebagai gantinya. Beberapa hasil diganti dengan placeholder atau dihilangkan.
 
 ### Apa yang disampaikan `tool_info` kepada Anda
 
@@ -907,7 +909,7 @@ Permintaan ke server keamanan AI Anda berasal dari `160.79.106.0/24`, yang merup
 
 Protokol berkembang tanpa merusak server yang ditulis dengan benar. Server Anda harus mengabaikan:
 
-* Field yang tidak dikenal di mana pun dalam frame.
+* Field yang tidak dikenal di mana pun dalam frame. Argumen alat di `input` bukan field protokol, jadi jangan lewati argumen tersebut saat Anda memindai.
 * Kunci yang tidak dikenal di `metadata`.
 * Nilai `source.application` baru.
 * Nilai `actor.type` baru. `actor` adalah union yang dibedakan berdasarkan `type`, dan `"user"` adalah satu-satunya jenis yang dikirim saat ini; jenis di masa mendatang hanya menjamin bahwa `type` ada.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/models
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 9fd29b011557cf81fb3ecade7cdf5cdaa892ff460473aaccf98cdcf1a2e821cf
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 3ca15070ce334cfdcf0d9dba50a05119960cbcd065c6526b351429cad8dd034b
 ---
 
 ---
@@ -161,6 +161,8 @@ The Models API response can be used to determine which models are available for 
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -694,6 +696,8 @@ The Models API response can be used to determine information about a specific mo
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

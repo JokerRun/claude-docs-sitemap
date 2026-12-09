@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/admin-api-keys
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 316627221e4af5c947f822ecade0feb977d2c041ac0973e5ce4ff8f9d21c046b
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 9e0cf96f02d9ac337b0be256b552b86bb3ab58daee309d54e3640a2778064227
 ---
 
 ---
@@ -206,10 +206,7 @@ Sebelum Anda memulai:
 
 ### Akses kunci
 
-Saat Anda memilih scope Compliance API di claude.ai, formulir kunci dapat menampilkan opsi **Akses kunci**:
-
-* **Hanya organisasi ini:** Kunci ditujukan untuk organisasi Anda. Opsi ini dipilih secara default.
-* **Semua organisasi:** Scope Compliance API kunci menjangkau semua organisasi yang ditautkan. Hanya pemilik utama yang dapat memilih opsi ini. Kunci tersebut kemudian hanya dapat memiliki scope Compliance API, grup, dan audit.
+Kunci yang Anda buat di claude.ai hanya untuk organisasi Anda. Untuk kunci yang berfungsi di semua organisasi di bawah organisasi induk Anda, lihat [Kunci di bawah Centralized Management](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#keys-under-centralized-management).
 
 ### Membuat kunci di claude.ai
 
@@ -223,11 +220,7 @@ Saat Anda memilih scope Compliance API di claude.ai, formulir kunci dapat menamp
   </Step>
 
   <Step title="Beri nama kunci dan pilih scope-nya">
-    Klik **Buat kunci** dan beri nama kunci. Jika kunci memerlukan scope Compliance API, pilih scope tersebut terlebih dahulu.
-
-    Jika **Akses kunci** muncul, pilih organisasi mana yang dijangkau kunci. Lihat [Akses kunci](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#key-access).
-
-    Kemudian, pilih scope lain yang diperlukan.
+    Klik **Buat kunci**, beri nama kunci, dan pilih scope-nya.
   </Step>
 
   <Step title="Buat kunci">
@@ -239,11 +232,22 @@ Saat Anda memilih scope Compliance API di claude.ai, formulir kunci dapat menamp
   </Step>
 </Steps>
 
+## Kunci di bawah Centralized Management
+
+Untuk membuat kunci yang berfungsi di semua organisasi di bawah organisasi induk Anda, organisasi induk Anda harus terdaftar di [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management) dan mencakup organisasi Claude Enterprise. Jika tidak, buat kunci di setiap organisasi. Kunci yang sudah ada dari claude.ai atau Claude Console yang berfungsi di semua organisasi tetap mempertahankan akses tersebut.
+
+Buat dan hapus kunci ini di [halaman Kunci API admin.claude.com](https://admin.claude.com/api-keys), di bawah **Identitas dan akses**. Peran yang Anda perlukan bergantung pada scope kunci:
+
+* **Scope Compliance API:** pemilik organisasi induk
+* **Hanya scope grup:** pemilik atau admin organisasi induk
+
+Jika kunci menggantikan kunci dengan scope `read:org_audit`, pilih `read:compliance_activities`, `read:compliance_user_data`, `read:compliance_org_data`, dan `read:rbac_groups` sebagai gantinya. Untuk membaca anggota, undangan, atau peran kustom, buat juga kunci `read:members` di setiap organisasi.
+
 ## Membuat kunci untuk organisasi induk
 
-Kunci `read:analytics` di tingkat organisasi induk hanya tersedia dengan Centralized Management, yang masih dalam tahap beta. Organisasi induk juga memerlukan setidaknya satu organisasi dengan paket Claude Enterprise.
+Kunci `read:analytics` di tingkat organisasi induk hanya tersedia dengan Centralized Management. Organisasi induk juga memerlukan setidaknya satu organisasi dengan paket Claude Enterprise.
 
-Seorang pemilik atau admin organisasi induk membuat kunci di bawah **Identitas dan akses** pada halaman [Kunci API](https://admin.claude.com/api-keys) di admin.claude.com. Klik **Buat kunci**, beri nama kunci, dan pilih scope `read:analytics` untuk [melaporkan penggunaan dan biaya di seluruh organisasi induk](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#report-across-a-parent-organization).
+Seorang pemilik atau admin organisasi induk membuat kunci di bawah **Identitas dan akses** pada halaman [Kunci API](https://admin.claude.com/api-keys) di admin.claude.com. Klik **Buat kunci**, beri nama kunci, dan pilih scope `read:analytics` untuk [melaporkan penggunaan dan biaya di tingkat organisasi induk](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#report-across-a-parent-organization).
 
 ## Menggunakan kunci atau token akses
 
@@ -255,7 +259,7 @@ Jika kunci tidak memiliki scope yang diperlukan endpoint, panggilan gagal dengan
 
 Kunci Admin API Enterprise tidak kedaluwarsa. Untuk mengganti kunci dari jenis mana pun, ikuti langkah-langkah berikut:
 
-1. **Buat kunci baru.** Ikuti langkah-langkah di halaman ini untuk jenis organisasi Anda.
+1. **Buat kunci baru.** Ikuti langkah-langkah di halaman ini untuk jenis organisasi Anda. Untuk mengganti kunci yang juga membaca organisasi lain, lihat [Kunci di bawah Centralized Management](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#keys-under-centralized-management).
 
 2. **Alihkan program Anda ke kunci baru.** Periksa bahwa panggilannya berhasil.
 

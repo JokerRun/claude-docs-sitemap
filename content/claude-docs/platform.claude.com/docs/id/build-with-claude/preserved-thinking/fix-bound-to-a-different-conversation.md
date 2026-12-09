@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: dd16bb5c56428d29fdbcc41c93fd7b730ceea1f3ce8e596ca15f59afd81757fc
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 31e93483156aaea6f47dc5ffec45fb521b5a8427af8147b4086eff98481d0f1a
 ---
 
 ---
@@ -84,6 +84,37 @@ Ketika sesuatu berubah di setiap giliran, setiap giliran kehilangan pemikiran da
 
 <Frame>
   ![Empat permintaan setelah sebuah perubahan: yang pertama ditolak; tiga berikutnya tidak menyertakan pemikiran lama dan mempertahankan setiap blok baru](https://platform.claude.com/docs/id/images/preserved-thinking-drop-block-loss.svg)
+
+  * Empat permintaan
+    * Permintaan 1
+      * Pemikiran dalam permintaan 1, diubah
+        * pemikiran 1
+        * pemikiran 2
+      * error 400
+    * dengan drop\_block
+    * Permintaan 2
+      * Pemikiran dalam permintaan 2
+        * pemikiran 1, tidak disertakan
+        * pemikiran 2, tidak disertakan
+        * pemikiran 3, baru
+    * Permintaan 3
+      * Pemikiran dalam permintaan 3
+        * pemikiran 1, tidak disertakan
+        * pemikiran 2, tidak disertakan
+        * pemikiran 3, dipertahankan
+        * pemikiran 4, baru
+    * Permintaan 4
+      * Pemikiran dalam permintaan 4
+        * pemikiran 1, tidak disertakan
+        * pemikiran 2, tidak disertakan
+        * pemikiran 3, dipertahankan
+        * pemikiran 4, dipertahankan
+        * pemikiran 5, baru
+  * Keterangan
+    * pemikiran, tidak disertakan
+    * pemikiran, dipertahankan
+    * baru
+    * perubahan oleh kode Anda
 </Frame>
 
 Gunakan `"drop_block"` untuk menjaga percakapan yang sudah ada tetap berjalan selama percakapan tersebut masih memuat perubahan yang sedang Anda perbaiki, dan untuk tindakan tidak menyertakan blok yang direncanakan, seperti [setelah ringkasan Anda sendiri](https://platform.claude.com/docs/id/build-with-claude/compaction-thinking-blocks#own-summary). Jangan biarkan pengaturan ini tetap aktif untuk menyembunyikan perubahan yang terus dibuat kode Anda. Anda dapat [berhenti mengirimkannya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#drop-block-cost-details) setelah blok yang tidak valid sudah keluar dari riwayat.

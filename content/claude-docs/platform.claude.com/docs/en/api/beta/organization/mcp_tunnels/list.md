@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/list
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: ae1cd713f4b776e2a1897f4fc4ad089676fc0299b898ed89562c2eecc0031794
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: f380a34e0ac32e2137f8536b214e35a6271e404c378f4f2ce0fde4ff003eece5
 ---
 
 ---
@@ -160,6 +160,8 @@ archived tunnels are excluded unless `include_archived` is set.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

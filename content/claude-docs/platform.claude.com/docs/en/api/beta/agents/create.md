@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/create
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: ada43ca6f6f975f985ee8ef2fcf977cdf8097c87a5ec0dc5ea2efad4b292c233
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: b8a6a31e035a8e075f56504bf8b634d0a82995a8b96b4e127c900d4807deb896
 ---
 
 ---
@@ -127,6 +127,8 @@ Create Agent
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

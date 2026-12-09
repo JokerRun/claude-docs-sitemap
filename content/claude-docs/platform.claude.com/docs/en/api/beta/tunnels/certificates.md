@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/certificates
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 8a33559c51af16d232e109dfb8af981b1902f881a21427e4ae9ecaba90aba65c
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: df295fba399f81caee06d576eb3a1b52d240dd89a2efb4efa854b479fa7c0f00
 ---
 
 ---
@@ -137,6 +137,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -389,6 +391,8 @@ Fetches a tunnel certificate by ID.
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -640,6 +644,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -887,6 +893,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

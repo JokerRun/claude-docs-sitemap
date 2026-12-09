@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/analytics/projects/list
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: cacde2d4ec7d00e7245b86b9ab91d4d64324185fc82989fb9c066eac4e75f51e
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 43fd0d37202bd7321e36a28b2d9544698d55466dcc52545b3399f5def86e3528
 ---
 
 ---
@@ -21,8 +21,7 @@ sorted by project ID. Classic projects are reported by
 `/apps/chat/projects` instead. Use `group_by[]` to break projects out per
 member or per RBAC group, and `filter[]` to scope results; the parameter
 descriptions list the supported dimensions. Available to organizations on
-a Claude Enterprise plan that have these projects turned on; other
-organizations get a 404. Requires an API key with the `read:analytics`
+a Claude Enterprise plan. Requires an API key with the `read:analytics`
 scope.
 
 ## Query parameters

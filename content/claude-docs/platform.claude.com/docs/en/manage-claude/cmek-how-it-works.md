@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 0bcb3546f4aaf0b54b2c7fbafdbe02dcc868eaa01129e3fbe7a3c34b75c69115
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 0ccf631e1b65e7cf2574e637eb7bf50185ede59486e9ce64232201ce65c01b0b
 ---
 
 ---
@@ -19,6 +19,23 @@ Data keys cross between Anthropic and your cloud. Your key never leaves your KMS
 
 <Frame>
   ![Your key stays in your cloud's KMS and wraps Anthropic's data keys, which encrypt your data. Your cloud can log each call.](https://platform.claude.com/docs/images/cmek/key-wrapping.svg)
+
+  * Where each part lives
+    * Your cloud
+      * In your cloud
+        * Your key in your KMS
+        * Audit log
+    * Anthropic
+      * At Anthropic
+        * Data keys
+        * Your stored data
+  * What moves between them
+    * wraps and unwraps
+      * From your key to the data keys
+    * encrypt and decrypt
+      * From the data keys to your stored data
+    * calls can be logged
+      * From your key to the audit log
 </Frame>
 
 Anthropic keeps no copy of your key. See [What each action does](https://platform.claude.com/docs/en/manage-claude/cmek-key-lifecycle#what-each-action-does).

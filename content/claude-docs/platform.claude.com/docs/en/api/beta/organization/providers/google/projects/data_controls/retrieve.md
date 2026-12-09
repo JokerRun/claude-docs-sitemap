@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/providers/google/projects/data_controls/retrieve
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 0c4573b3903bfda27ba474fc8c56b4f0d872090d2a44e8d4f254e06c13c6f5df
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 172c74e6daf23877d47830b8018c2b9197c5705f0bb4e67d149f2488fd66284f
 ---
 
 ---
@@ -135,6 +135,8 @@ Your organization must have proved that it owns the project.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

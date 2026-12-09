@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 2cc33727874ac2bca705de36ba7903f4189867f6cc98c025b985e5aef445ca92
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 2f202513a2c21801ee1414dcb7bca7fa7f2d6c22748313d27c13e7da015733a6
 ---
 
 ---
@@ -644,6 +644,7 @@ Kemampuan berikut saat ini tidak tersedia di Claude Platform on AWS:
 * **Endpoint API yang kompatibel dengan OpenAI:** Tidak tersedia di Claude Platform on AWS.
 * **Tunnel MCP:** Hanya server MCP yang diekspos melalui internet publik yang didukung.
 * **Linked billing (beta):** [Linked billing](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing) tidak tersedia di Claude Platform on AWS.
+* **Workload authorization grants (beta):** [Workload authorization grants](https://platform.claude.com/docs/id/managed-agents/workload-authorization-grants) tidak tersedia di Claude Platform on AWS.
 
 ## Residensi data
 

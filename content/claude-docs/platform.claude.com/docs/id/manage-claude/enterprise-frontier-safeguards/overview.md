@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 33344e4e5a53e2dcd4271676d3924420191d3e4d9bc90822a80799d07b601216
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 72708c27575d5dee04a6a34022ded038c279e5ee13a49a9c0777f7ebc22fbc13
 ---
 
 ---
@@ -24,11 +24,42 @@ Gunakan EFS saat Anda menginginkan model Claude yang paling mumpuni, tetapi perl
 
 <Frame>
   ![Perbandingan EFS, Anthropic managed, dan Legacy ZDR. Enterprise Data Controls mencakup peninjauan dan kunci pada Anthropic managed.](https://platform.claude.com/docs/id/images/efs-how-it-works-enterprise-data-controls.svg)
+
+  * Ketiga kartu
+    * Enterprise Frontier Safeguards
+      * ZDR
+    * Anthropic managed
+      * Bawaan
+    * Legacy ZDR
+  * Perbedaan kartu-kartu
+    * Model
+      * Model Claude yang paling mumpuni
+      * Model Claude yang paling mumpuni
+      * Akses model dan kemampuan terbatas
+    * Diperiksa oleh
+      * Pemantauan keselamatan otomatis, dijalankan oleh Anthropic
+      * Pemantauan keselamatan otomatis, dijalankan oleh Anthropic
+      * Tanpa pemantauan keselamatan otomatis
+    * Data keselamatan tersegel Disimpan di
+      * Bucket Anda Di akun cloud Anda
+      * Penyimpanan yang dikelola Anthropic
+      * Tidak disimpan
+    * Siapa yang meninjau Safety Cases
+      * Tim Anda
+      * Enterprise Data Controls
+      * Tim kecil yang terspesialisasi di Anthropic atau tim Anda
+    * Dienkripsi dengan
+      * Kunci Anda (Direkomendasikan) atau kunci yang dikelola Anthropic
+      * Kunci yang dikelola Anthropic atau kunci Anda
 </Frame>
 
 Anthropic tidak mengenakan biaya untuk EFS, dan EFS tidak mengubah perilaku model, harga API, atau batas laju. Penyedia cloud Anda menagih Anda untuk penyimpanan tersebut seperti biasa, termasuk operasi baca, operasi tulis, dan data egress.
 
 EFS mencakup permintaan ke Messages API dalam workspace yang dikonfigurasi untuk EFS, apa pun modelnya. EFS tidak mencakup data yang disimpan oleh fitur Claude Platform untuk penggunaannya sendiri, bahkan dalam permintaan Messages API, seperti container eksekusi kode, unggahan Files API, hasil Batch API, dan sesi Claude Managed Agents. Lihat [Data dan retensi](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#data-and-retention) di FAQ.
+
+<Warning>
+  EFS bukan merupakan [layanan yang memenuhi syarat HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness) dan tidak tercakup dalam Business Associate Agreement (BAA) Anda. Jangan mengirimkan informasi kesehatan yang dilindungi (PHI) ke workspace yang menggunakan EFS.
+</Warning>
 
 ## Dapatkan akses
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/thinking
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 2c257c2e7303bf92713153721d6d93551b17456b81037589daf82e66fad63b90
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 50568589aa7342de09d5d03064a1f0845568289288b413bf5e06514e9f8ae2a7
 ---
 
 ---
@@ -58,6 +58,30 @@ Pemikiran memiliki biaya: token yang digunakan Claude untuk bernalar ditagih seb
 
 <Frame>
   ![Diagram: Claude menentukan apakah akan berpikir di awal, mungkin berpikir di antara pemanggilan alat, dan mengembalikan blok pemikiran sebelum teks](https://platform.claude.com/docs/id/images/how-thinking-works.svg)
+
+  * Langkah
+    * Permintaan API
+    * Claude mengevaluasi prompt
+      * Lalu salah satu dari dua ini
+        * berpikir di awal
+          * Claude berpikir di awal, lalu menyaring ringkasan ke dalam blok "thinking"
+        * melewatkan pemikiran di awal
+          * tidak ada blok "thinking" yang dihasilkan
+    * Penggunaan alat?
+      * Jawaban yang mungkin
+        * ya
+          * loop alat · satu giliran asisten
+            * Claude memanggil alat
+            * Hasil alat dikembalikan
+            * Claude mengevaluasi hasil — dapat berpikir lagi, menambahkan ringkasan "thinking"
+              * Lalu salah satu dari dua ini
+                * pemanggilan alat lainnya
+                  * Kembali ke “Claude memanggil alat”
+                * selesai
+                  * Lanjut ke “Satu respons dikembalikan”
+        * tidak
+          * Lanjut ke “Satu respons dikembalikan”
+    * Satu respons dikembalikan: Satu atau lebih blok "thinking", lalu blok "text" akhir
 </Frame>
 
 Apakah Claude berpikir pada permintaan tertentu, dan seberapa dalam, bergantung pada konfigurasi pemikiran Anda dan kompleksitas permintaan.
@@ -575,6 +599,19 @@ Pemikiran berfungsi dengan [streaming](https://platform.claude.com/docs/id/build
 
 <Frame>
   ![Stream pemikiran: blok terbuka, delta membawa teks hanya jika display mengembalikan teks, satu delta tanda tangan menutupnya, lalu teks](https://platform.claude.com/docs/id/images/how-thinking-streams.svg)
+
+  * Event stream
+    * Stream dibuka: message\_start
+    * Blok pemikiran terbuka: content\_block\_start
+      * Lalu, sesuai pengaturan display
+        * display: "summarized"
+          * Event thinking\_delta men-stream ringkasan pemikiran
+        * display: "omitted"
+          * thinking\_delta kosong, tanpa teks pemikiran
+    * satu signature\_delta tiba, lalu content\_block\_stop menutupnya
+    * Blok teks terbuka: content\_block\_start
+    * Event text\_delta men-stream respons
+    * Stream ditutup: message\_delta dengan alasan berhenti, lalu message\_stop
 </Frame>
 
 Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delta pemikiran dan teks saat tiba:
@@ -1203,12 +1240,86 @@ Diagram berikut mengilustrasikan rezim hanya-giliran-terakhir (penghapusan). Dia
 
 <Frame>
   ![Pemikiran pada model yang menghapus pemikiran sebelumnya: pemikiran setiap giliran dihasilkan tetapi tidak dibawa ke input giliran berikutnya](https://platform.claude.com/docs/id/images/context-window-thinking.svg)
+
+  * 0 token
+  * Jendela konteks dimulai kosong; blok setiap giliran mengisinya dari sini ke bawah
+  * Giliran
+    * Giliran 1
+      * Input giliran 1
+        * Sistem
+        * Pesan pengguna
+      * Output giliran 1
+        * Pemikiran
+        * Respons teks
+      * Input dan respons teks giliran 1 menjadi bagian dari input giliran 2; blok pemikiran tidak
+    * Giliran 2
+      * Input giliran 2
+        * Sistem
+        * Pesan pengguna
+        * Respons teks
+        * Pesan pengguna
+      * Output giliran 2
+        * Pemikiran
+        * Respons teks
+      * Input dan respons teks giliran 2 menjadi bagian dari input giliran 3; blok pemikiran tidak
+    * Giliran 3
+      * Input giliran 3
+        * Sistem
+        * Pesan pengguna
+        * Respons teks
+        * Pesan pengguna
+        * Respons teks
+        * Pesan pengguna
+      * Output giliran 3
+        * Pemikiran
+        * Respons teks
+  * Jendela konteks
+  * 1M (atau 200k) token
+  * Batas jendela konteks memotong output giliran 3
 </Frame>
 
 Diagram kedua menunjukkan rezim yang sama dengan penggunaan alat: pemikiran tetap dalam konteks bersama hasil alatnya selama giliran asisten berlangsung, lalu keluar pada giliran pengguna berikutnya.
 
 <Frame>
   ![Pemikiran dengan alat pada model yang menghapus pemikiran sebelumnya: pemikiran tetap bersama hasil alatnya hingga giliran pengguna berikutnya](https://platform.claude.com/docs/id/images/context-window-thinking-tools.svg)
+
+  * 0 token
+  * Jendela konteks dimulai kosong; blok setiap giliran mengisinya dari sini ke bawah
+  * Giliran
+    * Giliran 1
+      * Input giliran 1
+        * Alat
+        * Pesan pengguna
+      * Output giliran 1
+        * Pemikiran
+        * Respons teks
+        * Penggunaan alat
+      * Input dan output giliran 1, termasuk blok pemikiran, menjadi bagian dari input giliran 2
+    * Giliran 2
+      * Input giliran 2
+        * Alat
+        * Pesan pengguna
+        * Pemikiran
+        * Respons teks
+        * Penggunaan alat
+        * Hasil alat
+      * Output giliran 2
+        * Respons teks
+      * Input dan output giliran 2, tanpa blok pemikiran, menjadi bagian dari input giliran 3
+    * Giliran 3
+      * Input giliran 3
+        * Alat
+        * Pesan pengguna
+        * Respons teks
+        * Penggunaan alat
+        * Hasil alat
+        * Respons teks
+        * Pesan pengguna
+      * Output giliran 3
+        * Pemikiran
+        * Terpotong: tidak ada respons teks
+  * Jendela konteks 1M (atau 200k) token
+  * Batas jendela konteks memotong output giliran 3 selama blok pemikirannya
 </Frame>
 
 Gunakan [API penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting) untuk mendapatkan jumlah yang akurat untuk kasus penggunaan spesifik Anda, terutama untuk percakapan multi-giliran yang menyertakan pemikiran.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/retrieve
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: ab1ce41dcd27b9aaf36cb765e9b142a8af40d348a010d3c75cb2fc1a244c709f
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 2ea888403212a7d29ef77a4ecffcb2fb4073d6c3011412bfd972dc8d83e5e935
 ---
 
 ---
@@ -135,6 +135,8 @@ Retrieve a service account by its ID (`svac_...`).
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

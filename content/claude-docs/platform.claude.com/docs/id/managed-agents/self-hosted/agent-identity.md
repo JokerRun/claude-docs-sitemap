@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity
-fetched_at: 2026-11-15T02:13:36.177739Z
-sha256: 25871fb5645479ddac69ce199d7ff0438febf851f6d63cd38b2ae10978c28596
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: fd22a7e38bc2d38b13bd431fdcefcd62b04ff610c9b79191f5daafe401f2f139
 ---
 
 ---
@@ -23,9 +23,11 @@ Halaman ini menunjukkan cara agar sistem di luar server Anda dapat memercayai se
 
 ## Identitas agen
 
-Server Anda dapat menandatangani “JSON Web Token” (token web JSON), atau JWT, berumur pendek yang menyebutkan nama sebuah agen, dan mengirimkannya bersama panggilan MCP agen tersebut. Penerima, yaitu server MCP atau gateway, memeriksa token tersebut terhadap kunci publik yang Anda publikasikan, lalu dapat memberikan akses tersendiri kepada setiap agen.
+Server Anda dapat menandatangani “JSON Web Token” (token web JSON), atau JWT, berumur pendek yang menyebutkan nama sebuah agen, dan mengirimkannya bersama panggilan MCP agen tersebut. Penerima, yaitu server MCP atau gateway, memeriksa token tersebut terhadap kunci publik yang Anda publikasikan, lalu dapat memberikan akses tersendiri kepada setiap agen. Minta penerima [menerima token sebuah agen](https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity#what-the-receiver-checks) sebelum agen tersebut [mulai mengirimkannya](https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity#send-the-token-to-an-mcp-server), atau panggilan agen tersebut dapat gagal.
 
 ### Siapkan issuer
+
+Mengulangi langkah 2 dan 3 dapat menimpa kunci Anda dan mempublikasikan kunci lain, lalu penerima akan menolak token dari server Anda.
 
 1. **Pilih URL issuer.** Anda mempublikasikan kunci publik Anda di URL ini pada langkah 3, dan penerima mengambilnya dari URL ini. Host web statis dapat digunakan. Jangan gunakan alamat server Anda, karena server tidak menyajikan kunci di path yang diambil oleh penerima. Gunakan URL `https://` tanpa path atau garis miring di akhir, pada hostname yang dapat Anda pertahankan.
 
@@ -75,9 +77,20 @@ Server Anda dapat menandatangani “JSON Web Token” (token web JSON), atau JWT
 
 6. **Mulai ulang server.** Di stack Compose, jalankan `docker compose up -d` dari direktori file Compose alih-alih memulai ulang.
 
+   Di Kubernetes, atau setelah perubahan yang hanya mengenai file pengaturan atau file kunci, ikuti [Terapkan perubahan pada file pengaturan](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file) sebagai gantinya.
+
+Untuk mengganti kunci di kemudian hari, patuhi aturan-aturan berikut:
+
+* **Perubahan terencana:** Publikasikan kunci baru, dan tunggu hingga setiap penerima memilikinya sebelum server Anda menandatangani dengannya. Biarkan kunci lama tetap dipublikasikan hingga token-tokennya kedaluwarsa (lihat [`published_key_files`](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#agent-identity)).
+* **Kebocoran:** Segera publikasikan set kunci yang hanya berisi kunci baru, kosongkan cache host web Anda, dan mulai ulang setiap server dengan kunci baru tersebut. Jauhkan kunci yang bocor dari `published_key_files`, dan periksa bahwa setiap server mencatat ID kunci baru sebagai `signing_key_id`.
+* **Penerima setelah kebocoran:** Penerima tetap menerima kunci yang bocor hingga mendapatkan set yang baru, jadi minta setiap pemiliknya mengambil atau menempelkan set tersebut sekarang. Minta pemilik memastikan bahwa setiap instance telah membuang kunci yang bocor, lalu mencabut setiap sesi atau kredensial yang diterbitkan untuk token Anda.
+* **Kembali ke rilis lama setelah perubahan atau kebocoran:** Saat Anda [kembali ke rilis lama](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#roll-back), rilis lama dimulai dari file values atau direktori Compose lamanya. Jika file atau direktori tersebut memuat atau menyebutkan kunci yang lebih lama, terlebih dahulu ganti dengan kunci yang sedang digunakan beserta file-filenya. Dalam hal tersebut, sesuaikan juga `published_key_files` dengan pengaturan yang sedang digunakan, karena daftar lama dapat mengembalikan kunci yang bocor ke set kunci Anda.
+
 Agar kunci privat tidak disimpan dalam file, gunakan `key_secret` ([secret manager](https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity#secret-manager) Anda) atau `kms_key` (AWS KMS atau Google Cloud KMS). [Referensi konfigurasi](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#agent-identity) menjelaskan kedua pengaturan tersebut.
 
 ### Kirim token ke server MCP
+
+Siapa pun yang memegang token dapat bertindak sebagai agen di audience-nya hingga token tersebut kedaluwarsa. Jadi kirimkan token hanya ke server MCP yang operatornya Anda percayai. `urls` pada langkah 5 dari [Siapkan issuer](https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity#set-up-the-issuer) membatasi ke mana server Anda mengirimkan token.
 
 [Konektor MCP](https://platform.claude.com/docs/id/managed-agents/mcp-connector) menjelaskan field dari entri server MCP milik agen. Tambahkan field `auth` ke entri tersebut:
 
@@ -91,7 +104,7 @@ mcp_servers:
       audience: https://mcp-gateway.example.com
 ```
 
-Untuk setiap daftar alat atau panggilan alat, server Anda menandatangani token baru. Server mengirimkan token sebagai `Authorization: Bearer <token>`, sebagai pengganti kredensial vault. Baik model maupun worker tidak menerimanya.
+Untuk setiap daftar alat atau panggilan alat, server Anda menandatangani token baru. Server mengirimkan token sebagai `Authorization: Bearer <token>`, sebagai pengganti kredensial vault.
 
 Untuk mengirimkan token sekaligus [kredensial vault](https://platform.claude.com/docs/id/managed-agents/vaults), ganti field `auth` dengan field `agent_token_header`:
 
@@ -105,6 +118,11 @@ mcp_servers:
 ```
 
 Kredensial vault dikirim dalam header `Authorization`, seperti pada entri yang tidak memiliki kedua field tersebut. Token dikirim dalam header `Agent-Identity-Token`, tanpa prefiks `Bearer`.
+
+Dengan field mana pun, server Managed Agents Anda tidak memberikan token kepada model atau kepada worker yang menjalankan alat shell dan file milik agen. Jika server MCP mengulang token tersebut dalam sebuah jawaban, server Managed Agents Anda menggantinya dengan `[agent token removed]`. Hal itu memiliki dua batasan:
+
+* **Token:** Hal itu hanya mencakup pengulangan token yang sederhana, seperti dalam pesan error alat MCP. Server MCP tetap dapat menulis token ke dalam hasil alat, dalam bentuk terpotong-potong atau dienkode dengan cara lain. Model membaca hasil tersebut, dan siapa pun yang dapat membaca event sesi, termasuk worker, juga dapat membacanya.
+* **Rahasia vault:** Rahasia yang disimpan di vault tidak dihapus dari hasil alat, bahkan untuk pengulangan yang sederhana.
 
 SDK tidak memiliki field `auth` dan `agent_token_header`. Dalam kode SDK, tambahkan field tersebut ke entri server MCP sebagai field tambahan, atau kirimkan permintaan sebagai JSON biasa.
 
@@ -124,6 +142,9 @@ Minta penerima hanya menerima permintaan jika semua kondisi berikut terpenuhi:
 * `iss` sama dengan URL issuer Anda, dan `aud` sama dengan audience penerima.
 * `exp` berada di masa depan, dan `iat` tidak berada di masa depan.
 * `typ` di header token adalah `agent+jwt`, dan `token_use` adalah `agent`.
+* Sebuah aturan akses mengizinkan `agent_id`, karena pembuat agen mana pun dapat meminta token untuk audience penerima. Subagen memerlukan aturan untuk ID mereka sendiri.
+
+Jika server Anda mengatur [`jwks_uri`](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#agent-identity), set kunci berada di URL tersebut sebagai gantinya.
 
 Kemudian terapkan aturan-aturan berikut:
 
@@ -131,9 +152,9 @@ Kemudian terapkan aturan-aturan berikut:
 * Terimalah `jti` yang berulang, karena satu daftar atau panggilan dapat memerlukan beberapa permintaan dengan token yang sama.
 * Minta gateway memanggil setiap alat dengan kredensialnya sendiri, dan jangan pernah meneruskan token tersebut.
 
-Dengan [single sign-on](https://platform.claude.com/docs/id/managed-agents/self-hosted/configure#single-sign-on), token dari panggilan alat juga menyebutkan pemanggil yang membuat sesi tersebut, dalam klaim `actor_sub` dan `actor_iss`. `actor_sub` tidak berarti bahwa pemanggil menyetujui panggilan tersebut. Model yang memilih setiap panggilan.
+Dengan [single sign-on](https://platform.claude.com/docs/id/managed-agents/self-hosted/configure#single-sign-on), token dari panggilan alat juga dapat menyebutkan pemanggil yang membuat sesi tersebut, dalam klaim `actor_sub` dan `actor_iss`. `actor_sub` tidak berarti bahwa pemanggil menyetujui panggilan tersebut. Model yang memilih setiap panggilan.
 
-Token-token berikut tidak memiliki `actor_sub`:
+Token-token seperti berikut dapat tidak memiliki `actor_sub`:
 
 * Token dari daftar alat
 * Token dari panggilan subagen

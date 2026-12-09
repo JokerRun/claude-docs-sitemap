@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: f9a675d5e447efdba661c9d70957bd001adff55d6680d4c4249c1f237cb8c2c6
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: ffb4e41d5fc01dc24305b42b0f4e578eb02d6e6adadab131a2e587cb14f4378d
 ---
 
 ---
@@ -12,6 +12,8 @@ description: Where to create user profiles, what to link first, and how to send 
 ---
 
 If you use Claude through a cloud platform, setting up user profiles depends on that platform. The platform determines which organization holds your user profiles, what you link to that organization first, and where each request carries a user profile’s ID. For what user profiles do and whether you need them, see [How user profiles work](https://platform.claude.com/docs/en/manage-claude/user-profiles/how-user-profiles-work). For who gets a user profile and how to create one, see [Create user profiles and attribute requests](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests).
+
+To have Claude Code add user profiles to your code, see the `/claude-api user-profiles` subcommand in [Create user profiles and attribute requests](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests). The code it writes puts each user profile ID where this page says, but the subcommand doesn’t link accounts, projects, or organizations for you.
 
 ## Which organization holds your user profiles
 

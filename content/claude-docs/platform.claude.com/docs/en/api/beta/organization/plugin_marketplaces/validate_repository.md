@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces/validate_repository
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 57d6e4cccc5982d789640f8b1f0f99cc010607f706ef458d4d932959bf8eb9ec
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: be9af43af22a6a762a2c31720b25de16467287a3c177f56d3c6ae92ba7bc2bee
 ---
 
 ---
@@ -140,6 +140,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

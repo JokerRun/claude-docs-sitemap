@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/delete
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: e23701dd5aabe339e20b8b6dd83fb00adb8114b4c082868e8dedbf2a78956301
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: d4712a89e21ce9bf959901565380797593fd7c54b466754ebe05489f7f00c1dc
 ---
 
 ---
@@ -21,7 +21,8 @@ completes asynchronously.
 
 Returns 404 for Artifacts that don't exist or belong to another parent
 organization. Returns 404 on a repeated delete of an already-deleted
-Artifact.
+Artifact. Returns 403 with error code `deletion_not_allowed` in place of the 404
+when the server cannot delete in every organization that the key reaches.
 
 ## Path parameters
 

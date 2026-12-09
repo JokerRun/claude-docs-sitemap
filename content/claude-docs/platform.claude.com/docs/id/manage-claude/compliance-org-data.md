@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-org-data
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: e514dcdf076ea80b4cf1f38f980ba77fd3434ef8f357741b49e3f298cbbbb811
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: c182eb71ca25be5d4859d0115b9f6fd70cc5e91408a2fe95af349a2cc87fe5fb
 ---
 
 ---
@@ -18,16 +18,16 @@ description: Enumerasi organisasi di bawah organisasi induk Anda (pengguna, pera
 <Check>
   **Cakupan yang diperlukan:** `read:compliance_org_data` pada Compliance Access Key. Endpoint pengguna, preferensi pengguna, dan anggota grup memerlukan `read:compliance_user_data` sebagai gantinya.
 
-  Compliance Access Key (`sk-ant-api01-...`) yang dibuat di claude.ai adalah satu-satunya jenis kunci yang diterima. Lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access) untuk menyediakannya. Panggilan yang diautentikasi dengan kunci Admin API (`sk-ant-admin01-...`) mengembalikan [403 Forbidden](https://platform.claude.com/docs/id/manage-claude/compliance-errors#403-forbidden).
+  Compliance Access Key (`sk-ant-api01-...`) yang dibuat di claude.ai, atau di [admin.claude.com](https://admin.claude.com) jika organisasi induk Anda terdaftar di Centralized Management, adalah satu-satunya jenis kunci yang diterima. Lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access) untuk menyediakannya. Panggilan yang diautentikasi dengan kunci Admin API (`sk-ant-admin01-...`) mengembalikan [403 Forbidden](https://platform.claude.com/docs/id/manage-claude/compliance-errors#403-forbidden).
 </Check>
 
 Endpoint di halaman ini mengekspos sisi direktori dari organisasi Claude Enterprise: organisasi tertautnya, pengguna di masing-masing organisasi, peran yang didefinisikan pada masing-masing, serta grup “role-based access control” (kontrol akses berbasis peran), atau RBAC, maupun grup yang disediakan melalui SCIM (System for Cross-domain Identity Management) beserta anggotanya. Gunakan endpoint ini untuk mengisi daftar pengguna eDiscovery, membangun dasbor pelaporan, dan merekonsiliasi keanggotaan grup terhadap sistem pencatatan eksternal. Compliance Access Key yang mencakup organisasi induk mengembalikan data dari setiap organisasi tertaut di bawahnya, sehingga satu kunci menjangkau seluruh pohon. [Endpoint pengaturan efektif](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#get-effective-organization-settings) melengkapi direktori: endpoint ini mengembalikan pengaturan privasi data, keamanan, dan kapabilitas yang benar-benar berlaku untuk satu organisasi.
 
 ## Daftar organisasi
 
-Endpoint [Daftar organisasi](https://platform.claude.com/docs/id/api/compliance/organizations/list) mengembalikan setiap organisasi di bawah induk tempat kunci tersebut terikat.
+Endpoint [Daftar organisasi](https://platform.claude.com/docs/id/api/compliance/organizations/list) mengembalikan setiap organisasi yang dicakup oleh kunci tersebut.
 
-Panggilan berikut mendaftar setiap organisasi di bawah induk Anda. Responsnya adalah array `data` berisi catatan organisasi yang diurutkan berdasarkan `created_at` secara menaik, ditambah `has_more` dan `next_page` untuk paginasi. Ketika `has_more` bernilai `true`, teruskan kembali token `next_page` yang dikembalikan tanpa perubahan sebagai parameter query `page` pada permintaan berikutnya. Lihat [Daftar organisasi](https://platform.claude.com/docs/id/api/compliance/organizations/list) di referensi API untuk nilai default dan rentang parameter `limit` dan `page`.
+Responsnya adalah array `data` berisi catatan organisasi yang diurutkan berdasarkan `created_at` secara menaik, ditambah `has_more` dan `next_page` untuk paginasi. Ketika `has_more` bernilai `true`, teruskan kembali token `next_page` yang dikembalikan tanpa perubahan sebagai parameter query `page` pada permintaan berikutnya. Lihat [Daftar organisasi](https://platform.claude.com/docs/id/api/compliance/organizations/list) di referensi API untuk nilai default dan rentang parameter `limit` dan `page`.
 
 ```bash cURL
 curl --fail-with-body -sS \
@@ -305,7 +305,7 @@ Responsnya adalah daftar baris pengaturan bertipe, dan baris mana yang muncul be
 
 Setiap baris membawa `name`, `type`, dan `value`; field `type` (`boolean`, `integer`, `string_list`, `provisioning_mode`, atau `data_retention`) memberi tahu Anda bentuk dari `value`. Daftar lengkap nama pengaturan, dan skema `value` untuk setiap tipe, terdapat di [Dapatkan pengaturan organisasi efektif](https://platform.claude.com/docs/id/api/compliance/organizations/settings/retrieve) di referensi API.
 
-Array `api_keys` mencantumkan setiap Compliance Access Key yang dikonfigurasi untuk organisasi induk Anda, sehingga daftar yang sama dikembalikan terlepas dari organisasi tertaut mana yang Anda kueri. Setiap entri memuat `type` kunci (`compliance_api_key`), `id`, `name`, `scopes`, flag `is_active`, timestamp `created_at` dan `expires_at`, serta `created_by_id` (ID pengguna yang membuat kunci tersebut, atau `null`). Nilai rahasia kunci tidak pernah dikembalikan. Kunci yang dinonaktifkan disertakan dengan `is_active: false` sehingga Anda dapat meninjau kunci yang sebelumnya memiliki akses, dan kunci yang hanya memiliki cakupan `read:compliance_org_settings` yang sudah dihentikan tetap ada dalam daftar untuk keperluan audit dan visibilitas pembersihan meskipun cakupan tersebut tidak lagi memberikan akses.
+Array `api_keys` mencantumkan setiap Compliance Access Key yang dikonfigurasi untuk organisasi induk Anda, sehingga daftar yang sama dikembalikan terlepas dari organisasi tertaut mana yang Anda kueri. Pengecualiannya adalah kunci untuk satu organisasi, yang hanya mencantumkan kunci milik organisasi tersebut. Setiap entri memuat `type` kunci (`compliance_api_key`), `id`, `name`, `scopes`, flag `is_active`, timestamp `created_at` dan `expires_at`, serta `created_by_id` (ID pengguna yang membuat kunci tersebut, atau `null`). Nilai rahasia kunci tidak pernah dikembalikan. Kunci yang dinonaktifkan disertakan dengan `is_active: false` sehingga Anda dapat meninjau kunci yang sebelumnya memiliki akses, dan kunci yang hanya memiliki cakupan `read:compliance_org_settings` yang sudah dihentikan tetap ada dalam daftar untuk keperluan audit dan visibilitas pembersihan meskipun cakupan tersebut tidak lagi memberikan akses.
 
 `organization_id` tingkat atas adalah UUID polos organisasi: nilai yang sama dengan `uuid` dalam daftar organisasi, bukan bentuk berawalan `org_` yang dibawa `organization_id` pada catatan Activity Feed, chat, dan proyek (lihat [tabel pengidentifikasi organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#list-organizations)).
 
@@ -326,7 +326,7 @@ Plugin dan marketplace plugin organisasi Anda merupakan bagian dari [Plugins API
 * Mencantumkan pengaturan instalasi plugin dan pembagiannya (shares)
 * Mencantumkan marketplace plugin dan mengambil sebuah marketplace
 
-Kirimkan header `anthropic-beta: ce-plugins-2026-09-01` pada setiap permintaan; tanpa header tersebut, endpoint ini mengembalikan 404 Not Found (lihat [Respons error](https://platform.claude.com/docs/id/manage-claude/plugins-api#error-responses) pada Plugins API). Setiap panggilan membaca satu organisasi. Kunci yang mencakup organisasi induk membaca organisasi tertaut tempat kunci tersebut dibuat. Untuk [membaca organisasi lain](https://platform.claude.com/docs/id/manage-claude/plugins-api#reading-another-organization-under-the-same-parent), teruskan parameter query `organization_id` (UUID organisasi tertaut atau ID-nya dengan awalan `org_`). Kunci yang dibatasi pada satu organisasi hanya membaca organisasi tersebut. Panggilan ini dihitung terhadap [batas laju](https://platform.claude.com/docs/id/manage-claude/plugins-api#rate-limiting) Admin API, bukan Compliance API.
+Kirimkan header `anthropic-beta: ce-plugins-2026-09-01` pada setiap permintaan; tanpa header tersebut, endpoint ini mengembalikan 404 Not Found (lihat [Respons error](https://platform.claude.com/docs/id/manage-claude/plugins-api#error-responses) pada Plugins API). Setiap panggilan membaca satu organisasi. Kunci yang mencakup organisasi induk membaca organisasi tertaut tempat kunci tersebut dibuat. Untuk [membaca organisasi lain](https://platform.claude.com/docs/id/manage-claude/plugins-api#reading-another-organization-under-the-same-parent), teruskan parameter query `organization_id` (UUID organisasi tertaut atau ID-nya dengan awalan `org_`). Kunci yang dibatasi pada satu organisasi hanya membaca organisasi tersebut. Kunci yang tidak memiliki organisasinya sendiri harus selalu meneruskan `organization_id`. Panggilan ini dihitung terhadap [batas laju](https://platform.claude.com/docs/id/manage-claude/plugins-api#rate-limiting) Admin API, bukan Compliance API.
 
 Membuat atau mengubah plugin, pengaturan instalasinya, atau pengaturan marketplace memerlukan kunci Admin API dengan `write:plugins`. Dari panggilan baca tersebut, hanya pengunduhan file plugin di marketplace pribadi anggota yang mencatat peristiwa [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) (`claude_plugin_archive_accessed`). Lihat panduan [Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api) untuk setiap endpoint, contoh permintaan, dan [peristiwa yang dicatat oleh API](https://platform.claude.com/docs/id/manage-claude/plugins-api#activity-feed-events).
 

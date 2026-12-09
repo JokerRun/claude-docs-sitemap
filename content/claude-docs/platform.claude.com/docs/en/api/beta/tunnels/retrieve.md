@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/retrieve
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 73ff7aca11a64f1b319d6f0130d462e3ce04673cdc63eb7a0665e5943500e99f
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 272e8b4426d641dd0f9e432fbe8818c230a73769c8a3cb3f351e3516c21a9c74
 ---
 
 ---
@@ -135,6 +135,8 @@ Fetches a tunnel by ID.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

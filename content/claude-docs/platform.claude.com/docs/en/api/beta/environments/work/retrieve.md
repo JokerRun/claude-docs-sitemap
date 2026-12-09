@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/retrieve
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 66e2669086057fa3dcac7c08e747d1ae4b746f56ffe1b529840f4d32a4d53469
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: e38cfc2e1920079c76d743852e0cc723bdfb6ee191d85aafcab2b27145e804e3
 ---
 
 ---
@@ -135,6 +135,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

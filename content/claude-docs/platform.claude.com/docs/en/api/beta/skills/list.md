@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/list
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 9582698e3ea3d4b0df4e428b1ebe12d91afffe8b1c5eaac40a0e784dbd5f5bdb
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 069d8b2b7bca1e5a79a01ea31bc2284e517cb42c3882eb7e8c7cd6099c51e4c8
 ---
 
 ---
@@ -152,6 +152,8 @@ List Skills
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

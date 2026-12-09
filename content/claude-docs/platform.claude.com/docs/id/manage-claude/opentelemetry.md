@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 3bd73f28dd3705ccc09f7a58b64b969a0df25a5c263ad9b6fed08bd6572784d5
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: f556a9f04f6abbfa13bc16e7973430242950707561189d99bab0cf2496ad28aa
 ---
 
 ---
@@ -215,6 +215,8 @@ Dalam contoh ini, aplikasi Anda memanggil [tool runner](https://platform.claude.
 
 ![Contoh trace tool runner Messages: dua permintaan dengan span klien dan server, permintaan model, web\_search, dan get\_weather](https://platform.claude.com/docs/id/images/opentelemetry-sdk-trace-shape.svg)
 
+Linimasa dengan satu baris per span, diindentasi di bawah span induknya. Span root answer\_question, dari kode Anda, berlangsung sepanjang trace. Di bawahnya, anthropic.messages.tool\_runner dari SDK berjalan selama sebagian besar waktu tersebut dan berisi tiga span, satu demi satu. Yang pertama adalah span CLIENT anthropic.messages.create dari SDK, yang meminta untuk menggunakan alat. Span ini berisi span SERVER bernama sama dari API, dan span tersebut berisi, secara berurutan, anthropic.model\_request, anthropic.tool\_use web\_search tempat API menjalankan alat, dan anthropic.model\_request kedua. Yang kedua adalah span anthropic.custom\_tool\_use get\_weather singkat dari SDK, yang menjalankan alat Anda. Yang ketiga adalah span CLIENT anthropic.messages.create lainnya, untuk jawaban akhir, yang berisi span SERVER dengan satu anthropic.model\_request. Span ketiga berakhir tepat sebelum tool\_runner berakhir.
+
 SDK di aplikasi Anda memancarkan span [`anthropic.messages.tool_runner`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-messages-tool-runner), span [`anthropic.custom_tool_use`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use), dan span klien dari setiap permintaan. Untuk mendapatkan span ini, [siapkan tracing SDK](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk).
 
 Setiap permintaan memiliki penggunaan tokennya di beberapa span-nya. Untuk menghitung setiap token sekali saja, lihat [Penghitungan token](https://platform.claude.com/docs/id/manage-claude/opentelemetry#count-tokens).
@@ -238,6 +240,8 @@ Contoh ini mengikuti satu permintaan chat, di mana aplikasi Anda mengirim pesan 
 7. Giliran kedua dimulai dengan hasil alat (ditampilkan sebagai span `anthropic.session.turn` terakhir).
 
 ![Contoh trace sesi Managed Agents: POST /chat, empat permintaan event sesi, tiga giliran, satu penggunaan alat bash, dan list\_issues](https://platform.claude.com/docs/id/images/opentelemetry-trace-shape.svg)
+
+Linimasa dengan satu baris per span, diindentasi di bawah span induknya. POST /chat, span SERVER dari kode Anda, berlangsung sepanjang trace. Di bawahnya terdapat span CLIENT SDK untuk empat permintaan, masing-masing dengan span SERVER API bernama sama sebagai anaknya, dan satu span alat SDK. anthropic.sessions.events.stream berjalan hampir sepanjang trace, dan anthropic.sessions.events.list berjalan sebentar di awal. Lalu anthropic.sessions.events.send mengirim pesan pengguna. Span server-nya memulai anthropic.session.turn yang terus berjalan setelah span tersebut berakhir, dan berhenti dengan alasan berhenti requires\_action. Giliran tersebut berisi, secara berurutan, anthropic.model\_request, anthropic.tool\_use bash dengan gen\_ai.tool.name = bash, anthropic.session.turn pada thread lain dengan anthropic.model\_request miliknya sendiri, dan anthropic.model\_request terakhir. Setelah giliran tersebut, span SDK anthropic.custom\_tool\_use list\_issues menjalankan alat Anda, dengan span list\_issues dari kode Anda di dalamnya. Terakhir, anthropic.sessions.events.send kedua mengirim hasil alat. Span server-nya memulai anthropic.session.turn kedua, yang juga terus berjalan setelah span tersebut berakhir dan berisi satu anthropic.model\_request panjang yang berjalan hampir sampai akhir trace.
 
 SDK di aplikasi Anda memancarkan span [`anthropic.custom_tool_use`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use) dan span klien dari setiap permintaan. Untuk mendapatkan span ini, [siapkan tracing SDK](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk).
 

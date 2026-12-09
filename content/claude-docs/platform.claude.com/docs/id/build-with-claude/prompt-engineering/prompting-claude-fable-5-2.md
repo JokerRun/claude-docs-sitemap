@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: e28f708afd2b4b64aba8a87facf6df280276f951c37beaba67cb02907954a47c
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: e5750bb62dfe09301346252c4d0c74e2fcfd5f7990e1a118f50bb29e399d45bc
 ---
 
 ---
@@ -208,6 +208,8 @@ Claude Fable 5.2 menjalankan classifier keamanan yang dapat menolak permintaan. 
 * `null`: penolakan tidak terpetakan ke kategori bernama mana pun.
 
 Pekerjaan keamanan siber dan ilmu hayati yang tidak berbahaya juga dapat memicu classifier `cyber` dan `bio`. Jika hal tersebut memblokir pekerjaan sah organisasi Anda, lihat [Cyber Verification Program](https://support.claude.com/en/articles/14604842) dan [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program) dari Anthropic. [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview) menawarkan kemampuan yang sama dengan Claude Fable 5.2 hanya kepada organisasi yang terverifikasi melalui program-program ini.
+
+Pada Claude Fable 5.2 dan Claude Mythos 5.2, safeguard yang sempit dapat mengembalikan penolakan `cyber` untuk riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang sudah usang. Sebagian riset matematika yang tidak berbahaya juga dapat mendapatkannya. Safeguard ini tidak dimaksudkan untuk menolak penggunaan kriptografi dalam perangkat lunak, meskipun safeguard lain mungkin tetap berlaku. Cyber Verification Program tidak mencabutnya.
 
 Jika prompt, skill, atau deskripsi alat Anda meminta model untuk menuliskan penalarannya dalam respons, hapus instruksi tersebut. Untuk melihat bagaimana model bernalar, tetapkan `display: "summarized"` dan baca blok pemikiran. Lihat [Simpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks).
 

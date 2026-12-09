@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/projects
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 5cff8d3b48f9446ddb862be1c5741762e403c7d68226c5d016b2bae763c8f642
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: ae313d83f4c9465362c83a250f1f626deeca686aa529e30b41847b982f4dd4a2
 ---
 
 ---
@@ -25,13 +25,13 @@ are sorted chronologically (time ascending) by created_at.
 
   - `gt: optional string`
 
-    Filter projects created after this time (RFC 3339 format)
+    Filter projects created after this time (RFC 3339 format). See `created_at.gte` for polling advice.
 
     format: date-time
 
   - `gte: optional string`
 
-    Filter projects created at or after this time (RFC 3339 format)
+    Filter projects created at or after this time (RFC 3339 format). A newly created project can appear behind projects already returned, so when polling, start each window well before the previous poll began and deduplicate by `id`. A project can also join the list with earlier timestamps; omit the time filters to list those too.
 
     format: date-time
 

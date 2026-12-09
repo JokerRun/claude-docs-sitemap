@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/user-profiles/how-user-profiles-work
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 02deca9e80ff96c4d079821ee9cde3ac577523cafe6a637ca6a8758353d85d28
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: d8c0a991d5711ae48574c5df9e0f59b39b676bfa4b7b52abde60ba150c65d6a7
 ---
 
 ---
@@ -29,19 +29,10 @@ A user profile contains only what you send about the end customer, plus any [pro
 
 Anthropic processes user profiles in accordance with the [Privacy Policy](https://www.anthropic.com/legal/privacy). The [feature eligibility tables](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#feature-eligibility) cover how long Anthropic keeps user profile data.
 
-How much you send is up to you. For example, this [`POST /v1/user_profiles`](https://platform.claude.com/docs/en/api/user_profiles/create) request sends only the end customer’s name:
+How much you send is up to you, because every field is optional. A [`POST /v1/user_profiles`](https://platform.claude.com/docs/en/api/user_profiles/create) request can even send an empty JSON object, `{}`. Without an `access_type`, the request makes an [`application` user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#decide-who-gets-a-profile), the type for end customers who use your product. A fuller request adds other details:
 
 ```json
 {
-  "name": "Ana García"
-}
-```
-
-Every field is optional, so you can send an empty JSON object, `{}`, instead. Without an `access_type`, the request makes an [`application` user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#decide-who-gets-a-profile) for an end customer who uses your product. A fuller request adds other details:
-
-```json
-{
-  "name": "Ana García",
   "external_user_details": {
     "entity_type": "individual",
     "country": "ES",
@@ -56,7 +47,7 @@ Every field is optional, so you can send an empty JSON object, `{}`, instead. Wi
 }
 ```
 
-Each of these returns the user profile with its `uprof_` ID, as in the [example response](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#send-the-create-request). For the rules on these fields, see [What to tell Anthropic about an end customer](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#what-to-tell-anthropic-about-an-end-customer).
+Either request returns the user profile with its `uprof_` ID, as in the [example response](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#send-the-create-request). For the rules on these fields, see [What to tell Anthropic about an end customer](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#what-to-tell-anthropic-about-an-end-customer).
 
 ## When to use it
 

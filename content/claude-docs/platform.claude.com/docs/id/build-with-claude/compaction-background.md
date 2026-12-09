@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/compaction-background
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 8a64203a5b766c333a52fa556f89871b94f23be87774e3db0c19b8047aa63677
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: ead5b82c650307671fc2a44351b0743a7bfbac6a77d612df00da3e14ce557a11
 ---
 
 ---
@@ -52,6 +52,36 @@ Sebagai contoh, jika permintaan compaction memuat pesan 1 hingga 5 dan percakapa
 
 <Frame>
   ![Pesan 6 hingga 8 bergabung ke riwayat lengkap sementara pesan 1 hingga 5 diringkas; blok yang tiba kemudian menggantikan pesan 1 hingga 5](https://platform.claude.com/docs/id/images/compaction-background-timeline.svg)
+
+  * Riwayat pesan pada tiga titik waktu
+    * Permintaan dikirim
+      * pesan 1–5
+      * Pesan dalam permintaan
+        * 1
+        * 2
+        * 3
+        * 4
+        * 5
+    * Selama berjalan
+      * 6–8 tiba
+      * Riwayat selama permintaan berjalan
+        * 1
+        * 2
+        * 3
+        * 4
+        * 5
+        * 6
+        * 7
+        * 8
+      * Di latar belakang
+        * permintaan compaction: 1–5
+    * Setelah penukaran
+      * blok, lalu 6–8
+      * Riwayat setelah penukaran
+        * blok compaction
+        * 6
+        * 7
+        * 8
 </Frame>
 
 Jika respons memiliki `stop_reason` lain, tidak ada ringkasan yang dihasilkan, dan hal ini dihitung sebagai kegagalan pada langkah 2. Pertahankan riwayat lengkap; [Menangani ringkasan yang tidak ada atau error](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#when-no-summary-comes-back) mencantumkan penyebabnya dan apa yang harus dilakukan untuk masing-masing.

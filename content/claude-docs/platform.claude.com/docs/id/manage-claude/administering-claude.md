@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/administering-claude
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: e2c9cc2c77be11fd79928d924d825e4b22fdbcb8bf39fc8e478e1fba3017cb35
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: da08363b47e55dbbbc90999247929b776b964a7bf47b05faa781d4f607a2938e
 ---
 
 ---
@@ -23,6 +23,8 @@ Halaman mana yang berlaku bagi Anda bergantung pada jenis organisasi yang Anda m
 Perusahaan dengan Claude Enterprise biasanya juga memiliki “parent organization” (**organisasi induk**). Organisasi induk ini menaungi “linked organizations” (organisasi tertaut), yang dapat berupa organisasi Claude Console atau Claude Enterprise. “Single sign-on” (masuk tunggal) disiapkan pada organisasi induk untuk semuanya. Beberapa fitur, seperti Compliance API, diaktifkan satu kali untuk organisasi induk dan berlaku untuk setiap organisasi tertaut. Organisasi Claude Console juga dapat berdiri sendiri, tanpa organisasi induk.
 
 ![Dengan Claude Enterprise, sebuah organisasi induk menaungi organisasi tertaut. Sebuah organisasi Claude Console menaungi workspace.](https://platform.claude.com/docs/id/images/admin-organization-structure.svg)
+
+Kotak terluar adalah organisasi induk, yang disertakan dengan Claude Enterprise dan merupakan tempat masuk tunggal disiapkan. Kotak ini menaungi dua kotak: organisasi Claude Enterprise, dengan anggota, chat, proyek, dan file, serta organisasi Claude Console, dengan anggota, akun layanan, dan kunci API pengembang. Organisasi Claude Console menaungi dua kotak lagi: workspace default, dengan file, batch, dan batas, serta workspace lainnya, dengan anggota, file, batch, dan batas.
 
 Pada platform cloud, kontrol akses akun cloud Anda, seperti “identity and access management” (manajemen identitas dan akses), atau IAM, menentukan siapa yang dapat menggunakan Claude. Lihat halaman platform Anda, yang tercantum di bagian [Claude API dibandingkan platform cloud](https://platform.claude.com/docs/id/api/overview#claude-api-vs-cloud-platforms) pada halaman ikhtisar API.
 

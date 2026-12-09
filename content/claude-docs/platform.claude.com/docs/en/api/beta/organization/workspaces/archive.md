@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/archive
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: c0a38b153f41ce542fb33744f5076f97c62c5803d084eca4b902bfdbb5366afd
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 7f28e4ded67b81d4d1b51670df285f0fd46278fa024cc0afbcee132d0af9e799
 ---
 
 ---
@@ -131,6 +131,8 @@ Archive Workspace
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

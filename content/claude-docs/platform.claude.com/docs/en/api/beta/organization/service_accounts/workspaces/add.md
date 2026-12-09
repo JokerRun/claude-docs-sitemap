@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/workspaces/add
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: de3510a1730010825d275d2b1dbfbc02030fa9220c23980ac6c9aa2eca0c8521
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 69888c8308b6b7bfa786ae3d48795d994424b33a9053cdfc253769c624351638
 ---
 
 ---
@@ -142,6 +142,8 @@ rejected.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

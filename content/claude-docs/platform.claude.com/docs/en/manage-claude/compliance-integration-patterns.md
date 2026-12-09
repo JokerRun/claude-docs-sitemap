@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/compliance-integration-patterns
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 538b38027d6610986aedafbb5e929d618c7b1d5a44e18f6db01647eff4ba29cf
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 9ec2efd283b0eefb13c92462513db0f0abd9de98baacdded10d54e52981af69f
 ---
 
 ---
@@ -59,7 +59,7 @@ curl --fail-with-body -sS -G \
   --data-urlencode "limit=5000"
 ```
 
-When the response has `has_more: true`, the window contains more than one page of activities. Either page within the window by passing the response’s `last_id` as `after_id` on the next request (stopping when `has_more` is `false`), or choose a smaller time window. See [Paginate results](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed#paginate-results) for the full contract.
+When the response has `has_more: true`, the window might contain more than one page of activities. Either page within the window by passing the response’s `last_id` as `after_id` on the next request (stopping when `has_more` is `false`), or choose a smaller time window. See [Paginate results](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed#paginate-results) for the full contract.
 
 Even with clean tiling, an activity that indexes after its window has closed never appears in a later window. Deduplicate on the activity `id` and either widen each new window so it overlaps the previous one by a few minutes or run a periodic reconciliation pass that re-queries an older window.
 

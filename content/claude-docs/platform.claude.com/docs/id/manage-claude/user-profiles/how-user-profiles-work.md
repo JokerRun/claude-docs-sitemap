@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/how-user-profiles-work
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: bd9d00f2c17105b41a9f30605b4075619aa35a8eedec26210a06bc326b493301
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 500a1f3cd45bf649004f93571d7ac90724a662fd8de8d854ca585b1d1fe27a65
 ---
 
 ---
@@ -29,19 +29,10 @@ Profil pengguna hanya berisi apa yang Anda kirim tentang pelanggan akhir, ditamb
 
 Anthropic memproses profil pengguna sesuai dengan [Kebijakan Privasi](https://www.anthropic.com/legal/privacy). [Tabel kelayakan fitur](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility) menjelaskan berapa lama Anthropic menyimpan data profil pengguna.
 
-Seberapa banyak yang Anda kirim terserah Anda. Misalnya, permintaan [`POST /v1/user_profiles`](https://platform.claude.com/docs/id/api/user_profiles/create) ini hanya mengirim nama pelanggan akhir:
+Seberapa banyak yang Anda kirim terserah Anda, karena setiap field bersifat opsional. Permintaan [`POST /v1/user_profiles`](https://platform.claude.com/docs/id/api/user_profiles/create) bahkan dapat mengirim objek JSON kosong, `{}`. Tanpa `access_type`, permintaan tersebut membuat [profil pengguna `application`](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#decide-who-gets-a-profile), yaitu jenis untuk pelanggan akhir yang menggunakan produk Anda. Permintaan yang lebih lengkap menambahkan detail lainnya:
 
 ```json
 {
-  "name": "Ana García"
-}
-```
-
-Setiap field bersifat opsional, sehingga Anda dapat mengirim objek JSON kosong, `{}`, sebagai gantinya. Tanpa `access_type`, permintaan tersebut membuat [profil pengguna `application`](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#decide-who-gets-a-profile) untuk pelanggan akhir yang menggunakan produk Anda. Permintaan yang lebih lengkap menambahkan detail lainnya:
-
-```json
-{
-  "name": "Ana García",
   "external_user_details": {
     "entity_type": "individual",
     "country": "ES",
@@ -56,7 +47,7 @@ Setiap field bersifat opsional, sehingga Anda dapat mengirim objek JSON kosong, 
 }
 ```
 
-Masing-masing mengembalikan profil pengguna beserta ID `uprof_`-nya, seperti pada [contoh respons](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#send-the-create-request). Untuk aturan tentang field-field ini, lihat [Apa yang perlu diberitahukan kepada Anthropic tentang pelanggan akhir](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#what-to-tell-anthropic-about-an-end-customer).
+Kedua permintaan tersebut mengembalikan profil pengguna beserta ID `uprof_`-nya, seperti pada [contoh respons](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#send-the-create-request). Untuk aturan tentang field-field ini, lihat [Apa yang perlu diberitahukan kepada Anthropic tentang pelanggan akhir](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#what-to-tell-anthropic-about-an-end-customer).
 
 ## Kapan menggunakannya
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/archive
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: e53f73f011bd22687118aec25a62e750c82a6ebc0efd036e4a264b2ea601be49
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: fd71ae4f0f93c6808641c4a40fdc96164410bd8887f35ca1145a4c3dcda6b718
 ---
 
 ---
@@ -142,6 +142,8 @@ tunnel returns the existing record unchanged.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: fd043673a7b90279f96a92544bf29b0edf44b4e57da36f25a3656a66cf4d26eb
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 06a49496333b6b65abe8ae44c69904c0c26d6179fad44755bd1ee16ad5b7df29
 ---
 
 ---
@@ -361,7 +361,7 @@ Jangan mengandalkan `updated_at` untuk mendeteksi perubahan, karena perubahan pa
 
 Jika sebuah respons tidak memiliki `enforcement_status` maupun `enforcement_actions`, periksa header `anthropic-beta` pada permintaan. Beta `user-profiles-2026-09-04` dan beta profil pengguna mana pun yang lebih awal menghilangkan kedua field tersebut dan membuat filter daftar `enforcement_status[]` mengembalikan `400`. Hapus beta tersebut, tetapi pertahankan beta lainnya.
 
-Dengan SDK atau CLI, panggil `client.user_profiles` (typescript: `client.userProfiles`; csharp, go: `client.UserProfiles`; java: `client.userProfiles()`; php: `$client->userProfiles`; cli: `ant user-profiles`) alih-alih `client.beta.user_profiles` (typescript: `client.beta.userProfiles`; csharp, go: `client.Beta.UserProfiles`; java: `client.beta().userProfiles()`; php: `$client->beta->userProfiles`; cli: `ant beta:user-profiles`), karena namespace beta mengirim beta `user-profiles-2026-08-18`.
+Dengan SDK atau CLI, panggil `client.user_profiles` (typescript: `client.userProfiles`; csharp, go: `client.UserProfiles`; java: `client.userProfiles()`; php: `$client->userProfiles`; cli: `ant user-profiles`) alih-alih `client.beta.user_profiles` (typescript: `client.beta.userProfiles`; csharp, go: `client.Beta.UserProfiles`; java: `client.beta().userProfiles()`; php: `$client->beta->userProfiles`; cli: `ant beta:user-profiles`). Beberapa rilis namespace beta menambahkan beta profil pengguna ke header dengan sendirinya.
 
 ### Jika Anda menggunakan Claude Platform on AWS
 

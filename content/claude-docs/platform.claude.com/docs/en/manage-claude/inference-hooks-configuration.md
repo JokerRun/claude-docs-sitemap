@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 4a041bf26fd08e1aa9f229a02415e13e5f7237622104cebd551383ad70251e7f
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 0d30a2cb12be8aaeb42a2d65ece74670b54f3764f03f1a1cd7fcf9d0981e2506
 ---
 
 ---
@@ -141,6 +141,11 @@ You can set these values under **Check files**, even while that switch is off:
 * **Largest file size (MB):** whole numbers from 1 to 30, with a default of 30. You can lower the limit, and you can’t raise it above 30. A covered file over your limit is refused, except in the cases under [What a file check doesn’t cover](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks#what-a-file-check-doesnt-cover). Here 1 MB means 1,048,576 bytes.
 
 To save a change to either one, click **Save changes** or press Enter. **Discard** drops your edit.
+
+Also under **Check files**, **Files over the limit** saves your choice right away and sets what happens to a covered file over your size limit:
+
+* **Block (default):** refuses the file, except in shadow mode or outside the rollout percentage.
+* **Allow with no check:** passes the file with no file frame, so a member can skip the check by making a file larger than the limit.
 
 Turning **Check files** off also turns **Send file content** off, and your file size limit no longer applies. If you turn it back on, **Send file content** stays off until you turn it on again.
 

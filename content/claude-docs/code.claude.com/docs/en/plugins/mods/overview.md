@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/mods/overview
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 5efa542ed0c1df66a8e868721ac19d5c456a131dc4556bdfbee34985d5274a9c
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 00a9b6547c9dd792625a8178caea503324f0c27f0b2fffad2e0921660398b3f2
 ---
 
 > ## Documentation Index
@@ -52,7 +52,7 @@ A mod installs as a plugin, from a marketplace. Give the plugin's name, an `@`, 
 
 [Install plugins](https://code.claude.com/docs/en/plugins/install.md) covers marketplaces, scopes, the VS Code extension and the Desktop app, and [keeping plugins updated](https://code.claude.com/docs/en/plugins/install.md#keep-plugins-updated).
 
-If you install or update a mod from your shell while a session is open, run `/reload-plugins` in that session to load it. Otherwise it loads the next time you start Claude Code.
+If you install or update a mod from your shell while a session is open, run `/reload-plugins` in that session to load it.
 
 ### Try a sample mod
 

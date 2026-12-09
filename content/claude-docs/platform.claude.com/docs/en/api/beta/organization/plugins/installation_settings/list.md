@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/installation_settings/list
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 127f75f1162114866d38cb81e0cacdda921b5c8ad0bd3d290e369648938dca62
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 36939208fd244329699a0c063173b28eef8557be7e17a7c4e50e9f566db5f97e
 ---
 
 ---
@@ -164,6 +164,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

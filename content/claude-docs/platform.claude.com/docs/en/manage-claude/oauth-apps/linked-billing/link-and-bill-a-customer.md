@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 492e8c711094dbd6445a580a694e94a07e6f1f2499f763b53387b7b9325e331a
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 662852849c8fc70ef2f084f92c0ec2a3b8743784493c55d0b360b90353fa01d0
 ---
 
 ---
@@ -83,6 +83,8 @@ Two cases change the profile that you create: [If you have a profile for each pe
 
 <Frame>
   ![Sequence diagram: the customer approves at auth.claude.com, then your back end gets a connection and OAuth tokens](https://platform.claude.com/docs/images/linked-billing-link-flow.svg)
+
+  Three participants side by side: the customer's browser, your back end, and auth.claude.com, with time running down. Step 1: your back end creates the user profile once and stores its ID. Step 2: the person clicks the link button, and the browser sends the click to your back end. Your back end sends a pushed authorization request to auth.claude.com, gets back a request\_uri, and redirects the browser to the approval page. In the browser, the person signs in to auth.claude.com, selects the organization, and approves. Step 3: auth.claude.com redirects the browser back with a code, and the browser delivers the code to your back end. Your back end checks state and iss, sends the code to auth.claude.com in the code exchange, and gets back the connection ID and OAuth tokens, which it stores.
 </Frame>
 
 ### Create the user profile

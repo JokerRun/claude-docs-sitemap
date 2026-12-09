@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance/review/items
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 4f486465d2eaa4ad0bd0d86adac7298b33a254f6dfe06adf4e5dade16edec885
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 24432d1b8c2e1dd6a3c796c0f648d8d29036c5dffc656e0a877e937d31944c40
 ---
 
 ---
@@ -141,6 +141,8 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -3080,12 +3082,6 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
                               - `"claude-haiku-4-5"`
 
                               - `"claude-haiku-4-5-20251001"`
-
-                              - `"claude-mythos-preview"`
-
-                                **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                                New class of intelligence, strongest in coding and cybersecurity
 
                               - `"claude-opus-4-5"`
 
@@ -7205,12 +7201,6 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                       - `"claude-haiku-4-5-20251001"`
 
-                      - `"claude-mythos-preview"`
-
-                        **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                        New class of intelligence, strongest in coding and cybersecurity
-
                       - `"claude-opus-4-5"`
 
                         **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
@@ -11157,12 +11147,6 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                               - `"claude-haiku-4-5-20251001"`
 
-                              - `"claude-mythos-preview"`
-
-                                **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                                New class of intelligence, strongest in coding and cybersecurity
-
                               - `"claude-opus-4-5"`
 
                                 **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
@@ -15089,12 +15073,6 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                             - `"claude-haiku-4-5-20251001"`
 
-                            - `"claude-mythos-preview"`
-
-                              **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                              New class of intelligence, strongest in coding and cybersecurity
-
                             - `"claude-opus-4-5"`
 
                               **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
@@ -18989,12 +18967,6 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                         - `"claude-haiku-4-5-20251001"`
 
-                        - `"claude-mythos-preview"`
-
-                          **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                          New class of intelligence, strongest in coding and cybersecurity
-
                         - `"claude-opus-4-5"`
 
                           **Deprecated**: Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
@@ -22874,12 +22846,6 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
                           - `"claude-haiku-4-5"`
 
                           - `"claude-haiku-4-5-20251001"`
-
-                          - `"claude-mythos-preview"`
-
-                            **Deprecated**: Will reach end-of-life on June 30, 2026. Please migrate to claude-mythos-5. Visit https://docs.anthropic.com/en/docs/resources/model-deprecations for more information.
-
-                            New class of intelligence, strongest in coding and cybersecurity
 
                           - `"claude-opus-4-5"`
 

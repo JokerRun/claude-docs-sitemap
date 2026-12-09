@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/keybindings
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: a5ed233af9fa797026db32444c035edaf1bac2df458c70e3915a549d54d248b6
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 02f3d1ae9b2209505a54b3a2994348eb3aa0938aca70933f8cc507c4acfb7e2b
 ---
 
 > ## Documentation Index
@@ -59,6 +59,7 @@ Each binding block specifies a **context** where the bindings apply:
 | `Settings` | Settings menu |
 | `Confirmation` | Permission and confirmation dialogs |
 | `Tabs` | Tab navigation components |
+| `PermissionPrompt` | Permission prompt you can [report as unwanted](#permission-actions) |
 | `Help` | Help menu is visible |
 | `Transcript` | Transcript viewer |
 | `HistorySearch` | History search mode (Ctrl+R) |
@@ -191,11 +192,12 @@ Before v2.1.280, `y` was also bound to `confirm:yes` and `n` to `confirm:no` by 
 
 ### Permission actions
 
-Actions available in the `Confirmation` context for permission dialogs:
+Actions for permission dialogs:
 
 | Action | Default | Description |
 | :- | :- | :- |
 | `permission:toggleDebug` | (unbound) | Claude Code doesn't respond to this action, and a `keybindings.json` that names it remains valid |
+| `permissionPrompt:reportUnwanted` | Ctrl+X R, Ctrl+X Ctrl+R | Report a permission prompt as unwanted when it shows the `report unwanted prompt` hint. The prompt still waits for your answer. To rebind this action, use the `PermissionPrompt` context and only letter keys, with Ctrl or Alt on the first key. Requires v2.1.335 or later. The Ctrl+X Ctrl+R default requires v2.1.337 or later |
 
 ### Transcript actions
 
@@ -590,6 +592,7 @@ Claude Code binds these default chords on the `ctrl+x` prefix, by context:
 
 * `Chat`: `ctrl+x ctrl+k`, `ctrl+x ctrl+e`, `ctrl+x enter`, `ctrl+x ctrl+a`, `ctrl+x ctrl+s`, `ctrl+x tab`, `ctrl+x ctrl+=`, `ctrl+x ctrl+-`, `ctrl+x ctrl+_`, `ctrl+x =`, and `ctrl+x -`
 * `Task`: `ctrl+x ctrl+b`
+* `PermissionPrompt`: `ctrl+x r` in v2.1.335 or later, and `ctrl+x ctrl+r` in v2.1.337 or later
 * `DiffPanel`: `ctrl+x b`
 * `Pane`: `ctrl+x left`, `ctrl+x right`, `ctrl+x up`, `ctrl+x down`, and `ctrl+x x`
 * `PaneField`: `ctrl+x x`
@@ -605,6 +608,13 @@ To reclaim `ctrl+x` itself as a single-key binding, unbind all of them:
       "context": "Task",
       "bindings": {
         "ctrl+x ctrl+b": null
+      }
+    },
+    {
+      "context": "PermissionPrompt",
+      "bindings": {
+        "ctrl+x r": null,
+        "ctrl+x ctrl+r": null
       }
     },
     {

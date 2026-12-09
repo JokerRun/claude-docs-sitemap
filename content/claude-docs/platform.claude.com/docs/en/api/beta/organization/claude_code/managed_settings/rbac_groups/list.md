@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups/list
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 7067df14b92562964fb9bb024ab01ddcbefa07e7d563bff5c3160be0579e278a
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 62b9daf7d5866a3c1858b1209b7c25cab928d5d7fae2d62779c08c675360c766
 ---
 
 ---
@@ -147,6 +147,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

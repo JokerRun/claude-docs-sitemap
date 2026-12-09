@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/workflow-runs
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 1489ca604b7a453a5877e987edcfbfadcdb581565a2d2d717b652d05c02dee5e
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 26f2b590278ff5adc85e1e0d09ea442adcd45eb8a91eca7dbc472469aaf9b23a
 ---
 
 ---
@@ -53,6 +53,31 @@ The agent that the session runs writes each workflow for the work that you descr
 
 <Frame>
   ![Layers of a workflow run: the run, its two phases, and the agent threads in each. Results pass from one phase to the next.](https://platform.claude.com/docs/images/workflow-anatomy.svg)
+
+  * Who does the work
+    * Agent on the primary thread
+    * Workflow run
+      * The server runs the workflow in the background
+      * Phases of the run
+        * Phase: Read the contracts
+          * Agent threads in this phase
+            * Agent thread
+            * Agent thread
+            * Agent thread
+          * Agents work at the same time
+        * Phase: Reconcile the findings
+          * Agent threads in this phase
+            * Agent thread
+          * An agent works with the results
+          * The program chooses what runs here and can repeat a step
+  * What happens, in order
+    * The agent writes a workflow (a program) and starts a run
+      * From the agent to the workflow run
+    * The program passes the results on
+      * From the first phase to the second phase
+    * Inside the second phase, the program can repeat a step
+    * When the run ends, the agent reads what the run did
+      * From the workflow run to the agent
 </Frame>
 
 The diagram shows one example. Each workflow that the agent writes has its own phases and agents. A run has these layers:
@@ -79,6 +104,8 @@ There’s no approval step before a run starts: the agent starts a run in the sa
 
 <Frame>
   ![Workflow run states: running, idle, and ended, and what moves a run from one to another.](https://platform.claude.com/docs/images/workflow-run-states.svg)
+
+  A run starts in Running when the agent starts it, or in Idle when the agent starts it after the budget is reached. A running run moves to Idle when the budget is reached, and an idle run moves back to Running when the budget is raised or removed. A running run moves to Ended when the workflow finishes, the agent stops it, it fails, its lifetime passes, or the session is archived. An idle run can end too, for example when the agent stops it or the session is archived.
 </Frame>
 
 A run starts as running or as idle. Reaching the budget, for example, pauses a running run, which makes it idle. Raising or removing the budget then makes it run again, unless an interrupt paused it too. A running run ends when its workflow completes, the agent stops it, it fails, its lifetime passes, or the session is archived. An idle run can end too, for example, when the agent stops it or the session is archived.

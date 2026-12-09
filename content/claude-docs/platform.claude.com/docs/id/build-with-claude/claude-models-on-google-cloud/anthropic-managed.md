@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 9237d5a939b3a75b71441dd175c8e06d3245762fb2a2d4a2551f4b98b6fc97f5
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 5284cade9c634592615636d61607cac8e7ba720bec2d899e16c3c96a40ea7544
 ---
 
 ---
@@ -732,6 +732,7 @@ Hal-hal berikut tidak didukung di Claude Models on Google Cloud (Anthropic manag
 * **[Memory store di sandbox self-hosted](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-memory):** Di Claude Models on Google Cloud (Anthropic managed), memory store tidak didukung di sandbox self-hosted. Untuk menggunakannya, jalankan sesi di [environment cloud](https://platform.claude.com/docs/id/managed-agents/environments).
 * **Worker sandbox self-hosted yang sudah jadi:** [Worker self-hosted](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-workers) di `ant` CLI dan di SDK Python, TypeScript, dan Go tidak mendukung Claude Models on Google Cloud (Anthropic managed). Sebagai gantinya, implementasikan worker Anda sendiri yang memanggil [endpoint Environments Work](https://platform.claude.com/docs/id/api/beta/environments/work) secara langsung. Untuk peran dan izin yang dibutuhkan worker Anda, lihat [izin IAM untuk environment](https://platform.claude.com/docs/id/api/claude-models-on-google-cloud-anthropic-managed-iam-permissions#environments).
 * **Linked billing (beta):** [Linked billing](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing) tidak tersedia di Claude Models on Google Cloud (Anthropic managed).
+* **Workload authorization grants (beta):** [Workload authorization grants](https://platform.claude.com/docs/id/managed-agents/workload-authorization-grants) tidak tersedia di Claude Models on Google Cloud (Anthropic managed).
 
 ### Jendela konteks
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/create
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 586489bfd19a1f857e4dd828154d2acb49b31c80bfd605c9453d92b4e2bdc31e
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 34df1c5723fdf12a2979b0004df04fd0b3b6197d794e047762e7a318b981de5f
 ---
 
 ---
@@ -133,6 +133,8 @@ Create a Credential
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

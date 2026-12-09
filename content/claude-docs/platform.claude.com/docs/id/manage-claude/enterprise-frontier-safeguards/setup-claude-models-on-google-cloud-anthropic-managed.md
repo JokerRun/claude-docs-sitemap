@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 7f0ac9ce9fbf3d4ce57766d44d38d25f9492398dd117858f7723f62f6b73c8f9
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: a122a7b2e24bdff11db31ed55abfc1e7849a5f1090f835e5798ad1257c24fd99
 ---
 
 ---
@@ -31,6 +31,12 @@ Pertama, tentukan [workspace](https://platform.claude.com/docs/id/manage-claude/
 
 Jika organisasi Anda memiliki perjanjian Legacy Zero Data Retention (ZDR), gunakan workspace baru untuk EFS, dan pilih kartu **Enterprise Frontier Safeguards** saat Anda membuatnya. Di Claude Console, Anda tidak dapat memilih kartu tersebut untuk workspace yang sudah ada pada **Legacy ZDR**.
 
+<Warning>
+  EFS bukan merupakan [layanan yang memenuhi syarat HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness) dan tidak tercakup dalam Business Associate Agreement (BAA) Anda. Jangan mengirimkan informasi kesehatan yang dilindungi (PHI) ke workspace yang menggunakan EFS.
+</Warning>
+
+Untuk beban kerja yang melibatkan PHI, gunakan organisasi terpisah dengan kesiapan HIPAA diaktifkan.
+
 Terakhir, jawab pertanyaan-pertanyaan berikut:
 
 <AccordionGroup>
@@ -48,7 +54,7 @@ Terakhir, jawab pertanyaan-pertanyaan berikut:
     | Siapa | Apa yang mereka lakukan |
     | ----- | ----- |
     | Admin cloud | Menjalankan file penyiapan dari Claude Console yang membuat bucket dan kunci serta memberikan akses kepada Anthropic, untuk [Google Cloud Storage](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-create-the-bucket). |
-    | Admin organisasi | Di Claude Console, menghubungkan bucket, mengaktifkan EFS untuk setiap workspace, dan melampirkan kunci apa pun. |
+    | Admin Organisasi | Di Claude Console, menghubungkan bucket, mengaktifkan EFS untuk setiap workspace, dan melampirkan kunci apa pun. |
     | Peninjau Anda | [Tinjau Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases). |
   </Accordion>
 </AccordionGroup>

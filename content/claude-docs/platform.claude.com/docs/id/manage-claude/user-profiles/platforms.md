@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 80f916ebacdb2a9e179490bdf59d14ecef9a49a55944ace26a41d3848008bbb1
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 450a2c1e6fa40999ef685b9a5cf9a46f5a6f863ebc30467d70f331ad6713e886
 ---
 
 ---
@@ -12,6 +12,8 @@ description: Tempat membuat profil pengguna, apa yang perlu ditautkan terlebih d
 ---
 
 Jika Anda menggunakan Claude melalui platform cloud, penyiapan profil pengguna bergantung pada platform tersebut. Platform tersebut menentukan organisasi mana yang menyimpan profil pengguna Anda, apa yang Anda tautkan ke organisasi tersebut terlebih dahulu, dan tempat setiap permintaan membawa ID profil pengguna. Untuk mengetahui fungsi profil pengguna dan apakah Anda memerlukannya, lihat [Cara kerja profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/how-user-profiles-work). Untuk mengetahui siapa yang mendapatkan profil pengguna dan cara membuatnya, lihat [Membuat profil pengguna dan mengatribusikan permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests).
+
+Agar Claude Code menambahkan profil pengguna ke kode Anda, lihat subperintah `/claude-api user-profiles` di [Membuat profil pengguna dan mengatribusikan permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests). Kode yang ditulisnya menempatkan setiap ID profil pengguna di tempat yang disebutkan halaman ini, tetapi subperintah tersebut tidak menautkan akun, proyek, atau organisasi untuk Anda.
 
 ## Organisasi mana yang menyimpan profil pengguna Anda
 

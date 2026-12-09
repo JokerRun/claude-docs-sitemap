@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/update
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 5bf511d880509a946e680a6b2d319518f96623841e6c3f490e06a997308f9cea
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 51477cb506c4c0045fab825beec3f3249d393afb4375e337be3b1253a980147c
 ---
 
 ---
@@ -131,6 +131,8 @@ Update an existing environment's configuration.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

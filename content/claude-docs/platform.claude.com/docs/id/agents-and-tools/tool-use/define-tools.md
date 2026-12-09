@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 2ba8c28acf032570ca37cfd71b58f9863d201d6faf3a1b3a37a95e5a0d92aef9
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 14bbc9d35fe297e2ddf681f0596da8ccbfe8b60ddb585acf7a7fd0f56cb8abd0
 ---
 
 ---
@@ -890,6 +890,29 @@ Diagram ini menunjukkan cara kerja opsi `auto`, `any`, dan `tool`:
 
 <Frame>
   ![Diagram tiga opsi tool\_choice: auto (sebuah alat atau respons biasa), any (salah satu alat), dan tool (alat yang disebutkan namanya)](https://platform.claude.com/docs/id/images/tool_choice.svg)
+
+  * Pilihan alat
+  * Opsi tool\_choice
+    * \{"type": "auto"}
+      * Claude memilih salah satunya
+        * get\_order\_info
+        * send\_email
+        * create\_invoice
+        * menjawab tanpa memanggil alat
+    * \{"type": "any"}
+      * Claude harus memanggil salah satu alat ini
+        * get\_order\_info
+        * send\_email
+        * create\_invoice
+      * Tidak diizinkan
+        * menjawab tanpa memanggil alat
+    * \{"type": "tool", "name": "send\_email"}
+      * Claude harus memanggil alat ini
+        * send\_email
+      * Tidak diizinkan
+        * get\_order\_info
+        * create\_invoice
+        * menjawab tanpa memanggil alat
 </Frame>
 
 Ketika `tool_choice` adalah `any` atau `tool`, API membuat respons Claude dimulai dengan panggilan alat. Akibatnya, Claude tidak mengeluarkan respons atau penjelasan bahasa alami sebelum blok konten `tool_use`, meskipun Anda memintanya.

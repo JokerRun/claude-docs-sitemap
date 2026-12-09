@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/update
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 049277becd55346e9b5f20e3f9e37139b18495ad26105793576e5bfd2937c820
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 76857e47a480117c2c2a2e23a9959da8befdd7aa8d1e35e157e4159044d9df63
 ---
 
 ---
@@ -133,6 +133,8 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

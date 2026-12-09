@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 25f3a96c3f578aa429c7eec9d952b158641aee0303acdb221e00969b673fcac3
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 851eee6499f3e8f0222f95430265d6ee1bd8b7a9ca57c45ab8d2cc7a61546af0
 ---
 
 ---
@@ -732,6 +732,7 @@ The following aren’t supported on Claude Models on Google Cloud (Anthropic man
 * **[Memory stores in self-hosted sandboxes](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-memory):** On Claude Models on Google Cloud (Anthropic managed), memory stores aren’t supported in self-hosted sandboxes. To use them, run the session in a [cloud environment](https://platform.claude.com/docs/en/managed-agents/environments).
 * **Pre-built self-hosted sandbox workers:** The [self-hosted workers](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers) in the `ant` CLI and in the Python, TypeScript, and Go SDKs don’t support Claude Models on Google Cloud (Anthropic managed). Instead, implement your own worker that calls the [Environments Work endpoints](https://platform.claude.com/docs/en/api/beta/environments/work) directly. For the roles and permissions your worker needs, see [IAM permissions for environments](https://platform.claude.com/docs/en/api/claude-models-on-google-cloud-anthropic-managed-iam-permissions#environments).
 * **Linked billing (beta):** [Linked billing](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing) isn’t available on Claude Models on Google Cloud (Anthropic managed).
+* **Workload authorization grants (beta):** [Workload authorization grants](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants) aren’t available on Claude Models on Google Cloud (Anthropic managed).
 
 ### Context window
 

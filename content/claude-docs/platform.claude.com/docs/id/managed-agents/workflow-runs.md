@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/workflow-runs
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 2ef13aeded3bfeb27770a194611521a935c071d8f98e6db3a0683bbc6796c3bd
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 914a697186ad592690d65d8371344a48d2337274e9a65f11a3fc0cb3ef343fbb
 ---
 
 ---
@@ -53,6 +53,31 @@ Agen yang dijalankan sesi menulis setiap workflow untuk pekerjaan yang Anda jela
 
 <Frame>
   ![Lapisan dari sebuah workflow run (eksekusi workflow): eksekusi, dua fasenya, dan thread agen di masing-masing fase. Hasil diteruskan dari satu fase ke fase berikutnya.](https://platform.claude.com/docs/id/images/workflow-anatomy.svg)
+
+  * Siapa yang melakukan pekerjaan
+    * Agen di thread utama
+    * Eksekusi workflow
+      * Server menjalankan workflow di latar belakang
+      * Fase-fase eksekusi
+        * Fase: Read the contracts
+          * Thread agen di fase ini
+            * Thread agen
+            * Thread agen
+            * Thread agen
+          * Agen bekerja pada saat yang sama
+        * Fase: Reconcile the findings
+          * Thread agen di fase ini
+            * Thread agen
+          * Sebuah agen bekerja dengan hasilnya
+          * Program memilih apa yang berjalan di sini dan dapat mengulang sebuah langkah
+  * Apa yang terjadi, secara berurutan
+    * Agen menulis workflow (program) dan memulai eksekusi
+      * Dari agen ke eksekusi workflow
+    * Program meneruskan hasilnya
+      * Dari fase pertama ke fase kedua
+    * Di dalam fase kedua, program dapat mengulang sebuah langkah
+    * Ketika eksekusi berakhir, agen membaca apa yang dilakukan eksekusi
+      * Dari eksekusi workflow ke agen
 </Frame>
 
 Diagram menunjukkan satu contoh. Setiap workflow yang ditulis agen memiliki fase dan agennya sendiri. Sebuah eksekusi memiliki lapisan-lapisan berikut:
@@ -79,6 +104,8 @@ Tidak ada langkah persetujuan sebelum eksekusi dimulai: agen memulai eksekusi da
 
 <Frame>
   ![Status workflow run (eksekusi workflow): berjalan, idle, dan berakhir, serta apa yang memindahkan eksekusi dari satu status ke status lain.](https://platform.claude.com/docs/id/images/workflow-run-states.svg)
+
+  Eksekusi dimulai dalam status Berjalan ketika agen memulainya, atau dalam status Idle ketika agen memulainya setelah anggaran tercapai. Eksekusi yang berjalan berpindah ke Idle ketika anggaran tercapai, dan eksekusi yang idle kembali ke Berjalan ketika anggaran dinaikkan atau dihapus. Eksekusi yang berjalan berpindah ke Berakhir ketika workflow selesai, agen menghentikannya, eksekusi gagal, masa hidupnya habis, atau sesi diarsipkan. Eksekusi yang idle juga dapat berakhir, misalnya ketika agen menghentikannya atau sesi diarsipkan.
 </Frame>
 
 Eksekusi dimulai dalam status running atau idle. Mencapai anggaran, misalnya, menjeda eksekusi yang sedang berjalan, sehingga eksekusi menjadi idle. Menaikkan atau menghapus anggaran kemudian membuatnya berjalan lagi, kecuali jika interupsi juga menjedanya. Eksekusi yang sedang berjalan berakhir ketika workflow-nya selesai, agen menghentikannya, eksekusi gagal, masa hidupnya habis, atau sesi diarsipkan. Eksekusi yang idle juga dapat berakhir, misalnya ketika agen menghentikannya atau sesi diarsipkan.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-management
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 1d37b600e4c271ba423e8956a2b654db6a3545a4d76076669249f18c0c8c4e48
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: a209073a5581047ff92d93ac9621dc07ade691b4dd7511adb57914a842dc34f7
 ---
 
 ---
@@ -212,7 +212,7 @@ Jika paket organisasi Anda mengambil anggota dari kumpulan kursi (seat) terbatas
 
 ### Grup dan peran
 
-Grup menghubungkan anggota dengan peran kustom (“role-based access control” (kontrol akses berbasis peran), yaitu `rbac` dalam path endpoint dan nama scope). Grup dimiliki oleh organisasi induk Anda beserta setiap organisasi di bawahnya, bukan oleh satu organisasi saja. Jadi, scope grup (`read:rbac_groups` dan `write:rbac_groups`) memerlukan kunci yang dibuat untuk semua organisasi yang tertaut. Setiap grup memiliki `source_type`: `direct` untuk grup yang dibuat di claude.ai, `scim` untuk grup yang disediakan oleh penyedia identitas Anda. Field `role_ids` pada grup mencantumkan ID peran kustom yang terlampir padanya. Uraikan ID tersebut menjadi nama dan izin dengan [endpoint peran kustom](https://platform.claude.com/docs/id/manage-claude/user-management#custom-roles). Setiap organisasi memiliki katalog perannya sendiri, tetapi grup digunakan bersama di seluruh organisasi induk Anda. Jadi, mengambil peran yang dimiliki organisasi lain di bawah organisasi induk Anda akan mengembalikan 404 untuk kunci Anda. Field `role_ids` bernilai `null` (bukan `[]`) ketika data peran untuk sementara tidak tersedia, jadi coba lagi untuk membedakan pembacaan yang terdegradasi dari grup yang tidak memiliki peran.
+Grup menghubungkan anggota dengan peran kustom (“role-based access control” (kontrol akses berbasis peran), yaitu `rbac` dalam path endpoint dan nama scope). Grup dimiliki oleh organisasi induk Anda beserta setiap organisasi di bawahnya, bukan oleh satu organisasi saja. Kunci untuk satu organisasi dapat memiliki scope grup (`read:rbac_groups` dan `write:rbac_groups`) dan menjangkau grup yang tersedia bagi organisasi tersebut. Kunci yang berfungsi di semua organisasi menjangkau setiap grup. Setiap grup memiliki `source_type`: `direct` untuk grup yang dibuat di claude.ai, `scim` untuk grup yang disediakan oleh penyedia identitas Anda. Field `role_ids` pada grup mencantumkan ID peran kustom yang terlampir padanya. Uraikan ID tersebut menjadi nama dan izin dengan [endpoint peran kustom](https://platform.claude.com/docs/id/manage-claude/user-management#custom-roles). Setiap organisasi memiliki katalog perannya sendiri, tetapi grup digunakan bersama di seluruh organisasi induk Anda. Jadi, mengambil peran yang dimiliki organisasi lain di bawah organisasi induk Anda akan mengembalikan 404 untuk kunci Anda. Field `role_ids` bernilai `null` (bukan `[]`) ketika data peran untuk sementara tidak tersedia, jadi coba lagi untuk membedakan pembacaan yang terdegradasi dari grup yang tidak memiliki peran.
 
 ## Pembuatan versi
 
@@ -760,7 +760,7 @@ Permintaan ini tidak menghapus apa pun yang sudah tersimpan di perangkat.
 
 Permintaan ini tidak mengakhiri hal-hal berikut:
 
-* **Kunci API:** Kunci tersebut tetap berfungsi, termasuk kunci Admin API yang dibuat oleh orang tersebut. Untuk menghentikan kunci Admin API Enterprise, hapus kunci tersebut di bagian **Kunci** pada halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**).
+* **Kunci API:** Kunci tersebut tetap berfungsi, termasuk kunci Admin API yang dibuat oleh orang tersebut. Untuk menghentikan kunci Admin API Enterprise, hapus kunci tersebut di bagian **Kunci** pada halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**). Jika kunci tidak tercantum di sana, hapus kunci tersebut di [halaman Kunci API admin.claude.com](https://admin.claude.com/api-keys).
 * **Token OAuth untuk organisasi lain:** Untuk mengakhirinya, kirim permintaan di setiap organisasi dengan kunci organisasi tersebut. Orang tersebut memiliki `id` yang sama di setiap organisasi. Token OAuth yang diterbitkan untuk akun orang tersebut dan bukan untuk sebuah organisasi juga tetap berfungsi, dan permintaan ini tidak dapat mengakhirinya.
 * **Sesi cloud dan routine Claude Code:** Sesi yang berjalan di infrastruktur Anthropic atau di salah satu [lingkungan self-hosted](https://code.claude.com/docs/en/self-hosted-environments) Anda tetap berjalan. Pekerjaan yang sedang berlangsung saat Anda mengirim permintaan, atau yang dimulai segera setelahnya, dapat gagal, tetapi sesi tetap berlanjut. [Routine](https://code.claude.com/docs/en/routines) milik orang tersebut yang berjalan sesuai jadwal atau pada event GitHub tetap memulai sesi baru. Tindakan **Keluar dari semua perangkat** juga membiarkan hal-hal ini tetap berjalan.
 * **Komputer yang ditautkan ke Cowork:** Komputer tersebut tetap tertaut.
@@ -2699,7 +2699,7 @@ Tidak. [Mengeluarkan anggota dari sesi mereka](https://platform.claude.com/docs/
 
 Kunci tetap berfungsi. Kunci Admin API adalah milik organisasi, bukan milik pengguna individu, dan kunci yang dibuat di claude.ai tidak kedaluwarsa. Menghapus pembuatnya dari organisasi atau mencabut penyediaannya melalui penyedia identitas Anda mengakhiri akses mereka sendiri, tetapi tidak mengakhiri kunci yang mereka buat. Menurunkan peran mereka juga tidak mengubah kunci: setiap kunci tetap aktif dengan scope aslinya.
 
-Rahasia kunci tetap berfungsi bagi siapa pun yang memiliki salinannya. Saat Anda melakukan offboarding terhadap seseorang yang membuat kunci Admin API, buat kunci pengganti dan alihkan integrasi Anda ke kunci tersebut, seperti yang dijelaskan di [Mengganti kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#replace-an-admin-api-key). Kemudian hapus kunci lama di bagian **Kunci** pada halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**).
+Rahasia kunci tetap berfungsi bagi siapa pun yang memiliki salinannya. Saat Anda melakukan offboarding terhadap seseorang yang membuat kunci Admin API, buat kunci pengganti dan alihkan integrasi Anda ke kunci tersebut, seperti yang dijelaskan di [Mengganti kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#replace-an-admin-api-key). Kemudian hapus kunci lama di bagian **Kunci** pada halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**) atau di [halaman Kunci API admin.claude.com](https://admin.claude.com/api-keys).
 
 ## Lihat juga
 

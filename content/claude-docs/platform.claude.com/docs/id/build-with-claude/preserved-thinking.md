@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: ecae2562e43081aac136243ab904d18d0a5f517384b2919b0d42b485ca989b26
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: a1cd44c3baedc52b513c4f2a4a7e9e5fb00fd03c98971e2e48419b5c0d9508b0
 ---
 
 ---
@@ -51,6 +51,39 @@ Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/doc
 
 <Frame>
   ![Satu riwayat dikirim ke Claude Fable 5.1, Claude Opus 5.5, lalu Claude Fable 5.1: bloknya tidak disertakan sekali, lalu dibaca lagi](https://platform.claude.com/docs/id/images/preserved-thinking-switch-and-back.svg)
+
+  * Tiga permintaan
+    * Pada Claude Fable 5.1
+      * Pada Claude Fable 5.1
+        * pesan 1
+          * pemikiran 1, dibaca
+        * pesan 2
+          * pemikiran 2, baru
+    * Beralih ke Claude Opus 5.5
+      * Beralih ke Claude Opus 5.5
+        * pesan 1
+          * pemikiran 1, tidak dibaca
+        * pesan 2
+          * pemikiran 2, tidak dibaca
+        * pesan 3
+          * pemikiran 3, baru
+      * tidak dibaca, tanpa error
+    * Kembali ke Claude Fable 5.1
+      * Kembali ke Claude Fable 5.1
+        * pesan 1
+          * pemikiran 1, dibaca
+        * pesan 2
+          * pemikiran 2, dibaca
+        * pesan 3
+          * pemikiran 3, dibaca
+        * pesan 4
+          * pemikiran 4, baru
+      * dibaca lagi
+  * Keterangan
+    * pesan Anda
+    * pemikiran, dibaca
+    * baru pada giliran ini
+    * pemikiran, tidak dibaca
 </Frame>
 
 Claude Opus 5.5 tidak dapat membaca blok Claude Fable 5.1, sehingga API tidak menyertakannya dalam permintaan Claude Opus 5.5. Kembali ke Claude Fable 5.1, blok-blok tersebut dibaca lagi, karena API tidak pernah mengubah `messages` Anda. Saat beralih, penalaran hilang secara permanen hanya jika kode Anda menghapusnya. Jadi, jangan hapus pemikiran, dan jangan simpan riwayat terpisah untuk setiap model.

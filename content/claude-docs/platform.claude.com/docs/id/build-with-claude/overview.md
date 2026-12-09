@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/overview
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 1abb571d75970431365a6d91b2566fff70978e9d694559d30aad728544bf65c4
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 2be2605566d591d1c8428edcfccaad2779138a93ab4072bf16f715096c386252
 ---
 
 ---
@@ -135,4 +135,5 @@ Fitur-fitur Claude Platform yang berfungsi di seluruh API-nya. Halaman setiap fi
 | ↳ [Worker self-hosted siap pakai](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-workers) | Worker di CLI `ant` serta SDK Python, TypeScript, dan Go yang mengklaim sesi dari environment yang di-host sendiri dan menjalankan panggilan alatnya. |
 | [Penampil sesi](https://platform.claude.com/docs/id/managed-agents/session-observability) | Penampil sesi di Claude Console dan total penggunaan per sesi, untuk melihat apa yang dilakukan agen dan apa yang digunakannya. |
 | [Vault](https://platform.claude.com/docs/id/managed-agents/vaults) | Penyimpanan kredensial per pengguna untuk layanan pihak ketiga yang Anda daftarkan sekali dan rujuk berdasarkan ID saat membuat sesi. |
+| ↳ [Workload authorization grants](https://platform.claude.com/docs/id/managed-agents/workload-authorization-grants) | Short-lived signed grants that let an agent call an OAuth-protected MCP server as itself, with no secret for you to store. |
 | [Webhook](https://platform.claude.com/docs/id/managed-agents/webhooks) | Notifikasi ke endpoint HTTPS Anda saat terjadi peristiwa pada sumber daya Managed Agents Anda, seperti perubahan status sesi. |

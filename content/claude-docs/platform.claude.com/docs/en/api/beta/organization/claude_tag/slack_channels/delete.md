@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/delete
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 83c2bdf35a421186a0e690890c5e0fcbd21b34c12614501c6a43b8fffe56583e
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: aba592bbfadfd34ad7dc83923ac9ae4ed7a0b415d60ae49655afec00ae99f0f3
 ---
 
 ---
@@ -133,6 +133,8 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

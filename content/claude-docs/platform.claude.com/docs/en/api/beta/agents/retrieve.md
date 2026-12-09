@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/retrieve
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 4782c8a006545af39f8c37d87e09f5cfc142d98c0ec072fe00f2d418df69267f
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 1946e5e45580a0d37f6fb31ed8fde8bfd34347da10a6811468d1c9ffc84f032b
 ---
 
 ---
@@ -141,6 +141,8 @@ Get Agent
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

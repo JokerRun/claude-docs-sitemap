@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/cmek
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: d053e1d70cc178613cb596ae59b1828caaf13f85312f5cf163134987f211f87d
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 4f1c735cd6511e703c2d6adb11a0203bc02f2f2a5a152cc10efb2280b9ad2f8d
 ---
 
 ---
@@ -72,6 +72,7 @@ Which product you use decides what your key encrypts, what stays under Anthropic
 * If your key is deleted, Anthropic can’t recover the data it protects. Within about an hour of disabling your key, Anthropic can no longer decrypt that data. See [What each action does](https://platform.claude.com/docs/en/manage-claude/cmek-key-lifecycle#what-each-action-does).
 * On Claude Platform, a workspace with a key [must retain data](https://platform.claude.com/docs/en/manage-claude/cmek-data-retention#data-retention).
 * When Anthropic approves your whole organization for CMEK, it also enables [Access Transparency](https://platform.claude.com/docs/en/manage-claude/access-transparency#access-transparency-with-customer-managed-keys) for that organization. On Claude Platform or Claude Models on Google Cloud (Anthropic managed), if you got access through [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) or Enterprise Data Controls, attaching your first key turns on Access Transparency instead, unless it’s already on. Organizations with Access Transparency can’t call the Claude API directly from a browser.
+* On Claude Platform on AWS, with access through Enterprise Frontier Safeguards, attaching a key to a workspace turns on Access Transparency for that workspace only.
 
 ## Who can use CMEK
 

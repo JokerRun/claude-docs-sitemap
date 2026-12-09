@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/compliance_settings/retrieve
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 90a8592537cf70d6e183bf63ab2b8fce93e78d4860a767182a1a7f2423658102
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 036eef2bf001ff2725c2ac1b27f31cac769e5c62be604a8aacb7372f7300d015
 ---
 
 ---
@@ -132,6 +132,8 @@ organization reads the state inherited from the parent's configuration.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

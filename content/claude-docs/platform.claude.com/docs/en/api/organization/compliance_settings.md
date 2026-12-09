@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/compliance_settings
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 84816ed826b85539f6a38f163b3f437e7fca43fb2ecd94ca7587834ddfef218e
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: dbbbfcb6d7c70e0578ad8bc56c8e1a931b23d31213ef15996eb942eb70719f36
 ---
 
 ---
@@ -88,13 +88,12 @@ activity feed returns them once it is enabled again. `state` reflects
 whether the Compliance API is enabled.
 
 A request that sets `state` to its current value succeeds and leaves the
-resource unchanged. A `disabled` request stays in effect until a later
-`enabled` request or the organization's next provisioning action that
-enables Access Transparency: enabling Access Transparency also enables
-the Compliance API, which serves its activity events, so such
-provisioning (including re-runs) re-enables the Compliance API even
-after a `disabled` request. Automated provisioning never disables
-compliance settings.
+resource unchanged. Automated provisioning never disables compliance
+settings.
+
+A `disabled` request that would turn the Compliance API off can be refused
+with a 400 error (`error_code` `compliance_api_in_use`) if the organization
+has a feature that requires it. The error message says which feature.
 
 ### Headers
 
@@ -148,6 +147,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 Each code below is the value of `error.details.error_code` in the response body.
 
+- `compliance_api_in_use` (HTTP status 400)
+
+  The Compliance API can't be disabled because the organization has a feature that requires it. The error message says which feature. For help, contact Anthropic support.
+
 - `sandbox_egress_restricted` (HTTP status 403)
 
   The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
@@ -178,6 +181,12 @@ curl https://api.anthropic.com/v1/organizations/compliance_settings \
 ```
 
 ## Domain types
+
+### Compliance API In Use Error Details
+
+- `ComplianceAPIInUseErrorDetails object`
+
+  - `error_code: "compliance_api_in_use"`
 
 ### Compliance Settings State
 
@@ -258,3 +267,17 @@ curl https://api.anthropic.com/v1/organizations/compliance_settings \
       - `type: "disabled"`
 
         default: disabled
+
+## Errors
+
+### compliance_api_in_use
+
+HTTP status 400
+
+- `error_code: "compliance_api_in_use"`
+
+  The Compliance API can't be disabled because the organization has a feature that requires it. The error message says which feature. For help, contact Anthropic support.
+
+  - `details: ComplianceAPIInUseErrorDetails`
+
+    - `error_code: "compliance_api_in_use"`

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/pause
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 174e5b02b912e58209b6149ec14aa8dabd6b4c1b4298ed136fc32e2360fc341c
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 89d638167d784e0e82991c71afa461a9799f7df52f63e03b1f99dc6f6ab6c02f
 ---
 
 ---
@@ -133,6 +133,8 @@ Pause Deployment
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

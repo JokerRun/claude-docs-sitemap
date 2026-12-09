@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/list
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 51cc7afc016e785c2d2f1fc44544013e34aba74d8f40d11bdbfc0b0ee4717123
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 1a931743662975c7cc6d8c4bb8347e300692012d628663f30e46be9bb7debf13
 ---
 
 ---
@@ -145,6 +145,8 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

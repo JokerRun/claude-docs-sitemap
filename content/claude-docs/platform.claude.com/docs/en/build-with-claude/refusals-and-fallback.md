@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 665681b30f0427af13259c228142900707c251ad7493db9ab28facbd90157fd4
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: fa7d99d754f936f2b9bedf8b772a3ec4263ad3902e53c1ac53c8d834b66c66b2
 ---
 
 ---
@@ -209,7 +209,7 @@ The `stop_details` object explains the decline:
 
 | `category` | What it means | Billed before any output |
 | ----- | ----- | ----- |
-| `"cyber"` | The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category. | No |
+| `"cyber"` | The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.<br /><br />For Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5, this category can also cover research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes. Benign math work can also trigger it. The [Cyber Verification Program](https://support.claude.com/en/articles/14604842) doesn’t lift these cryptography refusals. | No |
 | `"bio"` | The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category. | Yes |
 | `"frontier_llm"` | The request could help with the development of competing AI models, which is restricted under [Anthropic’s commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category. | Yes |
 | `"reasoning_extraction"` | The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking). See [Keep reasoning in thinking blocks](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks). | Yes |

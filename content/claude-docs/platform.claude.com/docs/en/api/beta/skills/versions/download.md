@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/versions/download
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: f38d627f37ba878cb6edfad79b6e140b689a822b63ef4bc338eddea87fff35a0
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 0de057f1652d7a229d010d59fe4d391046fd78cb4e4dcb61d217f9ff8090d05e
 ---
 
 ---
@@ -141,6 +141,8 @@ Download a skill version's content as a zip archive.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/workspaces/add
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 04a9564e5458dba8d8187c023ea9b1ec55220869f87bf7ae7261222689e90211
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 2a24eaed82bcd35acf501d73583e3abe00d3c5c9aa59032b92ff2479463ac8fc
 ---
 
 ---
@@ -144,6 +144,8 @@ other scopes require a Console session.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

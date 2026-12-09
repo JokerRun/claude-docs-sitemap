@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 606b20849b99ea2a5933ca9a7d0f9ce5c743de9c78d96842013e9737b0ccdd1c
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 85753801072a2a640416ee9551a36c7b850fcdb16b8124d3415b9ec36b57992a
 ---
 
 ---
@@ -48,6 +48,24 @@ Sejak saat itu, blok tersebut menggantikan pesan-pesan yang dirangkumnya. Blok i
 
 <Frame>
   ![Permintaan compaction dengan empat pesan mengembalikan satu blok compaction, tanpa balasan; permintaan berikutnya dibuka dengan blok tersebut sebagai pengganti pesan-pesan itu](https://platform.claude.com/docs/id/images/compaction-on-demand-swap.svg)
+
+  * Dua permintaan dan respons di antaranya
+    * Permintaan compaction
+      * empat pesan
+      * Pesan-pesan permintaan compaction
+        * user 1
+        * asst 1
+        * user 2
+        * asst 2
+    * Respons
+      * satu blok, tanpa balasan
+      * Isi respons
+        * blok compaction
+    * Permintaan berikutnya
+      * blok di urutan pertama
+      * Isi permintaan berikutnya
+        * blok compaction
+        * user 3
 </Frame>
 
 ## Meminta ringkasan

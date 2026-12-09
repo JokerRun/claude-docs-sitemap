@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/vaults
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 37c1727813df06d4d023a5310cebba8f3a1dda56579b2a69562f4e2ffa38b18f
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 3de24e786fd6eda805708df8229a093fbf3308659a14c7c9c782762167d6f2d2
 ---
 
 ---
@@ -170,7 +170,7 @@ Responsnya adalah catatan vault lengkap:
 
 Dua kategori kredensial didukung:
 
-* **Kredensial MCP** (`mcp_oauth`, `static_bearer`): setiap kredensial dikunci berdasarkan `mcp_server_url` (java: `mcpServerUrl`; php: `mcpServerURL`; csharp: `McpServerUrl`; go: `MCPServerURL`). Saat agen terhubung ke server di URL tersebut pada runtime sesi, token diinjeksikan secara otomatis.
+* **Kredensial MCP** (`mcp_oauth`, `static_bearer`, `wag`): setiap kredensial dikunci berdasarkan `mcp_server_url` (java: `mcpServerUrl`; php: `mcpServerURL`; csharp: `McpServerUrl`; go: `MCPServerURL`). Saat agen terhubung ke server di URL tersebut pada runtime sesi, token diinjeksikan secara otomatis. Dengan `wag`, Anda tidak menyimpan token, dan agen memanggil server yang dilindungi OAuth sebagai dirinya sendiri, bukan sebagai pengguna. Untuk menyiapkannya, lihat [Workload authorization grant](https://platform.claude.com/docs/id/managed-agents/workload-authorization-grants).
 * **Variabel lingkungan** (`environment_variable`): setiap kredensial dikunci berdasarkan `secret_name` (java, php: `secretName`; csharp, go: `SecretName`) (nama variabel lingkungan) dan disimpan di sandbox sebagai placeholder buram (opaque placeholder). Saat agen memulai permintaan keluar, placeholder buram tersebut diganti dengan rahasia sebenarnya pada saat egress. Agen tidak pernah melihat nilai rahasia. Gunakan ini untuk layanan apa pun yang melakukan autentikasi melalui variabel lingkungan, seperti CLI, SDK, atau panggilan API langsung.
 
 Nilai kredensial sebenarnya yang Anda berikan (`token` (csharp, go: `Token`), `access_token` (java, php: `accessToken`; csharp, go: `AccessToken`), `refresh_token` (java, php: `refreshToken`; csharp, go: `RefreshToken`), `client_secret` (java, php: `clientSecret`; csharp, go: `ClientSecret`), `secret_value` (java, php: `secretValue`; csharp, go: `SecretValue`)) diperlakukan sebagai field sensitif yang hanya dapat ditulis (write-only) dan tidak pernah dikembalikan dalam respons API.

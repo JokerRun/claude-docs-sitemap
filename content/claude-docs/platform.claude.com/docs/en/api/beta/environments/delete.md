@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/delete
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 1a2368f219336341135144bacbff9d65ff940fafc8e9d4a83a9d5703c1a89d2c
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 559e59a3046d79788116e3d5c6a212622de20f2f35e393dd872d7798d1e0a318
 ---
 
 ---
@@ -131,6 +131,8 @@ Delete an environment by ID. Returns a confirmation of the deletion.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

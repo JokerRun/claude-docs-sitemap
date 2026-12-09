@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/versions/delete
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 644acb2a17bd9a24c48f84565c73ec4bcfd1c2b8f399562abe2012526d4193c1
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 326e2cb2aa3c7056ab8cb17a4230c106a632522a252a93638b73bbdf66e50be9
 ---
 
 ---
@@ -141,6 +141,8 @@ Delete Skill Version
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

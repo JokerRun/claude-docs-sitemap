@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/targets/create
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 54586c667d1575e5240466b5931e1171389d17f9eb6ebbb5862bb20861825112
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 545b350b9b9dd45efac87a4c2cb36b6d9b9dd183f6258f92125c45166b991dd5
 ---
 
 ---
@@ -133,6 +133,8 @@ Attach a Bundle to a Slack channel or a Slack workspace. A Bundle attached to a 
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

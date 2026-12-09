@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/activate
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: bb01c495fa719752e2693f8cf8d565e855109c0153d1a527d4bc2d96cce0a6b0
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 5a56aebddeba32b4aaf61dea9036946d24e495f4f05ce0c645a294d942914d9b
 ---
 
 ---
@@ -135,6 +135,8 @@ check.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -363,7 +365,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 - `authorization_check_unavailable` (HTTP status 503)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 ## Example
 

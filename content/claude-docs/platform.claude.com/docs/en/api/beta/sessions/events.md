@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/events
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 6e7c63080bcd4a65f2600f3a7df0715e6a7c25b1b1c28f78f8f1f61b1ebc6c21
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 260799dfe5dfcf6c1d280f2e614d2f286e32eccbcdd74a049c7e14da39dd465f
 ---
 
 ---
@@ -261,6 +261,8 @@ List Events
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -3455,6 +3457,8 @@ Send Events
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"platform-efs-attestation-2026-11-05"`
+
   - `"user-profiles-billing-2026-10-01"`
 
   - `"message-batches-2024-09-24"`
@@ -4487,6 +4491,8 @@ Stream Events
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/overview
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 76bf23b85fec77f7d543cc3d2eb5c89e4c6065c71d4b250ded096c2841952eba
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: ef26a8d76cc85839cfec87d863f00c3561a893b5e38fe6b3a421b0fba32c40bd
 ---
 
 ---
@@ -135,4 +135,5 @@ Features of the Claude Platform that work across its APIs. Each feature’s page
 | ↳ [Prebuilt self-hosted workers](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers) | Workers in the `ant` CLI and the Python, TypeScript, and Go SDKs that claim sessions from a self-hosted environment and run their tool calls. |
 | [Session viewer](https://platform.claude.com/docs/en/managed-agents/session-observability) | A session viewer in the Claude Console and per-session usage totals, to see what an agent did and what it used. |
 | [Vaults](https://platform.claude.com/docs/en/managed-agents/vaults) | Stores of per-user credentials for third-party services that you register once and reference by ID when you create a session. |
+| ↳ [Workload authorization grants](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants) | Short-lived signed grants that let an agent call an OAuth-protected MCP server as itself, with no secret for you to store. |
 | [Webhooks](https://platform.claude.com/docs/en/managed-agents/webhooks) | Notifications to your HTTPS endpoint when events happen in your Managed Agents resources, such as a change in a session’s status. |

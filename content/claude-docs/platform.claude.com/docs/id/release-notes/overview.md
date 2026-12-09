@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/release-notes/overview
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 8b2842eafac78ce24b39c4cdbaa50863e14ad765130d33ab108d17197f3e8e9e
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: daf0852a4340edfd39596f0f75e5dbf0b3ff252d601772c9833bfbfe5142df99
 ---
 
 ---
@@ -18,6 +18,12 @@ Catatan rilis Claude Platform mencantumkan perubahan pada Claude API, SDK klien,
 
   Untuk pembaruan Claude Code, lihat [CHANGELOG.md lengkap](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) di repositori `claude-code`.
 </Tip>
+
+### 8 Desember 2026
+
+* [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management) telah keluar dari beta. Setelah organisasi induk Anda terdaftar dan mencakup organisasi Claude Enterprise, Anda dapat membuat kunci Admin API di admin.claude.com yang berfungsi di semua organisasinya. Kunci Admin API baru dari claude.ai dan Claude Console mencakup satu organisasi. Kunci yang sudah ada tetap mempertahankan aksesnya. Lihat [Kunci di bawah Centralized Management](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#keys-under-centralized-management).
+* Kunci Compliance API yang dibatasi pada satu organisasi kini dapat membaca lebih banyak isi [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed). Kunci tersebut mengembalikan aktivitas masuk, keluar, dan perubahan pada pengaturan keamanan organisasi induk. Perubahan ini diterapkan ke organisasi induk secara bertahap. Kunci untuk organisasi induk mengembalikan aktivitas yang sama seperti sebelumnya. Sebuah halaman dapat berisi aktivitas yang lebih sedikit dari `limit`, jadi teruslah melakukan paging hingga `has_more` bernilai `false`. Lihat [Aktivitas yang disalin ke setiap organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed#activities-copied-to-each-organization).
+* Kami telah meluncurkan [workload authorization grant](https://platform.claude.com/docs/id/managed-agents/workload-authorization-grants) dalam versi beta untuk Claude Managed Agents di Claude API, sebagai bagian dari identitas agen. Sebuah agen dapat memanggil server MCP yang dilindungi OAuth sebagai dirinya sendiri, tanpa rahasia yang perlu Anda simpan. Untuk menggunakannya, [minta akses](https://claude.com/form/workload-authorization-grants).
 
 ### 4 Desember 2026
 
@@ -217,6 +223,7 @@ Catatan rilis Claude Platform mencantumkan perubahan pada Claude API, SDK klien,
 * Kami telah meluncurkan **Claude Sonnet 5.5** (`claude-sonnet-5-5`). Model ini tersedia di Claude API, [Claude di Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), dan [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry). Untuk jendela konteks, batas output, dan harganya, lihat [halaman model Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview).
 * Kode yang ditulis untuk Claude Sonnet 5 dapat rusak pada Claude Sonnet 5.5 dalam lima cara. Untuk menonaktifkan pemikiran di awal, kirimkan `thinking: {"type": "between_tools"}` alih-alih `"disabled"`, pada effort `high` atau lebih rendah. Penggunaan alat paksa (`tool_choice` dengan tipe `any` dan `tool`) mengembalikan error 400. Blok pemikiran terikat pada model dan percakapan. Di Claude API dan Google Cloud, alat penggunaan komputer `computer_20251124` yang lebih lama tidak diterima. Alat advisor menolak Claude Opus 4.8, Claude Opus 4.7, dan Claude Sonnet 5 sebagai advisor. Lihat [Yang baru di Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/whats-new-sonnet-5-5) untuk setiap perubahan dan [panduan migrasi Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide) untuk contoh permintaan sebelum dan sesudah. Untuk pola prompting khusus model, lihat [Prompting untuk Claude Sonnet 5.5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5).
 * Blok pemikiran yang dihasilkan Claude Sonnet 5.5 hanya berfungsi di akun yang menghasilkannya, atau di akun yang terhubung dengannya. Ketika akun lain mengirim salah satu blok ini, API membuang blok tersebut sebelum model melihatnya, dan permintaan berhasil. Blok dari model sebelumnya tidak terpengaruh. Lihat [Blok pemikiran tetap berada di akun yang menghasilkannya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#account-bound-thinking).
+* Activity Feed pada [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) kini mencatat `system_actor` pada aktivitas memori dari migrasi massal yang dilakukan Anthropic dari [pengalaman memori lama (legacy memory experience)](https://support.claude.com/en/articles/11817273). Nilai `service` milik aktor tersebut adalah `memory-migration`. Sebelumnya, aktivitas memori ini memiliki `user_actor` untuk pengguna yang memiliki memori tersebut. Perubahan ini tidak memberi label ulang pada aktivitas yang sudah tercatat. Lihat [Memahami objek Activity](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed#understand-the-activity-object).
 
 ### 24 September 2026
 

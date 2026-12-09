@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/list
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: ee97fa288354a1a0b877da8c344c092ec9451f94b0663baff5f904a1e7c7af66
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 9f7a745c9107ac04d0258c36f3efe4dc7631750ba4db96d15b51e611bc6880a7
 ---
 
 ---
@@ -119,6 +119,10 @@ returned.
 
     - `"other"`
 
+  - `name: string or null`
+
+    The Artifact's current title, or null if none is recorded. Unlike `versions[].name`, it never falls back to a version identifier. It holds the title even when `versions` is empty, which is the case for a Claude Doc or a Claude Sheet. If nobody has named the Artifact, it can be a default title. It can differ from the title of the version that `published_version_id` names, and a Doc's title can differ from the first heading in its export.
+
   - `organization_uuid: string`
 
     Organization UUID this Artifact belongs to
@@ -203,6 +207,7 @@ curl https://api.anthropic.com/v1/compliance/apps/code/artifacts \
     {
       "id": "cart_01Tu9VwXyZaBcDeFgHiJkLmN",
       "artifact_type": "code",
+      "name": "Team dashboard",
       "organization_uuid": "a1b2c3d4-e5f6-4789-a012-3456789abcde",
       "owner_user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
       "published_version_id": "1741803761-9f3a",

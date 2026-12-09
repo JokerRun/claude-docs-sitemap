@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/certificates/list
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 38af001d696b897389cfe2957f728fbc5cd68e0689d72a996c64f9551e41dc6a
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 5e50939762a371d6444fdd264b4cda9fbd823287e9b0c56799c915f2c34e9fe2
 ---
 
 ---
@@ -151,6 +151,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

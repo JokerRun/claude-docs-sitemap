@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/create
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: fb267e1380f096862f9899f6c8fe39e79e0dbe4c2c46effd1ccdd532464e566b
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: e5babe53b09b048dbd6f298a4b706b2ee69a762a3a2d78368e858b9820192297
 ---
 
 ---
@@ -143,6 +143,8 @@ manage rules whose `oauth_scope` is `workspace:developer` or
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

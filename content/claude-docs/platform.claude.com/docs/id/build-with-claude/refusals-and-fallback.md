@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 3bd8518f6bad3c2163ee78010bcba32f0b072673887a102ae20633786dedc046
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 4682bca2fa1ebdcd17e2ac33e37e670f30338fd05ab84397f50bd24c907e84c6
 ---
 
 ---
@@ -209,7 +209,7 @@ Objek `stop_details` menjelaskan penolakan tersebut:
 
 | `category` | Artinya | Ditagih sebelum ada output |
 | ----- | ----- | ----- |
-| `"cyber"` | Permintaan dapat memungkinkan bahaya siber, seperti pengembangan malware atau exploit. Pekerjaan keamanan siber yang tidak berbahaya juga dapat memicu kategori ini. | Tidak |
+| `"cyber"` | Permintaan dapat memungkinkan bahaya siber, seperti pengembangan malware atau exploit. Pekerjaan keamanan siber yang tidak berbahaya juga dapat memicu kategori ini.<br /><br />Untuk Claude Fable 5.2, Claude Mythos 5.2, dan Claude Opus 5.5, kategori ini juga dapat mencakup riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang sudah usang. Pekerjaan matematika yang tidak berbahaya juga dapat memicunya. [Cyber Verification Program](https://support.claude.com/en/articles/14604842) tidak mencabut penolakan kriptografi ini. | Tidak |
 | `"bio"` | Permintaan dapat memungkinkan bahaya biologis, seperti metode laboratorium yang berbahaya. Pekerjaan ilmu hayati yang bermanfaat juga dapat memicu kategori ini. | Ya |
 | `"frontier_llm"` | Permintaan dapat membantu pengembangan model AI pesaing, yang dibatasi berdasarkan [ketentuan komersial Anthropic](https://www.anthropic.com/legal/commercial-terms). Pekerjaan machine learning yang tidak berbahaya juga dapat memicu kategori ini. | Ya |
 | `"reasoning_extraction"` | Permintaan meminta model untuk mereproduksi penalaran internalnya dalam teks respons. Untuk mendapatkan penalaran dalam bentuk terstruktur, gunakan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking). Lihat [Simpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks). | Ya |

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: ab2bead99d9bc5e987c380fdc73193e78b231a01fa6b0107b2f548d48070afbe
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: ad34d20bbedcbb282dc3fbacba8375f035a483c478749b9f4ab57f0a52010613
 ---
 
 ---
@@ -644,6 +644,7 @@ The following capabilities are not currently available on Claude Platform on AWS
 * **OpenAI-compatible API endpoints:** Not available on Claude Platform on AWS.
 * **MCP tunnels:** Only MCP servers exposed over the public internet are supported.
 * **Linked billing (beta):** [Linked billing](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing) is not available on Claude Platform on AWS.
+* **Workload authorization grants (beta):** [Workload authorization grants](https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants) are not available on Claude Platform on AWS.
 
 ## Data residency
 

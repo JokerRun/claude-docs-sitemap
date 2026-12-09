@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 8e17bc03134f6aca8a877fd4359891d2be1784fa1de7cfedd08870148db6c241
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 3e33c11cbe2d894dae53cc76801849f81dcd0e9c538cca4431a1383d15abba6d
 ---
 
 ---
@@ -121,7 +121,7 @@ Jika Compliance API diaktifkan, scope ini membaca chat, file, proyek, artifact, 
 
 ## Scope yang bekerja bersama atau memiliki batasan
 
-* **Scope dari beberapa API:** Satu kunci dapat memiliki scope dari beberapa API, seperti `read:analytics` dan `read:spend_limits`. Kunci yang disetel ke **Semua organisasi** hanya dapat memiliki scope Compliance API, grup, dan audit. Lihat [Akses kunci](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#key-access) di halaman Kunci dan token Admin API.
+* **Scope dari beberapa API:** Satu kunci dapat memiliki scope dari beberapa API, seperti `read:analytics` dan `read:spend_limits`.
 * **Scope tulis dan hapus:** Scope tulis dan hapus di halaman ini tidak mencakup endpoint baca. Untuk juga memanggil endpoint tersebut, pilih juga scope baca, seperti `read:plugins` bersama `write:plugins`.
 * **Peran `managed`:** Untuk menetapkan [peran `managed`](https://platform.claude.com/docs/id/manage-claude/user-management#organization-roles) pada perubahan peran atau undangan, pilih `write:members` dan `write:rbac_groups`. Pasangan yang sama juga menetapkan grup pada undangan.
 * **Atestasi Security posture:** Dengan `read:org_audit` atau dengan `read:compliance_user_data` dan `read:compliance_org_data` sekaligus, kunci juga dapat membaca siapa yang membuat [atestasi Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#who-attested-and-comments) jika endpoint mengembalikannya untuk organisasi tersebut.
@@ -130,6 +130,6 @@ Jika Compliance API diaktifkan, scope ini membaca chat, file, proyek, artifact, 
 
 Sebagian besar scope hanya berlaku pada organisasi tempat Anda membuat kunci. Organisasi Claude Enterprise biasanya berada di bawah [organisasi induk](https://platform.claude.com/docs/id/manage-claude/administering-claude#which-organization-you-have), yang dapat menaungi beberapa organisasi tertaut. Kunci dengan scope Compliance API, grup, atau audit dapat menjangkau lebih jauh:
 
-* **Scope Compliance API:** Scope ini menjangkau semua organisasi tertaut saat Anda memilih **Semua organisasi**, jika formulir kunci menawarkannya. Halaman Kunci dan token Admin API menjelaskan [Akses kunci](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#key-access).
+* **Scope Compliance API:** Pada kunci baru, scope ini menjangkau semua organisasi tertaut hanya jika Anda membuatnya di admin.claude.com. Lihat [Kunci di bawah Centralized Management](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#keys-under-centralized-management).
 * **Scope grup (`read:rbac_groups` dan `write:rbac_groups`):** Scope ini berlaku pada grup. Grup dimiliki oleh organisasi induk, dan organisasi-organisasi tertautnya berbagi grup tersebut. Untuk mengetahui kunci mana yang dapat memiliki scope ini, lihat [Grup dan peran](https://platform.claude.com/docs/id/manage-claude/user-management#groups-and-roles) di halaman Manajemen pengguna.
-* **Scope audit (`read:org_audit`):** Hanya pemilik utama yang dapat membuat kunci dengan scope ini. Bergantung pada organisasi induknya, kunci tersebut menjangkau semua organisasi tertaut atau organisasi tempat Anda membuatnya, dan formulir kunci menunjukkan yang mana. Kunci yang menjangkau semua organisasi tertaut dapat membaca Compliance API dari setiap organisasi tertaut dan Plugins API dari organisasi mana pun yang memiliki akses ke Plugins API. Lihat [Membaca organisasi lain di bawah induk yang sama](https://platform.claude.com/docs/id/manage-claude/plugins-api#reading-another-organization-under-the-same-parent) di halaman Plugins API.
+* **Scope audit (`read:org_audit`):** Hanya pemilik utama yang dapat membuat kunci dengan scope ini. Kunci baru hanya menjangkau organisasi tempat Anda membuatnya. Kunci yang menjangkau semua organisasi tertaut dapat membaca Compliance API dari setiap organisasi tertaut dan Plugins API dari organisasi mana pun yang memiliki akses ke Plugins API. Lihat [Membaca organisasi lain di bawah induk yang sama](https://platform.claude.com/docs/id/manage-claude/plugins-api#reading-another-organization-under-the-same-parent) di halaman Plugins API.

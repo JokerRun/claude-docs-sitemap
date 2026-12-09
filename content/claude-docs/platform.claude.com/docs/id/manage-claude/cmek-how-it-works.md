@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-how-it-works
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: f2db018c0fc2f08b3e1cf95d9d224bdbab80a61ad0d85182feda4a0025a4aa9b
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 139e4c1720a4fd7be6ae74f1f3dd2f69b65ef4097112a97150a8e53e56fa3369
 ---
 
 ---
@@ -19,6 +19,23 @@ Kunci data berpindah antara Anthropic dan cloud Anda. Kunci Anda tidak pernah me
 
 <Frame>
   ![Kunci Anda tetap berada di KMS cloud Anda dan membungkus kunci data milik Anthropic, yang mengenkripsi data Anda. Cloud Anda dapat mencatat setiap panggilan.](https://platform.claude.com/docs/id/images/cmek/key-wrapping.svg)
+
+  * Di mana setiap bagian berada
+    * Cloud Anda
+      * Di cloud Anda
+        * Kunci milik Anda di KMS Anda
+        * Log audit
+    * Anthropic
+      * Di Anthropic
+        * Kunci data
+        * Data Anda yang disimpan
+  * Apa yang berpindah di antaranya
+    * membungkus dan membuka bungkus
+      * Dari kunci milik Anda ke kunci data
+    * mengenkripsi dan mendekripsi
+      * Dari kunci data ke data Anda yang disimpan
+    * panggilan dapat dicatat
+      * Dari kunci milik Anda ke log audit
 </Frame>
 
 Anthropic tidak menyimpan salinan kunci Anda. Lihat [Apa yang dilakukan setiap tindakan](https://platform.claude.com/docs/id/manage-claude/cmek-key-lifecycle#what-each-action-does).

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/retrieve
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: e2bf6d5f9bc59fe6b235b6a1020b0be6185b8ef352c08ad813c2aa64eb33dd28
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 6f780e46cea3f407d1a81dd79436e437b154815a067ba643476ecc517420d789
 ---
 
 ---
@@ -133,6 +133,8 @@ Get Workspace
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

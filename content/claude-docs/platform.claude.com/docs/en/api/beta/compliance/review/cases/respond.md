@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance/review/cases/respond
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 46cbc37e367039e2f4e357aef4b1e985c687735b1b4df59d05669ac01379bb6c
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: f954906c97cdf2b5642f9f1ee5e9acd95fa24c0aa9bf9900f11948233fe99dfc
 ---
 
 ---
@@ -139,6 +139,8 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -310,7 +312,7 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
 
     - `type: string`
 
-      The kind of action. New values can appear, so accept a value that you don't know.
+      The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
 
   - `organization_id: string`
 

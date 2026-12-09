@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/threads/events/stream
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: f1dde50116a95dd4f7a35fd0e74ddd20eb2bac59d50fb97cf9b11df3caa4df8c
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 206f1179896cf89a7e135b2758b92121f91a120339a761785bbdd81495da6188
 ---
 
 ---
@@ -143,6 +143,8 @@ Stream Session Thread Events
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

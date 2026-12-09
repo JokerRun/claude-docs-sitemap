@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/agent-skills/overview
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: f25b4be1f98b8810240ae23e460de3c927f510eb9378f8945eb5be613f8b97b8
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: f6f5a5ce89272ec0ddcd31dc0741191a6aeda72f1399174d65aeb63818f21ccc
 ---
 
 ---
@@ -154,6 +154,58 @@ Skills berjalan di lingkungan eksekusi kode tempat Claude memiliki akses sistem 
 
 <Frame>
   ![Arsitektur Agent Skills, menunjukkan bagaimana Skills terintegrasi dengan konfigurasi agen dan mesin virtual](https://platform.claude.com/docs/id/images/agent-skills-architecture.svg)
+
+  * Agen + Skills + Komputer
+  * Konfigurasi agen
+    * Prompt sistem inti
+    * Skills terpasang
+      * bigquery
+      * docx
+      * nda-review
+      * pdf
+      * pptx
+      * dan lainnya
+      * xlsx
+    * Server MCP terpasang
+      * Server MCP 1
+      * Server MCP 2
+      * Server MCP 3
+    * Server MCP terpasang terhubung ke server MCP jarak jauh
+  * Server MCP jarak jauh (di tempat lain di internet)
+    * Server MCP 1
+    * Server MCP 2
+    * Server MCP 3
+  * gunakan komputer
+  * Dari konfigurasi agen ke mesin virtual agen
+  * Mesin virtual agen
+    * Bash
+    * Python
+    * Nodejs
+    * Isi direktori Skill berada di sistem file komputer agen
+      * Menjelaskan direktori Skill berikut
+      * Sistem file
+        * skills/bigquery/
+          * Isi skills/bigquery/
+            * SKILL.md
+            * datasources.md
+            * rules.md
+        * skills/docx/
+          * Isi skills/docx/
+            * SKILL.md
+            * ooxml/
+              * Isi skills/docx/ooxml/
+                * spec.md
+                * editing.md
+        * skills/nda-review/
+          * Isi skills/nda-review/
+            * SKILL.md
+        * skills/pdf/
+          * Isi skills/pdf/
+            * SKILL.md
+            * forms.md
+            * reference.md
+            * extract\_fields.py
+        * dan lainnya
 </Frame>
 
 **Cara Claude mengakses konten Skill:**
@@ -178,6 +230,35 @@ Berikut cara Claude memuat dan menggunakan Skill kustom `pdf-processing` dari co
 
 <Frame>
   ![Skills dimuat ke dalam context window (jendela konteks): pemuatan bertahap metadata dan konten Skill](https://platform.claude.com/docs/id/images/agent-skills-context-window.svg)
+
+  * Skills dan jendela konteks
+  * Jendela konteks, dari atas ke bawah
+    * Prompt sistem
+      * \<...contents of the agent’s core system prompt...>
+      * Cuplikan singkat dari setiap Skill ditambahkan ke prompt sistem
+        * Menjelaskan cuplikan Skill berikutnya
+        * Skills
+          * bigquery
+          * docx
+          * nda-review
+          * pdf
+          * pptx
+          * dan lainnya
+          * xlsx
+    * Percakapan, secara berurutan
+      * Pesan awal dari pengguna
+        * Menjelaskan pesan berikutnya
+        * User: Fill out this PDF based on what you know about me
+        * Attached: /mnt/uploads/order\_form.pdf
+      * Claude memutuskan untuk “memicu” Skill PDF dengan membacanya
+        * Menjelaskan pesan berikutnya
+        * Claude: Certainly! I’ll use the PDF Skill to help
+        * Tool use: Bash (”cat /mnt/skills/pdf/SKILL.md”)
+      * Tool result: \{stdout: “...contents of the SKILL.md file...”}
+      * Claude memutuskan untuk mengikuti referensi dari SKILL.md ke file forms.md
+        * Menjelaskan penggunaan alat berikutnya
+        * Tool use: Bash (”cat /mnt/skills/pdf/forms.md”)
+      * Tool result: \{stdout: “...contents of the forms.md file...”}
 </Frame>
 
 ## Di mana Skills bekerja

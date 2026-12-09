@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/providers/google/projects/data_controls/update
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: b90b6a2b221973023444b4e8a8de342a3040b5ae250af21c79778c958ceb52b0
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: d9c38c22973abda146a449ca7cc20291ca36e9dc0914636f71b005abc4271cc2
 ---
 
 ---
@@ -137,6 +137,8 @@ Your organization must have proved that it owns the project. Only one organizati
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 
@@ -698,7 +700,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 - `authorization_check_unavailable` (HTTP status 503)
 
-  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry after the `Retry-After` delay.
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
 ## Example
 

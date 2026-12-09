@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-faq
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 89e94b58e49be3a43bd1d381130065d3110a277efd3589920d34d439b8fcd62a
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 61d88b7f81a3193e38891e60740d54abb3352ff7213330e647ba79cf7fcad5bd
 ---
 
 ---
@@ -19,7 +19,7 @@ description: Jawaban atas pertanyaan umum tentang akses, cakupan (scope), retens
 
 <AccordionGroup>
   <Accordion title="Siapa yang dapat mengaktifkan Compliance API?">
-    Untuk organisasi Claude Enterprise, pemilik utama mengaktifkan Compliance API di [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access), dan pengaktifan tersebut diteruskan dari organisasi induk ke setiap organisasi yang tertaut. Untuk organisasi Claude Console mandiri yang memenuhi syarat (organisasi tanpa organisasi induk), admin organisasi mengaktifkannya di halaman [Kepatuhan](https://platform.claude.com/data-controls/compliance) (`platform.claude.com/data-controls/compliance`) di Claude Console. Organisasi Claude Console yang tertaut ke organisasi induk tidak mengaktifkan Compliance API sendiri; Compliance API diaktifkan dari organisasi induk. Lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) untuk langkah-langkahnya.
+    Untuk organisasi Claude Enterprise, pemilik utama mengaktifkan Compliance API di [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access), dan pengaktifan tersebut diteruskan dari organisasi induk ke setiap organisasi yang tertaut. Untuk organisasi Claude Console mandiri yang memenuhi syarat (organisasi tanpa organisasi induk), admin organisasi mengaktifkannya di halaman [Kepatuhan](https://platform.claude.com/data-controls/compliance) (`platform.claude.com/data-controls/compliance`) di Claude Console. Organisasi Claude Console yang tertaut ke organisasi induk tidak mengaktifkan Compliance API sendiri; Compliance API diaktifkan dari organisasi induk. Di bawah [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management), pemilik organisasi induk mengaktifkannya di admin.claude.com sebagai gantinya. Lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) untuk langkah-langkahnya.
   </Accordion>
 
   <Accordion title="Dapatkah saya menonaktifkan Compliance API setelah mengaktifkannya di Claude Console?">
@@ -39,7 +39,7 @@ description: Jawaban atas pertanyaan umum tentang akses, cakupan (scope), retens
 
     Untuk memanggil Compliance API, Anda membuat salah satu dari dua jenis kunci berikut:
 
-    * **Untuk akses penuh Compliance API ([Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) ditambah chat, file, proyek, sesi, pengguna, metadata organisasi, dan pengaturan organisasi),** pemilik utama organisasi induk (atau pemilik organisasi, untuk kunci yang dibatasi hanya pada organisasinya sendiri) membuat [Compliance Access Key](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) di claude.ai.
+    * **Untuk akses penuh Compliance API ([Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) ditambah chat, file, proyek, sesi, pengguna, metadata organisasi, dan pengaturan organisasi),** pemilik utama atau pemilik organisasi membuat [Compliance Access Key](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) di claude.ai.
     * **Untuk akses Activity Feed dan API Safety Cases,** admin organisasi di organisasi Claude Console Anda membuat [kunci Admin API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#create-an-admin-api-key) di Claude Console. Compliance API harus sudah diaktifkan untuk organisasi tersebut, dan admin harus membuat kunci Admin API saat Compliance API aktif agar kunci tersebut membawa scope `read:compliance_activities`. Kunci yang dibuat admin saat [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda juga dapat menjangkau API tersebut. Melalui API tersebut, kunci dapat membaca pesan yang ditandai dan merespons Safety Cases. Anda tidak dapat mengecualikan akses ini, jadi batasi siapa yang dapat membuat dan memegang kunci.
   </Accordion>
 
@@ -61,7 +61,7 @@ description: Jawaban atas pertanyaan umum tentang akses, cakupan (scope), retens
     }
     ```
 
-    Untuk mengakses endpoint konten, pemilik utama organisasi induk Anda (atau pemilik organisasi, hanya untuk organisasinya sendiri) harus [membuat Compliance Access Key](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) dengan `read:compliance_user_data` (dan `delete:compliance_user_data` untuk penghapusan), atau `read:compliance_org_data` untuk endpoint organisasi, peran, grup, dan pengaturan efektif. Organisasi Claude Console mandiri (organisasi tanpa organisasi induk) tidak dapat membuat Compliance Access Key, sehingga endpoint konten tidak tersedia baginya. Lihat [Menangani error Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-errors#403-forbidden) untuk katalog lengkap per endpoint.
+    Untuk mengakses endpoint konten, [buat Compliance Access Key](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) dengan `read:compliance_user_data` (dan `delete:compliance_user_data` untuk penghapusan), atau `read:compliance_org_data` untuk endpoint organisasi, peran, grup, dan pengaturan efektif. Organisasi Claude Console mandiri (organisasi tanpa organisasi induk) tidak dapat membuat Compliance Access Key, sehingga endpoint konten tidak tersedia baginya. Lihat [Menangani error Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-errors#403-forbidden) untuk katalog lengkap per endpoint.
   </Accordion>
 </AccordionGroup>
 

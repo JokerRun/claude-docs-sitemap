@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/workspaces/remove
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: c362a2be0931f2c56ae42e76b58b9c05c22a1cbaa9a10665a14aebf7e52b0c9c
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 4ba7776cccacb34b43f824f3def365cc1f5c995114b399d5e132390ce6cafe2b
 ---
 
 ---
@@ -144,6 +144,8 @@ Console session.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

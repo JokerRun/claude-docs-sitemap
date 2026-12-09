@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/certificates/archive
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: f1d0f30bfccac4f8bee7b8e51791418ffaa3a7003c0948355953bbdb0d9a2746
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: da5d7149a5477f626a7ba6d97cd625314c4a06c3dde1fb3d860f6f18bf8a0468
 ---
 
 ---
@@ -139,6 +139,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
 

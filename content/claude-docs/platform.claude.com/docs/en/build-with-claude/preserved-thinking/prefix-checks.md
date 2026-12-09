@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 9306fef298bf08618b723d2254348420bec6cbf33d9482f707be632218ffb7b2
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 7f665497c9e3c2675216ab991bf8ec4fee7f8126d1b8e651b1ed13b497d8868a
 ---
 
 ---
@@ -60,6 +60,49 @@ Take an app that puts today’s date in its system prompt. At midnight the date 
 
 <Frame>
   ![An update at the end keeps all thinking valid; a change to turn 2, or to system, invalidates the thinking after it](https://platform.claude.com/docs/images/preserved-thinking-add-or-change.svg)
+
+  * Three versions of the conversation
+    * Add an update at the end
+      * Add an update at the end
+        * system
+          * tools
+        * message 1
+          * thinking 1, valid
+        * message 2
+          * thinking 2, valid
+        * message 3
+          * thinking 3, valid
+        * message 4, added
+          * thinking 4, valid
+    * Change turn 2’s message
+      * Change turn 2’s message
+        * system
+          * tools
+        * message 1
+          * thinking 1, valid
+        * message 2, changed
+          * thinking 2, invalid
+        * message 3
+          * thinking 3, invalid
+        * message 4
+          * thinking 4, valid
+    * Change system or tools
+      * Change system or tools
+        * system
+          * tools
+        * message 1
+          * thinking 1, invalid
+        * message 2
+          * thinking 2, invalid
+        * message 3
+          * thinking 3, invalid
+        * message 4
+          * thinking 4, valid
+  * Key
+    * your message
+    * thinking, valid
+    * changed or added
+    * thinking, invalid
 </Frame>
 
 A change makes only the thinking that already follows it invalid. The thinking before it and the thinking Claude produces afterward stay valid.

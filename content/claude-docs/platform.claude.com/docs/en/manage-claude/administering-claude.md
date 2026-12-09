@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/administering-claude
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 6495bab40ca7ee6bfbcf2b8abcf8698c44f8e6679e325c9952b5fe5e6a319842
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 871edfb69af4f5b5c33d298979ba7e70961ecea6dc58423c7efd519fefb6ec64
 ---
 
 ---
@@ -23,6 +23,8 @@ Which pages apply to you depends on which kind of organization you have:
 A company with Claude Enterprise normally also has a **parent organization**. It holds linked organizations, which can be Claude Console or Claude Enterprise organizations. Single sign-on is set up on the parent for all of them. Some features, such as the Compliance API, are turned on once for the parent and apply to every linked organization. A Claude Console organization can also stand alone, with no parent.
 
 ![With Claude Enterprise, a parent organization holds linked organizations. A Claude Console organization holds workspaces.](https://platform.claude.com/docs/images/admin-organization-structure.svg)
+
+The outer box is the parent organization, which comes with Claude Enterprise and is where single sign-on is set. It holds two boxes: a Claude Enterprise organization, with members, chats, projects, and files, and a Claude Console organization, with members, service accounts, and Developer API keys. The Claude Console organization holds two more: the default workspace, with files, batches, and limits, and other workspaces, with members, files, batches, and limits.
 
 On a cloud platform, your cloud account’s access controls, such as identity and access management (IAM), determine who can use Claude. See your platform’s page, listed under [Claude API versus cloud platforms](https://platform.claude.com/docs/en/api/overview#claude-api-vs-cloud-platforms) on the API overview page.
 

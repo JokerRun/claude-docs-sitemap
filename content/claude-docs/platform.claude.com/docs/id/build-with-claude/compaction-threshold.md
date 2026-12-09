@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/compaction-threshold
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: e0ac4074a0d3a6c699971c8929704ca85b9f00a92f492a952b64a13800d879aa
+fetched_at: 2026-12-09T02:13:11.405175Z
+sha256: 6ff651b62246b1c34e88651c28eeb06b75922fce1662ead8919a67133d13e6c1
 ---
 
 ---
@@ -74,6 +74,19 @@ Pada permintaan berikutnya, tambahkan respons ke pesan Anda. API secara otomatis
 
 <Frame>
   ![Compaction flow (alur pemadatan): ketika token input mencapai trigger (pemicu), Claude menulis ringkasan ke dalam compaction block (blok compaction) dan melanjutkan](https://platform.claude.com/docs/id/images/compaction-flow.svg)
+
+  * Tempat setiap langkah berjalan
+    * Server
+      * Langkah server
+        * Token input melebihi ambang batas pemicu
+        * Percakapan diringkas
+        * Blok compaction dibuat berisi ringkasan
+        * Respons berlanjut dengan konteks yang dipadatkan
+    * permintaan berikutnya
+      * Klien
+      * Langkah klien
+        * Tambahkan respons ke pesan
+  * Pesan sebelum blok compaction dibuang pada permintaan berikutnya
 </Frame>
 
 ## Penggunaan dasar
