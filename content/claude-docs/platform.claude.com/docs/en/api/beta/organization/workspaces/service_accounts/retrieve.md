@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/retrieve
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 15ff602141b6699ec13c93edb0c85570abb96939bfa20deca99dc36ab641bcd4
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 828aaa87280ae0943b40e354b578a13c3bb8d88db6c41314125188be3811e194
 ---
 
 ---
@@ -141,7 +141,11 @@ account returns 404.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

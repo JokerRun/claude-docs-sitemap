@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: c3cd6f1018cdda3a5c0aff3cac036830453d0d63a57b5def34813788bb3a5e76
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 1203d5479ff481844a0e39f8ce3ebe8e105534fb95bad944e5f3af672c552810
 ---
 
 ---
@@ -19,7 +19,7 @@ Secara default, server Anda mengirim panggilan model ke Claude API. Halaman ini 
 
 1. Letakkan contoh dari bagian penyedia Anda di halaman ini di [file pengaturan](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#where-settings-go) server.
 2. Berikan kredensial penyedia kepada server, seperti yang ditunjukkan di bagian yang sama.
-3. Mulai ulang server, seperti yang ditunjukkan di [Tempat pengaturan disimpan](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#where-settings-go). Di Docker Compose, jika langkah 2 mengubah `.env` atau `docker-compose.yml`, jalankan `docker compose up -d` sebagai gantinya, karena memulai ulang tidak membaca ulang file tersebut.
+3. [Mulai ulang server Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file). Di Docker Compose, jika langkah 2 mengubah `.env` atau `docker-compose.yml`, jalankan `docker compose up -d` sebagai gantinya, karena memulai ulang tidak membaca ulang file tersebut.
 4. [Periksa penyedia](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider#check-the-provider).
 
 Pengaturan `inference.provider` menerima nilai-nilai ini:
@@ -43,7 +43,7 @@ Beberapa alat dan pengaturan agen bergantung pada penyedia. Lihat [Perbedaan yan
 Cara kredensial penyedia cloud sampai ke server bergantung pada instalasi Anda:
 
 * **Docker Compose:** [Teruskan setiap variabel dan file ke server](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#pass-a-credential-to-the-compose-stack).
-* **Kubernetes:** Chart server tidak meneruskan variabel AWS, Google Cloud, atau Azure apa pun, jadi gunakan workload identity milik cloud Anda. Buat service account dengan anotasi workload identity milik cloud Anda, lalu atur `server.serviceAccountName` ke nama service account tersebut. `values.yaml` milik chart menyebutkan anotasi tersebut. Di Azure Kubernetes Service, atur juga `server.azureWorkloadIdentity: true`.
+* **Kubernetes:** Chart server tidak meneruskan variabel AWS, Google Cloud, atau Azure apa pun, jadi gunakan workload identity milik cloud Anda. Buat service account dengan anotasi workload identity milik cloud Anda, lalu atur `server.serviceAccountName` ke nama service account tersebut. `values.yaml` milik chart menyebutkan anotasi tersebut. Di Azure Kubernetes Service, atur juga `server.azureWorkloadIdentity` ke `true`.
 
 ## Amazon Bedrock
 
@@ -61,7 +61,7 @@ Server menandatangani panggilannya dengan kredensial apa pun yang ditemukan oleh
 Aktifkan model yang Anda gunakan di akun. Identitas AWS yang digunakan server untuk menandatangani memerlukan izin berikut:
 
 * `bedrock:InvokeModel` dan `bedrock:InvokeModelWithResponseStream` pada model dan inference profile yang Anda gunakan.
-* `bedrock:ListFoundationModels` dan `bedrock:ListInferenceProfiles` pada resource `*`. Server membaca daftar model Amazon Bedrock, sehingga agen dapat menggunakan model yang lebih baru daripada rilis server Anda. Untuk melewati ini, atur `inference.list_models: false`.
+* `bedrock:ListFoundationModels` dan `bedrock:ListInferenceProfiles` pada resource `*`. Server membaca daftar model Amazon Bedrock, sehingga agen dapat menggunakan model yang lebih baru daripada rilis server Anda. Untuk melewati ini, atur `inference.list_models` ke `false`.
 
 Secara default, server menambahkan `us.anthropic.` di depan setiap ID model, yang menyebutkan sebuah “cross-region inference profile” (profil inferensi lintas wilayah). Untuk menggunakan keluarga profil lain, hapus komentar pada `model_id_prefix`.
 
@@ -109,11 +109,11 @@ Akun cloud Anda dapat memiliki model dengan ID yang berbeda dari ID yang dikirim
 Pertama, periksa permintaan mana yang diterima oleh gateway Anda:
 
 * **Permintaan yang sama dengan Claude API, dengan satu kredensial berumur panjang:** Pertahankan penyedia default. Atur `ANTHROPIC_BASE_URL` ke alamat gateway, dan atur `ANTHROPIC_API_KEY` atau `ANTHROPIC_AUTH_TOKEN` ke kredensial yang diharapkan gateway.
-* **Permintaan yang sama dengan Claude API, tetapi dengan token berumur pendek, kredensial di header lain, atau ID modelnya sendiri:** Atur `inference.provider: gateway` dengan `format: anthropic-messages`.
-* **Format InvokeModel milik Amazon Bedrock:** Atur `inference.provider: gateway` dengan `format: bedrock-invoke`.
-* **Format `rawPredict` milik Claude Models on Google Cloud (Google managed):** Atur `inference.provider: gateway` dengan `format: vertex-raw-predict`.
+* **Permintaan yang sama dengan Claude API, tetapi dengan token berumur pendek, kredensial di header lain, atau ID modelnya sendiri:** Atur `inference.provider` ke `gateway` dan `inference.gateway.format` ke `anthropic-messages`.
+* **Format InvokeModel milik Amazon Bedrock:** Atur `inference.provider` ke `gateway` dan `inference.gateway.format` ke `bedrock-invoke`.
+* **Format `rawPredict` milik Claude Models on Google Cloud (Google managed):** Atur `inference.provider` ke `gateway` dan `inference.gateway.format` ke `vertex-raw-predict`.
 
-Contoh ini mengatur `inference.provider: gateway` dengan `format: bedrock-invoke`, untuk gateway yang menerima satu kunci berumur panjang. Letakkan kunci di variabel environment dan sebutkan nama variabelnya, jangan pernah nilainya:
+Contoh ini mengatur `inference.provider` ke `gateway` dan `inference.gateway.format` ke `bedrock-invoke` untuk gateway yang menerima satu kunci berumur panjang. Letakkan kunci di variabel environment dan sebutkan nama variabelnya, jangan pernah nilainya:
 
 ```yaml
 inference:
@@ -253,7 +253,7 @@ Token tersebut menyebutkan identitas itu dan bukan orang tertentu, sehingga gate
 
 ## Memeriksa penyedia
 
-Setelah Anda mengubah pengaturan dan memulai ulang server, cari baris ini di log server. Baris ini menyatakan bahwa server menemukan kredensial untuk penyedia:
+Setelah Anda mengubah pengaturan dan [memulai ulang server Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file), cari baris ini di log server. Baris ini menyatakan bahwa server menemukan kredensial untuk penyedia:
 
 ```text wrap
 level=INFO msg="upstream credential resolved" provider=bedrock
@@ -261,4 +261,4 @@ level=INFO msg="upstream credential resolved" provider=bedrock
 
 Baris tersebut tidak membuktikan bahwa akun Anda telah mengaktifkan suatu model. Model yang tidak tersedia akan muncul sebagai `session.error` pada giliran pertama yang menggunakannya.
 
-Gateway yang Anda sebutkan di `ANTHROPIC_BASE_URL` mungkin menolak field atau header [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback). Jika setiap giliran gagal karena alasan tersebut, atur `inference.model_fallback: false` di [file pengaturan](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#where-settings-go).
+Gateway yang Anda sebutkan di `ANTHROPIC_BASE_URL` mungkin menolak field atau header [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback). Jika setiap giliran gagal karena alasan tersebut, atur `inference.model_fallback` ke `false` di [file pengaturan](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#where-settings-go).

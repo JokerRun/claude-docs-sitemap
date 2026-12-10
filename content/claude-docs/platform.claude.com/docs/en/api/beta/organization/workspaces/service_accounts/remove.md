@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/remove
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 98123509982e76e0cb77ae3151d208589095f186a6d9384bc1af9eda9043badc
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 3f9be403093e83c2f0b2e95575ab62d76ae37350ea54bca39277de254f02a134
 ---
 
 ---
@@ -140,7 +140,11 @@ membership. Archived workspaces return 400.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

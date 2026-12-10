@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/workspaces/archive
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 9d89dcdcec2059f56c69686ecec834a495b305061dda6a78ea2332dc278e9bda
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: c2588ee0626f509fa94d0f598e3a32674011606b594d7e39c46f18edf489bed4
 ---
 
 ---
@@ -141,7 +141,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 - `storage_attached_during_archive` (HTTP status 409)
 
-  The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `org:external-storage:use` permission.
+  The Workspace was archived, but External Storage was attached to it during the archive and is still attached. To detach it, archive the Workspace again as a caller with the `data-controls:external-storage:attach` permission.
 
 ## Example
 

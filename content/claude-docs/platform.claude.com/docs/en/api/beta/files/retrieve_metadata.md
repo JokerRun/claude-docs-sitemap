@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/files/retrieve_metadata
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 7fbac05ede3c8acc90b95408509a05e71bcc6c314f241fded01c26ccc2db6e81
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 4dc900af4d2296fcbcffe4fe0653773ad8caf315738de33feb2886e2092ca89f
 ---
 
 ---
@@ -128,7 +128,11 @@ Get File Metadata
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

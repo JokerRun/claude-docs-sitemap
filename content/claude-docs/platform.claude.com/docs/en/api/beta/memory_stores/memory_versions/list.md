@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/list
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: a7688a9c5f68455c5782fc167358aa3dd8bcbc816363124907b7cbaf17b492e8
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: a6e1573c1625942aae71a6db69bd1f86e07e8772369e897904c725018b53ebfe
 ---
 
 ---
@@ -11,6 +11,8 @@ url: https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/
 ---
 
 # List Memory Versions
+
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/memory_stores/memory_versions/list.md) of this page.
 
 **GET** `/v1/memory_stores/{memory_store_id}/memory_versions`
 
@@ -202,7 +204,11 @@ List Memory Versions
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

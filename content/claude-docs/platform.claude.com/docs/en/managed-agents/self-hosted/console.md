@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/console
-fetched_at: 2026-11-15T02:13:36.177739Z
-sha256: f0b3a2b8e557b4bd9ec2ce9eb106aad9dc3c8aabd4469187fc38085f68bbe6f0
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 946fcfd2de7149b7ad5d0e0dea9435f77f079dc853512151eef60a90d9659e49
 ---
 
 ---
@@ -80,7 +80,14 @@ An agent or session that was created with the server API key, such as the quicks
 
 ## Turn off the console
 
-The server serves the console by default. To turn it off, set `console.serve: false` in the [settings file](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#where-settings-go), and restart the server. The server then stops serving the console. Agents and sessions keep working through the API.
+The server serves the console by default. To turn it off, add `serve: false` to the `console` section of the [settings file](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#where-settings-go), or add the section if the file has none:
+
+```yaml
+console:
+  serve: false
+```
+
+Then, [restart your servers](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file). The server stops serving the console, but agents and sessions keep working through the API.
 
 ## Next steps
 

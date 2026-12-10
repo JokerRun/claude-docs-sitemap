@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/deep-links
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 9481866814fd5b8f942270fdb80d4efb02905cfaacb093cf54b1fe0c59724095
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 7935e65d70a2a7168c68575a430630b807a2627222dc288b735af615af72aa3d
 ---
 
 > ## Documentation Index
@@ -172,7 +172,7 @@ To prevent registration entirely, set [`disableDeepLinkRegistration`](https://co
 
 ## Open a VS Code tab instead of a terminal
 
-The VS Code extension registers its own handler at `vscode://anthropic.claude-code/open`, which opens a Claude Code editor tab rather than a terminal window. See [Launch a VS Code tab from other tools](https://code.claude.com/docs/en/vs-code.md#launch-a-vs-code-tab-from-other-tools) for that URL's parameters.
+The VS Code extension registers its own handler at `vscode://anthropic.claude-code/open`, which opens a Claude Code editor tab rather than a terminal window. See [Open a Claude Code tab from other tools](https://code.claude.com/docs/en/vs-code-settings.md#launch-a-vs-code-tab-from-other-tools) for that URL's parameters.
 
 ## Open a Claude Desktop session on an SSH connection
 

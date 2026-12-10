@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/secure-deployment-monitoring
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: be11b45407b7a068a8366c9ce2f72ac4f5a9b649aba19ae6303400e486f8e773
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 78e617df19a8d3b9110e1880b72c6326782ab4cfdb98bc39bbe8918b9c10440a
 ---
 
 ---
@@ -60,13 +60,15 @@ Berlangganan webhook yang memberi tahu Anda ketika sebuah sesi memerlukan perhat
 | Sesi yang mencapai anggaran atau berhenti | Webhook `session.budget_reached` dan `session.status_terminated` |
 | Eksekusi terjadwal yang gagal memulai sesi | Webhook `deployment_run.failed` dan `deployment.paused` |
 | Kredensial OAuth MCP yang tidak dapat diperbarui | Webhook `vault_credential.refresh_failed` |
-| Panggilan alat yang ditolak atau dijeda oleh server | `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) pada event `agent.tool_use` dan `agent.mcp_tool_use`. Dalam sesi multiagen, ambil juga daftar event setiap thread |
+| Panggilan alat yang ditolak atau dijeda oleh server | `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) pada event `agent.tool_use`, `agent.mcp_tool_use`, dan `agent.custom_tool_use`. Dalam sesi multiagen, ambil juga daftar event setiap thread |
 | Apa yang dilakukan agen dalam sebuah sesi | Penampil sesi Claude Console |
 | Perilaku di luar apa yang Anda berikan kepada agen | Job tinjauan offline opsional yang Anda jalankan yang membaca event setiap sesi. Lihat [Secara opsional, minta peninjau offline membaca setiap transkrip](https://platform.claude.com/docs/id/managed-agents/secure-deployment-monitoring#optionally-have-an-offline-reviewer-read-every-transcript) |
 
-Untuk melihat mengapa sebuah sesi menjadi idle, ambil daftar event-nya dengan `types` (curl: `types[]`; cli: `--type`; csharp, go: `Types`) diatur ke `session.status_idle`, `order` (csharp, go: `Order`) diatur ke `desc`, dan `limit` (csharp, go: `Limit`) diatur ke `1`. Event tersebut bernama `session.status_idle`, dan webhook-nya bernama `session.status_idled`. Jika `stop_reason.type` adalah `requires_action`, sesi sedang menunggu Anda, dan `stop_reason.event_ids` mencantumkan event yang sedang ditunggunya. Untuk menjawabnya, lihat [Menjawab panggilan alat yang menjeda sesi](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#answer-tool-calls-that-pause-the-session). Dalam sandbox self-hosted, event `agent.tool_use` dapat menunggu sandbox Anda mengembalikan hasil alat. Dengan eksekusi workflow yang terbuka, panggilan alat dapat menunggu jawaban Anda sementara sesi tetap `running`. Jawab setiap panggilan ketika event-nya tiba. Lihat [Selama eksekusi terbuka](https://platform.claude.com/docs/id/managed-agents/workflow-runs#while-a-run-is-open).
+Untuk melihat mengapa sebuah sesi menjadi idle, ambil daftar event-nya dengan `types` (curl: `types[]`; cli: `--type`; csharp, go: `Types`) diatur ke `session.status_idle`, `order` (cli: `--order`; csharp, go: `Order`) diatur ke `desc`, dan `limit` (cli: `--max-items`; csharp, go: `Limit`) diatur ke `1`. Event tersebut bernama `session.status_idle`, dan webhook-nya bernama `session.status_idled`. Jika `stop_reason.type` adalah `requires_action`, sesi sedang menunggu Anda, dan `stop_reason.event_ids` mencantumkan event yang sedang ditunggunya. Untuk menjawabnya, lihat [Menjawab panggilan alat yang menjeda sesi](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#answer-tool-calls-that-pause-the-session).
 
-Anda bisa melewatkan pengiriman webhook, jadi ambil juga daftar sesi Anda sesuai jadwal dan periksa sesi yang idle.
+Dalam sandbox self-hosted, event `agent.tool_use` dapat menunggu sandbox Anda mengembalikan hasil alat. Dengan eksekusi workflow yang terbuka atau dalam sesi dengan [alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools), panggilan alat dapat menunggu jawaban Anda sementara sesi tetap `running`. Jawab setiap panggilan ketika event-nya tiba. Lihat [Selama eksekusi terbuka](https://platform.claude.com/docs/id/managed-agents/workflow-runs#while-a-run-is-open).
+
+Anda bisa melewatkan pengiriman webhook, jadi ambil juga daftar sesi Anda sesuai jadwal dan periksa sesi yang idle. Dengan alat asinkron, periksa juga sesi yang berstatus `running` untuk panggilan yang menunggu jawaban Anda. Untuk menemukan panggilan tersebut, lihat [cara menyambung ulang dengan alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools-manage#reconnect-to-a-session).
 
 Lihat [Berlangganan webhook](https://platform.claude.com/docs/id/managed-agents/webhooks) dan [Memeriksa sesi dan melacak penggunaan](https://platform.claude.com/docs/id/managed-agents/session-observability#inspect-a-session-in-the-console).
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/versions/create
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: d7abb1a6431ef913f7ae71c0af4fe9dbae721ae0b0a27841e6c4e2e986160f6b
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: fee23f6b3a52b904490d6d274fa02bf8f47d8471cb5d0189e790339947f2b4d3
 ---
 
 ---
@@ -130,7 +130,11 @@ Create Skill Version
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -188,7 +192,7 @@ Create Skill Version
 
 ## Body parameters (form-data)
 
-- `files: array of file`
+- `"files[]": array of file`
 
   Files to upload for the skill.
 

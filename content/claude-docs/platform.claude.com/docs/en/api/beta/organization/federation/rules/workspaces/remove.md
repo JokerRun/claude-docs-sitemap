@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/workspaces/remove
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 4ba7776cccacb34b43f824f3def365cc1f5c995114b399d5e132390ce6cafe2b
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 16488951069fbce37c7d5cbd01d9644d95561b94c5886fcacba66dab04e7d37c
 ---
 
 ---
@@ -139,7 +139,11 @@ Console session.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/overview
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 8b8939574a610419aca9454a8e18bd1eab4e9cdbd1d9c629b700753dfed668f8
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: ac265941a9a9983a09d7747523db32238b215659c7a9b98d7bf6a9fc6be5dfbf
 ---
 
 ---
@@ -117,6 +117,8 @@ Objek `capabilities` setiap model juga mencakup [`server_tools`](https://platfor
 
 Kemampuan [`code_execution`](https://platform.claude.com/docs/id/api/models#model_capabilities.code_execution) tingkat atas adalah pemeriksaan yang berbeda. Kemampuan ini melaporkan apakah kode yang dijalankan Claude di alat eksekusi kode dapat memanggil alat-alat lain dalam permintaan, seperti pada [pemanggilan alat terprogram](https://platform.claude.com/docs/id/agents-and-tools/tool-use/programmatic-tool-calling). Untuk Claude Haiku 4.5, misalnya, Models API melaporkan `server_tools.code_execution.supported` sebagai `true` dan `code_execution.supported` sebagai `false`.
 
+Objek `capabilities` setiap model juga mencakup `async_tools`, yang melaporkan apakah model mendukung [alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools). Dengan alat asinkron, Anda langsung menjawab panggilan alat yang lambat dan mengirimkan hasilnya kemudian. Ketika `async_tools.supported` bernilai `false`, permintaan akan mengembalikan error 400 jika memiliki alat `wait_20261101` atau blok `tool_result` dengan `status: "running"`. Bahkan ketika `supported` bernilai `true`, API masih dapat menolak permintaan tersebut karena alasan lain. Contohnya adalah panggilan yang [tidak dapat dibuat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async#which-calls-can-be-async) dan organisasi yang mengaktifkan kesiapan HIPAA.
+
 Referensi API mencantumkan parameter dan respons lengkap dari endpoint Daftar Model.
 
 (See the `models/list` method in [the API reference](https://platform.claude.com/docs/id/api/models/list).)
@@ -134,8 +136,8 @@ Model Claude terkini unggul dalam:
 Baik Anda seorang pengembang yang ingin mengintegrasikan Claude ke dalam aplikasi Anda maupun pengguna yang ingin merasakan langsung kekuatan AI, sumber daya berikut dapat membantu.
 
 <CardGroup cols={3}>
-  <Card title="Pengantar Claude" icon="check" href="https://platform.claude.com/docs/id/intro">
-    Jelajahi kemampuan dan alur pengembangan Claude.
+  <Card title="Mulai membangun dengan Claude" icon="check" href="https://platform.claude.com/docs/id/home">
+    Pilih model, tentukan cara Anda membangun, dan instal SDK.
   </Card>
 
   <Card title="Mulai cepat" icon="lightning" href="https://platform.claude.com/docs/id/get-started">

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/configure
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 984c128313694e19a78620f6cbc64723697eeaabca8b7c2f7ab2148832fb04b3
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 4d1012c5a8032829a51224878aa911772455ec3861ba8571cd0349546aef4cdc
 ---
 
 ---
@@ -50,8 +50,8 @@ Halaman ini menunjukkan cara menambahkan penyedia identitas Anda, apa yang dapat
     Untuk field lainnya, lihat [Entri issuer](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#issuer-entries). Jika penyedia Anda adalah Microsoft Entra ID, lihat juga [Microsoft Entra ID](https://platform.claude.com/docs/id/managed-agents/self-hosted/configure#microsoft-entra-id).
   </Step>
 
-  <Step title="Mulai ulang server dan periksa sign-in">
-    Mulai ulang server. Pemanggil mengirim token sebagai `Authorization: Bearer <token>`, pada rute mana pun yang menerima kunci API server.
+  <Step title="Mulai ulang server Anda dan periksa sign-in">
+    [Mulai ulang server Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file). Pemanggil mengirim token sebagai `Authorization: Bearer <token>` pada rute mana pun yang menerima kunci API server.
 
     Untuk setiap permintaan yang diautentikasi oleh token, server mencatat `auth=oidc`, `name` issuer, dan subjek pemanggil (`sub=`).
   </Step>
@@ -101,7 +101,7 @@ Developer dapat login melalui penyedia identitas Anda lalu menggunakan CLI `ant`
   </Step>
 
   <Step title="Tambahkan aplikasi ke entri issuer">
-    Tambahkan `login_client_id` dan `login_scopes` ke entri issuer, lalu mulai ulang server:
+    Tambahkan `login_client_id` dan `login_scopes` ke entri issuer:
 
     ```yaml
     login_client_id: 0oa1b2c3d4e5f6g7h8i9
@@ -109,6 +109,8 @@ Developer dapat login melalui penyedia identitas Anda lalu menggunakan CLI `ant`
     ```
 
     `login_scopes` mencantumkan scope yang dibutuhkan penyedia Anda untuk menerbitkan token yang klaim `aud`-nya ada di daftar `audiences` entri issuer.
+
+    Kemudian, [mulai ulang server Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file).
   </Step>
 
   <Step title="Login">

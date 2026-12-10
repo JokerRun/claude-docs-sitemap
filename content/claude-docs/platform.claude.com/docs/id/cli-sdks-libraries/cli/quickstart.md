@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 95302579735ea75eb7fd502d4a0ed4d6b8d3a3ae63f226638da211dccf10caf2
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: cd9e2ca73699bcc35eee2e00c7c444952ec1afff4187313c61c2bf9222bc84ef
 ---
 
 ---
@@ -39,7 +39,7 @@ Dibandingkan dengan `curl`, `ant` membangun body permintaan dari flag bertipe at
     Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
     ```bash
-    VERSION=2.17.0
+    VERSION=2.18.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;

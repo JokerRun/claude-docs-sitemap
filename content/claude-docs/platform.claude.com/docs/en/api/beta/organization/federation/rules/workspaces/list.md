@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/workspaces/list
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: d1708c4c7d904cb41486a638830cd568b0987310e47474370fa6b37029eb3f81
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 61c93179047c282ac5bd60da499a93d91bb0f3bda3d5f669e2912100e3f83777
 ---
 
 ---
@@ -148,7 +148,11 @@ rules with `applies_to_all_workspaces` or a legacy single
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/update
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: c0ad449c5cbd812803b6a0184ff3b20f22a9c5202b017d9714afcaf80762a018
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 6339ab54f896032a16e66166766d6b49e5ba8b5c83e5fb487f051ae58ff199fe
 ---
 
 ---
@@ -128,7 +128,11 @@ Update a Vault
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

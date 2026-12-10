@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/models/retrieve
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 14ddfeeadf0fc90b738534d1e32f88c998f143c77a8627587438256cc6b40971
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 90e97d82b9cc7997f15ef1cac021263f74e4118b4801d26ecc6905368dd963aa
 ---
 
 ---
@@ -130,7 +130,11 @@ The Models API response can be used to determine information about a specific mo
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -210,13 +214,17 @@ The Models API response can be used to determine information about a specific mo
 
     Object mapping capability names to their support details. Keys are always present for all known capabilities.
 
-    - `batch: BetaCapabilitySupport`
+    - `async_tools: BetaCapabilitySupport`
 
-      Whether the model supports the Batch API.
+      Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
 
       - `supported: boolean`
 
         Whether this capability is supported by the model.
+
+    - `batch: BetaCapabilitySupport`
+
+      Whether the model supports the Batch API.
 
     - `citations: BetaCapabilitySupport`
 
@@ -433,6 +441,9 @@ curl https://api.anthropic.com/v1/models/$MODEL_ID \
     "string"
   ],
   "capabilities": {
+    "async_tools": {
+      "supported": true
+    },
     "batch": {
       "supported": true
     },

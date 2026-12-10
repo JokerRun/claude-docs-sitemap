@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 6c98be82a1301e4dc4e9512c60e6368b55e5cd34b4467c0ed1733d5a872eed0e
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 89c004da9a0c35ceae21b9a22bfbbf6cc368624a672a6ad37783a7a52ba0ea3c
 ---
 
 ---
@@ -39,7 +39,7 @@ Compared to `curl`, `ant` builds request bodies from typed flags or piped YAML i
     For Linux environments, download the release binary directly.
 
     ```bash
-    VERSION=2.17.0
+    VERSION=2.18.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;

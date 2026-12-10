@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/user_profiles/list
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 8bafcce9ce4fe485c41416e1f5220755aa7d63c512429b211d19ddb6c0e51a26
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 3cbbd6e25d13937616a02cf58ac5edb03d79a830093cf31867a159c44977c9da
 ---
 
 ---
@@ -20,7 +20,7 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
 ## Query parameters
 
-- `enforcement_status: optional array of UserProfileEnforcementStatus`
+- `"enforcement_status[]": optional array of UserProfileEnforcementStatus`
 
   Return only the user profiles whose `enforcement_status` is one of these values: `unrestricted`, `pending`, `restricted` or `banned`. Repeat the parameter to match any of several. With it set, a page may hold fewer than `limit` profiles, or none, and still carry a `next_page`: the service examines a bounded number of profiles per request, and only a null `next_page` means the listing is complete. Rejected with `invalid_request_error` under the `user-profiles-2026-09-04` and earlier beta headers. Fails with `overloaded_error` when a profile's enforcement actions cannot be read for the moment.
 

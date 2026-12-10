@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/external_keys/list
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 7c6e3cc54138936271b383d0bb6ccec01e14e206bb70758e0d77c936468a00cc
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 32377de288cfca8f278018a8de5cba1205944a7047705f265fff3dc915755f98
 ---
 
 ---
@@ -99,9 +99,9 @@ Results are ordered by creation time (newest first). Use the
 
       - `role_arn: optional string or null`
 
-        **Deprecated**
+        **Deprecated**: Leave this field out.
 
-        IAM role ARN. Deprecated; this field is ignored.
+        IAM role ARN. This field is ignored.
 
     - `GCPExternalKeyConfig object`
 

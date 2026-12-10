@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 2f202513a2c21801ee1414dcb7bca7fa7f2d6c22748313d27c13e7da015733a6
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: a7c21d9096e6c8966e87e4d16a30e5cf3cfa4640bd1508efd73343b825c84d1a
 ---
 
 ---
@@ -320,8 +320,8 @@ Klien memerlukan region untuk menandatangani permintaan dengan SigV4 dan untuk m
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.18.0")
-        implementation("com.anthropic:anthropic-java-aws:3.18.0")
+        implementation("com.anthropic:anthropic-java:3.19.0")
+        implementation("com.anthropic:anthropic-java-aws:3.19.0")
         ```
       </Tab>
 
@@ -330,12 +330,12 @@ Klien memerlukan region untuk menandatangani permintaan dengan SigV4 dan untuk m
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.18.0</version>
+            <version>3.19.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-aws</artifactId>
-            <version>3.18.0</version>
+            <version>3.19.0</version>
         </dependency>
         ```
       </Tab>
@@ -605,7 +605,7 @@ Lihat [tabel perbandingan](https://platform.claude.com/docs/id/build-with-claude
 
 Session dan worker self-hosted di Claude Platform on AWS berbeda dari Claude Managed Agents pihak pertama dalam tiga hal:
 
-* **Autentikasi ulang sesi otonom:** Sebuah sesi dapat berjalan secara otonom, tanpa [event pengguna](https://platform.claude.com/docs/id/managed-agents/reference#event-types) apa pun, hingga 6 jam. Setelah 6 jam, sesi memerlukan autentikasi ulang sebelum dilanjutkan. Untuk mengautentikasi ulang, kirim event dengan peran pengguna apa pun ke sesi tersebut (lihat [Aliran event sesi](https://platform.claude.com/docs/id/managed-agents/events-and-streaming)). Claude Managed Agents pihak pertama tidak memiliki batas runtime sesi otonom.
+* **Autentikasi ulang sesi otonom:** Sebuah sesi dapat berjalan secara otonom, tanpa [event pengguna](https://platform.claude.com/docs/id/managed-agents/reference#event-types) apa pun, hingga 6 jam. Setelah 6 jam, sesi memerlukan autentikasi ulang sebelum dilanjutkan. Untuk mengautentikasi ulang, kirim event dengan peran pengguna apa pun ke sesi tersebut (lihat [Aliran event sesi](https://platform.claude.com/docs/id/managed-agents/events-and-streaming)).
 * **[Memory store di sandbox self-hosted](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-memory):** Sesi yang berjalan di environment self-hosted tidak dapat melampirkan memory store; sesi yang menyertakannya akan ditolak saat pembuatan. Sesi di environment cloud melampirkan memory store seperti biasa. Pada Claude Managed Agents pihak pertama, sesi di environment cloud maupun self-hosted dapat melampirkan memory store.
 * **[Autentikasi worker pada environment self-hosted](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes#prerequisites):** Worker mengautentikasi dengan AWS IAM (SigV4) atau [kunci API yang dibuat di AWS Console](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#api-key-authentication), bukan kunci lingkungan. Kunci lingkungan yang dibuat di Claude Console tidak berfungsi dengan endpoint Claude Platform on AWS.
 

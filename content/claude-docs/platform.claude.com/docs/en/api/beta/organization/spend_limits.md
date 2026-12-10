@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/spend_limits
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: ea56b0d93524788c5965f9bac903cd6ef5709776486e113d6b1010e33527b363
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 3e2edf203946c3b7baf2660338d2d6394b7abf1cbbaf8bd670e675c5722b79d2
 ---
 
 ---
@@ -132,7 +132,11 @@ Anthropic account team.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -685,7 +689,7 @@ come in a fixed order that is not creation order.
 
   Opaque cursor from a previous response's `next_page` field.
 
-- `scope_type: optional array of "organization" or "organization_service" or "rbac_group" or 4 more`
+- `"scope_type[]": optional array of "organization" or "organization_service" or "rbac_group" or 4 more`
 
   Return only limits with these scope types. Omit for all. A scope type that doesn't apply to the organization gets a 400 error.
 
@@ -815,7 +819,11 @@ come in a fixed order that is not creation order.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -1530,7 +1538,7 @@ organizations.
 
   Opaque cursor from a previous response's `next_page` field.
 
-- `period: optional array of BetaSpendLimitPeriod`
+- `"period[]": optional array of BetaSpendLimitPeriod`
 
   Restrict the report to these limit periods. Omit to return one row per period each member resolves a spend limit for.
 
@@ -1542,7 +1550,7 @@ organizations.
 
   - `"weekly"`
 
-- `user_ids: optional array of string`
+- `"user_ids[]": optional array of string`
 
   Restrict the report to these members, by tagged user ID (`user_...`). At most 100 entries.
 
@@ -1791,7 +1799,7 @@ Requests whose requester is no longer a member are excluded.
 
 #### Query parameters
 
-- `actor_ids: optional array of string`
+- `"actor_ids[]": optional array of string`
 
   Filter by requester, as `user_...` tagged IDs.
 
@@ -1803,7 +1811,7 @@ Requests whose requester is no longer a member are excluded.
 
   Opaque cursor from a previous response's `next_page`.
 
-- `status: optional array of BetaSpendLimitIncreaseRequestStatus`
+- `"status[]": optional array of BetaSpendLimitIncreaseRequestStatus`
 
   Filter by status. Omit to return all.
 

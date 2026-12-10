@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/redact
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: ed8876bfac9c0abc9c27c3a82ec17d3a783dc5d44deb74b106137f85d384b81b
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 22389e74855c8a3c6b8abfbff3e8dd814807c0d46eaf580044672bf250b97908
 ---
 
 ---
@@ -11,6 +11,8 @@ url: https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/
 ---
 
 # Redact a Memory Version
+
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/memory_stores/memory_versions/redact.md) of this page.
 
 **POST** `/v1/memory_stores/{memory_store_id}/memory_versions/{memory_version_id}/redact`
 
@@ -132,7 +134,11 @@ Redact a Memory Version
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

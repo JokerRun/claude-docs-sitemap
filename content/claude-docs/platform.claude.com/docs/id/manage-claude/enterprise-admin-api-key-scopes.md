@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 3e33c11cbe2d894dae53cc76801849f81dcd0e9c538cca4431a1383d15abba6d
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: c06a4bb719eabcab8d708b1cabf13f038add8483af171a173cba1d6a453dabf2
 ---
 
 ---
@@ -38,12 +38,26 @@ Kedua scope berlaku pada setiap proyek di organisasi Anda, termasuk proyek priba
 
 Tag proyek masih dalam tahap beta. Artikel [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) di Claude Help Center menjelaskan organisasi mana yang dapat menggunakannya. Artikel tersebut juga menjelaskan cara menetapkan tag melalui Admin API.
 
+### Admin API allowlist IP
+
+* `read:ip_allowlist`: Membaca allowlist IP organisasi Anda.
+* `write:ip_allowlist`: Membaca dan mengganti allowlist IP organisasi Anda.
+
+[Endpoint allowlist IP](https://platform.claude.com/docs/id/manage-claude/ip-allowlist-api) masih dalam tahap beta.
+
 ### Plugins API
 
 * `read:plugins`: Membaca plugin dan pengaturannya, serta mengunduh file plugin.
 * `write:plugins`: Mengunggah plugin dan versi, memilih versi yang disajikan kepada anggota, menghapus plugin (termasuk plugin pribadi anggota), dan mengubah pengaturan instalasi.
 
 Untuk informasi lebih lanjut tentang apa yang diizinkan oleh setiap scope dan organisasi mana yang dibacanya, lihat [Scope Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api#scopes).
+
+### Connectors API
+
+* `read:connectors`: Membaca konektor organisasi Anda, apa yang diizinkan oleh setiap peran kustom pada konektor tersebut, permintaan konektor anggota, dan blokir.
+* `write:connector_requests`: Menyetujui dan menolak permintaan konektor; menetapkan dan menghapus blokir.
+
+Connectors API masih dalam tahap beta. Untuk mengetahui apa yang dikembalikan oleh endpoint bacanya, lihat [Membaca konektor dan permintaan konektor](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#read-connectors-and-connector-requests).
 
 ### Claude Tag API
 
@@ -104,6 +118,7 @@ Untuk endpoint yang dicakup oleh scope ini, lihat [Spend Limits API](https://pla
   * Pengaturan efektif
   * [Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference)
   * Setiap endpoint `GET` Plugins API
+  * Setiap endpoint `GET` [Connectors API](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#read-connectors-and-connector-requests) (beta)
 
 Untuk endpoint yang dicakup oleh scope ini, lihat [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api).
 
@@ -114,6 +129,8 @@ Untuk endpoint yang dicakup oleh scope ini, lihat [Compliance API](https://platf
   * Setiap endpoint baca manajemen pengguna Admin API
   * Setiap endpoint baca Compliance API
   * Setiap endpoint `GET` Plugins API
+  * Setiap endpoint `GET` [Connectors API](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#read-connectors-and-connector-requests) (beta)
+  * Endpoint baca [allowlist IP](https://platform.claude.com/docs/id/manage-claude/ip-allowlist-api) (beta)
 
 Jika Compliance API diaktifkan, scope ini membaca chat, file, proyek, artifact, dan transkrip sesi anggota.
 
@@ -122,7 +139,7 @@ Jika Compliance API diaktifkan, scope ini membaca chat, file, proyek, artifact, 
 ## Scope yang bekerja bersama atau memiliki batasan
 
 * **Scope dari beberapa API:** Satu kunci dapat memiliki scope dari beberapa API, seperti `read:analytics` dan `read:spend_limits`.
-* **Scope tulis dan hapus:** Scope tulis dan hapus di halaman ini tidak mencakup endpoint baca. Untuk juga memanggil endpoint tersebut, pilih juga scope baca, seperti `read:plugins` bersama `write:plugins`.
+* **Scope tulis dan hapus:** Scope tulis dan hapus di halaman ini tidak mencakup endpoint baca, kecuali `write:ip_allowlist`. Untuk juga memanggil endpoint tersebut, pilih juga scope baca, seperti `read:plugins` bersama `write:plugins`.
 * **Peran `managed`:** Untuk menetapkan [peran `managed`](https://platform.claude.com/docs/id/manage-claude/user-management#organization-roles) pada perubahan peran atau undangan, pilih `write:members` dan `write:rbac_groups`. Pasangan yang sama juga menetapkan grup pada undangan.
 * **Atestasi Security posture:** Dengan `read:org_audit` atau dengan `read:compliance_user_data` dan `read:compliance_org_data` sekaligus, kunci juga dapat membaca siapa yang membuat [atestasi Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#who-attested-and-comments) jika endpoint mengembalikannya untuk organisasi tersebut.
 

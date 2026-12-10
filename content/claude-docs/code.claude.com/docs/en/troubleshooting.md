@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/troubleshooting
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: c1758827c9d738034025cbfdb5b428e6ef7cb3f5020054ffbf4c49de392299f1
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 65aa9c8f6946cbf225ea46eff8894a3ee15c2da8e44401a9101aed5ad7ede428
 ---
 
 > ## Documentation Index
@@ -30,7 +30,7 @@ The following table shows which page covers other issues:
 | `API Error: 5xx`, `529 Overloaded`, `429`, request validation errors | [Error reference](https://code.claude.com/docs/en/errors.md) |
 | `model not found` or `you may not have access to it` | [Error reference](https://code.claude.com/docs/en/errors.md#theres-an-issue-with-the-selected-model) |
 | A command Claude runs fails with `Disk full:`, `Disk quota used up:`, `Nearly out of inodes:`, `The command was not started:`, `Your disk quota is full`, `is full (ENOSPC)`, or `Command output was lost` | [Error reference](https://code.claude.com/docs/en/errors.md#disk-quota-or-temp-filesystem-is-full) |
-| VS Code extension not connecting or detecting Claude | [VS Code integration](https://code.claude.com/docs/en/vs-code.md#fix-common-issues) |
+| VS Code extension not connecting or detecting Claude | [VS Code integration](https://code.claude.com/docs/en/vs-code-troubleshooting.md#fix-common-issues) |
 | `Claude Code process exited with code 1` in VS Code or an SDK app | [Error reference](https://code.claude.com/docs/en/errors.md#claude-code-process-exited-with-code-n) |
 | JetBrains plugin or IDE not detected | [JetBrains integration](https://code.claude.com/docs/en/jetbrains.md#troubleshooting) |
 | High CPU or memory, slow responses, hangs, search not finding files | [Performance and stability](#performance-and-stability) below |

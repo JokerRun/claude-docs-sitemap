@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/certificates/retrieve
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 56951286af0508fc87b2c7cf23ac118101e7dcf59f611bdb4ffafd536257ee09
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: ba0842c1838b912269bcaabeab3f75834a60296ef14e9f9d830b16a82467645f
 ---
 
 ---
@@ -134,7 +134,11 @@ Fetches a tunnel certificate by ID.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/session-threads
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 45111fb9e8103aa12843401b91b9cc0f3772da99e6e26151e1519c0fa4321454
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 552723d34d98094ae1eba2095f46f18ca4db6f770c2d4289df6124c539c92d13
 ---
 
 ---
@@ -701,11 +701,11 @@ Jika sebuah subagen memerlukan sesuatu dari klien Anda, seperti [izin](https://p
 
 Kirim `user.tool_confirmation` (dengan `tool_use_id` (java: `toolUseId`; php: `toolUseID`; csharp, go: `ToolUseID`)) atau `user.custom_tool_result` (dengan `custom_tool_use_id` (java: `customToolUseId`; php: `customToolUseID`; csharp, go: `CustomToolUseID`)); server secara otomatis merutekan respons ke thread yang benar. Respons dapat muncul di thread utama dan di thread subagen dengan nilai `id` (csharp, go: `ID`) yang berbeda. Untuk mencocokkan kedua salinan tersebut, bandingkan `type` (csharp, go: `Type`) dan `tool_use_id` (java: `toolUseId`; php: `toolUseID`; csharp, go: `ToolUseID`) (atau `custom_tool_use_id` (java: `customToolUseId`; php: `customToolUseID`; csharp, go: `CustomToolUseID`)), bukan `id` (csharp, go: `ID`).
 
-Sesi menjadi `idle` hanya ketika tidak ada thread yang berstatus `running`, sehingga `session.status_idle` dapat tiba lama setelah panggilan subagen. Anda tidak perlu menunggunya: kirim `user.custom_tool_result` segera setelah event `agent.custom_tool_use` yang diposting silang tiba.
+Sesi menjadi `idle` hanya ketika tidak ada thread yang berstatus `running`, sehingga `session.status_idle` dapat tiba lama setelah panggilan subagen. Anda tidak perlu menunggunya: tindak lanjuti hasil setiap panggilan segera setelah event `agent.custom_tool_use` yang diposting silang tiba. Lihat [Bertindak berdasarkan hasil setiap panggilan](https://platform.claude.com/docs/id/managed-agents/permission-policies#act-on-the-outcome-of-each-call).
 
 Di bawah `auto`, event `user.message` Anda dapat membuat server mengizinkan panggilan yang seharusnya ditolaknya. Tidak ada apa pun di thread subagen yang dihitung sebagai maksud Anda. Klien Anda tidak memposting pesan apa pun di sana, dan pesan yang dikirimkan agen thread utama kepada subagen tidak dihitung. Ketika server menolak panggilan di bawah `auto`, tidak ada yang diposting silang: event dan hasil alat berupa error hanya muncul di [aliran thread](https://platform.claude.com/docs/id/managed-agents/session-threads#session-thread-events) milik subagen itu sendiri, dan subagen tetap berjalan.
 
-Contoh berikut ditempatkan di dalam loop event dari [handler konfirmasi alat](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#tool-confirmation). Untuk setiap ID dalam `stop_reason.event_ids`, contoh ini mengirimkan `user.tool_confirmation` yang mengizinkan panggilan tersebut. Pola yang sama berlaku untuk `user.custom_tool_result`, yang juga dapat Anda kirim segera setelah event `agent.custom_tool_use`-nya tiba.
+Contoh berikut ditempatkan di dalam loop event dari [handler konfirmasi alat](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#tool-confirmation). Gunakan contoh ini hanya dalam sesi yang tidak memiliki alat kustom dan tidak berjalan di sandbox yang di-host sendiri. Untuk setiap ID dalam `stop_reason.event_ids`, contoh ini mengirimkan `user.tool_confirmation` yang mengizinkan panggilan tersebut.
 
 <CodeGroup exclude="shell:cURL, shell:CLI">
   <CodeGroupItem language="cURL">
@@ -810,7 +810,7 @@ Contoh berikut ditempatkan di dalam loop event dari [handler konfirmasi alat](ht
   ```
 </CodeGroup>
 
-Pola sebelumnya menjawab panggilan yang dicantumkan oleh event idle. Pada aliran utama, event `session.thread_status_idle` milik subagen dapat tiba sebelum event `agent.tool_use` atau `agent.mcp_tool_use` yang dicantumkan oleh `stop_reason.event_ids`-nya. `user.tool_confirmation` untuk panggilan yang event-nya belum tiba dapat mengembalikan 400. Untuk menghindarinya, jawab setiap panggilan yang [`evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`)](https://platform.claude.com/docs/id/managed-agents/permission-policies#see-how-each-call-was-evaluated)-nya bernilai `ask` ketika event-nya sendiri tiba di aliran utama.
+Pola sebelumnya menjawab panggilan yang dicantumkan oleh event idle. Pada aliran utama, event `session.thread_status_idle` milik subagen dapat tiba sebelum event `agent.tool_use`, `agent.mcp_tool_use`, atau `agent.custom_tool_use` yang dicantumkan oleh `stop_reason.event_ids`-nya. `user.tool_confirmation` untuk panggilan yang event-nya belum tiba dapat mengembalikan error 400. Untuk menghindarinya, jawab setiap panggilan yang [nilai `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`)](https://platform.claude.com/docs/id/managed-agents/permission-policies#see-how-each-call-was-evaluated)-nya adalah `ask` ketika event-nya sendiri tiba di aliran utama.
 
 ## Ketersediaan
 

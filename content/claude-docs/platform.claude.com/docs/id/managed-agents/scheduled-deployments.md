@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/scheduled-deployments
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: ea3e6a12313a47d4ccd7e98c676369fc7558b136d4a5ef25d0c8c15153874eee
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: d73f76e0fc769d1314a4cc96a0ceb4514ec6b5c7f5b130dd5a2e7061a809a219
 ---
 
 ---
@@ -452,6 +452,12 @@ Contoh berikut menetapkan anggaran pada deployment yang sudah ada:
   ```
 </CodeGroup>
 
+### Menjalankan sesi dengan alat asinkron
+
+[Alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools) (“async tools”) dapat menambah [biaya runtime dan token](https://platform.claude.com/docs/id/managed-agents/async-tools-run#cost-and-budgets) pada setiap eksekusi. Untuk menjalankan sesi deployment dengan alat asinkron, atur `async_tools` (java, php: `asyncTools`; csharp, go: `AsyncTools`) ke `{"type": "enabled"}` saat Anda membuat atau memperbarui deployment. Setiap sesi menyalin nilai tersebut saat dimulai, sehingga perubahan berlaku mulai eksekusi berikutnya. Untuk menonaktifkannya, atur `{"type": "disabled"}`. Permintaan yang mengirimkan `null` akan mendapatkan error 400.
+
+API [memeriksa model agen](https://platform.claude.com/docs/id/managed-agents/async-tools-errors#while-you-create-a-session) saat Anda mengaktifkan alat asinkron dan saat Anda mengubah agen selagi alat asinkron aktif. Jika suatu model tidak mendukungnya, permintaan akan mendapatkan error 400.
+
 ## Eksekusi deployment
 
 Deployment dapat gagal dipicu karena berbagai alasan: misalnya, jika resource `environment` telah diarsipkan, atau jika pembuatan sesi terkena batas laju. Setiap percobaan menghasilkan catatan **deployment run** (eksekusi deployment), yang memungkinkan Anda melacak keberhasilan dan kegagalan secara independen dari siklus hidup sesi.
@@ -806,6 +812,8 @@ Untuk memindahkan deployment dari subagen yang diarsipkan atau dari model yang a
 3. Jika deployment dijeda, lanjutkan deployment tersebut, seperti yang dijelaskan di [Mengelola siklus hidup deployment](https://platform.claude.com/docs/id/managed-agents/scheduled-deployments#managing-deployment-lifecycle).
 
 Jika Anda menggunakan Claude Platform on AWS dan modelnya sudah dipensiunkan, selesaikan langkah 1 dan 2. Sampai Anda melakukannya, deployment tetap aktif dan setiap pemicu terjadwal mencatat eksekusi `session_creation_rejected_error`.
+
+Jika deployment [menjalankan sesi dengan alat asinkron](https://platform.claude.com/docs/id/managed-agents/scheduled-deployments#run-sessions-with-async-tools) dan sesi dari suatu eksekusi tidak dapat menggunakannya, eksekusi gagal dengan `session_creation_rejected_error`. Deployment tidak dijeda. Jika eksekusinya terus gagal dengan cara ini, [perbarui deployment](https://platform.claude.com/docs/id/api/beta/deployments/update) untuk menonaktifkan alat asinkron.
 
 ## Memicu eksekusi manual
 

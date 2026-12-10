@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/messages/batches/results
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: f39f8d3ece960801c4af7fe44de998c57506c4c82184826a777a2192b010e84e
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 47cf84d9c9e75869ebdd952a938ad8cdcef3d03e1b5eef525f73c40ee27744e6
 ---
 
 ---
@@ -1029,7 +1029,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             default: refusal
 
-          - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+          - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
             The policy category that triggered the refusal.
 
@@ -1054,6 +1054,10 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
             - `"general_harms"`
 
               The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+            - `"cryptanalysis"`
+
+              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
           - `explanation: string or null`
 

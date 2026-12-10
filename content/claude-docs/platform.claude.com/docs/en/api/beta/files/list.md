@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/files/list
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: d60052753c4147ebd5b186757adfbe5dd6e0ae1748971b98f8f64de7c7187662
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: c3e40bfd78df28ae366dd740e7a47dc9626191aca80376440f109fcfbcebd5f1
 ---
 
 ---
@@ -18,7 +18,7 @@ List Files
 
 ## Query parameters
 
-- `ids: optional array of string`
+- `"ids[]": optional array of string`
 
   Restrict the result set to Files whose `id` is in this list. At most 100 entries (after de-duplication). Mutually exclusive with `page` and `limit`. When supplied, the response is always a single page (`next_page` is null). IDs that do not resolve to a visible File — including deleted Files — are silently omitted.
 
@@ -144,7 +144,11 @@ List Files
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

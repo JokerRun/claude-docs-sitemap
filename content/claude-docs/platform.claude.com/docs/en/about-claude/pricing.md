@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/about-claude/pricing
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 2ec9b952fd042b0036ff7201eda3d6276a5c963cdf828d335824aa65b6d7ee95
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 1224a066ff876b194bdf88b1e1c504742dbe9e4301bfb9ee61c4ae837a10b5a7
 ---
 
 ---
@@ -484,7 +484,7 @@ The following Messages API modifiers do **not** apply to Claude Managed Agents s
 | ----- | ----- | ----- |
 | Session runtime | $0.08 USD per session-hour | `running` status duration |
 
-Runtime is measured to the millisecond and accrues only while the session’s status is `running`. Time spent `idle` (waiting for your next message or a tool confirmation), `rescheduling`, or `terminated` does not count toward runtime.
+Runtime is measured to the millisecond and accrues only while the session’s status is `running`. Time spent `idle` (waiting for your next message or a tool confirmation), `rescheduling`, or `terminated` does not count toward runtime. A session with async tools stays `running` while other work continues, even when a tool call waits for your answer. See the [cost and budgets of async tools](https://platform.claude.com/docs/en/managed-agents/async-tools-run#cost-and-budgets).
 
 <Note>
   Session runtime replaces the [code execution](https://platform.claude.com/docs/en/about-claude/pricing#code-execution-tool) container-hour billing model when using Claude Managed Agents. You are not separately billed for container hours on top of session runtime.

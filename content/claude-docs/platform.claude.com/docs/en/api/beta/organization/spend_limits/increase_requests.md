@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/spend_limits/increase_requests
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: a9fc9c34bb619ec378f5439e0897b44000bf94dae229652e64c2ff3053470c49
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 4718f9f89448b4e75d8ebf516a24d10a0a9e9ce0bc29c268306380fac55521a8
 ---
 
 ---
@@ -23,7 +23,7 @@ Requests whose requester is no longer a member are excluded.
 
 ### Query parameters
 
-- `actor_ids: optional array of string`
+- `"actor_ids[]": optional array of string`
 
   Filter by requester, as `user_...` tagged IDs.
 
@@ -35,7 +35,7 @@ Requests whose requester is no longer a member are excluded.
 
   Opaque cursor from a previous response's `next_page`.
 
-- `status: optional array of BetaSpendLimitIncreaseRequestStatus`
+- `"status[]": optional array of BetaSpendLimitIncreaseRequestStatus`
 
   Filter by status. Omit to return all.
 

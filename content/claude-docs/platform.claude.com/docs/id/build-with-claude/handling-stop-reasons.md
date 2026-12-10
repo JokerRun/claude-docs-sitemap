@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: e7b6326f874f8d26735245529aff77b4c5b341314882104ae877539bb93b6306
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 8ff6e9cb2a2807d5aa6573ea90e30e6888415b5be505af1655235b072dac0926
 ---
 
 ---
@@ -19,7 +19,7 @@ Untuk skema respons lengkap, lihat [referensi Messages API](https://platform.cla
 
 | Nilai | Kapan terjadi | Apa yang harus dilakukan |
 | ----- | ----- | ----- |
-| [`end_turn`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#end-turn) | Claude menyelesaikan responsnya secara alami. | Gunakan responsnya. |
+| [`end_turn`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#end-turn) | Claude menyelesaikan responsnya secara alami. | Gunakan responsnya. Dengan alat asinkron, panggilan alat mungkin masih berjalan: [kirim hasil panggilan tersebut ketika sudah siap](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async#continue-after-claude-ends-its-turn). |
 | [`max_tokens`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#max-tokens) | Respons mencapai batas `max_tokens` Anda. | Naikkan `max_tokens` atau [lanjutkan respons](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#ensuring-complete-responses). |
 | [`stop_sequence`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#stop-sequence) | Claude mengeluarkan salah satu `stop_sequences` Anda. | Baca `stop_sequence` untuk melihat mana yang terpicu. |
 | [`tool_use`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#tool-use) | Claude sedang memanggil alat. | Jalankan alat dan kembalikan hasilnya. Panggilan alat server yang masih belum memiliki blok hasilnya akan selesai dalam respons berikutnya. |
@@ -211,6 +211,8 @@ Alasan berhenti yang paling umum. Menunjukkan bahwa Claude menyelesaikan respons
   end
   ```
 </CodeGroup>
+
+Jika Anda menggunakan [alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools), Claude dapat mengakhiri gilirannya sementara panggilan alat yang Anda jawab dengan `status: "running"` belum selesai. Contoh-contoh di halaman ini tidak menunggu panggilan semacam itu, jadi ikuti [Lanjutkan setelah Claude mengakhiri gilirannya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async#continue-after-claude-ends-its-turn) di halaman “Menjadikan panggilan alat asinkron” sebagai gantinya.
 
 <Accordion title="Respons kosong dengan end_turn">
   Terkadang Claude mengembalikan respons kosong (tepat 2–3 token tanpa konten) dengan `stop_reason: "end_turn"`. Hal ini biasanya terjadi ketika Claude menentukan bahwa giliran assistant sudah selesai, terutama setelah hasil alat.
@@ -539,6 +541,8 @@ Alasan berhenti yang paling umum. Menunjukkan bahwa Claude menyelesaikan respons
     ]
     ```
   </CodeGroup>
+
+  Jika Anda menggunakan alat asinkron dan panggilan alat masih berjalan, jangan gunakan prompt lanjutan berikut. Sebagai gantinya, lihat [Jika responsnya kosong](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async#if-the-response-is-empty) di Menjadikan panggilan alat asinkron.
 
   Jika Anda masih mendapatkan respons kosong setelah memperbaiki struktur pesan, tambahkan prompt lanjutan dalam pesan pengguna baru alih-alih mencoba ulang dengan respons kosong tersebut:
 
@@ -3114,6 +3118,8 @@ Saat menggunakan streaming, `stop_reason`:
 <Tip>
   **Lebih sederhana dengan tool runner:** Contoh berikut menunjukkan penanganan alat secara manual. Untuk sebagian besar kasus penggunaan, [tool runner](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner) secara otomatis menangani eksekusi alat dengan kode yang jauh lebih sedikit.
 </Tip>
+
+Baik loop berikut maupun tool runner tidak mendukung alat asinkron. Loop berakhir pada respons pertama yang `stop_reason`-nya bukan `tool_use`, dan pada saat itu panggilan alat mungkin masih berjalan. Untuk loop yang mendukungnya, lihat [Membangun loop alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tool-loop).
 
 <CodeGroup exclude="shell">
   ```python Python

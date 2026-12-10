@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/files/download
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: a9fd726cef8371118eb10f6d1107a0fb770b38060476f38d7f605810a52ca9c9
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: c8195dcff7c804497986906555849c83f28ceae6ea828db78199a3d2e707e8e1
 ---
 
 ---
@@ -128,7 +128,11 @@ Download File
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

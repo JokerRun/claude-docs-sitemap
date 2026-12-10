@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-custom-tools
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 2a2bfb7f04cfc22a06bd043f21f6daf15b99bc718136709a543457ea5a420dfa
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 6225200793a8b7e8361d9b5c606146a94f744be8300467b563d2068f7820dc30
 ---
 
 ---
@@ -231,6 +231,8 @@ Worker hanya menjawab alat yang didaftarkan padanya. Jika Anda mendeklarasikan s
 
 Di Claude Models on Google Cloud (Anthropic managed), Anda [menulis worker Anda sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes#worker-authentication-on-cloud-platforms), yang menggunakan kredensial Google Cloud alih-alih kunci lingkungan. Buat worker tersebut mengirimkan hasil setiap alat kustom sebagai event `user.custom_tool_result`, seperti yang dijelaskan dalam [Mengembalikan hasil alat kustom](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#return-a-custom-tool-result).
 
+Dalam versi SDK yang tercantum di [Bertindak berdasarkan hasil setiap panggilan](https://platform.claude.com/docs/id/managed-agents/permission-policies#act-on-the-outcome-of-each-call), worker SDK menindaklanjuti hasil izin setiap panggilan alat kustom. Jika Anda menulis worker sendiri, buat worker tersebut melakukan hal yang sama.
+
 ## Membungkus server MCP sebagai alat kustom
 
 [Konektor MCP](https://platform.claude.com/docs/id/managed-agents/mcp-connector) terhubung ke server MCP dari sisi Anthropic. Oleh karena itu, server harus mengekspos endpoint HTTP yang dapat dijangkau Anthropic, baik secara langsung maupun melalui [tunnel MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/overview).
@@ -240,7 +242,7 @@ Untuk menggunakan server yang hanya dapat dijangkau oleh jaringan Anda, jadikan 
 Saat runtime, model memanggil alat yang dibungkus seperti alat kustom lainnya:
 
 1. Agen memancarkan event `agent.custom_tool_use`.
-2. Worker, di dalam sandbox Anda, meneruskan panggilan melalui sesi MCP yang terbuka ke server di jaringan Anda.
+2. Di dalam sandbox Anda, worker meneruskan panggilan, jika diizinkan, melalui sesi MCP yang terbuka ke server di jaringan Anda.
 3. Worker mengirimkan respons server sebagai `user.custom_tool_result`.
 
 ### Menginstal SDK MCP
@@ -254,6 +256,8 @@ Contoh-contoh ini terhubung tanpa autentikasi. Untuk mengirim kredensial, konfig
 <Steps>
   <Step title="Deklarasikan alat-alat server pada agen">
     Ambil daftar alat server MCP dan deklarasikan masing-masing sebagai alat `custom`. `name`, `description`, dan `inputSchema` MCP dipetakan satu per satu ke field alat kustom. Jika server melakukan paginasi pada daftar alatnya, deklarasikan setiap halaman; worker harus mengambil daftar dari halaman yang sama.
+
+    Alat kustom secara default menggunakan `always_allow`, bukan default toolset MCP yaitu `always_ask`. Contoh berikut tidak mengatur `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`), jadi tambahkan satu ke setiap alat.
 
     <CodeGroup exclude="shell">
       <CodeGroupItem language="cURL">
@@ -906,7 +910,3 @@ Atur timeout pada klien MCP untuk kegagalan yang lebih cepat dan lebih jelas. Li
 ### Bungkus hanya server yang Anda operasikan atau percayai
 
 Nama, deskripsi, dan hasil alat yang dibungkus masuk ke konteks model seperti alat lainnya. Semua itu adalah input tidak tepercaya yang dapat memengaruhi apa yang dilakukan agen dengan alat-alat lainnya, termasuk `bash` pada host worker. Deklarasikan hanya alat yang Anda maksudkan untuk digunakan oleh agen.
-
-### Kebijakan izin tidak berlaku
-
-[Kebijakan izin](https://platform.claude.com/docs/id/managed-agents/permission-policies#custom-tools) mengatur toolset bawaan dan toolset MCP. Worker menjalankan setiap panggilan alat yang dibungkus yang dibuat oleh model, jadi letakkan langkah persetujuan apa pun di dalam kode alat Anda sendiri.

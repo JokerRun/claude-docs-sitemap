@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/models/list
-fetched_at: 2026-11-19T02:13:30.221159Z
-sha256: 709ddaca24018c3a9a605d8583f4fe66aa83b5ebc0ee50730558d0e586f9e321
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: adfca899c3138c5ada9db34ccd766337ac09c9e648df7493db2bb521f384c956
 ---
 
 ---
@@ -28,7 +28,7 @@ The Models API response can be used to determine which models are available for 
 
   ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.
 
-- `lifecycle: optional array of "active" or "deprecated" or "retired"`
+- `"lifecycle[]": optional array of "active" or "deprecated" or "retired"`
 
   Filter the list to models in any of the given lifecycle stages (`active`, `deprecated`, or `retired`). Up to 3 values. When omitted, the list contains the `active` and `deprecated` models; `retired` models appear only when `retired` is requested explicitly.
 
@@ -82,13 +82,17 @@ The Models API response can be used to determine which models are available for 
 
     Object mapping capability names to their support details. Keys are always present for all known capabilities.
 
-    - `batch: CapabilitySupport`
+    - `async_tools: CapabilitySupport`
 
-      Whether the model supports the Batch API.
+      Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
 
       - `supported: boolean`
 
         Whether this capability is supported by the model.
+
+    - `batch: CapabilitySupport`
+
+      Whether the model supports the Batch API.
 
     - `citations: CapabilitySupport`
 
@@ -304,6 +308,9 @@ curl https://api.anthropic.com/v1/models \
     {
       "id": "claude-opus-5-5",
       "capabilities": {
+        "async_tools": {
+          "supported": true
+        },
         "batch": {
           "supported": true
         },

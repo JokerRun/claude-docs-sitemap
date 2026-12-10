@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 6911edbf8be9707930228b5cf3d4e330c889e44d819d82b4911ac445dce9e4dc
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: d449d485eee177df3a1c4b6b62a1e7188ad77ff8443683ae83854ed60f3d3d99
 ---
 
 ---
@@ -142,7 +142,11 @@ List the versions of the eligibility list that `policy` names, newest first. To 
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -253,10 +257,11 @@ Each code below is the value of `error.details.error_code` in the response body.
 ### Example
 
 ```bash
-curl https://api.anthropic.com/v1/user_profiles/eligibility_lists \
+curl -G https://api.anthropic.com/v1/user_profiles/eligibility_lists \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: platform-efs-attestation-2026-11-05' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'policy=policy'
 ```
 
 #### Response (200)
@@ -397,7 +402,11 @@ Read one version of an eligibility list. Only platforms that Anthropic has appro
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -647,7 +656,11 @@ Download the file of one version of an eligibility list. Compare the copy's leng
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/list
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: f380a34e0ac32e2137f8536b214e35a6271e404c378f4f2ce0fde4ff003eece5
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: d4aea16bad86c70ca67818e94af09eda5cabdac2dad8ed7b638f60221033d271
 ---
 
 ---
@@ -155,7 +155,11 @@ archived tunnels are excluded unless `include_archived` is set.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

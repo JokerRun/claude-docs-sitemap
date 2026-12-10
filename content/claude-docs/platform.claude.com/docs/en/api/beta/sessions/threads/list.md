@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/threads/list
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 348ed3a478f181a5bb0e185c679d68a06e71afb4630b731772fadb5430822cf9
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: e9535d290cbb44f883396d1c2f3ff2cfa233e0ae9b80f1af911ff0d251a73cd0
 ---
 
 ---
@@ -11,6 +11,8 @@ url: https://platform.claude.com/docs/en/api/beta/sessions/threads/list
 ---
 
 # List Session Threads
+
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/sessions/threads/list.md) of this page.
 
 **GET** `/v1/sessions/{session_id}/threads`
 
@@ -32,7 +34,7 @@ List Session Threads
 
   Opaque pagination cursor from a previous response's `next_page`. Forward-only.
 
-- `statuses: optional array of BetaManagedAgentsSessionThreadStatus`
+- `"statuses[]": optional array of BetaManagedAgentsSessionThreadStatus`
 
   Return only threads that have one of these statuses.
 
@@ -152,7 +154,11 @@ List Session Threads
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -843,6 +849,22 @@ List Session Threads
             - `required: optional array of string or null`
 
           - `name: string`
+
+          - `permission_policy: optional BetaManagedAgentsAlwaysAllowPolicy or BetaManagedAgentsAlwaysAskPolicy or BetaManagedAgentsAutoPolicy`
+
+            Permission policy for this tool. Can be absent when none was set, which means always_allow.
+
+            - `BetaManagedAgentsAlwaysAllowPolicy object`
+
+              Tool calls are automatically approved without user confirmation.
+
+            - `BetaManagedAgentsAlwaysAskPolicy object`
+
+              Tool calls require user confirmation before execution.
+
+            - `BetaManagedAgentsAutoPolicy object`
+
+              The server decides each tool call individually: it judges, from the tool, its input, and the session content so far, whether the call is safe to execute or high-risk, and evaluates it to allow when judged safe and to deny when judged high-risk. A call the server cannot reach a judgement on evaluates to ask, or for some causes to deny, for example when the organization is out of credits or has reached a spend limit.
 
       - `version: number`
 

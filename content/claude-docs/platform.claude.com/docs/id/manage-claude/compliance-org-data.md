@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-org-data
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: c182eb71ca25be5d4859d0115b9f6fd70cc5e91408a2fe95af349a2cc87fe5fb
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: bf71bf71caa4d4d94ca6ec02bb37d2743f8154aa8b707305a6d6a3ba0eab2917
 ---
 
 ---
@@ -305,7 +305,7 @@ Responsnya adalah daftar baris pengaturan bertipe, dan baris mana yang muncul be
 
 Setiap baris membawa `name`, `type`, dan `value`; field `type` (`boolean`, `integer`, `string_list`, `provisioning_mode`, atau `data_retention`) memberi tahu Anda bentuk dari `value`. Daftar lengkap nama pengaturan, dan skema `value` untuk setiap tipe, terdapat di [Dapatkan pengaturan organisasi efektif](https://platform.claude.com/docs/id/api/compliance/organizations/settings/retrieve) di referensi API.
 
-Array `api_keys` mencantumkan setiap Compliance Access Key yang dikonfigurasi untuk organisasi induk Anda, sehingga daftar yang sama dikembalikan terlepas dari organisasi tertaut mana yang Anda kueri. Pengecualiannya adalah kunci untuk satu organisasi, yang hanya mencantumkan kunci milik organisasi tersebut. Setiap entri memuat `type` kunci (`compliance_api_key`), `id`, `name`, `scopes`, flag `is_active`, timestamp `created_at` dan `expires_at`, serta `created_by_id` (ID pengguna yang membuat kunci tersebut, atau `null`). Nilai rahasia kunci tidak pernah dikembalikan. Kunci yang dinonaktifkan disertakan dengan `is_active: false` sehingga Anda dapat meninjau kunci yang sebelumnya memiliki akses, dan kunci yang hanya memiliki cakupan `read:compliance_org_settings` yang sudah dihentikan tetap ada dalam daftar untuk keperluan audit dan visibilitas pembersihan meskipun cakupan tersebut tidak lagi memberikan akses.
+Array `api_keys` mencantumkan setiap Compliance Access Key yang dikonfigurasi untuk organisasi induk Anda, sehingga daftar yang sama dikembalikan terlepas dari organisasi tertaut mana yang Anda kueri. Pengecualiannya adalah kunci untuk satu organisasi, yang hanya mencantumkan kunci milik organisasi tersebut. Setiap entri memuat `type` kunci (`compliance_api_key`), `id`, `name`, `scopes`, flag `is_active`, timestamp `created_at` dan `expires_at`, serta `created_by_id` (ID pengguna yang membuat kunci tersebut, atau `null`). Nilai rahasia kunci tidak pernah dikembalikan. Kunci yang dinonaktifkan disertakan dengan `is_active: false` sehingga Anda dapat meninjau kunci yang sebelumnya memiliki akses, dan kunci yang hanya memiliki cakupan `read:compliance_org_settings` yang sudah dipensiunkan tetap ada dalam daftar untuk keperluan audit dan visibilitas pembersihan meskipun cakupan tersebut tidak lagi memberikan akses.
 
 `organization_id` tingkat atas adalah UUID polos organisasi: nilai yang sama dengan `uuid` dalam daftar organisasi, bukan bentuk berawalan `org_` yang dibawa `organization_id` pada catatan Activity Feed, chat, dan proyek (lihat [tabel pengidentifikasi organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#list-organizations)).
 
@@ -329,6 +329,39 @@ Plugin dan marketplace plugin organisasi Anda merupakan bagian dari [Plugins API
 Kirimkan header `anthropic-beta: ce-plugins-2026-09-01` pada setiap permintaan; tanpa header tersebut, endpoint ini mengembalikan 404 Not Found (lihat [Respons error](https://platform.claude.com/docs/id/manage-claude/plugins-api#error-responses) pada Plugins API). Setiap panggilan membaca satu organisasi. Kunci yang mencakup organisasi induk membaca organisasi tertaut tempat kunci tersebut dibuat. Untuk [membaca organisasi lain](https://platform.claude.com/docs/id/manage-claude/plugins-api#reading-another-organization-under-the-same-parent), teruskan parameter query `organization_id` (UUID organisasi tertaut atau ID-nya dengan awalan `org_`). Kunci yang dibatasi pada satu organisasi hanya membaca organisasi tersebut. Kunci yang tidak memiliki organisasinya sendiri harus selalu meneruskan `organization_id`. Panggilan ini dihitung terhadap [batas laju](https://platform.claude.com/docs/id/manage-claude/plugins-api#rate-limiting) Admin API, bukan Compliance API.
 
 Membuat atau mengubah plugin, pengaturan instalasinya, atau pengaturan marketplace memerlukan kunci Admin API dengan `write:plugins`. Dari panggilan baca tersebut, hanya pengunduhan file plugin di marketplace pribadi anggota yang mencatat peristiwa [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) (`claude_plugin_archive_accessed`). Lihat panduan [Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api) untuk setiap endpoint, contoh permintaan, dan [peristiwa yang dicatat oleh API](https://platform.claude.com/docs/id/manage-claude/plugins-api#activity-feed-events).
+
+## Membaca konektor dan permintaan konektor
+
+Konektor organisasi Anda dan permintaan anggotanya atas konektor merupakan bagian dari Connectors API milik Admin API, bukan Compliance API. Compliance Access Key dengan `read:compliance_org_data` dapat memanggil endpoint baca Connectors API secara langsung. Connectors API masih dalam tahap beta untuk organisasi Claude Enterprise, dan tidak tersedia untuk organisasi yang mengaktifkan kesiapan HIPAA.
+
+Setiap path dalam tabel ini diawali dengan `/v1/organizations`:
+
+| Endpoint | Mengembalikan |
+| ----- | ----- |
+| `GET /connectors`<br />`GET /connectors/{connector_id}` | Konektor organisasi Anda, termasuk konektor yang ditambahkan oleh Anthropic. Masing-masing menunjukkan apakah konektor tersebut aktif, alat mana yang dibatasinya, dan siapa yang menambahkannya. |
+| `GET /connectors/{connector_id}/rbac_roles` | Apa yang diizinkan setiap peran kustom pada satu konektor. |
+| `GET /connector_requests`<br />`GET /connector_requests/{directory_connector_id}` | Satu entri untuk setiap konektor yang diminta oleh anggota saat ini, beserta statusnya (`pending`, `approved`, atau `denied`) dan siapa yang memutuskannya. |
+| `GET /connector_requests/{directory_connector_id}/requesters` | Satu entri untuk setiap kali anggota saat ini mengajukan permintaan. |
+| `GET /connector_request_blocks`<br />`GET /connector_request_blocks/{directory_connector_id}` | Konektor yang telah diblokir organisasi Anda dari permintaan. |
+
+Di mana pun sebuah entri menyebutkan seorang anggota, entri tersebut memuat ID pengguna, nama, dan alamat email anggota tersebut. `{connector_id}` adalah `id` sebuah konektor, dan `{directory_connector_id}` adalah `directory_connector.id` dari sebuah permintaan atau blokir.
+
+Kirimkan header `anthropic-beta: ce-connectors-2026-09-16` pada setiap permintaan; tanpa header tersebut, endpoint ini mengembalikan 404 Not Found. Parameter query `organization_id` berfungsi sama seperti untuk [plugin dan marketplace plugin](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#read-plugins-and-plugin-marketplaces).
+
+### Aktivitas permintaan konektor di Activity Feed
+
+Compliance Access Key tidak dapat menyetujui atau menolak permintaan, maupun menetapkan atau menghapus blokir. Operasi tulis tersebut memerlukan kunci Admin API Enterprise dengan [cakupan tulis untuk permintaan konektor](https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes#connectors-api). [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) mencatatnya di organisasi kunci tersebut, dengan kunci sebagai `api_actor`. Operasi baca tidak mencatat aktivitas apa pun, demikian pula operasi tulis yang tidak mengubah apa pun. Untuk membaca feed, kunci memerlukan `read:compliance_activities` atau `read:org_audit`.
+
+| Aktivitas | Dicatat ketika |
+| ----- | ----- |
+| `admin_request_created` | Seorang anggota meminta konektor di claude.ai. Aktornya adalah anggota tersebut, `request_type` bernilai `enable_connector`, dan aktivitas tersebut tidak menyebutkan konektornya. |
+| `admin_connector_request_resolved` | Sebuah kunci menyetujui permintaan (`decision` bernilai `approved`), atau sebuah kunci atau pemilik menolaknya (`decision` bernilai `dismissed`). `resolved_count` adalah jumlah anggota yang menunggu yang dijawab oleh keputusan tersebut. |
+| `mcp_server_created` | Persetujuan oleh sebuah kunci menambahkan konektor, atau seorang pemilik menambahkannya di claude.ai. Pemilik menyetujui permintaan dengan cara tersebut, yang biasanya hanya mencatat aktivitas ini. |
+
+Perhatikan dua hal pada `admin_connector_request_resolved`:
+
+* **Blokir:** Aktivitas ini tidak menyebutkan apakah blokir ditetapkan atau dihapus. Menetapkan blokir mencatat `dismissed`. Menghapus blokir secara tersendiri mencatat `approved` dengan `resolved_count` bernilai `0`.
+* **ID:** `mcp_server_id` miliknya mengidentifikasi konektor direktori yang menjadi tujuan permintaan. Nilai ini bukan `id` sebuah konektor, dan untuk keputusan yang dibuat di claude.ai, nilai ini dapat berupa pengidentifikasi yang lebih lama.
 
 ## Langkah selanjutnya
 

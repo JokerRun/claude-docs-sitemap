@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/get-started
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: abd330bde90a1b4ba9046b8eee7eb6fe58d24e405eb8a6ac5dda76c71a44873d
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 51d51dd7f9ff6f002605532b778f508de346491a425c208951bb872d1fd293f8
 ---
 
 ---
@@ -44,7 +44,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
         Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
         ```bash
-        VERSION=2.17.0
+        VERSION=2.18.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -197,7 +197,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
             Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
             ```bash
-            VERSION=2.17.0
+            VERSION=2.18.0
             OS=$(uname -s | tr '[:upper:]' '[:lower:]')
             case $(uname -m) in
               x86_64) ARCH=amd64 ;;
@@ -524,7 +524,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
             }
 
             dependencies {
-                implementation("com.anthropic:anthropic-java:3.18.0")
+                implementation("com.anthropic:anthropic-java:3.19.0")
             }
 
             application {
@@ -550,7 +550,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
                 <dependency>
                   <groupId>com.anthropic</groupId>
                   <artifactId>anthropic-java</artifactId>
-                  <version>3.18.0</version>
+                  <version>3.19.0</version>
                 </dependency>
               </dependencies>
             </project>

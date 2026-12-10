@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates/archive
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: c24ce22ee2fb386bdfba382236ed84ef32251d3872ce72c6bb43ddc75eb3c788
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 36c5f1a75d471f6b5052c0a11e72990b8314342bf6a0425b4b8d0589b3fcd4f0
 ---
 
 ---
@@ -140,7 +140,11 @@ certificate is added.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

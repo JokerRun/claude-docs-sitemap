@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/opentelemetry/spans
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 68fd3a48b92915c336e9bc4aca0db602db553830d9aadd170a470eaa0066662a
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 22a4e9e36a465af81f5d7af9968840a3809ea71624f5a6967240f5cb5e46f8e4
 ---
 
 ---
@@ -309,7 +309,8 @@ Span ini memiliki [atribut penggunaan token](https://platform.claude.com/docs/id
 * **Induk dari span API:**
 
   * **Messages API:** Span [`anthropic.messages.create`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-messages-create) untuk permintaan tempat API menjalankan alat tersebut.
-  * **Managed Agents:** Span [`anthropic.session.turn`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-session-turn) dari giliran tempat alat dijalankan. Untuk penggunaan alat yang menunggu event [`user.tool_confirmation`](https://platform.claude.com/docs/id/api/beta/sessions/events#beta_managed_agents_user_tool_confirmation_event), itu adalah giliran yang dimulai karena konfirmasi tersebut.
+  * **Managed Agents tanpa alat asinkron:** Span [`anthropic.session.turn`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-session-turn) dari giliran tempat alat dijalankan. Untuk penggunaan alat yang menunggu event [`user.tool_confirmation`](https://platform.claude.com/docs/id/api/beta/sessions/events#beta_managed_agents_user_tool_confirmation_event), itu adalah giliran yang dimulai karena konfirmasi tersebut.
+  * **Managed Agents dengan [alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools):** Span `anthropic.session.turn` dari giliran tempat alat dijalankan. Skrip yang ditulis agen untuk memanggil alat-alatnya tidak memiliki span. Jika thread berstatus `running` ketika membaca `user.tool_confirmation`, tidak ada span giliran yang dimulai. Penggunaan alat dan konfirmasinya kemudian dapat berada dalam satu span giliran. Jika konfirmasi membawa thread yang idle ke `running`, konfirmasi tersebut memulai span giliran, bahkan ketika panggilan lain masih menunggu aplikasi.
   * Untuk penggunaan alat dari kode yang dijalankan oleh alat lain, span alat dari alat tersebut. Pada Messages API, alat tersebut adalah [alat eksekusi kode](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool).
 
 * **Anak dari span SDK:** Span yang dimulai oleh kode alat tersebut.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/agent-setup
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 23453b6b8e2db96d00ae5bc2a271359ae882c40dd1d9f9e4b963a82cc887ded7
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 0e3f9bec0427f60208f9eaebf59b226fa09f9054b3dadb807bd94de5eee36626
 ---
 
 ---
@@ -617,7 +617,7 @@ Contoh sebelumnya memberikan `version` (csharp, go: `Version`), sehingga pembaru
 
 * **`model` (csharp, go: `Model`), `system` (csharp, go: `System`; ruby: `system_`), `name` (csharp, go: `Name`), dan `description` (csharp, go: `Description`)** diganti dengan nilai baru. Untuk menghapus `system` (csharp, go: `System`; ruby: `system_`) atau `description` (csharp, go: `Description`), berikan `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `param.Null[string]()`; php: `requestOptions: ['extraBodyParams' => ['system' => null, 'description' => null]]`). Setiap agen memerlukan `model` (csharp, go: `Model`) dan `name` (csharp, go: `Name`), sehingga keduanya tidak dapat dihapus. Ketika Anda memberikan `model` (csharp, go: `Model`), nilai tersebut menggantikan objek yang tersimpan secara keseluruhan, sehingga bidang `model` (csharp, go: `Model`) yang Anda hilangkan tidak dipertahankan. Misalnya, memberikan `model` (csharp, go: `Model`) tanpa `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) akan menghapus penyematan geo inferensi agen. Satu-satunya pengecualian untuk aturan ini adalah `effort` (csharp, go: `Effort`). Jika `id` (csharp, go: `ID`) model tidak berubah, menghilangkan `effort` (csharp, go: `Effort`) membuat tingkat effort yang tersimpan tidak berubah. Jika Anda mengubah `id` (csharp, go: `ID`) model, `effort` (csharp, go: `Effort`) yang dihilangkan akan direset ke default model baru.
 
-* **Bidang array** (`tools` (csharp, go: `Tools`), `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`), `skills` (csharp, go: `Skills`)) sepenuhnya diganti oleh array baru. Untuk menghapus bidang array sepenuhnya, berikan `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `param.NullSlice[[]anthropic.BetaAgentUpdateParamsToolUnion]()`; php: `requestOptions: ['extraBodyParams' => ['mcp_servers' => null]]`) atau array kosong.
+* **Bidang array** (`tools` (csharp, go: `Tools`), `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`), `skills` (csharp, go: `Skills`)) menerima array baru, yang sepenuhnya menggantikan array yang tersimpan. Untuk menghapus bidang array sepenuhnya, berikan array kosong atau null. Misalnya, untuk menghapus `tools` (csharp, go: `Tools`), berikan `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `param.NullSlice[[]anthropic.BetaAgentUpdateParamsToolUnion]()`; php: `requestOptions: ['extraBodyParams' => ['tools' => null]]`). Ketika Anda memperbarui agen atau sesi, sertakan `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) milik setiap alat kustom, atau kebijakan tersebut akan kembali ke `always_allow`. Jika Anda mengirim kembali alat yang Anda baca, periksa bahwa permintaan masih menyertakan bidang tersebut.
 
 * Pembaruan **`multiagent` (csharp, go: `Multiagent`)** digabungkan ke dalam blok yang tersimpan atau menggantikannya, tergantung pada tipenya:
 

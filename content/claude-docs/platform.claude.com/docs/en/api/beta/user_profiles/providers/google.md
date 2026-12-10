@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/providers/google
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 4bf9d15830308d5a299b2fb1b89a07e97c5dce9e195d66d3a8206830638b2d10
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 060f8349c0c9fc09c23f091308253748cc77111bbdc527468b662c520bd522d8
 ---
 
 ---
@@ -132,7 +132,11 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -730,7 +734,11 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

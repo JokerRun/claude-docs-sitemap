@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/apply
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: db852f960d263ca9ee0752ff04be9ab452a2a7325bbc00b3ad05e78674d53ef5
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 5a07c8e1762cfdd9ab35807a656aa49ccdd9193520c38e15aee477c557d29522
 ---
 
 ---
@@ -274,6 +274,8 @@ Menjalankan `ant apply` tanpa argumen akan merekonsiliasi setiap berkas yang dil
 
 Jika sebuah sumber daya diedit, diarsipkan, atau dihapus di luar berkas-berkas ini (misalnya di Claude Console), rencana akan diakhiri dengan `This plan cannot be applied:` beserta alasannya. Perintah kemudian keluar dengan `refusing to apply`. Gunakan `--force` untuk menimpa perubahan tersebut atau membuat sumber daya pengganti.
 
+`ant apply` juga dapat menolak deployment yang tidak diedit oleh siapa pun, karena beberapa versi lama membaca bidang `async_tools` dalam respons deployment sebagai sebuah edit. Untuk menghindari hal ini, perbarui ke CLI versi 2.18.0 atau yang lebih baru. Mulai versi tersebut, perintah ini menolak deployment yang dijeda atau dilanjutkan kembali sejak apply terakhirnya, bahkan jika server menjedanya setelah eksekusi yang gagal. Setiap kali hal ini terjadi, periksa bahwa tidak ada orang yang membuat perubahan lain pada sumber daya Anda, lalu berikan `--force` hanya untuk apply tersebut.
+
 Menghapus sebuah berkas tidak menghapus sumber dayanya, tetapi memunculkan peringatan. Untuk menghapus sumber daya tersebut, gunakan `--prune` (sumber daya akan diarsipkan, atau dihapus jika berupa skill). Karena itu, mengganti nama berkas sama dengan mendeklarasikan sumber daya baru, sementara sumber daya lama tetap ada hingga Anda melakukan prune.
 
 `ant apply` tidak dapat mengambil alih sumber daya yang Anda buat di Console atau dengan `ant beta:agents create`. Hanya sumber daya yang tercatat di lockfile yang dikelola, sehingga menerapkan berkas yang mendeskripsikan agen yang sudah ada akan membuat agen kedua. Jika Anda mengunduh agen dari Console dengan **Export as code**, unduhan tersebut sudah menyertakan `claude-lock.json` sendiri, sehingga menerapkannya akan memperbarui sumber daya yang Anda buat di sana.
@@ -316,7 +318,7 @@ jobs:
           ref: main # the tip of main, so a queued run has the previous run's lockfile commit
       - name: Install the ant CLI
         run: |
-          VERSION=2.17.0
+          VERSION=2.18.0
           curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_linux_amd64.tar.gz" \
             | sudo tar -xz -C /usr/local/bin ant
       - name: Fetch GitHub OIDC token

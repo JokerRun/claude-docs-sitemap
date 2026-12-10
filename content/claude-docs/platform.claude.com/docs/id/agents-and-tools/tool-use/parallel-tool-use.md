@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/parallel-tool-use
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: cf09979af5d81f8e412a3c960a68ab27a9462ca397ffada718520d4c43a392b1
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 34871b9762b740fa0a7b5a9c7ee69cb08e373212bb8b86c577ef92397207015e
 ---
 
 ---
@@ -59,6 +59,8 @@ Strategi apa pun yang Anda gunakan, kembalikan satu `tool_result` untuk setiap b
 ```
 
 [Alat penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#batch-actions) dan [alat penggunaan browser](https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool#batch-actions) lebih ketat. Ketika Claude mengembalikan beberapa panggilan alat anggotanya dalam satu giliran (aksi batch), jalankan secara berurutan sesuai urutan kemunculannya dan berhenti pada kegagalan pertama; setiap alat mendefinisikan teks persis yang harus dikembalikan untuk panggilan yang Anda lewati.
+
+Dengan [alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools), sebuah fitur opsional untuk alat kustom yang lambat, blok `tool_result` suatu panggilan dalam pesan pengguna berikutnya dapat memiliki `status: "running"`. Kirim output alat tersebut dalam pesan-pesan selanjutnya.
 
 ## Menguji panggilan alat paralel
 
@@ -1458,6 +1460,8 @@ Khusus untuk penggunaan alat paralel:
 
 * **Salah:** pesan pengguna terpisah untuk setiap hasil alat
 * **Benar:** semua hasil alat bersama-sama dalam satu pesan pengguna
+
+Dengan [alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools), aturan ini berlaku untuk blok `tool_result` pertama dari setiap panggilan. Blok-blok berikutnya dari panggilan yang sedang berjalan ditempatkan dalam pesan-pesan selanjutnya.
 
 ```json
 // Wrong: separate user messages reduce parallel tool use

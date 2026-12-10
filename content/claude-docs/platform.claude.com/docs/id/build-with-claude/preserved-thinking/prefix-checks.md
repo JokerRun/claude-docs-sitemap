@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 5ed060e09a17126e5c285baad603e4ad9b3bf55874fa8ba03e4df4ebefb59153
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 4c8dcb458d4cc96c7630274609669a5c7e64d3aa2287603098970bd1a4a8128e
 ---
 
 ---
@@ -171,7 +171,7 @@ Pemeriksaan prefiks berjalan di Claude API dan di [beberapa platform cloud](http
 ### Apa yang dihitung sebagai perubahan
 
 * **Setiap blok diperiksa terhadap rekamannya sendiri.** API membandingkan apa yang ada sebelum sebuah blok dalam permintaan ini dengan apa yang direkam oleh signature-nya ketika Claude menghasilkannya. Permintaan terakhir Anda tidak berperan. Pemeriksaan prefiks hanya melihat konten, bukan sesi, ID, atau pengguna. Konten yang sama dalam permintaan baru atau dalam fork lolos pemeriksaan prefiks.
-* **Pemeriksaan prefiks membandingkan apa yang Anda kirim, bukan apa yang dibaca Claude.** [Compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) dan pengeditan konteks hanya mengubah apa yang dibaca Claude, sehingga tidak pernah dihitung. Setelah blok compaction ambang, API hanya membandingkan pesan-pesan mulai dari blok itu dan seterusnya, ditambah `system` dan `tools`. Compaction sesuai permintaan memiliki syaratnya sendiri: lihat [Syarat agar thinking yang dipertahankan tetap valid](https://platform.claude.com/docs/id/build-with-claude/compaction-thinking-blocks#conditions-for-kept-thinking-to-stay-valid). Untuk file yang dikirim melalui URL dan, di Claude API, [daftar alat MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#pin-mcp-tool-list), API membandingkan apa yang diambilnya sebagai gantinya.
+* **Pemeriksaan prefiks membandingkan apa yang Anda kirim, bukan apa yang dibaca Claude.** [Compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) dan pengeditan konteks hanya mengubah apa yang dibaca Claude, sehingga tidak pernah dihitung. Setelah blok compaction ambang, API hanya membandingkan pesan-pesan mulai dari blok itu dan seterusnya, ditambah `system` dan `tools`. Dengan [alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools-with-other-features#preserved-thinking), API juga membandingkan setiap pemanggilan alat yang masih berjalan pada blok itu dan hasil terakhir dari pemanggilan tersebut sebelum blok itu. Compaction sesuai permintaan memiliki syaratnya sendiri: lihat [Syarat agar thinking yang dipertahankan tetap valid](https://platform.claude.com/docs/id/build-with-claude/compaction-thinking-blocks#conditions-for-kept-thinking-to-stay-valid). Untuk file yang dikirim melalui URL dan, di Claude API, [daftar alat MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#pin-mcp-tool-list), API membandingkan apa yang diambilnya sebagai gantinya.
 * **Pemikiran yang Anda kirim harus berupa rangkaian yang tidak terputus.** Blok pemikiran tidak dibandingkan sebagai konten. Tetapi setiap blok yang Anda kirim, selain yang pertama, harus memiliki blok pemikiran sebelumnya yang sama seperti ketika Claude menghasilkannya. Jadi Anda dapat [menghilangkan yang paling lama, yang paling baru, atau semuanya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions#leave-out-thinking), tetapi tidak satu blok yang berada di antaranya.
 
 Sebuah perubahan bisa sekecil satu kata dalam deskripsi alat. Mengubah, menyisipkan, memindahkan, atau menghapus pesan sebelumnya dihitung sebagai perubahan, apa pun perannya. Begitu pula mengubah teks sebelum blok pemikiran di dalam pesannya sendiri.

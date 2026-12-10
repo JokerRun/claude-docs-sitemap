@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/checkpointing
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: fc88bec6117f43e2db3dba83cba2decfca15c926a254e63b9baefd23616d8af5
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 44dcea0848a5149811962d931891c9942f7e744349160f2688f18128aa54470e
 ---
 
 > ## Documentation Index
@@ -66,6 +66,15 @@ Summarizing doesn't change files on disk, and the original messages stay in the 
 > [!NOTE]
 >
 > Summarize keeps you in the same session and compresses context, like a targeted `/compact`. To branch off and try a different approach while preserving the original session intact, use [`/branch`](https://code.claude.com/docs/en/sessions#branch-a-session) or `claude --continue --fork-session` instead.
+
+### Rewind in VS Code
+
+In the [VS Code extension](https://code.claude.com/docs/en/vs-code.md), you can rewind from the chat panel. Hover over a message, click its rewind button, then choose an option:
+
+* **Rewind code to here**: revert file changes to before this message, within the [limitations](#limitations), and keep the whole conversation.
+* **Fork session from here**: start a new branch of the conversation at this message and keep the file changes.
+* **Fork session and rewind code**: start a new branch of the conversation and revert file changes to before this message.
+* **Rewind session to here**: replace this session with a copy that ends before this message while keeping code changes intact. To read the later messages, open the original under [**Archived sessions**](https://code.claude.com/docs/en/vs-code-guide.md#archive-or-restore-a-session). Requires Claude Code v2.1.339 or later with the [**New Look** setting](https://code.claude.com/docs/en/vs-code-settings.md#turn-the-new-look-on-or-off) on.
 
 ## Common use cases
 

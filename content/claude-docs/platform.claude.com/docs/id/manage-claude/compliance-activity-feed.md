@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 2cd7baa61585803b50e864b3b7b609208d103578b7fc254713334a2f814d1975
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: ef061d339bac516e3f50ea788e8a2d0880df2916f9ef223fa80edfa2591e602e
 ---
 
 ---
@@ -240,6 +240,10 @@ Untuk mencatat aktivitas ini bagi anggota pada domain lain, verifikasi domain te
 </Warning>
 
 Untuk memverifikasi domain, ikuti langkah **Verify your domain(s)** di [Menyiapkan single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso). Setiap subdomain dihitung secara terpisah: memverifikasi `example.com` tidak mencakup `eu.example.com`. Pencatatan dimulai saat Anda memverifikasi domain, dan feed tidak melakukan backfill aktivitas sebelumnya. Feed tidak mencatat aktivitas ini untuk anggota yang domainnya tidak dapat Anda verifikasi, seperti `gmail.com`.
+
+## Label sensitivitas Microsoft Purview (label MIP)
+
+Activity Feed menampilkan label sensitivitas dari file yang diunggah anggota ke chat atau proyek. Lihat [Label sensitivitas Microsoft Purview (label MIP)](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#sensitivity-labels).
 
 ## Langkah selanjutnya
 

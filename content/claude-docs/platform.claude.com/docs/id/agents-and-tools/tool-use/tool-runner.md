@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 9aa9ba554d9d237c162cb0dccda603c837e459bad47aae2d49f8d80089f60244
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 51011f6ef9abdeaa98992042b7957981256caf741f199f754012bf5d008e83b5
 ---
 
 ---
@@ -615,6 +615,8 @@ Bergantung pada signature alat di SDK, sebuah alat mengembalikan hasilnya sebaga
     Kelas `Anthropic::BaseTool` menggunakan metode `doc` untuk deskripsi alat dan `input_schema` untuk mendefinisikan parameter yang diharapkan. SDK secara otomatis mengonversinya ke format skema JSON yang sesuai.
   </Tab>
 </Tabs>
+
+Tool runner tidak mendukung [alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools), yaitu fitur Messages API yang memungkinkan Claude tetap bekerja selagi alat yang lambat berjalan. Fitur ini tidak terkait dengan fungsi async dalam kode Anda, seperti fungsi alat yang Anda definisikan sebagai async. Dengan tool runner, Claude menunggu hasil dari setiap alat. Runner menjawab panggilan ke [alat wait](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async#declare-the-wait-tool) milik fitur tersebut dengan error-nya untuk alat yang tidak dikenal, seperti `Error: Tool 'wait' not found`. Fungsi alat juga tidak dapat mengembalikan hasil yang menyatakan bahwa alat tersebut masih berjalan. Untuk menggunakan alat asinkron, tulis loop sendiri seperti pada [Membangun loop alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tool-loop).
 
 ## Melakukan iterasi pada tool runner
 

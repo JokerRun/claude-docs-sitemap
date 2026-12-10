@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/quickstart
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 93e9e8623cde63bb9f58efef3c9ddf55b7cb698a9e6fb30944672ec291b8d285
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 50d080f2295e4eeda34fbae8585659e508608058138ebb3c975173ada71cefa9
 ---
 
 ---
@@ -97,7 +97,7 @@ Contoh-contoh ini menggunakan Claude API. Jika Anda menggunakan salah satu platf
         Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
         ```bash
-        VERSION=2.17.0
+        VERSION=2.18.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -172,7 +172,7 @@ Untuk menjalankan contoh CLI, instal CLI:
     Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
     ```bash
-    VERSION=2.17.0
+    VERSION=2.18.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -221,7 +221,7 @@ Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.18.0")
+        implementation("com.anthropic:anthropic-java:3.19.0")
         ```
       </Tab>
 
@@ -230,7 +230,7 @@ Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.18.0</version>
+            <version>3.19.0</version>
         </dependency>
         ```
       </Tab>

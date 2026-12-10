@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/webhooks
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 97fbf68101443aa1c4ead2974d4a7d3e5718b0a98d310b5b9cb24dd87f795ce5
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 7f6abe1809074e120fbf3329a8f0ae113d1d6d09026e1d2b6b02e42bb8a09eff
 ---
 
 ---
@@ -65,6 +65,8 @@ Webhook events return the event `type` and `id`, not the full object. When you r
     | `session.outcome_evaluation_ended` | [Outcome evaluation](https://platform.claude.com/docs/en/managed-agents/define-outcomes) for a single iteration completed. |
     | `session.updated` | Session properties changed (for example, its name or configuration was updated). |
     | `session.deleted` | Session permanently deleted. There is no object left to fetch, so treat the event itself as final. |
+
+    With [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), a call can wait for your answer while the session stays `running`, and `session.status_idled` might not fire for it. [Answer tool calls as they arrive](https://platform.claude.com/docs/en/managed-agents/async-tools-run#answer-tool-calls-as-they-arrive) on the event stream instead.
   </Tab>
 
   <Tab title="Vault events">

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/message-threads
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 5f5e8a97d0ca68c0df0a0eade5df95087f364b6815194ac321548b86c981a86a
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 168a950c2fa1728d37cfb695af12bea3ca5b220425a42b1764c15d64db9d260a
 ---
 
 ---
@@ -664,7 +664,7 @@ Permintaan continue mengembalikan error 404 dengan `error.details.error_code` di
 * Respons sebelumnya masih dalam proses pembuatan.
 * Permintaan berasal dari organisasi atau workspace yang berbeda.
 * Permintaan berasal dari pengguna atau akun layanan yang berbeda dari yang membuat thread. Thread yang dibuat dengan [kunci workspace (lama)](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) tetap terikat pada kunci tersebut, jadi gunakan kunci yang sama untuk seluruh thread.
-* Pesan-pesan baru menambahkan sesuatu yang tidak dapat diterima oleh percakapan yang tersimpan. Misalnya, gambar pertama dalam percakapan yang sebelumnya tidak memiliki gambar dapat mengembalikan error ini.
+* Pesan-pesan baru menambahkan sesuatu yang tidak dapat diterima oleh percakapan yang tersimpan. Misalnya, gambar pertama dalam percakapan yang sebelumnya tidak memiliki gambar dapat mengembalikan error ini. Dengan [“async tools” (alat asinkron)](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools), hal yang sama dapat terjadi pada blok `tool_result` dengan `status: "running"` atau blok `tool_result` berikutnya untuk pemanggilan tersebut. [Alat asinkron pada thread pesan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools-with-other-features#async-tools-on-a-message-thread) mencantumkan kasus-kasusnya.
 * Respons sebelumnya berisi blok `compaction`, atau pesan-pesan baru berisi blok `compaction` yang memiliki ringkasan. Lihat [Thread pesan di Compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#message-threads).
 
 Untuk memulihkan, ikuti langkah-langkah berikut:
@@ -676,6 +676,8 @@ Untuk memulihkan, ikuti langkah-langkah berikut:
 Helper thread SDK mengirimkan permintaan create ini satu kali dengan sendirinya. Saat melakukannya, helper tidak menyertakan breakpoint `cache_control` dari giliran sebelumnya.
 
 Jika model fallback yang menulis respons sebelumnya, lihat [Menggunakan fallback dengan thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#fallbacks).
+
+Dengan alat asinkron, pesan-pesan baru mungkin memiliki blok `tool_result` dengan `status: "running"` atau blok berikutnya untuk pemanggilan tersebut. Jika demikian, kirimkan pesan-pesan tersebut bersama percakapan pada langkah 2 karena permintaan create menerima setiap hasil yang diterima oleh permintaan tanpa `thread`. Blok seperti itu dalam permintaan berikutnya dapat kembali mengembalikan error tersebut bahkan tepat setelah pemutaran ulang. Hal itu tidak selalu berarti API tidak dapat menyimpan percakapan: [Alat asinkron pada thread pesan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools-with-other-features#async-tools-on-a-message-thread) mencantumkan kasus-kasusnya.
 
 Beberapa penyebab ini bergantung pada siapa yang mengirim permintaan. Untuk menyingkirkannya, gunakan workspace yang sama dan kunci API, pengguna, atau akun layanan yang sama untuk setiap permintaan dalam sebuah thread. Di Claude Platform on AWS, tandatangani setiap permintaan dalam sebuah thread dengan kredensial untuk peran IAM atau pengguna IAM yang membuat thread tersebut.
 
@@ -735,6 +737,7 @@ Yang Anda tangani sendiri:
 * **Stream yang terputus.** Jika stream berakhir di tengah respons, helper menyimpan blok yang sudah selesai dan teks apa pun yang sudah diterima, dan giliran berikutnya mengirim seluruh percakapan dalam permintaan create baru. Helper tidak mencoba ulang dengan sendirinya: untuk mengirim ulang giliran yang terputus, panggil `send()` (go, csharp: `Send()`; ruby: `send_message()`) tanpa pesan. Jika bagian yang disimpan berakhir dengan pemanggilan alat, jawab pemanggilan tersebut dalam pesan Anda berikutnya. Jika Anda berhenti membaca stream setelah stream menampilkan `stop_reason: "refusal"`, helper memperlakukan giliran tersebut sebagai penolakan.
 * **Compaction pada ambang token.** Setelah respons dengan `stop_reason: "compaction"`, giliran berikutnya dari helper mendapatkan error 404. Helper kemudian memutar ulang seluruh percakapan, termasuk blok tersebut, dalam permintaan create baru, atau berhenti menggunakan `thread` (lihat **Error lainnya**). Pemutaran ulang memiliki pesan sebelum blok tersebut, sehingga API mungkin tidak menyimpannya. Jika tidak disimpan, helper memutar ulang pada setiap giliran atau berhenti menggunakan `thread`. Untuk hanya mengirim ringkasan, mulai thread baru dari params, dengan `messages` diatur ke pesan `assistant` yang hanya berisi blok tersebut. Periksa terlebih dahulu bahwa `content` dari blok tersebut bukan `null`. Jika `stop_reason` adalah `"refusal"`, helper menarik kembali pesan yang Anda berikan pada panggilan itu, jadi sertakan pesan tersebut dalam permintaan Anda berikutnya. Lihat [Thread pesan di Compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#message-threads).
 * **Error lainnya.** Error `thread_fingerprint_mismatch` dan `thread_unsupported_request` diteruskan ke kode Anda. Untuk melanjutkan tanpa `thread` setelah error `thread_unsupported_request`, buat helper dengan `unsupported_request_behavior` (typescript, java, php: `unsupportedRequestBehavior`; go, csharp: `UnsupportedRequestBehavior`) diatur ke `continue_unthreaded` (ruby: `:continue_unthreaded`; java: `CONTINUE_UNTHREADED`; csharp: `ContinueUnthreaded`; go: `BetaMessageThreadUnsupportedRequestBehaviorContinueUnthreaded`). Dengan pengaturan tersebut, helper juga berhenti menggunakan `thread` ketika permintaan continue pertama setelah pemutaran ulang kembali mengembalikan `thread_not_found`. API mungkin tidak dapat menyimpan percakapan tersebut. Tanpa pengaturan tersebut, helper memutar ulang pada setiap giliran. Tool runner yang membuat thread-nya sendiri menggunakan pengaturan tersebut secara default.
+* **Alat asinkron.** Pemutaran ulang oleh helper mengirim ulang dua jenis blok sebagaimana Anda mengirimkannya: blok `tool_result` dengan `status: "running"` dan blok berikutnya untuk pemanggilan tersebut. Panggilan ke helper dapat gagal sebelum respons dimulai, misalnya, dengan error API. Helper kemudian membuang pesan yang Anda berikan pada panggilan itu, jadi kirimkan pesan tersebut lagi.
 
 Tool runner beta pada SDK juga menggunakan thread secara default. Anda dapat menonaktifkan default ini saat membuat runner.
 
@@ -823,6 +826,7 @@ Thread tidak mendukung fitur-fitur berikut:
 * [Pengeditan konteks](https://platform.claude.com/docs/id/build-with-claude/context-editing) kecuali `clear_thinking_20251015` dengan `keep: "all"`. Permintaan yang menyertakan `thread` mengembalikan error 400 jika menggunakan `clear_tool_uses_20250919`, atau `clear_thinking_20251015` dengan nilai `keep` lain atau tanpa `keep`.
 * Organisasi yang mengaktifkan [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness).
 * Organisasi yang mengaktifkan [Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks).
+* [Alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools) dalam beberapa kasus. Permintaan continue yang mengirim blok `tool_result` dengan `status: "running"` atau blok berikutnya untuk pemanggilan tersebut dapat mengembalikan error 404. [Alat asinkron pada thread pesan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools-with-other-features#async-tools-on-a-message-thread) mencantumkan kasus-kasusnya.
 
 API menolak sebagian besar permintaan yang tidak didukung oleh thread dengan error 400 dan kode `thread_unsupported_request`. Jika `error.details.unsupported` ada, field tersebut berisi salah satu nilai berikut:
 

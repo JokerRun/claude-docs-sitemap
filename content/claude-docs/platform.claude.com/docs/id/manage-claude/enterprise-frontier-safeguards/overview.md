@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 72708c27575d5dee04a6a34022ded038c279e5ee13a49a9c0777f7ebc22fbc13
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 1ff7748ceed6e51c7918257bb5464b508b9d0a28f5638294431dfb53d7b5098d
 ---
 
 ---
@@ -62,6 +62,8 @@ EFS mencakup permintaan ke Messages API dalam workspace yang dikonfigurasi untuk
 </Warning>
 
 ## Dapatkan akses
+
+Jika perusahaan Anda memiliki “Business Associate Agreement” (Perjanjian Rekanan Bisnis), atau BAA, dengan Anthropic, EFS saat ini tidak tersedia untuk organisasi Anda.
 
 Untuk mendapatkan EFS, ikuti langkah-langkah berikut:
 

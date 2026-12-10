@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 851eee6499f3e8f0222f95430265d6ee1bd8b7a9ca57c45ab8d2cc7a61546af0
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: b36c74f92d53e2d4d2ca2218cef19218a64d2144a6c478ce15564833f215a7d2
 ---
 
 ---
@@ -184,8 +184,8 @@ Install the package that provides the client:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.18.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.18.0")
+        implementation("com.anthropic:anthropic-java:3.19.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.19.0")
         ```
       </Tab>
 
@@ -194,12 +194,12 @@ Install the package that provides the client:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.18.0</version>
+            <version>3.19.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.18.0</version>
+            <version>3.19.0</version>
         </dependency>
         ```
       </Tab>
@@ -567,6 +567,7 @@ The [Messages API](https://platform.claude.com/docs/en/api/messages/create), the
 * [Computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)
 * [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) (Beta)
 * [Custom tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)
+  * [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools)
 * [Data residency](https://platform.claude.com/docs/en/manage-claude/data-residency)
 * [Effort](https://platform.claude.com/docs/en/build-with-claude/effort)
   * [Per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) (Beta)
@@ -624,6 +625,7 @@ The [Messages API](https://platform.claude.com/docs/en/api/messages/create), the
 [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) is available through Claude Models on Google Cloud (Anthropic managed), including [sessions](https://platform.claude.com/docs/en/managed-agents/sessions) and the following features:
 
 * [Agent configurations](https://platform.claude.com/docs/en/managed-agents/agent-setup) (Beta)
+* [Async tools in Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/async-tools) (Beta)
 * [Cloud sandboxes](https://platform.claude.com/docs/en/managed-agents/environments) (Beta)
 * [Event deltas](https://platform.claude.com/docs/en/managed-agents/event-deltas) (Beta)
 * [GitHub access](https://platform.claude.com/docs/en/managed-agents/github) (Beta)

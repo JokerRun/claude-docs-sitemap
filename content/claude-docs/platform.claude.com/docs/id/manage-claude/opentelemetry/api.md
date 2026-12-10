@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry/api
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: afd4e7350490620ac73586cdc8c9ee0de7eb61c49919d8176b1cb5cfc5f4aafe
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: b3093d3e07b04b4726809cb2d2b670130c229cc7064f1bedf78f707da39f3d0a
 ---
 
 ---
@@ -80,12 +80,17 @@ API memancarkan span untuk permintaan Messages API dan sesi Managed Agents Anda.
 
 ### Admin API dan CLI
 
-Anda juga dapat menambahkan tujuan melalui [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) sebagai pengganti Console. Masuk ke CLI sebagai admin, atau gunakan [kredensial Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication) lain, seperti [kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys) atau kunci akun layanan di `ANTHROPIC_API_KEY`. Di Claude Platform on AWS, kirim permintaan ke `https://aws-external-anthropic.{region}.api.aws` sebagai gantinya, ditandatangani dengan kredensial AWS Anda seperti di [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests). Di sana, [kebijakan IAM](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions) Anda menentukan siapa yang dapat mengelola tujuan. Sebuah permintaan hanya dapat menyertakan workspace dari akun AWS Anda di Region tersebut.
+Anda juga dapat menambahkan tujuan melalui [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) sebagai pengganti Console. Masuk ke CLI sebagai admin, atau gunakan [token `org:admin`](https://platform.claude.com/docs/id/manage-claude/wif-admin-api#workload-ci-and-automation) untuk akun layanan dengan peran admin. Kunci API dari Claude Console, termasuk kunci Admin API, hanya dapat melihat dan menguji tujuan. Biarkan `ANTHROPIC_API_KEY` tidak diatur, karena SDK dan CLI mengirimkannya sebagai pengganti sesi masuk atau token Anda.
+
+Di Claude Platform on AWS, kirim permintaan ke `https://aws-external-anthropic.{region}.api.aws` sebagai gantinya, ditandatangani dengan kredensial AWS Anda seperti di [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests). Di sana, [kebijakan IAM](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions) Anda menentukan siapa yang dapat mengelola tujuan. Sebuah permintaan hanya dapat menyertakan workspace dari akun AWS Anda di Region tersebut.
 
 <CodeGroup>
   ```bash cURL
+  # Masuk sekali sebagai admin, yang akan membuka browser.
+  ant auth login --profile admin --admin
+
   curl --fail-with-body -sS "https://api.anthropic.com/v1/organizations/telemetry_destinations" \
-    -H "x-api-key: $ANTHROPIC_API_KEY" \
+    -H "authorization: Bearer $(ant auth print-credentials --profile admin --access-token)" \
     -H "anthropic-version: 2026-10-21" \
     -H "anthropic-beta: telemetry-destinations-2026-08-11" \
     -H "content-type: application/json" \
@@ -275,7 +280,7 @@ API mengirimkan span ke setiap tujuan aktif yang mencakup [workspace tempat perm
 
 ## 3. Periksa bahwa span tiba
 
-1. Di Console, pilih workspace yang dicakup oleh tujuan tersebut dan kirim permintaan Messages API di [Playground](https://platform.claude.com/playground). Anda juga dapat mengirim permintaan Messages API dari aplikasi Anda atau memulai sesi Managed Agents di workspace tersebut. Untuk memulai sesi, Anda dapat mengikuti langkah-langkah di [Memulai dengan Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/quickstart).
+1. Di Console, pilih workspace yang dicakup oleh tujuan tersebut dan kirim permintaan Messages API di [playground](https://platform.claude.com/playground). Anda juga dapat mengirim permintaan Messages API dari aplikasi Anda atau memulai sesi Managed Agents di workspace tersebut. Untuk memulai sesi, Anda dapat mengikuti langkah-langkah di [Memulai dengan Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/quickstart).
 2. Di Console, pada [halaman pengaturan OpenTelemetry](https://platform.claude.com/settings/opentelemetry), periksa bahwa kolom **Pengiriman** dari tujuan menampilkan **Sehat**. Ini dapat memakan waktu sekitar satu menit.
 3. Di platform observabilitas Anda, filter berdasarkan `service.name` = `claude-platform` untuk menemukan span dari permintaan tersebut.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/users/sign_out
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 1e96359965d0d582b669bfcb94edc10b77ba315ebcd8bd1a3ce0957c5a1e061a
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 5ea4fee835dc09373bae241c69179e434178050669a81036802ee4aae639abd9
 ---
 
 ---
@@ -134,7 +134,11 @@ Every request must include the beta header `anthropic-beta: admin-user-sign-out-
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

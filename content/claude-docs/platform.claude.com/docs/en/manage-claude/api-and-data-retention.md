@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 668f68f8f45b36305778f8906ff94d0d8cd6bf6693b79f640dda4fb35fe4960c
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 45e0845dcacd1e749daaa8acda91b7f0c131749bdf13f230658ca609f925ea63
 ---
 
 ---
@@ -251,6 +251,7 @@ This section lists features that relate to both the [Messages API](https://platf
 
 | Feature | Endpoint | ZDR eligible (Legacy and EFS) | HIPAA eligible | Details |
 | :---- | :---- | :---- | :---- | :---- |
+| [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) | `/v1/messages` with the wait tool or `status: "running"` tool results | Yes | No | Without a message thread, async tools add no storage of their own. On a message thread, which isn’t ZDR eligible, the thread’s own retention applies to the whole conversation, running calls included. |
 | [Bash tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool) | `/v1/messages` with `bash` tool | Yes | Yes | Client-side tool run in your environment. |
 | [Code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool) | `/v1/messages` with `code_execution` tool | No | No | Container data retained up to 30 days. [Learn more](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool#data-retention) |
 | [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) | `/v1/messages` with `context_management` | Yes | No | Context edits (tool use clearing and thinking clearing) are applied in real time. |

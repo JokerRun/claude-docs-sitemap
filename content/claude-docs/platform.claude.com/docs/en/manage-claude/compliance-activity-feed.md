@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 7e045ebe8fc7275a466bc0993b1824559636ebe14438ec4c4beed4beb984953d
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: dd03a8908fbe9bad764a2aaf2b3875864e9f3ce757cf0c911b00c89d133daf8c
 ---
 
 ---
@@ -240,6 +240,10 @@ To record these activities for members on other domains, verify those domains.
 </Warning>
 
 To verify a domain, follow the **Verify your domain(s)** step in [Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso). Each subdomain counts separately: verifying `example.com` does not cover `eu.example.com`. Recording starts when you verify a domain, and the feed does not backfill earlier activity. The feed does not record these activities for members whose domain you cannot verify, such as `gmail.com`.
+
+## Microsoft Purview sensitivity labels (MIP labels)
+
+The Activity Feed shows the sensitivity labels of files that members upload to a chat or project. See [Microsoft Purview sensitivity labels (MIP labels)](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#sensitivity-labels).
 
 ## Next steps
 

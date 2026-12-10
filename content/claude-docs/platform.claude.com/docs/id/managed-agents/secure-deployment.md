@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/secure-deployment
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 867792291fd4abd426a617be19fc2f395736de772a4c9db7f3e4f581735f0b97
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 7a7eaf2abc700b9c59598bde168800f09222b084f0b904413c80cabfe6ae0aea
 ---
 
 ---
@@ -53,7 +53,7 @@ Panduan ini mencantumkan pengaturan yang membatasi apa yang dapat dijangkau dan 
 | [Simpan kredensial di vault](https://platform.claude.com/docs/id/managed-agents/secure-deployment#keep-credentials-in-vaults) | `injection_location` (java, php: `injectionLocation`; csharp, go: `InjectionLocation`) dan `networking` (csharp, go: `Networking`) pada setiap kredensial variabel lingkungan | Hanya header permintaan, dan jaringan `limited` hanya dengan host yang menjadi tujuan kunci tersebut |
 | [Simpan kredensial di vault](https://platform.claude.com/docs/id/managed-agents/secure-deployment#keep-credentials-in-vaults) | Cara aplikasi Anda melakukan autentikasi ke Claude API | Jika memungkinkan, aturan Workload Identity Federation yang diaktifkan hanya di satu workspace, jika tidak, kunci API yang cakupannya terbatas pada satu workspace |
 | [Batasi pencarian web dan web fetch](https://platform.claude.com/docs/id/managed-agents/secure-deployment#restrict-web-search-and-web-fetch) | `allowed_domains` (java, php: `allowedDomains`; csharp, go: `AllowedDomains`) pada setiap alat web | Daftar izin (allowlist) pada setiap alat. Pada `web_fetch`, cantumkan hanya situs yang dibutuhkan agen. Pada `web_search`, cantumkan situs yang hasilnya Anda inginkan |
-| [Setujui tindakan berisiko](https://platform.claude.com/docs/id/managed-agents/secure-deployment#approve-risky-actions) | `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) pada setiap alat | `auto` pada `bash`, `write`, `edit`, `web_fetch`, dan alat MCP yang hanya membaca data. Gunakan `always_ask` pada alat jika Anda tidak dapat membatalkan perubahannya di luar sandbox, atau jika teks pengguna akhir yang diteruskan saja tidak boleh membuatnya berjalan |
+| [Setujui tindakan berisiko](https://platform.claude.com/docs/id/managed-agents/secure-deployment#approve-risky-actions) | `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) pada setiap alat | `auto` pada sebagian besar alat, seperti yang ditunjukkan tabel di bagian tersebut. Gunakan `always_ask` pada alat jika Anda tidak dapat membatalkan perubahannya di luar sandbox atau jika teks pengguna akhir yang diteruskan saja tidak boleh membuatnya berjalan |
 | [Berikan agen set alat terkecil](https://platform.claude.com/docs/id/managed-agents/secure-deployment#give-the-agent-the-smallest-tool-set) | `default_config.enabled` (java, php: `defaultConfig.enabled`; csharp, go: `DefaultConfig.Enabled`) pada toolset agen | `false`, lalu aktifkan alat yang dibutuhkan agen |
 | [Jauhkan input tidak tepercaya dari alat yang kuat](https://platform.claude.com/docs/id/managed-agents/secure-deployment#keep-untrusted-input-away-from-powerful-tools) | Alat dan kredensial mana yang dimiliki agen saat membaca input tidak tepercaya | Tidak ada agen pembaca input tidak tepercaya yang memiliki alat dengan `always_allow` yang menulis file, menjalankan perintah, atau mengubah catatan |
 | [Tetapkan batas dan cara untuk menghentikan](https://platform.claude.com/docs/id/managed-agents/secure-deployment#set-limits-and-a-way-to-stop) | `budget` (csharp, go: `Budget`) pada setiap sesi dan deployment | Batas yang disesuaikan dengan perkiraan biaya satu kali eksekusi |
@@ -83,7 +83,7 @@ Jika Anda menggunakan [sandbox self-hosted](https://platform.claude.com/docs/id/
 
 * **Jaringan:** [Batasi jaringan](https://platform.claude.com/docs/id/managed-agents/secure-deployment#limit-the-network) berlaku untuk environment cloud. Untuk sandbox self-hosted, tetapkan batas yang setara pada lalu lintasnya di firewall Anda sendiri. Firewall Anda tidak membatasi server MCP yang dideklarasikan agen, jadi tinjau server tersebut, serta server apa pun yang ditetapkan aplikasi Anda untuk sebuah sesi.
 * **Alat web:** Alat web berjalan di server Anthropic, sehingga firewall Anda tidak membatasinya. Batasi alat tersebut dengan daftar domainnya. Lihat [Batasi pencarian web dan web fetch](https://platform.claude.com/docs/id/managed-agents/secure-deployment#restrict-web-search-and-web-fetch).
-* **Kredensial:** Kredensial variabel lingkungan belum didukung pada sandbox self-hosted.
+* **Kredensial:** Kredensial variabel lingkungan tidak tersedia pada sandbox self-hosted.
 * **Isolasi dan hardening:** Anda bertanggung jawab atas keduanya. Lihat [Model keamanan](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-security).
 
 Tidak ada opsi yang mengubah cakupan kepatuhan Managed Agents atau berapa lama riwayat sesi disimpan. Lihat [Pantau sesi dan tinjau retensi](https://platform.claude.com/docs/id/managed-agents/secure-deployment-monitoring#monitor-sessions-and-review-retention).
@@ -239,7 +239,7 @@ Environment `limited` memiliki tiga pengaturan jaringan:
 
 | Pengaturan | Apa yang dibukanya bagi kode di sandbox | Rekomendasi |
 | ----- | ----- | ----- |
-| `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`) | Host yang Anda cantumkan, untuk permintaan apa pun | Hanya host yang dibutuhkan agen, termasuk host setiap server MCP yang Anda operasikan atau percayai |
+| `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`) | Host yang Anda cantumkan, untuk permintaan apa pun, kecuali [layanan modul Go](https://platform.claude.com/docs/id/managed-agents/environments#go-modules) | Hanya host yang dibutuhkan agen, termasuk host setiap server MCP yang Anda operasikan atau percayai |
 | `allow_package_managers` (java, php: `allowPackageManagers`; csharp, go: `AllowPackageManagers`) | [Host manajer paket](https://platform.claude.com/docs/id/managed-agents/environments#package-manager-hosts). Ini mencakup setiap repositori dan path di `github.com`, `gitlab.com`, dan `bitbucket.org`, tempat siapa pun dapat memublikasikan konten dan tempat kode di sandbox dapat mengunggah file | `false`, kecuali pengaturan `packages` (csharp, go: `Packages`) pada environment mencantumkan paket, yang memerlukan `true`. Jika agen menginstal paket saat berjalan, cantumkan hanya host registry yang dibutuhkannya di `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`) sebagai gantinya |
 | `allow_mcp_servers` (java: `allowMcpServers`; php: `allowMCPServers`; csharp: `AllowMcpServers`; go: `AllowMCPServers`) | Tidak ada host. Managed Agents terhubung ke server MCP dari server Anthropic | `false`, dengan host setiap server MCP yang Anda operasikan atau percayai dicantumkan di `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`) |
 
@@ -248,8 +248,10 @@ Pengaturan `allow_package_managers` (java, php: `allowPackageManagers`; csharp, 
 Biarkan `allow_mcp_servers` (java: `allowMcpServers`; php: `allowMCPServers`; csharp: `AllowMcpServers`; go: `AllowMCPServers`) nonaktif, yang merupakan default, dan cantumkan host setiap server MCP yang Anda operasikan atau percayai di `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`). Setiap host yang Anda cantumkan juga terbuka bagi kode di sandbox. Dengan `allow_mcp_servers` (java: `allowMcpServers`; php: `allowMCPServers`; csharp: `AllowMcpServers`; go: `AllowMCPServers`) nonaktif, pemeriksaan saat pembuatan sesi menolak permintaan jika host server MCP tidak tercantum. Lihat [Menyediakan autentikasi saat pembuatan sesi](https://platform.claude.com/docs/id/managed-agents/mcp-connector#provide-authentication-at-session-creation). Pemeriksaan yang sama berjalan ketika pembaruan sesi mengubah `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`).
 
 <Warning>
-  Environment memberikan akses jaringan per host, bukan per operasi. Sandbox dapat mengirim permintaan apa pun ke host yang diizinkan, termasuk unggahan seperti `git push` dan publikasi paket. Sandbox juga dapat menggunakan kredensial apa pun yang diberikan oleh perintah, bahkan kredensial yang disembunyikan seseorang dalam teks yang dibaca agen.
+  “Prompt injection” (injeksi prompt) dapat menggunakan host mana pun yang dapat dijangkau sandbox untuk menyalin file keluar darinya.
 </Warning>
+
+Environment memberikan akses jaringan per host, bukan per operasi. Sandbox dapat mengirim unggahan, seperti `git push` dan publikasi paket, ke host yang diizinkan. Sandbox dapat menggunakan kredensial apa pun yang diberikan oleh perintah, bahkan kredensial yang disembunyikan seseorang dalam teks yang dibaca agen. Lihat [Risiko host yang diizinkan](https://platform.claude.com/docs/id/managed-agents/environments#risks-of-allowed-hosts).
 
 Saat Anda memilih host untuk `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`), ikuti dua aturan berikut:
 
@@ -328,6 +330,8 @@ Alat `web_fetch` juga hanya membuka URL yang sudah muncul dalam sesi:
 | Hasil alat MCP | Tidak |
 | File yang dilampirkan ke pesan pengguna | Tidak |
 
+Dalam sesi dengan [alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools), Claude memanggil alat kustom dari skrip, bukan secara langsung. URL dalam hasil alat kustom hanya dapat diperhitungkan setelah dua langkah. Pertama, Claude membaca bahwa skrip telah berakhir. Kemudian, Claude menulis seluruh URL dalam sebuah pesan atau dalam skrip lain sesudahnya. URL tersebut kemudian dapat diperhitungkan seolah-olah sumbernya ditandai Ya, kecuali hasilnya ditandai `is_error: true`. Ini berlaku bahkan jika alat hanya mengulang input yang dibangun oleh skrip.
+
 Dalam sesi multiagen, `web_fetch` membuka URL dari agen lain hanya jika URL tersebut sampai ke agen itu melalui sumber yang ditandai Ya. Hasil alat kustom dari panggilan langsung dihitung sebagai sumber yang ditandai Ya. Ini berlaku bahkan jika Claude yang menulis teksnya, misalnya ketika alat mengulang inputnya. URL dapat dihitung bahkan ketika ditulis tanpa `https://`, seperti `example.com/docs`. Alat `web_fetch` tidak selalu dapat membuka tautan yang menampilkan kata-kata alih-alih URL-nya, seperti “Hubungi dukungan.” Jika agen harus mengambil URL yang belum muncul dalam sesi, kirimkan URL tersebut dalam pesan pengguna.
 
 Aturan ini mengurangi kemungkinan teks yang disisipkan membangun URL yang membawa data pribadi. Teks pengguna akhir, hasil pencarian, halaman yang diambil, dan hasil alat kustom masih dapat menambahkan URL, jadi tetap tetapkan `allowed_domains` (java, php: `allowedDomains`; csharp, go: `AllowedDomains`). Messages API menerapkan aturan serupa dengan daftar sumber yang berbeda. Lihat [Validasi URL](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool#url-validation).
@@ -336,7 +340,7 @@ Daftar domain pada `web_fetch` tidak membatasi alat `bash`. [Batasi jaringan](ht
 
 ## Setujui tindakan berisiko
 
-Tetapkan `auto` pada `bash`, `write`, `edit`, `web_fetch`, dan alat MCP yang hanya membaca data. Gunakan `always_ask` sebagai gantinya pada alat jika Anda tidak dapat membatalkan perubahannya di luar sandbox. Gunakan juga pada alat jika teks pengguna akhir yang Anda teruskan tidak boleh cukup untuk membuat alat tersebut berjalan. [Kebijakan izin](https://platform.claude.com/docs/id/managed-agents/permission-policies) menentukan apakah server mengizinkan panggilan alat, menahannya untuk persetujuan Anda, atau mengevaluasinya.
+Tetapkan `auto` pada sebagian besar alat, seperti yang ditunjukkan tabel berikut. Gunakan `always_ask` sebagai gantinya pada alat jika Anda tidak dapat membatalkan perubahannya di luar sandbox. Gunakan juga jika teks pengguna akhir yang Anda teruskan atau teks dalam hasil alat tidak boleh cukup untuk membuat alat tersebut berjalan. [Kebijakan izin](https://platform.claude.com/docs/id/managed-agents/permission-policies) menentukan apakah server mengizinkan panggilan alat, menahannya untuk persetujuan Anda, atau mengevaluasinya.
 
 | Alat | Kebijakan yang direkomendasikan | Alasan |
 | ----- | ----- | ----- |
@@ -344,21 +348,23 @@ Tetapkan `auto` pada `bash`, `write`, `edit`, `web_fetch`, dan alat MCP yang han
 | `bash`, `write`, `edit` | `auto`. Gunakan `always_ask` pada alat jika Anda tidak dapat membatalkan perubahannya di luar sandbox. Gunakan `always_ask` pada `bash` jika Anda meneruskan teks pengguna akhir | Default toolset agen adalah `always_allow`, yang menjalankan setiap panggilan tanpa persetujuan |
 | `web_fetch` | `auto` | URL yang diambil agen dapat membawa data ke situs yang ditujunya |
 | `web_search` | `always_ask` jika agen menangani data yang tidak ingin Anda kirim dalam kueri pencarian. Jika tidak, `always_allow` | `allowed_domains` (java, php: `allowedDomains`; csharp, go: `AllowedDomains`) membatasi dari situs mana hasil berasal, bukan isi kueri |
-| Alat MCP yang hanya membaca data | `auto`, ditetapkan untuk setiap alat di `configs` (csharp, go: `Configs`) milik toolset | Default toolset tetap `always_ask`, sehingga alat yang ditambahkan server MCP kemudian tetap menunggu persetujuan |
-| Alat MCP yang mengubah data | `always_ask` | Ini adalah default toolset MCP. Pertahankan |
-| Alat kustom | Kode Anda menentukan apakah setiap panggilan berjalan | Kebijakan izin tidak berlaku |
+| Alat MCP yang hanya membaca data | `auto`, ditetapkan untuk setiap alat di `configs` (csharp, go: `Configs`) milik toolset | Tetapkan `always_ask` di `default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`) milik toolset, sehingga alat yang ditambahkan server MCP kemudian tetap menunggu persetujuan |
+| Alat MCP yang mengubah data | `auto`, ditetapkan untuk setiap alat di `configs` (csharp, go: `Configs`) milik toolset. Gunakan `always_ask` pada alat jika Anda tidak dapat membatalkan perubahannya di luar sandbox | Tetapkan `always_ask` di `default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`) milik toolset, sehingga alat tanpa kebijakannya sendiri tetap menunggu persetujuan |
+| Alat kustom | `auto`. Gunakan `always_ask` pada alat jika Anda tidak dapat membatalkan efeknya atau jika teks pengguna akhir yang diteruskan saja tidak boleh membuatnya berjalan | Default-nya, `always_allow`, meneruskan setiap panggilan ke aplikasi Anda tanpa pemeriksaan |
 
-Toolset di [Berikan agen set alat terkecil](https://platform.claude.com/docs/id/managed-agents/secure-deployment#give-the-agent-the-smallest-tool-set) menerapkan kebijakan ini.
+Toolset di [Berikan agen set alat terkecil](https://platform.claude.com/docs/id/managed-agents/secure-deployment#give-the-agent-the-smallest-tool-set) menerapkan kebijakan ini pada alat bawaan.
 
-[Kebijakan `auto`](https://platform.claude.com/docs/id/managed-agents/permission-policies#let-the-server-evaluate-each-call-with-auto) memungkinkan server mengizinkan panggilan, menolaknya, atau menjedanya untuk persetujuan. Seseorang tidak dapat menyetujui setiap panggilan dalam eksekusi yang panjang, sehingga server memeriksa setiap panggilan sebagai gantinya. Pasangkan `auto` dengan jaringan terbatas, kunci dengan izin sempit, anggaran, dan peringatan pada sesi idle. `auto` bukan titik pemeriksaan manusia, jadi jika seseorang harus meninjau panggilan suatu alat sebelum berjalan, konfigurasikan `always_ask` pada alat tersebut.
+[Kebijakan `auto`](https://platform.claude.com/docs/id/managed-agents/permission-policies#let-the-server-evaluate-each-call-with-auto) memungkinkan server mengizinkan panggilan, menolaknya, atau menjedanya untuk persetujuan. Seseorang tidak dapat menyetujui setiap panggilan dalam eksekusi yang panjang, sehingga server memeriksa setiap panggilan sebagai gantinya. Pasangkan `auto` dengan jaringan terbatas, kunci dengan izin sempit, anggaran, dan peringatan pada sesi idle. `auto` bukan titik pemeriksaan manusia, jadi jika seseorang harus meninjau panggilan suatu alat sebelum berjalan, gunakan `always_ask` pada alat tersebut.
 
-`auto` memperlakukan teks dalam event `user.message` dan deskripsi dalam event `user.define_outcome` sebagai instruksi Anda, termasuk teks pengguna akhir yang Anda teruskan.
+`auto` memperlakukan teks dalam event `user.message` dan deskripsi dalam event `user.define_outcome` sebagai instruksi Anda, termasuk teks pengguna akhir yang Anda teruskan. `auto` juga dapat membaca hasil alat sebelumnya, dan teks dalam suatu hasil dapat memengaruhi cara server mengevaluasi panggilan berikutnya. Lihat [Biarkan server mengevaluasi setiap panggilan dengan `auto`](https://platform.claude.com/docs/id/managed-agents/permission-policies#let-the-server-evaluate-each-call-with-auto).
 
-Sesi yang dijeda menunggu tanpa batas waktu, sehingga sesi tanpa pengawasan memerlukan klien yang menjawab panggilan yang dijeda atau menginterupsi sesi.
+Sesi yang dijeda menunggu tanpa batas waktu, sehingga sesi tanpa pengawasan memerlukan klien yang menjawab panggilan yang dijeda atau menginterupsi sesi. Dalam sesi dengan alat asinkron, panggilan yang menunggu persetujuan tidak menghentikan pekerjaan lain agen. Lihat [Persetujuan menahan satu panggilan](https://platform.claude.com/docs/id/managed-agents/async-tools-safety#approvals-hold-one-call).
 
 Tinjau setiap panggilan yang dijeda sebelum Anda mengizinkannya. Klien yang mengizinkan setiap panggilan tanpa menunjukkannya kepada seseorang sama dengan `always_allow`. Lihat [Merespons permintaan konfirmasi](https://platform.claude.com/docs/id/managed-agents/permission-policies#respond-to-confirmation-requests) dan [Melihat bagaimana setiap panggilan dievaluasi](https://platform.claude.com/docs/id/managed-agents/permission-policies#see-how-each-call-was-evaluated).
 
-Minta seseorang menyetujui setiap panggilan ke alat yang dapat memindahkan uang, seperti alat untuk pembayaran, penarikan, transfer, atau pencairan dana. Jika alat tersebut menerima kebijakan izin, tetapkan ke `always_ask`, bukan `always_allow` atau `auto`. Jika alat tersebut adalah alat kustom, jangan jalankan panggilan sampai seseorang telah menyetujuinya. Untuk teks yang dapat ditambahkan ke prompt sistem agen, lihat [Pembayaran, nomor rekening, dan catatan keuangan](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices#payments-account-numbers-and-financial-records).
+Aplikasi Anda menjalankan alat kustom, jadi jalankan hanya panggilan yang diizinkan. Lihat [Bertindak berdasarkan hasil setiap panggilan](https://platform.claude.com/docs/id/managed-agents/permission-policies#act-on-the-outcome-of-each-call).
+
+Minta seseorang menyetujui setiap panggilan ke alat yang dapat memindahkan uang, seperti alat untuk pembayaran, penarikan, transfer, atau pencairan dana. Tetapkan kebijakan izin alat tersebut ke `always_ask`, bukan `always_allow` atau `auto`. Jika alat tersebut adalah alat kustom, jangan jalankan panggilan sampai seseorang telah menyetujuinya. Untuk teks yang dapat ditambahkan ke prompt sistem agen, lihat [Pembayaran, nomor rekening, dan catatan keuangan](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices#payments-account-numbers-and-financial-records).
 
 ## Berikan agen set alat terkecil
 
@@ -796,6 +802,8 @@ Contoh berikut membatasi `web_fetch` ke `help.example.com` dengan `allowed_domai
   ```
 </CodeGroup>
 
+Contoh ini membiarkan `lookup_order` pada `always_allow` karena alat tersebut hanya membaca dan aplikasi memeriksa panggilannya.
+
 [Pembaruan agen](https://platform.claude.com/docs/id/managed-agents/agent-setup#update-semantics) mengganti seluruh array `tools` (csharp, go: `Tools`), jadi kirimkan setiap entri yang ingin Anda pertahankan.
 
 Pembaruan agen hanya menjangkau sesi baru, jadi periksa juga deployment, agen yang mencantumkan agen ini, dan sesi yang sudah ada:
@@ -807,13 +815,13 @@ Pembaruan agen hanya menjangkau sesi baru, jadi periksa juga deployment, agen ya
 Batasi juga server MCP dan alat kustom sesuai kebutuhan agen:
 
 * **Server MCP:** Toolset MCP mengaktifkan setiap alat yang diekspos server secara default. Tetapkan `default_config.enabled` (java, php: `defaultConfig.enabled`; csharp, go: `DefaultConfig.Enabled`) ke `false` dan aktifkan alat berdasarkan nama, sehingga alat yang ditambahkan server kemudian tetap nonaktif. Hapus server yang tidak digunakan agen. Lihat [Konektor MCP](https://platform.claude.com/docs/id/managed-agents/mcp-connector#configure-which-mcp-tools-are-available).
-* **Alat kustom:** Aplikasi Anda yang menjalankannya, dan kebijakan izin tidak berlaku. Validasi input setiap panggilan di aplikasi Anda dan batasi apa yang dapat disentuh alat tersebut.
+* **Alat kustom:** Aplikasi Anda yang menjalankannya. Validasi input setiap panggilan di aplikasi Anda dan batasi apa yang dapat disentuh alat tersebut.
 
 ## Jauhkan input tidak tepercaya dari alat yang kuat
 
 Periksa alat dan kredensial mana yang dimiliki agen setiap kali agen membaca input tidak tepercaya, yaitu teks yang dapat ditulis oleh seseorang di luar tim Anda. Bagian ini menggunakan dua istilah:
 
-* **“Untrusted input” (input tidak tepercaya):** Halaman web, hasil pencarian, tiket dukungan, email, file repositori, unggahan, hasil server MCP, dan pesan pengguna akhir yang Anda teruskan
+* **“Untrusted input” (input tidak tepercaya):** Halaman web, hasil pencarian, tiket dukungan, email, file repositori, unggahan, hasil server MCP, hasil alat kustom yang membawa teks dari luar, dan pesan pengguna akhir yang Anda teruskan
 * **“Powerful tools” (alat yang kuat):** `bash`, `write`, `edit`, `web_fetch`, `web_search`, alat MCP dan alat kustom yang menulis atau mengirim data, serta alat apa pun yang menggunakan kredensial
 
 Teks dalam input tidak tepercaya dapat memerintahkan agen untuk menggunakan alat kuat yang dimilikinya. Agen dukungan membaca tiket, sehingga agen ini menjangkau API pesanan Anda hanya melalui alat kustom `lookup_order`. Aplikasi Anda memeriksa bahwa pesanan tersebut milik pengirim tiket.
@@ -822,7 +830,7 @@ Teks dalam input tidak tepercaya dapat memerintahkan agen untuk menggunakan alat
 | ----- | ----- | ----- |
 | Tiket, email, atau unggahan | `bash` dengan kredensial | Ganti `bash` dengan alat kustom yang melakukan satu hal. Jika agen harus tetap memiliki `bash`, setujui setiap panggilan dengan `always_ask` |
 | Halaman web atau hasil pencarian | Menulis file atau mengubah catatan | Nonaktifkan alat web, atau batasi ke situs yang Anda operasikan atau percayai |
-| Hasil MCP atau file repositori | Alat MCP yang menulis | Pertahankan toolset MCP pada `always_ask`, dan aktifkan hanya alat yang dibutuhkan agen |
+| Hasil MCP atau file repositori | Alat MCP yang menulis | Gunakan `always_ask` pada alat MCP yang menulis jika Anda tidak dapat membatalkan perubahannya. Gunakan juga jika teks dalam hasil alat tidak boleh cukup untuk membuatnya berjalan. Aktifkan hanya alat yang dibutuhkan agen |
 | Repositori GitHub yang di-mount | Alat apa pun | Mount hanya repositori yang Anda percayai. Agen dengan `read` memuat skill dari direktori `.claude/skills` repositori sebagai instruksi agen, tanpa langkah peninjauan. Lihat [Memuat skill dari repositori GitHub](https://platform.claude.com/docs/id/managed-agents/skills#load-skills-from-a-github-repository) |
 | Input tidak tepercaya apa pun | Menulis ke [memory store](https://platform.claude.com/docs/id/managed-agents/memory#attach-a-memory-store-to-a-session) | Lampirkan store sebagai `read_only` kecuali agen harus menulis. Default-nya adalah `read_write`, dan sesi berikutnya membaca teks yang disimpan sebagai memori tepercaya |
 

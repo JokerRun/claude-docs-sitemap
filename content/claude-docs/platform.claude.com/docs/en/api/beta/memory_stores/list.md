@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/list
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: f3f9c30023ee173e2aa5fdd76e3cdd73fafbbf4ade8773e38ccd4f4130ba1efb
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: bc93e711680032a751662598379e5c82839845d8e96182ea90d0e0d761a8ea9d
 ---
 
 ---
@@ -11,6 +11,8 @@ url: https://platform.claude.com/docs/en/api/beta/memory_stores/list
 ---
 
 # List Memory Stores
+
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/memory_stores/list.md) of this page.
 
 **GET** `/v1/memory_stores`
 
@@ -150,7 +152,11 @@ List Memory Stores
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

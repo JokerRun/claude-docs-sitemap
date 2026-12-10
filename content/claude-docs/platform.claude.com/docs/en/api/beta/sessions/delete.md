@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/delete
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: dbb9ead513668d978c414c88116ab2f42d526524b76a174a9733835dad9fe028
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 61357f1b70a9436c701f9dceb746335ed007722e8ed804d8914f9dbd85c2dc3d
 ---
 
 ---
@@ -11,6 +11,8 @@ url: https://platform.claude.com/docs/en/api/beta/sessions/delete
 ---
 
 # Delete Session
+
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/sessions/delete.md) of this page.
 
 **DELETE** `/v1/sessions/{session_id}`
 
@@ -126,7 +128,11 @@ Delete Session
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

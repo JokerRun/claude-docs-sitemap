@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/batches/cancel
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 1c7e11c4ea3d0339628fefb7b02c8939081b97d45decf8a6d87c8cb44e1866a1
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: d88ec5a6b6e2f970e4a120a8914600774123363665b87639386556c8aa070614
 ---
 
 ---
@@ -132,7 +132,11 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

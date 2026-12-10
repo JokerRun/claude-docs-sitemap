@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/relevance
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 8b793c5a44564be5a38a63678ca10b41029879be9a6bb27782eaf74d3f118697
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 016108622d6ec14ed2b9b4bdf3a4f123193cea79880cd08f374ab498d68fbd90
 ---
 
 > ## Documentation Index
@@ -43,7 +43,7 @@ When a signal matches and the plugin isn't already installed, Claude Code sugges
 
 [Preview what the user sees](#preview-what-the-user-sees) shows the exact text of each and how often they repeat.
 
-Claude Code never installs the plugin automatically. The user always confirms.
+Claude Code doesn't install the plugin automatically.
 
 The spinner tip and the session-start notification both stop appearing when the user or project sets [`spinnerTipsEnabled`](https://code.claude.com/docs/en/settings-reference#spinnertipsenabled) to `false`, or when a [`spinnerTipsOverride`](https://code.claude.com/docs/en/settings-reference#spinnertipsoverride) with `excludeDefault` replaces the built-in tips. The Discover-tab pin isn't affected by either setting.
 

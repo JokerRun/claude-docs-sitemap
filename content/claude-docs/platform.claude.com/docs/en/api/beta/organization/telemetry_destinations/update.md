@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/update
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 1233101926ec82666fcb05de166d26516c92a0a3268c6d452c9f8f25a34a596d
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 2b2230a2c41da6aed5b530e1f90242b4c99cb2654b3ce7764c30051a08442de4
 ---
 
 ---
@@ -134,7 +134,11 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -276,7 +280,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   The new workspace scope, in the same form as on create. The field can't be `null`.
 
-  The API refuses an update that changes the type or sends `workspace_ids` while the destination's list has more than 750 workspaces. Remove workspaces one at a time until 750 or fewer remain, then send the update again.
+  The API refuses an update that changes the type or sends `workspace_ids` while the destination's list has more than 750 workspaces.
 
   - `BetaTelemetryDestinationWorkspacesAllParams object`
 

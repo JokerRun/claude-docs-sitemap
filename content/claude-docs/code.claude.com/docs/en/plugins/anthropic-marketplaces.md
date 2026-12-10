@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/anthropic-marketplaces
-fetched_at: 2026-10-29T02:15:48.406163Z
-sha256: 75565171504d7a6620d14d0b0ddcd9a08b8d6991b56951605fbdab5f75b632df
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 5ffd3a341cfcc18a16d920f2742d8a28f7b311f314138805c6ab200c2c8dcd71
 ---
 
 > ## Documentation Index
@@ -68,7 +68,7 @@ To see what's in it, use the **Discover** tab of `/plugin` in a Claude Code sess
 You can search Anthropic's marketplaces for a plugin in Claude Code, on the web, or on GitHub:
 
 * **In Claude Code, by browsing**: run `/plugin` in an interactive session. Its **Discover** tab lists the plugins from your marketplaces.
-* **In Claude Code, by name**: run `/plugin install <name>` in a session, which looks the name up in your marketplaces. If the plugin is in one of them, its details open in the `/plugin` panel, and nothing installs until you choose an [installation scope](https://code.claude.com/docs/en/plugins/install.md#install-a-plugin) and confirm there. If it isn't, you see `Plugin "<name>" not found in any marketplace`.
+* **In Claude Code, by name**: run `/plugin install <name>` in a session, which looks the name up in your marketplaces. If the plugin is in one of them, [its details open](https://code.claude.com/docs/en/plugins/install.md#install-a-plugin) in the `/plugin` panel. If it isn't, you see `Plugin "<name>" not found in any marketplace`.
 * **On the web**: search the full catalog on [Claude Marketplace](https://claude.com/marketplace/plugins), which shows install counts and marks some plugins **Anthropic verified**.
 * **On GitHub**: open `.claude-plugin/marketplace.json` in the marketplace's repository, such as [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official). That file is the catalog itself.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/activate
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 5a56aebddeba32b4aaf61dea9036946d24e495f4f05ce0c645a294d942914d9b
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: a131cdf67f5b57bde8c2a9b96bedcb99b9b8b639da29c3776cc9645b3f5d8ac3
 ---
 
 ---
@@ -130,7 +130,11 @@ check.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

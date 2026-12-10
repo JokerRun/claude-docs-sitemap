@@ -1,17 +1,17 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 06a49496333b6b65abe8ae44c69904c0c26d6179fad44755bd1ee16ad5b7df29
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: f900eb9ae4f71084a6f0430116d89295ab6076dc3b0f8185bd7fcf75237d082d
 ---
 
 ---
 title: Mengelola profil pengguna
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles
-description: Periksa apakah Anthropic telah membatasi atau memblokir salah satu pelanggan akhir Anda, perbarui profil pengguna ketika detail pelanggan akhir berubah, dan hapus profil pengguna.
+description: Periksa apakah Anthropic telah membatasi atau memblokir sebuah profil pengguna, perbarui profil pengguna ketika detail pelanggan akhir berubah, dan hapus profil pengguna.
 ---
 
-Setelah Anda [membuat profil pengguna untuk setiap pelanggan akhir](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#create-a-profile-for-each-end-customer), Anda dapat memeriksa apakah Anthropic telah membatasi atau memblokir salah satu dari mereka. Anda juga dapat memperbarui profil pengguna ketika detail pelanggan akhir berubah. Anda dapat menghapus profil pengguna tersebut ketika mereka pergi atau meminta Anda menghapus data mereka.
+Setelah Anda [membuat profil pengguna untuk setiap pelanggan akhir](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#create-a-profile-for-each-end-customer), Anda dapat memeriksa apakah Anthropic telah membatasi atau memblokir salah satu dari profil pengguna tersebut. Anda juga dapat memperbarui profil pengguna ketika detail pelanggan akhir berubah. Anda dapat menghapus profil pengguna tersebut ketika mereka pergi atau meminta Anda menghapus data mereka.
 
 ## Sebelum Anda memulai
 
@@ -22,7 +22,7 @@ Anda memerlukan dua hal:
 
 ## Periksa apakah Anthropic telah membatasi atau memblokir sebuah profil pengguna
 
-Anthropic dapat membatasi atau memblokir salah satu pelanggan akhir Anda. “Enforcement action” (tindakan penegakan, selanjutnya disebut “tindakan”) adalah pembatasan atau pemblokiran pada profil pengguna milik pelanggan akhir tersebut. Selama sebuah tindakan terbuka, Anthropic menolak sebagian atau seluruh permintaan inferensi yang membawa ID profil pengguna tersebut. Permintaan pelanggan akhir Anda yang lain tidak terpengaruh.
+Anthropic dapat membatasi atau memblokir salah satu profil pengguna Anda. “Enforcement action” (tindakan penegakan, selanjutnya disebut “tindakan”) adalah pembatasan atau pemblokiran pada sebuah profil pengguna. Selama sebuah tindakan terbuka, Anthropic menolak sebagian atau seluruh permintaan inferensi yang membawa ID profil pengguna tersebut. Permintaan pelanggan akhir Anda yang lain tidak terpengaruh.
 
 * **Pembatasan** membatasi cara Anthropic melayani pelanggan akhir hingga pembatasan tersebut berakhir, dan sebagian permintaan mereka mungkin masih berhasil.
 * **Pemblokiran** berarti Anthropic telah berhenti melayani pelanggan akhir di tempat pemblokiran tersebut berlaku dan tidak berencana melayani mereka di sana lagi. Pemblokiran tidak memiliki tanggal berakhir, dan mereka tidak dapat mencabutnya.
@@ -325,7 +325,7 @@ Contoh berikut menghapus sebuah profil pengguna:
 
 Respons mengulang ID dengan `"type": "user_profile_deleted"`. Jika penghapusan mengembalikan error server, coba lagi. Jika percobaan ulang mengembalikan `404`, penghapusan pertama telah berhasil.
 
-Setelah penghapusan, endpoint profil pengguna mengembalikan `404` untuk ID tersebut. Hingga sekitar 10 menit, permintaan inferensi yang membawa ID yang telah dihapus masih dapat berhasil. Setelah itu, [platform yang memeriksa ID pada setiap permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-a-request-returns-a-400) menolak permintaan tersebut dengan `400`. Claude Models on Google Cloud (Google managed) tidak mencari profil pengguna, sehingga tetap menerima ID tersebut. Hal yang sama berlaku untuk Amazon Bedrock pada [model yang menerima ID profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#amazon-bedrock-models).
+Setelah penghapusan, endpoint profil pengguna mengembalikan `404` untuk ID tersebut. Hingga sekitar 10 menit, permintaan inferensi yang membawa ID yang telah dihapus masih dapat berhasil. Setelah itu, [platform yang memeriksa ID pada setiap permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-a-request-returns-a-400) menolak permintaan tersebut dengan `400`. Di setiap platform, berhentilah mengirim ID yang telah dihapus.
 
 ## Aturan dan kasus khusus
 

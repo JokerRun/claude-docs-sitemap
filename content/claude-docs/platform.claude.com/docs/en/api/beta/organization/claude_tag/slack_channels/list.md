@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/list
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 8a29521c5c3de6872dcb133057e7008dc9b191abaa9f009ed13ea7a9d9868ec4
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 1839a3a7db5b46c452bcd8cb4610bead2c37e26a9dd1a8fb91223681a50d6a5a
 ---
 
 ---
@@ -146,7 +146,11 @@ List the set-up Slack channels of one Slack workspace, newest first by `created_
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -439,10 +443,11 @@ Each code below is the value of `error.details.error_code` in the response body.
 ## Example
 
 ```bash
-curl https://api.anthropic.com/v1/organizations/claude_tag/slack_channels \
+curl -G https://api.anthropic.com/v1/organizations/claude_tag/slack_channels \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: experimental-claude-tag-2026-10-21' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'slack_workspace_id=slack_workspace_id'
 ```
 
 ### Response (200)

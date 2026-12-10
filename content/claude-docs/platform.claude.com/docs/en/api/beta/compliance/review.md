@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance/review
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 1ee1ed31b9a0d79206d3ee25e97df2281bc58f556ea05b518f909c26d05a9f93
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 5c95f59bbbd982e56c02725769ba45b7faf92bb05dfcceff0a93af26a095f493
 ---
 
 ---
@@ -248,7 +248,11 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -320,11 +324,13 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `enforcement_action: BetaComplianceReviewEnforcementAction or null`
 
-    The action that Anthropic took before it sent the case. Null when it took none.
+    The action that Anthropic took before it sent the case. Null when none of this field's types applied to the case at that time.
 
-    - `type: string`
+    - `BetaComplianceReviewRefusalAction object`
 
-      The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
+      At least one listed message ended in a refusal.
+
+      - `type: "refusal"`
 
   - `organization_id: string`
 
@@ -445,7 +451,7 @@ curl https://api.anthropic.com/v1/compliance/review/cases \
       "id": "id",
       "created_at": "2019-12-27T18:11:19.117Z",
       "enforcement_action": {
-        "type": "type"
+        "type": "refusal"
       },
       "organization_id": "organization_id",
       "policy_categories": [
@@ -591,7 +597,11 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -663,11 +673,13 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `enforcement_action: BetaComplianceReviewEnforcementAction or null`
 
-    The action that Anthropic took before it sent the case. Null when it took none.
+    The action that Anthropic took before it sent the case. Null when none of this field's types applied to the case at that time.
 
-    - `type: string`
+    - `BetaComplianceReviewRefusalAction object`
 
-      The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
+      At least one listed message ended in a refusal.
+
+      - `type: "refusal"`
 
   - `organization_id: string`
 
@@ -782,7 +794,7 @@ curl https://api.anthropic.com/v1/compliance/review/cases/$CASE_ID \
   "id": "id",
   "created_at": "2019-12-27T18:11:19.117Z",
   "enforcement_action": {
-    "type": "type"
+    "type": "refusal"
   },
   "organization_id": "organization_id",
   "policy_categories": [
@@ -927,7 +939,11 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -1101,11 +1117,13 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
 
   - `enforcement_action: BetaComplianceReviewEnforcementAction or null`
 
-    The action that Anthropic took before it sent the case. Null when it took none.
+    The action that Anthropic took before it sent the case. Null when none of this field's types applied to the case at that time.
 
-    - `type: string`
+    - `BetaComplianceReviewRefusalAction object`
 
-      The kind of action. `request_blocked` means that the API refused a message that the case lists. New values can appear, so accept a value that you don't know.
+      At least one listed message ended in a refusal.
+
+      - `type: "refusal"`
 
   - `organization_id: string`
 
@@ -1224,7 +1242,7 @@ curl https://api.anthropic.com/v1/compliance/review/cases/$CASE_ID/respond \
   "id": "id",
   "created_at": "2019-12-27T18:11:19.117Z",
   "enforcement_action": {
-    "type": "type"
+    "type": "refusal"
   },
   "organization_id": "organization_id",
   "policy_categories": [
@@ -1415,7 +1433,11 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -1679,7 +1701,11 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -4809,6 +4835,39 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                                 The tool's description as the MCP server lists it.
 
+                          - `BetaWaitTool20261101 object`
+
+                            The tool that the model calls when it has nothing to do until a running
+                            tool call has a result.
+
+                            Declare it from the first request of a conversation, so that `tools` does not
+                            change midway. A request must declare it once `messages` holds a `tool_result`
+                            whose `status` is `running`, or a later result for the same call.
+
+                            The API does not wait. After a `wait` call, send your next request when a
+                            result is ready, or when any `timeout_seconds` in the `wait` call's input or
+                            your `max_wait_seconds` has passed. In that request, answer the `wait` call
+                            with a `tool_result` of its own, and send each ready result as a `tool_result`
+                            with the `tool_use_id` of the call that it belongs to.
+
+                            - `type: "wait_20261101"`
+
+                            - `name: "wait"`
+
+                              Name of the tool.
+
+                              This is how the tool will be called by the model and in `tool_use` blocks.
+
+                            - `cache_control: optional BetaCacheControlEphemeral or null`
+
+                              Create a cache control breakpoint at this content block.
+
+                            - `max_wait_seconds: optional number`
+
+                              The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
+
+                              minimum: 1, maximum: 86400
+
                   - `BetaResponseToolRemovalBlock object`
 
                     An entry of a `compaction` block's `tool_changes`: a tool of the
@@ -4882,7 +4941,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                     default: refusal
 
-                  - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+                  - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
                     The policy category that triggered the `from` model's refusal at this hop. `null` when the refusal doesn't map to a named category. Same vocabulary as `stop_details.category`.
 
@@ -4905,6 +4964,10 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
                     - `"general_harms"`
 
                       The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+                    - `"cryptanalysis"`
+
+                      The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
               - `BetaMCPToolListingBlock object`
 
@@ -5089,7 +5152,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                 default: refusal
 
-              - `category: "cyber" or "bio" or "frontier_llm" or 2 more or null`
+              - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
 
                 The policy category that triggered the refusal.
 
@@ -5114,6 +5177,10 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
                 - `"general_harms"`
 
                   The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+                - `"cryptanalysis"`
+
+                  The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
               - `explanation: string or null`
 

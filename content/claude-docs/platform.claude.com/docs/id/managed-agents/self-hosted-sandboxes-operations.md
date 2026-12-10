@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-operations
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 1376acabf6ffe3022a71e5ae82fd5e232c410738ddc796c1de3a4033123825b4
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 814e8873c0b0a7d4289335c54f864d82753c53f608543d5d636daf03ae3c6813
 ---
 
 ---
@@ -382,7 +382,7 @@ Tempat kegagalan memory store muncul bergantung pada jenisnya:
 
 ### Panggilan alat kustom tidak pernah kembali
 
-Jika sesi berada dalam keadaan dijeda dengan alasan berhenti `requires_action`, tidak ada worker atau klien yang melayani alat tersebut. Lihat [Melayani alat kustom](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-custom-tools#serve-a-custom-tool).
+Jika sesi berada dalam status `idle` dengan alasan berhenti `requires_action`, panggilan tersebut memerlukan [konfirmasi alat](https://platform.claude.com/docs/id/managed-agents/permission-policies#respond-to-confirmation-requests) dari Anda, atau tidak ada worker atau klien yang melayani alat tersebut. Lihat [Melayani alat kustom](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-custom-tools#serve-a-custom-tool).
 
 ### Panggilan alat MCP yang dibungkus macet
 

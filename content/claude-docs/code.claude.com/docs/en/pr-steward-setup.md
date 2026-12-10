@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/pr-steward-setup
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 22fd67eceb9990b8ce7d2b7c09e7cb7a31e6e9e908e2a937354b17f7627cc030
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 0172d98aad42964b5bf63ae27a32ca306c1686d1f484be6f81e910e23bbfd6b2
 ---
 
 > ## Documentation Index
@@ -82,7 +82,7 @@ If the repository is already listed under **Repositories**, skip this step. Othe
 
 Under the **Steward** switch, use **Runs for** to set whose pull requests PR Steward works on. Select **All eligible authors**, or select **Listed users only** to pilot with a few people, and enter their GitHub usernames.
 
-On GitHub Enterprise Server, select **All eligible authors**, because PR Steward doesn't start there with a list.
+If your repositories are on a GitHub Enterprise Server instance, enter the username that each person has on that instance. If a person also opens pull requests in your github.com repositories, enter both of their usernames.
 
 **3. Turn on PR Steward for the organization**
 

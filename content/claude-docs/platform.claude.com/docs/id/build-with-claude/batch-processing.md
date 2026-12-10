@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/batch-processing
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: af9079f485a311b0d5f1cdc82646db496abf7205aace6b874da79e86db7aebb9
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: f12f1f72f8a52f2901e83160e497ab9bcc080f51770c79c5cfa41b977dfa1b64
 ---
 
 ---
@@ -104,10 +104,9 @@ Sejumlah kecil parameter Messages API **tidak** didukung dalam permintaan batch.
 | `speed` ([Mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode)) | Mode cepat menyetel latensi sinkron, yang tidak berlaku untuk pemrosesan batch asinkron. |
 | `fallbacks` ([Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback)) | Fallback sisi server tidak berlaku untuk batch. Untuk mencoba ulang permintaan yang ditolak, lihat [Penolakan dalam Message Batches](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusals-in-message-batches). |
 | `max_tokens: 0` | Lihat [Batasan batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing#batch-limitations). |
+| `status` pada blok `tool_result` dan alat `wait_20261101` ([Alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools)) | Alat asinkron tidak tersedia dalam permintaan batch. |
 
-<Tip>
-  Karena batch dapat memerlukan waktu lebih dari 5 menit untuk diproses, pertimbangkan untuk menggunakan [durasi cache 1 jam](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#1-hour-cache-duration) dengan caching prompt untuk tingkat cache hit yang lebih baik saat memproses batch dengan konteks bersama.
-</Tip>
+Karena batch dapat memerlukan waktu lebih dari 5 menit untuk diproses, pertimbangkan untuk menggunakan [durasi cache 1 jam](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#1-hour-cache-duration) dengan caching prompt untuk tingkat cache hit yang lebih baik saat memproses batch dengan konteks bersama.
 
 ## Harga
 
@@ -1855,7 +1854,7 @@ Perhatikan bahwa kegagalan satu permintaan dalam batch tidak memengaruhi pemrose
   </Accordion>
 
   <Accordion title="Dapatkah saya menggunakan Message Batches API dengan fitur API lainnya?">
-    Ya, Message Batches API mendukung hampir semua fitur yang tersedia di Messages API, termasuk sebagian besar fitur beta. Sejumlah kecil parameter (`stream`, `speed`, `fallbacks`, dan `max_tokens: 0`) tidak didukung. Lihat [Apa yang dapat di-batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing#what-can-be-batched) untuk daftar lengkapnya.
+    Ya, Message Batches API mendukung hampir semua fitur yang tersedia di Messages API, termasuk sebagian besar fitur beta. Sejumlah kecil parameter (`stream`, `speed`, `fallbacks`, dan `max_tokens: 0`) tidak didukung. [Alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools) juga tidak tersedia. Lihat [Apa yang dapat di-batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing#what-can-be-batched) untuk daftar lengkapnya.
   </Accordion>
 
   <Accordion title="Bagaimana Message Batches API memengaruhi harga?">

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_keys/update
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 60417ff1e35244af43a9a0125ceeb84243917bc5a3388fe5f3060353fae12aea
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: f209b62ab6086a20e28a16fb7219a7a109782203533b2ea57a4719fbc7a1aa3e
 ---
 
 ---
@@ -68,9 +68,9 @@ key's provider and `key_name` cannot be changed at all.
 
     - `role_arn: optional string or null`
 
-      **Deprecated**
+      **Deprecated**: Leave this field out.
 
-      IAM role ARN. Deprecated; this field is ignored.
+      IAM role ARN. This field is ignored.
 
   - `BetaGCPExternalKeyConfig object`
 
@@ -168,9 +168,9 @@ key's provider and `key_name` cannot be changed at all.
 
       - `role_arn: optional string or null`
 
-        **Deprecated**
+        **Deprecated**: Leave this field out.
 
-        IAM role ARN. Deprecated; this field is ignored.
+        IAM role ARN. This field is ignored.
 
     - `BetaGCPExternalKeyConfig object`
 

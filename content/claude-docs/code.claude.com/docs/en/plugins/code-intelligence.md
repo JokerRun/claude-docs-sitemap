@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/code-intelligence
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: ddb77f3319faeb818e6b2b928686225bce4a515bc268132d5d3c180717fedcae
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: b14539f17f647dad98c8ce23458a48d8c297befd011c686b4577176f9d70fb63
 ---
 
 > ## Documentation Index
@@ -101,7 +101,7 @@ The **LSP plugin recommendation** dialog can appear after Claude edits a file. T
 
 The **LSP plugin recommendation** dialog names the plugin and offers these choices:
 
-* **Yes, install**: Claude Code installs the plugin for your user account and prints `<plugin> installed · restart to apply`. Start a new session to load the server.
+* **Yes, install**: Claude Code installs the plugin for your user account. If you see `restart to apply`, start a new session to load the language server.
 * **Not now**: the dialog closes, and a later session can offer the plugin again. Pressing **Esc** does the same.
 * **Never for this plugin**: the dialog stops appearing for that plugin.
 * **Disable all LSP recommendations**: the dialog stops appearing for every language.

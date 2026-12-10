@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 3decb223f01ab3c598998ca5fdb49131c4dcd8781c9bf930a9c259105f8904df
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 52f0a73b4fad0dfa6f7ee267252a00d9a03558615e7a6d0671e5bf29f116526a
 ---
 
 ---
@@ -39,7 +39,7 @@ Setelah Anda mengedit file, restart server Anda dan periksa bahwa server tersebu
   </Tab>
 
   <Tab title="Kubernetes">
-    1. Jalankan `helm upgrade` dengan setiap file values dan nilai `--set` yang digunakan server Anda saat ini, karena Helm dapat menghapus yang tidak Anda sertakan.
+    1. Gunakan arsip dari rilis yang terinstal, bukan arsip yang lebih baru. Kecuali values Anda menetapkan `image.tag` atau `image.reference`, chart menerapkan image dari rilisnya sendiri. Oleh karena itu, arsip yang lebih baru dapat meng-upgrade server dan database Anda tanpa cadangan yang diwajibkan oleh [Meningkatkan Claude Managed Agents yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade). Helm juga dapat menghapus file values atau nilai `--set` apa pun yang tidak Anda sertakan. Dari direktori teratas arsip, jalankan `helm upgrade cma-server kubernetes/server/chart --namespace cma-server --wait` dengan setiap file values dan nilai `--set` yang digunakan server Anda saat ini.
     2. Restart server dengan `kubectl -n cma-server rollout restart deployment -l anthropic.com/role=server`.
     3. Periksa hasilnya dengan `kubectl -n cma-server rollout status deployment -l anthropic.com/role=server --timeout=5m`, dan segera perbaiki kegagalan. Jika server baru tidak dapat dimulai, server lama mempertahankan pengaturan lama hanya sampai server tersebut di-restart.
   </Tab>
@@ -262,6 +262,19 @@ Lihat [Server MCP memerlukan entri allowlist](https://platform.claude.com/docs/i
 | `mcp.allowed_hostnames`<br />`CMA_MCP__ALLOWED_HOSTNAMES` | Tidak ada | Hostname persis server MCP yang dapat dihubungi server. Tanpanya, server tidak terhubung ke mana pun. |
 | `mcp.private_hostnames`<br />Hanya file | Tidak ada | Hostname dari `mcp.allowed_hostnames` yang dapat di-resolve ke alamat privat. |
 | `mcp.max_result_bytes`<br />`CMA_MCP__MAX_RESULT_BYTES` | `102400` (100 KiB) | Jumlah byte terbanyak dari satu hasil alat MCP yang dilihat model. Minimumnya adalah `1024`. |
+
+## Pengaturan workload authorization grant
+
+Untuk menyiapkan grant, lihat [Workload authorization grant](https://platform.claude.com/docs/id/managed-agents/self-hosted/workload-authorization-grants). Grant juga memerlukan [pengaturan identitas agen](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#agent-identity) dan entri di [`mcp.allowed_hostnames`](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#mcp-servers).
+
+Pengaturan hanya-file `agent_identity.wag.authorization_servers` mencantumkan server otorisasi OAuth yang dimintai token akses agen. Tanpanya, server Anda tidak menerima kredensial vault baru bertipe `wag`, dan panggilan di bawah kredensial bertipe tersebut yang sudah tersimpan akan gagal. Setiap entri menerima field berikut:
+
+| Field | Default | Deskripsi |
+| ----- | ----- | ----- |
+| `issuer` | Tidak ada | Wajib. URL issuer persis di metadata server otorisasi. |
+| `urls` | Tidak ada | Wajib. Prefiks URL server MCP yang dilindunginya. Sebuah prefiks mencocokkan segmen path utuh pada skema, host, dan port yang sama. Prefiks tanpa path mencakup setiap path. |
+| `client_id` | Tidak ada | ID klien OAuth, jika server otorisasi memerlukan klien terdaftar. Kunci penandatanganan identitas agen mengautentikasi klien, sehingga tidak ada client secret. |
+| `allowed_step_up_scopes` | Tidak ada | Daftar nilai di luar scope kredensial yang dapat diminta server MCP dengan kesalahan `insufficient_scope`. Jika server otorisasi mengizinkannya, server MCP mana pun di bawah entri tersebut kemudian dapat menambahkannya ke token agen mana pun tanpa persetujuan siapa pun. |
 
 ## Repositori Git
 

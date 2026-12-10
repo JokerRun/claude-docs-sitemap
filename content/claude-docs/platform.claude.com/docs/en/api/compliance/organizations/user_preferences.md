@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/organizations/user_preferences
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: f3e91140b8a41205db6f036834831afcc7e3511f5e14d5d817547464309e450f
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 12b1d81b255fa281e31db441d92a4ca6ad6bba4637c01325a5405529f1880696
 ---
 
 ---
@@ -52,7 +52,7 @@ the work it does per request. Follow `next_page` until it is `null`.
 
   Opaque pagination token from a previous response's `next_page` field. Pass this to retrieve the next page of results. Clients should treat this value as an opaque string and not attempt to parse or interpret its contents, as the format may change without notice.
 
-- `user_ids: optional array of string`
+- `"user_ids[]": optional array of string`
 
   Restrict the list to these users (max 10 per request). An entry that does not name a current member of the organization matches nothing. Omit to list every eligible member. Enumerate IDs via `GET /v1/compliance/organizations/{org_uuid}/users`.
 

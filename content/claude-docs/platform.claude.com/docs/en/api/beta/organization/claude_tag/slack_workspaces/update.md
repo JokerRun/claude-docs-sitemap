@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces/update
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: e97c8238b318879b35b68f57049923ccf7f3d5cf64945002050366a8b0a6b2b4
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 94f8efa01835c2f8bdf1559dc54d37065490a8208a06d3be69d4ec2d61ecc190
 ---
 
 ---
@@ -128,7 +128,11 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

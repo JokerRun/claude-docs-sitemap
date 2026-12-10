@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 14bbc9d35fe297e2ddf681f0596da8ccbfe8b60ddb585acf7a7fd0f56cb8abd0
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 2e4b40faef6a105f36b2bde8355d65a4d4d12b6ccf6feae1373bb57aa72140c0
 ---
 
 ---
@@ -989,7 +989,7 @@ Alat kustom tersedia di semua model.
 #### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
 
 * Ketersediaan: Tersedia
-* Penggunaan: Deklarasikan pada agen dengan `type` `"custom"`. Panggilan tiba sebagai event `agent.custom_tool_use`, dan Anda membalas dengan event `user.custom_tool_result`.
+* Penggunaan: Deklarasikan pada agen dengan `type` `"custom"`. Panggilan tiba sebagai event `agent.custom_tool_use`, dan Anda membalas panggilan yang diizinkan dengan event `user.custom_tool_result`.
 
 | Status | Platform cloud |
 | ----- | ----- |

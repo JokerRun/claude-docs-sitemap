@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/chats/list
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: c62cd54d46405c64aecbb4adf9a6adca914dffb333604dcc48a0fbc1ee1a0be9
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 0488411760c9fff2f99027ba888b0a222b022c652b9e8ef832eb8995e59c06da
 ---
 
 ---
@@ -84,11 +84,11 @@ no time filter) with the default `order_by`. `user_ids[]` with
 
   - `"updated_at"`
 
-- `organization_ids: optional array of string`
+- `"organization_ids[]": optional array of string`
 
   Filter by organization IDs (accepts `org_...` or organization UUID). Enumerate IDs via `GET /v1/compliance/organizations`.
 
-- `project_ids: optional array of string`
+- `"project_ids[]": optional array of string`
 
   Filter by project IDs. Enumerate IDs via `GET /v1/compliance/apps/projects`. A project whose `is_coordinated` is true holds no chats, so its ID adds none. Requires user_ids[]; not supported for org-wide queries.
 
@@ -118,7 +118,7 @@ no time filter) with the default `order_by`. `user_ids[]` with
 
     format: date-time
 
-- `user_ids: optional array of string`
+- `"user_ids[]": optional array of string`
 
   Filter to chats created by specific users (max 10 per request). Omit for an org-wide query. Enumerate IDs via `GET /v1/compliance/organizations/{org_uuid}/users`. Deprecated combination: passing `user_ids[]` together with any `updated_at.*` filter is deprecated and will be rejected after 2026-09-22. For `updated_at`-windowed polling, omit `user_ids[]` and use `order_by=updated_at` with `after_id` pagination.
 

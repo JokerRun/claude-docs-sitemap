@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/setup
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 78a1f2c0b67c30ea4ae126a6e4e84747418eeb0e409ce21079b2829d75cc5779
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: c6fb67029d8a6c0c2e8b92a5e9dfd945a0a75058b4aee55a7da4ccef824848a3
 ---
 
 > ## Documentation Index
@@ -681,7 +681,7 @@ npm uninstall -g @anthropic-ai/claude-code
 >
 > Removing configuration files will delete all your settings, allowed tools, MCP server configurations, and session history.
 
-The VS Code extension, the JetBrains plugin, and the Desktop app also write to `~/.claude/`. If any of them is still installed, the directory is recreated the next time it runs. To remove Claude Code completely, uninstall the [VS Code extension](https://code.claude.com/docs/en/vs-code.md#uninstall-the-extension), the JetBrains plugin, and the Desktop app before deleting these files.
+The VS Code extension, the JetBrains plugin, and the Desktop app also write to `~/.claude/`. If any of them is still installed, the directory is recreated the next time it runs. To remove Claude Code completely, uninstall the [VS Code extension](https://code.claude.com/docs/en/vs-code-settings.md#uninstall-the-extension), the JetBrains plugin, and the Desktop app before deleting these files.
 
 To remove Claude Code settings and cached data:
 

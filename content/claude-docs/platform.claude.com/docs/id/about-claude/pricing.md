@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/pricing
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 779a14fbb10b598b587583b1eaf1b0f6ca333dab03b902cca8661f5a2af4b8e6
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 94f436487f68c87e7ff44d0236d4e292ed99d0129cde95d7efe9ddfc03a1e2ac
 ---
 
 ---
@@ -484,7 +484,7 @@ Pengubah Messages API berikut **tidak** berlaku untuk sesi Claude Managed Agents
 | ----- | ----- | ----- |
 | Runtime sesi | $0,08 USD per jam-sesi | Durasi status `running` |
 
-Runtime diukur hingga milidetik dan hanya terakumulasi saat status sesi adalah `running`. Waktu yang dihabiskan dalam status `idle` (menunggu pesan berikutnya dari Anda atau konfirmasi alat), `rescheduling`, atau `terminated` tidak dihitung sebagai runtime.
+Runtime diukur hingga milidetik dan hanya terakumulasi saat status sesi adalah `running`. Waktu yang dihabiskan dalam status `idle` (menunggu pesan berikutnya dari Anda atau konfirmasi alat), `rescheduling`, atau `terminated` tidak dihitung sebagai runtime. Sesi dengan alat asinkron tetap berstatus `running` selama pekerjaan lain berlanjut, bahkan ketika panggilan alat menunggu jawaban Anda. Lihat [biaya dan anggaran alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools-run#cost-and-budgets).
 
 <Note>
   Runtime sesi menggantikan model penagihan jam kontainer [eksekusi kode](https://platform.claude.com/docs/id/about-claude/pricing#code-execution-tool) saat menggunakan Claude Managed Agents. Anda tidak ditagih secara terpisah untuk jam kontainer di luar runtime sesi.

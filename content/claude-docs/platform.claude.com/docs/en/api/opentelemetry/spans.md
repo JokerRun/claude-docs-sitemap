@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/opentelemetry/spans
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: e0b96b5c307dbc4b62cfb2f3b8e4ae92dd5dc5183254d3cc5fc6e46318ac1f96
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 9f7454070783bd29063b8a31d9ea869c276f9ce08cfcdf472d170a397d068076
 ---
 
 ---
@@ -309,7 +309,8 @@ The span has the [token usage attributes](https://platform.claude.com/docs/en/ap
 * **Parent of the API span:**
 
   * **Messages API:** The [`anthropic.messages.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-messages-create) span for the request in which the API runs the tool.
-  * **Managed Agents:** The [`anthropic.session.turn`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-turn) span for the turn in which the tool runs. For a tool use that waits for a [`user.tool_confirmation`](https://platform.claude.com/docs/en/api/beta/sessions/events#beta_managed_agents_user_tool_confirmation_event) event, that is the turn that starts because of the confirmation.
+  * **Managed Agents without async tools:** The [`anthropic.session.turn`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-turn) span for the turn in which the tool runs. For a tool use that waits for a [`user.tool_confirmation`](https://platform.claude.com/docs/en/api/beta/sessions/events#beta_managed_agents_user_tool_confirmation_event) event, that is the turn that starts because of the confirmation.
+  * **Managed Agents with [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools):** The `anthropic.session.turn` span for the turn in which the tool runs. The script that the agent writes to call its tools has no span. If the thread is `running` when it reads a `user.tool_confirmation`, no turn span starts. The tool use and its confirmation can then be in one turn span. If the confirmation takes an idle thread to `running`, it starts a turn span, even when other calls still wait on the application.
   * For a tool use from code that another tool runs, the tool span for that tool. On the Messages API, that tool is the [code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool).
 
 * **Children of the SDK span:** The spans that the tool’s code starts.

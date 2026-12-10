@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/desktop-quickstart
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 2654c3ef92595a7a4913cf14328b84d277913ea8daac2debcb2b23557765be53
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: b2a09012ed358ac90b36b6b4a9c880b40f0cf71cd949680d594c0f37023afdb8
 ---
 
 > ## Documentation Index
@@ -21,15 +21,15 @@ Claude Code is in the **Code** tab at the top of the app's sidebar. This page wa
 >
 > Universal build for Intel and Apple Silicon
 
-> [card] [Download for Windows](https://claude.ai/claude-code/desktop-download?platform=win-x64\&utm_source=claude_code\&utm_medium=docs)
+> [card] [Download for Windows](https://claude.ai/claude-code/desktop-download?platform=win\&utm_source=claude_code\&utm_medium=docs)
 >
-> For x64 processors
+> For x64 processors, and ARM64 on Windows 11
 
 > [card] [Get Claude for Linux (beta)](https://code.claude.com/docs/en/desktop-linux.md)
 >
 > apt or .deb for Ubuntu and Debian
 
-For Windows ARM64, download the [ARM64 installer](https://claude.ai/claude-code/desktop-download?platform=win-arm64\&utm_source=claude_code\&utm_medium=docs). On Linux, install with apt; see [Claude Desktop on Linux](https://code.claude.com/docs/en/desktop-linux.md).
+To install on Windows 10 with an ARM64 processor, download the [ARM64 installer](https://claude.ai/claude-code/desktop-download?platform=win-arm64\&utm_source=claude_code\&utm_medium=docs). On Linux, install with apt; see [Claude Desktop on Linux](https://code.claude.com/docs/en/desktop-linux.md).
 
 > [!NOTE]
 >
@@ -120,7 +120,7 @@ You've made your first edit. For the full reference on everything Desktop can do
 * **Auto**: a classifier reviews actions in the background and blocks the risky ones instead of asking you.
 * **Manual**: Claude asks before editing files or running commands.
 * **Accept edits**: Claude auto-accepts file edits for faster iteration.
-* **Plan**: Claude proposes an approach without editing any files, which is useful before a large refactor.
+* **Plan**: Claude proposes an approach before starting the work, which is useful before a large refactor.
 
 **Add plugins for more capabilities.** Install [plugins](https://code.claude.com/docs/en/desktop.md#install-plugins) that add skills, agents, MCP servers, and more.
 

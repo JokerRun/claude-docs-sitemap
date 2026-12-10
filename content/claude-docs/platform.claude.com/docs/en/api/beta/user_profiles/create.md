@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/create
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: d75dfd030a56c996cd0deacd40d05f73cffb5a36e1c99665c8136b4300bb7fd1
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: f41a2d0943ff1c03e72be0860efb908869ec6cc89b0d2002f7d3379482dbbb20
 ---
 
 ---
@@ -124,7 +124,11 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

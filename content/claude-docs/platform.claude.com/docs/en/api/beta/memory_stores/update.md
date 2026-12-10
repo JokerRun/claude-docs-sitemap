@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/update
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 7784819fb735c45bde587b69afc2e2c82f5ce969f11436e432160cbc33038524
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: d75f21992675b1757beec58136b7454d82f56c68ac7e5ad5fefa6e43183c4ca0
 ---
 
 ---
@@ -11,6 +11,8 @@ url: https://platform.claude.com/docs/en/api/beta/memory_stores/update
 ---
 
 # Update a Memory Store
+
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/memory_stores/update.md) of this page.
 
 **POST** `/v1/memory_stores/{memory_store_id}`
 
@@ -130,7 +132,11 @@ Update a Memory Store
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

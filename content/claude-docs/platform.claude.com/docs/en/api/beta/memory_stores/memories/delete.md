@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memories/delete
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 64536b0d63d2ea3a368bbbb492f4eb505189e8e57cba31fb112597cf2e480b3c
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: c0bfefea24cf3aae2073a444ffddca60199ececee5052722de3a30739f8af6b5
 ---
 
 ---
@@ -11,6 +11,8 @@ url: https://platform.claude.com/docs/en/api/beta/memory_stores/memories/delete
 ---
 
 # Delete a Memory
+
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/memory_stores/memories/delete.md) of this page.
 
 **DELETE** `/v1/memory_stores/{memory_store_id}/memories/{memory_id}`
 
@@ -140,7 +142,11 @@ Delete a Memory
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/amazon-bedrock
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 18b139b22ebe28cd54ba7b42c553150364fda22b041f1ba12b5651e42443f9df
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 95114ec9fbb6ac56ccd56638c152c9b109e028b2f923aaa69100f51eeef639d7
 ---
 
 ---
@@ -134,4 +134,5 @@ Di Amazon Bedrock, toolset agen dan toolset MCP mendapatkan [kebijakan izin](htt
 * Ketika Anda membaca kembali agen, entri tersebut menampilkan kebijakan itu. Jika Anda mengirim kembali alat-alat tersebut dan hanya mengubah `default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`), entri tersebut mempertahankan kebijakan itu. Entri yang dikirim lagi tanpa kebijakan akan mengambil apa yang saat itu dipegang oleh `default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`).
 * Di bawah `always_ask`, tidak ada panggilan yang berjalan tanpa persetujuan Anda, dan di bawah `auto`, sebuah panggilan dapat menunggu persetujuan tersebut atau ditolak. Klien yang ditulis untuk Claude API, di mana panggilan toolset agen tidak dijeda secara default, harus menangani permintaan konfirmasi di sini: lihat [Menanggapi permintaan konfirmasi](https://platform.claude.com/docs/id/managed-agents/permission-policies#respond-to-confirmation-requests).
 * Di bawah `auto`, panggilan dari alat yang ditambahkan kemudian oleh server MCP dievaluasi seperti panggilan lainnya dan dapat berjalan tanpa persetujuan Anda. Jika seseorang harus menyetujui panggilan sebuah toolset, atur `default_config.permission_policy` (java, php: `defaultConfig.permissionPolicy`; csharp, go: `DefaultConfig.PermissionPolicy`) miliknya ke `always_ask`. Atur juga `always_ask` pada setiap entri `configs` (csharp, go: `Configs`) yang menampilkan kebijakan lain saat Anda membaca kembali agen, karena kebijakan milik entri itu sendiri menimpa kebijakan toolset-nya.
+* Atur `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) pada setidaknya satu alat kustom. Jika tidak, event `agent.custom_tool_use` tidak memiliki [field `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`)](https://platform.claude.com/docs/id/managed-agents/permission-policies#see-how-each-call-was-evaluated).
 * Untuk agen yang Anda buat di konsol Amazon Bedrock, lihat [dokumentasi AWS](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html) untuk nilai yang diatur oleh konsol.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-content-data
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 5939c34ec3ed958f8705843de2b2dffbfa509703987c054861faf8aaaef5c00b
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 0a50ad2ebaf8a3c0c382ef295a596c8df9d667fc9435dba1ee92cdc08a7b42c0
 ---
 
 ---
@@ -233,6 +233,58 @@ Di curl, opsi `--remote-header-name` (`-J`), yang biasanya menyimpan unduhan den
 Tidak seperti endpoint konten file, endpoint konten artifact mengembalikan objek JSON. Kirimkan `version_id` dari salah satu entri dalam array `artifacts` pesan asisten, bukan `id` stabil artifact; setiap versi baru artifact memiliki `version_id` sendiri. Bidang `content` pada respons memuat tepat teks versi tersebut, dan bidang `title` serta `artifact_type` mendeskripsikan artifact. [Mendapatkan metadata artifact](https://platform.claude.com/docs/id/api/compliance/apps/artifacts/retrieve) menghitung `size_bytes` dan `md5` atas enkoding UTF-8 dari teks tersebut, jadi bandingkan dengan nilai `content`, bukan seluruh body respons.
 
 Dokumen Claude Docs dicantumkan secara terpisah, oleh [Mencantumkan artifact kode](https://platform.claude.com/docs/id/api/compliance/apps/code/artifacts/list), dengan `artifact_type` disetel ke `claude_docs`. Daftar `versions` sebuah dokumen kosong dan `published_version_id`-nya bernilai `null`. Untuk mengunduh teks terkini dokumen, panggil `GET /v1/compliance/apps/code/artifacts/{artifact_id}/content?multi_file_format=zip`. Ini mengembalikan arsip ZIP dengan satu file Word (.docx) untuk setiap tab yang berisi teks. Komentar, file yang diunggah, dan riwayat pengeditan tidak disertakan. Mengunduh Claude Docs melalui Compliance API berada dalam tahap beta.
+
+### Label sensitivitas Microsoft Purview (label MIP)
+
+Tempat-tempat berikut di Compliance API dapat mengembalikan label sensitivitas yang dimiliki sebuah file saat diunggah:
+
+* [Mendapatkan metadata file](https://platform.claude.com/docs/id/api/compliance/apps/chats/files/retrieve), untuk file di chat
+* Entri `files` dari [Mendapatkan pesan chat](https://platform.claude.com/docs/id/api/compliance/apps/chats/messages/list)
+* Aktivitas `claude_file_uploaded`, `claude_project_file_uploaded`, dan `claude_project_document_uploaded` di [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed)
+
+Organisasi menggunakan Microsoft Purview Information Protection untuk mengklasifikasikan file dengan [label sensitivitas](https://learn.microsoft.com/purview/sensitivity-labels) (label MIP), seperti Confidential. Compliance API menampilkan “sensitivity labels” (label sensitivitas) dari file Word, Excel, PowerPoint, dan PDF yang diunggah anggota ke chat atau proyek. Anthropic membacanya dari file, sehingga Microsoft Purview tidak memerlukan penyiapan apa pun.
+
+Label tersedia dalam versi beta untuk organisasi Claude Enterprise, tanpa perlu diaktifkan. Beberapa organisasi, seperti yang menggunakan paket Enterprise yang siap HIPAA atau dengan “zero data retention” (retensi data nol), tidak mendapatkannya.
+
+Beberapa konten yang sampai ke Claude hanya sebagai teks tidak memiliki label di tempat-tempat ini. Contohnya adalah teks konektor, serta file Word dan PowerPoint dalam proyek di claude.ai atau chat dengan eksekusi kode dinonaktifkan.
+
+Setiap tempat dapat memiliki field ini:
+
+```json
+{
+  "purview_sensitivity_labels": {
+    "type": "found",
+    "labels": [
+      {
+        "label_id": "1e5447a7-0548-4856-b1af-4c253c3ad016",
+        "entra_tenant_id": "f44a5b26-9898-45b5-9cf1-e62a1a758d3c",
+        "set_at": "2026-09-30T14:02:11Z",
+        "has_protection": false
+      }
+    ]
+  }
+}
+```
+
+Field `type` menunjukkan apakah Anthropic membaca label tersebut:
+
+| `type` | Artinya |
+| ----- | ----- |
+| `found` | `labels` mencantumkan hingga 16 label yang ditemukan Anthropic. Daftar tersebut bisa kosong atau tidak lengkap. |
+| `unreadable` | Anthropic tidak dapat membaca label, misalnya dari file Office yang rusak, dilindungi kata sandi, atau berformat lama. |
+| `not_applicable` | Anthropic tidak membaca label dari jenis file ini, seperti gambar. |
+| `not_checked` | Anthropic tidak membaca label, seperti pada file berukuran lebih dari 30 MiB, atau pembacaan tidak selesai. |
+| Tidak ada field, atau `null` | Anthropic tidak mencatat jawaban apa pun. Penyebabnya antara lain organisasi yang tidak mendapatkan label, unggahan dari sebelum label diaktifkan, dan beberapa cara menambahkan file. |
+
+Perlakukan `type` yang tidak ada dalam tabel ini sebagai `not_checked`.
+
+Di metadata file dan pesan chat, field ini selalu tidak ada atau bernilai `null` untuk file proyek. File tanpa field ini masih dapat memiliki label, dan Activity Feed mungkin menampilkannya.
+
+`label_id`, yaitu GUID label, selalu ada. Field lainnya dapat bernilai null atau tidak ada. Siapa pun yang dapat mengedit file dapat mengubah atau menghapus nilai-nilai ini.
+
+Compliance API tidak mengembalikan nama label. Untuk memetakan GUID ke nama, [tampilkan daftar label Anda di Microsoft Purview](https://learn.microsoft.com/purview/create-sensitivity-labels).
+
+Untuk mengizinkan atau menolak unggahan berdasarkan label, lihat [pemeriksaan label di Inference hooks](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#check-labels-only).
 
 ## Mengambil proyek dan lampiran
 

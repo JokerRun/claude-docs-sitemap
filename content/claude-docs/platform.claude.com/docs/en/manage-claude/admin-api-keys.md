@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/admin-api-keys
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 98511520d8c48d00133cfba9a63b69eaf8d8ab792dd9a1eb11318cbd0230ce9b
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: c3d43c1a00b970e19f7c86ffa3363f708ebb3620eb5d51107d150d8730c330d8
 ---
 
 ---
@@ -83,6 +83,8 @@ A Console Admin API key manages the Claude Console organization it was created i
 | [Claude Code Analytics API](https://platform.claude.com/docs/en/manage-claude/claude-code-analytics-api) | Report on Claude Code productivity |
 | [Compliance API Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) | Read organization-wide activity events |
 
+A Console Admin API key can also read and replace the IP allowlist through endpoints that are in beta. See [Manage the IP allowlist with the Admin API](https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api).
+
 A key that you create while the [Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) is available to your organization also reaches that API.
 
 ## Get an access token with the `org:admin` scope
@@ -107,7 +109,7 @@ You need the latest version of the `ant` CLI. To check yours, compare the output
     For Linux environments, download the release binary directly.
 
     ```bash
-    VERSION=2.17.0
+    VERSION=2.18.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;

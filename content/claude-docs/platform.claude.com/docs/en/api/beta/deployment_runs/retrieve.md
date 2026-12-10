@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployment_runs/retrieve
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 4ae148f267e538fa21aafc9828039efa2384bb87c69e642117292d569f65a272
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: e27299a58f6191ba441ea11788a5df64ea57f1830921119052964779d470c690
 ---
 
 ---
@@ -128,7 +128,11 @@ Get Deployment Run
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

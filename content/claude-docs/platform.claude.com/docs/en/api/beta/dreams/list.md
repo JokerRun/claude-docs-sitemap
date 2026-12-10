@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/dreams/list
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: fc2af66c2c45ecd87e6bffd929a8759efbd92840bbf4042def4fe90739970230
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: dcd3277bfd2aa3a2b762b3db067971e2e9ba705bd660ba3edc1664fffe7acebe
 ---
 
 ---
@@ -50,7 +50,7 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 
   Leave it out to get the first page.
 
-- `statuses: optional array of BetaDreamStatus`
+- `"statuses[]": optional array of BetaDreamStatus`
 
   Return only dreams that have one of these statuses.
 
@@ -190,7 +190,11 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/update
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 4748bf39e13bfbbcd6348bd292c68624f71908825c7792c07557f6b4dd379e6e
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 58cea39dc1f082c38071531ad3a66a4ca9df0d0fdfc2bb96982d95f4dc1388fb
 ---
 
 ---
@@ -135,7 +135,11 @@ interactive credential (a user OAuth token or a Console session).
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

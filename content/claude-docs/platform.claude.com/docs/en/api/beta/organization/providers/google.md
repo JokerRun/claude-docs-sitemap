@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/providers/google
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: cb781bc61cd4fb2168aae810db2625b2354c27f68ab9a8b62e1d645da8a4b730
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 44fccef41ddc6c2270c6d2012c513202eee6f31a7ecc1e03ba4107f0a3a8f2fd
 ---
 
 ---
@@ -134,7 +134,11 @@ Your organization must have proved that it owns the project.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -762,7 +766,11 @@ Your organization must have proved that it owns the project. Only one organizati
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/events-and-streaming
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 5a6439de88a66b32b3d8b7b23fec808a14ecdf5236b2a92e2ccc3fb940fe6740
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 2bfe9988cd440c5a986e5f3e29c4848638870f4a9bccb842241d84608e1bc1d4
 ---
 
 ---
@@ -311,6 +311,8 @@ Untuk menyambung ulang ke sesi yang sudah ada tanpa kehilangan event, gabungkan 
 1. Buka aliran baru.
 2. [Daftarkan riwayat event lengkap](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#list-past-events) untuk mengisi kumpulan ID event yang sudah terlihat.
 3. Ikuti aliran langsung, lewati event apa pun yang sudah dikembalikan oleh daftar riwayat.
+
+Dalam sesi dengan [alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools), jawab juga panggilan dalam riwayat yang masih menunggu jawaban Anda. Lihat [cara menyambung ulang dengan alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools-manage#reconnect-to-a-session).
 
 <CodeGroup exclude="shell:cURL, shell:CLI">
   <CodeGroupItem language="cURL">
@@ -683,24 +685,29 @@ Tidak ada event yang Anda kirim yang dapat melanjutkan sesi yang dijeda karena a
 
 ## Menjawab panggilan alat yang menjeda sesi
 
-Sesi dijeda saat agen memanggil [alat kustom](https://platform.claude.com/docs/id/managed-agents/tools#custom-tools), dan saat panggilan alat memerlukan konfirmasi Anda berdasarkan [kebijakan izin](https://platform.claude.com/docs/id/managed-agents/permission-policies). Kedua jeda tersebut mengikuti urutan yang sama:
+Sesi dapat dijeda saat agen memanggil [alat kustom](https://platform.claude.com/docs/id/managed-agents/tools#custom-tools) atau saat panggilan alat memerlukan konfirmasi Anda berdasarkan [kebijakan izin](https://platform.claude.com/docs/id/managed-agents/permission-policies). Kedua jeda tersebut mengikuti urutan yang sama:
 
 1. Sesi memancarkan panggilan alat sebagai event `agent.custom_tool_use`, `agent.tool_use`, atau `agent.mcp_tool_use`.
-2. Sesi dijeda dengan event `session.status_idle` yang `stop_reason.type`-nya adalah `requires_action`. ID event yang memblokir ada di array `stop_reason.event_ids`.
-3. Untuk setiap ID event yang memblokir, kirim event [`user.custom_tool_result`](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#return-a-custom-tool-result) atau [`user.tool_confirmation`](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#confirm-a-tool-call). Hasil alat kustom tidak perlu menunggu langkah 2.
-4. Setelah semua event yang memblokir diselesaikan, sesi beralih kembali ke `running`.
+2. Periksa [nilai `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`)](https://platform.claude.com/docs/id/managed-agents/permission-policies#see-how-each-call-was-evaluated) dari panggilan tersebut. Jika nilainya `ask`, kirim [event `user.tool_confirmation`](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#confirm-a-tool-call). Setelah panggilan alat kustom diizinkan, jalankan alat dan kirim [event `user.custom_tool_result`](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#return-a-custom-tool-result).
+3. Setelah Anda menyelesaikan setiap panggilan yang memblokir, sesi berlanjut.
+
+Jika sebuah panggilan masih menunggu ketika sesi tidak memiliki hal lain untuk dilakukan, sesi memancarkan event `session.status_idle` yang `stop_reason.type`-nya adalah `requires_action`. `stop_reason.event_ids`-nya mencantumkan panggilan yang masih menunggu Anda.
+
+Dalam sesi dengan [alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools), agen dapat terus bekerja saat sebuah panggilan menunggu jawaban Anda. Event idle dapat tiba jauh kemudian atau tidak pernah tiba sama sekali. Jawab setiap panggilan saat event-nya tiba, seperti yang disebutkan di langkah 2. Beberapa event idle dapat mencantumkan panggilan yang sama, jadi jalankan setiap panggilan hanya sekali.
 
 Dalam sesi multiagen, server juga memposting event yang memblokir dari subagen ke thread utama. Lihat [Izin alat dan alat kustom](https://platform.claude.com/docs/id/managed-agents/session-threads#tool-permissions-and-custom-tools).
 
 ### Mengembalikan hasil alat kustom
 
-Event `agent.custom_tool_use` berisi nama alat dan input. Jalankan alat di sistem Anda. Kemudian kirim event `user.custom_tool_result`, dengan meneruskan ID event di parameter `custom_tool_use_id` (java: `customToolUseId`; php: `customToolUseID`; csharp, go: `CustomToolUseID`) beserta konten hasilnya.
+Event `agent.custom_tool_use` berisi nama alat, input, dan [hasil `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`)](https://platform.claude.com/docs/id/managed-agents/permission-policies#act-on-the-outcome-of-each-call). Jika panggilan diizinkan, jalankan alat di sistem Anda. Kemudian kirim event `user.custom_tool_result`, dengan meneruskan ID event di parameter `custom_tool_use_id` (java: `customToolUseId`; php: `customToolUseID`; csharp, go: `CustomToolUseID`) beserta konten hasilnya.
 
-Anda dapat mengirim hasil segera setelah event `agent.custom_tool_use` tiba, tanpa menunggu `session.status_idle`. Sesi tetap memancarkan `session.status_idle` dengan alasan berhenti `requires_action` untuk panggilan tersebut, dan klien Anda dapat mengabaikannya. Server menerima hasil kedua untuk panggilan yang sama, tetapi hasil tersebut tidak berpengaruh.
+Tanpa menunggu `session.status_idle`, Anda dapat mengirim hasil untuk panggilan yang diizinkan segera setelah event `agent.custom_tool_use` tiba. Tanpa alat asinkron, sesi tetap memancarkan `session.status_idle` dengan alasan berhenti `requires_action` untuk panggilan tersebut, dan klien Anda dapat mengabaikannya. Server menerima hasil kedua untuk panggilan yang sama, tetapi hasil tersebut tidak berpengaruh.
 
-Ketika Anda [menyambung ulang ke sesi yang dijeda](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#reconnect-without-missing-events), `stop_reason.event_ids` pada event `session.status_idle` terbaru mencantumkan panggilan yang perlu dijawab.
+Ketika Anda [menyambung ulang ke sesi yang dijeda](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#reconnect-without-missing-events), `stop_reason.event_ids` pada event `session.status_idle` terbaru mencantumkan panggilan yang perlu dijawab. Panggilan yang sudah Anda setujui tetap menampilkan `ask`, jadi periksa event sesi untuk konfirmasi Anda sebelum Anda mengirim konfirmasi lain. Lewati panggilan jika [thread sesi](https://platform.claude.com/docs/id/managed-agents/session-threads#session-thread-events)-nya telah berakhir atau sudah menampilkan `agent.tool_result` atau `user.custom_tool_result` untuk panggilan tersebut yang tidak Anda kirim.
 
-Contoh berikut menjawab setiap panggilan saat panggilan tersebut tiba:
+Dalam sesi dengan alat asinkron, daftar pada event idle bisa tidak lengkap. Lihat [cara menyambung ulang dengan alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools-manage#reconnect-to-a-session).
+
+Contoh berikut menangani setiap panggilan alat kustom berdasarkan `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) panggilan tersebut:
 
 <CodeGroup exclude="shell:cURL, shell:CLI">
   <CodeGroupItem language="cURL">
@@ -716,21 +723,56 @@ Contoh berikut menjawab setiap panggilan saat panggilan tersebut tiba:
       for event in stream:
           match event.type:
               case "agent.custom_tool_use":
-                  result = call_tool(event.name, event.input)
-
-                  client.beta.sessions.events.send(
-                      session.id,
-                      events=[
-                          {
-                              "type": "user.custom_tool_result",
-                              "custom_tool_use_id": event.id,
-                              "content": [{"type": "text", "text": result}],
-                          },
-                      ],
-                  )
-              case "session.status_idle":
-                  if event.stop_reason and event.stop_reason.type == "end_turn":
-                      break
+                  match event.evaluated_permission:
+                      case "allow":
+                          client.beta.sessions.events.send(
+                              session.id,
+                              events=[
+                                  {
+                                      "type": "user.custom_tool_result",
+                                      "custom_tool_use_id": event.id,
+                                      "content": [
+                                          {
+                                              "type": "text",
+                                              "text": call_tool(event.name, event.input),
+                                          }
+                                      ],
+                                  },
+                              ],
+                          )
+                      case "ask":
+                          approved = approved_by_user(event.name, event.input)
+                          client.beta.sessions.events.send(
+                              session.id,
+                              events=[
+                                  {
+                                      "type": "user.tool_confirmation",
+                                      "tool_use_id": event.id,
+                                      "result": "allow" if approved else "deny",
+                                  },
+                              ],
+                          )
+                          if approved:
+                              client.beta.sessions.events.send(
+                                  session.id,
+                                  events=[
+                                      {
+                                          "type": "user.custom_tool_result",
+                                          "custom_tool_use_id": event.id,
+                                          "content": [
+                                              {
+                                                  "type": "text",
+                                                  "text": call_tool(
+                                                      event.name, event.input
+                                                  ),
+                                              }
+                                          ],
+                                      },
+                                  ],
+                              )
+                  # Jika ditolak, jangan lakukan apa pun: server menjawab panggilan itu sendiri.
+              case "session.status_idle" if event.stop_reason.type != "requires_action":
+                  break
   ```
 
   ```typescript TypeScript
@@ -738,22 +780,49 @@ Contoh berikut menjawab setiap panggilan saat panggilan tersebut tiba:
 
   loop: for await (const event of stream) {
     switch (event.type) {
-      case "agent.custom_tool_use": {
-        const result = await callTool(event.name, event.input);
-
-        await client.beta.sessions.events.send(session.id, {
-          events: [
-            {
-              type: "user.custom_tool_result",
-              custom_tool_use_id: event.id,
-              content: [{ type: "text", text: result }]
+      case "agent.custom_tool_use":
+        switch (event.evaluated_permission) {
+          case "allow": {
+            await client.beta.sessions.events.send(session.id, {
+              events: [
+                {
+                  type: "user.custom_tool_result",
+                  custom_tool_use_id: event.id,
+                  content: [{ type: "text", text: await callTool(event.name, event.input) }]
+                }
+              ]
+            });
+            break;
+          }
+          case "ask": {
+            const approved = await approvedByUser(event.name, event.input);
+            await client.beta.sessions.events.send(session.id, {
+              events: [
+                {
+                  type: "user.tool_confirmation",
+                  tool_use_id: event.id,
+                  result: approved ? "allow" : "deny"
+                }
+              ]
+            });
+            if (approved) {
+              await client.beta.sessions.events.send(session.id, {
+                events: [
+                  {
+                    type: "user.custom_tool_result",
+                    custom_tool_use_id: event.id,
+                    content: [{ type: "text", text: await callTool(event.name, event.input) }]
+                  }
+                ]
+              });
             }
-          ]
-        });
+            break;
+          }
+        }
+        // Jika ditolak, jangan lakukan apa pun: server akan menjawab panggilan itu sendiri.
         break;
-      }
       case "session.status_idle":
-        if (event.stop_reason.type === "end_turn") {
+        if (event.stop_reason.type !== "requires_action") {
           break loop;
         }
         break;
@@ -766,24 +835,60 @@ Contoh berikut menjawab setiap panggilan saat panggilan tersebut tiba:
   {
       if (streamEvent.Value is BetaManagedAgentsAgentCustomToolUseEvent toolUse)
       {
-          var result = await CallTool(toolUse.Name, toolUse.Input);
-
-          await client.Beta.Sessions.Events.Send(session.ID, new()
+          var permission = toolUse.EvaluatedPermission?.Value();
+          if (permission == BetaManagedAgentsAgentEvaluatedPermission.Allow)
           {
-              Events =
-              [
-                  new BetaManagedAgentsUserCustomToolResultEventParams
+              await client.Beta.Sessions.Events.Send(session.ID, new()
+              {
+                  Events =
+                  [
+                      new BetaManagedAgentsUserCustomToolResultEventParams
+                      {
+                          CustomToolUseID = toolUse.ID,
+                          Content = [new BetaManagedAgentsTextBlock { Text = await CallTool(toolUse.Name, toolUse.Input) }],
+                      },
+                  ],
+              });
+          }
+          else if (permission == BetaManagedAgentsAgentEvaluatedPermission.Ask)
+          {
+              var approved = await ApprovedByUser(toolUse.Name, toolUse.Input);
+              await client.Beta.Sessions.Events.Send(session.ID, new()
+              {
+                  Events =
+                  [
+                      new BetaManagedAgentsUserToolConfirmationEventParams
+                      {
+                          ToolUseID = toolUse.ID,
+                          Result = approved
+                              ? BetaManagedAgentsUserToolConfirmationEventParamsResult.Allow
+                              : BetaManagedAgentsUserToolConfirmationEventParamsResult.Deny,
+                      },
+                  ],
+              });
+              if (approved)
+              {
+                  await client.Beta.Sessions.Events.Send(session.ID, new()
                   {
-                      CustomToolUseID = toolUse.ID,
-                      Content = [new BetaManagedAgentsTextBlock { Text = result }],
-                  },
-              ],
-          });
+                      Events =
+                      [
+                          new BetaManagedAgentsUserCustomToolResultEventParams
+                          {
+                              CustomToolUseID = toolUse.ID,
+                              Content = [new BetaManagedAgentsTextBlock { Text = await CallTool(toolUse.Name, toolUse.Input) }],
+                          },
+                      ],
+                  });
+              }
+          }
+          // Jika ditolak, jangan lakukan apa pun: server akan menjawab panggilan itu sendiri.
       }
-      else if (streamEvent.Value is BetaManagedAgentsSessionStatusIdleEvent idle
-          && idle.StopReason?.Value is BetaManagedAgentsSessionEndTurn)
+      else if (streamEvent.Value is BetaManagedAgentsSessionStatusIdleEvent idle)
       {
-          break;
+          if (idle.StopReason.Value is not BetaManagedAgentsSessionRequiresAction)
+          {
+              break;
+          }
       }
   }
   ```
@@ -796,23 +901,59 @@ Contoh berikut menjawab setiap panggilan saat panggilan tersebut tiba:
   	for stream.Next() {
   		switch event := stream.Current().AsAny().(type) {
   		case anthropic.BetaManagedAgentsAgentCustomToolUseEvent:
-  			result := callTool(event.Name, event.Input)
-  			if _, err := client.Beta.Sessions.Events.Send(ctx, session.ID, anthropic.BetaSessionEventSendParams{
-  				Events: []anthropic.BetaManagedAgentsEventParamsUnion{{
-  					OfUserCustomToolResult: &anthropic.BetaManagedAgentsUserCustomToolResultEventParams{
-  						CustomToolUseID: event.ID,
-  						Content: []anthropic.BetaManagedAgentsUserCustomToolResultEventParamsContentUnion{{
-  							OfText: &anthropic.BetaManagedAgentsTextBlockParam{
-  								Text: result,
+  			switch event.EvaluatedPermission {
+  			case anthropic.BetaManagedAgentsAgentEvaluatedPermissionAllow:
+  				if _, err := client.Beta.Sessions.Events.Send(ctx, session.ID, anthropic.BetaSessionEventSendParams{
+  					Events: []anthropic.BetaManagedAgentsEventParamsUnion{{
+  						OfUserCustomToolResult: &anthropic.BetaManagedAgentsUserCustomToolResultEventParams{
+  							CustomToolUseID: event.ID,
+  							Content: []anthropic.BetaManagedAgentsUserCustomToolResultEventParamsContentUnion{{
+  								OfText: &anthropic.BetaManagedAgentsTextBlockParam{
+  									Text: callTool(event.Name, event.Input),
+  								},
+  							}},
+  						},
+  					}},
+  				}); err != nil {
+  					panic(err)
+  				}
+  			case anthropic.BetaManagedAgentsAgentEvaluatedPermissionAsk:
+  				approved := approvedByUser(event.Name, event.Input)
+  				result := anthropic.BetaManagedAgentsUserToolConfirmationEventParamsResultDeny
+  				if approved {
+  					result = anthropic.BetaManagedAgentsUserToolConfirmationEventParamsResultAllow
+  				}
+  				if _, err := client.Beta.Sessions.Events.Send(ctx, session.ID, anthropic.BetaSessionEventSendParams{
+  					Events: []anthropic.BetaManagedAgentsEventParamsUnion{{
+  						OfUserToolConfirmation: &anthropic.BetaManagedAgentsUserToolConfirmationEventParams{
+  							ToolUseID: event.ID,
+  							Result:    result,
+  						},
+  					}},
+  				}); err != nil {
+  					panic(err)
+  				}
+  				if approved {
+  					if _, err := client.Beta.Sessions.Events.Send(ctx, session.ID, anthropic.BetaSessionEventSendParams{
+  						Events: []anthropic.BetaManagedAgentsEventParamsUnion{{
+  							OfUserCustomToolResult: &anthropic.BetaManagedAgentsUserCustomToolResultEventParams{
+  								CustomToolUseID: event.ID,
+  								Content: []anthropic.BetaManagedAgentsUserCustomToolResultEventParamsContentUnion{{
+  									OfText: &anthropic.BetaManagedAgentsTextBlockParam{
+  										Text: callTool(event.Name, event.Input),
+  									},
+  								}},
   							},
   						}},
-  					},
-  				}},
-  			}); err != nil {
-  				panic(err)
+  					}); err != nil {
+  						panic(err)
+  					}
+  				}
+  			case anthropic.BetaManagedAgentsAgentEvaluatedPermissionDeny:
+  				// Jangan lakukan apa pun: server menjawab panggilan itu sendiri.
   			}
   		case anthropic.BetaManagedAgentsSessionStatusIdleEvent:
-  			if _, ok := event.StopReason.AsAny().(anthropic.BetaManagedAgentsSessionEndTurn); ok {
+  			if event.StopReason.Type != "requires_action" {
   				break loop
   			}
   		}
@@ -829,22 +970,52 @@ Contoh berikut menjawab setiap panggilan saat panggilan tersebut tiba:
           switch (event.type().value()) {
               case AGENT_CUSTOM_TOOL_USE -> {
                   var toolUse = event.asAgentCustomToolUse();
-                  var result = callTool(toolUse.name(), toolUse.input());
-
-                  client.beta().sessions().events().send(
-                      session.id(),
-                      EventSendParams.builder()
-                          .addEvent(BetaManagedAgentsUserCustomToolResultEventParams.builder()
-                              .customToolUseId(toolUse.id())
-                              .addTextContent(result)
-                              .build())
-                          .build());
+                  var permission = toolUse.evaluatedPermission().orElse(null);
+                  if (permission == null) {
+                      continue loop;
+                  }
+                  switch (permission.value()) {
+                      case ALLOW -> client.beta().sessions().events().send(
+                          session.id(),
+                          EventSendParams.builder()
+                              .addEvent(BetaManagedAgentsUserCustomToolResultEventParams.builder()
+                                  .customToolUseId(toolUse.id())
+                                  .addTextContent(callTool(toolUse.name(), toolUse.input()))
+                                  .build())
+                              .build());
+                      case ASK -> {
+                          var approved = approvedByUser(toolUse.name(), toolUse.input());
+                          client.beta().sessions().events().send(
+                              session.id(),
+                              EventSendParams.builder()
+                                  .addEvent(BetaManagedAgentsUserToolConfirmationEventParams.builder()
+                                      .toolUseId(toolUse.id())
+                                      .result(approved
+                                          ? BetaManagedAgentsUserToolConfirmationEventParams.Result.ALLOW
+                                          : BetaManagedAgentsUserToolConfirmationEventParams.Result.DENY)
+                                      .build())
+                                  .build());
+                          if (approved) {
+                              client.beta().sessions().events().send(
+                                  session.id(),
+                                  EventSendParams.builder()
+                                      .addEvent(BetaManagedAgentsUserCustomToolResultEventParams.builder()
+                                          .customToolUseId(toolUse.id())
+                                          .addTextContent(callTool(toolUse.name(), toolUse.input()))
+                                          .build())
+                                      .build());
+                          }
+                      }
+                      // Jika ditolak, jangan lakukan apa pun: server menjawab panggilan itu sendiri.
+                      default -> {}
+                  }
               }
               case SESSION_STATUS_IDLE -> {
-                  if (event.asSessionStatusIdle().stopReason().isEndTurn()) {
+                  if (!event.asSessionStatusIdle().stopReason().isRequiresAction()) {
                       break loop;
                   }
               }
+              default -> {}
           }
       }
   }
@@ -856,22 +1027,50 @@ Contoh berikut menjawab setiap panggilan saat panggilan tersebut tiba:
   foreach ($stream as $event) {
       switch (true) {
           case $event instanceof \Anthropic\Beta\Sessions\Events\ManagedAgentsAgentCustomToolUseEvent:
-              $result = callTool($event->name, $event->input);
-
-              $client->beta->sessions->events->send(
-                  $session->id,
-                  events: [
-                      [
-                          'type' => 'user.custom_tool_result',
-                          'custom_tool_use_id' => $event->id,
-                          'content' => [['type' => 'text', 'text' => $result]],
-                      ],
-                  ],
-              );
+              switch ($event->evaluatedPermission ?? null) {
+                  case 'allow':
+                      $client->beta->sessions->events->send(
+                          $session->id,
+                          events: [
+                              [
+                                  'type' => 'user.custom_tool_result',
+                                  'custom_tool_use_id' => $event->id,
+                                  'content' => [['type' => 'text', 'text' => callTool($event->name, $event->input)]],
+                              ],
+                          ],
+                      );
+                      break;
+                  case 'ask':
+                      $approved = approvedByUser($event->name, $event->input);
+                      $client->beta->sessions->events->send(
+                          $session->id,
+                          events: [
+                              [
+                                  'type' => 'user.tool_confirmation',
+                                  'tool_use_id' => $event->id,
+                                  'result' => $approved ? 'allow' : 'deny',
+                              ],
+                          ],
+                      );
+                      if ($approved) {
+                          $client->beta->sessions->events->send(
+                              $session->id,
+                              events: [
+                                  [
+                                      'type' => 'user.custom_tool_result',
+                                      'custom_tool_use_id' => $event->id,
+                                      'content' => [['type' => 'text', 'text' => callTool($event->name, $event->input)]],
+                                  ],
+                              ],
+                          );
+                      }
+                      break;
+              }
+              // Jika ditolak, jangan lakukan apa pun: server akan menjawab panggilan itu sendiri.
               break;
           case $event instanceof \Anthropic\Beta\Sessions\Events\ManagedAgentsSessionStatusIdleEvent:
-              if ($event->stopReason instanceof \Anthropic\Beta\Sessions\Events\ManagedAgentsSessionEndTurn) {
-                  break 2;
+              if (!$event->stopReason instanceof \Anthropic\Beta\Sessions\Events\ManagedAgentsSessionRequiresAction) {
+                  break 2; // Break foreach loop
               }
               break;
       }
@@ -882,31 +1081,57 @@ Contoh berikut menjawab setiap panggilan saat panggilan tersebut tiba:
   client.beta.sessions.events.stream_events(session.id).each do |event|
     case event
     when Anthropic::Beta::Sessions::BetaManagedAgentsAgentCustomToolUseEvent
-      result = call_tool.call(event.name, event.input)
-      client.beta.sessions.events.send_(
-        session.id,
-        events: [
-          {
-            type: "user.custom_tool_result",
-            custom_tool_use_id: event.id,
-            content: [{type: "text", text: result}]
-          }
-        ]
-      )
+      case event.evaluated_permission
+      when :allow
+        client.beta.sessions.events.send_(
+          session.id,
+          events: [
+            {
+              type: "user.custom_tool_result",
+              custom_tool_use_id: event.id,
+              content: [{ type: "text", text: call_tool.call(event.name, event.input) }]
+            }
+          ]
+        )
+      when :ask
+        approved = approved_by_user.call(event.name, event.input)
+        client.beta.sessions.events.send_(
+          session.id,
+          events: [
+            { type: "user.tool_confirmation", tool_use_id: event.id, result: approved ? "allow" : "deny" }
+          ]
+        )
+        if approved
+          client.beta.sessions.events.send_(
+            session.id,
+            events: [
+              {
+                type: "user.custom_tool_result",
+                custom_tool_use_id: event.id,
+                content: [{ type: "text", text: call_tool.call(event.name, event.input) }]
+              }
+            ]
+          )
+        end
+      when :deny
+        # Tidak melakukan apa pun: server menjawab panggilan itu sendiri.
+      end
     when Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent
-      break if event.stop_reason.is_a?(Anthropic::Beta::Sessions::BetaManagedAgentsSessionEndTurn)
+      break unless event.stop_reason.is_a?(Anthropic::Beta::Sessions::BetaManagedAgentsSessionRequiresAction)
     end
   end
   ```
 </CodeGroup>
 
-Jika agen memiliki [eksekusi workflow](https://platform.claude.com/docs/id/managed-agents/workflow-runs) yang terbuka, panggilan alat kustom dapat tiba saat sesi tetap `running`. Event idle `requires_action` hanya tiba ketika tidak ada satu pun [thread sesi](https://platform.claude.com/docs/id/managed-agents/session-threads) yang sedang bekerja. Jangan menunggunya: jawab setiap panggilan ketika event `agent.custom_tool_use`-nya tiba. Contoh di [Mengikuti eksekusi](https://platform.claude.com/docs/id/managed-agents/workflow-runs#follow-a-run) menunjukkan caranya.
+Contoh ini tidak menangani aliran yang terputus atau restart. Jika sebuah panggilan ditutup saat seseorang sedang menyetujuinya, seperti setelah interupsi atau penolakan dari klien lain, contoh ini tetap menjalankan alat. Contoh ini juga tidak menjawab konfirmasi untuk alat bawaan atau alat MCP. Untuk produksi di Python, TypeScript, atau Go, pertimbangkan [tool runner](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-reference#session-tool-runner) SDK, yang menyambung ulang secara otomatis untuk Anda. Untuk menyambung ulang dalam kode Anda sendiri, lihat [Menyambung ulang tanpa kehilangan event](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#reconnect-without-missing-events).
 
 ### Mengonfirmasi panggilan alat
 
 Kirim event `user.tool_confirmation`, dengan meneruskan ID event di parameter `tool_use_id` (java: `toolUseId`; php: `toolUseID`; csharp, go: `ToolUseID`). Atur `result` (csharp, go: `Result`) ke `"allow"` atau `"deny"`. Lihat [Merespons permintaan konfirmasi](https://platform.claude.com/docs/id/managed-agents/permission-policies#respond-to-confirmation-requests) untuk mengetahui panggilan mana yang menunggu konfirmasi dan cara menjelaskan penolakan.
 
-Contoh berikut menyetujui setiap panggilan yang tertunda:
+Panggilan alat kustom yang `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`)-nya bernilai `ask` menggunakan `user.tool_confirmation` yang sama. Setelah Anda mengizinkannya, jalankan alat dan [kembalikan hasil alat kustom](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#return-a-custom-tool-result).
+
+Contoh berikut menyetujui setiap panggilan yang tertunda. Gunakan contoh ini hanya dalam sesi yang tidak memiliki alat kustom dan tidak berjalan di sandbox yang di-host sendiri.
 
 <CodeGroup exclude="shell:cURL, shell:CLI">
   <CodeGroupItem language="cURL">
@@ -1097,7 +1322,7 @@ Contoh berikut menyetujui setiap panggilan yang tertunda:
   ```
 </CodeGroup>
 
-Contoh sebelumnya menyetujui setiap panggilan setelah sesi menjadi idle. Jika agen memiliki [eksekusi workflow](https://platform.claude.com/docs/id/managed-agents/workflow-runs) yang terbuka, panggilan alat dapat menunggu konfirmasi Anda saat sesi tetap `running`. Jangan menunggu event idle: ketika event `agent.tool_use` atau `agent.mcp_tool_use` tiba dengan [`evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`)](https://platform.claude.com/docs/id/managed-agents/permission-policies#see-how-each-call-was-evaluated) bernilai `ask`, jawablah. Contoh di [Mengikuti eksekusi](https://platform.claude.com/docs/id/managed-agents/workflow-runs#follow-a-run) menjawab panggilan alat kustom dengan cara ini, dan pengantarnya menjelaskan cara menambahkan konfirmasi.
+Contoh sebelumnya menyetujui setiap panggilan setelah sesi menjadi idle. Jika agen memiliki [eksekusi workflow](https://platform.claude.com/docs/id/managed-agents/workflow-runs) yang terbuka atau sesi memiliki alat asinkron, panggilan alat dapat menunggu konfirmasi Anda saat sesi tetap `running`. Jangan menunggu event idle: ketika event `agent.tool_use`, `agent.mcp_tool_use`, atau `agent.custom_tool_use` tiba dengan [nilai `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`)](https://platform.claude.com/docs/id/managed-agents/permission-policies#see-how-each-call-was-evaluated) `ask`, jawablah. Untuk panggilan alat kustom, lihat [Bertindak berdasarkan hasil setiap panggilan](https://platform.claude.com/docs/id/managed-agents/permission-policies#act-on-the-outcome-of-each-call).
 
 ## Melanjutkan sesi yang idle
 
@@ -1446,6 +1671,8 @@ Panggilan kembali segera setelah event dimasukkan ke antrean. Interupsi kemudian
 
 `stop_reason.type` dari event idle adalah `end_turn`, nilai yang sama dengan giliran yang selesai dengan sendirinya. Jika ada eksekusi workflow yang terbuka, interupsi tidak mengakhiri satu pun dari eksekusi tersebut. Eksekusi yang sedang berjalan dapat membuat sesi tetap `running`, sehingga event `session.status_idle` pada langkah 2 mungkin tidak tiba. Lihat [Menginterupsi sesi dengan eksekusi yang terbuka](https://platform.claude.com/docs/id/managed-agents/workflow-runs#interrupt-a-session-with-runs-open).
 
+Dalam sesi dengan alat asinkron, agen memanggil alatnya dari skrip yang ditulisnya. Interupsi juga mengakhiri skrip yang belum selesai pada thread yang dijangkaunya dan menutup panggilan-panggilannya. Lihat [cara interupsi bekerja dengan alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools-manage#interrupt-the-agent).
+
 ## Mendaftar event sebelumnya
 
 Ambil riwayat event lengkap untuk sebuah sesi:
@@ -1773,7 +2000,7 @@ Jika model utama agen tidak mendukung injeksi sistem di tengah percakapan, API m
 
 ### Pesan sistem saat panggilan alat tertunda
 
-Saat sesi idle dengan alasan berhenti `requires_action`, `system.message` harus mengikuti event hasil alat dalam permintaan yang sama. Jika dikirim sendiri atau bersama `user.message`, pesan tersebut ditolak hingga event alat yang tertunda diselesaikan.
+Saat sesi idle dengan alasan berhenti `requires_action`, `system.message` harus mengikuti event hasil alat dalam permintaan yang sama. Jika Anda mengirimnya secara tersendiri atau bersama `user.message`, API menolaknya hingga Anda menyelesaikan event alat yang tertunda. Dalam status ini, sesi dengan alat asinkron dapat menerima `user.message` yang diikuti `system.message`. Lihat [Mengirim pesan saat panggilan terbuka](https://platform.claude.com/docs/id/managed-agents/async-tools-manage#send-a-message-while-calls-are-open).
 
 ## Langkah selanjutnya
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/update
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: cbe5eb9fabe5b7a02def83226f7372ddc452343736f7dda6d27f1a056edc76f3
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: e6172b2623ebc9ead743ddb978626cd54d1953ecd11cc8dc92fe1c521808d023
 ---
 
 ---
@@ -128,7 +128,11 @@ Change the settings a Slack channel stores. The update is partial: a setting lef
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

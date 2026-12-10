@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/list
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 0bb8f9de2d46e54637a151e050181e695f8b58e809ba1e003e08a4e032494b5b
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: cd747b309a88c768fc51c2eb9e8698cf785b82fd228c794a0e060be0d380b9c4
 ---
 
 ---
@@ -144,7 +144,11 @@ List Credentials
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

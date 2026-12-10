@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/handle-tool-calls
-fetched_at: 2026-11-19T02:13:30.221159Z
-sha256: 550a0f26ca83d685ed3dc21fe3c168b48ab9dbfa47b6047e2674da4e6d1aad66
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 98c7ba42cf708718cdb5bc29aee57ced106a78a4cde21acaeccab52a87d2fb08
 ---
 
 ---
@@ -79,12 +79,14 @@ Misalnya, hasil alat yang berhasil terlihat seperti ini:
 }
 ```
 
+Blok `tool_result` juga dapat memiliki field `status` opsional. Dengan field ini, Anda menjawab panggilan alat kustom yang lambat sebelum alat tersebut selesai dan mengirimkan hasilnya dalam blok `tool_result` berikutnya. Lihat [Menjadikan panggilan alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async) untuk nilai-nilai field tersebut dan untuk hal lain yang dibutuhkan oleh permintaan dan loop Anda.
+
 `tool_result` yang menjawab blok anggota penggunaan komputer atau penggunaan browser juga harus menggemakan nilai `toolset_name` yang sama dengan blok `tool_use`; hasil anggota yang menghilangkannya akan ditolak. `content`-nya juga lebih sempit: hasil anggota hanya boleh berisi blok `text` dan `image`, dan hasil penggunaan browser dapat menambahkan satu blok [`browser_state`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool#track-tabs-and-page-state) ([anggota manajemen tab](https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool#tab-management-results) hanya mengembalikan blok tersebut).
 
 <Note>
   **Persyaratan pemformatan penting:**
 
-  * Blok hasil alat harus langsung mengikuti blok penggunaan alat yang bersesuaian dalam riwayat pesan. Anda tidak dapat menyertakan pesan apa pun di antara pesan penggunaan alat dari asisten dan pesan hasil alat dari pengguna.
+  * Blok hasil alat harus langsung mengikuti blok penggunaan alat yang bersesuaian dalam riwayat pesan. Anda tidak dapat menyertakan pesan apa pun di antara pesan penggunaan alat dari asisten dan pesan hasil alat dari pengguna. Dengan alat asinkron, aturan ini berlaku untuk blok `tool_result` pertama dari sebuah panggilan. Blok-blok berikutnya untuk panggilan tersebut ditempatkan dalam pesan-pesan berikutnya: lihat [Kirim hasil susulan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async#send-a-late-result) dalam Menjadikan panggilan alat asinkron.
   * Dalam pesan pengguna yang berisi hasil alat, blok `tool_result` harus berada PERTAMA dalam array konten. Teks apa pun harus berada SETELAH semua hasil alat.
   * Jika giliran asisten juga memanggil [alat server](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools) yang belum memiliki blok hasil, pesan pengguna harus hanya berisi blok `tool_result`. Teks setelah hasil akan mengakhiri giliran lebih awal; untuk alat server yang dipanggil Claude secara langsung, permintaan kemudian gagal dengan error 400 yang menyebutkan alat server yang belum terselesaikan. Lihat [Alasan berhenti dan fallback](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#tool-use).
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/skills/create
-fetched_at: 2026-11-19T02:13:30.221159Z
-sha256: db84ad918fd2f020817056af455f73b548fb5329b17d902138f5179c089f4a5e
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 4f73444bcd141d8e9a21d2e7e11a40f02441342bcefbf91bbdf9a9230eb48786
 ---
 
 ---
@@ -32,7 +32,7 @@ Create Skill
 
 ## Body parameters (form-data)
 
-- `files: array of file`
+- `"files[]": array of file`
 
   Files to upload for the skill.
 

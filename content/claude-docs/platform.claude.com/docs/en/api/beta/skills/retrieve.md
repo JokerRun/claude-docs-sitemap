@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/retrieve
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 74009879cebbc7391c535d3b73979566e49bf8bfb66a8df3c3471b282c624899
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: a561406083583ec7c1863113eb5df7e9b1a68fad7e0c6035cd7e00fa35966fe8
 ---
 
 ---
@@ -130,7 +130,11 @@ Get Skill
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

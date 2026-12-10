@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/models/retrieve
-fetched_at: 2026-11-19T02:13:30.221159Z
-sha256: afd6d4f9cfd9f72a62ff22e8bc5a54b6315556ac7af51175800fefd9ad634cb7
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: e8031c2566f44ec8f3d261d2131f5d86caf156206f38533abebcaf2464a3c086
 ---
 
 ---
@@ -58,13 +58,17 @@ The Models API response can be used to determine information about a specific mo
 
     Object mapping capability names to their support details. Keys are always present for all known capabilities.
 
-    - `batch: CapabilitySupport`
+    - `async_tools: CapabilitySupport`
 
-      Whether the model supports the Batch API.
+      Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model.
 
       - `supported: boolean`
 
         Whether this capability is supported by the model.
+
+    - `batch: CapabilitySupport`
+
+      Whether the model supports the Batch API.
 
     - `citations: CapabilitySupport`
 
@@ -266,6 +270,9 @@ curl https://api.anthropic.com/v1/models/$MODEL_ID \
 {
   "id": "claude-opus-5-5",
   "capabilities": {
+    "async_tools": {
+      "supported": true
+    },
     "batch": {
       "supported": true
     },

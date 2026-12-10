@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/files
-fetched_at: 2026-12-06T02:13:35.857937Z
-sha256: d16928b72ec8221bde7b49ab32bfa98bb540704937f652ae5a207b658044bf5c
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: b30f3aca08c505bd658ec3aff7015871d3db2078ae784bad37183fae3c2f27ba
 ---
 
 ---
@@ -157,7 +157,7 @@ List Files
 
 ### Query parameters
 
-- `ids: optional array of string`
+- `"ids[]": optional array of string`
 
   Restrict the result set to Files whose `id` is in this list. At most 100 entries (after de-duplication). Mutually exclusive with `page` and `limit`. When supplied, the response is always a single page (`next_page` is null). IDs that do not resolve to a visible File — including deleted Files — are silently omitted.
 

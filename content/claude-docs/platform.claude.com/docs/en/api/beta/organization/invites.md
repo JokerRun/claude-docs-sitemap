@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/invites
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 7e805baa752afb61ec29dbc6210dc3a67df28c9681b1017d5428fdf1f8d8fa4d
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 3de7fc7e796d8c687bbcfd586feef93cf907b81808468ff055bca27d4582ec59
 ---
 
 ---
@@ -233,13 +233,13 @@ List the organization's invites.
 
   default: 20, minimum: 1, maximum: 1000
 
-- `roles: optional array of string`
+- `"roles[]": optional array of string`
 
   Filter to items whose `role` equals one of the supplied values. Repeatable; values are OR'ed together.
 
   Accepted values depend on the organization type: Console and API organizations accept `user`, `developer`, `billing`, `admin`, and `claude_code_user`; Claude Enterprise organizations accept `user`, `owner`, `primary_owner`, `membership_admin`, and `managed`.
 
-- `statuses: optional array of "accepted" or "expired" or "pending"`
+- `"statuses[]": optional array of "accepted" or "expired" or "pending"`
 
   Filter by Invite status. Repeatable; values are OR'ed together. Omit to return `pending`, `accepted`, and `expired` Invites alike.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/spend_limits/effective
-fetched_at: 2026-11-19T02:13:30.221159Z
-sha256: dbecc321924e7ab7b62b497a8bddb98a0873128d1c0be1153102a6dc52850fcd
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: ff542b8b9e7bf44c3d00642b7be58493579e60e4adb921209526a1fe9b8d368c
 ---
 
 ---
@@ -36,7 +36,7 @@ organizations.
 
   Opaque cursor from a previous response's `next_page` field.
 
-- `period: optional array of SpendLimitPeriod`
+- `"period[]": optional array of SpendLimitPeriod`
 
   Restrict the report to these limit periods. Omit to return one row per period each member resolves a spend limit for.
 
@@ -48,7 +48,7 @@ organizations.
 
   - `"weekly"`
 
-- `user_ids: optional array of string`
+- `"user_ids[]": optional array of string`
 
   Restrict the report to these members, by tagged user ID (`user_...`). At most 100 entries.
 

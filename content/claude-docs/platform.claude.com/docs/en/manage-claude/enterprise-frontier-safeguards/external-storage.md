@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 1ccfc610a50fb769b395119394f45a94eec4e35cfa74c7be423196aa9f47a099
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 42eb1034d50a7f979e68ae82d3c7c30c6ce232adac6fb1a993dd1a60578a6aa6
 ---
 
 ---
@@ -726,7 +726,7 @@ If the workspace is on [Legacy Zero Data Retention (ZDR)](https://platform.claud
 
 <Where cloud="claude" label="Claude Platform">
 
-If your organization has a Legacy ZDR arrangement and a Business Associate Agreement (BAA), you must turn on EFS in the Claude Console. Each time, you [select a checkbox about protected health information](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). For a workspace on the **Anthropic managed** card, the attach request returns the error code `baa_confirmation_required` and changes nothing.
+Some organizations that already have access to EFS must turn it on in the Claude Console. This applies if your organization has both a Legacy ZDR arrangement and a Business Associate Agreement (BAA). Each time, you [select a checkbox about protected health information](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). For a workspace on the **Anthropic managed** card, the attach request returns the error code `baa_confirmation_required` and changes nothing.
 
 </Where>
 
@@ -1879,13 +1879,13 @@ Once your bucket is activated, attach it to each workspace that should use it. I
 
 <Where cloud="claude" label="Claude Platform">
 
-If your organization has a Legacy ZDR arrangement and a Business Associate Agreement (BAA), you must turn on EFS in the Claude Console. Each time, you [select a checkbox about protected health information](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). For a workspace on the **Anthropic managed** card, the attach request returns the error code `baa_confirmation_required` and changes nothing.
+Some organizations that already have access to EFS must turn it on in the Claude Console. This applies if your organization has both a Legacy ZDR arrangement and a Business Associate Agreement (BAA). Each time, you [select a checkbox about protected health information](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). For a workspace on the **Anthropic managed** card, the attach request returns the error code `baa_confirmation_required` and changes nothing.
 
 </Where>
 
 <Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">
 
-If your organization has a Legacy ZDR arrangement and a Business Associate Agreement (BAA), you must turn on EFS in the Claude Console. Each time, you [select a checkbox about protected health information](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). For a workspace on the **Anthropic managed** card, the attach request returns the error code `baa_confirmation_required` and changes nothing.
+Some organizations that already have access to EFS must turn it on in the Claude Console. This applies if your organization has both a Legacy ZDR arrangement and a Business Associate Agreement (BAA). Each time, you [select a checkbox about protected health information](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). For a workspace on the **Anthropic managed** card, the attach request returns the error code `baa_confirmation_required` and changes nothing.
 
 </Where>
 

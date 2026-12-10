@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/spend_limits/list
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: d87254f2e6adcbb26be1a35ded46e56cf16714109b4d69b584b88771d10840b8
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 0115ae0a2361e20abaccbeaf2ad83b4c5ae4bce1efe66d010d5d04bf20cb4eca
 ---
 
 ---
@@ -35,7 +35,7 @@ come in a fixed order that is not creation order.
 
   Opaque cursor from a previous response's `next_page` field.
 
-- `scope_type: optional array of "organization" or "organization_service" or "rbac_group" or 4 more`
+- `"scope_type[]": optional array of "organization" or "organization_service" or "rbac_group" or 4 more`
 
   Return only limits with these scope types. Omit for all. A scope type that doesn't apply to the organization gets a 400 error.
 
@@ -165,7 +165,11 @@ come in a fixed order that is not creation order.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/organizations/settings
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 46cd2c4e6e8d999f4be5674b56be91d9948d2513cabc73f99c264796779ca4ce
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: a09638cb84b8c4fd21d197364c5c61f8895a5b31a22161aa4aae491ca347b7e7
 ---
 
 ---
@@ -112,7 +112,7 @@ restricted to a single organization.
 
       default: boolean
 
-    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 71 more`
+    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 76 more`
 
       - `"access_transparency_enabled"`
 
@@ -212,6 +212,14 @@ restricted to a single organization.
 
       - `"content_redaction_enabled"`
 
+      - `"cowork_act_without_asking_mode_enabled"`
+
+      - `"cowork_auto_mode_enabled"`
+
+      - `"cowork_mcp_always_allow_enabled"`
+
+      - `"cowork_otlp_export_configured"`
+
       - `"desktop_extension_allowlist_enabled"`
 
       - `"directory_sync_enabled"`
@@ -233,6 +241,8 @@ restricted to a single organization.
       - `"member_usage_dashboard_visible"`
 
       - `"memory_enabled"`
+
+      - `"office_agents_otlp_export_configured"`
 
       - `"org_wide_skill_sharing_enabled"`
 
@@ -558,7 +568,7 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/sett
 
         default: boolean
 
-      - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 71 more`
+      - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "api_workbench_feedback_collection_enabled" or 76 more`
 
         - `"access_transparency_enabled"`
 
@@ -658,6 +668,14 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/sett
 
         - `"content_redaction_enabled"`
 
+        - `"cowork_act_without_asking_mode_enabled"`
+
+        - `"cowork_auto_mode_enabled"`
+
+        - `"cowork_mcp_always_allow_enabled"`
+
+        - `"cowork_otlp_export_configured"`
+
         - `"desktop_extension_allowlist_enabled"`
 
         - `"directory_sync_enabled"`
@@ -679,6 +697,8 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/sett
         - `"member_usage_dashboard_visible"`
 
         - `"memory_enabled"`
+
+        - `"office_agents_otlp_export_configured"`
 
         - `"org_wide_skill_sharing_enabled"`
 

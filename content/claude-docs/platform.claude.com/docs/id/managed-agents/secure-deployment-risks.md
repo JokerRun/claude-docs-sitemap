@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/secure-deployment-risks
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: c8f18376ddb83910719da3fe7c5976781980badada59b1e2bb13ccd893bfe0ea
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 7bfc7fa424fc361d30f6eda7ac7ecd74404b0a2abf7fa3ca730328a4181cb9bc
 ---
 
 ---
@@ -72,7 +72,7 @@ Managed Agents secara desain menyimpan loop agen, riwayat sesi, dan rahasia vaul
 | `web_search` dan `web_fetch` | Server Anthropic | Daftar domain milik alat itu sendiri dan pengaturan pencarian web dan web fetch organisasi Anda di Claude Console. Di lingkungan cloud `limited`, host yang diizinkan oleh lingkungan juga membatasinya. `web_fetch` juga hanya membuka URL yang sudah muncul di dalam sesi |
 | Rahasia vault | Di luar sandbox. Kredensial MCP tidak pernah masuk ke dalamnya. Untuk kredensial variabel lingkungan, kode melihat placeholder | Untuk kredensial MCP, URL server MCP yang menjadi tujuannya. Untuk kredensial variabel lingkungan, host yang diizinkan oleh kredensial, lokasi injeksinya, dan host yang diizinkan oleh environment |
 | Riwayat sesi | Server Anthropic, hingga Anda menghapus sesi | Kunci API untuk workspace, peran Developer dan Admin di Claude Console, dan penghapusan sesi |
-| Alat kustom | Aplikasi Anda | Kode Anda |
+| Alat kustom | Aplikasi Anda | Kode Anda dan kebijakan izin alat tersebut jika kode Anda bertindak berdasarkan hasil setiap panggilan |
 
 Di environment cloud, sesi tidak berbagi status filesystem. Sesi-sesi yang melampirkan memory store yang sama akan berbagi memory store tersebut.
 

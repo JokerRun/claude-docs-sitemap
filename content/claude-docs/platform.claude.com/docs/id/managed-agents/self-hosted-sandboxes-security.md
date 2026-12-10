@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-security
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: fc783aa7f2bd5bb12309e5cca9cc0a4cfae87f30f8ade5cbc87b44f1d325cd1a
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 690320a8cb1f43fc0eba2076597ac97888f1ead4d51c7f093882aa02f510b83f
 ---
 
 ---
@@ -77,13 +77,13 @@ Di setiap lingkungan, Anthropic mengamankan bagian-bagian yang dijalankannya: in
 * **Mengetahui bahwa kunci Anda bocor.** Anthropic dapat mendeteksi pola penggunaan yang anomali, tetapi tidak dapat mengetahui bahwa kunci Anda telah disusupi. Jika Anda mencurigai `ANTHROPIC_ENVIRONMENT_KEY` bocor, cabut kunci tersebut dan buat penggantinya segera. Pencabutan divalidasi pada setiap permintaan, sehingga berlaku pada panggilan worker berikutnya.
 * **Memverifikasi build worker Anda.** Anthropic tidak memeriksa image sandbox atau runtime Anda. Kompromi rantai pasokan (supply-chain) pada image Anda tidak dapat dideteksi dari sisi Anthropic.
 * **Mengisolasi alat di dalam sandbox Anda.** Batas keamanan Anthropic berhenti di sandbox. Cara Anda mengisolasi eksekusi alat individual satu sama lain di dalam batas tersebut sepenuhnya merupakan tanggung jawab Anda.
+* **Menegakkan kebijakan izin terhadap kode di host worker.** Sebuah [kebijakan izin](https://platform.claude.com/docs/id/managed-agents/permission-policies) menentukan apakah panggilan model ke suatu alat dijalankan. Kebijakan ini tidak mencegah kode di host yang sama menjangkau kode atau kredensial alat kustom secara langsung. Kode tersebut mencakup perintah `bash` yang dijalankan agen. Layani alat kustom yang memerlukan `always_ask` atau `auto` dari proses yang tidak dapat dijangkau oleh sandbox.
 * **Menegakkan retensi data di lingkungan Anda.** Setelah konten sesi mencapai worker Anda, konten tersebut berada di luar kontrol siklus hidup data Anthropic.
 
 ## Kredensial worker di platform cloud
 
 Jika Anda menggunakan Managed Agents melalui platform cloud, worker Anda melakukan autentikasi dengan kredensial platform tersebut, bukan dengan kunci layanan lingkungan. Lihat [Autentikasi worker di platform cloud](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes#worker-authentication-on-cloud-platforms).
 
-Di Claude Models on Google Cloud (Anthropic managed), lakukan langkah-langkah pencegahan berikut:
+Di setiap platform cloud, jalankan panggilan alat di tempat yang tidak dapat menjangkau kredensial cloud milik worker maupun server metadata cloud.
 
-* **Pisahkan beban kerja yang tidak tepercaya:** Peran IAM worker berlaku untuk setiap workspace di proyek Google Cloud. Workspace terpisah di proyek tersebut tidak membatasi apa yang dapat dijangkau worker. Gunakan proyek terpisah untuk setiap beban kerja yang tidak tepercaya. Lihat [Akses di platform cloud](https://platform.claude.com/docs/id/manage-claude/workspaces#access-on-cloud-platforms).
-* **Lindungi kredensial worker:** Jalankan panggilan alat di tempat yang tidak dapat menjangkau kredensial Google Cloud milik worker maupun server metadata cloud.
+Di Claude Models on Google Cloud (Anthropic managed), pisahkan beban kerja yang tidak tepercaya. Peran IAM worker berlaku untuk setiap workspace di proyek Google Cloud. Workspace terpisah di proyek tersebut tidak membatasi apa yang dapat dijangkau worker. Gunakan proyek terpisah untuk setiap beban kerja yang tidak tepercaya. Lihat [Akses di platform cloud](https://platform.claude.com/docs/id/manage-claude/workspaces#access-on-cloud-platforms).

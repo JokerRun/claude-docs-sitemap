@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/context-editing
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: c036861297253dbf22a8b8a4a8d2ac53b04ff367e1c566e6f9e5d967c1be6cbd
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 71235419ecfcd9a650666cc85add9f4718793d91144049691e09fee1175303fe
 ---
 
 ---
@@ -74,6 +74,8 @@ featureMetadata:
 Strategi `clear_tool_uses_20250919` membersihkan hasil alat ketika konteks percakapan tumbuh melampaui ambang batas yang Anda konfigurasi. Ini sangat berguna untuk alur kerja agentik dengan penggunaan alat yang intensif. Hasil alat yang lebih lama (seperti isi file atau hasil pencarian) tidak lagi diperlukan setelah Claude memprosesnya.
 
 Saat diaktifkan, API secara otomatis membersihkan hasil alat terlama dalam urutan kronologis. API mengganti setiap hasil yang dibersihkan dengan teks placeholder yang menunjukkan kepada Claude bahwa hasil tersebut telah dihapus. Secara default, hanya hasil alat yang dibersihkan. Anda dapat secara opsional membersihkan hasil alat dan panggilan alat (parameter penggunaan alat) dengan mengatur `clear_tool_inputs` ke `true`.
+
+Dengan [“async tools” (alat asinkron)](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools), Anda dapat menjawab panggilan alat dengan `status: "running"`. Strategi ini tidak pernah membersihkan panggilan semacam itu. Strategi ini juga tidak pernah membersihkan hasil apa pun dari panggilan tersebut, bahkan setelah panggilan tersebut berakhir. Strategi ini tidak menghitung panggilan semacam itu untuk `keep` atau untuk `trigger` dalam `tool_uses`, dan token panggilan tersebut tetap berada dalam prompt.
 
 ### Pembersihan blok pemikiran
 
@@ -1762,6 +1764,8 @@ Anda dapat menggunakan pembersihan blok pemikiran dan pembersihan hasil alat sec
 </CodeGroup>
 
 ## Opsi konfigurasi untuk pembersihan hasil alat
+
+Tidak satu pun dari opsi ini yang membersihkan panggilan alat yang Anda jawab dengan `status: "running"`. Tidak satu pun juga yang membersihkan hasil dari panggilan tersebut: lihat [Pembersihan hasil alat](https://platform.claude.com/docs/id/build-with-claude/context-editing#tool-result-clearing).
 
 | Opsi konfigurasi | Default | Deskripsi |
 | ----- | ----- | ----- |

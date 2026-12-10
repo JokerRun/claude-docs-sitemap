@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 18684cd5c4bc0ed8b5c2fbc15639122c02d91ce01d9e6d2cf407a3e0ff726196
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: ade48b4843abdaa32363dcd1ac2b3fdbc9650a635b2436172d3454cb32e7107f
 ---
 
 ---
@@ -144,7 +144,11 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -404,7 +408,11 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -684,7 +692,11 @@ A write that returns `503` may have applied. Retrying it is safe.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -994,7 +1006,11 @@ A write that returns `503` may have applied. Retrying it is safe.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

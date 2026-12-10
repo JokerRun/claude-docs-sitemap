@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/github-enterprise-server
-fetched_at: 2026-12-06T02:13:35.857937Z
-sha256: ac446cd549b06093d3d4f6b0b196f3236dfef021909338c169f958f93ac78b40
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 25a9785c22e95455cb752f0be7a0b885727843f3b41df0fc1fbf49826e348420
 ---
 
 > ## Documentation Index
@@ -74,7 +74,7 @@ The manifest configures the GitHub App with the permissions and webhook events b
 | Checks | Read and write | Posting Code Review check runs |
 | Actions | Read | Reading CI status for auto-fix |
 | Commit statuses | Read | Reading CI status from providers that report commit statuses instead of check runs |
-| Repository hooks | Read and write | Creating a webhook on a plugin marketplace repository when the **Sync automatically** setting is turned on for a marketplace in [**Organization settings > Plugins & skills**](https://claude.ai/admin-settings/skills?tab=marketplaces), or the **Marketplaces** page in the newer layout |
+| Repository hooks | Read and write | Creating a webhook on a plugin marketplace repository when the **Sync automatically** setting is turned on for a marketplace on the [**Marketplaces** tab or page in claude.ai's **Organization settings**](https://claude.ai/admin-settings/skills?tab=marketplaces) |
 | Merge queues | Read | Reading the commits in a merge queue and receiving `merge_group` events |
 | Metadata | Read | Required by GitHub for all apps |
 | Organization members | Read | Matching the Claude GitHub App on github.com, which uses it to check a connecting user's organization role when linking an installation |

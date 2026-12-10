@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-management
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: a209073a5581047ff92d93ac9621dc07ade691b4dd7511adb57914a842dc34f7
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 73b794130ab5beacd78b29a79da0a93b9a8342384899a33b0613bfaa02bbeab4
 ---
 
 ---
@@ -28,12 +28,13 @@ Admin API adalah satu set endpoint di bawah `https://api.anthropic.com/v1/organi
 
 | Endpoint | Claude Console (Claude Platform) | Claude Enterprise (claude.ai) |
 | ----- | ----- | ----- |
-| [Anggota](https://platform.claude.com/docs/id/manage-claude/user-management#members) dan [undangan](https://platform.claude.com/docs/id/manage-claude/user-management#invites) | Tersedia; lihat halaman [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) | Tersedia (halaman ini) |
+| [Anggota](https://platform.claude.com/docs/id/manage-claude/user-management#members) dan [undangan](https://platform.claude.com/docs/id/manage-claude/user-management#invites) | Tersedia (lihat halaman [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api)) | Tersedia (halaman ini) |
 | [Grup](https://platform.claude.com/docs/id/manage-claude/user-management#groups) | Tidak tersedia | Tersedia (halaman ini) |
 | [Peran kustom](https://platform.claude.com/docs/id/manage-claude/user-management#custom-roles) | Tidak tersedia | Tersedia, hanya-baca (halaman ini) |
 | [Plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api) dan [Claude Tag](https://platform.claude.com/docs/id/manage-claude/claude-tag-api) | Tidak tersedia | Tersedia dalam beta |
+| [Allowlist IP](https://platform.claude.com/docs/id/manage-claude/ip-allowlist-api) | Tersedia dalam beta | Tersedia dalam beta |
 | [Batas pengeluaran](https://platform.claude.com/docs/id/manage-claude/spend-limits-api) | Tidak tersedia | Tersedia |
-| Laporan penggunaan dan biaya | Tersedia; lihat [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) | Tersedia melalui [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) dan [Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api) |
+| Laporan penggunaan dan biaya | Tersedia melalui [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) | Tersedia melalui [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) dan [Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api) |
 | [Workspace](https://platform.claude.com/docs/id/manage-claude/workspaces), [kunci API](https://platform.claude.com/docs/id/manage-claude/admin-api#api-keys), [batas laju](https://platform.claude.com/docs/id/manage-claude/rate-limits-api), dan endpoint lain di halaman [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) | Tersedia | Tidak tersedia |
 
 Anggota dan undangan menggunakan endpoint yang sama untuk kedua jenis organisasi; halaman ini mendokumentasikan perilakunya di Claude Enterprise, termasuk [peran organisasi](https://platform.claude.com/docs/id/manage-claude/user-management#organization-roles) Claude Enterprise. Endpoint grup dan peran kustom hanya ada untuk Claude Enterprise.
@@ -220,7 +221,7 @@ Kirimkan header `anthropic-version` pada setiap permintaan; lihat [Versi API](ht
 
 ## Batas laju
 
-Endpoint Admin API berbagi batas per organisasi sebesar **100 permintaan per menit**; pembuatan undangan memiliki batasnya sendiri sebesar **1.200 permintaan per jam** sebagai gantinya. Permintaan yang melebihi batas mengembalikan **429 Too Many Requests**.
+Endpoint Admin API berbagi satu batas sebesar **100 permintaan per menit** untuk setiap organisasi; pembuatan undangan memiliki batasnya sendiri sebesar **1.200 permintaan per jam** sebagai gantinya. Permintaan yang melebihi batas mengembalikan **429 Too Many Requests**.
 
 ## Paginasi
 

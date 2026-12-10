@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/tools-reference
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 0a36b93ce22843d0ba03f028f917eeb05194992eb6fcb10582aac6b86a5c0587
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: b03c57c7f1440a5247112b609c64c3f5b0f06e150c27b3f504496505cc11246f
 ---
 
 > ## Documentation Index
@@ -472,7 +472,7 @@ Permission rules use the `Edit(...)` path format. A rule like `Edit(notebooks/**
 
 ### Replacing a cell clears its saved outputs in the file
 
-When NotebookEdit replaces a code cell, its execution count and saved outputs are cleared. To get the output back, re-run the cell and any cells that use the functions or variables it defines. See [Work with Jupyter notebooks](https://code.claude.com/docs/en/vs-code.md#work-with-jupyter-notebooks) for the VS Code workflow.
+When NotebookEdit replaces a code cell, its execution count and saved outputs are cleared. To get the output back, re-run the cell and any cells that use the functions or variables it defines. See [Edit Jupyter notebooks](https://code.claude.com/docs/en/vs-code-guide.md#work-with-jupyter-notebooks) for the VS Code workflow.
 
 ## PowerShell tool
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 86d1c7adab21e04c4d2f5f13192cd899efd752247ad9a9abb28bc4a418b52bf8
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: f7b974b6f19f2c2f6c571336f7d91d757375d656d70d2331020febb929773dc8
 ---
 
 ---
@@ -128,7 +128,11 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -648,7 +652,7 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
 ### Query parameters
 
-- `enforcement_status: optional array of BetaUserProfileEnforcementStatus`
+- `"enforcement_status[]": optional array of BetaUserProfileEnforcementStatus`
 
   Return only the user profiles whose `enforcement_status` is one of these values: `unrestricted`, `pending`, `restricted` or `banned`. Repeat the parameter to match any of several. With it set, a page may hold fewer than `limit` profiles, or none, and still carry a `next_page`: the service examines a bounded number of profiles per request, and only a null `next_page` means the listing is complete. Rejected with `invalid_request_error` under the `user-profiles-2026-09-04` and earlier beta headers. Fails with `overloaded_error` when a profile's enforcement actions cannot be read for the moment.
 
@@ -802,7 +806,11 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -1311,7 +1319,11 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -1823,7 +1835,11 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -2447,7 +2463,11 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -2653,7 +2673,11 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -3798,7 +3822,11 @@ See [Send an end customer a link to the Verification Portal](https://platform.cl
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -4042,7 +4070,11 @@ List the versions of the eligibility list that `policy` names, newest first. To 
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -4153,10 +4185,11 @@ Each code below is the value of `error.details.error_code` in the response body.
 #### Example
 
 ```bash
-curl https://api.anthropic.com/v1/user_profiles/eligibility_lists \
+curl -G https://api.anthropic.com/v1/user_profiles/eligibility_lists \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: platform-efs-attestation-2026-11-05' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'policy=policy'
 ```
 
 ##### Response (200)
@@ -4297,7 +4330,11 @@ Read one version of an eligibility list. Only platforms that Anthropic has appro
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -4547,7 +4584,11 @@ Download the file of one version of an eligibility list. Compare the copy's leng
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -4750,7 +4791,11 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -5348,7 +5393,11 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

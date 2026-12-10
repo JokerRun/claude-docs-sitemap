@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/quickstart
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 7e8d9b631cc4ad3dea27f0dd01260e66414a4500a8536cc3841e0f31d89ece36
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 1dfc70f82848432da1b83e7043b1644cfb81ddb516af728d752fa9aeee6cb1e1
 ---
 
 ---
@@ -65,6 +65,7 @@ Jika Anda adalah agen yang menjalankan langkah-langkah ini untuk seseorang:
 
     ```bash
     cat > .env <<EOF
+    CMA_PG_USER=cma_server
     CMA_PG_PASSWORD=$(openssl rand -hex 32)
     ANTHROPIC_API_KEY=sk-ant-...
     CMA_SERVER__API_KEY=$(openssl rand -hex 32)
@@ -73,7 +74,7 @@ Jika Anda adalah agen yang menjalankan langkah-langkah ini untuk seseorang:
     chmod 600 .env
     ```
 
-    Buka `.env` di editor dan ganti `sk-ant-...` dengan kunci API Claude Anda. Blok tersebut menghasilkan sisanya: kata sandi database, kunci API server yang dikirim aplikasi Anda, dan kunci yang mengenkripsi secret yang disimpan server.
+    Buka `.env` di editor dan ganti `sk-ant-...` dengan kunci API pengembang Anda. `CMA_PG_USER` menamai role database, dan stack tidak dapat dimulai tanpanya. Blok tersebut menghasilkan sisanya: kata sandi database, kunci API server yang dikirim aplikasi Anda, dan kunci yang mengenkripsi secret yang disimpan server.
   </Step>
 
   <Step title="Jalankan container">

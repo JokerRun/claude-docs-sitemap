@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/sessions
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 010a304c77cbd05b4eaa4a493a0885f6ea56bcd9850a3c0594f63f1ca25ce918
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: e8aa0d12c237b82f859ac533514489d0d44c789bf7bd4982e5cc704ba448abfe
 ---
 
 ---
@@ -906,6 +906,12 @@ Contoh berikut membuat sesi dengan anggaran $1,25 USD:
 </CodeGroup>
 
 Lihat [Anggaran sesi](https://platform.claude.com/docs/id/managed-agents/budgets) untuk cara kerja penegakan, apa saja yang dihitung dalam biaya daftar, dan bagaimana anggaran berperilaku dalam sesi multiagen.
+
+### Mengaktifkan alat asinkron
+
+Alat asinkron memungkinkan agen tetap bekerja dan merespons pesan selama panggilan alatnya berjalan. Alat ini mengubah cara klien Anda menjawab panggilan alat, jadi baca [Alat asinkron di Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/async-tools) terlebih dahulu.
+
+Untuk mengaktifkan alat asinkron, atur `async_tools` (java, php: `asyncTools`; csharp, go: `AsyncTools`) ke `{"type": "enabled"}` saat Anda membuat sesi.
 
 ## Autentikasi MCP melalui vault
 

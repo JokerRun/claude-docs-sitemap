@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/archive
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 0ac6ac45516215aa7e091a3bca40d0a3455d88240d8445bb7296dbb8cafcb4e1
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 436dbb43888abcaff1f530e0411f88971e8e993b4ae7f64ad24b858335f9bb31
 ---
 
 ---
@@ -128,7 +128,11 @@ Archive a Vault
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

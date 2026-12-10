@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/delete
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 559e59a3046d79788116e3d5c6a212622de20f2f35e393dd872d7798d1e0a318
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 38e6920316bf2e20d48e0748bbb9cd738d0acbddbc02df6b795d740cacad4f84
 ---
 
 ---
@@ -126,7 +126,11 @@ Delete an environment by ID. Returns a confirmation of the deletion.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

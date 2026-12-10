@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 5284cade9c634592615636d61607cac8e7ba720bec2d899e16c3c96a40ea7544
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 76197c45e49d0e952a56de41f3927059dde393157daa81d959b494d16c034297
 ---
 
 ---
@@ -184,8 +184,8 @@ Instal paket yang menyediakan klien tersebut:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.18.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.18.0")
+        implementation("com.anthropic:anthropic-java:3.19.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.19.0")
         ```
       </Tab>
 
@@ -194,12 +194,12 @@ Instal paket yang menyediakan klien tersebut:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.18.0</version>
+            <version>3.19.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.18.0</version>
+            <version>3.19.0</version>
         </dependency>
         ```
       </Tab>
@@ -567,6 +567,7 @@ Untuk memeriksa model mana yang mendukung suatu fitur, lihat bagian **Ketersedia
 * [Alat penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool)
 * [Pengeditan konteks](https://platform.claude.com/docs/id/build-with-claude/context-editing) (Beta)
 * [Alat kustom](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools)
+  * [Alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools)
 * [Residensi data](https://platform.claude.com/docs/id/manage-claude/data-residency)
 * [Effort](https://platform.claude.com/docs/id/build-with-claude/effort)
   * [Effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) (Beta)
@@ -624,6 +625,7 @@ Untuk memeriksa model mana yang mendukung suatu fitur, lihat bagian **Ketersedia
 [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) tersedia melalui Claude Models on Google Cloud (Anthropic managed), termasuk [sesi](https://platform.claude.com/docs/id/managed-agents/sessions) dan fitur-fitur berikut:
 
 * [Konfigurasi agen](https://platform.claude.com/docs/id/managed-agents/agent-setup) (Beta)
+* [Alat asinkron di Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/async-tools) (Beta)
 * [Sandbox cloud](https://platform.claude.com/docs/id/managed-agents/environments) (Beta)
 * [Delta event](https://platform.claude.com/docs/id/managed-agents/event-deltas) (Beta)
 * [Akses GitHub](https://platform.claude.com/docs/id/managed-agents/github) (Beta)

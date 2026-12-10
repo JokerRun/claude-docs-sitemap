@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/spend_limits/effective
-fetched_at: 2026-11-19T02:13:30.221159Z
-sha256: a510dfce56db43a689eb958a397cb01fceb270c0aabc2c5d23b8e96b835cd342
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: fa32202bcdf3391a9860c162b03e1a7324d50935b712a6edb13a5c07ca9cf5b5
 ---
 
 ---
@@ -36,7 +36,7 @@ organizations.
 
   Opaque cursor from a previous response's `next_page` field.
 
-- `period: optional array of BetaSpendLimitPeriod`
+- `"period[]": optional array of BetaSpendLimitPeriod`
 
   Restrict the report to these limit periods. Omit to return one row per period each member resolves a spend limit for.
 
@@ -48,7 +48,7 @@ organizations.
 
   - `"weekly"`
 
-- `user_ids: optional array of string`
+- `"user_ids[]": optional array of string`
 
   Restrict the report to these members, by tagged user ID (`user_...`). At most 100 entries.
 

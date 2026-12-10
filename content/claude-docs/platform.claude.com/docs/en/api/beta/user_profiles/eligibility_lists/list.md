@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists/list
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 3f491a09c3cde38caf456076ec5cdc7d593f2c25b81f0ac93f8e0973b7014c80
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 5fbcc69c4adb48cd9527db2bc2b30e5abd88b1b17ff544937a86538178e48e1d
 ---
 
 ---
@@ -140,7 +140,11 @@ List the versions of the eligibility list that `policy` names, newest first. To 
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -251,10 +255,11 @@ Each code below is the value of `error.details.error_code` in the response body.
 ## Example
 
 ```bash
-curl https://api.anthropic.com/v1/user_profiles/eligibility_lists \
+curl -G https://api.anthropic.com/v1/user_profiles/eligibility_lists \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: platform-efs-attestation-2026-11-05' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'policy=policy'
 ```
 
 ### Response (200)

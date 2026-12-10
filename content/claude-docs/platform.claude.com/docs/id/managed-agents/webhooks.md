@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/webhooks
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 4d525079b14058b03f269853d908733bbdf0cd1acbf4fad9a3e6991c0a97f123
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: e59462cfeb9ecb889b5d0219c9a097192ff93e36e52865a29cd024800d7c0b85
 ---
 
 ---
@@ -65,6 +65,8 @@ Event webhook mengembalikan `type` dan `id` event, bukan objek lengkapnya. Saat 
     | `session.outcome_evaluation_ended` | [Evaluasi hasil](https://platform.claude.com/docs/id/managed-agents/define-outcomes) untuk satu iterasi selesai. |
     | `session.updated` | Properti sesi berubah (misalnya, nama atau konfigurasinya diperbarui). |
     | `session.deleted` | Sesi dihapus secara permanen. Tidak ada objek yang tersisa untuk diambil, jadi perlakukan event itu sendiri sebagai final. |
+
+    Dengan [alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools), suatu panggilan dapat menunggu jawaban Anda sementara sesi tetap `running`, dan `session.status_idled` mungkin tidak dipicu untuk panggilan tersebut. Sebagai gantinya, [jawab panggilan alat saat tiba](https://platform.claude.com/docs/id/managed-agents/async-tools-run#answer-tool-calls-as-they-arrive) pada aliran event.
   </Tab>
 
   <Tab title="Event vault">

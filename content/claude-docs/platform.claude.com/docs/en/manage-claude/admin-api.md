@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/admin-api
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 60a5add66fb6c13ce3126fa4c0741e661a33a400a22a346b4d6f71bd26c25157
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 37014f77e7c61eabddbdb857f9bc5e1ba00be8185c4d5f692231f72e15ece515
 ---
 
 ---
@@ -28,6 +28,7 @@ Claude Enterprise (claude.ai) organizations call the Admin API with an Enterpris
 * The [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api), which is in beta and takes a key with the `read:analytics` scope.
 * Enterprise-only endpoints: groups, custom-role reads, and the [Spend Limits API](https://platform.claude.com/docs/en/manage-claude/spend-limits-api).
 * The [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api), the [Claude Tag API](https://platform.claude.com/docs/en/manage-claude/claude-tag-api), and the [Claude Code Managed Settings API](https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings), which are Enterprise-only and in beta.
+* The [IP allowlist endpoints](https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api), which are in beta and are also available to Claude Console organizations.
 
 For members, invites, groups, and custom roles, see [User management](https://platform.claude.com/docs/en/manage-claude/user-management).
 

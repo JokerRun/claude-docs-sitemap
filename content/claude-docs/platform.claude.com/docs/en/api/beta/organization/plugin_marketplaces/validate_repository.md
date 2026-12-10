@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces/validate_repository
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: be9af43af22a6a762a2c31720b25de16467287a3c177f56d3c6ae92ba7bc2bee
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: c2bd225b39fdff8a91965271131435c539fa5ce55c544f88f505aff28fab1702
 ---
 
 ---
@@ -135,7 +135,11 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

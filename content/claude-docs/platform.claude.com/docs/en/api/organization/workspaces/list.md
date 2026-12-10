@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/workspaces/list
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 4fa824535f4da3518fe0910c7838d2387992ca96ea37cdb89ef611eb522496f9
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: b21ab43b9096753e5fd88f08479bdd4fed33ea17f71705c41b081d17db3c0992
 ---
 
 ---
@@ -26,7 +26,7 @@ List Workspaces
 
   ID of the object to use as a cursor for pagination. When provided, returns the page of results immediately before this object.
 
-- `ids: optional array of string`
+- `"ids[]": optional array of string`
 
   Only the Workspaces with these IDs, at most 100. `include_archived` and `include_default` still apply, and IDs of Workspaces the caller can't list are left out.
 
@@ -50,7 +50,7 @@ List Workspaces
 
   default: 20, minimum: 1, maximum: 1000
 
-- `user_profile_ids: optional array of string`
+- `"user_profile_ids[]": optional array of string`
 
   Only the Workspaces with one of these user profiles (`uprof_...`) attached. At most 10 IDs. `before_id` isn't accepted with this filter; page forward with `after_id`.
 

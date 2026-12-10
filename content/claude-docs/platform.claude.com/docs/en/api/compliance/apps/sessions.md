@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/sessions
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 3e5dceceb6c94422ad40dd163fd7d45c56c898aaccb698199f8af082ae0c51ee
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 27fbd5048c7cde12acb18cf2999679295c53e89ee794fea35b5fcfafe0747c93
 ---
 
 ---
@@ -688,7 +688,7 @@ returned, and the error does not say which organization it is.
 
   - `"updated_at"`
 
-- `organization_ids: optional array of string`
+- `"organization_ids[]": optional array of string`
 
   Filter to specific child organization identifiers. Omit to enumerate every child organization the key may read.
 
@@ -698,7 +698,7 @@ returned, and the error does not say which organization it is.
 
   Opaque pagination token from a previous response's `next_page` field. Pass this to retrieve the next page of results. Clients should treat this value as an opaque string and not attempt to parse or interpret its contents, as the format may change without notice.
 
-- `project_ids: optional array of string`
+- `"project_ids[]": optional array of string`
 
   Filter to the sessions of up to 10 projects. Takes only the ID of a project whose `is_coordinated` is true; any other project's ID is a 400. Also a 400 when the projects hold more than 5,000 sessions between them. Requires exactly one organization; cannot be combined with `user_ids[]`.
 
@@ -718,7 +718,7 @@ returned, and the error does not say which organization it is.
 
     format: date-time
 
-- `user_ids: optional array of string`
+- `"user_ids[]": optional array of string`
 
   Filter to sessions owned by specific users (max 10 per request). Agent-owned sessions are excluded when this filter is set.
 

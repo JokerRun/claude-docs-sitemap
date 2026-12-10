@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/retrieve
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: c75bb217f919b141f452dbd25155e9bc7ea8cd5cff4da7aea20ed651a4735926
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: ee3386ae402ec346c2efe45caa6bc8162fab1c40b19ed12f09adb2935da7f9fd
 ---
 
 ---
@@ -130,7 +130,11 @@ Retrieve a federation rule by its ID (`fdrl_...`).
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

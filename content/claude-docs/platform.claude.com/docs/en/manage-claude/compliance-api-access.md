@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/compliance-api-access
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: ad86007097b0b0560127f9f5f0581e86e382b490f16822898e8437f392a44c3c
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 4b571b91b8987b889db35896f992eec499cffa69ef905be910196f426b888a5b
 ---
 
 ---
@@ -98,7 +98,7 @@ Accepting the EFS and Enterprise Data Controls terms turns on the Compliance API
     | `delete:compliance_user_data` | Delete user chats, files, projects, and code artifacts. |
     | `read:compliance_org_data` | Read organization metadata (names, types, roles, and groups) and the effective settings in force for organizations under the parent organization. Also read an organization’s [Security posture](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/results-reference): the current results of most of its security controls, with the attestations that the response shows. User listings and group membership require `read:compliance_user_data`. |
 
-    With the Plugins API, `read:compliance_org_data` also reads your organization’s plugin and plugin marketplace inventory through the Admin API, including members’ personal plugins and their files. That inventory identifies members: it carries the user ID of each member who owns or created a plugin, or with whom a plugin has been shared individually, and the email address of a plugin’s creator while they are still a member; see [Read plugins and plugin marketplaces](https://platform.claude.com/docs/en/manage-claude/compliance-org-data#read-plugins-and-plugin-marketplaces).
+    Through the Admin API, `read:compliance_org_data` also reads your organization’s plugins and plugin marketplaces, including members’ personal plugins and their files. It also reads your organization’s connectors and members’ connector requests (in beta). These reads identify members: they carry user IDs, and some carry names and email addresses. See [Read plugins and plugin marketplaces](https://platform.claude.com/docs/en/manage-claude/compliance-org-data#read-plugins-and-plugin-marketplaces) and [Read connectors and connector requests](https://platform.claude.com/docs/en/manage-claude/compliance-org-data#read-connectors-and-connector-requests).
 
     Choose the smallest scope set that your integration needs:
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/archive
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: a38cfba5bf1f688105fc9330aaf67b6c798510bd08190cc8d852362fa5aab11b
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: c6877da4023d8c3b4bcb2ec4435bc28b67e8e1ee149f5cb3beb9f89f1eb1381e
 ---
 
 ---
@@ -126,7 +126,11 @@ Archive an environment by ID. Archived environments cannot be used to create new
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

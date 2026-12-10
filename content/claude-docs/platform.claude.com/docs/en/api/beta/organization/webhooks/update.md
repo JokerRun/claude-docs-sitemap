@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/webhooks/update
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: f1f9060b6e1a042c17180a7fbe456ec1d0129efbfc4b313a7aa266e920eabe57
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 70a537efc5e3fb4e97065a123cf1be574dc28abe8ce7591d21eaac66615a36c4
 ---
 
 ---
@@ -132,7 +132,11 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

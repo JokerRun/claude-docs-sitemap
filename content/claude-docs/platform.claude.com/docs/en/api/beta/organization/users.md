@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/users
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 320842ee97733308e55d2f3d3b404d53b5a974a153f3bd49add99d1553ce3e45
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 9b5c8c2739374a6043d8faea70f5a75aa7d396d5c76643d3b67779ee37c3cff4
 ---
 
 ---
@@ -42,7 +42,7 @@ List the organization's members.
 
   default: 20, minimum: 1, maximum: 1000
 
-- `roles: optional array of string`
+- `"roles[]": optional array of string`
 
   Filter to items whose `role` equals one of the supplied values. Repeatable; values are OR'ed together.
 
@@ -564,7 +564,11 @@ Every request must include the beta header `anthropic-beta: admin-user-sign-out-
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/usage_report/retrieve_claude_code
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 080393d3c91346b12223a508718252d97e912b78f568b496dc04faa90ac0dc4a
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 259f2803e45b9d3194963121973f2961387407e6a9eacd6dc1057ba38e6c3b41
 ---
 
 ---
@@ -202,9 +202,10 @@ Enables organizations to analyze developer productivity and build custom dashboa
 ## Example
 
 ```bash
-curl https://api.anthropic.com/v1/organizations/usage_report/claude_code \
+curl -G https://api.anthropic.com/v1/organizations/usage_report/claude_code \
     -H 'anthropic-version: 2026-10-21' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'starting_at=2026-07-01'
 ```
 
 ### Response (200)

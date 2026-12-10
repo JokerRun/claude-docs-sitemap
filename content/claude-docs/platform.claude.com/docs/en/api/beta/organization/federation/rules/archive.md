@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/archive
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: abe22b82702cbcce03e1fd87fd463df8a359b75338a62af9156e0b8244325e9f
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 948edd43568616ec9d564406fee6b9b9ac66e06d2084c6ddfaa66c08b0452457
 ---
 
 ---
@@ -138,7 +138,11 @@ other scopes require a Console session.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

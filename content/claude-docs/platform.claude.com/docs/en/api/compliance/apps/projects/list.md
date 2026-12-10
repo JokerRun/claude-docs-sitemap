@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/projects/list
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 2bdcc779b96696924b0b0f619ab13fc367649f0416c4f7093dbd4504ebc51d32
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 4c21df6163b3ce1681a292c158364e8c759319aa72956fc1d6c07d33b4c91046
 ---
 
 ---
@@ -51,7 +51,7 @@ are sorted chronologically (time ascending) by created_at.
 
   default: 20, minimum: 1, maximum: 100
 
-- `organization_ids: optional array of string`
+- `"organization_ids[]": optional array of string`
 
   Filter by organization IDs (accepts `org_...` or organization UUID). Enumerate IDs via `GET /v1/compliance/organizations`.
 
@@ -85,7 +85,7 @@ are sorted chronologically (time ascending) by created_at.
 
     format: date-time
 
-- `user_ids: optional array of string`
+- `"user_ids[]": optional array of string`
 
   Filter by user IDs. Enumerate IDs via `GET /v1/compliance/organizations/{org_uuid}/users`.
 

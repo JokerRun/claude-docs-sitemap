@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 903888061f579da13fe82495cd12177d3e5df9c28f8ba72d19dd706c20c723aa
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 36eea37dcd2fd4bfbd67b13f244571b78ebcd98d0aa382afbab0adebce5e2f2f
 ---
 
 ---
@@ -181,6 +181,9 @@ Blok thinking yang diputar ulang hanya lolos pemeriksaan prefiks selama prompt `
 * Pengingat per giliran yang disisipkan lalu kemudian dihapus
 * Prompt `system` atau array `tools` yang dibangun ulang
 * Compaction di sisi klien yang mempertahankan giliran terbaru beserta thinking-nya secara verbatim
+* [Pemanggilan alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools) yang sedang berjalan selama [compaction pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) dan kemudian diedit atau dihapus (lihat [Preserved thinking](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools-with-other-features#preserved-thinking) dalam Alat asinkron dengan fitur lain)
+
+Untuk pemanggilan seperti itu, error berasal dari pengeditan atau penghapusan yang Anda lakukan, bukan dari compaction. Setelah ringkasan, Claude tetap menerima pemanggilan yang sedang berjalan pada saat itu beserta hasil terbarunya. Biarkan pemanggilan tersebut dan hasil itu apa adanya di `messages`. Kirimkan hasil-hasil berikutnya dari pemanggilan tersebut dalam blok baru.
 
 [Compaction pada ambang token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) sisi server dan [pengeditan konteks](https://platform.claude.com/docs/id/build-with-claude/context-editing) tidak pernah memicu error ini. Dengan [compaction sesuai permintaan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand), thinking dalam giliran yang Anda pertahankan setelah ringkasan akan memicunya ketika salah satu [syarat untuk thinking yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/compaction-thinking-blocks#conditions-for-kept-thinking-to-stay-valid) tidak terpenuhi. Untuk permintaan yang tidak menetapkan `thinking.block_binding.prefix_mismatch_behavior`, lihat [Model mana yang menjalankan pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#enforcement).
 

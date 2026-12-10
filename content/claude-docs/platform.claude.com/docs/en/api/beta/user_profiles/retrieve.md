@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/retrieve
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: cdf167075f3247c057a5765d79c5072326cc342506a36f7fd93dc8fb19906778
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 710ba37ba0b442ba2a825d057ec8bfb2c0adfd0e6e6e1bfb23fb72ff45a40e9c
 ---
 
 ---
@@ -130,7 +130,11 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/update
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: abb17ea7bc4d31d9b339709fd137c267d97b5a2db63c0a1aecebade637499e9a
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: eb59da5c343b4cb5447ef7dc63173700cd01c473136c2e2e547a20b8d8e822e9
 ---
 
 ---
@@ -151,7 +151,11 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

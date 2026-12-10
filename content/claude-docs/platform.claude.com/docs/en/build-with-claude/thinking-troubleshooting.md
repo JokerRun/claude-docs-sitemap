@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 651e8d10c0dadc6e4b62b1dbf1b8682bdc7589ac4ea3305e7c6f3a917f186421
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 1ad05fd7daaa8a07938c72d1b8ddd0e0a814621afa51e2b2e2e7be8fc5068f09
 ---
 
 ---
@@ -181,6 +181,9 @@ A replayed thinking block passes the prefix check only while the `system` prompt
 * A per-turn reminder that was injected and later removed
 * A rebuilt `system` prompt or `tools` array
 * Client-side compaction that kept recent turns and their thinking verbatim
+* An [async tool call](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) running during [compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold) and later edited or removed (see [Preserved thinking](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#preserved-thinking) in Async tools with other features)
+
+For such a call, the error comes from your edit or removal and not from the compaction. After a summary, Claude still receives both a call that was running at that point and its latest result. Leave the call and that result as they are in `messages`. Send the call’s later results in new blocks.
 
 Server-side [compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold) and [context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) never trigger this error. With [on-demand compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand), thinking in the turns you keep after the summary triggers it when one of the [conditions for kept thinking](https://platform.claude.com/docs/en/build-with-claude/compaction-thinking-blocks#conditions-for-kept-thinking-to-stay-valid) doesn’t hold. For requests that don’t set `thinking.block_binding.prefix_mismatch_behavior`, see [Which models run the prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#enforcement).
 

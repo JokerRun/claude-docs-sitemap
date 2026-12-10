@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/desktop-scheduled-tasks
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 2de6ca19f904f0d6c6b30102076e3b7b2ead6dcc987ea75e4b83d9ad97e168e7
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 574ba3e6eccff3ee0531822e151ef0af3e8d88f4530f8852f6bb17d68b5ba086
 ---
 
 > ## Documentation Index
@@ -60,9 +60,9 @@ In the [**Code** tab](https://code.claude.com/docs/en/desktop.md), click **Sched
 
 **2. Start a new task**
 
-Click **New task** to open the **New scheduled task** dialog. Check for these screens before you continue:
+Click **New task** or **New** to open the **New scheduled task** dialog. Check for these screens before you continue:
 
-* If a menu opens with **Create with Claude** and **Set up manually**, select **Set up manually** to open the dialog.
+* If a menu with **Set up manually** opens, select **Set up manually** to open the dialog.
 * If **Only on this computer** is at the top of the dialog, go to [Dialog with Only on this computer at the top](#dialog-with-only-on-this-computer-at-the-top) before you enter anything.
 * If a menu with **Local** and **Cloud** opens, or a full page opens in place of the dialog, go to [Full-page form](#full-page-form).
 

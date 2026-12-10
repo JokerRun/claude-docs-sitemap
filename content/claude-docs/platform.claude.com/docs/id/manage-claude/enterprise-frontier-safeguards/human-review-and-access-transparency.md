@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 55d53d95772aa5182574a58bedb917b82f23fb13f2beccd9168a7f5bfff3ac7a
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 40751c77062cd2eca729273dc72f503b496bfa884038a853913225732a2a0108
 ---
 
 ---
@@ -48,7 +48,12 @@ Untuk informasi lebih lanjut, lihat [Menyiapkan Enterprise Frontier Safeguards d
 
 Access Transparency memberi Anda catatan setiap kali seseorang di Anthropic melihat data Anda. Catatan ini muncul sebagai event `anthropic_access` di Activity Feed Compliance API Anda. Untuk batasan tentang apa yang dicatat, lihat [cakupan Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-covers).
 
-Jika Anda menggunakan Enterprise Frontier Safeguards atau Enterprise Data Controls di Claude Platform atau Claude Models on Google Cloud (Anthropic managed), Access Transparency menjadi aktif untuk seluruh organisasi Anda saat pertama kali Anda mulai menghubungkan bucket, memasang kunci yang dikelola pelanggan, atau menonaktifkan Anthropic Human Review. Setelah aktif, Access Transparency mulai mencatat dalam 2 jam.
+Dengan Enterprise Frontier Safeguards atau Enterprise Data Controls, Access Transparency menjadi aktif secara otomatis di platform berikut, dan Anda tidak dapat menonaktifkannya:
+
+* **Claude Platform atau Claude Models on Google Cloud (Anthropic managed):** Access Transparency menjadi aktif untuk seluruh organisasi Anda saat pertama kali Anda mulai menghubungkan bucket, memasang kunci yang dikelola pelanggan, atau menonaktifkan Anthropic Human Review.
+* **Claude Platform on AWS:** Access Transparency menjadi aktif per workspace, saat Anda mengaktifkan EFS untuk workspace tersebut atau memasang kunci yang dikelola pelanggan padanya. Workspace Anda yang lain tidak mendapatkan catatan kecuali Access Transparency aktif untuk seluruh organisasi Anda.
+
+Setelah aktif, Access Transparency mulai mencatat dalam waktu 2 jam.
 
 Compliance API harus aktif agar Anda dapat membaca event ini.
 

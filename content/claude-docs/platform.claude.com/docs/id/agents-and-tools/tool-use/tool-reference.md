@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-reference
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 29afed1af8412eaba08a63daf3da7d373e06ed4d96ddc471f51310a74ff8c079
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 5113efdbf5ba390a5090eb7bc152955604a1e494767ccbf892eb36cb007301b4
 ---
 
 ---
@@ -30,8 +30,11 @@ Anthropic menyediakan dua jenis alat: **server tool** (alat server) yang berjala
 | [Alat editor teks](https://platform.claude.com/docs/id/agents-and-tools/tool-use/text-editor-tool) | `text_editor_20250728`<br />`text_editor_20250124` | Klien | Tidak ada |
 | [Alat penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool) | `computer_toolset_20260801`<br />`computer_20251124`<br />`computer_20250124` | Klien | Tidak ada<br />`computer-use-2025-11-24`<br />`computer-use-2025-01-24` |
 | [Alat penggunaan browser](https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool) | `browser_toolset_20260801` | Klien | Tidak ada |
+| [Alat wait](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async#declare-the-wait-tool) | `wait_20261101` | Klien | Tidak ada |
 
 Untuk kompatibilitas model, lihat halaman masing-masing alat. Model yang didukung bervariasi menurut alat dan versi alat. Untuk memeriksa dari kode Anda apakah suatu model menerima pencarian web atau eksekusi kode, lihat [Menggunakan Models API](https://platform.claude.com/docs/id/models/overview#using-the-models-api).
+
+Alat wait merupakan bagian dari [alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools). Halaman tersebut mencantumkan model-modelnya, dan [Menjadikan panggilan alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async) membahas penggunaannya.
 
 <Note>
   Nilai `type` pencarian alat juga menerima alias tanpa tanggal: `tool_search_tool_regex` dan `tool_search_tool_bm25`. Alias ini mengarah ke versi bertanggal terbaru.
@@ -101,6 +104,8 @@ Setiap alat dalam array `tools`, termasuk alat yang didefinisikan pengguna, mene
 | `allowed_callers` | Membatasi pemanggil mana yang dapat memanggil alat | Semua alat kecuali `mcp_toolset` (pada `computer_toolset_20260801` dan `browser_toolset_20260801`, hanya `["direct"]` yang diterima; lihat [Toolset klien](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-reference#client-toolsets)) | [Pemanggilan alat terprogram](https://platform.claude.com/docs/id/agents-and-tools/tool-use/programmatic-tool-calling#the-allowed-callers-field) |
 | `input_examples` | Memberikan contoh objek input untuk menunjukkan kepada Claude cara memanggil alat | Alat yang didefinisikan pengguna dan alat klien dengan skema Anthropic, kecuali `computer_toolset_20260801` dan `browser_toolset_20260801`. Tidak tersedia pada alat server. | [Mendefinisikan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#providing-tool-use-examples) |
 | `eager_input_streaming` | Mengaktifkan streaming input fine-grained (`true`) atau mempertahankan streaming buffer standar (`false`) untuk alat ini | Hanya alat yang didefinisikan pengguna | [Streaming alat fine-grained](https://platform.claude.com/docs/id/agents-and-tools/tool-use/fine-grained-tool-streaming) |
+
+Alat wait merupakan pengecualian dari tabel ini. Dari properti-properti di dalamnya, alat wait hanya menerima `cache_control`, dan API mengembalikan error 400 untuk properti lainnya.
 
 ### Nilai `allowed_callers`
 

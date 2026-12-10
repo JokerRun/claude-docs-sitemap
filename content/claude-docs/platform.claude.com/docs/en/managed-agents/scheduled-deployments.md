@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/scheduled-deployments
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: d5b2e34bba6a19a6cc7fdea48852ce7368dbaa04276723c6da322b85c9039226
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 75a758f39fd118b2b8f3656ace0e994601466327d8d306aa93df92d80939da97
 ---
 
 ---
@@ -452,6 +452,12 @@ The following example sets a budget on an existing deployment:
   ```
 </CodeGroup>
 
+### Run sessions with async tools
+
+[Async tools](https://platform.claude.com/docs/en/managed-agents/async-tools) can add [runtime and token costs](https://platform.claude.com/docs/en/managed-agents/async-tools-run#cost-and-budgets) to each run. To run the deployment’s sessions with them, set `async_tools` (java, php: `asyncTools`; csharp, go: `AsyncTools`) to `{"type": "enabled"}` when you create or update the deployment. Each session copies the value when it starts, so a change applies from the next run. To turn them off, set `{"type": "disabled"}`. A request that sends `null` gets a 400 error.
+
+The API [checks the agent’s models](https://platform.claude.com/docs/en/managed-agents/async-tools-errors#while-you-create-a-session) when you turn async tools on and when you change the agent while they’re on. If a model doesn’t support them, the request gets a 400 error.
+
 ## Deployment runs
 
 Deployments can fail to trigger for a variety of reasons: for example, if the `environment` resource has been archived, or if session creation is rate-limited. Each attempt generates a **deployment run** record, allowing you to track successes and failures independent of the session lifecycle.
@@ -806,6 +812,8 @@ To move a deployment off an archived subagent or a retiring or retired model, fo
 3. If the deployment is paused, unpause it, as [Managing deployment lifecycle](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments#managing-deployment-lifecycle) describes.
 
 If you use Claude Platform on AWS and the model is retired, complete steps 1 and 2. Until you do, the deployment stays active and each scheduled trigger records a `session_creation_rejected_error` run.
+
+If the deployment [runs sessions with async tools](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments#run-sessions-with-async-tools) and a run’s session can’t use them, the run fails with `session_creation_rejected_error`. The deployment doesn’t pause. If its runs keep failing this way, [update the deployment](https://platform.claude.com/docs/en/api/beta/deployments/update) to turn async tools off.
 
 ## Trigger a manual run
 

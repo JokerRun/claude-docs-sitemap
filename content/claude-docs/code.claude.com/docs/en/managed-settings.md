@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/managed-settings
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 26dac5f03f110e5043b43af63cd3753765abd79b2aa20743c34776a1e3f23de6
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 99217cecd86ce9886a98e05c330181026d436858c696a9be39b4a14f8de3e078
 ---
 
 > ## Documentation Index
@@ -201,6 +201,8 @@ The cross-source keys include:
 
 [`allowedProviders`](https://code.claude.com/docs/en/settings-reference#allowedproviders) has its own rule: its entry's Scope note says how a list set on the machine combines with a server-managed one. Requires Claude Code v2.1.285 or later.
 
+To see when a `customHeadersHelper` command in a machine's managed settings takes precedence over server-managed settings, read [that key's Scope note in the settings reference](https://code.claude.com/docs/en/settings-reference.md#customheadershelper).
+
 When an admin source sets `allowManagedMcpServersOnly` or an `allowedMcpServers` list and that value isn't the one in force, `/status` and `claude doctor` name that source and key.
 
 #### Which managed source supplies login keys
@@ -230,7 +232,7 @@ This table shows how Claude Code combines keys under `"merge"`:
 | Restriction allowlists | Takes the list whole from the highest-ranked source that sets it, without adding entries from lower sources | `availableModels`, `allowedMcpServers`, `strictKnownMarketplaces`, `allowedChannelPlugins`, and the `fallbackModel` chain |
 | Values taken whole | Takes the value whole from the highest-ranked source that sets it, without combining entries or fields from lower sources | `sandbox.credentials.awsPairs`, `sandbox.ripgrep` |
 | Provided MCP servers | Combines the server names from every source; when two sources set the same name, applies the higher-ranked source's whole entry | `managedMcpServers` |
-| Keys read from the highest-ranked source only | Ignores the key in every lower source, even when the highest-ranked source leaves it unset | `modelPicker`, `permissions.defaultMode`, and credential helpers such as `apiKeyHelper` |
+| Keys read from the highest-ranked source only | Ignores the key in every lower source, including when the highest-ranked source leaves it unset | `modelPicker`, `permissions.defaultMode`, and credential helpers such as `apiKeyHelper`. For the exception that applies to `customHeadersHelper`, see [its Scope note](https://code.claude.com/docs/en/settings-reference.md#customheadershelper). |
 | `env` | Merges per variable across admin sources under either setting, as [Keys read from every admin source](#keys-read-from-every-admin-source) describes | |
 | Login keys | Under either setting, takes them from the MDM policy or managed settings file, whichever is the higher-ranked one carrying a [policy key](#how-claude-code-combines-managed-sources), [ahead of remote settings](#which-managed-source-supplies-login-keys) | `forceLoginOrgUUID`, `forceLoginMethod`, and the [gateway login keys](#choose-a-delivery-mechanism) |
 | Other strings, numbers, and Booleans | Takes the value from the highest-ranked source that sets it | `model`, `cleanupPeriodDays` |

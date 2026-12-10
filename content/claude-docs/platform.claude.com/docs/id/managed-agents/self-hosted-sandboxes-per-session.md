@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-per-session
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 01b62e3fa3c999ef6141a956c607914334ee8f487c193556e1480d9c7ae643ac
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 735e74e3e0db537cc604b6847e66fee2b83a60de10c4c800f41ebe8d66f6547a
 ---
 
 ---
@@ -125,7 +125,7 @@ Untuk memberikan lebih banyak alat kepada agen Anda, seperti Python atau Git, bu
 
 Secara default, network policy chart memungkinkan sandbox menjangkau internet IPv4 publik. Policy ini memblokir rentang alamat privat, server metadata cloud, dan alamat dalam `egress.clusterCIDRs`. Agen yang terkena prompt injection dapat mengirimkan apa yang dibacanya ke alamat mana pun yang dapat dijangkau sandbox-nya. [Network egress](https://github.com/anthropics/anthropic-cli/blob/main/sandboxes/kubernetes/README.md#network-egress) dalam panduan instalasi berisi detailnya.
 
-* **GKE dengan Dataplane V2:** Atur `egress.mode: fqdnGke` untuk membatasi koneksi ke port 443 pada host dalam `egress.fqdnGke.hosts`. Pertahankan `api.anthropic.com` dalam daftar tersebut, dan tambahkan setiap host yang dibutuhkan oleh perintah agen Anda. Tidak seperti default, mode ini tidak memiliki daftar rentang yang diblokir. Mode ini mengizinkan alamat apa pun yang di-resolve dari nama host yang tercantum, jadi cantumkan hanya host yang DNS-nya Anda percayai. Sandbox masih dapat mengirimkan data keluar di dalam lookup DNS.
+* **GKE dengan Dataplane V2:** Atur `egress.mode` ke `fqdnGke` untuk membatasi koneksi ke port 443 pada host dalam `egress.fqdnGke.hosts`. Pertahankan `api.anthropic.com` dalam daftar tersebut, dan tambahkan setiap host yang dibutuhkan oleh perintah agen Anda. Tidak seperti default, mode ini tidak memiliki daftar rentang yang diblokir. Mode ini mengizinkan alamat apa pun yang di-resolve dari nama host yang tercantum, jadi cantumkan hanya host yang DNS-nya Anda percayai. Sandbox masih dapat mengirimkan data keluar di dalam lookup DNS.
 * **Cluster lain dan GKE tanpa Dataplane V2:** Default adalah satu-satunya mode.
 * **Setiap cluster:** Network policy tidak mencakup port yang didengarkan oleh node milik cluster itu sendiri. Lihat [Node isolation you own](https://github.com/anthropics/anthropic-cli/blob/main/sandboxes/kubernetes/README.md#node-isolation-you-own) dalam panduan instalasi.
 
@@ -140,7 +140,7 @@ Poller di host mengklaim pekerjaan dan memanggil skrip Anda sekali untuk setiap 
     <File filename="Dockerfile">
       ```dockerfile
       FROM your-base-image
-      ARG ANT_VERSION=2.17.0
+      ARG ANT_VERSION=2.18.0
       ARG TARGETARCH
       RUN ARCH=$([ "$TARGETARCH" = "arm64" ] && echo arm64 || echo amd64) && \
           curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${ANT_VERSION}/ant_${ANT_VERSION}_linux_${ARCH}.tar.gz" \

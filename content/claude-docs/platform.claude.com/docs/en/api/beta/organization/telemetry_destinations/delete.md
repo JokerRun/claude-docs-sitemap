@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/delete
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: cdea7a476847e8d1f2042147a742d9895f306ecdd6edca6398d73589aa3f2760
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 173b77d01334a7703d75315e6d087f34d674f42d58a936a2fb685cb8503cd122
 ---
 
 ---
@@ -132,7 +132,11 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

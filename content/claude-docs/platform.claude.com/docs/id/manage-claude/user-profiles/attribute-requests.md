@@ -1,19 +1,19 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 0d84839895da8812322a4a3f77e0eb7e408853d727015969b13a746c85564b02
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 905fae4089b0fd1930477d2389c5396f6c8f2098e6d225d09d725b1197e1e87b
 ---
 
 ---
 title: Membuat profil pengguna dan mengatribusikan permintaan
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests
-description: Buat profil pengguna untuk setiap pelanggan akhir dan kirim ID profil pengguna tersebut pada setiap permintaan untuk mereka. Pembatasan atau pemblokiran keamanan kemudian dapat diterapkan pada satu pelanggan akhir tersebut.
+description: Buat profil pengguna untuk setiap pelanggan akhir dan kirim ID profil pengguna tersebut pada setiap permintaan untuk mereka. Pembatasan atau pemblokiran keamanan kemudian dapat diterapkan pada satu profil pengguna tersebut.
 ---
 
-Profil pengguna memberi tahu Anthropic untuk pelanggan akhir mana setiap permintaan API ditujukan. Dengan begitu, tindakan penegakan keamanan, seperti pembatasan atau pemblokiran, dapat diterapkan pada satu pelanggan akhir alih-alih pada seluruh organisasi Anda. Jika Anda tidak yakin bahwa Anda memerlukan profil pengguna, lihat [Cara kerja profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/how-user-profiles-work).
+Profil pengguna memungkinkan Anthropic membedakan lalu lintas API setiap pelanggan akhir dari penggunaan Anda sendiri dan dari lalu lintas pelanggan akhir Anda yang lain. Dengan begitu, tindakan penegakan keamanan, seperti pembatasan atau pemblokiran, dapat diterapkan pada satu profil pengguna alih-alih pada seluruh organisasi Anda. Anda tidak perlu memberikan informasi identitas tentang pelanggan akhir kepada Anthropic untuk membuat atau menggunakan profil pengguna. Jika Anda tidak yakin bahwa Anda memerlukan profil pengguna, lihat [Cara kerja profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/how-user-profiles-work).
 
-Dalam kode yang melayani pelanggan akhir Anda, Anda membuat profil pengguna untuk setiap pelanggan akhir dengan `POST /v1/user_profiles`. Anda menyimpan ID `uprof_` yang bersifat “opaque” (buram) yang dikembalikannya dan mengirimkannya pada setiap permintaan yang Anda buat untuk mereka.
+Dalam kode yang melayani pelanggan akhir Anda, Anda membuat profil pengguna untuk setiap pelanggan akhir dengan `POST /v1/user_profiles`. Anda menyimpan ID `uprof_` yang bersifat “opaque” (buram) yang dikembalikannya dan mengirimkannya pada setiap permintaan yang Anda buat untuk mereka. Kemudian, Anda memeriksa bahwa permintaan mereka membawa ID tersebut.
 
 Jika Anda menggunakan Claude melalui platform cloud, platform tersebut menentukan organisasi mana yang menyimpan profil pengguna Anda dan bagaimana Anda mengirim ID-nya. Baca [Menggunakan profil pengguna di platform cloud](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms) sebelum Anda membuat profil pengguna pertama Anda.
 
@@ -31,13 +31,13 @@ Biarkan Claude Code menambahkan profil pengguna ke kode Anda
 
 Anda memerlukan hal-hal berikut:
 
-* **Organisasi untuk lalu lintas pelanggan akhir:** Pisahkan organisasi ini dari organisasi untuk penggunaan Anda sendiri. Workspace terpisah dalam organisasi yang sama tidak cukup. Hanya organisasi untuk lalu lintas pelanggan akhir yang memerlukan profil pengguna. Sebelum Anda membuat organisasi lain, tanyakan kepada tim akun Anda atau, jika Anda tidak memilikinya, [dukungan Anthropic](https://support.claude.com/en/articles/9015913-how-to-get-support).
+* **Organisasi untuk lalu lintas pelanggan akhir:** Anda membuat profil pengguna di organisasi yang melayani pelanggan akhir Anda. Untuk mengetahui apakah penggunaan Anda sendiri memerlukan organisasi tersendiri, tanyakan kepada tim akun Anda atau, jika Anda tidak memilikinya, [dukungan Anthropic](https://support.claude.com/en/articles/9015913-how-to-get-support).
 * **Kredensial untuk organisasi tersebut:** Untuk membuat dan mengelola profil pengguna, gunakan token [workload identity federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation) atau OAuth dengan scope `workspace:developer`, atau kunci API pengembang. Token workload identity federation adalah token Anthropic berumur pendek yang Anda dapatkan dengan menukarkan token dari penyedia identitas Anda sendiri. Kredensial tersebut juga memerlukan [peran developer atau yang lebih tinggi](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#which-role-a-credential-needs). Seseorang memerlukan peran tersebut di organisasi, karena peran workspace tidak cukup. Untuk mengirim ID profil pengguna, kredensial apa pun dari organisasi tersebut yang dapat memanggil Messages API dapat digunakan. Anda tidak memerlukan kunci Admin API.
 * **Pada deployment Microsoft Foundry yang di-hosting di Anthropic, organisasi yang ditautkan:** Organisasi yang menyimpan resource Foundry Anda harus ditautkan ke organisasi yang menyimpan profil pengguna Anda. Sebelum itu, permintaan Foundry Anda tidak dapat membawa ID profil pengguna tersebut. Lihat [Jika Anda menggunakan Microsoft Foundry](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#microsoft-foundry).
 
 ## Tentukan siapa yang mendapatkan profil pengguna
 
-Setiap pelanggan akhir mendapatkan satu profil pengguna, sehingga sebuah perusahaan mendapatkan satu profil pengguna saja, bukan satu profil pengguna untuk setiap orang di perusahaan tersebut. Kirim ID profil pengguna tersebut pada setiap permintaan yang Anda buat untuk siapa pun di perusahaan tersebut. Untuk juga memberi tahu Anthropic dari siapa sebuah permintaan berasal, lihat [Identifikasi satu orang dalam sebuah perusahaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#identify-individual-users-within-a-company).
+Setiap pelanggan akhir mendapatkan satu profil pengguna, sehingga sebuah perusahaan mendapatkan satu profil pengguna saja, bukan satu profil pengguna untuk setiap orang di perusahaan tersebut. Kirim ID profil pengguna tersebut pada setiap permintaan yang Anda buat untuk siapa pun di perusahaan tersebut. Agar Anthropic juga dapat membedakan permintaan dari orang-orang yang berbeda di satu perusahaan, lihat [Identifikasi satu orang dalam sebuah perusahaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#identify-individual-users-within-a-company).
 
 `access_type` yang Anda tetapkan bergantung pada apakah pelanggan akhir menggunakan produk Anda atau membeli akses API dari Anda, misalnya melalui gateway Anda:
 
@@ -56,7 +56,7 @@ Buat satu profil pengguna untuk setiap pelanggan akhir sebelum permintaan pertam
 
 Jika Anda sudah memiliki pelanggan akhir tanpa profil pengguna, lihat [Daftarkan basis pelanggan yang sudah ada](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#register-existing-end-customers).
 
-### Apa yang perlu diberitahukan kepada Anthropic tentang pelanggan akhir
+### Detail yang dapat disimpan profil pengguna
 
 Setiap field bersifat opsional, kecuali bahwa pelanggan akhir yang membeli akses API dari Anda memerlukan `access_type` yang ditetapkan ke `passthrough`. Selain `access_type`, Anda dapat mengirim `name`, `metadata`, dan field-field berikut di `external_user_details`: `entity_type`, `country`, `reference_id`, `onboarded_at`, `account_status`, `name_hash`, dan `email_hash`. Untuk tipe, format, dan batas panjang setiap field, lihat referensi [Membuat profil pengguna](https://platform.claude.com/docs/id/api/user_profiles/create).
 
@@ -238,15 +238,17 @@ Simpan `id` pada catatan pelanggan Anda dan minta instance layanan Anda membacan
 Anthropic menetapkan field berikut sendiri, jadi hilangkan field tersebut dari permintaan Anda:
 
 * `programs`: Status pelanggan akhir di setiap program Anthropic yang dilaporkan API, seperti Cyber Verification Program. Atribusi tidak menggunakan field ini. Untuk arti nilai-nilainya, lihat [status program profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal#after-the-end-customer-links-the-profile).
-* `enforcement_status` dan `enforcement_actions`: Pembatasan atau pemblokiran dari Anthropic yang masih terbuka terhadap pelanggan akhir. Lihat [Periksa apakah Anthropic telah membatasi atau memblokir sebuah profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#check-whether-anthropic-has-restricted-or-banned-a-profile).
+* `enforcement_status` dan `enforcement_actions`: Pembatasan atau pemblokiran dari Anthropic yang masih terbuka terhadap profil pengguna. Lihat [Periksa apakah Anthropic telah membatasi atau memblokir sebuah profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#check-whether-anthropic-has-restricted-or-banned-a-profile).
 
 ### Daftarkan basis pelanggan yang sudah ada
 
-Sebuah organisasi dapat menyimpan profil pengguna dalam jumlah berapa pun, tetapi pembuatan profil pengguna dikenai “rate limit” (batas laju). Sebelum Anda mendaftarkan basis pelanggan yang sudah ada secara massal, hubungi tim akun Anthropic Anda.
+Sebuah organisasi dapat menyimpan profil pengguna dalam jumlah berapa pun, tetapi pembuatan profil pengguna dikenai “rate limit” (batas laju). Jika Anda melampaui batas tersebut, API mengembalikan error `429` dengan header `retry-after`. Sebelum Anda mendaftarkan basis pelanggan yang sudah ada secara massal, hubungi tim akun Anthropic Anda, yang dapat menaikkan batas tersebut untuk keperluan itu.
 
 ## Atribusikan setiap permintaan
 
 Kirim ID `uprof_` milik profil pengguna, bukan ID Anda sendiri untuk pelanggan akhir, di header `anthropic-user-profile-id` pada setiap permintaan yang Anda buat untuk mereka. SDK dan [CLI `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart) menambahkan header tersebut untuk Anda saat Anda menetapkan `user_profile_id` (java: `.userProfileId()`; php: `userProfileID`; csharp, go: `UserProfileID`; cli: `--user-profile-id`).
+
+Ambil ID dari catatan Anda sendiri tentang pelanggan akhir yang sedang masuk, jangan pernah dari nilai yang dikirim oleh aplikasi klien mereka. Jika tidak, satu pelanggan akhir dapat mengirim permintaan di bawah profil pengguna milik pelanggan lain. Tetapkan ID di satu tempat bersama, seperti gateway atau wrapper klien API Anda.
 
 <CodeGroup>
   ```bash cURL
@@ -377,13 +379,13 @@ Kirim ID `uprof_` milik profil pengguna, bukan ID Anda sendiri untuk pelanggan a
   ```
 </CodeGroup>
 
-Kirim header dengan cara yang sama pada permintaan [penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting), [Message Batches](https://platform.claude.com/docs/id/build-with-claude/batch-processing), dan [kompatibilitas OpenAI SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk). Header sebuah batch berlaku untuk setiap permintaan di dalamnya, jadi masukkan hanya permintaan dari satu pelanggan akhir di [setiap batch](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-you-send-a-batch).
+Kirim header dengan cara yang sama pada permintaan [penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting), [Message Batches](https://platform.claude.com/docs/id/build-with-claude/batch-processing), dan [kompatibilitas OpenAI SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk). Pada `/v1/chat/completions`, API mengabaikan `user_profile_id` di body permintaan, jadi gunakan header di sana juga. Header sebuah batch berlaku untuk setiap permintaan di dalamnya, jadi masukkan hanya permintaan dari satu pelanggan akhir di [setiap batch](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-you-send-a-batch).
 
-Di Amazon Bedrock, ID diletakkan di body permintaan sebagai gantinya, dan hanya pada [model yang menerima ID profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#amazon-bedrock-models). Untuk mengetahui di mana ID diletakkan di setiap platform cloud, lihat [Menggunakan profil pengguna di platform cloud](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms).
+Di Amazon Bedrock, ID diletakkan di body permintaan sebagai gantinya, dan hanya pada [model yang menerima ID profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#amazon-bedrock-models). Untuk mengetahui di mana ID diletakkan di setiap platform cloud, lihat [Menggunakan profil pengguna di platform cloud](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms). Untuk mengirim ID dari Claude Agent SDK atau Claude Code, lihat [Jika Anda menggunakan Claude Agent SDK atau Claude Code](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-you-use-the-agent-sdk-or-claude-code). [Sesi Claude Managed Agents mengabaikan ID tersebut](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-you-use-claude-managed-agents).
 
 Berikut cara API menangani ID:
 
-* **Tanpa ID:** Anthropic menghitung permintaan tersebut sebagai penggunaan Anda sendiri.
+* **Tanpa ID:** Permintaan tidak diatribusikan ke pelanggan akhir mana pun.
 * **ID yang formatnya tidak valid atau tidak dikenali:** Claude API menolak permintaan dengan `400`. Lihat [Jika permintaan mengembalikan `400`](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-a-request-returns-a-400).
 
 Untuk menagihkan permintaan suatu profil pengguna ke organisasi Claude milik pelanggan tersebut, lihat [Linked billing](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing).
@@ -391,6 +393,21 @@ Untuk menagihkan permintaan suatu profil pengguna ke organisasi Claude milik pel
 ### Identifikasi satu orang dalam sebuah perusahaan
 
 Profil pengguna perusahaan mewakili perusahaan tersebut, bukan orang yang menjadi asal sebuah permintaan. Jika sebuah permintaan berasal dari satu orang yang dapat Anda identifikasi, tetapkan juga [`metadata.user_id`](https://platform.claude.com/docs/id/api/messages/create) pada permintaan Messages ke pengidentifikasi untuk orang tersebut. Field ini berada di objek `metadata` milik permintaan itu sendiri, bukan di field `metadata` pada profil pengguna. Pengidentifikasi ini bersifat opsional.
+
+## Periksa bahwa permintaan pelanggan akhir Anda membawa ID profil pengguna
+
+Respons yang berhasil tidak membuktikan bahwa ID profil pengguna sampai ke API, karena respons tidak mengulang ID tersebut. Jalur kode yang terlewat dapat menghilangkan ID, dan proxy atau gateway dapat membuang header tersebut.
+
+Di Claude API dan Claude Models on Google Cloud (Anthropic managed), Anda dapat mengukur apa yang diterima Anthropic dengan laporan penggunaan. Panggil [endpoint penggunaan](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#usage-endpoint) dengan `group_by[]=user_profile_id`, `limit=1000`, tanpa `time_bucket_width`, dan rentang waktu yang singkat dan baru, seperti satu hari. [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) masih dalam beta, jadi periksa halamannya untuk header beta dan kredensial yang harus dikirim.
+
+Laporan tersebut memiliki satu baris untuk setiap profil pengguna yang memiliki penggunaan. Satu baris lagi, yang `user_profile_id`-nya `null`, mencakup penggunaan yang tidak menyebutkan profil pengguna apa pun. Telusuri seluruh halaman laporan, lalu bandingkan `requests` pada baris tersebut dengan total di semua baris. Sebelum Anda memercayai hasilnya, lihat [Jika Anda mengukur dengan laporan penggunaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-you-measure-with-the-usage-report).
+
+Anda juga dapat memeriksa dengan cara-cara berikut, yang tidak memerlukan laporan penggunaan:
+
+* **Hitung di log Anda sendiri:** Catat ID bersama setiap permintaan, lalu hitung permintaan pelanggan akhir yang terkirim tanpa ID tersebut. Namun, log Anda menunjukkan apa yang Anda kirim, bukan apa yang sampai.
+* **Uji setiap jalur kode:** Kirim satu permintaan dengan ID yang formatnya tidak valid, seperti `not-a-profile`, dan permintaan yang sama dengan ID yang asli. Jika yang pertama mengembalikan `400` dan yang kedua berhasil, API membaca ID pada jalur tersebut. Jika yang pertama berhasil, API tidak membacanya.
+* **Periksa satu permintaan secara acak:** Di Claude API, buka sebuah permintaan di halaman [**Logs**](https://platform.claude.com/messages/logs) di Claude Console. Jika permintaan tersebut membawa ID profil pengguna, ID tersebut ditampilkan sebagai **User profile (Profil pengguna)**. Halaman tersebut mencantumkan permintaan Messages API dari 30 hari terakhir, tetapi tidak mencantumkan permintaan batch, Claude Code, Claude Agent SDK, atau Claude Managed Agents.
+* **Minta konfirmasi:** Tanyakan kepada tim akun Anda berapa persentase permintaan pelanggan akhir Anda yang membawa ID profil pengguna.
 
 ## Aturan dan kasus khusus
 
@@ -411,11 +428,29 @@ Anda melampirkan profil pengguna dengan menetapkan `user_profile_id` di [Buat Wo
 Claude API dan Claude Platform on AWS memeriksa ID pada setiap permintaan. Begitu pula Claude Models on Google Cloud (Anthropic managed) dan deployment Microsoft Foundry yang [di-hosting di Anthropic](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#hosting-options). Jika pemeriksaan gagal, platform-platform ini mengembalikan error `400` bertipe `invalid_request_error`. Pemeriksaan dapat gagal dalam kasus seperti berikut:
 
 * Format ID tidak valid.
-* Di luar Microsoft Foundry, permintaan berasal dari satu organisasi, sedangkan organisasi lain yang membuat profil pengguna tersebut. Hal ini dapat terjadi bahkan jika kedua organisasi tersebut milik Anda, seperti satu di Claude API dan satu di Claude Platform on AWS. Untuk menghindarinya, buat profil pengguna dan kirim ID-nya dari organisasi yang sama.
+* Di luar Microsoft Foundry, permintaan berasal dari satu organisasi, sedangkan organisasi lain yang membuat profil pengguna tersebut. Hal ini dapat terjadi bahkan jika kedua organisasi tersebut milik Anda, seperti satu di Claude API dan satu di Claude Platform on AWS. Hanya organisasi yang membuat profil pengguna, dan organisasi yang diajak berbagi profil pengguna olehnya, yang dapat mengirim ID profil pengguna tersebut.
 * Pada deployment Microsoft Foundry yang di-hosting di Anthropic, [organisasi yang menyimpan resource Foundry Anda tidak ditautkan](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#microsoft-foundry) ke organisasi yang membuat profil pengguna tersebut.
 
-Untuk Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, lihat [Cara setiap platform memeriksa ID](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#how-each-platform-checks-the-id).
+Untuk Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, lihat [Cara setiap platform memeriksa ID](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#how-each-platform-checks-the-id). Tim akun Anda dapat menyiapkan salah satu organisasi Anda untuk berbagi profil penggunanya dengan organisasi lain.
 
 ### Jika Anda mengirim batch
 
 Kecuali jika workspace memiliki [profil pengguna yang dilampirkan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-a-workspace-has-a-profile-attached), pembuatan message batch hanya memeriksa format ID. Jika ID yang formatnya valid akan gagal dalam [sisa pemeriksaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-a-request-returns-a-400), batch tetap dibuat. Setiap permintaan di dalamnya kemudian gagal dengan hasil `errored` yang berisi `invalid_request_error`.
+
+### Jika panggilan pembuatan mengalami timeout
+
+Karena SDK dapat mencoba ulang permintaan yang mengalami timeout, satu panggilan pembuatan dapat menghasilkan dua profil pengguna. Simpan dan kirim hanya ID yang dikembalikan oleh respons. Profil pengguna yang lain tidak berbahaya, dan Anda dapat menghapusnya.
+
+### Jika Anda mengukur dengan laporan penggunaan
+
+* **Penggunaan lain di baris `null`:** Baris ini juga menghitung penggunaan yang bukan permintaan, seperti waktu container eksekusi kode. Untuk memisahkannya, kelompokkan juga berdasarkan `product` dan abaikan baris yang `product`-nya `null`.
+* **Rentang:** Rentang yang panjang dapat menyebabkan timeout, dan juga menghitung lalu lintas dari sebelum Anda mulai mengirim ID profil pengguna.
+* **Penundaan:** Data biasanya muncul dalam 4 jam dan dapat memakan waktu hingga 24 jam. Lihat [Kesegaran data](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#data-freshness).
+
+### Jika Anda menggunakan Claude Managed Agents
+
+Sesi [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) mengabaikan header ID profil pengguna, sehingga penggunaannya tidak diatribusikan ke pelanggan akhir. Jika Anda menggunakannya untuk melayani pelanggan akhir, hubungi tim akun Anda.
+
+### Jika Anda menggunakan Claude Agent SDK atau Claude Code
+
+Tambahkan `anthropic-user-profile-id` sebagai [header kustom](https://code.claude.com/docs/en/env-vars) pada permintaan yang dibuat oleh Claude Agent SDK atau Claude Code. Header kustom berlaku untuk seluruh proses, jadi jalankan proses terpisah untuk setiap pelanggan akhir. Gunakan kredensial dari organisasi yang membuat profil pengguna tersebut, bukan login claude.ai. Di Amazon Bedrock, hubungi tim akun Anda sebagai gantinya.

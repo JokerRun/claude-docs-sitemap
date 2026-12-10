@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/admin-api
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 60c213c61f7f2c877beb007da4f4232ceaddd39f38730e537adf4622683c4cf8
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 62172b724dd391b58ceba84d9c2be5e9c76410a5f94e8d042dc9135f51e1b631
 ---
 
 ---
@@ -28,6 +28,7 @@ Organisasi Claude Enterprise (claude.ai) memanggil Admin API dengan kunci Admin 
 * [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api), yang masih dalam tahap beta dan memerlukan kunci dengan scope `read:analytics`.
 * Endpoint khusus Enterprise: grup, pembacaan peran kustom, dan [Spend Limits API](https://platform.claude.com/docs/id/manage-claude/spend-limits-api).
 * [API Plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api), [Claude Tag API](https://platform.claude.com/docs/id/manage-claude/claude-tag-api), dan [Claude Code Managed Settings API](https://platform.claude.com/docs/id/api/beta/organization/claude_code/managed_settings), yang khusus Enterprise dan masih dalam tahap beta.
+* [Endpoint allowlist IP](https://platform.claude.com/docs/id/manage-claude/ip-allowlist-api), yang masih dalam tahap beta dan juga tersedia untuk organisasi Claude Console.
 
 Untuk anggota, undangan, grup, dan peran kustom, lihat [Manajemen pengguna](https://platform.claude.com/docs/id/manage-claude/user-management).
 

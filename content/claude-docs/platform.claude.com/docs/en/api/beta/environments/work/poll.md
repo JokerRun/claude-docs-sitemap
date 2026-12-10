@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/poll
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 656719deb755706c8e19a691d37798a06526c3ae1765c7e95822b4c2c929087d
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: d7da5da0dc41d44518d8799ebee1d37c5a2d3ab4f734fd486f9266eac640403e
 ---
 
 ---
@@ -142,7 +142,11 @@ Long poll for work items in the queue.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

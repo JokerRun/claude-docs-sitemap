@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/external_keys/create
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 05fa196b7a1c30ba5ab02dd159c6f8ec76b7d7da11196a8521b0e7ace4084f91
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 1cc2cdcfe16fb886687c8a557cc4c7d4293ad3703e5f5366314ea4d35cb48686
 ---
 
 ---
@@ -46,9 +46,9 @@ Create an external key config owned by the caller's organization.
 
     - `role_arn: optional string or null`
 
-      **Deprecated**
+      **Deprecated**: Leave this field out.
 
-      IAM role ARN. Deprecated; this field is ignored.
+      IAM role ARN. This field is ignored.
 
   - `GCPExternalKeyConfig object`
 
@@ -160,9 +160,9 @@ Create an external key config owned by the caller's organization.
 
       - `role_arn: optional string or null`
 
-        **Deprecated**
+        **Deprecated**: Leave this field out.
 
-        IAM role ARN. Deprecated; this field is ignored.
+        IAM role ARN. This field is ignored.
 
     - `GCPExternalKeyConfig object`
 

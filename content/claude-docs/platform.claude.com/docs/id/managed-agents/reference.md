@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/reference
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: c75ab0b0ca5a095ed06918177d7f2962d79c6e4fcaa55be874fc2ab81c47ed04
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 3be53b81e427a8cd31cb16cd74166ec24594212812287d69bebee159ba83cc55
 ---
 
 ---
@@ -57,7 +57,7 @@ String jenis event yang dipersistenkan mengikuti konvensi penamaan `{domain}.{ac
     | `user.message` | Pesan pengguna dengan konten teks, gambar, atau dokumen. |
     | `user.interrupt` | Menghentikan agen saat sedang berjalan. Event ini tidak mengakhiri [eksekusi workflow](https://platform.claude.com/docs/id/managed-agents/workflow-runs#interrupt-a-session-with-runs-open) apa pun. |
     | `user.custom_tool_result` | Respons terhadap panggilan alat kustom dari agen. |
-    | `user.tool_confirmation` | Menyetujui atau menolak panggilan alat agen atau MCP ketika kebijakan izin memerlukan konfirmasi. |
+    | `user.tool_confirmation` | Menyetujui atau menolak panggilan alat agen, MCP, atau kustom ketika kebijakan izin memerlukan konfirmasi. |
     | `user.define_outcome` | Mendefinisikan [outcome](https://platform.claude.com/docs/id/managed-agents/define-outcomes) yang akan dikerjakan oleh agen. |
     | `user.tool_result` | Hanya untuk sesi dengan [environment](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes) `self_hosted`, integrasi Anda bertanggung jawab untuk menyediakan hasil `agent_toolset`. Helper SDK dan CLI melakukan ini secara otomatis. |
   </Tab>
@@ -71,7 +71,7 @@ String jenis event yang dipersistenkan mengikuti konvensi penamaan `{domain}.{ac
     | `agent.tool_result` | Hasil menjalankan alat agen bawaan. |
     | `agent.mcp_tool_use` | Agen memanggil alat server MCP. Membawa `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) dan, biasanya, `evaluation` (csharp, go: `Evaluation`) (lihat [bagaimana setiap panggilan dievaluasi](https://platform.claude.com/docs/id/managed-agents/permission-policies#see-how-each-call-was-evaluated)). |
     | `agent.mcp_tool_result` | Hasil menjalankan alat MCP. |
-    | `agent.custom_tool_use` | Agen memanggil salah satu alat kustom Anda. Tanggapi dengan event `user.custom_tool_result`. |
+    | `agent.custom_tool_use` | Agen memanggil salah satu alat kustom Anda. Jika panggilan diizinkan, tanggapi dengan event `user.custom_tool_result`. |
     | `agent.thread_context_compacted` | Riwayat percakapan dipadatkan agar muat dalam “context window” (jendela konteks). |
     | `agent.thread_message_received` | Dalam sesi [multiagen](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration), pesan dari thread lain tiba di thread yang alirannya membawa event ini. Pada thread utama, sebuah agen mengirim laporan atau pertanyaan kepada agen yang dijalankan oleh sesi. |
     | `agent.thread_message_sent` | Dalam sesi [multiagen](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration), thread yang alirannya membawa event ini mengirim pesan ke thread lain. Pada thread utama, agen yang dijalankan oleh sesi mengirim tugas atau pesan tindak lanjut ke agen lain. |

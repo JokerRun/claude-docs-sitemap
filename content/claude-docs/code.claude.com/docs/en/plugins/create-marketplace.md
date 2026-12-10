@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/create-marketplace
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 8ff75a21144eb153f1ee0f157c3679c177fcb846c74b54bd70793a23b2239885
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: f1d6c094b0fca4dd07b08b0e9523b5d634679585506361e1be04ad8b0387b730
 ---
 
 > ## Documentation Index
@@ -101,7 +101,7 @@ claude plugin install my-first-plugin@my-marketplace
 
 In a terminal, the command prints `✔ Installed plugin: my-first-plugin@my-marketplace (scope: user)`.
 
-Inside a session, `/plugin marketplace add ./my-marketplace` registers the marketplace the same way. `/plugin install my-first-plugin@my-marketplace` opens the plugin's details in the `/plugin` panel, where you install it. For that flow, see [Install and manage plugins](https://code.claude.com/docs/en/plugins/install.md).
+To add the marketplace and install the plugin from a session, see [Install and manage plugins](https://code.claude.com/docs/en/plugins/install.md).
 
 **5. Confirm the plugin loaded**
 

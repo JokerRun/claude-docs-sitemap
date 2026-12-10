@@ -1,17 +1,17 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/how-user-profiles-work
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 500a1f3cd45bf649004f93571d7ac90724a662fd8de8d854ca585b1d1fe27a65
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 223ce5deacb354e01f34f3b11236731e7f43d9dcc3a92305f5e45bdd6d92d63a
 ---
 
 ---
 title: Cara kerja profil pengguna
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/how-user-profiles-work
-description: Profil pengguna memberi tahu Anthropic untuk pelanggan Anda yang mana sebuah permintaan ke Claude ditujukan. Pelajari mengapa hal itu penting dan kapan Anda memerlukannya.
+description: Profil pengguna memungkinkan Anthropic membedakan lalu lintas pelanggan Anda dari lalu lintas Anda sendiri dan dari satu sama lain, tanpa memerlukan informasi identitas apa pun. Pelajari kapan Anda memerlukannya.
 ---
 
-Profil pengguna memberi tahu Anthropic untuk pelanggan Anda yang mana sebuah permintaan ke Claude ditujukan, baik itu perorangan maupun perusahaan. Hal ini penting ketika pelanggan Anda (“pelanggan akhir”) menggunakan Claude melalui produk atau platform Anda, karena permintaan mereka tiba di bawah organisasi Anda. Dengan profil pengguna untuk setiap pelanggan akhir, pembatasan atau pemblokiran keamanan dapat diterapkan pada satu pelanggan akhir tersebut, bukan pada seluruh organisasi Anda.
+Profil pengguna memungkinkan Anthropic membedakan permintaan satu pelanggan dari permintaan Anda dan permintaan pelanggan lain, baik pelanggan tersebut perorangan maupun perusahaan. Hal ini penting ketika pelanggan Anda (“pelanggan akhir”) menggunakan Claude melalui produk atau platform Anda, karena permintaan mereka tiba di bawah organisasi Anda. Dengan profil pengguna untuk setiap pelanggan akhir, pembatasan atau pemblokiran keamanan dapat diterapkan pada satu profil pengguna, bukan pada seluruh organisasi Anda. Membuat dan menggunakan profil pengguna tidak memerlukan informasi identitas tentang pelanggan akhir.
 
 ## Cara kerjanya
 
@@ -47,8 +47,22 @@ Seberapa banyak yang Anda kirim terserah Anda, karena setiap field bersifat opsi
 }
 ```
 
-Kedua permintaan tersebut mengembalikan profil pengguna beserta ID `uprof_`-nya, seperti pada [contoh respons](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#send-the-create-request). Untuk aturan tentang field-field ini, lihat [Apa yang perlu diberitahukan kepada Anthropic tentang pelanggan akhir](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#what-to-tell-anthropic-about-an-end-customer).
+Kedua permintaan tersebut mengembalikan profil pengguna beserta ID `uprof_`-nya, seperti pada [contoh respons](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#send-the-create-request). Untuk aturan tentang field-field ini, lihat [Detail yang dapat disimpan profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#what-to-tell-anthropic-about-an-end-customer).
 
 ## Kapan menggunakannya
 
-Gunakan profil pengguna jika Anda mengoperasikan platform, mengoperasikan gateway, atau menjual kembali akses API. Permintaan yang Anda kirim untuk pelanggan akhir Anda tiba di bawah organisasi Anda. Penggunaan Anda sendiri tidak memerlukan profil pengguna.
+Profil pengguna ditujukan untuk Anda jika Anda menawarkan Claude dalam produk atau layanan kepada orang-orang di luar perusahaan Anda. Ini juga berlaku untuk gateway, router, dan reseller.
+
+Apakah Anda memerlukan profil pengguna bergantung pada untuk siapa permintaan tersebut ditujukan:
+
+| Permintaan | Profil pengguna |
+| ----- | ----- |
+| Untuk pelanggan akhir yang menggunakan program Anthropic, seperti Cyber Verification Program, melalui platform Anda | Wajib |
+| Untuk pelanggan akhir Anda yang lain | Wajib jika Anthropic telah memberi tahu Anda bahwa platform Anda harus menggunakan profil pengguna |
+| Untuk penggunaan Anda sendiri | Tidak diperlukan |
+
+Persetujuan yang diterima seorang pelanggan akhir untuk program Anthropic, seperti [Cyber Verification Program](https://support.claude.com/en/articles/14604842), adalah milik mereka, bukan milik platform Anda. Untuk mengetahui bagaimana persetujuan tersebut dapat berlaku melalui platform Anda, lihat [Kirim tautan ke Verification Portal kepada pelanggan akhir](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal).
+
+Jika Anthropic belum memberi tahu Anda bahwa platform Anda memerlukan profil pengguna, atau Anda tidak yakin tentang suatu bagian dari produk Anda, tanyakan kepada tim akun Anda. Jika Anda tidak memilikinya, tanyakan kepada [dukungan Anthropic](https://support.claude.com/en/articles/9015913-how-to-get-support).
+
+Pengguna akhir adalah orang-orang di luar perusahaan Anda yang menggunakan produk atau layanan Anda. Jika pengguna akhir Anda tidak dapat memberikan prompt kepada model, tanyakan kepada tim akun Anda sebelum Anda membuat profil pengguna apa pun.

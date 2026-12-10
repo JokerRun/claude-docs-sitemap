@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/certificates/create
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: f888571ac000a5e4e71ffb7d33addae0045b85f9148b0846547f3aacbd85a863
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: e76117b1ce89e9e8e99a52c133cd8d8e8432de94e7dbd099881a0d8b48a1ce45
 ---
 
 ---
@@ -130,7 +130,11 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

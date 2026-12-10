@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/list
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 8f78a15052cce8c0b3a3820f64c2ac529a879229c97a9c08889435f0fb9e078d
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: b653838b6b1a26a3e03261a97667fead7e31e99a1f96f44f8f49f6b0b7290191
 ---
 
 ---
@@ -138,7 +138,11 @@ List Vaults
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

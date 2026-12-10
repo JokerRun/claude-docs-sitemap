@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/delete
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: f19459b68ca11d489fd8b5b8f3c2106402d05c983e524a20c6caf90b8f7c2483
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 037914f0562da4e4bee54f3c4ca4efae3009231c1fcb0b16d2cf6b2eaec7348e
 ---
 
 ---
@@ -128,7 +128,11 @@ Delete a Vault
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

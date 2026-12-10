@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/components
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: ccd47e35230b3b3711f2eecf3d3a87e0ad639889860ab9ae5a70f9ec142a6839
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: daf2aa556a5275f3b489332e7581e3218a87bc19f653f100f668a979c6274ac8
 ---
 
 > ## Documentation Index
@@ -587,11 +587,13 @@ This manifest asks for an endpoint and a token:
     "api_url": {
       "type": "string",
       "title": "API URL",
+      "required": true,
       "description": "Base URL of your team's API"
     },
     "api_token": {
       "type": "string",
       "title": "API token",
+      "required": true,
       "description": "Token for your team's API",
       "sensitive": true
     }
@@ -601,15 +603,14 @@ This manifest asks for an endpoint and a token:
 
 ### When the configuration dialog appears
 
-The dialog is part of the interactive `/plugin` interface. When the user does any of the following, it opens for any option that isn't set yet:
+The configuration dialog opens when the user does either of the following in a session:
 
-* Installs the plugin in `/plugin`
-* Runs `/plugin install <plugin>@<marketplace>` inside a session
-* Enables the plugin from the **Installed** tab in `/plugin`
+* Installs the plugin with `/plugin` or `/plugin install`, and an option marked `required` has no `default` value and isn't set yet
+* Enables the plugin from the **Installed** tab in `/plugin`, and any option isn't set yet
 
 To open the same dialog at any time, the user runs `/plugin configure <plugin>@<marketplace>`.
 
-After the user installs the plugin from the VS Code extension's [Manage plugins dialog](https://code.claude.com/docs/en/vs-code.md#install-plugins), a form asks for unset options that are marked `required` and have no `default` value.
+After the user installs the plugin from the VS Code extension's [plugins dialog](https://code.claude.com/docs/en/plugins/install.md#configure-a-plugin-in-vs-code), a form asks for unset options that are marked `required` and have no `default` value.
 
 The `claude plugin install` shell command never prompts for `userConfig` values. To set values from the shell, pass each one as `--config KEY=VALUE` when you install, or pipe a JSON object to [`claude plugin configure --values-stdin`](https://code.claude.com/docs/en/plugins/cli-reference#plugin-configure) afterward.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/ip-allowlist
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 9105c88f1267b65347e4477e2c5404479e70f9da4918b74d6293ad4fc1fb13bb
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 657cebc36d36d45b30c4672bbba09bda4f8d7083a8a4e0fbf7ebb1327b4d38b7
 ---
 
 ---
@@ -21,7 +21,7 @@ featureMetadata:
 
 ## Cara kerjanya
 
-Admin atau pemilik organisasi menyiapkan daftar rentang IP di pengaturan. Daftar rentang ini mencakup seluruh organisasi Anda. Untuk setiap permintaan yang dicakup, Anthropic membandingkan alamat IP publik asal permintaan dengan daftar Anda, dan menolaknya jika tidak diizinkan.
+Admin atau pemilik organisasi menyiapkan daftar rentang IP di pengaturan. Daftar rentang ini mencakup seluruh organisasi Anda. Untuk setiap permintaan yang dicakup, Anthropic membandingkan alamat IP publik asal permintaan dengan daftar Anda, dan menolaknya jika tidak diizinkan. Untuk mengubah daftar dari sistem Anda sendiri, lihat [Mengelola allowlist IP dengan Admin API](https://platform.claude.com/docs/id/manage-claude/ip-allowlist-api).
 
 * **Permintaan API** ke [endpoint yang dicakup](https://platform.claude.com/docs/id/manage-claude/ip-allowlist#where-the-allowlist-applies) dari alamat di luar daftar akan ditolak. Misalnya, Messages API mengembalikan 403 `permission_error` dengan pesan `Your IP address isn't in this organization's allowed range.`
 * **Orang** yang terhubung dari alamat yang tidak diizinkan melihat halaman berjudul **Your current network can’t access this organization**. Admin organisasi juga diblokir, tetapi Anda dapat secara opsional [memberi admin jalan untuk masuk kembali](https://platform.claude.com/docs/id/manage-claude/ip-allowlist#avoid-locking-yourself-out) guna menghindari terkunci, dan dalam hal ini mereka hanya dapat mengakses pengaturan allowlist.

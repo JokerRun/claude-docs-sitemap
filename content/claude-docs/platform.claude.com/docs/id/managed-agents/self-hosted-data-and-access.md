@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-data-and-access
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 6ca511ac6863acc14453d1e036fe9868e3ce75a978b51837c3b789ca0d9a8308
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: f4dc29993311c3ad8560cc7b9c7766bcedcfd65250d24cafb57f8fd7a6744f71
 ---
 
 ---
@@ -28,6 +28,8 @@ Server hanya terhubung ke tujuan-tujuan berikut:
 * Layanan-layanan yang menerbitkan kredensial server untuk panggilan model, jika server memperoleh kredensial tersebut dari suatu layanan
 * Layanan penyedia cloud untuk mencantumkan model, jika penyedia inferensi Anda mencantumkan modelnya pada layanan terpisah
 * Server MCP yang Anda izinkan
+* Server otorisasi OAuth yang Anda cantumkan untuk [workload authorization grant](https://platform.claude.com/docs/id/managed-agents/self-hosted/workload-authorization-grants)
+* Token endpoint yang disebutkan oleh server tersebut, pada host di `mcp.allowed_hostnames`
 * Host Git yang Anda izinkan, untuk repositori yang digunakan sesi
 * Collector OpenTelemetry, jika Anda mengonfigurasinya
 * Penyedia identitas yang Anda cantumkan untuk single sign-on, jika Anda mengonfigurasinya
@@ -84,7 +86,7 @@ Server tidak merekam trace atau metrik apa pun sampai Anda mengaktifkannya denga
 
 Pipeline log Anda, collector Anda, dan backend tracing Anda yang menentukan berapa lama log, trace, dan metrik disimpan. Server tidak menyimpan file log dan tidak menyimpan trace atau metrik apa pun.
 
-Server menyimpan semua hal lainnya, seperti agen, sesi, dan riwayat sesi, di database Anda. Jika Anda tidak menyiapkan database, yang merupakan default, server menyimpan data tersebut di memori, dan restart akan menghapusnya. Jika Anda mengonfigurasi pengelola rahasia, server menyimpan rahasia setiap [kredensial vault](https://platform.claude.com/docs/id/managed-agents/vaults) baru di sana sebagai gantinya, bukan di database. Rahasia yang disimpannya sebelumnya tetap berada di database.
+Server menyimpan semua hal lainnya, seperti agen, sesi, dan riwayat sesi, di database Anda. Jika Anda tidak menyiapkan database, yang merupakan default, server menyimpan data tersebut di memori, dan restart akan menghapusnya. Jika Anda mengonfigurasi pengelola rahasia, server menyimpan rahasia setiap [kredensial vault](https://platform.claude.com/docs/id/managed-agents/vaults) baru di sana sebagai gantinya, bukan di database. Rahasia yang disimpannya sebelumnya tetap berada di database. Server juga menyimpan catatan setiap balasan model, secara default selama 45 hari, bahkan setelah Anda menghapus sesi. Administrator dapat menggunakannya untuk menemukan sesi dan orang-orang di balik sebuah balasan. Catatan tersebut tidak berisi konten percakapan. Catatan tersebut berisi ID dan, dengan single sign-on, pengenal orang-orang, yang dapat berupa alamat email. Mengatur `store.model_request_retention_days` ke `0` menghentikan pencatatan tersebut, dan menghapus catatan tersebut secara permanen dari database Anda, biasanya dalam 2 jam setelah restart terakhir. Cadangan tetap menyimpan salinannya. Tanpa catatan tersebut, server tidak dapat menemukan sesi di balik sebuah balasan. Rilis sebelumnya gagal dimulai dengan pengaturan ini, jadi [tingkatkan setiap server](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade) ke rilis terbaru terlebih dahulu. Kemudian, atur pengaturan tersebut dan [restart server Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file).
 
 Sesi dan riwayatnya tetap tersimpan di database Anda sampai Anda menghapusnya. Server tidak menghapus sesi karena usianya, baik diarsipkan maupun tidak. Menghapus sesi melalui API akan menghapus sesi tersebut beserta riwayatnya dari database Anda, meskipun server tetap menyimpan ID sesi tersebut. Server dapat menolak penghapusan saat sesi sedang berjalan. Penghapusan tersebut tidak menjangkau salinan di tempat lain, seperti cadangan database, log dan trace yang diekspor, atau apa yang ditulis agen ke [memory store](https://platform.claude.com/docs/id/managed-agents/memory). Di Kubernetes, volume `/workspace` milik sesi dapat tetap ada setelah penghapusan, sebagaimana dijelaskan di [Membebaskan volume sesi](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#free-a-sessions-volume).
 
@@ -94,6 +96,12 @@ Halaman API dan retensi data mencantumkan Claude Managed Agents sebagai [tidak t
 
 * **Anthropic yang menjalankannya:** Anthropic yang menyimpannya. Dengan [sandbox yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes), Anda hanya meng-host sandbox, dan Anthropic yang menjalankan sisanya.
 * **Anda yang menjalankannya, dengan Managed Agents yang di-host sendiri:** Anda sendiri yang menyimpannya.
+
+### Grant dan token akses
+
+[Workload authorization grant](https://platform.claude.com/docs/id/managed-agents/self-hosted/workload-authorization-grants) mengidentifikasi agen, bukan pengguna. Grant tersebut membawa ID agen, ID tenant, dan ID workspace. Dalam penyiapan yang dijelaskan di halaman-halaman tentang grant, ID tenant dan workspace selalu `default`. Grant tersebut juga membawa scope dan tenant server otorisasi (`aud_tenant`) apa pun yang diatur pada kredensial vault `wag`.
+
+Server MCP dapat menulis token akses ke dalam sebuah jawaban, seperti hasil alat, dan server Managed Agents Anda tidak selalu menghapusnya. Token yang tertinggal dalam jawaban akan masuk ke riwayat sesi. Token tersebut kemudian menjangkau penyedia inferensi Anda, worker, database Anda, cadangannya, dan siapa pun yang dapat membaca sesi tersebut.
 
 ## Siapa yang dapat menjangkau server
 

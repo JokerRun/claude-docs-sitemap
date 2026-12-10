@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/delete
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: e9f23d3b6bbe39a0a873ac25fbb4173653a71705c094f0f497f513ad191e130f
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: a1b60f4d04c6da2d29714dbe0504a1e5bbfb4dd233e936b4e1e83ff09b0b878f
 ---
 
 ---
@@ -132,7 +132,11 @@ Delete a Credential
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

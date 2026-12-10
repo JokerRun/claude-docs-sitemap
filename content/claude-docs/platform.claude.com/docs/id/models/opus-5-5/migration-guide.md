@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/opus-5-5/migration-guide
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: abef596a2e5b6c0bb1178154b8cc0588d96fc58b5fb1f054f660987ae26207ef
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: fbac5fcfa68116ac5cbb0862f11149f0448704a9939cbe393df0522e5c81d395
 ---
 
 ---
@@ -1171,7 +1171,7 @@ Untuk memulihkan pembaruan tersebut, atur nilai `display` dan baca ringkasannya 
 
 ### Classifier keamanan dan fallback
 
-Claude Opus 5.5 dapat mengembalikan `stop_reason: "refusal"` dengan kategori `stop_details`. Classifier-nya mencakup serangkaian kategori yang lebih luas dibandingkan Claude Opus 5, jadi perkirakan nilai `stop_details.category` seperti `"bio"` selain `"cyber"` dan `"reasoning_extraction"`; lihat [tabel kategori penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response). Tangani penolakan dan konfigurasikan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) atau percobaan ulang Anda sendiri (fallback sisi server tidak mencoba ulang permintaan yang ditolak dengan `"reasoning_extraction"`; penolakan tersebut dikembalikan kepada Anda); lihat [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) dan [Penolakan safeguard](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#safeguard-refusals).
+Claude Opus 5.5 dapat mengembalikan `stop_reason: "refusal"` dengan kategori `stop_details`. Classifier-nya mencakup serangkaian kategori yang lebih luas dibandingkan Claude Opus 5. Perkirakan nilai `stop_details.category` seperti `"bio"` dan `"cryptanalysis"` selain `"cyber"` dan `"reasoning_extraction"`. Lihat [tabel kategori penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response). Tangani penolakan dan konfigurasikan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) atau percobaan ulang Anda sendiri. Fallback sisi server masih dalam beta di Claude API dan Claude Models on Google Cloud (Anthropic managed). Dengan `fallbacks: "default"`, API tidak mencoba ulang penolakan `"reasoning_extraction"` dan mengembalikannya kepada Anda. Lihat [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) dan [Penolakan safeguard](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#safeguard-refusals).
 
 ### Perubahan yang direkomendasikan
 

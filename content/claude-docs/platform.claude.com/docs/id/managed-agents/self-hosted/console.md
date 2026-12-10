@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/console
-fetched_at: 2026-11-15T02:13:36.177739Z
-sha256: fc86111640c4b2057d33d319b65f6e866196c503c5ce60f84ce9565fef005358
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 528865c20a73b063c64799b3561d124f740da8bb95125d2bea7d9d7e417751d8
 ---
 
 ---
@@ -80,7 +80,14 @@ Agen atau sesi yang dibuat dengan kunci API server, seperti yang ada di quicksta
 
 ## Nonaktifkan konsol
 
-Server menyajikan konsol secara default. Untuk menonaktifkannya, atur `console.serve: false` di [file pengaturan](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#where-settings-go), lalu mulai ulang server. Server kemudian berhenti menyajikan konsol. Agen dan sesi tetap berfungsi melalui API.
+Server menyajikan konsol secara default. Untuk menonaktifkannya, tambahkan `serve: false` ke bagian `console` di [file pengaturan](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#where-settings-go), atau tambahkan bagian tersebut jika file belum memilikinya:
+
+```yaml
+console:
+  serve: false
+```
+
+Kemudian, [mulai ulang server Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file). Server berhenti menyajikan konsol, tetapi agen dan sesi tetap berfungsi melalui API.
 
 ## Langkah selanjutnya
 

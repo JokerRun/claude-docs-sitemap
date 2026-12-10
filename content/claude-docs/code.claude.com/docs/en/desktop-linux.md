@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/desktop-linux
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 2a69fd4ede3300490499e3ecd23aaa4d46ce4b40dfef3ed3c72ab4953970de81
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: cf9cf84192ba6667f035d0baba6612e030dbfc5df9e847d4c6874e6b0300e8ae
 ---
 
 > ## Documentation Index
@@ -170,7 +170,6 @@ If Cowork shows one of these messages, fix the requirement it names, then restar
 ## What's not in the Linux beta yet
 
 * **Computer Use**: [app and screen control](https://code.claude.com/docs/en/desktop.md#let-claude-use-your-computer) isn't available on Linux.
-* **Dictation**: voice input isn't available in the Linux desktop app. Use [voice dictation](https://code.claude.com/docs/en/voice-dictation.md) in the CLI instead.
 * **Quick Entry global hotkey**: works on X11. On native Wayland it requires your desktop environment's GlobalShortcuts portal.
 * **Fedora and RHEL**: only Debian-based distributions are supported today.
 

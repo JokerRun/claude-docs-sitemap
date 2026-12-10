@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/api-and-data-retention
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 70fd4308813b255c7777e268a40b360a78607a5cc9a2b5ffef2337225f92725d
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: e3741b8c3d943fae1e2dd77a0364985f0354cb4a9fa4231c92ae9320f45b0a34
 ---
 
 ---
@@ -251,6 +251,7 @@ Bagian ini mencantumkan fitur yang terkait dengan [Messages API](https://platfor
 
 | Fitur | Endpoint | Layak ZDR (Legacy dan EFS) | Layak HIPAA | Detail |
 | :---- | :---- | :---- | :---- | :---- |
+| [Alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools) | `/v1/messages` dengan alat wait atau hasil alat `status: "running"` | Ya | Tidak | Tanpa thread pesan, alat asinkron tidak menambahkan penyimpanan sendiri. Pada thread pesan, yang tidak memiliki kelayakan ZDR, retensi thread itu sendiri berlaku untuk seluruh percakapan, termasuk panggilan yang sedang berjalan. |
 | [Alat bash](https://platform.claude.com/docs/id/agents-and-tools/tool-use/bash-tool) | `/v1/messages` dengan alat `bash` | Ya | Ya | Alat sisi klien yang dijalankan di environment Anda. |
 | [Alat eksekusi kode](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool) | `/v1/messages` dengan alat `code_execution` | Tidak | Tidak | Data kontainer disimpan hingga 30 hari. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool#data-retention) |
 | [Pengeditan konteks](https://platform.claude.com/docs/id/build-with-claude/context-editing) | `/v1/messages` dengan `context_management` | Ya | Tidak | Edit konteks (penghapusan penggunaan alat dan penghapusan pemikiran) diterapkan secara real time. |

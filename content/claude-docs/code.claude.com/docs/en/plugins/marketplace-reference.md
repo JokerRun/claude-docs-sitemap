@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/marketplace-reference
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: c1cea488a80f50a42f0b6f2440e6b759b2fe4bcdebf46e7fe4281d9959b76afb
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: dd058e2ef120149731dd908972870f8e3a50958fae88b3931c0283141e99e772
 ---
 
 > ## Documentation Index
@@ -320,7 +320,7 @@ Use a `command` source when a tool installed on the user's machine produces the 
 
 A `command` source takes these fields:
 
-* `command`: a shell command that prints the plugin directory's absolute path as one line and exits 0. Claude Code shows users the whole string for review before it runs. Write it as printable ASCII, at most 500 characters, with no run of four or more spaces.
+* `command`: a shell command that prints the plugin directory's absolute path as one line and exits 0. Write it as printable ASCII, at most 500 characters, with no run of four or more spaces.
 * `timeout`: a whole number of seconds from 1 to 600. Defaults to 60.
 * `mode`: `copy`, the default, or `link`. See [Copy mode and link mode](#copy-mode-and-link-mode).
 
@@ -335,7 +335,7 @@ A `command` source takes these fields:
 }
 ```
 
-For how users accept the command, see [Install from your shell](https://code.claude.com/docs/en/plugins/install.md#install-from-your-shell). For what users see after you change it, see [Change the command of a command source](https://code.claude.com/docs/en/plugins/host-marketplace.md#change-the-command-of-a-command-source). Administrators turn command sources off with [`disableCommandPluginSources`](https://code.claude.com/docs/en/settings-reference#disablecommandpluginsources).
+For when users are asked to accept the command, see [Install from your shell](https://code.claude.com/docs/en/plugins/install.md#install-from-your-shell) and [How users accept a headersHelper command](https://code.claude.com/docs/en/plugins/host-marketplace.md#how-users-accept-a-headershelper-command). For what users see after you change it, see [Change the command of a command source](https://code.claude.com/docs/en/plugins/host-marketplace.md#change-the-command-of-a-command-source). Administrators turn command sources off with [`disableCommandPluginSources`](https://code.claude.com/docs/en/settings-reference#disablecommandpluginsources).
 
 #### What the command must do
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/worktrees
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 764848ace57435b2331663a0e1578d9c77f7040118d335f72d7a3d48b3cfb7a7
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: e0676af5e9d3569cec4ba9f60dd4a41e819bb8dc002febc3bc974ae29d165b25
 ---
 
 > ## Documentation Index
@@ -107,6 +107,10 @@ Where you launch from, and how you resume, change what Claude Code re-enters:
 > [!NOTE]
 >
 > Before v2.1.212, a non-interactive resume stayed in the starting directory and `ExitWorktree` reported that there was no active worktree session to exit.
+
+### Resume a worktree session in VS Code
+
+To resume a worktree session in the VS Code extension, [reopen the conversation](https://code.claude.com/docs/en/vs-code-guide.md#resume-past-conversations). When you reopen it, or the extension [reopens it after a window reload](https://code.claude.com/docs/en/vs-code-guide.md#continue-conversations-after-a-reload), it resumes in the worktree if Claude Code created the worktree under `.claude/worktrees/` and it still exists. To open the worktree in a new VS Code window, click the **Open** or **Open worktree** button on the worktree banner in the chat panel.
 
 ### Transcript location
 

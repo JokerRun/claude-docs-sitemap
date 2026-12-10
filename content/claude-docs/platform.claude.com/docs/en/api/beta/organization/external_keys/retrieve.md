@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_keys/retrieve
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: d5bb14c49f5166441b815fcfe40f67208c0b06add81de3c7e8835cb721c70887
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 6576c6e044ed59e50a0e7b0843d8b5313f405d208bd2e504c7ccf0455a5322de
 ---
 
 ---
@@ -98,9 +98,9 @@ Retrieve a single external key config in the caller's organization by ID.
 
       - `role_arn: optional string or null`
 
-        **Deprecated**
+        **Deprecated**: Leave this field out.
 
-        IAM role ARN. Deprecated; this field is ignored.
+        IAM role ARN. This field is ignored.
 
     - `BetaGCPExternalKeyConfig object`
 

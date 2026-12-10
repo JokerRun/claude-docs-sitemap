@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/spend_limits
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: c61ee620cd98f6335e8f50642f1cf71eb61ae728d16c13c545311d8a69cec3db
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: f0b49c7b832444e6ffe5fd322027d1a07fcec67218feb8e7ebd394459b2cab12
 ---
 
 ---
@@ -478,7 +478,7 @@ organizations.
 
   Opaque cursor from a previous response's `next_page` field.
 
-- `period: optional array of SpendLimitPeriod`
+- `"period[]": optional array of SpendLimitPeriod`
 
   Restrict the report to these limit periods. Omit to return one row per period each member resolves a spend limit for.
 
@@ -490,7 +490,7 @@ organizations.
 
   - `"weekly"`
 
-- `user_ids: optional array of string`
+- `"user_ids[]": optional array of string`
 
   Restrict the report to these members, by tagged user ID (`user_...`). At most 100 entries.
 
@@ -739,7 +739,7 @@ Requests whose requester is no longer a member are excluded.
 
 #### Query parameters
 
-- `actor_ids: optional array of string`
+- `"actor_ids[]": optional array of string`
 
   Filter by requester, as `user_...` tagged IDs.
 
@@ -751,7 +751,7 @@ Requests whose requester is no longer a member are excluded.
 
   Opaque cursor from a previous response's `next_page`.
 
-- `status: optional array of SpendLimitIncreaseRequestStatus`
+- `"status[]": optional array of SpendLimitIncreaseRequestStatus`
 
   Filter by status. Omit to return all.
 

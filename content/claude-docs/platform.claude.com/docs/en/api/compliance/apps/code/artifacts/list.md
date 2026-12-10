@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/list
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 9f7a745c9107ac04d0258c36f3efe4dc7631750ba4db96d15b51e611bc6880a7
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 27d5c76a2e65dbfa67da57bf4c28085bce00625f89560e3625537c96bcb51cd3
 ---
 
 ---
@@ -35,7 +35,7 @@ returned.
 
   default: 20, minimum: 1, maximum: 100
 
-- `organization_ids: optional array of string`
+- `"organization_ids[]": optional array of string`
 
   Filter by organization IDs (accepts `org_...` or organization UUID, up to 500). Enumerate IDs via `GET /v1/compliance/organizations`.
 
@@ -71,7 +71,7 @@ returned.
 
     format: date-time
 
-- `user_ids: optional array of string`
+- `"user_ids[]": optional array of string`
 
   Filter by owner user IDs (up to 200). Enumerate IDs via `GET /v1/compliance/organizations/{org_uuid}/users`.
 

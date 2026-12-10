@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/list
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 25e5be5894ec415664361d72dc32aafe2ef838be6711d7b3f31ad132b62a183b
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 2cc6d06451ed059b3a2dca23897c84683e2b2a941f7f31f0463f73a5c3040d0e
 ---
 
 ---
@@ -134,7 +134,11 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

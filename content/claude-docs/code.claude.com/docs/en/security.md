@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/security
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 803f31135797b5b662aae1a7bd7f5a51dee7a51894c0bb122a9d3989b20bd1b1
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: a216909395a0ab0e185689f84000810bafbbde3eb72a0ed2448f8768891726e5
 ---
 
 > ## Documentation Index
@@ -99,7 +99,7 @@ We encourage either writing your own MCP servers or using MCP servers from provi
 
 ## IDE security
 
-See [The built-in IDE MCP server](https://code.claude.com/docs/en/vs-code.md#the-built-in-ide-mcp-server) for more information on running Claude Code in an IDE.
+See [The built-in IDE MCP server](https://code.claude.com/docs/en/vs-code-settings.md#the-built-in-ide-mcp-server) for more information on running Claude Code in an IDE.
 
 ## Cloud execution security
 

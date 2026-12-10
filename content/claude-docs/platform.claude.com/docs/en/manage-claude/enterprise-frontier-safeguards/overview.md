@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 19d71cff75b4a0d59a811681c3a6ee9995ee304ac127e76b174294a677589e9a
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: ca7124c2ac0a3aea41a0442e4135d4728eb19d8d21fcd9a7f6315c8a8123cc02
 ---
 
 ---
@@ -62,6 +62,8 @@ EFS covers requests to the Messages API in a workspace configured for EFS regard
 </Warning>
 
 ## Get access
+
+If your company has a Business Associate Agreement (BAA) with Anthropic, EFS is not currently available for your organization.
 
 To get EFS, follow these steps:
 

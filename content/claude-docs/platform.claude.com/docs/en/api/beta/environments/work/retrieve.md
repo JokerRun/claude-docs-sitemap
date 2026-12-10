@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/retrieve
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: e38cfc2e1920079c76d743852e0cc723bdfb6ee191d85aafcab2b27145e804e3
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: b044045a2f91afc720658499008885393620ed4c8474512c0746427d4c032868
 ---
 
 ---
@@ -130,7 +130,11 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

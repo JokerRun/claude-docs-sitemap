@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/headless
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 8ae2bae379081075de911ee56c486ee63c26dadc49255008129381c1ed4234f8
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 5266276b44b2c3e81754534b0a37243938c821002069f4d583589fcd3a10a506
 ---
 
 > ## Documentation Index
@@ -130,6 +130,12 @@ When you [resume the session](#continue-conversations), Claude Code leaves the i
 ### If the working directory is deleted
 
 If the working directory of a `claude -p` or Agent SDK session is deleted mid-session, the session keeps running. When a turn starts while the directory is missing, Claude Code emits a [warning message](https://code.claude.com/docs/en/agent-sdk/typescript.md#sdkinformationalmessage) in `stream-json` output, and shell commands fail until the directory exists again.
+
+### If a sandboxed command can't find your credentials
+
+With the [Bash sandbox](https://code.claude.com/docs/en/sandboxing.md) on, commands such as `aws` or an SSH-signed `git commit` can fail in a `claude -p` run. In Claude Code v2.1.341 or later, the sandbox [hides common credential locations by default](https://code.claude.com/docs/en/sandboxing.md#credentials-hidden-by-default). If [retrying the command outside the sandbox](https://code.claude.com/docs/en/sandboxing.md#the-unsandboxed-retry-escape-hatch) needs approval and nobody is there to give it, the retry is denied.
+
+To let any sandboxed command read a location such as `~/.aws`, add it to [`sandbox.filesystem.allowRead`](https://code.claude.com/docs/en/settings-reference#sandbox-filesystem-allowread) in `~/.claude/settings.json` on the machine that runs the script. Some tools need a different entry, and your organization can lock this setting. See [A command says you aren't logged in](https://code.claude.com/docs/en/sandboxing.md#a-command-says-you-aren’t-logged-in).
 
 ## Examples
 

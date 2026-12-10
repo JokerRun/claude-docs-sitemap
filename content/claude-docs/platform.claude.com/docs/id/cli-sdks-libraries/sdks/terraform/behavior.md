@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: dce345af20aec033559fd1ea029f2b1a05ab3f63c7e430219f138ffa8cdeabef
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 4e5fc5f29b04a5846743775f74040bbde98b7593fd9337e260ad3b12001fccd2
 ---
 
 ---
@@ -111,7 +111,7 @@ Tabel ini menunjukkan kredensial mana yang diterima oleh resource di halaman ini
 | Resource | Profil federasi | Login | [Kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) dengan cakupan workspace | [Kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys) |
 | ----- | ----- | ----- | ----- | ----- |
 | [Resource Managed Agents](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior#managed-agents-resources) | [Aturan dengan `workspace:developer`](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#run-terraform-from-a-pipeline). Tidak ada cakupan lain yang berfungsi. | Dengan cakupan default, seperti yang dijelaskan di [Menjalankan Terraform di terminal](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#run-terraform-at-a-terminal).<br />`--scope org:admin` menggantikannya. | Ya | Tidak |
-| [Resource organisasi](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior#organization-resources): workspace, anggota workspace, kunci eksternal, tujuan OpenTelemetry, dan data source pengguna organisasi | [Aturan dengan `org:admin`](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#organization-credentials) | [`--scope org:admin`](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#organization-credentials) | Tidak | Ya |
+| [Resource organisasi](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior#organization-resources): workspace, anggota workspace, kunci eksternal, tujuan OpenTelemetry, dan data source pengguna organisasi | [Aturan dengan `org:admin`](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#organization-credentials) | [`--scope org:admin`](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#organization-credentials) | Tidak | Ya, kecuali untuk perubahan pada tujuan OpenTelemetry. |
 | [Resource organisasi](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior#organization-resources): akun layanan, akun layanan workspace, issuer federasi, aturan federasi, dan workspace aturan federasi | [Aturan dengan `org:admin`](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#organization-credentials) | [`--scope org:admin`](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#organization-credentials) | Tidak | Tidak. Endpoint ini memerlukan token `org:admin`. |
 
 Dalam tabel ini, token dari [variabel lingkungan federasi](https://platform.claude.com/docs/id/manage-claude/wif-reference#environment-variables) dihitung sebagai profil federasi. Token di `ANTHROPIC_AUTH_TOKEN` atau `auth_token` milik blok dihitung sebagai kredensial asal token tersebut.
@@ -126,7 +126,7 @@ Jika Terraform sudah mengelola salah satu resource tersebut, Terraform tidak dap
 
 Untuk memperbaiki error tersebut, berikan kredensial dengan `org:admin` kepada blok provider yang mengelola resource tersebut, lalu jalankan perintah lagi. Pengguna atau akun layanan milik kredensial tersebut memerlukan peran admin organisasi. Untuk petunjuknya, lihat [Kredensial organisasi](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#organization-credentials).
 
-[Kunci pribadi atau kunci akun layanan](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) dengan cakupan organisasi tidak dapat mengelola resource Managed Agents melalui provider. Kunci tersebut juga tidak dapat mengelola akun layanan, akun layanan workspace, atau resource federasi. Untuk mengelola workspace, anggota workspace, kunci eksternal, dan tujuan OpenTelemetry, pengguna atau akun layanannya memerlukan peran admin organisasi.
+[Kunci pribadi atau kunci akun layanan](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) dengan cakupan organisasi tidak dapat mengelola resource Managed Agents melalui provider. Kunci tersebut juga tidak dapat mengelola akun layanan, akun layanan workspace, atau resource federasi. Untuk mengelola workspace, anggota workspace, dan kunci eksternal, pengguna atau akun layanannya memerlukan peran admin organisasi. Kunci tersebut dapat membaca tujuan OpenTelemetry, tetapi tidak dapat membuat, mengubah, atau menghancurkannya. Jika apply mencabut kredensial yang digunakan tujuan di platform observabilitas Anda, kunci tersebut tidak dapat memberikan kredensial baru kepada tujuan. Ekspor tujuan tersebut kemudian akan berhenti.
 
 ## Resource di setiap platform cloud
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/workspaces/add
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 69888c8308b6b7bfa786ae3d48795d994424b33a9053cdfc253769c624351638
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 591c66c8d0b79ee16e70b219a4a6ab7bdd75d432801a090e88f5b67dec16117c
 ---
 
 ---
@@ -137,7 +137,11 @@ rejected.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

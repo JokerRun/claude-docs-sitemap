@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/create
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: ef151e3e24e93752ab0c91d01370c805b600448cd2a403956b345fdbf2633487
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 28cbde1a5a721f96ff03e4de22f37f56ab0a20e116b5ac226165d64b97ffdda2
 ---
 
 ---
@@ -145,7 +145,11 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -197,7 +201,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
 ## Body parameters (form-data)
 
-- `files: array of file`
+- `"files[]": array of file`
 
   The version's files: one part per file, the part's filename being the file's path within the Plugin (for example `skills/review-pr/SKILL.md`), or a single `.zip` or `.plugin` archive holding them all. On the wire each part is named `files[]`, and a part named plain `files` is not read; with cURL, `-F 'files[]=@SKILL.md;filename=skills/review-pr/SKILL.md'`. The files must include the manifest, `.claude-plugin/plugin.json`.
 

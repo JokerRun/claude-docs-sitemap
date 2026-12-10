@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 63081e266e8ea64d2ff8aa7289772dc507d3eca557a35ea3cb3eb3f7b65d55ec
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 4058f353d6e55b6669d3b1c12cbc9c020f87982eb2657e754652e55987e76de5
 ---
 
 ---
@@ -13,7 +13,7 @@ description: Kirimkan tautan Verification Portal kepada pelanggan akhir agar pro
 
 Anthropic menjalankan program yang memberikan akses lebih luas kepada organisasi yang disetujui. Misalnya, [Cyber Verification Program](https://support.claude.com/en/articles/14604842) memungkinkan tim keamanan yang telah diverifikasi untuk bekerja dengan “cyber safeguards” (perlindungan siber) yang dilonggarkan. “End customer” (pelanggan akhir) dapat menggunakan program melalui platform Anda jika organisasi mereka sendiri telah disetujui. Anda membuat “enrollment link” (tautan pendaftaran) untuk “user profile” (profil pengguna) mereka dan memberikan tautan itu kepada mereka. Mereka kemudian menautkan profil pengguna tersebut ke organisasi Anthropic milik mereka sendiri di Verification Portal, tempat organisasi mengajukan permohonan ke program. Di beberapa platform cloud, Anda juga harus [menautkan akun cloud Anda](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal#link-an-aws-account-or-google-cloud-project).
 
-[Profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles) memberi tahu Anthropic untuk pelanggan akhir mana setiap permintaan API ditujukan. Anda mengirimkan ID profil pengguna tersebut pada setiap permintaan yang Anda buat untuk pelanggan akhir tersebut. Profil pengguna harus sudah ada sebelum Anda dapat membuat tautan untuknya. Untuk membuatnya, lihat [Membuat profil pengguna dan mengatribusikan permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests).
+[Profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles) memungkinkan Anthropic membedakan lalu lintas setiap pelanggan akhir dari lalu lintas Anda sendiri dan dari lalu lintas pelanggan akhir Anda yang lain. Dengan demikian, pembatasan atau pemblokiran dapat diterapkan pada satu profil pengguna. Anda mengirimkan ID profil pengguna pada setiap permintaan yang Anda buat untuk pelanggan akhirnya. Profil pengguna harus sudah ada sebelum Anda dapat membuat tautan untuknya. Untuk membuatnya, lihat [Membuat profil pengguna dan mengatribusikan permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests).
 
 Anda dapat melewati pembuatan tautan pendaftaran jika tidak ada pelanggan akhir Anda yang memerlukan program Anthropic melalui platform Anda. Anda juga dapat melewatinya jika pembuatan tautan pendaftaran tidak diaktifkan untuk organisasi Anda.
 
@@ -201,10 +201,14 @@ Pelanggan akhir dapat melihat profil pengguna yang ditautkan di bawah **Linked a
 
 ## Menautkan akun AWS atau proyek Google Cloud
 
-Jika Anda mengirimkan ID profil pengguna ke Claude Models on Google Cloud (Google managed) atau Amazon Bedrock, Anda juga harus menautkan akun cloud Anda. Di kedua platform ini, [program yang berlaku untuk sebuah profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal#after-the-end-customer-links-the-profile) hanya berlaku pada permintaan dari akun AWS atau proyek Google Cloud yang tertaut. Apa yang Anda tautkan bergantung pada platform:
+Jika Anda mengirimkan ID profil pengguna ke Claude Models on Google Cloud (Google managed) atau Amazon Bedrock, Anda juga harus menautkan akun cloud Anda. Jika sebuah akun atau proyek tidak ditautkan, Anthropic tidak dapat mengaitkan ID profil pengguna pada permintaan dari akun atau proyek tersebut dengan profil pengguna Anda. [Program yang berlaku untuk sebuah profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal#after-the-end-customer-links-the-profile) tidak berlaku pada permintaan tersebut. Apa yang Anda tautkan bergantung pada platform:
 
 * **Claude Models on Google Cloud (Google managed):** Tautkan setiap proyek Google Cloud yang mengirimkan permintaan dengan ID profil pengguna ke platform ini. Anda tidak perlu menautkan proyek yang hanya Anda gunakan untuk penggunaan Anda sendiri.
 * **Amazon Bedrock:** Tautkan setiap akun AWS yang mengirimkan permintaan dengan ID profil pengguna ke platform ini. Anda tidak perlu menautkan akun yang hanya Anda gunakan untuk penggunaan Anda sendiri.
+
+<Warning>
+  Anda tidak dapat membatalkan sendiri penautan akun atau proyek, jadi pilih organisasi dengan cermat sebelum Anda menautkan apa pun ke organisasi tersebut.
+</Warning>
 
 Menautkan akun atau proyek terdiri dari langkah-langkah berikut:
 

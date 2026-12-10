@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/archive
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 98451c4aebf32480aed108915a193ae20d566c74b6f67f888bd470e24997d9ce
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 81ce375ca7371f8cc10ec49c50dc2ee45eeaed70189b63c61d841e8a33c11beb
 ---
 
 ---
@@ -130,7 +130,11 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

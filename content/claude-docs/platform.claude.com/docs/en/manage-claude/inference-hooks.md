@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/inference-hooks
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 6e86eaec27f14e5d3e7f61d30359d7cde21aa883829317b417967d0b65ab5c8e
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: be4a290ab63cbfc5c649c9a7b608460061dee26b78d92aa80ca698b07505b116
 ---
 
 ---
@@ -138,6 +138,7 @@ These calls and their results stay in the conversation, so the next `prompt` eve
 
 Some features that Anthropic runs for your organization make model calls of their own. Your organization sees the results of those calls but not their transcripts. These calls aren’t governed requests and aren’t sent to your endpoint. They include the following:
 
+* **Claude Approvals (beta).** [Claude Approvals](https://code.claude.com/docs/en/approvals) makes model calls to evaluate your GitHub pull requests, including runs of the [custom classifiers](https://code.claude.com/docs/en/approvals-classifiers) that your repositories define. The pull request content, classifier prompts, and tool calls in these calls aren’t sent to your endpoint.
 * **Claude Security scans (beta).** [Claude Security](https://claude.com/product/claude-security) runs hosted scans on your connected repositories. A session a user opens to fix a finding, and the Claude Security plugin in Claude Code, are governed.
 * **Code Review (research preview).** [Code Review](https://code.claude.com/docs/en/code-review) runs reviews on your GitHub pull requests. A review a user runs locally in Claude Code with `/code-review` is governed.
 * **Smart reports.** Anthropic makes model calls to build your organization’s [smart reports](https://support.claude.com/en/articles/16893491-get-started-with-smart-reports). What a user types or uploads when creating a report is governed.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/create
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: e90405519df7e8794729fec09864bc5fe8c60015d5b9a1645f5e92560cc9fdab
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 2fced78e8238f88785b931f3a0ca1c0e9bea511d396a2b953815c335f4dc6907
 ---
 
 ---
@@ -122,7 +122,11 @@ Create Workspace
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 
@@ -427,6 +431,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `approval_required` (HTTP status 400)
 
   Turning human review off needs Anthropic's approval for the organization, and the organization doesn't have it. Contact Anthropic support to request approval.
+
+- `baa_confirmation_required` (HTTP status 400)
+
+  The organization has a Business Associate Agreement (BAA), which does not cover Enterprise Frontier Safeguards, so the request changed nothing. Make the change in the Claude Console and confirm that no protected health information (PHI) will be sent to the Workspace.
 
 - `external_key_validation_failed` (HTTP status 400)
 

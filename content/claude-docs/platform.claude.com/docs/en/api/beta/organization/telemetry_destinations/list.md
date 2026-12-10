@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/list
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 04c4ec5d4d1937469475504017f6bd70fe367f9947f0c058e66cde5c53410ac3
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 86395761de00cae19a9df972c8f7f4cbf1b1582a0b4033e014f72594008ff26a
 ---
 
 ---
@@ -30,7 +30,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   Opaque cursor from a previous response's `next_page`. Leave it out to get the first page.
 
-- `workspace_ids: optional array of string`
+- `"workspace_ids[]": optional array of string`
 
   Return only the destinations that cover at least one of these workspaces (`wrkspc_...`).
 
@@ -142,7 +142,11 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

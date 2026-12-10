@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/chats/files/download
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: dfeb7914dd4a626fef6975bc5e47f270e98e24dcae7bf8f665e2f0c9d3406010
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 5920c5f4adb85a832b09a29aecc4b997dd749c0958d061eb1969bedcba48b772
 ---
 
 ---
@@ -15,6 +15,11 @@ url: https://platform.claude.com/docs/en/api/compliance/apps/chats/files/downloa
 **GET** `/v1/compliance/apps/chats/files/{claude_file_id}/content`
 
 Downloads the binary content of a file referenced in chat messages.
+
+An image file created on or after December 15, 2026 (UTC) downloads as the original
+file, in its own format, with any embedded metadata such as location or Content
+Credentials. An older image file, or one whose original is unavailable, usually
+downloads as a JPEG copy, which may be resized and has no such metadata.
 
 ## Path parameters
 

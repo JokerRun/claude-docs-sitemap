@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/session-operations
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: afcca1978e9624e0a2fbe8b14c2d81d05f4e1c3215dd475bb7a10c0e927b0254
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 8ac21bd25903292d51ad67702d245291316039c1a5aadde1066a5d573d7ebc87
 ---
 
 ---
@@ -64,6 +64,8 @@ Anda dapat memperbarui `agent.tools` (csharp, go: `Agent.Tools`) dan `agent.mcp_
 Hanya `tools` (csharp, go: `Tools`) dan `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`) milik agen yang dapat berubah setelah sesi dibuat. Untuk menjalankan sesi dengan nilai `model` (csharp, go: `Model`), `system` (csharp, go: `System`; ruby: `system_`), atau `skills` (csharp, go: `Skills`) yang berbeda dari milik agen, gunakan [override konfigurasi agen](https://platform.claude.com/docs/id/managed-agents/sessions#override-agent-configuration-for-a-session) saat Anda membuat sesi. Konfigurasi model agen, termasuk penyematan [`inference_geo`](https://platform.claude.com/docs/id/manage-claude/data-residency)-nya, juga tidak dapat berubah di tengah sesi: tetapkan penyematan saat Anda menyimpan agen, atau tetapkan atau hapus penyematan untuk satu sesi dengan override `model` (csharp, go: `Model`) saat Anda membuatnya. Field `system` (csharp, go: `System`; ruby: `system_`) yang dikonfigurasi pada agen bersifat tetap selama masa hidup sesi. Pada model yang mendukungnya, Anda tetap dapat menambahkan panduan tingkat sistem di tengah sesi dengan mengirimkan [event `system.message`](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#send-system-messages).
 
 Semantik pembaruan `tools` (csharp, go: `Tools`) atau `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`) adalah penggantian penuh: array yang diberikan menjadi nilai baru. Untuk mempertahankan entri yang ada, lakukan `GET` pada sesi, ubah array-nya, lalu `POST` kembali.
+
+Sesi dengan alat asinkron dapat tetap berstatus `running` sementara agen hanya menunggu. Jika Anda menginterupsinya untuk memperbarui agen, Anda mengakhiri pekerjaan yang sedang ditunggu oleh agen. Lihat [cara kerja interupsi dengan alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools-manage#interrupt-the-agent).
 
 Sesi harus berstatus `idle` untuk memperbarui agen. Untuk memperbarui agen saat sesi sedang berjalan, kirimkan [event `user.interrupt`](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#interrupt-the-agent) secara tersendiri dan tunggu hingga sesi menjadi `idle`. Jika sebuah [eksekusi workflow](https://platform.claude.com/docs/id/managed-agents/workflow-runs#while-a-run-is-open) terbuka, baik sedang berjalan maupun dijeda, pembaruan akan mengembalikan kesalahan 400, bahkan ketika sesi berstatus `idle`. Interupsi tidak mengakhiri eksekusi, sehingga pembaruan tetap gagal setelah Anda menginterupsi sesi. Kirimkan `user.message` yang [meminta agen untuk menghentikan eksekusinya](https://platform.claude.com/docs/id/managed-agents/workflow-runs#interrupt-a-session-with-runs-open), atau tunggu hingga setiap eksekusi berakhir.
 

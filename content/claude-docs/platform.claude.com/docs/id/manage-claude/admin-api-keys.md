@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/admin-api-keys
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 9e0cf96f02d9ac337b0be256b552b86bb3ab58daee309d54e3640a2778064227
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 6bac784c83c8389501fc823c0f284396cc179205a4b156681d68e5610da2930a
 ---
 
 ---
@@ -83,6 +83,8 @@ Kunci Admin API Console mengelola organisasi Claude Console tempat kunci tersebu
 | [Claude Code Analytics API](https://platform.claude.com/docs/id/manage-claude/claude-code-analytics-api) | Melaporkan produktivitas Claude Code |
 | [Activity Feed Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) | Membaca peristiwa aktivitas di seluruh organisasi |
 
+Kunci Admin API Console juga dapat membaca dan mengganti allowlist IP melalui endpoint yang masih dalam tahap beta. Lihat [Mengelola allowlist IP dengan Admin API](https://platform.claude.com/docs/id/manage-claude/ip-allowlist-api).
+
 Kunci yang Anda buat selama [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda juga menjangkau API tersebut.
 
 ## Mendapatkan token akses dengan scope `org:admin`
@@ -107,7 +109,7 @@ Anda memerlukan versi terbaru CLI `ant`. Untuk memeriksa versi Anda, bandingkan 
     Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
     ```bash
-    VERSION=2.17.0
+    VERSION=2.18.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;

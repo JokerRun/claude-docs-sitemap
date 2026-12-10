@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: c6e42bbde29357d13dba310a933f10783d24eb3ceddfb425c3af51849c6a9d01
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: d567068fc4360a62c580ccf519afda0fd1d13c150aef1cafa1065c7c86db50b9
 ---
 
 ---
@@ -723,6 +723,12 @@ Tindakan menyimpan akan menonaktifkan Anthropic Human Review, yang [dapat memaka
 Lampirkan bucket Anda ke setiap workspace yang seharusnya menggunakannya. Melampirkan memberi tahu Anthropic untuk menyimpan data keselamatan tersegel workspace tersebut di bucket Anda.
 
 Jika workspace menggunakan [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary), lakukan langkah ini di Claude Console sebagai gantinya, seperti yang dijelaskan di [Aktifkan EFS untuk workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace).
+
+<Where cloud="claude" label="Claude Platform">
+
+Beberapa organisasi yang sudah memiliki akses ke EFS harus mengaktifkannya di Claude Console. Hal ini berlaku jika organisasi Anda memiliki pengaturan Legacy ZDR sekaligus “Business Associate Agreement” (Perjanjian Rekanan Bisnis), atau BAA. Setiap kali mengaktifkannya, Anda [mencentang kotak centang tentang informasi kesehatan yang dilindungi](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). Untuk workspace pada kartu **Anthropic managed**, permintaan pemasangan mengembalikan kode kesalahan `baa_confirmation_required` dan tidak mengubah apa pun.
+
+</Where>
 
 <Warning>
   Sebelum Anda mengirim permintaan ini, pastikan kunci atau token Anda milik organisasi yang workspace-nya akan menggunakan bucket ini. Permintaan attach pertama yang berhasil [mengikat bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#before-you-begin), namanya, kunci KMS-nya, dan peran IAM-nya ke organisasi tersebut. Anggap hal ini permanen.
@@ -1870,6 +1876,18 @@ Setelah bucket Anda lulus pengujian, pilih bucket tersebut untuk setiap workspac
 <Where method="api" label="Admin API">
 
 Setelah bucket Anda diaktifkan, lampirkan bucket tersebut ke setiap workspace yang seharusnya menggunakannya. Jika sebuah workspace menggunakan [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary), lakukan langkah ini di Claude Console sebagai gantinya, seperti yang dijelaskan di [Aktifkan EFS untuk workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace).
+
+<Where cloud="claude" label="Claude Platform">
+
+Beberapa organisasi yang sudah memiliki akses ke EFS harus mengaktifkannya di Claude Console. Hal ini berlaku jika organisasi Anda memiliki pengaturan Legacy ZDR sekaligus “Business Associate Agreement” (Perjanjian Rekanan Bisnis), atau BAA. Setiap kali mengaktifkannya, Anda [mencentang kotak centang tentang informasi kesehatan yang dilindungi](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). Untuk workspace pada kartu **Anthropic managed**, permintaan pemasangan mengembalikan kode kesalahan `baa_confirmation_required` dan tidak mengubah apa pun.
+
+</Where>
+
+<Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">
+
+Beberapa organisasi yang sudah memiliki akses ke EFS harus mengaktifkannya di Claude Console. Hal ini berlaku jika organisasi Anda memiliki pengaturan Legacy ZDR sekaligus “Business Associate Agreement” (Perjanjian Rekanan Bisnis), atau BAA. Setiap kali mengaktifkannya, Anda [mencentang kotak centang tentang informasi kesehatan yang dilindungi](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). Untuk workspace pada kartu **Anthropic managed**, permintaan pemasangan mengembalikan kode kesalahan `baa_confirmation_required` dan tidak mengubah apa pun.
+
+</Where>
 
 </Where>
 

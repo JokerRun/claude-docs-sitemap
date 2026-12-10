@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/overview
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 2be2605566d591d1c8428edcfccaad2779138a93ab4072bf16f715096c386252
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 58b231c4782dfdab5334e5463a43d73ad214df1813512ebc949b9ef162938f0c
 ---
 
 ---
@@ -90,6 +90,7 @@ Fitur-fitur Claude Platform yang berfungsi di seluruh API-nya. Halaman setiap fi
 | Fitur | Deskripsi |
 | :---- | :---- |
 | [Apple Foundation Models](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/apple-foundation-models) | Paket Swift yang menyediakan Claude sebagai model bahasa dalam framework Foundation Models milik Apple. |
+| [Alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools) | Jawab panggilan alat yang lambat dengan segera, biarkan Claude terus bekerja, dan kirim hasil alat saat sudah siap. |
 | [Alat bash](https://platform.claude.com/docs/id/agents-and-tools/tool-use/bash-tool) | Memungkinkan Claude meminta perintah shell, yang dijalankan dalam sesi bash yang mempertahankan state-nya di antara perintah. |
 | [Alat eksekusi kode](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool) | Memungkinkan Claude menjalankan kode Python dan Bash dalam kontainer sandbox. |
 | [Pengeditan konteks](https://platform.claude.com/docs/id/build-with-claude/context-editing) | Menghapus konten tertentu, seperti hasil alat lama atau blok pemikiran lama, dari riwayat percakapan seiring bertambahnya riwayat. |
@@ -117,6 +118,7 @@ Fitur-fitur Claude Platform yang berfungsi di seluruh API-nya. Halaman setiap fi
 | :---- | :---- |
 | [Konfigurasi agen](https://platform.claude.com/docs/id/managed-agents/agent-setup) | Konfigurasi model, prompt sistem, alat, server MCP, dan skill yang dapat digunakan ulang dan berversi, yang dijalankan oleh sesi. |
 | [Toolset agen](https://platform.claude.com/docs/id/managed-agents/tools) | Kumpulan alat bawaan (bash, read, write, edit, glob, grep, web fetch, dan pencarian web) yang digunakan agen di sandbox-nya. |
+| [Alat asinkron di Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/async-tools) | Memungkinkan agen terus bekerja dan merespons pesan Anda selama panggilan alatnya berjalan. |
 | [Sandbox cloud](https://platform.claude.com/docs/id/managed-agents/environments) | Kontainer Linux terisolasi pada infrastruktur yang dikelola Anthropic tempat alat dan kode sesi dijalankan. |
 | [Pembuat agen Console](https://platform.claude.com/docs/id/managed-agents/onboarding) | Antarmuka visual di Claude Console untuk membuat, mengonfigurasi, dan menguji agen. |
 | [Dreams](https://platform.claude.com/docs/id/managed-agents/dreams) | Job yang membaca memory store dan transkrip sesi sebelumnya, lalu menulis memory store baru yang telah ditata ulang. |
@@ -127,7 +129,7 @@ Fitur-fitur Claude Platform yang berfungsi di seluruh API-nya. Halaman setiap fi
 | ↳ [Alur kerja dinamis](https://platform.claude.com/docs/id/managed-agents/workflow-runs) | Program yang ditulis agen untuk menjalankan banyak agen di latar belakang dan menggabungkan hasilnya. |
 | ↳ [Thread sesi](https://platform.claude.com/docs/id/managed-agents/session-threads) | Thread tempat setiap agen dalam sesi multiagen bekerja, yang dapat Anda daftar, stream, interupsi, dan arsipkan. |
 | [Outcome](https://platform.claude.com/docs/id/managed-agents/define-outcomes) | Hasil target untuk sesi, dengan rubrik yang digunakan oleh penilai terpisah untuk memeriksa pekerjaan agen hingga target tercapai. |
-| [Kebijakan izin](https://platform.claude.com/docs/id/managed-agents/permission-policies) | Pengaturan yang mengontrol apakah alat bawaan agen dan alat MCP berjalan otomatis, menunggu persetujuan Anda, atau diperiksa oleh server pada setiap panggilan. |
+| [Kebijakan izin](https://platform.claude.com/docs/id/managed-agents/permission-policies) | Pengaturan yang mengontrol apakah setiap panggilan ke alat bawaan, alat MCP, dan alat kustom agen diizinkan, menunggu persetujuan Anda, atau diperiksa oleh server. |
 | [Deployment terjadwal](https://platform.claude.com/docs/id/managed-agents/scheduled-deployments) | Menjalankan agen berdasarkan jadwal cron, sehingga agen memulai sesi dengan sendirinya. |
 | [Claude Managed Agents yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted) | Seluruh layanan Managed Agents pada infrastruktur Anda sendiri: Anda yang meng-host API, loop agen, penyimpanan, dan sandbox. |
 | [Sandbox yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes) | Sandbox pada infrastruktur Anda sendiri yang menjalankan panggilan alat agen, sementara Claude tetap berjalan di sisi Anthropic. |
@@ -135,5 +137,5 @@ Fitur-fitur Claude Platform yang berfungsi di seluruh API-nya. Halaman setiap fi
 | ↳ [Worker self-hosted siap pakai](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-workers) | Worker di CLI `ant` serta SDK Python, TypeScript, dan Go yang mengklaim sesi dari environment yang di-host sendiri dan menjalankan panggilan alatnya. |
 | [Penampil sesi](https://platform.claude.com/docs/id/managed-agents/session-observability) | Penampil sesi di Claude Console dan total penggunaan per sesi, untuk melihat apa yang dilakukan agen dan apa yang digunakannya. |
 | [Vault](https://platform.claude.com/docs/id/managed-agents/vaults) | Penyimpanan kredensial per pengguna untuk layanan pihak ketiga yang Anda daftarkan sekali dan rujuk berdasarkan ID saat membuat sesi. |
-| ↳ [Workload authorization grants](https://platform.claude.com/docs/id/managed-agents/workload-authorization-grants) | Short-lived signed grants that let an agent call an OAuth-protected MCP server as itself, with no secret for you to store. |
+| ↳ [Workload authorization grants](https://platform.claude.com/docs/id/managed-agents/workload-authorization-grants) | Grant bertanda tangan berumur pendek yang memungkinkan agen memanggil server MCP yang dilindungi OAuth atas nama dirinya sendiri, tanpa secret yang perlu Anda simpan. |
 | [Webhook](https://platform.claude.com/docs/id/managed-agents/webhooks) | Notifikasi ke endpoint HTTPS Anda saat terjadi peristiwa pada sumber daya Managed Agents Anda, seperti perubahan status sesi. |

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/code
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: abbf3acf30231c25ab6bfa673f55e00bf117ba6b2ba0adb2b6dd967c9baf538e
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 25800f9253e3a060966480802b1116b3c6e4e9dc0aa2bb8496bff0fa4d681ab6
 ---
 
 ---
@@ -39,7 +39,7 @@ returned.
 
   default: 20, minimum: 1, maximum: 100
 
-- `organization_ids: optional array of string`
+- `"organization_ids[]": optional array of string`
 
   Filter by organization IDs (accepts `org_...` or organization UUID, up to 500). Enumerate IDs via `GET /v1/compliance/organizations`.
 
@@ -75,7 +75,7 @@ returned.
 
     format: date-time
 
-- `user_ids: optional array of string`
+- `"user_ids[]": optional array of string`
 
   Filter by owner user IDs (up to 200). Enumerate IDs via `GET /v1/compliance/organizations/{org_uuid}/users`.
 

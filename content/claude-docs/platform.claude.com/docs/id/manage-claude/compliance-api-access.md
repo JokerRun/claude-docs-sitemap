@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-api-access
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 5fdcc704ed929cbbc43850144f9cbc6c886311f4eba551c683fe2098140594eb
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 89133842a237e40abb232e354099d90d15073944241bef24be04721a7329cce5
 ---
 
 ---
@@ -98,7 +98,7 @@ Menerima ketentuan EFS dan Enterprise Data Controls akan mengaktifkan Compliance
     | `delete:compliance_user_data` | Menghapus chat, file, proyek, dan artefak kode pengguna. |
     | `read:compliance_org_data` | Membaca metadata organisasi (nama, jenis, peran, dan grup) serta pengaturan efektif yang berlaku untuk organisasi di bawah organisasi induk. Juga membaca [Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference) milik organisasi: hasil saat ini dari sebagian besar kontrol keamanannya, beserta atestasi yang ditampilkan dalam respons. Daftar pengguna dan keanggotaan grup memerlukan `read:compliance_user_data`. |
 
-    Dengan Plugins API, `read:compliance_org_data` juga membaca inventaris plugin dan marketplace plugin organisasi Anda melalui Admin API, termasuk plugin pribadi anggota beserta file-filenya. Inventaris tersebut mengidentifikasi anggota: inventaris memuat ID pengguna setiap anggota yang memiliki atau membuat plugin, atau yang menerima plugin yang dibagikan secara individual, serta alamat email pembuat plugin selama mereka masih menjadi anggota; lihat [Membaca plugin dan marketplace plugin](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#read-plugins-and-plugin-marketplaces).
+    Melalui Admin API, `read:compliance_org_data` juga membaca plugin dan marketplace plugin organisasi Anda, termasuk plugin pribadi anggota beserta file-filenya. Scope ini juga membaca konektor organisasi Anda dan permintaan konektor dari anggota (dalam beta). Pembacaan ini mengidentifikasi anggota: pembacaan tersebut memuat ID pengguna, dan sebagian memuat nama dan alamat email. Lihat [Membaca plugin dan marketplace plugin](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#read-plugins-and-plugin-marketplaces) dan [Membaca konektor dan permintaan konektor](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#read-connectors-and-connector-requests).
 
     Pilih kumpulan scope terkecil yang dibutuhkan integrasi Anda:
 

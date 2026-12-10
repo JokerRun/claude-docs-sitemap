@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates/retrieve
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: f585a2e7c966979bcde496b3b2fbf0cf4a559cec9d6b4f0c2a37bf4148d0ba72
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 68c539c75dd0a710563f03aa73e3982ea347d059ee226c01c2652710069f8993
 ---
 
 ---
@@ -136,7 +136,11 @@ Retrieve a single certificate registered on a tunnel by ID.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

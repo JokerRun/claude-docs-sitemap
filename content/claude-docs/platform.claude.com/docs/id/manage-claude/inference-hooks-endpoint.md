@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: dee46718cdac533316a69c028215ee56a2e77dacabc26f161067cf7289198ea6
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: acc0ff93eb3a2d5cc2a67f26d6af729a550e8d270bd5ed8a51ec857059b3e288
 ---
 
 ---
@@ -244,6 +244,8 @@ Transkrip adalah percakapan hingga panggilan model saat ini. Isinya meliputi tek
 Teks dokumen dapat tiba dalam blok `attachment`, `text`, atau `tool_result`, jadi periksa ketiganya. Untuk konten yang tidak dikirim, lihat [Keterbatasan Inference hooks saat ini](https://platform.claude.com/docs/id/manage-claude/inference-hooks#current-limitations).
 
 Giliran yang seluruh bloknya dikecualikan akan dihilangkan sepenuhnya. Karena itu, jangan berasumsi bahwa giliran user dan assistant selalu bergantian secara ketat.
+
+Dengan [alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools), sebuah aplikasi dapat langsung menjawab panggilan alat dan mengirimkan output alat setelah percakapan melanjutkan dari panggilan tersebut. Masing-masing tiba sebagai blok `tool_result`, sehingga beberapa blok dapat memiliki `tool_use_id` yang sama. API dapat menambahkan teks singkat untuk Claude ke transkrip (lihat [Teks yang ditambahkan API](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async#text-that-the-api-adds)). Contohnya adalah header dalam hasil dan prefiks pada setiap baris output yang terlambat. Aturan yang bergantung pada awal baris atau yang mencakup beberapa baris dapat melewatkan output tersebut. Lakukan pencocokan di dalam satu baris jika memungkinkan.
 
 Transkrip dikirim tanpa dipotong, sehingga percakapan panjang dengan lampiran besar menghasilkan body permintaan yang besar. Dalam praktiknya, “context window” (jendela konteks) model menjaga body di bawah sekitar 10 MB, tetapi protokol mengizinkan hingga 64 MiB. Beberapa default umum jauh lebih kecil, termasuk nginx `client_max_body_size` sebesar 1 MB dan Express `express.json()` sebesar 100 kB, dan body yang ditolak dihitung sebagai kegagalan webhook, sehingga dengan penanganan kegagalan **Izinkan permintaan**, prompt yang terlalu besar akan mencapai model tanpa diperiksa.
 

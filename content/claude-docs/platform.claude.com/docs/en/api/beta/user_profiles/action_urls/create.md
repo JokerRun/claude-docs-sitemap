@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/action_urls/create
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: fb2382e1bba6e34d704309db017b212d511d5fd3077436e775f31ab170ddd947
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: c0c3cd1e4b4647660dd6dd1907297b4231ef8c291ac4bf3fe9d62931689e1b18
 ---
 
 ---
@@ -130,7 +130,11 @@ See [Send an end customer a link to the Verification Portal](https://platform.cl
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

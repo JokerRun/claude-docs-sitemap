@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/resources/update
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 9b63e113e9f9ef04ada0417ddf3846adb619c40a47b363eefee4db851ecf76ad
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 73f532169daa1551b97dd33d8f146efa0faaced8cf7a800289d9f421b5bc101b
 ---
 
 ---
@@ -128,7 +128,11 @@ Update Session Resource
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

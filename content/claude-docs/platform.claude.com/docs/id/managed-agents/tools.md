@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/tools
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 4e763904a3b4260e85dbc30040c5ee13dcfde171c2e7b835c41c1f014da93dc1
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 621d622cad4271974fee5e75a1cee209cc9653ba712bf5cd318b1bc4e691b260
 ---
 
 ---
@@ -65,6 +65,8 @@ Toolset agen mencakup alat-alat berikut. Semuanya diaktifkan secara default saat
 | Pencarian web | `web_search` | Mencari informasi di web |
 
 Ketika output alat melebihi 100.000 karakter (sekitar 25.000 token), output tersebut secara otomatis ditulis ke sebuah file di [sandbox](https://platform.claude.com/docs/id/managed-agents/environments). Model menerima pratinjau terpotong beserta path file dan dapat membaca konten lengkapnya dari sana.
+
+Dalam sesi dengan [alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools), agen memanggil alat-alatnya dari skrip, dan beberapa skrip dapat menggunakan shell. Lihat [Perintah shell](https://platform.claude.com/docs/id/managed-agents/async-tools-rules#shell-commands).
 
 ## Mengonfigurasi toolset
 
@@ -572,6 +574,8 @@ Contoh berikut membuat agen dengan satu alat kustom, `get_weather`, dan tanpa al
 Nama alat kustom baru tidak boleh diawali dengan `mcp__` atau `ant__`, atau sama dengan nama alat agen bawaan. Permintaan yang melanggar aturan ini mengembalikan error 400. Namun, alat kustom yang sudah ada mungkin diawali dengan `ant__`. Agen yang memiliki alat semacam itu hanya menerima pembaruan jika pembaruan tersebut mengirim `tools` (csharp, go: `Tools`) tanpa nama tersebut, jadi ganti nama atau hapus alat tersebut pada pembaruan Anda berikutnya. Sesi baru ditolak dengan error 400 jika alat semacam itu ada pada agennya (setelah [penimpaan](https://platform.claude.com/docs/id/managed-agents/sessions#override-agent-configuration-for-a-session) apa pun), pada agen dalam daftar `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) dari `subagents` (csharp, go: `Subagents`), atau pada agen dalam daftar `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) dari `workflows` (csharp, go: `Workflows`). Sesi yang sudah ada tidak terpengaruh.
 
 Agen memanggil alat kustomnya selama sesi. Untuk menerima panggilan dan mengembalikan hasil, lihat [Menjawab panggilan alat yang menjeda sesi](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#handling-custom-tool-calls).
+
+Agar server memeriksa setiap panggilan ke alat kustom, tetapkan `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`)-nya ke `{"type": "auto"}` dan [jalankan hanya panggilan yang diizinkan](https://platform.claude.com/docs/id/managed-agents/permission-policies#act-on-the-outcome-of-each-call).
 
 Untuk sesi yang berjalan di sandbox self-hosted, environment worker dapat [melayani alat kustom dari sandbox](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-custom-tools). Ini dapat mencakup alat yang membungkus server MCP di dalam jaringan Anda.
 

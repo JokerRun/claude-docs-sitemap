@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/workspaces/update
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: d7fc52d60a267f23af07313de4faf42769c036f2fb647a2e33c68749b5d62de9
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 8e4a05caa5652d311b09ea09243af850b0ea5a3dca84f431b442f1cb5e15d044
 ---
 
 ---
@@ -195,6 +195,10 @@ Update Workspace
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=http).
 
 Each code below is the value of `error.details.error_code` in the response body.
+
+- `baa_confirmation_required` (HTTP status 400)
+
+  The organization has a Business Associate Agreement (BAA), which does not cover Enterprise Frontier Safeguards, so the request changed nothing. Make the change in the Claude Console and confirm that no protected health information (PHI) will be sent to the Workspace.
 
 - `external_key_validation_failed` (HTTP status 400)
 

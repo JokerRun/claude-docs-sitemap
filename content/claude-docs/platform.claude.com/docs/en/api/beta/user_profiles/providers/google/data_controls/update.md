@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/providers/google/data_controls/update
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: d97fe3d9d2b0990762eac56acaaa1b37403c41ac2721686dd7cec1e4a13df42f
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 50ab3281b601c2f5017df50cf04149521802893af83c7f7e18d59c6f2a7b7e53
 ---
 
 ---
@@ -128,7 +128,11 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

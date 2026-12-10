@@ -1,14 +1,14 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/permission-policies
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 3c9b94484e0076af7b9d0efd863c513755a719fdf31eabb5462618977a76a237
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 586c46adba8c9ed422b11445c0c637c873c4f845873a139421646bc63eebacc1
 ---
 
 ---
 title: Kebijakan izin
 url: https://platform.claude.com/docs/id/managed-agents/permission-policies
-description: Kendalikan kapan alat agen dan MCP dijalankan.
+description: Kendalikan panggilan alat agen, MCP, dan kustom mana yang dapat dijalankan.
 featureMetadata:
   topic:
     title: Managed Agents
@@ -46,25 +46,27 @@ featureMetadata:
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
 
-“Permission policies” (kebijakan izin) berlaku untuk alat yang dieksekusi server: toolset agen bawaan dan toolset MCP. Sebuah kebijakan menentukan apakah panggilan sebuah alat berjalan secara otomatis, menunggu persetujuan Anda, atau diteruskan ke server, yang mengevaluasi setiap panggilan. Alat kustom dijalankan di aplikasi Anda, di bawah kendali Anda, sehingga kebijakan izin tidak berlaku untuk alat kustom.
+“Permission policies” (kebijakan izin) mengontrol panggilan alat mana yang dapat dijalankan di seluruh toolset agen, toolset MCP, dan alat kustom. Aplikasi Anda menjalankan alat kustom sendiri, jadi periksa hasil setiap panggilan sebelum Anda menjalankannya.
 
 Di Amazon Bedrock, sebagian dari apa yang dijelaskan di halaman ini bekerja secara berbeda: lihat [Claude Managed Agents untuk Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock).
 
 ## Jenis kebijakan izin
 
+Gunakan `auto` untuk sebagian besar alat. Pada Claude Managed Agents yang di-hosting oleh Anthropic, pemeriksaannya tidak dikenai biaya.
+
 | Kebijakan | Perilaku |
 | ----- | ----- |
-| `always_allow` | Alat dieksekusi secara otomatis tanpa konfirmasi. |
-| `always_ask` | Sesi dijeda dan menunggu persetujuan Anda sebelum alat dieksekusi. Lihat [Menanggapi permintaan konfirmasi](https://platform.claude.com/docs/id/managed-agents/permission-policies#respond-to-confirmation-requests) untuk alur event-nya. |
-| `auto` | Server mengevaluasi setiap panggilan, lalu menjalankannya, menolaknya, atau menjeda untuk meminta persetujuan Anda. Lihat [Biarkan server mengevaluasi setiap panggilan dengan `auto`](https://platform.claude.com/docs/id/managed-agents/permission-policies#let-the-server-evaluate-each-call-with-auto). |
+| `auto` | Server menentukan apakah akan mengizinkan panggilan, menolaknya, atau menanyakannya kepada Anda. |
+| `always_ask` | Setiap panggilan menunggu persetujuan Anda. |
+| `always_allow` | Panggilan dijalankan tanpa pemeriksaan. |
 
-Setiap jenis toolset memiliki default-nya sendiri: toolset agen default-nya `always_allow`, dan toolset MCP default-nya `always_ask`.
+Di API, toolset agen dan alat kustom default-nya `always_allow`, dan toolset MCP default-nya `always_ask`.
 
 Kebijakan izin mengontrol kapan alat yang diaktifkan berjalan. Untuk menghapus alat dari agen sepenuhnya, nonaktifkan alat tersebut. Lihat [Menonaktifkan alat tertentu](https://platform.claude.com/docs/id/managed-agents/tools#disabling-specific-tools).
 
 ## Menetapkan kebijakan untuk toolset
 
-Anda menetapkan kebijakan izin dalam konfigurasi `tools` (csharp, go: `Tools`) agen saat Anda membuat agen, dan Anda dapat mengubahnya nanti dengan [memperbarui agen](https://platform.claude.com/docs/id/managed-agents/agent-setup#update-an-agent). Sesi yang sedang berjalan mempertahankan konfigurasi toolset yang digunakan saat sesi tersebut dibuat. Pembaruan berlaku untuk sesi yang dibuat setelahnya.
+Anda menetapkan kebijakan izin dalam konfigurasi `tools` (csharp, go: `Tools`) agen saat Anda membuat agen, dan Anda dapat mengubahnya nanti dengan [memperbarui agen](https://platform.claude.com/docs/id/managed-agents/agent-setup#update-an-agent). Sesi yang sedang berjalan mempertahankan konfigurasi toolset yang digunakan saat sesi tersebut dibuat. Pembaruan berlaku untuk sesi yang dibuat setelahnya. Untuk mengubah kebijakan sesi yang sudah ada, [perbarui alat sesi tersebut](https://platform.claude.com/docs/id/managed-agents/session-operations#updating-the-agent-configuration).
 
 ### Izin toolset agen
 
@@ -728,11 +730,11 @@ Teruskan konfigurasi `tools` (csharp, go: `Tools`) ini saat Anda membuat agen. T
 
 Dengan kebijakan izin `auto`, server mengevaluasi setiap panggilan sebelum dijalankan. Evaluasi mempertimbangkan konteks seperti alat, input panggilan, panggilan-panggilan agen sebelumnya, dan niat Anda, yaitu apa yang telah Anda minta. Akibatnya, server dapat memperlakukan dua panggilan ke alat yang sama secara berbeda. Setiap panggilan memiliki salah satu dari tiga hasil:
 
-* **Panggilan dijalankan.** Ketika server menentukan bahwa panggilan aman, alat berjalan seperti di bawah `always_allow`.
-* **Panggilan ditolak.** Ketika server mengevaluasi panggilan sebagai berisiko tinggi, alat tidak dijalankan. Agen menerima hasil alat berupa error dengan konten `Permission to use {tool_name} has been denied.` dan `is_error: true`. Sesi tetap berjalan, dan klien Anda tidak dapat menimpa penolakan tersebut.
-* **Panggilan dijeda untuk meminta persetujuan Anda.** Ketika server tidak mencapai keputusan, sesi dijeda seperti di bawah `always_ask`. Lihat [Menanggapi permintaan konfirmasi](https://platform.claude.com/docs/id/managed-agents/permission-policies#respond-to-confirmation-requests).
+* **Panggilan diizinkan.** Ketika server menentukan bahwa panggilan aman, server mengizinkan panggilan tersebut seperti di bawah `always_allow`.
+* **Panggilan ditolak.** Ketika server mengevaluasi panggilan sebagai berisiko tinggi, server menolak panggilan tersebut. Agen menerima hasil alat berupa error dengan konten `Permission to use {tool_name} has been denied.` dan `is_error` (java, php: `isError`; csharp, go: `IsError`) diatur ke `true`. Sesi tetap berjalan, dan klien Anda tidak dapat menimpa penolakan tersebut.
+* **Panggilan dijeda untuk meminta persetujuan Anda.** Ketika server tidak mencapai keputusan, panggilan menunggu seperti di bawah `always_ask`. Lihat [Merespons permintaan konfirmasi](https://platform.claude.com/docs/id/managed-agents/permission-policies#respond-to-confirmation-requests).
 
-Untuk mengaktifkan `auto`, atur `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) ke `{"type": "auto"}`. Pengaturan ini ditempatkan di dua tempat yang sama dengan kebijakan lainnya: [`default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`)](https://platform.claude.com/docs/id/managed-agents/permission-policies#set-a-policy-for-a-toolset) sebuah toolset untuk seluruh toolset, atau [entri `configs` (csharp, go: `Configs`)](https://platform.claude.com/docs/id/managed-agents/permission-policies#override-an-individual-tool-policy) untuk satu alat. Toolset agen dan toolset MCP sama-sama menerimanya. Tidak ada toolset yang menggunakan `auto` secara default.
+Untuk mengaktifkan `auto`, atur `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) ke `{"type": "auto"}`. Pengaturan ini ditempatkan di tempat yang sama dengan kebijakan lainnya: [`default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`) sebuah toolset](https://platform.claude.com/docs/id/managed-agents/permission-policies#set-a-policy-for-a-toolset) untuk seluruh toolset atau [entri `configs` (csharp, go: `Configs`)](https://platform.claude.com/docs/id/managed-agents/permission-policies#override-an-individual-tool-policy) untuk satu alat. Toolset agen dan toolset MCP sama-sama menerimanya. Alat kustom menerimanya dalam definisinya: lihat [Alat kustom](https://platform.claude.com/docs/id/managed-agents/permission-policies#custom-tools). Tidak ada toolset yang menggunakan `auto` secara default di API.
 
 Contoh berikut menetapkan `auto` sebagai default untuk toolset agen dan untuk toolset MCP `github`, serta menimpa `bash` menjadi `always_ask`:
 
@@ -1084,13 +1086,18 @@ Contoh berikut menetapkan `auto` sebagai default untuk toolset agen dan untuk to
 
 Apa yang Anda kirim dalam event `user.message` dihitung sebagai niat Anda, dan hal itu dapat membuat server mengizinkan panggilan yang tanpa itu akan ditolak. Server tidak membaca niat dari hasil alat, halaman web yang diambil, respons server MCP, atau pesan antar [thread sesi](https://platform.claude.com/docs/id/managed-agents/session-threads#tool-permissions-and-custom-tools). Server mengevaluasi beberapa panggilan sebagai berisiko tinggi terlepas dari siapa yang meminta. Jika Anda meneruskan input pengguna akhir yang tidak tepercaya dalam event `user.message`, server juga membaca input tersebut sebagai niat Anda, dan input itu dapat membuat sebuah panggilan diizinkan. Konfigurasikan `always_ask` pada alat yang tidak akan Anda biarkan dijalankan oleh pengguna akhir tersebut tanpa peninjauan.
 
+Jika event `user.message` menetapkan suatu syarat untuk sebuah panggilan, hasil alat tetap dapat dihitung sebagai bukti bahwa syarat tersebut terpenuhi. Hasil yang tidak benar dapat membuat server mengizinkan panggilan tersebut.
+
 <Warning>
-  `auto` bukanlah titik pemeriksaan manusia. Jika server menentukan bahwa sebuah panggilan aman, panggilan tersebut berjalan sebelum ada yang melihatnya, dan efeknya mungkin tidak dapat dibatalkan. Jika seseorang harus meninjau panggilan sebuah alat sebelum dijalankan, konfigurasikan `always_ask` pada alat tersebut.
+  `auto` bukanlah titik pemeriksaan manusia. Tidak ada orang yang meninjau panggilan yang diizinkan server, dan efeknya mungkin tidak dapat dibatalkan. Jika seseorang harus meninjau panggilan sebuah alat sebelum dijalankan, konfigurasikan `always_ask` pada alat tersebut. Lihat [Setujui tindakan berisiko](https://platform.claude.com/docs/id/managed-agents/secure-deployment#approve-risky-actions).
 </Warning>
 
 ## Melihat bagaimana setiap panggilan dievaluasi
 
-Di bawah kebijakan izin apa pun, setiap event `agent.tool_use` dan `agent.mcp_tool_use` membawa `evaluated_permission`, yaitu hasil pemeriksaan izin panggilan tersebut: `"allow"`, `"ask"`, atau `"deny"`. Sebagian besar event juga membawa objek `evaluation` yang `type`-nya menyebutkan kebijakan yang menghasilkan hasil tersebut. Di bawah `auto`, objek tersebut juga mencatat keputusan server, ditambah `reason_code` ketika hasilnya adalah `ask` atau `deny`.
+Di bawah kebijakan izin apa pun, setiap event `agent.tool_use`, `agent.mcp_tool_use`, dan `agent.custom_tool_use` mencatat pemeriksaan izin panggilan tersebut dalam dua field:
+
+* **`evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`):** Hasilnya, yaitu `"allow"`, `"ask"`, atau `"deny"`.
+* **`evaluation` (csharp, go: `Evaluation`):** Objek yang `type` (csharp, go: `Type`)-nya menyebutkan kebijakan yang menghasilkan hasil tersebut. Di bawah `auto`, objek ini juga mencatat keputusan server, ditambah `reason_code` (java, php: `reasonCode`; csharp, go: `ReasonCode`) ketika hasilnya adalah `ask` atau `deny`.
 
 Misalnya, ketika `bash` berada di bawah `auto` dan server mengevaluasi suatu panggilan sebagai berisiko tinggi, panggilan yang ditolak muncul di aliran event sebagai berikut:
 
@@ -1118,26 +1125,30 @@ Objek `evaluation` mengambil salah satu bentuk dalam tabel berikut.
 
 | `evaluation` | `evaluated_permission` tingkat atas | Arti |
 | ----- | ----- | ----- |
-| `{"type": "always_allow"}` | `"allow"` | Kebijakan yang berlaku adalah `always_allow`, sehingga panggilan dijalankan. |
+| `{"type": "always_allow"}` | `"allow"` | Kebijakan yang berlaku adalah `always_allow`, sehingga kebijakan tersebut mengizinkan panggilan. |
 | `{"type": "always_ask"}` | `"ask"` | Kebijakan yang berlaku adalah `always_ask`, sehingga panggilan dijeda untuk meminta persetujuan Anda. |
-| `{"type": "auto", "evaluated_permission": {"type": "allow"}}` | `"allow"` | Di bawah `auto`, server menentukan bahwa panggilan tersebut aman, dan panggilan dijalankan. |
+| `{"type": "auto", "evaluated_permission": {"type": "allow"}}` | `"allow"` | Di bawah `auto`, server mengizinkan panggilan tersebut. |
 | `{"type": "auto", "evaluated_permission": {"type": "ask", "reason_code": "indeterminate"}}` | `"ask"` | Di bawah `auto`, server tidak mencapai keputusan, sehingga panggilan dijeda untuk meminta persetujuan Anda. |
 | `{"type": "auto", "evaluated_permission": {"type": "deny", "reason_code": "high_risk"}}` | `"deny"` | Di bawah `auto`, server mengevaluasi panggilan sebagai berisiko tinggi dan menolaknya. |
+| `{"type": "auto", "evaluated_permission": {"type": "deny", "reason_code": "indeterminate"}}` | `"deny"` | Di bawah `auto`, server menolak panggilan tanpa keputusan, misalnya ketika organisasi kehabisan kredit atau mencapai batas pengeluaran. |
 
 Ketika `evaluation.type` adalah `"auto"`, `evaluated_permission.type` yang bersarang di dalamnya mengulang `evaluated_permission` tingkat atas milik event, sehingga Anda dapat membaca hasilnya dari salah satu field tersebut. `reason_code` adalah nilai yang dapat digunakan klien Anda untuk percabangan logika dan disimpan dalam catatan audit, bukan teks untuk ditampilkan kepada pengguna akhir.
 
-`evaluation` tidak ada dalam dua kasus. Ketika agen menyebutkan alat yang tidak diaktifkan dalam sesi, server menolak panggilan tanpa mengevaluasi kebijakan: event membawa `evaluated_permission: "deny"` dan tanpa `evaluation`. Event yang dicatat sebelum `evaluation` diperkenalkan juga tidak menyertakannya: baca event tersebut sebagai `always_allow` ketika `evaluated_permission` adalah `"allow"` dan sebagai `always_ask` ketika nilainya `"ask"`.
+`evaluation` tidak ada dalam dua kasus. Ketika agen menyebutkan alat yang tidak diaktifkan dalam sesi, server menolak panggilan tanpa mengevaluasi kebijakan: event membawa `evaluated_permission: "deny"` dan tanpa `evaluation`. Event yang dicatat sebelum `evaluation` diperkenalkan juga tidak menyertakannya: baca event tersebut sebagai `always_allow` ketika `evaluated_permission` adalah `"allow"` dan sebagai `always_ask` ketika nilainya `"ask"`. Dalam sesi dengan alat asinkron, lihat [Cara skrip berjalan](https://platform.claude.com/docs/id/managed-agents/async-tools-rules#how-scripts-run) untuk mengetahui panggilan mana ke alat yang tidak diaktifkan yang memiliki event.
 
-Tulis klien Anda agar dapat menoleransi `evaluation.type` atau `reason_code` yang tidak dikenalinya. Event `agent.custom_tool_use` tidak membawa kedua field tersebut, karena kebijakan izin tidak mengatur [alat kustom](https://platform.claude.com/docs/id/managed-agents/permission-policies#custom-tools).
+Di [Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock#permission-policy-defaults) dan [Claude Managed Agents yang di-hosting sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences#features-that-behave-differently), event `agent.custom_tool_use` memiliki `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) hanya jika salah satu alat kustom agen menetapkan `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`).
+
+Tulis klien Anda agar dapat menoleransi `type` (csharp, go: `Type`) dalam `evaluation` (csharp, go: `Evaluation`) atau `reason_code` (java, php: `reasonCode`; csharp, go: `ReasonCode`) yang tidak dikenalinya.
 
 ## Merespons permintaan konfirmasi
 
 Panggilan alat dievaluasi menjadi `ask` di bawah kebijakan `always_ask`, atau di bawah `auto` ketika server tidak mencapai keputusan. Ketika hal itu terjadi:
 
-1. Sesi memancarkan event `agent.tool_use` atau `agent.mcp_tool_use`.
-2. Sesi dijeda dengan event `session.status_idle` yang `stop_reason.type`-nya adalah `requires_action`. ID event yang memblokir ada dalam array `stop_reason.event_ids`. Sesi menunggu respons tanpa batas waktu. Panggilan dari thread sebuah [eksekusi workflow](https://platform.claude.com/docs/id/managed-agents/workflow-runs#while-a-run-is-open) mencapai klien Anda di aliran utama. Selama ada hal lain dalam sesi yang sedang bekerja, sesi dapat tetap `running` dan tidak mengirim `session.status_idle`, jadi tanggapi event penggunaan alat itu sendiri. Panggilan hanya menunggu hingga eksekusi selesai dengan thread tersebut atau eksekusi berakhir. Sebuah interupsi mungkin membuatnya tetap menunggu, jadi izinkan atau tolak sendiri.
-3. Kirim event `user.tool_confirmation` untuk setiap event yang memblokir, dengan meneruskan ID event dalam parameter `tool_use_id` (java: `toolUseId`; php: `toolUseID`; csharp, go: `ToolUseID`). Atur `result` (csharp, go: `Result`) ke `"allow"` atau `"deny"`. Gunakan `deny_message` (java, php: `denyMessage`; csharp, go: `DenyMessage`) untuk menjelaskan penolakan. Anda dapat mengirim beberapa konfirmasi dalam satu permintaan `events`.
-4. Setelah semua event yang memblokir diselesaikan, sesi kembali ke `running`. Alat yang diizinkan dijalankan. Alat yang ditolak tidak dijalankan, dan agen menerima hasil alat yang menyatakan bahwa panggilan ditolak, termasuk `deny_message` (java, php: `denyMessage`; csharp, go: `DenyMessage`) Anda.
+1. Sesi memancarkan event `agent.tool_use`, `agent.mcp_tool_use`, atau `agent.custom_tool_use`.
+2. Kirim `user.tool_confirmation` untuk setiap panggilan yang `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`)-nya adalah `"ask"`, dengan meneruskan ID event dalam parameter `tool_use_id` (java: `toolUseId`; php: `toolUseID`; csharp, go: `ToolUseID`). Atur `result` (csharp, go: `Result`) ke `"allow"` atau `"deny"`. Gunakan `deny_message` (java, php: `denyMessage`; csharp, go: `DenyMessage`) untuk menjelaskan penolakan. Anda dapat mengirim beberapa konfirmasi dalam satu permintaan `events`.
+3. Alat yang diizinkan dijalankan, dan aplikasi Anda menjalankan alat kustom yang diizinkan serta mengirimkan hasilnya. Alat yang ditolak tidak dijalankan, dan agen menerima hasil alat yang menyatakan bahwa panggilan ditolak, termasuk `deny_message` (java, php: `denyMessage`; csharp, go: `DenyMessage`) Anda. Setelah Anda menyelesaikan semua panggilan yang memblokir, sesi berlanjut.
+
+Jika sebuah panggilan masih menunggu ketika sesi tidak memiliki hal lain untuk dikerjakan, sesi memancarkan event `session.status_idle` yang `stop_reason.type`-nya adalah `requires_action`. `stop_reason.event_ids`-nya mencantumkan panggilan yang masih menunggu Anda, termasuk panggilan alat kustom yang memerlukan [hasil alat kustom](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#return-a-custom-tool-result).
 
 Misalnya, panggilan `bash` yang dijeda di bawah kebijakan `always_ask` muncul di stream sebagai berikut:
 
@@ -1161,7 +1172,9 @@ Jika Anda mengirim `user.tool_confirmation` untuk event yang `evaluated_permissi
 
 Untuk menjawab secara interaktif, gunakan `ant beta:sessions connect`, yang menampilkan panggilan yang sedang menunggu dan mengirim event ini ketika Anda mengizinkan atau menolaknya. Lihat [Menghubungkan ke sesi Managed Agents dari terminal Anda](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/sessions-connect#follow-and-steer-the-session).
 
-Dalam contoh berikut, ID event penggunaan alat berasal dari array `stop_reason.event_ids` pada event `session.status_idle`. Pelajari lebih lanjut tentang [menerima event](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#stream-events) di panduan Aliran event sesi, atau [berlangganan webhook](https://platform.claude.com/docs/id/managed-agents/webhooks) untuk mendapatkan notifikasi ketika sesi dijeda untuk menunggu input.
+Dalam sesi dengan alat asinkron, pekerjaan lain agen dapat berlanjut selama sebuah panggilan menunggu konfirmasi. Panggilan yang Anda izinkan dapat dimulai selagi panggilan sebelumnya masih menunggu. Event `session.status_idle` mungkin tidak pernah datang. Ketika event penggunaan alat milik panggilan tersebut tiba, jawab panggilan tersebut dengan ID event itu. Lihat [cara kerja persetujuan dengan alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools-safety#approvals-hold-one-call).
+
+Dalam contoh berikut, ID event penggunaan alat berasal dari array `stop_reason.event_ids` pada event `session.status_idle` untuk panggilan yang `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`)-nya adalah `ask`. Pelajari lebih lanjut tentang [menerima event](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#stream-events) di panduan Aliran event sesi, atau [berlangganan webhook](https://platform.claude.com/docs/id/managed-agents/webhooks) untuk mendapatkan notifikasi ketika sesi dijeda untuk menunggu input.
 
 <CodeGroup>
   ```bash cURL
@@ -1412,7 +1425,290 @@ Dalam contoh berikut, ID event penggunaan alat berasal dari array `stop_reason.e
 
 ## Alat kustom
 
-Kebijakan izin tidak berlaku untuk alat kustom. Ketika agen memanggil alat kustom, aplikasi Anda menerima event `agent.custom_tool_use` dan bertanggung jawab untuk menentukan apakah akan menjalankannya sebelum mengirim kembali `user.custom_tool_result`. Lihat [Menjawab panggilan alat yang menjeda sesi](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#answer-tool-calls-that-pause-the-session) untuk alur lengkapnya.
+Sebelum Anda menetapkan kebijakan pada alat kustom, pastikan aplikasi Anda bertindak berdasarkan hasil setiap panggilan. Jika tidak, aplikasi dapat menjalankan panggilan yang ditolak atau panggilan yang sedang menunggu persetujuan. Tool runner dan worker lingkungan versi lama juga dapat menjalankan panggilan yang ditolak, jadi perbarui ke versi SDK terbaru terlebih dahulu.
+
+Untuk menetapkan kebijakan, tambahkan `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) ke [definisi alat kustom](https://platform.claude.com/docs/id/managed-agents/tools#custom-tools). Dengan `auto`, server mengandalkan nama dan deskripsi alat, jadi jelaskan apa yang diubah oleh alat tersebut.
+
+Contoh berikut menetapkan `auto` pada alat yang menambahkan catatan ke tiket dukungan:
+
+<CodeGroup defaultLanguage="CLI">
+  ```bash cURL
+  curl -fsSL https://api.anthropic.com/v1/agents \
+    -H "x-api-key: $ANTHROPIC_API_KEY" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "anthropic-beta: managed-agents-2026-04-01" \
+    -H "content-type: application/json" \
+    -d '{
+      "name": "Support Agent",
+      "model": "claude-opus-5-5",
+      "tools": [
+        {
+          "type": "custom",
+          "name": "add_ticket_note",
+          "description": "Add an internal note to one support ticket and return the note ID.",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "ticket_id": {"type": "string", "description": "The ticket ID"},
+              "note": {"type": "string", "description": "The text of the note"}
+            },
+            "required": ["ticket_id", "note"]
+          },
+          "permission_policy": {"type": "auto"}
+        }
+      ]
+    }'
+  ```
+
+  <CodeGroupItem>
+    ```bash CLI
+    ant apply agent.md
+    ```
+
+    <File filename="agent.md">
+      ```markdown
+      ---
+      name: Support Agent
+      model: claude-opus-5-5
+      tools:
+        - type: custom
+          name: add_ticket_note
+          description: Add an internal note to one support ticket and return the note ID.
+          input_schema:
+            type: object
+            properties:
+              ticket_id:
+                type: string
+                description: The ticket ID
+              note:
+                type: string
+                description: The text of the note
+            required:
+              - ticket_id
+              - note
+          permission_policy:
+            type: auto
+      ---
+      ```
+    </File>
+  </CodeGroupItem>
+
+  ```python Python
+  agent = client.beta.agents.create(
+      name="Support Agent",
+      model="claude-opus-5-5",
+      tools=[
+          {
+              "type": "custom",
+              "name": "add_ticket_note",
+              "description": "Add an internal note to one support ticket and return the note ID.",
+              "input_schema": {
+                  "type": "object",
+                  "properties": {
+                      "ticket_id": {"type": "string", "description": "The ticket ID"},
+                      "note": {"type": "string", "description": "The text of the note"},
+                  },
+                  "required": ["ticket_id", "note"],
+              },
+              "permission_policy": {"type": "auto"},
+          },
+      ],
+  )
+  ```
+
+  ```typescript TypeScript
+  const agent = await client.beta.agents.create({
+    name: "Support Agent",
+    model: "claude-opus-5-5",
+    tools: [
+      {
+        type: "custom",
+        name: "add_ticket_note",
+        description: "Add an internal note to one support ticket and return the note ID.",
+        input_schema: {
+          type: "object",
+          properties: {
+            ticket_id: { type: "string", description: "The ticket ID" },
+            note: { type: "string", description: "The text of the note" }
+          },
+          required: ["ticket_id", "note"]
+        },
+        permission_policy: { type: "auto" }
+      }
+    ]
+  });
+  ```
+
+  ```csharp C#
+  using System.Collections.Generic;
+  using System.Text.Json;
+  using Anthropic.Models.Beta.Agents;
+
+  var agent = await client.Beta.Agents.Create(new()
+  {
+      Name = "Support Agent",
+      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Tools =
+      [
+          new BetaManagedAgentsCustomToolParams
+          {
+              Name = "add_ticket_note",
+              Description = "Add an internal note to one support ticket and return the note ID.",
+              InputSchema = new()
+              {
+                  Properties = new Dictionary<string, JsonElement>
+                  {
+                      ["ticket_id"] = JsonSerializer.SerializeToElement(
+                          new { type = "string", description = "The ticket ID" }
+                      ),
+                      ["note"] = JsonSerializer.SerializeToElement(
+                          new { type = "string", description = "The text of the note" }
+                      ),
+                  },
+                  Required = ["ticket_id", "note"],
+              },
+              PermissionPolicy = new BetaManagedAgentsAutoPolicy(),
+          },
+      ],
+  });
+  ```
+
+  ```go Go
+  agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
+  	Name: "Support Agent",
+  	Model: anthropic.BetaManagedAgentsModelConfigParams{
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  	},
+  	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
+  		OfCustom: &anthropic.BetaManagedAgentsCustomToolParams{
+  			Name:        "add_ticket_note",
+  			Description: "Add an internal note to one support ticket and return the note ID.",
+  			InputSchema: anthropic.BetaManagedAgentsCustomToolInputSchemaParam{
+  				Properties: map[string]any{
+  					"ticket_id": map[string]any{
+  						"type":        "string",
+  						"description": "The ticket ID",
+  					},
+  					"note": map[string]any{
+  						"type":        "string",
+  						"description": "The text of the note",
+  					},
+  				},
+  				Required: []string{"ticket_id", "note"},
+  			},
+  			PermissionPolicy: anthropic.BetaManagedAgentsCustomToolParamsPermissionPolicyUnion{
+  				OfAuto: &anthropic.BetaManagedAgentsAutoPolicyParam{},
+  			},
+  		},
+  	}},
+  })
+  if err != nil {
+  	panic(err)
+  }
+  ```
+
+  ```java Java
+  import com.anthropic.core.JsonValue;
+  import com.anthropic.models.beta.agents.*;
+  import java.util.Map;
+
+  void main() {
+      // ...
+      var agent = client.beta().agents().create(
+          AgentCreateParams.builder()
+              .name("Support Agent")
+              .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+              .addTool(
+                  BetaManagedAgentsCustomToolParams.builder()
+                      .name("add_ticket_note")
+                      .description("Add an internal note to one support ticket and return the note ID.")
+                      .inputSchema(
+                          BetaManagedAgentsCustomToolInputSchema.builder()
+                              .properties(
+                                  BetaManagedAgentsCustomToolInputSchema.Properties.builder()
+                                      .putAdditionalProperty(
+                                          "ticket_id",
+                                          JsonValue.from(Map.of("type", "string", "description", "The ticket ID"))
+                                      )
+                                      .putAdditionalProperty(
+                                          "note",
+                                          JsonValue.from(Map.of("type", "string", "description", "The text of the note"))
+                                      )
+                                      .build()
+                              )
+                              .addRequired("ticket_id")
+                              .addRequired("note")
+                              .build()
+                      )
+                      .permissionPolicy(BetaManagedAgentsAutoPolicy.builder().build())
+                      .build()
+              )
+              .build()
+      );
+  }
+  ```
+
+  ```php PHP
+  use Anthropic\Beta\Agents\BetaManagedAgentsAutoPolicy;
+  use Anthropic\Beta\Agents\BetaManagedAgentsCustomToolInputSchema;
+  use Anthropic\Beta\Agents\BetaManagedAgentsCustomToolParams;
+  use Anthropic\Beta\Agents\BetaManagedAgentsModel;
+
+  $agent = $client->beta->agents->create(
+      name: 'Support Agent',
+      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+      tools: [
+          BetaManagedAgentsCustomToolParams::with(
+              name: 'add_ticket_note',
+              description: 'Add an internal note to one support ticket and return the note ID.',
+              inputSchema: BetaManagedAgentsCustomToolInputSchema::with(
+                  properties: [
+                      'ticket_id' => ['type' => 'string', 'description' => 'The ticket ID'],
+                      'note' => ['type' => 'string', 'description' => 'The text of the note'],
+                  ],
+                  required: ['ticket_id', 'note'],
+              ),
+              permissionPolicy: BetaManagedAgentsAutoPolicy::with(),
+          ),
+      ],
+  );
+  ```
+
+  ```ruby Ruby
+  agent = client.beta.agents.create(
+    name: "Support Agent",
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    tools: [
+      {
+        type: "custom",
+        name: "add_ticket_note",
+        description: "Add an internal note to one support ticket and return the note ID.",
+        input_schema: {
+          type: "object",
+          properties: {
+            ticket_id: { type: "string", description: "The ticket ID" },
+            note: { type: "string", description: "The text of the note" }
+          },
+          required: ["ticket_id", "note"]
+        },
+        permission_policy: { type: "auto" }
+      }
+    ]
+  )
+  ```
+</CodeGroup>
+
+### Bertindak berdasarkan hasil setiap panggilan
+
+Di aplikasi Anda, periksa [nilai `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`)](https://platform.claude.com/docs/id/managed-agents/permission-policies#see-how-each-call-was-evaluated) pada setiap panggilan sebelum Anda menjalankannya:
+
+* **`allow`:** Jalankan alat dan [kirim hasilnya](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#return-a-custom-tool-result).
+* **`ask`:** [Setujui atau tolak panggilan](https://platform.claude.com/docs/id/managed-agents/permission-policies#respond-to-confirmation-requests) terlebih dahulu, dan jalankan hanya jika Anda menyetujuinya.
+* **`deny`:** Lewati panggilan tersebut. Agen menerima hasil alat yang menyatakan bahwa panggilan ditolak.
+
+Lewati panggilan apa pun yang telah ditutup sebelum Anda menjalankannya, misalnya setelah interupsi. Lihat [Mengembalikan hasil alat kustom](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#return-a-custom-tool-result).
+
+Anda dapat menggunakan [tool runner](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-reference#session-tool-runner) di Python SDK 2.16.0, TypeScript SDK 1.16.0, Go SDK 2.17.0, dan versi yang lebih baru untuk menangani logika ini bagi Anda. [Worker lingkungan](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-reference#sdk-helpers) dalam versi tersebut juga menanganinya. Aplikasi Anda tetap mengirimkan konfirmasi untuk panggilan `ask`.
 
 ## Langkah selanjutnya
 

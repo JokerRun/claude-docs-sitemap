@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/workspaces/add
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 2920e994de6b09ca167940bc793ab6444acd35eddc0750d8618bd26c3d39fc0f
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 7fa0ba00ebf8a7e29c2cf72e28b82aa8ab9fdc18832309e7fbec2321b9e22124
 ---
 
 ---
@@ -138,7 +138,11 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

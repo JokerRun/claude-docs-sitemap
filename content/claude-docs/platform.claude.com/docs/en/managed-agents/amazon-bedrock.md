@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/amazon-bedrock
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: df952494edd052dae19a680d35f166f16eab1f924fb0c8f1e6d704dbcd56040c
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 0aa2a3a06032fe1f70b75b28b85f61ae8f433466b414b1b07caae75085e08086
 ---
 
 ---
@@ -134,4 +134,5 @@ On Amazon Bedrock, the agent toolset and MCP toolsets get their own default [per
 * When you read the agent back, the entry shows that policy. If you send those tools back and change only `default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`), the entry keeps that policy. An entry sent again with no policy takes what `default_config` (java, php: `defaultConfig`; csharp, go: `DefaultConfig`) then holds.
 * Under `always_ask`, no call runs without your approval, and under `auto`, a call can wait for it or be denied. A client written for the Claude API, where the agent toolset’s calls don’t pause by default, should handle confirmation requests here: see [Respond to confirmation requests](https://platform.claude.com/docs/en/managed-agents/permission-policies#respond-to-confirmation-requests).
 * Under `auto`, the calls of a tool that an MCP server adds later are evaluated like any others and can run without your approval. If a person must approve a toolset’s calls, set its `default_config.permission_policy` (java, php: `defaultConfig.permissionPolicy`; csharp, go: `DefaultConfig.PermissionPolicy`) to `always_ask`. Set `always_ask` too on each `configs` (csharp, go: `Configs`) entry that shows another policy when you read the agent back, because an entry’s own policy overrides its toolset’s.
+* Set a `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) on at least one custom tool. Otherwise, `agent.custom_tool_use` events have no [`evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) field](https://platform.claude.com/docs/en/managed-agents/permission-policies#see-how-each-call-was-evaluated).
 * For agents that you create in the Amazon Bedrock console, see [AWS’s documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html) for the values the console sets.

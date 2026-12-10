@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/models/optimizing-for-cost-and-intelligence
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 9d946f2f5e81dd69f536da130fffc6d24fe436426ee666e3702a29153608d9c0
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 15a3efd452a0ced4952642b711f7069264967429c9b9be493b9bf80387981076
 ---
 
 ---
@@ -1120,7 +1120,7 @@ Kecuali jika suatu referensi menyatakan lain, pengukuran merupakan eksekusi inte
 
     * **Apa yang diukur:** 134 tugas coding repositori, masing-masing dinilai lulus atau gagal oleh pengujian yang tidak dapat dilihat agen, lima percobaan per tugas di setiap dari tiga eksekusi, 21 hingga 23 Oktober 2026, pada [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) dengan [orkestrasi multiagen](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration) miliknya sendiri (tipe `multiagent_20261001`): satu agen predefined sebagai subagen, dengan agen inline dan alur kerja dinamis sama-sama dinonaktifkan.
     * **Konfigurasi:** Claude Opus 5.5 saja pada `medium`, default-nya, dan pada `low`; serta Claude Opus 5.5 pada `medium` dengan subagen Claude Haiku 5.5 pada `medium`, sekali tanpa prompt tambahan dan sekali dengan prompt delegasi 113 kata sebagai prompt sistem orchestrator. Konfigurasi kelima, dengan prompt yang lebih panjang, tidak dilaporkan. Evaluasi tidak menetapkan opsi thinking, sehingga thinking berjalan pada default-nya: aktif, dengan model memilih kapan harus berpikir.
-    * **Alat:** Setiap agen menggunakan dua alat kustom, sebuah shell dan sebuah editor file yang dijalankan evaluasi di sandbox milik masing-masing percobaan, sebagai pengganti alat bawaan platform. Sebagai bagian dari pengaturan keamanan evaluasi, panggilan alat tersebut melewati pemeriksaan tambahan. Dalam pengaturan yang terdokumentasi, [kebijakan izin tidak berlaku untuk alat kustom](https://platform.claude.com/docs/id/managed-agents/permission-policies#custom-tools).
+    * **Alat:** Setiap agen menggunakan dua alat kustom sebagai pengganti alat bawaan platform: sebuah shell dan sebuah editor file. Evaluasi menjalankan keduanya di sandbox milik masing-masing percobaan. Sebagai bagian dari pengaturan keamanan evaluasi, panggilan alat tersebut melewati pemeriksaan tambahan.
     * **Hasil:** Percobaan yang lulus dan biaya per percobaan adalah 72,1% dan $4,78 USD untuk Claude Opus 5.5 saja pada `medium`; 68,8% dan $3,35 USD dengan subagen dan tanpa prompt tambahan; 67,9% dan $3,27 USD dengan subagen dan prompt; serta 63,0% dan $1,84 USD untuk Claude Opus 5.5 saja pada `low`.
     * **Dibandingkan dengan Claude Opus 5.5 saja pada `medium`:** Dengan prompt, biaya 32% lebih rendah (interval 95% 29% hingga 35%) dan 4,2 poin persentase lebih sedikit yang lulus (1,3 hingga 7,1). Tanpa prompt tambahan, 30% lebih rendah (27% hingga 33%) dan 3,3 lebih sedikit (0,8 hingga 5,8). Claude Opus 5.5 saja pada `low`, 62% lebih rendah (59% hingga 64%) dan 9,1 lebih sedikit (5,0 hingga 13,3), perbandingan yang ditambahkan setelah eksekusi. Perbedaan dipasangkan per tugas dalam setiap eksekusi, dan intervalnya adalah interval bootstrap atas 134 tugas.
     * **Dibandingkan dengan effort yang lebih rendah:** Mengirim sebagian tugas ke `low` dan sisanya ke `medium` menghasilkan garis lurus di antara kedua hasil tersebut, sebuah perhitungan dan bukan eksekusi. Pada biayanya sendiri, konfigurasi dengan subagen lulus, dengan prompt, 0,5 poin persentase lebih banyak daripada garis tersebut (2,3 lebih sedikit hingga 3,2 lebih banyak) dan, tanpa prompt tambahan, 1,1 lebih banyak (1,2 lebih sedikit hingga 3,3 lebih banyak): tidak di atas maupun di bawahnya. Biaya per percobaan yang lulus adalah $6,63 USD untuk Claude Opus 5.5 saja pada `medium`, $4,86 USD dengan subagen dan tanpa prompt tambahan, $4,81 USD dengan prompt, dan $2,92 USD pada `low`.

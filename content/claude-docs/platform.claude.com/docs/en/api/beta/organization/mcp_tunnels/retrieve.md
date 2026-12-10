@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/retrieve
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 6992820cef2b3f405d26f1f2e2e617f94248c63789987ae0a2f1e1b4c824860f
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 900f31aa67e49bcc841401e61872991fceff7cd6fbcd9a3ccc46c1b00550a066
 ---
 
 ---
@@ -132,7 +132,11 @@ Retrieve a single tunnel in the caller's organization by ID.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

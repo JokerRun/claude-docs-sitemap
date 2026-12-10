@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 493bd4dbeda239deb2c46fdcb9e6e155a6e2eba20a5e9e62fd090b4173b702d9
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: af545891cfa7fd36f2c111e148b29cffd9e6276684b3c3c6a5f05f97b2c0d5ef
 ---
 
 ---
@@ -138,6 +138,7 @@ Panggilan-panggilan ini beserta hasilnya tetap berada dalam percakapan, sehingga
 
 Beberapa fitur yang dijalankan Anthropic untuk organisasi Anda melakukan pemanggilan model sendiri. Organisasi Anda melihat hasil pemanggilan tersebut tetapi tidak melihat transkripnya. Pemanggilan ini bukan permintaan yang diatur dan tidak dikirim ke endpoint Anda. Fitur-fitur tersebut meliputi:
 
+* **Claude Approvals (beta).** [Claude Approvals](https://code.claude.com/docs/en/approvals) melakukan pemanggilan model untuk mengevaluasi pull request GitHub Anda, termasuk menjalankan [pengklasifikasi khusus](https://code.claude.com/docs/en/approvals-classifiers) yang didefinisikan oleh repositori Anda. Konten pull request, prompt pengklasifikasi, dan panggilan alat dalam pemanggilan ini tidak dikirim ke endpoint Anda.
 * **Pemindaian Claude Security (beta).** [Claude Security](https://claude.com/product/claude-security) menjalankan pemindaian yang di-host pada repositori Anda yang terhubung. Sesi yang dibuka pengguna untuk memperbaiki temuan, serta plugin Claude Security di Claude Code, termasuk yang diatur.
 * **Code Review (pratinjau riset).** [Code Review](https://code.claude.com/docs/en/code-review) menjalankan tinjauan pada pull request GitHub Anda. Tinjauan yang dijalankan pengguna secara lokal di Claude Code dengan `/code-review` termasuk yang diatur.
 * **Laporan pintar.** Anthropic melakukan pemanggilan model untuk membangun [laporan pintar](https://support.claude.com/en/articles/16893491-get-started-with-smart-reports) organisasi Anda. Apa yang diketik atau diunggah pengguna saat membuat laporan termasuk yang diatur.

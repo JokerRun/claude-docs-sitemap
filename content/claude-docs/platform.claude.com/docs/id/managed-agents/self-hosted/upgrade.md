@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: f791d67f358d5656b5db0eec6902d310c98545ec318a8d4462d77c58a9ce110c
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 4a2a7de79e976a04a8472efaf21e1f173fe41af174b98120d3c91ce03218e5e8
 ---
 
 ---
@@ -61,7 +61,7 @@ Jika baris kedua mencetak `cma-server`, lanjutkan. Jika perintah mencetak nama l
   </Step>
 
   <Step title="Atur versi baru di file values Anda">
-    Jika sebuah file values mengatur `image.tag`, ubah nilainya ke versi baru.
+    Jika sebuah file values mengatur `image.tag`, ubah nilainya ke versi baru. Jika file tersebut mengatur `image.reference` di chart server atau `image.references` di chart sandbox, arahkan ke image versi baru.
   </Step>
 
   <Step title="Hentikan setiap server, jika peningkatan memerlukannya">
@@ -202,6 +202,8 @@ Misalnya, di Kubernetes, baris yang berisi `has invalid keys` menyebutkan pengat
 
 ## Kembali ke rilis lama
 
+Dengan workload authorization grant, kembali ke rilis lama dapat menghapus kredensial `wag` dan mengembalikan akses yang telah Anda hapus. Ikuti [Jika Anda kembali ke rilis lama](https://platform.claude.com/docs/id/managed-agents/self-hosted/workload-authorization-grants#if-you-roll-back-an-upgrade) sebelum, selama, dan setelah kembali ke rilis lama.
+
 Perintah `kubectl` di bagian ini menggunakan variabel `$server` dari [Meningkatkan di Kubernetes](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#upgrade-on-kubernetes). Sebelum Anda kembali ke rilis lama, periksa [Jika peningkatan gagal](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#if-the-upgrade-fails). Kemudian kembali ke rilis lama sesuai jenis peningkatan:
 
 * **Setelah peningkatan patch:** [Terapkan ulang rilis lama](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#deploy-the-old-release-again). Kedua rilis menggunakan skema yang sama.
@@ -217,17 +219,29 @@ Perintah `kubectl` di bagian ini menggunakan variabel `$server` dari [Meningkatk
 
 ### Menerapkan ulang rilis lama
 
-* **Kubernetes:** Buka direktori teratas arsip lama. Jalankan dua perintah `helm upgrade` dari [Meningkatkan di Kubernetes](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#upgrade-on-kubernetes), dengan file values seperti untuk rilis tersebut. Misalnya, jika Anda menambahkan `earlierNames` untuk peningkatan, hapus kembali. Jalankan perintah kedua hanya jika perintah pertama berhasil.
-* **Docker Compose:** Jalankan `docker compose down` di direktori Compose rilis baru, lalu `docker compose up --build -d` di direktori rilis lama.
+<Tabs>
+  <Tab title="Kubernetes">
+    Di file values sandbox rilis lama, atur `dispatcher.retentionDays` ke `0`, dan biarkan seperti itu sampai rilis baru berjalan lagi. Jika tidak, kembali ke rilis lama dapat menghapus file sesi yang dipertahankan oleh rilis baru.
 
-Jika rilis lama tidak dapat berjalan pada skema yang diubah, log menampilkan `cannot downgrade`:
+    Buka direktori teratas arsip lama. Jalankan dua perintah `helm upgrade` dari [Meningkatkan di Kubernetes](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#upgrade-on-kubernetes), dengan file values seperti untuk rilis tersebut. Misalnya, jika Anda menambahkan `earlierNames` untuk peningkatan, hapus kembali. Jalankan perintah kedua hanya jika perintah pertama berhasil.
 
-* **Kubernetes:** Job migrasi gagal, dan server tetap seperti semula. [Jika peningkatan gagal](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#if-the-upgrade-fails) menjelaskan cara membaca log Job tersebut.
-* **Docker Compose:** Server tidak mulai. Baca log dengan `docker compose logs migrate`.
+    Jika rilis lama tidak dapat berjalan pada skema yang diubah, log menampilkan `cannot downgrade`. Job migrasi gagal, dan server tetap seperti semula. [Jika peningkatan gagal](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#if-the-upgrade-fails) menjelaskan cara membaca log Job tersebut.
+  </Tab>
 
-Di Docker Compose, output `docker compose logs` mungkin justru menampilkan `stored value is encrypted but no encryption key is configured`. Dalam kasus tersebut, `.env` rilis lama tidak memiliki baris `CMA_STORE__CREDENTIALS_ENCRYPTION_KEY`. Salin baris tersebut dari `.env` rilis baru, lalu jalankan `docker compose up --build -d` lagi.
+  <Tab title="Docker Compose">
+    Atur `CMA_SANDBOX_WORKSPACE_KEEP=0` di file `.env` pada direktori Compose kedua rilis, dan biarkan seperti itu sampai rilis baru berjalan lagi. Hapus pengaturan variabel tersebut dari shell Anda. Jika tidak, kembali ke rilis lama dapat menghapus file sesi yang dipertahankan oleh rilis baru.
+
+    Jalankan `docker compose down` di direktori Compose rilis baru, lalu `docker compose up --build -d` di direktori rilis lama.
+
+    Jika rilis lama tidak dapat berjalan pada skema yang diubah, log menampilkan `cannot downgrade`, dan server tidak mulai. Baca log dengan `docker compose logs migrate`.
+
+    Output `docker compose logs` mungkin justru menampilkan `stored value is encrypted but no encryption key is configured`. Dalam kasus tersebut, `.env` rilis lama tidak memiliki baris `CMA_STORE__CREDENTIALS_ENCRYPTION_KEY`. Salin baris tersebut dari `.env` rilis baru, lalu jalankan `docker compose up --build -d` lagi.
+  </Tab>
+</Tabs>
 
 ### Memulihkan cadangan di Kubernetes
+
+Jika permintaan jeda atau penghentian paksa mungkin lebih baru daripada cadangan, bahkan jeda oleh deteksi risiko, baca terlebih dahulu [Mempertahankan jeda melalui pemulihan database](https://platform.claude.com/docs/id/managed-agents/self-hosted/keep-a-pause-through-a-database-restore). Halaman tersebut mengubah urutan langkah-langkah ini.
 
 Server database Anda memerlukan ruang untuk salinan kedua database. Untuk `<role>` dan `<database>`, gunakan nilai `user` dan `dbname` dari `database.url` di `cma-server-values.yaml`.
 
@@ -268,7 +282,7 @@ Server database Anda memerlukan ruang untuk salinan kedua database. Untuk `<role
   </Step>
 
   <Step title="Terapkan rilis lama">
-    Ikuti butir Kubernetes di [Menerapkan ulang rilis lama](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#deploy-the-old-release-again). Perintah pertama juga memulihkan jumlah server. Jika perintah tersebut gagal tetapi `kubectl -n cma-server get pods` menunjukkan bahwa server lama sudah siap, lihat [Jika pemeriksaan kunci gagal](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#if-the-key-check-fails).
+    Ikuti tab Kubernetes di [Menerapkan ulang rilis lama](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#deploy-the-old-release-again). Perintah pertama juga memulihkan jumlah server. Jika perintah tersebut gagal tetapi `kubectl -n cma-server get pods` menunjukkan bahwa server lama sudah siap, lihat [Jika pemeriksaan kunci gagal](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#if-the-key-check-fails).
   </Step>
 
   <Step title="Hapus database yang Anda sisihkan">
@@ -287,6 +301,8 @@ Untuk memastikan penyebabnya, jalankan perintah pertama lagi. Selama perintah me
 Jika log menampilkan baris tersebut, hapus Secret dengan `kubectl -n cma delete secret cma-environment`, lalu jalankan perintah pertama lagi. Perintah tersebut membuat Secret kembali, dengan kunci baru. Kemudian jalankan perintah kedua.
 
 ### Memulihkan cadangan di Docker Compose
+
+Jika permintaan jeda atau penghentian paksa mungkin lebih baru daripada cadangan, bahkan jeda oleh deteksi risiko, baca terlebih dahulu [Mempertahankan jeda melalui pemulihan database](https://platform.claude.com/docs/id/managed-agents/self-hosted/keep-a-pause-through-a-database-restore). Halaman tersebut mengubah urutan langkah-langkah ini.
 
 <Steps>
   <Step title="Jalankan hanya database">
@@ -319,7 +335,9 @@ Jika log menampilkan baris tersebut, hapus Secret dengan `kubectl -n cma delete 
   </Step>
 
   <Step title="Jalankan rilis lama">
-    Jalankan `docker compose up --build -d`.
+    Pertama, atur `CMA_SANDBOX_WORKSPACE_KEEP=0` seperti yang dijelaskan di tab Docker Compose pada [Menerapkan ulang rilis lama](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#deploy-the-old-release-again). Jika tidak, stack menghitung waktu idle sesi sejak cadangan dan dapat menghapus file sesi yang telah berjalan sejak saat itu.
+
+    Kemudian, jalankan `docker compose up --build -d`.
   </Step>
 
   <Step title="Hapus database yang Anda sisihkan">
@@ -367,6 +385,43 @@ Di Kubernetes, periksa bahwa setiap file values sandbox, seperti `cma-values.yam
 Periksa `sandbox.idleTimeout` di file yang sama. Jika sebuah file tidak mengaturnya, pod sebuah sesi akan hilang sekitar 5 menit setelah giliran agen berakhir. Proses yang dibiarkan berjalan oleh agen akan berhenti bersama pod tersebut. Secara default, file di `/workspace` tetap ada. Untuk mempertahankan pod selama 30 menit, tambahkan `idleTimeout: 30m` di bawah `sandbox`.
 
 Periksa file pengaturan untuk `inference.attribution`, dan environment server untuk `CMA_INFERENCE__ATTRIBUTION`. Hapus barisnya jika Anda menemukannya. Rilis tujuan peningkatan Anda tidak memiliki pengaturan tersebut, dan server-nya tidak akan mulai jika salah satunya diatur.
+
+Rilis baru menolak pengaturan berikut. Dengan beberapa di antaranya, migrasi berhasil tetapi server baru tidak dimulai. Sebelum Anda meningkatkan, perbaiki pengaturan tersebut di rilis yang Anda jalankan sekarang:
+
+* **Peran admin:** Server tidak dimulai dengan `default_role: admin`, atau dengan peran `admin` untuk grup `*` atau pola seperti `?*`. Pemanggil yang kehilangan `admin` memerlukan [peran yang lebih rendah](https://platform.claude.com/docs/id/managed-agents/self-hosted/configure#what-each-role-can-do) untuk mempertahankan akses apa pun, dan mereka tidak lagi melihat agen dan sesi yang dibuat oleh orang lain.
+
+* **Penyedia identitas bersama:** Untuk beberapa penyedia yang semua pelanggannya berbagi satu `issuer_url`, seperti Google atau GitHub Actions, server tidak dimulai dengan `default_role` apa pun. Dengan penyedia tersebut, server juga menolak peran apa pun untuk grup `*` atau pola seperti `?*`. Server tidak memeriksa penyedia semacam itu lainnya, jadi hapus juga pengaturan ini untuk penyedia tersebut. Apa yang harus diatur sebagai gantinya bergantung pada penyedia:
+
+  * **Google:** Tokennya tidak membawa grup, jadi atur `groups_claim: sub` dan cantumkan `sub` setiap pemanggil dalam tanda kutip sebagai `group` di bawah `roles`. Jangan mencocokkan pada `email`.
+  * **Penyedia lain:** Lihat bagian tentang single sign-on di [dokumentasi dalam arsip rilis baru](https://platform.claude.com/docs/id/managed-agents/self-hosted#where-to-start).
+
+* **Pengelola rahasia:** Server tidak dimulai dengan koneksi `http://` ke [pengelola rahasia](https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity#secret-manager), bahkan melalui variabel seperti `AWS_ENDPOINT_URL`.
+
+* **Issuer single sign-on:** Server tidak dimulai jika [pengaturan `issuer_url`](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#issuer-entries) diawali dengan `http://`. Ikuti langkah-langkah setelah daftar ini.
+
+* **Kunci API server:** Server tidak dimulai jika kunci masih berupa placeholder `<pick-a-strong-server-api-key>`. Di Docker Compose, simpan terlebih dahulu log dengan `docker compose logs --no-color > incident.log`, karena mulai ulang akan menghapusnya. Ganti kunci dengan output `openssl rand -hex 32`. Mulai ulang semua server secara bersamaan (di Docker Compose, jalankan `docker compose up -d`), lalu berikan kunci baru kepada setiap klien. Siapa pun mungkin telah menggunakan placeholder tersebut, jadi ikuti juga langkah-langkah untuk kunci API server yang bocor di [dokumentasi dalam arsip rilis Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted#where-to-start).
+
+* **Koneksi database lainnya:** Server tidak dimulai jika `store.control_database_url` atau `store.listen_database_url` menjangkau database selain yang ada di `store.database_url`. Arahkan keduanya ke [database yang sama](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#database).
+
+* **String koneksi:** Server dan migrasi menolak URL `postgres://` atau `postgresql://` yang bagian setelah `?`-nya mengubah pengguna, kata sandi, host, port, atau database yang tertulis sebelum bagian itu. Atur masing-masing sekali saja, ke nilai setelah `?`, yaitu nilai yang digunakan.
+
+* **Connection pooler:** Migrasi menolak pooler dalam mode transaksi dan tidak mengubah apa pun. Arahkan `store.migrate_database_url`, atau `migrate.database.url` di chart server, ke database itu sendiri.
+
+Untuk peran dan pengelola rahasia, `CHANGELOG.md` rilis baru menyatakan apa yang harus diubah. Daftar ini tidak lengkap, jadi periksa juga file tersebut untuk pengaturan lain yang ditolak oleh rilis tersebut.
+
+Stack sekali pakai dengan [penyedia sign-in tiruan](https://platform.claude.com/docs/id/managed-agents/self-hosted/quickstart#try-the-console-on-your-server) tetap dimulai dengan `docker-compose.oidc.yml` rilis baru. Untuk issuer `http://` lainnya, lakukan langkah-langkah ini sebelum Anda meningkatkan:
+
+1. Pastikan bahwa penyedia tetap sama dan memberikan kepada setiap pemanggil subjek yang sama seperti sebelumnya, dalam klaim yang disebutkan oleh [pengaturan `subject_claim`](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#issuer-entries). Jika tidak, jangan ikuti langkah-langkah ini, karena langkah-langkah tersebut dapat membuat pemanggil mewarisi apa yang dibuat oleh orang lain. Lihat bagian tentang single sign-on dan identitas agen di [dokumentasi dalam arsip rilis baru](https://platform.claude.com/docs/id/managed-agents/self-hosted#where-to-start).
+2. Tambahkan URL `https://` baru issuer ke setiap aturan yang menyebutkan URL lama. Jika tidak, aturan tersebut berhenti cocok, dan untuk aturan deny, tidak ada yang melaporkan error. Periksa aturan pada [klaim `actor_iss`](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#agent-identity) token agen dan pada `principal.issuer` di [permintaan callback](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider#short-lived-tokens). Periksa juga aturan pada header permintaan yang Anda atur dengan `from: creator_issuer`. Jika Anda menjalankan policy engine Anda sendiri, periksa juga aturan dan pemberian hak aksesnya.
+3. Ubah `issuer_url` bersamaan dengan klaim `iss` yang diterbitkan penyedia Anda, karena server menolak token sampai keduanya cocok. Pertahankan [`name` entri issuer](https://platform.claude.com/docs/id/managed-agents/self-hosted/configure#single-sign-on), atau pemanggil dengan peran `developer` atau `user` akan kehilangan akses ke apa yang mereka buat.
+
+Jika klien membuka aliran event dengan token [single sign-on](https://platform.claude.com/docs/id/managed-agents/self-hosted/configure#single-sign-on), periksa bahwa klien tersebut menyambung ulang dengan token baru dan [mencantumkan event sesi](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#list-past-events). Rilis baru mengakhiri aliran semacam itu satu menit setelah token kedaluwarsa, bahkan di tengah giliran, dan tidak mengirim event apa pun terlebih dahulu. Tidak ada pengaturan server yang mengubah hal itu.
+
+Jika salah satu [skill](https://platform.claude.com/docs/id/managed-agents/skills) Anda ada di lebih dari satu agen dalam sesi multiagen, berikan nilai `version` (csharp, go: `Version`) yang sama pada masing-masing sebelum Anda meningkatkan. Jika tidak, membuat sesi semacam itu mengembalikan error `400` yang diawali dengan `Skill version conflict`. `latest` tidak cocok dengan versi yang dipatok, bahkan yang terbaru. Coordinator mempertahankan versi subagen yang dicantumkannya, jadi setelah Anda memperbarui subagen, masukkan versi barunya ke daftar tersebut.
+
+Jika Anda menggunakan [identitas agen](https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity#agent-identity), periksa aturan setiap penerima sebelum Anda meningkatkan. Di rilis baru, klaim `sub` token diakhiri dengan `/issuers/<tenant>/agent/<agent-id>` alih-alih `/<tenant>/agents/<agent-id>`. Dalam kedua bentuk, `<tenant>` adalah segmen path tepat sebelum `/agents/` di token Anda saat ini, biasanya `default`. Aturan pada satu bentuk tidak cocok dengan bentuk lainnya. Aturan allow kemudian berhenti menerima agen tersebut. Aturan deny berhenti menolaknya, dan tidak ada yang melaporkan error. Pindahkan setiap aturan tersebut ke klaim `agent_id`, yang tidak berubah, atau cocokkan kedua bentuk. Jika penerima memercayai lebih dari satu issuer, cocokkan juga `iss` di setiap aturan.
+
+Token juga mendapatkan klaim `nbf`, 15 detik sebelum `iat`, jadi minta penerima mengukur masa berlakunya dari `iat`. Sampai setiap server menjalankan rilis baru dan Anda menyingkirkan kemungkinan kembali ke rilis lama, pertahankan kedua bentuk di setiap aturan pada `sub` dan jangan wajibkan `nbf`.
 
 Ketika Claude API adalah penyedia inferensi Anda, setiap panggilan model membawa ID sesinya serta ID agen dan environment sesi tersebut setelah peningkatan. Lihat [Apa yang dikirim server ke penyedia inferensinya](https://platform.claude.com/docs/id/managed-agents/self-hosted-data-and-access#what-the-server-sends-to-its-inference-provider).
 

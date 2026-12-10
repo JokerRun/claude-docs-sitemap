@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/users
-fetched_at: 2026-12-06T02:13:35.857937Z
-sha256: bf20acff0306f93731c72fb6c89e7f3e20895507f565b483e80764ef23c88de1
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: ccd862ba5312ce3d24489395d071b4ce095fb2294b50a970aca85ca53603bcff
 ---
 
 ---
@@ -42,7 +42,7 @@ List the organization's members.
 
   default: 20, minimum: 1, maximum: 1000
 
-- `roles: optional array of string`
+- `"roles[]": optional array of string`
 
   Filter to items whose `role` equals one of the supplied values. Repeatable; values are OR'ed together.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/budgets
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 863912e0fc3b835a546f50c3d4002cac6c18f78336ceae55f156ec364dfec327
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 77fb7c0e49ec2c1960d6713fb3a43cedf8e9663d8d081f5ec9cd092c1d83c8e8
 ---
 
 ---
@@ -201,6 +201,8 @@ Sesi yang mencapai anggarannya menjadi idle dengan `stop_reason` (java, php: `st
 Jika ada [eksekusi workflow](https://platform.claude.com/docs/id/managed-agents/workflow-runs#budgets-and-limits) yang terbuka, setiap eksekusi yang belum idle juga mendapatkan event `workflow_run.status_idle`.
 
 Thread yang permintaan terakhirnya sekaligus melewati batas dan menyelesaikan gilirannya melaporkan `end_turn` pada event `session.thread_status_idle` miliknya sendiri, sementara sesi tetap melaporkan `budget_reached`; perlakukan `stop_reason` (java, php: `stopReason`; csharp, go: `StopReason`) tingkat sesi sebagai sinyal bahwa sesi dijeda pada anggarannya.
+
+Dalam sesi dengan [alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools), platform juga memeriksa batas sebelum setiap pemanggilan alat. Pemanggilan baru tidak dijalankan setelah sesi mencapai batas. Pekerjaan yang masih terbuka, termasuk pemanggilan yang Anda izinkan pada batas, dapat menambah biaya daftar hingga berakhir. Event idle dengan `requires_action` dapat muncul sebelum `budget_reached`. Setelah konfirmasi atau hasil alat dari Anda, sesi dapat kembali `running` tanpa permintaan model sebelum menjadi idle dengan `budget_reached`. Lihat [aturan anggaran untuk alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools-features#session-budgets).
 
 ### Event yang diterima pada batas
 

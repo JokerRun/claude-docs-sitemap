@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: e5750bb62dfe09301346252c4d0c74e2fcfd5f7990e1a118f50bb29e399d45bc
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 71466173364f1476187a63f83f2042d0e89b4ef379bed38b6a920e8c0863cab2
 ---
 
 ---
@@ -201,6 +201,7 @@ Dalam pengujian Anthropic pada tugas agentik, teks ini membuat laporan akhir tid
 Claude Fable 5.2 menjalankan classifier keamanan yang dapat menolak permintaan. Permintaan yang ditolak mengembalikan `stop_reason: "refusal"`, dan `stop_details.category` menyebutkan [kategori penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response):
 
 * `cyber`: permintaan dapat memungkinkan bahaya siber, seperti pengembangan malware atau exploit.
+* `cryptanalysis`: permintaan dapat membantu riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang tidak lagi direkomendasikan. Kategori ini juga mencakup riset yang bertujuan memecahkan masalah matematika yang menjadi dasar kriptografi tersebut.
 * `bio`: permintaan dapat memungkinkan bahaya biologis, seperti metode laboratorium yang berbahaya.
 * `frontier_llm`: permintaan dapat membantu pengembangan model AI pesaing.
 * `reasoning_extraction`: permintaan meminta model mereproduksi penalaran internalnya dalam teks respons.
@@ -209,7 +210,7 @@ Claude Fable 5.2 menjalankan classifier keamanan yang dapat menolak permintaan. 
 
 Pekerjaan keamanan siber dan ilmu hayati yang tidak berbahaya juga dapat memicu classifier `cyber` dan `bio`. Jika hal tersebut memblokir pekerjaan sah organisasi Anda, lihat [Cyber Verification Program](https://support.claude.com/en/articles/14604842) dan [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program) dari Anthropic. [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview) menawarkan kemampuan yang sama dengan Claude Fable 5.2 hanya kepada organisasi yang terverifikasi melalui program-program ini.
 
-Pada Claude Fable 5.2 dan Claude Mythos 5.2, safeguard yang sempit dapat mengembalikan penolakan `cyber` untuk riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang sudah usang. Sebagian riset matematika yang tidak berbahaya juga dapat mendapatkannya. Safeguard ini tidak dimaksudkan untuk menolak penggunaan kriptografi dalam perangkat lunak, meskipun safeguard lain mungkin tetap berlaku. Cyber Verification Program tidak mencabutnya.
+Pada Claude Fable 5.2 dan Claude Mythos 5.2, safeguard yang sempit dapat mengembalikan penolakan `cryptanalysis` atau `cyber` untuk riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang tidak lagi direkomendasikan. Sebagian riset matematika yang tidak berbahaya juga dapat mendapatkannya. Safeguard ini tidak dimaksudkan untuk menolak penggunaan kriptografi dalam perangkat lunak, meskipun safeguard lain mungkin tetap berlaku. Cyber Verification Program tidak mencabutnya.
 
 Jika prompt, skill, atau deskripsi alat Anda meminta model untuk menuliskan penalarannya dalam respons, hapus instruksi tersebut. Untuk melihat bagaimana model bernalar, tetapkan `display: "summarized"` dan baca blok pemikiran. Lihat [Simpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks).
 

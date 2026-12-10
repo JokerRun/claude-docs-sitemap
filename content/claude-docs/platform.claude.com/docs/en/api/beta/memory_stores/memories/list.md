@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memories/list
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: f8ea98a8162114d1e9277c5a3d86448357b6dc498b652a55295e634056df46e6
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 0811d019b7e07502c19417f0aec0f09e83472f172e1c8cbc58702337f782d53d
 ---
 
 ---
@@ -11,6 +11,8 @@ url: https://platform.claude.com/docs/en/api/beta/memory_stores/memories/list
 ---
 
 # List Memories
+
+See the [Amazon Bedrock version](/docs/en/api/http/beta/bedrock/memory_stores/memories/list.md) of this page.
 
 **GET** `/v1/memory_stores/{memory_store_id}/memories`
 
@@ -170,7 +172,11 @@ List Memories
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

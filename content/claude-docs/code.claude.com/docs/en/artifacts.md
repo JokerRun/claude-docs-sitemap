@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/artifacts
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 4c382645bcf0d0336c3752c4365674edb931aae8449935f49c285712077dbad1
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 0a084e07f15fa4b61a9eae1b9bffd84047c2824c3e7b4929b13faa9fbfa7f9e9
 ---
 
 > ## Documentation Index
@@ -90,7 +90,7 @@ Ask Claude to revise the page, or let a long-running task republish as it makes 
 Add a per-region breakdown below the summary chart and republish.
 ```
 
-To update an artifact from a different session, give Claude its URL, or attach it with [`/artifacts`](#find-an-artifact-again). Without either, a new session creates a new artifact instead of updating one.
+To update an artifact from a different session, give Claude its URL, or attach it with [`/artifacts`](#find-an-artifact-again).
 
 ```text wrap theme={null}
 Update https://claude.ai/code/artifact/5fbea6f3-... with today's numbers.

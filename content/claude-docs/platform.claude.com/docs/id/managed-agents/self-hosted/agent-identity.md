@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: fd22a7e38bc2d38b13bd431fdcefcd62b04ff610c9b79191f5daafe401f2f139
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 081dca48ec9095ffddf102818c9daa96fc1a53d6c7393a8d034f59ca7912d2b6
 ---
 
 ---
@@ -82,9 +82,11 @@ Mengulangi langkah 2 dan 3 dapat menimpa kunci Anda dan mempublikasikan kunci la
 Untuk mengganti kunci di kemudian hari, patuhi aturan-aturan berikut:
 
 * **Perubahan terencana:** Publikasikan kunci baru, dan tunggu hingga setiap penerima memilikinya sebelum server Anda menandatangani dengannya. Biarkan kunci lama tetap dipublikasikan hingga token-tokennya kedaluwarsa (lihat [`published_key_files`](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#agent-identity)).
-* **Kebocoran:** Segera publikasikan set kunci yang hanya berisi kunci baru, kosongkan cache host web Anda, dan mulai ulang setiap server dengan kunci baru tersebut. Jauhkan kunci yang bocor dari `published_key_files`, dan periksa bahwa setiap server mencatat ID kunci baru sebagai `signing_key_id`.
+* **Kebocoran:** Segera publikasikan set kunci yang hanya berisi kunci baru, kosongkan cache host web Anda, dan [mulai ulang setiap server](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file) dengan kunci baru tersebut. Jauhkan kunci yang bocor dari `published_key_files`, dan periksa bahwa setiap server mencatat ID kunci baru sebagai `signing_key_id`.
 * **Penerima setelah kebocoran:** Penerima tetap menerima kunci yang bocor hingga mendapatkan set yang baru, jadi minta setiap pemiliknya mengambil atau menempelkan set tersebut sekarang. Minta pemilik memastikan bahwa setiap instance telah membuang kunci yang bocor, lalu mencabut setiap sesi atau kredensial yang diterbitkan untuk token Anda.
 * **Kembali ke rilis lama setelah perubahan atau kebocoran:** Saat Anda [kembali ke rilis lama](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#roll-back), rilis lama dimulai dari file values atau direktori Compose lamanya. Jika file atau direktori tersebut memuat atau menyebutkan kunci yang lebih lama, terlebih dahulu ganti dengan kunci yang sedang digunakan beserta file-filenya. Dalam hal tersebut, sesuaikan juga `published_key_files` dengan pengaturan yang sedang digunakan, karena daftar lama dapat mengembalikan kunci yang bocor ke set kunci Anda.
+
+Dengan [workload authorization grant](https://platform.claude.com/docs/id/managed-agents/self-hosted/workload-authorization-grants), setiap server otorisasi dihitung sebagai penerima dalam perubahan kunci terencana atau kebocoran. Demikian pula registrasi klien untuk setiap [pengaturan `client_id`](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#workload-authorization-grant-settings). Kirimkan kepada administrator setiap server otorisasi setiap set kunci yang Anda publikasikan. Untuk kebocoran, lihat [Jika kunci penandatanganan bocor](https://platform.claude.com/docs/id/managed-agents/self-hosted/workload-authorization-grants#if-the-signing-key-leaks).
 
 Agar kunci privat tidak disimpan dalam file, gunakan `key_secret` ([secret manager](https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity#secret-manager) Anda) atau `kms_key` (AWS KMS atau Google Cloud KMS). [Referensi konfigurasi](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#agent-identity) menjelaskan kedua pengaturan tersebut.
 
@@ -316,7 +318,7 @@ File gateway mengatur pengaturan `egress` server lainnya, jadi jangan tambahkan 
 
 ### Aktifkan gateway di Kubernetes
 
-Langkah-langkah ini dimulai dari deployment di [Menerapkan di Kubernetes](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes). Langkah-langkah ini menggunakan variabel `REGISTRY`, `TAG`, dan `PLATFORM` dari halaman tersebut serta kedua file values-nya. Jalankan perintah dari direktori teratas arsip, dengan OpenSSL 3.0 atau yang lebih baru. Chart sandbox tidak menyediakan gateway di Azure Kubernetes Service (AKS).
+Langkah-langkah ini dimulai dari deployment di [Menerapkan di Kubernetes](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes). Langkah-langkah ini menggunakan variabel `REGISTRY`, `TAG`, dan `PLATFORM` dari halaman tersebut serta kedua file values-nya. Jalankan perintah dari direktori teratas arsip rilis yang terinstal, dengan OpenSSL 3.0 atau yang lebih baru. Chart sandbox tidak menyediakan gateway di Azure Kubernetes Service (AKS).
 
 Upgrade chart server dalam langkah-langkah ini juga menambahkan network policy atas pod-pod server. Periksa dua port yang dicakupnya sebelum Anda memulai:
 
@@ -422,7 +424,7 @@ Server Anda menambahkan aturannya sendiri. Server menolak permintaan yang melang
 * `networking` (csharp, go: `Networking`) harus bertipe `limited`, dan setiap host di `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`) harus ada di daftar `egress.allowed_hostnames` server.
 * `injection_location` (java, php: `injectionLocation`; csharp, go: `InjectionLocation`) harus berupa `{"header": true}` dalam JSON, dan tidak boleh dihilangkan.
 
-Setelah Anda menambahkan host ke daftar server, terapkan perubahan tersebut. Di Docker Compose, jalankan `docker compose up -d`. Di Kubernetes, jalankan perintah `helm upgrade` server dan `kubectl -n cma-server rollout restart deployment -l anthropic.com/role=server`.
+Setelah Anda menambahkan host ke daftar server, terapkan perubahan tersebut. Di Docker Compose, jalankan `docker compose up -d`. Di Kubernetes, ikuti [Terapkan perubahan pada file pengaturan](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file).
 
 ### Periksa gateway egress
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/add
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: e9e9d12d7c2339de072d0291c90c246524c6154335afe24760ad7ed23edf2505
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 4bc4a3ad912c9e70437a69813510df95dd6e35fc3bceadbd0be11722358d6e6b
 ---
 
 ---
@@ -139,7 +139,11 @@ accounts cannot be added and are rejected.
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

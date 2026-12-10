@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/workflow-runs
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 914a697186ad592690d65d8371344a48d2337274e9a65f11a3fc0cb3ef343fbb
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: a4e3e7b640265b65bd5841c0afe637c3e89e11b55077492824f5cacb283c2ed5
 ---
 
 ---
@@ -125,6 +125,8 @@ Event eksekusi tiba di aliran event sesi, yaitu aliran thread utama, dan mencant
 | `workflow_run.status_ended` | Eksekusi berakhir. Selalu menjadi event `workflow_run.*` terakhir dari eksekusi. Menyertakan `result` (csharp, go: `Result`). | Baca `result` (csharp, go: `Result`) (tabel berikutnya). Agen kemudian mendapat giliran untuk membaca bagaimana eksekusi berakhir. Pada anggaran, atau saat thread utama menunggu klien Anda, giliran tersebut datang belakangan. Setelah interupsi, giliran tersebut mungkin tidak datang: kirim `user.message`, atau baca `result` (csharp, go: `Result`) sendiri. Setelah pengarsipan atau penghentian, giliran tersebut tidak datang. |
 | `workflow_run.error` | Server melaporkan error dari sebuah eksekusi, atau permulaan yang ditolaknya. Eksekusi yang berakhir dengan `error` mendapat event ini, dengan error yang sama, sebelum `workflow_run.status_ended`-nya. Menyertakan `error` (csharp, go: `Error`): sebuah `type` (csharp, go: `Type`) dan `message` (csharp, go: `Message`) yang aman untuk dicatat di log. `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) bernilai `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) ketika tidak ada eksekusi yang dibuat. | Catat di log, dan jangan anggap sebagai akhir eksekusi. Jika `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) bernilai `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`), tidak ada eksekusi yang dimulai. Jika tidak, terus lacak eksekusi hingga `workflow_run.status_ended`-nya. |
 
+Dengan [alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools), agen dapat membaca bagaimana sebuah eksekusi berakhir selagi sebuah panggilan menunggu klien Anda.
+
 | `result` | Arti |
 | ----- | ----- |
 | `{"type": "completed"}` | Workflow selesai berjalan. Hasil ini tidak menyebutkan apakah pekerjaan tersebut berhasil. Eksekusi dapat berakhir `completed` meskipun pekerjaan di thread-nya gagal, atau sebuah thread tidak dapat dibuat. Untuk menemukan pekerjaan yang gagal, baca event dari setiap [thread eksekusi](https://platform.claude.com/docs/id/managed-agents/workflow-runs#a-runs-threads). |
@@ -226,7 +228,7 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
 
 * **Melacak setiap eksekusi** dari `workflow_run.created` hingga `workflow_run.status_ended`-nya, dan mencetak setiap fase saat dimulai.
 
-* **Menjawab panggilan alat kustom** saat setiap `agent.custom_tool_use` tiba, karena thread eksekusi dapat menunggu klien Anda sementara sesi tetap `running`. Jika alat agen Anda [meminta konfirmasi](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#tool-confirmation), tambahkan cabang yang menjawab setiap `agent.tool_use` atau `agent.mcp_tool_use` yang `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`)-nya adalah `ask`. Contoh ini tidak memilikinya, karena cabang yang mengizinkan setiap panggilan akan mengubah `always_ask` menjadi selalu mengizinkan.
+* **Menjawab panggilan alat kustom** saat setiap `agent.custom_tool_use` tiba. Thread eksekusi dapat menunggu klien Anda sementara sesi tetap `running`. Contoh ini hanya menjalankan panggilan yang diizinkan. Untuk panggilan `ask`, contoh ini mengirim keputusan Anda terlebih dahulu dan menjalankan alat hanya jika Anda menyetujui panggilan tersebut. Jika alat bawaan atau MCP agen Anda [meminta konfirmasi](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#tool-confirmation), tambahkan cabang yang menjawab setiap `agent.tool_use` atau `agent.mcp_tool_use` yang `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`)-nya adalah `ask`. Contoh ini tidak memilikinya karena cabang yang mengizinkan setiap panggilan akan membuat `always_ask` berperilaku seperti `always_allow`.
 
 * **Berhenti** ketika [pekerjaan selesai](https://platform.claude.com/docs/id/managed-agents/workflow-runs#know-when-the-work-is-done): tidak ada eksekusi yang terbuka, dan sesi menjadi idle dengan `end_turn`. Contoh ini juga berhenti dalam kasus-kasus berikut:
 
@@ -234,6 +236,8 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
   * Sesi menjadi idle dengan alasan berhenti apa pun selain `end_turn` atau `requires_action`, seperti `budget_reached`, `retries_exhausted`, atau `refusal`. Contoh ini mencetak alasannya dan berhenti, jadi tangani hal-hal tersebut dalam kode Anda sendiri. Contoh ini berhenti pada `retries_exhausted` bahkan ketika server akan memulai giliran baru dengan sendirinya.
 
 * **Terus menunggu** pada `requires_action`, dan pada `end_turn` selama sebuah eksekusi terbuka.
+
+Contoh ini menangani satu panggilan dalam satu waktu, sehingga panggilan lain menunggu selagi seseorang menyetujui satu panggilan. Jika panggilan tersebut ditutup dalam waktu itu, misalnya setelah interupsi atau ketika server mengarsipkan thread-nya, contoh ini tetap menjalankan alat.
 
 <CodeGroup exclude="shell">
   <CodeGroupItem language="cURL">
@@ -248,7 +252,7 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
   open_runs: dict[str, str] = {}  # workflow_run_id -> run name
   phase_names: dict[tuple[str, str], str] = {}  # (run ID, phase ID) -> phase name
 
-  # Buka stream terlebih dahulu, lalu kirim pesan pengguna
+  # Buka stream sebelum mengirim.
   with client.beta.sessions.events.stream(session_id) as stream:
       client.beta.sessions.events.send(
           session_id,
@@ -280,33 +284,54 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
                   name = open_runs.pop(event.workflow_run_id, event.workflow_run_id)
                   print(f"Run ended: {name} ({event.result.type})")
               case "agent.custom_tool_use":
-                  # Jawab saat event tiba. Thread sebuah eksekusi dapat menunggu
-                  # klien Anda sementara sesi tetap berjalan.
-                  result = call_tool(event.name, event.input)
+                  # Jawab saat tiba.
                   try:
-                      client.beta.sessions.events.send(
-                          session_id,
-                          events=[
-                              {
-                                  "type": "user.custom_tool_result",
-                                  "custom_tool_use_id": event.id,
-                                  "content": [{"type": "text", "text": result}],
-                              },
-                          ],
-                      )
+                      match event.evaluated_permission:
+                          case "allow":
+                              allowed = True
+                          case "ask":
+                              allowed = approved_by_user(event.name, event.input)
+                              client.beta.sessions.events.send(
+                                  session_id,
+                                  events=[
+                                      {
+                                          "type": "user.tool_confirmation",
+                                          "tool_use_id": event.id,
+                                          "result": "allow" if allowed else "deny",
+                                      },
+                                  ],
+                              )
+                          case _:
+                              allowed = False
+                      # Jalankan hanya panggilan yang diizinkan.
+                      if allowed:
+                          result = call_tool(event.name, event.input)
+                          client.beta.sessions.events.send(
+                              session_id,
+                              events=[
+                                  {
+                                      "type": "user.custom_tool_result",
+                                      "custom_tool_use_id": event.id,
+                                      "content": [{"type": "text", "text": result}],
+                                  },
+                              ],
+                          )
                   except anthropic.BadRequestError as error:
-                      # Server menolak hasil yang datang terlambat, setelah server
-                      # mengarsipkan thread panggilan tersebut. Terus ikuti eksekusinya.
+                      # Hasil yang terlambat dapat ditolak.
                       print(f"  Answer to {event.name} refused: {error.message}")
               case "session.status_idle":
-                  # Selesai saat setiap eksekusi telah berakhir dan agen telah menyelesaikan gilirannya
-                  if not open_runs and event.stop_reason.type == "end_turn":
-                      break
-                  # Status idle dengan requires_action menunggu klien Anda, jadi terus baca.
-                  # Pada alasan berhenti lainnya, cetak alasannya lalu berhenti.
-                  if event.stop_reason.type not in ("end_turn", "requires_action"):
-                      print(f"Session idle: {event.stop_reason.type}")
-                      break
+                  stop_reason = event.stop_reason
+                  match stop_reason.type:
+                      case "end_turn":
+                          if not open_runs:
+                              break
+                      # requires_action: lanjutkan membaca.
+                      case "requires_action":
+                          pass
+                      # Alasan berhenti lainnya: cetak lalu berhenti.
+                      case _:
+                          print(f"Session idle: {stop_reason.type}")
+                          break
               case "session.status_terminated":
                   break
   ```
@@ -315,7 +340,7 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
   const openRuns = new Map<string, string>(); // workflow_run_id -> run name
   const phaseNames = new Map<string, string>(); // "run ID:phase ID" -> phase name
 
-  // Buka stream terlebih dahulu, lalu kirim pesan pengguna
+  // Buka stream sebelum mengirim.
   const stream = await client.beta.sessions.events.stream(sessionId);
   await client.beta.sessions.events.send(sessionId, {
     events: [
@@ -353,22 +378,41 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
         break;
       }
       case "agent.custom_tool_use": {
-        // Jawab saat event tiba. Thread sebuah eksekusi dapat menunggu
-        // klien Anda sementara sesi tetap berjalan.
-        const result = await callTool(event.name, event.input);
+        // Jawab saat tiba.
         try {
-          await client.beta.sessions.events.send(sessionId, {
-            events: [
-              {
-                type: "user.custom_tool_result",
-                custom_tool_use_id: event.id,
-                content: [{ type: "text", text: result }]
-              }
-            ]
-          });
+          let allowed = false;
+          switch (event.evaluated_permission) {
+            case "allow":
+              allowed = true;
+              break;
+            case "ask":
+              allowed = await approvedByUser(event.name, event.input);
+              await client.beta.sessions.events.send(sessionId, {
+                events: [
+                  {
+                    type: "user.tool_confirmation",
+                    tool_use_id: event.id,
+                    result: allowed ? "allow" : "deny"
+                  }
+                ]
+              });
+              break;
+          }
+          // Jalankan hanya panggilan yang diizinkan.
+          if (allowed) {
+            const result = await callTool(event.name, event.input);
+            await client.beta.sessions.events.send(sessionId, {
+              events: [
+                {
+                  type: "user.custom_tool_result",
+                  custom_tool_use_id: event.id,
+                  content: [{ type: "text", text: result }]
+                }
+              ]
+            });
+          }
         } catch (error) {
-          // Server menolak hasil yang datang terlambat, setelah server
-          // mengarsipkan thread panggilan tersebut. Terus ikuti eksekusinya.
+          // Hasil yang terlambat dapat ditolak.
           if (!(error instanceof Anthropic.BadRequestError)) {
             throw error;
           }
@@ -376,20 +420,22 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
         }
         break;
       }
-      case "session.status_idle": {
-        // Selesai saat setiap eksekusi telah berakhir dan agen telah menyelesaikan gilirannya
-        const reason = event.stop_reason.type;
-        if (openRuns.size === 0 && reason === "end_turn") {
-          break events;
-        }
-        // Status idle dengan requires_action menunggu klien Anda, jadi terus baca.
-        // Pada stop reason lainnya, cetak lalu berhenti.
-        if (reason !== "end_turn" && reason !== "requires_action") {
-          console.log(`Session idle: ${reason}`);
-          break events;
+      case "session.status_idle":
+        switch (event.stop_reason.type) {
+          case "end_turn":
+            if (openRuns.size === 0) {
+              break events;
+            }
+            break;
+          // requires_action: lanjutkan membaca.
+          case "requires_action":
+            break;
+          // Alasan berhenti lainnya: cetak lalu berhenti.
+          default:
+            console.log(`Session idle: ${event.stop_reason.type}`);
+            break events;
         }
         break;
-      }
       case "session.status_terminated":
         break events;
     }
@@ -400,8 +446,8 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
   var openRuns = new Dictionary<string, string>(); // workflow_run_id -> run name
   var phaseNames = new Dictionary<(string, string), string>(); // (run ID, phase ID) -> phase name
 
-  // Buka stream terlebih dahulu, lalu kirim pesan pengguna. Panggilan raw-response
-  // membuka stream sekarang. Panggilan biasa akan menunggu pembacaan pertama.
+  // Buka stream sebelum mengirim. Panggilan raw-response membuka stream sekarang.
+  // Panggilan biasa akan menunggu pembacaan pertama.
   using var stream = await client.Beta.Sessions.Events.WithRawResponse.StreamStreaming(sessionId);
   await client.Beta.Sessions.Events.Send(sessionId, new()
   {
@@ -452,40 +498,64 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
       }
       else if (streamEvent.Value is BetaManagedAgentsAgentCustomToolUseEvent toolUse)
       {
-          // Jawab saat event tiba. Thread sebuah eksekusi dapat menunggu
-          // klien Anda selagi sesi tetap berjalan.
-          var result = await CallTool(toolUse.Name, toolUse.Input);
+          // Jawab saat tiba.
           try
           {
-              await client.Beta.Sessions.Events.Send(sessionId, new()
+              var allowed = false;
+              switch (toolUse.EvaluatedPermission?.Value())
               {
-                  Events =
-                  [
-                      new BetaManagedAgentsUserCustomToolResultEventParams
+                  case BetaManagedAgentsAgentEvaluatedPermission.Allow:
+                      allowed = true;
+                      break;
+                  case BetaManagedAgentsAgentEvaluatedPermission.Ask:
+                      allowed = await ApprovedByUser(toolUse.Name, toolUse.Input);
+                      await client.Beta.Sessions.Events.Send(sessionId, new()
                       {
-                          CustomToolUseID = toolUse.ID,
-                          Content = [new BetaManagedAgentsTextBlock { Text = result }],
-                      },
-                  ],
-              });
+                          Events =
+                          [
+                              new BetaManagedAgentsUserToolConfirmationEventParams
+                              {
+                                  ToolUseID = toolUse.ID,
+                                  Result = allowed
+                                      ? BetaManagedAgentsUserToolConfirmationEventParamsResult.Allow
+                                      : BetaManagedAgentsUserToolConfirmationEventParamsResult.Deny,
+                              },
+                          ],
+                      });
+                      break;
+              }
+              // Jalankan hanya panggilan yang diizinkan.
+              if (allowed)
+              {
+                  var result = await CallTool(toolUse.Name, toolUse.Input);
+                  await client.Beta.Sessions.Events.Send(sessionId, new()
+                  {
+                      Events =
+                      [
+                          new BetaManagedAgentsUserCustomToolResultEventParams
+                          {
+                              CustomToolUseID = toolUse.ID,
+                              Content = [new BetaManagedAgentsTextBlock { Text = result }],
+                          },
+                      ],
+                  });
+              }
           }
           catch (AnthropicBadRequestException error)
           {
-              // Server menolak hasil yang datang terlambat, setelah server
-              // mengarsipkan thread panggilan tersebut. Terus ikuti eksekusinya.
+              // Hasil yang terlambat bisa ditolak.
               Console.WriteLine($"  Answer to {toolUse.Name} refused: {error.Message}");
           }
       }
       else if (streamEvent.Value is BetaManagedAgentsSessionStatusIdleEvent idle)
       {
-          // Selesai saat setiap eksekusi telah berakhir dan agen telah menyelesaikan gilirannya
           var finished = idle.StopReason?.Value is BetaManagedAgentsSessionEndTurn;
           if (openRuns.Count == 0 && finished)
           {
               break;
           }
-          // Status idle dengan requires_action menunggu klien Anda, jadi terus baca.
-          // Untuk stop reason lainnya, cetak lalu berhenti.
+          // requires_action: lanjutkan membaca.
+          // Alasan berhenti lainnya: cetak lalu berhenti.
           if (!finished && idle.StopReason?.Value is not BetaManagedAgentsSessionRequiresAction)
           {
               var reason = idle.StopReason?.Type.Raw();
@@ -504,7 +574,7 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
   	openRuns := map[string]string{}      // workflow_run_id -> run name
   	phaseNames := map[[2]string]string{} // {run ID, phase ID} -> phase name
 
-  	// Buka stream terlebih dahulu, lalu kirim pesan pengguna
+  	// Buka stream sebelum mengirim.
   	stream := client.Beta.Sessions.Events.StreamEvents(ctx, sessionID, anthropic.BetaSessionEventStreamParams{})
   	defer stream.Close()
 
@@ -545,23 +615,45 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
   			delete(openRuns, event.WorkflowRunID)
   			fmt.Printf("Run ended: %s (%s)\n", name, event.Result.Type)
   		case anthropic.BetaManagedAgentsAgentCustomToolUseEvent:
-  			// Jawab saat event tiba. Thread sebuah eksekusi dapat menunggu
-  			// klien Anda selagi sesi tetap berjalan.
-  			result := callTool(event.Name, event.Input)
-  			if _, err := client.Beta.Sessions.Events.Send(ctx, sessionID, anthropic.BetaSessionEventSendParams{
-  				Events: []anthropic.BetaManagedAgentsEventParamsUnion{{
-  					OfUserCustomToolResult: &anthropic.BetaManagedAgentsUserCustomToolResultEventParams{
-  						CustomToolUseID: event.ID,
-  						Content: []anthropic.BetaManagedAgentsUserCustomToolResultEventParamsContentUnion{{
-  							OfText: &anthropic.BetaManagedAgentsTextBlockParam{
-  								Text: result,
-  							},
-  						}},
-  					},
-  				}},
-  			}); err != nil {
-  				// Server menolak hasil yang datang terlambat, setelah server
-  				// mengarsipkan thread panggilan tersebut. Terus ikuti eksekusinya.
+  			// Jawab saat tiba.
+  			var err error
+  			allowed := false
+  			switch event.EvaluatedPermission {
+  			case anthropic.BetaManagedAgentsAgentEvaluatedPermissionAllow:
+  				allowed = true
+  			case anthropic.BetaManagedAgentsAgentEvaluatedPermissionAsk:
+  				allowed = approvedByUser(event.Name, event.Input)
+  				decision := anthropic.BetaManagedAgentsUserToolConfirmationEventParamsResultDeny
+  				if allowed {
+  					decision = anthropic.BetaManagedAgentsUserToolConfirmationEventParamsResultAllow
+  				}
+  				_, err = client.Beta.Sessions.Events.Send(ctx, sessionID, anthropic.BetaSessionEventSendParams{
+  					Events: []anthropic.BetaManagedAgentsEventParamsUnion{{
+  						OfUserToolConfirmation: &anthropic.BetaManagedAgentsUserToolConfirmationEventParams{
+  							ToolUseID: event.ID,
+  							Result:    decision,
+  						},
+  					}},
+  				})
+  			}
+  			// Jalankan hanya panggilan yang diizinkan.
+  			if allowed && err == nil {
+  				result := callTool(event.Name, event.Input)
+  				_, err = client.Beta.Sessions.Events.Send(ctx, sessionID, anthropic.BetaSessionEventSendParams{
+  					Events: []anthropic.BetaManagedAgentsEventParamsUnion{{
+  						OfUserCustomToolResult: &anthropic.BetaManagedAgentsUserCustomToolResultEventParams{
+  							CustomToolUseID: event.ID,
+  							Content: []anthropic.BetaManagedAgentsUserCustomToolResultEventParamsContentUnion{{
+  								OfText: &anthropic.BetaManagedAgentsTextBlockParam{
+  									Text: result,
+  								},
+  							}},
+  						},
+  					}},
+  				})
+  			}
+  			if err != nil {
+  				// Hasil yang terlambat dapat ditolak.
   				var apiErr *anthropic.Error
   				if !errors.As(err, &apiErr) || apiErr.StatusCode != http.StatusBadRequest {
   					panic(err)
@@ -569,15 +661,14 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
   				fmt.Printf("  Answer to %s refused: %v\n", event.Name, err)
   			}
   		case anthropic.BetaManagedAgentsSessionStatusIdleEvent:
-  			// Selesai saat setiap eksekusi telah berakhir dan agen telah menyelesaikan gilirannya
   			switch event.StopReason.AsAny().(type) {
   			case anthropic.BetaManagedAgentsSessionEndTurn:
   				if len(openRuns) == 0 {
   					break events
   				}
-  			// Status idle dengan requires_action menunggu klien Anda, jadi terus baca.
-  			// Untuk stop reason lainnya, cetak lalu berhenti.
+  			// requires_action: lanjutkan membaca.
   			case anthropic.BetaManagedAgentsSessionRequiresAction:
+  			// Alasan berhenti lainnya: cetak lalu berhenti.
   			default:
   				fmt.Printf("Session idle: %s\n", event.StopReason.Type)
   				break events
@@ -595,7 +686,7 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
   var openRuns = new HashMap<String, String>(); // workflow_run_id -> run name
   var phaseNames = new HashMap<String, String>(); // "run ID:phase ID" -> phase name
 
-  // Buka stream terlebih dahulu, lalu kirim pesan pengguna
+  // Buka stream sebelum mengirim.
   try (var stream = client.beta().sessions().events().streamStreaming(sessionId)) {
       client.beta().sessions().events().send(
           sessionId,
@@ -627,43 +718,72 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
                   var name = openRuns.getOrDefault(ended.workflowRunId(), ended.workflowRunId());
                   openRuns.remove(ended.workflowRunId());
                   var result = ended.result();
-                  var outcome = result.isCompleted() ? "completed"
-                      : result.isStopped() ? "stopped"
-                      : result.isError() ? "error"
-                      : "ended";
+                  var outcome = switch (result.type().value()) {
+                      case COMPLETED -> "completed";
+                      case STOPPED -> "stopped";
+                      case ERROR -> "error";
+                      default -> "ended";
+                  };
                   IO.println("Run ended: " + name + " (" + outcome + ")");
               }
               case AGENT_CUSTOM_TOOL_USE -> {
-                  // Jawab saat event tiba. Thread sebuah eksekusi dapat menunggu
-                  // klien Anda sementara sesi tetap berjalan.
+                  // Jawab saat tiba.
                   var toolUse = event.asAgentCustomToolUse();
-                  var result = callTool(toolUse.name(), toolUse.input());
+                  var permission = toolUse.evaluatedPermission().orElse(null);
+                  if (permission == null) {
+                      continue;
+                  }
                   try {
-                      client.beta().sessions().events().send(
-                          sessionId,
-                          EventSendParams.builder()
-                              .addEvent(BetaManagedAgentsUserCustomToolResultEventParams.builder()
-                                  .customToolUseId(toolUse.id())
-                                  .addTextContent(result)
-                                  .build())
-                              .build());
+                      var allowed = false;
+                      switch (permission.value()) {
+                          case ALLOW -> allowed = true;
+                          case ASK -> {
+                              allowed = approvedByUser(toolUse.name(), toolUse.input());
+                              client.beta().sessions().events().send(
+                                  sessionId,
+                                  EventSendParams.builder()
+                                      .addEvent(BetaManagedAgentsUserToolConfirmationEventParams.builder()
+                                          .toolUseId(toolUse.id())
+                                          .result(allowed
+                                              ? BetaManagedAgentsUserToolConfirmationEventParams.Result.ALLOW
+                                              : BetaManagedAgentsUserToolConfirmationEventParams.Result.DENY)
+                                          .build())
+                                      .build());
+                          }
+                          default -> {}
+                      }
+                      // Jalankan hanya panggilan yang diizinkan.
+                      if (allowed) {
+                          var result = callTool(toolUse.name(), toolUse.input());
+                          client.beta().sessions().events().send(
+                              sessionId,
+                              EventSendParams.builder()
+                                  .addEvent(BetaManagedAgentsUserCustomToolResultEventParams.builder()
+                                      .customToolUseId(toolUse.id())
+                                      .addTextContent(result)
+                                      .build())
+                                  .build());
+                      }
                   } catch (BadRequestException e) {
-                      // Server menolak hasil yang datang terlambat, setelah server
-                      // mengarsipkan thread panggilan tersebut. Terus ikuti eksekusinya.
+                      // Hasil yang terlambat dapat ditolak.
                       IO.println("  Answer to " + toolUse.name() + " refused: " + e.getMessage());
                   }
               }
               case SESSION_STATUS_IDLE -> {
-                  // Selesai saat setiap eksekusi telah berakhir dan agen telah menyelesaikan gilirannya
                   var stopReason = event.asSessionStatusIdle().stopReason();
-                  if (openRuns.isEmpty() && stopReason.isEndTurn()) {
-                      break events;
-                  }
-                  // Status idle dengan requires_action menunggu klien Anda, jadi terus baca.
-                  // Pada alasan berhenti lainnya, cetak alasannya lalu berhenti.
-                  if (!stopReason.isEndTurn() && !stopReason.isRequiresAction()) {
-                      IO.println("Session idle: " + stopReason.type().asString());
-                      break events;
+                  switch (stopReason.type().value()) {
+                      case END_TURN -> {
+                          if (openRuns.isEmpty()) {
+                              break events;
+                          }
+                      }
+                      // requires_action: lanjutkan membaca.
+                      case REQUIRES_ACTION -> {}
+                      // Alasan berhenti lainnya: cetak lalu berhenti.
+                      default -> {
+                          IO.println("Session idle: " + stopReason.type().asString());
+                          break events;
+                      }
                   }
               }
               case SESSION_STATUS_TERMINATED -> {
@@ -679,7 +799,7 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
   $openRuns = []; // workflow_run_id => run name
   $phaseNames = []; // run ID => [phase ID => phase name]
 
-  // Buka stream terlebih dahulu, lalu kirim pesan pengguna
+  // Buka stream sebelum mengirim.
   $stream = $client->beta->sessions->events->streamStream($sessionId);
   $client->beta->sessions->events->send(
       $sessionId,
@@ -712,41 +832,64 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
               echo "Run ended: {$name} ({$event->result->type})", PHP_EOL;
               break;
           case $event instanceof \Anthropic\Beta\Sessions\Events\ManagedAgentsAgentCustomToolUseEvent:
-              // Jawab saat event tiba. Thread sebuah eksekusi dapat menunggu
-              // klien Anda sementara sesi tetap berjalan.
-              $result = callTool($event->name, $event->input);
+              // Jawab saat tiba.
               try {
-                  $client->beta->sessions->events->send(
-                      $sessionId,
-                      events: [
-                          [
-                              'type' => 'user.custom_tool_result',
-                              'custom_tool_use_id' => $event->id,
-                              'content' => [['type' => 'text', 'text' => $result]],
+                  $allowed = false;
+                  switch ($event->evaluatedPermission ?? null) {
+                      case 'allow':
+                          $allowed = true;
+                          break;
+                      case 'ask':
+                          $allowed = approvedByUser($event->name, $event->input);
+                          $client->beta->sessions->events->send(
+                              $sessionId,
+                              events: [
+                                  [
+                                      'type' => 'user.tool_confirmation',
+                                      'tool_use_id' => $event->id,
+                                      'result' => $allowed ? 'allow' : 'deny',
+                                  ],
+                              ],
+                          );
+                          break;
+                  }
+                  // Jalankan hanya panggilan yang diizinkan.
+                  if ($allowed) {
+                      $result = callTool($event->name, $event->input);
+                      $client->beta->sessions->events->send(
+                          $sessionId,
+                          events: [
+                              [
+                                  'type' => 'user.custom_tool_result',
+                                  'custom_tool_use_id' => $event->id,
+                                  'content' => [['type' => 'text', 'text' => $result]],
+                              ],
                           ],
-                      ],
-                  );
+                      );
+                  }
               } catch (\Anthropic\Core\Exceptions\BadRequestException $error) {
-                  // Server menolak hasil yang datang terlambat, setelah server
-                  // mengarsipkan thread panggilan tersebut. Terus ikuti eksekusinya.
+                  // Hasil yang terlambat dapat ditolak.
                   echo "  Answer to {$event->name} refused: {$error->getMessage()}", PHP_EOL;
               }
               break;
           case $event instanceof \Anthropic\Beta\Sessions\Events\ManagedAgentsSessionStatusIdleEvent:
-              // Selesai saat setiap eksekusi telah berakhir dan agen telah menyelesaikan gilirannya
-              $finished = $event->stopReason->type === 'end_turn';
-              if (!$openRuns && $finished) {
-                  break 2;
-              }
-              // Status idle dengan requires_action menunggu klien Anda, jadi terus baca.
-              // Pada stop reason lainnya, cetak lalu berhenti.
-              if (!$finished && $event->stopReason->type !== 'requires_action') {
-                  echo "Session idle: {$event->stopReason->type}", PHP_EOL;
-                  break 2;
+              switch ($event->stopReason->type) {
+                  case 'end_turn':
+                      if (!$openRuns) {
+                          break 3; // Break foreach loop
+                      }
+                      break;
+                  // requires_action: lanjutkan membaca.
+                  case 'requires_action':
+                      break;
+                  // Alasan berhenti lainnya: cetak lalu berhenti.
+                  default:
+                      echo "Session idle: {$event->stopReason->type}", PHP_EOL;
+                      break 3; // Break foreach loop
               }
               break;
           case $event instanceof \Anthropic\Beta\Sessions\Events\ManagedAgentsSessionStatusTerminatedEvent:
-              break 2;
+              break 2; // Break foreach loop
       }
   }
   $stream->close();
@@ -756,14 +899,14 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
   open_runs = {} # workflow_run_id => run name
   phase_names = {} # [run ID, phase ID] => phase name
 
-  # Buka stream terlebih dahulu, lalu kirim pesan pengguna
+  # Buka stream sebelum mengirim.
   stream = client.beta.sessions.events.stream_events(session_id)
 
   client.beta.sessions.events.send_(
     session_id,
     events: [{
       type: "user.message",
-      content: [{type: "text", text: "Which contracts in /contracts have a change-of-control clause?"}]
+      content: [{ type: "text", text: "Which contracts in /contracts have a change-of-control clause?" }]
     }]
   )
 
@@ -780,31 +923,49 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
       name = open_runs.delete(event.workflow_run_id) || event.workflow_run_id
       puts "Run ended: #{name} (#{event.result.type})"
     when Anthropic::Beta::Sessions::BetaManagedAgentsAgentCustomToolUseEvent
-      # Jawab saat event tiba. Thread sebuah eksekusi dapat menunggu
-      # klien Anda sementara sesi tetap berjalan.
-      result = call_tool.call(event.name, event.input)
+      # Jawab saat tiba.
       begin
-        client.beta.sessions.events.send_(
-          session_id,
-          events: [{
-            type: "user.custom_tool_result",
-            custom_tool_use_id: event.id,
-            content: [{type: "text", text: result}]
-          }]
-        )
+        allowed = false
+        case event.evaluated_permission
+        when :allow
+          allowed = true
+        when :ask
+          allowed = approved_by_user.call(event.name, event.input)
+          client.beta.sessions.events.send_(
+            session_id,
+            events: [{
+              type: "user.tool_confirmation",
+              tool_use_id: event.id,
+              result: allowed ? "allow" : "deny"
+            }]
+          )
+        end
+        # Jalankan hanya panggilan yang diizinkan.
+        if allowed
+          result = call_tool.call(event.name, event.input)
+          client.beta.sessions.events.send_(
+            session_id,
+            events: [{
+              type: "user.custom_tool_result",
+              custom_tool_use_id: event.id,
+              content: [{ type: "text", text: result }]
+            }]
+          )
+        end
       rescue Anthropic::Errors::BadRequestError => error
-        # Server menolak hasil yang datang terlambat, setelah server mengarsipkan
-        # thread panggilan tersebut. Terus ikuti eksekusinya.
+        # Hasil yang terlambat dapat ditolak.
         puts "  Answer to #{event.name} refused: #{error.message}"
       end
     when Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusIdleEvent
-      reason = event.stop_reason.type.to_sym
-      # Selesai ketika setiap eksekusi telah berakhir dan agen telah menyelesaikan gilirannya
-      break if open_runs.empty? && reason == :end_turn
-      # Status idle dengan requires_action menunggu klien Anda, jadi terus baca.
-      # Pada alasan berhenti lainnya, cetak alasannya lalu berhenti.
-      unless %i[end_turn requires_action].include?(reason)
-        puts "Session idle: #{reason}"
+      stop_reason = event.stop_reason
+      case stop_reason.type
+      when :end_turn
+        break if open_runs.empty?
+      when :requires_action
+        # requires_action: lanjutkan membaca.
+      else
+        # Alasan berhenti lainnya: cetak lalu berhenti.
+        puts "Session idle: #{stop_reason.type}"
         break
       end
     when Anthropic::Beta::Sessions::BetaManagedAgentsSessionStatusTerminatedEvent
@@ -818,7 +979,7 @@ Contoh ini mengikuti sesi dari pesan Anda hingga jawaban agen. Contoh ini membuk
 
 Kirim [`user.interrupt`](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#interrupt-the-agent) tanpa `session_thread_id` (java: `sessionThreadId`; php: `sessionThreadID`; csharp, go: `SessionThreadID`), atau dengan ID thread utama. Ini menghentikan giliran agen. Ini tidak mengakhiri eksekusi apa pun. Eksekusi-eksekusi sesi mungkin dijeda atau terus berjalan, dan event-nya mungkin tidak menunjukkan yang mana. Masa hidup eksekusi yang dijeda terus berjalan, sehingga eksekusi dapat berakhir dengan `timeout_error` saat dijeda.
 
-* **Panggilan alat yang menunggu:** Setelah interupsi, panggilan alat dari thread eksekusi mungkin masih menunggu klien Anda. Jawab masing-masing. Untuk membatalkan panggilan yang meminta konfirmasi, tolak panggilan tersebut. Untuk membatalkan panggilan alat kustom, kirim hasil dengan `is_error` (java, php: `isError`; csharp, go: `IsError`) diatur ke `true` dan teks di `content` (csharp, go: `Content`) yang menjelaskan alasannya. Saat sesi berstatus `idle` dengan `requires_action`, `user.message` mengembalikan 400, jadi jawab panggilan-panggilan tersebut terlebih dahulu.
+* **Panggilan alat yang menunggu:** Setelah interupsi, panggilan alat dari thread eksekusi mungkin masih menunggu klien Anda. Jawab masing-masing. Untuk membatalkan panggilan yang meminta konfirmasi, tolak panggilan tersebut. Untuk membatalkan panggilan alat kustom yang diizinkan, kirim hasil dengan `is_error` (java, php: `isError`; csharp, go: `IsError`) diatur ke `true` dan teks di `content` (csharp, go: `Content`) yang menjelaskan alasannya. Saat sesi berstatus `idle` dengan `requires_action`, `user.message` mengembalikan 400, jadi jawab panggilan-panggilan tersebut terlebih dahulu. Sesi dengan alat asinkron dapat menerimanya: lihat [Mengirim pesan saat panggilan terbuka](https://platform.claude.com/docs/id/managed-agents/async-tools-manage#send-a-message-while-calls-are-open).
 * **Menghentikan eksekusi:** Kirim `user.message` yang meminta agen menghentikan eksekusinya. Eksekusi yang dihentikan berakhir dengan `result` (csharp, go: `Result`) `{"type": "stopped"}`. Selama sesi berstatus `idle` dengan `budget_reached`, `user.message` mengembalikan 400 hingga Anda menaikkan atau menghapus anggaran. Menaikkan atau menghapusnya juga melanjutkan eksekusi yang dijeda oleh anggaran, kecuali jika interupsi juga menjedanya.
 * **Melanjutkan eksekusi:** Kirim `user.message` yang meminta agen melanjutkan eksekusinya. Setelah interupsi, eksekusi mungkin menunggu pesan ini. Jika sesi berstatus `idle` dengan `budget_reached`, naikkan atau hapus anggaran terlebih dahulu.
 * **Hasil eksekusi:** Eksekusi yang berakhir setelah interupsi tetap mengirim `workflow_run.status_ended`.
@@ -882,7 +1043,7 @@ Aliran thread itu sendiri dapat menerima `session.error` ketika salah satu permi
 * Jika `retry_status.type`-nya adalah `retrying`, server sedang mencoba ulang permintaan, dan thread masih bekerja.
 * Jika nilainya `exhausted`, thread telah gagal. Jika workflow membiarkan kegagalan itu mengakhiri eksekusi, eksekusi berakhir dengan `program_error`, yang tidak menyebutkan penyebabnya. Baca event dari thread yang gagal untuk menemukannya.
 
-Server juga membatasi seberapa banyak yang dilakukan semua sesi organisasi Anda setiap menit. Thread yang mencapai batas ini berhenti, dengan `session.error` di alirannya sendiri yang pesannya menyebutkan batas laju. Tunggu satu menit sebelum Anda meminta agen untuk melanjutkan.
+Server juga membatasi seberapa banyak yang dilakukan semua sesi organisasi Anda setiap menit. Thread yang mencapai batas ini berhenti, dengan `session.error` di alirannya sendiri yang pesannya menyebutkan batas laju. Tunggu satu menit sebelum Anda meminta agen untuk melanjutkan. Dengan alat asinkron, server justru mencoba ulang panggilan alat yang mencapai batas ini. Lihat [bagaimana skrip berjalan dengan alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools-rules#how-scripts-run).
 
 ## Ketersediaan
 

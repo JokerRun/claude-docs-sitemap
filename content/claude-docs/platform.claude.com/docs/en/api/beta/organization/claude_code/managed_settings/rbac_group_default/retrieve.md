@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_group_default/retrieve
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: d586a4bb5abc63f1cb14e4ee16d5ad4c0c3eed4c70d12cf23991602859a1fa33
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: 500f78ae9c5734036a1eac53a4a970a0ee624d146178d8ef670d012c3e02c5a4
 ---
 
 ---
@@ -126,7 +126,11 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

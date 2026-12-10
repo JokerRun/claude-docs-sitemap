@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 5d6d87065e4db1a66577bd56af61f9e514bb63c9a8d0a373ed58999f5fbddafb
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: f0209e1b7c08269a5d93f8c128ec476ff8c5a8dbe88dbb16234d2de9cb7ab983
 ---
 
 ---
@@ -64,7 +64,7 @@ Untuk tidak menyertakan blok thinking yang terpengaruh dan melanjutkan tanpa err
 Setiap blok thinking mencatat model mana yang menghasilkannya, dan sebuah model hanya membaca bloknya sendiri dan beberapa blok dari model lain. Di Claude API dan Claude Models on Google Cloud (Google managed), Claude Fable 5.2 dan Claude Mythos 5.2 membaca blok thinking satu sama lain. Di platform tersebut, keduanya juga membaca blok dari Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5, Claude Fable 5, dan Claude Mythos 5. Keduanya juga membaca blok dari [model Claude Opus, Claude Sonnet, dan Claude Haiku sebelumnya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#earlier-models). Tidak ada model lain yang membaca blok mereka.
 
 * **Beralih ke Claude Fable 5.2 atau Claude Mythos 5.2** dari salah satu model tersebut mempertahankan penalaran percakapan di Claude API dan Claude Models on Google Cloud (Google managed). Begitu pula berpindah antara Claude Fable 5.2 dan Claude Mythos 5.2.
-* **Beralih dari Claude Fable 5.2 atau Claude Mythos 5.2 ke model lain mana pun** menghilangkan penalaran mereka untuk giliran yang berjalan di sana. Hal ini mencakup Claude Opus 5.5, Claude Fable 5.1, Claude Mythos 5.1, dan model fallback Claude Fable 5.2 (Claude Opus 4.8 dan Claude Opus 5).
+* **Beralih dari Claude Fable 5.2 atau Claude Mythos 5.2 ke model lain mana pun** menghilangkan penalaran mereka untuk giliran yang berjalan di sana. Hal ini mencakup Claude Opus 5.5, Claude Fable 5.1, Claude Mythos 5.1, dan [model fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#where-it-works) Claude Fable 5.2.
 
 Ketika permintaan membawa blok yang tidak dapat dibaca oleh model saat ini, API tidak menyertakan blok tersebut sebelum model menerimanya. Permintaan berhasil, dan blok yang tidak disertakan tidak ditagih. Dengan header beta `thinking-binding-controls-2026-08-01`, respons mencantumkan blok yang tidak disertakan tersebut dalam `input_transformations`. Lihat [Beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models).
 
@@ -122,7 +122,7 @@ Beberapa perilaku Claude Fable 5.2 muncul tanpa perubahan kode apa pun. Periksal
 Claude Fable 5.2 menjalankan pengklasifikasi keamanan, dan semua yang ada di [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) berlaku.
 
 * **Penolakan:** permintaan yang ditolak mengembalikan HTTP 200 dengan `stop_reason: "refusal"` dan objek [`stop_details`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response) yang menyebutkan area kebijakan yang terpicu.
-* **Fallback:** coba ulang permintaan yang ditolak di model lain dengan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback), [middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback), atau mekanisme coba ulang Anda sendiri. Fallback sisi server masih dalam tahap beta di Claude API dan Claude Models on Google Cloud (Anthropic managed). Dengan fallback sisi server, `fallbacks: "default"` mencoba ulang permintaan yang ditolak pada model yang direkomendasikan Anthropic untuk kategori tersebut. Untuk kategori tanpa fallback yang direkomendasikan, seperti `reasoning_extraction`, penolakan tetap berlaku. Target fallback yang diizinkan untuk Claude Fable 5.2 adalah Claude Opus 4.8 dan Claude Opus 5.
+* **Fallback:** coba ulang permintaan yang ditolak di model lain dengan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback), [middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback), atau mekanisme coba ulang Anda sendiri. Fallback sisi server masih dalam tahap beta di Claude API dan Claude Models on Google Cloud (Anthropic managed). Dengan fallback sisi server, `fallbacks: "default"` mencoba ulang permintaan yang ditolak pada model yang direkomendasikan Anthropic untuk kategori tersebut. Untuk kategori tanpa fallback yang direkomendasikan, seperti `reasoning_extraction`, penolakan tetap berlaku. Untuk target fallback yang diizinkan untuk Claude Fable 5.2, lihat [Kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#where-it-works).
 * **Penagihan:** apakah penolakan yang terjadi sebelum output apa pun ditagih bergantung pada kategori penolakannya, dan penolakan tersebut tetap dihitung terhadap batas laju Anda. Lihat [Cara penolakan ditagih](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#how-refusals-are-billed). [Kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) mengembalikan biaya caching prompt akibat berpindah model.
 
 ## Harga

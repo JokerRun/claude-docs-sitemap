@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/retrieve
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 2fb28e49c3d57b7bbc080a1f5e156c0e8aae6515d0b6bd551093007cf74240fa
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: f0804a5ca99bf20d6fbeb5e05042a108a6607b604a86d9744fb35407d32c735a
 ---
 
 ---
@@ -134,7 +134,11 @@ Get one Slack channel and its settings. By default `settings` holds what the cha
 
   - `"experimental-claude-tag-2026-10-21"`
 
+  - `"admin-ip-allowlist-2026-10-22"`
+
   - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
 
   - `"efs-2026-10-01"`
 

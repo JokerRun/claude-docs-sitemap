@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-security
-fetched_at: 2026-11-27T02:13:52.041534Z
-sha256: 8cc2ed048d551f7f3e3e12e8b13e0c17562ff43b6e20da6d8d8c92023d03cbce
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: cc76c915edec0775b9489438a630b24b927282db2afcf1f5354e39cff56e56ab
 ---
 
 > ## Documentation Index
@@ -61,7 +61,7 @@ In a terminal, start Claude Code by running `claude`, then enter this at its pro
 /plugin install claude-security@claude-plugins-official
 ```
 
-The command opens the plugin's details, where you choose an [installation scope](https://code.claude.com/docs/en/plugins/install.md#install-a-plugin) to start the install. Choose user scope to have the plugin in every project.
+If you're asked for an [install scope](https://code.claude.com/docs/en/plugins/install.md#choose-an-install-scope), choose user scope to have the plugin in every project.
 
 If the install fails, match the message Claude Code reports:
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 58181147f7becf5bfaf24abd5a26d682815cf444c4b67a5b150fdb069c34ac45
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: fef6b082b0d6eb1a1b11f5669ca14d584556574d6dd2f38b9991c44806999cef
 ---
 
 ---
@@ -238,7 +238,7 @@ Langkah-langkah ini menggunakan Claude API dan worker `ant`. Untuk mengetahui ap
         Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
         ```bash
-        VERSION=2.17.0
+        VERSION=2.18.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;

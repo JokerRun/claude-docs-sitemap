@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/mobile
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: b0b3c5fa260118a3d0d9acb7d9b1fae88ed3e64b1c3940cf706c66b282341585
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: aea9519ae4218cc1b527d3dbd3965fbcebde7575e91b24666441cb819774ae06
 ---
 
 > ## Documentation Index
@@ -56,7 +56,7 @@ Cloud sessions and Remote Control run from the **Code** tab. For Dispatch, which
 
 ### Start and monitor cloud sessions
 
-Cloud sessions run tasks on cloud infrastructure, Anthropic-managed by default, so a session continues after you put your phone away. From the Code tab, select a repository and branch, describe the task, and submit it. Sessions persist across devices: a task you start on your laptop is ready to review from your phone, and one you start from your phone is waiting when you're back at your desk.
+Cloud sessions run tasks on cloud infrastructure, Anthropic-managed by default, so a session continues after you put your phone away. With [GitHub connected](https://code.claude.com/docs/en/web-quickstart.md#connect-github), select a repository and branch from the Code tab, then describe the task and submit it. A cloud session you start on your laptop is ready to review from your phone, and one you start from your phone is waiting when you're back at your desk.
 
 Open a session in the app to check progress, answer Claude's questions, or steer it in a new direction. You can also tell Claude to [watch a pull request](https://code.claude.com/docs/en/claude-code-on-the-web.md#auto-fix-pull-requests) and fix CI failures or review comments as they arrive. To connect GitHub and set up your environment, follow the [cloud quickstart](https://code.claude.com/docs/en/web-quickstart.md), and see [Use Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web.md) for everything cloud sessions can do.
 

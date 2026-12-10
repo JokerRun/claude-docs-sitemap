@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/how-tool-use-works
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 6f7e4440e308af51fb9d76bc538f7d41b0f991eefcdf28b324cde1c385553a13
+fetched_at: 2026-12-10T02:17:19.859867Z
+sha256: c35e580edf9b70d26ae0ceddf2a8b3be1f717e9a57c41a5d1aed87484c4a1a20
 ---
 
 ---
@@ -54,6 +54,8 @@ Bentuk kanoniknya adalah loop `while` yang bergantung pada `stop_reason`:
 5. Ulangi dari langkah 2 selama `stop_reason` adalah `"tool_use"`.
 
 Dalam praktiknya, ini berbunyi: selama `stop_reason == "tool_use"`, jalankan alat dan lanjutkan percakapan. Loop keluar pada alasan berhenti lainnya (`"end_turn"`, `"max_tokens"`, `"stop_sequence"`, atau `"refusal"`), yang berarti Claude telah menghasilkan jawaban akhir atau berhenti karena alasan lain yang harus ditangani aplikasi Anda.
+
+[Alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools) adalah cara opsional untuk menangani alat yang didefinisikan pengguna yang lambat. Jawab panggilan dengan blok `tool_result` sebelum alat selesai, lalu kirim output-nya kemudian. Jika Anda menggunakannya, ubah loop ini seperti yang dijelaskan dalam [Menjadikan panggilan alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async).
 
 Untuk mekanisme membangun permintaan, menangani panggilan alat paralel, dan memformat hasil, lihat [Menangani panggilan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/handle-tool-calls).
 
