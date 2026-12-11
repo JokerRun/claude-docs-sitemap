@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/resources/delete
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: a6b51d1469448b870e9ee7436deb90d9e19499923c51187b20c7143bc5ed951b
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 8e499e8ef7ac240da5b8cf4d026a3fe724785b0367d54ddf69d3798e4df872e5
 ---
 
 ---
@@ -133,6 +133,8 @@ Delete Session Resource
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

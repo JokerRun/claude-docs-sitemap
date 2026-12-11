@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/session-storage
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: aad8fcb8fc251ec9d040d0719b48f6b7bd95f7657b7fe33c72747751b6afe085
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 371bf67ba6b39993b2042dfbb7d3ffa1b117be5964d6f3f145f76e050e13f47d
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

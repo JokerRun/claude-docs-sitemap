@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: c98e43395ee92500ce4d38a43e69f6846edb43ef64ca17486328b8c16654dc6c
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 620964491712397cad22f843e5eda066eb258f26ca2efcbbcd7c9e3c20886f08
 ---
 
 ---
@@ -133,6 +133,8 @@ Read one version of an eligibility list. Only platforms that Anthropic has appro
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

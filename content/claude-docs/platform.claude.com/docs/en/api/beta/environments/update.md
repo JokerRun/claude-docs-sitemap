@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 9aa8e4537e20df3d47974d4f9425237f43491bc83e442f7aaa38f769120676a9
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 9a6336289805a0487500fc973eab9344d123d18f7d49308f274b0442a1543c88
 ---
 
 ---
@@ -131,6 +131,8 @@ Update an existing environment's configuration.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

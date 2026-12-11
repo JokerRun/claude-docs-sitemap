@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-google-cloud-kms
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 113071f57dc998136d49ba5a67a5b66d7096a4950d8cf33369bcd8e4f921b562
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: e6575146edb4f892b87ebd714513cb5018c126e504a6c36e53a1f7a2787913f0
 ---
 
 ---
@@ -22,7 +22,7 @@ Biarkan Claude Code menyiapkan fitur ini untuk Anda
 Di Claude:
 
 * Kunci enkripsi yang dikelola pelanggan (CMEK) telah [diaktifkan untuk organisasi Anda](https://platform.claude.com/docs/id/manage-claude/cmek#availability).
-* Anda memiliki ID organisasi Anthropic Anda, yaitu UUID tanpa awalan `org_`. Salin ID tersebut dari [Organisasi](https://platform.claude.com/settings/organization) di Claude Console, atau dari **Pengaturan organisasi > Organisasi dan Akses** di claude.ai. Siapa pun yang membuat kunci memerlukannya.
+* Anda memiliki ID organisasi Anthropic Anda, yaitu UUID tanpa awalan `org_`. Salin ID tersebut dari [Organisasi](https://platform.claude.com/settings/organization) di Claude Console, atau dari halaman **Organisasi dan akses** di bawah **Pengaturan organisasi** di claude.ai. Siapa pun yang membuat kunci memerlukannya.
 * Anda adalah Admin organisasi di Claude Platform, atau Pemilik atau Pemilik utama di Claude Enterprise.
 * Di Claude Platform, Anda memiliki workspace yang [menyimpan data](https://platform.claude.com/docs/id/manage-claude/cmek-data-retention#data-retention), idealnya workspace baru, karena [data yang sudah ada tetap berada di bawah kunci milik Anthropic](https://platform.claude.com/docs/id/manage-claude/cmek-how-it-works#when-your-key-takes-effect).
 * Di Claude Enterprise, Anda mengetahui [fitur mana yang dinonaktifkan atau berubah](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise#turned-off-or-changed).
@@ -249,7 +249,7 @@ Di Claude Models on Google Cloud (Anthropic managed), ikuti langkah-langkah di t
 
     <Steps>
       <Step title="Buka pengaturan kunci enkripsi">
-        Buka [claude.ai > Pengaturan organisasi > Data dan privasi](https://claude.ai/admin-settings/data-privacy-controls) dan temukan **Kunci enkripsi**.
+        Buka halaman [Data dan privasi](https://claude.ai/admin-settings/data-privacy-controls) di bawah **Pengaturan organisasi** di claude.ai dan temukan **Kunci enkripsi**.
       </Step>
 
       <Step title="Tambahkan kunci">

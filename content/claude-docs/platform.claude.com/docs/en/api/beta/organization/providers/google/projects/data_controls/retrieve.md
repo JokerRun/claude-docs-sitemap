@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/providers/google/projects/data_controls/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 0b11356a9fb31eec31ad90d81c952b2eb65da65b624b7cb4168b1f74896857fe
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: c510cf6c93394ee5dc39339f7d8260d20a660c20e6a53b4be1e8db3c9aad71ef
 ---
 
 ---
@@ -135,6 +135,8 @@ Your organization must have proved that it owns the project.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

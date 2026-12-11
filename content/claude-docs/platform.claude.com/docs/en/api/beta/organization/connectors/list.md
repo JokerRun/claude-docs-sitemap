@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/connectors/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 260d263b260c55d5eaa44696873f11236e5795a14ff1375d1277c97c6e500ac0
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: dc81503e695ca9c51ec5842197407b7f4a30c8113e3659d2fcbec6cafb654dfa
 ---
 
 ---
@@ -188,6 +188,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

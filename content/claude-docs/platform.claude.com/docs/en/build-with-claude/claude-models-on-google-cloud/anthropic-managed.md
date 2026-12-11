@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: b36c74f92d53e2d4d2ca2218cef19218a64d2144a6c478ce15564833f215a7d2
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 73978afe9865a64b3ba62fdb9887d1473a8b2c16838ee88d8a89b9669ff433b4
 ---
 
 ---
@@ -184,8 +184,8 @@ Install the package that provides the client:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.19.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.19.0")
+        implementation("com.anthropic:anthropic-java:3.21.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.21.0")
         ```
       </Tab>
 
@@ -194,12 +194,12 @@ Install the package that provides the client:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.19.0</version>
+            <version>3.21.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.19.0</version>
+            <version>3.21.0</version>
         </dependency>
         ```
       </Tab>
@@ -418,11 +418,11 @@ Claude Models on Google Cloud (Anthropic managed) uses the same model IDs as the
 | Model | Model ID |
 | :---- | :---- |
 | Claude Fable 5.2 | `claude-fable-5-2` |
-| Claude Mythos 5.2 ([limited availability](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5-2` |
+| Claude Mythos 5.2 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5-2` |
 | Claude Fable 5.1 | `claude-fable-5-1` |
-| Claude Mythos 5.1 ([limited availability](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5-1` |
+| Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5-1` |
 | Claude Fable 5 | `claude-fable-5` |
-| Claude Mythos 5 ([limited availability](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5` |
+| Claude Mythos 5 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5` |
 | Claude Opus 5.5 | `claude-opus-5-5` |
 | Claude Opus 5 | `claude-opus-5` |
 | Claude Opus 4.8 | `claude-opus-4-8` |
@@ -517,7 +517,7 @@ Before you use `ant` with Claude Models on Google Cloud (Anthropic managed), mak
 
 * An authentication token
 
-* `--profile` or `ANTHROPIC_PROFILE`, if it names a [configuration profile](https://platform.claude.com/docs/en/manage-claude/wif-reference#profile-configuration-file) that the CLI can authenticate with
+* A [configuration profile](https://platform.claude.com/docs/en/manage-claude/wif-reference#profile-configuration-file) named by `--profile` or `ANTHROPIC_PROFILE`
 
 * Any of Anthropic’s federation variables:
 
@@ -527,7 +527,7 @@ Before you use `ant` with Claude Models on Google Cloud (Anthropic managed), mak
   * `ANTHROPIC_IDENTITY_TOKEN`
   * `ANTHROPIC_IDENTITY_TOKEN_FILE`
 
-If one is set, the CLI uses that credential instead of the Google Cloud settings from [Find your workspace ID](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#find-your-workspace-id). If only some of the federation variables are set, the CLI stops with an error. When more than one credential is set, the CLI prints a note naming the one it uses.
+If one is set, the CLI can use it instead of the Google Cloud settings from [Find your workspace ID](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#find-your-workspace-id). The CLI can also stop with an error. For example, it stops if only some of the federation variables are set or the profile doesn’t exist. When more than one credential is set, the CLI prints a note naming the one it uses.
 
 Also leave `ANTHROPIC_WORKSPACE_ID` and the `--workspace-id` flag unset. The CLI still sends that value as an `anthropic-workspace-id` header. Requests to Claude Models on Google Cloud (Anthropic managed) must not carry that header. Set the workspace with `--google-cloud-workspace-id` or `ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID` instead.
 

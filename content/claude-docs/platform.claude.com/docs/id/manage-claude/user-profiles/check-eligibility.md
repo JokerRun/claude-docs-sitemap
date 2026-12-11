@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 8ff5985684b5f4c26aafb60f164d9003548162a9a5923b5dd06ab454f9e72df2
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 0c957a7df6a8b3f27e40bd25a963a5d2177ab2f74396c60379e9b1b17712778e
 ---
 
 ---
@@ -338,6 +338,8 @@ Untuk pelanggan akhir yang tidak cocok, [terapkan kriteria apa pun yang disetuju
 
 Untuk model yang dicakup oleh ketentuan Anda, kirimkan permintaan untuk pelanggan akhir yang memenuhi syarat melalui [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces) dengan ZDR. Kirimkan permintaan untuk pelanggan akhir yang tidak memenuhi syarat melalui workspace terpisah dengan [retensi 30 hari](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace).
 
+Jika pelanggan akhir yang memenuhi syarat menyediakan Claude kepada pelanggan mereka sendiri, hanya penggunaan internal mereka yang dapat memperoleh ZDR. Kirimkan permintaan mereka yang lain melalui workspace dengan retensi 30 hari.
+
 Menyetujui ketentuan di Verification Portal akan mengaktifkan akses ke model-model ini dengan ZDR untuk workspace Anda. Saat akses aktif, akses tersebut mencakup setiap workspace tanpa retensi 30 hari di organisasi yang melayani pelanggan akhir Anda, termasuk Default Workspace. Jadi, siapkan workspace untuk pelanggan akhir yang tidak memenuhi syarat sebelum Anda mengirimkan permintaan mereka ke model-model ini.
 
 Workspace yang Anda buat untuk keperluan ini tidak menyalin pengaturan dari workspace Anda yang lain. Sebelum Anda mengirimkan permintaan melaluinya, periksa [pengaturan residensi data](https://platform.claude.com/docs/id/manage-claude/data-residency#workspace-level-restrictions) workspace tersebut jika Anda menggunakan inferensi khusus AS. Periksa juga [batas pengeluaran dan batas laju](https://platform.claude.com/docs/id/manage-claude/workspaces#setting-workspace-limits) workspace tersebut.
@@ -568,7 +570,7 @@ Respons menampilkan tanda di `policy_attestations`. Untuk membacanya nanti, ambi
 
 | Status | Artinya |
 | ----- | ----- |
-| `400` | Header beta tidak ada, ID bukan versi yang diterbitkan, atau organisasi Anda tidak memiliki akses ke daftar. Atau, Anda mengirimkan nilai `policy`, tetapi organisasi Anda harus menyebutkan versi daftar. Organisasi uji juga mendapatkan `400`. |
+| `400` | Header beta tidak ada, ID bukan versi yang diterbitkan atau merupakan [versi yang sudah dihentikan](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#when-theres-a-new-version), atau organisasi Anda tidak memiliki akses ke daftar. Atau, Anda mengirimkan nilai `policy`, tetapi organisasi Anda harus menyebutkan versi daftar. Organisasi uji juga mendapatkan `400`. |
 | `403` | Kredensial tidak memiliki peran yang diperlukan, atau organisasi Anda tidak dapat menandai pelanggan akhir. Untuk kasus kedua, periksa hal yang sama seperti untuk [error 404 pada daftar](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#download-with-the-api). |
 | `503` | Anthropic tidak dapat memeriksa akses Anda. Coba lagi. |
 
@@ -584,7 +586,9 @@ Pengguna akhir adalah orang-orang di luar perusahaan Anda yang menggunakan produ
 
 Anthropic dapat menambahkan perusahaan ke daftar dan menghapus perusahaan dari daftar, dan setiap perubahan merupakan versi baru. Untuk mengetahui apakah ada versi baru, ulangi permintaan pertama di [Unduh daftar dengan API](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#download-with-the-api). Kemudian, bandingkan ID dengan yang Anda miliki. Saat ID berubah, unduh file baru dan gunakan untuk pelanggan akhir yang belum Anda tandai.
 
-Versi baru tidak mengubah tanda yang telah Anda buat, jadi Anda tidak perlu mengirimkannya lagi. Pelanggan akhir yang memenuhi syarat saat Anda pertama kali melayani mereka dengan ZDR tetap memenuhi syarat, meskipun mereka dihapus dari daftar, kecuali Anthropic memberi tahu Anda sebaliknya. Jika pelanggan akhir tidak lagi boleh mendapatkan ZDR, [hapus tandanya](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#remove-a-mark).
+Anthropic juga dapat menghentikan suatu versi. Jika Anda mengirimkan ID versi yang sudah dihentikan untuk menandai pelanggan akhir, permintaan mengembalikan error `400`. Cocokkan pelanggan akhir dengan versi terbaru dan tandai mereka dengan ID versi tersebut.
+
+Versi baru atau versi yang sudah dihentikan tidak mengubah tanda yang telah Anda buat, jadi Anda tidak perlu mengirimkannya lagi. Pelanggan akhir yang memenuhi syarat saat Anda pertama kali melayani mereka dengan ZDR tetap memenuhi syarat kecuali Anthropic memberi tahu Anda sebaliknya. Hal ini berlaku meskipun mereka dihapus dari daftar. Jika pelanggan akhir tidak lagi boleh mendapatkan ZDR, [hapus tandanya](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#remove-a-mark).
 
 ### Jika Anda perlu menghapus tanda
 

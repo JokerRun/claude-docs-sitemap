@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/communications-kit
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 1febfbf16539ea9cf1a2f3d31da0d52ec8459a195d425ee09b74e168115be910
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 548c723abe234d059f9425e9e94fe2bcad4db9485d60e0fe40d1135e6f6c0ee1
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

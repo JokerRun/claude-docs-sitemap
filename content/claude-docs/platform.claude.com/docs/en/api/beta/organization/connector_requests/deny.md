@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/connector_requests/deny
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: a24feb65d8b327bb072b06a6b97d893e7fcd677bf06169a85421d3b9c80fd1c3
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 5b8b06c70ecde967cfb5b95294c034321ad9e8aa3c95eefae605005c6b16c8cc
 ---
 
 ---
@@ -145,6 +145,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

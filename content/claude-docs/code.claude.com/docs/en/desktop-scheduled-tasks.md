@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/desktop-scheduled-tasks
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 574ba3e6eccff3ee0531822e151ef0af3e8d88f4530f8852f6bb17d68b5ba086
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 32409a0a2482c72585800166cbafc03ea0fc470d5fc5251de73aa99f952a04eb
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

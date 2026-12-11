@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-reference
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: f7b9c3c8b65d1491eca820c1ca04296c046b98849bbbe513a6ac9b9fd5e08066
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 33dcd49974f33f116ae0ada8056bdfc956ad1b0c945a3fd3d7547137464d2d5d
 ---
 
 ---
@@ -58,6 +58,7 @@ Halaman ini mendokumentasikan worker siap pakai yang melayani environment `self_
 | `--workdir` | Direktori tempat worker mengunduh skill, dan tempat alat membaca serta menulis file. Default-nya `.` (direktori saat ini). Direktori ini harus sudah ada sebelum worker dimulai. |
 | `--on-work` | Skrip yang dipanggil untuk setiap item pekerjaan yang diklaim alih-alih menjalankan alat di dalam proses. Menerima detail sesi sebagai variabel lingkungan dan item pekerjaan sebagai JSON pada standard input. |
 | `--max-idle` | Berapa lama worker menunggu selama sesi dalam keadaan idle sebelum `ant beta:worker run` keluar atau `ant beta:worker poll` beralih ke item pekerjaan berikutnya. Waktu idle dengan [alasan berhenti `requires_action`](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#respond-when-the-session-goes-idle) tidak dihitung. Default-nya `60s`. Atur ke `0` untuk menonaktifkan batas waktu. Dengan skrip `--on-work`, `ant beta:worker poll` mengabaikan flag ini. Sebagai gantinya, teruskan flag ini ke perintah `ant beta:worker run` yang dijalankan oleh skrip Anda. |
+| `--max-concurrent-calls` | Berapa banyak pemanggilan alat dari sebuah sesi yang dapat berjalan secara bersamaan. Default-nya `1`, sehingga pemanggilan berjalan satu per satu. Dengan nilai yang lebih tinggi, pemanggilan berjalan secara bersamaan berdasarkan [aturan yang sama seperti di SDK](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-reference#environment-worker). Atur ke `-1` untuk menonaktifkan batas ini. Dengan skrip `--on-work`, `ant beta:worker poll` mengabaikan flag ini. Sebagai gantinya, teruskan flag ini ke perintah `ant beta:worker run` yang dijalankan oleh skrip Anda. |
 | `--log-format` | Format output log. Gunakan `json` untuk penyerapan log terstruktur. Default-nya `text`. |
 
 ## Variabel lingkungan

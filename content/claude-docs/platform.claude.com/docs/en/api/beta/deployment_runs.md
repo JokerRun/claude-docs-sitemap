@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployment_runs
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 1dbd613b92ffc0218c95cad9ea1d1dd1207642c11f277c2dfd826f71da26f631
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: bdeabe54a4e8ec3fb86c4788b24d81ef0953c35a5134370d9cfc415638387eb8
 ---
 
 ---
@@ -185,6 +185,8 @@ List Deployment Runs
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -630,6 +632,8 @@ Get Deployment Run
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

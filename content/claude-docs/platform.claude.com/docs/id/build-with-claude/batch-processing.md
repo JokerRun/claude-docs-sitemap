@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/batch-processing
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: f12f1f72f8a52f2901e83160e497ab9bcc080f51770c79c5cfa41b977dfa1b64
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 88a59de3cc09e9a09c250f85d221a6a982dd752c927a1b71c35ddbdf696bdf83
 ---
 
 ---
@@ -115,11 +115,11 @@ Batches API menawarkan penghematan biaya yang signifikan. Semua penggunaan diken
 | Model | Batch input | Batch output |
 | :---- | :---- | :---- |
 | Claude Fable 5.2 | $4 / MTok | $20 / MTok |
-| Claude Mythos 5.2 ([limited availability](https://support.claude.com/en/articles/14604842)) | $4 / MTok | $20 / MTok |
+| Claude Mythos 5.2 ([limited availability](https://support.claude.com/articles/14604842)) | $4 / MTok | $20 / MTok |
 | Claude Fable 5.1 | $5 / MTok | $25 / MTok |
-| Claude Mythos 5.1 ([limited availability](https://support.claude.com/en/articles/14604842)) | $5 / MTok | $25 / MTok |
+| Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | $5 / MTok | $25 / MTok |
 | Claude Fable 5 | $5 / MTok | $25 / MTok |
-| Claude Mythos 5 ([limited availability](https://support.claude.com/en/articles/14604842)) | $5 / MTok | $25 / MTok |
+| Claude Mythos 5 ([limited availability](https://support.claude.com/articles/14604842)) | $5 / MTok | $25 / MTok |
 | Claude Opus 5.5 | $2 / MTok | $10 / MTok |
 | Claude Opus 5 | $2.50 / MTok | $12.50 / MTok |
 | Claude Opus 4.8 | $2.50 / MTok | $12.50 / MTok |
@@ -138,7 +138,7 @@ Batches API menawarkan penghematan biaya yang signifikan. Semua penggunaan diken
 | Claude Haiku 4.5 | $0.50 / MTok | $2.50 / MTok |
 
 * **MTok:** Million tokens. $5 / MTok is $5 for every million tokens.
-* **Limited access:** Available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). To request access, apply to the program that covers your use case.
+* **Limited access:** Available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/articles/14604842). To request access, apply to the program that covers your use case.
 * **Retired:** May still be available on other cloud platforms. See [Model deprecations](https://platform.claude.com/docs/id/about-claude/model-deprecations) for more.
 
 ## Cara menggunakan Message Batches API

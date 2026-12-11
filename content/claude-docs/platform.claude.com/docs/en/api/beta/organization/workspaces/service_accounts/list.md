@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 953ce444e785b6054f26b21e0e9d4be4fb153332375da933550c53f197f3683f
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: fb39498760794d2eca6660746317aa7b9b6ae64a9eaf9242a49d505bfeca4816
 ---
 
 ---
@@ -154,6 +154,8 @@ omitted from the results.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

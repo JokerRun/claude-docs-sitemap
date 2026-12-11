@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/file-checkpointing
-fetched_at: 2026-11-14T02:12:32.675862Z
-sha256: 004c69ad606b2e96872840ecf1a1bb63068e55c29a488d351ba2d38fba3ca760
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 806d30d344026e8bb3ae6fd5992952f40493058899c6b7cf82718ed260ee0973
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

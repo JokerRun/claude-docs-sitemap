@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/usage_report
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 2310ab6cd44b0d20f31498b09cc2cb3276451e5dcee6ce2b84f71c137b2a4c9c
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: c095920d36ddc488e08a58f2717ea3c8e8e09c6437b6c50ff71b734e1c8b6979
 ---
 
 ---
@@ -255,6 +255,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

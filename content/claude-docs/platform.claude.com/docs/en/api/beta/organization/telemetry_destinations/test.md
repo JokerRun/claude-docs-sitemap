@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/test
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 8dcaeb4c98c6e582bde9884cdbaf71dc48f1021a81b683a1f2b2b3b92fa49429
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 8f9d4bc09333b9545e857cffd1ccb806a805325e8ff1f22ed29c48469876332b
 ---
 
 ---
@@ -133,6 +133,8 @@ Send one test span, named `anthropic.test`, to the destination with its register
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

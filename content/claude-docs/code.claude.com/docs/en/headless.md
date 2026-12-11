@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/headless
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 5266276b44b2c3e81754534b0a37243938c821002069f4d583589fcd3a10a506
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: a8b7b9d67e2d0c4a4d1e5b0efba464f7e115f115ee2564990d84b2d3b30c475a
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index
@@ -55,7 +63,7 @@ This example runs a one-off summarize task in bare mode and pre-approves the Rea
 claude --bare -p "Summarize README.md" --allowedTools "Read"
 ```
 
-In bare mode, Claude Code never reads OAuth credentials or the system keychain. For the Anthropic API, set `ANTHROPIC_API_KEY` in the environment, with a key created in the [Claude Console](https://platform.claude.com), or supply an `apiKeyHelper` in the `--settings` JSON. Amazon Bedrock, Google Cloud's Agent Platform, and Microsoft Foundry continue to read their own provider credentials as usual.
+To use the Anthropic API in bare mode, set `ANTHROPIC_API_KEY` in the environment, with a key created in the [Claude Console](https://platform.claude.com), or supply an `apiKeyHelper` in the `--settings` JSON. In this mode, Claude Code doesn't use your claude.ai login, your Console login, or the [`CLAUDE_CODE_OAUTH_TOKEN`](https://code.claude.com/docs/en/authentication#generate-a-long-lived-token) variable. Amazon Bedrock, Google Cloud's Agent Platform, and Microsoft Foundry continue to read their own provider credentials as usual.
 
 In bare mode Claude has access to the Bash, file read, and file edit tools. Pass the context you need with a flag:
 

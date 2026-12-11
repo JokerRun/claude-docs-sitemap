@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/errors
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: a87118a7a0ecd465e8b406716fae2e5045cf6e06ac783ee7b526e5be42b1fea8
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 8e4d9f7d9c9e8ffead0d72fc5aa19849ef3afb7ac4ba3bf2b0a90d30815ce37e
 ---
 
 ---
@@ -60,8 +60,8 @@ Untuk penyebab-penyebab ini, redirect URI Anda menerima `error=access_denied` be
 2. Halaman persetujuan tidak memiliki organisasi untuk ditawarkan, dan orang tersebut mengklik tombol yang kembali ke aplikasi Anda. Hal itu terjadi ketika:
 
    * orang tersebut tidak memiliki peran Admin atau Billing di organisasi Claude mana pun
-   * satu-satunya organisasi orang tersebut adalah organisasi yang memiliki aplikasi Anda
-   * profil pengguna yang Anda kirim sudah ditautkan ke organisasi lain, di mana orang tersebut tidak memiliki peran Admin atau Billing
+   * aplikasi Anda sudah aktif, dan satu-satunya organisasi orang tersebut adalah organisasi yang memiliki aplikasi tersebut
+   * profil pengguna yang Anda kirim ditautkan ke organisasi tempat orang tersebut tidak dapat memberikan persetujuan, meskipun Anda mungkin menerima [`user_profile_already_linked`](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/errors#user-profile-already-linked) sebagai gantinya
    * satu-satunya organisasi orang tersebut adalah jenis yang tidak dapat ditautkan: lihat [pelanggan yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#eligible-customers)
 
 3. Pengaturan **Who can link** aplikasi Anda bertuliskan “only” setelah nama organisasi Anda. Tidak ada yang dapat menautkan aplikasi seperti itu. Pada tab **Settings**-nya, pilih **Any Claude user** dan klik **Save changes**.
@@ -74,18 +74,21 @@ Untuk penyebab-penyebab ini, `error_description` bertuliskan `the user declined 
 
 Setiap organisasi pelanggan hanya dapat memiliki satu koneksi ke aplikasi Anda pada satu waktu, demikian pula setiap profil Anda. `error_description` menyebutkan mana dari dua penyebab ini yang berlaku:
 
-1. **Organisasi sudah memiliki koneksi**, melalui profil Anda yang lain. Ini adalah penyebab yang umum, dan `error_description` diawali dengan `This organization already has an active connection`. Di [halaman User profiles](https://platform.claude.com/customers/user-profiles) Anda, cari profil lain dari pelanggan ini yang ditampilkan sebagai **Linked**. Anthropic tidak menampilkan organisasi mana yang ditautkan ke sebuah profil, jadi konfirmasikan dengan pelanggan bahwa itu milik mereka.
+1. **Organisasi sudah memiliki koneksi** melalui profil Anda yang lain. Dalam kasus ini, `error_description` diawali dengan `This organization already has an active connection`. Di [halaman User profiles](https://platform.claude.com/customers/user-profiles) Anda, cari profil lain dari pelanggan ini yang ditampilkan sebagai **Linked**. Anthropic tidak menampilkan organisasi mana yang ditautkan ke sebuah profil, jadi konfirmasikan dengan pelanggan bahwa organisasi yang ditautkan itu milik mereka.
 
    * **Anda menemukannya:** Tagih pelanggan melalui profil tersebut, atau [batalkan tautan profil tersebut](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/manage-customers#unlink-a-customer) dan arahkan pelanggan untuk menyetujui lagi dengan profil yang ditolak.
    * **Tidak ada profil pelanggan ini yang ditautkan:** Orang tersebut mungkin telah memilih organisasi milik pelanggan Anda yang lain. Arahkan mereka untuk menyetujui lagi, dan minta mereka memeriksa organisasi mana yang mereka pilih.
 
-2. **Profil yang Anda kirim sudah memiliki koneksi**, ke organisasi lain. `error_description`-nya diawali dengan `This user profile already has an active connection`. Akhiri koneksi tersebut terlebih dahulu: lihat [Memindahkan pelanggan ke organisasi lain](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/manage-customers#move-a-customer-to-another-organization).
+2. **Profil yang Anda kirim sudah memiliki koneksi** ke organisasi lain. Dalam kasus ini, `error_description` diawali dengan `This user profile already has an active connection`. Orang tersebut mungkin masuk ke akun yang tidak dapat memberikan persetujuan untuk organisasi yang ditautkan. Membatalkan tautan menghentikan penagihan kepada pelanggan profil ini, jadi tanyakan terlebih dahulu kepada pelanggan apakah mereka ingin pindah ke organisasi lain.
+
+   * **Pelanggan ingin tetap di organisasi yang ditautkan:** Pertahankan koneksi. Jika Anda masih memerlukan persetujuan, minta seseorang dengan peran Admin atau Billing di organisasi yang ditautkan untuk menyetujui dengan profil yang sama: lihat [Jika pelanggan memberikan persetujuan lagi](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#if-a-customer-approves-again).
+   * **Pelanggan ingin pindah:** Ikuti [Memindahkan pelanggan ke organisasi lain](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/manage-customers#move-a-customer-to-another-organization).
 
 Anda tidak dapat menangkap kesalahan ini lebih awal: pushed authorization request berhasil.
 
 Kesalahan ini tiba di salah satu dari dua tempat:
 
-* **Di redirect URI Anda:** Jika orang tersebut kembali ke aplikasi Anda, redirect membawa `error=user_profile_already_linked` beserta nilai `state` Anda. `auth.claude.com` telah meminta mereka menghubungi Anda dengan kode ini.
+* **Di redirect URI Anda:** Jika orang tersebut kembali ke aplikasi Anda, redirect membawa `error=user_profile_already_linked` beserta nilai `state` Anda. Untuk penyebab 1, `auth.claude.com` telah meminta mereka menghubungi Anda dengan kode kesalahan ini.
 * **Dari endpoint token:** Penukaran kode mengembalikannya jika koneksi dibuat setelah persetujuan.
 
 Kesalahan ini tidak menyebutkan profil yang memegang koneksi tersebut.
@@ -151,11 +154,13 @@ Di Anthropic SDK, tangkap kelas kesalahan untuk status HTTP, lalu baca kode kesa
 
 Di luar Go, setiap kelas mencakup setiap kesalahan dengan statusnya. Go memiliki satu tipe, `*anthropic.Error`, untuk setiap status: periksa `StatusCode`-nya. Satu kode juga dapat tiba di dalam balasan yang di-stream: lihat [`linked_organization_billing_unavailable`](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/errors#linked-organization-billing-unavailable).
 
-Catat seluruh `error.message` dan ID permintaan dari setiap permintaan yang ditolak. Untuk melayani pelanggan yang ditolak dengan biaya Anda sendiri, kirim permintaan lagi [sebagai permintaan yang Anda bayar](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#you-pay), dengan `bill_to: "self"` di `billing_policy`. Kirimkan sebagai [akun layanan operator](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/set-up-your-app#service-account) Anda, bukan dengan token akses pelanggan.
+Catat seluruh `error.message` dan ID permintaan dari setiap permintaan yang ditolak.
+
+Untuk melayani pelanggan yang ditolak dengan biaya Anda sendiri, kirim permintaan lagi [sebagai permintaan yang Anda bayar](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#you-pay), dengan `bill_to: "self"` di `billing_policy`. Kirimkan sebagai [akun layanan operator](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/set-up-your-app#service-account) Anda, bukan dengan token akses pelanggan. Organisasi yang oleh Anthropic telah [dibatasi untuk hanya menagih pelanggan](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#limited-to-billing-customers) tidak dapat membayar permintaan sendiri.
 
 Untuk `402` atau `403`, mengirim permintaan yang sama lagi tidak membantu selama penyebabnya masih ada. Detik-detik pertama koneksi baru adalah pengecualian: lihat [`user_profile_billing_not_authorized`](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/errors#user-profile-billing-not-authorized).
 
-Permintaan yang sesuai dengan penyebab kedua kode `403` dapat menerima salah satu kode, misalnya kredensial yang salah untuk pelanggan yang juga belum ditautkan. Tangani kedua kode bersama-sama, dan jika penyebab satu entri tidak menjelaskan penolakan, periksa penyebab entri lainnya.
+Permintaan yang sesuai dengan penyebab `user_profile_billing_not_authorized` dan `user_profile_not_billable` sekaligus dapat menerima salah satu kode. Salah satu contohnya adalah permintaan dengan kredensial yang salah untuk pelanggan yang juga belum ditautkan. Tangani kedua kode bersama-sama, dan jika penyebab satu entri tidak menjelaskan penolakan, periksa penyebab entri lainnya.
 
 ### 403 `user_profile_billing_not_authorized`
 
@@ -194,6 +199,20 @@ Periksa penyebab-penyebab ini secara berurutan:
    * **Belum ada penagihan yang disiapkan:** Organisasi baru dapat menautkan sebelum penagihannya disiapkan. Sampai saat itu, organisasi tersebut menerima kesalahan ini, bukan `402` karena kehabisan kredit. Minta pelanggan membeli kredit di [halaman Billing](https://platform.claude.com/spending/billing) mereka lalu kirim permintaan lagi. Pembelian dapat memerlukan waktu untuk diterapkan, jadi jika Anda masih menerima kesalahan ini atau [`linked_organization_spend_limit_reached`](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/errors#linked-organization-spend-limit-reached), coba lagi nanti.
 
 4. **Sesuatu yang hanya dapat dilihat Anthropic.** Pelanggan ditampilkan sebagai **Linked**, dan permintaan Anda benar. Kirim ID permintaan yang ditolak ke [dukungan Anthropic](https://support.claude.com/en/articles/9015913-how-to-get-support) atau ke tim akun Anthropic Anda jika Anda memilikinya.
+
+### 403 `linked_billing_required`
+
+Kirim permintaan [sebagai permintaan yang dibayar oleh pelanggan Anda](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#your-customer-pays).
+
+Anthropic telah [membatasi organisasi Anda untuk hanya menagih pelanggan](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#limited-to-billing-customers), sehingga Anda tidak dapat membayar permintaan sendiri.
+
+Periksa penyebab-penyebab ini secara berurutan:
+
+1. **Permintaan tidak menagih pelanggan.** Permintaan tidak menetapkan `bill_to: "user_profile"` di `billing_policy` dan juga tidak menggunakan [token akses pelanggan](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/credential-for-each-customer#call-claude-with-a-token).
+2. **Profil pengguna ditautkan ke organisasi yang memiliki aplikasi Anda.** Tautan tersebut hanya berfungsi selama status aplikasi adalah **Testing**. Tagih profil pelanggan sebagai gantinya.
+3. **`access_type` profil pengguna bukan `passthrough`.** Perbarui profil dengan `"access_type": "passthrough"`. Perubahan dapat memerlukan sekitar 10 menit untuk diterapkan.
+
+Di bagian mana pun halaman ini menyarankan untuk mengirim permintaan yang ditagihkan kepada Anda, perbaikan tersebut tidak berlaku untuk organisasi Anda.
 
 ### 402 `linked_organization_spend_limit_reached`
 
@@ -241,7 +260,7 @@ Organisasi Anda telah mencapai batas atas pengeluaran bulanan untuk tingkat peng
 
 ### 503 `overloaded_error`
 
-Coba lagi dengan backoff. Jika respons memiliki header `retry-after`, tunggu setidaknya selama itu. Claude API tidak dapat mengonfirmasi apakah dapat menagih pelanggan, sehingga tidak melayani atau menagih permintaan tersebut.
+Coba lagi dengan backoff. Jika respons memiliki header `retry-after`, tunggu setidaknya selama itu. Claude API tidak dapat mengonfirmasi apakah dapat menagih pelanggan, sehingga tidak melayani atau menagih permintaan tersebut. Permintaan yang tidak menagih pelanggan menerima kesalahan ini jika Claude API tidak dapat membaca pengaturan penagihan organisasi Anda.
 
 ### Kesalahan lain tanpa kode
 
@@ -256,3 +275,5 @@ Coba lagi dengan backoff. Jika respons memiliki header `retry-after`, tunggu set
 | `400 invalid_request_error` | Permintaan menggunakan token akses pelanggan dan menyebutkan profil pengguna lain | Sebutkan hanya profil pelanggan tersebut |
 | `403 permission_error` | Permintaan menggunakan token akses pelanggan pada endpoint yang tidak menerimanya, seperti [Message Batches](https://platform.claude.com/docs/id/build-with-claude/batch-processing) | Kirimkan sebagai akun layanan operator Anda |
 | `403 permission_error` | Anthropic tidak menagih organisasi Anda secara langsung, sehingga tidak dapat menagih pelanggan atas nama Anda | Tagih pelanggan dari organisasi yang membayar Anthropic secara langsung |
+
+Organisasi yang oleh Anthropic telah [dibatasi untuk hanya menagih pelanggan](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#limited-to-billing-customers) tidak dapat menggunakan Message Batches. Membuat batch mengembalikan `403 permission_error` tanpa kode kesalahan.

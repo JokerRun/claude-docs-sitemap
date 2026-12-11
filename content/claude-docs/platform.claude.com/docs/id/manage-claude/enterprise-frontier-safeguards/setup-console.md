@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: b56865551c5e1ebc992ab32c0b374bb3a40795228aa9b444c44d5742c7a4f27a
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: f2b23000a5d75f2063db19d57a2cf3b3fc791f4dbecf10f0082ead97479debcf
 ---
 
 ---
@@ -43,9 +43,9 @@ Kemudian, periksa langkah mana yang dapat Anda batalkan dan apa lagi yang diubah
 
 | Langkah | Dapatkah Anda membatalkannya? | Apa lagi yang diubahnya |
 | ----- | ----- | ----- |
-| Mendapatkan akses untuk sebuah organisasi | Tidak dapat Anda lakukan sendiri. Anda tidak dapat menonaktifkan [Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) setelah aktif. Untuk menghapus akses organisasi Anda, hubungi tim akun Anthropic Anda. | Mengaktifkan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) untuk organisasi Anda (lihat [Terima ketentuan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#get-access)). Di Claude Platform, [Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) juga menjadi aktif setelah Anda mengonfigurasi workspace Anda. Mendapatkan akses tidak mengaktifkan EFS untuk workspace mana pun. |
-| [Melampirkan kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#attach-a-customer-managed-key) | Tidak. Ini permanen. | Menonaktifkan beberapa fitur. Lihat [apa yang berubah dengan kunci](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-platform#turned-off-or-changed). |
-| Menggunakan [penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage) | Sebagian. Anda dapat [mengganti atau berhenti menggunakan bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#change-or-stop-using-your-bucket), tetapi berhenti menggunakannya akan mengeluarkan workspace dari EFS. | Memerlukan [Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) oleh Anthropic dalam keadaan nonaktif, sehingga orang-orang di organisasi Anda harus meninjau [Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases#where-cases-arrive). Rencanakan untuk menggunakan bucket tersebut dengan [hanya satu organisasi Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#before-you-begin). |
+| Mendapatkan akses untuk sebuah organisasi | Tidak dapat Anda lakukan sendiri. Mendapatkan akses dapat mengaktifkan [Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency), yang tidak dapat Anda nonaktifkan. Untuk menghapus akses organisasi Anda, hubungi tim akun Anthropic Anda. | Mengaktifkan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) untuk organisasi Anda. Mendapatkan akses tidak mengaktifkan EFS untuk workspace mana pun. |
+| [Melampirkan kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#attach-a-customer-managed-key) | Tidak. Ini bersifat permanen. | Mengaktifkan Access Transparency dan menonaktifkan beberapa fitur. Lihat [apa yang berubah dengan kunci](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-platform#turned-off-or-changed). |
+| Menggunakan [penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage) | Sebagian. Anda dapat [mengganti atau berhenti menggunakan bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#change-or-stop-using-your-bucket), tetapi berhenti menggunakannya akan mengeluarkan workspace dari EFS. | Mengaktifkan Access Transparency. Memerlukan [Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) oleh Anthropic dalam keadaan nonaktif, sehingga orang-orang di organisasi Anda harus meninjau [Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases#where-cases-arrive). Rencanakan untuk menggunakan bucket tersebut dengan [hanya satu organisasi Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#before-you-begin). |
 
 Terakhir, jawab pertanyaan-pertanyaan berikut:
 
@@ -115,6 +115,19 @@ Menerima ketentuan mengubah lebih dari sekadar workspace yang Anda rencanakan un
 </AccordionGroup>
 
 ### Terima ketentuan
+
+Verification Portal dapat menanyakan bagaimana perusahaan Anda menggunakan organisasi Anda dan organisasi lain yang ditautkan dengannya. Portal ini bertanya sebelum Anda menerima ketentuan. Jawaban Anda dapat langsung berlaku:
+
+* **Internal use (Penggunaan internal):** Hanya tim Anda yang menggunakan Claude, misalnya untuk bantuan coding.
+* **Customer use (Penggunaan oleh pelanggan):** Orang di luar bisnis Anda menggunakan produk atau layanan Anda, meskipun gratis atau pengguna akhir Anda tidak dapat memberikan prompt kepada model. Beralih ke **Customer use** mengakhiri akses yang hanya untuk penggunaan internal dan dapat memblokir beberapa permintaan.
+
+<Warning>
+  Anda tidak dapat beralih sendiri dari **Customer use** kembali ke **Internal use**. [Hubungi dukungan](https://support.claude.com/en/articles/9015913-how-to-get-support).
+</Warning>
+
+Tim dukungan menangani beberapa peralihan dari **Internal use** ke **Customer use**. Contohnya termasuk organisasi yang perusahaannya telah menerima ketentuan dan organisasi dengan akses [Cyber Verification Program](https://support.claude.com/en/articles/14604842) atau bentuk apa pun dari [zero data retention](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention).
+
+Jika satu organisasi memiliki kedua penggunaan, pilih **Customer use**. Kemudian, pindahkan lalu lintas internal ke organisasi **Internal use** terpisah, yang dapat dibuat atau ditautkan oleh portal untuk Anda.
 
 Untuk menerima ketentuan, buka halaman [Programs](https://platform.claude.com/settings/programs) di Claude Console dan klik **Accept terms** pada kartu **Enterprise Frontier Safeguards**. Jika Anda tidak melihat **Accept terms** di sana, masuk ke [Verification Portal](https://portal.anthropic.com), pilih organisasi Anda, lalu klik **Accept terms**.
 

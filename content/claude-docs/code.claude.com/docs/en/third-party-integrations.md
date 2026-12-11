@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/third-party-integrations
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: a3b23a32d17b8a8eb9d852dbccae06560c65013c8a7592a6bd3d6b8aa3c7dbac
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: a5bb630b1b1efb2e831a5cc0cb90ac7ac18a9da064f70bcadc805bc2e63ae4bf
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/webhooks/delete
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: e09f91c722e6cc25945bce31f5828ddf18f123161e41162bde17bd51a9e4c057
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 4292ff092c66585a11906791d43e43ff4e6f6d71dc9f66f11ec3e0933f598422
 ---
 
 ---
@@ -137,6 +137,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

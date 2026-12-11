@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/zero-data-retention
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: bcf625ad2e9383b2c600306ca659d53615cc51b5bf50b4f260cd4a9c52f2bb8d
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: bf9db69c3eb5269c0ff52384c86c0d337f7bd959224bc376d4516931698354bf
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

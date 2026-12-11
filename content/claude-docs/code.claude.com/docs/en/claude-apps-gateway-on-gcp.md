@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-apps-gateway-on-gcp
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 01e508fb97defedbd83dce3763d92c20b14dfa473abf64bfda6ed6172624c994
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: f2296ba6a98fee7f50aeb0932f0cac48de1a13857483d6919aa6ddc77fad32dc
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

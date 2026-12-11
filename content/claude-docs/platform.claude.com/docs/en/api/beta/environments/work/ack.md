@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/ack
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 05188fde7678bd7da4fd991d47be005238210820676dd40f56e72eb354900489
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: ddd504db8463f7e4ecc7f238692f587fb64048e1ece6eef75aca0c29edbccca9
 ---
 
 ---
@@ -135,6 +135,8 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

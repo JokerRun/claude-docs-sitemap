@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/reveal_token
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 514594188c85313cd0ed396ec6243791e0be7db963ef4f6f15cdd8d0f95caf29
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 2d0dbab4611a2a97a995f4bcfaa09435374745a04664e7ac832da39b916b6cf5
 ---
 
 ---
@@ -135,6 +135,8 @@ Reveals a tunnel's connector token. The value is fetched live on each call; Anth
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

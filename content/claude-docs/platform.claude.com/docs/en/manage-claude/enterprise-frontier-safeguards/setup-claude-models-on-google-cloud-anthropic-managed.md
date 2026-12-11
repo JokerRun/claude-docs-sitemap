@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 6386624cc33d4befec288e993d8dae44278d48866c9d0cd2677eb683a48d15b3
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 3159d20ae84a191cfde3552288678c892e684671ea59d6e2b7d37e0ac10da165
 ---
 
 ---
@@ -97,7 +97,9 @@ Accepting the terms changes more than the workspaces you plan to use. Read these
   </Accordion>
 
   <Accordion title="The Compliance API turns on and starts recording activity">
-    If any of those organizations has a [parent organization](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#which-key-do-you-need), this happens in every organization under that parent, even if someone had turned the Compliance API off. Where people sign in to apps such as Claude Code and Cowork with a Claude subscription plan, the Compliance API also stores session transcripts.
+    You can’t turn the Compliance API off yourself in a Claude Console organization that has Enterprise Frontier Safeguards. An organization that’s linked to your [Verification Portal](https://portal.anthropic.com) profile after you accept can get the Compliance API too.
+
+    If a Claude Console organization has a [parent organization](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#which-key-do-you-need), the Compliance API doesn’t spread to that parent or to the other organizations under it. To learn which key reads the organization’s activity, see [Linked Claude Console organizations with Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#linked-organizations-with-efs).
   </Accordion>
 
   <Accordion title="Anthropic can copy data to your storage">

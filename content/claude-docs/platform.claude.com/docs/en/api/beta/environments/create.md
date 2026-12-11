@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/create
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 017101666299d1eb9a48d7e5f210c0eb479e353fb018d148de761ef84a3e0e22
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 05245a169669fd82309940c5d42bd7e6ae615c7526fbf8b744fb2244d8ee9455
 ---
 
 ---
@@ -127,6 +127,8 @@ Create a new environment with the specified configuration.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

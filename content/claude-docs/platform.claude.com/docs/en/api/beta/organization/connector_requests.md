@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/connector_requests
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: ea5a94658e1bf5cf6ede47b412531443a0774ffcc41b8d9e75d61ce5d5df25cc
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: f726dd5cf6ce134ce94f74de7941049cd8f7a133d00f251b5d0dccda00ac52d9
 ---
 
 ---
@@ -176,6 +176,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -532,6 +534,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -909,6 +913,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -1299,6 +1305,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -1938,6 +1946,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

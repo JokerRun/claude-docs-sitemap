@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/overview
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: ac265941a9a9983a09d7747523db32238b215659c7a9b98d7bf6a9fc6be5dfbf
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: b891d7a075b1e84c0c4e2368a578f2832e564ef79efd233e2cc34706fe7e9716
 ---
 
 ---
@@ -81,11 +81,11 @@ Model yang lebih lama mungkin masih tersedia, tetapi jika memungkinkan, Anda seb
 | [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) | 1M tokens | 128K tokens | $4 / MTok | $20 / MTok |
 | [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview) | 1M tokens | 128K tokens | $2 / MTok | $10 / MTok |
 | [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) | 1M tokens | 128K tokens | From $0.10 / MTok | From $0.50 / MTok |
-| [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview) ([limited availability](https://support.claude.com/en/articles/14604842)) | 1M tokens | 128K tokens | $8 / MTok | $40 / MTok |
+| [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview) ([limited availability](https://support.claude.com/articles/14604842)) | 1M tokens | 128K tokens | $8 / MTok | $40 / MTok |
 | [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
-| [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview) ([limited availability](https://support.claude.com/en/articles/14604842)) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
+| [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview) ([limited availability](https://support.claude.com/articles/14604842)) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
 | [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
-| [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview) ([limited availability](https://support.claude.com/en/articles/14604842)) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
+| [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview) ([limited availability](https://support.claude.com/articles/14604842)) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
 | [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) | 1M tokens | 128K tokens | $5 / MTok | $25 / MTok |
 | [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview) | 1M tokens | 128K tokens | $5 / MTok | $25 / MTok |
 | [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview) | 1M tokens | 128K tokens | $5 / MTok | $25 / MTok |
@@ -100,7 +100,7 @@ Model yang lebih lama mungkin masih tersedia, tetapi jika memungkinkan, Anda seb
 | [Claude Haiku 4.5](https://platform.claude.com/docs/id/models/haiku-4-5/overview) | 200K tokens | 64K tokens | $1 / MTok | $5 / MTok |
 
 * **MTok:** Million tokens. $5 / MTok is $5 for every million tokens.
-* **Limited access:** Available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). To request access, apply to the program that covers your use case.
+* **Limited access:** Available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/articles/14604842). To request access, apply to the program that covers your use case.
 * **Retired:** May still be available on other cloud platforms. See [Model deprecations](https://platform.claude.com/docs/id/about-claude/model-deprecations) for more.
 
 ## Menggunakan Models API

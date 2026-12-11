@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/amazon-bedrock
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 5b7f9c7b60bd1b9a4e38f483d0f7a33debf4ab27e93d9f2dcf2a694e809ce5d7
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 7ab224f2a3990d3c1eeb6818c66cb6fd7304bbdd5752e77730b5feb9a9dea971
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

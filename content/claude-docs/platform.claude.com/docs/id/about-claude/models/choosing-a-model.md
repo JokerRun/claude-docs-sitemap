@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/models/choosing-a-model
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 4286f6e0d128cfeae34202349a73c2ea0e515b82049d32f5a8465d5edcb0928e
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 2658ce8700ecefc83f04ec4e8236f514eded43acdbdfd2655399a9fa648d7fe1
 ---
 
 ---
@@ -74,7 +74,7 @@ Sebagian besar beban kerja dimulai dengan Claude Opus 5.5.
 | ----- | ----- | ----- |
 | Kemampuan tertinggi yang tersedia | Claude Fable 5.2 | Sesi agen yang berjalan berjam-jam, riset mendalam multilangkah, analisis yang dituntaskan hingga menjadi dokumen, spreadsheet, atau deck yang selesai |
 | Coding agentik yang kompleks dan pekerjaan enterprise | Claude Opus 5.5 | Agen coding otonom yang berjalan berjam-jam, refactoring skala besar, rekayasa sistem yang kompleks, alur kerja yang banyak melibatkan visi, penggunaan komputer |
-| Kecepatan dan kemampuan untuk beban kerja coding, agen, dan enterprise sehari-hari | Claude Sonnet 5.5 | Pembuatan kode, analisis data, pembuatan konten, pemahaman visual, penggunaan alat agentik |
+| Kecepatan dan kemampuan untuk beban kerja coding, agen, dan enterprise dengan cakupan yang jelas | Claude Sonnet 5.5 | Perbaikan bug, pembuatan kode yang terarah, analisis data, pembuatan konten, pemahaman visual, penggunaan alat agentik |
 | Latensi dan harga terendah | Claude Haiku 5.5 | Aplikasi real-time, pemrosesan cerdas bervolume tinggi, deployment yang sensitif terhadap biaya yang membutuhkan penalaran kuat, tugas subagen |
 
 ***

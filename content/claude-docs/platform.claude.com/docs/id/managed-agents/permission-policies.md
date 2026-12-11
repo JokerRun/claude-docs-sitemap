@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/permission-policies
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 586c46adba8c9ed422b11445c0c637c873c4f845873a139421646bc63eebacc1
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 5c14c1f67c4c43199e2533d89e3a3e21ab729f420ff533dc418e8e983827ca0e
 ---
 
 ---
@@ -1084,7 +1084,9 @@ Contoh berikut menetapkan `auto` sebagai default untuk toolset agen dan untuk to
   ```
 </CodeGroup>
 
-Apa yang Anda kirim dalam event `user.message` dihitung sebagai niat Anda, dan hal itu dapat membuat server mengizinkan panggilan yang tanpa itu akan ditolak. Server tidak membaca niat dari hasil alat, halaman web yang diambil, respons server MCP, atau pesan antar [thread sesi](https://platform.claude.com/docs/id/managed-agents/session-threads#tool-permissions-and-custom-tools). Server mengevaluasi beberapa panggilan sebagai berisiko tinggi terlepas dari siapa yang meminta. Jika Anda meneruskan input pengguna akhir yang tidak tepercaya dalam event `user.message`, server juga membaca input tersebut sebagai niat Anda, dan input itu dapat membuat sebuah panggilan diizinkan. Konfigurasikan `always_ask` pada alat yang tidak akan Anda biarkan dijalankan oleh pengguna akhir tersebut tanpa peninjauan.
+Apa yang Anda kirim dalam event `user.message` dihitung sebagai niat Anda, dan hal itu dapat membuat server mengizinkan panggilan yang tanpa itu akan ditolak. Server tidak menghitung hasil alat, halaman web yang diambil, respons server MCP, atau pesan antar-[thread sesi](https://platform.claude.com/docs/id/managed-agents/session-threads#tool-permissions-and-custom-tools) sebagai niat Anda. Server tetap dapat membacanya sebagai bagian dari sesi, dan isinya dapat memengaruhi keputusan selanjutnya. Server mengevaluasi beberapa panggilan sebagai berisiko tinggi terlepas dari siapa yang meminta.
+
+Input pengguna akhir yang tidak tepercaya yang Anda teruskan dalam event `user.message` juga dihitung sebagai niat Anda, sehingga input tersebut dapat membuat server mengizinkan suatu panggilan. Konfigurasikan `always_ask` pada alat yang tidak akan Anda biarkan dijalankan oleh pengguna akhir tersebut tanpa peninjauan.
 
 Jika event `user.message` menetapkan suatu syarat untuk sebuah panggilan, hasil alat tetap dapat dihitung sebagai bukti bahwa syarat tersebut terpenuhi. Hasil yang tidak benar dapat membuat server mengizinkan panggilan tersebut.
 
@@ -1170,7 +1172,7 @@ Misalnya, panggilan `bash` yang dijeda di bawah kebijakan `always_ask` muncul di
 
 Jika Anda mengirim `user.tool_confirmation` untuk event yang `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`)-nya bukan `ask`, API menolaknya dengan error 400. Ini termasuk panggilan yang ditolak server di bawah `auto`: klien Anda tidak dapat menimpanya.
 
-Untuk menjawab secara interaktif, gunakan `ant beta:sessions connect`, yang menampilkan panggilan yang sedang menunggu dan mengirim event ini ketika Anda mengizinkan atau menolaknya. Lihat [Menghubungkan ke sesi Managed Agents dari terminal Anda](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/sessions-connect#follow-and-steer-the-session).
+Untuk menjawab secara interaktif sebagai gantinya, gunakan `ant beta:sessions connect`, yang menampilkan panggilan yang sedang menunggu dan mengirim event ini ketika Anda mengizinkan atau menolaknya. Lihat [Menghubungkan ke sesi Managed Agents dari terminal Anda](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/sessions-connect#follow-and-steer-the-session).
 
 Dalam sesi dengan alat asinkron, pekerjaan lain agen dapat berlanjut selama sebuah panggilan menunggu konfirmasi. Panggilan yang Anda izinkan dapat dimulai selagi panggilan sebelumnya masih menunggu. Event `session.status_idle` mungkin tidak pernah datang. Ketika event penggunaan alat milik panggilan tersebut tiba, jawab panggilan tersebut dengan ID event itu. Lihat [cara kerja persetujuan dengan alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools-safety#approvals-hold-one-call).
 

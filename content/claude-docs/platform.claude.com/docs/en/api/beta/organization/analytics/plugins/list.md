@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/analytics/plugins/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 5a015ebd21d2099a03f5607920932cc22b52dd5a7df8c45f246ab35c8efb6863
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 5225f2030cd9d5c7e5ddd8bba49385fe82b41b31f2f8e0c30cd62194dd120aa8
 ---
 
 ---
@@ -16,15 +16,30 @@ url: https://platform.claude.com/docs/en/api/beta/organization/analytics/plugins
 
 Get per-plugin install + invocation usage for a given day, with pagination.
 
-Returns plugin usage metrics for the organization across Cowork and Claude
-Code, sorted by plugin name. The `plugin_name` value `third-party` is
-an aggregate bucket, not a plugin: it collects plugin activity, from
-either surface, for which the reporting client did not provide a plugin
-name — so an organization's own plugins can contribute both to their own
-named rows and to this bucket. Use `group_by[]` to break usage out per
-member, per RBAC group, or per product surface (Cowork / Claude Code),
-and `filter[]` to scope results; the parameter descriptions list the
-supported dimensions. Requires an API key with the
+Returns plugin usage metrics for the organization across Claude Code,
+Cowork, and Chat and Cowork unified (Cowork's features inside claude.ai
+chat), sorted by plugin name. The `plugin_name` value `third-party` is an
+aggregate bucket, not a plugin: it collects plugin activity, from any
+surface, for which the reporting client did not provide a plugin name — so
+an organization's own plugins can contribute both to their own named rows
+and to this bucket.
+
+The `plugin_name` value `anthropic-skills` is usually not a plugin that
+members installed. It collects use of skills that the Claude desktop app
+adds to some of the Cowork and Claude Code sessions it runs, such as
+Anthropic's built-in skills and skills enabled on a member's account.
+Skills used in chat or in cloud sessions almost never add to this row. So
+it can fall even when skill use does not, for example when work moves to
+chat or cloud sessions after Chat and Cowork unified is turned on.
+
+Skill use recorded without any plugin is in no `/plugins` row.
+`third-party` does not collect it, because that row is for plugins whose
+name was not provided. Outside those desktop sessions, this can include
+skills enabled on a member's account. Use `/skills` to track skill use.
+
+Use `group_by[]` to break usage out per member, per RBAC group, or per
+product surface, and `filter[]` to scope results; the parameter
+descriptions list the supported dimensions. Requires an API key with the
 `read:analytics` scope. `starting_date` / `ending_date` select
 range-rollup mode like `/skills`.
 

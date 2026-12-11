@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-apps-gateway-on-aws
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 74b83ef155db03ce9d835f84acb3f6cb09ca391d11e9e5ff344ff467857e1664
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 5069c1b62823209c02089017bb29014adeb1e6755807aecaf165863d59506bc2
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

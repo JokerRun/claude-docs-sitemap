@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 3ec6536873831f419c03db8fd252697b143c35965daa13cde99b7d2b6d7f9a2a
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 869cb975981e6fd253da4f49a9089702a0d49b3dc59bdbaf3da16186cfa552fe
 ---
 
 ---
@@ -67,6 +67,8 @@ Setiap permintaan yang dikirim akun layanan operator Anda untuk pelanggan yang t
 * **Anda membayar** ketika `bill_to` bernilai `self` atau ketika body tidak memiliki `billing_policy`.
 
 Dengan demikian, Anda dapat menagihkan sebagian penggunaan pelanggan kepada mereka dan membayar sisanya sendiri. Permintaan yang dikirim dengan token akses milik pelanggan sendiri hanya menagih pelanggan tersebut: lihat [Gunakan kredensial terpisah untuk setiap pelanggan](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/credential-for-each-customer).
+
+Jika Anthropic telah [membatasi organisasi Anda untuk hanya menagih pelanggan](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#limited-to-billing-customers), Anda tidak dapat membayar permintaan sendiri.
 
 ### Ketika permintaan ditolak
 
@@ -150,6 +152,17 @@ Anda memberikan dukungan kepada pelanggan Anda untuk segala hal tentang aplikasi
 ## Aturan dan kasus khusus
 
 Beberapa fitur tidak dapat menagih pelanggan, dan beberapa memperlakukan `billing_policy` dengan caranya sendiri.
+
+### Jika Anthropic membatasi organisasi Anda untuk hanya menagih pelanggan
+
+Organisasi yang *dibatasi untuk hanya menagih pelanggan* harus menagihkan setiap permintaan model ke profil pengguna yang tertaut. Anthropic menetapkan batasan ini pada beberapa organisasi yang meneruskan akses Claude API kepada pelanggan mereka. Batasan ini memiliki efek berikut:
+
+* **Permintaan model yang tidak menagih profil pengguna:** Claude API menolaknya dengan [`linked_billing_required`](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/errors#linked-billing-required). Saran untuk membayar permintaan sendiri tidak berlaku untuk organisasi Anda.
+* **Jenis akses:** Anda hanya dapat menagih profil pengguna yang `access_type`-nya adalah `passthrough`. Permintaan yang menagih profil `application` mendapatkan `linked_billing_required`.
+* **Fitur yang tidak dapat menagih pelanggan:** Anda tidak dapat menggunakan apa pun yang tercantum dalam [tabel endpoint](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#which-endpoints-can-bill-a-customer) sebagai tidak dapat menagih pelanggan.
+* **Pengujian:** Selama status aplikasi Anda adalah **Testing**, Anda dapat menagih profil pengguna yang tertaut ke organisasi yang memiliki aplikasi tersebut. Dengan status lainnya, permintaan tersebut mendapatkan `linked_billing_required`.
+
+Untuk menanyakan tentang batasan ini, hubungi [dukungan Anthropic](https://support.claude.com/en/articles/9015913-how-to-get-support) atau tim akun Anthropic Anda jika Anda memilikinya.
 
 ### Jika Anda menggunakan Message Batches
 

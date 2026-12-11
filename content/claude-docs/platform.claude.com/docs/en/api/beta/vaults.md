@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 149f76ef55ea1298b386a37b478d9812cfcf4d22c1671fdfee395e4588a34bff
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 6f54c34ec53a8ec5f2b019e99b18b235022d19f90521707279a7f913b448e070
 ---
 
 ---
@@ -129,6 +129,8 @@ Create a Vault
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -400,6 +402,8 @@ List Vaults
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -650,6 +654,8 @@ Retrieve a Vault
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -890,6 +896,8 @@ Update a Vault
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -1151,6 +1159,8 @@ Delete a Vault
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -1359,6 +1369,8 @@ Archive a Vault
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -1655,6 +1667,8 @@ Create a Credential
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -2226,6 +2240,8 @@ List Credentials
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -2603,6 +2619,8 @@ Retrieve a Credential
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -2970,6 +2988,8 @@ Update a Credential
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -3488,6 +3508,8 @@ Delete a Credential
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -3700,6 +3722,8 @@ Archive a Credential
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -4069,6 +4093,8 @@ Validate an MCP OAuth Credential
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

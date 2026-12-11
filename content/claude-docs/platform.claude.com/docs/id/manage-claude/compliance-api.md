@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-api
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 024a4c7079570332882122e8e285bedfc16388d2bdda0d381c1eb33a138df9db
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: ba36894ed2e21772696f22d898d178db15789307212a40b83c3e9595edc39a61
 ---
 
 ---
@@ -94,7 +94,7 @@ Beberapa fitur yang berdekatan tumpang tindih dengan Compliance API; berikut car
 
 ### Ekspor log audit
 
-Ekspor log audit adalah fitur terpisah di [claude.ai > Pengaturan organisasi > Data dan privasi](https://claude.ai/admin-settings/data-privacy-controls) yang memungkinkan pemilik dan pemilik utama mengunduh CSV berisi peristiwa organisasi. Fitur ini jauh lebih sempit daripada Compliance API: jendela lihat-balik yang dibatasi, hanya unduhan CSV, dan tanpa akses ke konten chat, file, atau proyek. Standarkan pada Compliance API untuk penggunaan terprogram yang berkelanjutan.
+Ekspor log audit adalah fitur terpisah di halaman [Data dan privasi](https://claude.ai/admin-settings/data-privacy-controls) di bawah **Pengaturan organisasi** di claude.ai. Fitur ini memungkinkan pemilik dan pemilik utama mengunduh CSV berisi peristiwa organisasi. Fitur ini jauh lebih sempit daripada Compliance API: jendela lihat-balik yang dibatasi, hanya unduhan CSV, dan tanpa akses ke konten chat, file, atau proyek. Standarkan pada Compliance API untuk penggunaan terprogram yang berkelanjutan.
 
 ### API Analitik
 

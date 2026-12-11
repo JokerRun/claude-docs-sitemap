@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/create
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 0134fea9f98f164267bfc7d093ce4cc60b55e0644358e5eff9c6675c34fdcd0f
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: e6d902a0319fbe775ce6df6a56f581b50de9aed3defccd1017a5b6d735a52ee1
 ---
 
 ---
@@ -127,6 +127,8 @@ Create Skill
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 6b90411e217b444059e8ba5f5d4c0c7c8c90b6caea9c654aa5bcc447f246f408
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 01c32e94d1efb9433de3c47c83fe5aaec4c1ed607757b42d4d95172b890063cd
 ---
 
 ---
@@ -135,6 +135,8 @@ Update Agent
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

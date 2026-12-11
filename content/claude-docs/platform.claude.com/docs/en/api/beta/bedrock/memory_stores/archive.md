@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/archive
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 3caa37a4cc90f08dbb7579cc4f70b3a4ef5b5e864858c971a0f648d31355655b
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: fbbd6911da00f7064d38803db3c3150940880129d90ba20ee654f1d84da726d3
 ---
 
 ---
@@ -133,6 +133,8 @@ Archive a Memory Store
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

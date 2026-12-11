@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/anthropic-marketplaces
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 5ffd3a341cfcc18a16d920f2742d8a28f7b311f314138805c6ab200c2c8dcd71
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 970d65e6e5d5b92c13a49aaf2bcbfb23a563beab50a8942eff5ed3d164e6a9fb
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

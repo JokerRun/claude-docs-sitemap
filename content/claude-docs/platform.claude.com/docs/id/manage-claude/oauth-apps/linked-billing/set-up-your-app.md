@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/set-up-your-app
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 8bd0928e523ceb404aad3c502891ff5771d2db5c843ed877069d4e8c1778d8c8
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 1730bb1f1097e2f92f15f06d4a94ea8ae898762e3b5674399ceaa81f942671f2
 ---
 
 ---
@@ -68,7 +68,7 @@ Aplikasi adalah pendaftaran produk Anda di Anthropic. Aplikasi ini mengaitkan re
 
 4. Pilih kotak centang **I accept Linked Billing Terms on behalf of** organisasi Anda dan klik **Continue**. Ketentuan tersebut adalah [Linked Billing Beta Terms](https://www.anthropic.com/legal/linked-billing-terms).
 
-5. Saat kotak dialog meminta autentikasi klien, klik **Skip for now**. Console membuat aplikasi, dan Anda menyiapkan autentikasi klien di bagian berikutnya. Hingga saat itu, halaman aplikasi memperingatkan bahwa aplikasi tidak dapat melakukan autentikasi.
+5. Saat kotak dialog meminta autentikasi klien, klik **Skip for now**. Di layar **API authentication**, klik **Skip for now** lagi. Console membuat aplikasi, dan Anda mengisi pengaturan kedua layar tersebut nanti di halaman ini. Hingga saat itu, halaman aplikasi memperingatkan tentang apa yang perlu disiapkan berikutnya.
 
 6. Salin **Client ID** di bagian atas halaman aplikasi. Client ID diawali dengan `clid_`. Setiap permintaan ke `auth.claude.com`, server otorisasi Anthropic, membawanya, termasuk pengalihan yang mengirim pelanggan ke halaman persetujuan. Client ID bersifat publik.
 

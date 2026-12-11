@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/roles
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 7447941b60233e9462791289bfb1cdc35689426f33eaf8ebadc3af11121d1c10
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 9fa4ea561b971c1e0299346e3d9c9090fbb17772d5e04e92a7398df1a3710ff4
 ---
 
 ---
@@ -17,13 +17,13 @@ A member’s role determines whether the member can see the page, attest on it, 
 
 Use the table in [How it works](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/roles#how-it-works) to choose a role for a member. A role gives access to the page only if Security posture is available to your organization. See [Security posture availability](https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/overview#availability).
 
-The page is at [claude.ai > Organization settings > Security posture](https://claude.ai/admin-settings/security-center). The sidebar item is **Security posture**, and the page it opens is headed **Security Center**.
+In claude.ai, the [Security posture](https://claude.ai/admin-settings/security-center) item under **Organization settings** opens a page headed **Security Center**.
 
 ## How it works
 
 You can let a member attest on the page without letting that member turn the page off. What a member can do on the page depends on where the member’s access comes from.
 
-You set up custom roles at [claude.ai > Organization settings > Roles](https://claude.ai/admin-settings/roles) and assign them to groups there. If custom roles there have a **Security posture** row on their **Admin permissions** tab, that row can give a custom role access to the page. A custom role gives access to the page only to a member whose role type on the Members page is **Custom**. To a member with another role type, such as **User** or **Admin**, custom roles give no access to the page.
+You set up custom roles on the [Roles settings](https://claude.ai/admin-settings/roles) page under **Organization settings** in claude.ai and assign them to groups there. If custom roles there have a **Security posture** row on their **Admin permissions** tab, that row can give a custom role access to the page. A custom role gives access to the page only to a member whose role type on the Members page is **Custom**. To a member with another role type, such as **User** or **Admin**, custom roles give no access to the page.
 
 The **Security posture** row is not available in organizations on a [HIPAA-ready Enterprise plan](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans).
 

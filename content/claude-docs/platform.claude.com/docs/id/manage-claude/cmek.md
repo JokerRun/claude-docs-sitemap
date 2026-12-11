@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 4b2f1e79d558dc995de8caf8bdc2df5d5a02cff8071dc675f82ed69347d21428
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 9af7af9ed55016a0f9e71feae0a9b88e9534fb8f83672e4c61d8112a1741ea2d
 ---
 
 ---
@@ -72,6 +72,7 @@ Produk yang Anda gunakan menentukan apa yang dienkripsi oleh kunci Anda, apa yan
 * Jika kunci Anda dihapus, Anthropic tidak dapat memulihkan data yang dilindungi kunci tersebut. Dalam waktu sekitar satu jam setelah menonaktifkan kunci Anda, Anthropic tidak dapat lagi mendekripsi data tersebut. Lihat [Apa yang dilakukan setiap tindakan](https://platform.claude.com/docs/id/manage-claude/cmek-key-lifecycle#what-each-action-does).
 * Di Claude Platform, workspace yang memiliki kunci [wajib menerapkan retensi data](https://platform.claude.com/docs/id/manage-claude/cmek-data-retention#data-retention).
 * Saat Anthropic menyetujui seluruh organisasi Anda untuk CMEK, Anthropic juga mengaktifkan [Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys) untuk organisasi tersebut. Di Claude Platform atau Claude Models on Google Cloud (Anthropic managed), jika Anda mendapatkan akses melalui [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) atau Enterprise Data Controls, melampirkan kunci pertama Anda akan mengaktifkan Access Transparency sebagai gantinya, kecuali jika fitur tersebut sudah aktif. Organisasi dengan Access Transparency tidak dapat memanggil Claude API secara langsung dari browser.
+* Di Claude Platform on AWS, dengan akses melalui Enterprise Frontier Safeguards, melampirkan kunci ke workspace akan mengaktifkan Access Transparency hanya untuk workspace tersebut.
 
 ## Siapa yang dapat menggunakan CMEK
 

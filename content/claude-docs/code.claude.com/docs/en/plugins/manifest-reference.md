@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/manifest-reference
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: e92215368409de675db0d77465d560670b2aac462d6534be2220aacbea65dec8
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: d23e5643601753fc115fb669a1d03b59e05f8ad16419a7ea65295ddb7df2dcb8
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

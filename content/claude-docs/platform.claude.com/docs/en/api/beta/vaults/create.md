@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/create
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: bbc6812f2abcd8dae7028c6235066eb6ab1f5576390f0718d41c9642f710977e
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: d2069fd897504c79f795c4b9ab890d865009227a8b9d0483141207d9c72b830e
 ---
 
 ---
@@ -127,6 +127,8 @@ Create a Vault
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

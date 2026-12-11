@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/scripting
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 4187c91d376a5928f90b21756f762a99a3f6f90a41914b12aa3af0678965ce6a
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 0c6372021e5b8ad6b686638a7765e510b1dc6f23e35e0401e9f34a3fecb9b59d
 ---
 
 ---
@@ -68,7 +68,7 @@ Setelah agen dan lingkungan tersedia, Anda dapat menjalankan sesi dari shell:
     ```
 
     <Tip>
-      Untuk memantau sesi saat berjalan, gunakan `ant beta:sessions:events stream --session-id session_01JZCh78XvmxJjiXVy3oSi7K --format jsonl`, yang menulis setiap event ke stdout saat event tersebut tiba. Tanpa `--format`, terminal akan membuka penjelajah interaktif sebagai gantinya.
+      Untuk memantau sesi saat berjalan, gunakan `ant beta:sessions:events stream --session-id session_01JZCh78XvmxJjiXVy3oSi7K --format jsonl`, yang menulis setiap event ke stdout saat event tersebut tiba.
     </Tip>
   </Step>
 </Steps>
@@ -89,17 +89,22 @@ ant beta:agents:versions list --agent-id "$FIRST_AGENT" --format jsonl
 
 ### Memeriksa error
 
-Flag `--transform-error` dan `--format-error` menerapkan pemfilteran yang sama pada respons error. `--raw-output` tidak berlaku untuk error, jadi gunakan `--format-error yaml` untuk skalar tanpa tanda kutip. Ekstrak hanya pesan error-nya:
+Ketika API mengembalikan error, CLI mencetak metode, URL, dan status respons, lalu body respons. Semuanya dikirim ke stderr, dan perintah keluar dengan kode 1.
+
+Flag `--transform-error` dan `--format-error` bekerja seperti `--transform` dan `--format`, tetapi pada respons error. Dalam contoh ini, `--transform-error` memangkas respons hingga tersisa field `error.message`-nya saja, dan `--raw-output` mencetak field tersebut tanpa tanda kutip:
 
 ```bash
-ant beta:agents retrieve --agent-id bogus \
-  --transform-error error.message --format-error yaml 2>&1
+# Tidak ada agen dengan ID ini, sehingga API mengembalikan error
+ant beta:agents retrieve --agent-id agent_011CZZVDfwpymJkThABEftc3 \
+  --transform-error error.message --raw-output
 ```
 
 ```text Output wrap
-GET "https://api.anthropic.com/v1/agents/bogus": 404 Not Found
+GET "https://api.anthropic.com/v1/agents/agent_011CZZVDfwpymJkThABEftc3": 404 Not Found
 Agent not found.
 ```
+
+Jika `--transform-error` tidak cocok dengan apa pun, CLI mencetak seluruh body respons.
 
 ## Menggunakan CLI dari Claude Code
 

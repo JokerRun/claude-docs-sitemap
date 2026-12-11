@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/activities
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 5664c52a36bca6f433d0c029d1dcf65b925e1cf160f199f9de853699470f9fd8
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 7d83fb181d2cc1e913a7a698a53e169ae5deb94c2a2e948fc66b5aa1f027de6a
 ---
 
 ---
@@ -613,7 +613,7 @@ so keep paging until `has_more` is `false`.
 
   - `"claude_file_exported"`
 
-    A file was exported from Claude to an external storage destination.
+    A file was exported from Claude to an external storage destination, or a person used a Claude app to download a file from the sandbox of their own chat. Downloading several files at once is one activity. A file downloaded by its file ID is recorded as `claude_file_viewed` instead.
 
   - `"claude_file_text_extracted"`
 
@@ -3371,7 +3371,7 @@ so keep paging until `has_more` is `false`.
 
   - `"claude_file_exported"`
 
-    A file was exported from Claude to an external storage destination.
+    A file was exported from Claude to an external storage destination, or a person used a Claude app to download a file from the sandbox of their own chat. Downloading several files at once is one activity. A file downloaded by its file ID is recorded as `claude_file_viewed` instead.
 
   - `"claude_file_text_extracted"`
 
@@ -40627,7 +40627,7 @@ so keep paging until `has_more` is `false`.
 
   - `ClaudeFileExported object`
 
-    A file was exported from Claude to an external storage destination.
+    A file was exported from Claude to an external storage destination, or a person used a Claude app to download a file from the sandbox of their own chat. Downloading several files at once is one activity. A file downloaded by its file ID is recorded as `claude_file_viewed` instead.
 
     - `type: optional "claude_file_exported"`
 
@@ -40839,9 +40839,11 @@ so keep paging until `has_more` is `false`.
 
         - `user_agent: optional string or null`
 
-    - `export_destination: "google_drive" or "unspecified"`
+    - `export_destination: "device" or "google_drive" or "unspecified"`
 
-      The external destination the file was exported to.
+      The destination the file was exported to.
+
+      - `"device"`
 
       - `"google_drive"`
 
@@ -210757,7 +210759,7 @@ curl https://api.anthropic.com/v1/compliance/activities \
 
   - `ClaudeFileExported object`
 
-    A file was exported from Claude to an external storage destination.
+    A file was exported from Claude to an external storage destination, or a person used a Claude app to download a file from the sandbox of their own chat. Downloading several files at once is one activity. A file downloaded by its file ID is recorded as `claude_file_viewed` instead.
 
     - `type: optional "claude_file_exported"`
 
@@ -210969,9 +210971,11 @@ curl https://api.anthropic.com/v1/compliance/activities \
 
         - `user_agent: optional string or null`
 
-    - `export_destination: "google_drive" or "unspecified"`
+    - `export_destination: "device" or "google_drive" or "unspecified"`
 
-      The external destination the file was exported to.
+      The destination the file was exported to.
+
+      - `"device"`
 
       - `"google_drive"`
 

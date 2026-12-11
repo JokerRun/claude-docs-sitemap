@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: cfd386dcf073858d48170a5128a1872e55cf2dea35984fe3822c0c886d4a94b8
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 33b473e75a7b2f9eb9fbe4d033c2638f9d8eea69618a2e1a03df7b09ce2f76df
 ---
 
 ---
@@ -26,6 +26,8 @@ Anda harus menjadi Admin organisasi untuk melampirkan kunci.
 Organisasi Anda juga memerlukan akses ke kunci yang dikelola pelanggan. Untuk mendapatkan akses dengan EFS, ikuti bagian “Dapatkan akses” di [Menyiapkan Enterprise Frontier Safeguards di Claude Platform](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#get-access). Untuk mendapatkan akses tanpa EFS, hubungi tim akun Anthropic Anda, seperti yang dijelaskan di [Siapa yang dapat menggunakan CMEK](https://platform.claude.com/docs/id/manage-claude/cmek#availability).
 
 Melampirkan kunci pertama Anda akan mengaktifkan [Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys) untuk seluruh organisasi Anda, kecuali jika sudah aktif. Anda tidak dapat menonaktifkannya. Dengan Access Transparency aktif, organisasi Anda tidak dapat [memanggil Claude API langsung dari browser](https://platform.claude.com/docs/id/manage-claude/authentication#browser-based-applications).
+
+Di Claude Platform on AWS, melampirkan kunci ke workspace akan mengaktifkan Access Transparency hanya untuk workspace tersebut.
 
 Kunci menonaktifkan beberapa fitur, dan [melampirkan kunci bersifat permanen](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#attach-a-customer-managed-key), jadi Anthropic menyarankan untuk membaca bagian-bagian berikut dari panduan kunci enkripsi yang dikelola pelanggan terlebih dahulu:
 

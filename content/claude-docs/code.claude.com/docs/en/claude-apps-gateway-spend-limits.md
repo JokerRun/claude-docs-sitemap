@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-apps-gateway-spend-limits
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: c6068636762a19e472d58ff1325b08700218854b353ddedf2e125838b67615ee
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 73c438acfe6c39852d108c54266c417c2f65e3712247d3f67e8feac3276358d2
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

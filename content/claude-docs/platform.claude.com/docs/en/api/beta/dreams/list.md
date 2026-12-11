@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/dreams/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: dcd3277bfd2aa3a2b762b3db067971e2e9ba705bd660ba3edc1664fffe7acebe
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: fb10cf61cb3955d76f299b60f3dfb143d6d084b0cd4671b1b7e0e64b41ef449e
 ---
 
 ---
@@ -195,6 +195,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

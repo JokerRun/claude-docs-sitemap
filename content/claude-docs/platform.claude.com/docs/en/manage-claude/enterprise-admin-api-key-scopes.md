@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-admin-api-key-scopes
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: d136e2d718884ed82b7c8bdf4634ce64b3238220cdc7f6b79c2457053df5ee40
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: d948cb6fcf571f4855417229e72979ec23abbcd7058513bf61f84d0538aade85
 ---
 
 ---
@@ -34,9 +34,11 @@ For the endpoints these scopes cover, see [User management](https://platform.cla
 * `read:project_tags`: Read your organization’s tags, each tag’s list of values, and the tags set on each project.
 * `write:project_tags`: Add values to a tag’s list; set or remove the tags on each project.
 
-Both scopes act on every project in your organization, private projects included.
+Both scopes act on projects across your organization, private projects included.
 
-Project tags are in beta. The Claude Help Center’s [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) article says which organizations can use them. It also says how to set tags through the Admin API.
+The Admin API for project tags is in beta. The Claude Help Center’s [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) article says which organizations can use project tags.
+
+For the endpoints these scopes cover, see [Classify Claude Enterprise usage and cost with project tags](https://platform.claude.com/docs/en/manage-claude/project-tags).
 
 ### Admin API IP allowlist
 

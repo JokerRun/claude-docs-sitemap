@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/corporate-launcher
-fetched_at: 2026-10-29T02:15:48.406163Z
-sha256: bb8d1a8d8d9056a04a34ea228cba21dd3cf8d2d3b00dff5947d74f274cf9ea0f
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 7edf6a92eb918f99a95f4d6dc294be39b67da491a6dd1fdcadefdd2b8f97ba0e
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

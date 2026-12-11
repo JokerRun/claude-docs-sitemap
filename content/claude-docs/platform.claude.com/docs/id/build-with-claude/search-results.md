@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/search-results
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 7d8a3788b9200b2e0e3c175071269c1bdbbb14acf63de72429b9beb28d637979
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: d59de5c1cf093a0136237d285a029eba220a9403a98ed631956f2e0a414ecbcc
 ---
 
 ---
@@ -46,7 +46,7 @@ featureMetadata:
 **Dukungan API**: Penggunaan berbeda menurut produk.
 
 * **Messages API**: Kirim blok `search_result` dalam hasil alat atau langsung dalam pesan pengguna.
-* **Managed Agents**: Hanya diterima dalam hasil alat, seperti event `user.custom_tool_result`, bukan dalam event `user.message`.
+* **Managed Agents**: Hanya diterima dalam hasil alat. Atur `citations.enabled` ke `true` di setiap blok `search_result`. Event `agent.message` tidak menyertakan kutipan.
 
 Blok konten hasil pencarian memungkinkan Claude mengutip konten Anda sendiri dengan cara yang sama seperti mengutip hasil pencarian web: setiap sitasi membawa sumber dan judul yang Anda berikan. Gunakan blok ini dalam aplikasi “Retrieval-Augmented Generation” (generasi yang diperkaya pengambilan), atau RAG, di mana Claude perlu mengatribusikan jawaban ke dokumen Anda.
 
@@ -2234,7 +2234,7 @@ Hasil pencarian tersedia di semua model dan layak untuk retensi data nol dan kes
 #### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
 
 * Ketersediaan: Tersedia
-* Penggunaan: Hanya diterima dalam hasil alat, seperti event `user.custom_tool_result`, bukan dalam event `user.message`.
+* Penggunaan: Hanya diterima dalam hasil alat, seperti event `user.custom_tool_result`, bukan dalam event `user.message`. Setiap blok `search_result` harus menyertakan `citations`. Atur `enabled` ke `true`. Meski begitu, event `agent.message` tidak menyertakan kutipan.
 
 | Status | Platform cloud |
 | ----- | ----- |

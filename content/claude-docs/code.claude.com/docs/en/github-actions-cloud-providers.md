@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/github-actions-cloud-providers
-fetched_at: 2026-11-20T02:13:34.557439Z
-sha256: d16a2f3e470216502b254e47b9cc6b9858eadc53f97563ee347da699d017d25a
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 0943d5e812a5af8c6d9726d4e8130dd2ec86d98a7688e9e8bf485c753245b7f0
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

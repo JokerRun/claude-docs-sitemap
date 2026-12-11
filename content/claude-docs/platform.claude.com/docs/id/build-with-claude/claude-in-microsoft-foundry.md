@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: eae797e41616af05c449bb920f1aa828b61c977f4df838047f67065498b5d35d
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: f290b3b7d727acbcb1fb0ca00507be04ba0d64ba0d81488ba6a34cb243084fc4
 ---
 
 ---
@@ -83,8 +83,8 @@ Sebelum memulai, pastikan Anda memiliki:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.19.0")
-        implementation("com.anthropic:anthropic-java-foundry:3.19.0")
+        implementation("com.anthropic:anthropic-java:3.21.0")
+        implementation("com.anthropic:anthropic-java-foundry:3.21.0")
         ```
       </Tab>
 
@@ -93,12 +93,12 @@ Sebelum memulai, pastikan Anda memiliki:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.19.0</version>
+            <version>3.21.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-foundry</artifactId>
-            <version>3.19.0</version>
+            <version>3.21.0</version>
         </dependency>
         ```
       </Tab>
@@ -668,11 +668,11 @@ Model Claude berikut tersedia melalui Foundry:
 | Model | Default deployment name | Hosted on Azure | Hosted on Anthropic |
 | :---- | :---- | :---: | :---: |
 | Claude Fable 5.2 | `claude-fable-5-2` |  | ✓ |
-| Claude Mythos 5.2 ([limited availability](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5-2` |  | ✓ |
+| Claude Mythos 5.2 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5-2` |  | ✓ |
 | Claude Fable 5.1 | `claude-fable-5-1` |  | ✓ |
-| Claude Mythos 5.1 ([limited availability](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5-1` |  | ✓ |
+| Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5-1` |  | ✓ |
 | Claude Fable 5 | `claude-fable-5` |  | ✓ |
-| Claude Mythos 5 ([limited availability](https://support.claude.com/en/articles/14604842)) | `claude-mythos-5` |  | ✓ |
+| Claude Mythos 5 ([limited availability](https://support.claude.com/articles/14604842)) | `claude-mythos-5` |  | ✓ |
 | Claude Opus 5.5 | `claude-opus-5-5` | ✓ | ✓ |
 | Claude Opus 5 | `claude-opus-5` | ✓ | ✓ |
 | Claude Opus 4.8 | `claude-opus-4-8` | ✓ | ✓ |

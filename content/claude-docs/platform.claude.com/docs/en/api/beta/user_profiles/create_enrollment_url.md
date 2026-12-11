@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/create_enrollment_url
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 209346e090a2d0307ed7fb8565e5ea74535f29aed80db1f3a4f0e49442a27195
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 5da2c91f0a03d55c7b827d6c103a1b5520f03e17240586d9240b13c2e58d95c0
 ---
 
 ---
@@ -135,6 +135,8 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/llm-gateway
-fetched_at: 2026-11-14T02:12:32.675862Z
-sha256: 18085351a5aa7a2e4327a11d0d95bb0aaea53e3feee9a6fe019c694c50619ce7
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: a25b724806a0f5123e6c23b3f842ea4f2f8c810b98f97ab847d10b65a6e60ba6
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

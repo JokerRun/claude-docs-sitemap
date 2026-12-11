@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/issuers/archive
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 09bbf2761bce3a37045ffed56ed1d7adc02b7892baf2ff747721a7cb0697e133
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: d934413c83de0bcc6e5038572b23fbc1930bc5e0991fdade3b3d244bac33a6d7
 ---
 
 ---
@@ -140,6 +140,8 @@ issuer cannot be changed), or recreate them against another issuer.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

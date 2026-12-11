@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/threads/events
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 6f4adb2c8f72558a7be63892b334363cdb38e875e62ecb3125beb5cee5d191e9
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 54e7d50ac084f0915a60635e53e2048e8942dcdd98511cccc15ddee913820e09
 ---
 
 ---
@@ -151,6 +151,8 @@ List Session Thread Events
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -3234,6 +3236,8 @@ Stream Session Thread Events
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

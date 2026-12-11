@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode
-fetched_at: 2026-11-17T02:14:14.952467Z
-sha256: 73778bdf1d0dd00fdf5df56a89daa9313eebe9c0fe03675a91d93aba652b35d2
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: cd319267d096aca43dfa2e0bfe781587fcf7cf47b7d138e19efa1adac4dfc506
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

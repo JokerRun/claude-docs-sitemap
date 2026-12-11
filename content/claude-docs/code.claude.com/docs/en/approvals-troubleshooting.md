@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/approvals-troubleshooting
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: c5db60cf81cc4633e9b16175e1e5c40280e11d225139edbaffaef98838b0a6af
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 1a84fd69b684d43d197d8cecba50ddfb6e7bd9a0b524dcb674f5faf2c07e667f
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index
@@ -69,6 +77,8 @@ If your resolve doesn't count, push a fix, or ask someone on the list to resolve
 Read the rule that GitHub's merge box names. If it asks for a review, GitHub's branch rules require one that the policy doesn't, so have someone other than the author approve in a GitHub review. For what GitHub counts, see [Required reviews and CODEOWNERS](https://code.claude.com/docs/en/approvals-github-rules.md#required-reviews-and-codeowners).
 
 ## Fix a policy file that Approvals refuses
+
+If the **Claude Approvals** check's summary names your organization's policy file, fix that file in the [config repository](https://code.claude.com/docs/en/approvals-policy.md#organization-policy).
 
 This table lists **Claude Approvals** check titles for a refused policy file, and which copy to fix:
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 119145c61c7b5cb5e536b4d73fef49f91636790881f6bb76a1023ac52c798f8f
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 1a220a13c5a0af147aa1c50c64bf656adc0580efa39d863e988a8f2e882a5f98
 ---
 
 ---
@@ -139,6 +139,8 @@ Get one Slack workspace and its settings. By default `settings` holds what the w
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

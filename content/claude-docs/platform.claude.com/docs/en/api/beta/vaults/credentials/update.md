@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: e30f96244781e428165a7ac2c9158c0eb72f56ca80b5b3c7950e107adaea2eba
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 7f1b9e0ab12e76aa92470b36e40d0748746690b6ccce6ba0931e5a5666d3655f
 ---
 
 ---
@@ -137,6 +137,8 @@ Update a Credential
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

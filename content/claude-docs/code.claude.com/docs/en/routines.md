@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/routines
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 9b9fbcf4767aa8d15aa45be229e471586fe80fb62d5e8c1a66c8e21b17e62eed
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: dd53eaf1ac09519e7e117af62a183747dd01fd196324b800156a40ff2e9b616a
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index
@@ -515,7 +523,7 @@ The cause is usually one of the following:
 * An Owner [turned off scheduled tasks](#routines-are-disabled-by-your-organizations-policy) for your Team or Enterprise organization. Before v2.1.227, the command still appeared in this case, and claude.ai rejected the task when Claude tried to create or run it
 * Your Enterprise organization manages your access with [custom roles](https://support.claude.com/en/articles/13930452), and none of your roles includes the scheduled tasks permission under **Remote sessions**. Ask an Owner to add it to one of your roles
 
-If the cause is your CLI sign-in or being inside a cloud session, you can still create and manage scheduled tasks at [claude.ai/code/routines](https://claude.ai/code/routines). You need a Pro, Max, Ultra, Team, or Enterprise account there. If scheduled tasks or cloud sessions are off for your organization or missing from your roles, you can't create them on the web either.
+If the cause is your CLI sign-in or being inside a cloud session, you can still create and manage scheduled tasks at [claude.ai/code/routines](https://claude.ai/code/routines). You need a Pro, Max, Ultra, Team, or Enterprise account there, and your organization's settings and roles must allow it.
 
 ### Scheduled tasks are off for your organization
 

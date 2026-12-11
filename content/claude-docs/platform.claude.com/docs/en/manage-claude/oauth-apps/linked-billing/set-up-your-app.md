@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/set-up-your-app
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 227e840886db1c582056942186bedcac7bccb0176ada0ed944d856d0dd4bdd67
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: bdade54878aebfb72eb23bfab2a94ac64681f6eb317488769499b39ec96e2339
 ---
 
 ---
@@ -68,7 +68,7 @@ The app is your product’s registration with Anthropic. It ties your redirect U
 
 4. Select the checkbox **I accept Linked Billing Terms on behalf of** your organization and click **Continue**. Those terms are the [Linked Billing Beta Terms](https://www.anthropic.com/legal/linked-billing-terms).
 
-5. When the dialog box asks for client authentication, click **Skip for now**. The Console creates the app, and you set up client authentication in the next section. Until then, the app’s page warns that it can’t authenticate.
+5. When the dialog box asks for client authentication, click **Skip for now**. On the **API authentication** screen, click **Skip for now** again. The Console creates the app, and you fill in the settings of both screens later on this page. Until then, the app’s page warns about what to set up next.
 
 6. Copy the **Client ID** at the top of the app’s page. It starts with `clid_`. Every request to `auth.claude.com`, Anthropic’s authorization server, carries it, including the redirect that sends a customer to the approval page. The client ID is public.
 

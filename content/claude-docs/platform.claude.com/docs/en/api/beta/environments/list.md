@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 4daca9342c1f44d3c38654ef672e60ab09bfdc7031fb499186b0c35e4e5e8e46
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 07342453a8d3aade34be405ad2389457b5f50230e399856c901545d751eb5641
 ---
 
 ---
@@ -145,6 +145,8 @@ List environments with pagination support.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

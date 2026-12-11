@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 6701659eb1c79d1b375e74297ee970235cd27416ea2cde51f133f333b0ac7432
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: b3c2f1053824e0529ab94707bbd358c86ee2dc68c05898f2bb379c7e45011757
 ---
 
 ---
@@ -133,6 +133,8 @@ Update Session
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

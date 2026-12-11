@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/manage-customers
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 888174f24da068c8f08a08325b192985c412c9d3fb280a5011771b0b096d26dc
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 965b2b0771e0e93399de1c9e63880e0e323d043f1148ac7326d693c3a497ac1b
 ---
 
 ---
@@ -60,7 +60,7 @@ Dalam respons, `connection_status.type` menjelaskan koneksi profil ke aplikasi A
 | `disconnected` | **Unlinked** | Profil pernah ditautkan, dan koneksinya telah berakhir |
 | `not_connected` | **Not linked** | Profil tidak pernah ditautkan ke aplikasi Anda |
 
-Status `connected` tidak menjamin bahwa permintaan akan ditagihkan ke pelanggan. Pada setiap permintaan yang ditagihkan ke pelanggan, tangani kedua kode `403` dan kedua [kesalahan penagihan](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/errors#while-billing) `402`.
+Status `connected` tidak menjamin bahwa permintaan akan ditagihkan ke pelanggan. Pada setiap permintaan yang ditagihkan ke pelanggan, tangani kode-kode `403` dan kedua [kesalahan penagihan](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/errors#while-billing) `402`.
 
 Untuk profil `disconnected`, field-field berikut memberikan informasi lebih lanjut. Alasan yang tercantum adalah contoh:
 
@@ -383,7 +383,7 @@ Batas atas pengeluaran organisasi pertama untuk aplikasi Anda tidak terbawa. Unt
 
 Sebelum Anda memindahkan pelanggan dari kunci API mereka sendiri, pertimbangkan dua biaya:
 
-* **Anda membayar untuk apa yang tidak dapat ditagihkan ke pelanggan:** [Message Batches](https://platform.claude.com/docs/id/build-with-claude/batch-processing), Claude Managed Agents, dan eksekusi kode yang dapat ditagih.
+* **Anda membayar untuk apa yang tidak dapat ditagihkan ke pelanggan:** [Message Batches](https://platform.claude.com/docs/id/build-with-claude/batch-processing), Claude Managed Agents, dan eksekusi kode yang dapat ditagih. Organisasi yang oleh Anthropic telah [dibatasi untuk hanya menagih pelanggan](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#limited-to-billing-customers) tidak dapat menggunakan fitur-fitur ini.
 * **Permintaan berjalan di organisasi Anda:** Batas laju dan ketentuan data Anda yang berlaku. Zero data retention, business associate agreement (BAA), customer-managed encryption keys (CMEK), dan daftar IP yang diizinkan milik pelanggan tidak berlaku. Lihat [Ketentuan dan batasan siapa yang berlaku](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#whose-data-terms-and-rate-limits-apply).
 
 Untuk memindahkan pelanggan:

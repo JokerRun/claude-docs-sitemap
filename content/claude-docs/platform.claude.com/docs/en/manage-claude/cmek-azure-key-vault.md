@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/cmek-azure-key-vault
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: d115caa9e3c0fa3dbee8c6e45306ecb35d71c4caef48ec4e01e10cc79a16c122
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: e884c757b22acb487c65851c86b59947e230ba6d8fa9cfcd33a87e0bba00a1d9
 ---
 
 ---
@@ -22,7 +22,7 @@ Let Claude Code set up this feature for you
 In Claude:
 
 * Customer-managed encryption keys (CMEK) are [turned on for your organization](https://platform.claude.com/docs/en/manage-claude/cmek#availability).
-* You have your Anthropic organization ID, the UUID without the `org_` prefix. Copy it from [Organization](https://platform.claude.com/settings/organization) in the Claude Console, or from **Organization settings > Organization and access** on claude.ai. Whoever creates the key needs it.
+* You have your Anthropic organization ID, the UUID without the `org_` prefix. Copy it from [Organization](https://platform.claude.com/settings/organization) in the Claude Console or from the **Organization and access** page under **Organization settings** in claude.ai. Whoever creates the key needs it.
 * You’re an Organization Admin on Claude Platform, or an Owner or Primary Owner on Claude Enterprise.
 * On Claude Platform, you have a workspace that [retains data](https://platform.claude.com/docs/en/manage-claude/cmek-data-retention#data-retention), ideally a new one, because [existing data stays under Anthropic’s key](https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works#when-your-key-takes-effect).
 * On Claude Enterprise, you know [which features turn off or change](https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise#turned-off-or-changed).
@@ -264,7 +264,7 @@ To script this part on Claude Platform, [use the Admin API](https://platform.cla
 
     <Steps>
       <Step title="Open the encryption key settings">
-        Go to [claude.ai > Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls) and find **Encryption keys**.
+        Open the [Data and privacy](https://claude.ai/admin-settings/data-privacy-controls) page under **Organization settings** in claude.ai and find **Encryption keys**.
       </Step>
 
       <Step title="Add the key">

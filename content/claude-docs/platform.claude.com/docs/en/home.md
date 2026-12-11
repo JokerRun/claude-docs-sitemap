@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/home
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 1c5bb6515f11fafe1a3dd7fb59618841697f9be1043b5c0fcf2c928b46ee2cda
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 348a8d813c1dd1c2cefa76975a6c23bdb0a093cc695cf151c8b924c789df68fe
 ---
 
 ---
@@ -168,7 +168,7 @@ description: Build with Claude models through the Messages API or Claude Managed
   * [Maven Central](https://central.sonatype.com/artifact/com.anthropic/anthropic-java)
 
   ```kotlin
-  implementation("com.anthropic:anthropic-java:3.19.0")
+  implementation("com.anthropic:anthropic-java:3.21.0")
   ```
 
   ```java Java
@@ -319,11 +319,11 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## What’s new
 
+  * December 10, 2026: [Admin API project tags](https://platform.claude.com/docs/en/release-notes/overview#admin-api-project-tags) — You can now use the Admin API to manage the project tags that classify your Claude Enterprise organization’s usage and cost.
+  * December 10, 2026: [OpenTelemetry spans for Message Batch requests](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-message-batch-spans) — The API emits anthropic.messages.create spans for the requests in a Message Batch when it processes them.
   * December 9, 2026: [Permission policies on custom tools](https://platform.claude.com/docs/en/release-notes/overview#custom-tool-permission-policies) — We’ve added permission policies to custom tools in Claude Managed Agents.
   * December 9, 2026: [Admin API IP allowlist](https://platform.claude.com/docs/en/release-notes/overview#admin-api-ip-allowlist) — You can now read and replace the IP allowlist of your Claude Console or Claude Enterprise (claude.ai) organization with the Admin API.
   * December 9, 2026: [Async tools](https://platform.claude.com/docs/en/release-notes/overview#async-tools) — We’ve launched async tools on the Messages API.
-  * December 9, 2026: [Connectors and connector requests for Compliance Access Keys](https://platform.claude.com/docs/en/release-notes/overview#compliance-api-connector-requests) — A Compliance Access Key with the read:compliance\_org\_data scope can now read your organization’s connectors and connector requests through the Admin API’s Connectors API.
-  * December 9, 2026: [Sensitivity labels in the Compliance API](https://platform.claude.com/docs/en/release-notes/overview#compliance-api-sensitivity-labels) — The Compliance API Activity Feed now shows the Microsoft Purview sensitivity labels (MIP labels) of files that members upload to a chat or project.
 
   [Release notes](https://platform.claude.com/docs/en/release-notes/overview)
 

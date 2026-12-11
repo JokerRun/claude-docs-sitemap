@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/tool-search
-fetched_at: 2026-10-24T02:19:09.817678Z
-sha256: 53192262923b7b10fe3d4ebcd036e818b6389d51f1e5e491e6febaf5ee31f153
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: da751c57a9cdea0c44a166b14609ea0124b92d43ec6cebb83b3037b0d60dcba8
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/workspaces/add
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 298459b6c505eb885ed3e8f79837eaefd8f9fa0a62aad661927d2a0b462986dd
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: cd58b6616bfd8c305e4ab5db872ce6aeec1a9c00dcb2480d0fe70391ae5f01bb
 ---
 
 ---
@@ -144,6 +144,8 @@ other scopes require a Console session.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

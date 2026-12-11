@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 2b2230a2c41da6aed5b530e1f90242b4c99cb2654b3ce7764c30051a08442de4
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 0f5a5f1634d6c906a70071849f14d812d799a2b0b0fa78278341ed2b2e2d1c46
 ---
 
 ---
@@ -139,6 +139,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

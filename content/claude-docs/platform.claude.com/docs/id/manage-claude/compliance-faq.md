@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-faq
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 61d88b7f81a3193e38891e60740d54abb3352ff7213330e647ba79cf7fcad5bd
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: e4dd81fd87a5f51a2cac9a575bbe3817780d0f4289fc3134b4f4c7a992277286
 ---
 
 ---
@@ -19,15 +19,15 @@ description: Jawaban atas pertanyaan umum tentang akses, cakupan (scope), retens
 
 <AccordionGroup>
   <Accordion title="Siapa yang dapat mengaktifkan Compliance API?">
-    Untuk organisasi Claude Enterprise, pemilik utama mengaktifkan Compliance API di [claude.ai > Pengaturan organisasi > API](https://claude.ai/admin-settings/api-access), dan pengaktifan tersebut diteruskan dari organisasi induk ke setiap organisasi yang tertaut. Untuk organisasi Claude Console mandiri yang memenuhi syarat (organisasi tanpa organisasi induk), admin organisasi mengaktifkannya di halaman [Kepatuhan](https://platform.claude.com/data-controls/compliance) (`platform.claude.com/data-controls/compliance`) di Claude Console. Organisasi Claude Console yang tertaut ke organisasi induk tidak mengaktifkan Compliance API sendiri; Compliance API diaktifkan dari organisasi induk. Di bawah [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management), pemilik organisasi induk mengaktifkannya di admin.claude.com sebagai gantinya. Lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) untuk langkah-langkahnya.
+    Untuk Claude Enterprise, pemilik utama mengaktifkannya untuk setiap organisasi yang tertaut sekaligus. Di bawah [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management), pemilik organisasi induk yang mengaktifkannya. Untuk organisasi Claude Console mandiri yang memenuhi syarat, admin organisasi mengaktifkannya. Untuk organisasi lain, termasuk organisasi dengan Enterprise Frontier Safeguards, lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api).
   </Accordion>
 
   <Accordion title="Dapatkah saya menonaktifkan Compliance API setelah mengaktifkannya di Claude Console?">
-    Untuk organisasi Claude Console mandiri, admin organisasi menonaktifkan toggle **Compliance API** di halaman [Kepatuhan](https://platform.claude.com/data-controls/compliance) (`platform.claude.com/data-controls/compliance`) di Claude Console, tempat yang sama untuk mengaktifkannya. Jika Anda tidak dapat menonaktifkannya, hubungi tim akun Anthropic Anda atau [dukungan Anthropic](https://support.claude.com). Selama Compliance API nonaktif, tidak ada peristiwa aktivitas yang dicatat untuk organisasi Anda, sehingga [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) tidak menerima peristiwa baru. Aktivitas yang tidak dicatat selama Compliance API nonaktif tidak dapat dipulihkan di kemudian hari. Mengaktifkan kembali Compliance API akan melanjutkan pencatatan sejak saat itu; aktivitas yang sudah dicatat tidak dihapus. Peristiwa Access Transparency merupakan pengecualian. Jika organisasi Anda terdaftar dalam [Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency), menonaktifkan Compliance API menghentikan akses Anda ke peristiwa ini, bukan pencatatannya. Peristiwa tersebut tetap dicatat selama Compliance API nonaktif, dan Activity Feed mengembalikannya setelah Compliance API diaktifkan kembali.
+    Di organisasi Claude Console mandiri tanpa [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview), admin organisasi dapat menonaktifkan toggle **Compliance API**. Aktivitas yang tidak dicatat selama Compliance API nonaktif tidak dapat dipulihkan di kemudian hari. Lihat [Menonaktifkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#turn-off-the-compliance-api).
   </Accordion>
 
   <Accordion title="Apakah menonaktifkan Compliance API menghapus peristiwa yang sudah direkam?">
-    Tidak. Menonaktifkan Compliance API menghentikan pencatatan peristiwa aktivitas baru, tetapi tidak menghapus peristiwa yang sudah ditangkap selama Compliance API aktif. Pencatatan dilanjutkan sejak Compliance API diaktifkan kembali. Peristiwa Access Transparency merupakan pengecualian: peristiwa tersebut tetap dicatat selama Compliance API nonaktif.
+    Tidak. Peristiwa yang sudah dicatat tidak dihapus, dan pencatatan dilanjutkan saat Compliance API diaktifkan kembali. Lihat [Menonaktifkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#turn-off-the-compliance-api).
   </Accordion>
 
   <Accordion title="Apakah penonaktifan Compliance API di Claude Console direkam di suatu tempat?">
@@ -148,7 +148,7 @@ description: Jawaban atas pertanyaan umum tentang akses, cakupan (scope), retens
   </Accordion>
 
   <Accordion title="Dapatkah satu pelanggan memiliki beberapa organisasi di bawah satu induk?">
-    Ya. Organisasi induk Claude Enterprise dapat memiliki banyak organisasi yang ditautkan, termasuk campuran organisasi claude.ai dan organisasi Claude Console (misalnya, organisasi Claude Console produksi dan staging yang terpisah). Identitas, SSO, dan SCIM dibagikan di seluruh induk; penagihan, anggota, proyek, dan kunci API tetap terpisah untuk setiap organisasi. Pengaktifan Compliance API terjadi di tingkat organisasi induk dan diturunkan ke semua organisasi yang ditautkan, dan Compliance Access Key yang mencakup organisasi induk dan memiliki `read:compliance_org_data` dapat menampilkan setiap organisasi di bawah induk melalui `GET /v1/compliance/organizations`.
+    Ya. Organisasi induk Claude Enterprise dapat memiliki banyak organisasi claude.ai dan Claude Console yang ditautkan, seperti organisasi terpisah untuk produksi dan staging. Organisasi-organisasi tersebut berbagi identitas, SSO, dan SCIM, dan masing-masing memiliki penagihan, anggota, proyek, dan kunci API sendiri. Untuk menampilkan daftarnya dengan satu kunci, lihat [Menampilkan daftar organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#list-organizations).
   </Accordion>
 
   <Accordion title="Apakah aktivitas dikembalikan secara berurutan, dan bagaimana cara mendeteksi bahwa saya sudah mengejar waktu nyata?">
@@ -162,7 +162,7 @@ description: Jawaban atas pertanyaan umum tentang akses, cakupan (scope), retens
 
     1. **Sediakan organisasi Claude Enterprise.** Hubungi perwakilan Anthropic Anda untuk menyiapkan organisasi sandbox Claude Enterprise. Pada organisasi Claude Enterprise yang sudah ada, pemilik utama dapat [mengaktifkan Compliance API langsung di claude.ai](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api).
     2. **Buat organisasi Claude Console.** Buat sendiri organisasi Claude Console di `platform.claude.com` menggunakan alamat email yang sama.
-    3. **Tautkan kedua organisasi.** Masuk sebagai pemilik utama organisasi Claude Enterprise, buka [claude.ai > Pengaturan organisasi > Identitas dan akses](https://claude.ai/admin-settings/identity), dan gunakan **Gabungkan organisasi** untuk menautkan keduanya di bawah induk bersama.
+    3. **Tautkan kedua organisasi.** Masuk sebagai pemilik utama organisasi Claude Enterprise dan buka halaman [Organisasi dan akses](https://claude.ai/admin-settings/organization) di bawah **Pengaturan organisasi** di claude.ai. Gunakan bagian **Gabungkan organisasi** untuk menautkan keduanya di bawah induk bersama. Bagian ini hanya muncul jika organisasi Anda memiliki organisasi induk dan domain yang terverifikasi. Untuk memverifikasi domain, ikuti langkah **Verifikasi domain Anda** di [Menyiapkan single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso). Bagian ini disembunyikan jika organisasi Anda merupakan deployment hybrid atau organisasi induk Anda terdaftar dalam [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management).
 
     Setelah tertaut, ikuti [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access) untuk membuat kunci dan mulai mengkueri. Organisasi uji menggunakan proses pengaktifan yang sama dengan organisasi produksi.
   </Accordion>

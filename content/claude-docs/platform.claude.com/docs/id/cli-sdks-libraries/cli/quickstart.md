@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: cd9e2ca73699bcc35eee2e00c7c444952ec1afff4187313c61c2bf9222bc84ef
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 8fbe4b7ec868c2d8a6e2cbcd8477c2c0eb856ee5ba6778bf38f089631f5e068b
 ---
 
 ---
@@ -39,7 +39,7 @@ Dibandingkan dengan `curl`, `ant` membangun body permintaan dari flag bertipe at
     Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
     ```bash
-    VERSION=2.18.0
+    VERSION=2.19.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -53,7 +53,7 @@ Dibandingkan dengan `curl`, `ant` membangun body permintaan dari flag bertipe at
   </Tab>
 
   <Tab title="go install">
-    Anda juga dapat menginstal CLI dari kode sumber menggunakan `go install`, yang memerlukan Go 1.26.10 atau yang lebih baru.
+    Anda juga dapat menginstal CLI dari kode sumber menggunakan `go install`, yang memerlukan Go 1.26.11 atau yang lebih baru.
 
     ```bash
     go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest

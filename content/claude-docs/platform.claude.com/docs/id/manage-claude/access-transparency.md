@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/access-transparency
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: c648a8eb38eb25a91c82cc63075ca1a13b4e03a66857e6397285dec1b3c60b93
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 840dbee35888be381ec463055f8f76a45e95bc3ce626b9d6140ea9c17b686af4
 ---
 
 ---
@@ -19,7 +19,7 @@ Pelajari bagaimana “Access Transparency” (Transparansi Akses) membuat catata
   * Setiap kali seorang karyawan Anthropic melihat data Anda yang disimpan (lihat [konten yang dicakup](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-covers)), sebuah aktivitas `anthropic_access` ditulis ke [Activity Feed Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) Anda.
   * Akses hanya terjadi untuk peninjauan keamanan atau respons insiden. Lihat [Kode alasan](https://platform.claude.com/docs/id/manage-claude/access-transparency#reason-codes).
 
-  Access Transparency tersedia bagi pelanggan yang memenuhi syarat. Untuk kelayakan, lihat ketentuan kontrak Anda atau hubungi perwakilan akun Anthropic Anda. Anthropic juga mengaktifkan Access Transparency ketika [menyetujui seluruh organisasi Anda untuk kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys). Di Claude Platform atau Claude Models on Google Cloud (Anthropic managed), jika Anda mendapatkan akses melalui Enterprise Frontier Safeguards atau Enterprise Data Controls, melampirkan kunci pertama Anda akan mengaktifkan Access Transparency sebagai gantinya, kecuali fitur ini sudah aktif. Anda tidak dapat menonaktifkan Access Transparency di Claude Console atau melalui API.
+  Access Transparency tersedia bagi pelanggan yang memenuhi syarat. Untuk kelayakan, lihat ketentuan kontrak Anda atau hubungi perwakilan akun Anthropic Anda. Anda tidak dapat menonaktifkan Access Transparency di Claude Console atau melalui API.
 </Note>
 
 ## Cara kerja Access Transparency
@@ -46,10 +46,13 @@ Personel Anthropic mengakses konten pelanggan hanya dalam kondisi yang telah dit
 * **Platform yang dioperasikan mitra:** Claude Models on Google Cloud (Google managed) dan Amazon Bedrock. Lihat kontrol transparansi platform tersebut.
 * **Apa pun yang tidak dicakup ZDR:** Produk yang tidak dicakup oleh ZDR (misalnya, Files API, aplikasi stateful yang di-host Anthropic, dan Batch API) tidak dicakup oleh Access Transparency. Lihat [Legacy zero data retention (Legacy ZDR)](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope) untuk detail tambahan.
 * **Data di penyimpanan milik pelanggan:** Di Claude Platform (Claude API), Access Transparency tidak memiliki catatan untuk data di [penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-owned-storage).
+* **Workspace tanpa Access Transparency:** Jika Access Transparency hanya aktif untuk sebagian workspace Anda, workspace Anda yang lain tidak mendapatkan catatan.
 
 ## Memulai
 
 Jika organisasi Anda memiliki [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) atau Enterprise Data Controls dan belum memiliki Access Transparency, Anda tidak perlu memintanya. Di Claude Platform atau Claude Models on Google Cloud (Anthropic managed), fitur ini aktif secara otomatis saat pertama kali Anda mulai menghubungkan penyimpanan milik pelanggan, melampirkan kunci yang dikelola pelanggan, atau menonaktifkan Anthropic Human Review.
+
+Di Claude Platform on AWS, fitur ini diaktifkan per workspace, satu per satu, saat Anda mengaktifkan Enterprise Frontier Safeguards atau melampirkan kunci.
 
 Untuk mengaktifkan Access Transparency:
 
@@ -72,6 +75,8 @@ Ketika Anthropic mengaktifkan Access Transparency untuk organisasi Anda, fitur i
 ### Access Transparency dengan kunci yang dikelola pelanggan
 
 Ketika Anthropic menyetujui seluruh organisasi Anda untuk [kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek) (CMEK), Anthropic juga mengaktifkan Access Transparency untuk organisasi tersebut. Hal ini terjadi saat persetujuan, sebelum Anda melampirkan kunci. Di Claude Platform atau Claude Models on Google Cloud (Anthropic managed), jika Anda mendapatkan akses melalui Enterprise Frontier Safeguards atau Enterprise Data Controls, melampirkan kunci pertama Anda akan mengaktifkan Access Transparency sebagai gantinya, kecuali fitur ini sudah aktif. Anda tidak perlu meminta Access Transparency secara terpisah. Access Transparency tetap tidak mencakup konten di claude.ai. Lihat [Apa yang tidak dicakup Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-does-not-cover).
+
+Di Claude Platform on AWS, dengan akses melalui Enterprise Frontier Safeguards, melampirkan kunci ke sebuah workspace akan mengaktifkan Access Transparency hanya untuk workspace tersebut.
 
 Perhatikan hal-hal berikut tentang persetujuan tersebut:
 
@@ -219,7 +224,7 @@ Tabel berikut mencantumkan permukaan mana yang dicakup oleh Access Transparency.
 
 ### Waktu cakupan
 
-Access Transparency berlaku sejak diaktifkan untuk organisasi Anda. Konten yang sudah berada dalam jendela retensi Anda saat pengaktifan mungkin juga menghasilkan event saat diakses, tetapi Anthropic tidak menjamin cakupan untuk konten yang ditulis sebelum pengaktifan. Perlakukan tanggal pengaktifan Anda sebagai awal cakupan yang andal. Mungkin ada penundaan hingga 2 jam antara pengaktifan Access Transparency dan konten Anda mulai dicakup.
+Access Transparency berlaku sejak waktu fitur ini diaktifkan untuk organisasi atau workspace Anda. Konten yang sudah berada dalam jendela retensi Anda pada saat pengaktifan mungkin juga menghasilkan event saat diakses, tetapi Anthropic tidak menjamin cakupan untuk konten yang ditulis sebelum pengaktifan. Perlakukan tanggal pengaktifan Anda sebagai awal cakupan yang andal. Mungkin ada penundaan hingga 2 jam antara pengaktifan Access Transparency dan saat konten Anda mulai dicakup.
 
 ### Waktu notifikasi
 

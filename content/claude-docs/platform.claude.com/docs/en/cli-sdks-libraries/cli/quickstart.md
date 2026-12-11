@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 89c004da9a0c35ceae21b9a22bfbbf6cc368624a672a6ad37783a7a52ba0ea3c
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 00fdd7e041c36da5b0f0573a3fa5a3c2cb9ecba40a2f161230260d4c80d6268c
 ---
 
 ---
@@ -39,7 +39,7 @@ Compared to `curl`, `ant` builds request bodies from typed flags or piped YAML i
     For Linux environments, download the release binary directly.
 
     ```bash
-    VERSION=2.18.0
+    VERSION=2.19.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -53,7 +53,7 @@ Compared to `curl`, `ant` builds request bodies from typed flags or piped YAML i
   </Tab>
 
   <Tab title="go install">
-    You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+    You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
     ```bash
     go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest

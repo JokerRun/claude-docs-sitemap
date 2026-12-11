@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/tools-reference
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: b03c57c7f1440a5247112b609c64c3f5b0f06e150c27b3f504496505cc11246f
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 69d5a3b8bf4cc0ac9f7177b10bafc904babce3de249d508f80d423ab30597b5b
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index
@@ -141,7 +149,7 @@ To [limit what a subagent can reach](https://code.claude.com/docs/en/sub-agents.
 
 ## AskUserQuestion tool behavior
 
-Claude uses `AskUserQuestion` to ask you multiple-choice questions when it needs a decision or a clarification. Answer by picking an option, or type your own text through the `Other` row or the notes field.
+Claude uses `AskUserQuestion` to ask you multiple-choice questions when it needs a decision or a clarification. Answer by picking an option, or type your own text through the `Other` row.
 
 ### Question auto-continue timeout
 

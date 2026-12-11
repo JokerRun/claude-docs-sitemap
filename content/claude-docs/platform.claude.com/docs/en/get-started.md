@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/get-started
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: cf3ef9727469b5e11cf1cda70d82472c455e32ccc0e395c0fede442f6c5951ef
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: aac1a7c0a7d419b764afe24ef9a256c62131f976ea301728b5a4ce475d87cc8d
 ---
 
 ---
@@ -44,7 +44,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
         For Linux environments, download the release binary directly.
 
         ```bash
-        VERSION=2.18.0
+        VERSION=2.19.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -58,7 +58,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
       </Tab>
 
       <Tab title="go install">
-        You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+        You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
         ```bash
         go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
@@ -197,7 +197,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
             For Linux environments, download the release binary directly.
 
             ```bash
-            VERSION=2.18.0
+            VERSION=2.19.0
             OS=$(uname -s | tr '[:upper:]' '[:lower:]')
             case $(uname -m) in
               x86_64) ARCH=amd64 ;;
@@ -211,7 +211,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
           </Tab>
 
           <Tab title="go install">
-            You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+            You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
             ```bash
             go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
@@ -524,7 +524,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
             }
 
             dependencies {
-                implementation("com.anthropic:anthropic-java:3.19.0")
+                implementation("com.anthropic:anthropic-java:3.21.0")
             }
 
             application {
@@ -550,7 +550,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
                 <dependency>
                   <groupId>com.anthropic</groupId>
                   <artifactId>anthropic-java</artifactId>
-                  <version>3.19.0</version>
+                  <version>3.21.0</version>
                 </dependency>
               </dependencies>
             </project>

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups/delete
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 38a85b4f541d3239c81f5ee80e8134de485f9b2caf44d359735e615aa2acdb24
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: bf93ac3ef334ce8e769d7d4f5e353a7c99b638b0d7133a7b057a59905dab3d55
 ---
 
 ---
@@ -141,6 +141,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

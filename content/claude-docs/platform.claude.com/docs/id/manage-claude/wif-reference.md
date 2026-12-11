@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-reference
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 98174c6251f33752c68fd5479ef567e63e920707c52560f8b032c6de5597577c
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 39003de472b5191d9da2c5563a76baddc3904f2cc8067bc57ca5f885e0fd01b1
 ---
 
 ---
@@ -74,6 +74,8 @@ SDK menentukan kredensial dalam urutan ini. Sumber pertama yang menghasilkan kre
 Di CLI `ant`, pengaturan untuk [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication) berada di urutan prioritas setelah variabel lingkungan federasi dan sebelum profil aktif. Pengaturan tersebut adalah proyek, ID workspace, dan lokasi. Anda mengaturnya dengan flag `--google-cloud-*` atau variabel `ANTHROPIC_GOOGLE_CLOUD_*`. CLI menggunakan pengaturan ini ketika salah satu di antaranya diatur. Dengan pengaturan ini, CLI mendapatkan kredensialnya dari Google Application Default Credentials.
 
 Ketika profil dimuat, variabel lingkungan mengisi field apa pun yang dihilangkan oleh profil tetapi tidak pernah mengesampingkan field yang diatur secara eksplisit oleh profil. Misalnya, `ANTHROPIC_WORKSPACE_ID` mengisi `workspace_id` hanya ketika profil aktif tidak mengaturnya.
+
+Flag `--profile` pada CLI `ant` tidak mengikuti urutan dalam tabel. Dengan [versi terbaru `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart#installation), permintaan API yang menggunakan profil yang diteruskan dengan `--profile` mengabaikan `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, dan `ANTHROPIC_BASE_URL`. Untuk detailnya, lihat [Beralih antar workspace](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#switch-between-workspaces) di Opsi autentikasi CLI.
 
 ## File konfigurasi profil
 

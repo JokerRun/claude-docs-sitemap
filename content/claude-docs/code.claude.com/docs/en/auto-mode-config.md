@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/auto-mode-config
-fetched_at: 2026-12-06T02:13:35.857937Z
-sha256: 5a230b4b994975d26f2726162017f31338bcfb0e156cc58a69b2f4abe7dee893
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: abccc01fb7e2d978f0d3aabfd5adffcea5038bc8099c74bf9270c89e0e149237
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index
@@ -66,7 +74,7 @@ Pick the mechanism that matches how firm the boundary needs to be:
 
 ## Where the classifier reads configuration
 
-The classifier reads the same [CLAUDE.md](https://code.claude.com/docs/en/memory.md) content Claude itself loads, so an instruction like "never force push" in your project's CLAUDE.md steers both Claude and the classifier at the same time. Start there for project conventions and behavioral rules.
+The classifier reads the [CLAUDE.md](https://code.claude.com/docs/en/memory.md) content that loads at launch. Files that [load on demand](https://code.claude.com/docs/en/memory.md#how-claude-md-files-load), such as a CLAUDE.md in a subdirectory of your working directory or a [path-scoped rule](https://code.claude.com/docs/en/memory.md#path-specific-rules), aren't added to that content when they load. Put an instruction like "never force push" in your project-root CLAUDE.md to steer both Claude and the classifier.
 
 For rules that apply across projects, such as trusted infrastructure or organization-wide deny rules, use the `autoMode` settings block. The classifier reads `autoMode` from the following scopes:
 

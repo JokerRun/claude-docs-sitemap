@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/opentelemetry/spans
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 22a4e9e36a465af81f5d7af9968840a3809ea71624f5a6967240f5cb5e46f8e4
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 317fcf4b6b557e71f7099d01f235850e8dfa91cc196a9fbcdee29b78ae5fb283
 ---
 
 ---
@@ -194,6 +194,23 @@ Span ini memiliki [atribut penggunaan token](https://platform.claude.com/docs/id
 | `gen_ai.request.stop_sequences` | `string[]` | <Badge>Konten</Badge> [`stop_sequences`](https://platform.claude.com/docs/id/api/messages/create#create.stop_sequences) dari permintaan. |
 
 Span untuk sebuah permintaan tidak memiliki jumlah penggunaan alat server dari respons, seperti `web_search_requests`. Sebagai gantinya, API memancarkan [span alat](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use) untuk setiap penggunaan alat server.
+
+### `anthropic.messages.create` untuk permintaan dalam Message Batch
+
+Sama seperti span [`anthropic.messages.create`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-messages-create) dari API, kecuali untuk hal-hal berikut:
+
+* **Sumber:** API, ketika memproses permintaan dalam [Message Batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing).
+* **Induk:** Tidak ada.
+
+Span ini tidak memiliki [atribut span permintaan](https://platform.claude.com/docs/id/api/opentelemetry/spans#request-span-attributes) atau `user.id`. Span ini juga tidak memiliki `anthropic.request.service_tier`, karena batch mengabaikan `service_tier` dari sebuah permintaan. Span ini juga memiliki atribut berikut:
+
+| Atribut | Tipe | Deskripsi |
+| ----- | ----- | ----- |
+| `anthropic.message.batch.id` | `string` | ID dari batch tempat permintaan berada. |
+
+API dapat memproses sebuah permintaan lebih dari sekali, sehingga sebuah permintaan dapat memiliki lebih dari satu span, masing-masing dalam trace-nya sendiri. Jika sebuah percobaan gagal dan API mencobanya ulang, span dari percobaan tersebut dapat memiliki status `ERROR` meskipun permintaan berhasil kemudian. Hasil batch memuat hasil akhir dari setiap permintaan. Dalam [mode konten](https://platform.claude.com/docs/id/manage-claude/opentelemetry#choose-a-content-mode), hanya trace untuk percobaan yang menghasilkan hasil tersebut yang memiliki balasan dan konten pada span alat.
+
+Batch yang besar dapat mengirim banyak span. Jika tujuan Anda tidak dapat mengimbangi, API membuang span-span ini sebelum span untuk permintaan Anda yang lain. Untuk menonaktifkan span-span ini untuk sebuah batch, kirim permintaan pembuatannya dengan [header `traceparent`](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#connect-api-spans-to-your-own-traces) dengan flag sampled dimatikan, misalnya `traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-00`. Di SDK, flag tersebut mengikuti sampler Anda.
 
 ### `anthropic.messages.count_tokens`
 

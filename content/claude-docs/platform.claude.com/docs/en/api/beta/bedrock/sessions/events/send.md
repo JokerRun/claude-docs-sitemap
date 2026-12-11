@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/events/send
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: b4168692926e20cd9291dfebcc5f89e45d2147d067c2ab1145bb94aa941c7084
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 87ef68f6920a40f58a6b118c9a1309e6ac5d9989a86344ed7792d755f01a89bf
 ---
 
 ---
@@ -133,6 +133,8 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/secure-deployment
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 244a2d30a466f9104261d54cfc438c891172b75c098194218d2d581af02940bb
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 6e9e3d7b1bf38e32d24439d2c3c9b03e59dd9f12205ac0d694ddd97dcef5ee14
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index
@@ -23,7 +31,7 @@ Not every deployment needs maximum security. A developer running Claude Code on 
 
 Agents can take unintended actions due to prompt injection (instructions embedded in content they process) or model error. Claude models are designed to resist this; see the [model overview](https://platform.claude.com/docs/en/about-claude/models/overview) and the system card for the model you deploy for evaluation details.
 
-Defense in depth is still good practice though. For example, if an agent processes a malicious file that instructs it to send customer data to an external server, network controls can block that request entirely.
+Defense in depth is still good practice.
 
 ## Built-in security features
 

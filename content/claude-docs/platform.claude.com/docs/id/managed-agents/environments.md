@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/environments
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 4e3fe77685bbb56cedf02eaffeb843f160b0a92bcc497987072c65ee05260ec0
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 2217d58ff3d12a24ed44817cee015c21c22acff22e3edec98ef37cc951cacc21
 ---
 
 ---
@@ -679,6 +679,10 @@ Saat menggunakan jaringan `limited`:
 
 #### Host manajer paket
 
+<Warning>
+  Jika agen memproses input yang tidak tepercaya, “prompt injection” (injeksi prompt) yang berhasil dapat menggunakan host yang diizinkan untuk menyalin file keluar dari sandbox. Lihat [Risiko host yang diizinkan](https://platform.claude.com/docs/id/managed-agents/environments#risks-of-allowed-hosts).
+</Warning>
+
 Ketika `allow_package_managers` (java, php: `allowPackageManagers`; csharp, go: `AllowPackageManagers`) bernilai `true`, sandbox dapat menjangkau host berikut selain yang ada di `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`). Anthropic memelihara daftar ini dan dapat mengubahnya.
 
 | Ekosistem | Host |
@@ -687,16 +691,39 @@ Ketika `allow_package_managers` (java, php: `allowPackageManagers`; csharp, go: 
 | Node.js | `registry.npmjs.org`, `registry.yarnpkg.com`, `nodejs.org` |
 | Python | `pypi.org`, `files.pythonhosted.org` |
 | Rust | `crates.io`, `index.crates.io`, `static.crates.io`, `static.rust-lang.org` |
-| Go | `proxy.golang.org`, `sum.golang.org` |
+| Go | `proxy.golang.org`, `sum.golang.org` (lihat [Modul Go](https://platform.claude.com/docs/id/managed-agents/environments#go-modules)) |
 | Java | `repo1.maven.org`, `repo.maven.apache.org`, `services.gradle.org`, `plugins.gradle.org`, `plugins-artifacts.gradle.org` |
 | Ruby | `rubygems.org`, `index.rubygems.org` |
 | PHP | `packagist.org`, `repo.packagist.org` |
 | Ubuntu (apt) | `archive.ubuntu.com`, `security.ubuntu.com`, `ppa.launchpad.net` |
 | Container | `registry-1.docker.io`, `auth.docker.io`, `production.cloudflare.docker.com`, `download.docker.com`, `ghcr.io` |
 
-<Warning>
-  Akses jaringan diberikan berdasarkan host, bukan berdasarkan operasi. Sandbox dapat mengirim permintaan apa pun ke host yang diizinkan, termasuk unggahan seperti `git push` dan publikasi paket, dengan kredensial apa pun yang diberikan oleh perintah. Jika agen memproses input yang tidak tepercaya (file repositori, konten web yang diambil, atau output alat pihak ketiga), “prompt injection” (injeksi prompt) yang berhasil dapat menggunakan host yang diizinkan untuk menyalin file keluar dari sandbox. Untuk mengurangi risiko ini, atur [kebijakan izin](https://platform.claude.com/docs/id/managed-agents/permission-policies) alat `bash` ke `always_ask` atau `auto`. Jika lingkungan tidak menentukan `packages` (csharp, go: `Packages`), Anda dapat sebagai gantinya membiarkan `allow_package_managers` (java, php: `allowPackageManagers`; csharp, go: `AllowPackageManagers`) diatur ke `false` dan hanya mencantumkan host yang dibutuhkan agen Anda di `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`).
-</Warning>
+#### Risiko host yang diizinkan
+
+Environment memberikan akses jaringan berdasarkan host, bukan berdasarkan operasi. Sandbox dapat mengirim permintaan apa pun ke host yang diizinkan, termasuk unggahan seperti `git push` dan publikasi paket, dengan kredensial apa pun yang diberikan oleh perintah. Layanan modul Go, seperti `proxy.golang.org`, adalah pengecualiannya: layanan tersebut hanya menerima [sebagian permintaan `GET` dan `HEAD`](https://platform.claude.com/docs/id/managed-agents/environments#go-modules).
+
+Injeksi prompt dalam file repositori, konten web yang diambil, output alat pihak ketiga, atau input tidak tepercaya lainnya dapat menggunakan akses ini untuk menyalin file keluar. Untuk mengurangi risiko ini:
+
+* Atur [kebijakan izin](https://platform.claude.com/docs/id/managed-agents/permission-policies) alat `bash` ke `always_ask` atau `auto`.
+* Jika environment tidak menentukan `packages` (csharp, go: `Packages`), biarkan `allow_package_managers` (java, php: `allowPackageManagers`; csharp, go: `AllowPackageManagers`) diatur ke `false` dan hanya cantumkan host yang dibutuhkan agen Anda di `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`).
+
+Untuk cara lain membatasi agen, lihat [Batasi jaringan](https://platform.claude.com/docs/id/managed-agents/secure-deployment#limit-the-network).
+
+#### Modul Go
+
+Dengan jaringan `limited`, layanan dan situs modul Go, seperti `proxy.golang.org`, `goproxy.io`, dan `go.dev`, hanya menerima sebagian permintaan `GET` dan `HEAD`, bahkan jika Anda menambahkannya ke `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`). `proxy.golang.org` dan `sum.golang.org` melayani sepenuhnya sebagian besar modul yang host-nya merupakan host publik yang dikenal luas, seperti `github.com`, `golang.org`, atau `k8s.io`. Anthropic memelihara daftar host modul tersebut, dan `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`) tidak mengubahnya.
+
+Untuk modul lainnya, termasuk dependensi:
+
+* `proxy.golang.org` hanya mengembalikan versi yang sudah di-cache-nya.
+* `sum.golang.org` mengembalikan error 404, sehingga Go tidak dapat menambahkan modul tersebut ke `go.sum`. Versi yang sudah ada di `go.sum` tidak memerlukan pencarian checksum.
+
+Pengaturan berikut, `GOPRIVATE` dan `GONOSUMDB`, menghentikan Go dari memverifikasi modul terhadap `sum.golang.org`, jadi gunakan hanya untuk host yang Anda percayai. Untuk menggunakan modul dari host lain:
+
+1. Tambahkan host-nya, seperti `go.example.com`, ke `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`). Jika host lain menyimpan kode modul tersebut, tambahkan juga host itu.
+2. Di setiap sesi, minta agen menjalankan `go env -w GOPRIVATE=go.example.com` sebelum mengambil modul. Pisahkan beberapa host dengan koma.
+
+Jika versinya sudah di-cache, hanya pencarian checksum yang gagal. Dalam hal ini, lewati kedua langkah tersebut dan minta agen menjalankan `go env -w GONOSUMDB=go.example.com`. Jika Anda mengatur keduanya, cantumkan juga setiap host `GOPRIVATE` di `GONOSUMDB`. Modul Go di `packages` (csharp, go: `Packages`) diinstal sebelum agen dapat mengatur salah satunya, jadi instal modul dari host lain selama sesi.
 
 #### Risiko jaringan tanpa batasan
 

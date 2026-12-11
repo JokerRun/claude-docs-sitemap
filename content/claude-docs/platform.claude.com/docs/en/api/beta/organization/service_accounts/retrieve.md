@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 08d87a57f7cdb3c685f709bfbba5714f200fc61656a63b8536db2fb6983fdc78
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: b6a98dd15fc0065212e3ff6b6edb3b33c6f3fe8615eb1b01140eedfca8ed72ce
 ---
 
 ---
@@ -135,6 +135,8 @@ Retrieve a service account by its ID (`svac_...`).
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

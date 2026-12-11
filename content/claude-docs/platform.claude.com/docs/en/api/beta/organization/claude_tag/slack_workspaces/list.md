@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 086af86c3e1afd22e6303183be2e423fcb47abea3b33f8c2dbb0c1c938384685
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: f689a878a50a929caf16e44e9a4b40ba5bc4f10ec63d7edac4fd7feac04ae19e
 ---
 
 ---
@@ -147,6 +147,8 @@ List the set-up Slack workspaces the organization owns, newest first by `created
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

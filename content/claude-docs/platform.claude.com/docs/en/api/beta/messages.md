@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 3088d356ecf6b94e1e3b7619164a872866a9fc7da8b0fc0cafb8d070c934d392
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: e660e9c7b5cd93b7984cebeb546f5fd89898af9ec1f5642ef110f7d9832440d3
 ---
 
 ---
@@ -133,6 +133,8 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -8752,7 +8754,7 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
 - `linked_billing_required` (HTTP status 403)
 
-  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+  The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `user_profile_billing_not_authorized` (HTTP status 403)
 
@@ -8927,13 +8929,7 @@ curl https://api.anthropic.com/v1/messages \
     "service_tier": "standard",
     "speed": "standard"
   },
-  "input_transformations": [
-    {
-      "path": "path",
-      "reason": "model_binding_mismatch",
-      "type": "thinking_dropped"
-    }
-  ]
+  "input_transformations": []
 }
 ```
 
@@ -9111,6 +9107,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -91897,6 +91895,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -96339,7 +96339,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 - `linked_billing_required` (HTTP status 403)
 
-  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+  The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `enforced_spend_limit_reached` (HTTP status 429)
 
@@ -96519,6 +96519,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -96866,6 +96868,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -97223,6 +97227,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -97561,6 +97567,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -97790,6 +97798,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

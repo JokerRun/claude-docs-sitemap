@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 6e1debabc7f7c10caf7a2acf066cde2e865c1a1fb65395166c45fd8c1de184fe
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: cc8ecd862fa65ed3bed8e8d1023e38301e7cb1ab7296e9846f3e6b881c5c15b8
 ---
 
 ---
@@ -133,6 +133,8 @@ Get Workspace
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/delete
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 4baa462941eb9e22efd86a19837ad77d9dd6243d5ecf438f523dc4ebf85c4ba3
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 50b792e89fe8575b0e05bccdb1b58e0a8c04a788f76c7f335bd28f8fcbe09539
 ---
 
 ---
@@ -135,6 +135,8 @@ Delete Skill
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

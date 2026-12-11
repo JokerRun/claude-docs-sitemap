@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 94f8efa01835c2f8bdf1559dc54d37065490a8208a06d3be69d4ec2d61ecc190
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 24b5ea8ea0585a9178a56af03beba201727efbd67189bc4ca5f1e3aae31800da
 ---
 
 ---
@@ -133,6 +133,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

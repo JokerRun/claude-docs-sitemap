@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: f9094d02a1f18b7c5c2d920a209399a36321eb036a5e0ee6687330059443cd91
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 71c77d9cfafbbd2cc92e5bf7a9991f31b223f5d64a6ea663458e0fd1b2c8fcc7
 ---
 
 ---
@@ -131,6 +131,8 @@ Retrieve a specific environment by ID.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

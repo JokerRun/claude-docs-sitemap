@@ -1,45 +1,71 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/ip-addresses
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 2b8d80ce2ad62e598c64efcc16897200a26a9042e0100c5f313f275085cabb88
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 34421dd5d3af411821d9c05264ec1c2dbfa28cd3f5183d813ca9d57426b77cd4
 ---
 
 ---
 title: Alamat IP
 url: https://platform.claude.com/docs/id/api/ip-addresses
-description: Layanan Anthropic menggunakan alamat IP tetap untuk koneksi masuk dan keluar. Anda dapat menggunakan alamat-alamat ini untuk mengonfigurasi aturan firewall Anda demi akses yang aman ke Claude API dan Claude Console. Alamat-alamat ini tidak akan berubah tanpa pemberitahuan.
+description: Layanan Anthropic menggunakan alamat IP tetap untuk koneksi keluar dan masuk. Alamat-alamat ini tidak berubah tanpa pemberitahuan.
 ---
+
+Halaman ini mengelompokkan alamat IP Anthropic berdasarkan arah lalu lintas, dari sudut pandang Anthropic:
+
+* **[Alamat IP keluar](https://platform.claude.com/docs/id/api/ip-addresses#outbound-ip-addresses):** Anthropic terhubung ke sistem Anda, seperti server MCP, dari alamat-alamat ini.
+* **[Alamat IP masuk](https://platform.claude.com/docs/id/api/ip-addresses#inbound-ip-addresses):** Jaringan Anda terhubung ke alamat-alamat ini untuk menjangkau Claude API, Claude Console, dan claude.ai (termasuk paket Team dan Enterprise).
+
+Jika Anda menggunakan Claude Models on Google Cloud (Anthropic managed) atau Claude Platform on AWS, permintaan API Anda dikirim ke endpoint penyedia cloud. Lihat [Platform cloud](https://platform.claude.com/docs/id/api/ip-addresses#cloud-platforms).
+
+Halaman ini juga mencantumkan [alamat keluar yang sudah tidak digunakan](https://platform.claude.com/docs/id/api/ip-addresses#phased-out-ip-addresses) yang perlu dihapus dari firewall atau allowlist IP Anda.
+
+## Alamat IP keluar
+
+Anthropic mengirim permintaan ke sistem Anda dari alamat IP tetap ini (misalnya, panggilan alat ke server MCP Anda). Bagi jaringan Anda, permintaan ini merupakan lalu lintas masuk. Izinkan alamat-alamat ini hanya jika firewall atau allowlist IP Anda membatasi koneksi dari layanan Anthropic, seperti konektor MCP. Jika tidak, Anda tidak perlu mengubah apa pun.
+
+Semua pelanggan Anthropic menggunakan alamat keluar yang sama ini. Permintaan dari alamat-alamat ini menunjukkan bahwa permintaan tersebut datang melalui Anthropic, bukan pelanggan mana yang mengirimnya, jadi jangan gunakan alamat-alamat ini sebagai satu-satunya kontrol akses Anda.
+
+### IPv4
+
+```text wrap
+160.79.104.0/21
+153.61.208.0/20
+```
 
 ## Alamat IP masuk
 
-Ini adalah alamat IP tempat layanan Anthropic menerima koneksi masuk, seperti permintaan API Anda. Jika firewall Anda membatasi lalu lintas keluar, izinkan lalu lintas tersebut ke alamat-alamat ini.
+Untuk menjangkau Claude API, Claude Console, dan claude.ai (termasuk paket Team dan Enterprise), jaringan Anda terhubung ke alamat IP ini. Jika jaringan Anda membatasi lalu lintas keluar, izinkan koneksi ke alamat-alamat ini.
+
+Claude Console dan claude.ai juga memuat sumber daya dari host lain yang tidak tercakup oleh alamat-alamat ini. Misalnya, proses masuk memuat pemeriksaan browser dari hCaptcha dan dapat gagal jika pemeriksaan tersebut diblokir. Agar pemeriksaan dapat dimuat, izinkan juga `hcaptcha.com` dan `*.hcaptcha.com`.
 
 Jika Anda menggunakan Claude Models on Google Cloud (Anthropic managed) atau Claude Platform on AWS, alamat-alamat ini tidak berlaku untuk permintaan API Anda. Lihat bagian [Platform cloud](https://platform.claude.com/docs/id/api/ip-addresses#cloud-platforms).
 
 ### IPv4
 
-`160.79.104.0/23`
+```text wrap
+160.79.104.0/23
+153.61.224.0/22
+```
 
-`153.61.224.0/22`
+Rentang masuk 160.79.104.0/23 merupakan bagian dari rentang keluar 160.79.104.0/21. Hal ini memang disengaja, dan aturan firewall untuk satu arah tidak mencakup arah lainnya.
 
 ### IPv6
 
-`2607:6bc0::/48`
+```text wrap
+2607:6bc0::/48
+```
 
-## Alamat IP keluar
+## Platform cloud
 
-Ini adalah alamat IP stabil yang digunakan Anthropic untuk permintaan keluar (misalnya, saat melakukan panggilan alat MCP ke server eksternal).
+Pada platform berikut, permintaan API Anda dikirim ke endpoint penyedia cloud, bukan ke alamat IP masuk Anthropic:
 
-### IPv4
+* **[Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws):** Endpoint (`aws-external-anthropic.{region}.api.aws`) di-resolve ke [rentang alamat IP AWS](https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html). Ganti `{region}` dengan region AWS workspace Anda (lihat [Cakupan workspace](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#workspace-scoping)).
+* **[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed):** Permintaan dikirim ke gateway Google Cloud di `claude.googleapis.com`, yang meneruskannya ke Anthropic.
 
-`160.79.104.0/21`
+## Alamat IP yang sudah tidak digunakan
 
-`153.61.208.0/20`
-
-### Alamat IP yang sudah tidak digunakan
-
-Alamat IP berikut tidak lagi digunakan oleh Anthropic. Jika Anda sebelumnya telah memasukkan alamat-alamat ini ke dalam allowlist, hapus alamat-alamat tersebut dari aturan firewall Anda.
+Anthropic tidak lagi menggunakan alamat IP keluar berikut. Jika Anda telah memasukkannya ke dalam allowlist, hapus alamat-alamat tersebut dari aturan firewall atau allowlist IP Anda.
 
 ```text wrap
 34.162.46.92/32
@@ -48,10 +74,3 @@ Alamat IP berikut tidak lagi digunakan oleh Anthropic. Jika Anda sebelumnya tela
 34.162.142.92/32
 34.162.183.95/32
 ```
-
-## Platform cloud
-
-Pada platform berikut, permintaan API Anda dikirim ke endpoint penyedia cloud, bukan ke alamat IP masuk Anthropic:
-
-* **[Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws):** Endpoint (`aws-external-anthropic.{region}.api.aws`) di-resolve ke [rentang alamat IP AWS](https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html).
-* **[Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed):** Permintaan dikirim ke gateway Google Cloud di `claude.googleapis.com`, yang meneruskannya ke Anthropic.

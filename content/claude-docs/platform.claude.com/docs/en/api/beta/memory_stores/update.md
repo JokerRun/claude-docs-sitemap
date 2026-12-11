@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: d75f21992675b1757beec58136b7454d82f56c68ac7e5ad5fefa6e43183c4ca0
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: af47d3781e0fdc102d8768d03120539e458b7bccc7b0d850239978c93daf133e
 ---
 
 ---
@@ -137,6 +137,8 @@ Update a Memory Store
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

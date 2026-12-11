@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/ip_allowlist/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 91abaedfa6bf5308b0606a7d96c8746ffe96effbc9db6dee0f4771ff7ad4ff9b
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 53e24ebfc7ecac1ec677edb60a5f9c8643e415d29c68ca74237862e5231e4c18
 ---
 
 ---
@@ -141,6 +141,8 @@ Every request must include the beta header `anthropic-beta: admin-ip-allowlist-2
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

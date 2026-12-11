@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/certificates/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: e0530f29c3c93b4be1d11711ace41a9656444151243d2f74428bd67b221d0c78
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 12e394c70c5882d54a21d69970830c3db7aa328fe557d8cd30cf0601ea6a6087
 ---
 
 ---
@@ -151,6 +151,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

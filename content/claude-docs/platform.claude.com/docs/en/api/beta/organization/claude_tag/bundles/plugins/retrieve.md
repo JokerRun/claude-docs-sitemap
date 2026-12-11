@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/plugins/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 46a2704433d28f646a77481d4cc74ed159e0499a62ebeb981d809fddae63ccde
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: f1e8b5391a347e56dcc8b3171d8bc0f5453a4a4e8f80de8c9398180f75dc84fb
 ---
 
 ---
@@ -133,6 +133,8 @@ Get the identifiers of the Plugins a Bundle holds.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

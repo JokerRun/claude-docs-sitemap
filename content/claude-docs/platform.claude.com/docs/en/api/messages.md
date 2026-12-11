@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/messages
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: a9239cd5a5297bbf6482f23475766f6046a551de910e3e615f414c765a2204e5
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 67710e4bca89d3874b7f1ccfa0c93f4ad185a5f81eb431678948ef480d108bf8
 ---
 
 ---
@@ -4612,7 +4612,7 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
 - `linked_billing_required` (HTTP status 403)
 
-  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+  The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `user_profile_billing_not_authorized` (HTTP status 403)
 
@@ -43949,7 +43949,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 - `linked_billing_required` (HTTP status 403)
 
-  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+  The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `enforced_spend_limit_reached` (HTTP status 429)
 

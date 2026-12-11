@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/delete
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: bbf78ed87e02f5d87e38b6dac21ddcdbf0dbe9f17556074a128844405c2ccbd0
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 5b10dff16dde4a25a60ec554eac5a8253c852b614bbb56df2cfd7c5c4408f91a
 ---
 
 ---
@@ -135,6 +135,8 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

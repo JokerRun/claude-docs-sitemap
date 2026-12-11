@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/migration-guide
-fetched_at: 2026-10-24T02:19:09.817678Z
-sha256: 68ba58d76121042cb53262a27c8ed7e6f8a1f7713474806742c23b2e85a8da27
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 7cc2fa1254fa495160a492d49bf35d19a8fe89bb5d9100f69b6c20dcda8bc042
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

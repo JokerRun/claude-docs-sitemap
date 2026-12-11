@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: a6e1573c1625942aae71a6db69bd1f86e07e8772369e897904c725018b53ebfe
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 07d2f4ee893468ad143073143a3d93244dc6210925b7788761d625d16df75565
 ---
 
 ---
@@ -209,6 +209,8 @@ List Memory Versions
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

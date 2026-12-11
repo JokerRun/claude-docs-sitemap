@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: f7b1d7ef3fcb8540bd7115a79b6555a30fdaf35cdc39084ca6724e98e2cbc35e
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 5a0dc3e35af08fd7259e2e6a1226a94e4a5732371d16888060599a1397b503d3
 ---
 
 ---
@@ -131,6 +131,8 @@ Update Workspace
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

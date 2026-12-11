@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/auto-mode-classifier-billing
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: ce515c8880aad11aab0d5ef8b71160adba54c13a1e061878d4f7c8d10f10a3e9
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 0c64e707a41ea86f1dc3d7c8925422b090ee38678327f85a73723ce8a2d43092
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index
@@ -11,9 +19,11 @@ sha256: ce515c8880aad11aab0d5ef8b71160adba54c13a1e061878d4f7c8d10f10a3e9
 
 # Auto mode classifier request charges
 
-> Resolve the Claude Code notice saying this session isn't eligible for auto mode's no-charge classifier requests: what it means, why it appears, and what to do.
+> Resolve Claude Code's auto mode notice saying this session isn't eligible: what it means, why it appears, and what to do.
 
-In [auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode), a classifier checks actions such as shell commands and network requests before they run. Wherever [server-side checks are on](https://code.claude.com/docs/en/permission-modes.md#server-side-classifier-review), the server performs those checks as part of the session's own model requests, at no charge. This notice means the server's checks aren't reaching your session, so Claude Code is making its own classifier requests instead:
+In [auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode), a classifier checks actions such as shell commands and network requests before they run. Wherever [server-side checks are on](https://code.claude.com/docs/en/permission-modes.md#server-side-classifier-review), the server performs those checks as part of the session's own model requests.
+
+This notice means the server's checks aren't reaching your session, so Claude Code is making its own classifier requests instead:
 
 ```text theme={null}
 We're changing auto mode to no longer charge for classifier requests in Claude Code. However, this session isn't eligible.

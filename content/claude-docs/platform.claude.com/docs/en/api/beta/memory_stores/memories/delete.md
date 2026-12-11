@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memories/delete
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: c0bfefea24cf3aae2073a444ffddca60199ececee5052722de3a30739f8af6b5
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 91663fdada533a25b044f4373828426c5fbfdaeeb3e14f3f5fcc3c3bd5c74341
 ---
 
 ---
@@ -147,6 +147,8 @@ Delete a Memory
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

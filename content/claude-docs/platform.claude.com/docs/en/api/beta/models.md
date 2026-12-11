@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/models
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 06822d8162b93e1708edfca0aea72c06ced4c51b4a2a2de2168c3f8e078dfa84
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: e989c39ec348cef2e70d6199cf9df8447d8a47053d721733e85d5c74c16855d2
 ---
 
 ---
@@ -161,6 +161,8 @@ The Models API response can be used to determine which models are available for 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -707,6 +709,8 @@ The Models API response can be used to determine information about a specific mo
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

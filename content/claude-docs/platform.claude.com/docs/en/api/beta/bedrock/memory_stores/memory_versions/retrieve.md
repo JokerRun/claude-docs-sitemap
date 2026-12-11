@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/memory_versions/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: daccd274fa53121cd1a0d4bf6b350bbc183dbb3fc0f669d1d7f05f1cce70582f
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: e0616e4fbc6a457ea94eee1f935a6197260a53edda858509302a035819c99356
 ---
 
 ---
@@ -153,6 +153,8 @@ Retrieve a Memory Version
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

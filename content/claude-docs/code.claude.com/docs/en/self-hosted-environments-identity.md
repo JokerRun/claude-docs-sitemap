@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/self-hosted-environments-identity
-fetched_at: 2026-10-31T02:12:10.366891Z
-sha256: cdc61ddd74e52d57db4485537975dbcd8ad08dc6efbd981680b2bdbe110022df
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 074828ad7382180c0f2acdabba760c961a5420b60aada066b987179fec9e107a
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

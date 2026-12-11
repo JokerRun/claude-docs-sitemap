@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/quickstart
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: de934e34353731f054f0f3bc372afec2336fbe3ef03e17bea076102b7863a75b
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 5630cf7352c32f4e3a53275f7678cc90a4f30d261c3a1b6f19f790b9ce7f1280
 ---
 
 ---
@@ -97,7 +97,7 @@ The examples use the Claude API. If you use one of the following cloud platforms
         For Linux environments, download the release binary directly.
 
         ```bash
-        VERSION=2.18.0
+        VERSION=2.19.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -111,7 +111,7 @@ The examples use the Claude API. If you use one of the following cloud platforms
       </Tab>
 
       <Tab title="go install">
-        You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+        You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
         ```bash
         go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
@@ -172,7 +172,7 @@ To run the CLI examples, install the CLI:
     For Linux environments, download the release binary directly.
 
     ```bash
-    VERSION=2.18.0
+    VERSION=2.19.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -186,7 +186,7 @@ To run the CLI examples, install the CLI:
   </Tab>
 
   <Tab title="go install">
-    You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+    You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
     ```bash
     go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
@@ -221,7 +221,7 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.19.0")
+        implementation("com.anthropic:anthropic-java:3.21.0")
         ```
       </Tab>
 
@@ -230,7 +230,7 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.19.0</version>
+            <version>3.21.0</version>
         </dependency>
         ```
       </Tab>

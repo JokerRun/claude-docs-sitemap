@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: bb0e6598e818301d13b1a263ea6c077146b8e8554942cb3e4cfff0610518891e
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 8a04b4200d5b0b2773296fb339bb6a21c33a894835f45e3d87e7b386f8f0497e
 ---
 
 ---
@@ -237,6 +237,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -587,6 +589,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -928,6 +932,8 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -1423,6 +1429,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -1690,6 +1698,8 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -5872,13 +5882,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
           "service_tier": "standard",
           "speed": "standard"
         },
-        "input_transformations": [
-          {
-            "path": "path",
-            "reason": "model_binding_mismatch",
-            "type": "thinking_dropped"
-          }
-        ]
+        "input_transformations": []
       },
       "type": "create_message"
     },

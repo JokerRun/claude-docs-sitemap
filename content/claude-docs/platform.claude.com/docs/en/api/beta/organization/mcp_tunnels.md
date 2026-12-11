@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 51fa2fd68ae3bbe6289d1f992ae5987a9ee02fa06d6910ad0f82043eb1705d7d
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 8b340c0b22bfb39d3c590a5769ac3cbda44a5ca8ca9461a63b59658ac236dbee
 ---
 
 ---
@@ -162,6 +162,8 @@ archived tunnels are excluded unless `include_archived` is set.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -413,6 +415,8 @@ Retrieve a single tunnel in the caller's organization by ID.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -658,6 +662,8 @@ tunnel returns the existing record unchanged.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -916,6 +922,8 @@ access logs.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -1144,6 +1152,8 @@ restarted after rotation must use the new value. An optional
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -1448,6 +1458,8 @@ holds at most two non-archived certificates.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -1734,6 +1746,8 @@ Archived certificates are excluded unless `include_archived` is set.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -1988,6 +2002,8 @@ Retrieve a single certificate registered on a tunnel by ID.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -2236,6 +2252,8 @@ certificate is added.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/desktop-wsl
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: efa04a4e102c09f869992edda1df44811e0f67a190cfdc6019d62bd31045bd81
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 1847183a1f9f9f17f74c09810c24832fb7767197fcc70f9156534a993d169c95
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

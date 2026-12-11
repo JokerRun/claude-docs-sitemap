@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/java
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 4396644ffe6b1d13d3e453de3bbac9a721cb459b6b74f5c96bfc3387262457f1
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 5c0203c7c2b15b7eb4f33c950e6801653a3775acc2b3c51acb75777f6153af34
 ---
 
 ---
@@ -14,7 +14,7 @@ description: Instal dan konfigurasikan Anthropic Java SDK dengan pola builder da
 Anthropic Java SDK menyediakan akses yang mudah ke Claude API dari aplikasi yang ditulis dalam Java. SDK ini menggunakan pola builder untuk membuat permintaan dan mendukung operasi sinkron maupun asinkron.
 
 <Info>
-  Untuk dokumentasi fitur API beserta contoh kode, lihat [referensi API](https://platform.claude.com/docs/id/api/overview). Halaman ini membahas fitur dan konfigurasi SDK yang khusus untuk Java.
+  Untuk dokumentasi fitur API beserta contoh kode, lihat [ikhtisar API](https://platform.claude.com/docs/id/api/overview). Halaman ini membahas fitur dan konfigurasi SDK yang khusus untuk Java.
 </Info>
 
 ## Instalasi
@@ -22,7 +22,7 @@ Anthropic Java SDK menyediakan akses yang mudah ke Claude API dari aplikasi yang
 <Tabs>
   <Tab title="Gradle">
     ```kotlin
-    implementation("com.anthropic:anthropic-java:3.19.0")
+    implementation("com.anthropic:anthropic-java:3.21.0")
     ```
   </Tab>
 
@@ -31,7 +31,7 @@ Anthropic Java SDK menyediakan akses yang mudah ke Claude API dari aplikasi yang
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java</artifactId>
-        <version>3.19.0</version>
+        <version>3.21.0</version>
     </dependency>
     ```
   </Tab>
@@ -44,8 +44,8 @@ Integrasi platform cloud dan helper MCP sisi klien tersedia sebagai artefak add-
 <Tabs>
   <Tab title="Gradle">
     ```kotlin
-    implementation("com.anthropic:anthropic-java:3.19.0")
-    implementation("com.anthropic:anthropic-java-mcp:3.19.0")
+    implementation("com.anthropic:anthropic-java:3.21.0")
+    implementation("com.anthropic:anthropic-java-mcp:3.21.0")
     ```
   </Tab>
 
@@ -54,12 +54,12 @@ Integrasi platform cloud dan helper MCP sisi klien tersedia sebagai artefak add-
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java</artifactId>
-        <version>3.19.0</version>
+        <version>3.21.0</version>
     </dependency>
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java-mcp</artifactId>
-        <version>3.19.0</version>
+        <version>3.21.0</version>
     </dependency>
     ```
   </Tab>
@@ -213,6 +213,35 @@ CompletableFuture<Message> message = client.messages().create(params);
 ```
 
 Klien asinkron mendukung opsi yang sama dengan klien sinkron, kecuali sebagian besar metode mengembalikan `CompletableFuture`.
+
+Pada Java 9 atau yang lebih baru, membatalkan future dari suatu panggilan juga akan menghentikan permintaan HTTP-nya dan menghentikan percobaan ulang apa pun.
+
+### Memilih tempat callback async dijalankan
+
+Setiap klien memiliki “completion executor” (eksekutor penyelesaian), yang memulai permintaan async dan memproses responsnya. Saat suatu panggilan selesai, executor tersebut juga menjalankan callback yang Anda rangkaikan ke future-nya dengan metode seperti `thenApply`. Callback yang Anda tambahkan setelah future selesai akan berjalan pada thread yang menambahkannya. Metode dengan akhiran `Async`, seperti `thenApplyAsync`, tidak menggunakan completion executor. Handler untuk [stream async](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/java#asynchronous-streaming) berjalan pada `streamHandlerExecutor` sebagai gantinya.
+
+Secara default, completion executor memiliki hingga 64 thread. Saat ke-64 thread tersebut sibuk, misalnya dengan callback yang memblokir, pekerjaan dijalankan pada thread yang mengirimkannya. Hal ini dapat memblokir thread yang melakukan panggilan atau salah satu thread milik klien HTTP.
+
+Jika callback Anda memblokir, misalnya untuk melakukan query ke database, teruskan executor Anda sendiri dengan metode `completionExecutor`, yang tersedia di [versi terbaru Java SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/java#installation):
+
+```java
+import com.anthropic.client.AnthropicClientAsync;
+import com.anthropic.client.okhttp.AnthropicOkHttpClientAsync;
+import java.util.concurrent.Executors;
+
+AnthropicClientAsync client = AnthropicOkHttpClientAsync.builder()
+    .fromEnv()
+    .completionExecutor(Executors.newVirtualThreadPerTaskExecutor())
+    .build();
+```
+
+Virtual thread memerlukan Java 21 atau yang lebih baru. Pada versi yang lebih lama, gunakan `Executors.newCachedThreadPool()`.
+
+Jangan meneruskan executor terbatas yang sama ke `completionExecutor` dan `streamHandlerExecutor`. Setiap stream async menahan satu thread `streamHandlerExecutor` hingga stream tersebut berakhir, sehingga beberapa stream dapat mengambil semua thread dan menunda semua panggilan async lainnya.
+
+Jika executor Anda adalah `ExecutorService`, menutup klien akan mematikannya. Jangan bagikan executor tersebut dengan klien lain atau dengan bagian lain dari aplikasi Anda.
+
+Tunggu hingga panggilan async selesai sebelum Anda menutup klien. Jika tidak, panggilan dapat gagal dengan `RejectedExecutionException`.
 
 ## Streaming
 
@@ -1295,6 +1324,6 @@ Setiap permintaan ke Claude API menggunakan versi API. Dengan SDK ini, permintaa
 
 * [Repositori GitHub](https://github.com/anthropics/anthropic-sdk-java)
 * [Javadocs](https://javadoc.io/doc/com.anthropic/anthropic-java)
-* [Referensi API](https://platform.claude.com/docs/id/api/overview)
+* [Ikhtisar API](https://platform.claude.com/docs/id/api/overview)
 * [Streaming pesan](https://platform.claude.com/docs/id/build-with-claude/streaming)
 * [Penggunaan alat dengan Claude](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview)

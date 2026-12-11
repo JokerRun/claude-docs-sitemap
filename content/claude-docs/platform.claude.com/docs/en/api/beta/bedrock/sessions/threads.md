@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/threads
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: f5622a518cd35b9c4be2c13eaee089bcfd773cab655755e1345e4c0035befc1a
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 134f1d5d5cb4ceba21fe7ce09181f5d45fc367a140e9da779db6511cfa89c7ee
 ---
 
 ---
@@ -147,6 +147,8 @@ List Session Threads
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -1274,6 +1276,8 @@ Get Session Thread
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -2388,6 +2392,8 @@ Archive Session Thread
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -7997,6 +8003,8 @@ List Session Thread Events
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -11079,6 +11087,8 @@ Stream Session Thread Events
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

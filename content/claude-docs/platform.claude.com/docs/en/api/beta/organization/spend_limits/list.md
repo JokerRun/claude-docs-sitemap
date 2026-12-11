@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/spend_limits/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 0115ae0a2361e20abaccbeaf2ad83b4c5ae4bce1efe66d010d5d04bf20cb4eca
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 84ca8e0ede3c221fc10f84c34ff729ddb8c9640c6f05f2d63732a9f82ffbae86
 ---
 
 ---
@@ -170,6 +170,8 @@ come in a fixed order that is not creation order.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/batches/create
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: e2e0bd072859960ac5a397b4ecf952987a5dedd1db147f412d768f4605ac1911
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: cd90933578ef4585bac0225bd5df8fca508543629d453c46a4fd13fc957a7132
 ---
 
 ---
@@ -131,6 +131,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -4574,7 +4576,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 - `linked_billing_required` (HTTP status 403)
 
-  The organization can only send requests that are billed to a customer through Linked billing. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+  The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
 
 - `enforced_spend_limit_reached` (HTTP status 429)
 

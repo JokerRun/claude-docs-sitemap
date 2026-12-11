@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/champion-kit
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 8de3a0d73bd100ff945a85f1d6d7d485ba6a910fba2a2f5950f57e1de133eeb9
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: d9ac9536ab3c57653ea19a898ea0103aa4872c4b7bf50f27a49bb2b8b671e745
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/analytics/usage/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: e3b5ee4809f7b1c92fe9e4a18c6dccc6b66579bd83e7dec4374e366203f70648
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: ce6a89591ba12ef57ccbd6b608ba7971887172b394b2208085d58e6c481a057e
 ---
 
 ---
@@ -437,6 +437,8 @@ returns a 400 error.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/redact
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 22389e74855c8a3c6b8abfbff3e8dd814807c0d46eaf580044672bf250b97908
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 05ea24111fa7e09c5a4b55df883daf4fc50d07ce1ab8f88ad2ff726e608fc99b
 ---
 
 ---
@@ -139,6 +139,8 @@ Redact a Memory Version
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

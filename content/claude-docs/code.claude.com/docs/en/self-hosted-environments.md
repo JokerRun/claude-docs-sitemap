@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/self-hosted-environments
-fetched_at: 2026-10-31T02:12:10.366891Z
-sha256: 33bed9e7f6541408584e9a6bd8ebb42bc4e3fb05d7131bfce8105e0980ff9ef9
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: ec09735e43fb3cc7c53c0ca75970a74eeb6686c0dd0730f66b33248bd5742fd2
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

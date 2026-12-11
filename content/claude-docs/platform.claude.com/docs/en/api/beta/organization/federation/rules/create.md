@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/create
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 1291d3d4ecabd022b4017733e052ae2d06d85c217ecd5a56d63da20a8fad93f6
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: d48df1c66b60182285b587995ac43d72fa0fc946e06f1806c8af98de308a5215
 ---
 
 ---
@@ -143,6 +143,8 @@ manage rules whose `oauth_scope` is `workspace:developer` or
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

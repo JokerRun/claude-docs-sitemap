@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 7e69305c947791555a83bbfa7eaebebeabdc3b464b2e02e608028000d6778f2a
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: e4364700d8d4904c2f7224a749fee082af40d6c1694b6a875c8d2908da4ba6e8
 ---
 
 ---
@@ -133,6 +133,8 @@ Update Deployment
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

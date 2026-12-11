@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/self-hosted-environments-quickstart
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: 91f9ade3421b25722758c98bcb07bca55334f3e8c936d85bca0c7d91ea22a1de
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: d0df5fc88e7129a41515ae9391030db54823483df1733a9b6adcb1aaf116a6e4
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index
@@ -118,7 +126,7 @@ The runner logs `Registered: runner_id=<runner-id>` once it has registered with 
 
 **3. Verify the runner appears**
 
-Return to the [**Cloud environments** page](https://claude.ai/admin-settings/cloud-environments). Your environment's status changes from **No runners deployed** to **Healthy** within a few seconds of the runner starting; open the environment and select **Activity** to see the runner itself. If you don't have access to the admin page, the `Registered: runner_id=<runner-id>` line in the runner's log from the previous step gives you the same signal.
+Return to the [**Cloud environments** page](https://claude.ai/admin-settings/cloud-environments). Your environment's status changes from **No runners deployed** to **Healthy** within a few seconds of the runner starting. To see the runner itself, open the environment's **Activity** tab and select the **Runners** view. If you don't have access to the admin page, the `Registered: runner_id=<runner-id>` line in the runner's log from the previous step gives you the same signal.
 
 **4. Route a session to the environment**
 

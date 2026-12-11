@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/workspaces
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 3eb5307c27d3ab2a447d0387cd85234a9ac4db5869f49d197c532a7b0300c452
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 4f00761b308529e79987add166662020ef80c13ee3ca0424653d780192df56a7
 ---
 
 ---
@@ -144,6 +144,8 @@ rejected.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -437,6 +439,8 @@ page to recover.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -690,6 +694,8 @@ to the implicit `workspace_user` membership. Archived workspaces return
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

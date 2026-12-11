@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/analytics/cost/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 03819ca22fad4c8bc689b220fd5c880d7ad44fd96b7d03d1fce39c1f7373de1e
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 75305bf0bfb3daa3d709c068dd9f9b1b1eeadece17ea120580413966fb338aac
 ---
 
 ---
@@ -437,6 +437,8 @@ returns a 400 error.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

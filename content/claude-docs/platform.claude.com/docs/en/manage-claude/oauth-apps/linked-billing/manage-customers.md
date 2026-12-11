@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/manage-customers
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: a396a36f718c41dd13bacdf4b1e56b6fd680bcf089d66cb72a3ebe5d19da46a7
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: ef8af7b95cb4e9b360cba0b4e7c30fe674f4bde88bab70d626fb2cdc7e7abff1
 ---
 
 ---
@@ -60,7 +60,7 @@ In the response, `connection_status.type` describes the profile’s connection t
 | `disconnected` | **Unlinked** | The profile was linked, and its connections have ended |
 | `not_connected` | **Not linked** | The profile has never been linked to your app |
 
-A `connected` status doesn’t promise that a request bills the customer. On every request that bills a customer, handle both `403` codes and the two `402` [billing errors](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/errors#while-billing).
+A `connected` status doesn’t promise that a request bills the customer. On every request that bills a customer, handle the `403` codes and the two `402` [billing errors](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/errors#while-billing).
 
 For a `disconnected` profile, these fields say more. The reasons listed are examples:
 
@@ -383,7 +383,7 @@ The first organization’s spend cap for your app doesn’t carry over. For the 
 
 Before you move a customer off their own API key, weigh two costs:
 
-* **You pay for what can’t bill a customer:** [Message Batches](https://platform.claude.com/docs/en/build-with-claude/batch-processing), Claude Managed Agents, and billable code execution.
+* **You pay for what can’t bill a customer:** [Message Batches](https://platform.claude.com/docs/en/build-with-claude/batch-processing), Claude Managed Agents, and billable code execution. An organization that Anthropic has [limited to billing customers](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing#limited-to-billing-customers) can’t use these features.
 * **The requests run in your organization:** Your rate limits and data terms apply. The customer’s zero data retention, business associate agreement (BAA), customer-managed encryption keys (CMEK), and IP allowlist don’t. See [Whose terms and limits apply](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing#whose-data-terms-and-rate-limits-apply).
 
 To move a customer:

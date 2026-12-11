@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 9bb42b379571ef67d24a1299e22edd707a34f15967510c8da055149dabb2c523
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: b44147fd01c2617ea07fc622397f06534bc950b29e4449e5b86a168a9b8e2a5c
 ---
 
 ---
@@ -133,6 +133,8 @@ Update a Memory Store
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

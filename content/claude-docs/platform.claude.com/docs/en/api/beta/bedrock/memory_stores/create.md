@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/create
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: a629d44c692b0f14337a20888bfda79d44be652878fbe2a31c64be8eb85ba7d4
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 8bedfd0c2523603e7364fff47ecc43c8c357162b2af1c0900d1e0d2b9a8ac281
 ---
 
 ---
@@ -127,6 +127,8 @@ Create a Memory Store
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

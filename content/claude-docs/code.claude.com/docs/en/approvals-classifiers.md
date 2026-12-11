@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/approvals-classifiers
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 4a9e14bed14b56ff030b21cc740dfa49690849b484d456819f89f8c197ceac22
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 993009825f5a3941b45cee3fd10c2bd464a98d52c4e4aa3317bbde029b11a703
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

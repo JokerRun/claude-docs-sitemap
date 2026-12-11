@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/approvals
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 61dea1681f16e5cc249bb35976d3173047e414665372fedbf26f690d68daba3a
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 6106875567cd6e44b4af9217792fce153edca0b459d4e57c5f42dc4425125909
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index
@@ -94,7 +102,7 @@ A pull request can merge without human review when your policy or your GitHub ru
 
 * **You leave the check optional**: for the **Claude Approvals** check to block a merge, make it a required check in GitHub and enforce the policy
 * **You set the [`seats`](https://code.claude.com/docs/en/approvals-policy#verdict) field to `1` or `0`**: with `seats: 1`, the author can meet it alone. With `seats: 0`, a pull request can merge without any human review, whether a person or a bot wrote it. To require approval from a person other than the authors, [add a policy rule that excludes authors](https://code.claude.com/docs/en/approvals-github-rules.md#ask-for-a-person-who-isn’t-an-author)
-* **GitHub counts Claude's approval**: if you require one approval in a GitHub branch rule, Claude's approving review can be that approval. To prevent that, add an unconditional `claude: comments` rule to an enforced root policy file. Write it for every path and set `nested: inherit` on it, as in [the rule that excludes authors](https://code.claude.com/docs/en/approvals-github-rules.md#ask-for-a-person-who-isn’t-an-author)
+* **GitHub counts Claude's approval**: if you require one approval in a GitHub branch rule, Claude's approving review can be that approval. To prevent that, add an unconditional `claude: comments` rule to an enforced root policy file. Write it for every path and set `nested: inherit` on it, as in [the rule that excludes authors](https://code.claude.com/docs/en/approvals-github-rules.md#ask-for-a-person-who-isn’t-an-author). A parent policy file can bypass that rule with [`nested: bypass`](https://code.claude.com/docs/en/approvals-policy#rule-keys)
 * **You set `claude: approves` on a rule**: Claude can approve an unreviewed change. To get a review first, [let Claude approve only when Code Review passes](https://code.claude.com/docs/en/approvals-setup.md#let-claude-approve-when-code-review-passes)
 
 For the other cases, see [Merges without human review](https://code.claude.com/docs/en/approvals-github-rules.md#merges-without-human-review).

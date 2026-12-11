@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/archive
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 41994afc2fefc5c06295a6d16d715624c15c70d272dd4569141927e827875dce
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 45b1fcb92d450757e6227ab4b3223a8038724da2da23067023bba11c57b6cbe7
 ---
 
 ---
@@ -135,6 +135,8 @@ Archive Agent
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

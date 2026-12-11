@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/troubleshooting
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 9ae0f13406d6f66a1d4ee67d9566fbc895899aff98e7e97a165703d4bbfb03c7
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: f51a2c8628cfc4a870e53be88fc5bf2884ae7d37e71f64b951c3970444f10771
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index
@@ -1189,7 +1197,7 @@ The same managed settings that block a [marketplace source](#marketplace-source-
 
 An install was refused with this line, an enable with the same line ending `cannot be enabled`, or an install or update with one naming the reason: `Plugin "<name>" is from marketplace "<marketplace>", which is blocked by your organization's policy`, or `Plugin "<name>" depends on "<dep>", which is blocked by your organization's policy`.
 
-Managed settings block this plugin, its marketplace, or a dependency it needs. Ask your administrator which entry applies. A blocked dependency means the plugin can't install until the dependency's marketplace is allowed.
+Managed settings block this plugin, its marketplace, or a dependency it needs. Ask your administrator which entry applies.
 
 When you install from `/plugin`, ask your administrator about other forms of the message too, such as:
 

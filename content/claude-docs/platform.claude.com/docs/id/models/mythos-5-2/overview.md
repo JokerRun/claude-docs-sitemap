@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/mythos-5-2/overview
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 72794882435c2f59d23f2419440f827f24b8eb51697405d69abbfe95245ff0f8
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: c927534a63cf245f8fbee8da322c30f53f48cf38484bf40cb4bba3ee83146ede
 ---
 
 ---
@@ -21,7 +21,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $8 / MTok
 
 [Announcement](https://www.anthropic.com/claude-fable-and-mythos-5-2) · [What’s new](https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2) · [Migration guide](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-mythos-5-1-to-claude-mythos-5-2)
 
-Claude Mythos 5.2 is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). It has the same specifications and pricing as Claude Fable 5.2. To request access, apply to the program that covers your use case. [See Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) · [How refusals and fallback work](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback)
+Claude Mythos 5.2 is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/articles/14604842). It has the same specifications and pricing as Claude Fable 5.2. To request access, apply to the program that covers your use case. [See Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) · [How refusals and fallback work](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback)
 
 ## Perbandingannya
 

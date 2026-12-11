@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/todo-tracking
-fetched_at: 2026-11-17T02:14:14.952467Z
-sha256: b4f595ba02232c17c2383d44be552c911bfb4b0c08334c8e3a6180eb45c8ef85
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 1da9298de59b0a622e3f409d73e04a0bf911d8a644a8644bfa5db1e2b4c6031d
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

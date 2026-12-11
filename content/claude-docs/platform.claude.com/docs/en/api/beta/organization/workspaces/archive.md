@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/archive
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 806918eec62cef7cf7dbe0a350f8c49e7449e5ba462fa5281ce089b948757e20
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 69e31f5b9f3e192c07746141c18f8f3226ed296a7098b236882195c25a0d09cb
 ---
 
 ---
@@ -131,6 +131,8 @@ Archive Workspace
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

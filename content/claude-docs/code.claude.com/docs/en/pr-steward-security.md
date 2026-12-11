@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/pr-steward-security
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 1fab6f2fbcdb1c4852b814e1b2048e7ce7f9ea41b671f049bf7716a7b48f008c
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 45029ca0971299eef5bac89ebfc2d50f0f8359e378a8deb1932e347b91e40f87
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

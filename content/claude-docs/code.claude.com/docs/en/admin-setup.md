@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/admin-setup
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 655f4c7a7304b5253e2669c500aa347368c7e91fb31d6fd0fcfdc62673d0cb7f
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: b45f37ce3daa01b1ce8d9dd846bf17e5753277e62d739ab5f0fb4f3312170630
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index
@@ -232,7 +240,7 @@ For login issues, point developers to [authentication troubleshooting](https://c
 * Run `claude update` if the enterprise auth option is missing
 * Restart the terminal after updating
 
-If a developer sees "You haven't been added to your organization yet," their seat doesn't include Claude Code access and needs to be updated in the admin console.
+If a developer sees "You haven't been added to your organization yet," confirm that you added them the way your [provisioning mode](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning) requires and that a seat is available.
 
 ## Next steps
 

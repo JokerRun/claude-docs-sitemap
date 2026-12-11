@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: b2e78c66eb95de2b79df094698cb00cc07512e4a770aa795b64fb5505069a920
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: d0309aa5d9ea96e42d6d65279e76d6052b067ced535851b1d1a5aedf998c35b6
 ---
 
 ---
@@ -159,9 +159,9 @@ The following table gives each model’s base ID and the prefixes it takes:
 | Model | Base Bedrock model ID | `global` | `us` | `eu` | `jp` | `au` |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Claude Fable 5.2 | `anthropic.claude-fable-5-2` | Yes | Yes | No | No | No |
-| Claude Mythos 5.2 ([limited availability](https://support.claude.com/en/articles/14604842)) | `anthropic.claude-mythos-5-2` | Yes | Yes | No | No | No |
+| Claude Mythos 5.2 ([limited availability](https://support.claude.com/articles/14604842)) | `anthropic.claude-mythos-5-2` | Yes | Yes | No | No | No |
 | Claude Fable 5.1 | `anthropic.claude-fable-5-1` | Yes | Yes | No | No | No |
-| Claude Mythos 5.1 ([limited availability](https://support.claude.com/en/articles/14604842)) | `anthropic.claude-mythos-5-1` | Yes | Yes | No | No | No |
+| Claude Mythos 5.1 ([limited availability](https://support.claude.com/articles/14604842)) | `anthropic.claude-mythos-5-1` | Yes | Yes | No | No | No |
 | Claude Fable 5 | `anthropic.claude-fable-5` | Yes | Yes | No | No | No |
 | Claude Opus 5.5 | `anthropic.claude-opus-5-5` | Yes | Yes | Yes | Yes | Yes |
 | Claude Opus 5 | `anthropic.claude-opus-5` | Yes | Yes | Yes | No | Yes |
@@ -170,7 +170,7 @@ The following table gives each model’s base ID and the prefixes it takes:
 | Claude Opus 4.6 | `anthropic.claude-opus-4-6-v1` | Yes | Yes | Yes | No | Yes |
 | Claude Opus 4.5 ([deprecated](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | `anthropic.claude-opus-4-5-20251101-v1:0` | Yes | Yes | Yes | No | No |
 | Claude Opus 4.1 ([deprecated](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | `anthropic.claude-opus-4-1-20250805-v1:0` | No | Yes | No | No | No |
-| Claude Sonnet 5.5 | `anthropic.claude-sonnet-5-5` | Yes | Yes | Yes | No | Yes |
+| Claude Sonnet 5.5 | `anthropic.claude-sonnet-5-5` | Yes | Yes | Yes | Yes | Yes |
 | Claude Sonnet 5 | `anthropic.claude-sonnet-5` | Yes | Yes | Yes | No | Yes |
 | Claude Sonnet 4.6 | `anthropic.claude-sonnet-4-6` | Yes | Yes | Yes | Yes | Yes |
 | Claude Sonnet 4.5 ([deprecated](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | `anthropic.claude-sonnet-4-5-20250929-v1:0` | Yes | Yes | Yes | Yes | Yes |

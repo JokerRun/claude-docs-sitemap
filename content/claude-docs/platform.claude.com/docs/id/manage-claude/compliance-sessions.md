@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-sessions
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: f57d35d0cfba938db69e2dc2c285f6a697303f6a2b34e23a69984d486b5eb696
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: a839a1a4d299674b4cfb60875d0fca74bde2cc9f33f483466e067498c91559fe
 ---
 
 ---
@@ -146,7 +146,7 @@ Sesi lokal memiliki `updated_at` tetapi tidak memiliki `status`: sesi lokal tida
 
 Daftar hanya menyertakan sesi dengan setidaknya satu panggilan yang direkam. Sesi yang berakhir sebelum perekaman dimulai untuk organisasi Anda tidak dicantumkan. Untuk sesi yang sudah berjalan pada saat itu, `created_at` adalah waktu panggilan pertamanya yang direkam. Beberapa pesan dalam sesi yang tercantum masih dapat ditandai tidak tersedia, misalnya karena kebijakan penanganan data Anthropic menahan kontennya (lihat [Mengambil transkrip sesi lokal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-a-local-session-transcript)).
 
-Konten sesi lokal yang direkam disimpan selama 6 tahun sejak perekaman secara default. Jika organisasi yang menjalankan sesi telah menetapkan periode retensi percakapan kustom yang terbatas di [claude.ai > Pengaturan organisasi > Data dan privasi](https://claude.ai/admin-settings/data-privacy-controls), periode tersebut yang berlaku, baik lebih pendek maupun lebih panjang dari default. Hanya periode yang ditetapkan untuk chat atau untuk semua data yang berlaku; periode yang ditetapkan untuk proyek atau Artifacts tidak memengaruhi sesi lokal. Perubahan pada periode tersebut berlaku dengan dua cara berbeda: endpoint berhenti mengembalikan aktivitas yang lebih lama dari periode organisasi saat ini segera setelah pengaturan berubah, sedangkan setiap pesan yang direkam disimpan selama periode yang berlaku saat pesan tersebut direkam, sehingga memperpanjang periode di kemudian hari tidak memulihkan konten yang sudah kedaluwarsa. Di organisasi yang mengaktifkan [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness), konten sesi lokal yang direkam disimpan selama 30 hari sejak perekaman, atau selama periode retensi percakapan kustom organisasi jika periode tersebut lebih pendek; default 6 tahun tidak berlaku.
+Konten sesi lokal yang direkam disimpan selama 6 tahun sejak perekaman secara default. Organisasi dapat menetapkan periode retensi percakapan kustom yang terbatas di halaman [Data dan privasi](https://claude.ai/admin-settings/data-privacy-controls) di bawah **Pengaturan organisasi** di claude.ai. Jika organisasi yang menjalankan sesi telah menetapkannya, periode tersebut yang berlaku, baik lebih pendek maupun lebih panjang dari default. Hanya periode yang ditetapkan untuk chat atau untuk semua data yang berlaku; periode yang ditetapkan untuk proyek atau Artifacts tidak memengaruhi sesi lokal. Perubahan pada periode tersebut berlaku dengan dua cara. Segera setelah pengaturan berubah, endpoint berhenti mengembalikan aktivitas yang lebih lama dari periode organisasi saat ini. Namun, setiap pesan yang direkam disimpan selama periode yang berlaku saat pesan tersebut direkam. Oleh karena itu, memperpanjang periode di kemudian hari tidak memulihkan konten yang sudah kedaluwarsa. Di organisasi yang mengaktifkan [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness), konten sesi lokal yang direkam disimpan selama 30 hari sejak perekaman. Jika periode retensi percakapan kustom organisasi lebih pendek, periode tersebut yang berlaku. Di organisasi ini, default 6 tahun tidak berlaku.
 
 Untuk mengambil metadata satu sesi secara langsung, teruskan ID-nya ke `GET /v1/compliance/apps/sessions/local/{session_id}`. Responsnya adalah objek sesi yang sama dengan yang dikembalikan endpoint daftar, tanpa envelope dan tanpa konten transkrip. ID sesi yang salah format mengembalikan [400 Bad Request](https://platform.claude.com/docs/id/manage-claude/compliance-errors#400-bad-request). Satu [404 Not Found](https://platform.claude.com/docs/id/manage-claude/compliance-errors#404-not-found) mencakup empat kasus yang tidak dibedakan oleh respons:
 
@@ -333,7 +333,7 @@ Konten transkrip mematuhi periode retensi yang dijelaskan di bagian [Sesi di mes
 
 Sesi Cowork yang dimulai di claude.ai web atau seluler dan sesi Claude Tag yang dimulai di Slack berjalan di cloud dalam lingkungan yang dikelola Anthropic; sesi Claude Tag juga dapat berjalan di kumpulan runner yang di-hosting sendiri. Compliance API mengekspos sesi jarak jauh ini melalui dua endpoint: `GET /v1/compliance/apps/sessions/remote` mencantumkan metadata sesi, dan `GET /v1/compliance/apps/sessions/remote/{session_id}/messages` mengembalikan transkrip satu sesi. Keduanya memerlukan cakupan `read:compliance_user_data`, dan keduanya dihitung terhadap batas laju Compliance API bersama ditambah anggaran permintaan kedua yang khusus untuk endpoint ini; lihat [429 Too Many Requests](https://platform.claude.com/docs/id/manage-claude/compliance-errors#429-too-many-requests).
 
-Endpoint list secara default menggunakan cakupan seluruh organisasi: hilangkan `organization_ids[]` untuk menyertakan setiap organisasi claude.ai yang dapat dibaca oleh kunci Anda, atau berikan hingga 500 nilai untuk mempersempit cakupan. Sebagai gantinya, untuk membatasi daftar ke pengguna tertentu, berikan 1–10 nilai `user_ids[]`. Dapatkan ID dari [Daftar pengguna organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#list-organization-users). Filter ini mencocokkan pengguna pemilik sesi, sehingga sesi milik agen, termasuk sesi Claude Tag milik agen, dikecualikan setiap kali `user_ids[]` ditetapkan. Batasi hasil berdasarkan waktu dengan parameter rentang `created_at` (`gte`, `gt`, `lt`, `lte`, dalam format RFC 3339). Tidak ada filter `updated_at` atau `scheduled_task_id`. Permintaan berikut mencantumkan sesi yang dibuat sejak tanggal tertentu.
+Endpoint list secara default menggunakan cakupan seluruh organisasi: hilangkan `organization_ids[]` untuk menyertakan setiap organisasi claude.ai yang dapat dibaca oleh kunci Anda, atau berikan hingga 500 nilai untuk mempersempit cakupan. Sebagai gantinya, untuk membatasi daftar ke pengguna tertentu, berikan 1–10 nilai `user_ids[]`. Dapatkan ID dari [Daftar pengguna organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#list-organization-users). Filter ini mencocokkan pengguna pemilik sesi, sehingga sesi milik agen, termasuk sesi Claude Tag milik agen, dikecualikan setiap kali `user_ids[]` ditetapkan. Batasi hasil berdasarkan waktu dengan parameter rentang `created_at` (`gte`, `gt`, `lt`, `lte`, dalam format RFC 3339). Tidak ada filter `scheduled_task_id`. Untuk mencantumkan sesi berdasarkan aktivitas terbarunya, lihat [Melakukan polling sesi dengan aktivitas baru](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#poll-for-sessions-with-new-activity). Permintaan berikut mencantumkan sesi yang dibuat sejak tanggal tertentu.
 
 ```bash cURL
 curl --fail-with-body -sS -G \
@@ -384,7 +384,7 @@ curl --fail-with-body -sS -G \
 }
 ```
 
-Hasil diurutkan dalam urutan kronologis terbalik (terbaru terlebih dahulu) berdasarkan `created_at` dan dibatasi hingga `limit` hasil untuk setiap respons (default 100, maksimum 500). Endpoint ini melakukan paginasi dengan token `page` dan `next_page` (lihat [Memaginasi hasil](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed#paginate-results)): teruskan nilai `next_page` dari respons sebagai parameter kueri `page` pada permintaan berikutnya, dan berhenti ketika `next_page` bernilai `null`.
+Secara default (`order_by=created_at`), hasil diurutkan dalam urutan kronologis terbalik (terbaru terlebih dahulu) berdasarkan `created_at`. Setiap respons memuat paling banyak `limit` hasil (default 100, maksimum 500). Endpoint ini melakukan paginasi dengan token `page` dan `next_page` (lihat [Memaginasi hasil](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed#paginate-results)): teruskan nilai `next_page` dari respons sebagai parameter kueri `page` pada permintaan berikutnya, dan berhenti ketika `next_page` bernilai `null`.
 
 Sebuah sesi dimiliki oleh pengguna atau agen, tidak pernah keduanya. Untuk sesi milik pengguna, `user` memuat ID dan alamat email pemilik (`email_address` bernilai `null` ketika pengguna tidak lagi menjadi anggota organisasi yang dapat dibaca oleh kunci Anda) dan `agent_id` bernilai `null`. Untuk sesi milik agen (misalnya, sesi Claude Tag yang dimulai oleh mention di Slack), `user` bernilai `null` dan `agent_id` memuat ID agen (awalan `cagt_`). Pada sesi tersebut, `started_by_user` mengidentifikasi manusia yang memulai sesi jika tercatat, sehingga nilainya dapat `null` pada sesi Claude Tag. Pada sesi milik pengguna, `started_by_user` bernilai `null`.
 
@@ -446,6 +446,32 @@ curl --fail-with-body -sS -G \
 ```
 
 Filter ini mengembalikan eksekusi tugas terjadwal yang berlangsung di percakapan proyek atau di sebuah thread. Filter ini tidak mengembalikan eksekusi yang memiliki sesinya sendiri. Kecuali thread di mesin pengguna, filter ini tidak mengembalikan sesi yang dimulai oleh salah satu sesi proyek untuk pengguna. `chats_count` proyek juga tidak menghitungnya.
+
+### Melakukan polling sesi dengan aktivitas baru
+
+Agar ekspor tetap mutakhir, cantumkan setiap sesi sekali dalam urutan default. Kemudian, lakukan polling dengan `order_by=updated_at` dan `updated_at.gte` (atau `updated_at.gt`) untuk mencantumkan sesi yang aktif sejak waktu tertentu, dimulai dari yang paling lama tidak aktif. Pada endpoint ini, `updated_at` adalah waktu aktivitas transkrip terbaru suatu sesi. Daftar dapat menyertakan sesi yang terakhir aktif sesaat sebelum waktu yang Anda berikan. Permintaan berikut mencantumkan sesi dengan aktivitas sejak waktu tertentu.
+
+```bash cURL
+curl --fail-with-body -sS -G \
+  "https://api.anthropic.com/v1/compliance/apps/sessions/remote" \
+  -H "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  --data-urlencode "order_by=updated_at" \
+  --data-urlencode "updated_at.gte=2026-12-03T08:00:00Z" \
+  --data-urlencode "limit=500"
+```
+
+Setiap entri memiliki field yang sama seperti dalam urutan default. Lakukan hal berikut pada setiap eksekusi:
+
+* **Mulai sekitar 2 jam sebelum eksekusi terakhir Anda yang selesai dimulai.** Sebuah eksekusi selesai ketika mencapai `next_page` bernilai `null` dan Anda telah mengambil transkripnya. Hitung pencantuman pertama dalam urutan default sebagai sebuah eksekusi. Catat kapan setiap eksekusi dimulai, dan tetapkan `updated_at.gte` eksekusi berikutnya sekitar 2 jam sebelum waktu mulai eksekusi terakhir yang selesai. Jangan gunakan `updated_at` terbaru yang Anda terima: `updated_at` dapat tertinggal dari aktivitas, dalam giliran yang panjang hingga 1 jam atau lebih, dan waktu satu sesi dapat disimpan setelah waktu sesi lain yang lebih akhir.
+* **Ikuti `next_page` hingga bernilai `null`,** dengan parameter yang sama di setiap halaman. Daftar mengikuti aktivitas baru dan berakhir ketika mencapai waktu sekarang.
+* **Lakukan deduplikasi berdasarkan `id`.** Eksekusi yang tumpang tindih mengembalikan sesi lebih dari sekali, begitu pula satu eksekusi jika sesi aktif selama eksekusi tersebut. Simpan entri terbaru, ambil ulang transkrip sesi meskipun `updated_at`-nya tidak berubah, dan lakukan deduplikasi pesannya berdasarkan `id`.
+
+Pada halaman pertama, `updated_at.gte` atau `updated_at.gt` harus berada dalam 30 hari terakhir. Setelah jeda yang lebih lama, cantumkan setiap sesi sekali dalam urutan default, lalu lakukan polling lagi.
+
+Cantumkan juga setiap sesi dalam urutan default dari waktu ke waktu. Dalam kasus yang jarang terjadi, waktu aktivitas suatu sesi tercatat terlambat atau tidak tercatat sama sekali, dan polling melewatkan aktivitas tersebut tanpa error. Mengambil transkrip sesi tidak bergantung pada waktu tersebut. Perubahan status dan penghapusan tidak memajukan `updated_at`, sehingga polling juga tidak melaporkannya.
+
+Dengan `order_by=updated_at`, satu-satunya filter lain yang dapat Anda gunakan adalah `organization_ids[]`, dan filter `updated_at.*` hanya berfungsi dengan `order_by=updated_at`. Permintaan yang melanggar salah satu aturan ini mengembalikan 400. Lihat [Urutan atau filter sesi jarak jauh tidak valid](https://platform.claude.com/docs/id/manage-claude/compliance-errors#invalid-remote-session-order-or-filter). Permintaan ini juga memiliki batas laju tersendiri. Lihat [429 Too Many Requests](https://platform.claude.com/docs/id/manage-claude/compliance-errors#429-too-many-requests).
 
 ### Mengambil transkrip sesi jarak jauh
 

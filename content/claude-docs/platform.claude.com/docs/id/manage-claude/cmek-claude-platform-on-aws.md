@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-claude-platform-on-aws
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 912c575c29040a785db03cbbedba87f5a74fd790e12046f98eaf9bf4aa3c18bb
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 1460cb1bc7f673202d182256d2e095b5ff757bae51f589a67e0abf663d398578
 ---
 
 ---
@@ -30,6 +30,8 @@ Jika sidebar Claude Console Anda tidak menampilkan **Akun dikelola oleh AWS**, i
   * Memilih kunci dari daftar (opsional): `kms:ListKeys` dan `kms:DescribeKey`
 
   Untuk membatasi cakupannya, lihat [tindakan IAM](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#encryption-keys).
+
+* Jika Anda mendapatkan akses melalui [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview), Anda juga memerlukan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) yang diaktifkan dan workspace selain Default Workspace. Jika tidak, Anthropic dapat menolak untuk melampirkan kunci.
 
 * Anda memiliki workspace tanpa kunci yang dilampirkan, idealnya workspace baru, karena [data yang sudah ada tetap berada di bawah kunci Anthropic](https://platform.claude.com/docs/id/manage-claude/cmek-how-it-works#when-your-key-takes-effect). Anda memerlukan ID kompartemen workspace tersebut untuk contoh kebijakan kunci.
 
@@ -207,6 +209,8 @@ Masuk ke Claude Console melalui AWS. Untuk membuat skrip bagian ini sebagai gant
     <Warning>
       Melampirkan kunci [tidak dapat dibatalkan](https://platform.claude.com/docs/id/manage-claude/cmek-key-lifecycle#what-each-action-does). Anda tidak dapat melepasnya dari workspace atau menggantinya. Jika kunci dihapus, Anthropic tidak dapat memulihkan data yang dilindunginya.
     </Warning>
+
+    Melampirkan kunci juga mengaktifkan [Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) untuk workspace tersebut, kecuali jika fitur ini sudah aktif. Anda tidak dapat menonaktifkan Access Transparency.
 
     1. Di bagian atas halaman Retensi data, pilih workspace dari menu dropdown.
     2. Di bawah **Kunci enkripsi**, pilih kunci lalu klik **Simpan**.

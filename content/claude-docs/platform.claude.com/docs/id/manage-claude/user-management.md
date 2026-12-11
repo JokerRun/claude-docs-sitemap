@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-management
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 73b794130ab5beacd78b29a79da0a93b9a8342384899a33b0613bfaa02bbeab4
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: a674321f15e9f9600b70e9ae4c704182f3c2d7ff58f9f5d01b349976160396ab
 ---
 
 ---
@@ -31,7 +31,7 @@ Admin API adalah satu set endpoint di bawah `https://api.anthropic.com/v1/organi
 | [Anggota](https://platform.claude.com/docs/id/manage-claude/user-management#members) dan [undangan](https://platform.claude.com/docs/id/manage-claude/user-management#invites) | Tersedia (lihat halaman [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api)) | Tersedia (halaman ini) |
 | [Grup](https://platform.claude.com/docs/id/manage-claude/user-management#groups) | Tidak tersedia | Tersedia (halaman ini) |
 | [Peran kustom](https://platform.claude.com/docs/id/manage-claude/user-management#custom-roles) | Tidak tersedia | Tersedia, hanya-baca (halaman ini) |
-| [Plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api) dan [Claude Tag](https://platform.claude.com/docs/id/manage-claude/claude-tag-api) | Tidak tersedia | Tersedia dalam beta |
+| [Plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api), [tag proyek](https://platform.claude.com/docs/id/manage-claude/project-tags), dan [Claude Tag](https://platform.claude.com/docs/id/manage-claude/claude-tag-api) | Tidak tersedia | Tersedia dalam beta |
 | [Allowlist IP](https://platform.claude.com/docs/id/manage-claude/ip-allowlist-api) | Tersedia dalam beta | Tersedia dalam beta |
 | [Batas pengeluaran](https://platform.claude.com/docs/id/manage-claude/spend-limits-api) | Tidak tersedia | Tersedia |
 | Laporan penggunaan dan biaya | Tersedia melalui [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) | Tersedia melalui [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) dan [Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api) |
@@ -761,7 +761,7 @@ Permintaan ini tidak menghapus apa pun yang sudah tersimpan di perangkat.
 
 Permintaan ini tidak mengakhiri hal-hal berikut:
 
-* **Kunci API:** Kunci tersebut tetap berfungsi, termasuk kunci Admin API yang dibuat oleh orang tersebut. Untuk menghentikan kunci Admin API Enterprise, hapus kunci tersebut di bagian **Kunci** pada halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**). Jika kunci tidak tercantum di sana, hapus kunci tersebut di [halaman Kunci API admin.claude.com](https://admin.claude.com/api-keys).
+* **Kunci API:** Kunci tersebut tetap berfungsi, termasuk kunci Admin API yang dibuat oleh orang tersebut. Untuk menghentikan kunci Admin API Enterprise, hapus kunci tersebut di bagian **Kunci** pada halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**API** di bawah **Pengaturan organisasi**). Jika kunci tidak tercantum di sana, hapus kunci tersebut di [halaman Kunci API admin.claude.com](https://admin.claude.com/api-keys).
 * **Token OAuth untuk organisasi lain:** Untuk mengakhirinya, kirim permintaan di setiap organisasi dengan kunci organisasi tersebut. Orang tersebut memiliki `id` yang sama di setiap organisasi. Token OAuth yang diterbitkan untuk akun orang tersebut dan bukan untuk sebuah organisasi juga tetap berfungsi, dan permintaan ini tidak dapat mengakhirinya.
 * **Sesi cloud dan routine Claude Code:** Sesi yang berjalan di infrastruktur Anthropic atau di salah satu [lingkungan self-hosted](https://code.claude.com/docs/en/self-hosted-environments) Anda tetap berjalan. Pekerjaan yang sedang berlangsung saat Anda mengirim permintaan, atau yang dimulai segera setelahnya, dapat gagal, tetapi sesi tetap berlanjut. [Routine](https://code.claude.com/docs/en/routines) milik orang tersebut yang berjalan sesuai jadwal atau pada event GitHub tetap memulai sesi baru. Tindakan **Keluar dari semua perangkat** juga membiarkan hal-hal ini tetap berjalan.
 * **Komputer yang ditautkan ke Cowork:** Komputer tersebut tetap tertaut.
@@ -2700,7 +2700,7 @@ Tidak. [Mengeluarkan anggota dari sesi mereka](https://platform.claude.com/docs/
 
 Kunci tetap berfungsi. Kunci Admin API adalah milik organisasi, bukan milik pengguna individu, dan kunci yang dibuat di claude.ai tidak kedaluwarsa. Menghapus pembuatnya dari organisasi atau mencabut penyediaannya melalui penyedia identitas Anda mengakhiri akses mereka sendiri, tetapi tidak mengakhiri kunci yang mereka buat. Menurunkan peran mereka juga tidak mengubah kunci: setiap kunci tetap aktif dengan scope aslinya.
 
-Rahasia kunci tetap berfungsi bagi siapa pun yang memiliki salinannya. Saat Anda melakukan offboarding terhadap seseorang yang membuat kunci Admin API, buat kunci pengganti dan alihkan integrasi Anda ke kunci tersebut, seperti yang dijelaskan di [Mengganti kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#replace-an-admin-api-key). Kemudian hapus kunci lama di bagian **Kunci** pada halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**) atau di [halaman Kunci API admin.claude.com](https://admin.claude.com/api-keys).
+Rahasia kunci tetap berfungsi bagi siapa pun yang memiliki salinannya. Saat Anda melakukan offboarding terhadap seseorang yang membuat kunci Admin API, buat kunci pengganti dan alihkan integrasi Anda ke kunci tersebut, seperti yang dijelaskan di [Mengganti kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#replace-an-admin-api-key). Kemudian, hapus kunci lama di bagian **Kunci** pada halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai atau di [halaman Kunci API admin.claude.com](https://admin.claude.com/api-keys). Halaman claude.ai tersebut adalah **API** di bawah **Pengaturan organisasi**.
 
 ## Lihat juga
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/create
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 2fced78e8238f88785b931f3a0ca1c0e9bea511d396a2b953815c335f4dc6907
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: d2760d3c2c8d17ca0f68503a458a37bfc58d0ca0e33804fb2eab0bcf3e5802d8
 ---
 
 ---
@@ -127,6 +127,8 @@ Create Workspace
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

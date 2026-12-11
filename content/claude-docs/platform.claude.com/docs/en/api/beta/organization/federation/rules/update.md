@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 1f329564579652094fc3eda939f06a093a513c0d90819de128e277d70207d4f5
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 78379e6b3bb6ca3064eb649da4c393c6b424aaa47ccbd190c2009bf3538bee5c
 ---
 
 ---
@@ -151,6 +151,8 @@ Console session.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

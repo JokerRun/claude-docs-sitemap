@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: f556a9f04f6abbfa13bc16e7973430242950707561189d99bab0cf2496ad28aa
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 1b9cf0ed7f3cb240739e38e5395717dc5235fc7360908056620a5ab7e83b7782
 ---
 
 ---
@@ -196,7 +196,7 @@ Ubah batas dalam kasus berikut:
 * **Platform observabilitas Anda menerima payload yang lebih besar:** Naikkan atau hapus batas agar prompt dan respons yang panjang tetap utuh. Jendela konteks 1M token yang terisi penuh membutuhkan sekitar 4 MB.
 * **Platform observabilitas Anda atau proxy di depannya menolak permintaan berukuran besar:** Turunkan batas.
 
-Di SDK, atur `traces.max_content_bytes` (typescript, java, php: `traces.maxContentBytes`; csharp: `Traces.MaxContentBytes`; go: `option.WithOpenTelemetryTracesMaxContentBytes()`). Di Console, atur **Mode konten** ke **Konten lengkap** saat Anda [menambahkan tujuan](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#add-a-destination), lalu atur **Ukuran konten maksimum dalam MB** di bagian **Pengaturan lanjutan**.
+Di SDK, atur `traces.max_content_bytes` (typescript, java, php: `traces.maxContentBytes`; csharp: `Traces.MaxContentBytes`; go: `option.WithOpenTelemetryTracesMaxContentBytes()`). Di Console, atur **Konten span** ke **Konten lengkap** saat Anda [menambahkan tujuan](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#add-a-destination), lalu atur **Ukuran konten maksimum dalam MB** di bagian **Lanjutan** pada bagian **Trace**.
 
 ## Contoh trace dan cara membacanya
 
@@ -245,7 +245,7 @@ Linimasa dengan satu baris per span, diindentasi di bawah span induknya. POST /c
 
 SDK di aplikasi Anda memancarkan span [`anthropic.custom_tool_use`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use) dan span klien dari setiap permintaan. Untuk mendapatkan span ini, [siapkan tracing SDK](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk).
 
-Span dari sebuah sesi dapat berada di beberapa trace, misalnya ketika Anda mengirim permintaan berikutnya dari trace root baru. Dengan [multiagen](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration) aktif, sebuah sesi juga dapat memiliki beberapa thread. Untuk menemukan span yang Anda perlukan, kelompokkan berdasarkan ID.
+Span dari sebuah sesi dapat berada di beberapa trace, misalnya ketika Anda mengirim permintaan berikutnya dari trace root baru. Dengan [orkestrasi multiagen](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration) aktif, sebuah sesi juga dapat memiliki beberapa thread. Untuk menemukan span yang Anda perlukan, kelompokkan berdasarkan ID.
 
 * **Satu thread:** Kelompokkan span berdasarkan `gen_ai.conversation.id`, yang berisi ID thread sesi. Urutkan berdasarkan waktu mulai untuk membaca thread sebagai transkrip.
 * **Seluruh sesi, dengan semua thread-nya:** Kelompokkan span berdasarkan `anthropic.session.id`, lintas trace.

@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/voice-dictation
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 064781744719c20086369890d6a047f3906a9e3bdbec01f6573f817a0438f3c9
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: f8ab9676fc3524a3524ef883c8ae253fa137f97796a87e9783f961798b67a2e8
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index
@@ -99,7 +107,7 @@ After the second tap, Claude Code inserts the transcript and submits the prompt 
 * **Three words or more**: Claude Code submits the prompt automatically.
 * **Fewer words**: the transcript is inserted but not submitted, so an accidental tap does not send a stray word.
 
-The three-word threshold counts words for languages written without spaces. Japanese, Chinese, and Thai transcripts count individual words, so they auto-submit in tap mode and in hold mode with `autoSubmit`.
+The three-word threshold also counts individual words in Japanese transcripts.
 
 In [shell mode](https://code.claude.com/docs/en/interactive-mode.md#shell-mode-with-prefix), Claude Code inserts the transcript and waits for you to press `Enter`, both in tap mode and with the `autoSubmit` setting on. Requires Claude Code v2.1.333 or later.
 

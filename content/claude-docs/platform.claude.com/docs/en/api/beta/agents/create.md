@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/create
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: de476d987f616a9b90c171f23ee8479d06fff041d7d52a17b041677bfc9eeb3d
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 44493e26b9c8b8335deebe29784b403c2c5090057059baa3bda96ae84edcfbb4
 ---
 
 ---
@@ -129,6 +129,8 @@ Create Agent
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

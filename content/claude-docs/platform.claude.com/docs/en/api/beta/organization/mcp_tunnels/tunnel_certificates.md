@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: b21f3ad17e4d737dd34934ba4ef64d67464685b1b4b2f4d54507f72f901952a3
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: dad9253b28a4aa020bb103f286f9347cf937060f3447ae6d0bebe188e5214900
 ---
 
 ---
@@ -144,6 +144,8 @@ holds at most two non-archived certificates.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -431,6 +433,8 @@ Archived certificates are excluded unless `include_archived` is set.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -685,6 +689,8 @@ Retrieve a single certificate registered on a tunnel by ID.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -933,6 +939,8 @@ certificate is added.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

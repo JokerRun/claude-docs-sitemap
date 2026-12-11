@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/versions/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 7b8eb8391086009635648b7b12e5d323b653b6220621e9f23d437af25d61b194
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 5bc0ad0dc2d3b085e71c421758b9ffdddc91af437a883511ee4380e4ef534057
 ---
 
 ---
@@ -145,6 +145,8 @@ List Agent Versions
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

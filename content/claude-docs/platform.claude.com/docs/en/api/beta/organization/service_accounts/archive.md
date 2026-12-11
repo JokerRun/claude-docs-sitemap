@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/archive
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: abb600d648fd427b1fdff0ed4bef682a940d3effcef5f77e08c146134ea51a4a
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: aa019dbf7ed09b3f0b6b8fcf0d5340e88bf9bd1d2e970a42ac2a333b1468fc4d
 ---
 
 ---
@@ -140,6 +140,8 @@ those rules first or change their target to another service account.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

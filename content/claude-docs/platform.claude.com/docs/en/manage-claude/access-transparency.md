@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/access-transparency
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: b86d45fd2c7260092523dcd55702dbdb0c0c72f46133b69c2a01b26e22cabd75
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 85029215a97b45641baadfa8b0c264de4b3c9e7609d7bf32ad146f22f5bb6056
 ---
 
 ---
@@ -66,7 +66,7 @@ To enable Access Transparency:
   </Step>
 
   <Step title="Receive events through the Compliance API">
-    `anthropic_access` activities appear in your existing Activity Feed under your existing Compliance Access Key; no new endpoint or credentials are required.
+    `anthropic_access` activities appear in your existing Activity Feed under your existing Compliance Access Key; no new endpoint or credentials are required. If the Compliance API is off for your organization, see [Set up the Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#set-up-the-compliance-api) to turn it on and create a key.
   </Step>
 </Steps>
 

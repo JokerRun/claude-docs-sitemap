@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/delete
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 8dacc4670d90167aedb712242791ae31ebab5598361a1487ebe5593a2af0e1eb
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 2b30bd1c3bff557d1f14fc49142543a5e561e3994629a6b43c886be80fe961cf
 ---
 
 ---
@@ -137,6 +137,8 @@ get the storage: if `status.removal_started` is true, delete it again later to f
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

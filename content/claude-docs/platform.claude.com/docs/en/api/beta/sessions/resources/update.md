@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/resources/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 73f532169daa1551b97dd33d8f146efa0faaced8cf7a800289d9f421b5bc101b
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 01cc039edc5107fd88892ba5338477f7e5974c087a09a86da0ee152aeb4994b6
 ---
 
 ---
@@ -133,6 +133,8 @@ Update Session Resource
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

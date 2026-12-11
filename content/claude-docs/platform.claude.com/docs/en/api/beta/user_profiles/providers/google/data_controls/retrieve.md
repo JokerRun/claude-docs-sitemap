@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/providers/google/data_controls/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: d1ab4214a1f679f928cd296c6a37f5b45fe4932f69c61676e92928aee42867c9
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 0289f0580f1d1cd52dd3e9b5f8188ec06de973e9e2ad9cd8c8838c89c5306b28
 ---
 
 ---
@@ -133,6 +133,8 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

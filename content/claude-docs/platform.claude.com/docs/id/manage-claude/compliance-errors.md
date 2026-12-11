@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-errors
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 560bbcfaca076deb904f586bee3bedb973f398e0c3ba3c1b584b29efc0da566a
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 1ce3b2942fefaa7624bfd1f25e052f5c31e1d9df88040e74ad82220e2c904b5d
 ---
 
 ---
@@ -36,7 +36,7 @@ Tabel berikut memberi tahu Anda apakah perlu mencoba ulang. Setiap bagian beriku
 
 | Status | Coba ulang? | Kapan |
 | ----- | ----- | ----- |
-| [400 Bad Request](https://platform.claude.com/docs/id/manage-claude/compliance-errors#400-bad-request) | Tidak | Perbaiki permintaan, atau aktifkan Compliance API jika pesan menyatakan API tersebut tidak diaktifkan, lalu kirim ulang. Jika `error.details.error_code` adalah `transcript_page_read_limit_exceeded` (pesan menyatakan bahwa satu halaman transkrip sesi terlalu besar untuk dibaca), jangan kirim ulang permintaan yang sama; [Halaman transkrip terlalu besar](https://platform.claude.com/docs/id/manage-claude/compliance-errors#transcript-page-too-large) menjelaskan apa yang harus dilakukan sebagai gantinya. |
+| [400 Bad Request](https://platform.claude.com/docs/id/manage-claude/compliance-errors#400-bad-request) | Tidak | Perbaiki permintaan, atau aktifkan Compliance API jika pesan menyatakan API tersebut tidak diaktifkan, lalu kirim ulang. Jika `error.details.error_code` adalah `transcript_page_read_limit_exceeded` (pesan menyatakan bahwa satu halaman transkrip sesi terlalu besar untuk dibaca), jangan kirim ulang permintaan yang sama; [Halaman transkrip terlalu besar](https://platform.claude.com/docs/id/manage-claude/compliance-errors#transcript-page-too-large) menjelaskan apa yang harus dilakukan sebagai gantinya. Jika kode tersebut adalah `api_key_not_restricted_to_organization`, buat kunci baru, seperti yang dijelaskan di [Kunci tidak dibatasi untuk organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-errors#key-not-restricted-to-the-organization). |
 | [401 Unauthorized](https://platform.claude.com/docs/id/manage-claude/compliance-errors#401-unauthorized) | Tidak | Kunci tidak dikenali, telah dinonaktifkan, atau telah kedaluwarsa; aktifkan kembali atau ganti kunci tersebut, lalu kirim ulang. |
 | [403 Forbidden](https://platform.claude.com/docs/id/manage-claude/compliance-errors#403-forbidden) | Tidak | Buat kunci yang membawa scope yang hilang atau gunakan jenis kunci yang tepat, lalu kirim ulang. |
 | [404 Not Found](https://platform.claude.com/docs/id/manage-claude/compliance-errors#404-not-found) | Biasanya tidak | Pesan yang menyebutkan nama sumber daya berarti sumber daya tersebut telah dihapus atau tidak pernah ada; hapus dari antrean Anda. Pesan polos `Not found` berarti permintaan tidak terautentikasi (atau path tidak ada), bukan berarti sumber daya telah hilang; lihat [Permintaan tidak terautentikasi](https://platform.claude.com/docs/id/manage-claude/compliance-errors#request-not-authenticated). Pada endpoint Security posture, pesan polos `Not found` tidak berarti bahwa permintaan tidak terautentikasi; [Referensi hasil Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#handle-errors) mencantumkan penyebabnya. Endpoint sesi menambahkan dua kasus lagi: pada endpoint sesi lokal, pesan `Local sessions are not available.` (dikembalikan pada setiap panggilan, termasuk list) berarti endpoint tersebut saat ini tidak tersedia untuk organisasi induk Anda, bukan berarti sesi telah hilang; simpan ID yang ada di antrean Anda dan lihat [Sesi lokal tidak ditemukan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#local-session-not-found). Sesi jarak jauh yang masih berstatus `pending` mengembalikan 404 pada endpoint messages-nya hingga sesi dimulai; lihat [Sesi jarak jauh tidak ditemukan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#remote-session-not-found). |
@@ -59,7 +59,23 @@ Compliance API is not enabled for this organization
 
 **Penyebab:** Kunci valid, tetapi Compliance API belum diaktifkan untuk organisasi atau organisasi induk tempat kunci tersebut berada. Setiap endpoint mengembalikan respons ini hingga API diaktifkan, dan akan mengembalikannya lagi jika administrator menonaktifkan API tersebut.
 
+Pengecualiannya adalah [organisasi Claude Console tertaut dengan Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#linked-organizations-with-efs). Selama Compliance API organisasi induknya nonaktif, endpoint yang tercantum di sana tetap berfungsi untuk organisasi tersebut.
+
 **Perbaikan:** Aktifkan Compliance API dengan mengikuti [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api), lalu kirim ulang permintaan.
+
+### Kunci tidak dibatasi untuk organisasi
+
+**Tipe:** `invalid_request_error`
+
+**Kode error:** `api_key_not_restricted_to_organization`, dikembalikan di `error.details.error_code`
+
+```text wrap
+The Compliance API is on for this organization and off for its parent organization, and this key is not restricted to this organization. Create a new key restricted to this organization.
+```
+
+**Penyebab:** Kunci dibuat di [organisasi Claude Console tertaut dengan Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#linked-organizations-with-efs) sebelum Compliance API diaktifkan khusus untuk organisasi tersebut. Kunci semacam itu dapat mencakup setiap organisasi di bawah organisasi induk.
+
+**Perbaikan:** [Buat kunci Admin API Console baru](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#create-an-admin-api-key) di organisasi tersebut, lalu kirim ulang permintaan. Kunci baru tersebut dibatasi untuk organisasi tersebut.
 
 ### Header versi hilang atau tidak valid
 
@@ -183,6 +199,26 @@ The projects in project_ids[] have too many sessions to list by project. Send fe
 
 **Perbaikan:** Ikuti aturan di [Mencantumkan sesi proyek](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#list-a-projects-sessions). Untuk body kedua, cantumkan tanpa filter dan cocokkan berdasarkan `claude_project_id` setiap sesi. Untuk body terakhir, lakukan hal yang sama atau kirim lebih sedikit proyek. Daftar tanpa filter tidak menyertakan beberapa sesi lama, seperti yang dijelaskan di bagian tersebut.
 
+### Urutan atau filter sesi jarak jauh tidak valid
+
+**Tipe:** `invalid_request_error`
+
+```text wrap
+order_by=updated_at requires updated_at.gte or updated_at.gt, and allows no other filter except organization_ids[].
+```
+
+```text wrap
+With order_by=updated_at, updated_at.gte or updated_at.gt must be within the last 30 days. To read older sessions, use order_by=created_at.
+```
+
+```text wrap
+updated_at filters require order_by=updated_at, which takes updated_at.gte and updated_at.gt.
+```
+
+**Penyebab:** `GET /v1/compliance/apps/sessions/remote` dipanggil dengan filter yang tidak diizinkan oleh nilai `order_by`-nya. Atau endpoint tersebut dipanggil dengan `order_by=updated_at` tanpa `updated_at.gte` atau `updated_at.gt`, atau dengan batas halaman pertama yang lebih dari 30 hari yang lalu.
+
+**Perbaikan:** Ikuti aturan di [Melakukan polling sesi dengan aktivitas baru](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#poll-for-sessions-with-new-activity). Untuk membaca sesi yang lebih lama, cantumkan dalam urutan default. Batas atas (`updated_at.lt` dan `updated_at.lte`) tidak tersedia.
+
 ### ID file tidak valid
 
 **Tipe:** `invalid_request_error`
@@ -244,7 +280,7 @@ API key has expired.
 **Perbaikan:** Tangani setiap pesan sebagai berikut:
 
 * Untuk `API key is invalid.`, bandingkan nilai yang dikirim klien Anda dengan secret yang Anda simpan saat kunci dibuat. Secret lengkap hanya ditampilkan sekali, jadi jika salinan yang Anda simpan salah, buat kunci baru.
-* Untuk `API key has been deactivated.`, aktifkan kembali kunci jika kunci tersebut hanya dinonaktifkan. Aktifkan kembali Compliance Access Key di halaman [Pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**). Aktifkan kembali kunci Admin API Console di halaman [Kunci admin](https://platform.claude.com/keys/admin-keys) (`platform.claude.com/keys/admin-keys`) di Claude Console. Jika organisasi induk Anda terdaftar di [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management), pemilik organisasi induk mengaktifkan kembali kunci yang berlaku di semua organisasi melalui [halaman Kunci API di admin.claude.com](https://admin.claude.com/api-keys). Kunci yang telah dihapus tidak dapat dipulihkan, jadi buat kunci baru.
+* Untuk `API key has been deactivated.`, aktifkan kembali kunci jika kunci tersebut hanya dinonaktifkan. Aktifkan kembali Compliance Access Key di halaman [Pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**API** di bawah **Pengaturan organisasi**). Aktifkan kembali kunci Admin API Console di halaman [Kunci admin](https://platform.claude.com/keys/admin-keys) (`platform.claude.com/keys/admin-keys`) di Claude Console. Jika organisasi induk Anda terdaftar di [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management), pemilik organisasi induk mengaktifkan kembali kunci yang berlaku di semua organisasi. Pemilik melakukannya melalui [halaman Kunci API di admin.claude.com](https://admin.claude.com/api-keys). Kunci yang telah dihapus tidak dapat dipulihkan, jadi buat kunci baru.
 * Untuk `API key has expired.`, buat kunci baru.
 
 Untuk mengalihkan integrasi Anda ke kunci baru, lihat [Mengelola dan merotasi kunci](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#manage-and-rotate-keys).
@@ -519,11 +555,11 @@ The "claude_proj_01KGp4eZNug9ri4kE35RSppq" project cannot be deleted as it has c
 
 ## 429 Too Many Requests
 
-Permintaan ke Compliance API dibatasi hingga **600 permintaan per menit untuk setiap [organisasi induk](https://platform.claude.com/docs/id/manage-claude/compliance-api#how-the-compliance-api-works)**. Batas ini adalah satu anggaran yang dibagikan ke semua kunci di bawah organisasi induk (Compliance Access Key dan kunci Admin API dari semua organisasi yang tertaut) dan ke semua endpoint `/v1/compliance/*`; endpoint sesi jarak jauh memiliki anggaran permintaan kedua sebagai tambahan, dan endpoint Security posture memiliki batasnya sendiri yang lebih rendah, yang dihitung untuk setiap organisasi induk. Untuk organisasi Claude Console mandiri, yang tidak memiliki organisasi induk, anggaran yang sama berlaku untuk organisasi itu sendiri dan dibagikan ke semua kunci Admin API-nya. Hubungi perwakilan Anthropic Anda jika integrasi Anda memerlukan batas yang lebih tinggi.
+Permintaan ke Compliance API dibatasi hingga **600 permintaan per menit untuk setiap [organisasi induk](https://platform.claude.com/docs/id/manage-claude/compliance-api#how-the-compliance-api-works)**. Batas ini adalah satu anggaran yang dibagikan ke semua kunci di bawah organisasi induk (Compliance Access Key dan kunci Admin API dari semua organisasi yang tertaut) dan ke semua endpoint `/v1/compliance/*`. Beberapa permintaan juga dihitung terhadap batas lain untuk setiap organisasi induk. Endpoint sesi jarak jauh memiliki anggaran permintaan kedua, dan daftarnya memiliki batas yang lebih rendah untuk permintaan dengan `order_by=updated_at`. Endpoint Security posture memiliki batasnya sendiri yang lebih rendah. Untuk organisasi Claude Console mandiri, yang tidak memiliki organisasi induk, anggaran 600 permintaan berlaku untuk organisasi itu sendiri dan dibagikan ke semua kunci Admin API-nya. Hubungi perwakilan Anthropic Anda jika integrasi Anda memerlukan batas yang lebih tinggi.
 
 Ada satu 429 yang berbeda: pada sesi yang sangat besar, endpoint pesan sesi lokal mungkin mengembalikan [Server sibuk membaca transkrip besar](https://platform.claude.com/docs/id/manage-claude/compliance-errors#server-busy-reading-large-transcripts), yang bukan merupakan “rate limit” (batas laju) dan bukan batas pada organisasi Anda. Entrinya, di akhir bagian ini, menjelaskan cara mengidentifikasinya dan apa yang harus dilakukan.
 
-Setelah kunci API Anda terautentikasi, respons Compliance API melaporkan anggaran bersama (respons Security posture dapat melaporkan batas milik endpoint tersebut sendiri sebagai gantinya, seperti yang dijelaskan nanti di bagian ini) melalui [header respons batas laju](https://platform.claude.com/docs/id/api/rate-limits#response-headers) standar sehingga klien Anda dapat melakukan throttling secara proaktif alih-alih menunggu 429:
+Setelah kunci API Anda terautentikasi, respons Compliance API melaporkan anggaran bersama, sehingga klien Anda dapat melakukan throttling secara proaktif alih-alih menunggu 429. Respons dari Security posture, dan dari daftar sesi jarak jauh dengan `order_by=updated_at`, dapat melaporkan batasnya sendiri sebagai gantinya, seperti yang dijelaskan nanti di bagian ini. Setiap respons menggunakan [header respons batas laju](https://platform.claude.com/docs/id/api/rate-limits#response-headers) standar:
 
 * `anthropic-ratelimit-requests-limit` adalah anggaran permintaan per menit.
 * `anthropic-ratelimit-requests-remaining` adalah sisa anggaran di jendela saat ini.
@@ -549,13 +585,13 @@ anthropic-ratelimit-requests-reset: 2026-04-21T14:38:25Z
 }
 ```
 
-**Penyebab:** Organisasi induk Anda (atau organisasi Claude Console mandiri) mengirim lebih dari 600 permintaan ke `/v1/compliance/*` dalam jendela 1 menit, di semua kunci yang berbagi anggarannya, atau telah menghabiskan anggaran permintaan kedua dari endpoint sesi jarak jauh (dijelaskan nanti di bagian ini), atau batas tersendiri milik endpoint Security posture (juga dijelaskan nanti di bagian ini).
+**Penyebab:** Organisasi induk Anda (atau organisasi Claude Console mandiri) mengirim lebih dari 600 permintaan ke `/v1/compliance/*` dalam jendela 1 menit, di semua kunci yang berbagi anggarannya. Atau organisasi tersebut telah menghabiskan salah satu batas lain yang dijelaskan nanti di bagian ini: anggaran permintaan kedua dari endpoint sesi jarak jauh, batas daftar sesi jarak jauh untuk `order_by=updated_at`, atau batas tersendiri milik endpoint Security posture.
 
 **Perbaikan:** Tunggu sejumlah detik yang tertera di header `retry-after`, lalu coba lagi. Jika header tidak ada (misalnya, dihapus oleh perantara), gunakan “exponential backoff” (penundaan eksponensial) sebagai cadangan (mulai dari 1 detik, gandakan hingga 60 detik). Jangan majukan kursor paginasi Anda pada 429: permintaan yang gagal tidak mengembalikan data, sehingga kursor dari halaman terakhir yang berhasil masih benar.
 
 Permintaan yang gagal autentikasi (kunci yang hilang atau tidak dikenali, atau kunci Claude API alih-alih Compliance Access Key atau kunci Admin API) ditolak sebelum pembatas laju dan tidak menggunakan kuota. Kunci valid yang tidak memiliki scope yang diperlukan endpoint menggunakan satu unit kuota sebelum 403 dikembalikan. Pada Security posture, scope diperiksa sebelum batas laju, sehingga 403 tersebut tidak menggunakan kuota. Endpoint tersebut juga memiliki batasnya sendiri yang lebih rendah, yang diidentifikasi berdasarkan organisasi induk Anda seperti batas bersama. Permintaan di sana yang diloloskan oleh batas bersama juga dihitung terhadap batas milik endpoint itu sendiri, sehingga permintaan yang ditolak oleh batas milik endpoint itu sendiri tetap telah menggunakan satu permintaan dari batas bersama. Header `anthropic-ratelimit-requests-*` milik endpoint tersebut menjelaskan batas yang menolak permintaan tersebut, atau jika tidak ada, batas dengan sisa permintaan yang lebih sedikit. 404 dihitung terhadap kedua batas jika organisasi yang diminta tidak dapat menggunakan Security posture, jika halaman Security posture telah dinonaktifkan untuk organisasi tersebut, atau jika organisasi tersebut tidak dilayani endpoint.
 
-[Endpoint sesi lokal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-local-sessions) hanya dihitung terhadap batas bersama. [Endpoint sesi jarak jauh](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-remote-sessions) juga memiliki anggaran permintaan kedua, yang dikaitkan dengan organisasi induk Anda seperti batas bersama, sebagai tambahan dari batas tersebut. 429 dari anggaran tersebut membawa header `retry-after` yang selalu bernilai `1` (waktu tunggu minimum, bukan waktu reset sebenarnya); header `anthropic-ratelimit-*` apa pun pada respons tersebut menjelaskan batas bersama, bukan anggaran ini, jadi lakukan backoff secara eksponensial jika 429 berulang. Ada satu 429 yang tidak berasal dari anggaran permintaan mana pun: [Server sibuk membaca transkrip besar](https://platform.claude.com/docs/id/manage-claude/compliance-errors#server-busy-reading-large-transcripts), yang hanya dikembalikan oleh endpoint pesan sesi lokal.
+[Endpoint sesi lokal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-local-sessions) hanya dihitung terhadap batas bersama. [Endpoint sesi jarak jauh](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-remote-sessions) juga memiliki anggaran permintaan kedua, yang dikaitkan dengan organisasi induk Anda seperti batas bersama, sebagai tambahan dari batas tersebut. 429 dari anggaran tersebut membawa header `retry-after` yang selalu bernilai `1` (waktu tunggu minimum, bukan waktu reset sebenarnya). Header `anthropic-ratelimit-*` apa pun pada respons tersebut menjelaskan batas bersama, bukan anggaran ini, jadi lakukan backoff secara eksponensial jika 429 berulang. Permintaan daftar sesi jarak jauh dengan `order_by=updated_at` yang diloloskan oleh batas bersama juga dihitung terhadap batas yang lebih rendah untuk urutan tersebut. Header `anthropic-ratelimit-requests-*`-nya menjelaskan batas mana pun dari kedua batas ini yang menolak permintaan tersebut, atau jika tidak ada, batas di antara keduanya dengan sisa permintaan yang lebih sedikit. Ada satu 429 yang tidak berasal dari anggaran permintaan mana pun: [Server sibuk membaca transkrip besar](https://platform.claude.com/docs/id/manage-claude/compliance-errors#server-busy-reading-large-transcripts), yang hanya dikembalikan oleh endpoint pesan sesi lokal.
 
 Jika Anda melakukan polling [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) secara terjadwal, anggarkan laju permintaan agregat Anda (di semua kunci, organisasi yang tertaut, dan worker yang berjalan bersamaan) di bawah batas bersama. Pantau `anthropic-ratelimit-requests-remaining` untuk memperlambat sebelum Anda mencapainya. Lihat [Merancang integrasi kepatuhan Anda](https://platform.claude.com/docs/id/manage-claude/compliance-integration-patterns#choose-a-feed-consumption-pattern) untuk memilih antara polling berbasis jendela dan ingesti berbasis kursor.
 

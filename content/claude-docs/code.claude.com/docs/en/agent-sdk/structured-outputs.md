@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/structured-outputs
-fetched_at: 2026-11-11T02:12:04.616753Z
-sha256: e9e1254217642a03b1b5dc046b43102443b7c7cfcfc3c0590efb9468f8b5ae75
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: bf8ca2c10754acb27dbd34a927729acd1e1361b631ee205b223402926d8f9b83
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 5b2534538104a3941048e8ebf86d110a2b1c575578e35924c6cafcbf9d8b0a53
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: aa0fc33d833a9aa437182db764a89898d0daabec9b92cda2c40ef94a171b0498
 ---
 
 ---
@@ -135,6 +135,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

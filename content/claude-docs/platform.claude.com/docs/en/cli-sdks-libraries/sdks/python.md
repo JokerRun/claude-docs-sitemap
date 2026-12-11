@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 407b45ae363e2d62223c5777f9108849afb6400c4b120ebc7932f10b11ecb493
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 3e6dbe31d4104b677302d5b436acb20d5fa07094a7095de8f232a84e4f6893e9
 ---
 
 ---
@@ -408,7 +408,7 @@ client.with_options(max_retries=5).messages.create(
 
 ## Timeouts
 
-By default requests time out after 10 minutes. You can configure this with a `timeout` option, which accepts a float or an `httpx2.Timeout` object:
+By default, non-streaming requests time out after 10 minutes. You can configure this with a `timeout` option, which accepts a float or an `httpx2.Timeout` object:
 
 ```python
 import httpx2
@@ -435,6 +435,8 @@ client.with_options(timeout=5.0).messages.create(
 On timeout, the SDK raises an `APITimeoutError`.
 
 Note that requests that time out are [retried twice by default](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#retries).
+
+By default, a stream that has started fails after 5 minutes with no data. To change that limit, pass `timeout` to `with_options()` for the streaming request (`None` for no limit). A `timeout` set on the client also changes the limit for non-streaming requests.
 
 ## Long requests
 

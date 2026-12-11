@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/batches/delete
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 72484746a4a31ece47a95589d406e3f7bb99c6dad41918c9a2cbd875ff06867c
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: dbdbb3964ef7ba6cdf4687ca48dc7b3ad6e6b666b4b676530622dd6fe1d0913f
 ---
 
 ---
@@ -137,6 +137,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

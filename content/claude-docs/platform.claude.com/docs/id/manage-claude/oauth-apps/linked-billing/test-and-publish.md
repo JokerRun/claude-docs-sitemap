@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 9e3516d547c114fc48ef438df60860b2f10d08635f10d8546c86e61b2170670f
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 6cb8c199bcde949a3e54aec0374f9bbd723023f6723d28920369f234f7998aab
 ---
 
 ---
@@ -64,7 +64,7 @@ Hingga aplikasi Anda aktif, pengaturan **Who can link**-nya bertuliskan **Test u
 
 ### Tambahkan pengguna uji
 
-Pengujian menggunakan uang sungguhan: Anthropic menagih organisasi setiap pengguna uji untuk permintaan yang Anda tagihkan kepadanya, sama seperti pelanggan lainnya. Pengguna uji [menautkan organisasi](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer) tempat mereka memiliki peran Admin atau Billing. Organisasi tersebut tidak boleh organisasi yang memiliki aplikasi. Untuk menguji aplikasi sendiri, tambahkan alamat Anda sendiri dan tautkan organisasi Claude kedua milik Anda.
+Pengujian menggunakan uang sungguhan: Anthropic menagih organisasi setiap pengguna uji untuk permintaan yang Anda tagihkan kepadanya, sama seperti pelanggan lainnya. Pengguna uji [menautkan organisasi](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer) tempat mereka memiliki peran Admin atau Billing. Hingga aplikasi aktif, organisasi tersebut boleh berupa organisasi yang memiliki aplikasi. Untuk menguji aplikasi sendiri, lihat [apa yang dibutuhkan pelanggan uji](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#before-you-begin).
 
 1. Buka aplikasi dari halaman [OAuth apps](https://platform.claude.com/customers/oauth-apps) di Console.
 2. Pada tab **Settings**, temukan daftar **Test users** di bawah **Who can link**.
@@ -75,6 +75,8 @@ Daftar ini memiliki aturan berikut:
 
 * Daftar ini dapat memuat hingga 10 orang.
 * Alamat harus sama persis dengan alamat akun, tetapi huruf besar/kecil tidak berpengaruh. `name+test@example.com` adalah alamat yang berbeda dari `name@example.com`.
+
+Jika Anthropic telah [membatasi organisasi Anda untuk hanya menagih pelanggan](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#limited-to-billing-customers), tautan ke organisasi yang memiliki aplikasi hanya berfungsi dalam status **Testing**. Setelah Anda memublikasikan aplikasi, permintaan yang ditagihkan melalui tautan tersebut menerima [`linked_billing_required`](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/errors#linked-billing-required).
 
 ### Hapus pengguna uji
 

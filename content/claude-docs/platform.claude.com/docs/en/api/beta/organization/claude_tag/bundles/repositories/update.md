@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/repositories/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: ebfc264bd35eee927f0f592377df5cc19f81223951b684e9241773948228527f
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 21499fae08580c414ae88ac1afc1c229420913e0dd0681e1a10b5dc6a018faa4
 ---
 
 ---
@@ -133,6 +133,8 @@ Replace the GitHub repositories a Bundle grants Claude read and write access to.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

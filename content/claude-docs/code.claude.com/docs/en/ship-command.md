@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/ship-command
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 77257535992c555ea26555b0092543a420e3522709a285f864c0ae8307692ca6
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 81f7a674b9119c87678651b6cce098621d8670ddae847bc33a6d39819f2c5dd2
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

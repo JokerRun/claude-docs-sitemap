@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/plugins
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 590ee4034fc73c416ea4cc151adaa4127f1818bf576d8442b6db5819bf50c144
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: dbbfdc37540d62870b9c74972634face51c786e8791bc3598f19080cbb17c8cc
 ---
 
 ---
@@ -135,6 +135,8 @@ Get the identifiers of the Plugins a Bundle holds.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -366,6 +368,8 @@ Replace the Plugins a Bundle holds. `plugin_ids` replaces the whole list, null o
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

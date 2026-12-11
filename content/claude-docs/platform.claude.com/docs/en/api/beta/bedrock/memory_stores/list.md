@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: ed38c8e2104e6b88f8d397409ee26a9e08c223e87e63d070211419c727e58922
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 88ed905c16b4ec2cf1495be924ef01f056a7387a3030dc0d141685497755871d
 ---
 
 ---
@@ -159,6 +159,8 @@ List Memory Stores
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/pause
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 55b696c33dfdaadebc6edcfc47f80798a28462902dd0c456204d8a93d7629c14
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: d5bcca99e390277b1679bec64ec850b5d9a9e1649451d6bf691877f1c51bf9f8
 ---
 
 ---
@@ -133,6 +133,8 @@ Pause Deployment
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

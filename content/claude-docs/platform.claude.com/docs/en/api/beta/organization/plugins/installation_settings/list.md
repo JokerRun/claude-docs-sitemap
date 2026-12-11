@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/installation_settings/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 2c23dd051ef3cb13d3923cc3fc89a5ef681ed02d11f685adbeef8bcd4d72bb33
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 70a1f5630c510a2a62170db7c3baec40dfcb4fc6afd069f3fbedb3e98a8c363e
 ---
 
 ---
@@ -164,6 +164,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

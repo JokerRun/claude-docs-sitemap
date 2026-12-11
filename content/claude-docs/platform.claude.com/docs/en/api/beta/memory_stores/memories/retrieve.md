@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memories/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 3fc6acd481cd8c7a05e07e279bf44d3e77e12f6518273fb77f6c6fd17ae655fa
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: b741c8eb0807785ce43e52cf7674b6ba5ade4cc420c8078c2132b79497dfc508
 ---
 
 ---
@@ -155,6 +155,8 @@ Retrieve a Memory
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

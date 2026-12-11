@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/rotate_token
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 931c84124c9aef884b4b09d1cd73609711eef8f40f0e1f341db4c156bccd95b4
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 3e4313c6178401135b9ed8ba01eed9aaae5ffc04a514dae6a0b03863001cd865
 ---
 
 ---
@@ -135,6 +135,8 @@ Rotates a tunnel's connector token. Rotation invalidates the current token for n
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

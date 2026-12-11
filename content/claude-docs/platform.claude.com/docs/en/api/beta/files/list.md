@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/files/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: c3e40bfd78df28ae366dd740e7a47dc9626191aca80376440f109fcfbcebd5f1
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 50bce2607336475f526193057dd492d315d46b9df187223051444cd7f7816e5b
 ---
 
 ---
@@ -149,6 +149,8 @@ List Files
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

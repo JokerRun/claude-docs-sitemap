@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/issuers/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: b8d9ab4f9688dc388c71239de3da4f20eb01669a9ae4867c1fcea4c60f7f9493
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: fb63abc5d43ad7c1a8f4bed594b51f0eae5a9c7d5ca68d65fe5fdf20ed703f3c
 ---
 
 ---
@@ -135,6 +135,8 @@ Retrieve a federation issuer by its ID (`fdis_...`).
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

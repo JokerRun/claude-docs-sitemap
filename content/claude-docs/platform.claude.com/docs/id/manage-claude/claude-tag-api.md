@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/claude-tag-api
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 39bb8078b31aa726227b7c9c3e7d94d3e552f44cd54b6919735e0722c8f89ec2
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 8285420f3a57e618beb4d0b3281948839769d76a1a02e30026a60108092a03f8
 ---
 
 ---
@@ -11,7 +11,7 @@ url: https://platform.claude.com/docs/id/manage-claude/claude-tag-api
 description: "Kelola Claude Tag di Slack untuk organisasi Claude Enterprise Anda dari sistem Anda sendiri: baca dan ubah pengaturan pada channel dan workspace Slack, lihat pengaturan mana yang berlaku dan alasannya, serta lampirkan Paket akses."
 ---
 
-[Claude Tag](https://claude.com/docs/claude-tag/overview) adalah Claude yang bekerja sebagai rekan tim di Slack: seseorang menyebut Claude di sebuah channel dan Claude menjawab di thread. Claude Tag API memungkinkan Anda membaca dan mengubah pengaturan Claude Tag untuk channel dan workspace Slack dari sistem Anda sendiri. Tanpa API ini, orang mengubahnya secara manual. Misalnya, pemilik organisasi menggunakan halaman [pengaturan Claude Tag](https://claude.ai/admin-settings/claude-tag) di claude.ai (**Pengaturan organisasi** > **Claude Tag**). Gunakan API ini untuk mengaktifkan Claude channel demi channel dari alur kerja persetujuan, menyimpan konfigurasi Anda dalam “version control” (kontrol versi), atau mengaudit apa yang berlaku di setiap channel.
+[Claude Tag](https://claude.com/docs/claude-tag/overview) adalah Claude yang bekerja sebagai rekan tim di Slack: seseorang menyebut Claude di sebuah channel dan Claude menjawab di thread. Claude Tag API memungkinkan Anda membaca dan mengubah pengaturan Claude Tag untuk channel dan workspace Slack dari sistem Anda sendiri. Tanpa API ini, orang mengubahnya secara manual. Misalnya, pemilik organisasi menggunakan halaman [pengaturan Claude Tag](https://claude.ai/admin-settings/claude-tag) di claude.ai (**Claude Tag** di bawah **Pengaturan organisasi**). Gunakan API ini untuk mengaktifkan Claude channel demi channel dari alur kerja persetujuan. API ini juga memungkinkan Anda menyimpan konfigurasi Anda dalam “version control” (kontrol versi) atau mengaudit apa yang berlaku di setiap channel.
 
 Claude Tag adalah produk claude.ai. API ini mengelolanya untuk organisasi Claude Enterprise dan tidak ada hubungannya dengan workspace Claude Platform, penggunaan API, atau Claude Console.
 
@@ -46,7 +46,7 @@ API ini mencakup Slack. Tugas-tugas berikut tetap dilakukan di claude.ai:
 ## Prasyarat
 
 * Organisasi Anda harus menggunakan paket Claude Enterprise, dengan [Claude Tag yang sudah disiapkan](https://claude.com/docs/claude-tag/admins/setup-overview) dan setidaknya satu workspace Slack atau Enterprise Grid yang terhubung.
-* Pemilik utama Anda membuat kunci Admin API Enterprise di halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**). Kunci tersebut memerlukan scope `read:claude_tag`, scope `write:claude_tag`, atau keduanya. Lihat [Membuat kunci untuk organisasi Claude Enterprise](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization).
+* Pemilik utama Anda membuat kunci Admin API Enterprise di halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**API** di bawah **Pengaturan organisasi**). Kunci tersebut memerlukan scope `read:claude_tag`, scope `write:claude_tag`, atau keduanya. Lihat [Membuat kunci untuk organisasi Claude Enterprise](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization).
 * Setiap permintaan cURL membawa header `x-api-key`, `anthropic-version: 2026-10-21`, dan `anthropic-beta: experimental-claude-tag-2026-10-21`. Permintaan dengan body JSON juga membawa `content-type: application/json`. Untuk nilai header `anthropic-version`, lihat [Versi API](https://platform.claude.com/docs/id/api/versioning).
 
 Di Python, TypeScript, C#, Go, Java, PHP, dan Ruby, SDK menyediakan endpoint ini di bawah `client.beta.organization.claude_tag` (typescript: `client.beta.organization.claudeTag`; csharp, go: `client.Beta.Organization.ClaudeTag`; java: `client.beta().organization().claudeTag()`; php: `$client->beta->organization->claudeTag`), dan [CLI `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart) di bawah `ant beta:organization:claude-tag`; keduanya mengirimkan header `anthropic-version` dan `anthropic-beta` untuk Anda. Contoh di halaman ini membaca kunci Admin API dari variabel lingkungan `ANTHROPIC_API_KEY`. Ketika SDK atau CLI mengambil halaman berikutnya untuk Anda, `limit` menetapkan ukuran halaman, bukan total (lihat [Paginasi](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#pagination)).

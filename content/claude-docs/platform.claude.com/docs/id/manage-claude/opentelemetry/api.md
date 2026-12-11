@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry/api
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: b3093d3e07b04b4726809cb2d2b670130c229cc7064f1bedf78f707da39f3d0a
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 815079d4e68b730154f4e9d0fcde79ee1a1f9262768479db6ef0f0da9f659c04
 ---
 
 ---
@@ -63,18 +63,18 @@ API memancarkan span untuk permintaan Messages API dan sesi Managed Agents Anda.
 
    | Kolom | Yang dimasukkan |
    | ----- | ----- |
-   | **Penyedia** | Platform observabilitas Anda, atau **Kustom** jika tidak tercantum. Jika Anda memilih platform yang tercantum, Console akan meminta detailnya, seperti kunci API, sebagai pengganti **URL endpoint OTLP**, **Header permintaan**, dan **URL endpoint trace OTLP**. |
+   | **Penyedia** | Platform observabilitas Anda, atau **Kustom** jika tidak tercantum. Jika Anda memilih platform yang tercantum, Console akan meminta detailnya, seperti kunci API, sebagai pengganti **URL endpoint OTLP**, **Header permintaan**, dan **URL endpoint trace**. |
    | **Nama** | Opsional. Misalnya, “Platform observabilitas Acme.” |
-   | **URL endpoint OTLP** | URL HTTPS dasar dari endpoint OTLP/HTTP platform observabilitas Anda, dengan hostname, bukan alamat IP. URL ini dapat memiliki prefiks path, misalnya `https://gateway.example.com/otlp`. Jangan tambahkan `/v1/traces`, karena API akan menambahkannya. Jika Anda menetapkan **URL endpoint trace OTLP**, API akan menggunakan URL tersebut sebagai gantinya. |
+   | **URL endpoint OTLP** | URL HTTPS dasar dari endpoint OTLP/HTTP platform observabilitas Anda, dengan hostname, bukan alamat IP. URL ini dapat memiliki prefiks path, misalnya `https://gateway.example.com/otlp`. Jangan tambahkan `/v1/traces`, karena API akan menambahkannya. Jika Anda menetapkan **URL endpoint trace**, API akan menggunakan URL tersebut sebagai gantinya. |
    | **Header permintaan** | Header yang dikirim API bersama setiap permintaan, misalnya header kunci API dari platform observabilitas Anda. Letakkan kredensial hanya di nilai header. Setelah Anda menyimpan, Console tidak menampilkan nilai tersebut lagi. |
-   | **Mode konten** | **Hanya metadata** atau **Konten lengkap**. Lihat [perbedaan mode konten](https://platform.claude.com/docs/id/manage-claude/opentelemetry#choose-a-content-mode). |
+   | **Konten span** | Di bagian **Trace**. **Hanya metadata** atau **Konten lengkap**. Lihat [perbedaan mode konten](https://platform.claude.com/docs/id/manage-claude/opentelemetry#choose-a-content-mode). |
    | **Ruang kerja** | Workspace yang span-nya diterima oleh tujuan: **Semua**, **Yang dipilih**, atau **Semua kecuali**. Lihat [Pilih workspace untuk tujuan](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination). |
-   | **URL endpoint trace OTLP** | Opsional, di bawah **Pengaturan lanjutan**. URL lengkap endpoint trace platform observabilitas Anda, misalnya `https://gateway.example.com/custom/traces`. Tetapkan ini ketika platform tersebut menerima trace di URL selain OTLP endpoint URL ditambah `/v1/traces`. URL ini harus memiliki host yang sama dengan OTLP endpoint URL. |
-   | **Ukuran konten maksimum dalam MB** | Opsional, di bawah **Pengaturan lanjutan** jika mode konten adalah **Konten lengkap**. Jumlah konten maksimum yang dikirim API di setiap span. Console mengisinya berdasarkan **Penyedia** yang Anda pilih. Ubah nilainya agar sesuai dengan yang diterima platform observabilitas Anda. Biarkan kosong untuk mengirim konten sebanyak yang diizinkan API. Lihat [Batas konten](https://platform.claude.com/docs/id/manage-claude/opentelemetry#content-limits). |
+   | **URL endpoint trace** | Opsional, di bawah **Lanjutan** di bagian **Trace**. URL lengkap endpoint trace platform observabilitas Anda, misalnya `https://gateway.example.com/custom/traces`. Tetapkan ini ketika platform tersebut menerima trace di URL selain URL endpoint OTLP ditambah `/v1/traces`. URL ini harus memiliki host yang sama dengan URL endpoint OTLP. |
+   | **Ukuran konten maksimum dalam MB** | Opsional, di bawah **Lanjutan** di bagian **Trace** jika **Konten span** adalah **Konten lengkap**. Jumlah konten maksimum yang dikirim API di setiap span. Console mengisinya berdasarkan **Penyedia** yang Anda pilih. Ubah nilainya agar sesuai dengan yang diterima platform observabilitas Anda. Biarkan kosong untuk mengirim konten sebanyak yang diizinkan API. Lihat [Batas konten](https://platform.claude.com/docs/id/manage-claude/opentelemetry#content-limits). |
 
 3. Klik **Tambahkan tujuan** untuk menyimpan.
 
-4. Klik **Uji** di menu **Tindakan lainnya** milik tujuan tersebut. Anda akan melihat pesan bahwa span pengujian telah terkirim ke kolektor Anda, atau bagaimana pengiriman gagal (lihat [Kesalahan pengiriman](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#delivery-errors)).
+4. Klik **Kirim pengujian** di halaman tujuan, yang terbuka setelah Anda menyimpan. Anda akan melihat pesan bahwa span pengujian telah terkirim ke kolektor Anda, atau bagaimana pengiriman gagal (lihat [Kesalahan pengiriman](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#delivery-errors)).
 
 5. Periksa apakah span `anthropic.test` telah sampai di platform observabilitas Anda.
 
@@ -272,9 +272,9 @@ Tujuan menerima span dari workspace yang dicakupnya. Pilih workspace tersebut sa
 * **Yang dipilih:** Hanya workspace yang Anda pilih.
 * **Semua kecuali:** Seperti **Semua**, tetapi tanpa workspace yang Anda pilih.
 
-Untuk **Yang dipilih** atau **Semua kecuali**, pilih workspace di kotak pencarian yang muncul di bawah opsi. Untuk mengubah workspace suatu tujuan nanti, buka menu **Tindakan lainnya** miliknya di [halaman pengaturan OpenTelemetry](https://platform.claude.com/settings/opentelemetry) di Console saat filter **Ruang kerja** menampilkan **Semua**. Klik **Edit**, lalu pilih opsi **Ruang kerja** lain atau ubah workspace di kotak pencarian.
+Untuk **Yang dipilih** atau **Semua kecuali**, pilih workspace di kotak pencarian yang muncul di bawah opsi. Untuk mengubah workspace suatu tujuan nanti, klik tujuan tersebut di [halaman pengaturan OpenTelemetry](https://platform.claude.com/settings/opentelemetry) di Console saat filter **Ruang kerja** menampilkan **Semua**, ubah bagian **Ruang kerja**-nya, lalu klik **Simpan**.
 
-Jika Anda memiliki peran developer di organisasi dan peran Admin Ruang Kerja di sebuah workspace, Anda dapat menambahkan workspace tersebut ke tujuan **Yang dipilih** atau menghapusnya dari tujuan itu. Atur filter **Ruang kerja** ke workspace tersebut, lalu buka menu **Tindakan lainnya** tujuan. Di Claude Platform on AWS, Console tidak memiliki peran Admin Ruang Kerja. Di sana, [kebijakan IAM](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions) Anda yang menentukan siapa yang dapat menambahkan workspace ke tujuan atau menghapusnya dari tujuan itu.
+Jika Anda memiliki peran developer di organisasi dan peran Admin Ruang Kerja di sebuah workspace, Anda dapat menambahkan workspace tersebut ke tujuan **Yang dipilih** atau menghapusnya dari tujuan itu. Atur filter **Ruang kerja** ke workspace tersebut, lalu buka menu **Tindakan lainnya** di baris tujuan. Di Claude Platform on AWS, Console tidak memiliki peran Admin Ruang Kerja. Di sana, [kebijakan IAM](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions) Anda yang menentukan siapa yang dapat menambahkan workspace ke tujuan atau menghapusnya dari tujuan itu.
 
 API mengirimkan span ke setiap tujuan aktif yang mencakup [workspace tempat permintaan atau sesi berjalan](https://platform.claude.com/docs/id/manage-claude/workspaces#api-keys-and-resource-scoping).
 
@@ -710,9 +710,9 @@ API menonaktifkan tujuan ketika:
 * Endpoint mengirimkan redirect `3xx`.
 * Semua pengiriman gagal selama 24 jam.
 
-Selama tujuan dinonaktifkan, API membuang span-nya, dan span tersebut tidak dikirim setelah Anda mengaktifkannya kembali. Untuk melanjutkan ekspor, perbaiki penyebabnya dan periksa perbaikannya dengan **Uji** di menu **Tindakan lainnya** milik tujuan tersebut. Kemudian, di [halaman pengaturan OpenTelemetry](https://platform.claude.com/settings/opentelemetry) di Console, klik **Aktifkan** di menu yang sama saat filter **Ruang kerja** menampilkan **Semua**. Ekspor dimulai lagi dalam sekitar satu menit. Hingga pengiriman berikutnya, kolom **Pengiriman** masih dapat menampilkan **Gagal** dengan error yang lama.
+Selama tujuan dinonaktifkan, API membuang span-nya, dan span tersebut tidak dikirim setelah Anda mengaktifkannya kembali. Untuk melanjutkan ekspor, perbaiki penyebabnya, lalu klik tujuan tersebut di [halaman pengaturan OpenTelemetry](https://platform.claude.com/settings/opentelemetry) di Console saat filter **Ruang kerja** menampilkan **Semua**. Periksa perbaikannya dengan **Kirim pengujian**, lalu klik **Aktifkan**. Ekspor dimulai lagi dalam sekitar satu menit. Hingga pengiriman berikutnya, kolom **Pengiriman** masih dapat menampilkan **Gagal** dengan error yang lama.
 
-Untuk mengubah sebuah tujuan, buka menu **Tindakan lainnya** miliknya saat filter **Ruang kerja** menampilkan **Semua**. Kemudian klik **Edit**, **Nonaktifkan**, **Aktifkan**, atau **Hapus**. Pengiriman berhenti dalam waktu sekitar satu menit setelah Anda menonaktifkan atau menghapus sebuah tujuan. Jika Anda mengubah host dari **URL endpoint OTLP**, masukkan kembali nilai header. Jika tujuan memiliki **URL endpoint trace OTLP**, berikan host baru yang sama, atau kosongkan.
+Untuk mengubah sebuah tujuan, buka halamannya dengan cara yang sama, ubah pengaturannya, lalu klik **Simpan**. Anda juga dapat mengklik **Nonaktifkan** atau **Aktifkan** di sana, atau **Hapus** di menu **Tindakan lainnya**. Pengiriman berhenti dalam waktu sekitar satu menit setelah Anda menonaktifkan atau menghapus sebuah tujuan. Jika Anda mengubah host dari **URL endpoint OTLP**, masukkan kembali nilai header. Jika tujuan memiliki **URL endpoint trace**, berikan host baru yang sama, atau kosongkan.
 
 ## Batas
 
@@ -746,7 +746,7 @@ Ketika pengiriman gagal, kolom **Pengiriman** menampilkan **Gagal**. Arahkan poi
 | Error | Kemungkinan penyebab |
 | ----- | ----- |
 | HTTP error (status 401) atau HTTP error (status 403) | Header autentikasi yang salah |
-| HTTP error (status 404) | Path yang salah di **URL endpoint OTLP** atau **URL endpoint trace OTLP** |
+| HTTP error (status 404) | Path yang salah di **URL endpoint OTLP** atau **URL endpoint trace** |
 | Invalid address | Hostname endpoint tidak ada atau tidak di-resolve ke alamat IP publik |
 | Temporary DNS failure | Pencarian DNS untuk hostname endpoint gagal, misalnya karena server DNS-nya mengembalikan error |
 | TLS failure | Masalah TLS, misalnya dengan sertifikat endpoint |

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: fef6b082b0d6eb1a1b11f5669ca14d584556574d6dd2f38b9991c44806999cef
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: b66e1d988362a49b387cf8309c82e6927224cf704a01494b8352b386795ce477
 ---
 
 ---
@@ -238,7 +238,7 @@ Langkah-langkah ini menggunakan Claude API dan worker `ant`. Untuk mengetahui ap
         Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
         ```bash
-        VERSION=2.18.0
+        VERSION=2.19.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -252,7 +252,7 @@ Langkah-langkah ini menggunakan Claude API dan worker `ant`. Untuk mengetahui ap
       </Tab>
 
       <Tab title="go install">
-        Anda juga dapat menginstal CLI dari kode sumber menggunakan `go install`, yang memerlukan Go 1.26.10 atau yang lebih baru.
+        Anda juga dapat menginstal CLI dari kode sumber menggunakan `go install`, yang memerlukan Go 1.26.11 atau yang lebih baru.
 
         ```bash
         go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest

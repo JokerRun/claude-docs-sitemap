@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/opentelemetry/spans
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 9f7454070783bd29063b8a31d9ea869c276f9ce08cfcdf472d170a397d068076
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 923e7b97e71f2dcc5dd22d3497e4f68fcec87b2f48af77b4ce0aee4f02f8fa41
 ---
 
 ---
@@ -194,6 +194,23 @@ The span has the [token usage attributes](https://platform.claude.com/docs/en/ap
 | `gen_ai.request.stop_sequences` | `string[]` | <Badge>Content</Badge> The request’s [`stop_sequences`](https://platform.claude.com/docs/en/api/messages/create#create.stop_sequences). |
 
 A request’s spans don’t have the response’s server tool usage counts, such as `web_search_requests`. Instead, the API emits a [tool span](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use) for each use of a server tool.
+
+### `anthropic.messages.create` for a request in a Message Batch
+
+The same as the API’s [`anthropic.messages.create`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-messages-create) span, except for the following:
+
+* **Source:** The API, when it processes a request in a [Message Batch](https://platform.claude.com/docs/en/build-with-claude/batch-processing).
+* **Parent:** None.
+
+The span doesn’t have the [request span attributes](https://platform.claude.com/docs/en/api/opentelemetry/spans#request-span-attributes) or `user.id`. It doesn’t have `anthropic.request.service_tier` either, because a batch ignores a request’s `service_tier`. It has the following attribute too:
+
+| Attribute | Type | Description |
+| ----- | ----- | ----- |
+| `anthropic.message.batch.id` | `string` | The ID of the batch that the request is in. |
+
+The API can process a request more than once, so a request can have more than one span, each in its own trace. If an attempt fails and the API retries it, that attempt’s span can have the status `ERROR` even though the request succeeds later. The batch’s results have each request’s outcome. In [content mode](https://platform.claude.com/docs/en/manage-claude/opentelemetry#choose-a-content-mode), only the trace for the attempt that produces the result has the reply and the content on tool spans.
+
+A large batch can send many spans. If your destination can’t keep up, the API drops these spans before the spans for your other requests. To turn off these spans for a batch, send its create request with a [`traceparent` header](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#connect-api-spans-to-your-own-traces) with the sampled flag off, for example `traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-00`. In the SDK, the flag follows your sampler.
 
 ### `anthropic.messages.count_tokens`
 

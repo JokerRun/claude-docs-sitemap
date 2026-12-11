@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 710ba37ba0b442ba2a825d057ec8bfb2c0adfd0e6e6e1bfb23fb72ff45a40e9c
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: d974b342fad27661e090300799e12aba76e363c0348b174465baa6a30774de2e
 ---
 
 ---
@@ -135,6 +135,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

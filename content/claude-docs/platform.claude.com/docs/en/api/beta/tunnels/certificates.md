@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/certificates
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 3b8996f2afc17ab853abf3532a9d618cbcc41a64d903a25a5c34b4068398e5b1
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 182f07071cd95865d981856a1066491491ebe28106b4dd8a93f7a31c311e6d5e
 ---
 
 ---
@@ -137,6 +137,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -395,6 +397,8 @@ Fetches a tunnel certificate by ID.
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -652,6 +656,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -905,6 +911,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

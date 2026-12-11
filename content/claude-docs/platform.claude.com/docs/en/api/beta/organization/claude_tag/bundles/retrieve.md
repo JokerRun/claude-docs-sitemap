@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 4c82142967a5e64776a5c3ca4e137c0cb85952e648e34957f07a559f564d0924
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: ba769cb069c2a1570bfaa0b835bbb568fcf8d5883fab1da2f70b2de99dd48bab
 ---
 
 ---
@@ -133,6 +133,8 @@ Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and G
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

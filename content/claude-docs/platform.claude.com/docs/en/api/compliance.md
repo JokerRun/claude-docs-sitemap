@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 8129cfd0d732ca647c68a6a4461869f7d6467e55952760dc8f508b48c2809b94
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: d8f7105a2c079d84e2151284b448a04b7a278778e4bc9d0917daa3ebb2d9b685
 ---
 
 ---
@@ -615,7 +615,7 @@ so keep paging until `has_more` is `false`.
 
   - `"claude_file_exported"`
 
-    A file was exported from Claude to an external storage destination.
+    A file was exported from Claude to an external storage destination, or a person used a Claude app to download a file from the sandbox of their own chat. Downloading several files at once is one activity. A file downloaded by its file ID is recorded as `claude_file_viewed` instead.
 
   - `"claude_file_text_extracted"`
 
@@ -3373,7 +3373,7 @@ so keep paging until `has_more` is `false`.
 
   - `"claude_file_exported"`
 
-    A file was exported from Claude to an external storage destination.
+    A file was exported from Claude to an external storage destination, or a person used a Claude app to download a file from the sandbox of their own chat. Downloading several files at once is one activity. A file downloaded by its file ID is recorded as `claude_file_viewed` instead.
 
   - `"claude_file_text_extracted"`
 
@@ -40629,7 +40629,7 @@ so keep paging until `has_more` is `false`.
 
   - `ClaudeFileExported object`
 
-    A file was exported from Claude to an external storage destination.
+    A file was exported from Claude to an external storage destination, or a person used a Claude app to download a file from the sandbox of their own chat. Downloading several files at once is one activity. A file downloaded by its file ID is recorded as `claude_file_viewed` instead.
 
     - `type: optional "claude_file_exported"`
 
@@ -40841,9 +40841,11 @@ so keep paging until `has_more` is `false`.
 
         - `user_agent: optional string or null`
 
-    - `export_destination: "google_drive" or "unspecified"`
+    - `export_destination: "device" or "google_drive" or "unspecified"`
 
-      The external destination the file was exported to.
+      The destination the file was exported to.
+
+      - `"device"`
 
       - `"google_drive"`
 

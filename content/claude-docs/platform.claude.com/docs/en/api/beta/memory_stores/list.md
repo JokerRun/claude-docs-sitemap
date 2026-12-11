@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: bc93e711680032a751662598379e5c82839845d8e96182ea90d0e0d761a8ea9d
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: b60e0932bf31308bcf89355695a3cfb955aae5c5c045f09a9fd0a5667ca023e1
 ---
 
 ---
@@ -157,6 +157,8 @@ List Memory Stores
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

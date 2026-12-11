@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/large-codebases
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 25ce393ba851cfc6da2eb05804fec4edabaffa6747848f803abf44d22ac1163f
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 0363bbbe7a2871664f7e95201776f42ce96ec88f29eac1e81b75a58f5fbe8cb4
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

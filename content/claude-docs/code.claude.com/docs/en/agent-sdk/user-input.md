@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/user-input
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 99bde24192b3aa537a32313e5c5a7612752543e391529615bbcd1fb6a782650e
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: ad5a4e180e33eaea231f83497b8900ad06e3e3b70f6747541b4479898bbbc0dd
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index
@@ -287,7 +295,7 @@ The `ask_user` and `askUser` helpers in the following snippets stand in for your
 >     // User approved, but scope all commands to sandbox
 >     const sandboxedInput = {
 >       ...input,
->       command: input.command.replace("/tmp", "/tmp/sandbox")
+>       command: (input.command as string).replace(/\/tmp/g, "/tmp/sandbox")
 >     };
 >     return { behavior: "allow", updatedInput: sandboxedInput };
 >   }

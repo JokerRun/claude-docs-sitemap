@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/threads/events/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 71a550e00dbf413e736a6b6a51bbd4521189a3265d4a078e34736adb41f6565a
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 62b4d49e858c24bb087f11233275c22be685020dd48fc9e2627c0610b3ebbbf6
 ---
 
 ---
@@ -143,6 +143,8 @@ List Session Thread Events
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 740d2c9bfa19c92edcd492565a604f07e12b2fc34ac33334077c6e45570b5e49
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 6f1dd5371b8726b3e9871e2df3b98dd0506867c6a36689c86d497c07240db318
 ---
 
 ---
@@ -149,6 +149,8 @@ List the set-up Slack workspaces the organization owns, newest first by `created
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -640,6 +642,8 @@ Get one Slack workspace and its settings. By default `settings` holds what the w
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -1114,6 +1118,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

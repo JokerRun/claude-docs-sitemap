@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/delete
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 61357f1b70a9436c701f9dceb746335ed007722e8ed804d8914f9dbd85c2dc3d
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: cc5377743cf0f7553afbd2267baec26d6e27a6974bc0a772aef8ea169445f0bb
 ---
 
 ---
@@ -133,6 +133,8 @@ Delete Session
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

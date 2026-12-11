@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/ip-allowlist
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 657cebc36d36d45b30c4672bbba09bda4f8d7083a8a4e0fbf7ebb1327b4d38b7
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: f4bb6b9dea14ce784427dfd52da705ce53b50c2e6b58f9fb1125d033401fc955
 ---
 
 ---
@@ -72,7 +72,7 @@ Di web dan di aplikasi desktop, pengguna yang diblokir melihat halaman berjudul 
   * Claude Design, Claude in Slack, dan Claude Academy tidak dicakup.
   * Jika Claude sedang mengerjakan tugas dalam sebuah chat saat pengguna diblokir, tugas tersebut dapat berlanjut hingga 24 jam. Pengguna tidak dapat membuka atau mengontrol chat tersebut dari luar daftar.
   * Tugas terjadwal cloud milik pengguna yang diblokir tetap memulai eksekusi sesuai jadwal atau saat terjadi event GitHub, tanpa batas waktu. Ini berlaku untuk tugas terjadwal di Cowork dan di pengalaman Claude terpadu, serta untuk [tugas terjadwal cloud Claude Code](https://code.claude.com/docs/id/routines). Pengguna tidak dapat membuka atau mengubah tugas terjadwal ini di aplikasi Claude dari luar daftar.
-  * Untuk menghentikan eksekusi baru bagi satu pengguna, keluarkan pengguna tersebut dari organisasi, atau cabut peran kustom apa pun yang memberinya izin tugas terjadwal. Untuk menghentikan eksekusi baru bagi setiap anggota, pemilik dapat menonaktifkan pengaturan **Tugas terjadwal** di bawah **Sesi jarak jauh** di [claude.ai > Pengaturan organisasi > Kemampuan](https://claude.ai/admin-settings/capabilities). Tugas terjadwal milik Claude in Slack dapat tetap berjalan.
+  * Untuk menghentikan eksekusi baru bagi satu pengguna, keluarkan pengguna tersebut dari organisasi atau cabut peran kustom apa pun yang memberinya izin tugas terjadwal. Untuk menghentikan eksekusi baru bagi setiap anggota, pemilik dapat menonaktifkan pengaturan **Tugas terjadwal**. Pengaturan ini berada di bagian **Sesi jarak jauh** pada halaman [pengaturan Kemampuan](https://claude.ai/admin-settings/capabilities) di bawah **Pengaturan organisasi** di claude.ai. Tugas terjadwal milik Claude in Slack dapat tetap berjalan.
 
 * **Masa berlaku kunci:** Allowlist membatasi di mana sebuah kunci dapat digunakan, tetapi bukan berapa lama. Di organisasi Claude Platform, tetapkan [kedaluwarsa kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-expiration) yang singkat atau beralih ke [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation), yang menggunakan token berumur pendek alih-alih kunci. Ini lebih aman daripada hanya mengandalkan allowlist. Di organisasi Claude Enterprise, kunci Admin API Enterprise tidak kedaluwarsa.
 
@@ -83,7 +83,7 @@ Di web dan di aplikasi desktop, pengguna yang diblokir melihat halaman berjudul 
     Buka halaman pengaturan organisasi Anda:
 
     * **Claude Platform:** Halaman [Keamanan](https://platform.claude.com/settings/security) di Claude Console
-    * **Claude Enterprise:** Halaman [pengaturan Organisasi dan Akses](https://claude.ai/admin-settings/organization#ip-allowlist) di claude.ai (**Pengaturan organisasi** > **Organisasi dan Akses**)
+    * **Claude Enterprise:** Halaman [pengaturan Organisasi dan Akses](https://claude.ai/admin-settings/organization#ip-allowlist) di claude.ai (**Organisasi dan Akses** di bawah **Pengaturan organisasi**)
 
     Aktifkan toggle **Daftar IP yang diizinkan**. Tidak ada yang berubah sampai Anda menyimpan.
   </Step>

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/analytics
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 0b05b0871bc5696b54ad67974469147496bc828124177de2cd64c54cdca28091
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 4b1fa142f20d215ac5c73e509397c2e22dab1b912bd8ed371f435d30dfbf1a10
 ---
 
 ---
@@ -98,7 +98,7 @@ url: https://platform.claude.com/docs/en/api/organization/analytics
 
   - `distinct_conversation_count: number or null`
 
-    Same measure as `chat_metrics.distinct_conversation_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+    Number of distinct chat conversations the user participated in while they had Chat and Cowork unified turned on. A chat can be left out on a day when all its messages count in `sessions.message_count`. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
   - `distinct_files_uploaded_count: number or null`
 
@@ -122,7 +122,11 @@ url: https://platform.claude.com/docs/en/api/organization/analytics
 
   - `message_count: number`
 
-    Same measure as `chat_metrics.message_count`, for activity recorded while members had Chat and Cowork unified turned on.
+    Number of chat messages sent while members had Chat and Cowork unified
+    turned on. A chat can start counting as a Cowork session, for example when
+    Claude runs code or edits a file in it. Later messages in that chat can then
+    count in `sessions.message_count` instead of here. So don't compare this
+    count directly with `chat_metrics.message_count`.
 
   - `shared_conversations_viewed_count: number`
 
@@ -130,7 +134,9 @@ url: https://platform.claude.com/docs/en/api/organization/analytics
 
   - `thinking_message_count: number`
 
-    Same measure as `chat_metrics.thinking_message_count`, for activity recorded while members had Chat and Cowork unified turned on.
+    Number of chat messages that used extended thinking while members had
+    Chat and Cowork unified turned on. It leaves out messages that count in
+    `sessions.message_count`, and `sessions` has no thinking count.
 
 ### Analytics Chat Cowork Unified Metrics
 
@@ -158,7 +164,7 @@ url: https://platform.claude.com/docs/en/api/organization/analytics
 
     - `distinct_conversation_count: number or null`
 
-      Same measure as `chat_metrics.distinct_conversation_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+      Number of distinct chat conversations the user participated in while they had Chat and Cowork unified turned on. A chat can be left out on a day when all its messages count in `sessions.message_count`. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
     - `distinct_files_uploaded_count: number or null`
 
@@ -182,7 +188,11 @@ url: https://platform.claude.com/docs/en/api/organization/analytics
 
     - `message_count: number`
 
-      Same measure as `chat_metrics.message_count`, for activity recorded while members had Chat and Cowork unified turned on.
+      Number of chat messages sent while members had Chat and Cowork unified
+      turned on. A chat can start counting as a Cowork session, for example when
+      Claude runs code or edits a file in it. Later messages in that chat can then
+      count in `sessions.message_count` instead of here. So don't compare this
+      count directly with `chat_metrics.message_count`.
 
     - `shared_conversations_viewed_count: number`
 
@@ -190,7 +200,9 @@ url: https://platform.claude.com/docs/en/api/organization/analytics
 
     - `thinking_message_count: number`
 
-      Same measure as `chat_metrics.thinking_message_count`, for activity recorded while members had Chat and Cowork unified turned on.
+      Number of chat messages that used extended thinking while members had
+      Chat and Cowork unified turned on. It leaves out messages that count in
+      `sessions.message_count`, and `sessions` has no thinking count.
 
   - `sessions: AnalyticsChatCoworkUnifiedSessionsMetrics`
 
@@ -1974,7 +1986,7 @@ url: https://platform.claude.com/docs/en/api/organization/analytics
 
       - `distinct_conversation_count: number or null`
 
-        Same measure as `chat_metrics.distinct_conversation_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct chat conversations the user participated in while they had Chat and Cowork unified turned on. A chat can be left out on a day when all its messages count in `sessions.message_count`. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `distinct_files_uploaded_count: number or null`
 
@@ -1998,7 +2010,11 @@ url: https://platform.claude.com/docs/en/api/organization/analytics
 
       - `message_count: number`
 
-        Same measure as `chat_metrics.message_count`, for activity recorded while members had Chat and Cowork unified turned on.
+        Number of chat messages sent while members had Chat and Cowork unified
+        turned on. A chat can start counting as a Cowork session, for example when
+        Claude runs code or edits a file in it. Later messages in that chat can then
+        count in `sessions.message_count` instead of here. So don't compare this
+        count directly with `chat_metrics.message_count`.
 
       - `shared_conversations_viewed_count: number`
 
@@ -2006,7 +2022,9 @@ url: https://platform.claude.com/docs/en/api/organization/analytics
 
       - `thinking_message_count: number`
 
-        Same measure as `chat_metrics.thinking_message_count`, for activity recorded while members had Chat and Cowork unified turned on.
+        Number of chat messages that used extended thinking while members had
+        Chat and Cowork unified turned on. It leaves out messages that count in
+        `sessions.message_count`, and `sessions` has no thinking count.
 
     - `sessions: AnalyticsChatCoworkUnifiedSessionsMetrics`
 
@@ -2785,7 +2803,7 @@ the `read:analytics` scope.
 
       - `distinct_conversation_count: number or null`
 
-        Same measure as `chat_metrics.distinct_conversation_count`, for activity recorded while members had Chat and Cowork unified turned on. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
+        Number of distinct chat conversations the user participated in while they had Chat and Cowork unified turned on. A chat can be left out on a day when all its messages count in `sessions.message_count`. Approximate (HLL, typical error <2%) in date-range mode. Null on aggregated rows where a distinct count cannot be computed.
 
       - `distinct_files_uploaded_count: number or null`
 
@@ -2809,7 +2827,11 @@ the `read:analytics` scope.
 
       - `message_count: number`
 
-        Same measure as `chat_metrics.message_count`, for activity recorded while members had Chat and Cowork unified turned on.
+        Number of chat messages sent while members had Chat and Cowork unified
+        turned on. A chat can start counting as a Cowork session, for example when
+        Claude runs code or edits a file in it. Later messages in that chat can then
+        count in `sessions.message_count` instead of here. So don't compare this
+        count directly with `chat_metrics.message_count`.
 
       - `shared_conversations_viewed_count: number`
 
@@ -2817,7 +2839,9 @@ the `read:analytics` scope.
 
       - `thinking_message_count: number`
 
-        Same measure as `chat_metrics.thinking_message_count`, for activity recorded while members had Chat and Cowork unified turned on.
+        Number of chat messages that used extended thinking while members had
+        Chat and Cowork unified turned on. It leaves out messages that count in
+        `sessions.message_count`, and `sessions` has no thinking count.
 
     - `sessions: AnalyticsChatCoworkUnifiedSessionsMetrics`
 
@@ -3561,15 +3585,30 @@ curl https://api.anthropic.com/v1/organizations/analytics/connectors \
 
 Get per-plugin install + invocation usage for a given day, with pagination.
 
-Returns plugin usage metrics for the organization across Cowork and Claude
-Code, sorted by plugin name. The `plugin_name` value `third-party` is
-an aggregate bucket, not a plugin: it collects plugin activity, from
-either surface, for which the reporting client did not provide a plugin
-name — so an organization's own plugins can contribute both to their own
-named rows and to this bucket. Use `group_by[]` to break usage out per
-member, per RBAC group, or per product surface (Cowork / Claude Code),
-and `filter[]` to scope results; the parameter descriptions list the
-supported dimensions. Requires an API key with the
+Returns plugin usage metrics for the organization across Claude Code,
+Cowork, and Chat and Cowork unified (Cowork's features inside claude.ai
+chat), sorted by plugin name. The `plugin_name` value `third-party` is an
+aggregate bucket, not a plugin: it collects plugin activity, from any
+surface, for which the reporting client did not provide a plugin name — so
+an organization's own plugins can contribute both to their own named rows
+and to this bucket.
+
+The `plugin_name` value `anthropic-skills` is usually not a plugin that
+members installed. It collects use of skills that the Claude desktop app
+adds to some of the Cowork and Claude Code sessions it runs, such as
+Anthropic's built-in skills and skills enabled on a member's account.
+Skills used in chat or in cloud sessions almost never add to this row. So
+it can fall even when skill use does not, for example when work moves to
+chat or cloud sessions after Chat and Cowork unified is turned on.
+
+Skill use recorded without any plugin is in no `/plugins` row.
+`third-party` does not collect it, because that row is for plugins whose
+name was not provided. Outside those desktop sessions, this can include
+skills enabled on a member's account. Use `/skills` to track skill use.
+
+Use `group_by[]` to break usage out per member, per RBAC group, or per
+product surface, and `filter[]` to scope results; the parameter
+descriptions list the supported dimensions. Requires an API key with the
 `read:analytics` scope. `starting_date` / `ending_date` select
 range-rollup mode like `/skills`.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 51ddfb0457778a918a560832f758b9243f95b341ae55b2cf6f671aa852415e9d
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 98b03d98bb8444024afe58144f730241dc7f57dc1d16ec0b6865f4ba4005b9f8
 ---
 
 ---
@@ -11,7 +11,7 @@ url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using
 description: Struktur perintah, format output, transformasi GJSON, body permintaan, dan debugging untuk CLI ant.
 ---
 
-Halaman ini membahas mekanisme input dan output CLI `ant` yang berlaku di setiap endpoint. Untuk menginstal dan melakukan autentikasi, lihat [Mulai cepat](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart). Untuk merangkai perintah dan mengelola versi sumber daya, lihat [Scripting dan otomatisasi CLI](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/scripting).
+Halaman ini membahas mekanisme input dan output CLI `ant` yang berlaku di setiap endpoint. Untuk menginstal dan melakukan autentikasi, lihat [Mulai cepat CLI](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart). Untuk merangkai perintah dan mengelola versi sumber daya, lihat [Scripting dan otomatisasi CLI](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/scripting).
 
 ## Struktur perintah
 
@@ -36,7 +36,7 @@ ant beta:sessions:events list --session-id session_01...
 
 | Flag | Deskripsi |
 | ----- | ----- |
-| `--profile` | Profil bernama yang digunakan untuk perintah ini (setara dengan mengatur `ANTHROPIC_PROFILE`). Lihat [Beralih antar workspace](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#switch-between-workspaces). |
+| `--profile` | Profil bernama yang digunakan untuk perintah ini. Dengan [versi terbaru `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart#installation), flag ini lebih diutamakan daripada `ANTHROPIC_API_KEY` dan `ANTHROPIC_AUTH_TOKEN`. Lihat [Beralih antar workspace](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#switch-between-workspaces) di Opsi autentikasi CLI. |
 | `--api-key-stdin` | Membaca kunci API dari standard input. Flag ini membaca seluruh standard input, jadi teruskan body permintaan dengan [flag](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using#flags). |
 | `--auth-token-stdin` | Membaca bearer token dari standard input. Flag ini membaca seluruh standard input, jadi teruskan body permintaan dengan [flag](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using#flags). |
 | `--format` | Format output: `auto`, `json`, `jsonl`, `yaml`, `pretty`, `raw`, `explore` |
@@ -45,6 +45,7 @@ ant beta:sessions:events list --session-id session_01...
 | `--base-url` | Menimpa URL dasar API |
 | `--workspace-id` | ID workspace (`wrkspc_...`) yang dikirim sebagai header `anthropic-workspace-id`, untuk [kunci API yang dibatasi pada organisasi](https://platform.claude.com/docs/id/manage-claude/api-keys#select-a-workspace). Sama dengan mengatur `ANTHROPIC_WORKSPACE_ID`. Perintah [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) menerima `--workspace-id` tersendiri, yang menyebutkan workspace yang dikelolanya. |
 | `--debug` | Mencetak permintaan dan respons HTTP lengkap ke stderr |
+| `--color`, `--no-color` | Mengaktifkan atau menonaktifkan output berwarna. Secara default, standard output hanya berwarna saat ditulis ke terminal. Kedua flag ini menimpa variabel lingkungan `NO_COLOR`, tetapi tidak menimpa `FORCE_COLOR`. |
 | `--format-error`, `--transform-error` | Sama seperti `--format` dan `--transform` tetapi diterapkan pada [respons error](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/scripting#inspect-errors) |
 | `--google-cloud-*` | Pengaturan untuk [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed). Gunakan flag ini sebagai pengganti `--workspace-id` dan `--base-url`. Flag-flag tersebut adalah `--google-cloud-project`, `--google-cloud-workspace-id`, `--google-cloud-location`, dan `--google-cloud-base-url`. Untuk nilai default dan variabel lingkungan, lihat bagian [Resolusi proyek, lokasi, dan workspace](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#project-location-and-workspace-resolution) di halaman tersebut. |
 
@@ -62,7 +63,7 @@ id: claude-opus-5-5
 ...
 ```
 
-Endpoint list melakukan paginasi otomatis. Dalam format default, setiap item ditulis secara terpisah (satu objek JSON ringkas per baris dalam mode `jsonl`, aliran dokumen YAML dalam mode `yaml`), yang mengalir dengan lancar ke `head`, `grep`, dan filter `--transform`.
+Endpoint list melakukan paginasi otomatis. Untuk mem-parsing output list dalam skrip, gunakan `--format jsonl`. Setiap item adalah satu baris JSON, sehingga `head` dan `grep` mengembalikan item secara utuh. Dengan `--format yaml`, item dari sebuah list atau event dari sebuah stream membentuk satu list YAML yang dapat dibaca oleh parser YAML. Dengan `--format yaml --raw-output`, string yang dipilih oleh `--transform` justru dicetak sebagai baris biasa, bukan sebagai list YAML.
 
 ### Penjelajah interaktif
 
@@ -85,6 +86,11 @@ ant beta:agents list --transform "{id,name,model}" --format jsonl
 {"id": "agent_011CYkVwfaEt...", "name": "Coffee Making Assistant", "model": "claude-opus-5-5"}
 {"id": "agent_011CYixHhtUP...", "name": "Coding Assistant", "model": "claude-opus-5-5"}
 ```
+
+Apa yang terjadi ketika ekspresi tidak cocok dengan apa pun bergantung pada objek yang menjadi sasarannya:
+
+* **Body respons:** Perintah gagal. Perintah mencetak error dan body ke stderr, tidak mencetak apa pun ke stdout, dan keluar dengan kode 1. CLI sudah mengirimkan permintaan, sehingga perintah yang membuat atau mengubah sumber daya tetap melakukannya. Kasus ini mencakup perintah yang mengembalikan satu sumber daya dan perintah list dengan `--format raw`.
+* **Setiap item dari list atau stream:** Item dicetak secara utuh, dan perintah tidak gagal.
 
 ### Mengekstrak nilai skalar
 
@@ -128,11 +134,11 @@ ant beta:agents create \
 
 ### Stdin
 
-Pipe dokumen JSON atau YAML ke stdin untuk menyediakan body permintaan lengkap. Field dari stdin digabungkan dengan flag, dengan flag yang diutamakan. Di sini `version` adalah token optimistic-locking yang dikembalikan oleh `retrieve` sebelumnya, dan `$AGENT_ID` ditangkap seperti pada [Mengekstrak nilai skalar](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using#extract-a-scalar):
+Pipe dokumen JSON atau YAML ke stdin untuk menyediakan body permintaan lengkap. CLI mengirimkan setiap field dari dokumen tersebut, termasuk field bersarang yang tidak cocok dengan flag mana pun. CLI menggabungkan field dokumen dengan flag Anda, dengan flag yang diutamakan. Dalam contoh ini, `version` adalah token optimistic-locking yang dikembalikan oleh `retrieve` sebelumnya:
 
 ```bash
 echo '{"description": "Updated test agent.", "version": 1}' | \
-  ant beta:agents update --agent-id "$AGENT_ID"
+  ant beta:agents update --agent-id agent_011CYm1BLqPXpQRk5khsSXrs
 ```
 
 Heredoc bekerja dengan cara yang sama dan praktis untuk YAML multibaris. Beri tanda kutip pada delimiter (seperti pada `<<'YAML'`) untuk menonaktifkan ekspansi variabel di dalam body.
@@ -197,6 +203,8 @@ X-Environment: staging" ant models list
 Untuk melihat header yang dikirim oleh sebuah perintah, jalankan perintah tersebut dengan [flag `--debug`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using#debugging).
 
 CLI mengirimkan kunci API Anda di [header `Authorization`](https://platform.claude.com/docs/id/api/migration-2026-10-21#sdk-authorization-bearer). Jika proxy atau gateway memerlukan kunci tersebut di `X-Api-Key`, tambahkan baris `X-Api-Key: <key>` ke `ANTHROPIC_CUSTOM_HEADERS`. Kemudian, hapus pengaturan `ANTHROPIC_API_KEY` dan `ANTHROPIC_AUTH_TOKEN` agar CLI tidak juga mengirimkan `Authorization`.
+
+Dengan `--profile`, permintaan mengabaikan `ANTHROPIC_BASE_URL` serta baris `Authorization` atau `X-Api-Key` apa pun di `ANTHROPIC_CUSTOM_HEADERS`, kecuali Anda mem-pipe kunci atau token ke perintah tersebut. Tentukan proxy atau gateway dengan `--base-url` atau `base_url` milik profil. Untuk aturan lainnya, lihat [Beralih antar workspace](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#switch-between-workspaces) di Opsi autentikasi CLI.
 
 Jika Anda mengekspor `ANTHROPIC_CUSTOM_HEADERS`, program lain yang membacanya di terminal yang sama juga akan mengirimkan header tersebut. Ini termasuk Claude Code dan program yang menggunakan SDK.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/workspaces
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 42838af6246e5d20aebc90f65ad9685a9ff35fbd5b572991e9221fec80eb7c3c
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 917f615005527cc3d99a45dfefe9719652e1fd8e558bbfa6683f82090d4e1bdf
 ---
 
 ---
@@ -146,6 +146,8 @@ other scopes require a Console session.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -410,6 +412,8 @@ rules with `applies_to_all_workspaces` or a legacy single
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -652,6 +656,8 @@ Console session.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

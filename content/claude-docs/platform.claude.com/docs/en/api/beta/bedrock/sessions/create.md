@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/create
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: d8961604f61b80112cf73f01de5a36fbd2b90a8d5eef14aeea878dbe4affb8ef
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 88fa1c9d715940eb10b34f0021a43f3bdf3d3fff0fcdb5d73215b568f73d5f2e
 ---
 
 ---
@@ -127,6 +127,8 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

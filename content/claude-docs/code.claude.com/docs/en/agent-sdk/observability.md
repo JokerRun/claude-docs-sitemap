@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/observability
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 4a2bff3d2cb551c7da8651112b18c570fcd7cb3ae471e97772f7f0d397fed43b
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 1e060ced6bba1983ccf69f97202474b37f3cda5aefac97092f6b71b6bf527586
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

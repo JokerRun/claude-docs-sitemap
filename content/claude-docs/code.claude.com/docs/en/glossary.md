@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/glossary
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: f1d9df80debc1d5dc52a7dfa1c25747ae44120edb79d1e0cb8a1beeffbdd8b9b
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: ee22e99a80be5e65a79b65b7446bdd6cb2a8b4b44625f1fcde46b591731cbf66
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index
@@ -150,7 +158,7 @@ Learn more: [Explore the context window](https://code.claude.com/docs/en/context
 
 ### Dispatch
 
-A phone-initiated task router that spawns a Claude Code session in the Desktop app when you send a coding task from the Claude mobile app. Your prompt routes to the right tool automatically. Being retired and not available to new users.
+A retired feature that started Claude Code sessions in the Desktop app from tasks you sent from your phone.
 
 Learn more: [Sessions from Dispatch](https://code.claude.com/docs/en/desktop.md#sessions-from-dispatch)
 

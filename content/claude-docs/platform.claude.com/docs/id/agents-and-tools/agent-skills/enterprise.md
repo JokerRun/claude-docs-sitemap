@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/agent-skills/enterprise
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 1475c1bf626cecba6fc755b566e9891dfd3f5386112c2ef3a384ae6c7b7174a6
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 25625b46fb2ab9a0d94e1895581ed3a4dfbcd202bf5f08c4be057df8d3a27ac9
 ---
 
 ---
@@ -53,7 +53,7 @@ Sebelum menerapkan Skill apa pun dari pihak ketiga atau kontributor internal, se
 
 ### Pemindaian konten Skill
 
-Organisasi Claude Enterprise dapat mengaktifkan pemindaian keamanan otomatis untuk Skills kustom di claude.ai dan Claude Cowork. Pengaturannya adalah **Pemindaian keamanan skill dan plugin** di [claude.ai > Pengaturan organisasi > Skills](https://claude.ai/admin-settings/skills).
+Organisasi Claude Enterprise dapat mengaktifkan pemindaian keamanan otomatis untuk Skills kustom di claude.ai dan Claude Cowork. Pengaturan **Pemindaian keamanan plugin** berada di halaman [Pengaturan kebijakan](https://claude.ai/admin-settings/plugins/policy) di bawah **Pengaturan organisasi** di claude.ai.
 
 Setelah Anda mengaktifkan pengaturan tersebut, pemindaian berlaku untuk Skills yang kemudian diunggah atau diedit oleh anggota di claude.ai atau Cowork. Setiap pemindaian memeriksa tanda-tanda perilaku berbahaya. Tanda-tanda ini mencakup eksekusi kode tersembunyi, pemindahan data Anda ke layanan luar, dan instruksi yang mengutak-atik pengamanan Claude.
 

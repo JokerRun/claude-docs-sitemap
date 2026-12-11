@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/issuers/create
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 2876198cc271a0fcba4c60da673b9ee5c3ded22663584a8c074be7f6fd436af0
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 9cb38bb0fea986c9520395a954a66cfe5b58b4023956e1e9fcc400eca70313f3
 ---
 
 ---
@@ -139,6 +139,8 @@ matched as the JWT's `iss` claim and is not fetched.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

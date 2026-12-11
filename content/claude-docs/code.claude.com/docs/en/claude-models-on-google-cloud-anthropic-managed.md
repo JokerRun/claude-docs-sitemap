@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed
-fetched_at: 2026-11-15T02:13:36.177739Z
-sha256: 93d2f97537090dd788a4367d30787605dce0259560516e835b7354492435308c
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: fc71c0152936785c2e8e369d9124821381f32b43b88e82e6553652982a140510
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

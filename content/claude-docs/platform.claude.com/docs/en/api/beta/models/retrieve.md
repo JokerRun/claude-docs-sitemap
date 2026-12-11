@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/models/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 90e97d82b9cc7997f15ef1cac021263f74e4118b4801d26ecc6905368dd963aa
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 4637e8e2694c709b565014441ee17b37110345ee44c68fd7e37308f249c7f187
 ---
 
 ---
@@ -135,6 +135,8 @@ The Models API response can be used to determine information about a specific mo
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

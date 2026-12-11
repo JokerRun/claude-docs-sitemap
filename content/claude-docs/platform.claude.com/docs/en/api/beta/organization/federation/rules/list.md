@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: d44fb539d5626f6102671eef91d529d9416ec34195a1b9fdf5c40df27d3ed965
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 19db24b039e11d618b93281234f072d12e98adcef196988c6bfecd5012c3b94e
 ---
 
 ---
@@ -154,6 +154,8 @@ unless `include_archived=true`.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

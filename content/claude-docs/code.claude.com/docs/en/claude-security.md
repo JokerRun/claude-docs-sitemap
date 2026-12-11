@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-security
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: cc76c915edec0775b9489438a630b24b927282db2afcf1f5354e39cff56e56ab
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 53b4bea37d2b3a729d927db79f1d366d021c64f7287928cf521801be793595bc
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

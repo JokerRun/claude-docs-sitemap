@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/create
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 94f781f03f7492043f6b32ac35a3d73a5e0ae1347e3ec549aa6e4e6a5a8b801e
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: f5da969aa1bdef7419f2ecb63046ca7a0c3dfb5ef4aa6a1d059e28eef447d5e6
 ---
 
 ---
@@ -127,6 +127,8 @@ Create Agent
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

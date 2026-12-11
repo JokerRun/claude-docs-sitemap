@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/stats
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: bc38600bf3aef06651f99edae3b5bf656a84c4c31d6346389dc5a1574fdb0526
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: f3f368f403244db95bc45699145e4a8d53154f8174ad1f863bb6ad1b62d7f7f4
 ---
 
 ---
@@ -131,6 +131,8 @@ Get statistics about the work queue for an environment.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: a9109fd29fe06c0323e7dc595e5caac59587bec1c7241efec4b593fb3c0e9f11
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: f50e0dceeaa91b837725195ea7011bef5b0ff4ebeb8605d85254a15ab9a07e5d
 ---
 
 ---
@@ -133,6 +133,8 @@ Retrieve a Memory Store
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

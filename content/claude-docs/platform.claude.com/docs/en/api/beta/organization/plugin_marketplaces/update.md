@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: bb47737ff6998e4ccc6bad81f27d956daac7fe1ea83a08cfe1b2dd63fecb97c5
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 62946edd7952971bf2d8b7db2923b302b661c370bfc0b1875c0132f54d14b13a
 ---
 
 ---
@@ -136,6 +136,8 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

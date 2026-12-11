@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/cross-session-messaging
-fetched_at: 2026-12-08T02:13:37.184887Z
-sha256: 9933f7998850568aeee04380a2b4479060c5b6d2368e3f0b1683057e7f4224cb
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 1a6b3bc0494aeb2e81a80787b4ad2f097d5fed01e7323c1781367ffc0fb01faa
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/sandbox-environments
-fetched_at: 2026-11-29T02:13:55.898770Z
-sha256: fecc6b73af5b63c2ac1de2b3959b4b2cf01b912adf938096deed4311f10d4579
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 7c29810823291c561a291b466cf98506dd5f535d72e425a7c9b2acf2cd078a6b
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/compliance_settings/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 36ee76ec610dfd4e2b235e353af8f0da0fe41e8d0f52901f2365b1ed6b000c0b
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 01929239dc55960e6dce96e2ed5a8aeee6da77f92574d9a94dfc3e16d1ce5fba
 ---
 
 ---
@@ -142,6 +142,8 @@ has a feature that requires it. The error message says which feature.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

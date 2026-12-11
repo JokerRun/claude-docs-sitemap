@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: d449d485eee177df3a1c4b6b62a1e7188ad77ff8443683ae83854ed60f3d3d99
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 5aecb305c37ec1eea61fc81de5f25ba61496c46666cb1a3d46f995afccc7433d
 ---
 
 ---
@@ -147,6 +147,8 @@ List the versions of the eligibility list that `policy` names, newest first. To 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -408,6 +410,8 @@ Read one version of an eligibility list. Only platforms that Anthropic has appro
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -661,6 +665,8 @@ Download the file of one version of an eligibility list. Compare the copy's leng
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

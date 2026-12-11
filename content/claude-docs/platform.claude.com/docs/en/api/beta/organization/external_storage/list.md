@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: dda85cadc5b1a21ea403dbe47bb1c13a2ff2e093901d95e8736c81ef5aa2e196
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 5e722c29a91d3fd2e7cbc2d8167367261078469f189657b7f0b8cccd71b79f0b
 ---
 
 ---
@@ -145,6 +145,8 @@ List the organization's External Storage, newest first.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

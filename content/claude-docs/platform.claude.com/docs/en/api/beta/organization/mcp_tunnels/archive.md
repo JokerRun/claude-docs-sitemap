@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/archive
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: dec1eb632a94311b91cee07068ab6cbe61466bcfb8f0cba8a35918db2c239179
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: c47e6b2f0eff58fd3b8693f6618384bca3e95355e5e4351b45b9248eb5aea729
 ---
 
 ---
@@ -142,6 +142,8 @@ tunnel returns the existing record unchanged.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

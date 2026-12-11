@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/files/delete
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 426aeaaa4682382ffb5c480462e3df514c7a70a7fced8017e5a443d236c0008d
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: a7b3f91b141d4f999d6f60cd45297ff795a8023dcc9ce1a6281105d299d811d1
 ---
 
 ---
@@ -133,6 +133,8 @@ Delete File
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/memories/delete
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 858650dc51fb6358fefba3f78bb7b379f98546fb09fb0c15798f7bba69b4de95
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: a0adc751a7ce7548fc1230ec198862966967d1ce4a5e9f62d363b27496954ff8
 ---
 
 ---
@@ -143,6 +143,8 @@ Delete a Memory
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

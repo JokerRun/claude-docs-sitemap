@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: b972aeedeccb074fadf12ace21b55b3e64be17061569c5150ac0c0d9bd820154
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: eaf7385dbe0e74144771ee7edbfa7e76b36593875004d58f92f312ea699ffc96
 ---
 
 ---
@@ -106,7 +106,9 @@ Accepting the terms changes more than the workspaces you plan to use. Read these
   </Accordion>
 
   <Accordion title="The Compliance API turns on and starts recording activity">
-    If any of those organizations has a [parent organization](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#which-key-do-you-need), this happens in every organization under that parent, even if someone had turned the Compliance API off. Where people sign in to apps such as Claude Code and Cowork with a Claude subscription plan, the Compliance API also stores session transcripts.
+    You can’t turn the Compliance API off yourself in a Claude Console organization that has Enterprise Frontier Safeguards. An organization that’s linked to your [Verification Portal](https://portal.anthropic.com) profile after you accept can get the Compliance API too.
+
+    If a Claude Console organization has a [parent organization](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#which-key-do-you-need), the Compliance API doesn’t spread to that parent or to the other organizations under it. To learn which key reads the organization’s activity, see [Linked Claude Console organizations with Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#linked-organizations-with-efs).
   </Accordion>
 
   <Accordion title="Anthropic can copy data to your storage">
@@ -115,6 +117,19 @@ Accepting the terms changes more than the workspaces you plan to use. Read these
 </AccordionGroup>
 
 ### Accept the terms
+
+The Verification Portal can ask how your company uses your organization and other organizations linked to it. It asks before you accept the terms. Your answer can take effect immediately:
+
+* **Internal use:** Only your team uses Claude, such as for coding help.
+* **Customer use:** People outside your business use your product or service, even if it’s free or your end users cannot prompt the model. Switching to **Customer use** ends access that’s only for internal use and can block some requests.
+
+<Warning>
+  You can’t switch from **Customer use** back to **Internal use** yourself. [Contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).
+</Warning>
+
+Support handles some switches from **Internal use** to **Customer use**. Examples include organizations whose company accepted the terms and organizations with [Cyber Verification Program](https://support.claude.com/en/articles/14604842) access or any form of [zero data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention).
+
+If one organization has both uses, choose **Customer use**. Then, move internal traffic to a separate **Internal use** organization, which the portal can create or link for you.
 
 To accept the terms, go to the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console and click **Accept terms** on the **Enterprise Frontier Safeguards** card. If you don’t see **Accept terms** there, sign in to the [Verification Portal](https://portal.anthropic.com), select your organization, and click **Accept terms**.
 

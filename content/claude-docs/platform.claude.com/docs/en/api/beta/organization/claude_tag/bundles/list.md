@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 2cc6d06451ed059b3a2dca23897c84683e2b2a941f7f31f0463f73a5c3040d0e
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: a209061a7d497b86fb1ec318f109c7a3dd6936c9c5764967dd026f510cd9fddb
 ---
 
 ---
@@ -139,6 +139,8 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

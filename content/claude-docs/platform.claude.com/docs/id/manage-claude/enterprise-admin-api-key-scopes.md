@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: c06a4bb719eabcab8d708b1cabf13f038add8483af171a173cba1d6a453dabf2
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: dc80242a7ba5890aaa52be6b0f3be165867fc5a87db21058d0b9137c8e089803
 ---
 
 ---
@@ -34,9 +34,11 @@ Untuk endpoint yang dicakup oleh scope ini, lihat [Manajemen pengguna](https://p
 * `read:project_tags`: Membaca tag organisasi Anda, daftar nilai setiap tag, dan tag yang ditetapkan pada setiap proyek.
 * `write:project_tags`: Menambahkan nilai ke daftar tag; menetapkan atau menghapus tag pada setiap proyek.
 
-Kedua scope berlaku pada setiap proyek di organisasi Anda, termasuk proyek pribadi.
+Kedua scope berlaku pada proyek di seluruh organisasi Anda, termasuk proyek pribadi.
 
-Tag proyek masih dalam tahap beta. Artikel [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) di Claude Help Center menjelaskan organisasi mana yang dapat menggunakannya. Artikel tersebut juga menjelaskan cara menetapkan tag melalui Admin API.
+Admin API untuk tag proyek masih dalam tahap beta. Artikel [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) di Claude Help Center menjelaskan organisasi mana yang dapat menggunakan tag proyek.
+
+Untuk endpoint yang dicakup oleh scope ini, lihat [Mengklasifikasikan penggunaan dan biaya Claude Enterprise dengan tag proyek](https://platform.claude.com/docs/id/manage-claude/project-tags).
 
 ### Admin API allowlist IP
 

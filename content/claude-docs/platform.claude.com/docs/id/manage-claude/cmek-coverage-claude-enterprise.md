@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 9d4d706709cbd8643f0da008ac46b49a3db56351f464cd4f49d6d06d9b6c3774
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 86fb8a9e0758e3d37484d7b9498df96b546dda21f13136827c833069e9942c34
 ---
 
 ---
@@ -38,15 +38,15 @@ Daftar ini tidak lengkap. Tinjau daftar ini bersama tim Anda sebelum Anda menyia
 | Fitur | Yang dilihat pengguna |
 | ----- | ----- |
 | Claude Code di web | Nonaktif. Anggota tidak dapat memulai sesi baru, meskipun pemilik mengaktifkan produk tersebut. |
-| Claude Code Desktop | Nonaktif secara default. Pemilik dapat mengaktifkan Claude Code Desktop untuk sesi lokal di [claude.ai > Pengaturan organisasi > Claude Code](https://claude.ai/admin-settings/claude-code). |
+| Claude Code Desktop | Nonaktif secara default. Pemilik dapat mengaktifkan Claude Code Desktop untuk sesi lokal di halaman [Claude Code](https://claude.ai/admin-settings/claude-code) di bawah **Pengaturan organisasi** di claude.ai. |
 | [Code Review](https://code.claude.com/docs/id/code-review) | Nonaktif. Code Review tidak berjalan pada pull request. |
 | Publikasi dan berbagi artifact | Berubah. Artifact dapat dibagikan di dalam organisasi Anda, tetapi tidak secara publik. |
 | Analitik: skill dan konektor | Berubah. Analitik admin untuk skill dan konektor tidak mencakup penggunaan di chat, termasuk chat dalam pengalaman Claude terpadu. Analitik ini juga menyembunyikan nama konektor kustom dan mengganti nama skill kustom serta plugin kustom dengan placeholder. Perubahan ini berlaku di dasbor analitik claude.ai dan melalui [Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api). |
 | Penilaian respons: jempol ke atas dan jempol ke bawah | Nonaktif. Anggota tidak dapat menilai respons Claude. |
 | [Pemindaian keamanan skill dan plugin](https://platform.claude.com/docs/id/agents-and-tools/agent-skills/enterprise#skill-content-scanning) | Nonaktif. Anda tidak dapat mengaktifkan pengaturan ini, dan skill serta plugin diinstal tanpa pemindaian. |
 | [Ekspor OpenTelemetry](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) dari sesi Cowork di cloud | Nonaktif. Dalam pengalaman Claude terpadu, ini mencakup eksekusi tugas terjadwal di cloud dan bagian chat yang berjalan di cloud. |
-| Computer access | Nonaktif. Anda tidak dapat mengaktifkan pengaturan ini. Pengaturan ini memungkinkan Claude menggunakan komputer anggota dalam eksekusi tugas terjadwal di cloud serta dalam chat di web atau di aplikasi seluler. Pengaturan ini tidak mengatur chat di Claude Desktop pada komputer tersebut. Claude in Chrome memungkinkan Claude menggunakan browser anggota dan memiliki pengaturannya sendiri di [claude.ai > Pengaturan organisasi > Claude in Chrome](https://claude.ai/admin-settings/browser-extension). |
-| Claude in Slack (beta) | Nonaktif. Claude menolak permintaan, meskipun admin mengaktifkan produk tersebut. |
+| Computer access | Nonaktif. Anda tidak dapat mengaktifkan pengaturan ini. Pengaturan ini memungkinkan Claude menggunakan komputer anggota dalam eksekusi tugas terjadwal di cloud serta dalam chat di web atau di aplikasi seluler. Pengaturan ini tidak mengatur chat di Claude Desktop pada komputer tersebut. Claude in Chrome memungkinkan Claude menggunakan browser anggota. Anda dapat membuka pengaturannya dari item [Claude in Chrome](https://claude.ai/admin-settings/browser-extension) di bawah **Pengaturan organisasi** di claude.ai. |
+| Claude in Slack | Nonaktif. Claude menolak permintaan, meskipun admin mengaktifkan produk tersebut. |
 | Analitik: laporan pintar dan metrik kontribusi | Nonaktif, terlepas dari pengaturan organisasi Anda: [laporan pintar Claude](https://claude.ai/analytics/insights) dan [metrik kontribusi Claude Code](https://claude.ai/analytics/claude-code) dari GitHub. Metrik kontribusi masih dalam versi beta. |
 | Claude Security (beta) | Nonaktif, terlepas dari pengaturan organisasi Anda. |
 | Aplikasi Claude Design mandiri (sedang dihentikan) | Tidak didukung. Lihat [Dienkripsi dengan kunci Anthropic](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-anthropics-key). |

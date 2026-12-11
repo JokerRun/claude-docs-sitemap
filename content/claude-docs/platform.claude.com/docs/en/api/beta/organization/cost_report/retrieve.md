@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/cost_report/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 066bd46010beb238256876ef1fd30bca117abee1d423773ecf46ca5f3055c881
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 4f58e0ed263d0a9574c01acf7684266a88c37db932e5ec972c49daad0b477588
 ---
 
 ---
@@ -168,6 +168,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

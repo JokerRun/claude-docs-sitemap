@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: c1e5d4ce8b5e44ec432e76e3f0b0039b48aee3091d932b618286014114531934
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: fade972bcd08c9f09f1e138256dc10b73e7b82361539c129d30170a6a0edc729
 ---
 
 ---
@@ -184,8 +184,15 @@ ANTHROPIC_PROFILE=other-ws ant models list
 Jalankan [`ant auth status`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication#check-authentication-status) untuk mengonfirmasi profil dan workspace mana yang aktif.
 
 <Note>
-  `ANTHROPIC_API_KEY` atau `ANTHROPIC_AUTH_TOKEN` di lingkungan Anda lebih diprioritaskan daripada setiap profil (lihat [Prioritas kredensial](https://platform.claude.com/docs/id/manage-claude/wif-reference#credential-precedence)). Sampai Anda menghapusnya (unset), permintaan API menggunakan kredensial tersebut, profil mana pun yang Anda pilih, dan `ant` mencetak pesan ke stderr yang menyatakan hal tersebut.
+  `ANTHROPIC_API_KEY` atau `ANTHROPIC_AUTH_TOKEN` di lingkungan Anda lebih diprioritaskan daripada profil aktif dan daripada profil yang disebutkan oleh `ANTHROPIC_PROFILE` (lihat [Prioritas kredensial](https://platform.claude.com/docs/id/manage-claude/wif-reference#credential-precedence)). Permintaan API kemudian menggunakan kredensial tersebut, dan `ant` mencetak pesan ke stderr yang menyatakan hal tersebut.
 </Note>
+
+Dengan [versi terbaru `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart#installation), permintaan API mengikuti aturan berikut kecuali Anda mengalirkan (pipe) kunci atau token ke perintah:
+
+* **`--profile` dan kredensial:** Permintaan mengabaikan `ANTHROPIC_API_KEY` dan `ANTHROPIC_AUTH_TOKEN`, jadi berikan `--profile` untuk menggunakan profil saat salah satu variabel tersebut diatur. Permintaan juga membuang baris `Authorization` atau `X-Api-Key` apa pun di `ANTHROPIC_CUSTOM_HEADERS`. Lihat [Header kustom](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using#custom-headers) di Menggunakan CLI.
+* **`--profile` dan URL dasar:** Permintaan mengabaikan `ANTHROPIC_BASE_URL`. Permintaan dikirim ke `--base-url` jika Anda memberikannya. Jika tidak, permintaan dikirim ke `base_url` milik profil. Jika profil tidak memilikinya, permintaan dikirim ke `https://api.anthropic.com`.
+* **Profil yang sudah logout:** Permintaan gagal jika Anda memberikan profil tersebut dengan `--profile` dan profil tersebut tidak memiliki pengaturan federasi.
+* **Profil yang tidak ada:** Permintaan gagal jika `--profile` menyebutkan profil tersebut. Jika `ANTHROPIC_PROFILE` yang menyebutkannya, permintaan gagal kecuali `ANTHROPIC_API_KEY` atau `ANTHROPIC_AUTH_TOKEN` diatur.
 
 ## Kelola profil
 

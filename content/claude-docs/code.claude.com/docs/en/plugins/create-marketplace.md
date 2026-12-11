@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/create-marketplace
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: f1d6c094b0fca4dd07b08b0e9523b5d634679585506361e1be04ad8b0387b730
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 3d67746a706ba89be791bb5badc7cbd4c33b09dbde285a19d676c724522b1eec
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

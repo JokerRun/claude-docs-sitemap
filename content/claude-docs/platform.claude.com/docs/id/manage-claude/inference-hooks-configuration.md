@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 33465bd2af8eb24bdab4a297f3d2dd58f23ce378e62e12678ba8f740abdbfacd
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: acf174e57a638fa2d5687f14281872a9d7518c99f1e193cec4472af35139b60c
 ---
 
 ---
@@ -36,7 +36,7 @@ Langkah-langkah berikut membawa konfigurasi baru dari mati hingga menegakkan.
 
 <Steps>
   <Step title="Izinkan Inference hooks untuk organisasi Anda">
-    Buka claude.ai > **Pengaturan organisasi** > **Data dan privasi** dan temukan bagian **Inference hooks**. Aktifkan **Izinkan untuk organisasi Anda**.
+    Di claude.ai, buka halaman **Data dan privasi** di bawah **Pengaturan organisasi** dan temukan bagian **Inference hooks**. Aktifkan **Izinkan untuk organisasi Anda**.
 
     Mengaktifkan ini akan membuka halaman pengaturan Inference hooks dan selalu memaksa **Terapkan keputusan** nonaktif, sehingga mengizinkan fitur ini tidak pernah memulai pemeriksaan dengan sendirinya: bahkan konfigurasi yang sebelumnya memiliki penegakan aktif tetap tidak diperiksa hingga Anda mengaktifkan kembali **Terapkan keputusan** pada langkah terakhir.
   </Step>

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/go
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 43fa20db0cc712cf9c1d99b5027c24340e0c5633fd71a9b109463ea529e186a5
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 716d349f9720a515b76d79ab9939f49b0d50e7e3297d85851123c0528c9378e0
 ---
 
 ---
@@ -551,6 +551,8 @@ defer cancel()
 		option.WithRequestTimeout(20*time.Second),
 	)
 ```
+
+By default, a stream that has started fails after 5 minutes with no data. To change that limit, pass `option.WithStreamIdleTimeout()` to the client or the request (`0` for no limit).
 
 ## Long requests
 

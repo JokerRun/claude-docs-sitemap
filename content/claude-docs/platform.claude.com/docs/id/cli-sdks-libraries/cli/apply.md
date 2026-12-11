@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/apply
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 5a07c8e1762cfdd9ab35807a656aa49ccdd9193520c38e15aee477c557d29522
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: ca566d1aaaf7068857f93d8185a3811d6b67252c40e4074728802547f6da8e14
 ---
 
 ---
@@ -92,13 +92,15 @@ Eksekusi `ant apply` pertama menulis `claude-lock.json`, yaitu “lockfile” (b
       "id": "agent_011CYm1BLqPXpQRk5khsSXrs",
       "version": "1",
       "hash": "d23251c8d99b3613a64f3f8d87f5fad4",
-      "remote_hash": "1b771bee5bdbf600a5ad972fdac32d94"
+      "stamp": "1"
     }
   }
 }
 ```
 
-Commit file ini bersama file-file Anda. Inilah cara eksekusi berikutnya, di mesin Anda atau di CI, menemukan sumber daya ini alih-alih membuatnya lagi, dan di sinilah Anda membaca ID agen untuk [memulai sesi](https://platform.claude.com/docs/id/managed-agents/sessions). Kedua hash tersebut menjadi sidik jari dari apa yang terakhir dikirim dan apa yang dikembalikan API. Dengan cara itulah eksekusi selanjutnya mendeteksi file yang diedit, atau sumber daya yang diubah di luar file-file ini.
+Commit berkas ini bersama berkas-berkas Anda. Inilah cara eksekusi berikutnya, di mesin Anda atau di CI, menemukan sumber daya ini alih-alih membuatnya lagi, dan di sinilah Anda membaca ID agen untuk [memulai sesi](https://platform.claude.com/docs/id/managed-agents/sessions).
+
+Bidang `hash` menjadi sidik jari dari apa yang terakhir dikirim oleh `ant apply`, sehingga eksekusi selanjutnya dapat mendeteksi berkas yang diedit. Untuk mendeteksi edit yang dilakukan di luar berkas-berkas ini, perintah tersebut membandingkan versi agen atau skill yang tercatat dengan versi saat ini. Untuk sumber daya lainnya, perintah tersebut membandingkan stempel waktu `updated_at` yang tercatat di `stamp`.
 
 ## Kembangkan menjadi sebuah proyek
 
@@ -274,11 +276,13 @@ Menjalankan `ant apply` tanpa argumen akan merekonsiliasi setiap berkas yang dil
 
 Jika sebuah sumber daya diedit, diarsipkan, atau dihapus di luar berkas-berkas ini (misalnya di Claude Console), rencana akan diakhiri dengan `This plan cannot be applied:` beserta alasannya. Perintah kemudian keluar dengan `refusing to apply`. Gunakan `--force` untuk menimpa perubahan tersebut atau membuat sumber daya pengganti.
 
-`ant apply` juga dapat menolak deployment yang tidak diedit oleh siapa pun, karena beberapa versi lama membaca bidang `async_tools` dalam respons deployment sebagai sebuah edit. Untuk menghindari hal ini, perbarui ke CLI versi 2.18.0 atau yang lebih baru. Mulai versi tersebut, perintah ini menolak deployment yang dijeda atau dilanjutkan kembali sejak apply terakhirnya, bahkan jika server menjedanya setelah eksekusi yang gagal. Setiap kali hal ini terjadi, periksa bahwa tidak ada orang yang membuat perubahan lain pada sumber daya Anda, lalu berikan `--force` hanya untuk apply tersebut.
+[Menjeda atau melanjutkan kembali deployment](https://platform.claude.com/docs/id/managed-agents/scheduled-deployments#managing-deployment-lifecycle) dihitung sebagai edit di luar berkas-berkas ini. Hal ini termasuk [jeda otomatis setelah eksekusi yang gagal](https://platform.claude.com/docs/id/managed-agents/scheduled-deployments#failure-behavior). Sebelum Anda memberikan `--force` untuk mengatasi penolakan tersebut, periksa bahwa tidak ada orang yang membuat perubahan lain, karena flag tersebut juga akan menimpa perubahan-perubahan itu. Flag ini tidak melanjutkan kembali deployment yang dijeda.
 
-Menghapus sebuah berkas tidak menghapus sumber dayanya, tetapi memunculkan peringatan. Untuk menghapus sumber daya tersebut, gunakan `--prune` (sumber daya akan diarsipkan, atau dihapus jika berupa skill). Karena itu, mengganti nama berkas sama dengan mendeklarasikan sumber daya baru, sementara sumber daya lama tetap ada hingga Anda melakukan prune.
+`ant apply` juga dapat menolak deployment yang tidak diedit oleh siapa pun, karena beberapa versi lama membaca field `async_tools` dalam respons deployment sebagai sebuah edit. Untuk menghindari hal ini, perbarui ke CLI versi 2.18.0 atau yang lebih baru. Mulai versi tersebut, perintah ini menolak deployment yang dijeda atau dilanjutkan kembali sejak apply terakhirnya, bahkan jika server menjedanya setelah eksekusi yang gagal. Setiap kali hal ini terjadi, periksa bahwa tidak ada orang yang membuat perubahan lain pada sumber daya Anda, lalu berikan `--force` hanya untuk apply tersebut.
 
-`ant apply` tidak dapat mengambil alih sumber daya yang Anda buat di Console atau dengan `ant beta:agents create`. Hanya sumber daya yang tercatat di lockfile yang dikelola, sehingga menerapkan berkas yang mendeskripsikan agen yang sudah ada akan membuat agen kedua. Jika Anda mengunduh agen dari Console dengan **Export as code**, unduhan tersebut sudah menyertakan `claude-lock.json` sendiri, sehingga menerapkannya akan memperbarui sumber daya yang Anda buat di sana.
+Menghapus sebuah berkas tidak menghapus sumber dayanya, tetapi memunculkan peringatan, dan `--prune` akan menghapus sumber daya tersebut (sumber daya akan diarsipkan, atau dihapus jika berupa skill). Karena itu, mengganti nama berkas sama dengan mendeklarasikan sumber daya baru, sementara sumber daya lama tetap ada hingga Anda melakukan prune.
+
+`ant apply` tidak dapat mengambil alih sumber daya yang Anda buat di Console atau dengan `ant beta:agents create`. Hanya sumber daya yang tercatat di lockfile yang dikelola, dan menerapkan berkas yang mendeskripsikan agen yang sudah ada akan membuat agen kedua. Jika Anda mengunduh agen dari Console dengan **Export as code**, unduhan tersebut sudah menyertakan `claude-lock.json` sendiri, sehingga menerapkannya akan memperbarui sumber daya yang Anda buat di sana.
 
 ## Jalankan ant apply di CI
 
@@ -287,7 +291,7 @@ Tanpa terminal, `ant apply` mencetak rencana lalu berhenti dengan pesan `cannot 
 * Jalankan `ant apply --yes .` di branch default Anda setelah merge, dengan menyebutkan direktori proyek. Perintah `ant apply --yes` tanpa argumen hanya merekonsiliasi berkas yang sudah dilacak oleh lockfile dan melewati berkas yang baru ditambahkan.
 * Pada pull request, jalankan `ant apply --dry-run .` untuk mencetak rencana bagi peninjau. Perintah ini hanya bersifat informatif dan tetap keluar dengan kode 0 meskipun rencananya terblokir.
 * Commit `claude-lock.json` yang telah diperbarui di akhir job, bahkan jika langkah apply gagal di tengah jalan, karena apply yang hanya berjalan sebagian tetap mencatat sumber daya yang telah dibuatnya.
-* Jalankan hanya satu apply dalam satu waktu, karena tidak ada mekanisme yang mengunci lockfile.
+* Jalankan hanya satu apply dalam satu waktu. `ant apply` menghentikan eksekusi kedua hanya jika pengguna yang sama menjalankan keduanya di mesin yang sama dengan lockfile yang sama.
 * Lakukan autentikasi dengan [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation), bukan dengan kunci API yang disimpan, menggunakan identitas yang memiliki akses ke organisasi dan workspace yang tercatat di `claude-lock.json`. `ant apply` menolak kredensial yang mengarah ke organisasi atau workspace lain.
 
 Workflow GitHub Actions ini melakukan semua hal tersebut kecuali rencana untuk pull request. Workflow ini menerapkan perubahan pada setiap push ke `main`:
@@ -318,7 +322,7 @@ jobs:
           ref: main # the tip of main, so a queued run has the previous run's lockfile commit
       - name: Install the ant CLI
         run: |
-          VERSION=2.18.0
+          VERSION=2.19.0
           curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_linux_amd64.tar.gz" \
             | sudo tar -xz -C /usr/local/bin ant
       - name: Fetch GitHub OIDC token
@@ -352,7 +356,7 @@ Untuk membuat aturan federasi dan akun layanan yang disebutkan dalam blok `env`,
 | `--force` | Tetap menerapkan perubahan meskipun ada sumber daya yang diubah, diarsipkan, atau dihapus di luar berkas-berkas ini. |
 | `--prune` | Menghapus sumber daya yang ada di lockfile tetapi tidak lagi dideklarasikan dalam berkas. |
 | `--upgrade` | Me-resolve ulang skill yang direferensikan melalui URL GitHub, yang jika tidak menggunakan flag ini akan tetap terkunci ke commit yang tercatat di lockfile. |
-| `--lock-file <path>` | Menggunakan lockfile ini alih-alih mencarinya ke atas mulai dari direktori saat ini. Simpan satu lockfile untuk setiap organisasi atau workspace, karena `ant apply` menolak lockfile yang organisasi atau workspace-nya tidak cocok dengan kredensial Anda. |
+| `--lock-file <path>` | Menggunakan lockfile ini alih-alih mencarinya ke atas mulai dari direktori saat ini. Simpan satu lockfile untuk setiap organisasi atau workspace: `ant apply` menolak lockfile yang organisasi atau workspace-nya tidak cocok dengan kredensial Anda. |
 | `--verbose`, `-v` | Menampilkan sumber daya yang tidak berubah dan nilai bidang secara lengkap dalam rencana. |
 
 ## Langkah selanjutnya

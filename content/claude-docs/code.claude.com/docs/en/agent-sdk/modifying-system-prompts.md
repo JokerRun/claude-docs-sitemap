@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: d374e71289b3ad67fc9a7230f89e8d12898ca3d5d3c7246851c0ba3f7eada623
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: fa26aa9c98f62f549512c74e3b75d02db1e66c328b3795ec4985c00732746e91
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

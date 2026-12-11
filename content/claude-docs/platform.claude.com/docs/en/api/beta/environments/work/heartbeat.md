@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/heartbeat
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: f4d6b3dc7d7e5c66e8fa814c7261aaba75be7041b4b6fea88dcd6d25af8fc394
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: f33d678bf98b603e344834a332e7d4b7f321dd0552d5707356fa4344a49fdcba
 ---
 
 ---
@@ -145,6 +145,8 @@ Record a heartbeat for a work item to maintain the lease.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

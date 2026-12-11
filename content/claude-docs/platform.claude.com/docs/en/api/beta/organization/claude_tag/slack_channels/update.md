@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: e6172b2623ebc9ead743ddb978626cd54d1953ecd11cc8dc92fe1c521808d023
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: cba77df112abad0081adde6d3d2056d22084264aa315e5941d7255c13305a346
 ---
 
 ---
@@ -133,6 +133,8 @@ Change the settings a Slack channel stores. The update is partial: a setting lef
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

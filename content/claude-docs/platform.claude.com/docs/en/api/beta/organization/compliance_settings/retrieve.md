@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/compliance_settings/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 18a79e8d9c1d9647201b054f1e530cb678bf9c0663284516e2bebdb0419bc7e1
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: ac473b5fe9d860d9424e5f5736f4e6ad873ea3da3d3b0770684aaa0aeeebf5bc
 ---
 
 ---
@@ -132,6 +132,8 @@ organization reads the state inherited from the parent's configuration.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 662852849c8fc70ef2f084f92c0ec2a3b8743784493c55d0b360b90353fa01d0
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 9d5f13706c5da2c56d9b5f59ab9daf38ad10666bb8f6ffcac1654018cda691a7
 ---
 
 ---
@@ -48,7 +48,7 @@ This page shows how to build Linked billing into your product. A customer approv
 You need these:
 
 * **An app set up for Linked billing:** It needs client authentication, an operator service account, and a default workspace: see [Set up your app for Linked billing](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/set-up-your-app).
-* **A test customer:** A second Claude organization of yours, because the organization that owns your app can’t link to it. It must pay Anthropic directly, through invoiced billing or [credit that can pay for these requests](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing#which-credits-can-pay).
+* **A test customer:** A second Claude organization of yours, so that you can check which organization pays. The test customer must pay Anthropic directly, through invoiced billing or [credit that can pay for these requests](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing#which-credits-can-pay).
 * **A test user:** A person with the Admin or Billing role in the test customer’s organization, who approves for it. Until your app is live, only people on its **Test users** list can link it. [Add this person’s Claude email address](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish#add-test-users) to that list.
 
 ### Sample setup
@@ -90,6 +90,8 @@ Two cases change the profile that you create: [If you have a profile for each pe
 ### Create the user profile
 
 Create one user profile for each Claude organization that will link, as you mapped them in [Choose the user profile](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#choose-the-user-profile). Skip this step for a profile that you already have. Send a name and your own ID for the customer (`reference_id`). Create the profile once, and store its ID with the customer’s record: each create request makes a new profile, even with the same `reference_id`.
+
+If Anthropic has [limited your organization to billing customers](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing#limited-to-billing-customers), also send `"access_type": "passthrough"`, which the samples leave out. Without it, you can’t bill the profile. For a profile that you already have, [update its `access_type`](https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles#update-a-profile) instead.
 
 <CodeGroup>
   ```bash cURL
@@ -993,7 +995,7 @@ If the exchange fails, what you do depends on how:
 
 ## Bill a request
 
-Send every request for this customer as your operator service account, and put the customer’s user profile ID in the `anthropic-user-profile-id` header. The SDK sends that header for you from its user profile parameter. The header makes the request count in that profile’s usage, whoever pays. Then, choose on each request whether the customer or you pays.
+Send every request for this customer as your operator service account, and put the customer’s user profile ID in the `anthropic-user-profile-id` header. The SDK sends that header for you from its user profile parameter. The header makes the request count in that profile’s usage, whoever pays. Then, choose on each request whether the customer or you pays. An organization that Anthropic has [limited to billing customers](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing#limited-to-billing-customers) must bill the customer.
 
 ### Your customer pays
 
@@ -1200,6 +1202,8 @@ The Claude API either bills the customer or refuses the request. It never bills 
 ### You pay
 
 To pay for a request yourself, keep sending the customer’s user profile ID in the header. Then, either leave `billing_policy` out or set its `bill_to` to `"self"`.
+
+If Anthropic has [limited your organization to billing customers](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing#limited-to-billing-customers), the Claude API refuses these requests with [`linked_billing_required`](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/errors#linked-billing-required).
 
 Without `billing_policy`, the beta header is optional:
 

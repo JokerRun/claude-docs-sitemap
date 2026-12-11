@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/fast-mode
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 4d6338df8c85705af0f4d885d83662045bafe371dbde5a9b912e453b5969431f
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 665e55212c8784bc06113ceff2fb604ae43f1fb6ecb449c3dc6ad1a43915a18c
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index
@@ -99,7 +107,9 @@ Fast mode has higher per-token pricing than standard speed. These are Anthropic'
 
 Fast mode pricing is flat across the full 1M token context window. For the standard rate to compare against, see the [Claude pricing reference](https://platform.claude.com/docs/en/about-claude/pricing).
 
-The first time you enable fast mode in a conversation, you pay the full fast mode uncached input token price for the entire conversation context. The deeper into a conversation you are, the more this costs, so the charge is smallest when you enable fast mode at the start. Fast mode and standard speed keep [separate caches](https://code.claude.com/docs/en/prompt-caching.md#turning-on-fast-mode), so each later switch reads part or all of the conversation uncached again.
+> [!NOTE]
+>
+> The first time you enable fast mode in a conversation, the conversation so far is billed as a [cache write](https://platform.claude.com/docs/en/about-claude/pricing#prompt-caching) at fast mode pricing. The charge is smallest at the start. Part or all of the conversation is billed again on each later switch, because fast mode and standard speed keep [separate caches](https://code.claude.com/docs/en/prompt-caching.md#turning-on-fast-mode).
 
 ### See where fast mode spend appears
 

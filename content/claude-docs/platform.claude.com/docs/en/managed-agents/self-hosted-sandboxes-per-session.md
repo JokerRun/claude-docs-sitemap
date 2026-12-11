@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-per-session
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 6ded11dc97a32fbb84f92de3b669b580246caf4c70063feeac1fba67027b9253
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 93b379f6db34a808a18cb504fbc12de0bd9a67b4d6febd224efe7fbb1b67bcd4
 ---
 
 ---
@@ -140,7 +140,7 @@ A poller on the host claims work and calls your script once for each work item. 
     <File filename="Dockerfile">
       ```dockerfile
       FROM your-base-image
-      ARG ANT_VERSION=2.18.0
+      ARG ANT_VERSION=2.19.0
       ARG TARGETARCH
       RUN ARCH=$([ "$TARGETARCH" = "arm64" ] && echo arm64 || echo amd64) && \
           curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${ANT_VERSION}/ant_${ANT_VERSION}_linux_${ARCH}.tar.gz" \

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/admin-api-keys
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 6bac784c83c8389501fc823c0f284396cc179205a4b156681d68e5610da2930a
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: f8bca7fde98b9c61ebd88bcce40ce8dd0c141fc8d4f48771313d79dc843176c8
 ---
 
 ---
@@ -109,7 +109,7 @@ Anda memerlukan versi terbaru CLI `ant`. Untuk memeriksa versi Anda, bandingkan 
     Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
     ```bash
-    VERSION=2.18.0
+    VERSION=2.19.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -123,7 +123,7 @@ Anda memerlukan versi terbaru CLI `ant`. Untuk memeriksa versi Anda, bandingkan 
   </Tab>
 
   <Tab title="go install">
-    Anda juga dapat menginstal CLI dari kode sumber menggunakan `go install`, yang memerlukan Go 1.26.10 atau yang lebih baru.
+    Anda juga dapat menginstal CLI dari kode sumber menggunakan `go install`, yang memerlukan Go 1.26.11 atau yang lebih baru.
 
     ```bash
     go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
@@ -218,7 +218,7 @@ Kunci yang Anda buat di claude.ai hanya untuk organisasi Anda. Untuk kunci yang 
   </Step>
 
   <Step title="Buka pengaturan API">
-    Masuk ke claude.ai dan buka [pengaturan API](https://claude.ai/admin-settings/api-access) organisasi Anda, di **Pengaturan organisasi** > **API**. Temukan bagian **Kunci**.
+    Masuk ke claude.ai dan buka halaman [pengaturan API](https://claude.ai/admin-settings/api-access) (**API** di bawah **Pengaturan organisasi**). Temukan bagian **Kunci**.
   </Step>
 
   <Step title="Beri nama kunci dan pilih scope-nya">
@@ -268,4 +268,4 @@ Kunci Admin API Enterprise tidak kedaluwarsa. Untuk mengganti kunci dari jenis m
 3. **Hapus kunci lama.** Tempat Anda menghapusnya bergantung pada jenisnya:
 
    * **Kunci Admin API Console:** Hapus di halaman [Kunci admin](https://platform.claude.com/keys/admin-keys) di Claude Console.
-   * **Kunci Admin API Enterprise:** Hapus di [pengaturan API](https://claude.ai/admin-settings/api-access) organisasi Anda di claude.ai, di **Pengaturan organisasi** > **API**.
+   * **Kunci Admin API Enterprise:** Hapus di halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**API** di bawah **Pengaturan organisasi**).

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/targets/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 51851cb0fb769b21e2234c2675fd88525cc336ccce5d23a61d015b615e27e501
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 573e7efa4446e87302ba17e5ab3ae9ba5b45509bc9dd62e2225a14736e43353f
 ---
 
 ---
@@ -137,6 +137,8 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

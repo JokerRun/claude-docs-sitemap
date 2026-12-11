@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/components
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: daf2aa556a5275f3b489332e7581e3218a87bc19f653f100f668a979c6274ac8
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 0b68b8e39ff71211586e6d28a181c3027502cc403eaa7b148387c774ec451f0f
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index
@@ -250,7 +258,7 @@ You can also place skills outside the default `skills/` directory:
 
 To include instructions in a plugin, write them as a skill. Claude Code doesn't load a `CLAUDE.md` at the plugin root, and `claude plugin validate` warns `CLAUDE.md at the plugin root is not loaded as project context`.
 
-If a rule must hold every time, such as [blocking edits to protected files](https://code.claude.com/docs/en/hooks-guide.md#block-edits-to-protected-files), add it to the plugin as a [hook](#hooks) rather than a skill. To choose between the two, see the Hook vs Skill tab under [Compare similar features](https://code.claude.com/docs/en/features-overview.md#compare-similar-features).
+If a rule must hold every time, such as [blocking edits to protected files](https://code.claude.com/docs/en/hooks-guide.md#block-edits-to-protected-files), add it to the plugin as a [hook](#hooks). To choose between a hook and a skill, see the Hook vs Skill tab under [Compare similar features](https://code.claude.com/docs/en/features-overview.md#compare-similar-features). If you also publish an MCP server, see [Choose between plugin skills and MCP skills](https://code.claude.com/docs/en/mcp.md#choose-between-plugin-skills-and-mcp-skills) to decide where each skill goes.
 
 For frontmatter fields and supporting files, see [Skills](https://code.claude.com/docs/en/skills.md).
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/create
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: b43796fe06603dbd12e8e0f3e1fc7c1a142f9ebe34ea4c168dceb0e4ff4b9e36
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 18e1f3b136f86d1961b4a62d2a94df029e5dbe96e62a46cfa768703b94b7c4d5
 ---
 
 ---
@@ -133,6 +133,8 @@ Create a Credential
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

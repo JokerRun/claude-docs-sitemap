@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists/download
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: cfb0b19ca36873f6228198b3a16d28858abad4c3f3550a7c9087df5524cc78a8
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: aae91d52c6a3c04fd017e6a24bb54a0ea3842d969c957125c310924bee25233c
 ---
 
 ---
@@ -133,6 +133,8 @@ Download the file of one version of an eligibility list. Compare the copy's leng
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

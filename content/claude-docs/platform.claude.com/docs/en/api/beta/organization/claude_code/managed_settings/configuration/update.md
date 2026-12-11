@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/configuration/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: ba395219132543e0c3fb724fc9f26ad60931790acd3edd20ada31f920363763c
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 467fcfcaf8c94bbca819966e677219dcc64b71199f7471c22787c0dfa1ebca9b
 ---
 
 ---
@@ -139,6 +139,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

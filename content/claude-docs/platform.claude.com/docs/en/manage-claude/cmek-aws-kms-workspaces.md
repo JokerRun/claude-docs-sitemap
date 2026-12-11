@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/cmek-aws-kms-workspaces
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: fc5c7cdc46b914702fe4c7a50e1226ca2805257365ed57e8b162b3e068665b55
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 14e09c387b544d29efedd053ac0e141001ecf8e95b5e772ed654c624d4be8b4c
 ---
 
 ---
@@ -19,7 +19,7 @@ Add a workspace’s [compartment ID](https://platform.claude.com/docs/en/manage-
 
 In the Claude Console, open the [Data retention](https://platform.claude.com/data-controls/retention) page and select the workspace from the dropdown menu at the top. Copy the **Compartment ID** under **Encryption key**. The [Get Workspace](https://platform.claude.com/docs/en/api/organization/workspaces/retrieve) endpoint returns it as `compartment_id`.
 
-A Claude Enterprise organization has one compartment ID. Copy it from your key under **Encryption keys** in [claude.ai > Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls).
+A Claude Enterprise organization has one compartment ID. Copy it from your key in the **Encryption keys** section of the [Data and privacy](https://claude.ai/admin-settings/data-privacy-controls) page under **Organization settings** in claude.ai.
 
 ## Add the condition to the key policy
 

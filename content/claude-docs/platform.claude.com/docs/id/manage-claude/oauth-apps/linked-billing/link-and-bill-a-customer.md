@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: e568d9060714ef4f673a5ddc1de11738e7b0fce056ebc883636a47ac409212eb
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: f035364cb45927dd7b3ce9fa67b38e6c0677ac0a526214f8654330b7b162b8d5
 ---
 
 ---
@@ -48,7 +48,7 @@ Halaman ini menunjukkan cara membangun Linked billing ke dalam produk Anda. Pela
 Anda memerlukan hal-hal berikut:
 
 * **Aplikasi yang disiapkan untuk Linked billing:** Aplikasi ini memerlukan autentikasi klien, akun layanan operator, dan workspace default: lihat [Siapkan aplikasi Anda untuk Linked billing](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/set-up-your-app).
-* **Pelanggan uji:** Organisasi Claude kedua milik Anda, karena organisasi yang memiliki aplikasi Anda tidak dapat ditautkan ke aplikasi tersebut. Organisasi ini harus membayar Anthropic secara langsung, melalui penagihan berbasis faktur atau [kredit yang dapat membayar permintaan ini](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#which-credits-can-pay).
+* **Pelanggan uji:** Organisasi Claude kedua milik Anda, agar Anda dapat memeriksa organisasi mana yang membayar. Pelanggan uji harus membayar Anthropic secara langsung, melalui penagihan berbasis faktur atau [kredit yang dapat membayar permintaan ini](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#which-credits-can-pay).
 * **Pengguna uji:** Seseorang dengan peran Admin atau Billing di organisasi pelanggan uji, yang memberikan persetujuan untuk organisasi tersebut. Sampai aplikasi Anda aktif, hanya orang-orang dalam daftar **Test users** aplikasi yang dapat menautkannya. [Tambahkan alamat email Claude orang ini](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish#add-test-users) ke daftar tersebut.
 
 ### Penyiapan contoh
@@ -90,6 +90,8 @@ Dua kasus mengubah profil yang Anda buat: [Jika Anda memiliki profil untuk setia
 ### Membuat profil pengguna
 
 Buat satu profil pengguna untuk setiap organisasi Claude yang akan ditautkan, sesuai pemetaan Anda di [Memilih profil pengguna](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#choose-the-user-profile). Lewati langkah ini untuk profil yang sudah Anda miliki. Kirim nama dan ID Anda sendiri untuk pelanggan (`reference_id`). Buat profil sekali, dan simpan ID-nya bersama catatan pelanggan: setiap permintaan pembuatan membuat profil baru, bahkan dengan `reference_id` yang sama.
+
+Jika Anthropic telah [membatasi organisasi Anda untuk hanya menagih pelanggan](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#limited-to-billing-customers), kirim juga `"access_type": "passthrough"`, yang tidak disertakan dalam contoh-contoh. Tanpanya, Anda tidak dapat menagih profil tersebut. Untuk profil yang sudah Anda miliki, [perbarui `access_type`-nya](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#update-a-profile) sebagai gantinya.
 
 <CodeGroup>
   ```bash cURL
@@ -993,7 +995,7 @@ Jika penukaran gagal, apa yang Anda lakukan bergantung pada cara kegagalannya:
 
 ## Menagih permintaan
 
-Kirim setiap permintaan untuk pelanggan ini sebagai akun layanan operator Anda, dan masukkan ID profil pengguna pelanggan di header `anthropic-user-profile-id`. SDK mengirim header tersebut untuk Anda dari parameter profil penggunanya. Header ini membuat permintaan dihitung dalam penggunaan profil tersebut, siapa pun yang membayar. Kemudian, pilih pada setiap permintaan apakah pelanggan atau Anda yang membayar.
+Kirim setiap permintaan untuk pelanggan ini sebagai akun layanan operator Anda, dan masukkan ID profil pengguna pelanggan di header `anthropic-user-profile-id`. SDK mengirim header tersebut untuk Anda dari parameter profil penggunanya. Header ini membuat permintaan dihitung dalam penggunaan profil tersebut, siapa pun yang membayar. Kemudian, pilih pada setiap permintaan apakah pelanggan atau Anda yang membayar. Organisasi yang telah [dibatasi oleh Anthropic untuk hanya menagih pelanggan](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#limited-to-billing-customers) harus menagih pelanggan.
 
 ### Pelanggan Anda membayar
 
@@ -1200,6 +1202,8 @@ Claude API menagih pelanggan atau menolak permintaan. Claude API tidak pernah me
 ### Anda membayar
 
 Untuk membayar sendiri sebuah permintaan, tetap kirim ID profil pengguna pelanggan di header. Kemudian, hilangkan `billing_policy` atau atur `bill_to`-nya ke `"self"`.
+
+Jika Anthropic telah [membatasi organisasi Anda untuk hanya menagih pelanggan](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#limited-to-billing-customers), Claude API menolak permintaan ini dengan [`linked_billing_required`](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/errors#linked-billing-required).
 
 Tanpa `billing_policy`, beta header bersifat opsional:
 

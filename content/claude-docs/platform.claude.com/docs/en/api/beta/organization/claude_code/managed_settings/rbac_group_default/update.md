@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_group_default/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 8f0ac1479d58923e9be172200e44f801c9590e5776813e827a05078fb059dcae
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: eba125bfb080d48d83fe2b57f2623de3bfc36491770719028f0f5e3f1fd95c95
 ---
 
 ---
@@ -133,6 +133,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

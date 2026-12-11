@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 1839a3a7db5b46c452bcd8cb4610bead2c37e26a9dd1a8fb91223681a50d6a5a
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 7825bea6ded032f9649446a4922f3a1933e01ab238df46a7f7d32bc534e0c399
 ---
 
 ---
@@ -151,6 +151,8 @@ List the set-up Slack channels of one Slack workspace, newest first by `created_
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

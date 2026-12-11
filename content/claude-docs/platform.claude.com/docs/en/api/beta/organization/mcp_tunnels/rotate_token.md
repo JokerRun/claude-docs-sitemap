@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/rotate_token
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 0f749a38a67e5a8cb02309cce4e88a194942ed3914256b26b2d4c8b4ef3cab82
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 215829ffc5bfcea3ab6ebc7e2e943f30d1129b6a1d9c7131ae6a32c857ecbca6
 ---
 
 ---
@@ -141,6 +141,8 @@ restarted after rotation must use the new value. An optional
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

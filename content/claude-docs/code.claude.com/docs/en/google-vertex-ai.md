@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/google-vertex-ai
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: d434cef6927fec6142a329545b79de250d65d9e0077e46aa0bf399338ec7e163
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 90d40db14a63ae1654526d404721d00284e8c44c594481dba91cf242c024ed87
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

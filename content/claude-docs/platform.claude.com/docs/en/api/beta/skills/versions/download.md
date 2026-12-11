@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/versions/download
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 778ca9f23d1df0444bc356658099cae7a1662efc2f5ad7d422735104493dc75d
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 471badb2a57c79621c8fc9cbb5241ddf5ea00648879ea186a3bb49f9057da712
 ---
 
 ---
@@ -141,6 +141,8 @@ Download a skill version's content as a zip archive.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

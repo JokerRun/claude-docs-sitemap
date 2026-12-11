@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 36be2282deba4d1baf3e1aaadc832e361155ebbaf2175afe6505b4f0383ce68d
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 0ee133fe1b936e50a589f4246460469f7cca2368e63fe0664da68bea0064a60f
 ---
 
 ---
@@ -159,6 +159,8 @@ Archived certificates are excluded unless `include_archived` is set.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

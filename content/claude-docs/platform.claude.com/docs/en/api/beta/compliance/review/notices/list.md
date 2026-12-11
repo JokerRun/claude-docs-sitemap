@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance/review/notices/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 4938b8fa333b1a3cdb77198ea2675d2893d9f15852588c1945190c2c89fb1c67
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: b6d8af15a624bf9e7a11e6a2e132d70099694aadad57382fa32016fef40111ce
 ---
 
 ---
@@ -183,6 +183,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/interactive-mode
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: fa9132775c12d0954758356c1d5da6ce699eb8f3bc7839a827bc69af360b7703
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: e27857bd9d55e10df7b9d5147681c23af513eea22776d00df01a7e72b620c9f7
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

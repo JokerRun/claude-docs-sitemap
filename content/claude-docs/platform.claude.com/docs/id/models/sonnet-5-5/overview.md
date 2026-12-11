@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/sonnet-5-5/overview
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: f469446956c7804a414f3bacd2db3e91cbb3c831815cfbb9b916e1e35836741b
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: f9a4a5a640f662d0885b38c6ff724983e5a138eea387f4354d777ac457eb3184
 ---
 
 ---
@@ -23,7 +23,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $2 / MTok
 
 ## Ikhtisar
 
-Claude Sonnet 5.5 menawarkan kombinasi terbaik antara kecepatan dan kecerdasan. Model ini dibuat untuk beban kerja coding, agen, dan enterprise sehari-hari, seperti pembuatan kode, analisis data, pembuatan konten, pemahaman visual, dan penggunaan alat agentik.
+Claude Sonnet 5.5 dibuat untuk beban kerja coding, agen, dan enterprise dengan cakupan yang jelas. Contohnya meliputi perbaikan bug, pembuatan kode yang terarah, analisis data, pembuatan konten, pemahaman visual, dan penggunaan alat agentik.
 
 ## Perbandingannya
 

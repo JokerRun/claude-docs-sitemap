@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/threads/archive
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 05c06a64122844d9a33895583c633f003ca42e8efd147dd3a4ea04a698503700
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 7a9609d25f5cada32760847a1b879783edf7fcc3fb4f9268bc92bdb123b46cfd
 ---
 
 ---
@@ -135,6 +135,8 @@ Archive Session Thread
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

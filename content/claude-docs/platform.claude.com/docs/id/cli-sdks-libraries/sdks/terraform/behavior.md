@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 4e5fc5f29b04a5846743775f74040bbde98b7593fd9337e260ad3b12001fccd2
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 43b87e3c94744f7a005a8d471c229512dd0a9c44f0781d18dc850a7126a57d22
 ---
 
 ---
@@ -61,7 +61,9 @@ Workspace tempat kredensial bertindak bergantung pada jenisnya dan [scope OAuth]
 | Token federasi atau login yang satu-satunya cakupannya adalah `org:admin` | Tidak ada. |
 | Kunci Admin API | Tidak ada. |
 
-Dua baris terakhir adalah kredensial tingkat organisasi. Blok yang menggunakan salah satunya tidak dapat menetapkan `workspace_id`. Beberapa [kunci pribadi dan kunci akun layanan](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) memiliki cakupan organisasi, bukan satu workspace. Provider memperlakukan kunci semacam itu sebagai kredensial tingkat organisasi.
+Kredensial di dua baris terakhir adalah kredensial tingkat organisasi. Blok yang menggunakan salah satunya tidak dapat menetapkan `workspace_id`.
+
+Beberapa [kunci pribadi dan kunci akun layanan](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) memiliki cakupan organisasi, bukan satu workspace. Provider memperlakukan kunci semacam itu sebagai kredensial tingkat organisasi.
 
 Login yang hanya memiliki `org:admin` tidak terikat pada workspace. Token federasi yang hanya memiliki cakupan tersebut terikat pada satu workspace, tetapi Anda tidak dapat menyematkannya dengan `workspace_id`. Agar token semacam itu dapat mengelola [webhook organisasi](https://platform.claude.com/docs/id/manage-claude/organization-webhooks#before-you-begin), workspace tersebut harus merupakan [workspace default](https://platform.claude.com/docs/id/manage-claude/workspaces#how-workspaces-work) organisasi Anda. Baris pertama tabel menjelaskan bagaimana token federasi mendapatkan workspace-nya.
 

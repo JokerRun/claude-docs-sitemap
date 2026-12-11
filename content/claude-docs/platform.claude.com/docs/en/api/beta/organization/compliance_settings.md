@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/compliance_settings
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 185db6c50e0f0064f284de84e91859e80edcc6641370126980868cc3e93174ff
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 2571f49179fa07154f8075bb06da474bb3b97311821735bb2e41a270161a63b5
 ---
 
 ---
@@ -134,6 +134,8 @@ organization reads the state inherited from the parent's configuration.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -371,6 +373,8 @@ has a feature that requires it. The error message says which feature.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

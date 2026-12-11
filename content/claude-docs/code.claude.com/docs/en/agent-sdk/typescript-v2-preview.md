@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/typescript-v2-preview
-fetched_at: 2026-10-24T02:19:09.817678Z
-sha256: 85c0e2f72d5e22d75c0d5e93e66f1262306de4b835fdaaab6ea6f667d9b15d82
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 4325b24b3547b65c9f6a9ed7778da19430a467081edf9332fde38b7ddd01b007
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

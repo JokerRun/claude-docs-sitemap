@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/connectors/rbac_roles/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 61a78ef643e59f53c0fc61c5ad895d564a02094dfcc283e41356d75903832e3b
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: b558d58453ac69a948083c31ff191de94a68890609f82f70fb05fd3001972619
 ---
 
 ---
@@ -162,6 +162,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

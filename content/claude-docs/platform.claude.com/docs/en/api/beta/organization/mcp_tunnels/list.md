@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: d4aea16bad86c70ca67818e94af09eda5cabdac2dad8ed7b638f60221033d271
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: ab75bf9a7918e35a556df314bd4d85af9b4ad63299e1ea22acd4e294cc6c3056
 ---
 
 ---
@@ -160,6 +160,8 @@ archived tunnels are excluded unless `include_archived` is set.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

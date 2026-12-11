@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 22cdbd7a0d26746977ef58966c25d67e03986495af4ec6363ada9d9523233352
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 383e3bbc6760536b68f5c8efe3ae5601f6be14dc34985c30bbc4d730e3508649
 ---
 
 ---
@@ -133,6 +133,8 @@ Get Session
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

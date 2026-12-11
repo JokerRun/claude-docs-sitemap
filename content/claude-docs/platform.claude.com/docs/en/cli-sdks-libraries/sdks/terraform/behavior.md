@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 4309ff0d2dfbffd41d0f8e07817bb251b77a2026e151468048abf9d385eb31b4
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: d6c4236c97d0446572b6587136ab305fedb563f54cc95f1356e6c6ac684d7b8c
 ---
 
 ---
@@ -61,7 +61,9 @@ Which workspace a credential acts in depends on its type and its [OAuth scopes](
 | Federation or login token whose only scope is `org:admin` | None. |
 | Admin API key | None. |
 
-The last two rows are organization-level credentials. A block that uses one can’t set `workspace_id`. Some [personal keys and service account keys](https://platform.claude.com/docs/en/manage-claude/api-keys#key-types) are scoped to the organization, not to one workspace. The provider treats such a key as an organization-level credential.
+The credentials in the last two rows are organization-level. A block that uses one can’t set `workspace_id`.
+
+Some [personal keys and service account keys](https://platform.claude.com/docs/en/manage-claude/api-keys#key-types) are scoped to the organization, not to one workspace. The provider treats such a key as an organization-level credential.
 
 A login with only `org:admin` isn’t tied to a workspace. A federation token with only that scope is tied to one, but you can’t pin it with `workspace_id`. For such a token to manage [organization webhooks](https://platform.claude.com/docs/en/manage-claude/organization-webhooks#before-you-begin), that workspace must be your organization’s [default workspace](https://platform.claude.com/docs/en/manage-claude/workspaces#how-workspaces-work). The table’s first row says how a federation token gets its workspace.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 5b6df4fd9d70c1b6b93da991663d7f1c0e3f657815e2a58129cbe1b3e9a27a3c
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: e366f8f139d28ecce8caf684bb938a3bb4c1f6be34dd0fedd8afcfa71ab24abb
 ---
 
 ---
@@ -133,6 +133,8 @@ Get one External Storage in the organization.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

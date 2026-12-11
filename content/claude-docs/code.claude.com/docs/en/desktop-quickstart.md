@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/desktop-quickstart
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: b2a09012ed358ac90b36b6b4a9c880b40f0cf71cd949680d594c0f37023afdb8
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: e771040cf1fca3d7119119e9fbad9e1ff5a0e2088387c6f9f464f475596adc72
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index
@@ -15,7 +23,7 @@ sha256: b2a09012ed358ac90b36b6b4a9c880b40f0cf71cd949680d594c0f37023afdb8
 
 The desktop app gives you Claude Code with a graphical interface. You can ask Claude to work on the code in a folder on your computer, then review the changes yourself, without using a terminal.
 
-Claude Code is in the **Code** tab at the top of the app's sidebar. This page walks through installing the app and starting your first session there. Claude Code requires a [Pro, Max, Ultra, Team, or Enterprise subscription](https://claude.com/pricing?utm_source=claude_code\&utm_medium=docs\&utm_content=desktop_quickstart_pricing).
+Claude Code is in the **Code** tab at the top of the app's sidebar. This page walks through installing the app and starting your first session there. You need a [Pro, Max, Ultra, Team, or Enterprise subscription](https://claude.com/pricing?utm_source=claude_code\&utm_medium=docs\&utm_content=desktop_quickstart_pricing) to follow along.
 
 > [card] [Download for macOS](https://claude.ai/claude-code/desktop-download?platform=mac\&utm_source=claude_code\&utm_medium=docs)
 >
@@ -37,6 +45,7 @@ To install on Windows 10 with an ARM64 processor, download the [ARM64 installer]
 >
 > * **Already set up**: see [Use Claude Code Desktop](https://code.claude.com/docs/en/desktop.md) for everything the Code tab can do
 > * **Want `claude` in your terminal**: [install the CLI](https://code.claude.com/docs/en/quickstart.md) separately
+> * **Using an Anthropic Console API key or a third-party provider**: see [the exception for the desktop app](https://code.claude.com/docs/en/feature-availability.md#features-that-require-a-claude-subscription) in features that require a Claude subscription
 > * **Using chat or Cowork**: see the [Claude Help Center](https://support.claude.com/)
 > * **Need more on installing or deploying the desktop app**: see the [Claude Desktop support articles](https://support.claude.com/en/collections/16163169-claude-desktop)
 
@@ -88,7 +97,7 @@ Type what you want Claude to do:
 * `Add tests for the main function`
 * `Create a CLAUDE.md with instructions for this codebase`
 
-A [session](https://code.claude.com/docs/en/desktop.md#work-in-parallel-with-sessions) is a conversation with Claude about your code. Each session tracks its own context and changes.
+A [session](https://code.claude.com/docs/en/desktop.md#work-in-parallel-with-sessions) is a conversation with Claude about your code.
 
 **4. Review and accept changes**
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/archive
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 436dbb43888abcaff1f530e0411f88971e8e993b4ae7f64ad24b858335f9bb31
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 1c2e94161c575a83a937082a3f9bb38f047b85e66cf4d60b1aebb0ff3c36dcbc
 ---
 
 ---
@@ -133,6 +133,8 @@ Archive a Vault
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

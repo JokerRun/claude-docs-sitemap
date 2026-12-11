@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/threads/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: cd5bd2cc5bc304ee143c913c3cd543de1e720184dca448de622200c839e5bb99
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 13fa3d290976f5e7e6c19c7bd1824f375ffa1a04210b7d7a2d2724571448372e
 ---
 
 ---
@@ -137,6 +137,8 @@ Get Session Thread
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

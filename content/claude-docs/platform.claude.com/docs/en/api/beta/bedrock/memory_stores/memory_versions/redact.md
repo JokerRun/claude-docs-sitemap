@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/memory_versions/redact
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 9396f9672fda5a9419111b93d6cff09e4287cf347c7fda2383364de4550d0abf
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: b89b08e6bac8664a1706abff597679d0396013e8609ef3f56061102f5bb525a4
 ---
 
 ---
@@ -137,6 +137,8 @@ Redact a Memory Version
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

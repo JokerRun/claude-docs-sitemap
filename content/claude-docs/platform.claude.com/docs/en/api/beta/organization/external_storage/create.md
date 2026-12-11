@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/create
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 23cfc5e8ee9ce43ca68afa989981f26b9d73a0bf5a7e9ab8094151a8b1d5ae3e
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: feb700bea847e11a7bf3cc25c380f38ba5bed6b9179a3eca174014700d45ebe9
 ---
 
 ---
@@ -128,6 +128,8 @@ as `pending_configuration` and verified when activated.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

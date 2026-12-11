@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/archive
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: c428a8d8bf5f8dda718d768d8dc08598254451b99438643a914cda4c366cf82b
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: f912cf11d9f3aee2b549ac18abd83f864d59bb5d4ede1e5372307fbdae67caf7
 ---
 
 ---
@@ -137,6 +137,8 @@ Archive a Memory Store
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

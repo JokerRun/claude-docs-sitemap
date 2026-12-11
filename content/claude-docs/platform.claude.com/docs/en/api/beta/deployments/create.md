@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/create
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 724cc8b9fcbbbc25fddf34e66b3b7423afd78a3d994ca72b83a9ef0ef916257e
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: b9e8641944eefb14a568945c5b34abc131b9b814135c65bb7980eaec9a97dd68
 ---
 
 ---
@@ -127,6 +127,8 @@ Create Deployment
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

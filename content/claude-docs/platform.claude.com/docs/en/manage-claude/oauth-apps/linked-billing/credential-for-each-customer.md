@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/credential-for-each-customer
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: e0cdc6dfbb684d3159752f8a48fc4e80b01120a570a0346fe79232d25b398e9f
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 325b8b098f89fcaddd0fdcdd47259a9c107e9e8bb1f43af39f0a022929d8d701
 ---
 
 ---
@@ -601,7 +601,7 @@ A lost network connection, a `5xx` response, or a timeout can mean that `auth.cl
 
 1. Pause the refreshes of your other customers.
 2. Refresh one customer.
-3. Resume the rest only after that refresh succeeds or gets a `4xx` response.
+3. Resume the rest only after that refresh returns new tokens. If it gets `invalid_grant`, try another customer. After anything else, keep the rest paused and follow the table.
 
 ### Full refresh sample
 

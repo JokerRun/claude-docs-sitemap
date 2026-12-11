@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/roles
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 9c4ced0387791ff143a2194f8c28344f1229295af56ff0ad910302bbd74205a4
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: d1f69f7385595291dbcefdde353c4ad5bdaf5cbc7ad45c770a1b4e53ca44c957
 ---
 
 ---
@@ -17,13 +17,13 @@ Peran seorang anggota menentukan apakah anggota tersebut dapat melihat halaman, 
 
 Gunakan tabel di [Cara kerjanya](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/roles#how-it-works) untuk memilih peran bagi seorang anggota. Suatu peran memberikan akses ke halaman hanya jika Security posture tersedia untuk organisasi Anda. Lihat [Ketersediaan Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/overview#availability).
 
-Halaman tersebut berada di [claude.ai > Pengaturan organisasi > Security posture](https://claude.ai/admin-settings/security-center). Item sidebar-nya adalah **Security posture**, dan halaman yang dibukanya berjudul **Security Center**.
+Di claude.ai, item [Security posture](https://claude.ai/admin-settings/security-center) di bawah **Pengaturan organisasi** membuka halaman berjudul **Security Center**.
 
 ## Cara kerjanya
 
 Anda dapat mengizinkan seorang anggota melakukan atestasi di halaman tanpa mengizinkan anggota tersebut menonaktifkan halaman. Apa yang dapat dilakukan anggota di halaman bergantung pada asal akses anggota tersebut.
 
-Anda menyiapkan peran kustom di [claude.ai > Pengaturan organisasi > Roles](https://claude.ai/admin-settings/roles) dan menetapkannya ke grup di sana. Jika peran kustom di sana memiliki baris **Security posture** pada tab **Admin permissions**, baris tersebut dapat memberikan akses ke halaman kepada peran kustom. Peran kustom memberikan akses ke halaman hanya kepada anggota yang jenis perannya di halaman Anggota adalah **Kustom**. Bagi anggota dengan jenis peran lain, seperti **Pengguna** atau **Admin**, peran kustom tidak memberikan akses ke halaman.
+Anda menyiapkan peran kustom di halaman [pengaturan Roles](https://claude.ai/admin-settings/roles) di bawah **Pengaturan organisasi** di claude.ai dan menetapkannya ke grup di sana. Jika peran kustom di sana memiliki baris **Security posture** pada tab **Admin permissions**, baris tersebut dapat memberikan akses ke halaman kepada peran kustom. Peran kustom memberikan akses ke halaman hanya kepada anggota yang jenis perannya di halaman Anggota adalah **Kustom**. Bagi anggota dengan jenis peran lain, seperti **Pengguna** atau **Admin**, peran kustom tidak memberikan akses ke halaman.
 
 Baris **Security posture** tidak tersedia di organisasi yang menggunakan [paket Enterprise siap HIPAA](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans).
 

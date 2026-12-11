@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/providers
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 59ecbfdd78b8e2ed47ddc9a50888fb235ca3ff07c6a50283e0f8c9b640d03cce
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 06506f97c53cc307fdf4c2f4f86f5d0a554e5fe15d174ef413bbbc1b608cfa1b
 ---
 
 ---
@@ -139,6 +139,8 @@ Your organization must have proved that it owns the project.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -771,6 +773,8 @@ Your organization must have proved that it owns the project. Only one organizati
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

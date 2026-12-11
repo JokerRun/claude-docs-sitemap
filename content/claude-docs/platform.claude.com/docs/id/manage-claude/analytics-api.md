@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/analytics-api
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 9a74e5d97cc35601f3080d9de357e2a854e2606c31657f57da7bbfbc78798f25
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 7df2ffe62ca28f5c319b866625674657559bd7dee6c512b99f3f713f18dd557d
 ---
 
 ---
@@ -23,7 +23,7 @@ Kedua API tersebut menggunakan jenis kunci yang berbeda, yang dibuat di tempat b
 | API | Jenis kunci | Dibuat di | Siapa yang dapat membuatnya | Cakupan |
 | ----- | ----- | ----- | ----- | ----- |
 | **Claude Code Analytics API** | Kunci Admin API Console | Halaman [Kunci admin](https://platform.claude.com/keys/admin-keys) di Claude Console | Admin organisasi | Metrik Claude Code harian untuk setiap pengguna: sesi, baris kode, commit, pull request, penerimaan alat, dan estimasi biaya per model |
-| **Claude Enterprise Analytics API** | Kunci Analytics API | Halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**) | Pemilik utama | Keterlibatan dan adopsi di seluruh organisasi (aktivitas pengguna, ringkasan pengguna aktif, penggunaan proyek, skill, dan konektor), ditambah laporan biaya dan penggunaan |
+| **Claude Enterprise Analytics API** | Kunci Analytics API | Halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**API** di bawah **Pengaturan organisasi**) | Pemilik utama | Keterlibatan dan adopsi di seluruh organisasi (aktivitas pengguna, ringkasan pengguna aktif, penggunaan proyek, skill, dan konektor), ditambah laporan biaya dan penggunaan |
 
 Kedua jenis kunci tersebut berbeda dalam hal apa yang dapat dipanggilnya:
 
@@ -70,7 +70,7 @@ Claude Enterprise Analytics API tersedia untuk organisasi Claude Enterprise. Dat
   </Step>
 
   <Step title="Aktifkan Analytics API dan buat kunci">
-    Buka halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**Pengaturan organisasi** > **API**) dan aktifkan toggle **Analytics API**. Kemudian, di bagian **Kunci**, klik **Buat kunci**, beri nama kunci, pilih scope `read:analytics`, lalu klik **Buat**. Salin secret yang ditampilkan dan simpan di pengelola secret Anda.
+    Buka halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**API** di bawah **Pengaturan organisasi**) dan aktifkan toggle **Analytics API**. Kemudian, di bagian **Kunci**, klik **Buat kunci**, beri nama kunci, pilih scope `read:analytics`, lalu klik **Buat**. Salin secret yang ditampilkan dan simpan di pengelola secret Anda.
   </Step>
 
   <Step title="Panggil API">

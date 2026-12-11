@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: b3cb333c2569ac4eecc8b54cc926745def7e7554383b5c5e49a57186a0200166
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 40ece54daeab0e6bf3aa1f5963c022dfc7961391243cb9f536411488d8998a6b
 ---
 
 ---
@@ -135,6 +135,8 @@ Fetches a tunnel by ID.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

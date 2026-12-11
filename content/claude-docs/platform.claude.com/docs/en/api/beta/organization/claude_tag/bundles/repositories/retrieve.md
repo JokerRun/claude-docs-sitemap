@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/repositories/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 9a6a3329291f79eaaf8408eea3df9d0b158708b6a2b5da7e026f14cb266114b6
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: d953f1f157bd18a1b77fe16b16d1389aba7dce9d05a0859ea31e6847253a6c1f
 ---
 
 ---
@@ -133,6 +133,8 @@ Get the GitHub repositories a Bundle grants Claude read and write access to, by 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 5fbcc69c4adb48cd9527db2bc2b30e5abd88b1b17ff544937a86538178e48e1d
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 2d640d5bb07528168385783191882fbf7986f1287d0e1b630485ffee7c8c6b12
 ---
 
 ---
@@ -145,6 +145,8 @@ List the versions of the eligibility list that `policy` names, newest first. To 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

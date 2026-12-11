@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 58cea39dc1f082c38071531ad3a66a4ca9df0d0fdfc2bb96982d95f4dc1388fb
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: cd0b04f8889eb38d7a952ba18578ca00bcb34939b1a22acbd142e3fd43fd39e6
 ---
 
 ---
@@ -140,6 +140,8 @@ interactive credential (a user OAuth token or a Console session).
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

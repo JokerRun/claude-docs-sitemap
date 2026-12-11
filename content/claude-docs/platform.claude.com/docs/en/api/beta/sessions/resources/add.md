@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/resources/add
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: e00c5590b6532c11dccf7c2d9b035c598fed1b8a4a25fe566ed4d41e86ce45f5
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 25a21708e23c0b5fcd09452e0a47d70eb00faa84e05e82a231484290bdcbcea4
 ---
 
 ---
@@ -131,6 +131,8 @@ Add Session Resource
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

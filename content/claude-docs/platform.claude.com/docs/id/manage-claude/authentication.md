@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/authentication
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: f1e7d210b00abf44745c768783ecba8b97961642eca5d150c097e7e6f9427575
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: bc1af9e0e4a40ebca55f2ea8d8c399be29aa1671e9c7264ad03576639920c794
 ---
 
 ---
@@ -76,7 +76,7 @@ Di komputer Anda sendiri, Anda dapat masuk dengan CLI `ant` alih-alih membuat ku
         Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
         ```bash
-        VERSION=2.18.0
+        VERSION=2.19.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -90,7 +90,7 @@ Di komputer Anda sendiri, Anda dapat masuk dengan CLI `ant` alih-alih membuat ku
       </Tab>
 
       <Tab title="go install">
-        Anda juga dapat menginstal CLI dari kode sumber menggunakan `go install`, yang memerlukan Go 1.26.10 atau yang lebih baru.
+        Anda juga dapat menginstal CLI dari kode sumber menggunakan `go install`, yang memerlukan Go 1.26.11 atau yang lebih baru.
 
         ```bash
         go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest

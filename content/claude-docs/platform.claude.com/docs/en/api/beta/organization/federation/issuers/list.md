@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/issuers/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: e910febf777b662672181b56994af02dd1cd46208e486dd1c9b794df370fc9b5
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: c633017606cfb796705d82fe530672bb9094169d20cc458d1ebe42cc7a71503f
 ---
 
 ---
@@ -149,6 +149,8 @@ Archived issuers are excluded unless `include_archived=true`.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

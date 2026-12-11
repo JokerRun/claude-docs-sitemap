@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/memory_versions
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: c6f37110e3a9a9f69939ca4dfcd5bc306e9acf4026eec6066879941087fe18ee
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 346a4a4e9dfb0b4889ff769719691aedaea8ccb2fff02fa14aa155effa4d1fdb
 ---
 
 ---
@@ -209,6 +209,8 @@ List Memory Versions
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -595,6 +597,8 @@ Retrieve a Memory Version
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -954,6 +958,8 @@ Redact a Memory Version
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

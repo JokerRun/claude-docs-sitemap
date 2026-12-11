@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/unpause
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: ea8b7966260b73948ea7a82cdcc1978fcc0479a6f27cbc4d23a3bf7e2c62f51d
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 163f65020eae336d6966f4f6ddcdc986bdab7a5693f223f51b2fdc038f29b2a3
 ---
 
 ---
@@ -133,6 +133,8 @@ Unpause Deployment
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/hipaa-setup
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 62bbeb1328e60c61dd28dc28d81900c8d59583ff7f1606d585173fcef5ca42b0
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 06a3465c9b0f80101889834d97563f38b3eb80cc579598501909c7895cfa744b
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 4fccbb04da3265844a571483c7400f8643a2056b537c0900316b400ebfa2b1a3
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: bc0d3f851e8a4b9ed0a7594facd32c2956a1f6ed3aab1cd5c351310d8cbfe0ad
 ---
 
 ---
@@ -146,6 +146,8 @@ rejected.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/ship-command-troubleshooting
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 06cb0b00f5749df72b024aefe8f7ecac3f4506a30e374a9d52ab233cbd0f7caa
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 1ff5b660ee48c0520592d04d7446112eeb856db65cf405999e7934917faa10e1
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

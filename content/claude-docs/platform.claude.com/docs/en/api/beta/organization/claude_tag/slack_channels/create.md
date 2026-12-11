@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/create
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: cb494d31bf38789b572dab4438a6f801d1dea6017a239177393dbfb030174e4d
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: ce0f8366fe0e341c5935a31b989576c7ceb4909584d191f422436e49648fa967
 ---
 
 ---
@@ -127,6 +127,8 @@ Set a Slack channel up for Claude Tag and return it with its identifier. If the 
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

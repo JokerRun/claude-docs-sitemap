@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/release-notes/overview
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 03186c35133936ae70a2dbf0888d1968a50b9cd515b77f2613f5873b48568892
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: d02a6d018ecb00e7bdbe68b504f0a018ddd8ae63486e389e8e9bef0e4c0afccb
 ---
 
 ---
@@ -19,6 +19,11 @@ Catatan rilis Claude Platform mencantumkan perubahan pada Claude API, SDK klien,
   Untuk pembaruan Claude Code, lihat [CHANGELOG.md lengkap](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) di repositori `claude-code`.
 </Tip>
 
+### 10 Desember 2026
+
+* Anda kini dapat menggunakan Admin API untuk mengelola “project tags” (tag proyek) yang mengklasifikasikan penggunaan dan biaya organisasi Claude Enterprise Anda. Cantumkan “tag keys” (kunci tag) Anda, tambahkan nilai ke daftar milik suatu kunci tag, dan atur tag pada proyek claude.ai dari sistem Anda sendiri. Admin API untuk tag proyek masih dalam tahap beta. Lihat [Mengklasifikasikan penggunaan dan biaya Claude Enterprise dengan tag proyek](https://platform.claude.com/docs/id/manage-claude/project-tags).
+* API memancarkan span [`anthropic.messages.create`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-messages-create-in-a-message-batch) untuk permintaan dalam [Message Batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing) saat memprosesnya. Batch yang besar dapat mengirim banyak span. Dengan Full content, span ini menyertakan prompt dan balasan dari permintaan tersebut. Untuk menonaktifkan span ini untuk suatu batch, kirim permintaan pembuatannya dengan header `traceparent` yang flag sampled-nya dinonaktifkan.
+
 ### 9 Desember 2026
 
 * Kami telah menambahkan “permission policies” (kebijakan izin) ke alat kustom di Claude Managed Agents. Gunakan `auto` agar server memeriksa setiap panggilan, atau `always_ask` untuk menyetujui setiap panggilan sendiri. Di aplikasi Anda, jalankan hanya panggilan yang diizinkan. Respons API kini menampilkan `always_allow` pada alat kustom yang tidak memiliki kebijakan, jadi [perbarui `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart#installation) sebelum `ant apply` Anda berikutnya. Lihat [Alat kustom](https://platform.claude.com/docs/id/managed-agents/permission-policies#custom-tools).
@@ -28,7 +33,7 @@ Catatan rilis Claude Platform mencantumkan perubahan pada Claude API, SDK klien,
 * [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) Compliance API kini menampilkan “sensitivity labels” (label sensitivitas) Microsoft Purview (label MIP) dari file yang diunggah anggota ke chat atau proyek. Endpoint metadata file dan pesan chat juga dapat mengembalikan label dari file dalam chat. Label tersedia dalam versi beta untuk organisasi Claude Enterprise. Lihat [Label sensitivitas Microsoft Purview (label MIP)](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#sensitivity-labels).
 * Kami telah meluncurkan “async tools” (alat asinkron) dalam versi beta untuk Claude Managed Agents. Dengan alat asinkron, agen dapat terus bekerja dan merespons pesan Anda saat panggilan alatnya berjalan. Untuk mengaktifkannya, atur `async_tools` ke `{"type": "enabled"}` saat Anda membuat sesi. Alat asinkron mengubah cara klien Anda menjawab panggilan alat, jadi bacalah [Alat asinkron di Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/async-tools) terlebih dahulu.
 * Kunci API dari Claude Console, termasuk kunci Admin API, kini hanya dapat melihat dan menguji tujuan telemetri. Untuk menambahkan, mengubah, menonaktifkan, atau menghapus tujuan telemetri, gunakan Console, masuk ke CLI `ant` sebagai admin, atau gunakan token `org:admin` milik akun layanan. Saat menggunakan proses masuk atau token, biarkan `ANTHROPIC_API_KEY` tidak disetel. Lihat [Admin API dan CLI](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#admin-api-and-cli).
-* Security posture telah keluar dari beta untuk organisasi Claude Enterprise. Lihat [Security posture di Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/overview).
+* Security center telah keluar dari beta untuk organisasi Claude Enterprise. Lihat [Security posture di Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/overview).
 * Anda kini dapat [menjeda agen](https://platform.claude.com/docs/id/managed-agents/self-hosted/pause-an-agent) di Claude Managed Agents yang di-host sendiri. Satu permintaan menginterupsi sesi agen yang sedang berjalan dan menolak pekerjaan baru hingga Anda melanjutkan agen tersebut. Sebagian pekerjaan dapat tetap berlanjut selama jeda.
 * Kami telah menambahkan [workload authorization grant](https://platform.claude.com/docs/id/managed-agents/self-hosted/workload-authorization-grants) dalam versi beta ke Claude Managed Agents yang di-host sendiri, sebagai bagian dari identitas agen. Server Anda dapat memperoleh token akses OAuth untuk setiap agen, sebagai pengganti token yang Anda berikan. Agen kemudian dapat memanggil server MCP yang dilindungi oleh server otorisasi.
 

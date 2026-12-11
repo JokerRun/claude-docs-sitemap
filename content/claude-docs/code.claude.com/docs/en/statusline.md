@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/statusline
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 644a3d97e576706a8c78b999fb258b5fcb68fd971fae790fe13351a3c061f464
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 38a4cddd20897937fd4a5c96f192b04d537c8f8dec441a52e729b177de75c919
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

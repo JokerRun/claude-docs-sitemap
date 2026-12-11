@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance/review/items/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 03fbc88a5f68539b618a04eb697fa5bd284cc520d40169eb3b386e7cb9ec84eb
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: d2390fb4a07e1fc3d1338cecbfffbb8c3eea78d4ae9f32dbbe59088916650432
 ---
 
 ---
@@ -139,6 +139,8 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -4321,13 +4323,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
           "service_tier": "standard",
           "speed": "standard"
         },
-        "input_transformations": [
-          {
-            "path": "path",
-            "reason": "model_binding_mismatch",
-            "type": "thinking_dropped"
-          }
-        ]
+        "input_transformations": []
       },
       "type": "create_message"
     },

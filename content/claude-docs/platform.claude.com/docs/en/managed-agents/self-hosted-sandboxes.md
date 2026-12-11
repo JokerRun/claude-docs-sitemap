@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: a264a2afda09f3c533435c37e67bf33666dc0fabaa3849026c0d3931027f4616
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 919d6f47b677c81049659327dc8b8e8d3a612ae82d1804efee424791df0ff350
 ---
 
 ---
@@ -238,7 +238,7 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
         For Linux environments, download the release binary directly.
 
         ```bash
-        VERSION=2.18.0
+        VERSION=2.19.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -252,7 +252,7 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
       </Tab>
 
       <Tab title="go install">
-        You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+        You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
         ```bash
         go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest

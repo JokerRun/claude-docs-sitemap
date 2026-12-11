@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/stop
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 6aca5ffa180fef5f26813489aae7d74ffa8c38a2851b9406abc14637abcf7984
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 07c9236d58a27bf9dd2aeec8707d0ad980f47d119ebc49d53c9cd73760031308
 ---
 
 ---
@@ -133,6 +133,8 @@ Stop a work item, initiating graceful or forced shutdown.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

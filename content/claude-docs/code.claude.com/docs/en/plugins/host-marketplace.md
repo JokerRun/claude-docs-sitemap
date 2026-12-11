@@ -1,8 +1,16 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/host-marketplace
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 74e7072e49d56e2edcb4ee758dccdaea48b05752d23c8f44f9af6d9934986c8e
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: dfcc1205ea6988a6eed65d6c8508378a2661e74f109e7f19b814565db97366c0
+---
+
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
 ---
 
 > ## Documentation Index

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/spend_limits
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 3e2edf203946c3b7baf2660338d2d6394b7abf1cbbaf8bd670e675c5722b79d2
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: 4ecabce1776de1665403d6262d83a587bf5bd81469bdb1f9e4a2e4704997f67a
 ---
 
 ---
@@ -137,6 +137,8 @@ Anthropic account team.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -824,6 +826,8 @@ come in a fixed order that is not creation order.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 

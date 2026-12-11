@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/update
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 09b5c4f69ae9263f7631560f96d88d586d3a32ebb06a87d577b71d31b8153756
+fetched_at: 2026-12-11T02:15:53.901275Z
+sha256: dd651d628d81529e8d529645da0a5f14421f7290474dc4ccca7edd6eeb4d6ff0
 ---
 
 ---
@@ -133,6 +133,8 @@ Rename External Storage or clear its name, in any status.
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
