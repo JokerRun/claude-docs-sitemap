@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-content-data
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 0a50ad2ebaf8a3c0c382ef295a596c8df9d667fc9435dba1ee92cdc08a7b42c0
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 679e71852c429417e8623bc061ff5ca6a4a89a48702576eacfb548d0c87eed75
 ---
 
 ---
@@ -354,20 +354,20 @@ Proyek dalam pengalaman Projects baru berbeda dari proyek klasik sebagai berikut
 * **Percakapan:** Proyek ini memuat sesi jarak jauh, bukan chat. `chats_count`-nya menghitung sesi tersebut, hingga 5.000. Untuk mengambilnya, lihat [Mencantumkan sesi proyek](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#list-a-projects-sessions).
 * **File:** Setiap kali file disimpan, file tersebut mendapatkan ID baru, dan ID sebelumnya kemudian mengembalikan 404. 404 tersebut tidak berarti file telah hilang. Untuk mendapatkan ID saat ini, panggil [Mencantumkan lampiran proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/attachments/list) lagi.
 * **Proyek yang dihapus:** Ketika pengguna menghapus proyek dalam pengalaman Projects baru, API berhenti mengembalikan proyek tersebut beserta file-filenya, dan sesi-sesinya ikut terhapus bersamanya. Lihat [Retensi dan penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retention-and-deletion). Proyek klasik yang dihapus pengguna tetap tercantum, dengan `deleted_at` terisi.
-* **Permintaan penghapusan:** [Menghapus proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/delete) dan [Menghapus file](https://platform.claude.com/docs/id/api/compliance/apps/chats/files/delete) tidak dapat menghapus proyek dalam pengalaman Projects baru atau file-filenya. Lihat [Penghapusan tidak dijalankan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#delete-not-run).
+* **Permintaan penghapusan:** Lihat [Menghapus proyek atau file dalam pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
 
 ## Menghapus konten
 
 <Warning>
-  Setiap penghapusan yang berhasil bersifat permanen dan langsung. Tidak ada jendela pemulihan. Penghapusan tidak selalu menghapus semua konten terkait. Lihat [Konten yang tersisa setelah penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#content-that-remains-after-a-delete).
+  Setiap penghapusan yang berhasil bersifat permanen. Tidak ada jendela pemulihan. Penghapusan tidak selalu menghapus semua konten terkait. Lihat [Konten yang tersisa setelah penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#content-that-remains-after-a-delete).
 </Warning>
 
-Compliance API mengekspos endpoint hard-delete untuk chat, file, dokumen proyek, dan seluruh proyek. Chat yang di-hard-delete tidak dapat dipulihkan, dan tidak lagi muncul di respons daftar setelahnya. Endpoint ini tidak dapat menghapus proyek dalam [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience) atau file-filenya.
+Compliance API memiliki endpoint penghapusan untuk chat, file, dokumen proyek, dan seluruh proyek. Chat yang dihapus dengan Menghapus chat tidak dapat dipulihkan, dan tidak lagi muncul di respons daftar setelahnya.
 
 * [Menghapus chat](https://platform.claude.com/docs/id/api/compliance/apps/chats/delete): juga menghapus pesan chat dan file apa pun yang dilampirkan ke pesan tersebut.
 * [Menghapus file](https://platform.claude.com/docs/id/api/compliance/apps/chats/files/delete): menangani file chat maupun file proyek.
 * [Menghapus dokumen proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/documents/delete): menghapus satu dokumen proyek berdasarkan ID.
-* [Menghapus proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/delete): lihat [Melepaskan chat sebelum menghapus proyek](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#detach-chats-before-deleting-a-project).
+* [Menghapus proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/delete): untuk proyek klasik, lihat [Melepaskan chat sebelum menghapus proyek](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#detach-chats-before-deleting-a-project). Untuk proyek dalam pengalaman Projects baru, lihat [Menghapus proyek atau file dalam pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
 
 Untuk chat dalam pengalaman Claude terpadu, [Menghapus chat](https://platform.claude.com/docs/id/api/compliance/apps/chats/delete) juga menghapus sesi di cloud yang dimulai untuk chat tersebut. Ini tidak menghapus sesi yang dimulai oleh sesi-sesi tersebut.
 
@@ -377,7 +377,7 @@ Permintaan berikut menghapus satu chat. Pola yang sama berlaku untuk endpoint pe
 
 ```bash cURL
 # PERINGATAN: Operasi ini menghapus chat secara PERMANEN, beserta semua pesannya,
-# dan semua file terlampir. Penghapusan bersifat langsung dan tidak dapat dibatalkan. Ini
+# dan semua file terlampir. Penghapusan tidak dapat dibatalkan. Ini
 # memerlukan scope `delete:compliance_user_data`, yang diberikan terpisah
 # dari `read:compliance_user_data` saat Compliance Access Key dibuat.
 # Pastikan Anda memiliki otorisasi eksplisit sebelum menjalankan ini.
@@ -405,7 +405,8 @@ Beberapa konten dapat tetap tersisa setelah penghapusan:
 * **Artifact kode:** Menghapus chat tidak menghapus artifact kode yang dibuat Claude di dalamnya. Hapus artifact tersebut dengan [Menghapus artifact kode](https://platform.claude.com/docs/id/api/compliance/apps/code/artifacts/delete).
 * **Salinan file di cloud:** [Menghapus file](https://platform.claude.com/docs/id/api/compliance/apps/chats/files/delete) tidak menghapus salinan file di sesi chat di cloud. Menghapus chat akan menghapus sesi yang dimulai untuk chat tersebut, tetapi tidak menghapus sesi yang dimulai oleh sesi-sesi tersebut.
 * **Salinan file untuk eksekusi kode:** Untuk file yang diunggah ke chat dengan eksekusi kode aktif, [Menghapus file](https://platform.claude.com/docs/id/api/compliance/apps/chats/files/delete) tidak menghapus salinan yang disimpan chat untuk menjalankan kode. Untuk menghapus salinan tersebut, hapus setiap chat yang menggunakan file tersebut.
-* **Tugas terjadwal:** [Menghapus proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/delete) tidak menghapus tugas terjadwal Cowork di dalam proyek, dan tidak ada endpoint Compliance API yang menghapusnya. Pengguna yang memiliki tugas dapat menghapusnya di claude.ai.
+* **Tugas terjadwal:** [Menghapus proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/delete) tidak menghapus tugas terjadwal Cowork di dalam proyek klasik, dan tidak ada endpoint Compliance API yang menghapusnya. Pengguna yang memiliki tugas dapat menghapusnya di claude.ai.
+* **Proyek dalam pengalaman Projects baru:** Menghapus salah satu proyek ini atau file-filenya dapat menyisakan sebagian konten. Lihat [Konten yang dapat disisakan oleh penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#content-the-delete-can-leave).
 
 Setelah chat dihapus, tidak ada endpoint yang mencantumkan file yang tersisa berdasarkan chat. Untuk menghapus file yang diberikan Claude kepada pengguna:
 
@@ -414,7 +415,7 @@ Setelah chat dihapus, tidak ada endpoint yang mencantumkan file yang tersisa ber
 
 ### Melepaskan chat sebelum menghapus proyek
 
-Proyek tidak dapat dihapus selama masih ada chat yang terlampir padanya. API mengembalikan 409 dengan body ini:
+Proyek klasik tidak dapat dihapus selama masih ada chat yang terlampir padanya. API mengembalikan 409 dengan body ini:
 
 ```json
 {
@@ -426,6 +427,82 @@ Proyek tidak dapat dihapus selama masih ada chat yang terlampir padanya. API men
 ```
 
 Untuk mengatasinya, cantumkan chat proyek dengan `GET /v1/compliance/apps/chats?user_ids[]={user_id}&project_ids[]={project_id}` (filter `project_ids[]` memerlukan setidaknya satu nilai `user_ids[]`; enumerasikan ID melalui [Mencantumkan pengguna organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#list-organization-users)), hapus masing-masing dengan `DELETE /v1/compliance/apps/chats/{claude_chat_id}` (atau pindahkan keluar dari proyek melalui claude.ai), lalu coba lagi penghapusan proyek.
+
+### Menghapus proyek atau file dalam pengalaman Projects baru
+
+Endpoint berikut menghapus proyek dalam pengalaman Projects baru atau salah satu lampirannya:
+
+* [Menghapus proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/delete) menghapus proyek beserta sesi jarak jauhnya, lampirannya, dan memori yang disimpan Claude untuknya. Sesi yang sedang berjalan akan berhenti.
+* [Menghapus file](https://platform.claude.com/docs/id/api/compliance/apps/chats/files/delete) menghapus salah satu lampiran proyek, dengan ID file saat ini. Ekspor file tersebut terlebih dahulu jika Anda harus menyimpannya.
+
+Setelah salah satu panggilan tersebut berhasil, Compliance API tidak lagi mengembalikan apa yang telah dihapusnya. Setelah itu, konten yang tersimpan dihapus. Untuk apa yang dapat tersisa, lihat [Konten yang dapat disisakan oleh penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#content-the-delete-can-leave).
+
+Untuk menghapus proyek:
+
+<Steps>
+  <Step title="Ekspor apa yang harus Anda simpan">
+    Ekspor dari sumber-sumber berikut:
+
+    * [Sesi proyek](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#list-a-projects-sessions). Daftar sesi dapat tidak menyertakan beberapa sesi lama, dan penghapusan tetap dapat menghapusnya.
+    * [Lampiran proyek](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#retrieve-projects-and-attachments).
+    * Chat milik pemilik proyek. Untuk menemukannya, panggil [Mencantumkan chat](https://platform.claude.com/docs/id/api/compliance/apps/chats/list) dengan ID pemilik di `user_ids[]` dan tanpa `project_ids[]`. Lihat [Chat yang dapat terpengaruh oleh penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#chats-the-delete-can-affect).
+  </Step>
+
+  <Step title="Hapus proyek">
+    Panggil Menghapus proyek. Jika panggilan gagal, lihat bagian yang sesuai dengan responsnya:
+
+    * **403:** [Penghapusan ditolak oleh pengaturan organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-errors#delete-refused-by-organization-settings)
+    * **409:** [Sesi yang memblokir penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#sessions-that-block-the-delete)
+    * **Timeout, 429, atau 5xx:** [Penghapusan sebagian dan percobaan ulang](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#partial-deletes-and-retries)
+  </Step>
+
+  <Step title="Konfirmasi penghapusan">
+    200 dari penghapusan berarti proyek telah hilang. Jika panggilan penghapusan terakhir Anda tidak mengembalikan 200, panggil [Mendapatkan detail proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/retrieve). Gunakan kunci yang memiliki scope baca dan mencakup organisasi proyek tersebut.
+
+    | Mendapatkan detail proyek mengembalikan | Artinya |
+    | ----- | ----- |
+    | Proyek | Proyek belum dihapus. |
+    | 404, jika pembacaan seperti [Mencantumkan proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/list) mengembalikan proyek tersebut tepat sebelum penghapusan | Proyek biasanya telah hilang. |
+    | 403 atau 404 lainnya | Respons tidak menunjukkan apakah proyek telah hilang. |
+  </Step>
+</Steps>
+
+#### Chat yang dapat terpengaruh oleh penghapusan
+
+Menghapus proyek dapat memengaruhi dua jenis chat. Chat ini dapat berada di proyek mana pun atau tidak berada di proyek sama sekali, dan respons penghapusan tidak menyebutkannya.
+
+* **Chat dari proyek klasik yang telah di-upgrade:** Chat ini dapat berlanjut dalam sesi di cloud. [Meng-upgrade proyek klasik](https://code.claude.com/docs/en/claude-projects#members-keep-classic-projects) memindahkan sebagian besar sesi pemilik di dalamnya ke proyek baru. Menghapus proyek dapat menghapus sebagian sesi tersebut.
+
+  Chat yang sesinya dihapus tetap ada, dan [Mendapatkan pesan chat](https://platform.claude.com/docs/id/api/compliance/apps/chats/messages/list) masih mengembalikan pesannya. Chat tersebut dapat berhenti menerima pesan baru dan kehilangan [konten yang hanya disimpan oleh sesinya](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#what-chat-messages-do-not-return). Untuk menghapusnya, gunakan [Menghapus chat](https://platform.claude.com/docs/id/api/compliance/apps/chats/delete).
+
+* **Chat yang dibuka dari sesi Cowork:** Jika pemilik proyek membuka chat dari sesi Cowork yang dihapus oleh penghapusan, chat tersebut dapat berhenti menerima pesan. Jangan mengandalkan chat semacam itu tetap ada setelah panggilan.
+
+#### Konten yang dapat disisakan oleh penghapusan
+
+Menghapus proyek dapat menyisakan konten berikut:
+
+* **Sesi jarak jauh:** Sebagian sesi jarak jauh proyek dapat tetap tersisa.
+* **Sesi dari sebelum upgrade:** Sesi dari sebelum [upgrade dari proyek klasik](https://code.claude.com/docs/en/claude-projects#members-keep-classic-projects) dapat tetap tersisa. Hingga penghapusan dilakukan, API mencantumkan sesi-sesi ini di bawah proyek baru.
+* **Tugas terjadwal:** Penghapusan mengakhiri sebagian tugas terjadwal proyek, dan tugas lainnya dapat terus berjalan. Pengguna yang memiliki tugas dapat menghapusnya di claude.ai.
+* **Artifact yang dipublikasikan dan file lokal:** Artifact yang dipublikasikan oleh sesi-sesi tersebut tetap ada. Begitu pula file yang ditinggalkan sesi-sesi tersebut di komputer pengguna atau di runner yang di-host sendiri.
+* **Unggahan:** Ketika pengguna melampirkan file ke pesan di dalam proyek, proyek menyimpan salinannya sendiri. Menghapus proyek atau salinan tersebut dapat menyisakan file yang diunggah pengguna.
+* **Chat:** Sebagian chat dapat tetap tersisa. Lihat [Chat yang dapat terpengaruh oleh penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#chats-the-delete-can-affect).
+
+#### Penghapusan sebagian dan percobaan ulang
+
+Menghapus proyek dengan banyak sesi dapat memerlukan beberapa panggilan. Respons 429, atau respons 503 tanpa kode error, dapat muncul setelah sebagian sesinya dihapus. Sesi-sesi tersebut tetap terhapus.
+
+Setelah panggilan yang tidak mengembalikan 200, gunakan baris pertama yang cocok:
+
+| Hasil | Yang harus dilakukan |
+| ----- | ----- |
+| Header `x-should-retry: false` | Jangan ulangi panggilan. |
+| Timeout atau respons 5xx | Ulangi panggilan dengan backoff. |
+| 429 | Tunggu setidaknya `retry-after` detik, lalu ulangi panggilan. Lakukan backoff jika 429 terulang. |
+
+#### Sesi yang memblokir penghapusan
+
+Menghapus proyek mengembalikan 409 Conflict dan tidak menghapus apa pun ketika proyek memiliki sesi yang memblokir penghapusan. Salah satu contohnya adalah sesi dari thread yang terhubung ke komputer pemilik. Proyek dengan lebih dari 5.000 sesi juga dapat ditolak dengan cara ini. Lihat [Proyek memiliki sesi yang tidak dapat dihapus oleh API ini](https://platform.claude.com/docs/id/manage-claude/compliance-errors#project-has-sessions-this-api-cannot-delete).
 
 ## Langkah selanjutnya
 

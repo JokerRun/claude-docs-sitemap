@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/messages/create
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: ada286f719d4a6f31a63ca3c298dff4c55eb1d33e08bf1e1c9cdfce5dd734c3b
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 83cda58f8d43a46f2029b1a4992cdf82052d88a48a8c5d5cd6b81e8c405109dd
 ---
 
 ---
@@ -1871,7 +1871,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
           Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-      - `javascript_exec: optional BrowserJavascriptExecConfig or null`
+      - `javascript_exec: optional BrowserJavaScriptExecConfig or null`
 
         `javascript_exec`'s config overrides.
 
@@ -3026,7 +3026,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
       Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources.
 
-  - `ToolSearchToolBm25_20251119 object`
+  - `ToolSearchToolBM25_20251119 object`
 
     - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 

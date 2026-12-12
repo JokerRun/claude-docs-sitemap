@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/troubleshooting
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 287a9372aa0d8bc34c136c6a2ff99c5a1c6eaebb6c395a14b1c7b1162c407549
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 52e0702f10142c6a44011166ae56ee339a5bd39b2cb0e4e37731809396f114a3
 ---
 
 ---
@@ -150,7 +150,9 @@ To get the text without OSC 52:
 
 ### Search and discovery issues
 
-If the Search tool, `@file` mentions, custom agents, or custom skills aren't finding files, the bundled `ripgrep` binary may not run on your system. Install your platform's `ripgrep` package and tell Claude Code to use it instead:
+If the Search tool or `@file` mentions aren't finding files, the bundled `ripgrep` binary may not run on your system.
+
+Install your platform's `ripgrep` package and tell Claude Code to use it instead:
 
 > [tab] macOS
 >

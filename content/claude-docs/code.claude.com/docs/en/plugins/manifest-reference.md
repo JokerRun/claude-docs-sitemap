@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/manifest-reference
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: d23e5643601753fc115fb669a1d03b59e05f8ad16419a7ea65295ddb7df2dcb8
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 35c2c5c58c78680d908c7d6fcded41bebb92e51e171de5317a3409309ffe8450
 ---
 
 ---
@@ -451,7 +451,7 @@ Each value is a strict object with these fields. An unknown key fails validation
 | `default` | No | Value used when the user provides nothing: a string, number, boolean, or array of strings |
 | `options` | No | For `string`, the values the field accepts, shown as a picker in `/config`. See [Limit a field to fixed options](#limit-a-field-to-fixed-options). Requires Claude Code v2.1.271 or later |
 | `multiple` | No | For `string`, allows an array of strings |
-| `sensitive` | No | If `true`, masks input and stores the value in secure storage instead of `settings.json` |
+| `sensitive` | No | If `true`, masks input and stores the value in [Claude Code's credential store](https://code.claude.com/docs/en/settings-reference.md#pluginconfigs) instead of `settings.json` |
 | `min` / `max` | No | Bounds for `number` |
 
 Each option of each enabled plugin also appears as a row in the `/config` panel, except `sensitive` options and `multiple` lists. The `/config` rows require Claude Code v2.1.269 or later.
@@ -502,7 +502,7 @@ If you declare `options` on any field, users on Claude Code versions before v2.1
 
 ### Where values are stored
 
-Non-sensitive values are saved under [`pluginConfigs`](https://code.claude.com/docs/en/settings-reference#pluginconfigs) in the user's `settings.json`. Sensitive values go to the platform's secure credential store instead. The [settings page](https://code.claude.com/docs/en/settings-reference.md#pluginconfigs) lists which settings files `pluginConfigs` is read from.
+Non-sensitive values are saved under [`pluginConfigs`](https://code.claude.com/docs/en/settings-reference#pluginconfigs) in the user's `settings.json`. Sensitive values go to [Claude Code's credential store](https://code.claude.com/docs/en/settings-reference.md#pluginconfigs) instead.
 
 ### Reference a saved value
 

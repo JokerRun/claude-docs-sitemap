@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: eb08180ac5dfb94259075f5539cd55c481d3a9944e978af266f7b8a53fafee29
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: ca1990d4f8cabc5657291dbf3573adb0832cc0ecd6d27d1793054b5bf1f50580
 ---
 
 ---
@@ -318,7 +318,7 @@ Create Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -1300,7 +1300,7 @@ Create Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -2400,7 +2400,7 @@ List Agents
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -3470,7 +3470,7 @@ Get Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -4551,7 +4551,7 @@ Update Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -5489,7 +5489,7 @@ Update Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -6548,7 +6548,7 @@ Archive Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -7436,7 +7436,7 @@ curl https://api.anthropic.com/v1/agents/$AGENT_ID/archive \
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -10218,9 +10218,9 @@ curl https://api.anthropic.com/v1/agents/$AGENT_ID/archive \
 
   - `type: "medium"`
 
-### Beta Managed Agents Effort Xhigh
+### Beta Managed Agents Effort XHigh
 
-- `BetaManagedAgentsEffortXhigh object`
+- `BetaManagedAgentsEffortXHigh object`
 
   Extra-high effort. Not all models accept this level.
 
@@ -10866,7 +10866,7 @@ curl https://api.anthropic.com/v1/agents/$AGENT_ID/archive \
 
       - `type: "high"`
 
-    - `BetaManagedAgentsEffortXhigh object`
+    - `BetaManagedAgentsEffortXHigh object`
 
       Extra-high effort. Not all models accept this level.
 
@@ -11010,7 +11010,7 @@ curl https://api.anthropic.com/v1/agents/$AGENT_ID/archive \
 
       - `type: "high"`
 
-    - `BetaManagedAgentsEffortXhigh object`
+    - `BetaManagedAgentsEffortXHigh object`
 
       Extra-high effort. Not all models accept this level.
 
@@ -12202,7 +12202,7 @@ curl https://api.anthropic.com/v1/agents/$AGENT_ID/archive \
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -14072,7 +14072,7 @@ List Agent Versions
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 

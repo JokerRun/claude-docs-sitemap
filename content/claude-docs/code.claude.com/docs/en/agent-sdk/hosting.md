@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/hosting
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 16b041e399961ab876fea7cb1e2338ad5475dbbd38e861e7cfe8fa285f14b570
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 70541e1a89a4e7c2026a97c1a067e88835df5eed39a9214bb5adc824e2e77910
 ---
 
 ---
@@ -128,7 +128,7 @@ Example workloads include an email agent that triages and responds to incoming m
 
 The container exposes an HTTP or WebSocket endpoint and maps each active session to a long-lived query and the subprocess behind it. The calls that keep sessions open and warm differ between the SDKs:
 
-* **TypeScript**: use [`streamInput()`](https://code.claude.com/docs/en/agent-sdk/typescript#query-object) to add turns to an active session. Call [`startup()`](https://code.claude.com/docs/en/agent-sdk/typescript#startup) to pre-warm subprocesses ahead of incoming traffic. If you don't know a session's working directory until its first request arrives, pre-warm with [`prewarm()`](https://code.claude.com/docs/en/agent-sdk/typescript#prewarm) instead.
+* **TypeScript**: use [streaming input](https://code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode.md#send-more-than-one-message-to-a-session) to add turns to an active session. Call [`startup()`](https://code.claude.com/docs/en/agent-sdk/typescript#startup) to pre-warm subprocesses ahead of incoming traffic. If you don't know a session's working directory until its first request arrives, pre-warm with [`prewarm()`](https://code.claude.com/docs/en/agent-sdk/typescript#prewarm) instead.
 * **Python**: use [`ClaudeSDKClient`](https://code.claude.com/docs/en/agent-sdk/python#claudesdkclient) to hold a session open across turns.
 
 Size the container so it can hold the maximum number of concurrent sessions in memory.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/archive
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: e9e147a3adaa01067ae8c7d908374dd1157006b44a1f224544ed0c1917f5ca07
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: f92e8edf5902b36784554ed18016a32fbb44c1bb953539ae13a7ba94e156275b
 ---
 
 ---
@@ -374,7 +374,7 @@ Archive Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 

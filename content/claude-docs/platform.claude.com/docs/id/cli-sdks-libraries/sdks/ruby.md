@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/ruby
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 31b7c14cefea3f3bcfd6715bf43bff27e829da4afe2ddc8325e26fa09596e4ea
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: a67ef47d2cd737b46c898917374c2c3cb8fffee87be2e7a22adff19616994adf
 ---
 
 ---
@@ -14,7 +14,7 @@ description: Instal dan konfigurasikan Anthropic Ruby SDK dengan tipe Sorbet, he
 Library Ruby Anthropic menyediakan akses yang mudah ke Claude API dari aplikasi Ruby 3.2.0+ mana pun. Library ini dilengkapi dengan tipe dan docstring yang komprehensif dalam YARD, RBS, dan RBI. `net/http` dari library standar digunakan sebagai transport HTTP, dengan “connection pooling” (penggabungan koneksi) melalui gem `connection_pool`.
 
 <Info>
-  Untuk dokumentasi fitur API dengan contoh kode, lihat [referensi API](https://platform.claude.com/docs/id/api/overview). Halaman ini membahas fitur dan konfigurasi SDK yang khusus untuk Ruby.
+  Halaman ini membahas hal-hal yang khusus untuk Ruby SDK. Untuk menggunakan fitur Claude, seperti alat dan output terstruktur, lihat panduan di [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview). Untuk setiap metode dan parameter API, lihat [Referensi API Ruby](https://platform.claude.com/docs/id/api/ruby).
 </Info>
 
 ## Instalasi
@@ -105,11 +105,17 @@ class Calculator < Anthropic::BaseTool
   input_schema CalculatorInput
 
   def call(expr)
-    expr.lhs.public_send(expr.operator, expr.rhs)
+    case expr.operator
+    when :+ then expr.lhs + expr.rhs
+    when :- then expr.lhs - expr.rhs
+    when :* then expr.lhs * expr.rhs
+    when :/ then expr.lhs / expr.rhs
+    else raise ArgumentError, "Unsupported operator: #{expr.operator}"
+    end
   end
 end
 
-# Menangani loop eksekusi alat secara otomatis
+# Secara otomatis menangani loop eksekusi alat
 anthropic.beta.messages.tool_runner(
   model: Anthropic::Model::CLAUDE_OPUS_5_5,
   max_tokens: 1024,
@@ -153,7 +159,7 @@ anthropic.messages.create(
 
 ## Timeout
 
-Secara default, permintaan akan timeout setelah 10 menit. Anda dapat menggunakan opsi `timeout` untuk mengonfigurasi ini:
+Secara default, permintaan non-streaming akan timeout setelah 10 menit. Anda dapat menggunakan opsi `timeout` untuk mengonfigurasi ini:
 
 ```ruby
 # Konfigurasikan default untuk semua permintaan:
@@ -173,6 +179,8 @@ anthropic.messages.create(
 Saat timeout, `Anthropic::Errors::APITimeoutError` akan dimunculkan.
 
 Perhatikan bahwa permintaan yang timeout akan dicoba ulang secara default.
+
+Secara default, stream yang telah dimulai akan gagal setelah 5 menit tanpa data. Untuk mengubah batas tersebut, atur `stream_idle_timeout` (dalam detik, atau `nil` untuk tanpa batas) pada klien atau di `request_options`. `timeout` yang diatur dengan salah satu cara tersebut juga mengakhiri stream apa pun yang berjalan lebih lama dari itu.
 
 ## Paginasi
 
@@ -301,11 +309,11 @@ anthropic.messages.create(
 
 Semua objek parameter dan respons mewarisi dari `Anthropic::Internal::Type::BaseModel`, yang menyediakan beberapa kemudahan, termasuk:
 
-1. Semua field, termasuk yang tidak dikenal, dapat diakses dengan sintaks `obj[:prop]`, dan dapat didestrukturisasi dengan `obj => {prop: prop}` atau sintaks pattern-matching.
+1. Akses ke semua field, termasuk yang tidak dikenal, dengan sintaks `obj[:prop]`. Pattern matching, seperti `obj => {prop: prop}`, dapat mendestrukturisasi field yang dikenal.
 
-2. Ekuivalensi struktural untuk kesetaraan. Jika dua panggilan API mengembalikan nilai yang sama, membandingkan respons dengan == akan mengembalikan true.
+2. Ekuivalensi struktural untuk kesetaraan. Jika dua panggilan API mengembalikan nilai yang sama, membandingkan respons dengan `==` akan mengembalikan true.
 
-3. Baik instance maupun kelasnya sendiri dapat di-pretty-print.
+3. Pretty-printing untuk instance maupun kelasnya sendiri.
 
 4. Helper seperti `#to_h`, `#deep_to_h`, `#to_json`, dan `#to_yaml`.
 
@@ -406,5 +414,5 @@ Setiap permintaan ke Claude API menggunakan versi API. Dengan SDK ini, permintaa
 
 * [Repositori GitHub](https://github.com/anthropics/anthropic-sdk-ruby)
 * [Dokumentasi YARD](https://gemdocs.org/gems/anthropic)
-* [Referensi API](https://platform.claude.com/docs/id/api/overview)
+* [Referensi API Ruby](https://platform.claude.com/docs/id/api/ruby)
 * [Streaming Pesan](https://platform.claude.com/docs/id/build-with-claude/streaming)

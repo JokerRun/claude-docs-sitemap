@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/sessions/remote/list
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 6ab73d35f4154027a2b951381e6bce2f0f619143e10daf1b49eb82c603e8738b
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: efc472bf5834fb0d5b6624e48f9151bf833788699f0cf0efd3663cf5bf3b6958
 ---
 
 ---
@@ -163,6 +163,22 @@ returned, and the error does not say which organization it is.
   - `scheduled_task_id: string or null`
 
     ID of the scheduled task whose run started the session, prefixed `trig_`. The task may no longer exist. Null when no task is recorded, even if a task started or ran in the session.
+
+  - `slack: object or null`
+
+    A Claude Tag session's Slack conversation: the thread, channel or direct message that the session serves now, or null while that is a thread with no first message yet; otherwise the most recent thread that it served; otherwise the whole channel that it was created for. A whole direct message is not named once its session stops serving it. Null for a session whose `product_surface` is not `claude_tag`, for every session while the list is not narrowed to the products that it serves, and where no conversation is recorded, so null does not show that the session served none. It can change, or become null, while the session exists, and that alone does not move `updated_at`. Always null on the messages endpoint.
+
+    - `channel_id: string`
+
+      Slack's identifier of the channel, e.g. `C0456EFGH`, or of the direct message, e.g. `D0789JKLM`.
+
+    - `thread_id: string or null`
+
+      Slack's identifier of the thread: the `ts` of its first message, e.g. `1700000000.000100`, which Slack and the Activity Feed name `thread_ts`. It is unique only within `channel_id`. Null when the conversation is a whole channel or direct message.
+
+    - `workspace_id: string or null`
+
+      Slack's identifier of the workspace, e.g. `T0123ABCD`, or of the Slack Enterprise Grid, e.g. `E0123ABCD`, where the conversation is recorded under the Grid and not one of its workspaces. Some older workspace identifiers also begin with `E`. Null when neither is recorded.
 
   - `started_by_user: object or null`
 

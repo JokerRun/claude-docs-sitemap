@@ -1,14 +1,14 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/overview
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 5b5ce25418824fd8123bb7ca43953700142469464eac94c44dc99c9af12d4b85
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: d6a1ca60b34c3916b1232f9e10ead06c629ae18f829ea64710d8e83c22ad696e
 ---
 
 ---
 title: SDK, CLI, dan library
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/overview
-description: "Alat resmi untuk membangun dengan Claude API: SDK klien dalam tujuh bahasa, CLI ant, provider Terraform, dan library khusus framework."
+description: "Alat resmi untuk membangun dengan Claude API: SDK klien, CLI ant, provider Terraform, dan library khusus framework."
 ---
 
 Anthropic menyediakan empat jenis alat resmi untuk membangun dengan Claude API:

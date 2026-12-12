@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 3d1cfb6a212d02fb751db240d278c867001d6dd2ba4f2e2e6b0674d19247c035
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: d285002a63f4d215c1d947c8ea7b1e4cc88440cbfa3a5f8bdb5c58c82a9caccb
 ---
 
 ---
@@ -298,7 +298,7 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -1436,7 +1436,7 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -3429,7 +3429,7 @@ Get Session
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -5620,7 +5620,7 @@ Update Session
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -7360,7 +7360,7 @@ Archive Session
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -8668,7 +8668,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -9536,7 +9536,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -10766,7 +10766,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -12498,7 +12498,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
               - `type: "high"`
 
-            - `BetaManagedAgentsEffortXhigh object`
+            - `BetaManagedAgentsEffortXHigh object`
 
               Extra-high effort. Not all models accept this level.
 
@@ -13216,7 +13216,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -14278,7 +14278,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -14986,7 +14986,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -15752,7 +15752,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -18868,7 +18868,7 @@ List Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -22997,7 +22997,7 @@ Stream Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -24483,7 +24483,7 @@ List Session Threads
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -25611,7 +25611,7 @@ Get Session Thread
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -26728,7 +26728,7 @@ Archive Session Thread
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -29498,7 +29498,7 @@ List Session Thread Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -32583,7 +32583,7 @@ Stream Session Thread Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 

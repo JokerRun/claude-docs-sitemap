@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/environments
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: a66cbdb316cf29f1a064e3756d2515fcb4d3f242c10ef98217f7c9803204b7c0
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: e0744ba661d49f290e2397ccd0ba7c9cfeb3719dce3e1e511aa873ff92625098
 ---
 
 ---
@@ -724,6 +724,12 @@ The following settings, `GOPRIVATE` and `GONOSUMDB`, stop Go from verifying a mo
 2. In each session, have the agent run `go env -w GOPRIVATE=go.example.com` before it fetches the module. Separate several hosts with commas.
 
 If the version is already cached, only the checksum lookup fails. In that case, skip both steps and have the agent run `go env -w GONOSUMDB=go.example.com`. If you set both, list every `GOPRIVATE` host in `GONOSUMDB` too. Go modules in `packages` (csharp, go: `Packages`) install before the agent can set either one, so install modules from other hosts during the session.
+
+#### Claude API calls from a limited sandbox
+
+Code in a `limited` sandbox can call the Claude API if `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`) lets it reach `api.anthropic.com`. The API rejects some of these calls, depending on what the call does and which organization owns its key. Before December 14, 2026, it rejects fewer of them. For the calls, their errors, and how to move them, see [Claude API restrictions in limited sandboxes](https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls).
+
+In any environment, do not give the agent an API key or access token for the Claude API, even in a vault. For the reasons, see the security guide’s [Keep credentials in vaults](https://platform.claude.com/docs/en/managed-agents/secure-deployment#keep-credentials-in-vaults) section.
 
 #### Risks of unrestricted networking
 

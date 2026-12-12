@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/setup
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 4621f662e72a730f5ba1de2e241e1a8ed45b21bf75658a0fd6aa83a9dc2db7ba
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: f873791dfaa79076641d6ddff7aacc760ece4f95c532aed06ea7ba40985cc71e
 ---
 
 ---
@@ -489,7 +489,7 @@ All repositories are signed with the [Claude Code release signing key](#binary-i
 >
 > If `npm --version` prints a version starting with `12` in your shell, follow [Fix an npm 12 install](https://code.claude.com/docs/en/troubleshoot-install.md#fix-an-npm-12-install) instead. Don't install with `sudo`. Claude Code runs npm without `sudo` when it updates itself, so an install that needs `sudo` can't update automatically.
 
-You can also install Claude Code as a global npm package. The npm package requires [Node.js 22 or later](https://nodejs.org/en/download). On an older Node.js version, npm by default prints an `EBADENGINE` warning and completes the install rather than failing. The installed `claude` still runs, since the package downloads a native binary that doesn't use your Node.js at runtime.
+You can also install Claude Code as a global npm package. The npm package requires [Node.js 18 or later](https://nodejs.org/en/download). On an older Node.js version, npm by default prints an `EBADENGINE` warning and completes the install.
 
 ```bash theme={null}
 npm install -g @anthropic-ai/claude-code@latest

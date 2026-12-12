@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-async-tool-calls
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 5bd935a45a82cb130119508c57b325bb96a9fd8304de3cef54f10be0493886b4
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 19ad47e6756b120cfb5e17caffd1092cf7034028d3a86c0caa0bb51045d2075a
 ---
 
 ---
@@ -42,7 +42,7 @@ Claude’s text doesn’t always reach you as a `text` block. On some models, te
 
 Claude can report on one call and then use `wait` for another, so the report is text before a tool call. If your application has to show such a report, give Claude a tool that sends the user a message:
 
-* In the system prompt, tell Claude to use it for such reports and not for replies to the user’s messages.
+* In the system prompt, tell Claude to use it for such reports and to reply in ordinary text when no call is running.
 * As with the [wait tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#declare-the-wait-tool), declare it in `tools` on the first request.
 
 For a sample tool, see [Create a send-to-user tool](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5#create-a-send-to-user-tool) in Prompting Claude Fable 5. The sample tool there isn’t specific to that model. For Claude Opus 5.5 and Claude Sonnet 5.5, see User-facing progress updates in [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#user-facing-progress-updates) or [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#user-facing-progress-updates).

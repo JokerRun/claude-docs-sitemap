@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/session-storage
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 371bf67ba6b39993b2042dfbb7d3ffa1b117be5964d6f3f145f76e050e13f47d
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 539768d57fe47cb5e5e5da73361f289419c93655009f476e67258fe85eb07c57
 ---
 
 ---
@@ -256,7 +256,9 @@ for await (const message of query({
 
 Both SDKs ship a conformance suite that asserts the behavioral contract `append`, `load`, and the optional methods must satisfy. Tests for optional methods skip automatically when those methods are not implemented.
 
-In TypeScript, copy [`shared/conformance.ts`](https://github.com/anthropics/claude-agent-sdk-typescript/blob/main/examples/session-stores/shared/conformance.ts) from the example directory into your test suite. In Python, the suite ships in the package. To run it with pytest, which isn't an SDK dependency, install pytest first:
+To run the TypeScript suite, import the `runSessionStoreConformance` function from `@anthropic-ai/claude-agent-sdk/testing`. Call it in a test file as `runSessionStoreConformance(() => new MyStore(), { test })`. The first argument returns an empty store, and the `test` function comes from your test runner. Requires Agent SDK v0.3.345 or later.
+
+To run the Python suite with pytest, install pytest first:
 
 ```bash theme={null}
 pip install pytest

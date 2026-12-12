@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-sessions
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: a839a1a4d299674b4cfb60875d0fca74bde2cc9f33f483466e067498c91559fe
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 84e3183fe2726f9de485c889bf0f2f2b1b33c7dbe17fe2d38c043e764bd2b56f
 ---
 
 ---
@@ -392,7 +392,7 @@ Setiap eksekusi tugas terjadwal Cowork di cloud berlangsung dalam sesi yang memi
 
 `scheduled_task_id` (awalan `trig_`) adalah ID tugas yang eksekusinya memulai sesi tersebut; tugas tersebut mungkin sudah tidak ada lagi. Nilainya `null` ketika tidak ada tugas yang tercatat, meskipun ada tugas yang memulai sesi tersebut atau dijalankan di dalamnya. Eksekusi yang melanjutkan sesi yang sudah ada tidak mengubah `scheduled_task_id` sesi tersebut. Tidak ada field sesi yang memuat nama atau jadwal tugas.
 
-`claude_project_id` adalah ID [proyek claude.ai](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#retrieve-projects-and-attachments) tempat sesi tersebut berada (awalan `claude_proj_` atau, dalam pengalaman Projects baru, `chan_`), atau `null` ketika sesi tidak berada dalam proyek.
+`claude_project_id` adalah ID [proyek claude.ai](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#retrieve-projects-and-attachments) tempat sesi tersebut berada (awalan `claude_proj_` atau, dalam pengalaman Projects baru, `chan_`), atau `null` ketika sesi tidak berada dalam proyek. Nilainya juga dapat `null` untuk sesi yang masih tersisa setelah proyeknya dalam pengalaman Projects baru dihapus. Lihat [Konten yang dapat disisakan oleh penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#content-the-delete-can-leave).
 
 `status` adalah salah satu dari `pending`, `active`, `paused`, `archived`, atau `failed`. Sebuah sesi berstatus `pending` selama sedang disiapkan; sesi `pending` belum memiliki transkrip, dan endpoint messages mengembalikan 404 untuknya hingga penyiapan selesai. Sesi yang telah dihapus tidak pernah dikembalikan.
 
@@ -408,7 +408,11 @@ Untuk mengambil chat dalam pengalaman Claude terpadu, termasuk bagian yang berja
 
 Dalam [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience), percakapan proyek dan setiap thread-nya berjalan sebagai satu atau beberapa sesi jarak jauh. Pada masing-masing sesi tersebut, `product_surface` bernilai `claude_projects` dan `claude_project_id` adalah ID proyek. `user` mengidentifikasi pemilik proyek, dan `agent_id` bernilai `null`. Thread yang berjalan di mesin pengguna juga dapat dikembalikan sebagai sesi lokal, dan tidak ada field yang menautkan keduanya.
 
-Daftar sesi jarak jauh mengembalikan sesi-sesi ini. Tanpa filter proyek, daftar tersebut tidak menyertakan sesi yang dimulai sebelum Compliance API mencakup proyek-proyek ini untuk organisasi Anda, jadi gunakan filter untuk mencantumkan sesi tersebut. Dengan atau tanpa filter, daftar tersebut tidak mengembalikan sesi yang dimulai sebelum 12 November 2026.
+Daftar sesi jarak jauh mengembalikan sesi-sesi ini, tetapi daftar tersebut dapat tidak menyertakan sebagian sesi:
+
+* Dengan atau tanpa filter proyek, daftar tersebut dapat tidak menyertakan sesi yang dimulai sebelum 13 November 2026.
+* Tanpa filter, daftar tersebut juga tidak menyertakan sesi yang dimulai sebelum Compliance API mencakup proyek-proyek ini untuk organisasi Anda. Gunakan filter untuk mencantumkan sesi tersebut.
+* Tanpa filter, daftar tersebut juga tidak menyertakan eksekusi yang memiliki sesinya sendiri dari tugas terjadwal Claude Code milik proyek.
 
 Untuk mencantumkan hanya sesi dari proyek tertentu, berikan 1–10 nilai `project_ids[]`. Filter ini hanya menerima ID proyek dalam pengalaman Projects baru (`is_coordinated` bernilai `true`), yang dapat Anda peroleh dari [Mencantumkan proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/list). Permintaan harus mencakup tepat satu organisasi: jika kunci Anda dapat membaca beberapa organisasi, berikan `organization_uuid` proyek sebagai satu-satunya nilai `organization_ids[]`. Anda tidak dapat menggabungkan filter ini dengan `user_ids[]`. Filter ini menerima proyek yang secara keseluruhan memuat hingga 5.000 sesi. Permintaan yang melanggar salah satu aturan ini mengembalikan 400. Lihat [Filter proyek tidak valid](https://platform.claude.com/docs/id/manage-claude/compliance-errors#invalid-project-filter). Permintaan berikut mencantumkan sesi dari satu proyek.
 
@@ -445,7 +449,11 @@ curl --fail-with-body -sS -G \
 }
 ```
 
-Filter ini mengembalikan eksekusi tugas terjadwal yang berlangsung di percakapan proyek atau di sebuah thread. Filter ini tidak mengembalikan eksekusi yang memiliki sesinya sendiri. Kecuali thread di mesin pengguna, filter ini tidak mengembalikan sesi yang dimulai oleh salah satu sesi proyek untuk pengguna. `chats_count` proyek juga tidak menghitungnya.
+Filter ini mengembalikan eksekusi tugas terjadwal yang berlangsung di percakapan proyek atau di sebuah thread.
+
+Filter ini juga dapat mengembalikan eksekusi yang memiliki sesinya sendiri dari tugas terjadwal proyek, jika eksekusi tersebut dimulai pada atau setelah 24 November 2026. Filter ini juga mengembalikan sebagian besar sesi yang dipindahkan ke proyek dari proyek klasik. Sesi-sesi ini mempertahankan `product_surface`-nya sendiri, seperti `cowork_remote`, atau `null` untuk eksekusi tugas terjadwal Claude Code.
+
+Kecuali thread di mesin pengguna, filter ini tidak mengembalikan sesi yang dimulai oleh salah satu sesi proyek untuk pengguna. `chats_count` proyek juga tidak menghitungnya.
 
 ### Melakukan polling sesi dengan aktivitas baru
 
@@ -568,6 +576,8 @@ Menghapus tugas terjadwal juga menghapus sesi yang dimulai oleh eksekusinya. Lih
 
 Ketika pengguna menghapus proyek dalam [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience), sesi dari percakapan proyek dan thread-nya ikut dihapus bersama proyek tersebut.
 
+Menghapus proyek semacam itu melalui Compliance API juga menghapus sesi jarak jauhnya. Lihat [Menghapus proyek atau file dalam pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
+
 Transkrip sesi Claude Tag juga tidak memiliki periode retensi default. Transkrip tersebut dihapus ketika [channel dihapus dari Claude Tag](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#remove-a-channel), ketika channel dihapus di Slack, ketika workspace Slack atau Enterprise Grid diputuskan koneksinya, dan ketika aplikasi Slack di-uninstall dari workspace. Menghapus instalasi tingkat organisasi dari Enterprise Grid tidak menghapusnya. Ekspor transkrip Claude Tag apa pun yang harus Anda simpan sebelum Anda menghapus channel atau memutuskan koneksi workspace.
 
 Endpoint sesi jarak jauh tidak lagi mengembalikan sesi setelah sesi tersebut dihapus, dan transkripnya tidak dapat dipulihkan melalui Compliance API. Untuk mempelajari bagaimana retensi sesi berdampingan dengan pengaturan retensi Anthropic lainnya, lihat [API dan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention).
@@ -576,7 +586,7 @@ Endpoint sesi jarak jauh tidak lagi mengembalikan sesi setelah sesi tersebut dih
 
 Daftar sesi jarak jauh mengembalikan eksekusi tugas terjadwal Cowork di cloud, termasuk tugas yang dibuat pengguna dalam pengalaman Claude terpadu. Batasan berikut berlaku:
 
-* **Tugas Claude Code:** Daftar tidak mengembalikan eksekusi [tugas terjadwal cloud Claude Code](https://code.claude.com/docs/id/routines), kecuali eksekusi tersebut berlangsung di percakapan atau thread proyek dalam pengalaman Projects baru. Lihat [Mencantumkan sesi proyek](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#list-a-projects-sessions). Pengguna membuat tugas tersebut, misalnya, dengan menambahkan repositori, pemicu peristiwa GitHub, atau pemicu API di formulir tugas terjadwal.
+* **Tugas Claude Code:** Daftar tidak mengembalikan sebagian besar eksekusi [tugas terjadwal cloud Claude Code](https://code.claude.com/docs/id/routines). Daftar dapat mengembalikan eksekusi yang termasuk dalam proyek di pengalaman Projects baru. Lihat [Mencantumkan sesi proyek](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#list-a-projects-sessions). Pengguna membuat tugas terjadwal cloud Claude Code, misalnya, dengan menambahkan repositori, pemicu peristiwa GitHub, atau pemicu API di formulir tugas terjadwal.
 * **Mengelola tugas:** Tidak ada endpoint Compliance API yang mencantumkan, mengambil, atau menghapus tugas terjadwal.
 * **Perubahan pada tugas:** [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) tidak mencatat saat pengguna membuat, mengedit, atau menghapus tugas.
 * **Tugas yang dihapus:** Ketika pengguna menghapus tugas, sesi yang dimulai oleh eksekusinya dihapus dan tidak dapat dipulihkan melalui Compliance API. Activity Feed tidak mencatat penghapusan tersebut.

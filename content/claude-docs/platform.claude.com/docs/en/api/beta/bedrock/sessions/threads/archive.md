@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/threads/archive
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: f6eec9fae0b7ce712544b4798f3a1f74ab979ad58a1dfc73782bc2d2d020fe1c
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 0fa150beb22a365cbbd073f673e5144d85ec997eed36872ec94616feaf89f4cf
 ---
 
 ---
@@ -336,7 +336,7 @@ Archive Session Thread
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 

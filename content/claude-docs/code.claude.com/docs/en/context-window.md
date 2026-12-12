@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/context-window
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 3615df1a749da4920dc4d68946c283b19e13ee971afe4566189e6a98a2fc7f7b
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: f671e36ef391dd7eb267d1c173758e1143ee228d8131bb7b696c6b28b4617c50
 ---
 
 ---
@@ -89,10 +89,7 @@ When a long session compacts, Claude Code summarizes the conversation history to
 | Context that hooks added earlier | Summarized with the rest of the conversation |
 | [SessionStart hooks](https://code.claude.com/docs/en/hooks-guide.md#re-inject-context-after-compaction) that match the `compact` source | Claude Code runs them and adds their output to the compacted context |
 
-When Claude gets back a file it read or edited, the terminal shows the file's name after one of two labels:
-
-* **`Read`**: Claude has the file's text.
-* **`Referenced file`**: Claude has only the file's path. For example, this happens with a file over 5,000 tokens.
+If you see the `Referenced file` label and a file's name after compaction, Claude has only that file's path.
 
 Path-scoped rules and nested CLAUDE.md files load into message history when Claude reads, writes, or edits their trigger file, so compaction summarizes them away with everything else. If a rule must persist across compaction, drop the `paths:` frontmatter or move it to the project-root CLAUDE.md.
 

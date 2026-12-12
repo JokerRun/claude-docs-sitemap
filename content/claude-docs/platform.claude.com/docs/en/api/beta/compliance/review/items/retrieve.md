@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance/review/items/retrieve
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: d2390fb4a07e1fc3d1338cecbfffbb8c3eea78d4ae9f32dbbe59088916650432
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 5a3bd829f8c396ef3d33c1a82d2cffb791fddf7a2b809a3e168b7246a42006f9
 ---
 
 ---
@@ -1662,7 +1662,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                                   Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                              - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                              - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                                 `javascript_exec`'s config overrides.
 
@@ -3145,7 +3145,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                               When true, guarantees schema validation on tool names and inputs
 
-                          - `BetaToolSearchToolBm25_20251119 object`
+                          - `BetaToolSearchToolBM25_20251119 object`
 
                             - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 

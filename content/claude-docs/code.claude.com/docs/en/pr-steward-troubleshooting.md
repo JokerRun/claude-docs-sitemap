@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/pr-steward-troubleshooting
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 738079bc7292e192cc792b730f26fce8e1c7026060e0086d98cce2c4ae5562ad
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 6eab315fdbeee392ec5d75ef4d626d3b60bca4a12a4108e443382bf8cd7fded2
 ---
 
 ---
@@ -91,6 +91,7 @@ Comments PR Steward posts when it stops or pauses are listed here by their openi
 | :- | :- | :- |
 | `PR Steward is paused on this pull request` | Usage credits ran out while PR Steward was working, or billing setup is unfinished, as the comment says | Ask an Owner to add usage credits or raise the spend limit, or to finish billing setup as the comment describes. PR Steward picks up again at the next push or comment |
 | `Claude PR Steward stopped watching this pull request: this session's spend reached the repository's PR Steward budget` | This session reached the [spend cap](https://code.claude.com/docs/en/pr-steward-setup.md#set-pr-steward’s-spend-limits) that's set for the repository | Finish the remaining work yourself, or add the `claude-pr-steward-watching` label again to start a new session |
+| `Claude PR Steward stopped watching this pull request because several of its requests to the model were declined` | PR Steward stopped so that it wouldn't keep sending requests that were being declined | Finish the remaining work yourself, or start PR Steward again if the comment says how. A new session is [billed as usual](https://code.claude.com/docs/en/pr-steward.md#what-pr-steward-costs), and it can also stop if its requests keep being declined |
 | `Claude PR Steward stopped watching this pull request because your organization's PR Steward settings no longer cover it` | An Owner turned off PR Steward, or removed the repository or the author | Ask an Owner to change the settings back. After they do, add the label or comment `@claude steward` |
 | `Claude PR Steward stopped watching this pull request because for <N> days no person has commented or reviewed here` | No person has commented or reviewed, and nobody but PR Steward has pushed, for the number of days that the comment gives | Add the label or comment `@claude steward` |
 

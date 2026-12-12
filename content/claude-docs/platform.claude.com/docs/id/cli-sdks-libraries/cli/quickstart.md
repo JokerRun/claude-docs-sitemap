@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 8fbe4b7ec868c2d8a6e2cbcd8477c2c0eb856ee5ba6778bf38f089631f5e068b
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: b1949fb131c26bee1d986f1676610d24996250c8016476fc7acad6afa34f52e0
 ---
 
 ---
@@ -113,7 +113,7 @@ ant messages create \
 }
 ```
 
-Responsnya adalah objek API lengkap, dicetak dengan format rapi karena stdout adalah terminal.
+Responsnya adalah objek API lengkap.
 
 ## Penyelesaian shell
 
@@ -141,9 +141,9 @@ CLI menyertakan skrip “shell completion” (penyelesaian shell) untuk bash, zs
 
   <Tab title="PowerShell">
     ```powershell
-    ant @completion powershell | Out-String | Invoke-Expression
+    ant '@completion' pwsh | Out-String | Invoke-Expression
     # Agar tetap berlaku di seluruh sesi:
-    # ant @completion powershell >> $PROFILE
+    # ant '@completion' pwsh >> $PROFILE
     ```
   </Tab>
 </Tabs>

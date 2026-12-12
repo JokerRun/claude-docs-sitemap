@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/versions/list
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 184938ff0b1e466b5708d9526e91cb54356f4a90b0a73cb2c4ec137973337903
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 0fc32ec3889d6c85dd5ec779d3e96a7df42aa04eb588f8ec48d3ae29b342d97c
 ---
 
 ---
@@ -356,7 +356,7 @@ List Agent Versions
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 

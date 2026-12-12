@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/update
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: b3c2f1053824e0529ab94707bbd358c86ee2dc68c05898f2bb379c7e45011757
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 52dbe38f4823bb3b0b981bc09541fd722077d283a3710d1bcbc38ba1220a4272
 ---
 
 ---
@@ -988,7 +988,7 @@ Update Session
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/fast-mode
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: a0f0e6e7d8f95cacd87b46e467aa82ad20b33b5f8364cd907a9469bb8d8abcc4
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: d5a2fae4d00d795e05cffdaaa37195176cd0985ed489a04fde8c3cb750db8de0
 ---
 
 ---
@@ -215,7 +215,7 @@ Di [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-
 | Claude Mythos 5.2 | `claude-mythos-5-2-fast` |
 | Claude Opus 5.5 | `claude-opus-5-5-fast` |
 
-Permintaan yang mengatur `speed` pada deployment model standar, seperti `claude-opus-5-5`, akan mengembalikan error.
+Deployment akan mengembalikan error untuk nilai `speed` yang tidak didukungnya, meskipun model mendukung kecepatan tersebut. Misalnya, deployment `claude-opus-5-5` menolak `"fast"`, jadi gunakan `claude-opus-5-5-fast` sebagai gantinya.
 
 ## Batas laju
 

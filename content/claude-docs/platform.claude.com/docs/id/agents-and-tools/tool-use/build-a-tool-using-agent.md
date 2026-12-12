@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/build-a-tool-using-agent
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: e63d751008310a1d016ed36fbe595c29e6070c3581f1b0e07aaf21fc6477c21a
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 266c49798fca65a7e5d10d061b37533ae8526cc49023b3b43e6086c7b4c5d02a
 ---
 
 ---
@@ -615,6 +615,8 @@ Permintaan mengirimkan array `tools` bersama pesan pengguna. Ketika Claude menen
   <?php
 
   // Ring 1: Satu alat, satu giliran.
+
+  require 'vendor/autoload.php';
 
   use Anthropic\Client;
   use Anthropic\Messages\ToolChoiceAuto;
@@ -1399,6 +1401,8 @@ Perubahan lainnya adalah riwayat percakapan. Alih-alih membangun ulang array `me
   <?php
 
   // Ring 2: Loop agentik.
+
+  require 'vendor/autoload.php';
 
   use Anthropic\Client;
   use Anthropic\Messages\ToolChoiceAuto;
@@ -2205,6 +2209,8 @@ Ketika Claude memiliki beberapa panggilan alat independen untuk dilakukan, Claud
   <?php
 
   // Ring 3: Beberapa alat, panggilan paralel.
+
+  require 'vendor/autoload.php';
 
   use Anthropic\Client;
 
@@ -3080,6 +3086,8 @@ Alat bisa gagal. API kalender mungkin menolak acara dengan terlalu banyak pesert
 
   // Ring 4: Penanganan error.
 
+  require 'vendor/autoload.php';
+
   use Anthropic\Client;
 
   $client = new Client();
@@ -3785,6 +3793,8 @@ SDK menyediakan helper yang mengubah fungsi biasa menjadi alat yang dapat dijala
   <?php
 
   // Ring 5: Abstraksi SDK tool runner.
+
+  require 'vendor/autoload.php';
 
   use Anthropic\Client;
   use Anthropic\Lib\Tools\BetaRunnableTool;

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/go
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 25d389e233900fec38b55f74e2a88ba85beed8612da3643962d6d1d0ceebacd4
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: b35a25974e484dd69f21227fc6f6d9b797a830ee8815f46336346938bdc9a203
 ---
 
 ---
@@ -14,7 +14,7 @@ description: Instal dan konfigurasikan Anthropic Go SDK dengan pembatalan berbas
 Library Anthropic Go menyediakan akses yang mudah ke Claude API dari aplikasi yang ditulis dalam Go.
 
 <Info>
-  Untuk dokumentasi fitur API dengan contoh kode, lihat [referensi API](https://platform.claude.com/docs/id/api/overview). Halaman ini membahas fitur dan konfigurasi SDK yang khusus untuk Go.
+  Halaman ini membahas hal-hal yang khusus untuk Go SDK. Untuk menggunakan fitur Claude, seperti alat dan output terstruktur, lihat panduan di [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview). Untuk setiap metode dan parameter API, lihat [Referensi API Go](https://platform.claude.com/docs/id/api/go).
 </Info>
 
 ## Instalasi
@@ -163,85 +163,141 @@ Untuk opsi autentikasi, termasuk “Workload Identity Federation” (federasi id
 
   <Accordion title="Pemanggilan alat">
     ```go
-    messages := []anthropic.MessageParam{
-    	anthropic.NewUserMessage(anthropic.NewTextBlock(content)),
-    }
+    package main
 
-    toolParams := []anthropic.ToolParam{
-    	{
-    		Name:        "get_coordinates",
-    		Description: anthropic.String("Accepts a place as an address, then returns the latitude and longitude coordinates."),
-    		InputSchema: GetCoordinatesInputSchema,
-    	},
-    }
-    tools := make([]anthropic.ToolUnionParam, len(toolParams))
-    for i, toolParam := range toolParams {
-    	tools[i] = anthropic.ToolUnionParam{OfTool: &toolParam}
-    }
+    import (
+    	"context"
+    	"encoding/json"
+    	"fmt"
 
-    for {
-    	message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    		Model:     anthropic.ModelClaudeOpus5_5,
-    		MaxTokens: 1024,
-    		Messages:  messages,
-    		Tools:     tools,
-    	})
+    	"github.com/anthropics/anthropic-sdk-go/v2"
+    	"github.com/invopop/jsonschema"
+    )
 
-    	if err != nil {
-    		panic(err)
+    func main() {
+    	client := anthropic.NewClient()
+
+    	content := "Where is San Francisco?"
+
+    	println("[user]: " + content)
+
+    	messages := []anthropic.MessageParam{
+    		anthropic.NewUserMessage(anthropic.NewTextBlock(content)),
     	}
 
-    	print(color("[assistant]: "))
-    	for _, block := range message.Content {
-    		switch block := block.AsAny().(type) {
-    		case anthropic.TextBlock:
-    			println(block.Text)
-    			println()
-    		case anthropic.ToolUseBlock:
-    			inputJSON, _ := json.Marshal(block.Input)
-    			println(block.Name + ": " + string(inputJSON))
-    			println()
+    	toolParams := []anthropic.ToolParam{
+    		{
+    			Name:        "get_coordinates",
+    			Description: anthropic.String("Accepts a place as an address, then returns the latitude and longitude coordinates."),
+    			InputSchema: GetCoordinatesInputSchema,
+    		},
+    	}
+    	tools := make([]anthropic.ToolUnionParam, len(toolParams))
+    	for i, toolParam := range toolParams {
+    		tools[i] = anthropic.ToolUnionParam{OfTool: &toolParam}
+    	}
+
+    	for {
+    		message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
+    			Model:     anthropic.ModelClaudeOpus5_5,
+    			MaxTokens: 1024,
+    			Messages:  messages,
+    			Tools:     tools,
+    		})
+
+    		if err != nil {
+    			panic(err)
     		}
-    	}
 
-    	messages = append(messages, message.ToParam())
-    	toolResults := []anthropic.ContentBlockParamUnion{}
+    		print(color("[assistant]: "))
+    		for _, block := range message.Content {
+    			switch block := block.AsAny().(type) {
+    			case anthropic.TextBlock:
+    				println(block.Text)
+    				println()
+    			case anthropic.ToolUseBlock:
+    				inputJSON, _ := json.Marshal(block.Input)
+    				println(block.Name + ": " + string(inputJSON))
+    				println()
+    			}
+    		}
 
-    	for _, block := range message.Content {
-    		switch variant := block.AsAny().(type) {
-    		case anthropic.ToolUseBlock:
-    			print(color("[user (" + block.Name + ")]: "))
+    		messages = append(messages, message.ToParam())
+    		toolResults := []anthropic.ContentBlockParamUnion{}
 
-    			var response interface{}
-    			switch block.Name {
-    			case "get_coordinates":
-    				var input struct {
-    					Location string `json:"location"`
+    		for _, block := range message.Content {
+    			switch variant := block.AsAny().(type) {
+    			case anthropic.ToolUseBlock:
+    				print(color("[user (" + block.Name + ")]: "))
+
+    				var response interface{}
+    				switch block.Name {
+    				case "get_coordinates":
+    					var input struct {
+    						Location string `json:"location"`
+    					}
+
+    					err := json.Unmarshal([]byte(variant.JSON.Input.Raw()), &input)
+    					if err != nil {
+    						panic(err)
+    					}
+
+    					response = GetCoordinates(input.Location)
     				}
 
-    				err := json.Unmarshal([]byte(variant.JSON.Input.Raw()), &input)
+    				b, err := json.Marshal(response)
     				if err != nil {
     					panic(err)
     				}
 
-    				response = GetCoordinates(input.Location)
+    				println(string(b))
+
+    				toolResults = append(toolResults, anthropic.NewToolResultBlock(block.ID, string(b), false))
     			}
 
-    			b, err := json.Marshal(response)
-    			if err != nil {
-    				panic(err)
-    			}
-
-    			println(string(b))
-
-    			toolResults = append(toolResults, anthropic.NewToolResultBlock(block.ID, string(b), false))
     		}
+    		if len(toolResults) == 0 {
+    			break
+    		}
+    		messages = append(messages, anthropic.NewUserMessage(toolResults...))
+    	}
+    }
 
+    type GetCoordinatesInput struct {
+    	Location string `json:"location" jsonschema_description:"The location to look up."`
+    }
+
+    var GetCoordinatesInputSchema = GenerateSchema[GetCoordinatesInput]()
+
+    type GetCoordinateResponse struct {
+    	Long float64 `json:"long"`
+    	Lat  float64 `json:"lat"`
+    }
+
+    func GetCoordinates(location string) GetCoordinateResponse {
+    	return GetCoordinateResponse{
+    		Long: -122.4194,
+    		Lat:  37.7749,
     	}
-    	if len(toolResults) == 0 {
-    		break
+    }
+
+    func GenerateSchema[T any]() anthropic.ToolInputSchemaParam {
+    	reflector := jsonschema.Reflector{
+    		AllowAdditionalProperties: false,
+    		DoNotReference:            true,
     	}
-    	messages = append(messages, anthropic.NewUserMessage(toolResults...))
+    	var v T
+
+    	schema := reflector.Reflect(v)
+
+    	return anthropic.ToolInputSchemaParam{
+    		Properties: schema.Properties,
+    		Required:   schema.Required,
+    	}
+    }
+
+    func color(s string) string {
+    	return fmt.Sprintf("\033[1;%sm%s\033[0m", "33", s)
     }
     ```
   </Accordion>
@@ -251,11 +307,15 @@ Untuk opsi autentikasi, termasuk “Workload Identity Federation” (federasi id
 
 Library Anthropic menggunakan semantik [`omitzero`](https://tip.golang.org/doc/go1.24#encodingjsonpkgencodingjson) dari rilis `encoding/json` Go 1.24+ untuk field permintaan.
 
-Field primitif wajib (seperti `int64` atau `string`) memiliki tag `` `json:"...,required"` ``. Field ini selalu diserialisasi, bahkan nilai nolnya.
+Apakah SDK mengirim nilai nol dalam body atau query bergantung pada field-nya:
 
-Tipe primitif opsional dibungkus dalam `param.Opt[T]`. Field ini dapat diatur dengan konstruktor yang disediakan, seperti `anthropic.String(string)` atau `anthropic.Int(int64)`.
+| Field | Tag struct | Nilai nol |
+| ----- | ----- | ----- |
+| Primitif wajib, seperti `int64` atau `string`, atau `time.Time` wajib | `api:"required"` tanpa `omitzero` | Dikirim |
+| `param.Opt[T]`, tipe dari sebagian besar primitif opsional | `omitzero` | Dikirim hanya jika Anda mengaturnya, seperti pada `anthropic.Int(0)` |
+| Map, slice, enum string (seperti `Model`), atau struct selain `time.Time` | `omitzero` | Dihilangkan, bahkan ketika wajib |
 
-Setiap `param.Opt[T]`, map, slice, struct, atau enum string menggunakan tag `` `json:"...,omitzero"` ``. Nilai nolnya dianggap dihilangkan.
+SDK tidak memeriksa apakah Anda telah mengatur field body atau query yang wajib, sehingga SDK mengirim `MaxTokens` yang tidak diatur sebagai `0`. API dapat menerima nilai tersebut dan [tidak mengembalikan output](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#pre-warming-the-cache). Untuk mengatur field `param.Opt[T]`, gunakan konstruktor, seperti `anthropic.String(string)` atau `anthropic.Int(int64)`.
 
 Fungsi `param.IsOmitted(any)` dapat memastikan keberadaan field `omitzero` apa pun.
 
@@ -337,33 +397,55 @@ if address := animal.GetOwner().GetAddress(); address != nil {
   `param.SetJSON` memerlukan SDK v1.20.0 atau yang lebih baru.
 </Note>
 
-Tipe parameter (tipe yang berakhiran `Param`, seperti `MessageNewParams` atau `ToolUnionParam`) dirancang hanya untuk permintaan keluar. Tipe ini di-marshal dengan benar ke JSON tetapi tidak sepenuhnya mendukung deserialisasi bolak-balik (round-trip). Jika Anda melakukan unmarshal JSON mentah ke dalam struct parameter, field union bertipe seperti `OfBashTool20250124` akan bernilai nil meskipun JSON yang mendasarinya valid.
+Tipe parameter (tipe yang namanya mengandung `Param`, seperti `MessageNewParams` atau `ToolUnionParam`) dirancang hanya untuk permintaan keluar. Tipe ini di-marshal dengan benar ke JSON tetapi tidak sepenuhnya mendukung deserialisasi bolak-balik (round-trip). Jika Anda melakukan unmarshal JSON ke dalam struct parameter lalu melakukan marshal kembali, SDK dapat kehilangan nilai tanpa error. Nilai tersebut mencakup kunci yang tidak didefinisikan oleh struct, varian tak dikenal dari sebagian besar union, dan null eksplisit pada field yang bukan `param.Opt[T]`.
 
-Jika Anda perlu merekonstruksi parameter dari JSON mentah (misalnya, dari database, middleware, atau permintaan sebelumnya), panggil `UnmarshalJSON` untuk mengisi field non-union, lalu gunakan `param.SetJSON` untuk melampirkan byte mentah agar serialisasi ulang berjalan dengan benar:
+Untuk membangun ulang parameter dari JSON mentah (misalnya, dari database, middleware, atau permintaan sebelumnya) tanpa kehilangan tersebut, lakukan dua panggilan:
+
+1. Panggil `UnmarshalJSON` untuk mengisi field struct agar kode Anda dapat membacanya.
+2. Panggil `param.SetJSON` untuk melampirkan JSON mentah. Untuk `MessageNewParams`, SDK kemudian mengirim JSON tersebut sebagai pengganti field body struct, bahkan jika Anda mengubah salah satunya.
 
 ```go
-// Serialisasikan params (misalnya, untuk penyimpanan atau penerusan)
-b, err := json.Marshal(original)
-if err != nil {
-	panic(err)
-}
+import (
+	// ...
+	"github.com/anthropics/anthropic-sdk-go/v2/packages/param"
+)
 
-// Kemudian, rekonstruksi params dari JSON yang tersimpan
-var params anthropic.MessageNewParams
-if err := params.UnmarshalJSON(b); err != nil {
-	panic(err)
-}
-param.SetJSON(b, &params)
+func main() {
+	original := anthropic.MessageNewParams{
+		Model:     anthropic.ModelClaudeOpus5_5,
+		MaxTokens: 1024,
+		Messages: []anthropic.MessageParam{
+			anthropic.NewUserMessage(anthropic.NewTextBlock("hello")),
+		},
+		Tools: []anthropic.ToolUnionParam{{
+			OfBashTool20250124: &anthropic.ToolBash20250124Param{
+				Type: "bash_20250124",
+				Name: "bash",
+			},
+		}},
+	}
+	// Serialisasi params (misalnya, untuk penyimpanan atau penerusan)
+	b, err := json.Marshal(original)
+	if err != nil {
+		panic(err)
+	}
 
-// params.Model dan field skalar lainnya diisi oleh UnmarshalJSON.
-// params.Tools[0].OfBashTool20250124 bernilai nil (keterbatasan union),
-// tetapi JSON mentahnya tetap dipertahankan. Saat params di-marshal lagi
-// untuk panggilan API, tools akan terserialisasi dengan benar.
-b2, _ := json.Marshal(params)
-fmt.Println(string(b) == string(b2)) // true
+	// Kemudian, rekonstruksi params dari JSON yang disimpan
+	var params anthropic.MessageNewParams
+	if err := params.UnmarshalJSON(b); err != nil {
+		panic(err)
+	}
+	param.SetJSON(b, &params)
+
+	// params kini di-marshal menjadi JSON yang disimpan, bukan menjadi field-nya
+	b2, _ := json.Marshal(params)
+	fmt.Println(string(b) == string(b2)) // true
+}
 ```
 
 Untuk kasus penggunaan ini, `param.SetJSON` (tersedia sejak v1.20.0) lebih disarankan daripada `param.Override[T](any)` yang lebih umum karena tidak mengharuskan Anda menuliskan parameter tipe dan membuat maksud round-trip menjadi eksplisit.
+
+Untuk membangun ulang nilai yang merupakan union itu sendiri, seperti satu `MessageParam` atau `ToolUnionParam`, lewati langkah 1. Jika `UnmarshalJSON` mengisi suatu varian, SDK mengirim varian tersebut alih-alih JSON mentah.
 
 ## Objek respons
 
@@ -371,7 +453,7 @@ Semua field dalam struct respons adalah tipe nilai biasa (bukan pointer atau wra
 
 ```go
 type Animal struct {
-	Name   string `json:"name,nullable"`
+	Name   string `json:"name" api:"nullable"`
 	Owners int    `json:"owners"`
 	Age    int    `json:"age"`
 	JSON   struct {
@@ -477,13 +559,13 @@ if err != nil {
 		println(string(apierr.DumpRequest(true)))  // Prints the serialized HTTP request
 		println(string(apierr.DumpResponse(true))) // Prints the serialized HTTP response
 	}
-	panic(err.Error()) // POST "/v1/messages": 400 Bad Request (Request-ID: req_xxx) { ... }
+	panic(err.Error()) // For an error status, the text includes the status code and any request ID
 }
 ```
 
 Untuk membuat percabangan berdasarkan kode error dan status HTTP, lihat [Menangani error](https://platform.claude.com/docs/id/api/handle-errors).
 
-Ketika error lain terjadi, error tersebut dikembalikan tanpa dibungkus; misalnya, jika transport HTTP gagal, Anda mungkin menerima `*url.Error` yang membungkus `*net.OpError`.
+Error yang tidak berasal dari API memiliki tipe lain. Misalnya, jika SDK tidak dapat terhubung, gunakan `errors.As` untuk menemukan `*url.Error`, yang mungkin membungkus `*net.OpError`.
 
 ## Percobaan ulang
 
@@ -529,7 +611,12 @@ Metode-metode ini mengembalikan error lainnya tanpa percobaan ulang, bahkan jika
 
 ## Timeout
 
-Permintaan Messages non-streaming akan timeout setelah 10 menit secara default; permintaan lain tidak memiliki timeout default. Gunakan context untuk mengonfigurasi timeout untuk siklus hidup permintaan.
+Secara default, batas berikut berlaku untuk setiap percobaan permintaan:
+
+* **Permintaan Messages non-streaming:** Percobaan akan timeout setelah 10 menit.
+* **Semua permintaan ke Claude API:** Klien HTTP default menunggu header respons paling lama 10 menit.
+
+Tidak satu pun dari batas ini membatasi total durasi stream. Untuk membatasi seluruh panggilan, berikan context yang memiliki timeout.
 
 Perhatikan bahwa jika permintaan [dicoba ulang](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/go#retries), timeout context tidak dimulai dari awal. Untuk mengatur timeout per percobaan ulang, gunakan `option.WithRequestTimeout()`.
 
@@ -552,6 +639,8 @@ defer cancel()
 	)
 ```
 
+Secara default, stream yang telah dimulai akan gagal setelah 5 menit tanpa data. Untuk mengubah batas tersebut, berikan `option.WithStreamIdleTimeout()` ke klien atau permintaan (`0` untuk tanpa batas).
+
 ## Permintaan panjang
 
 <Warning>
@@ -560,11 +649,21 @@ defer cancel()
 
 Hindari mengatur nilai `MaxTokens` yang besar tanpa menggunakan streaming karena beberapa jaringan mungkin memutus koneksi idle setelah jangka waktu tertentu, yang dapat menyebabkan permintaan gagal atau [timeout](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/go#timeouts) tanpa menerima respons dari Anthropic.
 
-SDK ini juga akan mengembalikan error jika permintaan non-streaming diperkirakan berlangsung lebih dari sekitar 10 menit. Memanggil `.Messages.NewStreaming()` atau [mengatur timeout kustom](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/go#timeouts) akan menonaktifkan error ini.
+SDK menggunakan `MaxTokens` untuk memperkirakan berapa lama permintaan Messages non-streaming dapat berlangsung. Jika perkiraannya lebih dari 10 menit, SDK tidak mengirim permintaan tersebut. SDK mengembalikan error `streaming is required for operations that may take longer than 10 minutes`. Untuk menghindari error ini, lakukan salah satu hal berikut:
+
+* **Lakukan streaming respons (disarankan):** Panggil `client.Messages.NewStreaming()`.
+* **Atur timeout permintaan:** Berikan [`option.WithRequestTimeout()`](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/go#timeouts) langsung ke klien atau permintaan. Nilai bukan nol apa pun akan mencegah error ini, jadi pilih nilai yang cukup lama untuk respons. Timeout pada context tidak mencegahnya. Koneksi idle tetap dapat terputus.
+
+Jika Anda mengatur timeout, klien HTTP default tetap menunggu header respons paling lama 10 menit. Untuk menunggu lebih lama, berikan juga klien Anda sendiri, seperti `&http.Client{}`, dengan `option.WithHTTPClient()`.
 
 ## Unggahan file
 
-Parameter permintaan yang berkaitan dengan unggahan file dalam permintaan multipart bertipe `io.Reader`. Isi dari `io.Reader` dikirim secara default sebagai bagian form multipart dengan nama file `anonymous_file` dan tipe konten `application/octet-stream`. Karena itu, pendekatan yang disarankan adalah menentukan tipe konten kustom dengan helper `anthropic.File(reader io.Reader, filename string, contentType string)`. Helper ini membungkus `io.Reader` apa pun dengan nama file dan tipe konten yang sesuai.
+Parameter permintaan yang berkaitan dengan unggahan file dalam permintaan multipart bertipe `io.Reader`. SDK mengirim isi reader sebagai bagian form multipart dengan nilai-nilai berikut:
+
+* **Nama file:** Kosong, kecuali reader memiliki metode `Filename()` atau `Name()`. File yang dikembalikan oleh `os.Open()` memiliki `Name()`, dan SDK mengirim bagian path-nya setelah `/` terakhir.
+* **Tipe konten:** `application/octet-stream`, kecuali reader memiliki metode `ContentType()`.
+
+Untuk mengatur keduanya sendiri, bungkus reader dengan helper `anthropic.File()`, yang menerima reader, nama file, dan tipe konten:
 
 ```go
 // Sebuah file dari sistem file
@@ -578,8 +677,6 @@ anthropic.FileUploadParams{
 	File: anthropic.File(strings.NewReader("my file contents"), "custom-name.json", "application/json"),
 }
 ```
-
-Nama file dan tipe konten juga dapat dikustomisasi dengan mengimplementasikan `Name() string` atau `ContentType() string` pada tipe runtime dari `io.Reader`. Perhatikan bahwa `os.File` mengimplementasikan `Name() string`, sehingga file yang dikembalikan oleh `os.Open` dikirim dengan nama file di disk.
 
 ## Paginasi
 
@@ -732,7 +829,7 @@ if err != nil {
 
 #### Parameter permintaan tidak terdokumentasi
 
-Untuk membuat permintaan menggunakan parameter yang tidak terdokumentasi, Anda dapat menggunakan fungsi `option.WithQuerySet()` atau `option.WithJSONSet()`.
+Untuk mengirim parameter yang tidak terdokumentasi, gunakan `option.WithQuery()` untuk query string atau `option.WithJSONSet()` untuk body JSON. Untuk body, Anda juga dapat memanggil `SetExtraFields` pada struct params (lihat [Field permintaan](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/go#request-fields)). Contoh ini, yang menggunakan tipe `Foo` rekaan, mengatur field body bersarang dengan [path sjson](https://github.com/tidwall/sjson):
 
 ```go
 params := FooNewParams{
@@ -746,9 +843,11 @@ client.Foo.New(context.Background(), params, option.WithJSONSet("data.last_name"
 
 #### Properti respons tidak terdokumentasi
 
-Untuk mengakses properti respons yang tidak terdokumentasi, Anda dapat mengakses JSON mentah dari respons sebagai string dengan `result.JSON.RawJSON()`, atau mendapatkan JSON mentah dari field tertentu pada hasil dengan `result.JSON.Foo.Raw()`.
+Untuk mengakses properti respons yang tidak terdokumentasi, baca JSON mentah sebagai string. Dalam panggilan-panggilan ini, `message` adalah struct respons, seperti hasil dari `client.Messages.New()`:
 
-Setiap field yang tidak ada pada struct respons disimpan dan dapat diakses melalui `result.JSON.ExtraFields`, yang merupakan `map[string]respjson.Field`.
+* **Properti yang tidak didefinisikan oleh struct:** Panggil `message.JSON.ExtraFields["my_field"].Raw()`. `ExtraFields` adalah `map[string]respjson.Field`.
+* **Properti yang didefinisikan oleh struct:** Panggil `Raw()` pada entri `JSON`-nya, seperti pada `message.JSON.ID.Raw()`.
+* **Seluruh respons:** Panggil `message.RawJSON()`.
 
 ## Pembuatan versi semantik
 
@@ -767,5 +866,5 @@ Masukan Anda sangat kami hargai; buka [issue](https://github.com/anthropics/anth
 
 * [Repositori GitHub](https://github.com/anthropics/anthropic-sdk-go)
 * [Dokumentasi paket Go](https://pkg.go.dev/github.com/anthropics/anthropic-sdk-go/v2)
-* [Referensi API](https://platform.claude.com/docs/id/api/overview)
+* [Referensi API Go](https://platform.claude.com/docs/id/api/go)
 * [Streaming pesan](https://platform.claude.com/docs/id/build-with-claude/streaming)

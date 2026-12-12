@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/count_tokens
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: fadf6ffc65de265cbe1b41ddaf1cba85c7194c06c77663e131d6f571b4567e46
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: ef79d9df97bae3902d7749da3313c4224cf2d1d787bb769728fac3f701f20d1a
 ---
 
 ---
@@ -1810,7 +1810,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
                             Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                        - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                        - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                           `javascript_exec`'s config overrides.
 
@@ -3291,7 +3291,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
                         When true, guarantees schema validation on tool names and inputs
 
-                    - `BetaToolSearchToolBm25_20251119 object`
+                    - `BetaToolSearchToolBM25_20251119 object`
 
                       - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -4157,7 +4157,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   - `BetaAdvisorTool20260301 object`
 
-  - `BetaToolSearchToolBm25_20251119 object`
+  - `BetaToolSearchToolBM25_20251119 object`
 
   - `BetaToolSearchToolRegex20251119 object`
 
@@ -4246,6 +4246,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `document_text_limit_exceeded` (HTTP status 400)
 
   The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+
+- `mcp_server_name_invalid` (HTTP status 400)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
 
 - `media_processing_failed` (HTTP status 400)
 

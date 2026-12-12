@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/threads/events/list
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 62b4d49e858c24bb087f11233275c22be685020dd48fc9e2627c0610b3ebbbf6
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 2fe7a1c0013379afecc1770cf61a6b06dfd7efa4111423bc2d47d1768d70cdbd
 ---
 
 ---
@@ -2264,7 +2264,7 @@ List Session Thread Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 59d5464fad72d1efee16e5e08d01088d04f0b4f4a48e895dc346016ad774606f
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 541624d0ee57cbe115e8827ae6459dafb8940a1a9d38627e78a341752dc5aa64
 ---
 
 ---
@@ -14,7 +14,7 @@ description: Instal dan konfigurasikan Anthropic TypeScript SDK untuk lingkungan
 Library ini menyediakan akses yang mudah ke Claude API dari TypeScript atau JavaScript.
 
 <Info>
-  Untuk dokumentasi fitur API beserta contoh kode, lihat [referensi API](https://platform.claude.com/docs/id/api/overview). Halaman ini membahas fitur dan konfigurasi SDK yang khusus untuk TypeScript.
+  Halaman ini membahas hal-hal yang khusus untuk TypeScript SDK. Untuk menggunakan fitur Claude, seperti alat dan output terstruktur, lihat panduan di [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview). Untuk setiap metode dan parameter API, lihat [Referensi API TypeScript](https://platform.claude.com/docs/id/api/typescript).
 </Info>
 
 ## Instalasi
@@ -182,7 +182,7 @@ console.log(finalMessage.content);
 
 ### Error alat
 
-Untuk melaporkan error dari sebuah alat kembali ke model, lemparkan `ToolError` dari fungsi `run`. Tidak seperti `Error` biasa, `ToolError` menerima blok konten, sehingga Anda dapat menyertakan gambar atau konten terstruktur lainnya dalam respons error:
+Untuk melaporkan error dari sebuah alat kembali ke model, lemparkan `ToolError` dari fungsi `run`. Teruskan string atau blok teks ke dalamnya karena API menolak hasil error dengan konten lain apa pun:
 
 ```typescript
 import { betaZodTool } from "@anthropic-ai/sdk/helpers/beta/zod";
@@ -199,14 +199,7 @@ const screenshotTool = betaZodTool({
     }
     const result = await takeScreenshot(input.url);
     if (result.error) {
-      // Sertakan screenshot error agar model dapat melihat apa yang salah
-      throw new ToolError([
-        { type: "text", text: `Failed to load page: ${result.error}` },
-        {
-          type: "image",
-          source: { type: "base64", data: result.screenshot, media_type: "image/png" }
-        }
-      ]);
+      throw new ToolError(`Failed to load page: ${result.error}`);
     }
     return [
       {
@@ -219,6 +212,8 @@ const screenshotTool = betaZodTool({
 ```
 
 Jika `Error` biasa yang dilemparkan, pesannya akan dikonversi menjadi blok konten teks.
+
+Untuk menunjukkan gambar suatu kegagalan kepada model, kembalikan gambar tersebut dari `run` alih-alih melemparkan error.
 
 ## Penggunaan alat
 
@@ -291,7 +286,7 @@ await anthropic.files.upload({ file: mcpResourceToFile(fileResource) });
 
 ### Penanganan error MCP
 
-Fungsi konversi melemparkan `UnsupportedMCPValueError` jika nilai MCP tidak didukung oleh Claude API (misalnya, tipe konten yang tidak didukung, tipe MIME yang tidak didukung, tautan resource non-HTTP/HTTPS).
+`mcpMessages()` dan `mcpResourceToContent()` melemparkan `UnsupportedMCPValueError` jika Claude API tidak mendukung suatu nilai, seperti tautan resource atau tipe MIME yang tidak didukung. Jika alat dari `mcpTools()` mengembalikan nilai seperti itu, `toolRunner()` justru mengirimkan hasil alat dengan `is_error: true` kepada Claude. `mcpResourceToFile()` menerima tipe MIME apa pun.
 
 ## Batch pesan
 
@@ -432,25 +427,15 @@ await client.messages.create(
 
 ## Timeout
 
-Secara default, request akan timeout setelah 10 menit. Namun, jika Anda telah menentukan nilai `max_tokens` yang besar dan *tidak* menggunakan streaming, timeout default akan dihitung secara dinamis menggunakan rumus:
+Secara default, request akan timeout setelah 10 menit. Anda dapat mengonfigurasi ini dengan opsi `timeout`:
 
 ```typescript
-const minimum = 10 * 60;
-const calculated = (60 * 60 * maxTokens) / 128_000;
-return calculated < minimum ? minimum * 1000 : calculated * 1000;
-```
-
-yang akan menghasilkan timeout hingga 60 menit, diskalakan berdasarkan parameter `max_tokens`, kecuali di-override pada tingkat permintaan atau klien.
-
-Anda dapat mengonfigurasi ini dengan opsi `timeout`:
-
-```typescript
-// Konfigurasikan nilai default untuk semua permintaan:
+// Konfigurasikan default untuk semua permintaan:
 const client = new Anthropic({
   timeout: 20 * 1000 // 20 seconds (default is 10 minutes)
 });
 
-// Timpa per permintaan:
+// Ganti per permintaan:
 await client.messages.create(
   {
     max_tokens: 1024,
@@ -464,6 +449,19 @@ await client.messages.create(
 Saat timeout, `APIConnectionTimeoutError` akan dilemparkan.
 
 Perhatikan bahwa request yang mengalami timeout akan [dicoba ulang dua kali secara default](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript#retries).
+
+Secara default, stream yang telah dimulai akan gagal setelah 5 menit tanpa data. Untuk mengubah batas tersebut, atur `streamIdleTimeout` (dalam milidetik, atau `null` untuk tanpa batas) pada klien atau permintaan.
+
+Di Node.js, `fetch` memiliki batas 5 menitnya sendiri, sehingga contoh ini menaikkan keduanya:
+
+```typescript
+import { Agent } from "undici"; // version 7
+
+const client = new Anthropic({
+  streamIdleTimeout: 15 * 60 * 1000, // 15 minutes
+  fetchOptions: { dispatcher: new Agent({ bodyTimeout: 15 * 60 * 1000 }) } // Node's own limit
+});
+```
 
 ## Request panjang
 
@@ -629,7 +627,7 @@ await client.post("/some/path", {
 
 #### Parameter permintaan tidak terdokumentasi
 
-Untuk membuat permintaan menggunakan parameter yang tidak terdokumentasi, Anda dapat menggunakan `// @ts-expect-error` pada parameter yang tidak terdokumentasi tersebut. Library ini tidak memvalidasi saat runtime bahwa permintaan sesuai dengan tipenya, sehingga nilai tambahan apa pun yang Anda kirim akan dikirim apa adanya.
+Untuk membuat permintaan menggunakan parameter yang tidak terdokumentasi, Anda dapat menggunakan `// @ts-expect-error` pada parameter yang tidak terdokumentasi tersebut. Library ini tidak memvalidasi saat runtime bahwa permintaan sesuai dengan tipenya.
 
 ```typescript
 client.messages.create({
@@ -639,13 +637,13 @@ client.messages.create({
 });
 ```
 
-Untuk request dengan verb `GET`, parameter tambahan apa pun ditempatkan di query; semua request lainnya mengirimkan parameter tambahan di body.
+Parameter tambahan biasanya ditempatkan di query pada request `GET` atau di body pada request `POST`. SDK secara diam-diam membuang parameter tersebut pada request `DELETE` dan pada panggilan yang tidak memiliki parameter query atau body sendiri, seperti `client.messages.batches.retrieve()`.
 
-Jika Anda ingin mengirimkan argumen tambahan secara eksplisit, Anda dapat melakukannya dengan opsi permintaan `query`, `body`, dan `headers`.
+Untuk panggilan tersebut, teruskan opsi permintaan `query` atau `body` sebagai argumen terakhir, seperti pada `client.messages.batches.retrieve(id, {}, { query: { baz: "value" } })`. `query` menggantikan parameter query apa pun yang dikirim oleh metode, jadi sertakan juga parameter tersebut. `body` menggantikan seluruh body, sehingga pada `client.messages.create()` opsi ini membuang `model` dan `messages`. Untuk menambahkan header, gunakan opsi `headers`.
 
 #### Properti respons tidak terdokumentasi
 
-Untuk mengakses properti respons yang tidak terdokumentasi, Anda dapat mengakses objek respons dengan `// @ts-expect-error` pada objek respons, atau melakukan cast objek respons ke tipe yang diperlukan. Seperti halnya parameter permintaan, SDK tidak memvalidasi atau menghapus properti tambahan dari respons API.
+Untuk mengakses properti respons yang tidak terdokumentasi, gunakan `// @ts-expect-error` pada objek respons atau lakukan cast objek tersebut ke tipe yang diperlukan. SDK tidak memvalidasi atau menghapus properti tambahan dari respons API.
 
 ### Menyesuaikan klien fetch
 
@@ -685,6 +683,12 @@ Untuk mengubah perilaku proxy, Anda dapat menyediakan `fetchOptions` kustom yang
 
 <Tabs>
   <Tab title="Node.js">
+    Instal `undici` 7, yang menyediakan `ProxyAgent`:
+
+    ```bash
+    npm install undici@7
+    ```
+
     ```typescript
     import * as undici from "undici";
 
@@ -695,6 +699,8 @@ Untuk mengubah perilaku proxy, Anda dapat menyediakan `fetchOptions` kustom yang
       }
     });
     ```
+
+    Di Node.js 22 dan 24, `ProxyAgent` dari `undici` 8 tidak berfungsi dengan `fetch` bawaan yang digunakan oleh SDK.
   </Tab>
 
   <Tab title="Bun">
@@ -798,6 +804,6 @@ Lihat [repositori GitHub](https://github.com/anthropics/anthropic-sdk-typescript
 ## Sumber daya tambahan
 
 * [Repositori GitHub](https://github.com/anthropics/anthropic-sdk-typescript)
-* [Referensi API](https://platform.claude.com/docs/id/api/overview)
+* [Referensi API TypeScript](https://platform.claude.com/docs/id/api/typescript)
 * [Streaming pesan](https://platform.claude.com/docs/id/build-with-claude/streaming)
 * [Penggunaan alat dengan Claude](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview)

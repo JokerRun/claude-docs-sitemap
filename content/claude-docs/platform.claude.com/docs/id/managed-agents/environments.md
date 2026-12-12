@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/environments
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 2217d58ff3d12a24ed44817cee015c21c22acff22e3edec98ef37cc951cacc21
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 3192becc4e1878fcee76c3770b16c33d6826eb1a3c9e9762faa50c467aa072f4
 ---
 
 ---
@@ -724,6 +724,12 @@ Pengaturan berikut, `GOPRIVATE` dan `GONOSUMDB`, menghentikan Go dari memverifik
 2. Di setiap sesi, minta agen menjalankan `go env -w GOPRIVATE=go.example.com` sebelum mengambil modul. Pisahkan beberapa host dengan koma.
 
 Jika versinya sudah di-cache, hanya pencarian checksum yang gagal. Dalam hal ini, lewati kedua langkah tersebut dan minta agen menjalankan `go env -w GONOSUMDB=go.example.com`. Jika Anda mengatur keduanya, cantumkan juga setiap host `GOPRIVATE` di `GONOSUMDB`. Modul Go di `packages` (csharp, go: `Packages`) diinstal sebelum agen dapat mengatur salah satunya, jadi instal modul dari host lain selama sesi.
+
+#### Panggilan Claude API dari sandbox terbatas
+
+Kode di sandbox `limited` dapat memanggil Claude API jika `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`) mengizinkannya menjangkau `api.anthropic.com`. API menolak sebagian panggilan ini, bergantung pada apa yang dilakukan panggilan tersebut dan organisasi mana yang memiliki kuncinya. Sebelum 14 Desember 2026, API menolak lebih sedikit panggilan tersebut. Untuk daftar panggilan, error-nya, dan cara memindahkannya, lihat [Pembatasan Claude API di sandbox terbatas](https://platform.claude.com/docs/id/managed-agents/limited-sandbox-api-calls).
+
+Di environment mana pun, jangan berikan kunci API atau token akses untuk Claude API kepada agen, bahkan di dalam vault. Untuk alasannya, lihat bagian [Simpan kredensial di vault](https://platform.claude.com/docs/id/managed-agents/secure-deployment#keep-credentials-in-vaults) dalam panduan keamanan.
 
 #### Risiko jaringan tanpa batasan
 

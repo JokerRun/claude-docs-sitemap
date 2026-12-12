@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/security
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: f424b5173c84d6784280d2842a4cf73008c8e8d130350ef71c1d5b9418c5962f
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: dd065841e08b7fecfaf912accb831e0c20b1ac92e67e9c5a6133122538900252
 ---
 
 ---
@@ -158,7 +158,7 @@ With [managed settings](https://code.claude.com/docs/en/plugins/org.md), an admi
 * Force-enable plugins
 * Turn off the `--plugin-dir` and `--plugin-url` flags and the `CLAUDE_CODE_PLUGIN_DIRS` variable
 * Limit hooks to those from managed settings and force-enabled plugins
-* Stop plugins from members' claude.ai accounts from loading in Claude Code, with [`syncClaudeAiPlugins`](https://code.claude.com/docs/en/plugins/org#control-matrix)
+* Stop plugins from members' claude.ai accounts from loading in terminal sessions, with [`syncClaudeAiPlugins`](https://code.claude.com/docs/en/plugins/org#control-matrix)
 
 The [control matrix](https://code.claude.com/docs/en/plugins/org.md#control-matrix) says what each key does and doesn't cover.
 

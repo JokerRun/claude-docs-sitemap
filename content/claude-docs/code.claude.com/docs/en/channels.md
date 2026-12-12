@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/channels
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 2b4fd6cf2570d175136218d9b8aa1571912297fc719cc92ebf1c4d80632ddd02
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 0493f749724f5ebad4219bbe0896f31a97f44a1cf390779d50a15aa5f6f71e3f
 ---
 
 ---
@@ -24,6 +24,8 @@ agent:
 > [!NOTE]
 >
 > Channels are in [research preview](#research-preview). They require Anthropic authentication through claude.ai or a Console API key, and are not available on Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry. Team and Enterprise organizations must [explicitly enable them](#enterprise-controls).
+>
+> To use channels, keep [feature-flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching) on.
 
 A channel is an MCP server that pushes events into your running Claude Code session, so Claude can react to things that happen while you're not at the terminal. Channels can be two-way: Claude reads the event and replies back through the same channel, like a chat bridge. Events only arrive while the session is open, so for an always-on setup you run Claude in a background process or persistent terminal.
 

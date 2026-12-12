@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/messages
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 67710e4bca89d3874b7f1ccfa0c93f4ad185a5f81eb431678948ef480d108bf8
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 315b427c8485221c538f4da2e7891edb6d51169de6ec552fd12a882d54c14f2a
 ---
 
 ---
@@ -1873,7 +1873,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
           Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-      - `javascript_exec: optional BrowserJavascriptExecConfig or null`
+      - `javascript_exec: optional BrowserJavaScriptExecConfig or null`
 
         `javascript_exec`'s config overrides.
 
@@ -3028,7 +3028,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
       Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources.
 
-  - `ToolSearchToolBm25_20251119 object`
+  - `ToolSearchToolBM25_20251119 object`
 
     - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -6574,7 +6574,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
           Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-      - `javascript_exec: optional BrowserJavascriptExecConfig or null`
+      - `javascript_exec: optional BrowserJavaScriptExecConfig or null`
 
         `javascript_exec`'s config overrides.
 
@@ -7729,7 +7729,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
       Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources.
 
-  - `ToolSearchToolBm25_20251119 object`
+  - `ToolSearchToolBM25_20251119 object`
 
     - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -10240,9 +10240,9 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
   - `toolset_name: "browser"`
 
-### Browser Javascript Exec Config
+### Browser JavaScript Exec Config
 
-- `BrowserJavascriptExecConfig object`
+- `BrowserJavaScriptExecConfig object`
 
   `javascript_exec`'s config overrides.
 
@@ -10254,9 +10254,9 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
     Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-### Browser Javascript Exec Input
+### Browser JavaScript Exec Input
 
-- `BrowserJavascriptExecInput object`
+- `BrowserJavaScriptExecInput object`
 
   Execute JavaScript in the page context and return the value of the last
   expression. The code runs with access to the DOM, `window`, and page variables.
@@ -10270,9 +10270,9 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
     Tab to act on. Defaults to the active tab when omitted.
 
-### Browser Javascript Exec Tool Use Block
+### Browser JavaScript Exec Tool Use Block
 
-- `BrowserJavascriptExecToolUseBlock object`
+- `BrowserJavaScriptExecToolUseBlock object`
 
   - `type: "tool_use"`
 
@@ -10310,7 +10310,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         pattern: ^srvtoolu_[a-zA-Z0-9_]+$
 
-  - `input: BrowserJavascriptExecInput`
+  - `input: BrowserJavaScriptExecInput`
 
     Execute JavaScript in the page context and return the value of the last
     expression. The code runs with access to the DOM, `window`, and page variables.
@@ -13730,7 +13730,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
     - `toolset_name: "browser"`
 
-  - `BrowserJavascriptExecToolUseBlock object`
+  - `BrowserJavaScriptExecToolUseBlock object`
 
     - `type: "tool_use"`
 
@@ -13744,7 +13744,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       Which party invoked the tool call: the model directly, or a server tool on its behalf.
 
-    - `input: BrowserJavascriptExecInput`
+    - `input: BrowserJavaScriptExecInput`
 
       Execute JavaScript in the page context and return the value of the last
       expression. The code runs with access to the DOM, `window`, and page variables.
@@ -13906,7 +13906,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-    - `javascript_exec: optional BrowserJavascriptExecConfig or null`
+    - `javascript_exec: optional BrowserJavaScriptExecConfig or null`
 
       `javascript_exec`'s config overrides.
 
@@ -14289,7 +14289,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-  - `javascript_exec: optional BrowserJavascriptExecConfig or null`
+  - `javascript_exec: optional BrowserJavaScriptExecConfig or null`
 
     `javascript_exec`'s config overrides.
 
@@ -24143,7 +24143,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
           Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-      - `javascript_exec: optional BrowserJavascriptExecConfig or null`
+      - `javascript_exec: optional BrowserJavaScriptExecConfig or null`
 
         `javascript_exec`'s config overrides.
 
@@ -25300,7 +25300,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources.
 
-  - `ToolSearchToolBm25_20251119 object`
+  - `ToolSearchToolBM25_20251119 object`
 
     - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -32965,9 +32965,9 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
     minLength: 1, maxLength: 64, pattern: ^[a-zA-Z0-9_-]+$
 
-### Tool Search Tool Bm25 20251119
+### Tool Search Tool BM25 20251119
 
-- `ToolSearchToolBm25_20251119 object`
+- `ToolSearchToolBM25_20251119 object`
 
   - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -33830,7 +33830,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
           Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-      - `javascript_exec: optional BrowserJavascriptExecConfig or null`
+      - `javascript_exec: optional BrowserJavaScriptExecConfig or null`
 
         `javascript_exec`'s config overrides.
 
@@ -34987,7 +34987,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources.
 
-  - `ToolSearchToolBm25_20251119 object`
+  - `ToolSearchToolBM25_20251119 object`
 
     - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -36288,7 +36288,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       - `toolset_name: "browser"`
 
-    - `BrowserJavascriptExecToolUseBlock object`
+    - `BrowserJavaScriptExecToolUseBlock object`
 
       - `type: "tool_use"`
 
@@ -36302,7 +36302,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         Which party invoked the tool call: the model directly, or a server tool on its behalf.
 
-      - `input: BrowserJavascriptExecInput`
+      - `input: BrowserJavaScriptExecInput`
 
         Execute JavaScript in the page context and return the value of the last
         expression. The code runs with access to the DOM, `window`, and page variables.
@@ -42555,7 +42555,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
               Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-          - `javascript_exec: optional BrowserJavascriptExecConfig or null`
+          - `javascript_exec: optional BrowserJavaScriptExecConfig or null`
 
             `javascript_exec`'s config overrides.
 
@@ -43710,7 +43710,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
           Whether to use cached content. Set to false to bypass the cache and fetch fresh content. Only set to false when the user explicitly requests fresh content or when fetching rapidly-changing sources.
 
-      - `ToolSearchToolBm25_20251119 object`
+      - `ToolSearchToolBM25_20251119 object`
 
         - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 

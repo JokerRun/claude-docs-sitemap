@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/python
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 0b05673805d4f9762413a35afb73099c4dd59a6623d48ccda3e1a08b92222756
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 0fa02923613eb13957804472b657290e070aa1bca32fdeb1449a113827303648
 ---
 
 ---
@@ -14,7 +14,7 @@ description: Instal dan konfigurasikan Anthropic Python SDK dengan dukungan klie
 Anthropic Python SDK menyediakan akses yang mudah ke Claude API dari aplikasi Python. SDK ini mendukung operasi sinkron maupun asinkron, “streaming” (streaming), serta integrasi dengan Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Claude Models on Google Cloud (Google managed), dan Microsoft Foundry.
 
 <Info>
-  Untuk dokumentasi fitur API beserta contoh kode, lihat [referensi API](https://platform.claude.com/docs/id/api/overview). Halaman ini membahas fitur dan konfigurasi SDK yang khusus untuk Python.
+  Halaman ini membahas hal-hal yang khusus untuk Python SDK. Untuk menggunakan fitur Claude, seperti alat dan output terstruktur, lihat panduan di [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview). Untuk setiap metode dan parameter API, lihat [Referensi API Python](https://platform.claude.com/docs/id/api/python).
 </Info>
 
 ## Instalasi
@@ -408,7 +408,7 @@ client.with_options(max_retries=5).messages.create(
 
 ## Timeout
 
-Secara default, permintaan akan timeout setelah 10 menit. Anda dapat mengonfigurasi ini dengan opsi `timeout`, yang menerima float atau objek `httpx2.Timeout`:
+Secara default, permintaan non-streaming akan timeout setelah 10 menit. Anda dapat mengonfigurasi ini dengan opsi `timeout`, yang menerima float atau objek `httpx2.Timeout`:
 
 ```python
 import httpx2
@@ -435,6 +435,8 @@ client.with_options(timeout=5.0).messages.create(
 Saat timeout, SDK akan memunculkan `APITimeoutError`.
 
 Perhatikan bahwa permintaan yang timeout akan [dicoba ulang dua kali secara default](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/python#retries).
+
+Secara default, stream yang telah dimulai akan gagal setelah 5 menit tanpa data. Untuk mengubah batas tersebut, berikan `timeout` ke `with_options()` untuk permintaan streaming (`None` untuk tanpa batas). `timeout` yang ditetapkan pada klien juga mengubah batas untuk permintaan non-streaming.
 
 ## Permintaan panjang
 
@@ -614,7 +616,9 @@ Context manager diperlukan agar respons ditutup dengan andal.
 
 SDK menggunakan modul `logging` dari library standar.
 
-Anda dapat mengaktifkan logging dengan mengatur variabel lingkungan `ANTHROPIC_LOG` ke `debug` atau `info`:
+Anda dapat mengaktifkan logging dengan mengatur variabel lingkungan `ANTHROPIC_LOG` ke `debug` atau `info`. Pada level `info`, SDK mencatat satu baris untuk setiap permintaan. Pada level `debug`, SDK juga mencatat body permintaan, sehingga prompt Anda muncul di log Anda. Log debug dapat menyertakan kredensial, jadi jaga agar log tersebut tetap privat.
+
+Perintah berikut mengatur level ke `debug`:
 
 ```bash
 export ANTHROPIC_LOG=debug
@@ -685,6 +689,8 @@ client.with_options(http_client=DefaultHttpxClient(...))
 </Note>
 
 Alat tracing dan mocking yang mem-patch `httpx` itu sendiri, seperti `HTTPXClientInstrumentor` dari OpenTelemetry, integrasi `httpx` dari Sentry, `respx`, atau `pytest-httpx`, secara default tidak melihat permintaan SDK. Untuk menggunakannya, panggil `httpx2.alias_httpx()` sekali saat startup, sebelum ada yang mengimpor `httpx`. Ini membuat `import httpx` di-resolve ke `httpx2` untuk seluruh proses.
+
+Di `pytest`, panggilan di `conftest.py` berjalan terlambat untuk `respx` dan `pytest-httpx` karena plugin keduanya mengimpor `httpx` terlebih dahulu. Panggil `httpx2.alias_httpx()` di modul Anda sendiri, lalu jalankan `python -m pytest -p <module>` untuk memuat modul tersebut terlebih dahulu.
 
 ### Mengelola sumber daya HTTP
 
@@ -766,6 +772,6 @@ print(anthropic.__version__)
 ## Sumber daya tambahan
 
 * [Repositori GitHub](https://github.com/anthropics/anthropic-sdk-python)
-* [Referensi API](https://platform.claude.com/docs/id/api/overview)
+* [Referensi API Python](https://platform.claude.com/docs/id/api/python)
 * [Streaming pesan](https://platform.claude.com/docs/id/build-with-claude/streaming)
 * [Penggunaan alat dengan Claude](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview)

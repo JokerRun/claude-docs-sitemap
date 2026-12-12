@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/threads/retrieve
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 13fa3d290976f5e7e6c19c7bd1824f375ffa1a04210b7d7a2d2724571448372e
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 2dfc080d5b8139e8a560b92187dbee543a1f79cbfa723edce19c54c1b6297bd0
 ---
 
 ---
@@ -336,7 +336,7 @@ Get Session Thread
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 

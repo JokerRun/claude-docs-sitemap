@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/batches/create
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: cd90933578ef4585bac0225bd5df8fca508543629d453c46a4fd13fc957a7132
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 6b4c6998d37831985814d7bc967dea7335bb8bc48679d8564791ea39c8c89e80
 ---
 
 ---
@@ -1842,7 +1842,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                                 Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                            - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                            - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                               `javascript_exec`'s config overrides.
 
@@ -3323,7 +3323,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                             When true, guarantees schema validation on tool names and inputs
 
-                        - `BetaToolSearchToolBm25_20251119 object`
+                        - `BetaToolSearchToolBM25_20251119 object`
 
                           - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -4410,7 +4410,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
       - `BetaAdvisorTool20260301 object`
 
-      - `BetaToolSearchToolBm25_20251119 object`
+      - `BetaToolSearchToolBM25_20251119 object`
 
       - `BetaToolSearchToolRegex20251119 object`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/release-notes/overview
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: d02a6d018ecb00e7bdbe68b504f0a018ddd8ae63486e389e8e9bef0e4c0afccb
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 68662b0feb4422a6c544dba8738083f689a72d51af73b2d40101fa2c859c64a8
 ---
 
 ---
@@ -18,6 +18,10 @@ Catatan rilis Claude Platform mencantumkan perubahan pada Claude API, SDK klien,
 
   Untuk pembaruan Claude Code, lihat [CHANGELOG.md lengkap](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) di repositori `claude-code`.
 </Tip>
+
+### 11 Desember 2026
+
+* [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) dapat menghapus proyek dalam pengalaman Projects baru beserta file-filenya. Menghapus proyek semacam itu juga akan menghapus sesi jarak jauhnya, yang dapat memengaruhi chat yang berlanjut di dalamnya. Ekspor terlebih dahulu apa pun yang harus Anda simpan. Lihat [Menghapus proyek atau file dalam pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
 
 ### 10 Desember 2026
 

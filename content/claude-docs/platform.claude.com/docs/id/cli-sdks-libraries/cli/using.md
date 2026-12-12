@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 98b03d98bb8444024afe58144f730241dc7f57dc1d16ec0b6865f4ba4005b9f8
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 61d118f9a7fb5a810a9e961f09dfbda9e1a8b484a92d59fb3065c6d08ca6292c
 ---
 
 ---
@@ -51,7 +51,9 @@ ant beta:sessions:events list --session-id session_01...
 
 ## Format output
 
-`auto` mencetak JSON dengan format rapi dan merupakan default untuk perintah yang membuat atau memodifikasi sumber daya. Perintah list dan retrieve secara default menggunakan [penjelajah interaktif](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using#interactive-explorer) saat menulis ke terminal, dan JSON berformat rapi saat di-pipe. Timpa salah satu default tersebut dengan `--format`:
+`auto` dan `json` mencetak JSON dengan indentasi. `pretty` menggambar kotak di sekeliling respons agar mudah dibaca orang, dan output-nya bukan JSON.
+
+Perintah yang membuat atau memodifikasi sumber daya secara default menggunakan `auto`. Perintah list dan retrieve secara default menggunakan [penjelajah interaktif](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using#interactive-explorer) saat menulis ke terminal, dan JSON dengan indentasi saat di-pipe. Timpa salah satu default tersebut dengan `--format`:
 
 ```bash
 ant models retrieve --model-id claude-opus-5-5 --format yaml
@@ -189,7 +191,12 @@ ant messages create \
   ]}'
 ```
 
-CLI mendeteksi jenis file dan mengenkode file biner sebagai base64 secara otomatis. Untuk memaksakan encoding tertentu, gunakan `@file://` untuk teks biasa atau `@data://` untuk base64. Escape `@` literal di awal dengan backslash (`\@username`).
+CLI mendeteksi jenis file dan mengenkode file biner sebagai base64 secara otomatis. Untuk memaksakan encoding tertentu, gunakan `@file://` untuk teks biasa atau `@data://` untuk base64.
+
+Dalam dokumen stdin atau nilai flag terstruktur, seperti nilai `--message`, escape `@` di awal untuk mengirimkannya sebagai teks. Escape bergantung pada tanda kutip di dalam YAML atau JSON itu sendiri, bukan pada tanda kutip shell:
+
+* **YAML atau JSON dengan tanda kutip ganda:** `"\\@username"`
+* **YAML dengan tanda kutip tunggal atau tanpa tanda kutip:** `\@username`
 
 ## Header kustom
 

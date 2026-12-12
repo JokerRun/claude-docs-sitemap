@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-connector
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: f81638fd832487bf9d6163d4e51a89357073282970c5509d0de992f430921800
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: f81a78e49c9079135b59d0bdc1511b8e61f692e9cd60a9ae5fd8a0b394efc542
 ---
 
 ---
@@ -186,11 +186,13 @@ Contoh ini mengaktifkan semua alat dari server MCP dengan konfigurasi default:
   ```
 
   ```csharp C#
+  using Messages = Anthropic.Models.Messages;
+
   AnthropicClient client = new();
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Messages::Model.ClaudeOpus5_5,
       MaxTokens = 1000,
       Messages = new List<BetaMessageParam>
       {

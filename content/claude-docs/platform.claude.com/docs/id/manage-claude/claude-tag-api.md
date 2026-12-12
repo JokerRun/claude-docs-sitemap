@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/claude-tag-api
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 8285420f3a57e618beb4d0b3281948839769d76a1a02e30026a60108092a03f8
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: c7d8c472fbc5b8b91a29d69826a85c801b25abc9be07b576fdf63f769115720e
 ---
 
 ---
@@ -383,6 +383,165 @@ Setiap anggota dapat mengundang Claude ke channel publik. Untuk menjaga Claude t
 2. Baca setiap channel tanpa `include_inherited` dan bandingkan `settings`-nya dengan apa yang dideklarasikan repositori Anda. Dengan parameter tersebut, nilai warisan akan tercampur.
 3. Kirim hanya pengaturan yang berbeda, dan kirim `null` untuk pengaturan yang tidak lagi dideklarasikan repositori Anda.
 4. Minta pemilik organisasi untuk mengaktifkan [mode hanya-baca](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#read-only-mode), agar tidak ada yang mengubah pengaturan yang sama secara manual.
+
+### Mengelola pengaturan dengan Terraform
+
+[Provider Terraform](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform) menyimpan pengaturan Claude Tag dalam konfigurasi dengan [resource dan data source](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#terraform-resources-and-data-sources) `anthropic_beta_claude_tag_*`. Provider ini memanggil endpoint di halaman ini dan mengirimkan header beta untuk Anda, sehingga [Pengaturan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#settings), [Pembatasan laju](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#rate-limiting), dan [Respons error](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#error-responses) berlaku.
+
+Berikan kunci dan ID organisasi Anda kepada provider:
+
+* **Kunci:** Tetapkan `ANTHROPIC_API_KEY` ke kunci Admin API Enterprise dengan scope `read:claude_tag`, ditambah `write:claude_tag` untuk menerapkan perubahan (lihat [Scope](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#scopes)).
+* **ID organisasi:** Di blok provider, tetapkan `organization_id` ke ID organisasi Claude Enterprise Anda. Provider berhenti jika kunci dimiliki oleh organisasi lain (lihat [Penyematan organisasi](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior#organization-pin)). Selama organisasi tersebut aktif di claude.ai, halaman [pengaturan Akun](https://claude.ai/settings/account) (**Pengaturan** > **Akun**) menampilkan ID tersebut sebagai **ID Organisasi**.
+
+Organisasi Claude Console adalah organisasi yang berbeda, sehingga konfigurasi yang mengelola keduanya memerlukan blok provider untuk masing-masing (lihat [Beberapa identitas](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#multiple-identities)).
+
+#### Mengelola channel
+
+Resource channel menyiapkan sebuah channel atau mengambil alih channel yang sudah disiapkan. Saat mengambil alih sebuah channel, apply pertama menghapus pengaturan tersimpan yang tidak dicantumkan di blok (lihat [Apa yang dihapus Terraform](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#what-terraform-clears)). Contoh ini menyimpan dua pengaturan pada sebuah channel:
+
+```hcl
+resource "anthropic_beta_claude_tag_slack_channel" "incidents" {
+  slack = {
+    workspace_id = "T01ABCD2EFG"
+    channel_id   = "C0123456789"
+  }
+
+  settings = {
+    enabled = true
+
+    instructions = <<-EOT
+      Answer in the thread of the alert or report you're asked about.
+      Lead with what's broken and who's affected, then the next step.
+    EOT
+  }
+}
+```
+
+Pengaturan yang berupa objek dalam permintaan API, seperti `guest_policy`, memiliki bentuk yang berbeda di sini. Halaman resource tersebut di [Terraform Registry](https://registry.terraform.io/providers/anthropics/anthropic/latest/docs) menunjukkan bentuk tersebut.
+
+#### Apa yang dihapus Terraform
+
+`settings` wajib diisi. Terraform menghapus `enabled`, `instructions`, `model`, `environment_id`, atau `guest_policy` ketika Anda tidak mencantumkannya di `settings`, sehingga channel atau workspace mewarisi pengaturan tersebut (lihat [Nilai tersimpan dan nilai warisan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#stored-and-inherited-values)). Sebaliknya, API membiarkan pengaturan seperti itu tidak berubah (lihat [Mengubah pengaturan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#changing-settings)). `settings = {}` menghapus kelimanya.
+
+Aturan ini memiliki beberapa efek:
+
+* **Apply pertama juga menghapus pengaturan.** Ketika sebuah resource mengambil alih channel atau workspace, apply pertamanya menghapus setiap pengaturan dari kelima pengaturan ini yang tidak dicantumkan di `settings`. Plan memperingatkan hal ini tetapi tidak mencantumkan nilai yang tersimpan.
+* **Tidak mencantumkan `enabled` dapat mengaktifkan atau menonaktifkan Claude.** Claude aktif ketika tidak ada level yang menetapkan `enabled`, sehingga menghapus `false` yang tersimpan dapat mengaktifkannya. Agar Claude tetap nonaktif, tetapkan `enabled = false`. Menghapus `true` yang tersimpan dapat menonaktifkan Claude jika level yang lebih luas menyimpan `false`.
+* **Apply berikutnya membatalkan perubahan yang dilakukan di tempat lain.** Apply tersebut membatalkan perubahan yang dilakukan seseorang pada pengaturan ini di claude.ai atau Slack. Untuk menghentikan sebagian besar perubahan ini, minta pemilik organisasi untuk mengaktifkan [mode hanya-baca](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#read-only-mode), yang tidak memblokir provider. Untuk mempertahankan perubahan pada satu pengaturan sebagai gantinya, sebutkan pengaturan tersebut di `ignore_changes`, seperti pada `lifecycle { ignore_changes = [settings.instructions] }`. `ignore_changes` tidak berpengaruh pada apply pertama.
+
+<Warning>
+  Nilai yang dihapus tidak dapat dipulihkan. Untuk melihat nilai yang tersimpan sebelum apply pertama, [impor channel atau workspace](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#import-a-channel-or-workspace).
+</Warning>
+
+`reply_mode` sebuah channel, yang menentukan cara Claude berpartisipasi di channel tersebut, mempertahankan nilainya saat ini ketika tidak dicantumkan di `settings`.
+
+Jika sebuah channel atau workspace menyimpan [pool terbatas](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#settings), tetapkan `environment_id` ke ID `ccpool_` pool tersebut. API menerima ID yang sudah tersimpan, dan menolak permintaan yang mengubah atau menghapusnya. Apply yang akan melakukan salah satunya gagal, dan tidak ada perubahan resource tersebut yang disimpan. Hal ini termasuk apply pertama dan `settings = {}`. Setelah pemilik organisasi memindahkan channel atau workspace ke pool seperti itu, setiap apply gagal hingga `environment_id` menyebutkan pool tersebut.
+
+#### Mengelola workspace
+
+Resource workspace mengelola workspace Slack. Resource ini bukan `anthropic_workspace`, yang mengelola workspace Claude Platform. Hanya workspace yang sudah disiapkan yang memiliki ID, sehingga apply pertama selalu mengambil alih workspace. Di `settings`, tuliskan setiap pengaturan yang ingin Anda pertahankan, atau [impor workspace](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#import-a-channel-or-workspace) terlebih dahulu.
+
+Resource ini menerima ID `slws_` workspace. Contoh ini menggunakan `find_one_by` pada data source untuk menemukan ID tersebut berdasarkan ID milik Slack sendiri. Contoh ini mengaktifkan Claude di setiap channel workspace yang tidak menyimpan `enabled` sendiri:
+
+```hcl
+data "anthropic_beta_claude_tag_slack_workspace" "main" {
+  find_one_by = {
+    slack_workspace_id = "T01ABCD2EFG"
+  }
+}
+
+resource "anthropic_beta_claude_tag_slack_workspace" "main" {
+  id = data.anthropic_beta_claude_tag_slack_workspace.main.id
+
+  settings = {
+    enabled = true
+  }
+}
+```
+
+Menghancurkan `anthropic_beta_claude_tag_slack_workspace` hanya menghentikan pengelolaan workspace, yang tetap mempertahankan pengaturannya. Untuk menghapus pengaturan tersebut, terapkan `settings = {}` sebelum Anda menghancurkan resource tersebut.
+
+#### Mengimpor channel atau workspace
+
+Untuk mengelola channel yang sudah disiapkan dan mempertahankan pengaturan tersimpannya, impor channel tersebut:
+
+1. Sebagai pengganti blok resource, tambahkan blok `import` dengan ID `slch_` channel (lihat [Menemukan channel berdasarkan ID Slack-nya](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#find-a-channel-by-its-slack-ids)):
+
+   ```hcl
+   import {
+     to = anthropic_beta_claude_tag_slack_channel.incidents
+     id = "slch_011CZkZmRt4vNq8sHbYw2KdX"
+   }
+   ```
+
+2. Jalankan `terraform plan -generate-config-out=channel.tf`. Terraform menulis blok resource dengan pengaturan yang tersimpan ke `channel.tf`.
+
+3. Tinjau blok yang dihasilkan.
+
+4. Jalankan `terraform apply` untuk mengimpor channel. Setelah itu Anda dapat menghapus blok `import`.
+
+Impor workspace dengan cara yang sama menggunakan ID `slws_`-nya (lihat [Mencantumkan workspace](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#list-workspaces)).
+
+#### Menghentikan pengelolaan atau menghapus channel
+
+Untuk berhenti mengelola sebuah channel dan mempertahankan semua yang disimpan Claude Tag untuknya, ganti blok resource dengan blok `removed`:
+
+```hcl
+removed {
+  from = anthropic_beta_claude_tag_slack_channel.incidents
+
+  lifecycle {
+    destroy = false
+  }
+}
+```
+
+Sebagai alternatif, jalankan `terraform state rm` lalu hapus blok resource. Lakukan hal yang sama untuk resource `anthropic_beta_claude_tag_bundle_target` milik channel, karena menghancurkan salah satunya akan melepaskan Bundle-nya.
+
+Menghancurkan resource channel justru [menghapus channel](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#remove-a-channel) dari Claude Tag, sehingga resource ini memiliki perlindungan penghapusan. Argumen `deletion_protection`-nya bernilai default `true`, termasuk untuk channel yang Anda impor. Selama argumen ini bernilai `true` di state, plan untuk setiap tindakan berikut gagal:
+
+* Menjalankan `terraform destroy`
+* Menghapus blok resource
+* Mengubah `slack`, yang mengganti resource
+
+Perlindungan tidak menghentikan blok `removed` atau `terraform state rm`. Provider membaca `deletion_protection` dari state, bukan dari konfigurasi Anda. Akibatnya, satu apply tidak dapat sekaligus menonaktifkan perlindungan dan menghapus channel. Untuk apa saja yang dicakup perlindungan, lihat [Perlindungan penghapusan](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior#deletion-protection).
+
+API biasanya menolak menghapus channel selama Claude aktif di dalamnya (lihat [Menghapus channel](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#remove-a-channel)). Untuk melihat apakah Claude aktif, baca `settings.enabled` dari data source channel dengan `include_inherited = true`.
+
+API selalu menolak menghapus channel yang menyimpan konfigurasi yang tidak dikelolanya, seperti pool runner terbatas. Penolakannya berupa `400` tanpa `error_code`, dan menonaktifkan Claude tidak membantu. Hentikan pengelolaan channel seperti itu sebagai gantinya, dan minta pemilik organisasi untuk menghapusnya di claude.ai.
+
+Penghapusan tidak menjauhkan Claude dari channel, karena penghapusan juga menghapus `enabled = false` yang tersimpan. Agar Claude tetap nonaktif, pertahankan resource dan tetapkan `enabled = false`.
+
+<Warning>
+  Dengan perlindungan nonaktif, menghancurkan resource, menghapus bloknya, atau mengubah `slack` akan menghapus channel, bahkan channel yang diambil alih oleh konfigurasi Anda. Penghapusan menghapus sesi channel, memorinya, dan hal lainnya yang dicantumkan di [Menghapus channel](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#remove-a-channel). Penghapusan tidak dapat dibatalkan.
+</Warning>
+
+Untuk menghapus channel, ikuti langkah-langkah berikut:
+
+1. Tetapkan `deletion_protection = false`. Jika Claude aktif di channel, tetapkan juga `enabled = false` di `settings`.
+2. Jalankan `terraform apply`.
+3. Hapus blok resource, lalu jalankan `terraform apply` lagi.
+
+Untuk mengganti channel, ubah `slack` pada langkah 3 alih-alih menghapus blok. Apply tersebut menghapus channel lama, dan tidak ada sesi atau memorinya yang berpindah ke channel baru. Jika channel baru sudah disiapkan, apply akan mengambil alihnya. Setelah itu, tetapkan `deletion_protection = true` dan nilai `enabled` yang diperlukan channel baru, lalu jalankan `terraform apply` untuk ketiga kalinya.
+
+#### Resource dan data source Terraform
+
+Provider memiliki tiga resource Claude Tag. Untuk argumen dan atribut masing-masing, lihat halamannya di [Terraform Registry](https://registry.terraform.io/providers/anthropics/anthropic/latest/docs).
+
+| Resource | Mengelola |
+| ----- | ----- |
+| `anthropic_beta_claude_tag_slack_channel` | Sebuah channel: menyiapkannya, pengaturannya, dan menghapusnya. |
+| `anthropic_beta_claude_tag_slack_workspace` | Pengaturan sebuah workspace. |
+| `anthropic_beta_claude_tag_bundle_target` | Lampiran Bundle ke channel atau workspace. Menghancurkannya akan melepaskan Bundle. |
+
+Data source hadir berpasangan. Satu membaca satu objek, dan yang lain membaca daftar. `find_one_by` pada data source channel menemukan ID `slch_` sebuah channel berdasarkan ID Slack, seperti yang dilakukan contoh workspace untuk sebuah workspace. Untuk membaca apa yang berlaku di sebuah channel atau workspace, tambahkan `include_inherited = true` ke data source-nya.
+
+| Data source | Membaca |
+| ----- | ----- |
+| `anthropic_beta_claude_tag_slack_channel`, `anthropic_beta_claude_tag_slack_channels` | Satu channel, atau channel yang sudah disiapkan dari sebuah workspace. |
+| `anthropic_beta_claude_tag_slack_workspace`, `anthropic_beta_claude_tag_slack_workspaces` | Satu workspace, atau workspace Anda yang sudah disiapkan. |
+| `anthropic_beta_claude_tag_bundle`, `anthropic_beta_claude_tag_bundles` | Satu Bundle, atau Bundle organisasi Anda. |
+| `anthropic_beta_claude_tag_bundle_target`, `anthropic_beta_claude_tag_bundle_targets` | Satu lampiran, atau tempat-tempat sebuah Bundle dilampirkan. |
 
 ### Audit apa yang berlaku di semua tempat
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/create
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 6cbb998d1d7ff4157e49980995de76f435fa89e1523e76bfa77f45b56097f61c
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 9adcfe850139e8a9820c577b25dc906641291dcfd1aaf41573e41c6fafb41030
 ---
 
 ---
@@ -370,7 +370,7 @@ Create Session
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -1490,7 +1490,7 @@ Create Session
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 

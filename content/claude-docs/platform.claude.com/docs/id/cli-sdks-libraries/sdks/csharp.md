@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/csharp
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 0dfb2ada1e0fa1bd9ea1cd466756c510409afc63bde7060223e2f7dd72cdfcfe
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 3f293037906075e9b5490e6837aaf9e8ab685be087a3dc1004ae3832a33e3d4f
 ---
 
 ---
@@ -14,7 +14,7 @@ description: Instal dan konfigurasikan Anthropic C# SDK untuk aplikasi .NET deng
 Anthropic C# SDK menyediakan akses yang mudah ke Claude API dari aplikasi yang ditulis dalam C#.
 
 <Info>
-  Untuk dokumentasi fitur API beserta contoh kode, lihat [referensi API](https://platform.claude.com/docs/id/api/overview). Halaman ini membahas fitur dan konfigurasi SDK yang khusus untuk C#.
+  Halaman ini membahas hal-hal yang khusus untuk C# SDK. Untuk menggunakan fitur Claude, seperti alat dan output terstruktur, lihat panduan di [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview). Untuk setiap metode dan parameter API, lihat [Referensi API C#](https://platform.claude.com/docs/id/api/csharp).
 </Info>
 
 <Warning>
@@ -83,13 +83,17 @@ AnthropicClient client = new() { ApiKey = "my-anthropic-api-key" };
 
 Atau menggunakan kombinasi kedua pendekatan tersebut.
 
-Lihat tabel ini untuk opsi yang tersedia:
+Opsi dalam tabel ini mengatur kredensial dan base URL. Bagian lain membahas opsi lainnya, seperti [timeout permintaan](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/csharp#timeouts) dan [pengaturan percobaan ulang](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/csharp#retries).
 
-| Properti | Variabel lingkungan | Wajib | Nilai default |
-| ----- | ----- | ----- | ----- |
-| `ApiKey` | `ANTHROPIC_API_KEY` | false | - |
-| `AuthToken` | `ANTHROPIC_AUTH_TOKEN` | false | - |
-| `BaseUrl` | `ANTHROPIC_BASE_URL` | true | `"https://api.anthropic.com"` |
+| Properti | Variabel lingkungan | Nilai default |
+| ----- | ----- | ----- |
+| `ApiKey` | `ANTHROPIC_API_KEY` | Tidak ada |
+| `AuthToken` | `ANTHROPIC_AUTH_TOKEN` | Tidak ada |
+| `BaseUrl` | `ANTHROPIC_BASE_URL` | `"https://api.anthropic.com"` |
+
+Untuk memanggil API, klien memerlukan kredensial. Tanpa kredensial, API mengembalikan error 401. Klien dapat menemukan kredensial dari [masuk melalui CLI](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication) atau [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation), sehingga Anda tidak perlu mengaturnya dengan opsi-opsi ini.
+
+Untuk meneruskan kredensial sendiri, atur `AuthToken` ke token akses, seperti yang diterbitkan oleh federasi, atau atur `ApiKey` ke [kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys). Untuk mengetahui sumber mana yang diutamakan, lihat [prioritas kredensial](https://platform.claude.com/docs/id/manage-claude/wif-reference#credential-precedence) SDK.
 
 ### Memodifikasi konfigurasi
 
@@ -185,7 +189,7 @@ Console.WriteLine(message);
 
 ## Timeout
 
-Permintaan akan timeout setelah 10 menit secara default.
+Secara default, permintaan non-streaming akan timeout setelah 10 menit. Jika `MaxTokens` di bawah 20.000, timeout-nya lebih singkat, hingga 30 detik.
 
 Untuk mengatur timeout kustom, konfigurasikan klien menggunakan opsi `Timeout`:
 
@@ -209,6 +213,8 @@ var message = await client
 
 Console.WriteLine(message);
 ```
+
+Secara default, stream yang sudah dimulai akan gagal setelah 5 menit tanpa data. Untuk mengubah batas tersebut, atur `StreamIdleTimeout` pada klien atau dalam `WithOptions` (`Timeout.InfiniteTimeSpan` untuk tanpa batas).
 
 ## Paginasi
 
@@ -336,10 +342,17 @@ Untuk menyimpan konten respons ke file, atau ke [`Stream`](https://learn.microso
 
 ```csharp
 using System.IO;
+using Anthropic;
+using Anthropic.Models.Files;
+
+AnthropicClient client = new();
+
+FileDownloadParams parameters = new() { FileID = "file_011CNha8iCJcU1wXNR6q4V8w" };
+var path = "/home/user/documents/report.pdf";
 
 using var response = await client.Files.Download(parameters);
 using var contentStream = await response.ReadAsStream();
-using var fileStream = File.Open(path, FileMode.OpenOrCreate);
+using var fileStream = File.Open(path, FileMode.Create);
 await contentStream.CopyToAsync(fileStream); // Or any other Stream
 ```
 
@@ -380,15 +393,7 @@ await foreach (var item in response.Enumerate())
 
 ### Logging
 
-<Warning>
-  Semua pesan log hanya ditujukan untuk debugging. Format dan konten pesan log dapat berubah di antara rilis.
-</Warning>
-
-Aktifkan logging debug dengan mengatur variabel lingkungan:
-
-```bash
-export ANTHROPIC_LOG=debug
-```
+SDK tidak memiliki opsi logging. Untuk mencatat log permintaan, tulis middleware dengan `Handler.Create()` dan atur di `Handlers` saat Anda membuat klien. Untuk contohnya, lihat bagian [Mendaftarkan middleware](https://platform.claude.com/docs/id/cli-sdks-libraries/middleware#registering-middleware) pada halaman middleware SDK.
 
 ### Tracing OpenTelemetry
 
@@ -442,5 +447,5 @@ Setiap permintaan ke Claude API menggunakan versi API. Dengan SDK ini, permintaa
 
 * [Repositori GitHub](https://github.com/anthropics/anthropic-sdk-csharp)
 * [Paket NuGet](https://www.nuget.org/packages/Anthropic)
-* [Referensi API](https://platform.claude.com/docs/id/api/overview)
+* [Referensi API C#](https://platform.claude.com/docs/id/api/csharp)
 * [Streaming pesan](https://platform.claude.com/docs/id/build-with-claude/streaming)

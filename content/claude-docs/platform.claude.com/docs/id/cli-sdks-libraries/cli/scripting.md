@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/scripting
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 0c6372021e5b8ad6b686638a7765e510b1dc6f23e35e0401e9f34a3fecb9b59d
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 128e49cdfb64510cf51a1f6343e3532cc8cf70f6719ff6a34aa926a7d4b49cb8
 ---
 
 ---
@@ -23,7 +23,7 @@ Setelah agen dan lingkungan tersedia, Anda dapat menjalankan sesi dari shell:
 
 <Steps>
   <Step title="Mulai sesi">
-    Berikan ID agen dan ID lingkungan ke perintah pembuatan sesi. Setelah `ant apply`, baca ID tersebut dari `claude-lock.json`: setiap entri di bawah `resources` memiliki `id`, dan untuk proyek di [Kelola sumber daya sebagai kode dengan ant apply](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/apply) entrinya adalah `./agents/summarizer.md` dan `./environments/cloud.yaml`.
+    Berikan ID agen dan ID lingkungan ke perintah pembuatan sesi. Setelah `ant apply`, baca ID tersebut dari `claude-lock.json`. Setiap entri di bawah `resources` mengambil namanya dari file-nya, seperti `./agents/summarizer.md`, dan memiliki `id`.
 
     ```bash
     ant beta:sessions create \
@@ -52,11 +52,13 @@ Setelah agen dan lingkungan tersedia, Anda dapat menjalankan sesi dari shell:
   </Step>
 
   <Step title="Baca percakapan">
-    Setelah agen membalas, tampilkan daftar event. `--transform` dijalankan terhadap setiap event dalam daftar, sehingga perintah ini mencetak teks dari setiap pesan secara berurutan. `--format auto` menggantikan penjelajah interaktif yang secara default dibuka oleh perintah list di terminal:
+    Setelah agen membalas, tampilkan daftar pesan sesi. Setiap `--type` menyebutkan satu jenis event yang akan ditampilkan. `--transform` memilih teks dari blok pertama setiap pesan, dan `--raw-output` mencetaknya tanpa tanda kutip. `--format auto` menggantikan penjelajah interaktif yang secara default dibuka oleh perintah list di terminal:
 
     ```bash
     ant beta:sessions:events list \
       --session-id session_01JZCh78XvmxJjiXVy3oSi7K \
+      --type user.message \
+      --type agent.message \
       --transform 'content.0.text' \
       --raw-output \
       --format auto

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/create
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: e6d902a0319fbe775ce6df6a56f581b50de9aed3defccd1017a5b6d735a52ee1
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: a1332866de7eaacfa0942ff547e1addb6ee646dab500c7e6533fe1c7f5bf61df
 ---
 
 ---
@@ -289,6 +289,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `organization_on_hold` (HTTP status 400)
 
   Anthropic has disabled the organization for trust and safety reasons. An organization disabled for any other reason, such as billing, does not get this code. `appeal_url`, when present, is where the organization can appeal.
+
+- `storage_quota_exceeded` (HTTP status 400)
+
+  The organization's file storage quota is exhausted. Delete files to free up space, then retry the upload.
 
 - `cmek_context_unavailable` (HTTP status 503)
 

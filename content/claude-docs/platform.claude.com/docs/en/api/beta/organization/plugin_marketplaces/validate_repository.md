@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces/validate_repository
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 5d7f20ec779650d590facd5d5dbae0f63cdd2eea06bbd101c0e3dc5b393e0b76
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 4cea845a474b8b8519cab6f51efb679ce3de94ef212e0ed9a103e02a8354d62d
 ---
 
 ---
@@ -20,8 +20,8 @@ synchronize into claude.ai, without connecting or storing it.
 To check a `.zip` of the marketplace directory instead, use Validate Plugin Marketplace Archive.
 
 The report says whether `marketplace.json` is well-formed, which plugins a
-synchronization would skip and why, and which plugins would synchronize only in
-part, with some files left out. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with `valid: false`. Plugin sources outside the marketplace
+synchronization would skip and why, and which plugins have warnings. A repository that is missing, private, or has no such branch or commit is reported, not refused: the response is a report with `valid: false`.
+Plugin sources outside the marketplace
 are fetched anonymously from GitHub, so a private one is reported as not found or as
 needing a GitHub sign-in; a source on any other host is not fetched here, and the
 report notes that it will be checked when the marketplace actually synchronizes.
@@ -248,7 +248,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
   - `plugin_warnings: array of BetaPluginMarketplaceValidationPluginWarnings`
 
-    One entry per plugin that would synchronize with some of its contents left out, keyed by the plugin's name in marketplace.json.
+    One entry per plugin that has warnings, keyed by the plugin's name in marketplace.json.
 
     - `name: string`
 
@@ -256,7 +256,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
     - `warnings: array of BetaPluginMarketplaceValidationPluginWarning`
 
-      The parts of the plugin a synchronization would leave out.
+      The plugin's warnings.
 
       - `error_code: string`
 
@@ -264,7 +264,7 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
       - `message: string`
 
-        What would be left out, and why.
+        What the warning is about, such as what would be left out and why.
 
   - `ref: string or null`
 

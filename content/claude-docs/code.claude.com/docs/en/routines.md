@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/routines
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: dd53eaf1ac09519e7e117af62a183747dd01fd196324b800156a40ff2e9b616a
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: d2cf5ae7787265bff7a5da5698e8d6dbc8c95e3a62ed789ef596999929da7569
 ---
 
 ---
@@ -131,7 +131,7 @@ Find **Cloud environment** below **Trigger**, or under **Advanced settings > Gen
 * **Environment variables**: provide values Claude can use during each run. They're [visible to anyone who uses the environment](https://code.claude.com/docs/en/cloud-environments.md#what-carries-over-from-your-setup), so in an Anthropic-hosted environment, store keys for the APIs Claude calls during a run as [network secrets](https://code.claude.com/docs/en/cloud-environments.md#add-network-secrets) instead. That section also lists the requests that never get a secret
 * **Setup script**: install dependencies and tools the task needs. The result is [cached](https://code.claude.com/docs/en/cloud-environments.md#environment-caching), so the script doesn't re-run on every session
 
-A **Default** environment is provided with **Limited** network access and **Allow package managers** checked. Its runs reach the [default allowlist](https://code.claude.com/docs/en/cloud-environments.md#default-allowed-domains): package registries, cloud provider APIs, container registries, and common development domains. See [Network access](https://code.claude.com/docs/en/cloud-environments.md#network-access) for when connectors need their hosts allowed.
+The [**Default** environment](https://code.claude.com/docs/en/cloud-environments.md#the-default-environment) has **Limited** network access and **Allow package managers** checked. Its runs reach the [default allowlist](https://code.claude.com/docs/en/cloud-environments.md#default-allowed-domains): package registries, cloud provider APIs, container registries, and common development domains. See [Network access](https://code.claude.com/docs/en/cloud-environments.md#network-access) for when connectors need their hosts allowed.
 
 If your task needs to reach your own services directly, or a domain outside that list, edit the environment's [network access](https://code.claude.com/docs/en/cloud-environments.md#network-access) before running. To use a separate environment, [create one](https://code.claude.com/docs/en/cloud-environments.md#configure-your-environment) first.
 

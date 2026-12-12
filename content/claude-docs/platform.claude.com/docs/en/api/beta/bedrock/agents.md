@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 3f351b2d60feb397b00f5358fb9d118115df19d2800f13eb86d6bfe80c4bff89
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 5ac6085750306c434537339a465bc8fdcaccc4268085b1ba2a276112d15a8d61
 ---
 
 ---
@@ -258,7 +258,7 @@ Create Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -1186,7 +1186,7 @@ Create Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -2656,7 +2656,7 @@ Get Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -3635,7 +3635,7 @@ Update Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -4537,7 +4537,7 @@ Update Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -5619,7 +5619,7 @@ Archive Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -6561,7 +6561,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/agents/$AGENT_ID/arc
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -8593,7 +8593,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/agents/$AGENT_ID/arc
 
       - `type: "high"`
 
-    - `BetaManagedAgentsEffortXhigh object`
+    - `BetaManagedAgentsEffortXHigh object`
 
       Extra-high effort. Not all models accept this level.
 

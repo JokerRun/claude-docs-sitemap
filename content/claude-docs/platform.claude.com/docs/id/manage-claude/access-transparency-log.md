@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/access-transparency-log
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 36c605995b153eff02792c9b92c97df809e30c4037677058b8af8c6f48b6e591
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: c7fb41bdf493bb418c0a71deb19b10cd5fdb5741a06ae1a8527b6299a75d086a
 ---
 
 ---
@@ -109,12 +109,16 @@ Error menggunakan envelope error JSON standar Compliance API di setiap endpoint,
 
 | Status | Arti pada permukaan ini |
 | ----- | ----- |
-| `400` | Salah satu dari hal berikut benar. Nilai `anthropic-version` kosong atau bukan versi yang tersedia. `organization_id` salah format, atau dihilangkan saat menggunakan kunci organisasi induk. Compliance API tidak diaktifkan. Parameter query tidak dikenal. Salah satu parameter milik endpoint itu sendiri tidak valid |
-| `401` | Kunci tidak valid, dinonaktifkan, atau kedaluwarsa. Lihat [401 Unauthorized](https://platform.claude.com/docs/id/manage-claude/compliance-errors#401-unauthorized) |
-| `403` | Kunci tidak memiliki scope yang diperlukan |
-| `404` | Tidak ada kunci yang dikirim, atau kunci bukan Compliance Access Key atau kunci Admin API ([Permintaan tidak terautentikasi](https://platform.claude.com/docs/id/manage-claude/compliance-errors#request-not-authenticated)). Dengan kunci yang valid, tidak ada log yang dapat dibaca olehnya, atau posisi yang diminta tidak tersedia |
-| `429` | Terkena batas laju. Endpoint ini berbagi [batas laju](https://platform.claude.com/docs/id/manage-claude/compliance-api) Compliance API untuk setiap organisasi induk. Patuhi `retry-after` |
-| `503` | Log untuk sementara tidak tersedia. Coba lagi dengan backoff |
+| `400` | Salah satu dari hal berikut benar:- Nilai `anthropic-version` kosong atau bukan versi yang tersedia.
+- `organization_id` salah format, atau dihilangkan saat menggunakan kunci organisasi induk.
+- Parameter query tidak dikenal, atau salah satu parameter milik endpoint itu sendiri tidak valid.
+- Compliance API tidak diaktifkan.
+- Compliance API diaktifkan untuk organisasi Anda tetapi tidak untuk organisasi induknya, dan kunci mencakup seluruh organisasi induk. Lihat [Kunci tidak dibatasi untuk organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-errors#key-not-restricted-to-the-organization). |
+| `401` | Kunci tidak valid, dinonaktifkan, atau kedaluwarsa. Lihat [401 Unauthorized](https://platform.claude.com/docs/id/manage-claude/compliance-errors#401-unauthorized). |
+| `403` | Kunci tidak memiliki scope yang diperlukan. Lihat [Scope tidak memadai: Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-errors#insufficient-scope-activity-feed). |
+| `404` | Tidak ada kunci yang dikirim, atau kunci bukan Compliance Access Key atau kunci Admin API Console. Lihat [Permintaan tidak terautentikasi](https://platform.claude.com/docs/id/manage-claude/compliance-errors#request-not-authenticated). Kunci yang valid mendapatkan error ini jika tidak memiliki log untuk dibaca atau posisi yang diminta tidak tersedia. |
+| `429` | Terkena batas laju. Endpoint ini berbagi batas laju Compliance API untuk setiap organisasi induk. Patuhi `retry-after`. Lihat [429 Too Many Requests](https://platform.claude.com/docs/id/manage-claude/compliance-errors#429-too-many-requests). |
+| `503` | Log untuk sementara tidak tersedia. Coba lagi dengan backoff. |
 
 ### Caching
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/analytics/user_usage_report
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: e11f7daa44089332e8c94e9b633668548d3efc8ee2b0167ec98df89d36e03bd7
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 09651adc88bfe9af92e107734f2d46cfac6148eb31b7b11d08680cca60050850
 ---
 
 ---
@@ -26,7 +26,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 - `starting_at: string`
 
-  Start of range, inclusive. RFC 3339 tz-aware. Must be within the last 365 days and no earlier than 2026-01-01T00:00:00Z.
+  Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day.
 
   format: date-time
 

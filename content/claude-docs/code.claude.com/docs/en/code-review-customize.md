@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-review-customize
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: c15bec2b06be6f0209a4506b735ac23a1736ea65eda5d6d74d3b697be840600c
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: f04d3b8ca9b556cf0e7bd3d570d45871d455da13c5c5f9f1ca0c00760b6f6955
 ---
 
 ---
@@ -258,4 +258,5 @@ If the check run mentions `REVIEW.md`, see [The check run mentions REVIEW.md](ht
 * [Read and request reviews on a pull request](https://code.claude.com/docs/en/code-review-pull-requests.md#severity-levels): what each severity level means and how findings appear
 * [Set up Code Review](https://code.claude.com/docs/en/code-review-setup.md): the review level and when reviews run, which an Owner sets
 * [Review locally with `/code-review`](https://code.claude.com/docs/en/code-review-local): the `/code-review` command, its arguments, and effort levels
+* [Measure reviews with `/eval-builder`](https://code.claude.com/docs/en/eval-builder): score the local `/code-review` command on your past bugs, and compare scores after a root `REVIEW.md` change
 * [Memory](https://code.claude.com/docs/en/memory.md): how `CLAUDE.md` files work across Claude Code

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance/review/items
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 20c104429864744ffaf4a31a3f1f6f886ae62915bc3233204982409d07f0d21a
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 4fa302765be479406ea546df7b925fe0d5d648617361eeb2e09dabe066bc82a7
 ---
 
 ---
@@ -1664,7 +1664,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                                   Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                              - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                              - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                                 `javascript_exec`'s config overrides.
 
@@ -3147,7 +3147,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                               When true, guarantees schema validation on tool names and inputs
 
-                          - `BetaToolSearchToolBm25_20251119 object`
+                          - `BetaToolSearchToolBM25_20251119 object`
 
                             - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -5817,7 +5817,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                           Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                      - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                      - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                         `javascript_exec`'s config overrides.
 
@@ -7300,7 +7300,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                       When true, guarantees schema validation on tool names and inputs
 
-                  - `BetaToolSearchToolBm25_20251119 object`
+                  - `BetaToolSearchToolBM25_20251119 object`
 
                     - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -9804,7 +9804,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                                   Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                              - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                              - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                                 `javascript_exec`'s config overrides.
 
@@ -11287,7 +11287,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                               When true, guarantees schema validation on tool names and inputs
 
-                          - `BetaToolSearchToolBm25_20251119 object`
+                          - `BetaToolSearchToolBM25_20251119 object`
 
                             - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -13771,7 +13771,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                                 Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                            - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                            - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                               `javascript_exec`'s config overrides.
 
@@ -15254,7 +15254,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                             When true, guarantees schema validation on tool names and inputs
 
-                        - `BetaToolSearchToolBm25_20251119 object`
+                        - `BetaToolSearchToolBM25_20251119 object`
 
                           - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -17706,7 +17706,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                             Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                        - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                        - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                           `javascript_exec`'s config overrides.
 
@@ -19189,7 +19189,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                         When true, guarantees schema validation on tool names and inputs
 
-                    - `BetaToolSearchToolBm25_20251119 object`
+                    - `BetaToolSearchToolBM25_20251119 object`
 
                       - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -21627,7 +21627,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                               Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                          - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                          - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                             `javascript_exec`'s config overrides.
 
@@ -23110,7 +23110,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
 
                           When true, guarantees schema validation on tool names and inputs
 
-                      - `BetaToolSearchToolBm25_20251119 object`
+                      - `BetaToolSearchToolBM25_20251119 object`
 
                         - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 

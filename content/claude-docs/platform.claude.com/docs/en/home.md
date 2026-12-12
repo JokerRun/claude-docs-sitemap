@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/home
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 348a8d813c1dd1c2cefa76975a6c23bdb0a093cc695cf151c8b924c789df68fe
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: c0e813cffa416435360f650a17d4a84890c97cd13b1fc4121703098dd3b354a3
 ---
 
 ---
@@ -319,11 +319,11 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## What’s new
 
+  * December 11, 2026: [Delete projects in the new projects experience through the Compliance API](https://platform.claude.com/docs/en/release-notes/overview#compliance-api-delete-new-projects) — The Compliance API can delete projects in the new projects experience and their files.
   * December 10, 2026: [Admin API project tags](https://platform.claude.com/docs/en/release-notes/overview#admin-api-project-tags) — You can now use the Admin API to manage the project tags that classify your Claude Enterprise organization’s usage and cost.
   * December 10, 2026: [OpenTelemetry spans for Message Batch requests](https://platform.claude.com/docs/en/release-notes/overview#opentelemetry-message-batch-spans) — The API emits anthropic.messages.create spans for the requests in a Message Batch when it processes them.
   * December 9, 2026: [Permission policies on custom tools](https://platform.claude.com/docs/en/release-notes/overview#custom-tool-permission-policies) — We’ve added permission policies to custom tools in Claude Managed Agents.
   * December 9, 2026: [Admin API IP allowlist](https://platform.claude.com/docs/en/release-notes/overview#admin-api-ip-allowlist) — You can now read and replace the IP allowlist of your Claude Console or Claude Enterprise (claude.ai) organization with the Admin API.
-  * December 9, 2026: [Async tools](https://platform.claude.com/docs/en/release-notes/overview#async-tools) — We’ve launched async tools on the Messages API.
 
   [Release notes](https://platform.claude.com/docs/en/release-notes/overview)
 

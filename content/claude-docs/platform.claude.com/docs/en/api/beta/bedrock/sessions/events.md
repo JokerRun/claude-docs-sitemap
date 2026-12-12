@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/events
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 21d44dafe7fb8f6b9ba7f9acf0e3fa58703c419223ac815c915e5f6b7df782fb
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: aad3f5bcdcde128e1671a8ca6b20970cc5d8b1c43a12ce2d2db0098999e3f200
 ---
 
 ---
@@ -2092,7 +2092,7 @@ List Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -6221,7 +6221,7 @@ Stream Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -11117,7 +11117,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -15765,7 +15765,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/sessions/$SESSION_ID
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 

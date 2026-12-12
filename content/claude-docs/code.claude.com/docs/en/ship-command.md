@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/ship-command
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 81f7a674b9119c87678651b6cce098621d8670ddae847bc33a6d39819f2c5dd2
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 77529f940a1f8428e0eb9cc834ed050d4c3f54de88832d3b5928297621ce6660
 ---
 
 ---
@@ -275,7 +275,7 @@ Cases such as these can lead to a merge:
 
 ### Permission rules and hooks that apply to /ship and /steward
 
-Claude Code runs `/ship`'s own commit, push, and pull request commands itself, [outside the sandbox](https://code.claude.com/docs/en/sandboxing.md#what-runs-outside-the-sandbox). During a watch, when Claude acts without a message from you, it writes its git fetches, merges, commits, and pushes in the form `git -c core.hooksPath=/dev/null push`. On native Windows, the form is `git -c core.hooksPath=//./NUL push`.
+Claude Code runs `/ship`'s own commit, push, and pull request commands itself, [outside the sandbox](https://code.claude.com/docs/en/sandbox-reference.md#what-runs-outside-the-sandbox). During a watch, when Claude acts without a message from you, it writes its git fetches, merges, commits, and pushes in the form `git -c core.hooksPath=/dev/null push`. On native Windows, the form is `git -c core.hooksPath=//./NUL push`.
 
 Rules and hooks apply this way, whether they're in your own settings or in managed settings:
 

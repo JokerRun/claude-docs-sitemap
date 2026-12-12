@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/retrieve
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: f54ec993bf980103070b900cf3c93337ee277b49363a1b8dd4a6697be2d5e6ee
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 4d0995fd2562b559662810318b875780cffb283434cacd4f2d3606332374acfd
 ---
 
 ---
@@ -352,7 +352,7 @@ Get Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 

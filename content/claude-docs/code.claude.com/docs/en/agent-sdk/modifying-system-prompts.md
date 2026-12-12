@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: fa26aa9c98f62f549512c74e3b75d02db1e66c328b3795ec4985c00732746e91
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: cdeac15dd699ba3a5c1cd0f74110bdb0ee286ec6398b71a87523bc0de8c3e55e
 ---
 
 ---
@@ -462,7 +462,7 @@ for await (const message of query({
       includeGitInstructions: false,
       attribution: { commit: "", pr: "" }
     },
-    allowedTools: ["Bash(git *)"]
+    allowedTools: ["Bash(git commit *)"]
   }
 })) {
   if (message.type === "result") console.log(message.subtype);
@@ -484,7 +484,7 @@ async def main():
                 "append": "Write commit messages as: <ticket id>: <summary>. Add no trailers.",
             },
             settings='{"includeGitInstructions": false, "attribution": {"commit": "", "pr": ""}}',
-            allowed_tools=["Bash(git *)"],
+            allowed_tools=["Bash(git commit *)"],
         ),
     ):
         print(message)
@@ -492,6 +492,8 @@ async def main():
 
 asyncio.run(main())
 ```
+
+Claude can run `git diff --staged` without an `allowedTools` or `allowed_tools` entry, because it's a [read-only command](https://code.claude.com/docs/en/permissions.md#read-only-commands).
 
 To confirm the change, run the example in a repository with staged changes and check the new commit with `git log -1`. The message ends without a `Co-Authored-By` trailer.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/vision
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 2d4ea2502e4669b3a8083e3b893bd1703c122839471124b08011eb303397134c
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 1c5525a029c2ad9e2c349243d5cd25270bf3220ee619c8f194cc4128337bfe96
 ---
 
 ---
@@ -42,7 +42,7 @@ featureMetadata:
     Claude Models on Google Cloud (Anthropic managed): stable
     Claude Models on Google Cloud (Google managed):
       availability: stable
-      note: Hanya sumber gambar base64; batas per gambar 5 MB (ter-encode base64) dan ukuran total permintaan yang lebih kecil.
+      note: Hanya sumber gambar base64. [Batas ukuran permintaan](https://platform.claude.com/docs/id/api/overview#request-size-limits) lebih kecil daripada batas Claude API.
     Microsoft Foundry: stable
 ---
 
@@ -1446,9 +1446,11 @@ Vision (gambar) tersedia di semua model.
 | Status | Platform cloud |
 | ----- | ----- |
 | Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
-| Tersedia<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed) |
+| Tersedia<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy) |
+| Tersedia<sup>2</sup> | [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed) |
 
 1. Hanya sumber gambar base64; batas per gambar 5 MB (ter-encode base64) dan ukuran total permintaan yang lebih kecil.
+2. Hanya sumber gambar base64. [Batas ukuran permintaan](https://platform.claude.com/docs/id/api/overview#request-size-limits) lebih kecil daripada batas Claude API.
 
 #### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
 

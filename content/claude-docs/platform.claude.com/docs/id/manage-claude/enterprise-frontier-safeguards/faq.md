@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 0a09476d6aba155c83b3dd2b2a0814fc115b1df7af39c84bfe5d4f96fe02d307
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: da34f03b45a84cb53f0f8a7efbf6d43896ef3d3b90877cea9b6610f0dcda7853
 ---
 
 ---
@@ -15,7 +15,7 @@ description: Jawaban singkat atas pertanyaan umum tentang Enterprise Frontier Sa
   Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
 </Warning>
 
-Untuk menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (EFS), lihat [Panduan penyiapan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console).
+Untuk menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (EFS), ikuti [panduan penyiapan EFS untuk platform Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console).
 
 ## Data dan retensi
 

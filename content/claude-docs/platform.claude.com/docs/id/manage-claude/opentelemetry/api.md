@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry/api
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 815079d4e68b730154f4e9d0fcde79ee1a1f9262768479db6ef0f0da9f659c04
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 7b322d3d736a2eaa8d1c958cf1232012d46cda5869e30e510541eb84c27619d4
 ---
 
 ---
@@ -94,22 +94,28 @@ Di Claude Platform on AWS, kirim permintaan ke `https://aws-external-anthropic.{
     -H "anthropic-version: 2026-10-21" \
     -H "anthropic-beta: telemetry-destinations-2026-08-11" \
     -H "content-type: application/json" \
-    -d '{
-      "endpoint_url": "https://gateway.example.com/otlp",
-      "headers": {"authorization": "Bearer YOUR_OBSERVABILITY_API_KEY"},
-      "traces": {"content_mode": "metadata_only"},
-      "workspaces": {"type": "all"}
-    }'
+    -d @- <<'JSON'
+  {
+    "endpoint_url": "https://gateway.example.com/otlp",
+    "headers": {"authorization": "Bearer YOUR_OBSERVABILITY_API_KEY"},
+    "traces": {"content_mode": "metadata_only"},
+    "workspaces": {"type": "all"}
+  }
+  JSON
   ```
 
   ```bash CLI
   # Masuk sekali sebagai admin, yang akan membuka browser.
   ant auth login --profile admin --scope "org:admin"
-  ant --profile admin beta:organization:telemetry-destinations create \
-    --endpoint-url https://gateway.example.com/otlp \
-    --headers '{authorization: "Bearer YOUR_OBSERVABILITY_API_KEY"}' \
-    --traces.content-mode metadata_only \
-    --workspaces.type all
+  ant --profile admin beta:organization:telemetry-destinations create <<'YAML'
+  endpoint_url: https://gateway.example.com/otlp
+  headers:
+    authorization: Bearer YOUR_OBSERVABILITY_API_KEY
+  traces:
+    content_mode: metadata_only
+  workspaces:
+    type: all
+  YAML
   ```
 
   ```python Python
@@ -693,6 +699,7 @@ Aturan berikut berlaku untuk span yang dikirim API ke tujuan Anda.
 * **Upaya terbaik:** Sebuah span dapat hilang sebelum dikirimkan. API tidak dapat mengirim ulang span yang hilang.
 * **Kompresi:** API mengompresi permintaan dengan gzip dan mengatur header `Content-Encoding: gzip`. Jika endpoint Anda menjawab permintaan yang dikompresi dengan respons `400`, `406`, `415`, atau `422`, API segera mengirim ulang span yang sama tanpa kompresi. Setelah itu, API biasanya mengirim permintaan berikutnya ke tujuan tersebut tanpa kompresi selama sekitar satu hari.
 * **Percobaan ulang:** API mencoba pengiriman lagi nanti, dalam jumlah terbatas, setelah timeout, kegagalan koneksi, TLS, atau DNS, alamat tidak valid, atau respons `408`, `429`, atau `5xx`. API tidak mencoba ulang kegagalan lainnya.
+* **Alamat sumber:** Di Claude Platform on AWS, alamat IP asal pengiriman dapat berubah. Autentikasi pengiriman dengan header permintaan, bukan dengan daftar IP yang diizinkan.
 * **Timeout:** Untuk setiap permintaan, endpoint Anda harus menyelesaikan handshake TLS dalam 5 detik dan mengirim header respons dalam 5 detik. Setiap pengiriman mengalami timeout setelah total 10 detik, termasuk pengiriman ulang.
 * **User agent:** Setiap permintaan memiliki header `User-Agent: Claude-Platform`.
 

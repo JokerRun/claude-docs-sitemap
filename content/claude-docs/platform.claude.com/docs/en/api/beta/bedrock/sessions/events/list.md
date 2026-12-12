@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/events/list
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 2f482c8d613ad50a7a457e8e645861f2c51b10fe39e8736e1f3e5eb39b4d421d
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 21e769817c6832e34d7335506f07684d3d0bea79f465b65f63b70150bf00dc65
 ---
 
 ---
@@ -2090,7 +2090,7 @@ List Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 

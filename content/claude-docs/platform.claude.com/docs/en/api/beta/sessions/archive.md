@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/archive
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 41456bf9b61cf1dde2a7985d8a32878b51f08a980f0eb2cf2c1618df21f0b7ba
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 546f1585362193635ce775d7d05741efa30977b5b7f89db25d36f180cd867268
 ---
 
 ---
@@ -336,7 +336,7 @@ Archive Session
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 

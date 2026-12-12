@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/retrieve
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: a39f58a1133b89be13753997e9c830f4d215009e091b1dccab818bd07df18885
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: c6f07b5dc9d0d423b71a921378b27e8f03e1f8624546c1630c6ce1dd36c0734e
 ---
 
 ---
@@ -382,7 +382,7 @@ Get Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 

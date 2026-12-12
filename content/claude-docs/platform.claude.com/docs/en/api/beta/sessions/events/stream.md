@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/events/stream
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: d2ca0fdd8cb9d043869709d7e414ebd3e612528859a0a15146707c04b2b4b697
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 2966eb03f92984b8dccd41f0c4e724604e843f77a965e86bb9f828a39df0e76c
 ---
 
 ---
@@ -2264,7 +2264,7 @@ Stream Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 

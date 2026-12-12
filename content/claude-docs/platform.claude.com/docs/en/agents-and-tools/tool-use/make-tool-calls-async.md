@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: af0559f3bbf3a300f281b9427c9f976ac9012d94824e2b767ee4d6b23e7d41ab
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 44e442bd2d8480f48b3b6211a7bee03dead762ceb79b1af58d5fad46cfbdca59
 ---
 
 ---
@@ -99,6 +99,8 @@ If the user sends a message while you hold a wait call, stop holding it. Answer 
 ```text wrap
 If a message from the user follows that you have not answered and it needs a tool call, make that call now. Otherwise write your reply in a response with no call, even if you can only say that the work is still running. Do not call wait in that response.
 ```
+
+The user’s message can also arrive while Claude is calling other tools. With no wait call to answer, this text has no place to go, and Claude’s reply often doesn’t reach you. If the message can wait, keep it until Claude calls only `wait` or ends its turn.
 
 Claude’s text before a `wait` call doesn’t always reach you as a `text` block: see [Show Claude’s text to the user](https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-async-tool-calls#show-claudes-text-to-the-user).
 

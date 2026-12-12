@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/batches
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 82f8d87774c4eeb43531d92902c6c686b3b4e04c2953d905acf1e3949622b4cf
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: a408fa224ed3efc07ab2a07f2c7791e80cde1a99865546833a78d8207461828a
 ---
 
 ---
@@ -1844,7 +1844,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                                 Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                            - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                            - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                               `javascript_exec`'s config overrides.
 
@@ -3325,7 +3325,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                             When true, guarantees schema validation on tool names and inputs
 
-                        - `BetaToolSearchToolBm25_20251119 object`
+                        - `BetaToolSearchToolBM25_20251119 object`
 
                           - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -4412,7 +4412,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
       - `BetaAdvisorTool20260301 object`
 
-      - `BetaToolSearchToolBm25_20251119 object`
+      - `BetaToolSearchToolBM25_20251119 object`
 
       - `BetaToolSearchToolRegex20251119 object`
 
@@ -7496,7 +7496,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                               Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                          - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                          - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                             `javascript_exec`'s config overrides.
 
@@ -8979,7 +8979,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                           When true, guarantees schema validation on tool names and inputs
 
-                      - `BetaToolSearchToolBm25_20251119 object`
+                      - `BetaToolSearchToolBM25_20251119 object`
 
                         - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -11885,7 +11885,7 @@ curl https://api.anthropic.com/v1/messages/batches/$MESSAGE_BATCH_ID/results \
 
                               Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                          - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                          - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                             `javascript_exec`'s config overrides.
 
@@ -13368,7 +13368,7 @@ curl https://api.anthropic.com/v1/messages/batches/$MESSAGE_BATCH_ID/results \
 
                           When true, guarantees schema validation on tool names and inputs
 
-                      - `BetaToolSearchToolBm25_20251119 object`
+                      - `BetaToolSearchToolBM25_20251119 object`
 
                         - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -15992,7 +15992,7 @@ curl https://api.anthropic.com/v1/messages/batches/$MESSAGE_BATCH_ID/results \
 
                             Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                        - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                        - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                           `javascript_exec`'s config overrides.
 
@@ -17475,7 +17475,7 @@ curl https://api.anthropic.com/v1/messages/batches/$MESSAGE_BATCH_ID/results \
 
                         When true, guarantees schema validation on tool names and inputs
 
-                    - `BetaToolSearchToolBm25_20251119 object`
+                    - `BetaToolSearchToolBM25_20251119 object`
 
                       - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -20051,7 +20051,7 @@ curl https://api.anthropic.com/v1/messages/batches/$MESSAGE_BATCH_ID/results \
 
                           Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                      - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                      - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                         `javascript_exec`'s config overrides.
 
@@ -21534,7 +21534,7 @@ curl https://api.anthropic.com/v1/messages/batches/$MESSAGE_BATCH_ID/results \
 
                       When true, guarantees schema validation on tool names and inputs
 
-                  - `BetaToolSearchToolBm25_20251119 object`
+                  - `BetaToolSearchToolBM25_20251119 object`
 
                     - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 

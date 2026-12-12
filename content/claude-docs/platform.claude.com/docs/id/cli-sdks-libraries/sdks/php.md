@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/php
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 0470dc33baffa9428a991c292b3816693b65e2d135edb14e7be58faa0e5ba1c4
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 8208826453a4b70bcbd0480a98e40d52d752b5699dd32858795417da027c9420
 ---
 
 ---
@@ -14,7 +14,7 @@ description: Instal dan konfigurasikan Anthropic PHP SDK dengan objek nilai dan 
 Library PHP Anthropic menyediakan akses yang mudah ke Claude API dari aplikasi PHP 8.1.0+ mana pun.
 
 <Info>
-  Untuk dokumentasi fitur API beserta contoh kode, lihat [referensi API](https://platform.claude.com/docs/id/api/overview). Halaman ini membahas fitur dan konfigurasi SDK yang khusus untuk PHP.
+  Halaman ini membahas hal-hal yang khusus untuk PHP SDK. Untuk menggunakan fitur Claude, seperti alat dan output terstruktur, lihat panduan di [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview). Untuk setiap metode dan parameter API, lihat [Referensi API PHP](https://platform.claude.com/docs/id/api/php).
 </Info>
 
 ## Instalasi
@@ -75,6 +75,10 @@ foreach ($stream as $event) {
 Streaming memerlukan klien HTTP yang mengembalikan body respons secara bertahap. Ketika Guzzle adalah klien PSR-18 yang terdeteksi, SDK mengonfigurasinya untuk streaming secara otomatis. Dengan klien yang melakukan buffering, loop `foreach` menghasilkan semua event sekaligus saat respons selesai alih-alih secara bertahap; jika Anda mengamati gejala tersebut, instal Guzzle atau sediakan klien PSR-18 yang mendukung streaming melalui opsi permintaan `streamingTransporter`:
 
 ```php
+use Anthropic\RequestOptions;
+use GuzzleHttp\Client as GuzzleClient;
+
+$myStreamingClient = new GuzzleClient(['stream' => true]);
 $client = new Client(
     requestOptions: RequestOptions::with(streamingTransporter: $myStreamingClient),
 );
@@ -97,7 +101,7 @@ Gunakan opsi permintaan `maxRetries` untuk mengonfigurasi atau menonaktifkan per
 ```php
 use Anthropic\Messages\Model;
 use Anthropic\RequestOptions;
-// ...
+
 // Konfigurasikan default untuk semua permintaan:
 $client = new Client(requestOptions: RequestOptions::with(maxRetries: 0));
 
@@ -109,6 +113,28 @@ $result = $client->messages->create(
     requestOptions: RequestOptions::with(maxRetries: 5),
 );
 ```
+
+## Timeout
+
+Secara default, permintaan non-streaming akan mengalami timeout setelah 10 menit. Gunakan opsi permintaan `timeout` (dalam detik) untuk mengonfigurasinya:
+
+```php
+use Anthropic\Messages\Model;
+use Anthropic\RequestOptions;
+
+// Konfigurasikan default untuk semua permintaan:
+$client = new Client(requestOptions: RequestOptions::with(timeout: 20));
+
+// Atau, konfigurasikan per permintaan:
+$result = $client->messages->create(
+    maxTokens: 1024,
+    messages: [['role' => 'user', 'content' => 'Hello, Claude']],
+    model: Model::CLAUDE_OPUS_5_5,
+    requestOptions: RequestOptions::with(timeout: 60),
+);
+```
+
+Secara default, stream yang telah dimulai akan gagal setelah 5 menit tanpa data. Untuk mengubah batas tersebut, atur opsi permintaan `streamIdleTimeout` (dalam detik) dengan cara yang sama.
 
 ## Paginasi
 
@@ -143,10 +169,6 @@ Saat aplikasi Anda mendaftarkan tracer provider OpenTelemetry, SDK memancarkan s
 
 Anda dapat mengirim parameter yang tidak terdokumentasi ke endpoint mana pun, dan membaca properti respons yang tidak terdokumentasi, sebagai berikut:
 
-<Note>
-  Parameter `extra*` dengan nama yang sama akan menimpa parameter yang terdokumentasi.
-</Note>
-
 ```php
 <?php
 // ...
@@ -163,6 +185,15 @@ $message = $client->messages->create(
     ),
 );
 ```
+
+Tulis kunci sesuai ejaan yang digunakan API, seperti `max_tokens`. Jika kunci body atau header cocok dengan parameter yang terdokumentasi, hasilnya bergantung pada opsinya:
+
+* **`extraBodyParams`:** Nilai tambahan menggantikan seluruh parameter, termasuk nilai bersarang apa pun.
+* **`extraHeaders`:** Nilai tambahan menggantikan header, bahkan header yang ditetapkan SDK secara default.
+
+Beberapa header merupakan pengecualian. Misalnya, jika klien mendapatkan tokennya dari masuk melalui CLI atau Workload Identity Federation, SDK menetapkan `Authorization` sendiri. Untuk mengirim beta, gunakan parameter `betas` dari metode beta alih-alih header `anthropic-beta` (lihat [Header beta](https://platform.claude.com/docs/id/api/beta-headers)).
+
+Tetapkan setiap parameter query di satu tempat saja: sebagai parameter yang terdokumentasi atau di `extraQueryParams`.
 
 ### Parameter permintaan yang tidak terdokumentasi
 
@@ -254,5 +285,5 @@ Setiap permintaan ke Claude API menggunakan versi API. Dengan SDK ini, permintaa
 
 * [Repositori GitHub](https://github.com/anthropics/anthropic-sdk-php)
 * [Packagist](https://packagist.org/packages/anthropic-ai/sdk)
-* [Referensi API](https://platform.claude.com/docs/id/api/overview)
+* [Referensi API PHP](https://platform.claude.com/docs/id/api/php)
 * [Streaming pesan](https://platform.claude.com/docs/id/build-with-claude/streaming)

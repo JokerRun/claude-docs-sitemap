@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: c9fec982ba1fe227ed97d149cddf304f497f98cc69055e812a1611c1638c8259
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 6d9f042b305a6da79c4978735f1f36f2e5250d5a9c32447a58dc51eca0b80d91
 ---
 
 ---
@@ -318,7 +318,35 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     The most recent delivery results for this destination.
 
+    - `traces: BetaTelemetryDestinationSignalDeliveryHealth`
+
+      The most recent results of the deliveries of spans to this destination.
+
+      - `last_error: string or null`
+
+        A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+
+        Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
+
+        `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
+
+        See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
+
+      - `last_error_at: string or null`
+
+        Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+
+        format: date-time
+
+      - `last_success_at: string or null`
+
+        Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+
+        format: date-time
+
     - `last_error: string or null`
+
+      **Deprecated**: Read `delivery_health.traces.last_error` instead.
 
       A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
 
@@ -330,11 +358,15 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `last_error_at: string or null`
 
+      **Deprecated**: Read `delivery_health.traces.last_error_at` instead.
+
       Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
 
       format: date-time
 
     - `last_success_at: string or null`
+
+      **Deprecated**: Read `delivery_health.traces.last_success_at` instead.
 
       Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
 
@@ -491,7 +523,12 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations \
   "delivery_health": {
     "last_error": "last_error",
     "last_error_at": "2019-12-27T18:11:19.117Z",
-    "last_success_at": "2019-12-27T18:11:19.117Z"
+    "last_success_at": "2019-12-27T18:11:19.117Z",
+    "traces": {
+      "last_error": "last_error",
+      "last_error_at": "2019-12-27T18:11:19.117Z",
+      "last_success_at": "2019-12-27T18:11:19.117Z"
+    }
   },
   "display_name": "display_name",
   "endpoint_url": "endpoint_url",
@@ -725,7 +762,35 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     The most recent delivery results for this destination.
 
+    - `traces: BetaTelemetryDestinationSignalDeliveryHealth`
+
+      The most recent results of the deliveries of spans to this destination.
+
+      - `last_error: string or null`
+
+        A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+
+        Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
+
+        `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
+
+        See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
+
+      - `last_error_at: string or null`
+
+        Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+
+        format: date-time
+
+      - `last_success_at: string or null`
+
+        Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+
+        format: date-time
+
     - `last_error: string or null`
+
+      **Deprecated**: Read `delivery_health.traces.last_error` instead.
 
       A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
 
@@ -737,11 +802,15 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `last_error_at: string or null`
 
+      **Deprecated**: Read `delivery_health.traces.last_error_at` instead.
+
       Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
 
       format: date-time
 
     - `last_success_at: string or null`
+
+      **Deprecated**: Read `delivery_health.traces.last_success_at` instead.
 
       Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
 
@@ -897,7 +966,12 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations \
       "delivery_health": {
         "last_error": "last_error",
         "last_error_at": "2019-12-27T18:11:19.117Z",
-        "last_success_at": "2019-12-27T18:11:19.117Z"
+        "last_success_at": "2019-12-27T18:11:19.117Z",
+        "traces": {
+          "last_error": "last_error",
+          "last_error_at": "2019-12-27T18:11:19.117Z",
+          "last_success_at": "2019-12-27T18:11:19.117Z"
+        }
       },
       "display_name": "display_name",
       "endpoint_url": "endpoint_url",
@@ -1122,7 +1196,35 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     The most recent delivery results for this destination.
 
+    - `traces: BetaTelemetryDestinationSignalDeliveryHealth`
+
+      The most recent results of the deliveries of spans to this destination.
+
+      - `last_error: string or null`
+
+        A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+
+        Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
+
+        `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
+
+        See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
+
+      - `last_error_at: string or null`
+
+        Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+
+        format: date-time
+
+      - `last_success_at: string or null`
+
+        Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+
+        format: date-time
+
     - `last_error: string or null`
+
+      **Deprecated**: Read `delivery_health.traces.last_error` instead.
 
       A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
 
@@ -1134,11 +1236,15 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `last_error_at: string or null`
 
+      **Deprecated**: Read `delivery_health.traces.last_error_at` instead.
+
       Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
 
       format: date-time
 
     - `last_success_at: string or null`
+
+      **Deprecated**: Read `delivery_health.traces.last_success_at` instead.
 
       Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
 
@@ -1288,7 +1394,12 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
   "delivery_health": {
     "last_error": "last_error",
     "last_error_at": "2019-12-27T18:11:19.117Z",
-    "last_success_at": "2019-12-27T18:11:19.117Z"
+    "last_success_at": "2019-12-27T18:11:19.117Z",
+    "traces": {
+      "last_error": "last_error",
+      "last_error_at": "2019-12-27T18:11:19.117Z",
+      "last_success_at": "2019-12-27T18:11:19.117Z"
+    }
   },
   "display_name": "display_name",
   "endpoint_url": "endpoint_url",
@@ -1648,7 +1759,35 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     The most recent delivery results for this destination.
 
+    - `traces: BetaTelemetryDestinationSignalDeliveryHealth`
+
+      The most recent results of the deliveries of spans to this destination.
+
+      - `last_error: string or null`
+
+        A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+
+        Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
+
+        `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
+
+        See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
+
+      - `last_error_at: string or null`
+
+        Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+
+        format: date-time
+
+      - `last_success_at: string or null`
+
+        Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+
+        format: date-time
+
     - `last_error: string or null`
+
+      **Deprecated**: Read `delivery_health.traces.last_error` instead.
 
       A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
 
@@ -1660,11 +1799,15 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
     - `last_error_at: string or null`
 
+      **Deprecated**: Read `delivery_health.traces.last_error_at` instead.
+
       Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
 
       format: date-time
 
     - `last_success_at: string or null`
+
+      **Deprecated**: Read `delivery_health.traces.last_success_at` instead.
 
       Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
 
@@ -1816,7 +1959,12 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
   "delivery_health": {
     "last_error": "last_error",
     "last_error_at": "2019-12-27T18:11:19.117Z",
-    "last_success_at": "2019-12-27T18:11:19.117Z"
+    "last_success_at": "2019-12-27T18:11:19.117Z",
+    "traces": {
+      "last_error": "last_error",
+      "last_error_at": "2019-12-27T18:11:19.117Z",
+      "last_success_at": "2019-12-27T18:11:19.117Z"
+    }
   },
   "display_name": "display_name",
   "endpoint_url": "endpoint_url",
@@ -2026,7 +2174,13 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `type: "telemetry_destination_deleted"`
 
+  - `telemetry_destination_id: string`
+
+    ID of the deleted destination (`tdst_...`).
+
   - `id: string`
+
+    **Deprecated**: Use `telemetry_destination_id` instead; `id` always has the same value.
 
     ID of the deleted destination (`tdst_...`).
 
@@ -2045,6 +2199,7 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
 ```json
 {
   "id": "id",
+  "telemetry_destination_id": "telemetry_destination_id",
   "type": "telemetry_destination_deleted"
 }
 ```
@@ -2282,7 +2437,13 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
 
   - `type: "telemetry_destination_deleted"`
 
+  - `telemetry_destination_id: string`
+
+    ID of the deleted destination (`tdst_...`).
+
   - `id: string`
+
+    **Deprecated**: Use `telemetry_destination_id` instead; `id` always has the same value.
 
     ID of the deleted destination (`tdst_...`).
 
@@ -2308,7 +2469,35 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
 
     The most recent delivery results for this destination.
 
+    - `traces: BetaTelemetryDestinationSignalDeliveryHealth`
+
+      The most recent results of the deliveries of spans to this destination.
+
+      - `last_error: string or null`
+
+        A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+
+        Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
+
+        `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
+
+        See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
+
+      - `last_error_at: string or null`
+
+        Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+
+        format: date-time
+
+      - `last_success_at: string or null`
+
+        Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+
+        format: date-time
+
     - `last_error: string or null`
+
+      **Deprecated**: Read `delivery_health.traces.last_error` instead.
 
       A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
 
@@ -2320,11 +2509,15 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
 
     - `last_error_at: string or null`
 
+      **Deprecated**: Read `delivery_health.traces.last_error_at` instead.
+
       Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
 
       format: date-time
 
     - `last_success_at: string or null`
+
+      **Deprecated**: Read `delivery_health.traces.last_success_at` instead.
 
       Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
 
@@ -2484,7 +2677,35 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
 
   See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-and-health) to learn how the API delivers spans and when it disables a destination.
 
+  - `traces: BetaTelemetryDestinationSignalDeliveryHealth`
+
+    The most recent results of the deliveries of spans to this destination.
+
+    - `last_error: string or null`
+
+      A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+
+      Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
+
+      `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
+
+      See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
+
+    - `last_error_at: string or null`
+
+      Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+
+      format: date-time
+
+    - `last_success_at: string or null`
+
+      Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+
+      format: date-time
+
   - `last_error: string or null`
+
+    **Deprecated**: Read `delivery_health.traces.last_error` instead.
 
     A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
 
@@ -2496,11 +2717,15 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
 
   - `last_error_at: string or null`
 
+    **Deprecated**: Read `delivery_health.traces.last_error_at` instead.
+
     Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
 
     format: date-time
 
   - `last_success_at: string or null`
+
+    **Deprecated**: Read `delivery_health.traces.last_success_at` instead.
 
     Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
 
@@ -2567,6 +2792,38 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
   The API disabled the destination because deliveries to it failed, with no successful delivery in between, for longer than a threshold that Anthropic configures and that is not part of this contract. The reason is `invalid_address` instead when the most recent failed delivery failed with an invalid address.
 
   - `type: "sustained_failure"`
+
+### Beta Telemetry Destination Signal Delivery Health
+
+- `BetaTelemetryDestinationSignalDeliveryHealth object`
+
+  The most recent delivery results that the API records for one signal of a telemetry destination.
+
+  Changes to the destination's configuration or state don't reset these fields. Changes to these fields don't change `updated_at`. The values can lag behind the latest deliveries.
+
+  See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-and-health) to learn how the API delivers data and when it disables a destination.
+
+  - `last_error: string or null`
+
+    A message that describes the most recent failed delivery to the destination, or `null` if no delivery has failed yet.
+
+    Examples are `temporary DNS failure`, `TLS failure`, `timeout`, `connection failure`, `invalid address`, `HTTP error (status 503)`, and `redirect (status 301)`. The message is `invalid address` both for a hostname that doesn't exist and for an address that isn't publicly routable. It never contains the endpoint's response body, a header value, a network address, or TLS details.
+
+    `last_error` and `last_error_at` always change together. A later successful delivery doesn't clear them. If `last_success_at` is later than `last_error_at`, a delivery has succeeded since this failure.
+
+    See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api?sdk_languages=http#delivery-errors) to learn the likely cause of each error.
+
+  - `last_error_at: string or null`
+
+    Time of the failure that `last_error` describes. Changes together with `last_error`. Null until a delivery first fails.
+
+    format: date-time
+
+  - `last_success_at: string or null`
+
+    Time of the most recent successful delivery to the destination, or `null` if no delivery has succeeded yet.
+
+    format: date-time
 
 ### Beta Telemetry Destination State
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/chats/files/retrieve
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: b295321cdcde319df5ca52a722b626a68a26a1a6f3d8a32b373f17d3cf914960
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 929e0f44e05af443cbe15c9f265c0b9c6c7a29d0bed8770f0b2218d131d203ba
 ---
 
 ---
@@ -93,6 +93,10 @@ download the bytes.
       - `has_protection: optional boolean or null`
 
         Whether the file says that the label encrypts it. Null or absent when the file does not say.
+
+      - `label_name: optional string or null`
+
+        The name that the file gives the label, at most 256 characters. Returned only in file metadata and on the files of chat messages, not in the Activity Feed. It can differ from the label's display name in Microsoft Purview, so use `label_id` to look that up. Null or absent when no name was recorded, for example because the file stores no usable name or was uploaded before Anthropic began recording names.
 
       - `set_at: optional string or null`
 

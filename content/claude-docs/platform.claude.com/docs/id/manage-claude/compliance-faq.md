@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-faq
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: e4dd81fd87a5f51a2cac9a575bbe3817780d0f4289fc3134b4f4c7a992277286
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: a19076143bb220acd20d3e3187a5398349f2413a504573dfc4e5d5c1662ea16b
 ---
 
 ---
@@ -95,7 +95,7 @@ description: Jawaban atas pertanyaan umum tentang akses, cakupan (scope), retens
     Tergantung pada produknya:
 
     * **Cowork:** Eksekusi muncul sebagai [sesi jarak jauh](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-remote-sessions) dengan pemilik yang sama dengan tugas tersebut. Field `scheduled_task_id` pada sesi mengidentifikasi tugas yang eksekusinya memulai sesi tersebut.
-    * **Claude Code:** Setiap eksekusi [tugas terjadwal cloud](https://code.claude.com/docs/id/routines) adalah sesi cloud Claude Code, sehingga endpoint sesi tidak mengembalikannya, kecuali eksekusi tersebut berlangsung dalam percakapan atau thread dari proyek di [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience).
+    * **Claude Code:** Setiap eksekusi [tugas terjadwal cloud](https://code.claude.com/docs/id/routines) adalah sesi cloud Claude Code, sehingga endpoint sesi biasanya tidak mengembalikannya. Endpoint sesi dapat mengembalikan eksekusi yang termasuk dalam proyek di [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience) (lihat [filter `project_ids[]`](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#list-a-projects-sessions)).
 
     Lihat [Batasan untuk tugas terjadwal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#limits-for-scheduled-tasks).
   </Accordion>
@@ -128,7 +128,7 @@ description: Jawaban atas pertanyaan umum tentang akses, cakupan (scope), retens
   </Accordion>
 
   <Accordion title="Apakah konten yang dihapus dapat dipulihkan melalui Compliance API?">
-    Tidak. Penghapusan yang dilakukan melalui Compliance API bersifat langsung, permanen, dan tidak dapat dipulihkan. Konten chat yang dihapus pengguna di claude.ai juga tidak dapat dipulihkan: Compliance API tetap mengembalikan chat dan pesannya, dengan `deleted_at` terisi, tetapi tanpa kontennya. Sesi jarak jauh yang telah dihapus, termasuk sesi Claude Tag yang terhapus bersama channel atau workspace Slack-nya, juga tidak dapat dipulihkan, dan endpoint sesi jarak jauh tidak lagi mengembalikannya. Ambil konten apa pun yang perlu Anda simpan (untuk penahanan hukum atau pengarsipan) selagi masih tersedia. Lihat [Merencanakan retensi konten](https://platform.claude.com/docs/id/manage-claude/compliance-integration-patterns#plan-content-retention) untuk mengetahui kapan harus mengekspor konten ke arsip Anda sendiri.
+    Tidak. Anda tidak dapat memulihkan konten yang dihapus melalui Compliance API, konten chat yang dihapus oleh pengguna di claude.ai, atau sesi jarak jauh yang telah dihapus. Ekspor apa pun yang perlu Anda simpan sebelum dihapus. Lihat [Rencanakan retensi konten](https://platform.claude.com/docs/id/manage-claude/compliance-integration-patterns#plan-content-retention).
   </Accordion>
 
   <Accordion title="Apa yang tidak direkam oleh Compliance API?">

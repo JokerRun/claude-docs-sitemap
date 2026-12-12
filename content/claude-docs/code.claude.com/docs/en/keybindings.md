@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/keybindings
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: d0ca2417387a7ad54e815acd863061cbf466af918778f8adaffa5880ce17e50b
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 933220e09c6bab2827e27dcf856e1c1a96eb897fa4a2034ea5f386f066f07ff1
 ---
 
 ---
@@ -67,7 +67,7 @@ Each binding block specifies a **context** where the bindings apply:
 | `Settings` | Settings menu |
 | `Confirmation` | Permission and confirmation dialogs |
 | `Tabs` | Tab navigation components |
-| `PermissionPrompt` | Permission prompt you can [report as unwanted](#permission-actions) |
+| `PermissionPrompt` | Permission prompt you can [report as unwanted](#permission-actions), or a [`Blocked by auto mode` prompt](https://code.claude.com/docs/en/auto-mode-config#review-denials) |
 | `Help` | Help menu is visible |
 | `Transcript` | Transcript viewer |
 | `HistorySearch` | History search mode (Ctrl+R) |
@@ -206,6 +206,8 @@ Actions for permission dialogs:
 | :- | :- | :- |
 | `permission:toggleDebug` | (unbound) | Claude Code doesn't respond to this action, and a `keybindings.json` that names it remains valid |
 | `permissionPrompt:reportUnwanted` | Ctrl+X R, Ctrl+X Ctrl+R | Report a permission prompt as unwanted when it shows the `report unwanted prompt` hint. The prompt still waits for your answer. To rebind this action, use the `PermissionPrompt` context and only letter keys, with Ctrl or Alt on the first key. Requires v2.1.335 or later. The Ctrl+X Ctrl+R default requires v2.1.337 or later |
+| `permissionPrompt:allowBlocked` | Ctrl+X Y | Allow the command shown in a [`Blocked by auto mode` prompt](https://code.claude.com/docs/en/auto-mode-config#review-denials). When the prompt offers `always allow` or `allow for this session`, this action chooses that option. To rebind this action, use the `PermissionPrompt` context, with Ctrl or Alt on the first key. Requires v2.1.345 or later |
+| `permissionPrompt:allowBlockedOnce` | Ctrl+X O | Choose the `allow once` option for the command shown in a `Blocked by auto mode` prompt. To rebind this action, use the `PermissionPrompt` context, with Ctrl or Alt on the first key. Requires v2.1.345 or later |
 
 ### Transcript actions
 
@@ -600,7 +602,7 @@ Claude Code binds these default chords on the `ctrl+x` prefix, by context:
 
 * `Chat`: `ctrl+x ctrl+k`, `ctrl+x ctrl+e`, `ctrl+x enter`, `ctrl+x ctrl+a`, `ctrl+x ctrl+s`, `ctrl+x tab`, `ctrl+x ctrl+=`, `ctrl+x ctrl+-`, `ctrl+x ctrl+_`, `ctrl+x =`, and `ctrl+x -`
 * `Task`: `ctrl+x ctrl+b`
-* `PermissionPrompt`: `ctrl+x r` in v2.1.335 or later, and `ctrl+x ctrl+r` in v2.1.337 or later
+* `PermissionPrompt`: `ctrl+x r` in v2.1.335 or later, `ctrl+x ctrl+r` in v2.1.337 or later, and `ctrl+x y` and `ctrl+x o` in v2.1.345 or later
 * `DiffPanel`: `ctrl+x b`
 * `Pane`: `ctrl+x left`, `ctrl+x right`, `ctrl+x up`, `ctrl+x down`, and `ctrl+x x`
 * `PaneField`: `ctrl+x x`
@@ -622,7 +624,9 @@ To reclaim `ctrl+x` itself as a single-key binding, unbind all of them:
       "context": "PermissionPrompt",
       "bindings": {
         "ctrl+x r": null,
-        "ctrl+x ctrl+r": null
+        "ctrl+x ctrl+r": null,
+        "ctrl+x y": null,
+        "ctrl+x o": null
       }
     },
     {

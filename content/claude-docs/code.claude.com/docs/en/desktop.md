@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/desktop
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 1ae8d786a5009ce2c265e6bc984a835210558fc967db4f1f744baea6ad4d5a7a
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 81f074ad3921f67459db8c3aa19ee37324c3a2e04aa8c174d6552fc95e38bd2e
 ---
 
 ---
@@ -97,7 +97,7 @@ To give Claude a file, @mention it or attach it in the prompt box:
 
 ### Choose a permission mode
 
-Permission modes control how much autonomy Claude has during a session: whether it asks before editing files, running commands, or both. You can switch permission modes at any time using the mode selector in the row under the prompt box. To approve each change yourself, switch to Manual.
+Permission modes control whether Claude asks before editing files, running commands, or both. Switch permission modes from the mode selector in the row under the prompt box. To approve each change yourself, switch to Manual.
 
 To set a default permission mode for new local sessions, add `permissions.defaultMode` to your [settings file](https://code.claude.com/docs/en/settings.md#where-settings-live). A mode you pick in a local session is remembered per folder and outranks a `defaultMode` in the project's `.claude/` settings. A new local session can still start in a `defaultMode` from `~/.claude/settings.json` or managed settings, so check the selector before your first message. If you pick Plan, it applies to this session only.
 
@@ -2728,7 +2728,10 @@ If you see `Error 403: Forbidden` or other authentication failures when using th
 If the app opens but shows a blank or unresponsive screen:
 
 1. Restart the app.
-2. Check for pending updates. On macOS and Windows the app auto-updates on launch; on Linux, update through apt as described in [Claude Desktop on Linux](https://code.claude.com/docs/en/desktop-linux.md).
+2. Check for updates, then restart when the update is ready:
+   * **macOS**: select **Claude > Check for Updates…** in the menu bar
+   * **Windows**: press the **Alt** key and select **Help > Check for Updates…** in the menu
+   * **Linux**: [update with apt](https://code.claude.com/docs/en/desktop-linux.md#update)
 3. On a managed network, confirm your firewall allows the CDN hosts in [network access requirements](#network-access-requirements).
 4. On Windows, check Event Viewer for crash logs under **Windows Logs → Application**.
 

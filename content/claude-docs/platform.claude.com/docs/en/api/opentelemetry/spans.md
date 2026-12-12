@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/opentelemetry/spans
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 923e7b97e71f2dcc5dd22d3497e4f68fcec87b2f48af77b4ce0aee4f02f8fa41
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: b5cdee17cf43a66560b53b3cedc4d11959cd5732aeb32483c718667b44b64a1b
 ---
 
 ---
@@ -275,6 +275,8 @@ The same as [`anthropic.sessions.<method>`](https://platform.claude.com/docs/en/
   * An [`anthropic.session.outcome_evaluation`](https://platform.claude.com/docs/en/api/opentelemetry/spans#anthropic-session-outcome-evaluation) span for each iteration of an outcome evaluation that this turn starts.
 
 A turn starts when its thread enters the `running` state and ends when the thread leaves it.
+
+The API emits the span for a turn that starts because a workflow run ended, and the spans under it, even when the session’s requests had the [sampled flag](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#connect-api-spans-to-your-own-traces) off.
 
 | Attribute | Type | Description |
 | ----- | ----- | ----- |

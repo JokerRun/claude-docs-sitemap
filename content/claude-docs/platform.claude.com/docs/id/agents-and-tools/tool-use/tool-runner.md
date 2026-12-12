@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 51011f6ef9abdeaa98992042b7957981256caf741f199f754012bf5d008e83b5
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: a5964dfaf7b77384bb2262e963683f2a0070eba416dcdf83104b633be463880e
 ---
 
 ---
@@ -300,7 +300,7 @@ Bergantung pada signature alat di SDK, sebuah alat mengembalikan hasilnya sebaga
     )
 
     type GetWeatherInput struct {
-    	Location string `json:"location" jsonschema:"required,description=The city and state, e.g. San Francisco, CA"`
+    	Location string `json:"location" jsonschema:"required" jsonschema_description:"The city and state, for example, San Francisco, CA"`
     	Unit     string `json:"unit,omitempty" jsonschema:"enum=celsius,enum=fahrenheit,description=Temperature unit"`
     }
 
@@ -1014,7 +1014,7 @@ Ketika Anda mengambil alih untuk suatu iterasi, runner tidak menambahkan pesan a
     	}
 
     	// Runner Go selalu menambahkan pesan asisten dan hasil alat.
-    	// Perubahan param di sini berlaku untuk iterasi berikutnya.
+    	// Perubahan parameter di sini berlaku untuk iterasi berikutnya.
     	runner.Params.MaxTokens = 2048
     }
     ```

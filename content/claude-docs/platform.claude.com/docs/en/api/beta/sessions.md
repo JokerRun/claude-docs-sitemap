@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 7e2749f8150a74e0cfd090031900eee6bf0e8dea8ceaf1567255c5af07759e15
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 9b3da131bb772c617964e319509e4f5464c740f7e6837f90565566a7dd323ed9
 ---
 
 ---
@@ -372,7 +372,7 @@ Create Session
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -1492,7 +1492,7 @@ Create Session
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -3084,7 +3084,7 @@ List Sessions
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -4591,7 +4591,7 @@ Get Session
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -6686,7 +6686,7 @@ Update Session
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -8390,7 +8390,7 @@ Archive Session
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -9776,7 +9776,7 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/archive \
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -11178,7 +11178,7 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/archive \
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -12346,7 +12346,7 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/archive \
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -13858,7 +13858,7 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/archive \
 
               - `type: "high"`
 
-            - `BetaManagedAgentsEffortXhigh object`
+            - `BetaManagedAgentsEffortXHigh object`
 
               Extra-high effort. Not all models accept this level.
 
@@ -14662,7 +14662,7 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/archive \
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -15340,7 +15340,7 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/archive \
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -16010,7 +16010,7 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/archive \
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -16678,7 +16678,7 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/archive \
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -17348,7 +17348,7 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/archive \
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -18042,7 +18042,7 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/archive \
 
               - `type: "high"`
 
-            - `BetaManagedAgentsEffortXhigh object`
+            - `BetaManagedAgentsEffortXHigh object`
 
               Extra-high effort. Not all models accept this level.
 
@@ -18776,7 +18776,7 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/archive \
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 
@@ -22382,7 +22382,7 @@ List Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -26830,7 +26830,7 @@ Stream Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -29819,7 +29819,7 @@ List Session Threads
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -30943,7 +30943,7 @@ Get Session Thread
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -32058,7 +32058,7 @@ Archive Session Thread
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -35096,7 +35096,7 @@ List Session Thread Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -38515,7 +38515,7 @@ Stream Session Thread Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 

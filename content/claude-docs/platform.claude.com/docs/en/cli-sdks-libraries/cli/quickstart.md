@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 00fdd7e041c36da5b0f0573a3fa5a3c2cb9ecba40a2f161230260d4c80d6268c
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: bc3b6fa7f11bc9978a94928030c0182bd5ed06560f093843eb11bb35ad0274f7
 ---
 
 ---
@@ -113,7 +113,7 @@ ant messages create \
 }
 ```
 
-The response is the full API object, pretty-printed because stdout is a terminal.
+The response is the full API object.
 
 ## Shell completion
 
@@ -141,9 +141,9 @@ The CLI ships completion scripts for bash, zsh, fish, and PowerShell. Generate a
 
   <Tab title="PowerShell">
     ```powershell
-    ant @completion powershell | Out-String | Invoke-Expression
+    ant '@completion' pwsh | Out-String | Invoke-Expression
     # To persist across sessions:
-    # ant @completion powershell >> $PROFILE
+    # ant '@completion' pwsh >> $PROFILE
     ```
   </Tab>
 </Tabs>

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/plugins-api
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: a25e48b93678ce543331abff5965f3bf6e54b0ec0ea096ecade4a5fa2f754645
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 2968d3661bdf84ee2bd7143ef704089ebffd85f95da477bf0f7ce9a6833a0c7a
 ---
 
 ---
@@ -52,9 +52,9 @@ Anggota dan administrator dapat menambahkan plugin di claude.ai, sehingga invent
 
 * Organisasi Anda harus menggunakan paket Claude Enterprise.
 * Pemilik utama Anda membuat kunci Admin API Enterprise di halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**API** di bawah **Pengaturan organisasi**). Lihat [Membuat kunci untuk organisasi Claude Enterprise](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization). Kunci tersebut memerlukan cakupan `read:plugins`, cakupan `write:plugins`, atau keduanya. Dua cakupan lain juga mengizinkan operasi baca: lihat [Cakupan](https://platform.claude.com/docs/id/manage-claude/plugins-api#scopes).
-* Setiap permintaan cURL membawa header `x-api-key`, `anthropic-version: 2026-10-21`, dan `anthropic-beta: ce-plugins-2026-09-01`. Permintaan dengan body JSON juga membawa `content-type: application/json`. Untuk nilai-nilai header `anthropic-version`, lihat [Versi API](https://platform.claude.com/docs/id/api/versioning).
+* Tanpa SDK atau CLI, permintaan membawa header `x-api-key` dan `anthropic-version: 2026-10-21` serta header `anthropic-beta: ce-plugins-2026-09-01`. Permintaan dengan body JSON juga membawa `content-type: application/json`. Untuk nilai-nilai header `anthropic-version`, lihat [Versi API](https://platform.claude.com/docs/id/api/versioning).
 
-Di Python, TypeScript, C#, Go, Java, PHP, dan Ruby, SDK menyediakan endpoint ini di bawah `client.beta.organization` (csharp, go: `client.Beta.Organization`; java: `client.beta().organization()`; php: `$client->beta->organization`), dan [CLI `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart) di bawah `ant beta:organization`; keduanya mengirimkan header `anthropic-version` dan `anthropic-beta` untuk Anda. Contoh-contoh di halaman ini membaca kunci Admin API dari variabel lingkungan `ANTHROPIC_API_KEY`. Jika SDK atau CLI mengambil halaman tambahan untuk Anda, `limit` menentukan ukuran halaman, bukan total (lihat [Paginasi](https://platform.claude.com/docs/id/manage-claude/plugins-api#pagination)).
+SDK menyediakan endpoint ini di bawah `client.beta.organization` (csharp, go: `client.Beta.Organization`; java: `client.beta().organization()`; php: `$client->beta->organization`), dan [CLI `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart) di bawah `ant beta:organization`; keduanya mengirimkan header `anthropic-version` untuk Anda. Contoh-contoh di halaman ini membaca kunci Admin API dari variabel lingkungan `ANTHROPIC_API_KEY`. Jika SDK atau CLI mengambil halaman tambahan untuk Anda, `limit` menentukan ukuran halaman, bukan total (lihat [Paginasi](https://platform.claude.com/docs/id/manage-claude/plugins-api#pagination)).
 
 Kunci API adalah milik organisasi dan tetap berfungsi setelah orang yang membuatnya keluar. Jangan bagikan kunci tersebut atau memasukkannya ke kontrol sumber.
 

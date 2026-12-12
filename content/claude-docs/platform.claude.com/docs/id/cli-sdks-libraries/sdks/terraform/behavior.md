@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 43b87e3c94744f7a005a8d471c229512dd0a9c44f0781d18dc850a7126a57d22
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 3f2942f48191f90e564f7d134883d835fa525d0c9891a09140f4b4c5f2c88055
 ---
 
 ---
@@ -86,6 +86,8 @@ Resource organisasi mengelola [workspace](https://platform.claude.com/docs/id/ma
 | `anthropic_federation_rule_workspace` | Menonaktifkan aturan di workspace tersebut. Aturan dengan `applies_to_all_workspaces` yang ditetapkan ke `true` tetap aktif di sana, seperti yang dijelaskan di [Aturan federasi](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior#federation-rules). |
 | `anthropic_external_key` | Menghapus konfigurasi kunci, tetapi hanya selama tidak ada workspace, diarsipkan atau tidak, yang menggunakan kunci tersebut. Melampirkan kunci ke workspace bersifat satu arah. Untuk berhenti mengelola kunci, gunakan blok `removed` dengan `lifecycle { destroy = false }`. |
 | `anthropic_beta_telemetry_destination` | Menghapus tujuan. |
+
+Resource `anthropic_beta_claude_tag_*` mengelola Claude Tag di Slack untuk organisasi Claude Enterprise. Resource ini menggunakan kunci Admin API Enterprise, bukan kredensial di bawah [Kredensial untuk setiap resource](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior#credentials-for-each-resource). Berikan resource ini konfigurasi atau blok provider tersendiri, yang disematkan ke organisasi Claude Enterprise. Jika blok provider lain berbagi konfigurasi tersebut, tetapkan `profile` di setiap blok, sehingga blok tersebut tidak mengambil kunci itu dari `ANTHROPIC_API_KEY` (lihat [Beberapa identitas](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#multiple-identities)). Lihat [Mengelola pengaturan dengan Terraform](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#manage-settings-with-terraform).
 
 Gunakan `anthropic_workspace_member` untuk orang dengan peran organisasi seperti user atau developer. Admin dan anggota penagihan organisasi sudah memiliki peran di setiap workspace. API menolak penambahan mereka ke workspace maupun penghapusan mereka dari workspace.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/chats/messages
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: ecca8e9b7d16d5bb2b2767a7b3fbba353a33a76e4e7b692dc823505f912aa583
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 662e8024544b2ad9b498b27332ffc7fc8096bb25ba3a7e8fc09161d7f0bfa633
 ---
 
 ---
@@ -331,6 +331,10 @@ Retrieves message history and file metadata for a specific chat.
           - `has_protection: optional boolean or null`
 
             Whether the file says that the label encrypts it. Null or absent when the file does not say.
+
+          - `label_name: optional string or null`
+
+            The name that the file gives the label, at most 256 characters. Returned only in file metadata and on the files of chat messages, not in the Activity Feed. It can differ from the label's display name in Microsoft Purview, so use `label_id` to look that up. Null or absent when no name was recorded, for example because the file stores no usable name or was uploaded before Anthropic began recording names.
 
           - `set_at: optional string or null`
 
@@ -807,6 +811,10 @@ curl https://api.anthropic.com/v1/compliance/apps/chats/$CLAUDE_CHAT_ID/messages
           - `has_protection: optional boolean or null`
 
             Whether the file says that the label encrypts it. Null or absent when the file does not say.
+
+          - `label_name: optional string or null`
+
+            The name that the file gives the label, at most 256 characters. Returned only in file metadata and on the files of chat messages, not in the Activity Feed. It can differ from the label's display name in Microsoft Purview, so use `label_id` to look that up. Null or absent when no name was recorded, for example because the file stores no usable name or was uploaded before Anthropic began recording names.
 
           - `set_at: optional string or null`
 

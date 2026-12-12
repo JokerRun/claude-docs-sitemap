@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/events/list
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 3dd1adc9e7ef31365b08e7bab34cd91cdef6a1a9098cc308c89bcac2214778aa
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: ac0147b8937cd90aa2f1c4a047ebad8764c0c3e476a502811c1110c2345c9cb4
 ---
 
 ---
@@ -2382,7 +2382,7 @@ List Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 

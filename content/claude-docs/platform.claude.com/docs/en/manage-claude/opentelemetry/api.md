@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/opentelemetry/api
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 8ab410cc2dad1234399824558fbf2a853ec16fe36a66362dee8408393a5b585e
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: d489767ef478a1fb186af658bc7f22164da684d96de40de5dc45dd76895a48d8
 ---
 
 ---
@@ -94,22 +94,28 @@ On Claude Platform on AWS, send the requests to `https://aws-external-anthropic.
     -H "anthropic-version: 2026-10-21" \
     -H "anthropic-beta: telemetry-destinations-2026-08-11" \
     -H "content-type: application/json" \
-    -d '{
-      "endpoint_url": "https://gateway.example.com/otlp",
-      "headers": {"authorization": "Bearer YOUR_OBSERVABILITY_API_KEY"},
-      "traces": {"content_mode": "metadata_only"},
-      "workspaces": {"type": "all"}
-    }'
+    -d @- <<'JSON'
+  {
+    "endpoint_url": "https://gateway.example.com/otlp",
+    "headers": {"authorization": "Bearer YOUR_OBSERVABILITY_API_KEY"},
+    "traces": {"content_mode": "metadata_only"},
+    "workspaces": {"type": "all"}
+  }
+  JSON
   ```
 
   ```bash CLI
   # Sign in once as an admin, which opens a browser.
   ant auth login --profile admin --scope "org:admin"
-  ant --profile admin beta:organization:telemetry-destinations create \
-    --endpoint-url https://gateway.example.com/otlp \
-    --headers '{authorization: "Bearer YOUR_OBSERVABILITY_API_KEY"}' \
-    --traces.content-mode metadata_only \
-    --workspaces.type all
+  ant --profile admin beta:organization:telemetry-destinations create <<'YAML'
+  endpoint_url: https://gateway.example.com/otlp
+  headers:
+    authorization: Bearer YOUR_OBSERVABILITY_API_KEY
+  traces:
+    content_mode: metadata_only
+  workspaces:
+    type: all
+  YAML
   ```
 
   ```python Python
@@ -693,6 +699,7 @@ The following rules apply to the spans that the API sends to your destinations.
 * **Best effort:** A span can be lost before delivery. The API can’t send a lost span again.
 * **Compression:** The API compresses requests with gzip and sets the header `Content-Encoding: gzip`. If your endpoint answers a compressed request with a `400`, `406`, `415`, or `422` response, the API sends the same spans again right away without compression. It then usually sends that destination’s later requests without compression for about a day.
 * **Retries:** The API retries a delivery later, a limited number of times, after a timeout, a connection, TLS, or DNS failure, an invalid address, or a `408`, `429`, or `5xx` response. It doesn’t retry other failures.
+* **Source addresses:** On Claude Platform on AWS, the IP addresses that deliveries come from can change. Authenticate deliveries with a request header, not an IP allowlist.
 * **Timeouts:** For each request, your endpoint must complete the TLS handshake within 5 seconds and send the response headers within 5 seconds. Each delivery times out after 10 seconds in total, including any resend.
 * **User agent:** Each request has the header `User-Agent: Claude-Platform`.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/create
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: f5da969aa1bdef7419f2ecb63046ca7a0c3dfb5ef4aa6a1d059e28eef447d5e6
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 5d469e6bff890030718d1fa9a5f88ff6c82c74f295ada0115170b902870c3a7e
 ---
 
 ---
@@ -254,7 +254,7 @@ Create Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -1182,7 +1182,7 @@ Create Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 

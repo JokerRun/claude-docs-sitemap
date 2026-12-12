@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/opentelemetry/spans
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 317fcf4b6b557e71f7099d01f235850e8dfa91cc196a9fbcdee29b78ae5fb283
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 9ee3a577f99274c01599da46e63d12e302921e6f46759e5c6ff2e50b95b05aa6
 ---
 
 ---
@@ -275,6 +275,8 @@ Sama seperti [`anthropic.sessions.<method>`](https://platform.claude.com/docs/id
   * Span [`anthropic.session.outcome_evaluation`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-session-outcome-evaluation) untuk setiap iterasi evaluasi hasil yang dimulai oleh giliran ini.
 
 Sebuah giliran dimulai ketika thread-nya memasuki status `running` dan berakhir ketika thread meninggalkan status tersebut.
+
+API memancarkan span untuk giliran yang dimulai karena eksekusi workflow berakhir, beserta span-span di bawahnya, bahkan ketika permintaan sesi tersebut memiliki [flag sampled](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#connect-api-spans-to-your-own-traces) yang dimatikan.
 
 | Atribut | Tipe | Deskripsi |
 | ----- | ----- | ----- |

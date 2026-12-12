@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/threads/events/stream
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: c79946aa3d058a59fd46bf45063a98624ecb5d3b9c98a3858c2caa9356f4be1e
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 2b0b449342ea0c1846ec9ee15103e6bdbd94f2e7c1fc76313fea13b83517e1d8
 ---
 
 ---
@@ -1984,7 +1984,7 @@ Stream Session Thread Events
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/terminal-config
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 03df26df99b9c11a3dafd6994720413ed51e9dd69c0c5dbdee922cae9de76324
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 301d44cf509ef17c79d3f0cfc29a2655a48b2040a296c750415d2bc5595c5f2a
 ---
 
 ---
@@ -380,7 +380,7 @@ Pressing Enter still submits your prompt in INSERT mode, unlike standard Vim. Us
 ## Related resources
 
 * [Interactive mode](https://code.claude.com/docs/en/interactive-mode.md): full keyboard shortcut reference and the Vim key table
-* [Keybindings](https://code.claude.com/docs/en/keybindings.md): remap any Claude Code shortcut, including Enter and Shift+Enter
+* [Keybindings](https://code.claude.com/docs/en/keybindings.md): remap Claude Code shortcuts, including Enter and Shift+Enter
 * [Fullscreen rendering](https://code.claude.com/docs/en/fullscreen.md): details on scrolling, search, and copy in fullscreen mode
 * [Hooks guide](https://code.claude.com/docs/en/hooks-guide.md): more Notification hook examples for Linux and Windows
 * [Troubleshooting](https://code.claude.com/docs/en/troubleshooting.md): fixes for issues outside terminal configuration

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/java
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 5c0203c7c2b15b7eb4f33c950e6801653a3775acc2b3c51acb75777f6153af34
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 20459bddbfa813f39e0e3061b6dca7492192281d00f8dfdb1c94c5624552b569
 ---
 
 ---
@@ -14,7 +14,7 @@ description: Instal dan konfigurasikan Anthropic Java SDK dengan pola builder da
 Anthropic Java SDK menyediakan akses yang mudah ke Claude API dari aplikasi yang ditulis dalam Java. SDK ini menggunakan pola builder untuk membuat permintaan dan mendukung operasi sinkron maupun asinkron.
 
 <Info>
-  Untuk dokumentasi fitur API beserta contoh kode, lihat [ikhtisar API](https://platform.claude.com/docs/id/api/overview). Halaman ini membahas fitur dan konfigurasi SDK yang khusus untuk Java.
+  Halaman ini membahas hal-hal yang khusus untuk Java SDK. Untuk menggunakan fitur Claude, seperti alat dan output terstruktur, lihat panduan di [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview). Untuk setiap metode dan parameter API, lihat [Referensi API Java](https://platform.claude.com/docs/id/api/java).
 </Info>
 
 ## Instalasi
@@ -95,6 +95,9 @@ MessageCreateParams params = MessageCreateParams.builder()
     .build();
 
 Message message = client.messages().create(params);
+
+message.content().forEach(contentBlock ->
+    contentBlock.text().ifPresent(textBlock -> IO.println(textBlock.text())));
 ```
 
 ## Konfigurasi klien
@@ -140,13 +143,19 @@ Untuk opsi autentikasi, termasuk “Workload Identity Federation” (federasi id
 
 ### Opsi konfigurasi
 
-| Setter | Properti sistem | Variabel lingkungan | Wajib | Nilai default |
-| ----- | ----- | ----- | ----- | ----- |
-| `apiKey` | `anthropic.apiKey` | `ANTHROPIC_API_KEY` | false | - |
-| `authToken` | `anthropic.authToken` | `ANTHROPIC_AUTH_TOKEN` | false | - |
-| `baseUrl` | `anthropic.baseUrl` | `ANTHROPIC_BASE_URL` | true | `"https://api.anthropic.com"` |
+Opsi dalam tabel ini menetapkan kredensial dan base URL. Bagian lain membahas opsi lainnya, seperti [timeout permintaan](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/java#timeouts) dan [pengaturan percobaan ulang](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/java#retries).
 
-Properti sistem lebih diutamakan daripada variabel lingkungan.
+| Metode builder | Properti sistem | Variabel lingkungan | Nilai default |
+| ----- | ----- | ----- | ----- |
+| `apiKey()` | `anthropic.apiKey` | `ANTHROPIC_API_KEY` | Tidak ada |
+| `authToken()` | `anthropic.authToken` | `ANTHROPIC_AUTH_TOKEN` | Tidak ada |
+| `baseUrl()` | `anthropic.baseUrl` | `ANTHROPIC_BASE_URL` | `"https://api.anthropic.com"` |
+
+Setiap properti sistem lebih diutamakan daripada variabel lingkungan pada baris yang sama. Jika Anda menetapkan kredensial di luar kode Anda, gunakan variabel lingkungannya alih-alih flag `-D`. Pengguna lain di komputer yang sama mungkin dapat membaca baris perintah tersebut.
+
+Untuk memanggil API, klien memerlukan kredensial. Tanpa kredensial, API mengembalikan error 401. `fromEnv()` dapat menemukan kredensial dari [masuk melalui CLI](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication) atau [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation), sehingga Anda tidak perlu menetapkannya dengan opsi-opsi ini.
+
+Untuk meneruskan kredensial sendiri, berikan token akses ke `authToken()`, seperti token yang diterbitkan oleh federasi, atau berikan [kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys) ke `apiKey()`. Untuk mengetahui sumber mana yang diutamakan, lihat [prioritas kredensial](https://platform.claude.com/docs/id/manage-claude/wif-reference#credential-precedence) SDK.
 
 <Tip>
   Jangan membuat lebih dari satu klien dalam aplikasi yang sama. Setiap klien memiliki connection pool dan thread pool, yang lebih efisien jika dibagikan antar permintaan.
@@ -180,6 +189,7 @@ import com.anthropic.client.okhttp.AnthropicOkHttpClient;
 import com.anthropic.models.messages.Message;
 import com.anthropic.models.messages.MessageCreateParams;
 import com.anthropic.models.messages.Model;
+import java.util.concurrent.CompletableFuture;
 
 AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
@@ -200,6 +210,7 @@ import com.anthropic.client.okhttp.AnthropicOkHttpClientAsync;
 import com.anthropic.models.messages.Message;
 import com.anthropic.models.messages.MessageCreateParams;
 import com.anthropic.models.messages.Model;
+import java.util.concurrent.CompletableFuture;
 
 AnthropicClientAsync client = AnthropicOkHttpClientAsync.fromEnv();
 
@@ -270,6 +281,7 @@ Untuk klien asinkron, metode ini mengembalikan `AsyncStreamResponse`:
 ```java
 import com.anthropic.core.http.AsyncStreamResponse;
 import com.anthropic.models.messages.RawMessageStreamEvent;
+import java.util.Optional;
 
 client.async().messages().createStreaming(params).subscribe(chunk -> {
     IO.println(chunk);
@@ -312,6 +324,9 @@ client.async().messages().createStreaming(params)
 Streaming async menggunakan `Executor` thread pool ter-cache khusus per klien untuk melakukan streaming tanpa memblokir thread saat ini. Untuk menggunakan `Executor` yang berbeda:
 
 ```java
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+
 Executor executor = Executors.newFixedThreadPool(4);
 client.async().messages().createStreaming(params).subscribe(
     chunk -> IO.println(chunk), executor
@@ -323,6 +338,7 @@ Atau konfigurasikan klien secara global menggunakan metode `streamHandlerExecuto
 ```java
 import com.anthropic.client.AnthropicClient;
 import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import java.util.concurrent.Executors;
 
 AnthropicClient client = AnthropicOkHttpClient.builder()
     .fromEnv()
@@ -459,6 +475,7 @@ import com.anthropic.client.AnthropicClient;
 import com.anthropic.client.okhttp.AnthropicOkHttpClient;
 import com.anthropic.models.beta.messages.*;
 import com.anthropic.models.messages.Model;
+import java.util.List;
 
 AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
@@ -468,24 +485,28 @@ MessageCreateParams.Builder createParamsBuilder = MessageCreateParams.builder()
     .addTool(GetWeather.class)
     .addUserMessage("What's the temperature in New York?");
 
-client.beta().messages().create(createParamsBuilder.build()).content().stream()
-    .flatMap(contentBlock -> contentBlock.toolUse().stream())
-    .forEach(toolUseBlock -> createParamsBuilder
-        // Tambahkan pesan yang menunjukkan bahwa penggunaan alat telah diminta.
-        .addAssistantMessageOfContentBlockParams(
-            List.of(BetaContentBlockParam.ofToolUse(BetaToolUseBlockParam.builder()
-                .name(toolUseBlock.name())
-                .id(toolUseBlock.id())
-                .input(toolUseBlock._input())
-                .build())))
-        // Tambahkan pesan berisi hasil dari penggunaan alat yang diminta.
-        .addUserMessageOfContentBlockParams(
-            List.of(BetaContentBlockParam.ofToolResult(BetaToolResultBlockParam.builder()
-                .toolUseId(toolUseBlock.id())
-                .contentAsJson(callTool(toolUseBlock))
-                .build()))));
+BetaMessage response = client.beta().messages().create(createParamsBuilder.build());
 
-client.beta().messages().create(createParamsBuilder.build()).content().stream()
+// Claude dapat meminta alat tambahan setelah menerima hasil alat, jadi teruskan perulangan.
+while (response.stopReason().map(BetaStopReason.TOOL_USE::equals).orElse(false)) {
+    List<BetaContentBlockParam> toolResults = response.content().stream()
+        .flatMap(contentBlock -> contentBlock.toolUse().stream())
+        .map(toolUseBlock -> BetaContentBlockParam.ofToolResult(BetaToolResultBlockParam.builder()
+            .toolUseId(toolUseBlock.id())
+            .contentAsJson(callTool(toolUseBlock))
+            .build()))
+        .toList();
+
+    createParamsBuilder
+        // Tambahkan respons Claude tanpa diubah, termasuk blok thinking apa pun.
+        .addMessage(response)
+        // Tambahkan satu pesan pengguna dengan satu tool_result per blok tool_use.
+        .addUserMessageOfContentBlockParams(toolResults);
+
+    response = client.beta().messages().create(createParamsBuilder.build());
+}
+
+response.content().stream()
     .flatMap(contentBlock -> contentBlock.text().stream())
     .forEach(textBlock -> IO.println(textBlock.text()));
 
@@ -499,15 +520,27 @@ private static Object callTool(BetaToolUseBlock toolUseBlock) {
 }
 ```
 
+Jika Anda tidak memerlukan kontrol kustom atas eksekusi alat, gunakan “tool runner” (penjalan alat) dari SDK, yang menjalankan alat Anda dan mengirimkan hasilnya untuk Anda. Lihat [Tool runner (SDK)](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner).
+
 ### Konversi nama alat
 
-Nama alat diturunkan dari nama kelas alat dalam camel case (misalnya, `GetWeather`) dan dikonversi ke snake case (misalnya, `get_weather`). Batas kata dimulai ketika karakter saat ini bukan karakter pertama, berhuruf kapital, dan karakter sebelumnya berhuruf kecil atau karakter berikutnya berhuruf kecil. Misalnya, `MyJSONParser` menjadi `my_json_parser` dan `ParseJSON` menjadi `parse_json`. Konversi ini dapat ditimpa menggunakan anotasi `@JsonTypeName`.
+Nama setiap alat berasal dari nama sederhana kelas alat Anda. Panggilan alat dari Claude membawa nama ini, dan `toolUseBlock.name()` mengembalikannya. SDK mengonversi camel case ke snake case, sehingga `GetWeather` menjadi `get_weather`. Setiap huruf menjadi huruf kecil. Karakter di sekitar setiap huruf kapital menentukan apakah garis bawah ditambahkan sebelum huruf tersebut:
+
+* Setelah huruf kecil, SDK menambahkan satu: `ParseJSON` menjadi `parse_json`.
+* Setelah huruf kapital dan sebelum huruf kecil, SDK menambahkan satu: `MyJSONParser` menjadi `my_json_parser`.
+* Dalam semua kasus lainnya, seperti setelah digit, SDK tidak menambahkan apa pun: `S3Upload` menjadi `s3upload`.
+
+Untuk menggunakan nama yang berbeda, beri anotasi pada kelas dengan `@JsonTypeName`. SDK menggunakan nilai tersebut persis seperti yang ditulis.
 
 ### Validasi skema JSON alat secara lokal
 
-Anda dapat melakukan validasi lokal untuk memeriksa bahwa skema JSON yang diturunkan dari kelas alat Anda mematuhi batasan Anthropic. Validasi lokal diaktifkan secara default, tetapi dapat dinonaktifkan:
+Builder dari kelas beta `MessageCreateParams` memiliki metode `addTool()` yang menerima kelas alat. Secara default, metode ini memeriksa skema JSON yang diturunkan SDK dari kelas tersebut. Metode ini melempar `IllegalArgumentException` untuk apa pun yang tidak diizinkan oleh pemeriksaan, seperti `minimum` atau field `Map`. Pemeriksaan ini mendekati [subset JSON Schema yang didukung](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#json-schema-limitations) oleh API, tetapi tidak sama. Misalnya, pemeriksaan ini menolak `pattern` dan `default`. Untuk menyerahkan pemeriksaan kepada API untuk satu alat, teruskan juga `JsonSchemaLocalValidation.NO`:
 
 ```java
+import com.anthropic.core.JsonSchemaLocalValidation;
+import com.anthropic.models.beta.messages.MessageCreateParams;
+import com.anthropic.models.messages.Model;
+
 MessageCreateParams.Builder createParamsBuilder = MessageCreateParams.builder()
     .model(Model.CLAUDE_OPUS_5_5)
     .maxTokens(2048)
@@ -537,6 +570,9 @@ SDK mendefinisikan metode yang menerima file melalui kelas `MultipartField`:
 import com.anthropic.core.MultipartField;
 import com.anthropic.models.files.FileMetadata;
 import com.anthropic.models.files.FileUploadParams;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 FileUploadParams params = FileUploadParams.builder()
     .file(
@@ -556,6 +592,8 @@ Atau dari `InputStream`:
 import com.anthropic.core.MultipartField;
 import com.anthropic.models.files.FileMetadata;
 import com.anthropic.models.files.FileUploadParams;
+import java.io.InputStream;
+import java.net.URI;
 
 FileUploadParams params = FileUploadParams.builder()
     .file(
@@ -576,6 +614,8 @@ Atau dari byte di memori:
 import com.anthropic.core.MultipartField;
 import com.anthropic.models.files.FileMetadata;
 import com.anthropic.models.files.FileUploadParams;
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
 
 FileUploadParams params = FileUploadParams.builder()
     .file(
@@ -604,6 +644,9 @@ Untuk menyimpan konten respons ke file:
 
 ```java
 import com.anthropic.core.http.HttpResponse;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 
 try (HttpResponse response = client.files().download(params)) {
     Files.copy(
@@ -621,6 +664,8 @@ Atau transfer konten respons ke `OutputStream` apa pun:
 
 ```java
 import com.anthropic.core.http.HttpResponse;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 try (HttpResponse response = client.files().download(params)) {
     response.body().transferTo(Files.newOutputStream(Paths.get(path)));
@@ -643,13 +688,14 @@ Saat menggunakan [respons mentah](https://platform.claude.com/docs/id/cli-sdks-l
 ```java
 import com.anthropic.core.http.HttpResponseFor;
 import com.anthropic.models.messages.Message;
+import java.util.Optional;
 
 HttpResponseFor<Message> message = client.messages().withRawResponse().create(params);
 
 Optional<String> requestId = message.requestId();
 ```
 
-Ini dapat digunakan untuk mencatat permintaan yang gagal dan melaporkannya kembali ke Anthropic. Untuk informasi lebih lanjut tentang debugging permintaan, lihat [ID Permintaan](https://platform.claude.com/docs/id/api/errors#request-id).
+Sertakan ID ini saat Anda melaporkan suatu permintaan ke Anthropic. Untuk informasi lebih lanjut tentang debugging permintaan, lihat bagian [ID permintaan](https://platform.claude.com/docs/id/api/errors#request-id) pada halaman error API.
 
 ## Percobaan ulang
 
@@ -679,30 +725,14 @@ AnthropicClient client = AnthropicOkHttpClient.builder()
 
 ## Timeout
 
-Permintaan mengalami timeout setelah 10 menit secara default.
-
-Namun, untuk metode yang menerima `maxTokens`, jika Anda menentukan nilai `maxTokens` yang besar dan melakukan streaming, maka timeout default akan dihitung secara dinamis menggunakan rumus ini:
-
-```java
-Duration.ofSeconds(
-    Math.min(
-        60 * 60, // 1 hour max
-        Math.max(
-            10 * 60, // 10 minute minimum
-            60 * 60 * maxTokens / 128_000
-        )
-    )
-)
-```
-
-Ini menghasilkan timeout hingga 60 menit, diskalakan berdasarkan parameter `maxTokens`, kecuali ditimpa.
-
-Untuk permintaan non-streaming, timeout dinamis diskalakan dari minimum 30 detik hingga maksimum 10 menit berdasarkan `maxTokens`.
+Permintaan non-streaming mengalami timeout setelah 10 menit secara default.
 
 Untuk menetapkan timeout kustom per permintaan:
 
 ```java
+import com.anthropic.core.RequestOptions;
 import com.anthropic.models.messages.Message;
+import java.time.Duration;
 
 Message message = client
     .messages()
@@ -716,12 +746,15 @@ Atau konfigurasikan default untuk semua panggilan metode di tingkat klien:
 ```java
 import com.anthropic.client.AnthropicClient;
 import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import java.time.Duration;
 
 AnthropicClient client = AnthropicOkHttpClient.builder()
     .fromEnv()
     .timeout(Duration.ofSeconds(30))
     .build();
 ```
+
+Stream yang telah dimulai akan gagal setelah 5 menit tanpa data. Untuk mengubah batas tersebut, teruskan `Timeout.builder().read(Duration.ofMinutes(15)).build()` sebagai `timeout` dari permintaan streaming (`Duration.ZERO` berarti tanpa batas). `timeout` untuk keseluruhan permintaan, seperti `Duration.ofSeconds(30)`, juga mengakhiri stream apa pun yang berjalan lebih lama dari itu.
 
 ## Permintaan panjang
 
@@ -730,8 +763,6 @@ AnthropicClient client = AnthropicOkHttpClient.builder()
 </Warning>
 
 Hindari menetapkan nilai `maxTokens` yang besar tanpa menggunakan streaming. Beberapa jaringan mungkin memutus koneksi yang idle setelah periode waktu tertentu, yang dapat menyebabkan permintaan gagal atau [timeout](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/java#timeouts) tanpa menerima respons dari Anthropic. SDK secara berkala melakukan ping ke API untuk menjaga koneksi tetap hidup dan mengurangi dampak dari jaringan-jaringan ini.
-
-SDK melempar error jika permintaan non-streaming diperkirakan memakan waktu lebih dari 10 menit. Menggunakan [metode streaming](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/java#streaming) atau [menimpa timeout](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/java#timeouts) di tingkat klien atau permintaan akan menonaktifkan error tersebut.
 
 ## Paginasi
 
@@ -765,6 +796,8 @@ Saat menggunakan klien asinkron, metode ini mengembalikan `AsyncStreamResponse`:
 import com.anthropic.core.http.AsyncStreamResponse;
 import com.anthropic.models.messages.batches.BatchListPageAsync;
 import com.anthropic.models.messages.batches.MessageBatch;
+import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 
 CompletableFuture<BatchListPageAsync> pageFuture = client.async().messages().batches().list();
 
@@ -832,7 +865,7 @@ while (true) {
 
 ### Imutabilitas dan builder
 
-Setiap kelas dalam SDK memiliki builder terkait untuk membangunnya. Setiap kelas bersifat immutable setelah dibangun. Jika kelas memiliki builder terkait, maka kelas tersebut memiliki metode `toBuilder()`, yang dapat digunakan untuk mengonversinya kembali menjadi builder untuk membuat salinan yang dimodifikasi.
+Objek permintaan dan respons tidak memiliki setter. Sebagian besar kelasnya memiliki builder dan metode `toBuilder()`, yang mengonversi instance kembali menjadi builder untuk membuat salinan yang dimodifikasi. Union dan kelas mirip enum tidak memiliki keduanya. Untuk membuat union, panggil salah satu metode statisnya, seperti `ContentBlockParam.ofText()`. Untuk kelas mirip enum, seperti `Model`, gunakan konstantanya, atau panggil `of()` untuk nilai yang tidak memiliki konstanta.
 
 ```java
 import com.anthropic.models.messages.MessageCreateParams;
@@ -850,7 +883,7 @@ MessageCreateParams modified = params.toBuilder()
     .build();
 ```
 
-Karena setiap kelas bersifat immutable, modifikasi builder tidak pernah memengaruhi instance kelas yang sudah dibangun.
+Mengubah builder tidak mengubah objek yang sudah Anda bangun, sehingga `params` mempertahankan nilai aslinya.
 
 ### Permintaan dan respons
 
@@ -860,7 +893,7 @@ Misalnya, `client.messages().create(...)` menerima instance `MessageCreateParams
 
 ### Parameter yang tidak terdokumentasi
 
-Untuk menetapkan parameter yang tidak terdokumentasi, panggil metode `putAdditionalHeader`, `putAdditionalQueryParam`, atau `putAdditionalBodyProperty` pada kelas `Params` apa pun:
+Untuk menetapkan parameter yang tidak terdokumentasi, panggil metode `putAdditionalHeader()`, `putAdditionalQueryParam()`, atau `putAdditionalBodyProperty()` pada builder dari kelas params, seperti `MessageCreateParams`:
 
 ```java
 import com.anthropic.core.JsonValue;
@@ -876,7 +909,7 @@ MessageCreateParams params = MessageCreateParams.builder()
 Nilai-nilai ini dapat diakses pada objek yang telah dibangun nanti menggunakan metode `_additionalHeaders()`, `_additionalQueryParams()`, dan `_additionalBodyProperties()`.
 
 <Warning>
-  Nilai yang diteruskan ke metode-metode ini menimpa nilai yang diteruskan ke metode sebelumnya. Demi alasan keamanan, gunakan metode ini hanya dengan data input yang tepercaya.
+  Nilai yang Anda teruskan ke metode `putAdditional` dapat menggantikan nilai yang ditetapkan oleh klien, seperti header. Jika Anda sudah menetapkan nama tersebut pada builder, SDK dapat mengirim kedua nilai. Demi alasan keamanan, gunakan metode ini hanya dengan data input yang tepercaya.
 </Warning>
 
 Untuk menetapkan parameter yang tidak didokumentasikan pada kelas header, parameter query, atau body yang bersarang:
@@ -897,7 +930,7 @@ MessageCreateParams params = MessageCreateParams.builder()
 
 Properti-properti ini dapat diakses pada objek bersarang yang telah dibangun nanti menggunakan metode `_additionalProperties()`.
 
-Untuk menetapkan parameter atau properti yang terdokumentasi ke nilai yang tidak terdokumentasi atau belum didukung, teruskan objek `JsonValue` ke setter-nya:
+Untuk menetapkan parameter atau properti body JSON yang terdokumentasi ke nilai yang tidak terdokumentasi atau tidak didukung oleh SDK, teruskan objek `JsonValue` ke metode builder-nya:
 
 ```java
 import com.anthropic.core.JsonValue;
@@ -905,11 +938,15 @@ import com.anthropic.models.messages.MessageCreateParams;
 import com.anthropic.models.messages.Model;
 
 MessageCreateParams params = MessageCreateParams.builder()
-    .maxTokens(JsonValue.from(3.14))
+    .maxTokens(1024L)
     .addUserMessage("Hello, Claude")
     .model(Model.CLAUDE_OPUS_5_5)
+    // Sebagai ilustrasi: string sebagai pengganti list yang didokumentasikan
+    .stopSequences(JsonValue.from("STOP"))
     .build();
 ```
+
+Hal ini tidak berfungsi untuk `model`, `maxTokens`, atau nilai `thinking` yang tidak null pada permintaan Messages. SDK membaca nilai-nilai ini sebelum mengirim permintaan, sehingga `create()` dan `createStreaming()` melempar `AnthropicInvalidDataException`. Untuk model yang tidak memiliki konstanta, lihat [Nilai enum baru atau yang belum dirilis](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/java#new-or-unreleased-enum-values).
 
 ### Pembuatan JsonValue
 
@@ -917,6 +954,8 @@ Cara paling mudah untuk membuat `JsonValue` adalah menggunakan metode `from(...)
 
 ```java
 import com.anthropic.core.JsonValue;
+import java.util.List;
+import java.util.Map;
 
 // Buat nilai JSON primitif
 JsonValue nullValue = JsonValue.from(null);
@@ -940,7 +979,7 @@ JsonValue complexValue = JsonValue.from(Map.of("a", List.of(1, 2), "b", List.of(
 
 ### Menghilangkan parameter wajib secara paksa
 
-Biasanya metode `build` dari kelas `Builder` akan melempar `IllegalStateException` jika ada parameter atau properti wajib yang tidak ditetapkan. Untuk menghilangkan parameter atau properti wajib secara paksa, teruskan `JsonMissing`:
+Biasanya, metode `build()` dari suatu builder melempar `IllegalStateException` jika ada parameter atau properti body wajib yang tidak ditetapkan. Untuk menghilangkannya secara paksa, teruskan `JsonMissing.of()` ke metode builder-nya:
 
 ```java
 import com.anthropic.core.JsonMissing;
@@ -948,11 +987,14 @@ import com.anthropic.models.messages.MessageCreateParams;
 import com.anthropic.models.messages.Model;
 
 MessageCreateParams params = MessageCreateParams.builder()
-    .addUserMessage("Hello, world")
+    .maxTokens(1024L)
     .model(Model.CLAUDE_OPUS_5_5)
-    .maxTokens(JsonMissing.of())
+    // Sebagai ilustrasi: messages dihilangkan, sehingga create() menerima error dari API
+    .messages(JsonMissing.of())
     .build();
 ```
+
+Hal ini hanya berfungsi untuk sebagian parameter wajib. Pada permintaan Messages, `create()` dan `createStreaming()` melempar exception jika Anda menghilangkan `model` atau `maxTokens`. `createStreaming()` juga melempar exception jika Anda menghilangkan `messages`.
 
 ### Properti respons
 
@@ -960,6 +1002,7 @@ Untuk mengakses properti respons yang tidak terdokumentasi, panggil metode `_add
 
 ```java
 import com.anthropic.core.JsonValue;
+import java.util.Map;
 
 Map<String, JsonValue> additionalProperties = client
     .messages()
@@ -984,8 +1027,8 @@ String result = secretPropertyValue.accept(new JsonValue.Visitor<>() {
         return "It's a number!";
     }
 
-    // Metode lainnya mencakup `visitMissing`, `visitString`, `visitArray`, dan `visitObject`
-    // Implementasi default setiap metode yang tidak diimplementasikan didelegasikan ke `visitDefault`,
+    // Metode lain mencakup `visitMissing`, `visitString`, `visitArray`, dan `visitObject`
+    // Implementasi default dari setiap metode yang tidak diimplementasikan mendelegasikan ke `visitDefault`,
     // yang secara default melempar exception, tetapi juga dapat di-override
 });
 ```
@@ -993,22 +1036,22 @@ String result = secretPropertyValue.accept(new JsonValue.Visitor<>() {
 Untuk mengakses nilai JSON mentah dari suatu properti, panggil metodenya yang berawalan `_`:
 
 ```java
+import java.util.Optional;
 import com.anthropic.core.JsonField;
-import com.anthropic.models.messages.StopReason;
 
-JsonField<StopReason> stopReason = client.messages().create(params)._stopReason();
+JsonField<String> id = client.messages().create(params)._id();
 
-if (stopReason.isMissing()) {
+if (id.isMissing()) {
     // Properti tidak ada dalam respons JSON
-} else if (stopReason.isNull()) {
+} else if (id.isNull()) {
     // Properti diatur ke null literal
 } else {
     // Periksa apakah nilai diberikan sebagai string
-    // Metode lainnya mencakup `asNumber()` dan `asBoolean()`.
-    Optional<String> jsonString = stopReason.asString();
+    // Metode lainnya termasuk `asNumber()` dan `asBoolean()`.
+    Optional<String> jsonString = id.asString();
 
-    // Coba deserialisasi ke tipe kustom
-    MyClass myObject = stopReason.asUnknown().orElseThrow().convert(MyClass.class);
+    // Jika nilai bukan tipe yang didokumentasikan, coba deserialisasi ke tipe kustom
+    Optional<MyClass> myObject = id.asUnknown().map(value -> value.convert(MyClass.class));
 }
 ```
 
@@ -1027,6 +1070,7 @@ Message message = client.messages().create(params).validate();
 Atau konfigurasikan per permintaan:
 
 ```java
+import com.anthropic.core.RequestOptions;
 import com.anthropic.models.messages.Message;
 
 Message message = client
@@ -1052,16 +1096,21 @@ AnthropicClient client = AnthropicOkHttpClient.builder()
 
 ### Konfigurasi proxy
 
+Secara default, klien menggunakan pengaturan proxy JVM, seperti `-Dhttps.proxyHost`. Untuk menetapkan proxy dalam kode Anda, teruskan objek `Proxy` dengan hostname dan port proxy ke `proxy()`:
+
 ```java
 import com.anthropic.client.AnthropicClient;
 import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import java.net.InetSocketAddress;
 import java.net.Proxy;
 
 AnthropicClient client = AnthropicOkHttpClient.builder()
     .fromEnv()
-    .proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress("https://example.com", 8080)))
+    .proxy(new Proxy(Proxy.Type.HTTP, new InetSocketAddress("proxy.example.com", 8080)))
     .build();
 ```
+
+`Proxy.Type.HTTP` juga membawa permintaan HTTPS. Jika proxy memerlukan kata sandi, panggil juga `proxyAuthenticator()` pada builder.
 
 ### Konfigurasi HTTPS / SSL
 
@@ -1175,8 +1224,6 @@ Message parsedMessage = message.parse();
 ```
 
 ### Logging
-
-SDK menggunakan logging interceptor standar OkHttp.
 
 Aktifkan logging dengan menetapkan variabel lingkungan `ANTHROPIC_LOG` ke `info`:
 
@@ -1324,6 +1371,6 @@ Setiap permintaan ke Claude API menggunakan versi API. Dengan SDK ini, permintaa
 
 * [Repositori GitHub](https://github.com/anthropics/anthropic-sdk-java)
 * [Javadocs](https://javadoc.io/doc/com.anthropic/anthropic-java)
-* [Ikhtisar API](https://platform.claude.com/docs/id/api/overview)
+* [Referensi API Java](https://platform.claude.com/docs/id/api/java)
 * [Streaming pesan](https://platform.claude.com/docs/id/build-with-claude/streaming)
 * [Penggunaan alat dengan Claude](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview)

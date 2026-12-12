@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/update
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 16d230d3e034a725e021b03ccdf03f7f331d6fb3d5d92237024ef0d1226edef2
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: e882adea9fdfddc05a52a92da74efb0ceb28f7dedafa7af9665b6bbd237765a2
 ---
 
 ---
@@ -276,7 +276,7 @@ Update Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -1178,7 +1178,7 @@ Update Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/features-overview
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: b074ab153bbcd59b9f0c495bb7188b0da07ae515ffeb1ebef1bfbf63f073dedd
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 49fef5b9816d2b19810dc3f46f25917b65f261e35db8f1b7e1c55ef6bcd1bda3
 ---
 
 ---
@@ -114,7 +114,6 @@ Some features can seem similar. For a deeper walkthrough of choosing between the
 > | Aspect | CLAUDE.md | Skill |
 > | - | - | - |
 > | **Loads** | Every session, automatically | On demand |
-> | **Can include files** | Yes, with `@path` imports | Yes, with `@path` imports |
 > | **Can trigger workflows** | No | Yes, with `/<name>` |
 > | **Best for** | "Always do X" rules | Reference material, invocable workflows |
 >

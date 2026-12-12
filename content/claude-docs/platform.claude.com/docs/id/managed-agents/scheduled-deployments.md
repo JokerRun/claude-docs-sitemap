@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/scheduled-deployments
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: d73f76e0fc769d1314a4cc96a0ceb4514ec6b5c7f5b130dd5a2e7061a809a219
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 29e061bacdac76afc89f158f81d220c34a5dcff00b16bc8cc8f9300ad7b1a145
 ---
 
 ---
@@ -807,7 +807,7 @@ Jika versi agen deployment, advisor-nya, atau agen yang dicantumkannya menggunak
 
 Untuk memindahkan deployment dari subagen yang diarsipkan atau dari model yang akan dipensiunkan atau sudah dipensiunkan, ikuti langkah-langkah berikut:
 
-1. Untuk subagen yang diarsipkan, [perbarui agen](https://platform.claude.com/docs/id/api/beta/agents/update) untuk menghapus atau menggantinya. Untuk model, lakukan perubahan agen yang dijelaskan di [Saat model dipensiunkan](https://platform.claude.com/docs/id/managed-agents/migration#when-a-model-is-retired).
+1. Untuk subagen yang diarsipkan, [perbarui agen](https://platform.claude.com/docs/id/api/beta/agents/update) untuk menghapus atau menggantinya. Untuk model, lakukan perubahan agen yang dijelaskan di [Ketika model dipensiunkan](https://platform.claude.com/docs/id/managed-agents/migration#when-a-model-is-retired).
 2. Pindahkan deployment ke versi terbaru agen: [perbarui deployment](https://platform.claude.com/docs/id/api/beta/deployments/update) dan teruskan kembali ID agen yang sama di `agent` (csharp, go: `Agent`). Deployment menjalankan satu versi agennya dan mempertahankannya bahkan ketika agen berubah.
 3. Jika deployment dijeda, lanjutkan deployment tersebut, seperti yang dijelaskan di [Mengelola siklus hidup deployment](https://platform.claude.com/docs/id/managed-agents/scheduled-deployments#managing-deployment-lifecycle).
 

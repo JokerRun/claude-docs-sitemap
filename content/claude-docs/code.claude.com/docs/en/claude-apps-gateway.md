@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-apps-gateway
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 5fd5ae6f6ab010ef4f5cc2897ba02fc3c932ec56ea45184afe3c490c7f727a6d
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: fc97b543ae2597f2bc85bd3e3140947f0b5a26c398ffd8cb86e524855ae25245
 ---
 
 ---
@@ -499,7 +499,7 @@ Each lock makes Claude Code ignore the developer's own entries for that setting,
 
 * **Network domains**: locking with an empty managed domain list blocks all sandboxed outbound traffic.
 * **MCP servers**: the lock blocks servers only when a managed source or the parent-supplied settings include an `allowedMcpServers` list.
-* **Read paths**: `allowRead` entries only re-allow paths that are otherwise denied, such as by a managed `denyRead` or the list of [credentials hidden by default](https://code.claude.com/docs/en/sandboxing.md#credentials-hidden-by-default).
+* **Read paths**: `allowRead` entries only re-allow paths that are otherwise denied, such as by a managed `denyRead` or the list of [credentials hidden by default](https://code.claude.com/docs/en/sandbox-reference.md#credentials-hidden-by-default).
 
 #### Settings the locks don't cover
 

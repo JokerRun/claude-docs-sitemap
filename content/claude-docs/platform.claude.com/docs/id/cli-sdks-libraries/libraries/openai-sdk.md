@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 4a76fe019e24c2c1d886abdae52909fa8e235a2044cc56071d4fae6091f901ca
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 60ddcf44c01eb1d3dac80869e257e7b669f8deb08202c97f5d23f9b7b28f5f8f
 ---
 
 ---
@@ -213,13 +213,16 @@ Berikut adalah perbedaan paling substansial dibandingkan menggunakan OpenAI:
 
 * Parameter `strict` untuk function calling diabaikan, yang berarti JSON penggunaan alat tidak dijamin mengikuti skema yang diberikan. Untuk kesesuaian skema yang terjamin, gunakan [Claude API native dengan output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs).
 * `response_format` hanya menerima `json_schema` dengan `strict: true`. Permintaan yang menetapkan `json_object` atau `text` mengembalikan error 400.
+* Pada model Claude 4.7 dan yang lebih baru serta Claude Mythos Preview, `temperature` di bawah 1 atau `top_p` selain `0.99` mengembalikan error 400. Hilangkan kedua field tersebut.
+* Pada [beberapa model](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk#simple-fields), `tool_choice` yang memaksa pemanggilan alat (`"required"` atau fungsi bernama) mengembalikan error 400. Gunakan `"auto"` sebagai gantinya.
+* `reasoning_effort` diabaikan. Untuk cara kerja pemikiran melalui lapisan kompatibilitas, lihat [Dukungan pemikiran](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk#thinking-support).
 * Input audio dan file tidak didukung. Permintaan yang menyertakan bagian konten `input_audio` atau `file` mengembalikan error 400.
 * Caching prompt tidak didukung, tetapi didukung di [Anthropic SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/overview).
 * API tidak memancarkan [span OpenTelemetry](https://platform.claude.com/docs/id/manage-claude/opentelemetry) untuk permintaan yang melalui lapisan kompatibilitas. Untuk mendapatkan span ini, gunakan Claude API native.
 * Pesan sistem/developer diangkat (hoisted) dan digabungkan ke dalam field `system` tingkat atas, di mana pun pesan tersebut muncul dalam percakapan. Untuk menambahkan instruksi sistem di tengah percakapan, gunakan [pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages) di Claude API native.
 * Tergantung pada model, teks yang dihasilkan untuk permintaan yang menetapkan `temperature` atau `top_p` ke nilai selain default Claude API mungkin tidak membawa [watermark teks](https://platform.claude.com/docs/id/build-with-claude/text-watermark#sampling-settings). Jika Anda mengandalkan watermark, hilangkan kedua parameter tersebut.
 
-Sebagian besar field yang tidak didukung diabaikan secara diam-diam alih-alih menghasilkan error. Semuanya didokumentasikan di bagian-bagian berikut.
+Sebagian besar field lain yang tidak didukung diabaikan tanpa error. [Field permintaan](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk#request-fields) menjelaskan perilaku setiap field.
 
 ### Pertimbangan kualitas output
 

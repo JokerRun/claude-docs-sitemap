@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: a24188d0ca6fb43b9e45d5f5e6f16dc717afa9ad456e0bd0038129332291279b
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: fe69da34cb2408364bfd6f1f8628640d5c1a8ce15b1180ab71e6fdfbf255bac3
 ---
 
 ---
@@ -97,7 +97,9 @@ Menerima ketentuan mengubah lebih dari sekadar workspace yang Anda rencanakan un
   </Accordion>
 
   <Accordion title="Compliance API menjadi aktif dan mulai mencatat aktivitas">
-    Jika salah satu dari organisasi tersebut memiliki [organisasi induk](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need), hal ini terjadi di setiap organisasi di bawah organisasi induk tersebut, bahkan jika seseorang telah menonaktifkan Compliance API. Jika orang-orang masuk ke aplikasi seperti Claude Code dan Cowork dengan paket langganan Claude, Compliance API juga menyimpan transkrip sesi.
+    Anda tidak dapat menonaktifkan Compliance API sendiri di organisasi Claude Console yang memiliki Enterprise Frontier Safeguards. Organisasi yang terhubung ke profil [Verification Portal](https://portal.anthropic.com) Anda setelah Anda menerima ketentuan juga dapat memperoleh Compliance API.
+
+    Jika organisasi Claude Console memiliki [organisasi induk](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need), Compliance API tidak menyebar ke organisasi induk tersebut atau ke organisasi lain di bawahnya. Untuk mempelajari kunci mana yang membaca aktivitas organisasi tersebut, lihat [Organisasi Claude Console tertaut dengan Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#linked-organizations-with-efs).
   </Accordion>
 
   <Accordion title="Anthropic dapat menyalin data ke penyimpanan Anda">

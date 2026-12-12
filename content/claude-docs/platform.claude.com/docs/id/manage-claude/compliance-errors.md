@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-errors
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 1ce3b2942fefaa7624bfd1f25e052f5c31e1d9df88040e74ad82220e2c904b5d
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 1058f07c9e9265e44eab9081eeda388060988c88a94e27165046c736f59b797e
 ---
 
 ---
@@ -32,18 +32,18 @@ Di halaman ini, sesi lokal berjalan di mesin pengguna dan sesi jarak jauh berjal
 
 Cocokkan berdasarkan kode status HTTP dan `error.type`, bukan berdasarkan string pesan. Pesan cukup stabil untuk disalin ke runbook tetapi mungkin diubah susunan katanya seiring waktu; kode status dan nilai type adalah bagian dari kontrak API. Beberapa respons yang memiliki kode status dan type yang sama dibedakan oleh kode error di `error.details.error_code` jika respons membawanya, dan jika tidak, oleh pesannya; masing-masing disebutkan di tempat yang relevan.
 
-Tabel berikut memberi tahu Anda apakah perlu mencoba ulang. Setiap bagian berikutnya menunjukkan body kesalahan secara verbatim dan perbaikannya.
+Tabel berikut memberi tahu Anda apakah perlu mencoba ulang. Setiap bagian berikutnya menunjukkan body error secara verbatim dan perbaikannya.
 
 | Status | Coba ulang? | Kapan |
 | ----- | ----- | ----- |
 | [400 Bad Request](https://platform.claude.com/docs/id/manage-claude/compliance-errors#400-bad-request) | Tidak | Perbaiki permintaan, atau aktifkan Compliance API jika pesan menyatakan API tersebut tidak diaktifkan, lalu kirim ulang. Jika `error.details.error_code` adalah `transcript_page_read_limit_exceeded` (pesan menyatakan bahwa satu halaman transkrip sesi terlalu besar untuk dibaca), jangan kirim ulang permintaan yang sama; [Halaman transkrip terlalu besar](https://platform.claude.com/docs/id/manage-claude/compliance-errors#transcript-page-too-large) menjelaskan apa yang harus dilakukan sebagai gantinya. Jika kode tersebut adalah `api_key_not_restricted_to_organization`, buat kunci baru, seperti yang dijelaskan di [Kunci tidak dibatasi untuk organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-errors#key-not-restricted-to-the-organization). |
 | [401 Unauthorized](https://platform.claude.com/docs/id/manage-claude/compliance-errors#401-unauthorized) | Tidak | Kunci tidak dikenali, telah dinonaktifkan, atau telah kedaluwarsa; aktifkan kembali atau ganti kunci tersebut, lalu kirim ulang. |
-| [403 Forbidden](https://platform.claude.com/docs/id/manage-claude/compliance-errors#403-forbidden) | Tidak | Buat kunci yang membawa scope yang hilang atau gunakan jenis kunci yang tepat, lalu kirim ulang. |
-| [404 Not Found](https://platform.claude.com/docs/id/manage-claude/compliance-errors#404-not-found) | Biasanya tidak | Pesan yang menyebutkan nama sumber daya berarti sumber daya tersebut telah dihapus atau tidak pernah ada; hapus dari antrean Anda. Pesan polos `Not found` berarti permintaan tidak terautentikasi (atau path tidak ada), bukan berarti sumber daya telah hilang; lihat [Permintaan tidak terautentikasi](https://platform.claude.com/docs/id/manage-claude/compliance-errors#request-not-authenticated). Pada endpoint Security posture, pesan polos `Not found` tidak berarti bahwa permintaan tidak terautentikasi; [Referensi hasil Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#handle-errors) mencantumkan penyebabnya. Endpoint sesi menambahkan dua kasus lagi: pada endpoint sesi lokal, pesan `Local sessions are not available.` (dikembalikan pada setiap panggilan, termasuk list) berarti endpoint tersebut saat ini tidak tersedia untuk organisasi induk Anda, bukan berarti sesi telah hilang; simpan ID yang ada di antrean Anda dan lihat [Sesi lokal tidak ditemukan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#local-session-not-found). Sesi jarak jauh yang masih berstatus `pending` mengembalikan 404 pada endpoint messages-nya hingga sesi dimulai; lihat [Sesi jarak jauh tidak ditemukan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#remote-session-not-found). |
+| [403 Forbidden](https://platform.claude.com/docs/id/manage-claude/compliance-errors#403-forbidden) | Tidak | Buat kunci yang membawa scope yang hilang atau gunakan jenis kunci yang tepat, lalu kirim ulang. Untuk 403 dari penghapusan proyek atau file, lihat juga [Penghapusan ditolak oleh pengaturan organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-errors#delete-refused-by-organization-settings). |
+| [404 Not Found](https://platform.claude.com/docs/id/manage-claude/compliance-errors#404-not-found) | Biasanya tidak | Pesan yang menyebutkan nama sumber daya biasanya berarti sumber daya tersebut telah dihapus atau tidak pernah ada; hapus dari antrean Anda. Untuk pengecualiannya, lihat [404 yang memiliki arti lain](https://platform.claude.com/docs/id/manage-claude/compliance-errors#404-not-found). |
 | [409 Conflict](https://platform.claude.com/docs/id/manage-claude/compliance-errors#409-conflict) | Tidak | Permintaan bertentangan dengan status sumber daya saat ini; selesaikan konflik tersebut (misalnya dengan melepaskan sumber daya turunan), lalu coba ulang. |
 | [429 Too Many Requests](https://platform.claude.com/docs/id/manage-claude/compliance-errors#429-too-many-requests) | Ya, setelah `retry-after` | Tunggu selama jumlah detik di `retry-after`, lalu coba ulang; jangan majukan kursor Anda. |
 | [500 Internal Server Error](https://platform.claude.com/docs/id/manage-claude/compliance-errors#500-internal-server-error) | Bergantung pada `x-should-retry` | Periksa header respons `x-should-retry` sebelum mencoba ulang. |
-| [502, 503, 504, 529](https://platform.claude.com/docs/id/manage-claude/compliance-errors#500-internal-server-error) | Ya, dengan backoff | Bersifat sementara; coba ulang dengan exponential backoff. Pengecualian: beberapa 503 sesi lokal tidak bersifat sementara. Lihat [Sesi lokal untuk sementara tidak tersedia](https://platform.claude.com/docs/id/manage-claude/compliance-errors#local-sessions-temporarily-unavailable). 503 yang `error.details.error_code`-nya adalah `deletion_not_run` dan yang membawa `x-should-retry: false` juga tidak bersifat sementara. Lihat [Penghapusan tidak dijalankan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#delete-not-run). 503 dari Security posture juga dapat terus berulang untuk satu organisasi. Lihat [Error di Referensi hasil Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#handle-errors). |
+| [502, 503, 504, 529](https://platform.claude.com/docs/id/manage-claude/compliance-errors#500-internal-server-error) | Ya, dengan backoff | Error ini bersifat sementara. Coba ulang dengan exponential backoff, tetapi tidak ketika `x-should-retry` bernilai `false`. Untuk pengecualiannya, lihat [Sesi lokal untuk sementara tidak tersedia](https://platform.claude.com/docs/id/manage-claude/compliance-errors#local-sessions-temporarily-unavailable), [Penghapusan tidak dijalankan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#delete-not-run), dan [Error Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#handle-errors). |
 
 ## 400 Bad Request
 
@@ -197,7 +197,12 @@ The projects in project_ids[] have too many sessions to list by project. Send fe
 
 **Penyebab:** `GET /v1/compliance/apps/sessions/remote` dipanggil dengan filter `project_ids[]` yang tidak dapat diterapkannya. Body kedua berarti bahwa sebuah nilai adalah ID proyek klasik. Filter ini hanya menerima ID proyek dalam pengalaman Projects baru. Body terakhir berarti bahwa proyek-proyek yang disebutkan secara keseluruhan berisi lebih dari 5.000 sesi. Ketika permintaan menyebutkan satu proyek, kalimat kedua dari body tersebut diawali dengan `List without project_ids[]`.
 
-**Perbaikan:** Ikuti aturan di [Mencantumkan sesi proyek](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#list-a-projects-sessions). Untuk body kedua, cantumkan tanpa filter dan cocokkan berdasarkan `claude_project_id` setiap sesi. Untuk body terakhir, lakukan hal yang sama atau kirim lebih sedikit proyek. Daftar tanpa filter tidak menyertakan beberapa sesi lama, seperti yang dijelaskan di bagian tersebut.
+**Perbaikan:** Ikuti aturan di [Mencantumkan sesi proyek](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#list-a-projects-sessions). Dua dari body tersebut memiliki perbaikannya sendiri:
+
+* Untuk body kedua, cantumkan tanpa filter. Cocokkan berdasarkan `claude_project_id` setiap sesi.
+* Untuk body terakhir, lakukan hal yang sama, atau kirim lebih sedikit proyek.
+
+Daftar tanpa filter tidak menyertakan beberapa sesi, seperti yang dijelaskan di bagian tersebut.
 
 ### Urutan atau filter sesi jarak jauh tidak valid
 
@@ -299,6 +304,8 @@ Scope Compliance Access Key tidak dapat diubah setelah dibuat. Untuk menambahkan
 
 Organisasi Claude Console mandiri adalah organisasi yang tidak memiliki organisasi induk. Organisasi tersebut tidak dapat membuat Compliance Access Key, sehingga perbaikan yang memerlukannya tidak berlaku untuk organisasi tersebut. Dengan kunci Admin API Console yang dibuat saat Compliance API diaktifkan, organisasi tersebut dapat mengkueri Activity Feed. Kunci Admin API Console yang Anda buat saat [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access) tersedia untuk organisasi Anda juga dapat menjangkau API tersebut. Kunci Admin API Console lainnya akan mendapatkan error 403 dari API tersebut. Jika API tersebut tersedia untuk organisasi Anda, buat [kunci Admin API Console](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#create-an-admin-api-key) lain.
 
+Pada proyek dalam pengalaman Projects baru, penghapusan proyek dan file juga dapat mengembalikan 403 yang tidak berkaitan dengan scope. Respons ini biasanya membawa kode error. Lihat [Penghapusan ditolak oleh pengaturan organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-errors#delete-refused-by-organization-settings).
+
 ### Scope tidak memadai: Activity Feed
 
 **Tipe:** `permission_error`
@@ -368,9 +375,56 @@ Missing required scopes. Got: ['read:compliance_user_data'] Needed: ['delete:com
 
 **Perbaikan:** [Buat Compliance Access Key baru](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) dengan `delete:compliance_user_data` dipilih. Scope hapus terpisah dari `read:compliance_user_data` agar kunci audit hanya-baca tidak dapat menghapus konten.
 
+### Penghapusan ditolak oleh pengaturan organisasi
+
+**Tipe:** `permission_error`
+
+**Kode error:** `organization_requires_own_api_key` atau `organization_compliance_restricted`, dikembalikan di `error.details.error_code`
+
+```text wrap
+The project's organization has compliance settings under which only an API key created in that organization can delete this kind of project. Nothing was deleted.
+```
+
+```text wrap
+One of the organizations your API key reaches has compliance settings that do not allow this kind of project to be deleted through the Compliance API, so this request cannot tell whether the project exists. Nothing was deleted.
+```
+
+**Penyebab:** Pengaturan kepatuhan organisasi, bukan scope kunci, yang memblokir penghapusan. Hal ini dapat terjadi dengan salah satu panggilan berikut:
+
+* `DELETE /v1/compliance/apps/projects/{project_id}` pada proyek dalam pengalaman Projects baru
+* `DELETE /v1/compliance/apps/chats/files/{claude_file_id}` pada salah satu file proyek tersebut
+
+Body yang ditampilkan adalah milik penghapusan proyek. Penghapusan file menyusun kata-katanya secara berbeda, jadi identifikasi setiap respons berdasarkan kode error-nya.
+
+403 tanpa kode error dapat memiliki pesan yang diawali dengan `Your API key can delete this kind of`. Ini berarti bahwa kunci hanya dapat menghapus di organisasinya sendiri, yang tidak memuat proyek tersebut.
+
+Di mana sebuah kunci dapat menghapus proyek dalam pengalaman Projects baru bergantung pada kuncinya:
+
+* Compliance Access Key yang dibuat di claude.ai setelah Juni 2026 hanya menghapusnya di organisasi tempat kunci tersebut dibuat.
+* Kunci yang [dibuat di admin.claude.com](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#keys-under-centralized-management) dan sebagian besar kunci lama yang berlaku di semua organisasi dapat menghapusnya di organisasi mana pun di bawah organisasi induk Anda.
+
+**Perbaikan:** Tangani setiap respons sebagai berikut:
+
+* Untuk `organization_requires_own_api_key`, kirim permintaan dengan [Compliance Access Key](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) yang hanya mencakup organisasi proyek tersebut.
+* Untuk `organization_compliance_restricted`, jangan coba ulang. Jika Anda memerlukan konten tersebut dihapus, hubungi perwakilan Anthropic Anda.
+* Untuk 403 tanpa kode error, kirim permintaan dengan kunci yang hanya mencakup organisasi proyek tersebut.
+
+Respons `organization_compliance_restricted` dan 403 tanpa kode error juga dapat muncul setelah panggilan sebelumnya telah menghapus proyek tersebut. Untuk memeriksa apakah proyek tersebut sudah hilang, lihat [Menghapus proyek atau file dalam pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
+
 ## 404 Not Found
 
-404 yang pesannya menyebutkan nama sumber daya atau jenis sumber daya berarti ID di path tidak ada atau telah dihapus. Penghapusan melalui Compliance API bersifat langsung dan permanen, sehingga 404 pada ID yang sebelumnya diketahui biasanya berarti konten telah hilang: dihapus permanen melalui panggilan hapus Compliance API, dihapus oleh kebijakan retensi, atau, untuk file dan artifact, dihapus bersama chat-nya oleh pengguna di claude.ai. 404 dengan pesan polos `Not found` berbeda: permintaan tidak terautentikasi (atau path tidak ada), dan endpoint mana pun dapat mengembalikannya, termasuk endpoint list; lihat [Permintaan tidak terautentikasi](https://platform.claude.com/docs/id/manage-claude/compliance-errors#request-not-authenticated). Pada endpoint Security posture, `Not found` polos tidak berarti bahwa permintaan tidak terautentikasi; [Referensi hasil Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#handle-errors) mencantumkan penyebabnya. Endpoint sesi menambahkan dua kasus. Pada endpoint sesi lokal, pesan 404 terpisah, `Local sessions are not available.`, dikembalikan pada setiap panggilan (termasuk list) selama endpoint tersebut tidak tersedia untuk organisasi induk Anda; pesan ini tidak bergantung pada ID sesi dan dapat bersifat sementara. Lihat [Sesi lokal tidak ditemukan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#local-session-not-found). Pada endpoint sesi jarak jauh, sesi yang masih dalam proses penyediaan (`status` bernilai `pending`) belum memiliki transkrip, sehingga endpoint messages-nya mengembalikan 404 hingga sesi dimulai. Lihat [Sesi jarak jauh tidak ditemukan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#remote-session-not-found). String jenis aktivitas yang dikutip di setiap Perbaikan (misalnya, `claude_chat_created`) adalah nilai yang dapat Anda teruskan ke filter `activity_types[]` Activity Feed; lihat [Mengkueri aktivitas kepatuhan](https://platform.claude.com/docs/id/api/compliance/activities/list) untuk setiap nilai yang didukung.
+404 yang pesannya menyebutkan nama sumber daya atau jenis sumber daya berarti ID di path tidak ada atau telah dihapus. Penghapusan melalui Compliance API bersifat permanen, sehingga 404 pada ID yang sebelumnya diketahui biasanya berarti konten telah hilang. Panggilan hapus Compliance API atau kebijakan retensi telah menghapusnya. Untuk file atau artifact, pengguna mungkin justru telah menghapus chat-nya di claude.ai.
+
+404 berikut memiliki arti lain:
+
+* **`Not found` polos:** Permintaan tidak terautentikasi, atau path tidak ada. Endpoint mana pun dapat mengembalikannya, termasuk endpoint list. Lihat [Permintaan tidak terautentikasi](https://platform.claude.com/docs/id/manage-claude/compliance-errors#request-not-authenticated).
+* **`Not found` polos dari endpoint Security posture:** Ini tidak berarti bahwa permintaan tidak terautentikasi. [Referensi hasil Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#handle-errors) mencantumkan penyebabnya.
+* **`Local sessions are not available.`:** Setiap panggilan sesi lokal mengembalikannya, termasuk list, selama endpoint tersebut tidak tersedia untuk organisasi induk Anda. Pesan ini tidak bergantung pada ID sesi dan dapat bersifat sementara. Simpan ID yang ada di antrean Anda, dan lihat [Sesi lokal tidak ditemukan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#local-session-not-found).
+* **404 dari endpoint messages sesi jarak jauh yang berstatus `pending`:** Sesi yang masih dalam proses penyediaan belum memiliki transkrip. Endpoint messages-nya mengembalikan 404 hingga sesi dimulai. Lihat [Sesi jarak jauh tidak ditemukan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#remote-session-not-found).
+* **File dalam pengalaman Projects baru:** ID dari sebelum penyimpanan terakhir file biasanya mengembalikan 404 meskipun file tersebut masih ada. Lihat [File tidak ditemukan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#file-not-found).
+* **Proyek dalam pengalaman Projects baru:** Tidak semua proyek semacam itu dikembalikan oleh API, sehingga 404 tidak membuktikan bahwa proyek atau file-nya sudah hilang. Lihat [Menghapus proyek atau file dalam pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
+
+String jenis aktivitas yang dikutip di setiap Perbaikan, seperti `claude_chat_created`, adalah nilai yang dapat Anda teruskan ke filter `activity_types[]` Activity Feed. Untuk setiap nilai yang didukung, lihat [Mengkueri aktivitas kepatuhan](https://platform.claude.com/docs/id/api/compliance/activities/list).
 
 ### Permintaan tidak terautentikasi
 
@@ -410,9 +464,25 @@ Chat conversation not found: 'claude_chat_01H5CWunD7RpVJ5bHa8RCkja'
 File not found: 0d3b8f72-6c1e-4a59-b2de-7f4c9a1e5b60
 ```
 
-**Penyebab:** ID file tidak ada di organisasi yang dapat dibaca oleh kunci Anda, atau file telah dihapus. Menghapus chat di claude.ai biasanya juga menghapus file yang dilampirkan padanya, meskipun chat itu sendiri tetap tercantum. Untuk pengecualiannya, lihat [Konten yang tersisa setelah penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#content-that-remains-after-a-delete). Pesan mengidentifikasi file berdasarkan UUID dasarnya, bukan berdasarkan ID `claude_file_...` yang dikirim dalam permintaan. Endpoint metadata, konten, dan hapus mengembalikan body ini; body ini berlaku untuk file yang dilampirkan ke chat (`claude_file_...`) maupun file proyek.
+```text wrap
+No file is found with the provided id.
+```
 
-**Perbaikan:** Lakukan rekonsiliasi terhadap aktivitas `claude_file_uploaded` atau `claude_file_deleted` terbaru. File yang dihapus bersama dengan sebuah chat tidak memiliki aktivitas `claude_file_deleted`, jadi periksa juga aktivitas `claude_chat_deleted` milik chat tersebut. Ketika kebijakan retensi organisasi Anda menghapus sebuah chat, Activity Feed tidak mencatat aktivitas `claude_chat_deleted`. Jika file telah dihapus, binernya sudah hilang; catatan aktivitas tetap ada di feed selama jangka waktu retensi 6 tahun.
+**Penyebab:** ID file tidak ada di organisasi yang dapat dibaca oleh kunci Anda, atau file telah dihapus. Menghapus chat di claude.ai biasanya juga menghapus file yang dilampirkan padanya, meskipun chat itu sendiri tetap tercantum. Untuk pengecualiannya, lihat [Konten yang tersisa setelah penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#content-that-remains-after-a-delete).
+
+Endpoint metadata, konten, dan hapus mengembalikan body yang bergantung pada jenis ID:
+
+* **ID `claude_file_...`:** Body pertama. Body tersebut mengidentifikasi file berdasarkan UUID dasarnya, bukan berdasarkan ID yang dikirim dalam permintaan.
+* **ID `claude_proj_file_...`:** Body kedua. Setiap penyimpanan memberikan ID baru kepada file, sehingga ID dari sebelum penyimpanan terakhir biasanya mengembalikan body ini meskipun file tersebut masih ada.
+
+**Perbaikan:** Ikuti langkah untuk jenis ID tersebut:
+
+* **ID `claude_proj_file_...`:** Cantumkan lampiran proyek dengan `GET /v1/compliance/apps/projects/{project_id}/attachments` untuk menemukan ID file saat ini.
+* **ID `claude_file_...`:** Lakukan rekonsiliasi terhadap aktivitas `claude_file_uploaded` atau `claude_file_deleted` terbaru.
+
+Saat Anda melakukan rekonsiliasi, periksa juga aktivitas `claude_chat_deleted` milik chat tersebut, karena file yang dihapus bersama dengan sebuah chat tidak memiliki aktivitas `claude_file_deleted`. Ketika kebijakan retensi organisasi Anda menghapus sebuah chat, Activity Feed tidak mencatat aktivitas `claude_chat_deleted`.
+
+Jika file telah dihapus, kontennya sudah hilang. Catatan aktivitasnya tetap ada di feed selama jangka waktu retensi 6 tahun.
 
 ### File yang dihasilkan atau artifact tidak ditemukan
 
@@ -447,6 +517,8 @@ No project found with provided id, or it has already been deleted.
 ```
 
 **Penyebab:** ID proyek tidak ada atau telah dihapus. Endpoint detail proyek, lampiran, dan kolaborator mengembalikan body pertama; `DELETE /v1/compliance/apps/projects/{project_id}` mengembalikan body kedua.
+
+Tidak semua proyek dalam pengalaman Projects baru dikembalikan oleh API, sehingga error ini juga dapat muncul untuk proyek yang masih ada.
 
 **Perbaikan:** Lakukan rekonsiliasi terhadap aktivitas `claude_project_created` atau `claude_project_deleted` terbaru. Activity Feed tetap menampilkan peristiwa siklus hidup proyek bahkan setelah proyek itu sendiri sudah tidak ada. Ketika kebijakan retensi organisasi Anda menghapus sebuah proyek, Activity Feed tidak mencatat aktivitas `claude_project_deleted`.
 
@@ -549,9 +621,37 @@ Permintaan terbentuk dengan benar dan terotorisasi, tetapi bertentangan dengan s
 The "claude_proj_01KGp4eZNug9ri4kE35RSppq" project cannot be deleted as it has chats attached to it. Delete or detach all chats, and try deleting the project again.
 ```
 
-**Penyebab:** `DELETE /v1/compliance/apps/projects/{project_id}` dipanggil pada proyek yang masih memiliki chat terlampir.
+**Penyebab:** `DELETE /v1/compliance/apps/projects/{project_id}` dipanggil pada proyek klasik (`is_coordinated` bernilai `false`) yang masih memiliki chat terlampir.
 
 **Perbaikan:** Cantumkan chat proyek dengan `GET /v1/compliance/apps/chats?user_ids[]={user_id}&project_ids[]={project_id}` (filter `project_ids[]` memerlukan setidaknya satu nilai `user_ids[]`; enumerasikan ID melalui [Daftar pengguna organisasi](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#list-organization-users)), hapus masing-masing dengan `DELETE /v1/compliance/apps/chats/{claude_chat_id}`, lalu coba ulang penghapusan proyek.
+
+### Proyek memiliki sesi yang tidak dapat dihapus oleh API ini
+
+**Tipe:** `invalid_request_error`
+
+```text wrap
+The "chan_01Hq7ZkXw3Tn5vB8mRc2LdPy" project was not deleted as it has sessions attached to it that this API cannot delete.
+```
+
+**Penyebab:** `DELETE /v1/compliance/apps/projects/{project_id}` dipanggil pada proyek dalam pengalaman Projects baru. Salah satu dari hal berikut dapat menyebabkan error ini:
+
+* Proyek memuat sesi yang tidak dapat dihapus oleh endpoint ini. Contohnya adalah thread yang terhubung ke komputer pemilik dan sesi thread yang dimiliki atau dimulai oleh pengguna lain.
+* Sebuah chat terhubung ke komputer pemilik.
+* Proyek memiliki lebih dari 5.000 sesi.
+
+Permintaan ini tidak menghapus apa pun. Sesi yang telah dihapus oleh permintaan sebelumnya untuk proyek tersebut tetap terhapus.
+
+**Perbaikan:** Percobaan ulang akan mengembalikan respons yang sama hingga penyebabnya dihilangkan. Untuk thread yang terhubung ke komputer pemilik, pemilik dapat melakukan salah satu hal berikut:
+
+* Memutuskan koneksi komputer dari thread tersebut di Claude.
+* Menyelesaikan thread tersebut.
+* Menghapus thread tersebut.
+
+Kemudian, kirim ulang penghapusan.
+
+Dalam sebagian besar kasus, pemilik dapat menghapus proyek di Claude sebagai gantinya. Penghapusan tersebut juga dapat menyisakan beberapa sesi.
+
+Jika keduanya tidak berhasil, hubungi perwakilan Anthropic Anda dan sertakan header respons `request-id`.
 
 ## 429 Too Many Requests
 
@@ -585,13 +685,28 @@ anthropic-ratelimit-requests-reset: 2026-04-21T14:38:25Z
 }
 ```
 
-**Penyebab:** Organisasi induk Anda (atau organisasi Claude Console mandiri) mengirim lebih dari 600 permintaan ke `/v1/compliance/*` dalam jendela 1 menit, di semua kunci yang berbagi anggarannya. Atau organisasi tersebut telah menghabiskan salah satu batas lain yang dijelaskan nanti di bagian ini: anggaran permintaan kedua dari endpoint sesi jarak jauh, batas daftar sesi jarak jauh untuk `order_by=updated_at`, atau batas tersendiri milik endpoint Security posture.
+**Penyebab:** Permintaan Anda telah menghabiskan salah satu batas berikut:
+
+* Batas bersama. Organisasi induk Anda (atau organisasi Claude Console mandiri) mengirim lebih dari 600 permintaan ke `/v1/compliance/*` dalam jendela 1 menit. Hitungan ini mencakup semua kunci yang berbagi anggarannya.
+* Anggaran permintaan kedua dari endpoint sesi jarak jauh.
+* Batas daftar sesi jarak jauh untuk `order_by=updated_at`.
+* Batas tersendiri milik endpoint Security posture.
+* Anggaran penghapusan terpisah untuk organisasi induk Anda. Penghapusan proyek atau file dalam pengalaman Projects baru dapat menghabiskannya.
+
+Sisa bagian ini menjelaskan batas-batas setelah batas pertama.
 
 **Perbaikan:** Tunggu sejumlah detik yang tertera di header `retry-after`, lalu coba lagi. Jika header tidak ada (misalnya, dihapus oleh perantara), gunakan “exponential backoff” (penundaan eksponensial) sebagai cadangan (mulai dari 1 detik, gandakan hingga 60 detik). Jangan majukan kursor paginasi Anda pada 429: permintaan yang gagal tidak mengembalikan data, sehingga kursor dari halaman terakhir yang berhasil masih benar.
 
-Permintaan yang gagal autentikasi (kunci yang hilang atau tidak dikenali, atau kunci Claude API alih-alih Compliance Access Key atau kunci Admin API) ditolak sebelum pembatas laju dan tidak menggunakan kuota. Kunci valid yang tidak memiliki scope yang diperlukan endpoint menggunakan satu unit kuota sebelum 403 dikembalikan. Pada Security posture, scope diperiksa sebelum batas laju, sehingga 403 tersebut tidak menggunakan kuota. Endpoint tersebut juga memiliki batasnya sendiri yang lebih rendah, yang diidentifikasi berdasarkan organisasi induk Anda seperti batas bersama. Permintaan di sana yang diloloskan oleh batas bersama juga dihitung terhadap batas milik endpoint itu sendiri, sehingga permintaan yang ditolak oleh batas milik endpoint itu sendiri tetap telah menggunakan satu permintaan dari batas bersama. Header `anthropic-ratelimit-requests-*` milik endpoint tersebut menjelaskan batas yang menolak permintaan tersebut, atau jika tidak ada, batas dengan sisa permintaan yang lebih sedikit. 404 dihitung terhadap kedua batas jika organisasi yang diminta tidak dapat menggunakan Security posture, jika halaman Security posture telah dinonaktifkan untuk organisasi tersebut, atau jika organisasi tersebut tidak dilayani endpoint.
+Permintaan yang gagal autentikasi (kunci yang hilang atau tidak dikenali, atau kunci Claude API alih-alih Compliance Access Key atau kunci Admin API) ditolak sebelum pembatas laju dan tidak menggunakan kuota. Kunci valid yang tidak memiliki scope yang diperlukan endpoint menggunakan satu unit kuota sebelum 403 dikembalikan. Pada Security posture, scope diperiksa sebelum batas laju, sehingga 403 tersebut tidak menggunakan kuota. Endpoint tersebut juga memiliki batasnya sendiri yang lebih rendah, yang diidentifikasi berdasarkan organisasi induk Anda seperti batas bersama. Permintaan di sana yang diloloskan oleh batas bersama juga dihitung terhadap batas milik endpoint itu sendiri, sehingga permintaan yang ditolak oleh batas milik endpoint itu sendiri tetap telah menggunakan satu permintaan dari batas bersama. Header `anthropic-ratelimit-requests-*` milik endpoint tersebut menjelaskan batas yang menolak permintaan tersebut, atau jika tidak ada, batas dengan sisa permintaan yang lebih sedikit. 404 dihitung terhadap kedua batas jika Security posture tidak tersedia untuk organisasi yang diminta, jika halaman Security posture telah dinonaktifkan untuk organisasi tersebut, atau jika organisasi tersebut tidak dilayani endpoint.
 
 [Endpoint sesi lokal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-local-sessions) hanya dihitung terhadap batas bersama. [Endpoint sesi jarak jauh](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-remote-sessions) juga memiliki anggaran permintaan kedua, yang dikaitkan dengan organisasi induk Anda seperti batas bersama, sebagai tambahan dari batas tersebut. 429 dari anggaran tersebut membawa header `retry-after` yang selalu bernilai `1` (waktu tunggu minimum, bukan waktu reset sebenarnya). Header `anthropic-ratelimit-*` apa pun pada respons tersebut menjelaskan batas bersama, bukan anggaran ini, jadi lakukan backoff secara eksponensial jika 429 berulang. Permintaan daftar sesi jarak jauh dengan `order_by=updated_at` yang diloloskan oleh batas bersama juga dihitung terhadap batas yang lebih rendah untuk urutan tersebut. Header `anthropic-ratelimit-requests-*`-nya menjelaskan batas mana pun dari kedua batas ini yang menolak permintaan tersebut, atau jika tidak ada, batas di antara keduanya dengan sisa permintaan yang lebih sedikit. Ada satu 429 yang tidak berasal dari anggaran permintaan mana pun: [Server sibuk membaca transkrip besar](https://platform.claude.com/docs/id/manage-claude/compliance-errors#server-busy-reading-large-transcripts), yang hanya dikembalikan oleh endpoint pesan sesi lokal.
+
+Penghapusan berikut dalam pengalaman Projects baru juga dihitung terhadap anggaran penghapusan untuk organisasi induk Anda, sebagai tambahan dari batas bersama:
+
+* Penghapusan proyek (`DELETE /v1/compliance/apps/projects/{project_id}`) pada proyek dalam pengalaman Projects baru
+* Penghapusan file (`DELETE /v1/compliance/apps/chats/files/{claude_file_id}`) pada salah satu filenya
+
+429 dari anggaran tersebut membawa header `retry-after` bernilai `1`. Itu adalah waktu tunggu minimum, jadi lakukan backoff secara eksponensial jika 429 berulang. Untuk cara penghapusan proyek berlangsung melalui beberapa panggilan, lihat [Menghapus proyek atau file dalam pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
 
 Jika Anda melakukan polling [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) secara terjadwal, anggarkan laju permintaan agregat Anda (di semua kunci, organisasi yang tertaut, dan worker yang berjalan bersamaan) di bawah batas bersama. Pantau `anthropic-ratelimit-requests-remaining` untuk memperlambat sebelum Anda mencapainya. Lihat [Merancang integrasi kepatuhan Anda](https://platform.claude.com/docs/id/manage-claude/compliance-integration-patterns#choose-a-feed-consumption-pattern) untuk memilih antara polling berbasis jendela dan ingesti berbasis kursor.
 
@@ -613,7 +728,16 @@ Too many large session transcripts are being read at once. This is not a limit o
 
 500 dari Compliance API membawa header respons `x-should-retry: false` ketika kegagalannya bersifat deterministik. Anthropic SDK mematuhi header ini secara otomatis. Jika Anda menggunakan library percobaan ulang HTTP generik yang mencoba ulang pada setiap 5xx, nonaktifkan percobaan ulang ketika `x-should-retry` bernilai `false`; mencoba ulang error ini akan gagal dengan cara yang sama pada setiap percobaan.
 
-500 tanpa header `x-should-retry: false` bersifat sementara: coba lagi dengan backoff eksponensial (mulai dari 1 detik, gandakan hingga 60 detik). Hal yang sama berlaku untuk respons 502, 503, 504, dan 529. Pengecualiannya adalah sekumpulan kecil 503 sesi lokal, yang dijelaskan berikutnya, yang bergantung pada pengaturan atau kunci enkripsi organisasi, bukan pada beban. 503 yang `error.details.error_code`-nya adalah `deletion_not_run` dan yang membawa `x-should-retry: false` juga tidak bersifat sementara. Lihat [Penghapusan tidak dijalankan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#delete-not-run). Lihat [Error Claude API](https://platform.claude.com/docs/id/api/errors) untuk semantik percobaan ulang di seluruh platform.
+500 tanpa header `x-should-retry: false` bersifat sementara. Coba ulang dengan backoff eksponensial (mulai dari 1 detik, gandakan hingga 60 detik). Hal yang sama berlaku untuk respons 502, 503, 504, dan 529, kecuali untuk 503 berikut:
+
+* Sekumpulan kecil [503 sesi lokal](https://platform.claude.com/docs/id/manage-claude/compliance-errors#local-sessions-temporarily-unavailable). Error tersebut bergantung pada pengaturan atau kunci enkripsi organisasi, bukan pada beban.
+* 503 yang `error.details.error_code`-nya adalah `deletion_not_run` dan yang membawa `x-should-retry: false`. Lihat [Penghapusan tidak dijalankan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#delete-not-run).
+* 503 yang kodenya adalah `organization_data_location_unknown`. Lihat [Penghapusan tidak dijalankan](https://platform.claude.com/docs/id/manage-claude/compliance-errors#delete-not-run).
+* 503 dari Security posture, yang dapat terus berulang untuk satu organisasi. Lihat [Error Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#handle-errors).
+
+Pada penghapusan proyek dan file untuk pengalaman Projects baru, 503 tanpa kode error berarti bahwa penghapusan mungkin telah berjalan sebagian atau seluruhnya. Coba ulang seperti yang Anda lakukan setelah timeout. Lihat [Menghapus proyek atau file dalam pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
+
+Lihat [Error Claude API](https://platform.claude.com/docs/id/api/errors) untuk semantik percobaan ulang di seluruh platform.
 
 ### Sesi lokal untuk sementara tidak tersedia
 
@@ -657,9 +781,25 @@ Untuk insiden yang memengaruhi seluruh layanan, periksa [status.anthropic.com](h
 The delete was not run, and nothing was deleted.
 ```
 
-**Penyebab:** `DELETE /v1/compliance/apps/projects/{project_id}` dipanggil pada proyek dalam [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience), atau `DELETE /v1/compliance/apps/chats/files/{claude_file_id}` dipanggil pada salah satu filenya. Endpoint ini tidak dapat menghapusnya.
+**Penyebab:** Salah satu penghapusan berikut tidak dapat dijalankan:
 
-**Perbaikan:** Jangan coba ulang. Respons membawa `x-should-retry: false`, dan percobaan ulang akan mengembalikan respons yang sama. Jika Anda memerlukan konten tersebut dihapus, hubungi perwakilan Anthropic Anda.
+* `DELETE /v1/compliance/apps/projects/{project_id}` pada proyek dalam [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience)
+* `DELETE /v1/compliance/apps/chats/files/{claude_file_id}` pada salah satu filenya
+
+Permintaan ini tidak menghapus apa pun. Namun, permintaan sebelumnya untuk proyek yang sama mungkin telah menghapus sebagian sesinya.
+
+Endpoint ini juga dapat mengembalikan 503 dengan kode error `organization_data_location_unknown` dan body berikut:
+
+```text wrap
+Anthropic cannot establish where an organization's data is stored, so nothing was deleted.
+```
+
+**Perbaikan:** Periksa header respons `x-should-retry`:
+
+* Jika bernilai `true`, coba ulang dengan backoff eksponensial. Kondisi ini dapat berlangsung cukup lama.
+* Jika bernilai `false`, jangan coba ulang, karena percobaan ulang akan mengembalikan respons yang sama. Header ini selalu bernilai `false` untuk `organization_data_location_unknown`.
+
+Panggilan sebelumnya mungkin sudah menghapus proyek tersebut. Untuk memeriksanya, lihat [Menghapus proyek atau file dalam pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience). Jika Anda masih memerlukan konten tersebut dihapus, hubungi perwakilan Anthropic Anda dan sertakan header respons `request-id`.
 
 ## Langkah selanjutnya
 

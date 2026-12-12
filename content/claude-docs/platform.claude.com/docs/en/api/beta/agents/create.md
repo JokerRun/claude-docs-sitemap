@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/create
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 44493e26b9c8b8335deebe29784b403c2c5090057059baa3bda96ae84edcfbb4
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 3a2e22ca8032bf58335f872125bf9d31e4f6f894b70455858b641ace6f0d9610
 ---
 
 ---
@@ -316,7 +316,7 @@ Create Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -1298,7 +1298,7 @@ Create Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 

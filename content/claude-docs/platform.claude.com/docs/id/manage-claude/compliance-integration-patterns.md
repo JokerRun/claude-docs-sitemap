@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-integration-patterns
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: a761f5c1a473e2dee87d26f987fef4a2dcf37320a864f7263a55def2af469ee6
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 58adfd500db6d355a49683f4c435fb2d6192d9ac31309193d5caf428f000d834
 ---
 
 ---
@@ -129,17 +129,18 @@ Enam horizon retensi mengatur apa yang dapat Anda ambil nanti:
 | Transkrip sesi lokal (sesi di mesin pengguna) | 6 tahun secara default, atau periode retensi percakapan kustom organisasi Anda ketika periode terbatas ditetapkan; 30 hari di organisasi yang mengaktifkan kesiapan HIPAA | Anthropic secara default; organisasi Anda ketika menetapkan periode kustom |
 | Transkrip sesi jarak jauh (sesi di cloud), kecuali Claude Tag | Tidak ada periode default; lihat [Retensi dan penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retention-and-deletion) | Pengguna Anda secara default; juga kebijakan retensi organisasi Anda untuk sesi yang dimulai Claude dari chat |
 | Transkrip sesi Claude Tag (sesi di cloud) | Tidak ada periode default; dihapus bersama channel atau workspace Slack-nya (lihat [Retensi dan penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retention-and-deletion)) | Organisasi Anda |
-| Konten yang dihapus permanen melalui Compliance API | Tidak disimpan; penghapusan bersifat langsung dan permanen | Pemanggil endpoint `DELETE` |
+| Konten yang dihapus permanen melalui Compliance API | Tidak disimpan; penghapusan bersifat permanen | Pemanggil endpoint `DELETE` |
 
 Untuk mempelajari bagaimana bagian lain Claude Platform menangani retensi, lihat [API dan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention).
 
 Putuskan antara ekspor-dan-arsip dan pengambilan API sesuai permintaan sebagai berikut:
 
 * Jika horizon “legal hold” (penahanan hukum) atau audit Anda melebihi 6 tahun untuk metadata aktivitas atau transkrip sesi lokal, ekspor halaman Activity Feed dan transkrip sesi lokal ke arsip Anda sendiri saat Anda menyerapnya.
-* Jika kebijakan retensi konten Anda lebih pendek dari horizon “eDiscovery” (penemuan elektronik) Anda, ekspor konten chat dan file sebelum jendela retensi berakhir; Compliance API tidak dapat mengembalikan konten yang sudah dihapus oleh retensi. Hal yang sama berlaku untuk transkrip sesi lokal, yang mengikuti periode retensi percakapan kustom organisasi Anda ketika periode terbatas ditetapkan, bahkan ketika periode tersebut lebih pendek dari 6 tahun. Endpoint sesi lokal berhenti mengembalikan pesan yang lebih lama dari periode organisasi Anda saat ini segera setelah pengaturan berubah, dan memperpanjang periode di kemudian hari tidak memulihkan transkrip yang sudah kedaluwarsa, jadi ekspor setiap transkrip yang harus Anda simpan melampaui periode tersebut.
+* Jika kebijakan retensi konten Anda lebih pendek dari horizon “eDiscovery” (penemuan elektronik) Anda, ekspor konten chat dan file sebelum jendela retensi berakhir. Compliance API tidak dapat mengembalikan konten yang sudah dihapus oleh retensi.
+* Jika organisasi Anda menetapkan periode retensi percakapan kustom yang terbatas, ekspor setiap transkrip sesi lokal yang harus Anda simpan melampaui periode tersebut sebelum transkrip itu kedaluwarsa. Periode tersebut berlaku bahkan ketika lebih pendek dari 6 tahun. Memperpanjangnya di kemudian hari tidak memulihkan transkrip yang sudah kedaluwarsa. Untuk mengetahui kapan perubahan pada periode tersebut mulai berlaku, lihat [Sesi di mesin pengguna](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-local-sessions).
 * Jika Anda harus menyimpan konten chat atau transkrip sesi jarak jauh setelah keduanya dihapus (misalnya, di bawah penahanan hukum), ekspor konten chat, file, artifact, dan sesi jarak jauh ke arsip Anda sendiri saat Anda menyerapnya; Compliance API tidak dapat mengembalikan konten yang sudah dihapus.
 * Jika Anda harus menyimpan transkrip sesi Claude Tag, ekspor transkrip tersebut ke arsip Anda sendiri saat Anda menyerapnya. Menghapus channel, menghapusnya di Slack, atau memutuskan koneksi workspace Slack akan menghapus transkrip tersebut, dan Compliance API tidak dapat mengembalikannya setelah itu.
-* Jika suatu alur kerja mungkin menjalankan “hard-delete” (penghapusan permanen) melalui Compliance API (misalnya, penegakan “data loss prevention” (pencegahan kehilangan data), atau DLP), ambil dan arsipkan konten target terlebih dahulu. Tidak ada jendela pemulihan setelah hard-delete.
+* Jika suatu alur kerja mungkin menjalankan “hard-delete” (penghapusan permanen) melalui Compliance API (misalnya, untuk menegakkan aturan “data loss prevention” (pencegahan kehilangan data)), ambil dan arsipkan konten target terlebih dahulu. Tidak ada jendela pemulihan setelah hard-delete. Untuk mengetahui apa yang perlu diekspor, lihat [Menghapus proyek atau file dalam pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
 
 Dalam semua kasus lainnya, andalkan pengambilan API langsung dan hindari memelihara salinan paralel.
 

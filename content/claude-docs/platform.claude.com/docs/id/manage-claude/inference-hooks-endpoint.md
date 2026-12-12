@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: acc0ff93eb3a2d5cc2a67f26d6af729a550e8d270bd5ed8a51ec857059b3e288
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 25619722bf17e2e640eaf9257c840b67cb12c586b80847026ce0f5dd8a348476
 ---
 
 ---
@@ -541,13 +541,15 @@ Contoh-contoh berikut adalah implementasi server, sehingga tidak ada tab shell. 
           key = base64.b64decode(secret.removeprefix("whsec_"), validate=True)
       except ValueError:
           return False  # misconfigured secret: reject rather than crash
+      if not key:
+          return False  # empty key: anyone could forge a signature
 
       payload = f"{message_id}.{timestamp}.".encode() + body
       expected = b"v1," + base64.b64encode(
           hmac.new(key, payload, hashlib.sha256).digest()
       )
 
-      # Bandingkan bytes: compare_digest pada str memunculkan error untuk input non-ASCII.
+      # Bandingkan byte: compare_digest pada str memunculkan error untuk input non-ASCII.
       return any(
           hmac.compare_digest(expected, candidate.encode())
           for candidate in signatures.split()
@@ -587,6 +589,10 @@ Contoh-contoh berikut adalah implementasi server, sehingga tidak ada tab shell. 
     }
 
     const key = Buffer.from(secret.replace(/^whsec_/, ""), "base64");
+    if (key.length === 0) {
+      return false; // empty key: anyone could forge a signature
+    }
+
     const payload = Buffer.concat([Buffer.from(`${messageId}.${timestamp}.`), body]);
     const expected = Buffer.from(
       "v1," + createHmac("sha256", key).update(payload).digest("base64")
@@ -637,7 +643,7 @@ Contoh-contoh berikut adalah implementasi server, sehingga tidak ada tab shell. 
               return false; // replayed, or the clocks disagree
           }
 
-          // Alfabet base64 standar: decoder URL-safe akan menghasilkan byte kunci yang salah.
+          // Alfabet base64 standar: decoder yang aman untuk URL menghasilkan byte kunci yang salah.
           var encodedKey = secret.StartsWith("whsec_") ? secret["whsec_".Length..] : secret;
           byte[] key;
           try
@@ -648,12 +654,16 @@ Contoh-contoh berikut adalah implementasi server, sehingga tidak ada tab shell. 
           {
               return false; // misconfigured secret: reject rather than crash
           }
+          if (key.Length == 0)
+          {
+              return false; // empty key: anyone could forge a signature
+          }
 
           byte[] payload = [.. Encoding.UTF8.GetBytes($"{messageId}.{timestamp}."), .. body];
           var expected = Encoding.UTF8.GetBytes(
               "v1," + Convert.ToBase64String(HMACSHA256.HashData(key, payload)));
 
-          // FixedTimeEquals berjalan dalam waktu konstan dan mengembalikan false jika panjangnya tidak cocok.
+          // FixedTimeEquals berjalan dalam waktu konstan dan mengembalikan false jika panjangnya tidak sama.
           return signatures.Split(' ', StringSplitOptions.RemoveEmptyEntries).Any(candidate =>
               CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(candidate), expected));
       }
@@ -676,7 +686,7 @@ Contoh-contoh berikut adalah implementasi server, sehingga tidak ada tab shell. 
   const toleranceSeconds = 300
 
   // verify melaporkan apakah body ditandatangani oleh Anthropic untuk organisasi ini.
-  // net/http mengkanonikalisasi nama header saat pencarian, jadi nama dengan kapitalisasi berbeda tetap cocok.
+  // net/http mengkanonikalisasi nama header saat pencarian, jadi nama dengan huruf besar/kecil berbeda tetap cocok.
   func verify(secret string, header http.Header, body []byte) bool {
   	messageID := header.Get("webhook-id")
   	timestamp := header.Get("webhook-timestamp")
@@ -694,10 +704,13 @@ Contoh-contoh berikut adalah implementasi server, sehingga tidak ada tab shell. 
   		return false // replayed, or the clocks disagree
   	}
 
-  	// Alfabet base64 standar: decoder URL-safe akan menghasilkan byte kunci yang salah.
+  	// Alfabet base64 standar: decoder yang aman untuk URL akan menghasilkan byte kunci yang salah.
   	key, err := base64.StdEncoding.DecodeString(strings.TrimPrefix(secret, "whsec_"))
   	if err != nil {
   		return false
+  	}
+  	if len(key) == 0 {
+  		return false // empty key: anyone could forge a signature
   	}
 
   	mac := hmac.New(sha256.New, key)
@@ -817,6 +830,9 @@ Contoh-contoh berikut adalah implementasi server, sehingga tidak ada tab shell. 
       if ($key === false) {
           return false;
       }
+      if ($key === '') {
+          return false; // empty key: anyone could forge a signature
+      }
 
       $payload = "{$messageId}.{$timestamp}." . $body;
       $expected = 'v1,' . base64_encode(hash_hmac('sha256', $payload, $key, binary: true));
@@ -831,7 +847,7 @@ Contoh-contoh berikut adalah implementasi server, sehingga tidak ada tab shell. 
   ```
 
   ```ruby Ruby
-  # base64 adalah bundled gem di Ruby 3.4: aplikasi yang dikelola Bundler menambahkan gem "base64".
+  # base64 adalah gem bawaan (bundled gem) di Ruby 3.4: aplikasi yang dikelola Bundler menambahkan gem "base64".
   require "base64"
   require "openssl"
 
@@ -855,21 +871,22 @@ Contoh-contoh berikut adalah implementasi server, sehingga tidak ada tab shell. 
       return false # replayed, or the clocks disagree
     end
 
-    # Alfabet base64 standar: decoder URL-safe menghasilkan byte kunci yang salah.
+    # Alfabet base64 standar: dekoder yang aman untuk URL menghasilkan byte kunci yang salah.
     begin
       key = Base64.strict_decode64(secret.delete_prefix("whsec_"))
     rescue ArgumentError
       return false # misconfigured secret: reject rather than crash
     end
+    return false if key.empty? # empty key: anyone could forge a signature
 
-    # Masukkan body secara terpisah agar encoding-nya tak perlu cocok dengan prefiks.
+    # Masukkan body secara terpisah agar encoding-nya tidak perlu cocok dengan encoding prefiks.
     hmac = OpenSSL::HMAC.new(key, "SHA256")
     hmac.update("#{message_id}.#{timestamp}.")
     hmac.update(body)
     expected = "v1," + Base64.strict_encode64(hmac.digest)
 
     signatures.split(" ").any? do |candidate|
-      # fixed_length_secure_compare memunculkan error jika panjang tak cocok, jadi periksa panjang dulu.
+      # fixed_length_secure_compare memunculkan error jika panjang tidak cocok, jadi periksa panjang terlebih dahulu.
       candidate.bytesize == expected.bytesize &&
         OpenSSL.fixed_length_secure_compare(candidate, expected)
     end

@@ -1,14 +1,14 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/overview
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 534054eb54bcda1830a85cb153043e3f88ae40f95f495a533c1bc935b059f07f
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 8219bb5af74ec6c2a8dccf6539c894bb7b8bbad2fff61889f6008fb6eb314af1
 ---
 
 ---
 title: SDKs, CLI, and libraries
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/overview
-description: "Official tools for building with the Claude API: client SDKs in seven languages, the ant CLI, the Terraform provider, and framework-specific libraries."
+description: "Official tools for building with the Claude API: client SDKs, the ant CLI, the Terraform provider, and framework-specific libraries."
 ---
 
 Anthropic provides four kinds of official tooling for building with the Claude API:

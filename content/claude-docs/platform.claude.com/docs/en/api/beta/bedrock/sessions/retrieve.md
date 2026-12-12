@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/retrieve
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 860d482d9a7c7279a48a1c76f07045946062ab4c4832a9cd7bd59c64a16b95bb
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 2bd90ab38f585099aec616e90a21a061b97d27146eb36148051f76f0ac7969b5
 ---
 
 ---
@@ -328,7 +328,7 @@ Get Session
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 

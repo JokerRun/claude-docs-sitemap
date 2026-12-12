@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/compliance-faq
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 11f2afc983a9211d35f9fbf1942c684c137ab86e0b191458bc9f188bdc36df8f
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: ff571b2696f148b22ca47eb759fd6f12a2a985be3482e0eb80b0e0204fa11b02
 ---
 
 ---
@@ -95,7 +95,7 @@ description: Answers to common questions about Compliance API access, scopes, re
     It depends on the product:
 
     * **Cowork:** Runs appear as [remote sessions](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#retrieve-remote-sessions) with the same owner as the task. A session’s `scheduled_task_id` field identifies the task whose run started the session.
-    * **Claude Code:** Each run of a [cloud scheduled task](https://code.claude.com/docs/en/routines) is a Claude Code cloud session, so the session endpoints don’t return it, unless it takes place in the conversation or a thread of a project in the [new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience).
+    * **Claude Code:** Each run of a [cloud scheduled task](https://code.claude.com/docs/en/routines) is a Claude Code cloud session, so the session endpoints usually don’t return it. They can return a run that belongs to a project in the [new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience) (see the [`project_ids[]` filter](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#list-a-projects-sessions)).
 
     See [Limits for scheduled tasks](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#limits-for-scheduled-tasks).
   </Accordion>

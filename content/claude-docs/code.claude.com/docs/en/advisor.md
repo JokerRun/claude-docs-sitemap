@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/advisor
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: f459269c60e924ddc95eadfcbbf28540571aad8391c3f545fc52539afcc4adc7
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 0e9567f49d2c64710543f6bc6729d250c8de604d8991231bba815f80ffd9f136
 ---
 
 ---
@@ -168,9 +168,9 @@ The advisor always receives the full conversation, and Claude controls the timin
 
 ## Cost
 
-When Claude calls the advisor, the advisor model reads the conversation, so each call consumes tokens at the advisor model's rates in addition to your main model's usage. How those advisor tokens are billed depends on how you pay:
+When Claude calls the advisor, the advisor model reads the conversation, so each call consumes tokens at the advisor model's rates in addition to your main model's usage. How those advisor tokens are billed depends on your account type:
 
-* **API billing**: you pay the advisor model's input and output rates for advisor tokens
+* **API billing**: advisor tokens are billed at the advisor model's input and output rates
 * **Subscription plans**: advisor usage counts toward your plan's usage limits, except that a Fable advisor bills to [usage credits](https://code.claude.com/docs/en/model-config.md#fable-and-usage-credits) on plans where Fable usage does
 
 For how a Fable advisor works with usage credits, see [Fable advisor and usage credits](#fable-advisor-and-usage-credits).

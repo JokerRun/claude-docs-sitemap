@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/ruby
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: e8c61cb994d15cd17bc821d7c8172672eae444eb6d7805324cf2301042c53479
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 9b67f8e08e9044219d8e1708d85e4a7f5eb1c12f7b99cb071846718874fdc3ad
 ---
 
 ---
@@ -14,7 +14,7 @@ description: Install and configure the Anthropic Ruby SDK with Sorbet types, str
 The Anthropic Ruby library provides convenient access to the Claude API from any Ruby 3.2.0+ application. It ships with comprehensive types and docstrings in YARD, RBS, and RBI. The standard library’s `net/http` is used as the HTTP transport, with connection pooling through the `connection_pool` gem.
 
 <Info>
-  For API feature documentation with code examples, see the [API reference](https://platform.claude.com/docs/en/api/overview). This page covers Ruby-specific SDK features and configuration.
+  This page covers what’s specific to the Ruby SDK. To use Claude’s features, such as tools and structured outputs, see the guides in the [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview). For every API method and parameter, see the [Ruby API Reference](https://platform.claude.com/docs/en/api/ruby).
 </Info>
 
 ## Installation
@@ -105,7 +105,13 @@ class Calculator < Anthropic::BaseTool
   input_schema CalculatorInput
 
   def call(expr)
-    expr.lhs.public_send(expr.operator, expr.rhs)
+    case expr.operator
+    when :+ then expr.lhs + expr.rhs
+    when :- then expr.lhs - expr.rhs
+    when :* then expr.lhs * expr.rhs
+    when :/ then expr.lhs / expr.rhs
+    else raise ArgumentError, "Unsupported operator: #{expr.operator}"
+    end
   end
 end
 
@@ -303,11 +309,11 @@ anthropic.messages.create(
 
 All parameter and response objects inherit from `Anthropic::Internal::Type::BaseModel`, which provides several conveniences, including:
 
-1. All fields, including unknown ones, are accessible with `obj[:prop]` syntax, and can be destructured with `obj => {prop: prop}` or pattern-matching syntax.
+1. Access to all fields, including unknown ones, with `obj[:prop]` syntax. Pattern matching, such as `obj => {prop: prop}`, can destructure known fields.
 
-2. Structural equivalence for equality. If two API calls return the same values, comparing the responses with == will return true.
+2. Structural equivalence for equality. If two API calls return the same values, comparing the responses with `==` returns true.
 
-3. Both instances and the classes themselves can be pretty-printed.
+3. Pretty-printing of both instances and the classes themselves.
 
 4. Helpers such as `#to_h`, `#deep_to_h`, `#to_json`, and `#to_yaml`.
 
@@ -408,5 +414,5 @@ Every request to the Claude API uses an API version. With this SDK, your request
 
 * [GitHub repository](https://github.com/anthropics/anthropic-sdk-ruby)
 * [YARD documentation](https://gemdocs.org/gems/anthropic)
-* [API reference](https://platform.claude.com/docs/en/api/overview)
+* [Ruby API Reference](https://platform.claude.com/docs/en/api/ruby)
 * [Streaming Messages](https://platform.claude.com/docs/en/build-with-claude/streaming)

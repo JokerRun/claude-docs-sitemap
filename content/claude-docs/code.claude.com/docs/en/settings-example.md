@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/settings-example
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 4f08e30d9e0cafb3c9afe62dc900701c57fe9d49597399e762c083780a85a3df
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: d1b2edc22f62180066e23478d53fbefa4b58f52f7e95a58e1f71d9e00b899dac
 ---
 
 ---
@@ -33,7 +33,7 @@ Each example has two tabs. **Copyable settings file** is the file as you'd save 
 
 ## Your own settings
 
-One developer's personal settings. It picks a model and effort, adjusts the terminal, and pre-approves a read-only command and one file read. Everything not listed keeps its default. A file like this goes in `~/.claude/settings.json`, where it applies to every project you open.
+One developer's personal settings. It picks a model and effort, adjusts the terminal, and pre-approves one file read. Everything not listed keeps its default. A file like this goes in `~/.claude/settings.json`, where it applies to every project you open.
 
 > [tab] Copyable settings file
 >
@@ -56,7 +56,6 @@ One developer's personal settings. It picks a model and effort, adjusts the term
 >   "preferredNotifChannel": "terminal_bell",
 >   "permissions": {
 >     "allow": [
->       "Bash(git diff *)",
 >       "Read(~/.zshrc)"
 >     ]
 >   },
@@ -91,10 +90,9 @@ One developer's personal settings. It picks a model and effort, adjusts the term
 >   "spinnerTipsEnabled": false,
 >   // Ring the terminal bell for notifications, such as a finished task or a waiting permission prompt
 >   "preferredNotifChannel": "terminal_bell",
->   // Let Claude Code run git diff and read your .zshrc without asking
+>   // Let Claude Code read your .zshrc without asking
 >   "permissions": {
 >     "allow": [
->       "Bash(git diff *)",
 >       "Read(~/.zshrc)"
 >     ]
 >   },
@@ -255,7 +253,7 @@ A `managed-settings.json` file that shows the shape of the managed keys, with on
 * [`allowManagedPermissionRulesOnly`](https://code.claude.com/docs/en/settings-reference#allowmanagedpermissionrulesonly) and [`allowManagedMcpServersOnly`](https://code.claude.com/docs/en/settings-reference#allowmanagedmcpserversonly) make the managed permission and MCP allowlists the only ones that apply
 * `allowedMcpServers` pins the MCP server by URL
 * `strictKnownMarketplaces` allows one plugin marketplace
-* `sandbox` sandboxes commands with a fixed network allowlist and no unsandboxed retry. Its `failIfUnavailable` key [stops Claude Code from starting where the sandbox can't run](https://code.claude.com/docs/en/sandboxing.md#enforce-sandboxing-with-managed-settings), except in an Anthropic-hosted environment
+* `sandbox` sandboxes commands with a fixed network allowlist and no unsandboxed retry. Its `failIfUnavailable` key [stops Claude Code from starting where the sandbox can't run](https://code.claude.com/docs/en/sandbox-admin-config.md#enforce-sandboxing-with-managed-settings), except in an Anthropic-hosted environment
 * `requiredMinimumVersion` sets a minimum Claude Code version
 * `cleanupPeriodDays` shortens retention of session transcripts and other local data to seven days
 * `companyAnnouncements` shows a message at startup

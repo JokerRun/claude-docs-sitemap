@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/what-your-customers-see
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 7bcb5a4c906a0ec67387b0c973fd38313d009d9a3edfc988b6cb012f3db0eab8
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 8ec31808307db62df80e7c6b04191b5c13facb17875977787c38e7ddc5b7a773
 ---
 
 ---
@@ -53,10 +53,12 @@ Halaman persetujuan berada di `auth.claude.com`. Halaman ini menggunakan akun Cl
 
 | Layar | Apa yang dilakukan orang tersebut |
 | ----- | ----- |
-| **Select an organization** | Memilih organisasi Claude yang akan ditautkan (hanya muncul jika mereka memiliki pilihan) |
-| **How billing works** | Membaca bahwa organisasi membayar penggunaan ini dengan tarifnya sendiri dan mengklik **Continue** |
+| **Select an organization** | Memilih organisasi Claude yang akan ditautkan |
+| **How it works** | Membaca bahwa organisasi membayar penggunaan ini dengan tarifnya sendiri dan mengklik **Continue** |
 | **Set a monthly spend limit** | Memasukkan batas atas pengeluaran aplikasi Anda dalam dolar AS bulat atau mengklik **Continue without a limit** dan mengonfirmasi |
 | Layar terakhir | Meninjau apa yang dapat dilakukan aplikasi Anda, termasuk batasnya, dan mengklik **Link and authorize** |
+
+Halaman persetujuan melewati layar **Select an organization** jika orang tersebut hanya termasuk dalam satu organisasi Claude Platform. Organisasi yang hanya memiliki langganan Claude tidak dihitung sebagai organisasi Claude Platform. Orang yang termasuk dalam beberapa organisasi Claude Platform dapat melihat layar tersebut meskipun hanya satu di antaranya yang dapat ditautkan. Dalam hal itu, layar tersebut juga mencantumkan organisasi yang tidak dapat ditautkan.
 
 Pada layar **Set a monthly spend limit**, kolom jumlah dimulai dalam keadaan kosong. **Continue without a limit** tidak menyimpan batas baru. Batas yang sebelumnya disimpan pelanggan untuk aplikasi Anda tetap berlaku. Jika tidak ada, [batas default](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/what-your-customers-see#spend-caps) mereka yang berlaku. Sampai aplikasi Anda aktif, aturan lain berlaku: lihat [Batas atas selama pengujian](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish#caps-while-testing).
 

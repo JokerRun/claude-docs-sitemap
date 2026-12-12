@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/create
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 88fa1c9d715940eb10b34f0021a43f3bdf3d3fff0fcdb5d73215b568f73d5f2e
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 7b71159e286792ae7239e9b07f7793c00fcf075f9662b37f59862c12769e4cc4
 ---
 
 ---
@@ -294,7 +294,7 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
 
             - `type: "high"`
 
-          - `BetaManagedAgentsEffortXhigh object`
+          - `BetaManagedAgentsEffortXHigh object`
 
             Extra-high effort. Not all models accept this level.
 
@@ -1432,7 +1432,7 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 

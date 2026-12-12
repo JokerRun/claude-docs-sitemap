@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/update
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 01c32e94d1efb9433de3c47c83fe5aaec4c1ed607757b42d4d95172b890063cd
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: c8b7c8733d1abb314131520fea0aa0707428e350e7ce05bb9ae01fb370ebb715
 ---
 
 ---
@@ -372,7 +372,7 @@ Update Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 
@@ -1310,7 +1310,7 @@ Update Agent
 
         - `type: "high"`
 
-      - `BetaManagedAgentsEffortXhigh object`
+      - `BetaManagedAgentsEffortXHigh object`
 
         Extra-high effort. Not all models accept this level.
 

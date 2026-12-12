@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/ip-addresses
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 34421dd5d3af411821d9c05264ec1c2dbfa28cd3f5183d813ca9d57426b77cd4
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: ba329fc155fb0a1bfdee90a107b511590c371fc77a32c924aa1ff44694fa05f1
 ---
 
 ---
@@ -25,6 +25,8 @@ Halaman ini juga mencantumkan [alamat keluar yang sudah tidak digunakan](https:/
 Anthropic mengirim permintaan ke sistem Anda dari alamat IP tetap ini (misalnya, panggilan alat ke server MCP Anda). Bagi jaringan Anda, permintaan ini merupakan lalu lintas masuk. Izinkan alamat-alamat ini hanya jika firewall atau allowlist IP Anda membatasi koneksi dari layanan Anthropic, seperti konektor MCP. Jika tidak, Anda tidak perlu mengubah apa pun.
 
 Semua pelanggan Anthropic menggunakan alamat keluar yang sama ini. Permintaan dari alamat-alamat ini menunjukkan bahwa permintaan tersebut datang melalui Anthropic, bukan pelanggan mana yang mengirimnya, jadi jangan gunakan alamat-alamat ini sebagai satu-satunya kontrol akses Anda.
+
+Di Claude Platform on AWS, [pengiriman trace OpenTelemetry](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#delivery-and-health) berasal dari alamat lain, yang dapat berubah.
 
 ### IPv4
 

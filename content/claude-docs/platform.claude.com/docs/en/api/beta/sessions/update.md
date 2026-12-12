@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/update
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 605e8b1d57790d421768a73e08aff711ab2b9bab460acb427479a009d19e4841
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: dc304c6f9dfe08c04b66dfb369cdce4067df93ed843146e05fac7da75a5be70b
 ---
 
 ---
@@ -938,7 +938,7 @@ Update Session
 
           - `type: "high"`
 
-        - `BetaManagedAgentsEffortXhigh object`
+        - `BetaManagedAgentsEffortXHigh object`
 
           Extra-high effort. Not all models accept this level.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/what-your-customers-see
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 8498d6da2e0531d7a66f3f1130cbb8bf2ddd2ba9194e53e16fb9673daa426dc4
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: a8d08bf05d7e88be4a179293dfbb8c7a01117bd7a2319e92e0987ae14e5ccd79
 ---
 
 ---
@@ -53,10 +53,12 @@ The approval page is on `auth.claude.com`. It uses whichever Claude account is s
 
 | Screen | What the person does |
 | ----- | ----- |
-| **Select an organization** | Selects the Claude organization to link (appears only if they have a choice) |
-| **How billing works** | Reads that the organization pays for this usage at its own rates and clicks **Continue** |
+| **Select an organization** | Selects the Claude organization to link |
+| **How it works** | Reads that the organization pays for this usage at its own rates and clicks **Continue** |
 | **Set a monthly spend limit** | Enters your app’s spend cap in whole US dollars or clicks **Continue without a limit** and confirms |
 | The last screen | Reviews what your app can do, including the cap, and clicks **Link and authorize** |
+
+The approval page skips the **Select an organization** screen if the person belongs to only one Claude Platform organization. An organization that has only a Claude subscription doesn’t count as one. A person who belongs to several can get the screen even when only one of them can link. It then also lists the organizations that can’t link.
 
 On the **Set a monthly spend limit** screen, the amount field starts empty. **Continue without a limit** saves no new cap. A cap that the customer saved earlier for your app still applies. Without one, their [default cap](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/what-your-customers-see#spend-caps) applies. Until your app is live, other rules apply: see [Caps while testing](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish#caps-while-testing).
 

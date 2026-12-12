@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/delete
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 2063d0184eef82b190d32c79db1f00e7d8d8e5605a28da1cb5b100f10a96a69c
+fetched_at: 2026-12-12T02:15:17.858909Z
+sha256: 582b626f5f240dd91845cdc59f0a26c3ed63de4a9726e299692fc375c33de9ff
 ---
 
 ---
@@ -196,7 +196,13 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   - `type: "telemetry_destination_deleted"`
 
+  - `telemetry_destination_id: string`
+
+    ID of the deleted destination (`tdst_...`).
+
   - `id: string`
+
+    **Deprecated**: Use `telemetry_destination_id` instead; `id` always has the same value.
 
     ID of the deleted destination (`tdst_...`).
 
@@ -215,6 +221,7 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
 ```json
 {
   "id": "id",
+  "telemetry_destination_id": "telemetry_destination_id",
   "type": "telemetry_destination_deleted"
 }
 ```
