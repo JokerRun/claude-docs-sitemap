@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/use-case-guides/legal-summarization
-fetched_at: 2026-11-12T02:13:38.637181Z
-sha256: c93827c0b65eea5c36c2cb4dae8e1ad9994cf9dc1b4f4548e51eaad223c62026
+fetched_at: 2026-12-13T02:16:31.977630Z
+sha256: 8659f3bd0e17874f56fb891aab325e465c9764fa2069a02cb5adb2960fec95b8
 ---
 
 ---
@@ -25,7 +25,7 @@ Berikut adalah beberapa indikator utama bahwa Anda sebaiknya menggunakan “larg
   </Accordion>
 
   <Accordion title="Anda memerlukan ekstraksi metadata penting secara otomatis">
-    Claude dapat secara efisien mengekstrak dan mengategorikan metadata penting dari dokumen hukum, seperti pihak-pihak yang terlibat, tanggal, ketentuan kontrak, atau klausul tertentu. Ekstraksi otomatis ini dapat membantu mengatur informasi, sehingga lebih mudah untuk mencari, menganalisis, dan mengelola kumpulan dokumen yang besar. Hal ini sangat berguna untuk manajemen kontrak, pemeriksaan kepatuhan, atau pembuatan basis data informasi hukum yang dapat dicari. 
+    Claude dapat secara efisien mengekstrak dan mengategorikan metadata penting dari dokumen hukum, seperti pihak-pihak yang terlibat, tanggal, ketentuan kontrak, atau klausul tertentu. Ekstraksi otomatis ini dapat membantu mengatur informasi, sehingga lebih mudah untuk mencari, menganalisis, dan mengelola kumpulan dokumen yang besar. Hal ini sangat berguna untuk manajemen kontrak, pemeriksaan kepatuhan, atau pembuatan basis data informasi hukum yang dapat dicari.
   </Accordion>
 
   <Accordion title="Anda ingin menghasilkan ringkasan yang jelas, ringkas, dan terstandarisasi">
@@ -140,7 +140,7 @@ Mengevaluasi kualitas ringkasan adalah tugas yang terkenal sulit. Tidak seperti 
   </Accordion>
 
   <Accordion title="Keringkasan">
-     Ringkasan harus memadatkan dokumen hukum menjadi poin-poin esensialnya tanpa kehilangan detail penting.
+    Ringkasan harus memadatkan dokumen hukum menjadi poin-poin esensialnya tanpa kehilangan detail penting.
   </Accordion>
 
   <Accordion title="Konsistensi">
@@ -193,27 +193,7 @@ Untuk membantu memperkirakan biaya ini, berikut adalah perbandingan biaya untuk 
   * Total biaya: $54,00 + $7,75 = $61,75 USD
 
 <Tip>
-  Biaya sebenarnya mungkin berbeda dari perkiraan ini. Jumlah token berasal dari menjalankan contoh di bagian 
-
-  [Bangun prompt yang kuat](https://platform.claude.com/docs/id/about-claude/use-case-guides/legal-summarization#build-a-strong-prompt)
-
-   pada contoh perjanjian dalam panduan ini, sekitar 105.000 token input, dan panjang output bervariasi tergantung dokumen dan dari satu eksekusi ke eksekusi lainnya. Setiap perjanjian di sini adalah satu prompt berukuran sekitar 108.000 token, melebihi ambang 100.000 token untuk 
-
-  [harga prompt panjang](https://platform.claude.com/docs/id/about-claude/pricing#long-context-pricing)
-
-   Claude Haiku 5.5. Dokumen yang prompt-nya tetap pada atau di bawah 100.000 token dikenakan biaya $0,10 / $0,50 USD per juta token input / output sebagai gantinya. Untuk melihat harga mana yang berlaku, hitung dokumen Anda dengan 
-
-  [penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting)
-
-   dan 
-
-  `model`
-
-   diatur ke 
-
-  `claude-haiku-5-5`
-
-  .
+  Biaya sebenarnya mungkin berbeda dari perkiraan ini. Jumlah token berasal dari menjalankan contoh di bagian [Bangun prompt yang kuat](https://platform.claude.com/docs/id/about-claude/use-case-guides/legal-summarization#build-a-strong-prompt) pada contoh perjanjian dalam panduan ini, sekitar 105.000 token input, dan panjang output bervariasi tergantung dokumen dan dari satu eksekusi ke eksekusi lainnya. Setiap perjanjian di sini adalah satu prompt berukuran sekitar 108.000 token, melebihi ambang 100.000 token untuk [harga prompt panjang](https://platform.claude.com/docs/id/about-claude/pricing#long-context-pricing) Claude Haiku 5.5. Dokumen yang prompt-nya tetap pada atau di bawah 100.000 token dikenakan biaya $0,10 / $0,50 USD per juta token input / output sebagai gantinya. Untuk melihat harga mana yang berlaku, hitung dokumen Anda dengan [penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting) dan `model` diatur ke `claude-haiku-5-5`.
 </Tip>
 
 ### Ubah dokumen ke dalam format yang dapat diproses Claude
@@ -854,7 +834,7 @@ Prompting sering kali memerlukan pengujian dan optimasi agar siap untuk produksi
   </Accordion>
 
   <Accordion title="Skor BLEU">
-    Meskipun awalnya dikembangkan untuk penerjemahan mesin, metrik ini dapat diadaptasi untuk tugas peringkasan. Skor BLEU mengukur presisi kecocokan n-gram antara ringkasan yang dihasilkan dan ringkasan referensi. Skor yang lebih tinggi menunjukkan bahwa ringkasan yang dihasilkan mengandung frasa dan terminologi yang serupa dengan ringkasan referensi. 
+    Meskipun awalnya dikembangkan untuk penerjemahan mesin, metrik ini dapat diadaptasi untuk tugas peringkasan. Skor BLEU mengukur presisi kecocokan n-gram antara ringkasan yang dihasilkan dan ringkasan referensi. Skor yang lebih tinggi menunjukkan bahwa ringkasan yang dihasilkan mengandung frasa dan terminologi yang serupa dengan ringkasan referensi.
   </Accordion>
 
   <Accordion title="Kemiripan embedding kontekstual">
@@ -862,11 +842,7 @@ Prompting sering kali memerlukan pengujian dan optimasi agar siap untuk produksi
   </Accordion>
 
   <Accordion title="Penilaian berbasis LLM">
-    Metode ini melibatkan penggunaan LLM seperti Claude untuk mengevaluasi kualitas ringkasan yang dihasilkan berdasarkan rubrik penilaian. Rubrik tersebut dapat disesuaikan dengan kebutuhan spesifik Anda, menilai faktor-faktor utama seperti akurasi, kelengkapan, dan koherensi. Untuk panduan implementasi, lihat 
-
-    [Tips untuk penilaian berbasis LLM](https://platform.claude.com/docs/id/test-and-evaluate/develop-tests#tips-for-llm-based-grading)
-
-    .
+    Metode ini melibatkan penggunaan LLM seperti Claude untuk mengevaluasi kualitas ringkasan yang dihasilkan berdasarkan rubrik penilaian. Rubrik tersebut dapat disesuaikan dengan kebutuhan spesifik Anda, menilai faktor-faktor utama seperti akurasi, kelengkapan, dan koherensi. Untuk panduan implementasi, lihat [Tips untuk penilaian berbasis LLM](https://platform.claude.com/docs/id/test-and-evaluate/develop-tests#tips-for-llm-based-grading).
   </Accordion>
 
   <Accordion title="Evaluasi manusia">
@@ -1353,11 +1329,7 @@ Teknik tingkat lanjut lainnya untuk meningkatkan kemampuan Claude dalam menghasi
 4. **Tingkatkan secara iteratif:** Fine-tuning bukanlah proses satu kali. Seiring Claude terus menghasilkan ringkasan, Anda dapat secara iteratif menambahkan contoh-contoh baru di mana performanya kurang baik, sehingga semakin menyempurnakan kemampuannya. Seiring waktu, siklus umpan balik yang berkelanjutan ini akan menghasilkan model yang sangat terspesialisasi untuk tugas peringkasan dokumen hukum Anda.
 
 <Tip>
-  Fine-tuning saat ini hanya tersedia melalui Amazon Bedrock. Detail tambahan tersedia di 
-
-  [blog peluncuran AWS](https://aws.amazon.com/blogs/machine-learning/fine-tune-anthropics-claude-3-haiku-in-amazon-bedrock-to-boost-model-accuracy-and-quality/)
-
-  .
+  Fine-tuning saat ini hanya tersedia melalui Amazon Bedrock. Detail tambahan tersedia di [blog peluncuran AWS](https://aws.amazon.com/blogs/machine-learning/fine-tune-anthropics-claude-3-haiku-in-amazon-bedrock-to-boost-model-accuracy-and-quality/).
 </Tip>
 
 <CardGroup cols={2}>

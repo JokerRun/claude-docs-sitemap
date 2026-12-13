@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 14fae9c91beab3a02072c81a3fa806a334f1c357deb20de6429368360f79116b
+fetched_at: 2026-12-13T02:16:31.977630Z
+sha256: 8ee5f0161f4e33f6756052880acaae6d30f21620046b0a99be189d5ba663d0bd
 ---
 
 ---
@@ -32,7 +32,7 @@ featureMetadata:
     Amazon Bedrock: stable
     Amazon Bedrock (bedrock-runtime):
       availability: stable
-      note: Through InvokeModel only (not Converse). Not available in AWS GovCloud.
+      note: Hanya melalui InvokeModel (bukan Converse). Tidak tersedia di AWS GovCloud.
     Claude Platform on AWS: stable
     Claude Models on Google Cloud (Anthropic managed): stable
     Claude Models on Google Cloud (Google managed): stable
@@ -98,7 +98,7 @@ Alat asinkron tersedia di model tertentu dan layak untuk retensi data nol.
 | Tersedia | [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) | [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview) |
 | Tersedia<sup>1</sup> | [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy) | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview) |
 
-1. Through InvokeModel only (not Converse). Not available in AWS GovCloud.
+1. Hanya melalui InvokeModel (bukan Converse). Tidak tersedia di AWS GovCloud.
 
 Di Claude API, untuk memeriksa model dalam kode sebelum Anda mengirim request, baca nilai `capabilities.async_tools.supported`-nya dari Models API. [Menggunakan Models API](https://platform.claude.com/docs/id/models/overview#using-the-models-api) menjelaskan field tersebut.
 

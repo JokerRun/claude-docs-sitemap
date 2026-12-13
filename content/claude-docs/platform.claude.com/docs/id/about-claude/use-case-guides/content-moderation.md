@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/use-case-guides/content-moderation
-fetched_at: 2026-11-12T02:13:38.637181Z
-sha256: 8794004f5299ab8cd9b8f857a0103620731aa47dcedbe6371536de9c2757ac81
+fetched_at: 2026-12-13T02:16:31.977630Z
+sha256: 7f6a83237b9cf5972ddb28cddb9232572c244a727a12807f1c454517c4f7cc2f
 ---
 
 ---
@@ -14,11 +14,7 @@ description: Moderasi konten adalah aspek penting dalam menjaga lingkungan yang 
 > Kunjungi [resep moderasi konten](https://platform.claude.com/cookbook/misc-building-moderation-filter) di Claude Cookbook untuk melihat contoh implementasi moderasi konten menggunakan Claude.
 
 <Tip>
-  Panduan ini berfokus pada moderasi konten buatan pengguna dalam aplikasi Anda. Jika Anda mencari panduan tentang memoderasi interaksi dengan Claude, lihat 
-
-  [Memitigasi jailbreak dan injeksi prompt](https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)
-
-  .
+  Panduan ini berfokus pada moderasi konten buatan pengguna dalam aplikasi Anda. Jika Anda mencari panduan tentang memoderasi interaksi dengan Claude, lihat [Memitigasi jailbreak dan injeksi prompt](https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks).
 </Tip>
 
 ## Sebelum membangun dengan Claude
@@ -58,11 +54,7 @@ Berikut adalah beberapa indikator utama bahwa Anda sebaiknya menggunakan “larg
 </AccordionGroup>
 
 <Note>
-  Semua model Claude dilatih dengan perilaku keamanan bawaan. Hal ini dapat mengakibatkan Claude memoderasi konten yang dianggap sangat berbahaya (sesuai dengan 
-
-  [Kebijakan Penggunaan](https://www.anthropic.com/legal/aup)
-
-  ), terlepas dari prompt yang digunakan. Misalnya, situs web dewasa yang ingin mengizinkan pengguna memposting konten seksual eksplisit mungkin mendapati bahwa Claude tetap menandai konten eksplisit sebagai konten yang memerlukan moderasi, meskipun mereka menyatakan dalam prompt untuk tidak memoderasi konten seksual eksplisit. Pertimbangkan untuk meninjau Kebijakan Penggunaan sebelum membangun solusi moderasi.
+  Semua model Claude dilatih dengan perilaku keamanan bawaan. Hal ini dapat mengakibatkan Claude memoderasi konten yang dianggap sangat berbahaya (sesuai dengan [Kebijakan Penggunaan](https://www.anthropic.com/legal/aup)), terlepas dari prompt yang digunakan. Misalnya, situs web dewasa yang ingin mengizinkan pengguna memposting konten seksual eksplisit mungkin mendapati bahwa Claude tetap menandai konten eksplisit sebagai konten yang memerlukan moderasi, meskipun mereka menyatakan dalam prompt untuk tidak memoderasi konten seksual eksplisit. Pertimbangkan untuk meninjau Kebijakan Penggunaan sebelum membangun solusi moderasi.
 </Note>
 
 ### Buat contoh konten untuk dimoderasi
@@ -361,15 +353,7 @@ Saat memilih model, penting untuk mempertimbangkan ukuran data Anda. Jika biaya 
   * Biaya bulanan: $143.000 + $37.500 = $180.500 USD
 
 <Tip>
-  Biaya aktual mungkin berbeda dari perkiraan ini. Perkiraan ini didasarkan pada prompt yang disorot di bagian tentang 
-
-  [pemrosesan batch](https://platform.claude.com/docs/id/about-claude/use-case-guides/content-moderation#consider-batch-processing)
-
-  . Token output dapat dikurangi lebih jauh lagi dengan menghapus field 
-
-  `explanation`
-
-   dari respons.
+  Biaya aktual mungkin berbeda dari perkiraan ini. Perkiraan ini didasarkan pada prompt yang disorot di bagian tentang [pemrosesan batch](https://platform.claude.com/docs/id/about-claude/use-case-guides/content-moderation#consider-batch-processing). Token output dapat dikurangi lebih jauh lagi dengan menghapus field `explanation` dari respons.
 </Tip>
 
 ### Bangun prompt yang kuat

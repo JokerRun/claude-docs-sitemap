@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/opentelemetry
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: b634e70fde54d89ef8abc83a71c93020fcc9f75d60ba2f7bc4bee434e5fce1c5
+fetched_at: 2026-12-13T02:16:31.977630Z
+sha256: afd791b6ff3550a5f046070a49d116a6f197dbe4e3f54597bc083f9ceea2995c
 ---
 
 ---
@@ -72,7 +72,7 @@ Set up OpenTelemetry tracing with the Claude API and Anthropic SDK
   </Card>
 
   <Card title="Set up API tracing" icon="cloud" href="https://platform.claude.com/docs/en/manage-claude/opentelemetry/api" layout="horizontal">
-    Add a destination in the Claude Console.
+    Add a destination in the Claude Console or with the Admin API.
   </Card>
 
   <Card title="Span reference" icon="book" href="https://platform.claude.com/docs/en/api/opentelemetry/spans" layout="horizontal">
@@ -91,7 +91,7 @@ Set up OpenTelemetry tracing with the Claude API and Anthropic SDK
 | Client tools, run by the [tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) | ✅ | — | ✅ |
 | Tools in a [self-hosted sandbox](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk#trace-a-self-hosted-sandbox) | ✅ | — | ✅ |
 | Other API requests, such as uploading files | ✅ | — | ✅ |
-| Setup | [Code](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk) | [Console](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api) | Both |
+| Setup | [SDK setup in code](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk) | [Console or Admin API](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api) | Both |
 | Required permission | None | [Admin](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#what-you-need) | [Admin](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#what-you-need) |
 | Coverage | Clients using the SDK | Any client | Any client |
 | Cloud platform support | See [Availability of SDK tracing](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk#feature-availability) | Claude API<br />Claude Platform on AWS | Claude API<br />Claude Platform on AWS |

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: fd5095e7d9ed88d4a9d00530ffbdac095e861895db71b286c2b54d0188f8ebd4
+fetched_at: 2026-12-13T02:16:31.977630Z
+sha256: 3a17701a4dde978f3130d65439e3c3042ee516945530f93fb628158e71194bea
 ---
 
 ---
@@ -1195,11 +1195,7 @@ By default, the tool runner passes tool errors back to Claude, which can then re
     ```
 
     <Note>
-      Call 
-
-      `runner.generate_tool_call_response()`
-
-       in the loop to get the tool results and check them for errors before the runner sends them to Claude.
+      Call `runner.generate_tool_call_response()` in the loop to get the tool results and check them for errors before the runner sends them to Claude.
     </Note>
   </Tab>
 
@@ -1236,11 +1232,7 @@ By default, the tool runner passes tool errors back to Claude, which can then re
     ```
 
     <Note>
-      Call 
-
-      `runner.generateToolResponse()`
-
-       in the loop to get the tool results and check them for errors before the runner sends them to Claude.
+      Call `runner.generateToolResponse()` in the loop to get the tool results and check them for errors before the runner sends them to Claude.
     </Note>
   </Tab>
 
@@ -1347,15 +1339,7 @@ By default, the tool runner passes tool errors back to Claude, which can then re
     ```
 
     <Note>
-      The Ruby tool runner has no hook that returns the tool results. Once 
-
-      `runner.next_message`
-
-       returns, they are the last entry in 
-
-      `runner.params[:messages]`
-
-      , so check them there before the next request sends them to Claude.
+      The Ruby tool runner has no hook that returns the tool results. Once `runner.next_message` returns, they are the last entry in `runner.params[:messages]`, so check them there before the next request sends them to Claude.
     </Note>
   </Tab>
 </Tabs>
@@ -1399,15 +1383,7 @@ You can modify tool results before they’re sent back to Claude. This is useful
     ```
 
     <Note>
-      Call 
-
-      `runner.generate_tool_call_response()`
-
-       to get the tool result, modify it, and pass it to 
-
-      `runner.append_messages()`
-
-       so the runner does not append the original.
+      Call `runner.generate_tool_call_response()` to get the tool result, modify it, and pass it to `runner.append_messages()` so the runner does not append the original.
     </Note>
   </Tab>
 
@@ -1444,11 +1420,7 @@ You can modify tool results before they’re sent back to Claude. This is useful
     ```
 
     <Note>
-      Call 
-
-      `runner.generateToolResponse()`
-
-       to get the tool result, then modify it in place. The runner appends the modified result for you.
+      Call `runner.generateToolResponse()` to get the tool result, then modify it in place. The runner appends the modified result for you.
     </Note>
   </Tab>
 
@@ -1620,15 +1592,7 @@ You can modify tool results before they’re sent back to Claude. This is useful
     ```
 
     <Note>
-      The Ruby tool runner has no hook that returns the tool results. Once 
-
-      `runner.next_message`
-
-       returns, they are the last entry in 
-
-      `runner.params[:messages]`
-
-      , so modify them there before the next request sends them to Claude.
+      The Ruby tool runner has no hook that returns the tool results. Once `runner.next_message` returns, they are the last entry in `runner.params[:messages]`, so modify them there before the next request sends them to Claude.
     </Note>
   </Tab>
 </Tabs>

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/reduce-latency
-fetched_at: 2026-11-20T02:13:34.557439Z
-sha256: 7c136e17f93bc5ee2eb447e3478db24158ca1b3a2ed010a4ccda28396a5019e2
+fetched_at: 2026-12-13T02:16:31.977630Z
+sha256: e399719867ba55822ac47c0777ba780bd0a0a27e94bae36c55573aa9f8ed64ff
 ---
 
 ---
@@ -214,19 +214,11 @@ Berikut beberapa tips untuk membantu Anda mengoptimalkan prompt dan output Anda:
 * **Jelas tetapi ringkas:** Usahakan untuk menyampaikan maksud Anda dengan jelas dan ringkas dalam prompt. Hindari detail yang tidak perlu atau informasi yang berulang, sambil tetap mengingat bahwa [Claude tidak memiliki konteks](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices#be-clear-and-direct) tentang kasus penggunaan Anda dan mungkin tidak membuat kesimpulan yang dimaksud jika instruksinya tidak jelas.
 * **Minta respons yang lebih pendek:** Minta Claude secara langsung untuk bersikap ringkas. Jika Claude menghasilkan output dengan panjang yang tidak diinginkan, minta Claude untuk [mengurangi verbositasnya](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices#communication-style-and-verbosity).
   <Tip>
-    Karena cara LLM menghitung 
-
-    [token](https://platform.claude.com/docs/id/about-claude/glossary#tokens)
-
-     alih-alih kata, meminta jumlah kata yang tepat atau batas jumlah kata bukanlah strategi yang seefektif meminta batas jumlah paragraf atau kalimat.
+    Karena cara LLM menghitung [token](https://platform.claude.com/docs/id/about-claude/glossary#tokens) alih-alih kata, meminta jumlah kata yang tepat atau batas jumlah kata bukanlah strategi yang seefektif meminta batas jumlah paragraf atau kalimat.
   </Tip>
 * **Tetapkan batas output yang sesuai:** Gunakan parameter `max_tokens` untuk menetapkan batas keras pada panjang maksimum respons yang dihasilkan. Ini mencegah Claude menghasilkan output yang terlalu panjang.
   <Note>
-    Ketika respons mencapai 
-
-    `max_tokens`
-
-     token, API akan memotongnya, mungkin di tengah kalimat atau di tengah kata. Ini adalah teknik kasar yang mungkin memerlukan pasca-pemrosesan. Teknik ini biasanya paling sesuai untuk respons pilihan ganda atau jawaban singkat di mana jawabannya muncul tepat di awal.
+    Ketika respons mencapai `max_tokens` token, API akan memotongnya, mungkin di tengah kalimat atau di tengah kata. Ini adalah teknik kasar yang mungkin memerlukan pasca-pemrosesan. Teknik ini biasanya paling sesuai untuk respons pilihan ganda atau jawaban singkat di mana jawabannya muncul tepat di awal.
   </Note>
 
 Menemukan keseimbangan yang tepat antara kejelasan prompt, kualitas output, dan jumlah token mungkin memerlukan beberapa eksperimen.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 1b9cf0ed7f3cb240739e38e5395717dc5235fc7360908056620a5ab7e83b7782
+fetched_at: 2026-12-13T02:16:31.977630Z
+sha256: 74516714df1f7de0e4a1419689ba9db7b482ac8f8355271814860b06847aad90
 ---
 
 ---
@@ -72,7 +72,7 @@ Siapkan tracing OpenTelemetry dengan Claude API dan Anthropic SDK
   </Card>
 
   <Card title="Siapkan tracing API" icon="cloud" href="https://platform.claude.com/docs/id/manage-claude/opentelemetry/api" layout="horizontal">
-    Tambahkan tujuan di Claude Console.
+    Tambahkan tujuan di Claude Console atau dengan Admin API.
   </Card>
 
   <Card title="Referensi span" icon="book" href="https://platform.claude.com/docs/id/api/opentelemetry/spans" layout="horizontal">
@@ -91,7 +91,7 @@ Siapkan tracing OpenTelemetry dengan Claude API dan Anthropic SDK
 | Alat klien, dijalankan oleh [tool runner](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner) | ✅ | — | ✅ |
 | Alat dalam [sandbox self-hosted](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk#trace-a-self-hosted-sandbox) | ✅ | — | ✅ |
 | Permintaan API lainnya, seperti mengunggah file | ✅ | — | ✅ |
-| Penyiapan | [Kode](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk) | [Console](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api) | Keduanya |
+| Penyiapan | [Penyiapan SDK dalam kode](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk) | [Console atau Admin API](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api) | Keduanya |
 | Izin yang diperlukan | Tidak ada | [Admin](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#what-you-need) | [Admin](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#what-you-need) |
 | Cakupan | Klien yang menggunakan SDK | Klien apa pun | Klien apa pun |
 | Dukungan platform cloud | Lihat [Ketersediaan penelusuran SDK](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk#feature-availability) | Claude API<br />Claude Platform on AWS | Claude API<br />Claude Platform on AWS |

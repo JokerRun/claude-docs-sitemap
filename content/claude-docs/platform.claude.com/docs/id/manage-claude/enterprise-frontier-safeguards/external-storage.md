@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: d567068fc4360a62c580ccf519afda0fd1d13c150aef1cafa1065c7c86db50b9
+fetched_at: 2026-12-13T02:16:31.977630Z
+sha256: c13bf44faf271b50039d998936ee0b10ee8eb3a35104cf30fb5e07c9711168ec
 ---
 
 ---
@@ -1187,9 +1187,7 @@ Penyiapan terdiri dari tiga bagian:
 
 Pastikan Anda memiliki hal-hal berikut:
 
-* **[Akses ke Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console).**
-
-  <Where cloud="claude" label="Claude Platform">Jika organisasi Anda memilikinya, halaman [Programs](https://platform.claude.com/settings/programs) di Claude Console menampilkannya dengan tombol **Configure**.</Where>
+* **[Akses ke Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console).** <Where cloud="claude" label="Claude Platform">Jika organisasi Anda memilikinya, halaman [Programs](https://platform.claude.com/settings/programs) di Claude Console menampilkannya dengan tombol **Configure**.</Where>
 * **Cara untuk menghubungkan bucket Anda.** Di Claude Platform, pastikan Anda dapat memilih **Google Cloud Storage** di bawah **Connect storage**. **Connect storage** ada di halaman [Retensi data](https://platform.claude.com/data-controls/retention) di Claude Console, dengan **Organisasi** dipilih di bagian atas. Jika Anda tidak dapat memilih **Google Cloud Storage**, hubungi tim akun Anthropic Anda sebelum Anda memulai bagian 1.
 * **Organization Admin** di Claude Console, yang mendapatkan file penyiapan dan menghubungkan bucket Anda. <Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">Di Claude Models on Google Cloud (Anthropic managed), itu adalah seseorang dengan [`roles/claude.admin`](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console) pada proyek Google Cloud yang organisasinya akan menggunakan bucket ini.</Where>
 * **Proyek Google Cloud** tempat tidak ada otomatisasi yang menghapus peran kustom, pemberian izin, atau bucket.

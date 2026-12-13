@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/increase-consistency
-fetched_at: 2026-11-06T02:14:07.030986Z
-sha256: 8813c4514d63744074541281948d48cfdb7cc37e35596361a1fdc9542c9674a0
+fetched_at: 2026-12-13T02:16:31.977630Z
+sha256: 6aca0b7265e73d11d6cbdcd39e479193715e58d33018b81f23a566e0fed97091
 ---
 
 ---
@@ -65,15 +65,7 @@ Definisikan secara tepat format output yang Anda inginkan menggunakan JSON, XML,
 ## Prefill respons Claude
 
 <Note>
-  Prefilling tidak didukung pada model Claude 4.6 dan yang lebih baru serta 
-
-  [Claude Mythos Preview](https://anthropic.com/glasswing)
-
-  . Sebagai gantinya, gunakan 
-
-  [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs)
-
-   pada model yang mendukungnya, atau instruksi prompt sistem.
+  Prefilling tidak didukung pada model Claude 4.6 dan yang lebih baru serta [Claude Mythos Preview](https://anthropic.com/glasswing). Sebagai gantinya, gunakan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) pada model yang mendukungnya, atau instruksi prompt sistem.
 </Note>
 
 Lakukan prefill pada giliran `Assistant` dengan format yang Anda inginkan. Trik ini melewati pembukaan ramah Claude dan menerapkan struktur Anda.

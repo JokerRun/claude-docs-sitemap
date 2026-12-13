@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: ecc76b81a6e9bea5d3b9996cfe50f24c855e068f8f36a5744bdc0977d9657961
+fetched_at: 2026-12-13T02:16:31.977630Z
+sha256: 191ca4109081b436e16cd1394ce917f0664176ce8664c89d37dfd98d011dcbb3
 ---
 
 ---
@@ -623,27 +623,7 @@ To stop the SDK from sending these headers, for example when your HTTP client in
     ```
 
     <Warning>
-      Set 
-
-      `propagation: false`
-
-       if you use 
-
-      `@opentelemetry/instrumentation-undici`
-
-      , which 
-
-      `@opentelemetry/auto-instrumentations-node`
-
-       includes. Otherwise, an 
-
-      [undici instrumentation bug](https://github.com/open-telemetry/opentelemetry-js-contrib/issues/3711)
-
-       adds a second 
-
-      `traceparent`
-
-       header to each request, which makes the trace context invalid.
+      Set `propagation: false` if you use `@opentelemetry/instrumentation-undici`, which `@opentelemetry/auto-instrumentations-node` includes. Otherwise, an [undici instrumentation bug](https://github.com/open-telemetry/opentelemetry-js-contrib/issues/3711) adds a second `traceparent` header to each request, which makes the trace context invalid.
     </Warning>
   </CodeGroupItem>
 

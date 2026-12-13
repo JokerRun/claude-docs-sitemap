@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/quickstart
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 5630cf7352c32f4e3a53275f7678cc90a4f30d261c3a1b6f19f790b9ce7f1280
+fetched_at: 2026-12-13T02:16:31.977630Z
+sha256: cbe61d207a58d7bddf2478367466d6088e1ccb7f6bb2392e2316df4b58c996d8
 ---
 
 ---
@@ -834,15 +834,7 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
     </CodeGroup>
 
     <Tip>
-      This quickstart uses a cloud environment. To decide whether to run tools on your own infrastructure with a 
-
-      [self-hosted sandbox](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes)
-
-       instead, see 
-
-      [Choosing an agent environment](https://platform.claude.com/docs/en/managed-agents/choosing-an-environment)
-
-      .
+      This quickstart uses a cloud environment. To decide whether to run tools on your own infrastructure with a [self-hosted sandbox](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes) instead, see [Choosing an agent environment](https://platform.claude.com/docs/en/managed-agents/choosing-an-environment).
     </Tip>
   </Step>
 

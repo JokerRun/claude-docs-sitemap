@@ -1662,22 +1662,22 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation",
     "local_path": "content/claude-docs/platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation.md",
-    "fetched_at": "2026-11-12T02:13:38.637181Z",
-    "sha256": "648df350eb2eede1448515b35583172f95a6b7e3175d2bd0850f48a315f46f20"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "c7d4c53e4852432686bb79c688884f6defc74ead1bc1c176c72bbac184fba21f"
   },
   {
     "source": "platform",
     "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat",
     "local_path": "content/claude-docs/platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
-    "fetched_at": "2026-10-28T02:15:32.412922Z",
-    "sha256": "34c194c4f528bfb9d3fdeb09593b2bac6a7cd492813a44cfce42c605f11405ce"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "32acdf6dbf5143a795ab01c92cc36ed5f42e3bd475f5ad302b0e837ec7f42e0d"
   },
   {
     "source": "platform",
     "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization",
     "local_path": "content/claude-docs/platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization.md",
-    "fetched_at": "2026-11-12T02:13:38.637181Z",
-    "sha256": "7251b05d23d1b7b1525809b2913999ac2f71cd540a9b099c1e73bc97fb1cc0af"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "079ed709df7dd71f3d3964a9039b7eb829b06a47a426b467bee578aff2e6fd68"
   },
   {
     "source": "platform",
@@ -2005,8 +2005,8 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner",
     "local_path": "content/claude-docs/platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner.md",
-    "fetched_at": "2026-12-12T02:15:17.858909Z",
-    "sha256": "fd5095e7d9ed88d4a9d00530ffbdac095e861895db71b286c2b54d0188f8ebd4"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "3a17701a4dde978f3130d65439e3c3042ee516945530f93fb628158e71194bea"
   },
   {
     "source": "platform",
@@ -7234,8 +7234,8 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
     "local_path": "content/claude-docs/platform.claude.com/docs/en/build-with-claude/effort.md",
-    "fetched_at": "2026-12-10T02:17:19.859867Z",
-    "sha256": "2e036d09b812e55b1c391e08d1fefd58736ebed1c08412ccc008c1e2123702b4"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "9ed9f5e001cc50dedc40a21eef493de158c7b024f15652963761ba73249ecffb"
   },
   {
     "source": "platform",
@@ -7850,8 +7850,8 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise",
     "local_path": "content/claude-docs/platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise.md",
-    "fetched_at": "2026-12-11T02:15:53.901275Z",
-    "sha256": "a4e5793469b93601e76bc8dc1093137cbe7e7673c14e9200fae1780f910a8305"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "751b2bd819108a0eba3e8989bd35c5e4feb5f2f3d0f2ef2d4dc67145160b7c6f"
   },
   {
     "source": "platform",
@@ -8053,8 +8053,8 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage",
     "local_path": "content/claude-docs/platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage.md",
-    "fetched_at": "2026-12-10T02:17:19.859867Z",
-    "sha256": "42eb1034d50a7f979e68ae82d3c7c30c6ce232adac6fb1a993dd1a60578a6aa6"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "058b04c3423231d067b71362874f17cb0029f36feac1b4ade638ce61f31e5bbc"
   },
   {
     "source": "platform",
@@ -8263,22 +8263,22 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/en/manage-claude/opentelemetry",
     "local_path": "content/claude-docs/platform.claude.com/docs/en/manage-claude/opentelemetry.md",
-    "fetched_at": "2026-12-11T02:15:53.901275Z",
-    "sha256": "b634e70fde54d89ef8abc83a71c93020fcc9f75d60ba2f7bc4bee434e5fce1c5"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "afd791b6ff3550a5f046070a49d116a6f197dbe4e3f54597bc083f9ceea2995c"
   },
   {
     "source": "platform",
     "url": "https://platform.claude.com/docs/en/manage-claude/opentelemetry/api",
     "local_path": "content/claude-docs/platform.claude.com/docs/en/manage-claude/opentelemetry/api.md",
-    "fetched_at": "2026-12-12T02:15:17.858909Z",
-    "sha256": "d489767ef478a1fb186af658bc7f22164da684d96de40de5dc45dd76895a48d8"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "22bd2edd8747b9079c0e8f213acd7b6d45a7ebc502749fdb30a74d02fb1ebcf2"
   },
   {
     "source": "platform",
     "url": "https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk",
     "local_path": "content/claude-docs/platform.claude.com/docs/en/manage-claude/opentelemetry/sdk.md",
-    "fetched_at": "2026-12-11T02:15:53.901275Z",
-    "sha256": "ecc76b81a6e9bea5d3b9996cfe50f24c855e068f8f36a5744bdc0977d9657961"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "191ca4109081b436e16cd1394ce917f0664176ce8664c89d37dfd98d011dcbb3"
   },
   {
     "source": "platform",
@@ -8711,8 +8711,8 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/en/managed-agents/quickstart",
     "local_path": "content/claude-docs/platform.claude.com/docs/en/managed-agents/quickstart.md",
-    "fetched_at": "2026-12-11T02:15:53.901275Z",
-    "sha256": "5630cf7352c32f4e3a53275f7678cc90a4f30d261c3a1b6f19f790b9ce7f1280"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "cbe61d207a58d7bddf2478367466d6088e1ccb7f6bb2392e2316df4b58c996d8"
   },
   {
     "source": "platform",
@@ -9439,15 +9439,15 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
     "local_path": "content/claude-docs/platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency.md",
-    "fetched_at": "2026-10-28T02:15:32.412922Z",
-    "sha256": "b7dbb60aa4ca4a63e18da36403d6a626de8204d664a63092707ccc6ab23afd3f"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "d0eb2f0c41099d43f56171bf2e6bdbf093a7af9e70a77b16044a5d4742bfea33"
   },
   {
     "source": "platform",
     "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
     "local_path": "content/claude-docs/platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md",
-    "fetched_at": "2026-10-30T02:15:26.914079Z",
-    "sha256": "6cc36ea7cd1429c61fae7b5fc922ef2b0a5da82f1ce631f04b806c7c4c6e596e"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "d1d5bee520b8b2437e3603cb9d86f3d03f96c76f716515d35f17c12992e54464"
   },
   {
     "source": "platform",
@@ -9460,8 +9460,8 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
     "local_path": "content/claude-docs/platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency.md",
-    "fetched_at": "2026-11-20T02:13:34.557439Z",
-    "sha256": "05881ed07d41fdd829476a9dae5259d6ba848028f8013a1747c199fd5e4c613f"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "7a84b88627c0cb30f6a162b47761ccfe4701ef3cba3c3f3a6fc691d8c38dbc70"
   },
   {
     "source": "platform",
@@ -9544,22 +9544,22 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/id/about-claude/use-case-guides/content-moderation",
     "local_path": "content/claude-docs/platform.claude.com/docs/id/about-claude/use-case-guides/content-moderation.md",
-    "fetched_at": "2026-11-12T02:13:38.637181Z",
-    "sha256": "8794004f5299ab8cd9b8f857a0103620731aa47dcedbe6371536de9c2757ac81"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "7f6a83237b9cf5972ddb28cddb9232572c244a727a12807f1c454517c4f7cc2f"
   },
   {
     "source": "platform",
     "url": "https://platform.claude.com/docs/id/about-claude/use-case-guides/customer-support-chat",
     "local_path": "content/claude-docs/platform.claude.com/docs/id/about-claude/use-case-guides/customer-support-chat.md",
-    "fetched_at": "2026-11-06T02:14:07.030986Z",
-    "sha256": "a449b03e76c9ca0f7f82748c8ccb5bc7f4b01c31c4953cc9a9a64a9afc0f683c"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "9f41bc2360f2333320b21e6e58c053bd0601486e25ddb4f07f90ec16312cf534"
   },
   {
     "source": "platform",
     "url": "https://platform.claude.com/docs/id/about-claude/use-case-guides/legal-summarization",
     "local_path": "content/claude-docs/platform.claude.com/docs/id/about-claude/use-case-guides/legal-summarization.md",
-    "fetched_at": "2026-11-12T02:13:38.637181Z",
-    "sha256": "c93827c0b65eea5c36c2cb4dae8e1ad9994cf9dc1b4f4548e51eaad223c62026"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "8659f3bd0e17874f56fb891aab325e465c9764fa2069a02cb5adb2960fec95b8"
   },
   {
     "source": "platform",
@@ -9712,8 +9712,8 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools",
     "local_path": "content/claude-docs/platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools.md",
-    "fetched_at": "2026-12-10T02:17:19.859867Z",
-    "sha256": "14fae9c91beab3a02072c81a3fa806a334f1c357deb20de6429368360f79116b"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "8ee5f0161f4e33f6756052880acaae6d30f21620046b0a99be189d5ba663d0bd"
   },
   {
     "source": "platform",
@@ -9887,8 +9887,8 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner",
     "local_path": "content/claude-docs/platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner.md",
-    "fetched_at": "2026-12-12T02:15:17.858909Z",
-    "sha256": "a5964dfaf7b77384bb2262e963683f2a0070eba416dcdf83104b633be463880e"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "99dd06a13eda5d8cecfe3fc557b82bd3c1b6d2490d25c4d08c8abf850642c818"
   },
   {
     "source": "platform",
@@ -10153,8 +10153,8 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/id/build-with-claude/effort",
     "local_path": "content/claude-docs/platform.claude.com/docs/id/build-with-claude/effort.md",
-    "fetched_at": "2026-12-10T02:17:19.859867Z",
-    "sha256": "4dd58d3d02864f70e7572517f6530eeddaf57eaa8d38a60f661ac4c5a6522433"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "4ded456c5f885c7b309396e24352938cc05231617054c757a9b6d13ab025b164"
   },
   {
     "source": "platform",
@@ -10769,8 +10769,8 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise",
     "local_path": "content/claude-docs/platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise.md",
-    "fetched_at": "2026-12-11T02:15:53.901275Z",
-    "sha256": "86fb8a9e0758e3d37484d7b9498df96b546dda21f13136827c833069e9942c34"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "0c77664af4b14f9934a5b045c3dbe59dd5d9ca7698c6df33e06a138850c14387"
   },
   {
     "source": "platform",
@@ -10972,8 +10972,8 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage",
     "local_path": "content/claude-docs/platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage.md",
-    "fetched_at": "2026-12-10T02:17:19.859867Z",
-    "sha256": "d567068fc4360a62c580ccf519afda0fd1d13c150aef1cafa1065c7c86db50b9"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "c13bf44faf271b50039d998936ee0b10ee8eb3a35104cf30fb5e07c9711168ec"
   },
   {
     "source": "platform",
@@ -11182,22 +11182,22 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/id/manage-claude/opentelemetry",
     "local_path": "content/claude-docs/platform.claude.com/docs/id/manage-claude/opentelemetry.md",
-    "fetched_at": "2026-12-11T02:15:53.901275Z",
-    "sha256": "1b9cf0ed7f3cb240739e38e5395717dc5235fc7360908056620a5ab7e83b7782"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "74516714df1f7de0e4a1419689ba9db7b482ac8f8355271814860b06847aad90"
   },
   {
     "source": "platform",
     "url": "https://platform.claude.com/docs/id/manage-claude/opentelemetry/api",
     "local_path": "content/claude-docs/platform.claude.com/docs/id/manage-claude/opentelemetry/api.md",
-    "fetched_at": "2026-12-12T02:15:17.858909Z",
-    "sha256": "7b322d3d736a2eaa8d1c958cf1232012d46cda5869e30e510541eb84c27619d4"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "5cf53f2073626a262452040372e18c56bc093ad7690d0fbfa1f3668524d19536"
   },
   {
     "source": "platform",
     "url": "https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk",
     "local_path": "content/claude-docs/platform.claude.com/docs/id/manage-claude/opentelemetry/sdk.md",
-    "fetched_at": "2026-12-11T02:15:53.901275Z",
-    "sha256": "ae7581a903ebbada7c748e0cb5e5f85a7f47421f4352294712dcbc5b56d344b7"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "5354eccda2dddb9961e4423d358a2d9895dcd53b24a2ffb957311b4ea3d77cd3"
   },
   {
     "source": "platform",
@@ -11630,8 +11630,8 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/id/managed-agents/quickstart",
     "local_path": "content/claude-docs/platform.claude.com/docs/id/managed-agents/quickstart.md",
-    "fetched_at": "2026-12-11T02:15:53.901275Z",
-    "sha256": "0d7fb50e486d64fcd56c5a84177989ba26806ec58b3f28b258a72bdd00914122"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "5d7c42ef962cccd225de68ed4e69a37f9b58bd5469bd423c5922239795c91fe7"
   },
   {
     "source": "platform",
@@ -12358,15 +12358,15 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/increase-consistency",
     "local_path": "content/claude-docs/platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/increase-consistency.md",
-    "fetched_at": "2026-11-06T02:14:07.030986Z",
-    "sha256": "8813c4514d63744074541281948d48cfdb7cc37e35596361a1fdc9542c9674a0"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "6aca0b7265e73d11d6cbdcd39e479193715e58d33018b81f23a566e0fed97091"
   },
   {
     "source": "platform",
     "url": "https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
     "local_path": "content/claude-docs/platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md",
-    "fetched_at": "2026-11-06T02:14:07.030986Z",
-    "sha256": "f7b3c8e166a82706b82ce6947e012f90878aef20a5d6aa1831d2669fe5dba339"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "55c38f8f7e0a383c2e19cf1d1b26a0b84807b9360291a68c388b1845ee875cf7"
   },
   {
     "source": "platform",
@@ -12379,8 +12379,8 @@
     "source": "platform",
     "url": "https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/reduce-latency",
     "local_path": "content/claude-docs/platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/reduce-latency.md",
-    "fetched_at": "2026-11-20T02:13:34.557439Z",
-    "sha256": "7c136e17f93bc5ee2eb447e3478db24158ca1b3a2ed010a4ccda28396a5019e2"
+    "fetched_at": "2026-12-13T02:16:31.977630Z",
+    "sha256": "e399719867ba55822ac47c0777ba780bd0a0a27e94bae36c55573aa9f8ed64ff"
   },
   {
     "source": "platform",

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/quickstart
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 0d7fb50e486d64fcd56c5a84177989ba26806ec58b3f28b258a72bdd00914122
+fetched_at: 2026-12-13T02:16:31.977630Z
+sha256: 5d7c42ef962cccd225de68ed4e69a37f9b58bd5469bd423c5922239795c91fe7
 ---
 
 ---
@@ -834,15 +834,7 @@ Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL
     </CodeGroup>
 
     <Tip>
-      Quickstart ini menggunakan lingkungan cloud. Untuk memutuskan apakah akan menjalankan alat di infrastruktur Anda sendiri dengan 
-
-      [sandbox yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes)
-
-       sebagai gantinya, lihat 
-
-      [Memilih lingkungan agen](https://platform.claude.com/docs/id/managed-agents/choosing-an-environment)
-
-      .
+      Quickstart ini menggunakan lingkungan cloud. Untuk memutuskan apakah akan menjalankan alat di infrastruktur Anda sendiri dengan [sandbox yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes) sebagai gantinya, lihat [Memilih lingkungan agen](https://platform.claude.com/docs/id/managed-agents/choosing-an-environment).
     </Tip>
   </Step>
 

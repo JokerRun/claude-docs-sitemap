@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 86fb8a9e0758e3d37484d7b9498df96b546dda21f13136827c833069e9942c34
+fetched_at: 2026-12-13T02:16:31.977630Z
+sha256: 0c77664af4b14f9934a5b045c3dbe59dd5d9ca7698c6df33e06a138850c14387
 ---
 
 ---
@@ -58,8 +58,26 @@ Fitur yang menyimpan data ini tetap tersedia, tetapi data tersebut tidak dienkri
 | Data | Detail |
 | ----- | ----- |
 | Data yang sudah ada sebelum penyiapan kunci | Ditulis sebelum [kunci Anda mulai berlaku](https://platform.claude.com/docs/id/manage-claude/cmek-how-it-works#when-your-key-takes-effect). |
+| Indeks pencarian dari sebelum penyiapan kunci | Konten yang diindeks sebelum kunci Anda mulai berlaku tetap berada di bawah kunci Anthropic hingga konten tersebut diperbarui atau dihapus. Mencabut kunci Anda tidak menguncinya. Lihat [Pencarian dan kunci Anda](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise#search-and-your-key). |
 | Aplikasi Claude Design mandiri (sedang dihentikan) | Aplikasi Claude Design mandiri di claude.ai/design tidak didukung dengan CMEK, dan datanya mungkin tidak dienkripsi dengan kunci Anda. Aplikasi mandiri ini akan ditutup. Konten Claude Design dalam percakapan dan tab **Artefak** dienkripsi dengan kunci Anda, sebagaimana tercantum di [Dienkripsi dengan kunci Anda](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-your-key). |
 | Preferensi pribadi dan Instruksi global Cowork | **Instruksi global** Cowork dan bagian **Instruksi untuk Claude** di [Preferensi pribadi](https://claude.ai/new#settings/account). Keduanya diatur di tingkat akun dan dibagikan ke semua organisasi milik seorang pengguna. |
 | Data akun untuk pengguna di organisasi Anda | Mencakup nama, alamat email, foto profil, dan nama perangkat. |
 | Catatan yang dipreservasi | Anthropic dapat mempreservasi catatan tertentu [dalam tiga kasus sempit](https://platform.claude.com/docs/id/manage-claude/cmek-data-retention#limited-preservation-outside-your-key). |
+| Kata kunci pencarian di URL permintaan | [Beberapa pencarian](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise#search-and-your-key) mengirimkan kata kunci yang diketik di URL permintaan, sehingga kata kunci tersebut mungkin tercatat di log di luar kunci Anda. |
 | Telemetri Claude Code | Saat Claude Code terhubung melalui gateway atau proxy LLM (`ANTHROPIC_BASE_URL` kustom), CMEK tidak berlaku untuk telemetri operasional Claude Code. Untuk menonaktifkan telemetri ini, atur variabel lingkungan `DISABLE_TELEMETRY` ke `1`, sebagaimana dijelaskan di bagian [Layanan telemetri](https://code.claude.com/docs/id/data-usage#telemetry-services) dalam dokumentasi Claude Code. |
+
+### Pencarian dan kunci Anda
+
+Kunci Anda mulai berlaku hingga satu hari setelah Anda menambahkannya. Chat dan file proyek yang ditambahkan atau diperbarui setelah itu diindeks dengan kunci Anda.
+
+Konten berikut mungkin tidak muncul di hasil pencarian hingga konten tersebut diperbarui berikutnya:
+
+* Konten yang ditambahkan pada hari Anda menambahkan kunci.
+* Konten yang ditambahkan antara penyiapan kunci dan 10 Desember 2026, jika Anda menambahkan kunci sebelum tanggal tersebut.
+
+Sesi Cowork di cloud, termasuk eksekusi tugas terjadwal di cloud, tidak diindeks, sehingga pencarian hanya mencocokkan judulnya.
+
+Pencarian yang mengirimkan kata kunci yang diketik di URL permintaan mencakup:
+
+* Kotak pencarian yang mencari item seperti proyek, artifact, atau anggota berdasarkan nama, di web dan di aplikasi. Panel pencarian di menu samping aplikasi seluler adalah salah satunya.
+* Pencarian chat di Claude for iOS sebelum versi 1.260916 dan Claude for Android sebelum versi 1.261123. Perbarui aplikasi tersebut agar kata kunci pencarian chat tidak dimasukkan ke URL.

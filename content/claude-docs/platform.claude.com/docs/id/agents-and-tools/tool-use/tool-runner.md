@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: a5964dfaf7b77384bb2262e963683f2a0070eba416dcdf83104b633be463880e
+fetched_at: 2026-12-13T02:16:31.977630Z
+sha256: 99dd06a13eda5d8cecfe3fc557b82bd3c1b6d2490d25c4d08c8abf850642c818
 ---
 
 ---
@@ -1195,11 +1195,7 @@ Secara default, tool runner meneruskan error alat kembali ke Claude, yang kemudi
     ```
 
     <Note>
-      Panggil 
-
-      `runner.generate_tool_call_response()`
-
-       di dalam loop untuk mendapatkan hasil alat dan memeriksanya untuk error sebelum runner mengirimkannya ke Claude.
+      Panggil `runner.generate_tool_call_response()` di dalam loop untuk mendapatkan hasil alat dan memeriksanya untuk error sebelum runner mengirimkannya ke Claude.
     </Note>
   </Tab>
 
@@ -1236,11 +1232,7 @@ Secara default, tool runner meneruskan error alat kembali ke Claude, yang kemudi
     ```
 
     <Note>
-      Panggil 
-
-      `runner.generateToolResponse()`
-
-       di dalam loop untuk mendapatkan hasil alat dan memeriksanya untuk error sebelum runner mengirimkannya ke Claude.
+      Panggil `runner.generateToolResponse()` di dalam loop untuk mendapatkan hasil alat dan memeriksanya untuk error sebelum runner mengirimkannya ke Claude.
     </Note>
   </Tab>
 
@@ -1347,15 +1339,7 @@ Secara default, tool runner meneruskan error alat kembali ke Claude, yang kemudi
     ```
 
     <Note>
-      Tool runner Ruby tidak memiliki hook yang mengembalikan hasil alat. Setelah 
-
-      `runner.next_message`
-
-       kembali, hasil alat tersebut merupakan entri terakhir di 
-
-      `runner.params[:messages]`
-
-      , jadi periksa di sana sebelum permintaan berikutnya mengirimkannya ke Claude.
+      Tool runner Ruby tidak memiliki hook yang mengembalikan hasil alat. Setelah `runner.next_message` kembali, hasil alat tersebut merupakan entri terakhir di `runner.params[:messages]`, jadi periksa di sana sebelum permintaan berikutnya mengirimkannya ke Claude.
     </Note>
   </Tab>
 </Tabs>
@@ -1399,15 +1383,7 @@ Anda dapat memodifikasi hasil alat sebelum dikirim kembali ke Claude. Ini bergun
     ```
 
     <Note>
-      Panggil 
-
-      `runner.generate_tool_call_response()`
-
-       untuk mendapatkan hasil alat, modifikasi hasil tersebut, lalu teruskan ke 
-
-      `runner.append_messages()`
-
-       agar runner tidak menambahkan hasil aslinya.
+      Panggil `runner.generate_tool_call_response()` untuk mendapatkan hasil alat, modifikasi hasil tersebut, lalu teruskan ke `runner.append_messages()` agar runner tidak menambahkan hasil aslinya.
     </Note>
   </Tab>
 
@@ -1444,11 +1420,7 @@ Anda dapat memodifikasi hasil alat sebelum dikirim kembali ke Claude. Ini bergun
     ```
 
     <Note>
-      Panggil 
-
-      `runner.generateToolResponse()`
-
-       untuk mendapatkan hasil alat, lalu modifikasi secara langsung. Runner menambahkan hasil yang telah dimodifikasi untuk Anda.
+      Panggil `runner.generateToolResponse()` untuk mendapatkan hasil alat, lalu modifikasi secara langsung. Runner menambahkan hasil yang telah dimodifikasi untuk Anda.
     </Note>
   </Tab>
 
@@ -1620,15 +1592,7 @@ Anda dapat memodifikasi hasil alat sebelum dikirim kembali ke Claude. Ini bergun
     ```
 
     <Note>
-      Tool runner Ruby tidak memiliki hook yang mengembalikan hasil alat. Setelah 
-
-      `runner.next_message`
-
-       kembali, hasil alat tersebut merupakan entri terakhir di 
-
-      `runner.params[:messages]`
-
-      , jadi modifikasi di sana sebelum permintaan berikutnya mengirimkannya ke Claude.
+      Tool runner Ruby tidak memiliki hook yang mengembalikan hasil alat. Setelah `runner.next_message` kembali, hasil alat tersebut merupakan entri terakhir di `runner.params[:messages]`, jadi modifikasi di sana sebelum permintaan berikutnya mengirimkannya ke Claude.
     </Note>
   </Tab>
 </Tabs>

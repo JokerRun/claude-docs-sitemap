@@ -1,14 +1,14 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry/api
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 7b322d3d736a2eaa8d1c958cf1232012d46cda5869e30e510541eb84c27619d4
+fetched_at: 2026-12-13T02:16:31.977630Z
+sha256: 5cf53f2073626a262452040372e18c56bc093ad7690d0fbfa1f3668524d19536
 ---
 
 ---
 title: Menyiapkan OpenTelemetry dengan Claude API
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry/api
-description: Tambahkan tujuan di Claude Console untuk mengirim trace OpenTelemetry dari permintaan Messages API dan sesi Managed Agents Anda ke platform observabilitas Anda.
+description: Tambahkan tujuan untuk mengirim trace OpenTelemetry dari permintaan Messages API dan sesi Managed Agents Anda ke platform observabilitas Anda.
 featureMetadata:
   topic:
     title: OpenTelemetry
@@ -43,13 +43,15 @@ featureMetadata:
 
 Dengan OpenTelemetry, Claude API dapat memancarkan *Span* (rentang) untuk setiap permintaan model dan setiap penggunaan alat yang dijalankannya. Anda dapat melihat span ini di platform observabilitas Anda tanpa mengubah kode Anda.
 
-API memancarkan span untuk permintaan Messages API dan sesi Managed Agents Anda. Untuk menerimanya, tambahkan *destination* (tujuan) di Claude Console. Tujuan memberi tahu API endpoint OTLP dari platform observabilitas Anda dan cara melakukan autentikasi dengannya.
+API memancarkan span untuk permintaan Messages API dan sesi Managed Agents Anda. Untuk menerimanya, tambahkan *destination* (tujuan). Tujuan memberi tahu API endpoint OTLP dari platform observabilitas Anda dan cara melakukan autentikasi dengannya.
 
 ## Yang Anda butuhkan
 
-* **Peran admin** di organisasi Claude Console, untuk menambahkan dan mengubah tujuan. Dengan peran developer, Anda dapat melihatnya. Jika organisasi Anda berada di Claude Platform on AWS, masuk ke Console melalui AWS Console, seperti yang dijelaskan di [Masuk](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#signing-in).
-* **Endpoint OTLP/HTTP** yang menerima encoding protobuf di URL HTTPS pada port 443. Jika Anda menjalankan [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) sendiri, receiver OTLP/HTTP-nya mendengarkan pada port 4318 secara default. Konfigurasikan receiver untuk menerima HTTPS pada port 443, atau tempatkan load balancer atau reverse proxy di depan Collector.
+* **Peran admin** di organisasi Claude Console, untuk menambahkan dan mengubah tujuan. Dengan peran developer, Anda dapat melihatnya.
+* **Endpoint OTLP/HTTP** yang menerima encoding protobuf di URL HTTPS pada port 443. Receiver OTLP/HTTP dari [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) mendengarkan pada port 4318 secara default. Atur receiver tersebut untuk menerima HTTPS pada port 443, atau tempatkan load balancer atau reverse proxy di depannya.
 * **Kredensial untuk endpoint**, seperti kunci API.
+
+Di Claude Platform on AWS, masuk ke Console melalui AWS Console, seperti yang dijelaskan di [Masuk](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#signing-in).
 
 ## 1. Tambahkan tujuan
 
@@ -80,9 +82,10 @@ API memancarkan span untuk permintaan Messages API dan sesi Managed Agents Anda.
 
 ### Admin API dan CLI
 
-Anda juga dapat menambahkan tujuan melalui [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api) sebagai pengganti Console. Masuk ke CLI sebagai admin, atau gunakan [token `org:admin`](https://platform.claude.com/docs/id/manage-claude/wif-admin-api#workload-ci-and-automation) untuk akun layanan dengan peran admin. Kunci API dari Claude Console, termasuk kunci Admin API, hanya dapat melihat dan menguji tujuan. Biarkan `ANTHROPIC_API_KEY` tidak diatur, karena SDK dan CLI mengirimkannya sebagai pengganti sesi masuk atau token Anda.
+Untuk menambahkan tujuan dengan [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api), gunakan kredensial admin untuk platform Anda:
 
-Di Claude Platform on AWS, kirim permintaan ke `https://aws-external-anthropic.{region}.api.aws` sebagai gantinya, ditandatangani dengan kredensial AWS Anda seperti di [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests). Di sana, [kebijakan IAM](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions) Anda menentukan siapa yang dapat mengelola tujuan. Sebuah permintaan hanya dapat menyertakan workspace dari akun AWS Anda di Region tersebut.
+* **Claude API:** Masuk ke CLI sebagai admin, atau gunakan [token `org:admin`](https://platform.claude.com/docs/id/manage-claude/wif-admin-api#workload-ci-and-automation) untuk akun layanan dengan peran admin. Kunci API dari Claude Console, termasuk kunci Admin API, hanya dapat melihat dan menguji tujuan.
+* **Claude Platform on AWS:** Tandatangani permintaan dengan kredensial AWS Anda dan kirimkan ke `https://aws-external-anthropic.{region}.api.aws`, seperti di [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests). [Kebijakan IAM](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions) Anda menentukan siapa yang dapat mengelola tujuan.
 
 <CodeGroup>
   ```bash cURL
@@ -268,7 +271,7 @@ Di Claude Platform on AWS, kirim permintaan ke `https://aws-external-anthropic.{
   </CodeGroupItem>
 </CodeGroup>
 
-Permintaan create menerima pengaturan Console kecuali **Penyedia**, jadi masukkan sendiri URL endpoint dan header platform observabilitas Anda. Atur `traces.max_content_bytes` (csharp, go: `Traces.MaxContentBytes`; java, php: `traces.maxContentBytes`), dalam byte, agar sesuai dengan yang diterima platform observabilitas Anda (lihat [Batas konten](https://platform.claude.com/docs/id/manage-claude/opentelemetry#content-limits)). Untuk mencantumkan, mengubah, atau menghapus tujuan, atau untuk menambahkan atau menghapus satu workspace, gunakan metode lain dari [API tujuan telemetri](https://platform.claude.com/docs/id/api/beta/organization/telemetry_destinations).
+Dalam permintaan, masukkan URL endpoint dan header platform observabilitas Anda, dan atur `traces.max_content_bytes` (csharp, go: `Traces.MaxContentBytes`; java, php: `traces.maxContentBytes`) ke ukuran dalam byte yang diterima platform observabilitas Anda (lihat [Batas konten](https://platform.claude.com/docs/id/manage-claude/opentelemetry#content-limits)). Untuk mencantumkan, menguji, mengubah, atau menghapus tujuan, atau untuk menambahkan atau menghapus satu workspace, gunakan metode lain dari [API tujuan telemetri](https://platform.claude.com/docs/id/api/beta/organization/telemetry_destinations).
 
 ## 2. Pilih workspace untuk tujuan
 
@@ -280,7 +283,7 @@ Tujuan menerima span dari workspace yang dicakupnya. Pilih workspace tersebut sa
 
 Untuk **Yang dipilih** atau **Semua kecuali**, pilih workspace di kotak pencarian yang muncul di bawah opsi. Untuk mengubah workspace suatu tujuan nanti, klik tujuan tersebut di [halaman pengaturan OpenTelemetry](https://platform.claude.com/settings/opentelemetry) di Console saat filter **Ruang kerja** menampilkan **Semua**, ubah bagian **Ruang kerja**-nya, lalu klik **Simpan**.
 
-Jika Anda memiliki peran developer di organisasi dan peran Admin Ruang Kerja di sebuah workspace, Anda dapat menambahkan workspace tersebut ke tujuan **Yang dipilih** atau menghapusnya dari tujuan itu. Atur filter **Ruang kerja** ke workspace tersebut, lalu buka menu **Tindakan lainnya** di baris tujuan. Di Claude Platform on AWS, Console tidak memiliki peran Admin Ruang Kerja. Di sana, [kebijakan IAM](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions) Anda yang menentukan siapa yang dapat menambahkan workspace ke tujuan atau menghapusnya dari tujuan itu.
+Jika Anda memiliki peran developer di organisasi dan peran Admin Ruang Kerja di sebuah workspace, Anda dapat menambahkan workspace tersebut ke tujuan **Yang dipilih** atau menghapusnya dari tujuan itu. Atur filter **Ruang kerja** ke workspace tersebut, lalu buka menu **Tindakan lainnya** di baris tujuan. Di Claude Platform on AWS, Console tidak memiliki peran Admin Ruang Kerja. Di sana, [kebijakan IAM](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions) Anda yang menentukan siapa yang dapat menambahkan workspace ke tujuan atau menghapusnya dari tujuan itu. Permintaan Admin API di Claude Platform on AWS hanya dapat menyertakan workspace dari akun AWS Anda di region tujuan permintaan tersebut.
 
 API mengirimkan span ke setiap tujuan aktif yang mencakup [workspace tempat permintaan atau sesi berjalan](https://platform.claude.com/docs/id/manage-claude/workspaces#api-keys-and-resource-scoping).
 
@@ -742,6 +745,7 @@ Span memiliki kelayakan “zero data retention” (retensi data nol), atau ZDR, 
 | Masalah | Yang perlu diperiksa |
 | ----- | ----- |
 | Tidak ada span API | Workspace memerlukan tujuan aktif yang mencakupnya. Lihat [Pilih workspace untuk tujuan](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination). Setelah tujuan mulai mencakup workspace, span dari workspace tersebut dapat memerlukan waktu hingga satu menit untuk tiba. API tidak memancarkan span untuk permintaan yang header `traceparent`-nya memiliki flag sampled dalam keadaan nonaktif, atau untuk permintaan ke [endpoint yang kompatibel dengan OpenAI](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk). |
+| Di Claude API, API menolak permintaan untuk menambahkan atau mengubah tujuan | Biarkan `ANTHROPIC_API_KEY` tidak diatur, karena SDK dan CLI mengirimkannya sebagai pengganti sesi masuk atau token Anda. |
 | Kolom **Pengiriman** menampilkan **Gagal** | Arahkan pointer ke atasnya untuk melihat error terakhir. Untuk menemukan kemungkinan penyebabnya, lihat [Error pengiriman](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#delivery-errors). |
 | Kolom **Pengiriman** menampilkan **Dinonaktifkan** | Arahkan pointer ke atasnya untuk melihat alasannya. Untuk alasan-alasannya, lihat [kapan API menonaktifkan tujuan](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#delivery-and-health). |
 | Span tidak memiliki prompt atau respons, tetapi tujuan diatur ke **Konten lengkap** | Organisasi Anda mungkin memiliki pembatasan penanganan data HIPAA, FERPA, atau K-12 dengan Anthropic. Lihat [Mode konten](https://platform.claude.com/docs/id/manage-claude/opentelemetry#choose-a-content-mode). |

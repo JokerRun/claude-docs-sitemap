@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks
-fetched_at: 2026-11-06T02:14:07.030986Z
-sha256: f7b3c8e166a82706b82ce6947e012f90878aef20a5d6aa1831d2669fe5dba339
+fetched_at: 2026-12-13T02:16:31.977630Z
+sha256: 55c38f8f7e0a383c2e19cf1d1b26a0b84807b9360291a68c388b1845ee875cf7
 ---
 
 ---
@@ -162,15 +162,7 @@ Susun aplikasi Anda sehingga Claude dapat secara andal membedakan konten yang ti
 * **Lakukan red-team terhadap agen Anda sendiri.** Sebelum melakukan deployment, uji alur kerja Anda dengan dokumen, email, dan output alat yang dengan sengaja berisi upaya injeksi, dan pastikan bahwa Claude mengabaikannya serta langkah penyaringan dan konfirmasi Anda menangkap sisanya.
 
 <Note>
-  Jika Anda menggunakan 
-
-  [alat penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool)
-
-   atau 
-
-  [alat penggunaan browser](https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool)
-
-  , Anthropic menjalankan pengklasifikasi tambahan pada apa yang dikembalikan alat tersebut, seperti tangkapan layar atau teks halaman. Pengklasifikasi memindai konten ini untuk potensi injeksi prompt dan mengarahkan Claude untuk memeriksa apakah instruksi tersebut benar-benar berasal dari Anda sebelum bertindak. Lihat halaman-halaman tersebut untuk detail dan informasi cara menonaktifkannya.
+  Jika Anda menggunakan [alat penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool) atau [alat penggunaan browser](https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool), Anthropic menjalankan pengklasifikasi tambahan pada apa yang dikembalikan alat tersebut, seperti tangkapan layar atau teks halaman. Pengklasifikasi memindai konten ini untuk potensi injeksi prompt dan mengarahkan Claude untuk memeriksa apakah instruksi tersebut benar-benar berasal dari Anda sebelum bertindak. Lihat halaman-halaman tersebut untuk detail dan informasi cara menonaktifkannya.
 </Note>
 
 ## Pemantauan berkelanjutan

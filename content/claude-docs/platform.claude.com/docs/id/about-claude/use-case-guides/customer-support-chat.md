@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/use-case-guides/customer-support-chat
-fetched_at: 2026-11-06T02:14:07.030986Z
-sha256: a449b03e76c9ca0f7f82748c8ccb5bc7f4b01c31c4953cc9a9a64a9afc0f683c
+fetched_at: 2026-12-13T02:16:31.977630Z
+sha256: 9f41bc2360f2333320b21e6e58c053bd0601486e25ddb4f07f90ec16312cf534
 ---
 
 ---
@@ -110,11 +110,7 @@ Berikut adalah tugas-tugas utama yang terkait dengan contoh interaksi asuransi:
 
    * Memberikan informasi tentang perlindungan kendaraan listrik
      <Note>
-       Ini akan mengharuskan Claude memiliki informasi yang diperlukan dalam konteksnya, dan mungkin menyiratkan bahwa 
-
-       [integrasi RAG](https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide)
-
-        diperlukan.
+       Ini akan mengharuskan Claude memiliki informasi yang diperlukan dalam konteksnya, dan mungkin menyiratkan bahwa [integrasi RAG](https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide) diperlukan.
      </Note>
    * Menjawab pertanyaan terkait kebutuhan unik asuransi kendaraan listrik
    * Menjawab pertanyaan lanjutan tentang penawaran harga atau detail asuransi
@@ -210,15 +206,7 @@ insurance. You can also help customers get quotes for their insurance needs."""
 ```
 
 <Tip>
-  Meskipun Anda mungkin tergoda untuk menempatkan semua informasi Anda di dalam prompt sistem sebagai cara untuk memisahkan instruksi dari percakapan pengguna, Claude sebenarnya bekerja paling baik dengan sebagian besar konten prompt ditulis di dalam giliran 
-
-  `User`
-
-   pertama (dengan satu-satunya pengecualian adalah role prompting). Baca selengkapnya di 
-
-  [Memberikan Claude peran dengan prompt sistem](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role)
-
-  .
+  Meskipun Anda mungkin tergoda untuk menempatkan semua informasi Anda di dalam prompt sistem sebagai cara untuk memisahkan instruksi dari percakapan pengguna, Claude sebenarnya bekerja paling baik dengan sebagian besar konten prompt ditulis di dalam giliran `User` pertama (dengan satu-satunya pengecualian adalah role prompting). Baca selengkapnya di [Memberikan Claude peran dengan prompt sistem](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role).
 </Tip>
 
 Sebaiknya pecah prompt yang kompleks menjadi subbagian dan tulis satu bagian dalam satu waktu. Untuk setiap tugas, Anda mungkin lebih berhasil dengan mengikuti proses langkah demi langkah untuk mendefinisikan bagian-bagian prompt yang dibutuhkan Claude untuk melakukan tugas dengan baik. Untuk contoh dukungan pelanggan asuransi mobil ini, Anda akan menulis sedikit demi sedikit semua bagian prompt dimulai dengan tugas “Sapaan dan panduan umum”. Ini juga membuat debugging prompt Anda lebih mudah karena Anda dapat lebih cepat menyesuaikan bagian-bagian individual dari keseluruhan prompt.

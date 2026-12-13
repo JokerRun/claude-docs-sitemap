@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: ae7581a903ebbada7c748e0cb5e5f85a7f47421f4352294712dcbc5b56d344b7
+fetched_at: 2026-12-13T02:16:31.977630Z
+sha256: 5354eccda2dddb9961e4423d358a2d9895dcd53b24a2ffb957311b4ea3d77cd3
 ---
 
 ---
@@ -623,27 +623,7 @@ Agar SDK tidak mengirim header ini, misalnya ketika instrumentasi klien HTTP And
     ```
 
     <Warning>
-      Atur 
-
-      `propagation: false`
-
-       jika Anda menggunakan 
-
-      `@opentelemetry/instrumentation-undici`
-
-      , yang disertakan dalam 
-
-      `@opentelemetry/auto-instrumentations-node`
-
-      . Jika tidak, sebuah 
-
-      [bug instrumentasi undici](https://github.com/open-telemetry/opentelemetry-js-contrib/issues/3711)
-
-       menambahkan header 
-
-      `traceparent`
-
-       kedua ke setiap permintaan, yang membuat konteks trace tidak valid.
+      Atur `propagation: false` jika Anda menggunakan `@opentelemetry/instrumentation-undici`, yang disertakan dalam `@opentelemetry/auto-instrumentations-node`. Jika tidak, sebuah [bug instrumentasi undici](https://github.com/open-telemetry/opentelemetry-js-contrib/issues/3711) menambahkan header `traceparent` kedua ke setiap permintaan, yang membuat konteks trace tidak valid.
     </Warning>
   </CodeGroupItem>
 
