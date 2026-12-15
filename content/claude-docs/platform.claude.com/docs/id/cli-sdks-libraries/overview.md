@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/overview
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: d6a1ca60b34c3916b1232f9e10ead06c629ae18f829ea64710d8e83c22ad696e
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 25b4988865e5b3d5d8a6d8e82e54d36d7f88dc0d05d52b69253ddcbba672d047
 ---
 
 ---
@@ -72,14 +72,14 @@ Setiap versi mayor SDK klien mengirimkan satu [versi API](https://platform.claud
 
 | Alat | Versi terbaru | Paket |
 | ----- | ----- | ----- |
-| ant CLI | `2.19.0` | [`github.com/anthropics/anthropic-cli`](https://github.com/anthropics/anthropic-cli/releases) |
-| Python | `2.20.0` | [`anthropic` di PyPI](https://pypi.org/project/anthropic/) |
-| TypeScript | `1.20.0` | [`@anthropic-ai/sdk`](https://www.npmjs.com/package/@anthropic-ai/sdk) |
-| C# | `13.20.0` | [`Anthropic`](https://www.nuget.org/packages/Anthropic) |
-| Go | `2.21.0` | [`github.com/anthropics/anthropic-sdk-go/v2`](https://pkg.go.dev/github.com/anthropics/anthropic-sdk-go/v2) |
-| Java | `3.21.0` | [`com.anthropic:anthropic-java`](https://central.sonatype.com/artifact/com.anthropic/anthropic-java) |
-| PHP | `1.20.0` | [`anthropic-ai/sdk`](https://packagist.org/packages/anthropic-ai/sdk) |
-| Ruby | `2.20.0` | [`anthropic` di RubyGems](https://rubygems.org/gems/anthropic) |
+| ant CLI | `2.20.0` | [`github.com/anthropics/anthropic-cli`](https://github.com/anthropics/anthropic-cli/releases) |
+| Python | `2.21.0` | [`anthropic` di PyPI](https://pypi.org/project/anthropic/) |
+| TypeScript | `1.21.0` | [`@anthropic-ai/sdk`](https://www.npmjs.com/package/@anthropic-ai/sdk) |
+| C# | `13.21.0` | [`Anthropic`](https://www.nuget.org/packages/Anthropic) |
+| Go | `2.22.0` | [`github.com/anthropics/anthropic-sdk-go/v2`](https://pkg.go.dev/github.com/anthropics/anthropic-sdk-go/v2) |
+| Java | `3.22.0` | [`com.anthropic:anthropic-java`](https://central.sonatype.com/artifact/com.anthropic/anthropic-java) |
+| PHP | `1.21.0` | [`anthropic-ai/sdk`](https://packagist.org/packages/anthropic-ai/sdk) |
+| Ruby | `2.21.0` | [`anthropic` di RubyGems](https://rubygems.org/gems/anthropic) |
 
 Versi yang sama tersedia dalam format JSON di `https://platform.claude.com/docs/sdk-versions.json`.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 1f72ec86e5832912b5b873354e55dd7c4ff353e4b9a2c9de4387f44dc4911668
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: c915dc91ce797eb8957422fa1c416f86d8e9e2524800b8956da74171af857ccb
 ---
 
 ---
@@ -239,7 +239,7 @@ Creating a credential doesn’t contact the server, so run a session to test the
 
 The [validation endpoint for OAuth credentials](https://platform.claude.com/docs/en/managed-agents/vaults#diagnose-an-o-auth-refresh-failure) doesn’t support `wag` credentials.
 
-## Implementation details, rules, and special cases
+## Technical details, rules, and special cases
 
 ### How tokens are shared and renewed
 

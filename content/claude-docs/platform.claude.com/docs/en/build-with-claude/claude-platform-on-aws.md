@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: b04e5a437af908fcecddce1845fc4e9a1ef13cec72352c2661c8a50350a057ec
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: d6442c295ffe56823ac61d061588f3eb46b837f318570b41191345deb5393d46
 ---
 
 ---
@@ -320,8 +320,8 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.21.0")
-        implementation("com.anthropic:anthropic-java-aws:3.21.0")
+        implementation("com.anthropic:anthropic-java:3.22.0")
+        implementation("com.anthropic:anthropic-java-aws:3.22.0")
         ```
       </Tab>
 
@@ -330,12 +330,12 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.21.0</version>
+            <version>3.22.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-aws</artifactId>
-            <version>3.21.0</version>
+            <version>3.22.0</version>
         </dependency>
         ```
       </Tab>

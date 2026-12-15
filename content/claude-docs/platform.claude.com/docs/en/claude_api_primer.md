@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/claude_api_primer
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 5e5ffa344e308df44026090b45527b09bcadf647134981005785b809de555524
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: aef2b593b280dc983335238f5dac9b9c69e53581cb2be217b439dd3d81fd3401
 ---
 
 ---
@@ -195,7 +195,7 @@ The `message` in each 400 error says what caused it.
 
 In place of a prefill, end `messages` with a `user` message. Then, choose an approach by what you want from the response:
 
-* **JSON that follows a schema:** Use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), which constrain the response to follow the schema. With an `enum` in the schema, they also constrain a value to fixed options, apart from its capitalization (see the [Invalid outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#invalid-outputs) section of that page).
+* **JSON that follows a schema:** Use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), which make the response follow the schema. With an `enum` in the schema, they also limit a value to fixed options, apart from its capitalization (see the [Invalid outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#invalid-outputs) section of that page).
 * **Another output format:** Describe the format in the system prompt, which is the request’s [`system` field](https://platform.claude.com/docs/en/api/messages/create#create.system).
 * **No preamble:** Ask in the system prompt for a direct answer.
 * **A continuation, fewer refusals, or a consistent role:** See the [Migrating away from prefilled responses](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#migrating-away-from-prefilled-responses) section of the Prompting best practices page.

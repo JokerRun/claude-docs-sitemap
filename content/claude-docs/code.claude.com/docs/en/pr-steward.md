@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/pr-steward
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: c6b86dc522cd69bc145a8e0d59a2a769fd5dbf564d4d09ee9e87492b15cf249c
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 1fd798a907e08251dad42d87427e29767f61a14fa837c9c5be7c5a58674d85e7
 ---
 
 ---
@@ -41,9 +41,9 @@ While PR Steward watches a pull request, it pushes commits and replies to commen
 
 ### When PR Steward starts
 
-In a repository where an Owner set PR Steward to **On**, it starts when you open a pull request, reopen one, or mark a draft as ready for review. It also starts at the next push to an open pull request that it hasn't started on before.
+In a repository where an Owner set PR Steward to **On**, it starts when you open a pull request, reopen one, or mark a draft as ready for review. It also starts at the next push to an open pull request that it hasn't started on before. On a bot's pull request, it starts by itself only [after a check fails](https://code.claude.com/docs/en/pr-steward-setup.md#when-pr-steward-starts-on-pull-requests-from-bots).
 
-PR Steward skips drafts, pull requests from forks, and pull requests opened by a bot or by someone without write access to the repository. An Owner can [change the repository's setting](https://code.claude.com/docs/en/pr-steward-setup.md#choose-when-pr-steward-starts-in-each-repository) so that PR Steward includes drafts, or normally starts only when someone asks it to.
+PR Steward skips drafts, pull requests from forks, and pull requests opened by someone without write access to the repository. It skips a bot's pull requests unless the repository is on github.com, is set to **On**, and [lists the bot](https://code.claude.com/docs/en/pr-steward-setup.md#run-pr-steward-on-pull-requests-from-bots). An Owner can [change the repository's setting](https://code.claude.com/docs/en/pr-steward-setup.md#choose-when-pr-steward-starts-in-each-repository) so that PR Steward includes drafts, or normally starts only when someone asks it to.
 
 ### What PR Steward fixes
 

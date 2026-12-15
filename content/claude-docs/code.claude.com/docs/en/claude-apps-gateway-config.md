@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-apps-gateway-config
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 19d3f46c44e5bfed4e31f6f011a57446616e8eb47fbc32d933638d05ebc9dd27
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: c3c7d600807a6e121c5d0b9344acd160a8e682015df3df761cca472942e5723a
 ---
 
 ---
@@ -1087,9 +1087,9 @@ Put organization-wide deny rules in the `match: {}` policy, because a group poli
 >
 > The gateway keeps no user directory of its own. It authorizes each request from the user's IdP token, reading group membership from the token's `groups` claim and evaluating policies against it. There is no roster to enumerate and no accounts to pre-create, and therefore no SCIM endpoint, because there is nothing for SCIM to sync into.
 >
-> Run user and group lifecycle management at the source of truth, which is your IdP's native SCIM provisioning or a dedicated identity-governance platform. Membership and deprovisioning governed there flow into the gateway automatically through the token. If you want SCIM provisioning of Claude accounts themselves, that is a [Claude for Enterprise](https://code.claude.com/docs/en/admin-setup.md) capability.
+> Run user and group lifecycle management at the source of truth, which is your IdP's native SCIM provisioning or a dedicated identity-governance platform. SCIM provisioning of Claude accounts themselves is a [Claude for Enterprise](https://code.claude.com/docs/en/admin-setup.md) capability.
 >
-> Two propagation clocks apply:
+> Policy edits and group changes take different amounts of time to reach developers:
 >
 > * **Policy contents**: editing a policy and redeploying reaches connected Claude Code clients on their next managed-settings poll, within an hour, apart from the [changes that apply only at the next launch](https://code.claude.com/docs/en/server-managed-settings.md#fetch-and-caching-behavior)
 > * **Group membership**: changing a user's group changes which policy matches them at the next [silent refresh](#session), within `session.ttl_hours`. A running Claude Code session gets the new policy's permission rules on its next managed-settings poll, up to an hour after that refresh.

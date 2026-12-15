@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/repositories/retrieve
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: d953f1f157bd18a1b77fe16b16d1389aba7dce9d05a0859ea31e6847253a6c1f
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 9d35d380bf2373547e11c79a1c0df65c1279a1fb9720c42c267837c9392ed353
 ---
 
 ---
@@ -14,7 +14,7 @@ url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundle
 
 **GET** `/v1/organizations/claude_tag/bundles/{bundle_id}/repositories`
 
-Get the GitHub repositories a Bundle grants Claude read and write access to, by their current names. Read-only access, access to a personal account's repositories, and access that Claude's GitHub App cannot use now are not returned.
+Get the GitHub repositories a Bundle grants Claude write access or read-only access to, by their current names. Access to a personal account's repositories and access that Claude's GitHub App cannot use now are not returned.
 
 ## Path parameters
 
@@ -188,7 +188,7 @@ Get the GitHub repositories a Bundle grants Claude read and write access to, by 
 
 - `BetaClaudeTagBundleRepositories object`
 
-  The GitHub repositories a Bundle grants Claude read and write access to.
+  The GitHub repositories a Bundle grants Claude write access or read-only access to.
 
   - `type: "bundle_repositories"`
 
@@ -196,9 +196,13 @@ Get the GitHub repositories a Bundle grants Claude read and write access to, by 
 
     The Bundle's identifier, starting with `capp_`.
 
+  - `read_only_repositories: array of string`
+
+    The repositories with read-only access, spelled and sorted like `repositories`. A repository with write access is only in `repositories`.
+
   - `repositories: array of string`
 
-    Entries of the form `owner/repo`, or `owner/*` for every repository Claude's GitHub App reaches in that GitHub organization, with `host/` in front on a GitHub Enterprise host. Each is spelled as GitHub spells it now, and the list is sorted by code point after lowercasing.
+    The repositories with write access. Entries of the form `owner/repo`, or `owner/*` for every repository Claude's GitHub App reaches in that GitHub organization, with `host/` in front on a GitHub Enterprise host. Each is spelled as GitHub spells it now, and the list is sorted by code point after lowercasing.
 
 ## Errors
 
@@ -236,6 +240,9 @@ curl https://api.anthropic.com/v1/organizations/claude_tag/bundles/$BUNDLE_ID/re
 ```json
 {
   "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "read_only_repositories": [
+    "acme/docs"
+  ],
   "repositories": [
     "acme/api",
     "acme-labs/*"

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: ac9ff0ed1a3c35ce0b37cd6f70ed084774e9241127d48a8aed6ea1d256210f53
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 8846fe7f1342e50b011e38cca3f783449f6be42ba18a0504606731beb8e9cb6d
 ---
 
 ---
@@ -420,7 +420,7 @@ Here are common prefill scenarios and how to migrate away from them:
 <Accordion title="Controlling output formatting">
   Prefills have been used to force specific output formats such as JSON/YAML, classification, and similar patterns where the prefill constrains Claude to a particular structure.
 
-  **Migration:** The [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) feature is designed specifically to constrain Claude’s responses to follow a given schema. Try asking the model to conform to your output structure first, as newer models can reliably match complex schemas when told to, especially if implemented with retries. For classification tasks, use either tools with an enum field containing your valid labels or structured outputs.
+  **Migration:** The [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) feature is designed specifically to make Claude’s responses follow a given schema. Try asking the model to conform to your output structure first, as newer models can reliably match complex schemas when told to, especially if implemented with retries. For classification tasks, use either tools with an enum field containing your valid labels or structured outputs.
 </Accordion>
 
 <Accordion title="Eliminating preambles">

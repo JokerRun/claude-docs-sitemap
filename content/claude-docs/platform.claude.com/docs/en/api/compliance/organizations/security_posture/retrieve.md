@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/organizations/security_posture/retrieve
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: fae8cf6750bf56b898f08402804e5f03b8ddfd87c2bffab38659bbae75ba6ab1
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 0a4e94d96f76537bf28b23719fc5785bd69f6051f3835f0ba33fa12967b52f46
 ---
 
 ---
@@ -118,7 +118,7 @@ that the evaluation did not finish in time, and the request can be tried again.
 
     - `state: "check_passing" or "in_force" or "review_due" or "setting_changed" or null`
 
-      Whether the attestation is still in effect. Null only on a manual control, and only when end dates do not apply to the organization; the attestation is then in effect. More values can be added; read an unknown one as not in effect.
+      Whether the attestation is still in effect. The API does not send null. More values can be added; read an unknown one as not in effect.
 
       - `"check_passing"`
 

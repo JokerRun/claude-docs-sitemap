@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 541624d0ee57cbe115e8827ae6459dafb8940a1a9d38627e78a341752dc5aa64
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 4de7f75294d0a914923b4ab7f0d1fb4ef4b5787a22713cece2f149d3fc2e6676
 ---
 
 ---
@@ -36,7 +36,7 @@ Runtime berikut didukung:
 * Vercel Edge Runtime.
 * Jest 28 atau lebih tinggi dengan lingkungan `"node"` (`"jsdom"` saat ini tidak didukung).
 * Nitro v2.6 atau lebih tinggi.
-* Browser web: dinonaktifkan secara default untuk menghindari terpaparnya kredensial API rahasia Anda (lihat [praktik terbaik kunci API](https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure)). Aktifkan dukungan browser dengan secara eksplisit mengatur `dangerouslyAllowBrowser` ke `true`.
+* Browser web: dinonaktifkan secara default untuk menghindari terpaparnya kredensial API Anda (lihat [Penggunaan browser](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript#runtime-support)).
 
 Perhatikan bahwa React Native saat ini tidak didukung.
 
@@ -336,12 +336,12 @@ for await (const entry of results) {
 
 Parameter permintaan yang berkaitan dengan unggahan file dapat diteruskan dalam berbagai bentuk:
 
-* `File` (atau objek dengan struktur yang sama)
-* `Response` dari `fetch` (atau objek dengan struktur yang sama)
-* `fs.ReadStream`
+* sebuah `File`
+* sebuah `Response` dari `fetch` bawaan
+* sebuah `fs.ReadStream`
 * nilai kembalian dari helper `toFile`
 
-Atur tipe konten secara eksplisit karena Files API tidak menyimpulkannya untuk Anda:
+Untuk `File` atau `Response` yang Anda teruskan secara langsung, SDK mengirimkan tipe konten yang sudah dimiliki objek tersebut. SDK mengirimkan unggahan yang tidak memiliki tipe, seperti stream, sebagai `application/octet-stream`. Untuk memilih tipe sendiri, atur `type` di `toFile()` atau `new File()`, seperti yang dilakukan sebagian besar unggahan dalam contoh ini:
 
 ```typescript
 import fs from "node:fs";
@@ -387,9 +387,7 @@ Dua error tidak berasal dari koneksi yang gagal atau respons error. Pemeriksaan 
 
 ## ID permintaan
 
-> Untuk informasi lebih lanjut tentang debugging permintaan, lihat [ID permintaan](https://platform.claude.com/docs/id/api/errors#request-id).
-
-Semua respons objek di SDK menyediakan properti `_request_id`, yang ditambahkan dari header respons `request-id` sehingga Anda dapat mencatat permintaan yang gagal dan melaporkannya kembali ke Anthropic.
+Sebagian besar metode, seperti `client.messages.create()`, mengembalikan objek dengan properti `_request_id`. SDK mengaturnya dari header respons `request-id`. Sertakan properti ini saat Anda melaporkan suatu permintaan ke Anthropic.
 
 ```typescript
 const message = await client.messages.create({
@@ -399,6 +397,8 @@ const message = await client.messages.create({
 });
 console.log(message._request_id); // req_018EeWyXxfu5pfWkrYcMdjWG
 ```
+
+Baca `_request_id` pada objek tingkat atas. Objek bersarang dan pesan yang dibangun dari stream tidak memilikinya. Untuk stream dari `client.messages.stream()`, baca `stream.request_id` di dalam event handler `text` atau setelah `await stream.finalMessage()`. Untuk `stream: true`, error, dan hasil lainnya, lihat bagian [ID permintaan](https://platform.claude.com/docs/id/api/errors#request-id) di halaman error API.
 
 ## Percobaan ulang
 
@@ -432,23 +432,28 @@ Secara default, request akan timeout setelah 10 menit. Anda dapat mengonfigurasi
 ```typescript
 // Konfigurasikan default untuk semua permintaan:
 const client = new Anthropic({
-  timeout: 20 * 1000 // 20 seconds (default is 10 minutes)
+  timeout: 60 * 1000 // 1 minute for each attempt
 });
 
-// Ganti per permintaan:
+// Timpa per permintaan:
 await client.messages.create(
   {
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
     model: "claude-opus-5-5"
   },
-  { timeout: 5 * 1000 }
+  { timeout: 120 * 1000 }
 );
 ```
 
-Saat timeout, `APIConnectionTimeoutError` akan dilemparkan.
+Opsi `timeout` menerima nilai dalam milidetik dan membatasi berapa lama setiap percobaan dapat berlangsung. Cakupannya bergantung pada permintaan:
 
-Perhatikan bahwa request yang mengalami timeout akan [dicoba ulang dua kali secara default](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript#retries).
+* **Permintaan non-streaming:** API mengirimkan header ketika respons sudah selesai, sehingga batas ini mencakup seluruh waktu yang dibutuhkan Claude untuk merespons. Batas ini juga mencakup pembacaan body respons.
+* **Permintaan streaming atau unduhan file:** Batas ini hanya mencakup waktu tunggu untuk header respons. Batas ini tidak mengakhiri stream yang sudah dimulai. Untuk membatalkan stream, lihat bagian [Respons streaming](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript#streaming-responses).
+
+Jika suatu percobaan melebihi `timeout`, SDK [mencoba ulang permintaan](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript#retries), dua kali secara default. Jika percobaan terakhir juga mengalami timeout, SDK melemparkan `APIConnectionTimeoutError`, yang merupakan subclass dari `APIConnectionError`.
+
+Mengatur `timeout` juga menonaktifkan pemeriksaan SDK untuk [request panjang](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript#long-requests).
 
 Secara default, stream yang telah dimulai akan gagal setelah 5 menit tanpa data. Untuk mengubah batas tersebut, atur `streamIdleTimeout` (dalam milidetik, atau `null` untuk tanpa batas) pada klien atau permintaan.
 
@@ -471,11 +476,11 @@ const client = new Anthropic({
 
 Hindari mengatur nilai `max_tokens` yang besar tanpa menggunakan streaming. Beberapa jaringan mungkin memutus koneksi idle setelah periode waktu tertentu, yang dapat menyebabkan permintaan gagal atau [timeout](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript#timeouts) tanpa menerima respons dari Anthropic.
 
-SDK ini juga melemparkan error jika permintaan non-streaming diperkirakan berlangsung lebih dari sekitar 10 menit. Meneruskan `stream: true` atau [meng-override](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript#timeouts) opsi `timeout` pada tingkat klien atau permintaan akan menonaktifkan error ini.
+SDK menggunakan `max_tokens` untuk memperkirakan berapa lama permintaan Messages non-streaming dapat berlangsung. Jika `max_tokens` lebih besar dari 21.333, perkiraannya melebihi 10 menit. SDK kemudian melemparkan `AnthropicError` dan tidak mengirimkan permintaan tersebut. Untuk menghindari error ini, lakukan salah satu hal berikut:
 
-Latensi permintaan yang diperkirakan lebih lama dari [timeout](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript#timeouts) untuk permintaan non-streaming akan mengakibatkan klien mengakhiri koneksi dan mencoba ulang tanpa menerima respons.
-
-Ketika didukung oleh implementasi `fetch`, SDK mengatur opsi [TCP socket keep-alive](https://tldp.org/HOWTO/TCP-Keepalive-HOWTO/overview.html) untuk mengurangi dampak timeout koneksi idle pada beberapa jaringan. Ini dapat [di-override](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript#configuring-proxies) dengan mengonfigurasi proxy kustom.
+* **Lakukan streaming respons (disarankan):** Untuk mendapatkan pesan lengkap, panggil `client.messages.stream()` lalu `finalMessage()` (lihat bagian [Helper streaming](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript#streaming-helpers)). Untuk membaca event sendiri, teruskan `stream: true` sebagai gantinya.
+* **Turunkan `max_tokens`:** Gunakan 21.333 atau kurang.
+* **Atur timeout:** Nilai `timeout` apa pun, pada klien atau permintaan, akan menonaktifkan pemeriksaan ini. Pilih opsi ini hanya jika Anda tidak dapat melakukan streaming atau menurunkan `max_tokens`.
 
 ## Paginasi otomatis
 
@@ -532,9 +537,10 @@ const message = await client.messages.create(
 
 ### Mengakses data Response mentah (misalnya, header)
 
-`Response` “mentah” yang dikembalikan oleh `fetch()` dapat diakses melalui metode `.asResponse()` pada tipe `APIPromise` yang dikembalikan oleh semua metode. Metode ini langsung kembali segera setelah header untuk respons yang sukses diterima dan tidak mengonsumsi body respons, sehingga Anda bebas menulis logika parsing atau streaming kustom.
+Sebagian besar metode mengembalikan promise (sebuah `APIPromise`). Untuk mendapatkan `Response` mentah dari `fetch()`, panggil salah satu metode berikut padanya:
 
-Anda juga dapat menggunakan metode `.withResponse()` untuk mendapatkan `Response` mentah beserta data yang telah di-parse. Tidak seperti `.asResponse()`, metode ini mengonsumsi body, dan kembali setelah body di-parse.
+* **`.asResponse()`:** Langsung kembali segera setelah header dari respons yang sukses diterima. Metode ini tidak membaca body, sehingga Anda dapat menulis logika parsing atau streaming kustom.
+* **`.withResponse()`:** Mengembalikan `Response` mentah beserta data yang telah di-parse. Sebelum kembali, metode ini membaca dan mem-parse body, kecuali untuk `stream: true` atau unduhan file, di mana `data` adalah stream atau `Response` yang belum dibaca.
 
 ```typescript
 const client = new Anthropic();
@@ -559,6 +565,10 @@ const { data: message, response: raw } = await client.messages
 console.log(raw.headers.get("X-My-Header"));
 console.log(message.content);
 ```
+
+Untuk status error, kedua metode melemparkan `APIError`.
+
+Helper seperti `client.messages.stream()` dan `client.beta.messages.toolRunner()` tidak mengembalikan `APIPromise`, sehingga Anda tidak dapat memanggil `.asResponse()` padanya. Untuk membaca header respons dari `client.messages.stream()`, panggil `.withResponse()` pada stream tersebut. Untuk `client.beta.messages.toolRunner()`, gunakan [middleware SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/middleware).
 
 ### Logging
 
@@ -585,24 +595,37 @@ Level log yang tersedia, dari yang paling verbose hingga paling sedikit:
 * `'info'` - Menampilkan pesan info, peringatan, dan error
 * `'warn'` - Menampilkan peringatan dan error (default)
 * `'error'` - Hanya menampilkan error
-* `'off'` - Menonaktifkan semua logging
+* `'off'` - Tidak menampilkan pesan log apa pun
 
-Pada level `'debug'`, semua permintaan dan respons HTTP dicatat, termasuk header dan body. Beberapa header terkait autentikasi disamarkan, tetapi data sensitif dalam body permintaan dan respons mungkin masih terlihat.
+Pada level `'debug'`, SDK mencatat permintaan dan respons HTTP, termasuk header dan sebagian besar body. SDK tidak mencatat body berikut:
+
+* Unggahan dan unduhan file
+* Respons yang di-stream, kecuali event yang tidak dapat di-parse oleh SDK
+* Respons error yang dicoba ulang oleh SDK
+
+SDK menyamarkan beberapa header terkait autentikasi, seperti `authorization` dan `x-api-key`, tetapi data sensitif dalam body permintaan dan respons mungkin masih terlihat.
+
+Peringatan deprecation dapat muncul di level mana pun, termasuk `'off'`. SDK menggunakan `console.warn` untuk peringatannya tentang model atau pengaturan `thinking` yang sudah deprecated, bahkan jika Anda mengatur logger kustom.
 
 #### Logger kustom
 
 Secara default, library ini mencatat log ke `globalThis.console`. Anda juga dapat menyediakan logger kustom. Sebagian besar library logging didukung, termasuk [pino](https://www.npmjs.com/package/pino), [winston](https://www.npmjs.com/package/winston), [bunyan](https://www.npmjs.com/package/bunyan), [consola](https://www.npmjs.com/package/consola), [signale](https://www.npmjs.com/package/signale), dan [@std/log](https://jsr.io/@std/log). Jika logger Anda tidak berfungsi, buka issue.
 
-Saat menyediakan logger kustom, opsi `logLevel` tetap mengontrol pesan mana yang dikeluarkan; pesan di bawah level yang dikonfigurasi tidak dikirim ke logger Anda.
+Opsi `logLevel` tetap menyaring pesan yang dikirim SDK ke logger Anda, dan level milik logger itu sendiri dapat menyembunyikan lebih banyak pesan.
+
+Apakah Anda melihat header dan body bergantung pada logger-nya:
+
+* **Beberapa logger, seperti pino:** Logger ini hanya mencetak teks pesan.
+* **Logger default:** Logger ini mencetak header dan body, tetapi Node.js dan Bun mempersingkat nilai bersarang. Misalnya, `messages` ditampilkan sebagai `[Array]`.
 
 ```typescript
 import pino from "pino";
 
-const logger = pino();
+const logger = pino({ level: "debug" }); // The default level, "info", hides debug messages
 
 const client = new Anthropic({
   logger: logger.child({ name: "Anthropic" }),
-  logLevel: "debug" // Send all messages to pino, allowing it to filter
+  logLevel: "debug" // Send all messages to pino
 });
 ```
 
@@ -745,20 +768,13 @@ const response = await client.beta.messages.create({
 });
 ```
 
-## Dukungan runtime
+## Penggunaan browser
 
-<Accordion title="Penggunaan browser">
-  Mengaktifkan opsi `dangerouslyAllowBrowser` dapat berbahaya karena mengekspos kredensial API rahasia Anda dalam kode sisi client. Browser web secara inheren kurang aman dibandingkan lingkungan server. Setiap pengguna yang memiliki akses ke browser berpotensi dapat memeriksa, mengekstrak, dan menyalahgunakan kredensial ini. Hal ini dapat menyebabkan akses tidak sah menggunakan kredensial Anda dan berpotensi membahayakan data atau fungsionalitas sensitif.
+Panggil Claude API dari back end Anda sendiri, bukan dari kode yang berjalan di browser, bahkan untuk alat internal. Siapa pun yang dapat membuka halaman web Anda dapat menyalin kredensial dari kodenya, lalu menggunakannya untuk apa pun yang diizinkan oleh kredensial tersebut (lihat [praktik terbaik kunci API](https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure)).
 
-  **Kapan hal ini mungkin tidak berbahaya?**
+Untuk mengembangkan atau melakukan debugging di browser pada komputer Anda sendiri, gunakan kunci API pengembang yang [dibatasi ke satu workspace](https://platform.claude.com/docs/id/manage-claude/api-keys#scope) yang tidak menyimpan data produksi, dan atur [kedaluwarsa kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-expiration) yang singkat saat Anda membuat kunci tersebut.
 
-  Dalam skenario tertentu, mengaktifkan dukungan browser mungkin tidak menimbulkan risiko yang signifikan:
-
-  * **Alat internal:** Jika aplikasi hanya digunakan dalam lingkungan internal yang terkontrol di mana penggunanya tepercaya, risiko terpaparnya kredensial dapat dimitigasi.
-  * **Tujuan pengembangan atau debugging:** Mengaktifkan fitur ini untuk sementara mungkin dapat diterima, asalkan kredensial berumur pendek, tidak juga digunakan di lingkungan produksi, atau sering dirotasi.
-
-  Bahkan dalam kasus-kasus ini, dukungan browser hanya berfungsi jika organisasi Anda dapat memanggil Claude API secara langsung dari browser. Organisasi yang memiliki “zero data retention” (retensi data nol), atau ZDR, tidak dapat melakukannya, dan permintaan browser mereka akan gagal dengan error 401. Lihat [Aplikasi berbasis browser](https://platform.claude.com/docs/id/manage-claude/authentication#browser-based-applications).
-</Accordion>
+Untuk mengaktifkan dukungan browser, atur opsi klien `dangerouslyAllowBrowser` ke `true`. Beberapa pengaturan organisasi dan workspace, seperti “zero data retention” (retensi data nol), atau ZDR, tetap memblokir permintaan browser dengan error 401. Lihat [Aplikasi berbasis browser](https://platform.claude.com/docs/id/manage-claude/authentication#browser-based-applications) di halaman Autentikasi.
 
 ## Integrasi platform
 

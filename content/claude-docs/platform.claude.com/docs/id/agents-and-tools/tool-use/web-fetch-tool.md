@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: c8db5e8ea2eba535b4d2bae0510c9b35b127033159f474131754301b239cbcf1
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 2963ad6fa140b2e7170b84885848c01b89cec00876b88108ddfa6863ddc96d35
 ---
 
 ---
@@ -502,6 +502,8 @@ Parameter `max_content_tokens` membatasi jumlah konten yang disertakan dalam kon
 
 Jika PDF yang diambil akan membuat permintaan melebihi [batas halaman atau ukuran PDF](https://platform.claude.com/docs/id/build-with-claude/pdf-support#check-pdf-requirements), `web_fetch_tool_result` akan berupa error dengan kode error `content_too_large`. PDF dan gambar yang sudah ada dalam percakapan dihitung terhadap batas tersebut, sehingga menghapusnya dapat membuat fetch berhasil.
 
+Fetch juga dapat mengembalikan konten yang bukan teks, HTML, atau PDF, seperti file ZIP. Jika API memperkirakan bahwa konten ini tidak akan muat dalam [jendela konteks](https://platform.claude.com/docs/id/build-with-claude/context-windows) yang tersisa, hasilnya dapat berupa error `content_too_large`. Pemeriksaan ini tidak berlaku untuk fetch dari [pemfilteran dinamis](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool#dynamic-filtering).
+
 Di Claude Managed Agents, entri `web_fetch` dari toolset agen juga menerima `max_content_tokens`; lihat [pengaturan alat web](https://platform.claude.com/docs/id/managed-agents/tools-web-restrictions#settings).
 
 ### Melewati cache
@@ -684,8 +686,8 @@ Berikut adalah kode error yang mungkin:
 * `url_not_in_prior_context`: URL tidak muncul sebelumnya dalam percakapan, atau hanya muncul di sumber yang dikecualikan oleh `url_sources` (lihat [Validasi URL](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool#url-validation))
 * `url_not_accessible`: Gagal mengambil konten (error HTTP)
 * `too_many_requests`: Batas laju terlampaui
-* `unsupported_content_type`: Jenis konten tidak didukung (hanya teks, HTML, dan PDF)
-* `content_too_large`: PDF yang diambil akan membuat permintaan melebihi batas halaman atau ukuran PDF (lihat [Batas konten](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool#content-limits))
+* `unsupported_content_type`: Jenis konten tidak didukung (teks, HTML, dan PDF didukung, dan kumpulan ini dapat bertambah tanpa pemberitahuan, jadi jangan mengandalkan error ini untuk memblokir jenis lainnya)
+* `content_too_large`: PDF yang diambil akan membuat permintaan melebihi batas halaman atau ukuran PDF, atau konten yang bukan teks, HTML, atau PDF tidak muat dalam jendela konteks (lihat [Batas konten](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool#content-limits))
 * `max_uses_exceeded`: Penggunaan maksimum alat web fetch terlampaui
 * `unavailable`: Terjadi error internal
 

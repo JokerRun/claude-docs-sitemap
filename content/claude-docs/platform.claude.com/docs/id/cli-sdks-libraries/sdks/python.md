@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/python
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 0fa02923613eb13957804472b657290e070aa1bca32fdeb1449a113827303648
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: b8c9f0eebada7c21689d9841806fb2ff99aade749a619001bea092bfd00c6aff
 ---
 
 ---
@@ -367,9 +367,7 @@ Dua dari kelas tersebut menyimpan detail lebih lanjut tentang suatu kegagalan:
 
 ## ID permintaan
 
-> Untuk informasi lebih lanjut tentang debugging permintaan, lihat [ID Permintaan](https://platform.claude.com/docs/id/api/errors#request-id).
-
-Semua respons objek di SDK menyediakan properti `_request_id`, yang ditambahkan dari header respons `request-id` sehingga Anda dapat mencatat permintaan yang gagal dan melaporkannya kembali ke Anthropic.
+Sebagian besar metode, seperti `client.messages.create()`, mengembalikan objek dengan properti `_request_id`. SDK menetapkannya dari header respons `request-id`. Sertakan properti tersebut saat Anda melaporkan permintaan ke Anthropic.
 
 ```python
 message = client.messages.create(
@@ -380,9 +378,9 @@ message = client.messages.create(
 print(message._request_id)  # for example, req_018EeWyXxfu5pfWkrYcMdjWG
 ```
 
-<Note>
-  Tidak seperti properti lain yang menggunakan awalan `_`, properti `_request_id` bersifat publik. Kecuali didokumentasikan sebaliknya, semua properti, metode, dan modul lain dengan awalan `_` bersifat privat.
-</Note>
+Meskipun memiliki awalan `_`, `_request_id` bersifat publik. Kecuali didokumentasikan sebaliknya, properti, metode, dan modul lain dengan awalan `_` bersifat privat.
+
+Baca `_request_id` pada objek tingkat atas. Pada objek bersarang atau pesan yang dibangun dari stream, membacanya akan memunculkan `AttributeError`. Dalam blok `with client.messages.stream(...) as stream`, baca `stream.request_id` sebagai gantinya. Untuk `stream=True`, error, dan hasil lainnya, lihat bagian [ID permintaan](https://platform.claude.com/docs/id/api/errors#request-id) di halaman error API.
 
 ## Percobaan ulang
 
@@ -555,16 +553,18 @@ data = message.to_dict()
 
 ### Menangani field null versus field yang hilang
 
-Dalam respons, Anda dapat membedakan antara field yang secara eksplisit bernilai `null` dan field yang tidak dikembalikan (tidak ada):
+Field respons yang terdokumentasi bernilai `None` baik ketika bernilai `null` maupun ketika API tidak mengembalikannya (tidak ada). Untuk membedakan keduanya, periksa `model_fields_set`:
 
 ```python
+client = Anthropic()
+
 response = client.messages.create(
     model="claude-opus-5-5",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello"}],
 )
-if response.my_field is None:
-    if "my_field" not in response.model_fields_set:
+if response.stop_sequence is None:
+    if "stop_sequence" not in response.model_fields_set:
         print("field was not in the response")
     else:
         print("field was null")
@@ -596,7 +596,7 @@ Metode-metode ini mengembalikan objek `APIResponse`, yang atribut `.http_respons
 
 ### Streaming body respons
 
-Pendekatan `.with_raw_response` langsung membaca seluruh body respons saat Anda membuat permintaan. Untuk melakukan streaming body respons, gunakan `.with_streaming_response`, yang memerlukan context manager dan hanya membaca body respons setelah Anda memanggil `.read()`, `.text()`, `.json()`, `.iter_bytes()`, `.iter_text()`, `.iter_lines()`, atau `.parse()`. Pada klien async, ini adalah metode async.
+Untuk melakukan streaming body respons sendiri, gunakan `.with_streaming_response` sebagai context manager:
 
 ```python
 with client.messages.with_streaming_response.create(
@@ -611,6 +611,16 @@ with client.messages.with_streaming_response.create(
 ```
 
 Context manager diperlukan agar respons ditutup dengan andal.
+
+`.with_streaming_response` hanya membaca body saat Anda memanggil metode seperti salah satu berikut:
+
+* **Sekaligus:** `.read()`, `.text()`, atau `.json()`
+* **Secara bertahap:** `.iter_bytes()`, `.iter_text()`, atau `.iter_lines()`
+* **Sebagai objek yang dikembalikan oleh metode:** `.parse()`
+
+Pada klien async, gunakan `async with`, lakukan loop pada metode `iter_` dengan `async for`, dan lakukan await pada metode lainnya.
+
+Sebaliknya, `.with_raw_response` membaca seluruh body saat Anda membuat permintaan, kecuali jika metode tersebut melakukan streaming hasilnya, seperti dengan `stream=True`. Untuk melakukan streaming output Claude sebagai event, lihat bagian [Respons streaming](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/python#streaming-responses).
 
 ### Logging
 
@@ -665,7 +675,6 @@ Untuk mengakses properti respons yang tidak terdokumentasi, Anda dapat mengakses
 SDK mengirimkan permintaan dengan [httpx2](https://httpx2.pydantic.dev), sebuah fork dari `httpx` yang kompatibel secara API. Untuk menyesuaikan klien HTTP, termasuk proxy dan transport, berikan [klien httpx2](https://httpx2.pydantic.dev/api/#client) Anda sendiri sebagai `http_client`:
 
 ```python
-import httpx2
 from anthropic import Anthropic, DefaultHttpxClient
 
 client = Anthropic(
@@ -673,10 +682,11 @@ client = Anthropic(
     base_url="http://my.test.server.example.com:8083",
     http_client=DefaultHttpxClient(
         proxy="http://my.test.proxy.example.com",
-        transport=httpx2.HTTPTransport(local_address="0.0.0.0"),
     ),
 )
 ```
+
+Jika Anda memberikan `proxy` dan `transport` sekaligus ke `DefaultHttpxClient`, permintaan akan melewati proxy dan tidak menggunakan transport.
 
 Anda juga dapat menyesuaikan klien per permintaan dengan menggunakan `with_options()`:
 

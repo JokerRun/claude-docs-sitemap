@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/versions/download
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 75656ddcadc051ceafd551c59c6d78c3b107e9c80628897cec7941295151a994
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 4f74815c4c6ad611b0894bfb0afe63e8726eb42ca33c5cd6fa66ed96a077b6fd
 ---
 
 ---
@@ -36,7 +36,7 @@ events are captured for the plugin's organization, and a record is not guarantee
 then. The files are served whether or not the download is recorded. Downloads of
 organization-owned plugins are not recorded.
 
-Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-01`. A request without it returns `404`, exactly as if the endpoint did not exist. The Plugins API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
+The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
 ## Path parameters
 
@@ -56,9 +56,15 @@ Every request must include the beta header `anthropic-beta: ce-plugins-2026-09-0
 
 ## Headers
 
-- `"anthropic-beta": array of AnthropicBeta`
+- `"anthropic-version": optional string`
 
-  This endpoint is in beta: requests must send `ce-plugins-2026-09-01` in this header.
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning?sdk_languages=http).
+
+- `"anthropic-beta": optional array of AnthropicBeta`
+
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -233,6 +239,5 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/versions/$VERSION/content \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: ce-plugins-2026-09-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```

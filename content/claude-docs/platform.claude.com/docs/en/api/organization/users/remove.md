@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/users/remove
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 8cf64ca4ffe26c77e5b9d78389f11cb0877071a67a80a5186ba6af6185830e80
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 0a93e30b4b021efdfbf861a83f0d54d309c4f62d6a9dd9bc6d66db4e8f8ad98c
 ---
 
 ---
@@ -40,7 +40,13 @@ Remove a member from the organization.
 
   default: user_deleted
 
+- `user_id: string`
+
+  ID of the User.
+
 - `id: string`
+
+  **Deprecated**: Use `user_id` instead; `id` always has the same value.
 
   ID of the User.
 
@@ -80,6 +86,7 @@ curl https://api.anthropic.com/v1/organizations/users/$USER_ID \
 ```json
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "type": "user_deleted"
+  "type": "user_deleted",
+  "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
 }
 ```

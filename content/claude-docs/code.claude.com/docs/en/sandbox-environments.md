@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/sandbox-environments
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 5e4f28d901c25a4134c53bc8d6894d040df9136922eb4a2a25291db9438c237e
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: b9976b291d0266202dd709c80ac99e3836545bd82e3a759b1ae4d8b49ea7d627
 ---
 
 ---
@@ -46,7 +46,7 @@ The [sandboxed Bash tool](https://code.claude.com/docs/en/sandboxing.md) is buil
 
 > [!WARNING]
 >
-> Sandbox isolation reduces the impact of a breach, but it does not eliminate risk. Any approach that allows network egress can still leak data the agent can read, and any approach that mounts your project directory writable can still modify that code. Review the [security limitations](https://code.claude.com/docs/en/sandboxing.md#security-limitations) before relying on a sandbox as a hard control.
+> Anyone who can choose the commands Claude runs, for example through a malicious repository, can [get around the sandboxed Bash tool](https://code.claude.com/docs/en/sandboxing.md). With any approach, a session that can reach the network can leak data Claude can read. A session that can write to your project directory can change the code in it.
 >
 > Isolation also does not change what is sent to the model. Your prompts and the files Claude reads are transmitted to the Anthropic API or your configured provider with or without a sandbox. See [Data usage](https://code.claude.com/docs/en/data-usage.md) for what Claude Code sends and how to reduce it.
 

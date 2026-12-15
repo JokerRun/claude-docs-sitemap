@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/compliance-org-data
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 11edf5ab5d141aafffb1d7e61a9f7ccff9bacc6baf0166629acfb959f39cbd71
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 0ce844d0e891523f7f0e246ba0d844c023d91be62bf98c004c388952ff3d9421
 ---
 
 ---
@@ -326,9 +326,9 @@ Your organization’s plugins and plugin marketplaces are part of the Admin API�
 * List a plugin’s installation settings and its shares
 * List plugin marketplaces and retrieve a marketplace
 
-Send the `anthropic-beta: ce-plugins-2026-09-01` header on every request; without it, these endpoints return 404 Not Found (see the Plugins API’s [Error responses](https://platform.claude.com/docs/en/manage-claude/plugins-api#error-responses)). Each call reads one organization. A key that covers the parent organization reads the linked organization it was created in. To [read a different organization](https://platform.claude.com/docs/en/manage-claude/plugins-api#reading-another-organization-under-the-same-parent), pass the `organization_id` query parameter (a linked organization’s UUID or its `org_`-prefixed ID). A key restricted to one organization reads only that organization. A key with no organization of its own must always pass `organization_id`. These calls count against the Admin API’s [rate limits](https://platform.claude.com/docs/en/manage-claude/plugins-api#rate-limiting), not the Compliance API’s.
+Each call reads one organization. A key that covers the parent organization reads the linked organization it was created in. To [read a different organization](https://platform.claude.com/docs/en/manage-claude/plugins-api#reading-another-organization-under-the-same-parent), pass the `organization_id` query parameter (a linked organization’s UUID or its `org_`-prefixed ID). A key restricted to one organization reads only that organization. A key with no organization of its own must always pass `organization_id`. These calls count against the Admin API’s [rate limits](https://platform.claude.com/docs/en/manage-claude/plugins-api#rate-limiting), not the Compliance API’s.
 
-Creating or changing plugins, their installation settings, or a marketplace’s settings requires an Admin API key with `write:plugins`. Of the read calls, only downloading the files of a plugin in a member’s personal marketplace records an [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) event (`claude_plugin_archive_accessed`). See the [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api) guide for each endpoint, request examples, and the [events the API records](https://platform.claude.com/docs/en/manage-claude/plugins-api#activity-feed-events).
+To create, change, or delete plugins, or to change their installation settings or a marketplace’s settings, use an [Enterprise Admin API key](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization) with `write:plugins`. Of the read calls, the [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) can record only one: a download of a plugin’s files from a member’s personal marketplace (`claude_plugin_archive_accessed`). See the [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api) guide for each endpoint, request examples, and the [events the API records](https://platform.claude.com/docs/en/manage-claude/plugins-api#activity-feed-events).
 
 ## Read connectors and connector requests
 

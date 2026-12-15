@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/apps
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: d777e2d9285f49e22adbce7009fe0ddc0ed56cd3aab0432ab859ca3223604fe7
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 7e3f1e4de26860459b4e9529e74a7e9ec6255f878bb10f4be4dbcdd2165ad85f
 ---
 
 ---
@@ -228,6 +228,10 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
 
     Whether a project can be given a value that is not on the key's list. If `true`, it can be given any valid value except the key's archived listed values. If `false`, it can be given only the key's active listed values.
 
+  - `allow_on_chats_and_sessions: boolean`
+
+    Whether the tag key is also allowed on chats and sessions. Always `false` while the key is archived.
+
   - `archived_at: string or null`
 
     RFC 3339 datetime at which the tag key was archived, or `null` while it is active.
@@ -275,6 +279,7 @@ curl https://api.anthropic.com/v1/organizations/apps/project_tag_keys \
     {
       "id": "id",
       "allow_any_value": true,
+      "allow_on_chats_and_sessions": true,
       "archived_at": "2019-12-27T18:11:19.117Z",
       "created_at": "2019-12-27T18:11:19.117Z",
       "key": "key",
@@ -483,6 +488,10 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
 
     Whether a project can be given a value that is not on the key's list. If `true`, it can be given any valid value except the key's archived listed values. If `false`, it can be given only the key's active listed values.
 
+  - `allow_on_chats_and_sessions: boolean`
+
+    Whether the tag key is also allowed on chats and sessions. Always `false` while the key is archived.
+
   - `archived_at: string or null`
 
     RFC 3339 datetime at which the tag key was archived, or `null` while it is active.
@@ -524,6 +533,7 @@ curl https://api.anthropic.com/v1/organizations/apps/project_tag_keys/$PROJECT_T
 {
   "id": "id",
   "allow_any_value": true,
+  "allow_on_chats_and_sessions": true,
   "archived_at": "2019-12-27T18:11:19.117Z",
   "created_at": "2019-12-27T18:11:19.117Z",
   "key": "key",

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/projects/documents
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: ee2b847f677325b88376b682b458c2777d95ef83946b46fd3fa331fe07a9a155
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 3e9bafd27f661ae7998e25e72c0d34e888c2ef65c3ca4ffc771d4b34fd7974d7
 ---
 
 ---
@@ -220,9 +220,15 @@ Hard-deletes the project document permanently.
 
   default: claude_project_document_deleted
 
-- `id: string`
+- `claude_project_document_id: string`
 
   The ID of the project document that was deleted
+
+- `id: string`
+
+  **Deprecated**: Use `claude_project_document_id` instead; `id` always has the same value.
+
+  Use `claude_project_document_id` instead; it has the same value.
 
 ### Example
 
@@ -238,6 +244,7 @@ curl https://api.anthropic.com/v1/compliance/apps/projects/documents/$DOCUMENT_I
 ```json
 {
   "id": "id",
+  "claude_project_document_id": "claude_project_document_id",
   "type": "claude_project_document_deleted"
 }
 ```
@@ -292,9 +299,15 @@ curl https://api.anthropic.com/v1/compliance/apps/projects/documents/$DOCUMENT_I
 
     default: claude_project_document_deleted
 
-  - `id: string`
+  - `claude_project_document_id: string`
 
     The ID of the project document that was deleted
+
+  - `id: string`
+
+    **Deprecated**: Use `claude_project_document_id` instead; `id` always has the same value.
+
+    Use `claude_project_document_id` instead; it has the same value.
 
 ### Document Metadata Response
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: b1949fb131c26bee1d986f1676610d24996250c8016476fc7acad6afa34f52e0
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 23e348b8d8f8275ec0dfe23418c907eaea73e2ee8c3aa6a46f3102eb3ab962c1
 ---
 
 ---
@@ -20,7 +20,7 @@ CLI `ant` menyediakan akses ke Claude API dari terminal Anda. Setiap sumber daya
   </video>
 </Frame>
 
-Dibandingkan dengan `curl`, `ant` membangun body permintaan dari flag bertipe atau YAML yang di-pipe alih-alih JSON yang ditulis tangan, dan menyisipkan isi file ke dalam field string dengan referensi `@path`. Alat ini mengekstrak field respons dengan kueri `--transform` bawaan, sehingga Anda tidak memerlukan alat terpisah seperti `jq`, dan melakukan “pagination” (paginasi) pada endpoint daftar secara otomatis.
+Dibandingkan dengan `curl`, `ant` membangun body permintaan dari flag bertipe atau YAML pada stdin alih-alih JSON yang ditulis tangan. Alat ini menyisipkan isi file ke dalam field string dengan referensi `@path`. Alat ini mengekstrak field respons dengan kueri `--transform` bawaan, sehingga Anda tidak memerlukan alat terpisah seperti `jq`. Alat ini juga melakukan “pagination” (paginasi) pada endpoint daftar secara otomatis.
 
 <Info>
   Untuk parameter khusus endpoint dan skema respons, lihat [referensi API](https://platform.claude.com/docs/id/api/cli/messages/create). Halaman ini membantu Anda mendapatkan perintah yang berfungsi. Untuk semua hal lain yang dapat dilakukan CLI, lihat [Menggunakan CLI](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using) dan [Scripting dan otomatisasi CLI](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/scripting).
@@ -39,7 +39,7 @@ Dibandingkan dengan `curl`, `ant` membangun body permintaan dari flag bertipe at
     Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
     ```bash
-    VERSION=2.19.0
+    VERSION=2.20.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;

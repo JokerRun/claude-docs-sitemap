@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/skills
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 24599d4cd49429e8fdf531f0ed33445cda081649959aad1299d1fff0f1ff9ab4
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 1fdd8b0ffadc7850d7eb1592d82a595236cc327cde10c895bf9ee7128c7d5ad4
 ---
 
 ---
@@ -514,7 +514,13 @@ Delete Skill
 
     default: skill_deleted
 
+  - `skill_id: string`
+
+    ID of the deleted Skill.
+
   - `id: string`
+
+    **Deprecated**: Use `skill_id` instead; `id` always has the same value.
 
     Unique identifier for the skill.
 
@@ -548,6 +554,7 @@ curl https://api.anthropic.com/v1/skills/$SKILL_ID \
 ```json
 {
   "id": "skill_01JAbcdefghijklmnopqrstuvw",
+  "skill_id": "skill_01JAbcdefghijklmnopqrstuvw",
   "type": "skill_deleted"
 }
 ```
@@ -566,7 +573,13 @@ curl https://api.anthropic.com/v1/skills/$SKILL_ID \
 
     default: skill_deleted
 
+  - `skill_id: string`
+
+    ID of the deleted Skill.
+
   - `id: string`
+
+    **Deprecated**: Use `skill_id` instead; `id` always has the same value.
 
     Unique identifier for the skill.
 
@@ -1107,7 +1120,13 @@ Delete Skill Version
 
     default: skill_version_deleted
 
+  - `skill_version_id: string`
+
+    ID of the deleted Skill Version.
+
   - `id: string`
+
+    **Deprecated**: Use `skill_version_id` instead; `id` always has the same value.
 
     Unique identifier for this Skill Version. The id addresses the version in
     paths and pins it in references.
@@ -1140,6 +1159,7 @@ curl https://api.anthropic.com/v1/skills/$SKILL_ID/versions/$VERSION \
 ```json
 {
   "id": "id",
+  "skill_version_id": "skill_version_id",
   "type": "skill_version_deleted"
 }
 ```

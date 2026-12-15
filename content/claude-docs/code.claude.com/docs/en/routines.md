@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/routines
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: d2cf5ae7787265bff7a5da5698e8d6dbc8c95e3a62ed789ef596999929da7569
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 260430b15f0a3b84861f39e3ee89efb21b3e19e3a5a2591b3d5c1af6baf2b887
 ---
 
 ---
@@ -450,6 +450,10 @@ In every other case, including a run that an API or GitHub trigger starts, Claud
 ### Environments and network access
 
 Each scheduled task uses a [cloud environment](https://code.claude.com/docs/en/cloud-environments.md) that controls network access, environment variables, and setup scripts. The task inherits the environment's network policy on every run.
+
+> [!NOTE]
+>
+> If your organization has the unified HIPAA configuration applied, the default allowlist and the steps in this section don't apply. Follow [Network access with the unified HIPAA configuration](https://code.claude.com/docs/en/cloud-environments.md#network-access-with-the-unified-hipaa-configuration). A run that starts a new session uses the change you make there.
 
 The **Default** environment uses **Limited** access with **Allow package managers** checked, so its runs reach the [default allowlist](https://code.claude.com/docs/en/cloud-environments.md#default-allowed-domains). A request to a blocked host fails with [an error such as a `403` or `ENOTFOUND`](https://code.claude.com/docs/en/errors#host-not-allowed-in-a-cloud-session).
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/credential-for-each-customer
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 325b8b098f89fcaddd0fdcdd47259a9c107e9e8bb1f43af39f0a022929d8d701
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: b6ce7b1a47312101aec73e9b7430133dac27700f5bcdaabd81efaed7ff5cb43c
 ---
 
 ---
@@ -548,7 +548,7 @@ These rules then apply:
 * The service account can still manage user profiles and send the requests that you pay for.
 * To go back to the default, turn the same setting off.
 
-## Implementation details, rules, and special cases
+## Technical details, rules, and special cases
 
 The rest of this page is the detail behind the steps. It covers failed refreshes, a full refresh sample, and how an API key or a refresh affects a running client. A customer who approved only the deprecated scope has no access token of their own: see [If you still use the deprecated scope](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/set-up-your-app#if-you-still-use-the-deprecated-scope).
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/batches/delete
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: dbdbb3964ef7ba6cdf4687ca48dc7b3ad6e6b666b4b676530622dd6fe1d0913f
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: f6ffe5b3a33480dd9874754328c65e7318d71183f37a7c144207853cca52902b
 ---
 
 ---
@@ -206,7 +206,13 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     default: message_batch_deleted
 
+  - `message_batch_id: string`
+
+    ID of the Message Batch.
+
   - `id: string`
+
+    **Deprecated**: Use `message_batch_id` instead; `id` always has the same value.
 
     ID of the Message Batch.
 
@@ -238,6 +244,7 @@ curl https://api.anthropic.com/v1/messages/batches/$MESSAGE_BATCH_ID \
 ```json
 {
   "id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
+  "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
 ```

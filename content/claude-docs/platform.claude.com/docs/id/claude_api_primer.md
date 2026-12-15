@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/claude_api_primer
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: ed91b0340141bf3a9f512b9c24b04c4f0c801bd1a5639433f890388b67764a8d
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 401f04e454c1a4a6e06e079e87d757a4d5fbe4021638c994d12fd0f583a083c0
 ---
 
 ---
@@ -195,7 +195,7 @@ Pada model Claude 4.5 dan yang lebih awal, batasan berikut berlaku untuk prefill
 
 Sebagai pengganti prefill, akhiri `messages` dengan pesan `user`. Kemudian, pilih pendekatan berdasarkan apa yang Anda inginkan dari respons:
 
-* **JSON yang mengikuti skema:** Gunakan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs), yang membatasi respons agar mengikuti skema. Dengan `enum` dalam skema, output terstruktur juga membatasi nilai pada opsi-opsi tetap, kecuali kapitalisasinya (lihat bagian [Output tidak valid](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#invalid-outputs) di halaman tersebut).
+* **JSON yang mengikuti skema:** Gunakan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs), yang membuat respons mengikuti skema. Dengan `enum` dalam skema, output terstruktur juga membatasi nilai pada opsi-opsi tetap, kecuali kapitalisasinya (lihat bagian [Output tidak valid](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#invalid-outputs) di halaman tersebut).
 * **Format output lainnya:** Jelaskan format tersebut dalam prompt sistem, yaitu [field `system`](https://platform.claude.com/docs/id/api/messages/create#create.system) pada permintaan.
 * **Tanpa pembukaan:** Minta jawaban langsung dalam prompt sistem.
 * **Lanjutan, lebih sedikit penolakan, atau peran yang konsisten:** Lihat bagian [Bermigrasi dari respons prefill](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices#migrating-away-from-prefilled-responses) di halaman Praktik terbaik prompting.

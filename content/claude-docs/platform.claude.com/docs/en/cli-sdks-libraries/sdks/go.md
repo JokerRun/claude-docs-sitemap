@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/go
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: ce3843e1eb797e7ac967cd85a111aec1a9da4ab2e48ff27caaceb63d0cf24d13
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 09f120486da36e4a550eae90baa76d02d7c7efd4bed8725357f9cb5e268b7dcb
 ---
 
 ---
@@ -668,14 +668,26 @@ To set both yourself, wrap the reader with the `anthropic.File()` helper, which 
 ```go
 // A file from the filesystem
 file, err := os.Open("/path/to/file.json")
-anthropic.FileUploadParams{
-	File: anthropic.File(file, "custom-name.json", "application/json"),
+if err != nil {
+	panic(err)
 }
+defer file.Close()
+fileMetadata, err := client.Files.Upload(context.TODO(), anthropic.FileUploadParams{
+	File: anthropic.File(file, "custom-name.json", "application/json"),
+})
+if err != nil {
+	panic(err)
+}
+fmt.Println(fileMetadata.ID)
 
 // A file from a string
-anthropic.FileUploadParams{
+fileMetadata, err = client.Files.Upload(context.TODO(), anthropic.FileUploadParams{
 	File: anthropic.File(strings.NewReader("my file contents"), "custom-name.json", "application/json"),
+})
+if err != nil {
+	panic(err)
 }
+fmt.Println(fileMetadata.ID)
 ```
 
 ## Pagination

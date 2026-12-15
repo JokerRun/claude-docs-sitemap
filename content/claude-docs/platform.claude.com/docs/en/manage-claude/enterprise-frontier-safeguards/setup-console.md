@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: eaf7385dbe0e74144771ee7edbfa7e76b36593875004d58f92f312ea699ffc96
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 5afe89f61fb3e5f49c791d39d55705991790eb4ef52db68a0d6aa51029d84ed1
 ---
 
 ---
@@ -127,15 +127,16 @@ The Verification Portal can ask how your company uses your organization and othe
   You can’t switch from **Customer use** back to **Internal use** yourself. [Contact support](https://support.claude.com/en/articles/9015913-how-to-get-support).
 </Warning>
 
-Support handles some switches from **Internal use** to **Customer use**. Examples include organizations whose company accepted the terms and organizations with [Cyber Verification Program](https://support.claude.com/en/articles/14604842) access or any form of [zero data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention).
-
 If one organization has both uses, choose **Customer use**. Then, move internal traffic to a separate **Internal use** organization, which the portal can create or link for you.
 
 To accept the terms, go to the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console and click **Accept terms** on the **Enterprise Frontier Safeguards** card. If you don’t see **Accept terms** there, sign in to the [Verification Portal](https://portal.anthropic.com), select your organization, and click **Accept terms**.
 
-Ask your Anthropic account team for access if you can’t sign in to the Verification Portal or don’t see **Accept terms** there either. If you don’t have an account team, complete the [Enterprise Frontier Safeguards request form](https://claude.com/form/enterprise-frontier-safeguards).
-
 If your organization has access, the [Programs](https://platform.claude.com/settings/programs) page shows **Enterprise Frontier Safeguards** with a **Configure** button.
+
+Some cases need another step:
+
+* If you can’t sign in to the Verification Portal or don’t see **Accept terms** there either, ask your Anthropic account team for access.
+* Support handles some switches from **Internal use** to **Customer use**. Examples include organizations whose company accepted the terms and organizations with [Cyber Verification Program](https://support.claude.com/en/articles/14604842) access or any form of [zero data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention).
 
 ## 2. Add cloud resources
 

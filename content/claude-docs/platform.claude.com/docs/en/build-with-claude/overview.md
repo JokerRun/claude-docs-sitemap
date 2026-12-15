@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/overview
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: ad510c690e03d76fdbc80ecbca0e74aa55649edfb483420d571924486edb86b8
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 8ce5ef677726a02621d108352042d801b0f94d551fc60e37f2a1fe19ed872239
 ---
 
 ---
@@ -68,7 +68,7 @@ Features of the Claude Platform that work across its APIs. Each feature’s page
 | [Service tiers](https://platform.claude.com/docs/en/api/service-tiers) | Lets a request use your organization’s Priority Tier capacity. |
 | [Session budgets](https://platform.claude.com/docs/en/managed-agents/budgets) | A hard spending limit in US dollars on one session, measured at public list prices. |
 | [Streaming refusals](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals) | A streamed response ends with `stop_reason` `"refusal"` when streaming classifiers stop it for a possible policy violation. |
-| [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) | Constrains Claude’s response to a JSON schema that you give, so the output is valid and parseable. |
+| [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) | Makes Claude’s response follow a JSON schema that you give, so the output is valid and parseable. |
 | [Task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) | Tells Claude how many tokens it has for a full agentic loop, so it can plan its work and finish before the budget runs out. |
 | [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) | Claude works through a problem in thinking blocks before it writes its answer. |
 | ↳ [Adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost) | Thinking mode in which Claude decides, for each request, whether to think and how much. |

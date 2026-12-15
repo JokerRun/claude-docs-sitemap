@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/manage-customers
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 965b2b0771e0e93399de1c9e63880e0e323d043f1148ac7326d693c3a497ac1b
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 1e73d5d1612bef488786f4263834fbba66f1c6f1f3b25b8169b5eb68d7da0007
 ---
 
 ---
@@ -404,7 +404,7 @@ Pelanggan dapat membatalkan tautan aplikasi Anda kapan saja di halaman [Linked p
 
 Memeriksa lebih sering menunjukkan pembatalan tautan lebih cepat, dengan konsekuensi lebih banyak permintaan.
 
-## Detail implementasi, aturan, dan kasus khusus
+## Detail teknis, aturan, dan kasus khusus
 
 Sisa halaman ini mencakup detail API di balik tugas-tugas ini. Halaman ini juga mencakup kasus khusus, seperti pembatalan tautan yang gagal.
 

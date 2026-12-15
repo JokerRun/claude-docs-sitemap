@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/configure
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 902ae04c6c39f4d63e6aaa9b6f4a735ac3a43cfd8a32667c2693ded27b1bd76f
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: c18182f40a931da25758b5475de2c0848d166824978f16799d41573f142d98bf
 ---
 
 ---
@@ -87,7 +87,7 @@ Map `admin` to exact group names. An administrator can also start a session that
 
 ## Let developers log in from a terminal
 
-Developers can log in through your identity provider and then use the `ant` CLI under their own identity, without the server API key. You do the first two steps, and each developer does the third.
+Developers can log in through your identity provider and then use the `ant` CLI under their own identity, without the server API key. You do the first two steps, and each developer does the last two.
 
 <Steps>
   <Step title="Register an application in your identity provider">
@@ -122,9 +122,25 @@ Developers can log in through your identity provider and then use the `ant` CLI 
 
     The server’s URL must be `https://`, or `http://` to `localhost`, `127.0.0.1`, or `::1`. With one of the [other redirect URIs](https://platform.claude.com/docs/en/managed-agents/self-hosted/configure#other-redirect-uris), add its flag to the command.
 
-    The command opens the provider’s sign-in page in a browser and then writes an `ant` CLI profile named `cma-server`. Pass `--profile cma-server` to any `ant` command, or run `ant profile activate cma-server` to make the profile the default.
+    The command opens the provider’s sign-in page in a browser and then writes an `ant` CLI profile named `cma-server`.
+  </Step>
+
+  <Step title="Point the ant CLI at the server">
+    Each developer keeps one terminal for this server and sets `ANTHROPIC_BASE_URL` there to the URL that `login` used. A new terminal needs the same command:
+
+    ```bash
+    export ANTHROPIC_BASE_URL=https://cma.example.com
+    ```
+
+    Without the variable, `ant` can send a request to `api.anthropic.com` instead of your server, even with the profile passed or activated. Any key, secret, or other data in the request goes there too. For example, `ant beta:worker` commands ignore `--profile`, and other commands stop using the active profile after `ant auth logout`.
+
+    Don’t run Claude Code or `docker compose` in that terminal, because they read the same variable.
+
+    With the variable set, `ant beta:worker` commands reach your server. To use the profile with other `ant` commands, pass `--profile cma-server` or run `ant profile activate cma-server` to make it the default.
   </Step>
 </Steps>
+
+If a developer’s worker sent its environment key to `api.anthropic.com`, [replace the key](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#replace-an-environment-key-for-your-own-workers).
 
 When the token expires, the developer runs `login` again. To have the `ant` CLI renew the token instead, add `offline_access` to `login_scopes`.
 

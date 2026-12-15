@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 824f19ffdba42ee48ee3505c860999ff385151f349b25bbd6c4ab3437851b533
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: b06efc15de0fb18fa492b13cb10278b610a0b1fabe27bf70b6fd715aaef067ff
 ---
 
 ---
@@ -43,7 +43,7 @@ featureMetadata:
     Microsoft Foundry: stable
 ---
 
-Structured outputs constrain Claude’s responses to follow a specific schema, ensuring valid, parseable output for downstream processing. Structured outputs provide two complementary features:
+Structured outputs make Claude’s responses follow a specific schema, ensuring valid, parseable output for downstream processing. Structured outputs provide two complementary features:
 
 * **JSON outputs** (`output_config.format`): Get Claude’s response in a specific JSON format, for example to extract data from images or text, generate structured reports, or format API responses. This page covers JSON outputs.
 * **Strict tool use** (`strict: true`): Guarantee schema validation on tool names and inputs. See [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use).
@@ -59,7 +59,7 @@ Without structured outputs, Claude can generate malformed JSON responses or inva
 * Inconsistent data types
 * Schema violations requiring error handling and retries
 
-Structured outputs guarantee schema-compliant responses through constrained decoding:
+Structured outputs guarantee schema-compliant responses:
 
 * **Always valid:** No JSON parsing errors
 * **Type safe:** Guaranteed field types and required fields
@@ -2427,7 +2427,7 @@ To use a JSON schema from a file, an OpenAPI spec, or code that builds it at run
 
 ## Strict tool use
 
-To enforce JSON Schema compliance on tool inputs with grammar-constrained sampling, see [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use).
+To enforce JSON Schema compliance on tool inputs, see [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use).
 
 ### Using both features together
 
@@ -2875,7 +2875,7 @@ When combined, Claude can call tools with guaranteed-valid parameters AND return
 
 ### Grammar compilation and caching
 
-Structured outputs use constrained sampling with compiled grammar artifacts. This introduces some performance characteristics to be aware of:
+Structured outputs use compiled grammar artifacts. This introduces some performance characteristics to be aware of:
 
 * **First request latency:** The first time you use a specific schema, there is additional latency while the grammar compiles.
 * **Automatic caching:** Compiled grammars are cached for 24 hours from last use, making subsequent requests much faster.
@@ -3044,7 +3044,7 @@ The output might contain `"Conversation Topic 3"` (capital “T”) even though 
 
 ### Schema complexity limits
 
-Structured outputs work by compiling your JSON schemas into a grammar that constrains Claude’s output. More complex schemas produce larger grammars that take longer to compile. To protect against excessive compilation times, the API enforces several complexity limits.
+Structured outputs work by compiling your JSON schemas into a grammar. More complex schemas produce larger grammars that take longer to compile. To protect against excessive compilation times, the API enforces several complexity limits.
 
 #### Explicit limits
 
@@ -3147,7 +3147,7 @@ Structured outputs are HIPAA eligible, but **PHI must not be included in JSON sc
   </Card>
 
   <Card title="Strict tool use" icon="check" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use">
-    Enforce JSON Schema compliance on Claude’s tool inputs with grammar-constrained sampling.
+    Enforce JSON Schema compliance on Claude’s tool inputs.
   </Card>
 
   <Card title="Tool use with Claude" icon="wrench" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">

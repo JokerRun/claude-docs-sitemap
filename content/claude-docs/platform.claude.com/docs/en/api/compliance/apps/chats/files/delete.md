@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/chats/files/delete
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: 131931432e8a1b2fc4e7aef7c6dc78bb21805a0908231a15a6a056524abb2a00
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 62f8b26dc477c36c21f4cf97c6886603662d5942d09046760fd2aadf9acc4889
 ---
 
 ---
@@ -41,9 +41,15 @@ operation that cannot be undone.
 
   default: claude_file_deleted
 
-- `id: string`
+- `claude_file_id: string`
 
   The ID of the file that was deleted
+
+- `id: string`
+
+  **Deprecated**: Use `claude_file_id` instead; `id` always has the same value.
+
+  Use `claude_file_id` instead; it has the same value.
 
 ## Example
 
@@ -58,6 +64,7 @@ curl https://api.anthropic.com/v1/compliance/apps/chats/files/$CLAUDE_FILE_ID \
 
 ```json
 {
+  "claude_file_id": "claude_file_xyz789",
   "id": "claude_file_xyz789",
   "type": "claude_file_deleted"
 }

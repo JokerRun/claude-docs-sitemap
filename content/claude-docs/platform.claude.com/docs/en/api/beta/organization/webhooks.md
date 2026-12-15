@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/webhooks
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 7a4aa4dc3d1131ad953bfca210764cef1b881aa8ced53be7f6a3205a4afc2bdf
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 58edb353e801d346ab81b7b03c97b5ef7dac1230da6135b786702c0f8f80ad20
 ---
 
 ---
@@ -1408,7 +1408,13 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
     default: webhook_endpoint_deleted
 
+  - `webhook_endpoint_id: string`
+
+    ID of the deleted webhook endpoint.
+
   - `id: string`
+
+    **Deprecated**: Use `webhook_endpoint_id` instead; `id` always has the same value.
 
     ID of the deleted webhook endpoint.
 
@@ -1437,7 +1443,8 @@ curl https://api.anthropic.com/v1/organizations/webhooks/$WEBHOOK_ENDPOINT_ID \
 ```json
 {
   "id": "id",
-  "type": "webhook_endpoint_deleted"
+  "type": "webhook_endpoint_deleted",
+  "webhook_endpoint_id": "webhook_endpoint_id"
 }
 ```
 
@@ -1672,7 +1679,13 @@ curl https://api.anthropic.com/v1/organizations/webhooks/$WEBHOOK_ENDPOINT_ID/re
 
     default: webhook_endpoint_deleted
 
+  - `webhook_endpoint_id: string`
+
+    ID of the deleted webhook endpoint.
+
   - `id: string`
+
+    **Deprecated**: Use `webhook_endpoint_id` instead; `id` always has the same value.
 
     ID of the deleted webhook endpoint.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 1d1d5fe7111426a97da01b6bb01cbba1aeca6da9b8674efaf36e645a14cc3d05
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: ca50c2f3bb07c9290c2872c5ccb152aa3c894daaa611b892a9843d1301181f1a
 ---
 
 ---
@@ -420,7 +420,7 @@ Berikut adalah skenario prefill yang umum dan cara bermigrasi darinya:
 <Accordion title="Mengontrol pemformatan output">
   Prefill telah digunakan untuk memaksa format output tertentu seperti JSON/YAML, klasifikasi, dan pola serupa di mana prefill membatasi Claude pada struktur tertentu.
 
-  **Migrasi:** Fitur [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) dirancang khusus untuk membatasi respons Claude agar mengikuti skema tertentu. Coba minta model untuk menyesuaikan dengan struktur output Anda terlebih dahulu, karena model yang lebih baru dapat secara andal mencocokkan skema yang kompleks ketika diminta, terutama jika diimplementasikan dengan percobaan ulang. Untuk tugas klasifikasi, gunakan alat dengan bidang enum yang berisi label valid Anda atau output terstruktur.
+  **Migrasi:** Fitur [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) dirancang khusus untuk membuat respons Claude mengikuti skema tertentu. Coba minta model untuk menyesuaikan dengan struktur output Anda terlebih dahulu, karena model yang lebih baru dapat secara andal mencocokkan skema yang kompleks ketika diminta, terutama jika diimplementasikan dengan percobaan ulang. Untuk tugas klasifikasi, gunakan alat dengan bidang enum yang berisi label valid Anda atau output terstruktur.
 </Accordion>
 
 <Accordion title="Menghilangkan pembukaan">

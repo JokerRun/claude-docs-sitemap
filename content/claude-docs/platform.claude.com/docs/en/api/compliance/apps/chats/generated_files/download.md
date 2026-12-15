@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/chats/generated_files/download
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: a8ce410e1abbb4ad5b42368d94f3cda68434457a1bed4c0dd3882531d88541f3
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: ccb4fb52ecb5282b0f668cc749e9e16ee9e099f710bbc05d06e391e12ee35847
 ---
 
 ---
@@ -20,7 +20,7 @@ Downloads the binary content of a file the assistant created via tool use.
 
 - `claude_gen_file_id: string`
 
-  The generated-file id (e.g., 'claude_gen_file_abc123') as returned in `chat_messages[].generated_files[].id` from `GET /v1/compliance/apps/chats/{claude_chat_id}/messages`. An id that does not start with `claude_gen_file_` returns a 400 error. `generated_files` can also list ids that start with `claude_file_`; request those from `GET /v1/compliance/apps/chats/files/{claude_file_id}/content` instead.
+  The generated-file id (e.g., 'claude_gen_file_abc123') as returned in `chat_messages[].generated_files[].id` from `GET /v1/compliance/apps/chats/{claude_chat_id}/messages`. Treat it as an opaque string; every id listed there is accepted.
 
 ## Headers
 

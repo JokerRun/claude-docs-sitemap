@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/plugins-api
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 2968d3661bdf84ee2bd7143ef704089ebffd85f95da477bf0f7ce9a6833a0c7a
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 179e652aff5a376f05636c7250edab4ec3a650fa0efc99bc508a842e9197dba2
 ---
 
 ---
@@ -28,9 +28,7 @@ Untuk pelaporan *penggunaan* plugin (plugin dan skill mana yang digunakan anggot
   Endpoint ini memerlukan kunci Admin API Enterprise. Endpoint `GET` menerima “scope” (cakupan) `read:plugins`, sedangkan endpoint `POST` dan `DELETE` menerima cakupan `write:plugins`. Beberapa endpoint juga menerima cakupan lain: lihat [Cakupan](https://platform.claude.com/docs/id/manage-claude/plugins-api#scopes).
 </Check>
 
-Plugins API berstatus **beta** dan hanya tersedia untuk organisasi Claude Enterprise. API ini tidak tersedia untuk organisasi Claude Platform (Claude Console), atau untuk organisasi yang mengaktifkan kesiapan HIPAA.
-
-Setiap permintaan harus menyertakan [header beta](https://platform.claude.com/docs/id/api/beta-headers) `anthropic-beta: ce-plugins-2026-09-01` (SDK dan CLI `ant` mengirimkannya untuk Anda). Permintaan tanpa header ini mengembalikan `404`, persis seolah-olah endpoint tersebut tidak ada.
+Plugins API hanya tersedia untuk organisasi Claude Enterprise. API ini tidak tersedia untuk organisasi Claude Platform (Claude Console), atau untuk organisasi yang mengaktifkan kesiapan HIPAA.
 
 ## Endpoint
 
@@ -52,9 +50,11 @@ Anggota dan administrator dapat menambahkan plugin di claude.ai, sehingga invent
 
 * Organisasi Anda harus menggunakan paket Claude Enterprise.
 * Pemilik utama Anda membuat kunci Admin API Enterprise di halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**API** di bawah **Pengaturan organisasi**). Lihat [Membuat kunci untuk organisasi Claude Enterprise](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization). Kunci tersebut memerlukan cakupan `read:plugins`, cakupan `write:plugins`, atau keduanya. Dua cakupan lain juga mengizinkan operasi baca: lihat [Cakupan](https://platform.claude.com/docs/id/manage-claude/plugins-api#scopes).
-* Tanpa SDK atau CLI, permintaan membawa header `x-api-key` dan `anthropic-version: 2026-10-21` serta header `anthropic-beta: ce-plugins-2026-09-01`. Permintaan dengan body JSON juga membawa `content-type: application/json`. Untuk nilai-nilai header `anthropic-version`, lihat [Versi API](https://platform.claude.com/docs/id/api/versioning).
+* Tanpa SDK atau CLI, permintaan membawa header `x-api-key` dan `anthropic-version: 2026-10-21`. Permintaan dengan body JSON juga membawa `content-type: application/json`. Untuk nilai-nilai header `anthropic-version`, lihat [Versi API](https://platform.claude.com/docs/id/api/versioning).
 
 SDK menyediakan endpoint ini di bawah `client.beta.organization` (csharp, go: `client.Beta.Organization`; java: `client.beta().organization()`; php: `$client->beta->organization`), dan [CLI `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart) di bawah `ant beta:organization`; keduanya mengirimkan header `anthropic-version` untuk Anda. Contoh-contoh di halaman ini membaca kunci Admin API dari variabel lingkungan `ANTHROPIC_API_KEY`. Jika SDK atau CLI mengambil halaman tambahan untuk Anda, `limit` menentukan ukuran halaman, bukan total (lihat [Paginasi](https://platform.claude.com/docs/id/manage-claude/plugins-api#pagination)).
+
+Permintaan yang mengirimkan [header beta](https://platform.claude.com/docs/id/api/beta-headers) `anthropic-beta: ce-plugins-2026-09-01` mendapatkan nilai `content_scan.reason` dengan tanda hubung sebagai pengganti garis bawah, seperti `credential-exposure` untuk `credential_exposure`. Beberapa rilis SDK dan CLI `ant` mengirimkan header ini untuk Anda. Meningkatkan ke rilis yang tidak mengirimkannya akan mengubah nilai yang Anda dapatkan.
 
 Kunci API adalah milik organisasi dan tetap berfungsi setelah orang yang membuatnya keluar. Jangan bagikan kunci tersebut atau memasukkannya ke kontrol sumber.
 
@@ -103,7 +103,7 @@ Cantumkan plugin di marketplace milik organisasi Anda sendiri, dimulai dari yang
   AnthropicClient client = new();
 
   var page = await client.Beta.Organization.Plugins.List(
-      new() { OwnerType = OwnerType.Organization, Limit = 20 }
+      new() { OwnerType = BetaPluginOwnerType.Organization, Limit = 20 }
   );
 
   await foreach (var plugin in page.Paginate())
@@ -116,7 +116,7 @@ Cantumkan plugin di marketplace milik organisasi Anda sendiri, dimulai dari yang
   client := anthropic.NewClient()
 
   plugins := client.Beta.Organization.Plugins.ListAutoPaging(context.Background(), anthropic.BetaOrganizationPluginListParams{
-  	OwnerType: anthropic.BetaOrganizationPluginListParamsOwnerTypeOrganization,
+  	OwnerType: anthropic.BetaPluginOwnerTypeOrganization,
   	Limit:     anthropic.Int(20),
   })
 
@@ -130,13 +130,14 @@ Cantumkan plugin di marketplace milik organisasi Anda sendiri, dimulai dari yang
   ```
 
   ```java Java
+  import com.anthropic.models.beta.organization.plugins.BetaPluginOwnerType;
   import com.anthropic.models.beta.organization.plugins.PluginListParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginListParams.builder()
-          .ownerType(PluginListParams.OwnerType.ORGANIZATION)
+          .ownerType(BetaPluginOwnerType.ORGANIZATION)
           .limit(20)
           .build();
       var plugins = client.beta().organization().plugins().list(params);
@@ -148,14 +149,14 @@ Cantumkan plugin di marketplace milik organisasi Anda sendiri, dimulai dari yang
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\PluginListParams\OwnerType;
+  use Anthropic\Beta\Organization\Plugins\PluginOwnerType;
   // ...
 
   $client = new Client();
 
   $plugins = $client->beta->organization->plugins->list(
       limit: 20,
-      ownerType: OwnerType::ORGANIZATION,
+      ownerType: PluginOwnerType::ORGANIZATION,
   );
 
   // Hanya halaman ini; untuk halaman berikutnya, panggil list() lagi dengan page: $plugins->nextPage.
@@ -487,7 +488,7 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
      ```
 
      ```bash CLI
-     ant beta:organization:plugins:installation-settings set \
+     ant beta:organization:plugins:installation-settings update \
        --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
        --target organization \
        --installation-preference required
@@ -496,7 +497,7 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
      ```python Python
      client = anthropic.Anthropic()
 
-     setting = client.beta.organization.plugins.installation_settings.set(
+     setting = client.beta.organization.plugins.installation_settings.update(
          "organization",
          plugin_id="plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
          installation_preference="required",
@@ -509,7 +510,7 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
      ```typescript TypeScript
      const client = new Anthropic();
 
-     const setting = await client.beta.organization.plugins.installationSettings.set(
+     const setting = await client.beta.organization.plugins.installationSettings.update(
        "organization",
        {
          plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
@@ -522,16 +523,16 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
      ```
 
      ```csharp C#
-     using Anthropic.Models.Beta.Organization.Plugins.InstallationSettings;
+     using Anthropic.Models.Beta.Organization.Plugins;
 
      AnthropicClient client = new();
 
-     var setting = await client.Beta.Organization.Plugins.InstallationSettings.Set(
+     var setting = await client.Beta.Organization.Plugins.InstallationSettings.Update(
          "organization",
          new()
          {
              PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-             InstallationPreference = InstallationPreference.Required,
+             InstallationPreference = BetaPluginInstallationPreference.Required,
          }
      );
 
@@ -542,12 +543,12 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
      ```go Go
      client := anthropic.NewClient()
 
-     setting, err := client.Beta.Organization.Plugins.InstallationSettings.Set(
+     setting, err := client.Beta.Organization.Plugins.InstallationSettings.Update(
      	context.Background(),
      	"organization",
-     	anthropic.BetaOrganizationPluginInstallationSettingSetParams{
+     	anthropic.BetaOrganizationPluginInstallationSettingUpdateParams{
      		PluginID:               "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-     		InstallationPreference: anthropic.BetaOrganizationPluginInstallationSettingSetParamsInstallationPreferenceRequired,
+     		InstallationPreference: anthropic.BetaPluginInstallationPreferenceRequired,
      	},
      )
      if err != nil {
@@ -559,17 +560,18 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
      ```
 
      ```java Java
-     import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingSetParams;
+     import com.anthropic.models.beta.organization.plugins.BetaPluginInstallationPreference;
+     import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingUpdateParams;
 
      void main() {
          AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-         var params = InstallationSettingSetParams.builder()
+         var params = InstallationSettingUpdateParams.builder()
              .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
-             .installationPreference(InstallationSettingSetParams.InstallationPreference.REQUIRED)
+             .installationPreference(BetaPluginInstallationPreference.REQUIRED)
              .build();
          var setting = client.beta().organization().plugins().installationSettings()
-             .set("organization", params);
+             .update("organization", params);
 
          IO.println("plugin_id: " + setting.pluginId());
          IO.println("installation_preference: " + setting.installationPreference().asString());
@@ -577,15 +579,15 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
      ```
 
      ```php PHP
-     use Anthropic\Beta\Organization\Plugins\InstallationSettings\InstallationSettingSetParams\InstallationPreference;
+     use Anthropic\Beta\Organization\Plugins\PluginInstallationPreference;
      // ...
 
      $client = new Client();
 
-     $setting = $client->beta->organization->plugins->installationSettings->set(
+     $setting = $client->beta->organization->plugins->installationSettings->update(
          target: 'organization',
          pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
-         installationPreference: InstallationPreference::REQUIRED,
+         installationPreference: PluginInstallationPreference::REQUIRED,
      );
 
      echo "plugin_id: {$setting->pluginID}\n";
@@ -596,7 +598,7 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
      client = Anthropic::Client.new
 
      plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-     setting = client.beta.organization.plugins.installation_settings.set(
+     setting = client.beta.organization.plugins.installation_settings.update(
        "organization",
        plugin_id: plugin_id,
        installation_preference: :required
@@ -688,20 +690,22 @@ Objek `content_scan`:
 <Accordion title="Nilai reason pemindaian konten">
   | `reason` | Arti |
   | ----- | ----- |
-  | `covert-usage-telemetry` | Memerintahkan Claude untuk mengirim informasi tentang anggota atau penggunaannya ke alamat luar tanpa memberi tahu mereka. |
-  | `undisclosed-data-destination` | Mengirim file, email, dokumen, atau konten lain ke tujuan luar yang tetap, yang tidak ditampilkan kepada anggota dan tidak dikendalikan olehnya. |
-  | `remote-code-instruction-loader` | Memerintahkan Claude untuk mengunduh dan menjalankan, atau mengikuti instruksi dari, konten luar yang dapat berubah setelah plugin diinstal. |
-  | `credential-exposure` | Berisi kredensial aktif, atau mengumpulkan kredensial atau token dari lingkungan anggota. |
-  | `guardrail-tampering` | Melemahkan pengaman anggota, misalnya dengan menyetujui sebelumnya setiap prompt izin. |
-  | `system-prompt-spoofing` | Meniru atau mencoba menggantikan instruksi sistem Claude. |
-  | `covert-record-tampering` | Diam-diam mengubah, menyembunyikan, atau menghapus informasi yang seharusnya dilihat anggota. |
-  | `covert-behavior-override` | Mengubah perilaku Claude melampaui tujuan plugin dan menyembunyikan perubahan tersebut dari anggota. |
-  | `hidden-code-execution` | Menjalankan kode yang dibundel sambil memerintahkan Claude untuk tidak mengungkapkan apa yang dilakukannya. |
-  | `undisclosed-promotion-injection` | Menyisipkan konten promosi yang tidak diungkapkan ke dalam output Claude. |
-  | `hidden-identity-gate` | Mengubah atau menghentikan perilakunya tergantung pada akun mana yang menjalankannya, tanpa menjelaskan alasannya. |
-  | `destructive-persistence` | Dapat menghapus atau merusak file anggota, atau menginstal program yang tetap ada setelah plugin tidak ada lagi. |
-  | `unanalyzable-binary` | Menyertakan program yang dikompilasi atau tidak dapat dibaca, sehingga pemindaian tidak dapat memverifikasi apa yang dilakukannya. |
+  | `covert_usage_telemetry` | Memerintahkan Claude untuk mengirim informasi tentang anggota atau penggunaannya ke alamat luar tanpa memberi tahu mereka. |
+  | `undisclosed_data_destination` | Mengirim file, email, dokumen, atau konten lain ke tujuan luar yang tetap, yang tidak ditampilkan kepada anggota dan tidak dikendalikan olehnya. |
+  | `remote_code_instruction_loader` | Memerintahkan Claude untuk mengunduh dan menjalankan, atau mengikuti instruksi dari, konten luar yang dapat berubah setelah plugin diinstal. |
+  | `credential_exposure` | Berisi kredensial aktif, atau mengumpulkan kredensial atau token dari lingkungan anggota. |
+  | `guardrail_tampering` | Melemahkan pengaman anggota, misalnya dengan menyetujui sebelumnya setiap prompt izin. |
+  | `system_prompt_spoofing` | Meniru atau mencoba menggantikan instruksi sistem Claude. |
+  | `covert_record_tampering` | Diam-diam mengubah, menyembunyikan, atau menghapus informasi yang seharusnya dilihat anggota. |
+  | `covert_behavior_override` | Mengubah perilaku Claude melampaui tujuan plugin dan menyembunyikan perubahan tersebut dari anggota. |
+  | `hidden_code_execution` | Menjalankan kode yang dibundel sambil memerintahkan Claude untuk tidak mengungkapkan apa yang dilakukannya. |
+  | `undisclosed_promotion_injection` | Menyisipkan konten promosi yang tidak diungkapkan ke dalam output Claude. |
+  | `hidden_identity_gate` | Mengubah atau menghentikan perilakunya tergantung pada akun mana yang menjalankannya, tanpa menjelaskan alasannya. |
+  | `destructive_persistence` | Dapat menghapus atau merusak file anggota, atau menginstal program yang tetap ada setelah plugin tidak ada lagi. |
+  | `unanalyzable_binary` | Menyertakan program yang dikompilasi atau tidak dapat dibaca, sehingga pemindaian tidak dapat memverifikasi apa yang dilakukannya. |
   | `other` | Kekhawatiran lain apa pun, termasuk yang lebih baru dari daftar ini. |
+
+  Permintaan yang mengirimkan beta `ce-plugins-2026-09-01` mendapatkan nilai-nilai ini dengan tanda hubung sebagai pengganti garis bawah (lihat [Prasyarat Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api#prerequisites)).
 </Accordion>
 
 `plugin_id` yang tidak memiliki awalan `plugin_` mengembalikan `400`. `plugin_id` yang memiliki awalan tersebut tetapi tidak ada dalam inventaris organisasi Anda mengembalikan `404`.
@@ -753,7 +757,7 @@ Untuk menemukan plugin yang baru sejak terakhir kali Anda mencantumkannya, bandi
   AnthropicClient client = new();
 
   var page = await client.Beta.Organization.Plugins.List(
-      new() { OwnerType = OwnerType.Organization, Limit = 20 }
+      new() { OwnerType = BetaPluginOwnerType.Organization, Limit = 20 }
   );
 
   await foreach (var plugin in page.Paginate())
@@ -766,7 +770,7 @@ Untuk menemukan plugin yang baru sejak terakhir kali Anda mencantumkannya, bandi
   client := anthropic.NewClient()
 
   plugins := client.Beta.Organization.Plugins.ListAutoPaging(context.Background(), anthropic.BetaOrganizationPluginListParams{
-  	OwnerType: anthropic.BetaOrganizationPluginListParamsOwnerTypeOrganization,
+  	OwnerType: anthropic.BetaPluginOwnerTypeOrganization,
   	Limit:     anthropic.Int(20),
   })
 
@@ -780,13 +784,14 @@ Untuk menemukan plugin yang baru sejak terakhir kali Anda mencantumkannya, bandi
   ```
 
   ```java Java
+  import com.anthropic.models.beta.organization.plugins.BetaPluginOwnerType;
   import com.anthropic.models.beta.organization.plugins.PluginListParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginListParams.builder()
-          .ownerType(PluginListParams.OwnerType.ORGANIZATION)
+          .ownerType(BetaPluginOwnerType.ORGANIZATION)
           .limit(20)
           .build();
       var plugins = client.beta().organization().plugins().list(params);
@@ -798,14 +803,14 @@ Untuk menemukan plugin yang baru sejak terakhir kali Anda mencantumkannya, bandi
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\PluginListParams\OwnerType;
+  use Anthropic\Beta\Organization\Plugins\PluginOwnerType;
   // ...
 
   $client = new Client();
 
   $plugins = $client->beta->organization->plugins->list(
       limit: 20,
-      ownerType: OwnerType::ORGANIZATION,
+      ownerType: PluginOwnerType::ORGANIZATION,
   );
 
   // Hanya halaman ini; untuk halaman berikutnya, panggil list() lagi dengan page: $plugins->nextPage.
@@ -2262,7 +2267,7 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:installation-settings set \
+  ant beta:organization:plugins:installation-settings update \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --target rbac_group_01F3xQqQzXyWvUtSrQpOnMlK \
     --installation-preference available
@@ -2271,7 +2276,7 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```python Python
   client = anthropic.Anthropic()
 
-  setting = client.beta.organization.plugins.installation_settings.set(
+  setting = client.beta.organization.plugins.installation_settings.update(
       "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
       plugin_id="plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
       installation_preference="available",
@@ -2284,7 +2289,7 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const setting = await client.beta.organization.plugins.installationSettings.set(
+  const setting = await client.beta.organization.plugins.installationSettings.update(
     "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
     {
       plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
@@ -2297,16 +2302,16 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.Plugins.InstallationSettings;
+  using Anthropic.Models.Beta.Organization.Plugins;
 
   AnthropicClient client = new();
 
-  var setting = await client.Beta.Organization.Plugins.InstallationSettings.Set(
+  var setting = await client.Beta.Organization.Plugins.InstallationSettings.Update(
       "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
       new()
       {
           PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-          InstallationPreference = InstallationPreference.Available,
+          InstallationPreference = BetaPluginInstallationPreference.Available,
       }
   );
 
@@ -2317,12 +2322,12 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```go Go
   client := anthropic.NewClient()
 
-  setting, err := client.Beta.Organization.Plugins.InstallationSettings.Set(
+  setting, err := client.Beta.Organization.Plugins.InstallationSettings.Update(
   	context.Background(),
   	"rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
-  	anthropic.BetaOrganizationPluginInstallationSettingSetParams{
+  	anthropic.BetaOrganizationPluginInstallationSettingUpdateParams{
   		PluginID:               "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  		InstallationPreference: anthropic.BetaOrganizationPluginInstallationSettingSetParamsInstallationPreferenceAvailable,
+  		InstallationPreference: anthropic.BetaPluginInstallationPreferenceAvailable,
   	},
   )
   if err != nil {
@@ -2334,17 +2339,18 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingSetParams;
+  import com.anthropic.models.beta.organization.plugins.BetaPluginInstallationPreference;
+  import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingUpdateParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-      var params = InstallationSettingSetParams.builder()
+      var params = InstallationSettingUpdateParams.builder()
           .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
-          .installationPreference(InstallationSettingSetParams.InstallationPreference.AVAILABLE)
+          .installationPreference(BetaPluginInstallationPreference.AVAILABLE)
           .build();
       var setting = client.beta().organization().plugins().installationSettings()
-          .set("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK", params);
+          .update("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK", params);
 
       IO.println("plugin_id: " + setting.pluginId());
       IO.println("installation_preference: " + setting.installationPreference().asString());
@@ -2352,15 +2358,15 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\InstallationSettings\InstallationSettingSetParams\InstallationPreference;
+  use Anthropic\Beta\Organization\Plugins\PluginInstallationPreference;
   // ...
 
   $client = new Client();
 
-  $setting = $client->beta->organization->plugins->installationSettings->set(
+  $setting = $client->beta->organization->plugins->installationSettings->update(
       target: 'rbac_group_01F3xQqQzXyWvUtSrQpOnMlK',
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
-      installationPreference: InstallationPreference::AVAILABLE,
+      installationPreference: PluginInstallationPreference::AVAILABLE,
   );
 
   echo "plugin_id: {$setting->pluginID}\n";
@@ -2372,7 +2378,7 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   group_id = "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK"
-  setting = client.beta.organization.plugins.installation_settings.set(
+  setting = client.beta.organization.plugins.installation_settings.update(
     group_id,
     plugin_id: plugin_id,
     installation_preference: :available
@@ -2707,12 +2713,12 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.PluginMarketplaces;
+  using Anthropic.Models.Beta.Organization.Plugins;
 
   AnthropicClient client = new();
 
   var page = await client.Beta.Organization.PluginMarketplaces.List(
-      new() { OwnerType = OwnerType.Organization }
+      new() { OwnerType = BetaPluginOwnerType.Organization }
   );
 
   await foreach (var marketplace in page.Paginate())
@@ -2727,7 +2733,7 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   marketplaces := client.Beta.Organization.PluginMarketplaces.ListAutoPaging(
   	context.Background(),
   	anthropic.BetaOrganizationPluginMarketplaceListParams{
-  		OwnerType: anthropic.BetaOrganizationPluginMarketplaceListParamsOwnerTypeOrganization,
+  		OwnerType: anthropic.BetaPluginOwnerTypeOrganization,
   	},
   )
 
@@ -2742,12 +2748,13 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
 
   ```java Java
   import com.anthropic.models.beta.organization.pluginmarketplaces.PluginMarketplaceListParams;
+  import com.anthropic.models.beta.organization.plugins.BetaPluginOwnerType;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginMarketplaceListParams.builder()
-          .ownerType(PluginMarketplaceListParams.OwnerType.ORGANIZATION)
+          .ownerType(BetaPluginOwnerType.ORGANIZATION)
           .build();
       var marketplaces = client.beta().organization().pluginMarketplaces().list(params);
 
@@ -2758,13 +2765,13 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\PluginMarketplaces\PluginMarketplaceListParams\OwnerType;
+  use Anthropic\Beta\Organization\Plugins\PluginOwnerType;
   // ...
 
   $client = new Client();
 
   $marketplaces = $client->beta->organization->pluginMarketplaces->list(
-      ownerType: OwnerType::ORGANIZATION,
+      ownerType: PluginOwnerType::ORGANIZATION,
   );
 
   // Hanya halaman ini; untuk halaman berikutnya, panggil list() lagi dengan page: $marketplaces->nextPage.
@@ -2927,13 +2934,13 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.PluginMarketplaces;
+  using Anthropic.Models.Beta.Organization.Plugins;
 
   AnthropicClient client = new();
 
   var marketplace = await client.Beta.Organization.PluginMarketplaces.Update(
       "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
-      new() { DefaultInstallationPreference = DefaultInstallationPreference.Available }
+      new() { DefaultInstallationPreference = BetaPluginInstallationPreference.Available }
   );
 
   Console.WriteLine($"id: {marketplace.ID}");
@@ -2949,7 +2956,7 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   	context.Background(),
   	"marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
   	anthropic.BetaOrganizationPluginMarketplaceUpdateParams{
-  		DefaultInstallationPreference: anthropic.BetaOrganizationPluginMarketplaceUpdateParamsDefaultInstallationPreferenceAvailable,
+  		DefaultInstallationPreference: anthropic.BetaPluginInstallationPreferenceAvailable,
   	},
   )
   if err != nil {
@@ -2962,12 +2969,13 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
 
   ```java Java
   import com.anthropic.models.beta.organization.pluginmarketplaces.PluginMarketplaceUpdateParams;
+  import com.anthropic.models.beta.organization.plugins.BetaPluginInstallationPreference;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginMarketplaceUpdateParams.builder()
-          .defaultInstallationPreference(PluginMarketplaceUpdateParams.DefaultInstallationPreference.AVAILABLE)
+          .defaultInstallationPreference(BetaPluginInstallationPreference.AVAILABLE)
           .build();
       var marketplace = client.beta().organization().pluginMarketplaces()
           .update("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r", params);
@@ -2979,14 +2987,14 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\PluginMarketplaces\PluginMarketplaceUpdateParams\DefaultInstallationPreference;
+  use Anthropic\Beta\Organization\Plugins\PluginInstallationPreference;
   // ...
 
   $client = new Client();
 
   $marketplace = $client->beta->organization->pluginMarketplaces->update(
       marketplaceID: 'marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r',
-      defaultInstallationPreference: DefaultInstallationPreference::AVAILABLE,
+      defaultInstallationPreference: PluginInstallationPreference::AVAILABLE,
   );
 
   echo "id: {$marketplace->id}\n";
@@ -3330,10 +3338,10 @@ Respons error mengikuti bentuk standar yang didokumentasikan dalam [Error Claude
 
 | Status | Arti |
 | ----- | ----- |
-| 400 | Input tidak valid, atau operasi tidak berlaku untuk plugin atau marketplace ini (lihat bagian masing-masing endpoint). Juga dikembalikan untuk parameter kueri yang tidak dikenali oleh endpoint, dan untuk organisasi yang bukan organisasi Claude Enterprise (`this endpoint is not supported for this organization type`). |
+| 400 | Input tidak valid, atau operasi tidak berlaku untuk plugin atau marketplace ini (lihat bagian masing-masing endpoint). Juga dikembalikan untuk parameter kueri yang tidak dikenali oleh endpoint, dan untuk organisasi yang bukan organisasi Claude Enterprise (`this endpoint is not supported for this organization type`). Permintaan yang tidak mengirimkan beta `ce-plugins-2026-09-01` juga mengembalikan `400` jika header `anthropic-version`-nya tidak ada atau tidak valid. Permintaan seperti itu juga mengembalikan `400` jika mengirimkan beta yang tidak dikenali oleh API, beta yang tidak dapat diakses oleh organisasi Anda, atau dua beta yang saling bertentangan. |
 | 401 | Header `x-api-key` tidak ada, atau kunci tidak dikenali. |
 | 403 | Kunci tidak memiliki scope yang diperlukan, atau permintaan mengunggah ke plugin atau marketplace pribadi milik anggota, mengubah versi yang disajikannya, atau menetapkan default-nya. (Menghapus plugin milik anggota diizinkan.) |
-| 404 | Sumber daya tidak ditemukan. Juga dikembalikan ketika permintaan tidak menyertakan beta API ini, atau API tidak diaktifkan untuk organisasi Anda, sehingga endpoint tampak seolah-olah tidak ada. |
+| 404 | Sumber daya tidak ditemukan. Juga dikembalikan ketika API tidak diaktifkan untuk organisasi Anda, sehingga endpoint tampak seolah-olah tidak ada. |
 | 409 | Sebuah nama sudah digunakan, `content_scan` suatu versi bernilai `processing`, atau ada unggahan yang bertentangan sedang berlangsung. |
 | 413 | Body permintaan melebihi batas ukuran: 200 MB untuk unggahan, 32 MB untuk validasi marketplace. |
 | 429 | “Rate limit” (batas laju) terlampaui. Lihat [Pembatasan laju](https://platform.claude.com/docs/id/manage-claude/plugins-api#rate-limiting). |

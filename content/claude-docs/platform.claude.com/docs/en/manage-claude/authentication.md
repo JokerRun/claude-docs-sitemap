@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/authentication
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: f1026e95a0f07e788ad5fbb9ca292c041bebcdae1b03bfe11953c9e86e4cddea
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 7d54421cbbeb63779ed74550cabfe3489ab39bf46fef5c6ba8865c6b27b9afa8
 ---
 
 ---
@@ -76,7 +76,7 @@ On your own computer, you can sign in with the `ant` CLI instead of creating a k
         For Linux environments, download the release binary directly.
 
         ```bash
-        VERSION=2.19.0
+        VERSION=2.20.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/middleware
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 0d05840f20865c6e504ad8e5dab27021254e074b00a14c85da57e1cb2a1461e7
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: a41aeee95b0b8e4fb03b5a4f4928ab60afd627ed4929293c7d82609d07962171
 ---
 
 ---
@@ -39,41 +39,60 @@ featureMetadata:
     Microsoft Foundry: stable
 ---
 
-Anthropic SDK menyediakan hook “middleware” (perantara), atau interceptor, yang menjalankan kode Anda sebelum SDK mengirim permintaan dan setelah SDK menerima respons. Gunakan middleware untuk kebutuhan lintas bagian seperti logging, percobaan ulang kustom, anotasi permintaan, dan mencoba ulang permintaan yang ditolak pada [model fallback](https://platform.claude.com/docs/id/cli-sdks-libraries/middleware#built-in-middleware).
+Anthropic SDK menyediakan hook middleware (atau interceptor). Hook tersebut menjalankan kode Anda sebelum klien HTTP mengirim permintaan dan setelah klien HTTP menerima respons. Gunakan middleware untuk kebutuhan lintas bagian seperti logging, percobaan ulang kustom, anotasi permintaan, dan [model fallback](https://platform.claude.com/docs/id/cli-sdks-libraries/middleware#built-in-middleware) untuk permintaan yang ditolak.
 
 ```mermaid
 sequenceDiagram
     accTitle: How a request and its response pass through middleware
-    accDescr: Your code sends the request to Middleware A. Middleware A calls next(request) to pass it to Middleware B, and Middleware B calls next(request) to pass it to the SDK core. The SDK core sends the HTTP request to the Claude API and receives the HTTP response. The response returns through Middleware B, then Middleware A, to your code.
+    accDescr: Your code calls the SDK. On each attempt, including each automatic retry, the SDK passes the request to Middleware A. Middleware A forwards the request to Middleware B. Middleware B forwards the request to the HTTP client. The response returns from the HTTP client through Middleware B and then Middleware A to the SDK. After the last attempt, the SDK returns the result to your code.
     autonumber
     participant App as Your code
+    participant SDK as SDK
     participant M1 as Middleware A
     participant M2 as Middleware B
-    participant Core as SDK core
-    participant API as Claude API
-    App->>M1: request
-    M1->>M2: next(request)
-    M2->>Core: next(request)
-    Core->>API: HTTP request
-    API-->>Core: HTTP response
-    Core-->>M2: response
-    M2-->>M1: response
-    M1-->>App: response
+    participant HTTP as HTTP client
+    App->>SDK: API call
+    loop Each attempt, including retries
+        SDK->>M1: request
+        M1->>M2: request
+        M2->>HTTP: request
+        HTTP-->>M2: response
+        M2-->>M1: response
+        M1-->>SDK: response
+    end
+    SDK-->>App: result
 ```
 
-Setiap middleware dapat memeriksa atau mengganti permintaan sebelum memanggil `next()`, dan respons setelah `next()` kembali.
+Setiap middleware dapat memeriksa atau mengganti permintaan saat keluar dan respons saat kembali.
+
+Middleware dijalankan pada setiap percobaan pengiriman permintaan, sehingga setiap percobaan ulang otomatis SDK melewati setiap middleware lagi. Akibatnya, middleware yang mencatat log atau mengukur waktu sebuah permintaan melakukannya sekali untuk setiap percobaan.
 
 ## Mendaftarkan middleware
 
-Setiap middleware adalah fungsi yang menerima permintaan keluar dan handler berikutnya. Panggil `call_next(request)` (typescript: `next(request)`; csharp: `next(request, cancellationToken)`; go: `next(req)`; java: `nextClient.execute(request, requestOptions)`; php: `$next($request)`; ruby: `call_next.call(request)`) untuk meneruskan permintaan ke sisa rantai (atau langsung ke inti SDK jika ini adalah middleware terakhir), lalu kembalikan responsnya. Apa pun sebelum panggilan tersebut berjalan saat permintaan keluar; apa pun setelahnya berjalan saat respons kembali.
+Anda dapat menulis setiap middleware sebagai fungsi. Parameter fungsi tersebut mencakup permintaan keluar dan handler berikutnya. Handler berikutnya adalah middleware berikutnya. Untuk middleware terakhir, handler berikutnya mengirim permintaan menggunakan klien HTTP.
+
+Panggil `call_next(request)` (typescript: `next(request)`; csharp: `next(request, cancellationToken)`; go: `next(req)`; java: `nextClient.execute(request, requestOptions)`; php: `$next($request)`; ruby: `call_next.call(request)`) untuk meneruskan permintaan ke handler berikutnya. Kembalikan respons dari panggilan tersebut atau penggantinya. Apa pun sebelum panggilan tersebut berjalan saat permintaan keluar; apa pun setelah panggilan tersebut berjalan saat respons kembali.
 
 <CodeGroup exclude="shell">
+  <CodeGroupItem language="cURL">
+    Middleware adalah fitur dari [Anthropic SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/overview). Permintaan HTTP mentah tidak memiliki padanannya.
+  </CodeGroupItem>
+
+  <CodeGroupItem language="CLI">
+    Middleware adalah fitur dari [Anthropic SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/overview). CLI tidak memiliki padanannya.
+  </CodeGroupItem>
+
   ```python Python
+  from typing import Any
+
+  from anthropic import Anthropic, APIRequest, APIResponse, CallNext
+
+
   def logging_middleware(request: APIRequest, call_next: CallNext) -> APIResponse[Any]:
       # Sebelum permintaan
       print(f"-> {request.method} {request.url}")
 
-      # Teruskan permintaan ke sisa rantai
+      # Teruskan permintaan ke handler berikutnya
       response = call_next(request)
 
       # Setelah permintaan
@@ -82,21 +101,23 @@ Setiap middleware adalah fungsi yang menerima permintaan keluar dan handler beri
       return response
 
 
+  # AsyncAnthropic hanya menerima middleware async. Deklarasikan fungsi dengan async def,
+  # lakukan await call_next(request), dan gunakan tipe AsyncCallNext serta AsyncAPIResponse.
   client = Anthropic(middleware=[logging_middleware])
   ```
 
   ```typescript TypeScript
   import type { Middleware } from "@anthropic-ai/sdk";
 
-  const loggingMiddleware: Middleware = async (request, next, ctx) => {
+  const loggingMiddleware: Middleware = async (request, next) => {
     // Sebelum permintaan
-    ctx.logger.debug("->", request.method, request.url);
+    console.log("->", request.method, request.url);
 
-    // Teruskan permintaan ke sisa rantai
+    // Teruskan permintaan ke handler berikutnya
     const response = await next(request);
 
     // Setelah permintaan
-    ctx.logger.debug("<-", response.status, request.url);
+    console.log("<-", response.status);
 
     return response;
   };
@@ -105,6 +126,8 @@ Setiap middleware adalah fungsi yang menerima permintaan keluar dan handler beri
   ```
 
   ```csharp C#
+  using Anthropic.Core;
+
   AnthropicClient client = new()
   {
       Handlers =
@@ -128,12 +151,15 @@ Setiap middleware adalah fungsi yang menerima permintaan keluar dan handler beri
 
   ```go Go
   client := anthropic.NewClient(
+  	// option.WithProfile(), option.WithConfig(), dan option.WithFederationTokenProvider()
+  	// dapat mengirim ulang permintaan dengan token baru setelah respons 401. Sebagai pengecualian,
+  	// middleware yang didaftarkan sebelum opsi tersebut tidak berjalan pada percobaan tersebut.
   	option.WithMiddleware(func(req *http.Request, next option.MiddlewareNext) (*http.Response, error) {
   		// Sebelum permintaan
   		start := time.Now()
   		slog.Info("sending request", "method", req.Method, "url", req.URL)
 
-  		// Teruskan permintaan ke sisa rantai
+  		// Teruskan permintaan ke handler berikutnya
   		res, err := next(req)
   		if err != nil {
   			return nil, err
@@ -148,30 +174,41 @@ Setiap middleware adalah fungsi yang menerima permintaan keluar dan handler beri
   ```
 
   ```java Java
-  AnthropicClient client = AnthropicOkHttpClient.builder()
-      .fromEnv()
-      .addInterceptor(Interceptor.syncOnly((nextClient, request, requestOptions) -> {
-          // Sebelum permintaan
-          IO.println(request.method() + " /" + String.join("/", request.pathSegments()));
+  import com.anthropic.core.http.HttpResponse;
+  import com.anthropic.core.http.Interceptor;
 
-          // Teruskan permintaan ke handler berikutnya
-          HttpResponse response = nextClient.execute(request, requestOptions);
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.builder()
+          .fromEnv()
+          // Interceptor syncOnly() menyebabkan panggilan asinkron, seperti panggilan melalui
+          // client.async(), gagal. Interceptor asyncOnly() menyebabkan panggilan sinkron gagal.
+          // Di asyncOnly(), panggil nextClient.executeAsync(request, requestOptions).
+          .addInterceptor(Interceptor.syncOnly((nextClient, request, requestOptions) -> {
+              // Sebelum permintaan
+              IO.println(request.method() + " /" + String.join("/", request.pathSegments()));
 
-          // Setelah permintaan
-          IO.println(response.statusCode());
+              // Teruskan permintaan ke handler berikutnya
+              HttpResponse response = nextClient.execute(request, requestOptions);
 
-          return response;
-      }))
-      .build();
+              // Setelah permintaan
+              IO.println(response.statusCode());
+
+              return response;
+          }))
+          .build();
+  }
   ```
 
   <CodeGroupItem>
     ```php PHP
+    use Psr\Http\Message\RequestInterface;
+    use Psr\Http\Message\ResponseInterface;
+
     $loggingMiddleware = function (RequestInterface $request, callable $next): ResponseInterface {
         // Sebelum permintaan
         error_log("-> {$request->getMethod()} {$request->getUri()}");
 
-        // Teruskan permintaan ke sisa rantai
+        // Teruskan permintaan ke handler berikutnya
         $response = $next($request);
 
         // Setelah permintaan
@@ -191,7 +228,7 @@ Setiap middleware adalah fungsi yang menerima permintaan keluar dan handler beri
     # Sebelum permintaan
     puts "-> #{request.method.upcase} #{request.url}"
 
-    # Teruskan permintaan ke sisa rantai
+    # Teruskan permintaan ke handler berikutnya
     response = call_next.call(request)
 
     # Setelah permintaan
@@ -204,19 +241,174 @@ Setiap middleware adalah fungsi yang menerima permintaan keluar dan handler beri
   ```
 </CodeGroup>
 
+Untuk mendaftarkan lebih dari satu middleware, teruskan semua middleware tersebut saat Anda membuat klien (misalnya, `middleware=[first, second]` (typescript, ruby: `middleware: [first, second]`; csharp: `Handlers = [first, second]`; go: `option.WithMiddleware(first, second)`; java: `.addInterceptor(first).addInterceptor(second)`; php: `'middleware' => [$first, $second]`)).
+
+### Menambahkan middleware untuk satu permintaan
+
+Anda dapat menambahkan middleware ke satu permintaan tanpa mengubah klien. Dalam contoh ini, klien memiliki middleware logging. Satu permintaan juga menjalankan middleware pengukur waktu, dan permintaan lain hanya menjalankan middleware logging.
+
+<CodeGroup exclude="shell">
+  <CodeGroupItem language="cURL">
+    Middleware adalah fitur dari [Anthropic SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/overview). Permintaan HTTP mentah tidak memiliki padanannya.
+  </CodeGroupItem>
+
+  <CodeGroupItem language="CLI">
+    Middleware adalah fitur dari [Anthropic SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/overview). CLI tidak memiliki padanannya.
+  </CodeGroupItem>
+
+  ```python Python
+  client = Anthropic(middleware=[logging_middleware])
+
+  # with_middleware() mengembalikan salinan klien. Untuk menambahkan lebih dari satu middleware,
+  # teruskan masing-masing sebagai argumen tersendiri: with_middleware(first, second). Dalam salinan,
+  # middleware milik klien berada di urutan pertama dan middleware yang ditambahkan di urutan
+  # terakhir. Salinan berbagi klien HTTP milik klien, jadi jangan tutup salinan tersebut.
+  message = client.with_middleware(timing_middleware).messages.create(
+      model="claude-opus-5-5",
+      max_tokens=1024,
+      messages=[{"role": "user", "content": "Hello, Claude"}],
+  )
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic({ middleware: [loggingMiddleware] });
+
+  // Untuk permintaan ini, SDK menambahkan timingMiddleware ke akhir daftar middleware
+  // klien. SDK tidak mengganti middleware klien.
+  const message = await client.messages.create(
+    {
+      model: "claude-opus-5-5",
+      max_tokens: 1024,
+      messages: [{ role: "user", content: "Hello, Claude" }]
+    },
+    { middleware: [timingMiddleware] }
+  );
+  ```
+
+  <CodeGroupItem>
+    Untuk menambahkan handler untuk satu permintaan di C#, tetapkan daftar handler baru pada salinan klien. `WithOptions()` mengembalikan salinan tersebut, dan menetapkan `Handlers` dalam panggilan `WithOptions()` akan mengganti seluruh daftar. Handler dijalankan sesuai urutan daftar baru.
+
+    ```csharp C#
+    AnthropicClient client = new() { Handlers = [CreateLoggingHandler()] };
+
+    var message = await client
+        .WithOptions(options =>
+            options with { Handlers = [CreateLoggingHandler(), CreateTimingHandler()] }
+        )
+        .Messages.Create(new MessageCreateParams
+        {
+            Model = Model.ClaudeOpus5_5,
+            MaxTokens = 1024,
+            Messages = [new UserMessageParam { Content = "Hello, Claude" }],
+        });
+    ```
+
+    Buat instans baru dari setiap handler. Jangan menggunakan ulang instans handler milik klien (misalnya, `[.. options.Handlers, extra]`). Menggunakan ulang sebuah instans menyebabkan exception, seketika atau pada permintaan selanjutnya.
+
+    Salinan tersebut berbagi `HttpClient` milik klien, jadi jangan panggil `Dispose()` pada salinan tersebut.
+  </CodeGroupItem>
+
+  <CodeGroupItem>
+    ```go Go
+    client := anthropic.NewClient(option.WithMiddleware(loggingMiddleware))
+
+    // Untuk permintaan ini, SDK menambahkan timingMiddleware ke akhir daftar middleware
+    // klien. SDK tidak mengganti middleware klien.
+    message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
+    	Model:     anthropic.ModelClaudeOpus5_5,
+    	MaxTokens: 1024,
+    	Messages: []anthropic.MessageParam{
+    		anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
+    	},
+    }, option.WithMiddleware(timingMiddleware))
+    if err != nil {
+    	panic(err)
+    }
+    ```
+
+    Jika Anda menggunakan paket `bedrock`, `vertex`, atau `aws` dari Go SDK, SDK menyiapkan permintaan untuk platform paket tersebut sebelum middleware yang ditambahkan dijalankan. Middleware yang ditambahkan melihat permintaan yang telah disiapkan, yang dapat berbeda dari permintaan asli. Paket `bedrock` dan `vertex` dapat mengubah URL dan body permintaan. Paket `aws` tidak mengubah URL atau body. Contoh kode dalam dokumentasi ini mengimpor paket `aws` sebagai `anthropicaws`, dan paragraf-paragraf berikut menggunakan nama tersebut.
+
+    Paket `bedrock` dan `anthropicaws` juga menandatangani permintaan dengan AWS Signature Version 4. Setiap paket menghitung tanda tangan dari permintaan, jadi jangan ubah permintaan yang telah ditandatangani. Paket-paket ini tidak menandatangani permintaan jika Anda melakukan autentikasi dengan kunci API.
+
+    Untuk mengubah permintaan, daftarkan middleware pada klien. Jika Anda meneruskan opsi dari paket `bedrock` atau `vertex` ke `anthropic.NewClient()`, letakkan `option.WithMiddleware()` sebelum opsi tersebut. `bedrock.NewMantleClient()` dan `anthropicaws.NewClient()` menerima `option.WithMiddleware()` pada posisi mana pun.
+
+    [Middleware refusal-fallback](https://platform.claude.com/docs/id/cli-sdks-libraries/middleware#built-in-middleware) memerlukan permintaan asli, jadi daftarkan middleware tersebut pada klien dengan cara yang sama.
+  </CodeGroupItem>
+
+  ```java Java
+  AnthropicClient client = AnthropicOkHttpClient.builder()
+      .fromEnv()
+      .addInterceptor(loggingInterceptor)
+      .build();
+
+  MessageCreateParams params = MessageCreateParams.builder()
+      .model(Model.CLAUDE_OPUS_5_5)
+      .maxTokens(1024)
+      .addUserMessage("Hello, Claude")
+      .build();
+
+  // withOptions() mengembalikan salinan klien beserta interceptor milik klien. Salinan tersebut
+  // berbagi klien HTTP milik klien, jadi jangan tutup salinan tersebut. addInterceptor() menempatkan
+  // timingInterceptor di posisi terakhir dalam daftar interceptor milik salinan.
+  Message message = client
+      .withOptions(options -> options.addInterceptor(timingInterceptor))
+      .messages()
+      .create(params);
+  ```
+
+  ```php PHP
+  $client = new Client(requestOptions: ['middleware' => [$loggingMiddleware]]);
+
+  // Untuk permintaan ini, SDK menambahkan $timingMiddleware ke akhir daftar middleware
+  // klien. SDK tidak mengganti middleware klien.
+  $message = $client->messages->create(
+      maxTokens: 1024,
+      messages: [['role' => 'user', 'content' => 'Hello, Claude']],
+      model: Model::CLAUDE_OPUS_5_5,
+      requestOptions: ['middleware' => [$timingMiddleware]],
+  );
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new(middleware: [logging_middleware])
+
+  # Untuk permintaan ini, SDK menambahkan timing_middleware ke akhir daftar middleware
+  # klien. SDK tidak mengganti middleware klien.
+  message = client.messages.create(
+    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    max_tokens: 1024,
+    messages: [{ role: "user", content: "Hello, Claude" }],
+    request_options: { middleware: [timing_middleware] }
+  )
+  ```
+</CodeGroup>
+
 ## Urutan middleware
 
-Ketika Anda mendaftarkan beberapa middleware, middleware tersebut diterapkan sesuai urutan yang diberikan: kode “sebelum” dari middleware pertama dijalankan paling awal, dan kode “setelah”-nya dijalankan paling akhir. Middleware yang didaftarkan pada klien dijalankan sebelum middleware yang diteruskan sebagai opsi per permintaan.
+Middleware dijalankan sesuai urutan Anda mendaftarkannya, dan setiap middleware membungkus middleware berikutnya. Kode “sebelum” dari middleware pertama dijalankan paling awal, dan kode “setelah” dari middleware tersebut dijalankan paling akhir.
 
-Untuk mendaftarkan lebih dari satu middleware, teruskan semuanya, seperti pada `middleware=[first, second]` (typescript, ruby: `middleware: [first, second]`; csharp: `Handlers = [first, second]`; go: `option.WithMiddleware(first, second)`; java: `.addInterceptor(first).addInterceptor(second)`; php: `'middleware' => [$first, $second]`).
+Misalnya, daftarkan middleware logging terlebih dahulu, lalu middleware pengukur waktu. Middleware logging membungkus middleware pengukur waktu, dan kode dijalankan dalam urutan berikut:
+
+1. Kode “sebelum” dari middleware logging.
+2. Kode “sebelum” dari middleware pengukur waktu.
+3. Kode “setelah” dari middleware pengukur waktu.
+4. Kode “setelah” dari middleware logging.
+
+Saat Anda menambahkan middleware untuk satu permintaan, setiap SDK kecuali C# SDK meletakkan middleware yang ditambahkan setelah middleware milik klien. Akibatnya, middleware milik klien membungkus middleware yang ditambahkan. Di C# SDK, Anda menetapkan daftar handler yang sepenuhnya baru untuk permintaan tersebut. Handler dijalankan sesuai urutan daftar tersebut. Dalam contoh di bagian [Menambahkan middleware untuk satu permintaan](https://platform.claude.com/docs/id/cli-sdks-libraries/middleware#adding-middleware-for-one-request), middleware logging membungkus middleware pengukur waktu. Kode dijalankan sesuai urutan langkah 1 hingga 4.
 
 ## Mengganti klien HTTP
 
-SDK juga menerima klien HTTP kustom (untuk konfigurasi proxy, TLS kustom, atau “connection pooling” (pengumpulan koneksi)). Hanya satu klien HTTP yang digunakan untuk setiap klien SDK; mengaturnya akan menggantikan yang default. Klien HTTP kustom menerima permintaan setelah semua middleware selesai dijalankan.
+Anda dapat mengganti klien HTTP dengan menetapkan `http_client` (typescript: `fetch`; csharp: `HttpClient`; go: `option.WithHTTPClient()`; java: `ClientOptions.builder().httpClient()`; php: `requestOptions: ['transporter' => $httpClient]`) saat Anda membuat klien, kecuali Anda menggunakan Ruby SDK. Di Ruby SDK, `Anthropic::Client.new` menerima opsi `proxy`.
+
+Halaman [Python SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/python#configuring-the-http-client), [TypeScript SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript#customizing-the-fetch-client), dan [Java SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/java#http-client-customization) memberikan detailnya untuk SDK tersebut.
+
+Klien HTTP kustom tidak melompati middleware. Permintaan mencapai klien HTTP setelah semua middleware menjalankan kode “sebelum”-nya.
 
 ## Middleware bawaan
 
-SDK menyertakan middleware refusal-fallback yang secara otomatis mencoba ulang permintaan yang ditolak Claude (`stop_reason: "refusal"`) pada model fallback. [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) mencantumkan model-model yang pengklasifikasi keamanannya dapat menolak permintaan, dan [Mendeteksi dan mencoba ulang pada model fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback) membahas penyiapan serta contoh untuk setiap bahasa.
+SDK menyertakan middleware refusal-fallback. Saat Claude menolak permintaan yang dikirim melalui `client.beta.messages` (csharp, go: `client.Beta.Messages`; java: `client.beta().messages()`; php: `$client->beta->messages`) (`stop_reason: "refusal"`), middleware ini secara otomatis mengirim permintaan tersebut lagi ke model fallback. Permintaan kedua tersebut hanya melewati middleware yang didaftarkan setelah middleware refusal-fallback. Pada permintaan streaming, middleware refusal-fallback dapat mengembalikan penolakan ke kode Anda tanpa mengirim permintaan tersebut lagi, bahkan ketika masih ada model fallback yang tersisa. Middleware refusal-fallback hanya dijalankan jika Anda mendaftarkannya.
+
+[Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) mencantumkan model-model yang pengklasifikasi keamanannya dapat menolak permintaan. [Fallback sisi klien dengan middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback) membahas penyiapan serta memberikan contoh untuk setiap bahasa.
 
 ## Ketersediaan
 

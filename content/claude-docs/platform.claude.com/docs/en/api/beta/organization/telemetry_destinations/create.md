@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/create
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 0c5d0b55c44bfa73362314995944fbc3d01263b958d701488a7550b9944fd7f0
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 9b30b59e91fb84cfd6b99342b97b1c3d715160407ecdbbb97aca9af031fb9d02
 ---
 
 ---
@@ -252,7 +252,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
   Reserved names are rejected, for example `host`, `cookie`, `user-agent`, and names that start with `content-`, `proxy-`, `x-forwarded-`, or `anthropic-`. For this check, `_` in a name counts as `-`.
 
-- `traces: optional BetaTelemetryDestinationTracesParams`
+- `traces: optional BetaTelemetryDestinationTracesParams or null`
 
   The settings for the traces that the destination receives. If you leave it out, every setting takes its default.
 

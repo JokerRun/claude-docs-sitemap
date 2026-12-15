@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/sessions-connect
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 827d31f896902d24cd3af5ca0e0cb59333c5b3205d8401f6e2e1b6843d3234ff
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: de941a04386d66a173b4648fd66b8b6234452539829485c6f3827c4745e7b267
 ---
 
 ---
@@ -52,3 +52,11 @@ ant beta:sessions connect sesn_011CZkZAtmR3yMPDzynEDxu7 --web
 `--web` menyajikan penampil sesi Console dari server lokal di `127.0.0.1`, mencetak URL-nya, dan membukanya di browser Anda. Tambahkan `--no-browser` untuk melewati pembukaan browser. Anda juga dapat mengirim pesan, menginterupsi agen, dan mengizinkan atau menolak panggilan alat dari browser. Tidak seperti tampilan terminal, penampil browser mengikuti setiap thread dari sesi multiagen.
 
 URL hanya dapat dibuka sekali, dalam waktu 2 menit setelah dicetak. Memuat ulang tab tersebut tetap berfungsi, tetapi untuk membuka penampil di tempat lain, jalankan perintah lagi. Kredensial Anda tidak pernah meninggalkan CLI: halaman hanya mengirim permintaan ke proses `ant` lokal, yang melakukan permintaan API. Server berjalan sampai Anda menekan Ctrl+C.
+
+Jika penampil tidak terbuka atau tab browser menampilkan error, ikuti langkah-langkah berikut secara berurutan di mesin yang menjalankan CLI:
+
+1. Tempel URL dari terminal Anda ke bilah alamat browser dalam waktu 2 menit setelah CLI mencetak URL tersebut. Jika mesin tersebut tidak memiliki browser, langsung ke langkah 3: server lokal tidak menerima koneksi dari mesin lain.
+2. Jika penampil masih tidak terbuka atau 2 menit tersebut telah berlalu, tekan Ctrl+C, jalankan perintah lagi dengan `--no-browser`, lalu tempel URL yang baru.
+3. Jika URL yang baru juga gagal, tekan Ctrl+C, jalankan perintah tanpa `--web`, dan gunakan tampilan terminal.
+
+[Versi terbaru `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart#installation) membuka penampil melalui sebuah file di direktori sementara sistem Anda, dan file tersebut mengarahkan browser ke URL. Browser yang tidak dapat mengakses direktori tersebut akan menampilkan error seperti “File not found” atau `ERR_FILE_NOT_FOUND` alih-alih penampil. Upaya yang gagal tersebut tidak dihitung sebagai membuka URL, sehingga langkah 1 tetap berfungsi.

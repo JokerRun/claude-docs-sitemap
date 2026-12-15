@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner
-fetched_at: 2026-12-13T02:16:31.977630Z
-sha256: 99dd06a13eda5d8cecfe3fc557b82bd3c1b6d2490d25c4d08c8abf850642c818
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: c32264c2d1e4b321199d25211969667a6aee9dd1bd0d3ba77cbd3a349fb7e715
 ---
 
 ---
@@ -1794,7 +1794,7 @@ Aktifkan streaming untuk memproses respons setiap giliran secara bertahap. Setia
 
 <CardGroup cols={2}>
   <Card title="Penggunaan alat strict" icon="check" href="https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use">
-    Terapkan kepatuhan JSON Schema pada input alat Claude dengan sampling yang dibatasi grammar.
+    Terapkan kepatuhan JSON Schema pada input alat Claude.
   </Card>
 
   <Card title="Menangani pemanggilan alat" icon="arrows-left-right" href="https://platform.claude.com/docs/id/agents-and-tools/tool-use/handle-tool-calls">

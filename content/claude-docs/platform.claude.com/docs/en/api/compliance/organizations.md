@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/organizations
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 255cedaae931aa96fee4db0e8d808daa9ebf0a6426ead70c763b5783732b3606
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: cb7dc338ef827248e290bb55c5df3bbed5f076f3ba068dbf39595df8b96d7a78
 ---
 
 ---
@@ -1516,7 +1516,7 @@ that the evaluation did not finish in time, and the request can be tried again.
 
     - `state: "check_passing" or "in_force" or "review_due" or "setting_changed" or null`
 
-      Whether the attestation is still in effect. Null only on a manual control, and only when end dates do not apply to the organization; the attestation is then in effect. More values can be added; read an unknown one as not in effect.
+      Whether the attestation is still in effect. The API does not send null. More values can be added; read an unknown one as not in effect.
 
       - `"check_passing"`
 

@@ -1,449 +1,343 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/home
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 7caf0e602c951e664a6f02ad7950b7026fd58756b37732078cff4f29547a3c75
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 4c3b557149af9d6f75c0030c73a0efa0a190f99e01b746aa9855d394c0195937
 ---
 
 ---
-title: Dokumentasi
+title: Mulai membangun dengan Claude
 url: https://platform.claude.com/docs/id/home
-description: Dokumentasi Claude API
+description: Bangun dengan model Claude melalui Messages API atau Claude Managed Agents.
 ---
 
 <HomePage>
-  <HomeHero
-    eyebrow="Claude Platform"
-    title="Mulai membangun
-dengan Claude"
-    subtitle="Semua yang Anda butuhkan untuk mengintegrasikan Claude ke dalam aplikasi Anda. Dari panggilan API pertama hingga produksi."
-  >
-    <HomeQuickChip icon="Play" href="https://platform.claude.com/docs/id/get-started">
-      Mulai cepat
-    </HomeQuickChip>
+  # Mulai membangun dengan Claude
 
-    <HomeQuickChip icon="Key" href="https://platform.claude.com/keys/api-keys">
-      Dapatkan kunci API di Claude Console
-    </HomeQuickChip>
+  Claude Platform memberi Anda akses terprogram ke model Claude yang sama yang digunakan di claude.ai dan Claude Code.
 
-    <HomeQuickChip icon="CodeBrackets" href="https://platform.claude.com/docs/id/api/overview">
-      Referensi API
-    </HomeQuickChip>
+  <HomeQuickChip primary icon="Play" href="https://platform.claude.com/docs/id/get-started">
+    Mulai cepat
+  </HomeQuickChip>
 
-    ```python Python
-    import anthropic
+  <HomeQuickChip icon="Key" href="https://platform.claude.com/keys/api-keys">
+    Dapatkan kunci API
+  </HomeQuickChip>
 
-    client = anthropic.Anthropic()
+  <HomePrompt icon="Agent" title="Otomatiskan pekerjaan" short="Otomatisasi" project="/claude-api di proyek ini, tambahkan agen yang melakukan triase antrean dukungan kami setiap malam. Tanyakan dulu kepada saya apa yang perlu Anda ketahui." fresh="/claude-api bangun agen yang melakukan triase antrean dukungan kami setiap malam. Mulai proyek baru untuk itu." explain="Jelaskan bagaimana saya akan menggunakan Claude API untuk membangun agen yang melakukan triase antrean dukungan kami setiap malam" />
 
-    message = client.messages.create(
-        model="claude-opus-5-5",
-        max_tokens=1024,
-        messages=[
-            {
-                "role": "user",
-                "content": "Hello, Claude",
-            }
-        ],
-    )
-    for block in message.content:
-        if block.type == "text":
-            print(block.text)
-    ```
+  <HomePrompt icon="Chat" title="Bangun alat chat" short="Chat" project="/claude-api di proyek ini, tambahkan chatbot dukungan berbasis dokumen pusat bantuan kami. Tanyakan dulu kepada saya apa yang perlu Anda ketahui." fresh="/claude-api bangun chatbot dukungan berbasis dokumen pusat bantuan kami. Mulai proyek baru untuk itu." explain="Jelaskan bagaimana saya akan menggunakan Claude API untuk membangun chatbot dukungan berbasis dokumen pusat bantuan kami" />
 
-    ```typescript TypeScript
-    import Anthropic from "@anthropic-ai/sdk";
+  <HomePrompt icon="CodeBrackets" title="Ekstrak data" short="Ekstrak" project="/claude-api di proyek ini, tambahkan layanan yang mengubah faktur yang diunggah menjadi JSON terstruktur. Tanyakan dulu kepada saya apa yang perlu Anda ketahui." fresh="/claude-api bangun layanan yang mengubah faktur yang diunggah menjadi JSON terstruktur. Mulai proyek baru untuk itu." explain="Jelaskan bagaimana saya akan menggunakan Claude API untuk membangun layanan yang mengubah faktur yang diunggah menjadi JSON terstruktur" />
 
-    const client = new Anthropic();
+  <HomePrompt icon="Edit" title="Hasilkan konten" short="Hasilkan" project="/claude-api di proyek ini, tambahkan alat yang menghasilkan teks email sesuai merek dari brief. Tanyakan dulu kepada saya apa yang perlu Anda ketahui." fresh="/claude-api bangun alat yang menghasilkan teks email sesuai merek dari brief. Mulai proyek baru untuk itu." explain="Jelaskan bagaimana saya akan menggunakan Claude API untuk membangun alat yang menghasilkan teks email sesuai merek dari brief" />
 
-    const msg = await client.messages.create({
-      model: "claude-opus-5-5",
-      max_tokens: 1024,
-      messages: [
-        {
-          role: "user",
-          content: "Hello, Claude"
-        }
-      ]
-    });
-    for (const block of msg.content) {
-      if (block.type === "text") {
-        console.log(block.text);
-      }
-    }
-    ```
+  ## Jelajahi model Claude
 
-    ```go Go
-    import "github.com/anthropics/anthropic-sdk-go/v2"
+  Jika Anda tidak yakin model mana yang akan digunakan, mulailah dengan [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) untuk sebagian besar beban kerja. Gunakan [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) untuk penalaran yang menuntut dan pekerjaan agentik jangka panjang, atau ketika hasil evaluasi (evals) Anda pada Claude Opus 5.5 dengan tingkat effort yang lebih tinggi masih belum memadai. Semua model saat ini mendukung input teks dan gambar, output teks, kemampuan multibahasa, “vision” (penglihatan), dan “tool use” (penggunaan alat).
 
-    client := anthropic.NewClient()
-    msg, _ := client.Messages.New(
-      context.TODO(),
-      anthropic.MessageNewParams{
-        Model:     anthropic.ModelClaudeOpus5_5,
-        MaxTokens: 1024,
-        Messages: []anthropic.MessageParam{
-          anthropic.NewUserMessage(
-            anthropic.NewTextBlock("Hello, Claude"),
-          ),
-        },
-      },
-    )
-    for _, block := range msg.Content {
-      if textBlock, ok := block.AsAny().(anthropic.TextBlock); ok {
-        fmt.Println(textBlock.Text)
-      }
-    }
-    ```
+  * [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) (`claude-fable-5-2`) — Most capable — *For demanding reasoning and long-horizon agentic work* — $8 / input MTok, $40 / output MTok
+  * [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) (`claude-opus-5-5`) — Complex projects — *For long-running agentic coding and knowledge work* — $4 / input MTok, $20 / output MTok
+  * [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview) (`claude-sonnet-5-5`) — Everyday tasks — *The best combination of speed and intelligence* — $2 / input MTok, $10 / output MTok
+  * [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) (`claude-haiku-5-5`) — Fastest — *Untuk tugas bervolume tinggi yang sensitif terhadap latensi* — From $0.10 / input MTok, From $0.50 / output MTok
 
-    ```java Java
-    import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+  [Bandingkan model](https://platform.claude.com/docs/id/models/overview)
 
-    var client = AnthropicOkHttpClient
-      .fromEnv();
+  ## Pilih cara Anda membangun
 
-    var msg = client.messages().create(
-      MessageCreateParams.builder()
-        .model(Model.CLAUDE_OPUS_5_5)
-        .maxTokens(1024)
-        .addUserMessage("Hello, Claude")
-        .build()
-    );
-    for (var block : msg.content()) {
-      block.text().ifPresent(
-        textBlock -> System.out.println(textBlock.text()));
-    }
-    ```
+  Jalankan loop agen Anda sendiri di [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages), atau biarkan [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) menjalankan loop, alat, dan sandbox untuk Anda.
 
-    ```ruby Ruby
-    require "anthropic"
+  |  | Messages API | Claude Managed Agents |
+  | ----- | ----- | ----- |
+  | Apa itu | Akses langsung ke model Claude | Harness agen siap pakai yang berjalan di infrastruktur terkelola |
+  | Paling cocok untuk | Respons satu giliran dan kontrol tingkat rendah | Agen yang kompleks dan berjalan lama |
+  | Loop agen | Anda menulis loop alat | Anthropic menjalankan loop alat dan orkestrasi multiagen |
+  | Status | Anda mengelola riwayat percakapan | Sesi menyimpan riwayat dan file untuk Anda |
+  | Sandbox | Gunakan milik Anda sendiri | Container Linux [yang di-host oleh Anthropic](https://platform.claude.com/docs/id/managed-agents/environments), atau [sandbox yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes) |
 
-    client = Anthropic::Client.new
+  [Messages API quickstart](https://platform.claude.com/docs/id/get-started), [Managed Agents quickstart](https://platform.claude.com/docs/id/managed-agents/quickstart)
 
-    msg = client.messages.create(
-      model: "claude-opus-5-5",
-      max_tokens: 1024,
-      messages: [{
-        role: "user",
-        content: "Hello, Claude"
-      }]
-    )
-    msg.content.each do |block|
-      puts block.text if block.type == :text
-    end
-    ```
+  ## Instal SDK
 
-    ```php PHP
-    use Anthropic\Client;
+  Anthropic menawarkan [SDK klien](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) dalam banyak bahasa populer, dengan streaming, percobaan ulang, dan penanganan error bawaan.
 
-    $client = new Client();
+  ### Python
 
-    $message = $client->messages->create(
-      model: "claude-opus-5-5",
+  * [Python SDK docs](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/python)
+  * [PyPI](https://pypi.org/project/anthropic/)
+
+  ```bash
+  pip install anthropic
+  ```
+
+  ```python Python
+  import anthropic
+
+  client = anthropic.Anthropic()
+  message = client.messages.create(
+      model="claude-opus-5-5",
+      max_tokens=1024,
+      messages=[{"role": "user", "content": "Hello, Claude"}],
+  )
+  print(message.content)
+  ```
+
+  ### TypeScript
+
+  * [TypeScript SDK docs](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/typescript)
+  * [npm](https://www.npmjs.com/package/@anthropic-ai/sdk)
+
+  ```bash
+  npm install @anthropic-ai/sdk
+  ```
+
+  ```typescript TypeScript
+  import Anthropic from "@anthropic-ai/sdk";
+
+  const client = new Anthropic();
+  const message = await client.messages.create({
+    model: "claude-opus-5-5",
+    max_tokens: 1024,
+    messages: [{ role: "user", content: "Hello, Claude" }]
+  });
+  console.log(message.content);
+  ```
+
+  ### C\#
+
+  * [C# SDK docs](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/csharp)
+  * [NuGet](https://www.nuget.org/packages/Anthropic)
+
+  ```bash
+  dotnet add package Anthropic
+  ```
+
+  ```csharp C#
+  using Anthropic;
+  using Anthropic.Models.Messages;
+
+  var client = new AnthropicClient();
+  var message = await client.Messages.Create(new()
+  {
+      Model = Model.ClaudeOpus5_5,
+      MaxTokens = 1024,
+      Messages = [new UserMessageParam { Content = "Hello, Claude" }]
+  });
+  Console.WriteLine(message);
+  ```
+
+  ### Go
+
+  * [Go SDK docs](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/go)
+  * [pkg.go.dev](https://pkg.go.dev/github.com/anthropics/anthropic-sdk-go/v2)
+
+  ```bash
+  go get github.com/anthropics/anthropic-sdk-go/v2
+  ```
+
+  ```go Go
+  package main
+
+  import (
+  	"context"
+  	"fmt"
+  	"log"
+
+  	"github.com/anthropics/anthropic-sdk-go/v2"
+  )
+
+  func main() {
+  	client := anthropic.NewClient()
+  	hello := anthropic.NewTextBlock("Hello, Claude")
+  	params := anthropic.MessageNewParams{
+  		Model:     anthropic.ModelClaudeOpus5_5,
+  		MaxTokens: 1024,
+  		Messages:  []anthropic.MessageParam{anthropic.NewUserMessage(hello)},
+  	}
+  	message, err := client.Messages.New(context.TODO(), params)
+  	if err != nil {
+  		log.Fatal(err)
+  	}
+  	fmt.Println(message.Content)
+  }
+  ```
+
+  ### Java
+
+  * [Java SDK docs](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/java)
+  * [Maven Central](https://central.sonatype.com/artifact/com.anthropic/anthropic-java)
+
+  ```kotlin
+  implementation("com.anthropic:anthropic-java:3.22.0")
+  ```
+
+  ```java Java
+  import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+  import com.anthropic.models.messages.MessageCreateParams;
+  import com.anthropic.models.messages.Model;
+
+  static void main() {
+      var client = AnthropicOkHttpClient.fromEnv();
+      var message = client.messages().create(MessageCreateParams.builder()
+          .model(Model.CLAUDE_OPUS_5_5)
+          .maxTokens(1024)
+          .addUserMessage("Hello, Claude")
+          .build());
+      IO.println(message.content());
+  }
+  ```
+
+  ### PHP
+
+  * [PHP SDK docs](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/php)
+  * [Packagist](https://packagist.org/packages/anthropic-ai/sdk)
+
+  ```bash
+  composer require "anthropic-ai/sdk" "guzzlehttp/guzzle:^7"
+  ```
+
+  ```php PHP
+  <?php
+
+  require 'vendor/autoload.php';
+
+  use Anthropic\Client;
+  use Anthropic\Messages\Model;
+
+  $client = new Client();
+  $message = $client->messages->create(
+      model: Model::CLAUDE_OPUS_5_5,
       maxTokens: 1024,
-      messages: [['role' => 'user',
-        'content' => 'Hello, Claude']],
-    );
-    foreach ($message->content as $block) {
-      if ($block->type === 'text') {
-        echo $block->text, PHP_EOL;
-      }
-    }
-    ```
+      messages: [['role' => 'user', 'content' => 'Hello, Claude']],
+  );
+  print_r($message->content);
+  ```
 
-    ```csharp C#
-    using Anthropic;
+  ### Ruby
 
-    var client = new AnthropicClient();
+  * [Ruby SDK docs](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/ruby)
+  * [RubyGems](https://rubygems.org/gems/anthropic)
 
-    var msg = await client.Messages
-      .Create(new() {
-        Model = Model.ClaudeOpus5_5,
-        MaxTokens = 1024,
-        Messages = [new UserMessageParam {
-          Content = "Hello, Claude"
-        }]
-      });
-    foreach (var block in msg.Content)
-    {
-      if (block.TryPickText(out var textBlock))
-      {
-        Console.WriteLine(textBlock.Text);
-      }
-    }
-    ```
+  ```bash
+  bundle add anthropic
+  ```
 
-    ```bash cURL
-    curl https://api.anthropic.com/v1/messages \
-      -H "content-type: application/json" \
-      -H "x-api-key: $ANTHROPIC_API_KEY" \
-      -H "anthropic-version: 2026-10-21" \
-      -d '{
-        "model": "claude-opus-5-5",
-        "max_tokens": 1024,
-        "messages": [{
-          "role": "user",
-          "content": "Hello, Claude"
-        }]
-      }'
-    ```
+  ```ruby Ruby
+  require "anthropic"
 
-    ```bash CLI
-    ant messages create \
-      --model claude-opus-5-5 \
-      --max-tokens 1024 \
-      --message '{
-        role: user,
-        content: "Hello, Claude"
-      }'
-    ```
-  </HomeHero>
+  client = Anthropic::Client.new
+  message = client.messages.create(
+    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    max_tokens: 1024,
+    messages: [{ role: "user", content: "Hello, Claude" }]
+  )
+  puts(message.content)
+  ```
 
-  <HomeSection>
-    <HomeSectionHeader label="Platform" title="Pilih cara Anda membangun" description="Pilih antarmuka developer yang sesuai dengan pendekatan Anda, dan infrastruktur yang cocok dengan stack Anda." />
+  ### CLI
 
-    <HomePlatformCards>
-      <HomePlatformCard title="Pesan" description="Akses model secara langsung. Anda menyusun setiap giliran, mengelola status percakapan, dan menulis loop alat Anda sendiri." pictogram="code-terminal">
-        <HomeCardLink icon="play" href="https://platform.claude.com/docs/id/get-started">
-          Mulai cepat
-        </HomeCardLink>
+  * [CLI docs](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart)
+  * [Releases](https://github.com/anthropics/anthropic-cli/releases)
 
-        <HomeCardLink icon="book" href="https://platform.claude.com/docs/id/api/messages/create">
-          Referensi API
-        </HomeCardLink>
+  ```bash
+  brew install anthropics/tap/ant
+  ```
 
-        <HomeCardLink icon="code-brackets" href="https://platform.claude.com/docs/id/cli-sdks-libraries/overview">
-          SDK Klien
-        </HomeCardLink>
-      </HomePlatformCard>
+  ```bash CLI
+  ant messages create \
+    --model claude-opus-5-5 \
+    --max-tokens 1024 \
+    --message '{role: user, content: "Hello, Claude"}'
+  ```
 
-      <HomePlatformCard title="Managed Agents" description="Infrastruktur agen yang dikelola sepenuhnya. Deploy dan kelola agen otonom dalam sesi stateful dengan riwayat event yang persisten." pictogram="clouds">
-        <HomeCardLink icon="play" href="https://platform.claude.com/docs/id/managed-agents/quickstart">
-          Mulai cepat
-        </HomeCardLink>
+  ### cURL
 
-        <HomeCardLink icon="book" href="https://platform.claude.com/docs/id/api/beta/sessions">
-          Referensi API
-        </HomeCardLink>
+  * [API reference](https://platform.claude.com/docs/id/api/overview)
 
-        <HomeCardLink icon="brain" href="https://platform.claude.com/docs/id/managed-agents/agent-setup">
-          Definisikan agen Anda
-        </HomeCardLink>
-      </HomePlatformCard>
-    </HomePlatformCards>
+  ```bash cURL
+  curl https://api.anthropic.com/v1/messages \
+    -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "content-type: application/json" \
+    -d '{
+      "model": "claude-opus-5-5",
+      "max_tokens": 1024,
+      "messages": [{"role": "user", "content": "Hello, Claude"}]
+    }'
+  ```
 
-    <HomePartnerLinks label="Claude juga tersedia di platform cloud berikut:">
-      <HomeCloudPartnerLink icon="cloud" href="https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock">
-        Amazon Bedrock
-      </HomeCloudPartnerLink>
+  ## Jelajahi fitur
 
-      <HomeCloudPartnerLink icon="cloud" href="https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/overview">
-        Google Cloud
-      </HomeCloudPartnerLink>
+  Hubungkan Claude ke alat dan data Anda, dan kendalikan cara Claude merespons. Lihat [ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview) untuk daftar lengkapnya.
 
-      <HomeCloudPartnerLink icon="cloud" href="https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry">
-        Microsoft Foundry
-      </HomeCloudPartnerLink>
-    </HomePartnerLinks>
-  </HomeSection>
+  <HomeFeatures>
+    <HomeFeature title="Alat kustom" href="https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools" art="custom-tools">
+      Claude meminta untuk memanggilnya; kode Anda menjalankannya dan mengembalikan hasilnya.
+    </HomeFeature>
 
-  <HomeSection>
-    <HomeSectionHeader label="Perjalanan developer" title="Dari ide hingga produksi" description="Ikuti siklus hidupnya atau langsung menuju apa yang Anda butuhkan." />
+    <HomeFeature title="Output terstruktur" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs" art="structured-outputs">
+      Membuat respons Claude mengikuti skema JSON yang Anda berikan, sehingga output valid dan dapat di-parse.
+    </HomeFeature>
 
-    <HomeJourney>
-      <HomeJourneyTab label="Pesan">
-        <HomeJourneyStep title="Memulai">
-          <HomeJourneyLink icon="play" href="https://platform.claude.com/docs/id/get-started">
-            Mulai cepat
-          </HomeJourneyLink>
+    <HomeFeature title="Effort" href="https://platform.claude.com/docs/id/build-with-claude/effort" art="effort">
+      Mengontrol berapa banyak token yang digunakan Claude untuk sebuah respons, menyeimbangkan ketelitian dengan efisiensi token.
+    </HomeFeature>
 
-          <HomeJourneyLink icon="lock" href="https://platform.claude.com/docs/id/manage-claude/authentication">
-            Terhubung ke API
-          </HomeJourneyLink>
+    <HomeFeature title="Vision" href="https://platform.claude.com/docs/id/build-with-claude/vision" art="vision">
+      Claude dapat membaca dan menganalisis gambar yang Anda kirimkan.
+    </HomeFeature>
 
-          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/id/models/overview">
-            Pilih model
-          </HomeJourneyLink>
+    <HomeFeature title="Konektor MCP" href="https://platform.claude.com/docs/id/agents-and-tools/mcp-connector" art="mcp-connector">
+      Hubungkan Claude ke server MCP jarak jauh agar Claude dapat memanggil alatnya, tanpa menjalankan klien MCP Anda sendiri.
+    </HomeFeature>
 
-          <HomeJourneyLink icon="code-brackets" href="https://platform.claude.com/docs/id/cli-sdks-libraries/overview">
-            Instal SDK
-          </HomeJourneyLink>
+    <HomeFeature tile title="Streaming" href="https://platform.claude.com/docs/id/build-with-claude/streaming" art="streaming" />
 
-          <HomeJourneyLink icon="message" href="https://platform.claude.com/playground">
-            Coba API di playground Console
-          </HomeJourneyLink>
-        </HomeJourneyStep>
+    <HomeFeature tile title="Penggunaan komputer" href="https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool" art="computer-use" />
 
-        <HomeJourneyStep title="Membangun">
-          <HomeJourneyLink icon="message" href="https://platform.claude.com/docs/id/api/messages/create">
-            Messages API
-          </HomeJourneyLink>
+    <HomeFeature tile title="Mode cepat" href="https://platform.claude.com/docs/id/build-with-claude/fast-mode" art="fast-mode" />
 
-          <HomeJourneyLink icon="brain" href="https://platform.claude.com/docs/id/build-with-claude/thinking">
-            Pemikiran
-          </HomeJourneyLink>
+    <HomeFeature tile title="Caching prompt" href="https://platform.claude.com/docs/id/build-with-claude/prompt-caching" art="prompt-caching" />
+  </HomeFeatures>
 
-          <HomeJourneyLink icon="image" href="https://platform.claude.com/docs/id/build-with-claude/vision">
-            Vision
-          </HomeJourneyLink>
+  ## Gunakan Claude di cloud Anda
 
-          <HomeJourneyLink icon="tool" href="https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview">
-            Penggunaan alat
-          </HomeJourneyLink>
+  Tetap gunakan akun dan penagihan yang sudah Anda miliki.
 
-          <HomeJourneyLink icon="compass" href="https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool">
-            Pencarian web
-          </HomeJourneyLink>
+  * [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock): Dioperasikan oleh AWS, di dalam batas keamanan AWS.
+  * [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws): Dioperasikan oleh Anthropic dan ditagih melalui AWS Marketplace.
+  * [Claude Models on Google Cloud](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/overview): Dioperasikan oleh Anthropic atau Google dan ditagih melalui Google Cloud.
+  * [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry): Endpoint native Azure, ditagih melalui Azure Marketplace.
 
-          <HomeJourneyLink icon="code" href="https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool">
-            Eksekusi kode
-          </HomeJourneyLink>
+  ## Memulai
 
-          <HomeJourneyLink icon="database" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs">
-            Output terstruktur
-          </HomeJourneyLink>
+  1. **Lakukan panggilan API pertama Anda:** Siapkan lingkungan Anda, instal SDK, dan kirim pesan pertama Anda ke Claude. [Go to the quickstart](https://platform.claude.com/docs/id/get-started)
+  2. **Pilih cara autentikasi:** Pilih kredensial berdasarkan tempat kode Anda berjalan. Di mesin Anda sendiri, masuk melalui CLI. Di CI atau di server dengan penyedia identitas, gunakan Workload Identity Federation. Gunakan kunci API pengembang jika keduanya tidak memungkinkan, misalnya dengan alat yang memerlukan kunci. [Read the authentication guide](https://platform.claude.com/docs/id/manage-claude/authentication)
+  3. **Pahami Messages API:** Pelajari struktur permintaan dan respons inti, termasuk percakapan multi-giliran, prompt sistem, dan alasan berhenti. [Read the Messages API guide](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+  4. **Pilih model yang tepat:** Bandingkan model Claude berdasarkan kemampuan dan biaya untuk memilih yang paling sesuai dengan kasus penggunaan Anda. [See the models overview](https://platform.claude.com/docs/id/models/overview)
+  5. **Jelajahi fitur dan alat:** Temukan apa yang dapat dilakukan Claude: pemikiran, pencarian web, penanganan file, output terstruktur, dan banyak lagi. [Browse the features overview](https://platform.claude.com/docs/id/build-with-claude/overview)
 
-          <HomeJourneyLink icon="lightning" href="https://platform.claude.com/docs/id/build-with-claude/prompt-caching">
-            Caching prompt
-          </HomeJourneyLink>
+  ## Yang baru
 
-          <HomeJourneyLink icon="wifi-high" href="https://platform.claude.com/docs/id/build-with-claude/streaming">
-            Streaming
-          </HomeJourneyLink>
-        </HomeJourneyStep>
+  * December 14, 2026: [API Plugin keluar dari beta](https://platform.claude.com/docs/id/release-notes/overview#plugins-api-out-of-beta) — API Plugin telah keluar dari beta dan tidak lagi memerlukan header beta ce-plugins-2026-09-01.
+  * December 11, 2026: [Hapus proyek dalam pengalaman Projects baru melalui Compliance API](https://platform.claude.com/docs/id/release-notes/overview#compliance-api-delete-new-projects) — Compliance API dapat menghapus proyek dalam pengalaman Projects baru beserta file-filenya.
+  * December 10, 2026: [Tag proyek Admin API](https://platform.claude.com/docs/id/release-notes/overview#admin-api-project-tags) — Anda kini dapat menggunakan Admin API untuk mengelola “project tags” (tag proyek) yang mengklasifikasikan penggunaan dan biaya organisasi Claude Enterprise Anda.
+  * December 10, 2026: [Span OpenTelemetry untuk permintaan Message Batch](https://platform.claude.com/docs/id/release-notes/overview#opentelemetry-message-batch-spans) — API memancarkan span anthropic.messages.create untuk permintaan dalam Message Batch saat memprosesnya.
+  * December 10, 2026: [Usage and cost reports by project and project tag](https://platform.claude.com/docs/id/release-notes/overview#usage-cost-reports-by-project) — You can now break down usage and cost by claude.ai project and project tag in the Usage and Cost Analytics API.
 
-        <HomeJourneyStep title="Evaluasi dan rilis">
-          <HomeJourneyLink icon="lightbulb" href="https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/overview">
-            Praktik terbaik prompting
-          </HomeJourneyLink>
+  [Catatan rilis](https://platform.claude.com/docs/id/release-notes/overview)
 
-          <HomeJourneyLink icon="chart" href="https://platform.claude.com/docs/id/test-and-evaluate/develop-tests">
-            Jalankan evaluasi
-          </HomeJourneyLink>
+  ## Sumber daya tambahan
 
-          <HomeJourneyLink icon="stack" href="https://platform.claude.com/docs/id/build-with-claude/batch-processing">
-            Pengujian batch
-          </HomeJourneyLink>
+  * [Claude Cookbook](https://platform.claude.com/cookbook): Contoh kode dan pola
+  * [Aplikasi awal](https://github.com/anthropics/claude-quickstarts): Proyek siap deploy untuk dikembangkan lebih lanjut
+  * [Kursus](https://academy.claude.com/courses): Kursus interaktif untuk menguasai Claude
+  * [Claude Code](https://code.claude.com/docs): Asisten coding agentik
 
-          <HomeJourneyLink icon="verified" href="https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/increase-consistency">
-            Keamanan dan guardrail
-          </HomeJourneyLink>
+  ## Langkah selanjutnya
 
-          <HomeJourneyLink icon="bolt" href="https://platform.claude.com/docs/id/api/rate-limits">
-            Batas laju dan error
-          </HomeJourneyLink>
-
-          <HomeJourneyLink icon="calculator" href="https://platform.claude.com/docs/id/about-claude/pricing">
-            Optimasi biaya
-          </HomeJourneyLink>
-        </HomeJourneyStep>
-
-        <HomeJourneyStep title="Operasikan">
-          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/id/manage-claude/administering-claude">
-            Mengelola Claude
-          </HomeJourneyLink>
-
-          <HomeJourneyLink icon="lock" href="https://platform.claude.com/keys/api-keys">
-            Kunci API di Claude Console
-          </HomeJourneyLink>
-
-          <HomeJourneyLink icon="chart" href="https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api">
-            Pemantauan penggunaan
-          </HomeJourneyLink>
-
-          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/id/about-claude/models/migration-guide">
-            Migrasi model
-          </HomeJourneyLink>
-        </HomeJourneyStep>
-      </HomeJourneyTab>
-
-      <HomeJourneyTab label="Managed Agents">
-        <HomeJourneyStep title="Memulai">
-          <HomeJourneyLink icon="play" href="https://platform.claude.com/docs/id/managed-agents/quickstart">
-            Mulai cepat
-          </HomeJourneyLink>
-
-          <HomeJourneyLink icon="lock" href="https://platform.claude.com/docs/id/manage-claude/authentication">
-            Terhubung ke API
-          </HomeJourneyLink>
-
-          <HomeJourneyLink icon="message" href="https://platform.claude.com/docs/id/managed-agents/onboarding">
-            Bangun di Console
-          </HomeJourneyLink>
-        </HomeJourneyStep>
-
-        <HomeJourneyStep title="Definisikan agen Anda">
-          <HomeJourneyLink icon="brain" href="https://platform.claude.com/docs/id/managed-agents/agent-setup">
-            Penyiapan agen
-          </HomeJourneyLink>
-
-          <HomeJourneyLink icon="tool" href="https://platform.claude.com/docs/id/managed-agents/tools">
-            Alat
-          </HomeJourneyLink>
-
-          <HomeJourneyLink icon="lock" href="https://platform.claude.com/docs/id/managed-agents/permission-policies">
-            Izin alat
-          </HomeJourneyLink>
-        </HomeJourneyStep>
-
-        <HomeJourneyStep title="Jalankan sesi">
-          <HomeJourneyLink icon="wifi-high" href="https://platform.claude.com/docs/id/managed-agents/events-and-streaming">
-            Streaming dan event
-          </HomeJourneyLink>
-
-          <HomeJourneyLink icon="code-brackets" href="https://platform.claude.com/docs/id/api/beta/sessions">
-            Referensi Sessions API
-          </HomeJourneyLink>
-        </HomeJourneyStep>
-
-        <HomeJourneyStep title="Operasikan">
-          <HomeJourneyLink icon="settings" href="https://platform.claude.com/docs/id/manage-claude/administering-claude">
-            Mengelola Claude
-          </HomeJourneyLink>
-
-          <HomeJourneyLink icon="lock" href="https://platform.claude.com/keys/api-keys">
-            Kunci API di Claude Console
-          </HomeJourneyLink>
-
-          <HomeJourneyLink icon="chart" href="https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api">
-            Pemantauan penggunaan
-          </HomeJourneyLink>
-        </HomeJourneyStep>
-      </HomeJourneyTab>
-    </HomeJourney>
-  </HomeSection>
-
-  <HomeSection>
-    <HomeSectionHeader label="Model" title="Keluarga model Claude" description="Pilih model yang tepat untuk kasus penggunaan Anda." />
-
-    * [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) (`claude-fable-5-2`) — New — *For demanding reasoning and long-horizon agentic work* — Most capable · Research · Multi-day tasks
-    * [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) (`claude-opus-5-5`) — New — *For long-running agentic coding and knowledge work* — Complex projects · Agents · Coding
-    * [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview) (`claude-sonnet-5-5`) — New — *The best combination of speed and intelligence* — Everyday tasks · Writing · Cost-efficient
-    * [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) (`claude-haiku-5-5`) — New — *For high-volume, latency-sensitive tasks such as classification, extraction, and routing* — Fastest · Lowest cost · High volume
-  </HomeSection>
-
-  <HomeSection last>
-    <HomeSectionHeader label="Sumber daya" title="Terus belajar" />
-
-    <CardGroup cols={3}>
-      <Card icon="graduation-cap" title="Kursus" href="https://academy.claude.com/courses">
-        Kursus interaktif untuk menguasai Claude.
-      </Card>
-
-      <Card icon="book" title="Claude Cookbook" href="https://platform.claude.com/cookbook">
-        Contoh kode dan pola.
-      </Card>
-
-      <Card icon="play" title="Quickstart" href="https://github.com/anthropics/claude-quickstarts">
-        Aplikasi awal yang siap di-deploy.
-      </Card>
-
-      <Card icon="star" title="Yang baru" href="https://platform.claude.com/docs/id/release-notes/overview">
-        Fitur dan pembaruan terbaru.
-      </Card>
-
-      <Card icon="terminal" title="Claude Code" href="https://code.claude.com/docs">
-        Asisten coding agentik di terminal Anda.
-      </Card>
-    </CardGroup>
-  </HomeSection>
+  * [Mulai cepat](https://platform.claude.com/docs/id/get-started): Lakukan panggilan API pertama Anda ke Claude.
+  * [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview): Jelajahi fitur dan kemampuan lanjutan Claude.
+  * [Referensi API](https://platform.claude.com/docs/id/api/overview): Cari endpoint, header, dan batas laju.
+  * [Harga](https://platform.claude.com/docs/id/about-claude/pricing): Lihat harga untuk model dan fitur.
 </HomePage>

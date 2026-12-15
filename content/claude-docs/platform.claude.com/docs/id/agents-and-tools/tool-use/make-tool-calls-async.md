@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 0d411c0af2f7d71768de324f7c53958b807f3f4c98de7a738fca4f812e3faad5
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 5add6b47b87746ae0c4079e88ee3c15cefff38ebc7d38844cd5d38890b9d58c0
 ---
 
 ---
@@ -100,6 +100,8 @@ Jika pengguna mengirim pesan selagi Anda menahan panggilan wait, berhentilah men
 If a message from the user follows that you have not answered and it needs a tool call, make that call now. Otherwise write your reply in a response with no call, even if you can only say that the work is still running. Do not call wait in that response.
 ```
 
+Pesan pengguna juga dapat tiba selagi Claude sedang memanggil alat lain. Karena tidak ada panggilan wait yang perlu dijawab, teks ini tidak memiliki tempat untuk diletakkan, dan balasan Claude sering kali tidak sampai kepada Anda. Jika pesan tersebut dapat menunggu, simpan hingga Claude hanya memanggil `wait` atau mengakhiri gilirannya.
+
 Teks Claude sebelum panggilan `wait` tidak selalu sampai kepada Anda sebagai blok `text`: lihat [Tampilkan teks Claude kepada pengguna](https://platform.claude.com/docs/id/agents-and-tools/tool-use/manage-async-tool-calls#show-claudes-text-to-the-user).
 
 ## Kirim hasil susulan
@@ -170,7 +172,7 @@ API menambahkan teks singkatnya sendiri ke hasil running dan hasil susulan. Teks
 
 Teks yang ditambahkan API ke hasil memberi setiap panggilan asinkron sebuah referensi singkat. Hanya Claude yang menggunakan referensi tersebut: referensi ini bukan `id` panggilan, dan Anda tidak mengirim atau mem-parsing-nya. Referensi ini tetap dapat muncul dalam respons atau thinking Claude. Siapa pun yang dapat membacanya, seperti pengguna Anda, dapat melihatnya. Referensi ini tidak membuktikan bahwa suatu hasil asli.
 
-## Detail implementasi dan aturan
+## Detail teknis dan aturan
 
 ### Field alat wait
 

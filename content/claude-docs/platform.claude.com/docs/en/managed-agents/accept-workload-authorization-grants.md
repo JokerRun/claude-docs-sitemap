@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 4dc1b06d8ec42b58a35af618d241bd50029e04b2dd58289ba1ff99d49a3b19ad
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 1c5de89be21369b374156a6dd1f8c8c0dd10a92db46d7661ad7d5328ce942663
 ---
 
 ---
@@ -120,7 +120,7 @@ If a check fails, return a standard OAuth error such as `invalid_grant` or `inva
 
 At the MCP server, validate the access token as you would any other.
 
-## Implementation details and rules
+## Technical details and rules
 
 ### Grant claims
 

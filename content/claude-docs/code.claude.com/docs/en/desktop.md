@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/desktop
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 81f074ad3921f67459db8c3aa19ee37324c3a2e04aa8c174d6552fc95e38bd2e
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 4124e708d6dea2660347f56caad394db14a414702cbdfa9a635c29ce8a86dbf8
 ---
 
 ---
@@ -2299,7 +2299,9 @@ These settings are configured through the [admin settings console](https://claud
 * **Cloud sessions**: enable or disable [cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md) for your organization
 * **Remote Control**: enable or disable [Remote Control](https://code.claude.com/docs/en/remote-control.md) for your organization
 
-In Enterprise organizations that have HIPAA enabled, the **Desktop** toggle is off by default and an [Owner](https://code.claude.com/docs/en/server-managed-settings.md#access-control) can turn it on. Applying the [HIPAA configuration](https://code.claude.com/docs/en/hipaa-setup.md) turns it off, even if it was on, so an Owner has to turn it on afterward. **Cloud sessions** and **Remote Control** are also off by default, and an Owner can't turn them on once the organization has the HIPAA configuration applied.
+In Enterprise organizations that have HIPAA enabled, the **Desktop** toggle is off by default and an [Owner](https://code.claude.com/docs/en/server-managed-settings.md#access-control) can turn it on. Applying the [HIPAA configuration](https://code.claude.com/docs/en/hipaa-setup.md) can turn the **Desktop** toggle off. If it's off, ask an Owner to turn it on.
+
+**Cloud sessions** and **Remote Control** are also off by default in Enterprise organizations that have HIPAA enabled. With the HIPAA configuration applied, an Owner can turn them on once the organization has the [unified HIPAA configuration](https://code.claude.com/docs/en/hipaa-setup.md#cloud-sessions-and-remote-control-under-the-hipaa-configuration).
 
 > [!NOTE]
 >

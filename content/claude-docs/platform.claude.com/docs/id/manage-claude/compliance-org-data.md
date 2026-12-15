@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-org-data
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: bf71bf71caa4d4d94ca6ec02bb37d2743f8154aa8b707305a6d6a3ba0eab2917
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 5545c4352c0363f2e93ad09ceb04d3e9d13af6f7e618527c26a5ac9a99d5d00d
 ---
 
 ---
@@ -326,9 +326,9 @@ Plugin dan marketplace plugin organisasi Anda merupakan bagian dari [Plugins API
 * Mencantumkan pengaturan instalasi plugin dan pembagiannya (shares)
 * Mencantumkan marketplace plugin dan mengambil sebuah marketplace
 
-Kirimkan header `anthropic-beta: ce-plugins-2026-09-01` pada setiap permintaan; tanpa header tersebut, endpoint ini mengembalikan 404 Not Found (lihat [Respons error](https://platform.claude.com/docs/id/manage-claude/plugins-api#error-responses) pada Plugins API). Setiap panggilan membaca satu organisasi. Kunci yang mencakup organisasi induk membaca organisasi tertaut tempat kunci tersebut dibuat. Untuk [membaca organisasi lain](https://platform.claude.com/docs/id/manage-claude/plugins-api#reading-another-organization-under-the-same-parent), teruskan parameter query `organization_id` (UUID organisasi tertaut atau ID-nya dengan awalan `org_`). Kunci yang dibatasi pada satu organisasi hanya membaca organisasi tersebut. Kunci yang tidak memiliki organisasinya sendiri harus selalu meneruskan `organization_id`. Panggilan ini dihitung terhadap [batas laju](https://platform.claude.com/docs/id/manage-claude/plugins-api#rate-limiting) Admin API, bukan Compliance API.
+Setiap panggilan membaca satu organisasi. Kunci yang mencakup organisasi induk membaca organisasi tertaut tempat kunci tersebut dibuat. Untuk [membaca organisasi lain](https://platform.claude.com/docs/id/manage-claude/plugins-api#reading-another-organization-under-the-same-parent), teruskan parameter query `organization_id` (UUID organisasi tertaut atau ID-nya dengan awalan `org_`). Kunci yang dibatasi pada satu organisasi hanya membaca organisasi tersebut. Kunci yang tidak memiliki organisasinya sendiri harus selalu meneruskan `organization_id`. Panggilan ini dihitung terhadap [batas laju](https://platform.claude.com/docs/id/manage-claude/plugins-api#rate-limiting) Admin API, bukan Compliance API.
 
-Membuat atau mengubah plugin, pengaturan instalasinya, atau pengaturan marketplace memerlukan kunci Admin API dengan `write:plugins`. Dari panggilan baca tersebut, hanya pengunduhan file plugin di marketplace pribadi anggota yang mencatat peristiwa [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) (`claude_plugin_archive_accessed`). Lihat panduan [Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api) untuk setiap endpoint, contoh permintaan, dan [peristiwa yang dicatat oleh API](https://platform.claude.com/docs/id/manage-claude/plugins-api#activity-feed-events).
+Untuk membuat, mengubah, atau menghapus plugin, atau untuk mengubah pengaturan instalasinya atau pengaturan marketplace, gunakan [kunci Admin API Enterprise](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization) dengan `write:plugins`. Dari panggilan baca tersebut, [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) hanya dapat mencatat satu: pengunduhan file plugin dari marketplace pribadi anggota (`claude_plugin_archive_accessed`). Lihat panduan [Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api) untuk setiap endpoint, contoh permintaan, dan [peristiwa yang dicatat oleh API](https://platform.claude.com/docs/id/manage-claude/plugins-api#activity-feed-events).
 
 ## Membaca konektor dan permintaan konektor
 

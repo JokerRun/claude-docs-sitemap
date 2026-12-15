@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/admin-api
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 7d9d67fad5d8b1759c4c2dc3a2eb23faae68f2df20c9f2342e1ce3baecf1b62c
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 1d6da599810199f5504deb669723a6f2157204bc5f6569a7eebea07c6a7c4c4a
 ---
 
 ---
@@ -26,8 +26,8 @@ Jika perusahaan Anda memiliki organisasi Claude Console, Anda dapat menggunakan 
 Organisasi Claude Enterprise (claude.ai) memanggil Admin API dengan kunci Admin API Enterprise yang dibuat di claude.ai. Dari halaman ini, hanya endpoint anggota, undangan, dan [info organisasi](https://platform.claude.com/docs/id/manage-claude/admin-api#accessing-organization-info) yang berlaku untuk mereka. Di luar halaman ini, mereka juga dapat memanggil API dan endpoint berikut:
 
 * [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api), yang masih dalam tahap beta dan memerlukan kunci dengan scope `read:analytics`.
-* Endpoint khusus Enterprise: grup, pembacaan peran kustom, dan [Spend Limits API](https://platform.claude.com/docs/id/manage-claude/spend-limits-api).
-* [API Plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api), [Claude Tag API](https://platform.claude.com/docs/id/manage-claude/claude-tag-api), [endpoint tag proyek](https://platform.claude.com/docs/id/manage-claude/project-tags), dan [Claude Code Managed Settings API](https://platform.claude.com/docs/id/api/beta/organization/claude_code/managed_settings), yang khusus Enterprise dan masih dalam tahap beta.
+* Endpoint khusus Enterprise: grup, pembacaan peran kustom, [Spend Limits API](https://platform.claude.com/docs/id/manage-claude/spend-limits-api), dan [API Plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api).
+* [Claude Tag API](https://platform.claude.com/docs/id/manage-claude/claude-tag-api), [endpoint tag proyek](https://platform.claude.com/docs/id/manage-claude/project-tags), dan [Claude Code Managed Settings API](https://platform.claude.com/docs/id/api/beta/organization/claude_code/managed_settings), yang khusus Enterprise dan masih dalam tahap beta.
 * [Endpoint allowlist IP](https://platform.claude.com/docs/id/manage-claude/ip-allowlist-api), yang masih dalam tahap beta dan juga tersedia untuk organisasi Claude Console.
 
 Untuk anggota, undangan, grup, dan peran kustom, lihat [Manajemen pengguna](https://platform.claude.com/docs/id/manage-claude/user-management).

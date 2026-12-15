@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/api_keys
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 63654ee54f9e89cf7893dcd6f0600043e76a34f9603b2b21138827a577bdd488
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: e9f561a1137bc390d4d4ea41a0afbb8f3a9987708ec47a354a0b3b0ebddb1139
 ---
 
 ---
@@ -32,6 +32,18 @@ List API Keys
 
   Filter by the ID of the User who created the object.
 
+- `"key_types[]": optional array of BetaAPIKeyType`
+
+  Filter by type of API key. Admin API keys are listed only if you ask for them.
+
+  - `"legacy_admin"`
+
+  - `"legacy_workspace"`
+
+  - `"service_account"`
+
+  - `"user"`
+
 - `limit: optional number`
 
   Number of items to return per page.
@@ -39,6 +51,11 @@ List API Keys
   Defaults to `20`. Ranges from `1` to `1000`.
 
   default: 20, minimum: 1, maximum: 1000
+
+- `"principal_ids[]": optional array of string`
+
+  Filter by the ID of the user or service account that the API key acts as.
+  An empty value matches the API keys that act as neither.
 
 - `status: optional "active" or "archived" or "expired" or "inactive"`
 
@@ -110,6 +127,24 @@ List API Keys
 
     format: date-time
 
+  - `key_type: BetaAPIKeyType`
+
+    Type of the API key.
+
+    - `"user"` or `"service_account"`: acts as the user or service account in `principal`.
+    - `"legacy_workspace"`: has a Workspace and no `principal`.
+    - `"legacy_admin"`: an Admin API key, which has no Workspace and no `principal`.
+
+    No type will ever need more data, because `principal` and `scope` hold it.
+
+    - `"legacy_admin"`
+
+    - `"legacy_workspace"`
+
+    - `"service_account"`
+
+    - `"user"`
+
   - `name: string`
 
     Name of the API key.
@@ -148,13 +183,13 @@ List API Keys
 
   - `scope: BetaAPIKeyOrganizationScope or BetaAPIKeyWorkspaceScope`
 
-    Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for a principal-bound API key that has no Workspace.
+    Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for an Admin API key or a principal-bound API key that has no Workspace.
 
     - `BetaAPIKeyOrganizationScope object`
 
       - `type: "organization"`
 
-        Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have this scope.
+        Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key or an Admin API key can have this scope.
 
         default: organization
 
@@ -215,6 +250,7 @@ curl https://api.anthropic.com/v1/organizations/api_keys \
         "type": "user"
       },
       "expires_at": "2024-10-30T23:58:27.427722Z",
+      "key_type": "user",
       "name": "Developer Key",
       "partial_key_hint": "sk-ant-api03-R2D...igAA",
       "principal": {
@@ -301,6 +337,24 @@ Retrieve information about a single API key in your organization, looked up by i
 
     format: date-time
 
+  - `key_type: BetaAPIKeyType`
+
+    Type of the API key.
+
+    - `"user"` or `"service_account"`: acts as the user or service account in `principal`.
+    - `"legacy_workspace"`: has a Workspace and no `principal`.
+    - `"legacy_admin"`: an Admin API key, which has no Workspace and no `principal`.
+
+    No type will ever need more data, because `principal` and `scope` hold it.
+
+    - `"legacy_admin"`
+
+    - `"legacy_workspace"`
+
+    - `"service_account"`
+
+    - `"user"`
+
   - `name: string`
 
     Name of the API key.
@@ -339,13 +393,13 @@ Retrieve information about a single API key in your organization, looked up by i
 
   - `scope: BetaAPIKeyOrganizationScope or BetaAPIKeyWorkspaceScope`
 
-    Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for a principal-bound API key that has no Workspace.
+    Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for an Admin API key or a principal-bound API key that has no Workspace.
 
     - `BetaAPIKeyOrganizationScope object`
 
       - `type: "organization"`
 
-        Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have this scope.
+        Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key or an Admin API key can have this scope.
 
         default: organization
 
@@ -392,6 +446,7 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
     "type": "user"
   },
   "expires_at": "2024-10-30T23:58:27.427722Z",
+  "key_type": "user",
   "name": "Developer Key",
   "partial_key_hint": "sk-ant-api03-R2D...igAA",
   "principal": {
@@ -491,6 +546,24 @@ Update API Key
 
     format: date-time
 
+  - `key_type: BetaAPIKeyType`
+
+    Type of the API key.
+
+    - `"user"` or `"service_account"`: acts as the user or service account in `principal`.
+    - `"legacy_workspace"`: has a Workspace and no `principal`.
+    - `"legacy_admin"`: an Admin API key, which has no Workspace and no `principal`.
+
+    No type will ever need more data, because `principal` and `scope` hold it.
+
+    - `"legacy_admin"`
+
+    - `"legacy_workspace"`
+
+    - `"service_account"`
+
+    - `"user"`
+
   - `name: string`
 
     Name of the API key.
@@ -529,13 +602,13 @@ Update API Key
 
   - `scope: BetaAPIKeyOrganizationScope or BetaAPIKeyWorkspaceScope`
 
-    Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for a principal-bound API key that has no Workspace.
+    Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for an Admin API key or a principal-bound API key that has no Workspace.
 
     - `BetaAPIKeyOrganizationScope object`
 
       - `type: "organization"`
 
-        Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have this scope.
+        Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key or an Admin API key can have this scope.
 
         default: organization
 
@@ -606,6 +679,7 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
     "type": "user"
   },
   "expires_at": "2024-10-30T23:58:27.427722Z",
+  "key_type": "user",
   "name": "Developer Key",
   "partial_key_hint": "sk-ant-api03-R2D...igAA",
   "principal": {
@@ -618,6 +692,72 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
   },
   "status": "active",
   "type": "api_key"
+}
+```
+
+## Delete Admin API Key
+
+**DELETE** `/v1/organizations/api_keys/{api_key_id}`
+
+Only an Admin API key can be deleted. Archive any other API key instead.
+
+Requires an API key that acts as a user or service account.
+
+### Path parameters
+
+- `api_key_id: string`
+
+  ID of the API key.
+
+### Headers
+
+- `"anthropic-version": optional string`
+
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](https://platform.claude.com/docs/en/api/versioning?sdk_languages=http).
+
+### Returns
+
+- `BetaDeletedAPIKey object`
+
+  A deleted Admin API key.
+
+  - `type: "api_key_deleted"`
+
+    Deleted object type. Always `"api_key_deleted"`.
+
+    default: api_key_deleted
+
+  - `api_key_id: string`
+
+    ID of the deleted API key.
+
+### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=http).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `sandbox_egress_restricted` (HTTP status 403)
+
+  The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
+
+### Example
+
+```bash
+curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
+    -X DELETE \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+#### Response (200)
+
+```json
+{
+  "api_key_id": "admin_api_key_01BcDeFgHjKmNpQrStUvWxYz",
+  "type": "api_key_deleted"
 }
 ```
 
@@ -669,6 +809,24 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
 
     format: date-time
 
+  - `key_type: BetaAPIKeyType`
+
+    Type of the API key.
+
+    - `"user"` or `"service_account"`: acts as the user or service account in `principal`.
+    - `"legacy_workspace"`: has a Workspace and no `principal`.
+    - `"legacy_admin"`: an Admin API key, which has no Workspace and no `principal`.
+
+    No type will ever need more data, because `principal` and `scope` hold it.
+
+    - `"legacy_admin"`
+
+    - `"legacy_workspace"`
+
+    - `"service_account"`
+
+    - `"user"`
+
   - `name: string`
 
     Name of the API key.
@@ -707,13 +865,13 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
 
   - `scope: BetaAPIKeyOrganizationScope or BetaAPIKeyWorkspaceScope`
 
-    Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for a principal-bound API key that has no Workspace.
+    Where the API key belongs: its Workspace (`{"type": "workspace", "workspace_id": "wrkspc_..."}`, with the Workspace's real ID even when it is the organization's default Workspace), or the organization (`{"type": "organization"}`) for an Admin API key or a principal-bound API key that has no Workspace.
 
     - `BetaAPIKeyOrganizationScope object`
 
       - `type: "organization"`
 
-        Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have this scope.
+        Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key or an Admin API key can have this scope.
 
         default: organization
 
@@ -763,7 +921,7 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
 
   - `type: "organization"`
 
-    Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key can have this scope.
+    Scope type. Always `"organization"`: the API key has no Workspace. Only a principal-bound API key or an Admin API key can have this scope.
 
     default: organization
 
@@ -780,6 +938,20 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
   - `service_account_id: string`
 
     ID of the Service Account the API key acts as.
+
+### Beta API Key Type
+
+- `BetaAPIKeyType = "legacy_admin" or "legacy_workspace" or "service_account" or "user"`
+
+  Type of an API key.
+
+  - `"legacy_admin"`
+
+  - `"legacy_workspace"`
+
+  - `"service_account"`
+
+  - `"user"`
 
 ### Beta API Key User Actor
 
@@ -808,3 +980,19 @@ curl https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID \
   - `workspace_id: string`
 
     ID of the Workspace the API key belongs to, including when it is the organization's default Workspace.
+
+### Beta Deleted API Key
+
+- `BetaDeletedAPIKey object`
+
+  A deleted Admin API key.
+
+  - `type: "api_key_deleted"`
+
+    Deleted object type. Always `"api_key_deleted"`.
+
+    default: api_key_deleted
+
+  - `api_key_id: string`
+
+    ID of the deleted API key.

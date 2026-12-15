@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/invites/delete
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 1dabb83c24b1e89e9a21899fc431c59a37a40e1f96b7be80adebdaf88cf8d999
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: dfd77662b79d10f52176f52fdf643286aa155ab447f007ab64515b921cabd2db
 ---
 
 ---
@@ -40,7 +40,13 @@ Delete a pending invite.
 
   default: invite_deleted
 
+- `invite_id: string`
+
+  ID of the Invite.
+
 - `id: string`
+
+  **Deprecated**: Use `invite_id` instead; `id` always has the same value.
 
   ID of the Invite.
 
@@ -68,6 +74,7 @@ curl https://api.anthropic.com/v1/organizations/invites/$INVITE_ID \
 ```json
 {
   "id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
+  "invite_id": "invite_015gWxCN9Hfg2QhZwTK7Mdeu",
   "type": "invite_deleted"
 }
 ```

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/delete
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 50b792e89fe8575b0e05bccdb1b58e0a8c04a788f76c7f335bd28f8fcbe09539
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 85c3a3d10833be81ae2e9e4f61bf173fede23a77243634ae85247123c5ab4d43
 ---
 
 ---
@@ -204,7 +204,13 @@ Delete Skill
 
     default: skill_deleted
 
+  - `skill_id: string`
+
+    ID of the deleted Skill.
+
   - `id: string`
+
+    **Deprecated**: Use `skill_id` instead; `id` always has the same value.
 
     Unique identifier for the skill.
 
@@ -238,6 +244,7 @@ curl https://api.anthropic.com/v1/skills/$SKILL_ID \
 ```json
 {
   "id": "skill_01JAbcdefghijklmnopqrstuvw",
+  "skill_id": "skill_01JAbcdefghijklmnopqrstuvw",
   "type": "skill_deleted"
 }
 ```

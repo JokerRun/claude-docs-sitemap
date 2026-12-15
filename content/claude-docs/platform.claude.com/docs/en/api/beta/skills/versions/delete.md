@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/versions/delete
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: df39413e6b379e691c4e2f82581bbb392e8e319eb4f667bb6f5cfc5b15b8f773
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 15b128885aa42f33025179cb7436d381a92942d90d5e37039ea35d801a358534
 ---
 
 ---
@@ -210,7 +210,13 @@ Delete Skill Version
 
     default: skill_version_deleted
 
+  - `skill_version_id: string`
+
+    ID of the deleted Skill Version.
+
   - `id: string`
+
+    **Deprecated**: Use `skill_version_id` instead; `id` always has the same value.
 
     Unique identifier for this Skill Version. The id addresses the version in
     paths and pins it in references.
@@ -243,6 +249,7 @@ curl https://api.anthropic.com/v1/skills/$SKILL_ID/versions/$VERSION \
 ```json
 {
   "id": "id",
+  "skill_version_id": "skill_version_id",
   "type": "skill_version_deleted"
 }
 ```

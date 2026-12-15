@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 055db90a7d17c709849d40937ba46654ef2377b439f1c308a1224b7bdb439f03
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 055e6d9f024281379c18eeef4cf60130cf19f656f6e7637eacf4ba3ba48db920
 ---
 
 ---
@@ -1994,7 +1994,13 @@ Delete an environment by ID. Returns a confirmation of the deletion.
 
     default: environment_deleted
 
+  - `environment_id: string`
+
+    Environment identifier
+
   - `id: string`
+
+    **Deprecated**: Use `environment_id` instead; `id` always has the same value.
 
     Environment identifier
 
@@ -2027,6 +2033,7 @@ curl https://api.anthropic.com/v1/environments/$ENVIRONMENT_ID \
 ```json
 {
   "id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
   "type": "environment_deleted"
 }
 ```
@@ -2724,7 +2731,13 @@ curl https://api.anthropic.com/v1/environments/$ENVIRONMENT_ID/archive \
 
     default: environment_deleted
 
+  - `environment_id: string`
+
+    Environment identifier
+
   - `id: string`
+
+    **Deprecated**: Use `environment_id` instead; `id` always has the same value.
 
     Environment identifier
 

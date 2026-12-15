@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/sandbox-setup
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 7c14fb8d1a35c88e65e42e178f086827d1d56a9ac9e8e4ffbb486a89001b3229
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 09718a8be9810539f22df7c0c42e0ed649db2f7567cd261f7f49e7111bf2b4b8
 ---
 
 ---
@@ -21,7 +21,7 @@ agent:
 
 > Choose a sandbox mode, turn on Bash sandboxing, check that it works, and change which folders, hosts, and credentials sandboxed commands can reach.
 
-[Bash sandboxing](https://code.claude.com/docs/en/sandboxing.md) limits where Claude's shell commands can write and which websites and servers they can connect to. Use this page to turn it on and change those limits. Bash sandboxing [isn't a security boundary](https://code.claude.com/docs/en/sandboxing.md#limitations).
+[Bash sandboxing](https://code.claude.com/docs/en/sandboxing.md) limits where Claude's shell commands can write and which websites and servers they can connect to. Use this page to turn it on and change those limits. Bash sandboxing [isn't a security boundary](https://code.claude.com/docs/en/sandboxing.md).
 
 ## Prerequisites
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/manage-customers
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: ef8af7b95cb4e9b360cba0b4e7c30fe674f4bde88bab70d626fb2cdc7e7abff1
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 0f583b44f00653c245f397803a3e6aef9603b44ba2e96eef368771d6e7380998
 ---
 
 ---
@@ -404,7 +404,7 @@ A customer can unlink your app at any time on their [Linked platforms](https://p
 
 Checking more often shows an unlink sooner, at the cost of more requests.
 
-## Implementation details, rules, and special cases
+## Technical details, rules, and special cases
 
 The rest of this page covers the API details behind these tasks. It also covers special cases, such as a failed unlink.
 

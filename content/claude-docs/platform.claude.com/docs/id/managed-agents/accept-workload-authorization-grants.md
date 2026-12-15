@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/accept-workload-authorization-grants
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: d03daed02aec39859a58dd9aa9ab5de30411c49ccbc854cfa34f07a506d773e7
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 192596c910aa5d90357733d289c6803ddb113fbea8835733922a00aa1bcc94d6
 ---
 
 ---
@@ -120,7 +120,7 @@ Jika suatu pemeriksaan gagal, kembalikan error OAuth standar seperti `invalid_gr
 
 Di server MCP, validasi token akses seperti Anda memvalidasi token lainnya.
 
-## Detail dan aturan implementasi
+## Detail teknis dan aturan
 
 ### Claim grant
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/email
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 33eae9fc8dc76fcddfcf47f318a11ad9d52110c8880701a598f7b47b5dfe2113
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 3fa3ab66c1ca59520418b4e54f3a06485e1df77252b13977bf720bb369e48927
 ---
 
 ---
@@ -109,7 +109,7 @@ The command says whether the SMTP server accepted the email. If it fails, see [S
 
 Then, [turn on risk detection for your agents](https://platform.claude.com/docs/en/managed-agents/self-hosted/risk-detection/setup).
 
-## Implementation details
+## Technical details
 
 ### Trust your own certificate authority
 

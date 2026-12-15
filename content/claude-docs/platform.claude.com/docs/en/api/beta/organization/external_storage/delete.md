@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/delete
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 2b30bd1c3bff557d1f14fc49142543a5e561e3994629a6b43c886be80fe961cf
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 600b64b5d60a6996acadb2b3e5a8d9f16021353e2269637977363371c2fb1234
 ---
 
 ---
@@ -196,7 +196,13 @@ get the storage: if `status.removal_started` is true, delete it again later to f
 
     default: external_storage_deleted
 
+  - `external_storage_id: string`
+
+    The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+
   - `id: string`
+
+    **Deprecated**: Use `external_storage_id` instead; `id` always has the same value.
 
     The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
 
@@ -237,6 +243,7 @@ curl https://api.anthropic.com/v1/organizations/external_storage/$EXTERNAL_STORA
 ```json
 {
   "id": "estrg_01SDCCSbTxrXDpWc1phhtcfK",
+  "external_storage_id": "estrg_01SDCCSbTxrXDpWc1phhtcfK",
   "type": "external_storage_deleted"
 }
 ```

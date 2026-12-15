@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/users
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: c27c44622528752b125b8c453abaef21fe407c36f05bc2dc23c3bd76a82e24cd
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: cc4fa63590c014643ac2bd8b2b08d27dee605ba59bf04215d2d8e09e97c1acf9
 ---
 
 ---
@@ -396,7 +396,13 @@ Remove a member from the organization.
 
   default: user_deleted
 
+- `user_id: string`
+
+  ID of the User.
+
 - `id: string`
+
+  **Deprecated**: Use `user_id` instead; `id` always has the same value.
 
   ID of the User.
 
@@ -436,7 +442,8 @@ curl https://api.anthropic.com/v1/organizations/users/$USER_ID \
 ```json
 {
   "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
-  "type": "user_deleted"
+  "type": "user_deleted",
+  "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu"
 }
 ```
 
@@ -835,7 +842,13 @@ curl https://api.anthropic.com/v1/organizations/users/$USER_ID/sign_out \
 
     default: user_deleted
 
+  - `user_id: string`
+
+    ID of the User.
+
   - `id: string`
+
+    **Deprecated**: Use `user_id` instead; `id` always has the same value.
 
     ID of the User.
 

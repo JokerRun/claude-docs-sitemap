@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/webhooks/delete
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 4292ff092c66585a11906791d43e43ff4e6f6d71dc9f66f11ec3e0933f598422
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: cd7447b61aba5f57aa9847ad21cf31743ae3601d352fdd09402642b128b64bb7
 ---
 
 ---
@@ -200,7 +200,13 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
     default: webhook_endpoint_deleted
 
+  - `webhook_endpoint_id: string`
+
+    ID of the deleted webhook endpoint.
+
   - `id: string`
+
+    **Deprecated**: Use `webhook_endpoint_id` instead; `id` always has the same value.
 
     ID of the deleted webhook endpoint.
 
@@ -229,6 +235,7 @@ curl https://api.anthropic.com/v1/organizations/webhooks/$WEBHOOK_ENDPOINT_ID \
 ```json
 {
   "id": "id",
-  "type": "webhook_endpoint_deleted"
+  "type": "webhook_endpoint_deleted",
+  "webhook_endpoint_id": "webhook_endpoint_id"
 }
 ```

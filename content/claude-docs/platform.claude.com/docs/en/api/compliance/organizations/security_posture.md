@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/organizations/security_posture
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: d7df5d6aa3b8d762455441f945a528c9c8f9f1e801e8a5ec085588cc747874a3
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: b912a0c9ff04040850c9ac7d0aded7221d35f7e0106bab38a280f135f908af00
 ---
 
 ---
@@ -120,7 +120,7 @@ that the evaluation did not finish in time, and the request can be tried again.
 
     - `state: "check_passing" or "in_force" or "review_due" or "setting_changed" or null`
 
-      Whether the attestation is still in effect. Null only on a manual control, and only when end dates do not apply to the organization; the attestation is then in effect. More values can be added; read an unknown one as not in effect.
+      Whether the attestation is still in effect. The API does not send null. More values can be added; read an unknown one as not in effect.
 
       - `"check_passing"`
 
@@ -396,7 +396,7 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/secu
 
       - `state: "check_passing" or "in_force" or "review_due" or "setting_changed" or null`
 
-        Whether the attestation is still in effect. Null only on a manual control, and only when end dates do not apply to the organization; the attestation is then in effect. More values can be added; read an unknown one as not in effect.
+        Whether the attestation is still in effect. The API does not send null. More values can be added; read an unknown one as not in effect.
 
         - `"check_passing"`
 

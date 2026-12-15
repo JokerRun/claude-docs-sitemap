@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/project-tags
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 6fe38dc8f0956e04c34cb257ec5a7e3c9c01a2d0c7af741fc076a85a8b93cbda
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: b7c011d585ecf3d497c886dcbdde80be8691f474d47d7256166ace3a4dc59bd4
 ---
 
 ---
@@ -744,7 +744,7 @@ The response holds the tags that are left.
 
 ## See usage and cost by project tag
 
-To see the totals, open the [spend by project or tag](https://claude.ai/admin-settings/usage/projects) page under **Organization settings** in claude.ai, and group by your tag key. To get them from your own systems, see the sample API request in [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) in the Claude Help Center.
+To see the totals, open the [spend by project or tag](https://claude.ai/admin-settings/usage/projects) page under **Organization settings** in claude.ai and group by your tag key. To get usage and cost by project tag from your own systems, see [Report usage and cost by project and project tag](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags).
 
 ## Considerations
 

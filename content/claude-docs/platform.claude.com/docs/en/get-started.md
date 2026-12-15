@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/get-started
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: aac1a7c0a7d419b764afe24ef9a256c62131f976ea301728b5a4ce475d87cc8d
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: db3052a2eb1ea5a5fb3df984a34193c79269be928a2fab710916cd5816076685
 ---
 
 ---
@@ -44,7 +44,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
         For Linux environments, download the release binary directly.
 
         ```bash
-        VERSION=2.19.0
+        VERSION=2.20.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -197,7 +197,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
             For Linux environments, download the release binary directly.
 
             ```bash
-            VERSION=2.19.0
+            VERSION=2.20.0
             OS=$(uname -s | tr '[:upper:]' '[:lower:]')
             case $(uname -m) in
               x86_64) ARCH=amd64 ;;
@@ -524,7 +524,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
             }
 
             dependencies {
-                implementation("com.anthropic:anthropic-java:3.21.0")
+                implementation("com.anthropic:anthropic-java:3.22.0")
             }
 
             application {
@@ -550,7 +550,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
                 <dependency>
                   <groupId>com.anthropic</groupId>
                   <artifactId>anthropic-java</artifactId>
-                  <version>3.21.0</version>
+                  <version>3.22.0</version>
                 </dependency>
               </dependencies>
             </project>

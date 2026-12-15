@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/credential-for-each-customer
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 5ba08a81f11410f8e3318a2b9df918bcb77c89a34f4958c7baa35adfcd126ff5
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 0ca15027db4987b23bbe9e6fe2e267430b25ed6978a5d8406d25630804703dce
 ---
 
 ---
@@ -548,7 +548,7 @@ Aturan berikut kemudian berlaku:
 * Akun layanan masih dapat mengelola profil pengguna dan mengirim permintaan yang Anda bayar sendiri.
 * Untuk kembali ke default, nonaktifkan pengaturan yang sama.
 
-## Detail implementasi, aturan, dan kasus khusus
+## Detail teknis, aturan, dan kasus khusus
 
 Sisa halaman ini adalah detail di balik langkah-langkah tersebut. Bagian ini mencakup penyegaran yang gagal, contoh penyegaran lengkap, dan bagaimana kunci API atau penyegaran memengaruhi klien yang sedang berjalan. Pelanggan yang hanya menyetujui scope yang sudah usang tidak memiliki token akses sendiri: lihat [Jika Anda masih menggunakan scope usang](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/set-up-your-app#if-you-still-use-the-deprecated-scope).
 
@@ -601,7 +601,7 @@ Koneksi jaringan yang terputus, respons `5xx`, atau timeout dapat berarti bahwa 
 
 1. Jeda penyegaran pelanggan Anda yang lain.
 2. Segarkan satu pelanggan.
-3. Lanjutkan sisanya hanya setelah penyegaran tersebut berhasil atau mendapatkan respons `4xx`.
+3. Lanjutkan sisanya hanya setelah penyegaran tersebut mengembalikan token baru. Jika mendapatkan `invalid_grant`, coba pelanggan lain. Setelah hasil lainnya, tetap jeda sisanya dan ikuti tabel.
 
 ### Contoh penyegaran lengkap
 

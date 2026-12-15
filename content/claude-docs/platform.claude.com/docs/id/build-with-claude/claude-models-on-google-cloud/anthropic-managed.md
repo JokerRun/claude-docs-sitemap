@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: fc5560e2fb2cb40b55f5b79e90e115567ffdd0eac9df9d7fb5a22f6596e39a45
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: e747267fe3d98d38e2317a6b4132e0b8e9d46bfd3eb66c675fdd42b03de28e0f
 ---
 
 ---
@@ -64,6 +64,8 @@ Jika Anda memiliki diskon yang sudah ada, hubungi perwakilan akun Anthropic atau
   <Step title="Membuka Claude Console">
     Ketika organisasi Anthropic Anda aktif, tombol di halaman Claude berubah menjadi **Open Claude Console**. Klik tombol tersebut. Google Cloud memeriksa akses IAM Anda. Kemudian browser Anda dialihkan ke `platform.claude.com`. Anda masuk ke organisasi baru tersebut.
 
+    Jika Google meminta Anda untuk mengizinkan Claude Console, lihat [Mengizinkan Claude Console di Google Workspace](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#allow-the-claude-console-in-google-workspace).
+
     Selagi Anda berada di Claude Console, [temukan ID workspace Anda](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#find-your-workspace-id) dan salin. Setiap orang yang memanggil Claude Models on Google Cloud (Anthropic managed) memerlukannya. Teruskan ID tersebut kepada developer Anda.
   </Step>
 </Steps>
@@ -78,6 +80,7 @@ Jika Anda mengalami salah satu masalah berikut saat menyiapkan Claude Models on 
 * **Error izin pada panggilan API pertama Anda:** Periksa bahwa `claude.googleapis.com` telah diaktifkan pada proyek yang Anda panggil. Periksa bahwa pemanggil memiliki `roles/claude.user` atau `roles/claude.admin` pada proyek tersebut. Untuk apa yang diizinkan setiap peran, lihat [Peran IAM](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles). Pemberian izin baru atau layanan yang baru diaktifkan dapat memerlukan waktu sejenak untuk berlaku.
 * **“Sudah masuk dengan akun lain” setelah mengikuti tautan penyiapan:** Klik **Keluar dan lanjutkan**. Lalu gunakan alamat email yang Anda masukkan di langkah 3.
 * **Tombol menampilkan “Finish Setup” alih-alih “Open Claude Console”:** Organisasi Anthropic Anda sudah ada, tetapi penyiapannya belum selesai. Seorang administrator harus menyelesaikan formulir detail organisasi.
+* **“Access blocked” di halaman Google:** Minta administrator Google Workspace atau Cloud Identity Anda untuk mengikuti langkah-langkah di [Mengizinkan Claude Console di Google Workspace](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#allow-the-claude-console-in-google-workspace).
 * **Halaman Penggunaan tidak menampilkan data setelah panggilan API pertama Anda:** Data penggunaan dapat memerlukan beberapa menit untuk muncul di Claude Console.
 
 ## Mengelola akses
@@ -107,6 +110,55 @@ Mengaktifkan `claude.googleapis.com` akan membuat service agent untuk proyek. Ja
 ### Menggunakan Claude Console
 
 Dengan Claude Models on Google Cloud (Anthropic managed), Anda tidak dapat menggunakan alamat email untuk masuk ke organisasi Anthropic Anda. Sebagai gantinya, klik **Open Claude Console** di [halaman Claude](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#set-up-your-account) di Google Cloud console. Google Cloud IAM mengontrol siapa yang dapat membuka Claude Console. Dari tiga [peran IAM](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) yang telah ditentukan sebelumnya, hanya `roles/claude.admin` pada proyek yang memungkinkan Anda membuka Claude Console.
+
+#### Mengizinkan Claude Console di Google Workspace
+
+Saat Anda membuka Claude Console, Google mungkin menampilkan layar persetujuan yang meminta Anda untuk mengizinkannya. Pilih akun Google yang Anda gunakan di Google Cloud console. Jika Google menampilkan kotak centang berlabel **See, create, edit, and delete your Anthropic-managed Claude Platform resources**, centang kotak tersebut, lalu klik **Continue**. Jika Anda tidak mencentangnya, Claude Console tidak dapat terhubung dan meminta Anda untuk mencoba lagi.
+
+Layar persetujuan hanya berlaku untuk Claude Console, bukan untuk panggilan API dan SDK dari kode Anda sendiri. Jika Anda masuk dengan Workforce Identity Federation, Anda tidak akan mendapatkan layar persetujuan ini.
+
+Google memperlakukan Claude Console sebagai aplikasi pihak ketiga. Administrator Google Workspace atau Cloud Identity Anda mengontrol pengaturan **Unconfigured third-party apps** di **Security > Access and data control > API controls > Settings** di Google Admin console. Jika pengaturan tersebut bukan **Allow users to access any third-party apps**, Google dapat memblokir orang alih-alih menampilkan layar persetujuan. Orang yang diblokir tidak dapat menggunakan Claude Console hingga administrator mengizinkannya. Administrator yang membatasi layanan Google mungkin juga perlu mengizinkannya.
+
+Untuk mengizinkan Claude Console, administrator dengan hak istimewa **Service Settings** mengikuti langkah-langkah berikut di Google Admin console:
+
+1. Buka **Security > Access and data control > API controls**.
+
+2. Klik **Manage App Access**.
+
+3. Di bawah **Configured apps**, klik **Configure new app**.
+
+4. Masukkan ID klien berikut, lalu klik **Search**:
+
+   ```text wrap
+   713353885684-ipfv4m15r2hpjl35kb76napu1lghk3mc.apps.googleusercontent.com
+   ```
+
+5. Klik aplikasi tersebut di hasil pencarian.
+
+6. Untuk **Scope**, pilih salah satu dari berikut ini, lalu klik **Continue**:
+
+   * Untuk mencakup orang-orang dengan `roles/claude.admin`, klik **Select org units**, klik **Include organizations**, centang kotak untuk setiap unit organisasi tempat mereka berada, lalu klik **Select**.
+   * Untuk mencakup semua orang, biarkan unit organisasi teratas tetap dipilih.
+
+7. Untuk **Access to Google data**, pilih salah satu dari berikut ini, lalu klik **Continue**:
+
+   * **Specific Google data:** Aplikasi hanya dapat meminta cakupan yang Anda tentukan. Tentukan semua cakupan berikut:
+
+     * `openid`
+     * `email` (juga ditulis `https://www.googleapis.com/auth/userinfo.email`)
+     * `https://www.googleapis.com/auth/claude.api`
+
+   * **Limited:** Aplikasi hanya dapat mengakses layanan Google yang tidak dibatasi. Pilih ini jika organisasi Anda tidak membatasi layanan Google apa pun.
+
+   * **Trusted:** Aplikasi dapat mengakses semua layanan Google, baik yang dibatasi maupun yang tidak dibatasi. Pilih ini hanya jika Anda tidak dapat menggunakan satu pun dari opsi sebelumnya. Claude Console hanya meminta cakupan yang tercantum sebelumnya, tetapi **Trusted** tidak membatasinya pada cakupan tersebut.
+
+8. Tinjau pengaturan, lalu klik **Finish**.
+
+Jika aplikasi sudah tercantum di bawah **Configured apps**, ganti langkah 3–5: arahkan kursor ke aplikasi tersebut dan klik **Change access**. Jika seseorang telah meminta akses ke aplikasi tersebut, ganti langkah 2–5: klik **Apps pending review**, arahkan kursor ke aplikasi, dan klik **Configure access**. Lalu, buat pilihan yang sama seperti pada langkah 6 dan 7.
+
+Perubahan dapat memerlukan waktu hingga 24 jam untuk berlaku. Untuk informasi lebih lanjut tentang pengaturan ini, lihat [Control which apps access Google Workspace data](https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data) di dokumentasi Google.
+
+Google menampilkan halaman “Access blocked” kepada orang yang diblokir dengan kode error seperti `access_not_configured` atau `admin_policy_enforced`. Halaman tersebut dapat menampilkan pesan dari administrator atau menawarkan cara untuk meminta akses. Untuk menghapus pemblokiran, administrator mengikuti langkah-langkah di bagian ini.
 
 ### Workspace
 
@@ -184,8 +236,8 @@ Instal paket yang menyediakan klien tersebut:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.21.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.21.0")
+        implementation("com.anthropic:anthropic-java:3.22.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.22.0")
         ```
       </Tab>
 
@@ -194,12 +246,12 @@ Instal paket yang menyediakan klien tersebut:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.21.0</version>
+            <version>3.22.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.21.0</version>
+            <version>3.22.0</version>
         </dependency>
         ```
       </Tab>

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: f3a651d4dde92a3452a5ca7e8f44428fa092b9806147dcc3d33bdc0d5a78c1cb
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: a657ba4efca0b3b1103583bcdec3e7242bf4748f49c10d15c34fa713fc6d77f2
 ---
 
 ---
@@ -43,7 +43,7 @@ featureMetadata:
     Microsoft Foundry: stable
 ---
 
-“Structured outputs” (output terstruktur) membatasi respons Claude agar mengikuti skema tertentu, sehingga memastikan output yang valid dan dapat di-parse untuk pemrosesan hilir. Output terstruktur menyediakan dua fitur yang saling melengkapi:
+“Structured outputs” (output terstruktur) membuat respons Claude mengikuti skema tertentu, sehingga memastikan output yang valid dan dapat di-parse untuk pemrosesan hilir. Output terstruktur menyediakan dua fitur yang saling melengkapi:
 
 * **Output JSON** (`output_config.format`): Dapatkan respons Claude dalam format JSON tertentu, misalnya untuk mengekstrak data dari gambar atau teks, menghasilkan laporan terstruktur, atau memformat respons API. Halaman ini membahas output JSON.
 * **Penggunaan alat ketat** (`strict: true`): Menjamin validasi skema pada nama dan input alat. Lihat [Penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use).
@@ -59,7 +59,7 @@ Tanpa output terstruktur, Claude dapat menghasilkan respons JSON yang salah form
 * Tipe data yang tidak konsisten
 * Pelanggaran skema yang memerlukan penanganan kesalahan dan percobaan ulang
 
-Output terstruktur menjamin respons yang sesuai skema melalui “constrained decoding” (dekode terbatas):
+Output terstruktur menjamin respons yang sesuai skema:
 
 * **Selalu valid:** Tidak ada kesalahan parsing JSON
 * **Aman tipe:** Tipe bidang dan bidang wajib terjamin
@@ -2427,7 +2427,7 @@ Untuk menggunakan skema JSON dari file, spesifikasi OpenAPI, atau kode yang memb
 
 ## Penggunaan alat ketat
 
-Untuk menegakkan kepatuhan JSON Schema pada input alat dengan “grammar-constrained sampling” (sampling yang dibatasi tata bahasa), lihat [Penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use).
+Untuk menegakkan kepatuhan JSON Schema pada input alat, lihat [Penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use).
 
 ### Menggunakan kedua fitur bersama-sama
 
@@ -2875,7 +2875,7 @@ Jika digabungkan, Claude dapat memanggil alat dengan parameter yang dijamin vali
 
 ### Kompilasi tata bahasa dan caching
 
-Output terstruktur menggunakan sampling terbatas dengan artefak tata bahasa yang dikompilasi. Hal ini menimbulkan beberapa karakteristik kinerja yang perlu diperhatikan:
+Output terstruktur menggunakan artefak tata bahasa yang dikompilasi. Hal ini menimbulkan beberapa karakteristik kinerja yang perlu diperhatikan:
 
 * **Latensi permintaan pertama:** Pertama kali Anda menggunakan skema tertentu, ada “latency” (latensi) tambahan saat tata bahasa dikompilasi.
 * **Caching otomatis:** Tata bahasa yang dikompilasi di-cache selama 24 jam sejak penggunaan terakhir, sehingga permintaan berikutnya jauh lebih cepat.
@@ -3044,7 +3044,7 @@ Output mungkin berisi `"Conversation Topic 3"` (huruf kapital “T”) meskipun 
 
 ### Batas kompleksitas skema
 
-Output terstruktur bekerja dengan mengompilasi JSON schema Anda menjadi tata bahasa yang membatasi output Claude. Skema yang lebih kompleks menghasilkan tata bahasa yang lebih besar yang membutuhkan waktu lebih lama untuk dikompilasi. Untuk melindungi dari waktu kompilasi yang berlebihan, API menerapkan beberapa batas kompleksitas.
+Output terstruktur bekerja dengan mengompilasi skema JSON Anda menjadi tata bahasa. Skema yang lebih kompleks menghasilkan tata bahasa yang lebih besar yang membutuhkan waktu lebih lama untuk dikompilasi. Untuk melindungi dari waktu kompilasi yang berlebihan, API menerapkan beberapa batas kompleksitas.
 
 #### Batas eksplisit
 
@@ -3147,7 +3147,7 @@ Output terstruktur memenuhi syarat HIPAA, tetapi **PHI tidak boleh disertakan da
   </Card>
 
   <Card title="Penggunaan alat ketat" icon="check" href="https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use">
-    Tegakkan kepatuhan JSON Schema pada input alat Claude dengan sampling yang dibatasi tata bahasa.
+    Tegakkan kepatuhan JSON Schema pada input alat Claude.
   </Card>
 
   <Card title="Penggunaan alat dengan Claude" icon="wrench" href="https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview">

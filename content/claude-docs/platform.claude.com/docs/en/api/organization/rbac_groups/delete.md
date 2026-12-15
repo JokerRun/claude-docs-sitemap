@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/rbac_groups/delete
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 09ebbcd27872d5ac13ae17f5950f70c81fad1573f2dca1f0476a3d172f08934b
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: fa3538f3224f157de61cff06065121912b82b4c24b5ae3ee5d6d7b9d427e8cd0
 ---
 
 ---
@@ -44,7 +44,13 @@ The RBAC Groups API is available to Claude Enterprise organizations only.
 
     default: rbac_group_deleted
 
+  - `rbac_group_id: string`
+
+    ID of the RBAC Group.
+
   - `id: string`
+
+    **Deprecated**: Use `rbac_group_id` instead; `id` always has the same value.
 
     ID of the RBAC Group.
 
@@ -80,6 +86,7 @@ curl https://api.anthropic.com/v1/organizations/rbac_groups/$RBAC_GROUP_ID \
 ```json
 {
   "id": "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
+  "rbac_group_id": "rbac_group_012rppKaSVsmTo6NqRDXQXNF",
   "type": "rbac_group_deleted"
 }
 ```

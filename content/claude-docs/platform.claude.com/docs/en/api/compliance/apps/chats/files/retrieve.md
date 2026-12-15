@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/chats/files/retrieve
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 929e0f44e05af443cbe15c9f265c0b9c6c7a29d0bed8770f0b2218d131d203ba
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 1a668cfcf919b3f1152d3c86defb2796e23d75f695f70aa196b115fb9c35d077
 ---
 
 ---
@@ -22,7 +22,7 @@ download the bytes.
 
 - `claude_file_id: string`
 
-  The file ID (tagged ID, e.g., claude_file_abc123). Also use this endpoint for any id in `chat_messages[].generated_files[].id` that starts with `claude_file_`, and for the id of any `project_file` that a project's attachments endpoint returns.
+  The file ID (tagged ID, e.g., claude_file_abc123). Also use this endpoint for the id of any `project_file` that a project's attachments endpoint returns.
 
 ## Headers
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/spend_limits
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 24e07f65718dff4c9d3e46c271b7ac352b03a20b333d6243fb6154ef6a0554fd
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: a5907d09ceab5d5dc89d7cdc8c290d91d5287c028fa1e700fd0bb77f1b07706b
 ---
 
 ---
@@ -736,7 +736,13 @@ workspace limits through the API is in an early access preview.
 
   default: spend_limit_deleted
 
+- `spend_limit_id: string`
+
+  ID of the deleted spend limit.
+
 - `id: string`
+
+  **Deprecated**: Use `spend_limit_id` instead; `id` always has the same value.
 
 ### Errors
 
@@ -766,6 +772,7 @@ curl https://api.anthropic.com/v1/organizations/spend_limits/$SPEND_LIMIT_ID \
 ```json
 {
   "id": "id",
+  "spend_limit_id": "spend_limit_id",
   "type": "spend_limit_deleted"
 }
 ```
@@ -1855,7 +1862,13 @@ curl https://api.anthropic.com/v1/organizations/spend_limits \
 
     default: spend_limit_deleted
 
+  - `spend_limit_id: string`
+
+    ID of the deleted spend limit.
+
   - `id: string`
+
+    **Deprecated**: Use `spend_limit_id` instead; `id` always has the same value.
 
 ## Errors
 

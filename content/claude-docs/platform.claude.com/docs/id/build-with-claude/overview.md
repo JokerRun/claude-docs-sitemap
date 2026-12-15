@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/overview
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 58b231c4782dfdab5334e5463a43d73ad214df1813512ebc949b9ef162938f0c
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 17954d16ec351218c745da13cab0c5e2035affb5b4ad304909b8edd93274a8d1
 ---
 
 ---
@@ -68,7 +68,7 @@ Fitur-fitur Claude Platform yang berfungsi di seluruh API-nya. Halaman setiap fi
 | [Tingkat layanan](https://platform.claude.com/docs/id/api/service-tiers) | Memungkinkan permintaan menggunakan kapasitas Priority Tier organisasi Anda. |
 | [Anggaran sesi](https://platform.claude.com/docs/id/managed-agents/budgets) | Batas pengeluaran tetap dalam dolar AS untuk satu sesi, diukur berdasarkan harga daftar publik. |
 | [Penolakan streaming](https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals) | Respons yang di-stream berakhir dengan `stop_reason` `"refusal"` saat classifier streaming menghentikannya karena kemungkinan pelanggaran kebijakan. |
-| [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) | Membatasi respons Claude pada JSON schema yang Anda berikan, sehingga output valid dan dapat di-parse. |
+| [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) | Membuat respons Claude mengikuti JSON schema yang Anda berikan, sehingga output-nya valid dan dapat di-parse. |
 | [Anggaran tugas](https://platform.claude.com/docs/id/build-with-claude/task-budgets) | Memberi tahu Claude berapa banyak token yang dimilikinya untuk satu loop agentik penuh, sehingga Claude dapat merencanakan pekerjaannya dan selesai sebelum anggaran habis. |
 | [Pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking) | Claude memproses masalah dalam blok pemikiran sebelum menulis jawabannya. |
 | ↳ [Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost) | Mode pemikiran tempat Claude memutuskan, untuk setiap permintaan, apakah akan berpikir dan seberapa banyak. |

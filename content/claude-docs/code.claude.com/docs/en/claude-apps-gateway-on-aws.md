@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-apps-gateway-on-aws
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 5069c1b62823209c02089017bb29014adeb1e6755807aecaf165863d59506bc2
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: e2cc2dbc2035390034a9d3a6f70c3878e82689c67f000888d47863d80a73bdc7
 ---
 
 ---
@@ -257,8 +257,8 @@ oidc:
 
 session:
   jwt_secret: ${GATEWAY_JWT_SECRET}              # EKS: ${file:/secrets/jwt-secret}
-  ttl_hours: 8                                   # bounds deprovision latency; lower
-                                                 # toward 1 for tighter revocation
+  ttl_hours: 8                                   # session lifetime; lower toward 1
+                                                 # for tighter revocation
 
 store:
   postgres_url: ${GATEWAY_POSTGRES_URL}          # EKS: ${file:/secrets/postgres-url}

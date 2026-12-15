@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/release-notes/overview
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 68662b0feb4422a6c544dba8738083f689a72d51af73b2d40101fa2c859c64a8
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 317d63bf0b4a7e49acfe1b6678f5e1cc86168a3fe48bd5a5ca367e51491372f4
 ---
 
 ---
@@ -19,6 +19,10 @@ Catatan rilis Claude Platform mencantumkan perubahan pada Claude API, SDK klien,
   Untuk pembaruan Claude Code, lihat [CHANGELOG.md lengkap](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) di repositori `claude-code`.
 </Tip>
 
+### 14 Desember 2026
+
+* [API Plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api) telah keluar dari beta dan tidak lagi memerlukan header beta `ce-plugins-2026-09-01`. Permintaan tanpa header tersebut harus menyertakan header `anthropic-version` yang valid. Responsnya memiliki nilai `content_scan.reason` dengan garis bawah sebagai pengganti tanda hubung, seperti `credential_exposure` untuk `credential-exposure`. Rilis SDK dan CLI `ant` yang mengirimkan header tersebut mendapatkan tanda hubung, jadi periksa kode yang membandingkan nilai-nilai ini sebelum Anda melakukan upgrade. Organisasi Claude Enterprise dapat menggunakan API ini untuk menginventarisasi plugin mereka, memublikasikan versi baru dari pipeline mereka sendiri, dan mengontrol siapa yang dapat menggunakan setiap plugin.
+
 ### 11 Desember 2026
 
 * [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) dapat menghapus proyek dalam pengalaman Projects baru beserta file-filenya. Menghapus proyek semacam itu juga akan menghapus sesi jarak jauhnya, yang dapat memengaruhi chat yang berlanjut di dalamnya. Ekspor terlebih dahulu apa pun yang harus Anda simpan. Lihat [Menghapus proyek atau file dalam pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#delete-a-project-or-file-in-the-new-projects-experience).
@@ -27,6 +31,7 @@ Catatan rilis Claude Platform mencantumkan perubahan pada Claude API, SDK klien,
 
 * Anda kini dapat menggunakan Admin API untuk mengelola “project tags” (tag proyek) yang mengklasifikasikan penggunaan dan biaya organisasi Claude Enterprise Anda. Cantumkan “tag keys” (kunci tag) Anda, tambahkan nilai ke daftar milik suatu kunci tag, dan atur tag pada proyek claude.ai dari sistem Anda sendiri. Admin API untuk tag proyek masih dalam tahap beta. Lihat [Mengklasifikasikan penggunaan dan biaya Claude Enterprise dengan tag proyek](https://platform.claude.com/docs/id/manage-claude/project-tags).
 * API memancarkan span [`anthropic.messages.create`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-messages-create-in-a-message-batch) untuk permintaan dalam [Message Batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing) saat memprosesnya. Batch yang besar dapat mengirim banyak span. Dengan Full content, span ini menyertakan prompt dan balasan dari permintaan tersebut. Untuk menonaktifkan span ini untuk suatu batch, kirim permintaan pembuatannya dengan header `traceparent` yang flag sampled-nya dinonaktifkan.
+* You can now break down usage and cost by claude.ai project and project tag in the Usage and Cost Analytics API. This is in beta for Claude Enterprise organizations with access to project tags. See [Report usage and cost by project and project tag](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags).
 
 ### 9 Desember 2026
 

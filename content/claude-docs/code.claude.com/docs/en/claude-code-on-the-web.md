@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-code-on-the-web
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: a2ebfde152a8154a6650b4948e9bf190e3d4f6531928caad917f04d6c8b36c6a
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: d41bb70bab1cb807e94e056f7464af4af2549c3bbf9ccfd747b8ace7868d3255
 ---
 
 ---
@@ -78,7 +78,9 @@ See [Connect from your terminal](https://code.claude.com/docs/en/web-quickstart.
 
 > [!NOTE]
 >
-> Organizations with [Zero Data Retention](https://code.claude.com/docs/en/zero-data-retention.md) enabled, or with the [HIPAA configuration](https://code.claude.com/docs/en/hipaa-setup.md) applied, can't use `/web-setup` or other cloud session features. Organizations that use [customer-managed encryption keys](https://platform.claude.com/docs/en/manage-claude/cmek) (CMEK) can't start cloud sessions either.
+> Organizations with [Zero Data Retention](https://code.claude.com/docs/en/zero-data-retention.md) enabled can't use `/web-setup` or other cloud session features. Organizations that use [customer-managed encryption keys](https://platform.claude.com/docs/en/manage-claude/cmek) (CMEK) can't start cloud sessions either.
+>
+> If your organization has the [HIPAA configuration](https://code.claude.com/docs/en/hipaa-setup.md) applied, you can't use `/web-setup`. An Owner can turn on cloud sessions once the [unified HIPAA configuration](https://code.claude.com/docs/en/hipaa-setup.md#cloud-sessions-and-remote-control-under-the-hipaa-configuration) is applied, so ask an Owner whether it's applied and cloud sessions are on.
 
 ### Quick setup for Team and Enterprise
 
@@ -147,6 +149,10 @@ When a session completes, you can create a PR from claude.ai/code or [teleport](
 #### Send local repositories without GitHub
 
 When you run `claude --cloud` with [feature-flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching) on, Claude Code can bundle your local repository and upload it for the cloud session. For example, it uploads a repository that has no git remote, or a github.com repository without the Claude GitHub App, even if you connected GitHub with `/web-setup`.
+
+> [!NOTE]
+>
+> With the [HIPAA configuration](https://code.claude.com/docs/en/hipaa-setup.md) applied, Claude Code refuses to upload a local repository.
 
 For a full clone, the bundle includes your repository history across all branches, plus uncommitted changes to tracked files.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/projects/documents/delete
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: cdd7b5ac83cbb964ba5b44ac4475592c6236c38ba5fb31a96aeef4175b3116cc
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 6c52c23cb52b3ec642e58c4a1e83794dd7bf4f82074a716453a9db2f0bfffef1
 ---
 
 ---
@@ -42,9 +42,15 @@ Hard-deletes the project document permanently.
 
   default: claude_project_document_deleted
 
-- `id: string`
+- `claude_project_document_id: string`
 
   The ID of the project document that was deleted
+
+- `id: string`
+
+  **Deprecated**: Use `claude_project_document_id` instead; `id` always has the same value.
+
+  Use `claude_project_document_id` instead; it has the same value.
 
 ## Example
 
@@ -60,6 +66,7 @@ curl https://api.anthropic.com/v1/compliance/apps/projects/documents/$DOCUMENT_I
 ```json
 {
   "id": "id",
+  "claude_project_document_id": "claude_project_document_id",
   "type": "claude_project_document_deleted"
 }
 ```

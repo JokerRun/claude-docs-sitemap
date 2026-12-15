@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 44e442bd2d8480f48b3b6211a7bee03dead762ceb79b1af58d5fad46cfbdca59
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 9a2a9560129d7b7352c4876f41154881bbf2a071a89a3e077e899c4146f8f609
 ---
 
 ---
@@ -172,7 +172,7 @@ The API adds short text of its own to running results and late results. This tex
 
 The text that the API adds to results gives each async call a short reference. Only Claude uses the reference: it isn’t the call’s `id`, and you don’t send or parse it. It can still appear in Claude’s responses or thinking. Anyone who can read them, such as your users, can see it. It doesn’t prove that a result is real.
 
-## Implementation details and rules
+## Technical details and rules
 
 ### The wait tool’s fields
 

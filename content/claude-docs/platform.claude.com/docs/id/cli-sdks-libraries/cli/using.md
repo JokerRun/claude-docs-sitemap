@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 61d118f9a7fb5a810a9e961f09dfbda9e1a8b484a92d59fb3065c6d08ca6292c
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: f82125855b7455d019396a72dfc1d6419621f202bcee3a1988cc71a242be7bd9
 ---
 
 ---
@@ -111,7 +111,7 @@ AGENT_ID=$(ant beta:agents create \
 
 ## Meneruskan body permintaan
 
-Mekanisme input yang tepat bergantung pada bentuk datanya: gunakan **flag** untuk field skalar dan nilai terstruktur yang pendek, pipe dokumen melalui **stdin** untuk body bersarang atau multibaris, dan gunakan **referensi `@file`** untuk memasukkan isi file ke field string atau biner mana pun.
+Mekanisme input yang tepat bergantung pada bentuk datanya. Gunakan **flag** untuk field skalar dan nilai terstruktur yang pendek. Teruskan dokumen melalui **stdin** untuk body bersarang atau multibaris. Gunakan **referensi `@file`** untuk memasukkan isi file ke field string atau biner.
 
 ### Flag
 
@@ -136,14 +136,7 @@ ant beta:agents create \
 
 ### Stdin
 
-Pipe dokumen JSON atau YAML ke stdin untuk menyediakan body permintaan lengkap. CLI mengirimkan setiap field dari dokumen tersebut, termasuk field bersarang yang tidak cocok dengan flag mana pun. CLI menggabungkan field dokumen dengan flag Anda, dengan flag yang diutamakan. Dalam contoh ini, `version` adalah token optimistic-locking yang dikembalikan oleh `retrieve` sebelumnya:
-
-```bash
-echo '{"description": "Updated test agent.", "version": 1}' | \
-  ant beta:agents update --agent-id agent_011CYm1BLqPXpQRk5khsSXrs
-```
-
-Heredoc bekerja dengan cara yang sama dan praktis untuk YAML multibaris. Beri tanda kutip pada delimiter (seperti pada `<<'YAML'`) untuk menonaktifkan ekspansi variabel di dalam body.
+Untuk menyediakan body permintaan lengkap, teruskan dokumen JSON atau YAML melalui stdin. CLI mengirimkan setiap field dari dokumen tersebut, termasuk field bersarang yang tidak cocok dengan flag mana pun. CLI menggabungkan field dokumen dengan flag Anda, dengan flag yang diutamakan. Heredoc praktis digunakan untuk YAML multibaris. Beri tanda kutip pada delimiter (seperti pada `<<'YAML'`) untuk menonaktifkan ekspansi variabel di dalam body.
 
 ```bash
 ant beta:agents create <<'YAML'
@@ -155,6 +148,8 @@ tools:
   - type: agent_toolset_20260401
 YAML
 ```
+
+Jika dokumen dihasilkan oleh perintah lain, simpan dokumen tersebut ke file, lalu redirect file tersebut, seperti pada `< body.json`. Jangan mem-pipe-nya. Jika dokumen datang terlambat, CLI dapat mengirimkan permintaan tanpa dokumen tersebut dan tanpa memberikan peringatan.
 
 CLI memperluas [referensi file](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/using#file-references), seperti `@./notes.txt`, dalam dokumen stdin: CLI membaca file yang disebutkan oleh dokumen tersebut dan mengirimkan isinya dalam permintaan.
 

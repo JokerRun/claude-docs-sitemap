@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/sessions-connect
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: ad1f937f69cb7dfba11e76f28f61b2ad2872731830410284e8f59eebcea5a95a
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 889b1cbee1445b99669cd0bf1aaf3595a8981b23789e03c4032c963680daf2d8
 ---
 
 ---
@@ -52,3 +52,11 @@ ant beta:sessions connect sesn_011CZkZAtmR3yMPDzynEDxu7 --web
 `--web` serves the Console’s session viewer from a local server on `127.0.0.1`, prints its URL, and opens it in your browser. Add `--no-browser` to skip opening the browser. You can also send messages, interrupt the agent, and allow or deny a tool call from the browser. Unlike the terminal view, the browser viewer follows every thread of a multiagent session.
 
 The URL can be opened once, within 2 minutes of being printed. Reloading that tab works, but to open the viewer anywhere else, run the command again. Your credentials never leave the CLI: the page sends requests only to the local `ant` process, which makes the API requests. The server runs until you press Ctrl+C.
+
+If the viewer doesn’t open or a browser tab displays an error, follow these steps in order on the machine that runs the CLI:
+
+1. Paste the URL from your terminal into a browser’s address bar within 2 minutes of the CLI printing the URL. If that machine has no browser, skip to step 3: the local server accepts no connections from other machines.
+2. If the viewer still doesn’t open or those 2 minutes have passed, press Ctrl+C, run the command again with `--no-browser`, and paste the new URL.
+3. If the new URL fails too, press Ctrl+C, run the command without `--web`, and use the terminal view.
+
+The [latest version of `ant`](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart#installation) opens the viewer through a file in your system’s temporary directory, and the file redirects the browser to the URL. A browser that can’t access that directory displays an error such as “File not found” or `ERR_FILE_NOT_FOUND` instead of the viewer. That failed attempt doesn’t count as opening the URL, so step 1 still works.

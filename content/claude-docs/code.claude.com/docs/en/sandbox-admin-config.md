@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/sandbox-admin-config
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 6f151d42ae28bc34e2ab6bdd2d114391dc38ff32baa25f7430ec752489b8181e
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 1073fe30a0024640895f72fcd790511e9f6fe2d1d521374654858b21e35215b0
 ---
 
 ---
@@ -50,7 +50,7 @@ To require Bash sandboxing, [deliver a policy as managed settings](https://code.
 
 > [!WARNING]
 >
-> Some tools and commands [run unsandboxed](#plan-for-what-runs-outside-the-sandbox) under your policy, and developers can exclude more commands with the [`excludedCommands`](https://code.claude.com/docs/en/settings-reference#sandbox-excludedcommands) key. Bash sandboxing [isn't a security boundary](https://code.claude.com/docs/en/sandboxing.md#limitations).
+> Some tools and commands [run unsandboxed](#plan-for-what-runs-outside-the-sandbox) under your policy, and developers can exclude more commands with the [`excludedCommands`](https://code.claude.com/docs/en/settings-reference#sandbox-excludedcommands) key. Bash sandboxing [isn't a security boundary](https://code.claude.com/docs/en/sandboxing.md).
 
 This example policy requires Bash sandboxing, sets a managed list of allowed hosts, and denies two credential paths and one environment variable. Replace the hosts and credential entries with your own.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-search-tool
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 33109624fe0e0346f90c6cae8349f8b6db70f86b489cf7c4ebb3c6b459221a4e
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 366b7e37f8636ed4ef1aa1e163c5c17bed47f3683d549bdeb85285669027f14f
 ---
 
 ---
@@ -631,7 +631,7 @@ Toolset penggunaan komputer dan browser use (`computer_toolset_20260801` dan `br
 
 Kedua varian pencarian alat (`regex` dan `bm25`) mencari nama alat, deskripsi, nama argumen, dan deskripsi argumen.
 
-Secara internal, API mengecualikan alat yang ditangguhkan dari prefiks prompt sistem. Ketika Claude menemukan alat yang ditangguhkan melalui pencarian alat, API menambahkan blok `tool_reference` secara inline dalam percakapan, lalu memperluasnya menjadi definisi alat lengkap sebelum meneruskannya ke Claude. Grammar untuk [mode strict](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) (aturan yang membatasi output panggilan alat agar sesuai dengan skema Anda) dibangun dari daftar lengkap alat, sehingga penggunaan `defer_loading` dengan mode strict tidak membuat API mengompilasi ulang grammar.
+Secara internal, API mengecualikan alat yang ditangguhkan dari prefiks prompt sistem. Ketika Claude menemukan alat yang ditangguhkan melalui pencarian alat, API menambahkan blok `tool_reference` secara inline dalam percakapan, lalu memperluasnya menjadi definisi alat lengkap sebelum meneruskannya ke Claude. Grammar untuk [mode strict](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) dibangun dari daftar lengkap alat, sehingga penggunaan `defer_loading` dengan mode strict tidak membuat API mengompilasi ulang grammar.
 
 ## Format respons
 

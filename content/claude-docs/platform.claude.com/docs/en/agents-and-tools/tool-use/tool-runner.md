@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner
-fetched_at: 2026-12-13T02:16:31.977630Z
-sha256: 3a17701a4dde978f3130d65439e3c3042ee516945530f93fb628158e71194bea
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 81f940bd6e4c2feb1aa9d4915be72f03ccba0e20c078d555019c1f719fbf3f0f
 ---
 
 ---
@@ -1794,7 +1794,7 @@ Enable streaming to process each turn’s response incrementally. Each iteration
 
 <CardGroup cols={2}>
   <Card title="Strict tool use" icon="check" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use">
-    Enforce JSON Schema compliance on Claude’s tool inputs with grammar-constrained sampling.
+    Enforce JSON Schema compliance on Claude’s tool inputs.
   </Card>
 
   <Card title="Handle tool calls" icon="arrows-left-right" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">

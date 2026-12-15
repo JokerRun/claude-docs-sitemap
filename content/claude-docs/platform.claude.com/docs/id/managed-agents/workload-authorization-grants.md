@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/workload-authorization-grants
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: e6a65032e50071e5dac8465f76d6348628d50536e53c5895f62922ebfdffcbba
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 355f025d65ed5bc2214a27fe155ded0db0d00f459871ff7e9ac89517940b62f8
 ---
 
 ---
@@ -45,7 +45,7 @@ featureMetadata:
   Workload authorization grant sedang dalam tahap beta dan tersedia berdasarkan permintaan. [Minta akses](https://claude.com/form/workload-authorization-grants) untuk organisasi Anda.
 </Note>
 
-Workload authorization grant (WAG) adalah bagian dari identitas agen di Claude Managed Agents. WAG memungkinkan agen mengakses server MCP di bawah akun layanannya sendiri, bukan sebagai Anda. Tidak ada token atau rahasia yang perlu Anda buat, simpan, atau rotasi. WAG didasarkan pada [spesifikasi draf Workload Authorization Grant](https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/).
+Workload authorization grant (WAG) adalah bagian dari identitas agen di Claude Managed Agents. WAG memungkinkan agen mengakses server MCP di bawah identitasnya sendiri, bukan sebagai Anda. Tidak ada token atau rahasia yang perlu Anda buat, simpan, atau rotasi. WAG didasarkan pada [spesifikasi draf Workload Authorization Grant](https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/).
 
 Gunakan WAG ketika agen tidak bertindak untuk satu pengguna tertentu, seperti agen yang melakukan triase semua tiket dukungan baru. Sebaliknya, jika agen bertindak untuk pengguna tertentu, seperti untuk membaca email mereka, simpan token pengguna tersebut sebagai gantinya (lihat [Autentikasi dengan vault](https://platform.claude.com/docs/id/managed-agents/vaults)).
 
@@ -239,7 +239,7 @@ Membuat kredensial tidak menghubungi server, jadi jalankan sesi untuk menguji pe
 
 [Endpoint validasi untuk kredensial OAuth](https://platform.claude.com/docs/id/managed-agents/vaults#diagnose-an-o-auth-refresh-failure) tidak mendukung kredensial `wag`.
 
-## Detail implementasi, aturan, dan kasus khusus
+## Detail teknis, aturan, dan kasus khusus
 
 ### Cara token dibagikan dan diperbarui
 

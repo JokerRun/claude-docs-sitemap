@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/external_keys
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 29f871baf4eca559d421e5d3a72ab818397f4348b47b03611b5ed8b14b00c491
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 74a2b0705082801bcaa73bd73b42894de6d952dd60a905a8f31c712064d6a419
 ---
 
 ---
@@ -858,7 +858,13 @@ The request is rejected if any workspace still references this config.
 
   default: external_key_deleted
 
+- `external_key_id: string`
+
+  ID of the deleted External Key.
+
 - `id: string`
+
+  **Deprecated**: Use `external_key_id` instead; `id` always has the same value.
 
   ID of the deleted External Key.
 
@@ -890,6 +896,7 @@ curl https://api.anthropic.com/v1/organizations/external_keys/$EXTERNAL_KEY_ID \
 ```json
 {
   "id": "ekey_01AbCdEfGhIjKlMnOpQrStUv",
+  "external_key_id": "ekey_01AbCdEfGhIjKlMnOpQrStUv",
   "type": "external_key_deleted"
 }
 ```
@@ -1202,7 +1209,13 @@ curl https://api.anthropic.com/v1/organizations/external_keys/$EXTERNAL_KEY_ID/v
 
     default: external_key_deleted
 
+  - `external_key_id: string`
+
+    ID of the deleted External Key.
+
   - `id: string`
+
+    **Deprecated**: Use `external_key_id` instead; `id` always has the same value.
 
     ID of the deleted External Key.
 

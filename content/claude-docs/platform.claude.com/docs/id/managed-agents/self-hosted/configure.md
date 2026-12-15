@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/configure
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 4d1012c5a8032829a51224878aa911772455ec3861ba8571cd0349546aef4cdc
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 4307f6ab17445c20e04e305acd3ce0ffc2038e6565e6b3aa6de15431624adfda
 ---
 
 ---
@@ -87,7 +87,7 @@ Petakan `admin` ke nama grup yang persis. Seorang administrator juga dapat memul
 
 ## Mengizinkan developer login dari terminal
 
-Developer dapat login melalui penyedia identitas Anda lalu menggunakan CLI `ant` dengan identitas mereka sendiri, tanpa kunci API server. Anda melakukan dua langkah pertama, dan setiap developer melakukan langkah ketiga.
+Developer dapat login melalui penyedia identitas Anda lalu menggunakan CLI `ant` dengan identitas mereka sendiri, tanpa kunci API server. Anda melakukan dua langkah pertama, dan setiap developer melakukan dua langkah terakhir.
 
 <Steps>
   <Step title="Daftarkan aplikasi di penyedia identitas Anda">
@@ -122,9 +122,25 @@ Developer dapat login melalui penyedia identitas Anda lalu menggunakan CLI `ant`
 
     URL server harus menggunakan `https://`, atau `http://` ke `localhost`, `127.0.0.1`, atau `::1`. Dengan salah satu dari [redirect URI lainnya](https://platform.claude.com/docs/id/managed-agents/self-hosted/configure#other-redirect-uris), tambahkan flag-nya ke perintah.
 
-    Perintah tersebut membuka halaman sign-in penyedia di browser lalu menulis profil CLI `ant` bernama `cma-server`. Berikan `--profile cma-server` ke perintah `ant` mana pun, atau jalankan `ant profile activate cma-server` untuk menjadikan profil tersebut sebagai default.
+    Perintah tersebut membuka halaman sign-in penyedia di browser lalu menulis profil CLI `ant` bernama `cma-server`.
+  </Step>
+
+  <Step title="Arahkan CLI ant ke server">
+    Setiap developer menyediakan satu terminal khusus untuk server ini dan mengatur `ANTHROPIC_BASE_URL` di sana ke URL yang digunakan oleh `login`. Terminal baru memerlukan perintah yang sama:
+
+    ```bash
+    export ANTHROPIC_BASE_URL=https://cma.example.com
+    ```
+
+    Tanpa variabel tersebut, `ant` dapat mengirim permintaan ke `api.anthropic.com` alih-alih ke server Anda, bahkan ketika profil diberikan atau diaktifkan. Kunci, secret, atau data lain apa pun dalam permintaan juga terkirim ke sana. Misalnya, perintah `ant beta:worker` mengabaikan `--profile`, dan perintah lainnya berhenti menggunakan profil aktif setelah `ant auth logout`.
+
+    Jangan menjalankan Claude Code atau `docker compose` di terminal tersebut, karena keduanya membaca variabel yang sama.
+
+    Dengan variabel tersebut diatur, perintah `ant beta:worker` menjangkau server Anda. Untuk menggunakan profil dengan perintah `ant` lainnya, berikan `--profile cma-server` atau jalankan `ant profile activate cma-server` untuk menjadikannya sebagai default.
   </Step>
 </Steps>
+
+Jika worker milik developer telah mengirim kunci environment-nya ke `api.anthropic.com`, [ganti kunci tersebut](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#replace-an-environment-key-for-your-own-workers).
 
 Ketika token kedaluwarsa, developer menjalankan `login` lagi. Agar CLI `ant` yang memperbarui token sebagai gantinya, tambahkan `offline_access` ke `login_scopes`.
 

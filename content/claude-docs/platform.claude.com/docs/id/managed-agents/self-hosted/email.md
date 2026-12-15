@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/email
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 412e9db62572e441ddba570bb843b233d1eb4e6ddc664ddc8436d3c656bfeba1
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 031979a032d723b0e56ceaa6b0094891d01c6d78e89aa6ca3a10f603e958c218
 ---
 
 ---
@@ -109,7 +109,7 @@ Perintah ini memberi tahu apakah server SMTP menerima email tersebut. Jika gagal
 
 Kemudian, [aktifkan deteksi risiko untuk agen Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/risk-detection/setup).
 
-## Detail implementasi
+## Detail teknis
 
 ### Memercayai otoritas sertifikat Anda sendiri
 

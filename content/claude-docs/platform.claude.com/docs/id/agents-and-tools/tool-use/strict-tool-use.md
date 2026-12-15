@@ -1,14 +1,14 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 45c245e69c1b42974281f3f169d984c54debe67255459f731b293a32ede716f9
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: d9b0f113b30f9ef1f87aa7ceb1fa891a8e9a63b64f2f93a3a82c9538a5ad3ee0
 ---
 
 ---
 title: Penggunaan alat ketat
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use
-description: Terapkan kepatuhan JSON Schema pada input alat Claude dengan sampling yang dibatasi tata bahasa.
+description: Terapkan kepatuhan JSON Schema pada input alat Claude.
 featureMetadata:
   status: stable
   zdr:
@@ -43,7 +43,7 @@ featureMetadata:
     Microsoft Foundry: stable
 ---
 
-Mengatur `strict: true` pada definisi alat menjamin input alat Claude sesuai dengan JSON Schema Anda dengan membatasi sampling token model ke output yang valid menurut skema (teknik yang disebut “grammar-constrained sampling” (sampling yang dibatasi tata bahasa)). Halaman ini membahas mengapa mode ketat penting bagi agen, cara mengaktifkannya, dan kasus penggunaan umum. Untuk subset JSON Schema yang didukung, lihat [Batasan JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#json-schema-limitations). Untuk panduan skema non-ketat, lihat [Mendefinisikan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools).
+Mengatur `strict: true` pada definisi alat menjamin input alat Claude sesuai dengan JSON Schema Anda. Halaman ini membahas mengapa mode ketat penting bagi agen, cara mengaktifkannya, dan kasus penggunaan umum. Untuk subset JSON Schema yang didukung, lihat [Batasan JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#json-schema-limitations). Untuk panduan skema non-ketat, lihat [Mendefinisikan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools).
 
 Penggunaan alat ketat memvalidasi parameter alat, memastikan Claude memanggil fungsi Anda dengan argumen yang bertipe benar. Gunakan penggunaan alat ketat ketika Anda perlu:
 
@@ -1172,7 +1172,7 @@ Penggunaan alat ketat memenuhi syarat HIPAA, tetapi **informasi kesehatan yang d
   </Card>
 
   <Card title="Output terstruktur" icon="code-brackets" href="https://platform.claude.com/docs/id/build-with-claude/structured-outputs">
-    Dapatkan respons JSON yang tervalidasi menggunakan sampling yang dibatasi tata bahasa yang sama.
+    Dapatkan respons JSON yang tervalidasi.
   </Card>
 
   <Card title="Mendefinisikan alat" icon="hammer" href="https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools">

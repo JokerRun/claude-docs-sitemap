@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/projects/delete
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 01a4ca10d05e3a5c1c448f89783fb4f9063913767cedabb9cfb8677d1e8a7470
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: ed0376d730a8a62123987faa6de530a0df942363312cd5e3131454d361e003c7
 ---
 
 ---
@@ -49,9 +49,15 @@ Project must have no attached chats - returns 409 if chats exist.
 
   default: claude_project_deleted
 
-- `id: string`
+- `claude_project_id: string`
 
   The ID of the Claude project that was deleted
+
+- `id: string`
+
+  **Deprecated**: Use `claude_project_id` instead; `id` always has the same value.
+
+  Use `claude_project_id` instead; it has the same value.
 
 ## Example
 
@@ -67,6 +73,7 @@ curl https://api.anthropic.com/v1/compliance/apps/projects/$PROJECT_ID \
 ```json
 {
   "id": "id",
+  "claude_project_id": "claude_project_id",
   "type": "claude_project_deleted"
 }
 ```

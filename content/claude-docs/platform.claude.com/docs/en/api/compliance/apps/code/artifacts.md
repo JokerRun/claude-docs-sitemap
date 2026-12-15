@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 6bcf64772f67cde5eff985e20b2cfaf6e020e1fdc13cc93c57f05b10dae0010b
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 1c1e6475f244d238f837d7bf2539dd0dd0e19f11422fa81b8bd335d2f92562a7
 ---
 
 ---
@@ -411,9 +411,15 @@ when the server cannot delete in every organization that the key reaches.
 
   default: code_artifact_deleted
 
-- `id: string`
+- `code_artifact_id: string`
 
   The ID of the Artifact that was deleted
+
+- `id: string`
+
+  **Deprecated**: Use `code_artifact_id` instead; `id` always has the same value.
+
+  Use `code_artifact_id` instead; it has the same value.
 
 ### Example
 
@@ -428,6 +434,7 @@ curl https://api.anthropic.com/v1/compliance/apps/code/artifacts/$ARTIFACT_ID \
 
 ```json
 {
+  "code_artifact_id": "cart_xyz789",
   "id": "cart_xyz789",
   "type": "code_artifact_deleted"
 }
@@ -545,6 +552,12 @@ curl https://api.anthropic.com/v1/compliance/apps/code/artifacts/$ARTIFACT_ID \
 
     default: code_artifact_deleted
 
-  - `id: string`
+  - `code_artifact_id: string`
 
     The ID of the Artifact that was deleted
+
+  - `id: string`
+
+    **Deprecated**: Use `code_artifact_id` instead; `id` always has the same value.
+
+    Use `code_artifact_id` instead; it has the same value.

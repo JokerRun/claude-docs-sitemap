@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 60ddcf44c01eb1d3dac80869e257e7b669f8deb08202c97f5d23f9b7b28f5f8f
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 41e8d9ca24f2d7665dd14bf1773618d4f185a21ae28a1f198efc1295e3ef1586
 ---
 
 ---
@@ -211,6 +211,7 @@ Untuk menggunakan fitur kompatibilitas OpenAI SDK, Anda perlu:
 
 Berikut adalah perbedaan paling substansial dibandingkan menggunakan OpenAI:
 
+* Responses API (`/v1/responses`) tidak didukung. Gunakan Chat Completions.
 * Parameter `strict` untuk function calling diabaikan, yang berarti JSON penggunaan alat tidak dijamin mengikuti skema yang diberikan. Untuk kesesuaian skema yang terjamin, gunakan [Claude API native dengan output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs).
 * `response_format` hanya menerima `json_schema` dengan `strict: true`. Permintaan yang menetapkan `json_object` atau `text` mengembalikan error 400.
 * Pada model Claude 4.7 dan yang lebih baru serta Claude Mythos Preview, `temperature` di bawah 1 atau `top_p` selain `0.99` mengembalikan error 400. Hilangkan kedua field tersebut.
@@ -339,6 +340,7 @@ OpenAI SDK tidak memiliki parameter `thinking`, sehingga contoh berikut mengirim
 | `temperature` | Antara 0 dan 1 (inklusif). Nilai lebih besar dari 1 dibatasi menjadi 1. Pada model Claude 4.7 dan yang lebih baru serta Claude Mythos Preview, nilai apa pun di bawah 1 mengembalikan error 400, jadi hilangkan parameter ini. Lihat [Menggunakan Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). |
 | `n` | Harus tepat 1. Nilai lain apa pun mengembalikan error 400. |
 | `response_format` | Didukung dengan batasan. Hanya `json_schema` dengan `strict: true` yang diterima, dan [batasan JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#json-schema-limitations) output terstruktur berlaku. Nilai lain apa pun, termasuk `json_object` dan `text`, mengembalikan error 400. |
+| `response_format.json_schema.description` | Diabaikan. Letakkan teks tersebut dalam `description` di dalam `schema` sebagai gantinya. |
 | `logprobs` | Diabaikan |
 | `metadata` | Diabaikan |
 | `prediction` | Diabaikan |

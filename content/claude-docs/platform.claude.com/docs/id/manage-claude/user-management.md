@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-management
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: a674321f15e9f9600b70e9ae4c704182f3c2d7ff58f9f5d01b349976160396ab
+fetched_at: 2026-12-15T02:16:10.680746Z
+sha256: 9782ac234421a34428777429aeec3ed426dd05f28782298b0599bc39e3ee63fb
 ---
 
 ---
@@ -31,7 +31,7 @@ Admin API adalah satu set endpoint di bawah `https://api.anthropic.com/v1/organi
 | [Anggota](https://platform.claude.com/docs/id/manage-claude/user-management#members) dan [undangan](https://platform.claude.com/docs/id/manage-claude/user-management#invites) | Tersedia (lihat halaman [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api)) | Tersedia (halaman ini) |
 | [Grup](https://platform.claude.com/docs/id/manage-claude/user-management#groups) | Tidak tersedia | Tersedia (halaman ini) |
 | [Peran kustom](https://platform.claude.com/docs/id/manage-claude/user-management#custom-roles) | Tidak tersedia | Tersedia, hanya-baca (halaman ini) |
-| [Plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api), [tag proyek](https://platform.claude.com/docs/id/manage-claude/project-tags), dan [Claude Tag](https://platform.claude.com/docs/id/manage-claude/claude-tag-api) | Tidak tersedia | Tersedia dalam beta |
+| [Plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api), [tag proyek](https://platform.claude.com/docs/id/manage-claude/project-tags), dan [Claude Tag](https://platform.claude.com/docs/id/manage-claude/claude-tag-api) | Tidak tersedia | Tersedia. Tag proyek dan Claude Tag dalam beta. |
 | [Allowlist IP](https://platform.claude.com/docs/id/manage-claude/ip-allowlist-api) | Tersedia dalam beta | Tersedia dalam beta |
 | [Batas pengeluaran](https://platform.claude.com/docs/id/manage-claude/spend-limits-api) | Tidak tersedia | Tersedia |
 | Laporan penggunaan dan biaya | Tersedia melalui [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) | Tersedia melalui [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) dan [Claude Enterprise Analytics API](https://platform.claude.com/docs/id/manage-claude/analytics-api#get-access-to-the-claude-enterprise-analytics-api) |
