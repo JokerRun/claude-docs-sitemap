@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/quickstart
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: fd49ad5948d40ce4f24b05c8af3e7abac9bf83477a32b32566ef4b7e1f229981
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 9d6cd22d9dd68fa5a2b5007fc6a22b9b3fddf6820ea78037c32b3d212bf798fa
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Hubungkan Claude ke server MCP privat menggunakan deployment Docker
 ---
 
 <Note>
-  MCP tunnels (terowongan MCP) sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
+  Tunnel MCP sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
 </Note>
 
 Panduan mulai cepat ini membawa Anda mulai dari membuat tunnel hingga Claude memanggil server MCP privat melaluinya. Panduan ini menggunakan Docker Compose dengan penyediaan kredensial [manual](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#credential-provisioning), yang merupakan jalur terpendek untuk pengujian lokal. Untuk deployment produksi, lihat [Deploy dengan Helm](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-helm) atau [Deploy dengan Docker Compose](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-compose).

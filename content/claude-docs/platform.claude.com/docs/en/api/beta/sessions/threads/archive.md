@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/threads/archive
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: f49a5a394cf7b865a11360aa80dae579dd9cfec3ffafd8868ee733054a69e3e5
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: bd6a4d4521550fb33c60633e7db3e8d2b40688dda4b50749eb1f2de51a66f62e
 ---
 
 ---
@@ -1051,6 +1051,7 @@ Archive Session Thread
 ```bash
 curl https://api.anthropic.com/v1/sessions/$SESSION_ID/threads/$THREAD_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

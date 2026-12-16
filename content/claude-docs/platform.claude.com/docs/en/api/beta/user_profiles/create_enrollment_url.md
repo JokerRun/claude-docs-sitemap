@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/create_enrollment_url
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 5da2c91f0a03d55c7b827d6c103a1b5520f03e17240586d9240b13c2e58d95c0
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: ad158952ecf0d96e3735f7454cbda2b6b96af1c9d0faac7ad028f957c41fd000
 ---
 
 ---
@@ -217,6 +217,7 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
 ```bash
 curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID/enrollment_url \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```

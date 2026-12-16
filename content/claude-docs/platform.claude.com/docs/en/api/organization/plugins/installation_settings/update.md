@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/plugins/installation_settings/update
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 570e16837d39f0f04c9334b90a32ac763dad9b4b78e17266b450db2ff8c79789
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: c97e3fd295ed2e8c7195cfd1271087d0abcad3ca22912905a5a335260eabe439
 ---
 
 ---
@@ -29,6 +29,8 @@ can answer some of them with `503` instead of applying them. That `503` carries
 send it again.
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
+
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 

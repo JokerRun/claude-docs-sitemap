@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/installation_settings
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 174b0cd497b87773f1c8aa32e826d73befc10f44dfe73d18a7ebf780ca6d163b
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: a1f6ee47b43e6a9e7eee1b58227c9904ba5748e2f39c0df0d2dd05d03b91c7b1
 ---
 
 ---
@@ -24,6 +24,8 @@ inherits its marketplace's default) and each RBAC Group's own setting. A
 member-owned Plugin has shares instead, so this path returns 404 for one.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -336,6 +338,8 @@ can answer some of them with `503` instead of applying them. That `503` carries
 send it again.
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
+
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -651,6 +655,8 @@ handles them one after another and can answer some of them with `503` and
 removal again. A `404` on the repeat means the setting is already gone.
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
+
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/archive
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 222ad3eb1d21b54da5d5db8ee130c1e260d8999bc2576b51d9040c96e258275e
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: aba0a512d83548fe00ad7f6795b4f308ba52ad23e1067d7da5ad33e869c4c950
 ---
 
 ---
@@ -229,6 +229,7 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 ```bash
 curl https://api.anthropic.com/v1/tunnels/$TUNNEL_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: mcp-tunnels-2026-06-22' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

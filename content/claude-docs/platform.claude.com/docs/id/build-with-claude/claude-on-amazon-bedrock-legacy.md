@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 0e351064775d715842b31a80f2a85f548855afcd100dd23d962d85e2cd649cb2
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: f8a119cbf133880e6bb254208eadcaa24bb83dbe5f25a7d6a39a7b5c88b40832
 ---
 
 ---
@@ -11,9 +11,7 @@ url: https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedr
 description: Gunakan model Claude di endpoint bedrock-runtime Amazon Bedrock, melalui API InvokeModel dan Converse.
 ---
 
-<Note>
-  Halaman ini membahas endpoint `bedrock-runtime` Amazon Bedrock: API `InvokeModel` dan `Converse`, dengan encoding event-stream AWS. Untuk model yang tersedia di endpoint `bedrock-mantle`, lihat [Claude di Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), yang menggunakan Messages API di `/anthropic/v1/messages` dengan streaming SSE. Untuk alternatif yang dioperasikan Anthropic dengan penagihan AWS Marketplace dan akses fitur yang biasanya di hari yang sama, lihat [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws). Pengguna Bedrock yang sudah ada dapat mengikuti [panduan migrasi](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#migrating-from-amazon-bedrock).
-</Note>
+Halaman ini membahas endpoint `bedrock-runtime` Amazon Bedrock: API `InvokeModel` dan `Converse`, dengan encoding event-stream AWS. Untuk model yang tersedia di endpoint `bedrock-mantle`, lihat [Claude di Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), yang menggunakan Messages API di `/anthropic/v1/messages` dengan streaming SSE. Untuk alternatif yang dioperasikan Anthropic dengan penagihan AWS Marketplace dan akses fitur yang biasanya di hari yang sama, lihat [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws). Pengguna Bedrock yang sudah ada dapat mengikuti [panduan migrasi](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#migrating-from-amazon-bedrock).
 
 <Warning>
   Versi terbaru SDK mengirimkan versi API `2026-10-21` secara default, termasuk melalui Amazon Bedrock. Model bernomor 4.6 atau lebih rendah dalam tabel model di halaman ini tidak mendukung `2026-10-21` di Bedrock, dan permintaan ke model tersebut yang mengirimkannya dapat mengembalikan error 400. Jika Anda memanggil model tersebut melalui SDK, tetap gunakan versi SDK yang Anda gunakan saat ini, dan kunci (pin) versi tersebut di tempat Anda menginstalnya agar instalasi berikutnya tidak meng-upgrade-nya. Jika Anda memanggil `InvokeModel` melalui SDK AWS seperti Boto3, Anda sendiri yang menetapkan `anthropic_version` dalam isi permintaan. Default baru Anthropic SDK tidak berlaku untuk permintaan tersebut.
@@ -776,7 +774,7 @@ Anthropic merekomendasikan agar Anda mencatat aktivitas Anda setidaknya secara b
 
 ## Dukungan fitur
 
-Untuk daftar fitur lengkap beserta ketersediaannya di Amazon Bedrock, lihat [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview).
+Untuk memeriksa fitur yang tidak tercantum di sini, temukan fitur tersebut di [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview) dan baca bagian Ketersediaan di halamannya. Bagian tersebut menyebut endpoint ini sebagai Amazon Bedrock (`bedrock-runtime`).
 
 ### Sorotan fitur yang didukung
 

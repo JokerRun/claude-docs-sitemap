@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/troubleshooting
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 72159fb03547d5a46841efcf7ec908acf2dc34cf72c3b3c3ce117da177a6c802
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: c49f260dcf259e94ddb6c179c1332e7fc3d88168bc30c4217c114a74a6eaddd7
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Mendiagnosis masalah konektivitas, TLS, validasi IP, dan perutean O
 ---
 
 <Note>
-  MCP tunnels (terowongan MCP) sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
+  Tunnel MCP sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
 </Note>
 
 Sebuah permintaan melalui tunnel dapat gagal di salah satu dari tiga lapisan; diagnosis secara berurutan: koneksi keluar ke [tunnel edge](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components), [TLS dalam](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) dari Anthropic ke [proxy](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) Anda, lalu perutean dan validasi IP menuju [server MCP upstream](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components).

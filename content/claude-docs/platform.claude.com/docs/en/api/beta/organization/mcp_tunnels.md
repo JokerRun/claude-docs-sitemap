@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 8b340c0b22bfb39d3c590a5769ac3cbda44a5ca8ca9461a63b59658ac236dbee
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 1b0fa247316b94a974e796a885b760d49f87ea6f981e0cbb6ab275903fb679d4
 ---
 
 ---
@@ -770,6 +770,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/organizations/tunnels/$TUNNEL_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: mcp-tunnels-2026-05-19' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
@@ -1006,6 +1007,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/organizations/tunnels/$TUNNEL_ID/reveal_token \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: mcp-tunnels-2026-05-19' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
@@ -2360,6 +2362,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/organizations/tunnels/$TUNNEL_ID/certificates/$CERTIFICATE_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: mcp-tunnels-2026-05-19' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

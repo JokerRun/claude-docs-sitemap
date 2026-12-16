@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/archive
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 5e32abee8c77efb20d74d50651b59dc48b85180c791bf00200a0c7efe244a75b
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: da9d9b310bf4ed3e0098e1ebfdb68a851c5d5f13543f3c6187b07aad36258fcc
 ---
 
 ---
@@ -1057,6 +1057,36 @@ Archive Session
         The IAM role's unique ID.
 
         maxLength: 128
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
 
   - `environment_id: string`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/api-and-data-retention
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 8d14ef0f6343f027c481c311f1ea58a8e053a662091b672ff4898ff01757a2b2
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 6a507d56d483d0fca9cc5f78b6e1b7baa4c97c41fa3264c054a63fc5b8468e80
 ---
 
 ---
@@ -118,6 +118,8 @@ Pesan error mencantumkan fitur tidak memenuhi syarat yang terdeteksi dalam permi
 
 Ada dua cara untuk menyiapkan akses API yang siap HIPAA. Organisasi yang memenuhi syarat dapat mengaktifkannya langsung di Claude Console dengan BAA standar Anthropic; organisasi yang memerlukan BAA hasil negosiasi sebaiknya bekerja sama dengan tim akun mereka.
 
+Organisasi tidak dapat mengaktifkan kesiapan HIPAA melalui cara mana pun jika Anthropic memiliki [catatan bahwa organisasi tersebut tidak memproses PHI](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#phi). Anthropic menambahkan catatan tersebut ketika perusahaan Anda memberikan konfirmasi itu untuk mendapatkan EFS bagi organisasi tersebut.
+
 #### Aktifkan di Console (BAA standar)
 
 Konfigurasi HIPAA mandiri tidak tersedia untuk organisasi dengan pengaturan ZDR. Untuk cara BAA berlaku bagi organisasi dengan ZDR, lihat [Panduan Implementasi HIPAA](https://trust.anthropic.com/resources).
@@ -144,10 +146,11 @@ Untuk persyaratan tambahan di platform cloud, lihat [Kesiapan HIPAA di Claude Mo
 
 #### Dapatkan bantuan pengaktifan di Console
 
-Jika Anda adalah admin organisasi, pihak yang perlu dihubungi bergantung pada kartu **Kepatuhan HIPAA**:
+Jika Anda adalah admin organisasi, apa yang perlu dilakukan bergantung pada kartu **Kepatuhan HIPAA**:
 
 * Jika tombol **Aktifkan** dinonaktifkan, hubungi [dukungan Anthropic](https://support.claude.com) atau tim akun Anda.
-* Jika Anda tidak dapat melihat kartu tersebut, hubungi [tim penjualan Anthropic](https://claude.com/contact-sales). Anthropic menandatangani BAA dan mengaktifkan kesiapan HIPAA untuk organisasi Anda.
+* Jika perusahaan Anda telah mengonfirmasi bahwa organisasi tersebut tidak memproses PHI, Claude Console menyembunyikan kartu tersebut. Gunakan organisasi terpisah untuk beban kerja yang memproses PHI.
+* Jika Anda tidak dapat melihat kartu tersebut karena alasan lain, hubungi [tim penjualan Anthropic](https://claude.com/contact-sales). Anthropic menandatangani BAA dan mengaktifkan kesiapan HIPAA untuk organisasi Anda.
 
 #### Hubungi tim penjualan (BAA kustom)
 

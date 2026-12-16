@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-platform
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: ebafa30655bc7a340ebf4145e6ea443990920a1c6dab3e68601a0fb88d99d5eb
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 4c0a07b159cc37ae4078822e6820e58076522de183a8d8bbda5a0f78ba7ca981
 ---
 
 ---
@@ -50,7 +50,7 @@ Fitur yang menyimpan data ini tetap tersedia, tetapi datanya tidak dienkripsi de
 | [Profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles) | Field profil seperti `name` dan `metadata`. Jangan simpan data pribadi sensitif di `metadata` profil. |
 | [Webhook organisasi](https://platform.claude.com/docs/id/manage-claude/organization-webhooks#if-your-default-workspace-uses-an-encryption-key) (beta): URL endpoint dan jenis event | Setiap field selain nama, deskripsi, dan signing secret. |
 | Umpan balik Claude Console | Rating dan komentar yang dipilih anggota untuk dikirim melalui opsi **Masukan**. Tidak ada pengaturan yang menonaktifkannya. |
-| Header permintaan [destinasi OpenTelemetry](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#add-a-destination) (beta), seperti header kunci API platform observabilitas Anda | Hanya-tulis dan tidak pernah dikembalikan dalam respons API. |
+| Pengaturan [destinasi OpenTelemetry](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#add-a-destination) (beta), termasuk nama, URL endpoint, dan header permintaan | Nilai header permintaan bersifat hanya-tulis dan tidak pernah dikembalikan dalam respons API. |
 | Data akun untuk pengguna di organisasi Anda | Mencakup nama, alamat email, dan foto profil. |
 | Catatan yang dipreservasi | Anthropic dapat mempreservasi catatan tertentu [dalam tiga kasus sempit](https://platform.claude.com/docs/id/manage-claude/cmek-data-retention#limited-preservation-outside-your-key). |
 | Telemetri Claude Code | Saat Claude Code terhubung melalui gateway atau proxy LLM (`ANTHROPIC_BASE_URL` kustom), CMEK tidak berlaku untuk telemetri operasional Claude Code. Untuk menonaktifkan telemetri ini, atur variabel lingkungan `DISABLE_TELEMETRY` ke `1`, sebagaimana dijelaskan di bagian [Layanan telemetri](https://code.claude.com/docs/id/data-usage#telemetry-services) dalam dokumentasi Claude Code. |

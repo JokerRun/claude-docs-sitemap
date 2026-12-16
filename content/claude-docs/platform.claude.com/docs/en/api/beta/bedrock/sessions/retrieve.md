@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/retrieve
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 2bd90ab38f585099aec616e90a21a061b97d27146eb36148051f76f0ac7969b5
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: a825decf9cdbd8edbfe9be7bf7a0f1bbab22192b5398c955cef2ceb1acce0fa9
 ---
 
 ---
@@ -1057,6 +1057,36 @@ Get Session
         The IAM role's unique ID.
 
         maxLength: 128
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
 
   - `environment_id: string`
 

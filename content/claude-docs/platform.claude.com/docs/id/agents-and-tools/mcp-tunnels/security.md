@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/security
-fetched_at: 2026-11-06T02:14:07.030986Z
-sha256: 4db62aabe556c4fc2f795c0733699036218b63eaeb400ef59d414e7e2ff5f04a
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: b05a1c5563c3ba2aaf744b77c65330efc303438f0e5b602bce9b24da39052fb5
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Panduan hardening, rotasi kredensial, respons terhadap pelanggaran,
 ---
 
 <Note>
-  MCP tunnels (terowongan MCP) sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
+  Tunnel MCP sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
 </Note>
 
 Arsitektur tunnel menyediakan default yang kuat (konektivitas hanya-keluar, enkripsi end-to-end, dan validasi IP), tetapi keamanan keseluruhan [tunnel stack](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) Anda juga bergantung pada cara Anda mengonfigurasi dan mengoperasikannya. Halaman ini membahas hardening (penguatan keamanan) yang direkomendasikan, respons terhadap pelanggaran, dan cara menonaktifkan tunnel.

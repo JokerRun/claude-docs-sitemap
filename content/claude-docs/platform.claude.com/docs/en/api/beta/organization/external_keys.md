@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_keys
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 1ab57c246fc1fc23a0c78f1353fa7ec4d1dbe28ccf3d691e4939790b43ef544b
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: a7f9766d6b7f2eab844e4d9f5cc2c4ad9b66b376376e911046974e6cc2d825a5
 ---
 
 ---
@@ -961,6 +961,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/organizations/external_keys/$EXTERNAL_KEY_ID/validate \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```

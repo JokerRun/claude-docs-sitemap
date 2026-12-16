@@ -24,7 +24,7 @@ Automated daily English sitemap collection from Claude documentation sources.
 | source | loc | lastmod | priority |
 |--------|--------|--------|--------|
 | code | https://code.claude.com/docs/en/accessibility | 2026-12-09 |  |
-| code | https://code.claude.com/docs/en/admin-setup | 2026-12-14 |  |
+| code | https://code.claude.com/docs/en/admin-setup | 2026-12-15 |  |
 | code | https://code.claude.com/docs/en/advisor | 2026-12-11 |  |
 | code | https://code.claude.com/docs/en/agent-sdk/agent-loop | 2026-12-11 |  |
 | code | https://code.claude.com/docs/en/agent-sdk/claude-cod... | 2026-12-11 |  |
@@ -32,13 +32,13 @@ Automated daily English sitemap collection from Claude documentation sources.
 | code | https://code.claude.com/docs/en/agent-sdk/cost-tracking | 2026-11-16 |  |
 | code | https://code.claude.com/docs/en/agent-sdk/custom-tools | 2026-12-02 |  |
 | code | https://code.claude.com/docs/en/agent-sdk/examples | 2026-10-21 |  |
-| code | https://code.claude.com/docs/en/agent-sdk/file-check... | 2026-11-14 |  |
+| code | https://code.claude.com/docs/en/agent-sdk/file-check... | 2026-12-15 |  |
 | code | https://code.claude.com/docs/en/agent-sdk/hooks | 2026-12-10 |  |
-| code | https://code.claude.com/docs/en/agent-sdk/hosting | 2026-12-11 |  |
+| code | https://code.claude.com/docs/en/agent-sdk/hosting | 2026-12-15 |  |
 | code | https://code.claude.com/docs/en/agent-sdk/mcp | 2026-12-03 |  |
 | code | https://code.claude.com/docs/en/agent-sdk/migration-... | 2026-11-12 |  |
 | code | https://code.claude.com/docs/en/agent-sdk/modifying-... | 2026-12-11 |  |
-| ... | _(~1810 more rows)_ | | |
+| ... | _(~1823 more rows)_ | | |
 
 <!-- tsv_preview_end -->
 

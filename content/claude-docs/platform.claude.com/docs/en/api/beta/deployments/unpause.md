@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/unpause
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 163f65020eae336d6966f4f6ddcdc986bdab7a5693f223f51b2fdc038f29b2a3
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: b8e42cd58a2dc1cf4a7780a68b17d26985035e6351d3d551a325c2aae9dc3d19
 ---
 
 ---
@@ -733,6 +733,7 @@ Unpause Deployment
 ```bash
 curl https://api.anthropic.com/v1/deployments/$DEPLOYMENT_ID/unpause \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

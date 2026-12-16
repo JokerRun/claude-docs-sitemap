@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 98e507b82e2989d60d983c398046bf50a6e0af2ee6d4fc5a89b4c4585e22bc76
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: f44ce0ab37bfea46f5cd7082295d18003f9f4e8ef3595b6405e24826537c26a1
 ---
 
 ---
@@ -410,7 +410,7 @@ Biarkan Claude Code memigrasikan kode Anda ke model yang lebih baru
 
 ## Dukungan fitur
 
-Untuk daftar fitur lengkap beserta ketersediaannya di Amazon Bedrock, lihat [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview).
+Untuk memeriksa fitur yang tidak tercantum di sini, temukan fitur tersebut di [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview) dan baca bagian Ketersediaan di halamannya. Bagian tersebut menyebut endpoint ini sebagai Amazon Bedrock.
 
 ### Sorotan fitur yang didukung
 

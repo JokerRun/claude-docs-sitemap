@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/plugins-api
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 179e652aff5a376f05636c7250edab4ec3a650fa0efc99bc508a842e9197dba2
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: af9e926bc42c277e60cfd56f563df9c3f561df148d8e38196bf64c5a1c97ffda
 ---
 
 ---
@@ -227,7 +227,7 @@ Sebuah kunci dapat membawa beberapa cakupan. Integrasi yang mengunggah plugin la
 
 ### Akses ke file plugin anggota
 
-Masing-masing cakupan baca berikut dapat mengunduh file plugin di marketplace pribadi anggota: `read:plugins`, `read:org_audit`, dan `read:compliance_org_data`. Itu termasuk file yang tidak ditampilkan oleh pengaturan admin claude.ai. Kunci `read:org_audit` atau `read:compliance_org_data` yang terikat ke organisasi induk Anda dapat melakukan hal ini di organisasi mana pun di bawahnya yang memiliki akses ke API ini. Untuk melakukannya, teruskan `organization_id` (lihat [Membaca organisasi lain di bawah induk yang sama](https://platform.claude.com/docs/id/manage-claude/plugins-api#reading-another-organization-under-the-same-parent)). Setiap unduhan file plugin milik anggota melalui API ini mencatat peristiwa `claude_plugin_archive_accessed` di Activity Feed Compliance API (lihat [Mengkueri Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed)). Peristiwa tersebut mengidentifikasi kunci, plugin, versi, dan anggota (lihat [Event Activity Feed](https://platform.claude.com/docs/id/manage-claude/plugins-api#activity-feed-events)). Unduhan plugin milik organisasi tidak dicatat.
+Masing-masing cakupan baca berikut dapat mengunduh file plugin di marketplace pribadi anggota: `read:plugins`, `read:org_audit`, dan `read:compliance_org_data`. Itu termasuk file yang tidak ditampilkan oleh pengaturan admin claude.ai. Kunci `read:org_audit` atau `read:compliance_org_data` yang terikat ke organisasi induk Anda dapat melakukan hal ini di organisasi mana pun di bawahnya yang memiliki akses ke API ini. Untuk melakukannya, teruskan `organization_id` (lihat [Membaca organisasi lain di bawah induk yang sama](https://platform.claude.com/docs/id/manage-claude/plugins-api#reading-another-organization-under-the-same-parent)). Activity Feed Compliance API dapat mencatat unduhan ini, tetapi pencatatan tersebut tidak dijamin (lihat [Mengunduh file versi](https://platform.claude.com/docs/id/manage-claude/plugins-api#download-a-versions-files)).
 
 ### Membaca organisasi lain di bawah induk yang sama
 
@@ -252,7 +252,7 @@ Untuk membaca organisasi tertaut, teruskan ID-nya dalam parameter query `organiz
 | Server MCP | Koneksi dari Claude ke alat dan data di sistem lain (Model Context Protocol). |
 | CLI | Program baris perintah yang diizinkan plugin untuk dijalankan oleh Claude. |
 
-Setiap plugin memiliki manifest di `.claude-plugin/plugin.json`. `name` pada manifest menjadi `name` plugin: pengenal huruf kecil yang unik di dalam marketplace-nya.
+Setiap plugin memiliki nama yang unik di dalam marketplace-nya. Untuk cara mengemas plugin, lihat [Persyaratan unggahan](https://platform.claude.com/docs/id/manage-claude/plugins-api#upload-requirements).
 
 ### Marketplace
 
@@ -267,10 +267,10 @@ Setiap plugin memiliki manifest di `.claude-plugin/plugin.json`. `name` pada man
 
 `owner.type` pada plugin menyatakan di marketplace milik siapa plugin tersebut berada:
 
-* `organization`: Anda dapat mengelolanya melalui API ini, kecuali bahwa plugin di marketplace yang disinkronkan dari Git tidak dapat menerima unggahan atau dihapus di sini.
-* `user`: plugin berada di marketplace pribadi seorang anggota. Anda dapat membaca detailnya dan mengunduh filenya, serta menghapusnya jika marketplace-nya `manual`. Mengunggah versi dan memilih versi yang disajikan mengembalikan `403`. Berbagi hanya dikelola oleh anggota tersebut, di claude.ai.
+* `organization`: Anda dapat mengelolanya melalui API ini, kecuali bahwa plugin di marketplace yang disinkronkan dari Git tidak dapat menerima unggahan atau dihapus di sini. [Pengaturan instalasi](https://platform.claude.com/docs/id/manage-claude/plugins-api#installation-settings)-nya menentukan siapa yang dapat menggunakannya.
+* `user`: plugin berada di marketplace pribadi seorang anggota. Anda dapat membaca detailnya dan mengunduh filenya. Anda dapat menghapusnya jika marketplace-nya `manual`. Mengunggah versi dan memilih versi yang disajikan mengembalikan `403`. [Share](https://platform.claude.com/docs/id/manage-claude/plugins-api#shares)-nya menentukan siapa yang dapat menggunakannya, dan hanya anggota tersebut yang mengelolanya, di claude.ai.
 
-Menghapus anggota dari organisasi tidak menghapus plugin mereka. Plugin tersebut tetap berada di inventaris di bawah `user_id` anggota, dan filter `owner_user_id` masih menemukannya, sehingga Anda dapat meninjau dan menghapus konten anggota yang telah keluar. Plugin tersebut dihapus dari inventaris ketika akun anggota dihapus.
+Menghapus anggota dari organisasi tidak menghapus plugin mereka. Plugin tersebut tetap berada di inventaris di bawah `user_id` anggota, dan filter `owner_user_id` masih menemukannya. Oleh karena itu, Anda dapat meninjau dan menghapus konten anggota yang telah keluar. Plugin ini dapat tetap berada di inventaris setelah akun anggota dihapus, jadi jangan mengandalkan penghapusan tersebut untuk menghapusnya.
 
 ### Versi dan versi yang disajikan
 
@@ -305,14 +305,9 @@ Tabel berikut menunjukkan apa yang terjadi pada versi yang disimpan administrato
 
 Perlakukan sematan yang ditetapkan melalui API ini sebelum 8 November 2026 sebagai sematan yang ditetapkan di claude.ai. Untuk menggantinya, gunakan API ini untuk menetapkan versi yang ingin Anda sajikan.
 
-Tidak ada field yang menunjukkan tempat sematan terakhir kali ditetapkan. Jika pipeline Anda yang harus menentukan apa yang disajikan, [tetapkan versi yang disajikan](https://platform.claude.com/docs/id/manage-claude/plugins-api#change-the-served-version) melalui API ini pada setiap eksekusi. Kirim permintaan dengan versi yang ingin Anda sajikan, bahkan jika versi tersebut sudah disajikan. Lakukan hal yang sama untuk mengganti sematan yang ditetapkan melalui API ini sebelum 8 November 2026.
+Tidak ada field yang menunjukkan tempat sematan terakhir kali ditetapkan. Jika pipeline Anda yang harus menentukan apa yang disajikan, [tetapkan versi yang disajikan](https://platform.claude.com/docs/id/manage-claude/plugins-api#change-the-served-version) melalui API ini pada setiap eksekusi. Kirim permintaan dengan versi yang ingin Anda sajikan, bahkan jika versi tersebut sudah disajikan. Setiap permintaan yang berhasil menetapkan sematan melalui API ini lagi dan membatalkan penantian apa pun.
 
-Setiap permintaan yang berhasil juga memiliki dua efek:
-
-* **Permintaan ini menetapkan sematan melalui API ini lagi.** Sematan tetap ditetapkan melalui API ini hingga seseorang memilih versi di claude.ai atau hingga penerbitan ke dalam plugin berlaku. Setelah itu, plugin tetap tersemat. Namun, hingga eksekusi Anda berikutnya, versi yang disimpan di claude.ai mungkin kembali mengubah versi yang disajikan.
-* **Permintaan ini membatalkan penantian apa pun.** Versi yang sedang menunggu pemindaian kontennya tetap tersimpan. Versi tersebut hanya disajikan jika seseorang memilihnya.
-
-Sematan memungkinkan pipeline rilis mengunggah setiap build, mengujinya, lalu mempromosikannya. Agar pipeline Anda menentukan kapan setiap build disajikan, sematkan plugin. [Atur `served_version_id`](https://platform.claude.com/docs/id/manage-claude/plugins-api#change-the-served-version) ke versi yang ingin Anda sajikan, bahkan jika versi tersebut sudah disajikan. Sejak saat itu, promosikan setiap build yang ingin Anda sajikan. Dengan pemindaian konten aktif, permintaan yang menyematkan plugin mengembalikan `409 scan_pending` selama `content_scan` versi tersebut bernilai `processing`. Permintaan tersebut mengembalikan `400 scan_failed` jika pemindaian bernilai `fail`, `unknown`, atau `errored` (`warn` diterima). Permintaan berikutnya apa pun yang mengubah versi yang disajikan mendapatkan pemeriksaan yang sama (lihat [Pemindaian konten](https://platform.claude.com/docs/id/manage-claude/plugins-api#content-scanning)).
+Sematan memungkinkan pipeline rilis mengunggah setiap build, mengujinya, lalu mempromosikannya. Untuk langkah-langkahnya, lihat [Publikasikan setiap build dari pipeline rilis](https://platform.claude.com/docs/id/manage-claude/plugins-api#publish-each-build-from-a-release-pipeline).
 
 Untuk melakukan rollback, tetapkan `served_version_id` ke versi sebelumnya. Maju ke versi yang lebih baru dengan cara yang sama.
 
@@ -347,13 +342,22 @@ Jika organisasi Anda telah menonaktifkan suatu jenis berbagi di pengaturan claud
 
 “Content scanning” (pemindaian konten) adalah pengaturan organisasi di claude.ai. Saat aktif, versi yang baru disimpan akan dipindai (claude.ai mengecualikan beberapa) dan hasilnya dilaporkan di `content_scan`. Versi yang tidak dipindai memiliki `content_scan: null`. Misalnya, versi tersebut mungkin disimpan sebelum pemindaian diaktifkan. Pemindaian tidak ditawarkan kepada organisasi yang menggunakan kunci enkripsi yang dikelola pelanggan atau retensi data nol.
 
-Selama pemindaian aktif, anggota hanya disajikan plugin ketika pemindaian versi yang disajikan berstatus `completed` dengan `pass` atau `warn`. Selama pemindaian berstatus `processing` atau `errored`, atau menunjukkan `fail` atau `unknown`, plugin ditahan dari anggota, dan versi sebelumnya tidak disajikan sebagai gantinya. Versi yang tidak pernah dipindai (`content_scan: null`) disajikan secara normal.
+Selama pemindaian aktif, `content_scan` suatu versi menentukan apakah anggota dapat memperoleh plugin selama versi tersebut disajikan. Nilai ini juga menentukan apa yang dikembalikan oleh permintaan untuk [menjadikan versi tersebut versi yang disajikan](https://platform.claude.com/docs/id/manage-claude/plugins-api#change-the-served-version).
 
-Versi yang Anda unggah melalui API ini tidak pernah menunggu pemindaian kontennya. Ketika versi tersebut menjadi versi yang disajikan, anggota kehilangan plugin hingga `content_scan`-nya menunjukkan `completed` dengan `pass` atau `warn`. Jika anggota harus tetap menggunakan versi saat ini selama versi baru dipindai, sematkan plugin terlebih dahulu (lihat [Sematan](https://platform.claude.com/docs/id/manage-claude/plugins-api#pins)).
+| `content_scan` versi tersebut | Apakah pemindaian menahan plugin dari anggota? | Permintaan untuk mengubah versi yang disajikan ke versi ini |
+| ----- | ----- | ----- |
+| `null` (versi tersebut tidak pernah dipindai) | Tidak | Diizinkan |
+| `status` bernilai `completed` dan `assessment` bernilai `pass` atau `warn` | Tidak | Diizinkan |
+| `status` bernilai `processing` | Ya | Mengembalikan `409 scan_pending` |
+| `status` bernilai `completed` dan `assessment` bernilai `fail` atau `unknown` | Ya | Mengembalikan `400 scan_failed` |
+| `status` bernilai `errored` dan `reason` bukan `scan_unavailable` | Ya | Mengembalikan `400 scan_failed` |
+| `status` bernilai `errored` dan `reason` bernilai `scan_unavailable` | Respons tidak menunjukkan hal ini | Memeriksa pemindaian lagi, dan hasilnya menentukan respons. Mengembalikan `503` jika hasilnya masih tidak tersedia atau `400 scan_failed` jika pemindaian tidak dapat dijalankan. |
 
-Selama versi yang disimpan di claude.ai menunggu pemindaiannya, versi yang disajikan tidak berubah. Ketika unggahan API Anda menjadi versi yang disajikan, penantian apa pun berakhir: versi yang menunggu hanya disajikan jika seseorang memilihnya. Untuk melihat pemindaian versi yang menunggu, baca versi tersebut (lihat [Mencantumkan versi plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#list-a-plugins-versions)).
+Ketika pemindaian menahan plugin, versi sebelumnya tidak disajikan sebagai gantinya. Anggota juga memerlukan plugin tersebut tersedia bagi mereka (lihat [Pengaturan instalasi](https://platform.claude.com/docs/id/manage-claude/plugins-api#installation-settings)). Untuk arti setiap field, lihat [objek `content_scan`](https://platform.claude.com/docs/id/manage-claude/plugins-api#content-scan-object). Untuk langkah selanjutnya, lihat [Jika pemindaian memblokir suatu versi](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#if-the-scan-blocks-a-version).
 
-Setelah unggahan, `content_scan.status` bernilai `processing` dan hasil pemindaian tiba secara asinkron. Baca versi tersebut untuk melihatnya; objek plugin hanya menampilkan pemindaian versi yang disajikan. Selama pemindaian aktif, mengubah versi yang disajikan ke versi yang `content_scan`-nya bernilai `processing` mengembalikan `409 scan_pending`, dan mengubahnya ke versi yang pemindaiannya bernilai `fail`, `unknown`, atau `errored` mengembalikan `400 scan_failed`.
+Versi yang Anda unggah melalui API ini tidak pernah menunggu pemindaian kontennya. Pemindaian berjalan di latar belakang, dan Anda membaca versi tersebut untuk melihat hasilnya. Ketika unggahan tersebut menjadi versi yang disajikan, anggota kehilangan plugin hingga `content_scan`-nya menunjukkan `completed` dengan `pass` atau `warn`. Agar anggota tetap menggunakan versi saat ini selama versi baru dipindai, sematkan plugin terlebih dahulu. Sematan tidak dapat dibatalkan (lihat [Sematan](https://platform.claude.com/docs/id/manage-claude/plugins-api#pins)).
+
+Selama versi yang disimpan di claude.ai menunggu pemindaiannya, versi yang disajikan tidak berubah. Ketika unggahan API Anda menjadi versi yang disajikan, penantian apa pun berakhir: versi yang menunggu hanya disajikan jika seseorang memilihnya. Objek plugin hanya menampilkan pemindaian versi yang disajikan. Untuk melihat pemindaian versi yang menunggu, baca versi tersebut (lihat [Mencantumkan versi plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#list-a-plugins-versions)).
 
 #### Pemindaian gagal yang diizinkan di claude.ai
 
@@ -366,19 +370,20 @@ Di claude.ai, pemilik organisasi dapat mengizinkan versi yang pemindaiannya gaga
 | Nilai | Arti |
 | ----- | ----- |
 | `remote` | Mendeklarasikan server MCP, CLI, atau sesuatu yang dihitung sebagai salah satunya, apa pun yang dideklarasikannya selain itu. |
-| `privileged` | Bukan `remote`, tetapi memenuhi setidaknya satu kondisi dalam daftar setelah tabel ini. |
-| `contained` | Bukan `remote` maupun `privileged` (biasanya, plugin yang hanya berisi skill, command, dan agent, tanpa satu pun yang memiliki `allowed-tools`). |
+| `privileged` | Bukan `remote`, tetapi memenuhi setidaknya satu kondisi dalam daftar setelah tabel ini, atau server tidak dapat memastikan bahwa tidak ada kondisi yang terpenuhi. |
+| `contained` | Bukan `remote` maupun `privileged`. Biasanya, plugin yang hanya berisi skill, command, dan agent, tanpa file yang memenuhi salah satu kondisi tersebut. |
 
-Versi `privileged` memenuhi setidaknya satu dari kondisi berikut:
+Versi `privileged` memenuhi setidaknya satu dari kondisi berikut, atau server tidak dapat memastikan bahwa tidak ada kondisi yang terpenuhi:
 
 * Mendeklarasikan hook dengan jenis apa pun, bahkan hook yang mengirim permintaan POST ke URL (lihat [referensi hook Claude Code](https://code.claude.com/docs/id/hooks)).
-* Mendeklarasikan monitor (perintah latar belakang yang terus berjalan selama sesi).
-* Mendeklarasikan server LSP (Language Server Protocol).
+* Mendeklarasikan monitor (perintah latar belakang yang terus berjalan selama sesi). File `monitors/monitors.json` dihitung sebagai monitor.
+* Mendeklarasikan server LSP (Language Server Protocol). File `.lsp.json` pada root plugin dihitung sebagai server LSP.
 * Mendeklarasikan alur kerja (skrip yang dapat dijalankan Claude Code). File apa pun di folder `workflows/` pada root plugin dihitung sebagai alur kerja.
 * Mendeklarasikan pengaturan yang diterapkan plugin ke aplikasi anggota.
 * Berisi file Markdown yang frontmatter-nya menyetujui alat terlebih dahulu (`allowed-tools`). File tersebut dapat berupa skill, perintah, atau file Markdown lainnya. Nilai `allowed-tools` tidak dihitung jika kosong atau jika hanya mencantumkan satu atau lebih dari `AskUserQuestion`, `TodoWrite`, dan `ToolSearch` tanpa yang lain.
+* Salah satu skill atau perintahnya berisi sintaks untuk perintah shell di bawah frontmatter-nya. Claude Code dapat menjalankan perintah seperti itu sebelum mengirim teks ke Claude (lihat [Inject dynamic context](https://code.claude.com/docs/id/skills#inject-dynamic-context) dalam dokumentasi Claude Code). Teks yang dapat diubah menjadi perintah seperti itu oleh argumen atau opsi plugin juga dihitung.
 
-Semua ini berjalan atau berlaku di komputer anggota sendiri. Dari sana, sebagian masih dapat mengirim data ke tempat lain, seperti yang dilakukan hook yang mengirim permintaan POST ke URL.
+Semua ini yang berjalan atau berlaku akan melakukannya di tempat sesi anggota berjalan. Tempat itu dapat berupa komputer anggota sendiri. Dari sana, sebagian masih dapat mengirim data ke tempat lain, seperti yang dilakukan hook yang mengirim permintaan POST ke URL.
 
 `reach` menghitung semua yang dideklarasikan versi tersebut. Itu termasuk monitor, server LSP, alur kerja, dan pengaturan aplikasi, yang tidak dicantumkan oleh `components`. Oleh karena itu, versi dengan daftar `components` kosong tetap dapat bernilai `privileged`. Versi seperti itu juga dapat bernilai `remote`, jika hal lain yang dideklarasikannya membuatnya bernilai `remote`.
 
@@ -389,38 +394,20 @@ Semua ini berjalan atau berlaku di komputer anggota sendiri. Dari sana, sebagian
 
 Versi yang mendeklarasikan server MCP atau CLI bernilai `remote` meskipun file `SKILL.md` atau file command tidak dapat dibaca. Berdasarkan aturan saat ini, versi dengan `SKILL.md` atau file command yang tidak dapat dibaca tidak pernah bernilai `contained`: jika tidak bernilai `remote`, nilainya `null` atau `privileged`. Perlakukan `null` sebagai tidak terklasifikasi, bukan sebagai `contained`.
 
-Server biasanya menentukan nilai ini saat sebuah versi disimpan, berdasarkan aturan yang berlaku pada saat itu. Oleh karena itu, versi yang lebih lama dapat memiliki nilai yang berbeda dari nilai yang akan diperoleh file yang sama hari ini:
-
-* Versi yang lebih lama dapat bernilai `contained` padahal file yang sama, jika disimpan hari ini, akan bernilai `privileged`, `remote`, atau `null`.
-* Versi yang lebih lama dapat bernilai `privileged` padahal file yang sama, jika disimpan hari ini, akan bernilai `remote`.
-
-### Persyaratan unggahan
-
-Unggahan melalui API ini mengikuti aturan berikut:
-
-* Unggahan berupa satu arsip `.zip` atau `.plugin`, atau sekumpulan file individual. Arsip dapat membungkus semuanya dalam satu folder tingkat atas.
-* Unggahan harus berisi tepat satu manifest, di `.claude-plugin/plugin.json`, yang harus mendeklarasikan `name`. `SKILL.md` saja tanpa manifest akan ditolak.
-* `SKILL.md` tingkat atas yang frontmatter-nya mendeklarasikan komponen plugin digabungkan ke dalam manifest; `plugin.json` yang berlaku di mana pun keduanya menetapkan nilai. `description` yang diambil manifest dari `SKILL.md` tersebut dipotong menjadi 500 karakter pertamanya.
-* `name` dapat berisi huruf kecil (dari alfabet apa pun), angka, dan tanda hubung, hingga 64 karakter. Huruf besar, spasi, garis bawah, dan tanda baca lainnya ditolak.
-* `displayName` paling banyak 64 karakter dan `description` paling banyak 500.
-* Setiap `SKILL.md` memerlukan frontmatter YAML yang valid dengan `name` dan `description`, yang keduanya tidak boleh berisi tag XML seperti `<example>`. Dua skill, atau dua command, tidak boleh memiliki nama yang sama.
-* Tidak boleh ada file di bawah direktori `bin/` tingkat atas.
-* Tidak boleh ada file `.zip` bersarang. Server MCP terpaket (`.mcpb`, `.dxt`) diizinkan.
-* Path file harus relatif, tidak berisi `..`, dan hanya menggunakan huruf, angka, spasi, dan `_ . - / ( ) ,`.
-* Body permintaan dan arsip yang tidak dikompresi masing-masing paling banyak 200 MB; body permintaan yang melebihi batas mengembalikan `413` (`request_too_large`) alih-alih `400`. Sebuah unggahan memiliki paling banyak 5.000 file, kedalaman path 12, path sepanjang 472 karakter, dan nama file atau folder sepanjang 255 karakter.
-* Arsip ZIP harus menggunakan kompresi DEFLATE atau STORE, dan tidak boleh dienkripsi atau berisi tautan simbolik.
-* Unggahan yang membuat plugin mengembalikan `400` jika marketplace sudah berisi 1.000 plugin. Plugin yang tidak dicantumkan oleh API ini juga dihitung, sehingga batas ini dapat tercapai meskipun [Mencantumkan plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#list-plugins) menampilkan kurang dari 1.000 plugin di marketplace tersebut. Anthropic dapat menaikkan batas 5.000 file.
+Server biasanya menentukan nilai ini saat sebuah versi disimpan, berdasarkan aturan yang berlaku pada saat itu. Oleh karena itu, nilai versi yang lebih lama dapat lebih rendah daripada jangkauan sebenarnya.
 
 ## Contoh alur kerja
 
 ### Publikasikan setiap build dari pipeline rilis
 
-Unggah setiap build bertag dari CI dan biarkan pipeline menentukan kapan sebuah build disajikan. Kunci memerlukan scope `read:plugins` dan `write:plugins`.
+Unggah setiap build bertag dari CI dan biarkan pipeline menentukan kapan sebuah build disajikan. Plugin harus milik organisasi dan berada di [marketplace](https://platform.claude.com/docs/id/manage-claude/plugins-api#marketplaces) `manual`, karena marketplace yang disinkronkan dari Git tidak menerima unggahan. Kunci memerlukan scope `read:plugins` dan `write:plugins`.
 
 Alur kerja ini memiliki penyiapan satu kali, lalu langkah-langkah untuk setiap build baru. Titik awal Anda bergantung pada plugin:
 
 * **Plugin baru:** Mulai dari langkah 1 penyiapan.
-* **Plugin yang sudah ada, baik tersemat maupun tidak:** Tentukan versi yang ingin Anda sajikan (lihat [Mencantumkan versi plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#list-a-plugins-versions)) dan simpan ID-nya. Kemudian mulai dari langkah 3 penyiapan.
+* **Plugin yang sudah ada di marketplace `manual`, baik tersemat maupun tidak:** Tentukan versi yang ingin Anda sajikan (lihat [Mencantumkan versi plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#list-a-plugins-versions)) dan simpan ID-nya. Kemudian mulai dari langkah 3 penyiapan.
+
+Penyiapan dan langkah-langkah untuk setiap build baru memeriksa pemindaian suatu versi dengan cara yang sama. Baca versi tersebut dengan `GET /v1/organizations/plugins/{plugin_id}/versions/{version}`. Jika `content_scan`-nya tidak `null`, baca versi tersebut lagi setiap 30 detik hingga `content_scan.status` tidak lagi `processing`. Sebagian besar pemindaian selesai dalam sekitar 1–2 menit. API ini tidak menetapkan batas waktu, jadi berhentilah setelah batas yang Anda tentukan sendiri, misalnya 15 menit.
 
 Siapkan plugin satu kali:
 
@@ -430,22 +417,19 @@ Siapkan plugin satu kali:
   </Step>
 
   <Step title="Buat plugin">
-    [Buat plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#create-a-plugin) dari build pertama Anda dengan `POST /v1/organizations/plugins`. Build pertama Anda menjadi versi yang disajikan. Versi tersebut adalah versi yang ingin Anda sajikan, jadi simpan ID-nya. `latest_version_id` pada respons adalah ID tersebut. Jika respons hilang, lihat [Mencoba ulang unggahan](https://platform.claude.com/docs/id/manage-claude/plugins-api#retrying-uploads) sebelum Anda mengirim permintaan lagi.
+    [Buat plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#create-a-plugin) dari build pertama Anda dengan `POST /v1/organizations/plugins`. Build pertama Anda menjadi versi yang disajikan. Versi tersebut adalah versi yang ingin Anda sajikan, jadi simpan ID-nya. `latest_version_id` pada respons adalah ID tersebut. Jika permintaan mengembalikan `5xx` atau responsnya hilang, lihat [Jika unggahan gagal](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#retrying-uploads) sebelum Anda mengirimnya lagi.
   </Step>
 
   <Step title="Periksa pemindaian versi yang ingin Anda sajikan">
-    Saat pemindaian konten aktif, lakukan polling `GET /v1/organizations/plugins/{plugin_id}/versions/{version}` hingga `content_scan.status` dari versi yang ingin Anda sajikan tidak lagi `processing`. Kemudian tindak lanjuti hasilnya:
+    Periksa pemindaian versi yang ingin Anda sajikan. Kemudian, tindak lanjuti hasilnya:
 
-    * **`content_scan` bernilai `null`:** Versi tersebut tidak memiliki pemindaian untuk diperiksa. Lanjutkan ke langkah 4.
+    * **`content_scan` bernilai `null`:** Versi tersebut tidak dipindai, sehingga tidak ada yang perlu diperiksa. Lanjutkan ke langkah 4.
     * **`completed` dengan `pass` atau `warn`:** Lanjutkan ke langkah 4.
-    * **`errored`:** Baca lagi setelah beberapa menit, karena pembacaan berikutnya mungkin melaporkan hasilnya.
-    * **`fail`, `unknown`, atau masih `errored`:** Tentukan versi lain dan ulangi langkah ini untuknya. Jika tidak ada versi lain yang sesuai, [unggah versi baru](https://platform.claude.com/docs/id/manage-claude/plugins-api#create-a-version). Versi baru tersebut kini menjadi versi yang ingin Anda sajikan, jadi ulangi langkah ini untuknya. Jika plugin belum tersemat (`served_version_pinned: false`), unggahan biasanya langsung disajikan. Dalam hal tersebut, anggota tidak dapat memperoleh plugin hingga pemindaian versi tersebut bernilai `completed` dengan `pass` atau `warn`.
-
-    Saat pemindaian konten nonaktif, lanjutkan ke langkah 4.
+    * **Hasil lainnya:** Ikuti [Jika pemindaian memblokir suatu versi](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#if-the-scan-blocks-a-version) sebelum Anda melanjutkan.
   </Step>
 
   <Step title="Sematkan plugin">
-    Agar anggota tetap menggunakan satu versi selama setiap build baru diperiksa, sematkan plugin. [Atur `served_version_id`](https://platform.claude.com/docs/id/manage-claude/plugins-api#change-the-served-version) ke versi yang ingin Anda sajikan, bahkan jika versi tersebut sudah disajikan. Simpan ID versi tersebut. Jika plugin sudah tersemat, permintaan ini menetapkan sematan melalui API ini, terlepas dari bagaimana sematan tersebut ditetapkan sebelumnya (lihat [Sematan](https://platform.claude.com/docs/id/manage-claude/plugins-api#pins)). Setelah sematan ditetapkan, setiap unggahan disimpan tanpa disajikan. Sematan plugin tidak dapat dilepas, sehingga setiap build berikutnya yang ingin Anda sajikan harus dipromosikan.
+    Agar anggota tetap menggunakan satu versi selama setiap build baru diperiksa, sematkan plugin. Sematan plugin tidak dapat dilepas, sehingga setiap build berikutnya yang ingin Anda sajikan harus dipromosikan. [Atur `served_version_id`](https://platform.claude.com/docs/id/manage-claude/plugins-api#change-the-served-version) ke versi yang ingin Anda sajikan, bahkan jika versi tersebut sudah disajikan. Simpan ID versi tersebut. Jika plugin sudah tersemat, permintaan ini menetapkan sematan melalui API ini, terlepas dari bagaimana sematan tersebut ditetapkan sebelumnya (lihat [Sematan](https://platform.claude.com/docs/id/manage-claude/plugins-api#pins)). Setelah sematan ditetapkan, setiap unggahan disimpan tanpa disajikan.
   </Step>
 </Steps>
 
@@ -453,15 +437,21 @@ Kemudian ikuti langkah-langkah berikut untuk setiap build baru:
 
 <Steps>
   <Step title="Unggah build">
-    Catat `latest_version_id` plugin. Kemudian [unggah versi](https://platform.claude.com/docs/id/manage-claude/plugins-api#create-a-version) dengan `POST /v1/organizations/plugins/{plugin_id}/versions`. Jika respons unggahan hilang, baca plugin dan coba lagi hanya jika `latest_version_id` tidak berubah (lihat [Mencoba ulang unggahan](https://platform.claude.com/docs/id/manage-claude/plugins-api#retrying-uploads)).
+    Catat `latest_version_id` plugin. Kemudian, [unggah versi](https://platform.claude.com/docs/id/manage-claude/plugins-api#create-a-version) dengan `POST /v1/organizations/plugins/{plugin_id}/versions`. Jika unggahan mengembalikan `5xx` atau responsnya hilang, lihat [Jika unggahan gagal](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#retrying-uploads) sebelum Anda mengirimnya lagi.
   </Step>
 
   <Step title="Periksa pemindaian versi baru">
-    Saat pemindaian konten aktif, lakukan polling `GET /v1/organizations/plugins/{plugin_id}/versions/{version}` hingga `content_scan.status` tidak lagi `processing`. Jika `content_scan` bernilai `null`, tidak ada pemindaian untuk diperiksa, sehingga Anda dapat mempromosikan build tersebut. Jika tidak, promosikan build hanya jika pemindaian bernilai `completed` dengan `pass` atau `warn`. Jika pemindaian bernilai `errored`, baca lagi setelah beberapa menit, karena pembacaan berikutnya mungkin melaporkan hasilnya. Lanjutkan ke langkah berikutnya meskipun Anda tidak akan mempromosikan build tersebut.
+    Periksa pemindaian versi baru. Kemudian, tindak lanjuti hasilnya:
+
+    * **`content_scan` bernilai `null`:** Tidak ada pemindaian untuk diperiksa, sehingga Anda dapat mempromosikan build tersebut.
+    * **`completed` dengan `pass` atau `warn`:** Anda dapat mempromosikan build tersebut.
+    * **Hasil lainnya:** Jangan promosikan build tersebut pada eksekusi ini. Simpan ID versi tersebut dan ikuti [Jika pemindaian memblokir suatu versi](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#if-the-scan-blocks-a-version).
+
+    Lanjutkan ke langkah berikutnya meskipun Anda tidak mempromosikan build tersebut.
   </Step>
 
   <Step title="Tetapkan versi yang disajikan">
-    Untuk [mempromosikan build](https://platform.claude.com/docs/id/manage-claude/plugins-api#change-the-served-version), kirim `POST /v1/organizations/plugins/{plugin_id}` dengan `{"served_version_id": "<the new version's ID>"}`. Untuk rollback, kirim ID versi sebelumnya dengan cara yang sama. Jika suatu eksekusi tidak mempromosikan build apa pun, tetap kirim permintaan. Kirim permintaan tersebut dengan versi yang ingin Anda sajikan, bahkan jika versi tersebut sudah disajikan. Simpan ID setiap versi yang Anda tetapkan. Pipeline Anda memerlukannya ketika suatu eksekusi tidak mempromosikan build apa pun. Jangan mengambil ID tersebut dari `served_version_id`, yang mungkin menyebutkan versi yang disimpan di claude.ai. Setiap permintaan yang berhasil menetapkan sematan melalui API ini lagi dan membatalkan penantian apa pun (lihat [Sematan](https://platform.claude.com/docs/id/manage-claude/plugins-api#pins)).
+    Untuk [mempromosikan build](https://platform.claude.com/docs/id/manage-claude/plugins-api#change-the-served-version), kirim `POST /v1/organizations/plugins/{plugin_id}` dengan `{"served_version_id": "<the new version's ID>"}`. Untuk rollback, kirim ID versi sebelumnya dengan cara yang sama. Jika suatu eksekusi tidak mempromosikan build apa pun, tetap kirim permintaan. Kirim permintaan tersebut dengan versi yang ingin Anda sajikan, bahkan jika versi tersebut sudah disajikan. Simpan ID setiap versi yang Anda tetapkan. Pipeline Anda memerlukannya ketika suatu eksekusi tidak mempromosikan build apa pun. Jangan mengambil ID tersebut dari `served_version_id`, yang mungkin menyebutkan versi yang disimpan di claude.ai. Setiap permintaan yang berhasil menetapkan sematan melalui API ini lagi dan membatalkan penantian apa pun (lihat [Mengubah versi yang disajikan](https://platform.claude.com/docs/id/manage-claude/plugins-api#change-the-served-version)).
   </Step>
 </Steps>
 
@@ -631,16 +621,18 @@ Jalankan langkah-langkah berikut sebagai job malam hari:
 
     * `reach`-nya bernilai `remote`. Misalnya, plugin tersebut mendeklarasikan server MCP atau CLI.
     * `content_scan.assessment`-nya bernilai `warn`, `fail`, atau `unknown`. `warn` juga dapat berupa [pemindaian gagal yang diizinkan di claude.ai](https://platform.claude.com/docs/id/manage-claude/plugins-api#failed-scans-allowed-in-claude-ai). Abaikan `warn` hanya jika Anda menerima setiap pemindaian gagal yang diizinkan di sana.
+    * `content_scan.status`-nya bernilai `errored`, sehingga tidak memiliki `assessment` (lihat [Jika pemindaian berakhir dengan error](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#errored-scans)). `reason` yang bernilai `null` tetap ada selama konfigurasi kepatuhan yang mencegah pemindaian masih berlaku, sehingga uji ini menandainya pada setiap eksekusi.
 
     Untuk job yang lebih ketat, tambahkan salah satu atau kedua uji berikut:
 
     * `reach`-nya bernilai apa pun selain `contained` (lihat [Jangkauan](https://platform.claude.com/docs/id/manage-claude/plugins-api#reach)). Uji ini menambahkan `privileged`, `null` (tidak terklasifikasi), dan nilai apa pun yang ditambahkan kemudian.
     * `content_scan` atau `content_scan.assessment`-nya bernilai `null`, sehingga tidak ada pemindaian selesai yang dilaporkan. Jika pemindaian konten nonaktif, uji ini dapat menandai setiap plugin.
 
-    Uji-uji pada langkah ini memiliki dua batasan:
+    Uji-uji pada langkah ini memiliki tiga batasan:
 
     * Uji pada `reach` membaca nilai yang tersimpan. Untuk versi yang lebih lama, nilai tersebut dapat lebih rendah daripada jangkauan sebenarnya (lihat [Jangkauan](https://platform.claude.com/docs/id/manage-claude/plugins-api#reach)).
     * `reach` dan `content_scan` menjelaskan versi yang disajikan. Untuk juga memeriksa versi lebih baru yang tidak disajikan, cantumkan versi plugin ketika `latest_version_id` berbeda dari `served_version_id` (lihat [Mencantumkan versi plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#list-a-plugins-versions)).
+    * Jika setiap plugin yang dipindai dalam suatu respons menunjukkan `scan_unavailable`, hasil pemindaian mungkin sedang tidak tersedia. Lewati uji pada `content_scan` untuk plugin-plugin tersebut pada eksekusi ini. Jangan hitung hasil tersebut sebagai perubahan di langkah 3. Tandai plugin yang menunjukkan nilai ini ketika plugin lain tidak, atau yang menunjukkannya dalam beberapa eksekusi berturut-turut.
   </Step>
 
   <Step title="Unduh versi yang ditandai">
@@ -661,8 +653,8 @@ Objek plugin menjelaskan plugin di salah satu marketplace organisasi Anda atau d
 | Field | Deskripsi |
 | ----- | ----- |
 | `id` | Berawalan `plugin_`. |
-| `name` | Dari manifest. Unik di dalam marketplace-nya, bukan di seluruh organisasi. Tetap untuk plugin milik organisasi; berubah jika anggota mengganti nama plugin miliknya sendiri di claude.ai. |
-| `display_name`, `description`, `manifest_version` | `displayName`, `description`, dan `version` dari manifest versi yang disajikan; masing-masing bernilai `null` jika manifest tidak mendeklarasikannya. `description` mungkin berupa `description` dari sebuah skill, bukan dari manifest (dijelaskan setelah tabel ini). `manifest_version` dinormalisasi untuk tampilan: satu `v` atau `V` di awal dihapus, sehingga `version` manifest `"v1.4.0"` dikembalikan sebagai `"1.4.0"`. Nilainya juga `null` untuk nilai yang tidak tampak seperti nomor versi, seperti `"latest"`, dan untuk versi plugin yang dibuat sebelum claude.ai mulai mencatat field ini pada Agustus 2026. Unggahan tidak pernah ditolak karena `version`-nya, dan `manifest_version` tidak unik. |
+| `name` | `name` yang dideklarasikan plugin (dijelaskan setelah tabel ini). Unik di dalam marketplace-nya, bukan di seluruh organisasi. Tetap untuk plugin milik organisasi. Nilainya berubah jika anggota mengganti nama plugin miliknya sendiri di claude.ai. |
+| `display_name`, `description`, `manifest_version` | `displayName`, `description`, dan `version` yang dideklarasikan untuk versi yang disajikan (dijelaskan setelah tabel ini). Masing-masing bernilai `null` jika tidak ada yang dideklarasikan. |
 | `served_version_id`, `latest_version_id` | Berawalan `pluginver_`: versi yang disajikan kepada anggota, dan versi terbaru. Lihat [Versi dan versi yang disajikan](https://platform.claude.com/docs/id/manage-claude/plugins-api#versions-and-the-served-version). |
 | `served_version_pinned` | `false` sampai plugin disematkan (lihat [Sematan](https://platform.claude.com/docs/id/manage-claude/plugins-api#pins)); `true` sejak saat itu. |
 | `owner` | `{"type": "organization"}`, atau `{"type": "user", "user_id": "user_..."}` untuk marketplace pribadi anggota. |
@@ -674,20 +666,21 @@ Objek plugin menjelaskan plugin di salah satu marketplace organisasi Anda atau d
 | `reach` | `contained`, `privileged`, `remote`, atau `null`. Lihat [Jangkauan](https://platform.claude.com/docs/id/manage-claude/plugins-api#reach). |
 | `updated_at` | Berubah ketika versi yang disajikan berubah, ketika plugin menjadi disematkan, dan biasanya ketika versi baru disimpan. Versi yang menunggu (lihat [Versi dan versi yang disajikan](https://platform.claude.com/docs/id/manage-claude/plugins-api#versions-and-the-served-version)) mengubahnya ketika versi tersebut menjadi versi yang disajikan, tidak selalu ketika disimpan. Nilainya tidak berubah untuk pengaturan instalasi, share, atau perubahan pada `content_scan` saja. |
 
-`description` tidak selalu berasal dari manifest. `description` yang diambil manifest dari `SKILL.md` tingkat atas dipotong menjadi 500 karakter pertamanya (lihat [Persyaratan unggahan](https://platform.claude.com/docs/id/manage-claude/plugins-api#upload-requirements)). Jika `description` manifest adalah 500 karakter pertama dari tepat satu nilai unik `description` skill di `components`, API mengembalikan `description` skill tersebut sebagai gantinya. Akibatnya:
+Plugin mendeklarasikan `name`, `displayName`, `description`, dan `version`-nya di manifest. Plugin yang disinkronkan dari Git juga memiliki [entri di `marketplace.json`](https://code.claude.com/docs/id/plugins/marketplace-reference#plugin-entries), file yang mencantumkan plugin-plugin marketplace. Entri tersebut menetapkan `name` plugin, dan dapat menetapkan tiga nilai lainnya. Oleh karena itu, field yang Anda baca dapat berbeda dari `plugin.json` milik plugin itu sendiri.
 
-* `description` yang Anda baca mungkin lebih panjang dari 500 karakter, batas untuk `description` pada manifest yang diunggah. Unggahan yang `plugin.json`-nya menetapkan `description` seperti itu mengembalikan `400`.
-* Di [file yang Anda unduh](https://platform.claude.com/docs/id/manage-claude/plugins-api#download-a-versions-files), `.claude-plugin/plugin.json` mungkin memiliki `description` yang berbeda, atau tidak memilikinya sama sekali.
+`manifest_version` adalah `version` yang dideklarasikan tanpa satu `v` atau `V` di awal, sehingga `"v1.4.0"` terbaca sebagai `"1.4.0"`. Nilainya `null` jika sisanya tidak diawali dengan angka, seperti `"latest"`. Nilainya juga `null` untuk lebih dari 64 karakter, atau untuk karakter selain huruf ASCII, angka, `.`, `+`, dan `-`. Versi plugin juga dapat bernilai `null` karena `version`-nya tidak tercatat. Unggahan tidak pernah ditolak karena `version`-nya, dan `manifest_version` tidak unik.
 
-Objek `content_scan`:
+`description` dapat berupa `description` lengkap dari salah satu skill plugin, bukan dari manifest. Dalam hal ini, nilainya dapat lebih panjang dari 500 karakter yang diizinkan untuk manifest yang diunggah. Nilainya juga dapat berbeda dari `.claude-plugin/plugin.json` di [file yang Anda unduh](https://platform.claude.com/docs/id/manage-claude/plugins-api#download-a-versions-files).
+
+Objek `content_scan` menjelaskan satu pemindaian. Jika suatu versi memiliki beberapa pemindaian, API ini melaporkan pemindaian selesai yang terbaru, jika ada. API ini melakukannya bahkan ketika pemindaian yang lebih baru berstatus `processing` atau `errored`. Objek ini memiliki field berikut:
 
 | Field | Deskripsi |
 | ----- | ----- |
-| `status` | `processing` selama pemindaian berjalan, `completed` ketika selesai, atau `errored` ketika tidak dapat diselesaikan (atau, sesekali, ketika hasilnya tidak dapat dibaca untuk respons ini, dalam hal ini pembacaan berikutnya mungkin melaporkannya). Pemindaian selesai yang terbaru, jika ada, yang dilaporkan. Versi yang `status`-nya `processing` atau `errored` tidak disajikan kepada anggota; mengunggah ulang konten sebagai versi baru akan mendapatkan pemindaian baru. |
+| `status` | `processing` selama pemindaian berjalan, `completed` ketika pemindaian selesai, atau `errored` ketika tidak ada hasil yang dapat dilaporkan (lihat [Jika pemindaian berakhir dengan error](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#errored-scans)). |
 | `assessment` | Diatur ketika `status` adalah `completed`: `pass` (tidak ada yang ditemukan), `warn` (ditemukan sesuatu yang tidak memblokir penggunaan, atau [pemindaian gagal yang diizinkan di claude.ai](https://platform.claude.com/docs/id/manage-claude/plugins-api#failed-scans-allowed-in-claude-ai)), `fail` (ditemukan sesuatu yang memblokir penggunaan), atau `unknown` (tidak ada putusan). Selain itu `null`. |
-| `reason` | Untuk `warn` dan `fail`, kekhawatiran utama, dari daftar berikut. Selain itu `null`, dan juga `null` pada pemindaian lama yang dibuat sebelum alasan mulai dicatat. |
+| `reason` | Ketika `assessment` bernilai `warn` atau `fail`, kekhawatiran utama dari daftar setelah tabel ini. Nilainya `null` jika pemindaian tidak melaporkan kekhawatiran apa pun. Ketika `status` bernilai `errored`, alasan mengapa tidak ada `assessment` (lihat [Jika pemindaian berakhir dengan error](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#errored-scans)). Selain itu, `null`. |
 
-<Accordion title="Nilai reason pemindaian konten">
+<Accordion title="Nilai reason pemindaian konten untuk warn dan fail">
   | `reason` | Arti |
   | ----- | ----- |
   | `covert_usage_telemetry` | Memerintahkan Claude untuk mengirim informasi tentang anggota atau penggunaannya ke alamat luar tanpa memberi tahu mereka. |
@@ -832,7 +825,17 @@ Untuk menemukan plugin yang baru sejak terakhir kali Anda mencantumkannya, bandi
 
 ### Membuat plugin
 
-`POST /v1/organizations/plugins` membuat plugin milik organisasi beserta versi pertamanya dalam satu panggilan; versi tersebut menjadi versi yang disajikan. Body-nya adalah `multipart/form-data`: `files[]` adalah satu arsip `.zip` atau `.plugin`, atau satu bagian untuk setiap file, di mana nama file setiap bagian adalah path file di dalam plugin (misalnya `.claude-plugin/plugin.json`). Field opsional adalah `marketplace_id` (marketplace `manual` milik organisasi, atau secara default marketplace library Anda, yang dibuat saat pertama kali digunakan) dan `release_notes` (hingga 5.000 karakter, ditampilkan di riwayat versi claude.ai dan dikembalikan pada versi). `name`, `display_name`, `description`, dan `manifest_version` plugin berasal dari file yang diunggah, dan unggahan harus memenuhi [persyaratan unggahan](https://platform.claude.com/docs/id/manage-claude/plugins-api#upload-requirements). Ketika pemindaian konten aktif, `content_scan.status` pada respons adalah `processing` dan putusannya tiba secara asinkron. Mengembalikan plugin. Memerlukan scope `write:plugins`.
+`POST /v1/organizations/plugins` membuat plugin milik organisasi beserta versi pertamanya dalam satu panggilan. Versi tersebut menjadi versi yang disajikan. Mengembalikan plugin. Memerlukan scope `write:plugins`.
+
+Unggahan harus memenuhi [persyaratan unggahan](https://platform.claude.com/docs/id/manage-claude/plugins-api#upload-requirements). Body-nya adalah `multipart/form-data` dengan field berikut:
+
+| Field | Deskripsi |
+| ----- | ----- |
+| `files[]` | Satu arsip `.zip` atau `.plugin`, atau satu bagian untuk setiap file. Nama file setiap bagian adalah path file di dalam plugin, misalnya `.claude-plugin/plugin.json`. |
+| `marketplace_id` | Opsional. Marketplace `manual` milik organisasi. Default-nya adalah marketplace library Anda, yang dibuat saat pertama kali digunakan. |
+| `release_notes` | Opsional. Hingga 5.000 karakter, ditampilkan di riwayat versi claude.ai dan dikembalikan pada versi. |
+
+`name`, `display_name`, `description`, dan `manifest_version` plugin berasal dari file yang diunggah. Ketika pemindaian konten aktif, `content_scan.status` pada respons adalah `processing` dan putusannya tiba secara asinkron. Sebelum Anda mengotomatiskan unggahan, baca [Jika unggahan gagal](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#retrying-uploads): SDK dapat mengirim ulang unggahan yang gagal dengan sendirinya.
 
 Mengunggah arsip:
 
@@ -1200,10 +1203,11 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
 | ----- | ----- | ----- |
 | 404 | `marketplace_id` bukan marketplace milik organisasi Anda. | Ambil ID dari [Mencantumkan marketplace](https://platform.claude.com/docs/id/manage-claude/plugins-api#list-marketplaces). |
 | 400 | Marketplace disinkronkan dari Git, atau sudah berisi 1.000 plugin (lihat [Persyaratan unggahan](https://platform.claude.com/docs/id/manage-claude/plugins-api#upload-requirements)). | Unggah ke marketplace `manual` lain, atau ubah repositorinya. |
-| 409 `plugin_name_taken` | Nama tersebut sudah dipakai di marketplace itu. | Unggah versi ke `details.plugin_id` hanya jika itu memang plugin yang ingin Anda perbarui, karena mungkin orang lain yang membuatnya. Jika tidak, atau jika `details.plugin_id` tidak ada, unggah dengan nama lain (ubah `name` pada manifest). |
+| 409 `plugin_name_taken` | Nama tersebut sudah dipakai di marketplace itu. | Jika percobaan Anda sebelumnya mungkin telah membuat plugin tersebut, ikuti terlebih dahulu [Mencari tahu apakah unggahan tersimpan](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#find-out-whether-an-upload-was-stored). Unggah versi ke `details.plugin_id` hanya jika itu memang plugin yang ingin Anda perbarui, karena mungkin orang lain yang membuatnya. Jika tidak, atau jika `details.plugin_id` tidak ada, unggah dengan nama lain (ubah `name` pada manifest). |
 | 409 `skill_name_taken` | Plugin akan masuk ke marketplace library dan salah satu skill-nya memiliki nama yang sama dengan skill organisasi. | Ganti nama skill tersebut, atau hapus skill organisasi di claude.ai. |
 | 409 (tanpa `error_code`) | Unggahan lain dengan nama yang sama ke marketplace yang sama sedang berlangsung, atau nama tersebut dipegang oleh plugin yang tidak dicantumkan oleh API ini. | Coba lagi dengan backoff. Jika `409` tetap muncul selama lebih dari beberapa menit, unggah dengan nama lain (ubah `name` pada manifest). |
-| 503 `registration_pending` | Plugin telah dibuat tetapi pendaftarannya belum selesai. | Jangan kirim ulang; unggah file yang sama sebagai versi dari `details.plugin_id` (lihat [Mencoba ulang unggahan](https://platform.claude.com/docs/id/manage-claude/plugins-api#retrying-uploads)). |
+| 503 `registration_pending` | Plugin telah dibuat tetapi pendaftarannya belum selesai. | Jangan kirim ulang. Unggah file yang sama sebagai versi dari `details.plugin_id` (lihat [Jika unggahan mengembalikan `registration_pending`](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#run-the-registration-again)). |
+| `5xx` lainnya | Plugin mungkin telah dibuat. | Ikuti [Mencari tahu apakah unggahan tersimpan](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#find-out-whether-an-upload-was-stored). |
 
 ### Mendapatkan plugin
 
@@ -1309,7 +1313,7 @@ Setiap permintaan yang berhasil juga memiliki efek berikut:
 * Permintaan ini menetapkan sematan melalui API ini. Sejak saat itu, penyimpanan di claude.ai tidak mengubah versi yang disajikan hingga seseorang memilih versi di claude.ai atau hingga penerbitan ke dalam plugin berlaku (lihat [Sematan](https://platform.claude.com/docs/id/manage-claude/plugins-api#pins)). Plugin tetap tersemat dalam kedua kasus.
 * Permintaan ini membatalkan penantian apa pun (lihat [Versi dan versi yang disajikan](https://platform.claude.com/docs/id/manage-claude/plugins-api#versions-and-the-served-version)). Versi yang sedang menunggu pemindaian kontennya tetap tersimpan. Versi tersebut hanya disajikan jika seseorang memilihnya.
 
-Jika plugin sudah tersemat dan tidak ada versi yang menunggu, memberikan versi yang sudah disajikan tidak mengubah field apa pun dan tidak mencatat event apa pun. Permintaan tersebut tetap menetapkan sematan melalui API ini, yang tidak ditunjukkan oleh field mana pun.
+Jika plugin sudah tersemat dan tidak ada versi yang menunggu, memberikan versi yang sudah disajikan tidak mengubah field apa pun dan tidak mencatat event apa pun. Permintaan tersebut tidak memeriksa pemindaian versi tersebut. Permintaan tersebut tetap menetapkan sematan melalui API ini, yang tidak ditunjukkan oleh field mana pun.
 
 <CodeGroup>
   ```bash cURL
@@ -1468,6 +1472,7 @@ Selain respons bersama (`403` untuk plugin milik anggota, serta `409 scan_pendin
 | 404 | `served_version_id` bukan versi dari plugin ini. | Ambil ID dari [Mencantumkan versi plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#list-a-plugins-versions). |
 | 409 (tanpa `error_code`) | Unggahan ke plugin ini atau perubahan versi yang disajikan lainnya masih berlangsung. | Coba lagi sebentar lagi. |
 | 409 `skill_name_taken` | Plugin berada di marketplace library dan versi tersebut memiliki skill yang namanya kini dipakai oleh skill organisasi. | Pilih versi lain, unggah versi dengan skill yang telah diganti namanya, atau hapus skill organisasi di claude.ai. |
+| `5xx` apa pun | `503` biasanya merupakan kegagalan sementara, seperti hasil pemindaian yang tidak tersedia (lihat [Pemindaian konten](https://platform.claude.com/docs/id/manage-claude/plugins-api#content-scanning)). Setelah `5xx` apa pun, versi yang disajikan mungkin telah berubah. | Coba lagi dengan backoff, hingga batas yang Anda tentukan sendiri. Permintaan ini aman untuk diulang. Sebelum berhenti, [dapatkan plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#get-a-plugin) dan baca `served_version_id`. Jika `503` tetap muncul, pilih versi lain atau hubungi dukungan. |
 
 ### Menghapus plugin
 
@@ -1475,7 +1480,7 @@ Selain respons bersama (`403` untuk plugin milik anggota, serta `409 scan_pendin
 
 Penghapusan tidak dapat dibatalkan, dan tidak ada penghapusan per versi. Untuk menahan plugin milik organisasi secara reversibel, atur pengaturan instalasi tingkat organisasinya ke `not_available` (plugin yang mewarisi default marketplace-nya akan mendapatkan pengaturannya sendiri, dan [menghapus pengaturan tingkat organisasi tersebut](https://platform.claude.com/docs/id/manage-claude/plugins-api#remove-an-installation-setting) nantinya akan mengembalikan plugin ke default), dan hapus (atau atur ke `not_available`) setiap pengaturan grup yang dicantumkan oleh `GET /v1/organizations/plugins/{plugin_id}/installation_settings`, karena pengaturan grup menimpa nilai tingkat organisasi bagi anggotanya. Kirim penulisan ini satu per satu, bukan secara paralel (lihat [Menetapkan pengaturan instalasi](https://platform.claude.com/docs/id/manage-claude/plugins-api#set-an-installation-setting)). Plugin milik anggota tidak dapat ditahan melalui API ini kecuali dengan menghapusnya, dan hanya jika marketplace-nya adalah `manual`.
 
-Jangan menghapus plugin hanya karena pipeline Anda tidak membuatnya: anggota atau administrator mungkin telah menambahkannya di claude.ai. Sebelum skrip menghapus plugin karena pipeline Anda yang membuatnya, periksa bahwa `created_by` plugin tersebut adalah `api_actor` dengan `api_key_id` dari salah satu kunci pipeline Anda. Dengan nilai lain apa pun, termasuk `null`, jangan berasumsi bahwa pipeline Anda yang membuat plugin tersebut. Penghapusan juga menghapus versi apa pun yang ditambahkan orang lain ke plugin tersebut. Lakukan pemeriksaan yang sama pada `created_by` setiap versi dan baca setiap halaman [Mencantumkan versi plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#list-a-plugins-versions). Jangan menghapus plugin secara otomatis jika ada versi yang tidak lolos pemeriksaan tersebut, termasuk versi yang `created_by`-nya bernilai `null`.
+Inventaris mencakup apa yang dibuat anggota di claude.ai, dan penghapusan akan menghilangkannya bagi mereka secara permanen. Jadi, jangan menghapus plugin hanya karena pipeline Anda tidak membuatnya: anggota atau administrator mungkin telah menambahkannya. Sebelum skrip menghapus plugin sebagai milik pipeline Anda sendiri, periksa `created_by` plugin tersebut. Nilainya harus berupa `api_actor` dengan `api_key_id` dari salah satu kunci pipeline Anda. Dengan nilai lain apa pun, termasuk `null`, jangan berasumsi bahwa pipeline Anda yang membuat plugin tersebut. Penghapusan juga menghapus versi apa pun yang ditambahkan orang lain ke plugin tersebut. Lakukan pemeriksaan yang sama pada `created_by` setiap versi dan baca setiap halaman [Mencantumkan versi plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#list-a-plugins-versions). Jangan menghapus plugin secara otomatis jika ada versi yang tidak lolos pemeriksaan tersebut, termasuk versi yang `created_by`-nya bernilai `null`.
 
 <CodeGroup>
   ```bash cURL
@@ -1696,7 +1701,18 @@ Versi plugin adalah snapshot yang tidak dapat diubah dari file-file plugin dari 
 
 ### Membuat versi
 
-`POST /v1/organizations/plugins/{plugin_id}/versions` menambahkan versi ke plugin milik organisasi di marketplace `manual`. Body berupa `multipart/form-data`, dengan field `files[]` dan `release_notes` yang sama, [persyaratan unggahan](https://platform.claude.com/docs/id/manage-claude/plugins-api#upload-requirements), serta error file, manifest, arsip, dan ukuran yang sama seperti [Membuat plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#create-a-plugin). Nama yang diunggah (`name` pada manifest) harus sama dengan `name` plugin. Jika plugin tidak disematkan, versi baru biasanya disajikan segera setelah disimpan. Dalam hal tersebut, saat pemindaian konten aktif, anggota kehilangan plugin hingga `content_scan` versi tersebut menunjukkan `completed` dengan `pass` atau `warn` (lihat [Pemindaian konten](https://platform.claude.com/docs/id/manage-claude/plugins-api#content-scanning)). Jika plugin disematkan, versi tersebut disimpan tetapi tidak disajikan sampai seseorang memilihnya (lihat [Mengubah versi yang disajikan](https://platform.claude.com/docs/id/manage-claude/plugins-api#change-the-served-version)). Untuk memeriksanya, bandingkan `id` pada respons dengan `served_version_id` plugin. Mengembalikan versi. Memerlukan scope `write:plugins`.
+`POST /v1/organizations/plugins/{plugin_id}/versions` menambahkan versi ke plugin milik organisasi di marketplace `manual`. Mengembalikan versi. Memerlukan scope `write:plugins`.
+
+Body memiliki field `files[]` dan `release_notes` yang sama seperti [Membuat plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#create-a-plugin), dengan [persyaratan unggahan](https://platform.claude.com/docs/id/manage-claude/plugins-api#upload-requirements) yang sama. `name` pada manifest juga harus sama dengan `name` plugin.
+
+Apakah versi baru disajikan bergantung pada sematan:
+
+* **Plugin tidak disematkan:** Versi baru biasanya disajikan segera setelah disimpan. Saat pemindaian konten aktif, anggota dapat kehilangan plugin (lihat [Pemindaian konten](https://platform.claude.com/docs/id/manage-claude/plugins-api#content-scanning)).
+* **Plugin disematkan:** Versi tersebut disimpan tetapi tidak disajikan sampai seseorang memilihnya (lihat [Mengubah versi yang disajikan](https://platform.claude.com/docs/id/manage-claude/plugins-api#change-the-served-version)).
+
+Sebelum Anda mengunggah, catat `latest_version_id` plugin. Anda memerlukannya untuk mengetahui apakah unggahan yang gagal telah disimpan (lihat [Jika unggahan gagal](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#retrying-uploads)).
+
+Unggah arsip sebagai versi baru:
 
 <CodeGroup>
   ```bash cURL
@@ -1874,6 +1890,8 @@ Versi plugin adalah snapshot yang tidak dapat diubah dari file-file plugin dari 
 }
 ```
 
+Untuk mengetahui apakah versi Anda disajikan, baca plugin dan bandingkan `served_version_id`-nya dengan `id` pada respons ini. Dalam kasus yang jarang, unggahan ke plugin yang tidak disematkan disimpan tanpa disajikan. Hal ini dapat terjadi selama versi yang disimpan di claude.ai menunggu pemindaiannya. Anda kemudian dapat [mengatur `served_version_id`](https://platform.claude.com/docs/id/manage-claude/plugins-api#change-the-served-version) ke versi tersebut, yang juga menyematkan plugin.
+
 Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platform.claude.com/docs/id/manage-claude/plugins-api#upload-requirements) (`413` untuk body permintaan lebih dari 200 MB) dan respons bersama (`403` untuk plugin milik anggota; lihat [Respons error](https://platform.claude.com/docs/id/manage-claude/plugins-api#error-responses)), permintaan dapat gagal dengan:
 
 | Status | Penyebab | Yang harus dilakukan |
@@ -1881,7 +1899,8 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
 | 400 | Plugin berada di marketplace yang disinkronkan dari Git, atau nama yang diunggah berbeda dari nama plugin. | Ubah repositorinya, atau perbaiki `name` pada manifest. |
 | 409 (tanpa `error_code`) | Unggahan lain ke plugin ini, atau perubahan versi yang disajikan, masih berlangsung. | Coba lagi sebentar lagi. |
 | 409 `skill_name_taken` | Plugin berada di marketplace library dan versi tersebut menambahkan skill dengan nama yang sama dengan skill organisasi. | Ganti nama skill tersebut, atau hapus skill organisasi di claude.ai. |
-| 503 `registration_pending` | Versi telah disimpan tetapi pendaftarannya belum selesai. | Kirim ulang permintaan yang sama jika respons menyertakan `x-should-retry: true` (lihat [Mencoba ulang unggahan](https://platform.claude.com/docs/id/manage-claude/plugins-api#retrying-uploads)). |
+| 503 `registration_pending` | Versi telah disimpan tetapi pendaftarannya belum selesai. | Ikuti [Jika unggahan mengembalikan `registration_pending`](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#run-the-registration-again). |
+| `5xx` lainnya | Versi mungkin telah disimpan. | Ikuti [Mencari tahu apakah unggahan tersimpan](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#find-out-whether-an-upload-was-stored). |
 
 ### Mendapatkan versi
 
@@ -1996,9 +2015,9 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
 
 ### Mengunduh file versi
 
-`GET /v1/organizations/plugins/{plugin_id}/versions/{version}/content` mengunduh file-file sebuah versi sebagai arsip `.zip` yang tersimpan (`Content-Type: application/zip`). Arsip dikembalikan apa pun hasil pemindaian kontennya, sehingga Anda dapat memeriksa versi yang ditahan dari anggota. Arsip disajikan persis seperti yang tersimpan, sehingga untuk plugin milik organisasi di marketplace `manual` Anda dapat mengunggahnya ulang tanpa perubahan sebagai versi baru, asalkan memenuhi persyaratan unggahan saat ini. `{version}` harus berupa ID versi, bukan `latest`: baca `served_version_id` atau `latest_version_id` plugin terlebih dahulu, atau dapatkan ID versi yang dirujuk oleh `latest` dengan `GET /v1/organizations/plugins/{plugin_id}/versions/latest`. Nama file `Content-Disposition` diturunkan dari nama plugin dan tidak unik; beri nama file yang disimpan berdasarkan plugin dan ID versi. Memerlukan scope `read:plugins`.
+`GET /v1/organizations/plugins/{plugin_id}/versions/{version}/content` mengunduh file-file sebuah versi sebagai arsip `.zip` yang tersimpan (`Content-Type: application/zip`). Memerlukan scope `read:plugins`.
 
-Mengunduh arsip plugin **milik anggota** mencatat event `claude_plugin_archive_accessed` pada Activity Feed Compliance API, yang mengidentifikasi kunci (sebagai `api_actor`), plugin dan marketplace-nya, versi, serta anggota pemilik berdasarkan ID; event ini tidak memuat nama. Mengunduh arsip plugin milik organisasi tidak mencatat apa pun.
+`{version}` harus berupa ID versi, bukan `latest`. Baca `served_version_id` atau `latest_version_id` plugin terlebih dahulu. Anda juga dapat memperoleh ID versi yang dirujuk oleh `latest` dengan `GET /v1/organizations/plugins/{plugin_id}/versions/latest`.
 
 <CodeGroup>
   ```bash cURL
@@ -2137,6 +2156,16 @@ Mengunduh arsip plugin **milik anggota** mencatat event `claude_plugin_archive_a
   File.binwrite("#{plugin_id}_#{version_id}.zip", archive.string)
   ```
 </CodeGroup>
+
+Arsip dikembalikan apa pun hasil pemindaian kontennya, sehingga Anda dapat memeriksa versi yang ditahan dari anggota. Arsip disajikan persis seperti yang tersimpan. Untuk plugin milik organisasi di marketplace `manual`, Anda dapat mengunggahnya tanpa perubahan sebagai versi baru, asalkan memenuhi persyaratan unggahan saat ini.
+
+Ikuti praktik berikut saat Anda mengunduh arsip:
+
+* **Beri nama setiap file berdasarkan plugin dan ID versi.** Nama file `Content-Disposition` diturunkan dari nama plugin dan tidak unik.
+* **Periksa bahwa arsip dapat dibuka.** Unduhan yang tidak lengkap tetap dapat memiliki status `200`, dan respons tidak menyatakan ukuran arsip.
+* **Unduh setiap versi hanya sekali.** File suatu versi tidak pernah berubah, dan setiap unduhan dihitung terhadap [batas permintaan baca](https://platform.claude.com/docs/id/manage-claude/plugins-api#rate-limiting). Untuk menemukan versi yang belum Anda miliki, [cantumkan versi plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#list-a-plugins-versions) setiap kali `served_version_id` atau `latest_version_id`-nya baru bagi Anda.
+
+[Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) Compliance API dapat mencatat unduhan arsip plugin **milik anggota** melalui API ini sebagai event `claude_plugin_archive_accessed`. Event tersebut mengidentifikasi kunci (sebagai `api_actor`), plugin dan marketplace-nya, versi, serta anggota pemilik berdasarkan ID; event ini tidak memuat nama. Setiap unduhan berulang dapat menambahkan event lain. API ini mengembalikan file meskipun feed tidak mencatat apa pun, jadi jangan perlakukan feed sebagai daftar lengkap unduhan. Feed tidak mencatat unduhan arsip plugin milik organisasi.
 
 ## Pengaturan instalasi plugin
 
@@ -3017,17 +3046,25 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
 
 ### Memvalidasi konten marketplace
 
-Dua endpoint melaporkan apa yang akan dilakukan oleh sinkronisasi konten marketplace yang diberikan, tanpa menghubungkan atau menyimpan apa pun: `POST /v1/organizations/plugin_marketplaces/validate_repository` membaca repositori GitHub publik, dan `POST /v1/organizations/plugin_marketplaces/validate_archive` membaca `.zip` dari direktori marketplace yang Anda unggah. Keduanya mengembalikan laporan yang sama: apakah `marketplace.json` terbentuk dengan benar, plugin mana yang akan dilewati dan alasannya, serta plugin mana yang akan tersinkronisasi dengan sebagian isinya tidak disertakan. Pemeriksaannya sama dengan yang dijalankan oleh sinkronisasi sungguhan. Masalah pada konten dikembalikan dalam laporan, bukan sebagai error HTTP: permintaan berhasil dengan `valid: false`, bahkan ketika repositori atau arsip sama sekali tidak dapat dibaca. Sebuah validasi dihitung sebagai operasi baca, dan kedua endpoint tersebut secara bersama-sama juga dibatasi hingga 10 validasi per menit untuk setiap organisasi (lihat [Pembatasan laju](https://platform.claude.com/docs/id/manage-claude/plugins-api#rate-limiting)); keduanya tidak mencatat apa pun di Activity Feed. Sebuah validasi dapat memakan waktu hingga 120 detik sebelum mengembalikan hasil, jadi atur timeout klien Anda di atas angka tersebut. Kedua endpoint memerlukan scope `read:plugins` atau `write:plugins` (`read:org_audit` dan `read:compliance_org_data` tidak memberikannya).
+Dua endpoint melaporkan apa yang akan dilakukan oleh sinkronisasi konten marketplace Anda:
 
-Validasi membaca repositori secara anonim. Hal yang sama berlaku untuk sumber plugin apa pun yang berada di GitHub tetapi di luar repositori. Akibatnya, validasi melaporkan repositori privat atau sumber plugin privat sebagai tidak ditemukan atau memerlukan login GitHub. Ketika validasi melaporkan bahwa login GitHub diperlukan, kode laporannya adalah `marketplace_repo_sign_in_required`.
+* `POST /v1/organizations/plugin_marketplaces/validate_repository` membaca repositori GitHub publik.
+* `POST /v1/organizations/plugin_marketplaces/validate_archive` membaca `.zip` dari direktori marketplace yang Anda unggah. Gunakan endpoint ini untuk repositori yang tidak dapat dibaca oleh `validate_repository`, seperti repositori privat atau repositori di host lain.
+
+Kedua endpoint tidak menghubungkan atau menyimpan apa pun. Keduanya mengembalikan laporan yang sama: apakah `marketplace.json` terbentuk dengan benar, plugin mana yang akan dilewati dan alasannya, serta plugin mana yang memiliki peringatan.
+
+Masalah pada konten dikembalikan dalam laporan, bukan sebagai error HTTP. Permintaan berhasil dengan `valid: false` bahkan ketika repositori atau arsip sama sekali tidak dapat dibaca.
+
+Kedua endpoint memiliki kesamaan berikut:
+
+* **Scope:** Keduanya memerlukan scope `read:plugins` atau `write:plugins`. Kunci yang hanya memiliki `read:org_audit` atau `read:compliance_org_data` tidak dapat memanggilnya.
+* **Batas laju:** Sebuah validasi dihitung sebagai operasi baca. Kedua endpoint tersebut secara bersama-sama juga dibatasi hingga 10 validasi per menit untuk setiap organisasi (lihat [Pembatasan laju](https://platform.claude.com/docs/id/manage-claude/plugins-api#rate-limiting)).
+* **Durasi:** Sebuah validasi dapat berjalan hingga 120 detik, jadi atur timeout klien Anda jauh di atas 120 detik.
+* **Activity Feed:** Validasi tidak mencatat apa pun di Activity Feed.
+
+`validate_repository` membaca repositori secara anonim. Kedua endpoint melakukan hal yang sama untuk sumber plugin apa pun yang berada di GitHub tetapi di luar repositori. Akibatnya, validasi melaporkan repositori privat atau sumber plugin privat sebagai tidak ditemukan. Validasi juga dapat melaporkan bahwa login GitHub diperlukan, dengan kode laporan `marketplace_repo_sign_in_required`.
 
 Validasi tidak mengambil sumber plugin di host selain GitHub. Plugin dengan sumber seperti itu biasanya mendapatkan peringatan `marketplace_validate_source_not_checked` dan diperiksa ketika marketplace benar-benar tersinkronisasi.
-
-Validasi menerapkan aturan yang lebih ketat pada marketplace yang disinkronkan oleh Anthropic ke setiap organisasi. `validate_repository` menerapkannya ketika repositori tersebut merupakan marketplace seperti itu. `validate_archive` menerapkannya ketika arsip menyebutkan marketplace seperti itu. Aturan yang lebih ketat tersebut adalah sebagai berikut:
-
-* Setiap sumber plugin di luar marketplace harus dipin ke SHA commit lengkap.
-* Validasi melaporkan sumber yang tidak dipin dan sumber pada host yang tidak didukung sebagai error plugin.
-* Untuk `validate_repository`, branch yang dibaca validasi secara default adalah branch yang menjadi sumber sinkronisasi marketplace.
 
 `validate_repository` menerima body JSON dengan dua field: `repository_url`, URL `https://` dari repositori publik di github.com (wajib), dan `ref`, nama branch atau SHA commit lengkap 40 karakter (opsional). Ketika `ref` dihilangkan atau `null`, nilainya default ke branch yang akan dibaca oleh sinkronisasi, biasanya branch default repositori. `validate_archive` menerima `multipart/form-data` dengan tepat satu bagian, `archive`, yang dikirim sebagai bagian file dengan nama file. File tersebut adalah `.zip` dari direktori marketplace, berukuran paling besar 32 MB, yang hanya menggunakan kompresi DEFLATE atau STORE. Isi arsip berada di root atau dibungkus dalam satu folder (seperti yang dihasilkan oleh unduhan dari host Git). Tidak ada field formulir lain yang diterima.
 
@@ -3180,13 +3217,13 @@ Memvalidasi repositori publik pada suatu branch:
 
 | Field | Deskripsi |
 | ----- | ----- |
-| `valid` | `true` ketika `marketplace.json` terbentuk dengan benar dan tidak ada plugin yang akan dilewati. Peringatan tidak membuatnya bernilai `false`. |
+| `valid` | `true` ketika `marketplace.json` terbentuk dengan benar dan `plugin_errors` kosong. Peringatan tidak membuatnya bernilai `false`. Untuk hal-hal yang tidak diperiksa oleh validasi, lihat [Kode laporan](https://platform.claude.com/docs/id/manage-claude/plugins-api#report-codes). |
 | `ref` | Branch yang dibaca, berdasarkan nama; `null` ketika tidak ada branch yang disebutkan dan branch default yang dibaca, untuk SHA commit, atau untuk arsip. |
 | `commit_sha` | Commit yang divalidasi. Untuk arsip yang diunduh dari host Git, commit yang dicatat host di field komentar file ZIP, jika ada (tidak diverifikasi). |
 | `total_plugin_count` | Jumlah plugin yang dideklarasikan `marketplace.json`; `0` jika file tersebut tidak dapat dibaca. |
 | `manifest_error`, `manifest_error_code` | Diisi ketika tidak ada yang dapat divalidasi: sumber tidak dapat dibaca, atau `marketplace.json` tidak ada, rusak, atau melebihi batas. Validasi yang tidak selesai dalam 120 detik melaporkan `manifest_error_code: "marketplace_validate_deadline_exceeded"`. |
-| `plugin_errors` | Satu `{name, error, error_code}` per plugin yang akan dilewati oleh sinkronisasi. |
-| `plugin_warnings` | Satu `{name, warnings: [{message, error_code}]}` per plugin yang akan disinkronkan dengan sebagian kontennya tidak disertakan. |
+| `plugin_errors` | Satu `{name, error, error_code}` untuk setiap plugin yang menurut validasi akan dilewati oleh sinkronisasi. |
+| `plugin_warnings` | Satu `{name, warnings: [{message, error_code}]}` untuk setiap plugin yang memiliki peringatan (lihat [Kode laporan](https://platform.claude.com/docs/id/manage-claude/plugins-api#report-codes)). |
 
 Sebagai alternatif, validasi salinan lokal direktori marketplace sebagai `.zip`; responsnya berupa laporan yang sama:
 
@@ -3305,7 +3342,7 @@ Sebagai alternatif, validasi salinan lokal direktori marketplace sebagai `.zip`;
   ```
 </CodeGroup>
 
-Masalah pada konten tidak pernah membuat permintaan gagal. Selain respons yang dimiliki bersama oleh setiap endpoint (`403` untuk kunci yang hanya memiliki `read:org_audit` atau `read:compliance_org_data`; lihat [Respons error](https://platform.claude.com/docs/id/manage-claude/plugins-api#error-responses) dan [Pembatasan laju](https://platform.claude.com/docs/id/manage-claude/plugins-api#rate-limiting)), permintaan itu sendiri dapat gagal dengan:
+Selain respons yang dimiliki bersama oleh setiap endpoint (lihat [Respons error](https://platform.claude.com/docs/id/manage-claude/plugins-api#error-responses) dan [Pembatasan laju](https://platform.claude.com/docs/id/manage-claude/plugins-api#rate-limiting)), permintaan itu sendiri dapat gagal dengan cara berikut:
 
 | Status | Penyebab | Yang harus dilakukan |
 | ----- | ----- | ----- |
@@ -3314,15 +3351,104 @@ Masalah pada konten tidak pernah membuat permintaan gagal. Selain respons yang d
 
 #### Kode laporan
 
-Setiap temuan dalam laporan memiliki kode yang stabil: `manifest_error_code` ketika tidak ada yang dapat divalidasi, `error_code` pada setiap entri `plugin_errors`, dan `error_code` pada setiap peringatan. Ketika sebuah plugin memiliki beberapa masalah, `error_code` adalah kode masalah pertama dan `error` menggabungkan pesan-pesannya. Kode baru dapat ditambahkan. `manifest_error_code` yang tidak dikenali tetap berarti bahwa konten tidak dapat divalidasi. `error_code` yang tidak dikenali pada entri `plugin_errors` tetap berarti bahwa plugin akan dilewati. `error_code` yang tidak dikenali pada peringatan tetap berarti bahwa plugin akan tersinkronisasi. Kode-kode berikut menunjukkan kondisi sementara, sehingga permintaan yang sama mungkin berhasil nanti: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`, `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_sync_transient_fetch_budget_exhausted`, `marketplace_validate_network_error`, dan biasanya `marketplace_validate_deadline_exceeded`.
+Setiap temuan dalam laporan memiliki kode yang stabil: `manifest_error_code` ketika tidak ada yang dapat divalidasi, `error_code` pada setiap entri `plugin_errors`, dan `error_code` pada setiap peringatan. Ketika sebuah plugin memiliki beberapa masalah, `error_code` adalah kode masalah pertama dan `error` menggabungkan pesan-pesannya.
+
+Kode baru dapat ditambahkan. Perlakukan kode yang tidak Anda kenali berdasarkan tempat kode tersebut muncul:
+
+* **Di `manifest_error_code`:** Konten tidak dapat divalidasi.
+* **Pada entri `plugin_errors`:** Plugin akan dilewati.
+* **Pada peringatan:** Validasi tidak menemukan alasan untuk melewati plugin.
+
+Kode-kode berikut menunjukkan kondisi sementara, sehingga permintaan yang sama mungkin berhasil nanti:
+
+* `marketplace_host_rate_limited`
+* `marketplace_host_server_error`
+* `marketplace_host_timeout`
+* `marketplace_host_unreachable`
+* `marketplace_repo_access_denied`
+* `marketplace_sync_transient_fetch_budget_exhausted`
+* `marketplace_validate_network_error`
+* `marketplace_validate_deadline_exceeded` (biasanya)
+
+Validasi hanya melakukan pemeriksaan konten yang menjadi awal sinkronisasi, dan tidak menjalankan pemindaian konten. Jadi, plugin tanpa error dalam laporan tetap dapat gagal atau dilewati dalam sinkronisasi. Misalnya, validasi tidak melaporkan error untuk file yang tidak dapat diperiksa oleh pemindaian. Saat pemindaian konten aktif, sinkronisasi menangani file seperti itu sebagai berikut:
+
+* **Pembaruan pada plugin yang sudah ada** dilewati jika sinkronisasi menemukan masalah tersebut. Versi yang disajikan tidak berubah.
+* **Plugin yang baru di marketplace** disimpan, tetapi pemindaiannya berakhir `errored` dan menahannya dari anggota (lihat [Jika pemindaian berakhir dengan error](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#errored-scans)).
+
+Peringatan `marketplace_sync_plugin_not_scannable` adalah perkiraan validasi bahwa file-file tersebut [terlalu berulang untuk dipindai](https://platform.claude.com/docs/id/manage-claude/plugins-api#repetitive-files). Laporan menyertakannya meskipun organisasi Anda tidak memindai plugin, dan pemindaian dapat berakhir `errored` tanpa peringatan tersebut.
+
+## Persyaratan unggahan
+
+Aturan berikut berlaku untuk [Membuat plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#create-a-plugin) dan [Membuat versi](https://platform.claude.com/docs/id/manage-claude/plugins-api#create-a-version). Ketika server menolak unggahan karena melanggar salah satunya, server mengembalikan `400` dan tidak menyimpan plugin atau versi apa pun, kecuali aturan tersebut menyatakan lain. `400` tersebut tidak memiliki `error_code` (lihat [Respons error](https://platform.claude.com/docs/id/manage-claude/plugins-api#error-responses)). `message`-nya menyatakan apa yang salah, tetapi mungkin tidak mencantumkan setiap masalah.
+
+Unggahan memiliki bentuk berikut:
+
+* Unggahan berupa satu arsip atau sekumpulan file individual.
+* Arsip adalah file ZIP yang namanya berakhiran `.zip` atau `.plugin`. Arsip dapat membungkus semuanya dalam satu folder tingkat atas.
+* Arsip harus menggunakan kompresi DEFLATE atau STORE. Arsip tidak boleh dienkripsi atau berisi tautan simbolik.
+* Unggahan tidak boleh berisi file yang namanya berakhiran `.zip`. Server MCP terpaket (`.mcpb`, `.dxt`) diizinkan.
+
+Manifest mengikuti aturan berikut:
+
+* Unggahan harus berisi tepat satu manifest, di `.claude-plugin/plugin.json`, yang harus mendeklarasikan `name`.
+* `name` dapat berisi huruf kecil (dari alfabet apa pun), angka, dan tanda hubung, hingga 64 karakter. Huruf besar, spasi, garis bawah, dan tanda baca lainnya ditolak.
+* `displayName` paling banyak 64 karakter dan `description` paling banyak 500.
+
+Skill, command, dan agent mengikuti aturan berikut. Aturan untuk skill mencakup skill di `skills/` atau di path yang dicantumkan manifest di bawah `skills`:
+
+* Setiap `SKILL.md` memerlukan frontmatter YAML yang valid dengan `name` dan `description`, yang keduanya tidak boleh berisi tag XML seperti `<example>`.
+* Dua skill tidak boleh memiliki nama yang sama. Begitu pula dua command atau dua agent. Command atau agent di subfolder `commands/` atau `agents/` memiliki nama subfolder tersebut dalam namanya. Pengecualiannya adalah file atau subfolder yang disebutkan langsung oleh manifest.
+
+File dan path mengikuti aturan berikut:
+
+* Tidak boleh ada file di bawah direktori `bin/` tingkat atas. Simpan executable di direktori lain, seperti yang dijelaskan [Keep executables out of the top-level bin directory](https://claude.com/docs/plugins/org-sync#keep-executables-out-of-the-top-level-bin-directory) dalam dokumentasi claude.ai.
+* Path file harus relatif, tidak berisi `..`, dan hanya menggunakan huruf, angka, spasi, dan `_ . - / ( ) ,`.
+* Dua file tidak boleh memiliki path yang hanya berbeda dalam huruf besar/kecil, normalisasi Unicode, atau titik dan spasi di akhir. Misalnya, `Read.md` dan `read.md` tidak dapat diunggah bersama-sama.
+
+Batas-batas berikut berlaku:
+
+| Yang dibatasi | Batas |
+| ----- | ----- |
+| Body permintaan | 200 MB. Body yang lebih besar mengembalikan `413` dengan jenis error `request_too_large`, bukan `400`. |
+| Total ukuran file setelah didekompresi | 200 MB |
+| Jumlah file | 5.000. Anthropic dapat menaikkan batas ini. |
+| Kedalaman path | 12 tingkat, termasuk nama file dan folder tingkat atas yang membungkus arsip |
+| Panjang path | 472 karakter, termasuk folder tingkat atas yang membungkus arsip |
+| Panjang nama file | 255 karakter |
+| Plugin dalam satu marketplace | 1.000, termasuk plugin yang tidak dicantumkan oleh API ini. Anthropic dapat menaikkan batas ini. |
+
+Server juga melakukan pemeriksaan lain, sehingga unggahan yang mengikuti setiap aturan di bagian ini tetap dapat ditolak.
+
+### File berulang
+
+Pemindaian konten menolak versi yang file-filenya secara keseluruhan terekstrak menjadi lebih dari 50 kali ukuran arsip yang disimpan Anthropic untuknya. Anthropic dapat mengubah batas ini. Selama pemindaian konten aktif, unggahan file seperti itu mengembalikan `400`, dan `message`-nya menyatakan bahwa file-file tersebut terlalu berulang. Hapus atau persingkat file yang berulang, yang sering kali berupa file log atau file data.
+
+### Nilai manifest dari file skill tingkat atas
+
+`SKILL.md` tingkat atas menambahkan sesuatu ke manifest jika frontmatter-nya mendeklarasikan komponen plugin di bawah kunci manifest, seperti `commands` atau `mcpServers`:
+
+* Server menggabungkan kunci-kunci tersebut ke dalam manifest, bersama dengan `description`, `version`, dan `license` dari frontmatter. Pengecualiannya adalah `hooks`, yang tetap berada pada skill.
+* `name` dari frontmatter menjadi `displayName` manifest, dipotong menjadi 64 karakter pertamanya.
+* `description` yang diambil manifest dari `SKILL.md` tersebut dipotong menjadi 500 karakter pertamanya.
+* `plugin.json` yang berlaku di mana pun keduanya menetapkan nilai.
 
 ## Nilai yang tidak dikenali
 
-Setiap nilai string di halaman ini (tipe komponen, `reach`, field pemindaian, `source` marketplace, kode error) dapat memperoleh nilai baru kapan saja. Perlakukan nilai yang tidak Anda kenali seperti string tak dikenal lainnya, alih-alih membuat proses gagal.
+Setiap nilai string di halaman ini dan di [Memecahkan masalah Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting) (tipe komponen, `reach`, field pemindaian, `source` marketplace, kode error) dapat memperoleh nilai baru kapan saja. Perlakukan nilai yang tidak Anda kenali seperti string tak dikenal lainnya, alih-alih membuat proses gagal.
 
 ## Pembatasan laju
 
-Permintaan baca (setiap endpoint `GET` di halaman ini) berbagi batas **300 permintaan per menit** untuk setiap organisasi. Permintaan tulis (membuat plugin atau versi, mengubah versi yang disajikan, menghapus, mengatur atau menghapus pengaturan instalasi, dan memperbarui marketplace) berbagi batas **60 permintaan per menit** untuk setiap organisasi. Validasi marketplace (endpoint mana pun) dihitung sebagai operasi baca, dan validasi juga dibatasi hingga 10 per menit untuk setiap organisasi, dihitung secara gabungan untuk kedua endpoint; kedua batas diperiksa sebelum body permintaan dibaca. Batas-batas ini dihitung di seluruh kunci organisasi Anda dan terpisah dari batas Admin API lainnya milik organisasi Anda. Operasi baca yang meneruskan `organization_id` dihitung terhadap batas organisasi tempat kunci tersebut dibuat, atau terhadap batas organisasi induk jika kunci tidak memiliki organisasi sendiri. Permintaan yang melebihi batas mengembalikan **429 Too Many Requests** dengan header `retry-after`. Respons menyertakan header `anthropic-ratelimit-requests-*` untuk batas yang berlaku (pada validasi marketplace, batas 10 per menitnya; pada `429`, batas mana pun yang menolak permintaan tersebut).
+Batas-batas berikut berlaku untuk setiap organisasi:
+
+| Permintaan | Batas |
+| ----- | ----- |
+| Baca: setiap endpoint `GET` di halaman ini dan validasi marketplace | **300 permintaan per menit** |
+| Tulis: membuat plugin atau versi, mengubah versi yang disajikan, menghapus, mengatur atau menghapus pengaturan instalasi, dan memperbarui marketplace | **60 permintaan per menit** |
+| Validasi marketplace, dihitung secara gabungan untuk kedua endpoint | 10 permintaan per menit, sebagai tambahan dari batas untuk operasi baca. Kedua batas diperiksa sebelum body permintaan dibaca. |
+
+Batas-batas ini dihitung di seluruh kunci organisasi Anda dan terpisah dari batas Admin API lainnya milik organisasi Anda. Operasi baca yang meneruskan `organization_id` dihitung terhadap batas organisasi tempat kunci tersebut dibuat. Jika kunci tidak memiliki organisasi sendiri, operasi baca dihitung terhadap batas organisasi induk.
+
+Permintaan yang melebihi batas mengembalikan **429 Too Many Requests** dengan header `retry-after`, yang memberikan jumlah detik untuk menunggu. Respons menyertakan header `anthropic-ratelimit-requests-*` untuk batas yang berlaku (pada validasi marketplace, batas 10 per menitnya; pada `429`, batas mana pun yang menolak permintaan tersebut).
 
 Unggahan, perubahan versi yang disajikan, atau validasi juga dapat mengembalikan `429` dengan `retry-after` ketika layanan untuk sementara tidak memiliki kapasitas untuk permintaan lain, dan unggahan mengembalikan `429` ketika organisasi Anda telah melampaui laju pemindaian kontennya. Tangani semua kasus ini dengan cara yang sama: tunggu sesuai `retry-after`, lalu coba lagi. Terpisah dari batas-batas ini, kirim penulisan pengaturan instalasi untuk plugin yang sama satu per satu: ketika beberapa tiba bersamaan, sebagian dapat dijawab dengan `503` dan `x-should-retry: true`, dan permintaan tersebut aman untuk dikirim lagi setelah satu atau dua detik (lihat [Menetapkan pengaturan instalasi](https://platform.claude.com/docs/id/manage-claude/plugins-api#set-an-installation-setting)).
 
@@ -3346,7 +3472,13 @@ Respons error mengikuti bentuk standar yang didokumentasikan dalam [Error Claude
 | 413 | Body permintaan melebihi batas ukuran: 200 MB untuk unggahan, 32 MB untuk validasi marketplace. |
 | 429 | “Rate limit” (batas laju) terlampaui. Lihat [Pembatasan laju](https://platform.claude.com/docs/id/manage-claude/plugins-api#rate-limiting). |
 | 500 | Error internal. |
-| 503 | Sementara. Juga dikembalikan ketika beberapa penulisan pengaturan instalasi untuk satu plugin tiba pada saat yang sama; kirimkan penulisan tersebut satu per satu. Coba lagi dengan backoff, kecuali `registration_pending` (lihat tabel berikut). |
+| 503 | Biasanya kegagalan sementara. Coba lagi dengan backoff, hingga batas yang Anda tentukan sendiri, jika permintaan aman untuk diulang (lihat daftar setelah tabel ini). Untuk penulisan pengaturan instalasi, lihat [Menetapkan pengaturan instalasi](https://platform.claude.com/docs/id/manage-claude/plugins-api#set-an-installation-setting). |
+
+Setelah `500`, `503`, atau respons yang hilang, apa yang dapat Anda ulangi bergantung pada permintaannya:
+
+* **Unggahan:** Unggahan tersebut mungkin sudah disimpan. Baca [Jika unggahan gagal](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#retrying-uploads) sebelum Anda mengirimkannya lagi.
+* **Membaca, memvalidasi, mengubah versi yang disajikan, atau menetapkan pengaturan instalasi atau default marketplace:** Aman untuk diulang.
+* **Menghapus plugin atau menghapus pengaturan instalasi:** Pengulangan mengembalikan `404` jika permintaan pertama berhasil. Perlakukan hal itu sebagai keberhasilan jika ID dalam permintaan sudah benar.
 
 Ketika satu status memiliki beberapa penyebab yang perlu Anda tangani secara berbeda, error juga menyertakan `error.details.error_code`, serta `error.details.plugin_id` atau `error.details.plugin_version_id` ketika penyebabnya melibatkan salah satunya:
 
@@ -3369,24 +3501,18 @@ Ketika satu status memiliki beberapa penyebab yang perlu Anda tangani secara ber
 | ----- | ----- | ----- |
 | `plugin_name_taken` | 409 | Marketplace sudah memegang nama ini. `details.plugin_id` adalah plugin yang memegang nama tersebut, dan mungkin orang lain yang membuatnya. Untuk mengetahui siapa, [dapatkan plugin tersebut](https://platform.claude.com/docs/id/manage-claude/plugins-api#get-a-plugin) dan baca `created_by`-nya, yang bernilai `null` ketika tidak ada pembuat yang tercatat. Unggah versi ke plugin tersebut hanya jika itu adalah plugin yang ingin Anda perbarui. Jika tidak, atau ketika `plugin_id` tidak ada, unggah dengan nama lain. |
 | `skill_name_taken` | 409 | Plugin berada di marketplace pustaka dan salah satu skill-nya memiliki nama yang sama dengan skill organisasi. `details.skill_name` menyebutkan namanya. Coba lagi dengan unggahan atau versi yang tidak memiliki skill dengan nama tersebut. Anda juga dapat menghapus skill organisasi di claude.ai. |
-| `registration_pending` | 503 | File telah disimpan, tetapi skill plugin belum dapat disediakan untuk anggota. Lihat [Mencoba ulang unggahan](https://platform.claude.com/docs/id/manage-claude/plugins-api#retrying-uploads). |
+| `registration_pending` | 503 | File telah disimpan, tetapi skill plugin belum dapat disediakan untuk anggota. Lihat [Jika unggahan mengembalikan `registration_pending`](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#run-the-registration-again). |
 | `scan_pending` | 409 | `content_scan` versi tersebut bernilai `processing`. Coba lagi setelah pemindaian selesai. |
-| `scan_failed` | 400 | `content_scan` versi tersebut bernilai `fail`, `unknown`, atau `errored`, sehingga tidak dapat disajikan. Pilih versi lain. |
+| `scan_failed` | 400 | Pemindaian versi tersebut memblokirnya, sehingga versi tersebut tidak dapat disajikan (lihat [Pemindaian konten](https://platform.claude.com/docs/id/manage-claude/plugins-api#content-scanning)). Pilih versi lain atau lihat [Jika pemindaian memblokir suatu versi](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting#if-the-scan-blocks-a-version). |
 | `cmek_key_disabled`, `cmek_key_network_blocked` | 400 | Kunci enkripsi yang dikelola pelanggan milik organisasi Anda tidak tersedia. Lihat [Kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/plugins-api#customer-managed-encryption-keys). |
+| `sandbox_egress_restricted` | 403 | Permintaan berasal dari sandbox tempat Claude menjalankan kode, dan sandbox tersebut memiliki akses jaringan yang dibatasi. Kirim permintaan dari luar sandbox. |
 | `unsupported_charset` | 400 | Pada unggahan atau `validate_archive`, header `Content-Type` permintaan menyebutkan charset selain UTF-8, ISO-8859-1, atau US-ASCII. Kirim permintaan tanpa charset, atau dengan salah satu dari charset tersebut. |
 
 Kode baru dapat ditambahkan. Perlakukan kode yang tidak Anda kenali sebagaimana Anda memperlakukan statusnya.
 
-### Mencoba ulang unggahan
+## Pemecahan masalah
 
-Tidak ada endpoint yang menerima `Idempotency-Key`. Mengubah versi yang disajikan, menetapkan pengaturan instalasi, dan menetapkan default marketplace aman untuk diulang. Penghapusan yang diulang, atau penghapusan pengaturan instalasi yang diulang, mengembalikan `404`.
-
-Unggahan yang mengembalikan error tidak menyimpan apa pun, dengan satu pengecualian: `503` dengan `error_code: "registration_pending"`. Setelah menyimpan file unggahan, server mendaftarkan skill versi baru ke claude.ai, yang membuat skill tersebut dapat digunakan oleh anggota; `registration_pending` berarti file telah disimpan tetapi langkah terakhir tersebut tidak selesai. Mengunggah ulang file yang sama akan menyelesaikannya (dan menyimpan satu versi lagi yang identik):
-
-* Pada `POST /v1/organizations/plugins`, plugin *telah* dibuat, dan respons menyertakan `x-should-retry: false`: jangan kirim ulang permintaan pembuatan (pengiriman ulang mengembalikan `409 plugin_name_taken`); sebagai gantinya, unggah file yang sama sebagai versi dari `details.plugin_id`.
-* Pada `POST /v1/organizations/plugins/{plugin_id}/versions`, versi *telah* disimpan (`details.plugin_version_id`); kirim ulang permintaan yang sama ketika respons menyertakan `x-should-retry: true`, dan jangan lakukan ketika respons menyertakan `false`.
-
-Jika respons pembuatan hilang, kirim permintaan pembuatan lagi. `409 plugin_name_taken` berarti percobaan pertama telah menyimpan plugin atau nama tersebut memang sudah dipakai. Plugin di `details.plugin_id` dibuat oleh permintaan pembuatan Anda yang hilang hanya jika `created_by`-nya adalah `api_actor` dengan `api_key_id` milik kunci Anda. Periksa hal itu sebelum Anda mengunggah ke plugin tersebut (lihat `plugin_name_taken` di tabel sebelumnya). Mencoba ulang pembuatan versi yang responsnya hilang akan menyimpan versi kedua yang identik. Untuk menghindarinya, catat `latest_version_id` plugin sebelum setiap unggahan; jika respons hilang, baca plugin tersebut dan coba lagi hanya jika `latest_version_id` tidak berubah.
+Jika pemindaian konten memblokir suatu versi atau unggahan gagal, lihat [Memecahkan masalah Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api/troubleshooting).
 
 ## Event Activity Feed
 
@@ -3403,22 +3529,24 @@ Penulisan melalui API ini dicatat di Activity Feed Compliance API organisasi And
 | `marketplace_created` | Unggahan pertama membuat marketplace pustaka. |
 | `marketplace_updated` | Pengaturan instalasi default marketplace berubah, atau administrator atau pemilik memulai sinkronisasi di claude.ai. |
 | `marketplace_deleted` | Marketplace dihapus di claude.ai bersama dengan plugin-pluginnya (tanpa event per plugin). |
-| `claude_plugin_archive_accessed` | Arsip plugin milik anggota diunduh. |
-| `claude_plugin_security_scan_completed` | Pemindaian konten selesai. |
+| `claude_plugin_archive_accessed` | Arsip plugin milik anggota diunduh. Pencatatan tidak dijamin (lihat [Mengunduh file versi](https://platform.claude.com/docs/id/manage-claude/plugins-api#download-a-versions-files)). Tidak ada operasi baca lain melalui API ini yang dicatat. |
+| `claude_plugin_security_scan_completed` | Pemindaian konten berakhir dengan `status: completed`, apa pun `assessment`-nya. Pemindaian yang berakhir `errored` tidak memancarkan event. |
 
 ID plugin, versi, dan marketplace dalam event ini adalah ID yang sama dengan yang dikembalikan oleh API ini. Event juga dapat menyebutkan marketplace yang tidak dicantumkan oleh API ini, seperti marketplace berisi plugin yang dipublikasikan Anthropic. `plugin_installation_preference_updated` mengidentifikasi plugin berdasarkan `name` dan `marketplace_id`-nya, bukan `id`-nya. Dalam `claude_plugin_security_scan_completed`, `plugin_version` bukan ID versi, dan tidak ada field dari [versi plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#plugin-versions) yang sesuai dengannya.
 
-Mengubah pengaturan instalasi default marketplace mencatat satu event `marketplace_updated`. Perubahan ini tidak mencatat event per plugin, meskipun nilai tingkat organisasi setiap plugin yang mewarisi default tersebut berubah. Pembacaan tidak dicatat, kecuali unduhan arsip plugin milik anggota.
+Mengubah pengaturan instalasi default marketplace mencatat satu event `marketplace_updated`. Perubahan ini tidak mencatat event per plugin, meskipun nilai tingkat organisasi setiap plugin yang mewarisi default tersebut berubah.
 
 Pembagian yang diberikan atau ditarik di claude.ai muncul di feed sebagai event `role_assignment_granted` dan `role_assignment_revoked`. API ini tidak melaporkan penghapusan: plugin yang dihapus tidak muncul di daftar berikutnya. Plugin yang dihapus melalui sinkronisasi Git, melalui penghapusan marketplace-nya (satu event `marketplace_deleted`), atau melalui penghapusan akun anggota atau organisasi tidak memancarkan event per plugin, jadi tampilkan ulang daftar inventaris lengkap secara berkala untuk mendeteksi penghapusan.
 
 ## Kunci enkripsi yang dikelola pelanggan
 
-Jika organisasi Anda menggunakan [kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek), `description`, `release_notes`, `components`, dan file suatu versi dienkripsi dengan kunci tersebut. Selama kunci tidak tersedia:
+Jika organisasi Anda menggunakan [kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek), file suatu versi dan lima field-nya dienkripsi dengan kunci tersebut: `display_name`, `description`, `manifest_version`, `release_notes`, dan `components`. Selama kunci tidak tersedia, hal-hal berikut berlaku:
 
-* Pembacaan dan daftar tetap berhasil, dengan `description`, `release_notes`, dan `components` dikembalikan sebagai `null`.
+* Pembacaan dan daftar biasanya tetap berhasil, dengan kelima field tersebut dikembalikan sebagai `null`. Field lainnya dikembalikan seperti biasa.
+* Nilai `null` tersebut dapat muncul pada setiap plugin dan versi dalam respons, sehingga `null` di sana tidak menunjukkan bahwa tidak ada nilai yang dideklarasikan.
 * Unduhan arsip, pembuatan, pembuatan versi, dan perubahan versi yang disajikan mengembalikan `400` dengan `cmek_key_disabled` atau `cmek_key_network_blocked`.
-* Menghapus plugin di marketplace pustaka mengembalikan `400 cmek_key_disabled` dan tidak menghapus apa pun, karena skill-nya harus terlebih dahulu ditarik dari claude.ai dan hal itu memerlukan kunci tersebut. Penghapusan lainnya, pengaturan instalasi, dan default marketplace berfungsi seperti biasa.
+* Menghapus plugin di marketplace pustaka dapat mengembalikan `400 cmek_key_disabled`. Plugin tersebut kemudian tidak dihapus, karena skill-nya harus terlebih dahulu ditarik dari claude.ai dan hal itu memerlukan kunci tersebut. Pengaturan instalasi berfungsi seperti biasa.
+* Permintaan mana pun di atas juga dapat mengembalikan `503` (lihat [Respons error](https://platform.claude.com/docs/id/manage-claude/plugins-api#error-responses)).
 
 Memulihkan kunci akan menghilangkan semua kondisi ini.
 
@@ -3434,7 +3562,7 @@ Memulihkan kunci akan menghilangkan semua kondisi ini.
   </Card>
 
   <Card title="Activity Feed Compliance API" href="https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed">
-    Tempat penulisan plugin dan unduhan arsip anggota dicatat.
+    Tempat mengkueri event yang dipancarkan API ini.
   </Card>
 
   <Card title="API Analitik" href="https://platform.claude.com/docs/id/manage-claude/analytics-api">

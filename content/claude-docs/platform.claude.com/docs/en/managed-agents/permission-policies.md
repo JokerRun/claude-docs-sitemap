@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/permission-policies
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 3080283bee591a64aa5ccc97d398552881055415ad5b5af4c12a18a5ee503018
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 88af0565dbc599b731d5cfef91a3dedf53aaea4fa228d22cbe568c46c1b3f54e
 ---
 
 ---
@@ -245,7 +245,7 @@ When creating an agent, you can apply a policy to every tool in `agent_toolset_2
       {
         agent_toolset_20260401 = {
           default_config = {
-            permission_policy = "always_ask"
+            permission_policy = { always_ask = {} }
           }
         }
       },
@@ -504,7 +504,7 @@ This example connects a GitHub MCP server and allows its tools to run without co
         mcp_toolset = {
           mcp_server_name = "github"
           default_config = {
-            permission_policy = "always_allow"
+            permission_policy = { always_allow = {} }
           }
         }
       },
@@ -712,10 +712,10 @@ Use the `configs` (csharp, go: `Configs`) array to override the default for indi
       {
         agent_toolset_20260401 = {
           default_config = {
-            permission_policy = "always_allow"
+            permission_policy = { always_allow = {} }
           }
           configs = [
-            { bash = { permission_policy = "always_ask" } },
+            { bash = { permission_policy = { always_ask = {} } } },
           ]
         }
       },
@@ -1064,10 +1064,10 @@ The following example sets `auto` as the default for the agent toolset and for t
       {
         agent_toolset_20260401 = {
           default_config = {
-            permission_policy = "auto"
+            permission_policy = { auto = {} }
           }
           configs = [
-            { bash = { permission_policy = "always_ask" } },
+            { bash = { permission_policy = { always_ask = {} } } },
           ]
         }
       },
@@ -1075,7 +1075,7 @@ The following example sets `auto` as the default for the agent toolset and for t
         mcp_toolset = {
           mcp_server_name = "github"
           default_config = {
-            permission_policy = "auto"
+            permission_policy = { auto = {} }
           }
         }
       },

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-helm
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 044e471af7ae9b3fdf255cf68cd6acc0e3026f7f4f9d7140adb12114e9c94dbc
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 61ff35613d156ea64c20fb46a5c713b1a8d9ab724fdf33c631451ea9abe32ded
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Instal tunnel stack pada klaster Kubernetes menggunakan Helm chart 
 ---
 
 <Note>
-  MCP tunnels (terowongan MCP) sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
+  Tunnel MCP sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
 </Note>
 
 Helm chart Anthropic menginstal [tunnel stack](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) sebagai satu Deployment dan melampirkannya ke tunnel Anda: tunnel yang dibuat untuk Anda oleh setup hook chart, atau tunnel yang sudah ada yang Anda buat di [Claude Console](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console#create-a-tunnel).

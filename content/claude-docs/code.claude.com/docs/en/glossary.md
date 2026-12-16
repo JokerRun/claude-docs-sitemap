@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/glossary
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 64990da25472795c14ad6f8bf24b8a7754245715fcd8825192e8269670569ea9
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: b120a7b6542c7327368eea798f91b3dc7513051d79dbc25db0d28edebf449f32
 ---
 
 ---
@@ -81,7 +81,7 @@ Learn more: [Auto memory](https://code.claude.com/docs/en/memory.md#auto-memory)
 
 ### Auto mode
 
-A [permission mode](#permission-mode) where a separate classifier model reviews actions instead of you, so Claude Code runs most of them without asking you. Claude Code still asks you before actions your explicit ask rules match. The classifier blocks scope escalation, untrusted infrastructure, and [prompt injection](#prompt-injection).
+A [permission mode](#permission-mode) where a classifier model reviews actions instead of you, so Claude Code runs most of them without asking you. Claude Code still asks you before actions your explicit ask rules match. The classifier looks for scope escalation, untrusted infrastructure, and [prompt injection](#prompt-injection), and blocks the actions it judges risky.
 
 * **Claude Code v2.1.283 or later**: auto mode is the [built-in starting permission mode](https://code.claude.com/docs/en/permission-modes.md#which-mode-a-session-starts-in) for interactive terminal and VS Code sessions
 * **Earlier versions**: auto mode is the built-in starting permission mode only on Pro, Max, Ultra, and Team plans
@@ -306,7 +306,7 @@ Learn more: [Configure permissions](https://code.claude.com/docs/en/permissions.
 
 ### Plan mode
 
-A [permission mode](#permission-mode) where Claude researches and proposes changes. It can read, search, and run exploration commands, then presents a plan for approval before starting the work. Enter plan mode with `/plan` or by pressing `Shift+Tab`.
+A [permission mode](#permission-mode) where Claude researches and proposes changes. It can read, search, and run exploration commands, then presents a plan for approval before starting the work.
 
 Learn more: [Analyze before you edit with plan mode](https://code.claude.com/docs/en/permission-modes.md#analyze-before-you-edit-with-plan-mode)
 

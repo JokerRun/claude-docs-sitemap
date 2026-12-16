@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/plugins-api
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: e57d4dbbf086e28a9367ab589abb4b53a98e422f52e31204b49e2bdc86d5612b
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 0a1575bca5333d866e855152dd905722a9699b6e8995e639553705e52c49e74c
 ---
 
 ---
@@ -3454,7 +3454,7 @@ An upload, a served-version change, or a validation can also return `429` with `
 
 ## Pagination
 
-List endpoints use an **opaque cursor**. The first request returns up to `limit` rows plus a `next_page` cursor. Pass the cursor unchanged as the `page` parameter on the next request, and repeat until `next_page` is `null`. Treat the cursor string as opaque: don’t parse, modify, or construct it yourself. [List plugins](https://platform.claude.com/docs/en/manage-claude/plugins-api#list-plugins) might return a page with fewer than `limit` rows or with no rows while `next_page` is still set. A short or empty page is therefore not always the last one. The list iterators in the Python, TypeScript, C#, Go, Java, and Ruby SDKs allow for this. The CLI also allows for this, except with `--format raw`. Both request the next page while `next_page` is set. In PHP and cURL, request each page yourself and pass its `next_page` as `page`.
+List endpoints use an **opaque cursor**. The first request returns up to `limit` rows plus a `next_page` cursor. Pass the cursor unchanged as the `page` parameter on the next request, and repeat until `next_page` is `null`. Treat the cursor string as opaque: don’t parse, modify, or construct it yourself. [List plugins](https://platform.claude.com/docs/en/manage-claude/plugins-api#list-plugins) might return a page with fewer than `limit` rows or with no rows while `next_page` is still set. A short or empty page is therefore not always the last one. In every SDK except PHP, the list iterators allow for this. The CLI also allows for this, except with `--format raw`. Both request the next page while `next_page` is set. In PHP and cURL, request each page yourself and pass its `next_page` as `page`.
 
 `limit` defaults to 20 and has a minimum of 1. The maximum is 100 for plugins, installation settings, and shares, and 1,000 for versions and marketplaces. Every list is ordered newest first.
 

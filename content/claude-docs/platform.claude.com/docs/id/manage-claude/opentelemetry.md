@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry
-fetched_at: 2026-12-13T02:16:31.977630Z
-sha256: 74516714df1f7de0e4a1419689ba9db7b482ac8f8355271814860b06847aad90
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 1f4fbc741d4133557b911b0580cfdb41be90c836d4657ff33ef6f30b2a4a463e
 ---
 
 ---
@@ -38,6 +38,7 @@ featureMetadata:
     Amazon Bedrock: beta
     Amazon Bedrock (bedrock-runtime): beta
     Claude Platform on AWS: beta
+    Claude Models on Google Cloud (Anthropic managed): beta
     Claude Models on Google Cloud (Google managed): beta
     Microsoft Foundry: beta
 ---
@@ -83,26 +84,32 @@ Siapkan tracing OpenTelemetry dengan Claude API dan Anthropic SDK
 | Yang Anda dapatkan | Penelusuran SDK | Penelusuran API | Keduanya bersama |
 | ----- | ----- | ----- | ----- |
 | Permintaan [Messages API](https://platform.claude.com/docs/id/api/messages/create) | ✅ | ✅ | ✅ |
+| Permintaan [Message Batches API](https://platform.claude.com/docs/id/build-with-claude/batch-processing#message-batches-api) | ✅ | ✅ | ✅ |
 | Permintaan [Sessions API](https://platform.claude.com/docs/id/managed-agents/sessions) | ✅ | ✅ | ✅ |
 | Penggunaan token (lihat [Penghitungan token](https://platform.claude.com/docs/id/manage-claude/opentelemetry#count-tokens)) | ✅ | ✅ | ✅ |
 | Setiap eksekusi model dalam sebuah permintaan | — | ✅ | ✅ |
 | Giliran [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | — | ✅ | ✅ |
 | [Alat server](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools), dijalankan oleh API | — | ✅ | ✅ |
+| Alat [konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector), dijalankan oleh API | — | ✅ | ✅ |
 | Alat klien, dijalankan oleh [tool runner](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner) | ✅ | — | ✅ |
 | Alat dalam [sandbox self-hosted](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk#trace-a-self-hosted-sandbox) | ✅ | — | ✅ |
-| Permintaan API lainnya, seperti mengunggah file | ✅ | — | ✅ |
+| Permintaan lainnya dari SDK, seperti mengunggah file | ✅ | — | ✅ |
 | Penyiapan | [Penyiapan SDK dalam kode](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk) | [Console atau Admin API](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api) | Keduanya |
 | Izin yang diperlukan | Tidak ada | [Admin](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#what-you-need) | [Admin](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#what-you-need) |
-| Cakupan | Klien yang menggunakan SDK | Klien apa pun | Klien apa pun |
-| Dukungan platform cloud | Lihat [Ketersediaan penelusuran SDK](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk#feature-availability) | Claude API<br />Claude Platform on AWS | Claude API<br />Claude Platform on AWS |
+| Cakupan | Klien yang menggunakan SDK | Klien apa pun, termasuk [OpenAI SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk) | Klien apa pun, termasuk [OpenAI SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk) |
+| Dukungan platform cloud | Lihat [Ketersediaan penelusuran SDK](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk#feature-availability) | Claude API<br />Claude Platform on AWS<br />Claude Models on Google Cloud (Anthropic managed) | Claude API<br />Claude Platform on AWS<br />Claude Models on Google Cloud (Anthropic managed) |
 
 Untuk Claude Code, Agent SDK, atau Cowork, lihat [pemantauan Claude Code](https://code.claude.com/docs/en/monitoring-usage), [observabilitas Agent SDK](https://code.claude.com/docs/en/agent-sdk/observability), atau [pemantauan aktivitas Cowork](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry).
 
 ## Mengirim trace ke platform mitra
 
-Kirim trace ke platform observabilitas apa pun yang menerima OTLP, termasuk mitra berikut:
+Kirim trace ke platform apa pun yang menerima OpenTelemetry Protocol (OTLP), termasuk mitra berikut:
 
 <CardGroup cols={3}>
+  <Card title="Amazon CloudWatch" image="https://platform.claude.com/docs/images/partner-logos/aws.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/aws-dark.svg" imageHeight={28} href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLP-ClaudePlatformTraces.html">
+    Layanan pemantauan dan observabilitas.
+  </Card>
+
   <Card title="Arize AI" image="https://platform.claude.com/docs/images/partner-logos/arize.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/arize-dark.svg" imageOffsetLeft={2} href="https://arize.com/docs/ax/integrations/platforms/claude-managed-agents/claude-managed-agents-tracing">
     Platform observabilitas dan evaluasi terpadu untuk AI.
   </Card>
@@ -111,7 +118,7 @@ Kirim trace ke platform observabilitas apa pun yang menerima OTLP, termasuk mitr
     Platform observabilitas aktif untuk agen.
   </Card>
 
-  <Card title="Databricks" image="https://platform.claude.com/docs/images/partner-logos/databricks.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/databricks-dark.svg" imageHeight={26} imageOffsetLeft={1} href="https://docs.databricks.com/aws/en/ai-gateway/unified-trace-table">
+  <Card title="Databricks" image="https://platform.claude.com/docs/images/partner-logos/databricks.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/databricks-dark.svg" imageHeight={26} imageOffsetLeft={1} href="https://docs.databricks.com/aws/en/ai-gateway/trace-claude-requests">
     Control plane AI terpadu untuk observabilitas dan evaluasi.
   </Card>
 
@@ -143,6 +150,10 @@ Kirim trace ke platform observabilitas apa pun yang menerima OTLP, termasuk mitr
     Platform rekayasa agen LangSmith.
   </Card>
 
+  <Card title="Mixpanel" image="https://platform.claude.com/docs/images/partner-logos/mixpanel.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/mixpanel-dark.svg" imageHeight={28} href="https://docs.mixpanel.com/docs/agent-intelligence/integrations/claude">
+    Kirim trace OTel Claude ke Mixpanel, yang terhubung dengan pengguna Anda.
+  </Card>
+
   <Card title="New Relic" image="https://platform.claude.com/docs/images/partner-logos/new-relic.svg" imageHeight={27} imageOffsetLeft={1} href="https://docs.newrelic.com/docs/ai-monitoring/opentelemetry-ai-monitoring/#anthropic">
     Platform observabilitas cerdas.
   </Card>
@@ -153,6 +164,10 @@ Kirim trace ke platform observabilitas apa pun yang menerima OTLP, termasuk mitr
 
   <Card title="Pydantic Logfire" image="https://platform.claude.com/docs/images/partner-logos/pydantic.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/pydantic-dark.svg" imageHeight={24} href="https://pydantic.dev/docs/logfire/integrations/llms/claude-platform/">
     Observabilitas AI dan umum siap produksi.
+  </Card>
+
+  <Card title="Raindrop" image="https://platform.claude.com/docs/images/partner-logos/raindrop.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/raindrop-dark.svg" imageHeight={24} href="https://www.raindrop.ai/docs/integrations/claude-opentelemetry/">
+    Pemantauan dan simulasi agen.
   </Card>
 
   <Card title="Sentry" image="https://platform.claude.com/docs/images/partner-logos/sentry.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/sentry-dark.svg" imageHeight={25} href="https://sentry.io/cookbook/trace-claude-platform-with-opentelemetry/">
@@ -181,7 +196,7 @@ Dengan Konten lengkap, Anda juga dapat melihat mengapa suatu proses gagal atau l
   Platform observabilitas Anda menyimpan konten ini di bawah pengaturan akses dan retensinya sendiri, jadi periksa bahwa pengaturan tersebut memenuhi persyaratan organisasi Anda.
 </Info>
 
-Jika organisasi Anda memiliki pembatasan penanganan data HIPAA, FERPA, atau K-12 dengan Anthropic, tujuan hanya mengekspor metadata apa pun mode kontennya. Span SDK tidak terpengaruh.
+Jika organisasi Anda memiliki pembatasan penanganan data HIPAA atau FERPA dengan Anthropic, tujuan hanya mengekspor metadata apa pun mode kontennya. Tujuan juga tidak menyertakan `user.id`, `custom_id` dari permintaan batch, dan kategori penolakan. Span SDK tidak terpengaruh.
 
 Dengan [zero data retention](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention), Anda tetap dapat menggunakan Konten lengkap. Untuk permintaan Messages API, API menyimpan konten yang diekspor hanya di memori hingga konten tersebut dikirimkan ke tujuan. [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) tidak memenuhi syarat untuk zero data retention, dan retensi datanya tetap sama saat Anda menggunakan OpenTelemetry.
 
@@ -259,21 +274,16 @@ Untuk setiap span dan atributnya, lihat [referensi span OpenTelemetry](https://p
 
 ## Penghitungan token
 
-Untuk menghitung setiap token sekali saja, jumlahkan span dari hanya satu sumber untuk setiap permintaan. Ketika permintaan Messages API memiliki span SDK dan span API, jumlahkan span API-nya. Keduanya bernama `anthropic.messages.create`, jadi bedakan berdasarkan jenisnya: span SDK adalah `CLIENT` dan anaknya, span API, adalah `SERVER`.
+Token dari sebuah permintaan dapat berada di beberapa span-nya. Untuk menghitung setiap token sekali saja, jumlahkan `gen_ai.usage.input_tokens` dan `gen_ai.usage.output_tokens` hanya pada span berikut:
 
-Untuk setiap sumber, jumlahkan hanya span berikut, karena beberapa atribut penggunaan berulang di lebih dari satu tingkat span API:
+* **Span API:** [`anthropic.model_request`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-model-request), [`anthropic.compaction`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-compaction), dan [`anthropic.session.outcome_evaluation`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-session-outcome-evaluation).
+* **Span SDK:** [`anthropic.messages.create`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-messages-create) dengan jenis `CLIENT`, tetapi hanya untuk permintaan yang tidak memiliki span API. Jika API [memadatkan konteks sebuah permintaan](https://platform.claude.com/docs/id/build-with-claude/compaction), tambahkan juga `anthropic.usage.compaction.input_tokens` dan `anthropic.usage.compaction.output_tokens` dari span tersebut.
 
-* **Span SDK:** Jumlahkan span [`anthropic.messages.create`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-messages-create). Jika sebuah permintaan memiliki [compaction](https://platform.claude.com/docs/id/build-with-claude/compaction), tambahkan juga `anthropic.usage.compaction.input_tokens` dan `anthropic.usage.compaction.output_tokens` dari span tersebut, karena atribut `gen_ai.usage.*` tidak mencakup token compaction. Jika [model fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) melayani sebuah permintaan, span-nya hanya memiliki penggunaan dari model yang melayani respons.
-* **Span API dari permintaan Messages API:** Jumlahkan span [`anthropic.messages.create`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-messages-create) atau span [`anthropic.model_request`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-model-request)-nya, bukan keduanya. Jika sebuah permintaan memiliki compaction, tambahkan juga span [`anthropic.compaction`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-compaction)-nya. Jangan tambahkan juga atribut `anthropic.usage.compaction.*` dari span `anthropic.messages.create`, karena atribut tersebut berisi token yang sama.
-* **Span API dari sesi Managed Agents:** Jumlahkan span `anthropic.model_request` dan [`anthropic.session.outcome_evaluation`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-session-outcome-evaluation).
+Token input sudah mencakup token yang dibaca dari dan ditulis ke cache prompt, jadi jangan tambahkan atribut cache. Untuk semua atribut penggunaan, lihat [Penggunaan token](https://platform.claude.com/docs/id/api/opentelemetry/spans#token-usage).
 
 Span dapat tiba lebih dari sekali, misalnya ketika pengiriman dicoba ulang. Jika platform observabilitas Anda tidak menghapus duplikat, hitung setiap span sekali berdasarkan trace ID dan span ID-nya.
 
-`gen_ai.usage.input_tokens` sudah mencakup token yang dibaca dari dan ditulis ke cache prompt, jadi jangan tambahkan atribut cache ke dalamnya. Untuk semua atribut penggunaan, lihat [Penggunaan token](https://platform.claude.com/docs/id/api/opentelemetry/spans#token-usage).
-
-<Note>
-  Span yang diekspor tidak dijamin merupakan catatan lengkap penggunaan API Anda. Pengirimannya bersifat [upaya terbaik](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#delivery-and-health), sehingga sebuah span dapat hilang. Pemanggil juga dapat mengecualikan span dari sebuah permintaan dengan menonaktifkan flag sampled di [header `traceparent`](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#connect-api-spans-to-your-own-traces) permintaan tersebut. Untuk melacak penggunaan setiap kunci API, misalnya untuk mendeteksi kunci yang bocor, gunakan [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) dan kelompokkan berdasarkan `api_key_id`. API ini juga menghitung penggunaan permintaan tanpa span. Penggunaan biasanya muncul di sana dalam 4 jam (lihat [Kesegaran data](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#data-freshness)).
-</Note>
+Jangan mengandalkan span sebagai catatan lengkap penggunaan API Anda. Pengirimannya bersifat [upaya terbaik](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#delivery-and-health), dan pemanggil dapat mengecualikan span dari sebuah permintaan dengan menonaktifkan flag sampled di [header `traceparent`](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#connect-api-spans-to-your-own-traces) permintaan tersebut. [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) juga menghitung permintaan tanpa span, biasanya [dalam 4 jam](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#data-freshness). Untuk melacak penggunaan setiap kunci API pengembang di sana, misalnya untuk mendeteksi kunci yang bocor, kelompokkan berdasarkan `api_key_id`.
 
 ## Ketersediaan
 
@@ -287,7 +297,7 @@ OpenTelemetry dalam versi beta di semua model.
 
 | Status | Platform cloud | Model |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| Beta | Semua platform yang didukung | [Semua model](https://platform.claude.com/docs/id/models/overview) |
 
 #### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
 
@@ -295,4 +305,4 @@ OpenTelemetry dalam versi beta di semua model.
 
 | Status | Platform cloud | Model |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [Semua model](https://platform.claude.com/docs/id/models/overview) |

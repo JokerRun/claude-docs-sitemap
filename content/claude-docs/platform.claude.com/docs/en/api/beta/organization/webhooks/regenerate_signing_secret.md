@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/webhooks/regenerate_signing_secret
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: f344d2de0787c0de78f20369815cc415ac00605be26343c08f2688ed275b4be1
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 6fcee42f4baffba23a60002ebd2c642ad309cb9c4431c1e97fcd77574ca71809
 ---
 
 ---
@@ -214,6 +214,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/organizations/webhooks/$WEBHOOK_ENDPOINT_ID/regenerate_signing_secret \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: webhooks-2026-10-07' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

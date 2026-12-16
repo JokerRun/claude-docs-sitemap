@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/plugin_marketplaces/retrieve
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 04d0efdb65c647e7e609ee65f333955a02112cdd0c0a87c71264fd67d481a7b4
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 70c7811420ece3cba38c9a624c4b662ae9cb3aab4d13d7429ada04ca13d12da0
 ---
 
 ---
@@ -17,6 +17,8 @@ url: https://platform.claude.com/docs/en/api/organization/plugin_marketplaces/re
 Retrieve a plugin marketplace by ID.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/archive
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: f912cf11d9f3aee2b549ac18abd83f864d59bb5d4ede1e5372307fbdae67caf7
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 96b7bac126f600dd862648403d680d20ecc89c7b112755118724cc8ff987a5f7
 ---
 
 ---
@@ -249,6 +249,7 @@ Archive a Memory Store
 ```bash
 curl https://api.anthropic.com/v1/memory_stores/$MEMORY_STORE_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: agent-memory-2026-07-22' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: d03471a25f812e27658573c14dbabd92805c9ddb6026b470ee0b3c1fde58a64d
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: cbc91c4177201800936a95f7dfb2facf8d45c6338a7c8a7dbfc25072cb2caaa7
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Nama kanonis untuk bagian-bagian deployment tunnel MCP, dua mode pe
 ---
 
 <Note>
-  MCP tunnels (terowongan MCP) sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
+  Tunnel MCP sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
 </Note>
 
 Halaman ini mendefinisikan istilah yang digunakan di seluruh dokumentasi [Tunnel MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/overview). Beberapa komponen muncul dengan nama yang berbeda dalam file konfigurasi, image container, dan teks prosa; tabel-tabel berikut memberikan satu nama kanonis untuk masing-masing komponen dan mencantumkan alias yang mungkin Anda temui.

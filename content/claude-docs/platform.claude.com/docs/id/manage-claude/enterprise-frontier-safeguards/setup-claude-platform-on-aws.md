@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: b84eeefab52989b740509456650232f54a0a8320233dc590f0ff8015bdfc1674
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 2576319b02a689d4c2f79348ed3a28ec222ee200ac2649467d38bfe8238f9cdb
 ---
 
 ---
@@ -103,6 +103,8 @@ Menerima ketentuan juga memungkinkan Admin organisasi untuk menonaktifkan Anthro
 
 Hanya organisasi yang memenuhi syarat yang dapat memperoleh Enterprise Frontier Safeguards. Untuk meminta akses, hubungi tim akun Anthropic Anda. Jika Anda tidak memiliki tim akun, lengkapi [formulir permintaan Enterprise Frontier Safeguards](https://claude.com/form/enterprise-frontier-safeguards). EFS saat ini hanya tersedia untuk penggunaan internal organisasi Anda. Jika organisasi Anda mengaktifkan [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness), organisasi tersebut tidak dapat memperoleh EFS. Anda tidak dapat menggabungkan EFS dengan beberapa program akses Anthropic, jadi beri tahu tim akun Anthropic Anda program mana yang digunakan oleh organisasi-organisasi Anda.
 
+Anda dapat menggabungkan EFS dengan [Cyber Verification Program](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/cyber-verification-program).
+
 Menerima ketentuan mengubah lebih dari sekadar workspace yang Anda rencanakan untuk digunakan. Bacalah perubahan utama berikut sebelum Anda menerima:
 
 <AccordionGroup>
@@ -129,7 +131,11 @@ Menerima ketentuan mengubah lebih dari sekadar workspace yang Anda rencanakan un
 
 ### Terima ketentuan
 
+Anda mendapatkan akses hanya setelah Anda menerima ketentuan dan Anthropic memiliki catatan bahwa organisasi Anda tidak memproses PHI. Catatan tersebut [membuat kesiapan HIPAA tidak dapat diaktifkan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#phi) untuk organisasi Anda.
+
 Untuk menerima ketentuan, buka halaman [Programs](https://platform.claude.com/settings/programs) di Claude Console dan klik **Accept terms** pada kartu **Enterprise Frontier Safeguards**. Jika Anda tidak melihat **Accept terms** di sana, klik **Open Verification Portal** di halaman yang sama, lalu klik **Accept terms** di Verification Portal.
+
+Jika portal menanyakan tentang PHI, ikuti petunjuknya. Jika tidak, mintalah tim akun Anthropic Anda untuk menambahkan catatan tersebut.
 
 Mintalah akses kepada tim akun Anthropic Anda jika Anda tidak dapat membuka Verification Portal atau juga tidak melihat **Accept terms** di sana. Jika Anda tidak memiliki tim akun, lengkapi [formulir permintaan Enterprise Frontier Safeguards](https://claude.com/form/enterprise-frontier-safeguards).
 

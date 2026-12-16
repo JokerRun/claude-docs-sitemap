@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 9d5f13706c5da2c56d9b5f59ab9daf38ad10666bb8f6ffcac1654018cda691a7
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: dd4a92dd53f2606e69ccaab86068d4c349c1a1db5dd27d8104782997c35400cd
 ---
 
 ---
@@ -209,7 +209,7 @@ The response holds the profile’s `id`, such as `uprof_01HV9Z`.
 
 ### Send the customer to approve
 
-Add a [Link your Claude organization button](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-button) to your product, where your customers manage billing or integrations. Its HTML, colors, and logo are ready to copy.
+Add a [Link your Claude organization button](https://platform.claude.com/docs/en/manage-claude/oauth-apps/buttons#linked-billing) to your product, where your customers manage billing or integrations. Its HTML, colors, and logo are ready to copy.
 
 The approval page offers only the organizations of the signed-in Claude account, and the organization that the customer selects pays. For what to show beside the button, see [What to tell your customers](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#what-to-tell-your-customers).
 

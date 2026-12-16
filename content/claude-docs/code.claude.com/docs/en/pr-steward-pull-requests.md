@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/pr-steward-pull-requests
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 8d2c50037ba63c36852e2a088c93c72298c561bd37e80c1e1ed278f1b7451b47
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: ac43d21e040fef441d1c72c82763e44ee2d08b0bf6b900c9d9a42a715c5dcf87
 ---
 
 ---
@@ -156,7 +156,9 @@ While the **Failing CI and merge conflicts** toggle is on, you can also say when
 
 ### Save PR Steward instructions for every pull request you open
 
-To give PR Steward the same instructions on every pull request that you open, go to [**PR Steward**](https://claude.ai/settings/claude-code#pr-steward) in **Settings > Code** on claude.ai. Under **Instructions for Steward**, enter up to 1,000 characters.
+To give PR Steward the same instructions on every pull request that you open, go to [**PR Steward**](https://claude.ai/settings/claude-code#pr-steward) in **Settings > Code** on claude.ai.
+
+Click **Edit** next to the **Instructions for Steward** setting, enter up to 1,000 characters, and click **Save changes**.
 
 These instructions ask PR Steward to keep commits small and let you answer reviewers:
 

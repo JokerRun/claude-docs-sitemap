@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces/list
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: e797b1b8b475e8b663610731e0d81fdbe1195d9859767294bd47cae0e99ba954
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: a36f0f71815c1f646cdb42f1072c3feff9fccff516b7754b8b6ee14b93a08b08
 ---
 
 ---
@@ -23,6 +23,8 @@ organization-owned `manual` marketplace that uploads go to when no marketplace i
 named, is created the first time something is put in it and is listed from then on.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 

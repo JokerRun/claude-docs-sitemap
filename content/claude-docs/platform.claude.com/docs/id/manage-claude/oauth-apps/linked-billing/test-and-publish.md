@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 6cb8c199bcde949a3e54aec0374f9bbd723023f6723d28920369f234f7998aab
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 1530e620629636d6edff149b82ea5a8d8dee84371c7e0f1c136694bc407b1b08
 ---
 
 ---
@@ -66,6 +66,8 @@ Hingga aplikasi Anda aktif, pengaturan **Who can link**-nya bertuliskan **Test u
 
 Pengujian menggunakan uang sungguhan: Anthropic menagih organisasi setiap pengguna uji untuk permintaan yang Anda tagihkan kepadanya, sama seperti pelanggan lainnya. Pengguna uji [menautkan organisasi](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer) tempat mereka memiliki peran Admin atau Billing. Hingga aplikasi aktif, organisasi tersebut boleh berupa organisasi yang memiliki aplikasi. Untuk menguji aplikasi sendiri, lihat [apa yang dibutuhkan pelanggan uji](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#before-you-begin).
 
+Untuk menambahkan pengguna uji, ikuti langkah-langkah berikut:
+
 1. Buka aplikasi dari halaman [OAuth apps](https://platform.claude.com/customers/oauth-apps) di Console.
 2. Pada tab **Settings**, temukan daftar **Test users** di bawah **Who can link**.
 3. Masukkan alamat email akun Claude milik pengguna uji dan klik **Add**. Ulangi untuk setiap pengguna uji.
@@ -92,21 +94,38 @@ Selama peninjauan perubahan pada aplikasi yang aktif, hal ini dapat mencakup kon
 
 ## Publikasikan aplikasi
 
-Publikasi dapat meminta Anda menambahkan catatan DNS yang membuktikan bahwa Anda mengendalikan domain aplikasi Anda. Perubahan DNS dapat memerlukan waktu hingga 48 jam untuk berlaku, jadi publikasikan jauh sebelum Anda membutuhkan pelanggan untuk menautkan. Sebelum Anda memublikasikan, periksa hal-hal berikut:
+Proses publikasi dapat meminta Anda untuk menambahkan “DNS record” (catatan DNS) yang membuktikan bahwa Anda mengendalikan domain aplikasi Anda. Perubahan DNS dapat memerlukan waktu hingga 48 jam untuk berlaku, jadi mulailah jauh sebelum Anda membutuhkan aplikasi untuk aktif. Untuk menetapkan halaman beranda dan mendapatkan catatan tersebut lebih awal, gunakan langkah **Prove your domain** di daftar periksa pada halaman aplikasi.
+
+Sebelum Anda memublikasikan, periksa halaman beranda:
+
+* Halaman beranda telah ditetapkan pada langkah tersebut atau di tab **Appearance**.
+* Halaman beranda berada di domain milik Anda sendiri. Domain bersama dari layanan hosting tidak memenuhi syarat.
+* Anda dapat mengubah catatan DNS dari domainnya, kecuali organisasi Anda telah membuktikannya.
+
+Periksa juga hal-hal berikut:
 
 * [Autentikasi klien](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/set-up-your-app#set-up-client-authentication) sudah disiapkan. Anda tidak dapat memublikasikan sampai autentikasi klien disiapkan.
-* Aplikasi memiliki beranda, yang diatur pada tab **Appearance**-nya, di domain milik Anda sendiri. Domain bersama dari layanan hosting tidak memenuhi syarat.
-* Anda dapat mengubah catatan DNS dari domain beranda.
 * Setiap redirect URI berada pada hostname beranda, tanpa awalan `www.`, atau subdomainnya. Untuk pengecualiannya, lihat [Aturan domain](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish#domain-rules).
 
-Untuk memublikasikan aplikasi:
+Saat Anda memublikasikan, kotak dialog mungkin meminta Anda menerima [Linked Billing Beta Terms](https://www.anthropic.com/legal/linked-billing-terms), yang disebutnya sebagai Linked Billing Terms. Untuk memublikasikan aplikasi, ikuti langkah-langkah berikut:
 
-1. Simpan setiap perubahan yang belum disimpan pada tab-tab aplikasi, karena Console tidak mengizinkan Anda memublikasikan sampai Anda melakukannya. Kemudian, klik **Publish app** di halaman aplikasi.
-2. Jika kotak dialog menampilkan **Prove your domain**, tambahkan catatan DNS TXT yang diberikannya, di tempat Anda mengelola DNS untuk domain Anda. Kemudian, klik **Check**. Jika domain tidak bertuliskan **Proven**, lihat [Jika Anda tidak dapat membuktikan domain](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish#if-you-cant-prove-the-domain). Saat bertuliskan **Proven**, klik **Continue**.
-3. Jika kotak dialog menampilkan kotak centang untuk menerima Linked Billing Terms, centang kotak tersebut. Ketentuan tersebut adalah [Linked Billing Beta Terms](https://www.anthropic.com/legal/linked-billing-terms).
-4. Klik **Publish app** di kotak dialog.
+<Steps>
+  <Step title="Mulai pengajuan">
+    Simpan setiap perubahan yang belum disimpan pada tab aplikasi karena Console tidak mengizinkan Anda memublikasikan sampai Anda melakukannya. Kemudian, klik **Submit for review** pada halaman aplikasi.
+  </Step>
 
-Status aplikasi kemudian menjadi **In review**. Selama peninjauan dan setelah hasil **Not approved**, pengguna uji Anda tetap mempertahankan koneksi mereka, dan Anda masih dapat menambahkan serta menghapus pengguna uji. Saat peninjauan selesai, halaman aplikasi menampilkan hasilnya, dan Anthropic biasanya mengirimkannya melalui email kepada orang yang memublikasikan aplikasi:
+  <Step title="Buktikan domain Anda">
+    Jika kotak dialog menampilkan **Prove your domain**, tambahkan catatan TXT yang diberikannya di tempat Anda mengelola DNS domain Anda. Kemudian, klik **Check**. Ketika domain menunjukkan **Proven**, klik **Continue**.
+  </Step>
+
+  <Step title="Ajukan aplikasi">
+    Jika kotak dialog menampilkan kotak centang untuk menerima ketentuan, pilih kotak centang tersebut. Kemudian, klik **Submit for review**.
+  </Step>
+</Steps>
+
+Jika domain tidak bertuliskan **Proven**, lihat [Jika Anda tidak dapat membuktikan domain](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish#if-you-cant-prove-the-domain).
+
+Setelah Anda mengirimkannya, status aplikasi menjadi **In review**. Selama peninjauan dan setelah hasil **Not approved**, pengguna uji Anda tetap mempertahankan koneksi mereka, dan Anda masih dapat menambahkan serta menghapus pengguna uji. Saat peninjauan selesai, halaman aplikasi menampilkan hasilnya, dan Anthropic biasanya mengirimkannya melalui email kepada orang yang memublikasikan aplikasi:
 
 * **Approved:** Aplikasi aktif, dan statusnya di halaman OAuth apps bertuliskan **Active**. **Who can link** bertuliskan **Any Claude user**, Console menyembunyikan daftar **Test users**, dan koneksi pengguna uji tetap ada.
 * **Not approved:** Anda tidak dapat memublikasikan aplikasi lagi sendiri: lihat [Jika aplikasi tidak disetujui](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish#if-the-app-isnt-approved).
@@ -167,7 +186,7 @@ Bagian selanjutnya dari halaman ini membahas aturan di balik publikasi dan perub
 
 ### Aturan domain
 
-Domain adalah hostname tanpa awalan `www.`, sehingga beranda di `https://www.example.com` memiliki domain `example.com`. Domain Anda adalah domain beranda Anda. Domain yang telah dibuktikan mencakup dirinya sendiri dan subdomainnya, dan tetap terbukti.
+Domain adalah hostname tanpa awalan `www.`, sehingga halaman beranda di `https://www.example.com` memiliki domain `example.com`. Domain aplikasi Anda adalah domain dari halaman berandanya. Domain yang telah terbukti mencakup dirinya sendiri beserta subdomainnya, dan akan tetap berstatus terbukti.
 
 * **Redirect URI lokal:** Redirect URI pada `localhost`, `127.0.0.1`, atau `[::1]` tidak harus berada pada domain beranda.
 * **Subdomain setingkat:** Beranda pada `app.example.com` tidak mencakup redirect URI pada `auth.example.com`. Tempatkan beranda pada `example.com` untuk mencakup keduanya.

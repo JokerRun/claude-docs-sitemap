@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/troubleshooting
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 52e0702f10142c6a44011166ae56ee339a5bd39b2cb0e4e37731809396f114a3
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 2ffbc60409af52213dedca4dd85ef888abf22a32783e3bbabe147ed1fec64874
 ---
 
 ---
@@ -223,4 +223,4 @@ If you're experiencing issues not covered here:
 3. Check the [GitHub repository](https://github.com/anthropics/claude-code) for known issues
 4. Ask Claude directly about its capabilities and features. Claude has built-in access to its documentation.
 
-For account, billing, or subscription problems, contact Anthropic support instead: sign in at [claude.ai](https://claude.ai) (Console users: [platform.claude.com](https://platform.claude.com)), click your initials in the lower left, and select **Get help**. See [How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support) for the full flow, including who can reach a human agent on each plan.
+For account, billing, or subscription problems, contact Anthropic support instead. See [How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support) for the steps and who can reach a human agent on each plan.

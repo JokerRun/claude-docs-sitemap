@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/heartbeat
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: f33d678bf98b603e344834a332e7d4b7f321dd0552d5707356fa4344a49fdcba
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: a06e857187591ad4463decc712646b2b032e08715401df5b71f3a026c91cb638
 ---
 
 ---
@@ -249,6 +249,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/environments/$ENVIRONMENT_ID/work/$WORK_ID/heartbeat \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

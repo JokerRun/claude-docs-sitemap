@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 5ac6085750306c434537339a465bc8fdcaccc4268085b1ba2a276112d15a8d61
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: c7197e4a99e0a9a3a8bdcbd889be38b9bece00bb3a457256948358cf87090a47
 ---
 
 ---
@@ -186,7 +186,7 @@ Create Agent
 
 - `execution_identity: BetaManagedAgentsBedrockExecutionIdentityParams`
 
-  The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. The role cannot be set, changed or removed after the agent is created: a different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
+  The IAM role, in your account, that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field is required: if a create-agent request names no role, or an empty one, Amazon Bedrock refuses it with a 400 error. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. Only a caller that signs in as an IAM role can send a role, so only such a caller can create an agent.
 
   - `BetaManagedAgentsAWSRoleExecutionIdentityParams object`
 
@@ -396,7 +396,7 @@ Create Agent
 
 - `tools: optional array of BetaManagedAgentsBedrockAgentToolParams or null`
 
-  Tool configurations available to the agent. Maximum 128. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
+  Tool configurations available to the agent. Maximum 256. Null is treated as an empty array. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
 
   - `BetaManagedAgentsAgentToolset20260401Params object`
 
@@ -1061,6 +1061,36 @@ Create Agent
         The IAM role's unique ID.
 
         maxLength: 128
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
 
   - `description: string or null`
 
@@ -1802,7 +1832,7 @@ Create Agent
 
   - `execution_identity: optional BetaManagedAgentsBedrockExecutionIdentity or null`
 
-    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is set when the agent is created and never changes, so every version returns the same value. A different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
+    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
 
     - `BetaManagedAgentsAWSRoleExecutionIdentity object`
 
@@ -2532,6 +2562,36 @@ Get Agent
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `description: string or null`
 
     Description of what the agent does. Null until set.
@@ -3272,7 +3332,7 @@ Get Agent
 
   - `execution_identity: optional BetaManagedAgentsBedrockExecutionIdentity or null`
 
-    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is set when the agent is created and never changes, so every version returns the same value. A different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
+    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
 
     - `BetaManagedAgentsAWSRoleExecutionIdentity object`
 
@@ -3741,7 +3801,7 @@ Update Agent
 
 - `tools: optional array of BetaManagedAgentsBedrockAgentToolParams or null`
 
-  Tool configurations available to the agent. Full replacement. Omit to preserve; send empty array or null to clear. Maximum 128. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
+  Tool configurations available to the agent. Full replacement. Omit to preserve; send empty array or null to clear. Maximum 256. `web_fetch` and `web_search` are not supported on Amazon Bedrock: a `configs` entry that names either fails with a 400 error.
 
   - `BetaManagedAgentsAgentToolset20260401Params object`
 
@@ -4413,6 +4473,36 @@ Update Agent
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `description: string or null`
 
     Description of what the agent does. Null until set.
@@ -5153,7 +5243,7 @@ Update Agent
 
   - `execution_identity: optional BetaManagedAgentsBedrockExecutionIdentity or null`
 
-    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is set when the agent is created and never changes, so every version returns the same value. A different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
+    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
 
     - `BetaManagedAgentsAWSRoleExecutionIdentity object`
 
@@ -5495,6 +5585,36 @@ Archive Agent
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `description: string or null`
 
     Description of what the agent does. Null until set.
@@ -6235,7 +6355,7 @@ Archive Agent
 
   - `execution_identity: optional BetaManagedAgentsBedrockExecutionIdentity or null`
 
-    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is set when the agent is created and never changes, so every version returns the same value. A different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
+    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
 
     - `BetaManagedAgentsAWSRoleExecutionIdentity object`
 
@@ -6437,6 +6557,36 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/agents/$AGENT_ID/arc
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `description: string or null`
 
     Description of what the agent does. Null until set.
@@ -7177,7 +7327,7 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/agents/$AGENT_ID/arc
 
   - `execution_identity: optional BetaManagedAgentsBedrockExecutionIdentity or null`
 
-    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. It is set when the agent is created and never changes, so every version returns the same value. A different role needs a new agent. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
+    The IAM role that a session of this agent can take when its create-session request names no role (see the text of `execution_identity` on create session), as an object: `{"type": "aws_role", "role_arn": "<role ARN>"}`. This field does not limit the roles of the agent's sessions: a create-session request can name another role. It is not the execution role of the session's sandbox. This field is null only for an agent that was stored with no role, which no request can create.
 
     - `BetaManagedAgentsAWSRoleExecutionIdentity object`
 
@@ -8789,9 +8939,9 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/agents/$AGENT_ID/arc
 
 ### Beta Managed Agents Caller Identity
 
-- `BetaManagedAgentsCallerIdentity = BetaManagedAgentsPersonActor or BetaManagedAgentsRoleActor`
+- `BetaManagedAgentsCallerIdentity = BetaManagedAgentsPersonActor or BetaManagedAgentsRoleActor or BetaManagedAgentsIAMUserActor or BetaManagedAgentsRootUserActor`
 
-  The caller that made a request: a person or an IAM role.
+  The caller that made a request: a person, an IAM role, an IAM user or an AWS account's root user. Treat a `type` you don't know as an unknown caller.
 
   - `BetaManagedAgentsPersonActor object`
 
@@ -8828,6 +8978,36 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/agents/$AGENT_ID/arc
       The IAM role's unique ID.
 
       maxLength: 128
+
+  - `BetaManagedAgentsIAMUserActor object`
+
+    An IAM user.
+
+    - `type: "iam_user_actor"`
+
+    - `arn: string`
+
+      The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+      maxLength: 768
+
+    - `iam_user_id: string`
+
+      The IAM user's unique ID.
+
+      maxLength: 128
+
+  - `BetaManagedAgentsRootUserActor object`
+
+    The root user of an AWS account.
+
+    - `type: "root_user_actor"`
+
+    - `arn: string`
+
+      The root user's ARN.
+
+      maxLength: 768
 
 ### Beta Managed Agents Gateway MCP Server
 
@@ -8872,6 +9052,26 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/agents/$AGENT_ID/arc
       Unique name for this server, referenced by mcp_toolset configurations. 1-255 characters.
 
       minLength: 1, maxLength: 255
+
+### Beta Managed Agents IAM User Actor
+
+- `BetaManagedAgentsIAMUserActor object`
+
+  An IAM user.
+
+  - `type: "iam_user_actor"`
+
+  - `arn: string`
+
+    The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+    maxLength: 768
+
+  - `iam_user_id: string`
+
+    The IAM user's unique ID.
+
+    maxLength: 128
 
 ### Beta Managed Agents Memory Tool Config
 
@@ -9204,6 +9404,20 @@ curl https://bedrock.$AWS_REGION.amazonaws.com/anthropic/v1/agents/$AGENT_ID/arc
     The IAM role's unique ID.
 
     maxLength: 128
+
+### Beta Managed Agents Root User Actor
+
+- `BetaManagedAgentsRootUserActor object`
+
+  The root user of an AWS account.
+
+  - `type: "root_user_actor"`
+
+  - `arn: string`
+
+    The root user's ARN.
+
+    maxLength: 768
 
 ### Beta Managed Agents S3 Mount Skill
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/federation/issuers
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: bcdc2abcfcf58dd8644c2d65c1a6eae2fe498b6d09d9e246f2a802e261055052
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 7438255054575e1fcb6bb31915e183b00e3885342e44b39c6b1eae97d51b4012
 ---
 
 ---
@@ -1197,6 +1197,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/organizations/federation_issuers/$FEDERATION_ISSUER_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```

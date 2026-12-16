@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/headless
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 9641e15dd4458a747e496343d61df6f72480a1909121387e2b64104d3ae6226f
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 8a58c5eb039bfdd1b054660e656ac2835a6e561ee5ede81a7a605864cba71f8a
 ---
 
 ---
@@ -289,6 +289,7 @@ When an API request fails with a retryable error, Claude Code emits a `system/ap
 | `retry_delay_ms` | integer | milliseconds until the next attempt |
 | `error_status` | integer or null | HTTP status code of the failed attempt, or `null` when the attempt got no HTTP response from the API |
 | `no_response` | object, optional | present only when the failed attempt got [no response headers in time](https://code.claude.com/docs/en/errors.md#no-response-from-api). `waited_ms` is how long that attempt waited and `retry_wait_ms` is how long the retry will wait. Requires Claude Code v2.1.261 or later |
+| `usage_limit` | object, optional | present only while the retry waits for a [usage limit](https://code.claude.com/docs/en/errors.md#youve-hit-your-session-limit) to reset, with [`CLAUDE_CODE_RETRY_WATCHDOG`](https://code.claude.com/docs/en/errors#tune-retry-behavior) set. `resets_at` is the reset time in Unix seconds. The optional `rate_limit_type` names the limit, such as `seven_day`. Requires Claude Code v2.1.348 or later |
 | `error` | string | error category: `authentication_failed`, `oauth_org_not_allowed`, `account_on_hold`, `billing_error`, `rate_limit`, `overloaded`, `invalid_request`, `model_not_found`, `server_error`, `max_output_tokens`, `cloud_credential_error`, or `unknown` |
 | `uuid` | string | unique event identifier |
 | `session_id` | string | session the event belongs to |

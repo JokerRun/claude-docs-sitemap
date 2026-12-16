@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/ack
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: ddd504db8463f7e4ecc7f238692f587fb64048e1ece6eef75aca0c29edbccca9
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 391962384e53918ce2c6a65768cf40441f34e7d42d2e38121840fdf7ee14a383
 ---
 
 ---
@@ -273,6 +273,7 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
 ```bash
 curl https://api.anthropic.com/v1/environments/$ENVIRONMENT_ID/work/$WORK_ID/ack \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

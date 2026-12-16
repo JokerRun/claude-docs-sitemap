@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-compose
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 0cbc32e31738cb6019a52d834e1ec514b227c4b5fa93614227a509960910e377
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 384f8dfd62dca60ffaf6a76b04aebae7bd319237f2a013ca61e44b909d5362d1
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Instal stack MCP tunnel pada VM menggunakan Docker Compose.
 ---
 
 <Note>
-  MCP tunnels (terowongan MCP) sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
+  Tunnel MCP sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
 </Note>
 
 Panduan ini menerapkan [stack tunnel](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) sebagai container yang diperkuat (hardened) pada satu host. Konfigurasi yang sama dapat direplikasi di beberapa host untuk ketersediaan.

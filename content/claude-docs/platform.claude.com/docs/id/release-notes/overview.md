@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/release-notes/overview
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 317d63bf0b4a7e49acfe1b6678f5e1cc86168a3fe48bd5a5ca367e51491372f4
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 34f8a0118198999350b9b524e774be12d14cda4a304af61d14ad832b9c7ddc0f
 ---
 
 ---
@@ -19,6 +19,19 @@ Catatan rilis Claude Platform mencantumkan perubahan pada Claude API, SDK klien,
   Untuk pembaruan Claude Code, lihat [CHANGELOG.md lengkap](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) di repositori `claude-code`.
 </Tip>
 
+### 16 Desember 2026
+
+* [Penelusuran API](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api) kini mencakup panggilan [alat advisor](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool) ke modelnya. Setiap panggilan memiliki span [`anthropic.model_request`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-model-request) yang berisi model advisor dan penggunaan token.
+* [Penelusuran API](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api) kini mencakup kompaksi dalam sesi Managed Agents. Model dan penggunaan token dari sebuah kompaksi kini berada pada span untuk permintaan modelnya, jadi perbarui setiap kueri yang membacanya dari span kompaksi. Lihat [`anthropic.compaction`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-compaction).
+
+### 15 Desember 2026
+
+* Claude API mulai menolak lebih banyak panggilan dari sandbox cloud Claude Managed Agents dengan akses jaringan `limited`, seperti panggilan yang menggunakan kunci API atau token milik organisasi lain. Error ini diberlakukan ke sandbox secara bertahap. Untuk daftar panggilan tersebut dan cara memindahkannya, lihat [Pembatasan Claude API di sandbox terbatas](https://platform.claude.com/docs/id/managed-agents/limited-sandbox-api-calls).
+* [Tracing API](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api) kini tersedia di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed). Dengan peran `roles/claude.admin`, tambahkan tujuan OpenTelemetry di Claude Console atau dengan Admin API, dan API akan mengekspor span untuk permintaan Anda ke tujuan tersebut. Lihat [tracing OpenTelemetry untuk Claude API](https://platform.claude.com/docs/id/manage-claude/opentelemetry).
+* [Penelusuran API](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api) kini mencakup permintaan ke [endpoint yang kompatibel dengan OpenAI](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk), `POST /v1/chat/completions`, dengan span [`anthropic.chat.completions.create`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-chat-completions-create). Tujuan yang diatur ke [Konten lengkap](https://platform.claude.com/docs/id/manage-claude/opentelemetry#choose-a-content-mode) juga menerima prompt dan respons dari permintaan-permintaan ini.
+* [Tracing API](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api) kini mencakup permintaan dan notifikasi yang dikirim API ke server MCP Anda, seperti `initialize`, `tools/list`, dan `tools/call`. Masing-masing memiliki [span klien MCP](https://platform.claude.com/docs/id/api/opentelemetry/spans#mcp-client-spans) pada Messages API dan dalam sesi Managed Agents. `traceparent` yang diterima server Anda mereferensikan span tersebut.
+* Rilis terbaru [Provider Terraform](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform) menyertakan perubahan yang merusak kompatibilitas (breaking changes): beberapa argumen dan atribut kini berupa objek. Menetapkan salah satunya sebagai string akan menghentikan `terraform plan`. Membandingkan salah satunya dengan string tidak menghasilkan error dan dapat menyebabkan Terraform mengubah, menghapus, atau membuat sumber daya. Lihat [changelog provider](https://github.com/anthropics/terraform-provider-anthropic/blob/main/CHANGELOG.md) untuk daftar lengkap dan langkah-langkahnya.
+
 ### 14 Desember 2026
 
 * [API Plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api) telah keluar dari beta dan tidak lagi memerlukan header beta `ce-plugins-2026-09-01`. Permintaan tanpa header tersebut harus menyertakan header `anthropic-version` yang valid. Responsnya memiliki nilai `content_scan.reason` dengan garis bawah sebagai pengganti tanda hubung, seperti `credential_exposure` untuk `credential-exposure`. Rilis SDK dan CLI `ant` yang mengirimkan header tersebut mendapatkan tanda hubung, jadi periksa kode yang membandingkan nilai-nilai ini sebelum Anda melakukan upgrade. Organisasi Claude Enterprise dapat menggunakan API ini untuk menginventarisasi plugin mereka, memublikasikan versi baru dari pipeline mereka sendiri, dan mengontrol siapa yang dapat menggunakan setiap plugin.
@@ -31,7 +44,7 @@ Catatan rilis Claude Platform mencantumkan perubahan pada Claude API, SDK klien,
 
 * Anda kini dapat menggunakan Admin API untuk mengelola “project tags” (tag proyek) yang mengklasifikasikan penggunaan dan biaya organisasi Claude Enterprise Anda. Cantumkan “tag keys” (kunci tag) Anda, tambahkan nilai ke daftar milik suatu kunci tag, dan atur tag pada proyek claude.ai dari sistem Anda sendiri. Admin API untuk tag proyek masih dalam tahap beta. Lihat [Mengklasifikasikan penggunaan dan biaya Claude Enterprise dengan tag proyek](https://platform.claude.com/docs/id/manage-claude/project-tags).
 * API memancarkan span [`anthropic.messages.create`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-messages-create-in-a-message-batch) untuk permintaan dalam [Message Batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing) saat memprosesnya. Batch yang besar dapat mengirim banyak span. Dengan Full content, span ini menyertakan prompt dan balasan dari permintaan tersebut. Untuk menonaktifkan span ini untuk suatu batch, kirim permintaan pembuatannya dengan header `traceparent` yang flag sampled-nya dinonaktifkan.
-* You can now break down usage and cost by claude.ai project and project tag in the Usage and Cost Analytics API. This is in beta for Claude Enterprise organizations with access to project tags. See [Report usage and cost by project and project tag](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags).
+* Anda kini dapat merinci penggunaan dan biaya berdasarkan proyek claude.ai dan “project tag” (tag proyek) di Usage and Cost Analytics API. Fitur ini tersedia dalam versi beta untuk organisasi Claude Enterprise yang memiliki akses ke tag proyek. Lihat [Melaporkan penggunaan dan biaya berdasarkan proyek dan tag proyek](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags).
 
 ### 9 Desember 2026
 

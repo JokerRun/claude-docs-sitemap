@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/create
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 8bedfd0c2523603e7364fff47ecc43c8c357162b2af1c0900d1e0d2b9a8ac281
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 77dac7d52601c3b8157a712761c71be8fefcd187dce89bde0a3ebabf04de1af7
 ---
 
 ---
@@ -281,6 +281,36 @@ Create a Memory Store
         The IAM role's unique ID.
 
         maxLength: 128
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
 
   - `description: string`
 

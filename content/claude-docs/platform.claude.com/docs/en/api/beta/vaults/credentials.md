@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 34b2da55ea807521d34328812831f2f606d67c1a6a9fb652f8cc1ac02c7bd371
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 45cba3cc75804f42aaccc72e4656c80969a41e4a12c04096a22cd13eb3709f87
 ---
 
 ---
@@ -2408,6 +2408,7 @@ Archive a Credential
 ```bash
 curl https://api.anthropic.com/v1/vaults/$VAULT_ID/credentials/$CREDENTIAL_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
@@ -2723,6 +2724,7 @@ Validate an MCP OAuth Credential
 ```bash
 curl https://api.anthropic.com/v1/vaults/$VAULT_ID/credentials/$CREDENTIAL_ID/mcp_oauth_validate \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-platform
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 7b4ff57dbfc7bff945aff00dc08b8f47834ba809ca895e8e65bafbdc2c8698ae
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: ddbd281d33c38a2387c4749eea60366e899a8b761603408dbadcd35629d7f370
 ---
 
 ---
@@ -50,7 +50,7 @@ The features that store this data stay available, but the data isn’t encrypted
 | [User profiles](https://platform.claude.com/docs/en/manage-claude/user-profiles) | Profile fields such as `name` and `metadata`. Don’t store sensitive personal data in profile `metadata`. |
 | [Organization webhooks](https://platform.claude.com/docs/en/manage-claude/organization-webhooks#if-your-default-workspace-uses-an-encryption-key) (beta): endpoint URLs and event types | Every field other than the name, description, and signing secret. |
 | Claude Console feedback | Ratings and comments that members choose to send with the **Feedback** option. No setting turns it off. |
-| [OpenTelemetry destination](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#add-a-destination) (beta) request headers, such as the API key header of your observability platform | Write-only and never returned in API responses. |
+| [OpenTelemetry destination](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#add-a-destination) (beta) settings, including the name, endpoint URLs, and request headers | Request header values are write-only and never returned in API responses. |
 | Account data for users in your organization | Includes names, email addresses, and profile pictures. |
 | Preserved records | Anthropic can preserve specific records [in three narrow cases](https://platform.claude.com/docs/en/manage-claude/cmek-data-retention#limited-preservation-outside-your-key). |
 | Claude Code telemetry | When Claude Code connects through an LLM gateway or proxy (a custom `ANTHROPIC_BASE_URL`), CMEK does not apply to Claude Code’s operational telemetry. To turn this telemetry off, set the `DISABLE_TELEMETRY` environment variable to `1`, as described under [Telemetry services](https://code.claude.com/docs/en/data-usage#telemetry-services) in the Claude Code documentation. |

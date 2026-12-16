@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 08d0151954e5ca3231245009cc4dd94314864e3c9776a074c1025f4b3f1ed16d
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: b41d465e7037c962dcc178e448b49c64b9fd1f9b8c802f93b3cd361426ac03cf
 ---
 
 ---
@@ -2185,6 +2185,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/organizations/external_storage/$EXTERNAL_STORAGE_ID/activate \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: efs-2026-10-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

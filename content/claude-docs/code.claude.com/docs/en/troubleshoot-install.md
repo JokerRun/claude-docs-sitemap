@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/troubleshoot-install
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: b110817df7b2b9e89a118464cc6fd35f6e195e439f87e79a54bf8793c145ff17
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 03a5d0183eea7835fb3e71e6a0096bae577f1ade40630ff54ef82f2a8abd28ff
 ---
 
 ---
@@ -1331,4 +1331,4 @@ If none of the above resolves your issue:
 1. Check the [GitHub repository](https://github.com/anthropics/claude-code/issues) for known issues, or open a new one with your operating system, the install command you ran, and the full error output
 2. If `claude --version` works but something else is wrong, run `claude doctor` for an automated diagnostic report
 3. If you can start a session, use `/feedback` inside Claude Code to report the problem
-4. If the problem is with your account rather than the install, such as a login loop, a subscription that isn't recognized, or a disabled organization, contact Anthropic support: sign in at [claude.ai](https://claude.ai) (Console users: [platform.claude.com](https://platform.claude.com)), click your initials in the lower left, and select **Get help**. See [How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support) for the full flow.
+4. If the problem is with your account rather than the install, such as a login loop, a subscription that isn't recognized, or a disabled organization, contact Anthropic support. See [How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support) for the steps.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/plugins/shares
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 25ccf35952eb555c1a94d86bcd2fa5fbf91c9f18171a4dc5a1409acfbb389118
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 216363001977ca8ba6633c0efa24966d6bf674af458c6fba8143e75a2c90b0cb
 ---
 
 ---
@@ -24,6 +24,8 @@ Plugin's `owner` gave each share listed. An organization-owned Plugin has instal
 settings instead of shares, so this path returns 404 for one.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 

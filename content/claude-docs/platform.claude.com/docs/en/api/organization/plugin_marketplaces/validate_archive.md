@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/plugin_marketplaces/validate_archive
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: bfbef6ccb2bc5248d3767e578e1bec159759755b663ca002fe8430f8aa34c24a
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 0d54cd0dd3e13d8becbcb78615e44b75c3b01a4526e24634d53ba1f2a70c5bea
 ---
 
 ---
@@ -32,6 +32,8 @@ For a worked example, see [Validate marketplace content](https://platform.claude
 in the Plugins API guide.
 
 **Accepted credentials:** an Admin API key with the `read:plugins` or `write:plugins` scope; `read:org_audit` and `read:compliance_org_data` do not grant it.
+
+**Rate limit:** 10 requests per minute per organization, shared by both validation endpoints. Each request also counts toward the 300 per minute that Plugins API `GET` requests share.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 
@@ -74,7 +76,7 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
   - `manifest_error_code: string or null`
 
-    A stable identifier for `manifest_error`; null when that is.
+    A stable identifier for `manifest_error`; null when that is. For these codes, try the same request again later: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`, `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_validate_deadline_exceeded`, `marketplace_validate_network_error`. Any other code usually means something to fix, which `manifest_error` describes. More codes may be added. `marketplace_validate_deadline_exceeded` can recur when plugin sources outside the marketplace are too many or too large.
 
   - `plugin_errors: array of PluginMarketplaceValidationPluginErrorObject`
 
@@ -86,7 +88,7 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
     - `error_code: string`
 
-      A stable identifier for the reason — the value to branch on.
+      A stable identifier for the reason — the value to branch on. For these codes, try the same request again later: `marketplace_host_rate_limited`, `marketplace_host_server_error`, `marketplace_host_timeout`, `marketplace_host_unreachable`, `marketplace_repo_access_denied`, `marketplace_sync_transient_fetch_budget_exhausted`. Any other code usually means something to fix, which `error` describes. More codes may be added.
 
     - `name: string`
 
@@ -106,7 +108,7 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
 
       - `error_code: string`
 
-        A stable identifier for the kind of warning.
+        A stable identifier for the kind of warning. `message` says what to do, if anything. More codes may be added.
 
       - `message: string`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization
-fetched_at: 2026-12-13T02:16:31.977630Z
-sha256: 079ed709df7dd71f3d3964a9039b7eb829b06a47a426b467bee578aff2e6fd68
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 26d8b53f3783eeeb047ce80b58c0cbfb91503cdb68d53b8e90a54f167ada7159
 ---
 
 ---
@@ -454,7 +454,7 @@ Here is a demonstration of this process on a sample PDF:
 
 In this example, you first download a PDF of a sample sublease agreement used in the Claude Cookbook’s [summarization recipe](https://platform.claude.com/cookbook/capabilities-summarization-guide). This agreement was sourced from a publicly available sublease agreement from the [sec.gov website](https://www.sec.gov/Archives/edgar/data/1045425/000119312507044370/dex1032.htm).
 
-The example uses the `pypdf` (typescript: `pdf-parse`; csharp: `PdfPig`; go: `github.com/ledongthuc/pdf`; java: `org.apache.pdfbox:pdfbox`; php: `smalot/pdfparser`; ruby: `pdf-reader`) library to extract the contents of the PDF and convert it to text. The text data is then cleaned by removing page numbers and extra whitespace.
+The example uses the `pypdf` (typescript: `pdf-parse`; csharp: `PdfPig`; go: `github.com/ledongthuc/pdf`; java: `org.apache.pdfbox:pdfbox`; php: `smalot/pdfparser`; ruby: `pdf-reader`) library to extract the contents of the PDF and convert it to text. The example then cleans the text by removing page numbers and extra whitespace.
 
 ### Build a strong prompt
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-mode
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 37ea6e2d05a57ded157c591fa886428b7dc9428a03b25c5ea04f588d904971fd
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: b323fba95ba851bd30586c1f012b69a1338130de7072d3bb39f018370f368e7f
 ---
 
 ---
@@ -59,7 +59,7 @@ Before you turn on Code Mode, check that you can accept these limits:
 * **Long-running code**: unless [code can run in the background](#long-running-code), you wait for it to finish, and it stops after ten minutes
 * **Connectors**: you can't use [file transfers](https://code.claude.com/docs/en/mcp.md#send-files-to-a-connector) to send files
 * **Hooks**: by default, expect a [refused tool call](#tool-call-refused-by-a-hook) when a `PreToolUse` hook doesn't finish, and a [call that can still run](#tool-call-ran-after-a-hook-failed) when the hook fails another way
-* **Unavailable features**: you can't use [Remote Control](https://code.claude.com/docs/en/remote-control.md), [Claude in Chrome](https://code.claude.com/docs/en/chrome.md), or [computer use](https://code.claude.com/docs/en/computer-use.md)
+* **Unavailable features**: you can't use [Remote Control](https://code.claude.com/docs/en/remote-control.md), [Claude in Chrome](https://code.claude.com/docs/en/chrome.md), [computer use](https://code.claude.com/docs/en/computer-use.md), or [MCP events](https://code.claude.com/docs/en/mcp.md#mcp-events)
 * **Moving the session**: you can't move the session to the Desktop app or turn it into a [background session](https://code.claude.com/docs/en/agent-view.md), and `/fork` can't start a background copy
 
 ## Requirements

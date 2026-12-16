@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 3f2942f48191f90e564f7d134883d835fa525d0c9891a09140f4b4c5f2c88055
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 52d17da1222afc503bc0bad1819cd1686e88754eeef617688b47bdad2b235439
 ---
 
 ---
@@ -34,6 +34,8 @@ provider is pinned to organization_id = 00000000-...; refusing to plan or
 apply. Use credentials for that organization or update organization_id
 ```
 
+Jika Anda beralih organisasi, provider dapat berhenti dengan `Resource belongs to another organization`, tetapi jika plan akan membuat resource kembali, menerapkannya akan meninggalkan resource asli di luar Terraform.
+
 Provider membaca argumen `organization_id` dan `workspace_id` miliknya hanya dari blok provider. [Variabel lingkungan federasi](https://platform.claude.com/docs/id/manage-claude/wif-reference#environment-variables) `ANTHROPIC_ORGANIZATION_ID` dan `ANTHROPIC_WORKSPACE_ID`, serta pengaturan dengan nama yang sama di file profil, merupakan milik kredensial. `workspace_id` milik profil, misalnya, menamai workspace tempat Anda masuk.
 
 ## Penyematan workspace
@@ -49,7 +51,7 @@ provider "anthropic" {
 
 Temukan ID tersebut di bawah [Workspaces di Claude Console](https://platform.claude.com/settings/workspaces).
 
-Kredensial menentukan workspace tempat provider bertindak, dan `workspace_id` hanya memeriksanya. Jika kredensial bertindak di workspace yang berbeda, provider berhenti dengan error.
+Kredensial menentukan workspace tempat provider bertindak, dan `workspace_id` hanya memeriksanya. Jika kredensial bertindak di workspace yang berbeda, provider berhenti dengan error. Pengecualiannya adalah [kunci pribadi atau kunci akun layanan](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) dengan cakupan organisasi, yang bertindak di workspace yang disebutkan oleh `workspace_id`. Jika kunci tersebut tidak dapat menggunakan workspace itu, provider berhenti dengan error.
 
 Workspace tempat kredensial bertindak bergantung pada jenisnya dan [scope OAuth](https://platform.claude.com/docs/id/manage-claude/wif-reference#oauth-scopes)-nya:
 
@@ -63,7 +65,7 @@ Workspace tempat kredensial bertindak bergantung pada jenisnya dan [scope OAuth]
 
 Kredensial di dua baris terakhir adalah kredensial tingkat organisasi. Blok yang menggunakan salah satunya tidak dapat menetapkan `workspace_id`.
 
-Beberapa [kunci pribadi dan kunci akun layanan](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) memiliki cakupan organisasi, bukan satu workspace. Provider memperlakukan kunci semacam itu sebagai kredensial tingkat organisasi.
+Beberapa [kunci pribadi dan kunci akun layanan](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) memiliki cakupan organisasi, bukan satu workspace. Provider memperlakukan kunci semacam itu sebagai kredensial tingkat organisasi kecuali blok menetapkan `workspace_id`. Dengan `workspace_id`, kunci tersebut juga dapat mengelola [resource organisasi yang menerimanya](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior#credentials-for-each-resource).
 
 Login yang hanya memiliki `org:admin` tidak terikat pada workspace. Token federasi yang hanya memiliki cakupan tersebut terikat pada satu workspace, tetapi Anda tidak dapat menyematkannya dengan `workspace_id`. Agar token semacam itu dapat mengelola [webhook organisasi](https://platform.claude.com/docs/id/manage-claude/organization-webhooks#before-you-begin), workspace tersebut harus merupakan [workspace default](https://platform.claude.com/docs/id/manage-claude/workspaces#how-workspaces-work) organisasi Anda. Baris pertama tabel menjelaskan bagaimana token federasi mendapatkan workspace-nya.
 
@@ -106,7 +108,7 @@ Resource ini menyiapkan Claude Managed Agents di workspace tempat provider berti
 | `anthropic_beta_memory` | Menghapus dokumen. | [Menggunakan memori agen](https://platform.claude.com/docs/id/managed-agents/memory) |
 | `anthropic_beta_deployment` | Mengarsipkan deployment secara permanen, yang mengakhiri jadwalnya. | [Deployment terjadwal](https://platform.claude.com/docs/id/managed-agents/scheduled-deployments) |
 
-Setiap jenis `beta_` memanggil API beta. Provider mengirimkan [header beta](https://platform.claude.com/docs/id/api/beta-headers) API tersebut pada setiap panggilan.
+Setiap jenis `beta_` memanggil API beta. Provider mengirimkan setiap [header beta](https://platform.claude.com/docs/id/api/beta-headers) yang diperlukan oleh setiap panggilan ke API tersebut. Untuk mengirimkan header lain, seperti header yang diperlukan oleh satu argumen, cantumkan header tersebut di argumen `betas` milik jenis tersebut, jika jenis tersebut memilikinya.
 
 ## Kredensial untuk setiap resource
 
@@ -132,6 +134,8 @@ Untuk memperbaiki error tersebut, berikan kredensial dengan `org:admin` kepada b
 
 [Kunci pribadi atau kunci akun layanan](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) dengan cakupan organisasi tidak dapat mengelola resource Managed Agents melalui provider. Kunci tersebut juga tidak dapat mengelola akun layanan, akun layanan workspace, atau resource federasi. Untuk mengelola workspace, anggota workspace, dan kunci eksternal, pengguna atau akun layanannya memerlukan peran admin organisasi. Kunci tersebut dapat membaca tujuan OpenTelemetry, tetapi tidak dapat membuat, mengubah, atau menghancurkannya. Jika apply mencabut kredensial yang digunakan tujuan di platform observabilitas Anda, kunci tersebut tidak dapat memberikan kredensial baru kepada tujuan. Ekspor tujuan tersebut kemudian akan berhenti.
 
+Batasan pada resource Managed Agents tidak berlaku jika blok provider menetapkan [`workspace_id`](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior#workspace-pin).
+
 ## Resource di setiap platform cloud
 
 Di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS, `workspace_id` di blok provider menamai workspace tempat provider bertindak, sebagai pengganti `organization_id`. Workspace tersebut harus sudah ada sebelum Anda menjalankan `terraform plan`. IAM cloud Anda, bukan `workspace_id`, yang menentukan apa yang dapat dijangkau oleh kredensial cloud Anda.
@@ -154,6 +158,7 @@ Dari resource dalam tabel-tabel di bawah [Resource dan apa yang dilakukan `terra
 Anda juga dapat menggunakan yang berikut:
 
 * `anthropic_beta_skill`
+* `anthropic_beta_workspace`
 * `anthropic_compliance_settings`
 * Data source `anthropic_models`
 

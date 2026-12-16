@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: da34f03b45a84cb53f0f8a7efbf6d43896ef3d3b90877cea9b6610f0dcda7853
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: e20082aa177afaaed00c51418dad93e1c450ae88e670bebc2dfb38c3d6016c21
 ---
 
 ---
@@ -62,6 +62,10 @@ Untuk menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/do
 
   <Accordion title="Apakah EFS mendukung Batch API?">
     Tidak, karena [Batch API](https://platform.claude.com/docs/id/build-with-claude/batch-processing) tidak menyimpan transkrip untuk ditinjau oleh tim Anda. Sebagai gantinya, kirim setiap permintaan secara terpisah melalui Messages API, atau kirim batch dari workspace yang tidak menggunakan EFS dan yang Anthropic Human Review-nya aktif.
+  </Accordion>
+
+  <Accordion title="Dapatkah saya menggunakan Cyber Verification Program dengan EFS atau Legacy ZDR?">
+    Dengan EFS, ya, di [beberapa platform](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/cyber-verification-program#platforms). Dengan Legacy ZDR, Anda memerlukan [pengecualian retensi data yang mencakup program tersebut](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/cyber-verification-program#legacy-zdr).
   </Accordion>
 
   <Accordion title="Apakah EFS mendukung layanan Claude Managed Agents dari Anthropic?">

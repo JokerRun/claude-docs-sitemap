@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/dreams/archive
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: f1beba199c31e882dd98e87caaba9a25d21a2bde0a3cc35853753f5b31f42dd0
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: be70c625d2071a82b2e76addae6b64b886388162c466227d4ded7b0bd10640a2
 ---
 
 ---
@@ -421,6 +421,7 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 ```bash
 curl https://api.anthropic.com/v1/dreams/$DREAM_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: dreaming-2026-04-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

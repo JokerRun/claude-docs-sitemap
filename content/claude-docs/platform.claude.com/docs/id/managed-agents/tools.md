@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/tools
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 621d622cad4271974fee5e75a1cee209cc9653ba712bf5cd318b1bc4e691b260
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 8835f3a67984cd4e685c3e0c8b93a563383eb0de4daabcef374afc7529d6ffc4
 ---
 
 ---
@@ -41,7 +41,7 @@ featureMetadata:
     Claude API: beta
     Amazon Bedrock:
       availability: beta
-      note: Di Amazon Bedrock, alat web fetch dan alat pencarian web tidak tersedia.
+      note: "Di Amazon Bedrock, alat web fetch dan alat pencarian web tidak tersedia. Untuk pencarian web, agen dapat menggunakan Web Search Tool milik AWS melalui Amazon Bedrock AgentCore Gateway: lihat [Claude Managed Agents untuk Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock)."
     Claude Platform on AWS: beta
 ---
 
@@ -629,7 +629,7 @@ Toolset agen dalam versi beta di semua model.
 | Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) |
 | Beta<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) |
 
-1. Di Amazon Bedrock, alat web fetch dan alat pencarian web tidak tersedia.
+1. Di Amazon Bedrock, alat web fetch dan alat pencarian web tidak tersedia. Untuk pencarian web, agen dapat menggunakan Web Search Tool milik AWS melalui Amazon Bedrock AgentCore Gateway: lihat [Claude Managed Agents untuk Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock).
 
 ### Header beta yang diperlukan
 

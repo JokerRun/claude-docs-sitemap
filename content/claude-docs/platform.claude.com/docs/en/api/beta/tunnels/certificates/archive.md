@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/certificates/archive
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: ea5c29f0a052f93c605367f3aee43eea82b1c4204a8291aa5fce5a96fcdd764a
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: c8367d4dc74e0ed9ba62c278663e32d714053c39290d4671b6baff84ab0f37be
 ---
 
 ---
@@ -239,6 +239,7 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
 ```bash
 curl https://api.anthropic.com/v1/tunnels/$TUNNEL_ID/certificates/$CERTIFICATE_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: mcp-tunnels-2026-06-22' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

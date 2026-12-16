@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/reveal_token
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: d0ced9506b74380a9c285cadb58828b15cebf5c639c862fa29815a64da01d11f
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: b52eea9676a7475fe441a1027bede0c7745a545b4013a534612b20dbe3ac0bb8
 ---
 
 ---
@@ -227,6 +227,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/organizations/tunnels/$TUNNEL_ID/reveal_token \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: mcp-tunnels-2026-05-19' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

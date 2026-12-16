@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: e5d60a5cefe8977cd2851eb7a8d9bd1f95324ba9736bd42ec720375474332340
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: a96627dcf7e052601ac5cab6b647638f96e110648d5b6ec86d96ee36d3cc41a0
 ---
 
 ---
@@ -29,6 +29,7 @@ Usage and Cost Analytics API masih dalam tahap beta. Kirim header `anthropic-bet
 Gunakan API ini untuk:
 
 * **Mengatribusikan pengeluaran:** Merinci biaya dan penggunaan token berdasarkan workspace, kunci API, model, tingkat layanan, atau identitas yang membuat setiap permintaan.
+* **Membebankan biaya kembali berdasarkan proyek:** Dalam organisasi Claude Enterprise, merinci biaya dan penggunaan token berdasarkan [proyek claude.ai dan tag proyek](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags).
 * **Menemukan konsumen teratas:** Mengurutkan hasil berdasarkan token, permintaan, atau biaya untuk menjawab pertanyaan seperti “kunci API mana yang paling banyak mengeluarkan biaya bulan ini?”
 * **Membangun deret waktu:** Membagi hasil ke dalam bucket harian, per jam, atau per menit untuk dasbor dan laporan keuangan.
 * **Mengintegrasikan sekali saja:** Endpoint, parameter, dan field respons yang sama melayani organisasi Claude Console dan Claude Enterprise.
@@ -273,7 +274,13 @@ Jika Anda memanggil endpoint ini dengan kunci Admin API, berikan layanan yang me
 * **Diurutkan berdasarkan peringkat secara default:** Metrik `order_by` mengurutkan baris berdasarkan peringkat di seluruh rentang, dari yang terbesar terlebih dahulu secara default. `order=asc` membalikkan urutannya. Untuk membangun deret waktu, atur `time_bucket_width` dan `order_by=time`. Baris kemudian dikembalikan satu bucket waktu demi satu bucket waktu, dengan bucket terbaru terlebih dahulu secara default. `order=asc` menempatkan yang terlama terlebih dahulu. Di dalam setiap bucket, baris terbesar muncul terlebih dahulu. Bucket-bucket terbaru mungkin juga tidak memiliki baris karena datanya belum tiba (lihat [Kesegaran data](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#data-freshness)).
 * **Filter bekerja bersama pengelompokan:** Sebagian besar dimensi yang dapat Anda kelompokkan memiliki filter daftar yang sesuai dalam notasi kurung siku, seperti `models[]=claude-opus-5-5`. Ulangi parameter untuk meneruskan beberapa nilai, hingga 100. Beberapa nilai untuk filter yang sama digabungkan dengan OR, dan filter yang berbeda digabungkan dengan AND. Filter dan `group_by[]` bersifat independen; Anda dapat memfilter berdasarkan dimensi apa pun dengan atau tanpa mengelompokkannya, atau sebaliknya.
 
-Dimensi seperti `model` dan `actor` berlaku untuk setiap organisasi. Beberapa, seperti `api_key_id`, hanya berlaku untuk organisasi Claude Console, dan yang lainnya, seperti `slack_channel_id`, hanya berlaku untuk organisasi Claude Enterprise. Dimensi yang tidak berlaku untuk organisasi Anda bernilai `null` di setiap baris dan filternya tidak cocok dengan apa pun; pengecualiannya adalah `rbac_group_id`, yang justru mengembalikan error ketika tim tidak tersedia untuk organisasi Anda. `organization_id` dan filter `organization_ids[]`-nya juga justru mengembalikan error, untuk pemanggil mana pun kecuali kunci organisasi induk; lihat [Melaporkan di seluruh organisasi induk](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#report-across-a-parent-organization). Referensi API [penggunaan](https://platform.claude.com/docs/id/api/beta/organization/analytics/usage/list) dan [biaya](https://platform.claude.com/docs/id/api/beta/organization/analytics/cost/list) mencantumkan setiap dimensi, filter, dan nilai.
+Dimensi seperti `model` dan `actor` berlaku untuk setiap organisasi. Beberapa, seperti `api_key_id`, hanya berlaku untuk organisasi Claude Console, dan yang lainnya, seperti `slack_channel_id`, hanya berlaku untuk organisasi Claude Enterprise. Dimensi yang tidak berlaku untuk organisasi Anda bernilai `null` di setiap baris dan filternya tidak cocok dengan apa pun. Dimensi-dimensi berikut justru mengembalikan error:
+
+* **`rbac_group_id`:** Mengembalikan error ketika tim tidak tersedia untuk organisasi Anda.
+* **`organization_id`:** Dimensi ini dan filter `organization_ids` (curl: `organization_ids[]`; java: `organizationIds`; php: `organizationIDs`; csharp: `OrganizationIds`; go: `OrganizationIDs`)-nya mengembalikan error untuk pemanggil mana pun kecuali kunci organisasi induk. Lihat [Melaporkan di seluruh organisasi induk](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api#report-across-a-parent-organization).
+* **`claude_project_id` dan tag proyek:** Mengelompokkan atau memfilter berdasarkan salah satunya mengembalikan error `400` kecuali untuk organisasi Claude Enterprise yang memiliki [akses ke tag proyek](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags#before-you-begin). [Aturan terpisah untuk kunci organisasi induk](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits#if-you-use-a-parent-organizations-key) berlaku.
+
+Referensi API untuk [endpoint penggunaan](https://platform.claude.com/docs/id/api/beta/organization/analytics/usage/list) dan [endpoint biaya](https://platform.claude.com/docs/id/api/beta/organization/analytics/cost/list) mencantumkan setiap dimensi, filter, dan nilai.
 
 ### Aktor
 
@@ -792,6 +799,7 @@ Objek `group` memuat setiap dimensi dan disingkat di sini. Dengan `group_by[]=co
 * Timestamp menggunakan format RFC 3339 dengan offset UTC, misalnya `2026-09-01T00:00:00Z`. `starting_at` bersifat inklusif dan `ending_at` bersifat eksklusif.
 * `starting_at` harus pada atau setelah 1 Januari 2026, dan dalam 365 hari terakhir. Satu permintaan dapat mencakup paling lama 31 hari; `ending_at` secara default adalah 31 hari setelah `starting_at` atau waktu saat ini, mana yang lebih awal.
 * `ending_at` wajib diisi setiap kali `time_bucket_width` diatur, dan dengan `time_bucket_width=1m` satu permintaan dapat mencakup paling lama 24 jam.
+* Permintaan yang mengelompokkan berdasarkan proyek claude.ai atau tag proyek memiliki batasan tersendiri pada rentang, bucket waktu, dan `ending_at`. Lihat [Batasan pengelompokan berdasarkan proyek atau tag proyek](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits#limits-on-grouping).
 * Kedua ujung rentang dibulatkan ke bawah ke batas bucket UTC, atau ke jam ketika `time_bucket_width` tidak diatur. Misalnya, dengan `time_bucket_width=1h`, `starting_at` bernilai `2026-09-01T10:43:00Z` diperlakukan sebagai `2026-09-01T10:00:00Z` dan `ending_at` bernilai `2026-09-01T15:43:00Z` sebagai `2026-09-01T15:00:00Z`, sehingga respons mencakup pukul 10:00 hingga 15:00 UTC.
 
 ## Kesegaran data
@@ -1419,6 +1427,7 @@ Bagian ini ditujukan untuk organisasi Claude Enterprise yang memanggil endpoint 
 * Pengelompokan berdasarkan `actor` atau `actor_type` bersama dengan dimensi lain, pada penggunaan maupun biaya
 * Baris yang diurutkan berdasarkan metrik pilihan Anda di seluruh rentang, atau diurutkan berdasarkan bucket waktu
 * Satu integrasi yang juga melayani organisasi Claude Console
+* [Penggunaan dan biaya berdasarkan proyek claude.ai dan tag proyek](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags) jika organisasi Anda memiliki akses ke tag proyek
 
 Kunci Anda, tanggal paling awal, jangkauan mundur 365 hari dan rentang 31 hari, nama dan nilai filter serta dimensi (kecuali `user_ids[]` dan nilai produk Claude Tag), field `actor` pengguna, field metrik dan jumlah, `data_refreshed_at`, aturan kursor, dan [batas laju tingkat organisasi](https://platform.claude.com/docs/id/manage-claude/analytics-api#working-with-the-api) tetap berlaku. Satu-satunya header baru adalah header beta `analytics-usage-cost-2026-08-24`. Yang berubah:
 

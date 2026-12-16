@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/user-input
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: ad5a4e180e33eaea231f83497b8900ad06e3e3b70f6747541b4479898bbbc0dd
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: f3383530b35ea667fe98f63a4c75a5a20b0bc6dfa3c2e79d1a855e41a01ce72b
 ---
 
 ---
@@ -276,7 +276,7 @@ The `ask_user` and `askUser` helpers in the following snippets stand in for your
 >         return PermissionResultDeny(message="User declined")
 >
 >     if tool_name == "Bash":
->         # User approved, but scope all commands to sandbox
+>         # User approved, but change /tmp paths to /tmp/sandbox
 >         sandboxed_input = {**input_data}
 >         sandboxed_input["command"] = input_data["command"].replace(
 >             "/tmp", "/tmp/sandbox"
@@ -292,7 +292,7 @@ The `ask_user` and `askUser` helpers in the following snippets stand in for your
 >   }
 >
 >   if (toolName === "Bash") {
->     // User approved, but scope all commands to sandbox
+>     // User approved, but change /tmp to /tmp/sandbox in the command
 >     const sandboxedInput = {
 >       ...input,
 >       command: (input.command as string).replace(/\/tmp/g, "/tmp/sandbox")

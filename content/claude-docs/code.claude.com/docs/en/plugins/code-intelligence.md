@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/code-intelligence
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: e2bd9992c7f19460b68d70f26cee8a7185582ae97d0c2c2ffc39360f08c65fe3
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 4d154470695d088211a0cd348da527a0bb14756f58d304717aa99da30e920eee
 ---
 
 ---
@@ -87,7 +87,7 @@ After you install a missing binary, Claude Code tries again the next time Claude
 With a language server running, Claude gains diagnostics and code navigation:
 
 * **Diagnostics after edits**: each time Claude edits or writes a file the server handles, Claude gets the errors and warnings the server reports. It sees a type error, missing import, or syntax error it introduced without running a compiler.
-* **Code navigation**: Claude gets an `LSP` tool that looks up symbols through the server instead of searching text for them. The tool is read-only. For what Claude can look up with the tool and how permissions apply to it, see [LSP tool behavior](https://code.claude.com/docs/en/tools-reference.md#lsp-tool-behavior).
+* **Code navigation**: Claude has an `LSP` tool that looks up symbols through the server. The tool is read-only. For what Claude can look up with the tool, see [LSP tool behavior](https://code.claude.com/docs/en/tools-reference.md#lsp-tool-behavior).
 
 ### Read the diagnostics yourself
 

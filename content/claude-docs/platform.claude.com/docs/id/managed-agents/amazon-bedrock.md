@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/amazon-bedrock
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 95114ec9fbb6ac56ccd56638c152c9b109e028b2f923aaa69100f51eeef639d7
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 2adaeb75fed9015ed1b6d94caf44715d6c622ac4a04122e127bb6720c867d07c
 ---
 
 ---
@@ -13,7 +13,11 @@ description: Siapkan SDK untuk memanggil Claude Managed Agents di Amazon Bedrock
 
 [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) tersedia dalam versi beta di Amazon Bedrock, tempat AWS mengoperasikan dan menagihnya. Anda mengirim permintaan ke Amazon Bedrock dan menandatanganinya dengan kredensial AWS Anda. Alat bawaan agen berjalan di akun AWS Anda sendiri atau di mesin Anda sendiri.
 
-Claude Managed Agents di Amazon Bedrock bekerja dengan layanan AWS lainnya. Ketika alat bawaan agen berjalan di Amazon Bedrock AgentCore Runtime di akun AWS Anda, setiap sesi mendapatkan container-nya sendiri. Agen menjangkau alat MCP melalui Amazon Bedrock AgentCore Gateway, yang mengontrol akses dengan peran IAM yang Anda tentukan. Anda dapat menggunakan Amazon EventBridge untuk menjalankan agen sesuai jadwal. Untuk detail integrasi, lihat dokumentasi AWS.
+Claude Managed Agents di Amazon Bedrock bekerja dengan layanan AWS lainnya:
+
+* **Amazon Bedrock AgentCore Runtime** memberikan setiap sesi container-nya sendiri ketika alat bawaan agen berjalan di atasnya di akun AWS Anda.
+* **Amazon Bedrock AgentCore Gateway** menghubungkan agen ke alat MCP dan mengontrol akses dengan peran IAM yang Anda tentukan. Alat-alat ini mencakup Web Search Tool milik AWS, yang dijelaskan AWS di halaman [Add tools and skills](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-tools.html) miliknya.
+* **Amazon EventBridge** memungkinkan Anda menjalankan agen sesuai jadwal.
 
 ## Menyiapkan akun AWS Anda
 

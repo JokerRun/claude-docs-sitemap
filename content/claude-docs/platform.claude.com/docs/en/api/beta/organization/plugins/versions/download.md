@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/versions/download
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 4f74815c4c6ad611b0894bfb0afe63e8726eb42ca33c5cd6fa66ed96a077b6fd
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: b393cf14b6b3edbebe5549e56a377b6cad7c2810f61d2da29982f16bbf818771
 ---
 
 ---
@@ -35,6 +35,8 @@ the key, the plugin, the version, and the member. It does so only while activity
 events are captured for the plugin's organization, and a record is not guaranteed even
 then. The files are served whether or not the download is recorded. Downloads of
 organization-owned plugins are not recorded.
+
+**Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 

@@ -1,14 +1,14 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: e17ab696ba8c0214dbe97b1d43675243ce046bdfd95f9f8fb87898ac16b0a65a
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 91470b2f837a3307d58a17cc8747db6699e013f7798b9b642a8ea9c0ae31d088
 ---
 
 ---
 title: Menyiapkan OpenTelemetry dengan Anthropic SDK
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk
-description: Lacak permintaan dan penggunaan alat Anthropic SDK di Python, TypeScript, C#, Go, Java, PHP, atau Ruby, lalu kirim span ke platform observabilitas Anda.
+description: Lacak permintaan dan penggunaan alat Anthropic SDK, lalu kirim span ke platform observabilitas Anda.
 featureMetadata:
   topic:
     title: OpenTelemetry
@@ -38,6 +38,7 @@ featureMetadata:
     Amazon Bedrock: beta
     Amazon Bedrock (bedrock-runtime): beta
     Claude Platform on AWS: beta
+    Claude Models on Google Cloud (Anthropic managed): beta
     Claude Models on Google Cloud (Google managed): beta
     Microsoft Foundry: beta
 ---
@@ -75,7 +76,7 @@ Instal atau tingkatkan ke versi terbaru Anthropic SDK:
     Jika aplikasi Anda belum menggunakan OpenTelemetry SDK, instal bersama console exporter, yang Anda gunakan pada langkah berikutnya untuk mencetak span:
 
     ```bash
-    npm install @opentelemetry/sdk-trace-node
+    npm install @opentelemetry/api @opentelemetry/sdk-trace @opentelemetry/context-async-hooks @opentelemetry/core
     ```
   </Tab>
 
@@ -190,18 +191,33 @@ Contoh berikut mendaftarkan tracer provider yang mencetak setiap span ke konsol 
 
   ```typescript TypeScript
   import Anthropic from "@anthropic-ai/sdk";
+  import { context, propagation, trace } from "@opentelemetry/api";
+  import { AsyncLocalStorageContextManager } from "@opentelemetry/context-async-hooks";
+  import {
+    CompositePropagator,
+    W3CBaggagePropagator,
+    W3CTraceContextPropagator
+  } from "@opentelemetry/core";
   import {
     ConsoleSpanExporter,
-    NodeTracerProvider,
-    SimpleSpanProcessor
-  } from "@opentelemetry/sdk-trace-node";
+    SimpleSpanProcessor,
+    TracerProvider
+  } from "@opentelemetry/sdk-trace";
 
   // Daftarkan tracer provider yang mencetak setiap span ke konsol.
-  const provider = new NodeTracerProvider({
-    spanProcessors: [new SimpleSpanProcessor(new ConsoleSpanExporter())]
+  const provider = new TracerProvider({
+    spanProcessors: [new SimpleSpanProcessor({ exporter: new ConsoleSpanExporter() })]
   });
-  // register() juga memasang context manager, yang memungkinkan span SDK bersarang di bawah span Anda.
-  provider.register();
+  trace.setGlobalTracerProvider(provider);
+  // Daftarkan context manager, yang memungkinkan span SDK bersarang di bawah span Anda.
+  context.setGlobalContextManager(new AsyncLocalStorageContextManager());
+  // TracerProvider tidak mendaftarkan propagator, jadi daftarkan propagator W3C trace context
+  // dan baggage, yang akan digunakan SDK untuk mengirim keduanya ke API.
+  propagation.setGlobalPropagator(
+    new CompositePropagator({
+      propagators: [new W3CTraceContextPropagator(), new W3CBaggagePropagator()]
+    })
+  );
 
   const client = new Anthropic();
 
@@ -399,7 +415,7 @@ Gunakan opsi berikut untuk menentukan apa yang masuk ke span Anda dan ke mana sp
 | `traces.max_content_bytes` (typescript, java, php: `traces.maxContentBytes`; csharp: `Traces.MaxContentBytes`; go: `option.WithOpenTelemetryTracesMaxContentBytes()`)<br />`ANTHROPIC_OPEN_TELEMETRY_TRACES_MAX_CONTENT_BYTES` | Mengubah batas konten setiap span. Lihat [Batas konten](https://platform.claude.com/docs/id/manage-claude/opentelemetry#content-limits). | 0,75 MB |
 | `conversation_id` (typescript, java, php: `conversationId`; csharp: `ConversationId`; go: `option.WithOpenTelemetryConversationID()`) | Menautkan beberapa panggilan menjadi satu percakapan. SDK menulis ID tersebut ke `gen_ai.conversation.id`. ID diekspor di kedua mode konten, jadi jangan masukkan data pribadi atau rahasia ke dalamnya. | Tidak ada |
 | `tracer_provider` (typescript, java, php: `tracerProvider`; csharp: `AddSource("com.anthropic.sdk.csharp*")`; go: `option.WithTracerProvider()`) | Memilih tracer provider yang menerima span dari SDK. | Tracer provider yang Anda siapkan di [Daftarkan tracer provider](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk#register-a-tracer-provider) |
-| `propagation` (go: `option.WithOpenTelemetryPropagation()`)<br />`ANTHROPIC_OPEN_TELEMETRY_PROPAGATION=false` | Berhenti mengirim header konteks trace dan baggage bersama permintaan, misalnya ketika instrumentasi klien HTTP Anda sudah mengirimkannya. SDK tetap memancarkan span. Tersedia di SDK Python, TypeScript, Go, Java, Ruby, dan PHP. | Aktif |
+| `propagation` (go: `option.WithOpenTelemetryPropagation()`)<br />`ANTHROPIC_OPEN_TELEMETRY_PROPAGATION=false` | Berhenti mengirim header konteks trace dan baggage bersama permintaan, misalnya ketika instrumentasi klien HTTP Anda sudah mengirimkannya. SDK tetap memancarkan span. Tersedia di setiap SDK kecuali C#. | Aktif |
 | `open_telemetry` (typescript, java, php: `openTelemetry`; csharp: `OpenTelemetry`; go: `option.WithoutOpenTelemetry()`)<br />`ANTHROPIC_OPEN_TELEMETRY=false` | Menonaktifkan span untuk satu klien, misalnya ketika pustaka lain sudah melacak SDK. | Aktif |
 
 Contoh berikut menunjukkan cara menggunakan setiap opsi:
@@ -622,16 +638,14 @@ Agar SDK tidak mengirim header ini, misalnya ketika instrumentasi klien HTTP And
     const client = new Anthropic({ openTelemetry: { propagation: false } });
     ```
 
-    <Warning>
-      Atur `propagation: false` jika Anda menggunakan `@opentelemetry/instrumentation-undici`, yang disertakan dalam `@opentelemetry/auto-instrumentations-node`. Jika tidak, sebuah [bug instrumentasi undici](https://github.com/open-telemetry/opentelemetry-js-contrib/issues/3711) menambahkan header `traceparent` kedua ke setiap permintaan, yang membuat konteks trace tidak valid.
-    </Warning>
+    Atur `propagation: false` jika Anda menggunakan `@opentelemetry/instrumentation-undici`, yang disertakan dalam `@opentelemetry/auto-instrumentations-node`. Jika tidak, sebuah [bug instrumentasi undici](https://github.com/open-telemetry/opentelemetry-js-contrib/issues/3711) menambahkan header `traceparent` kedua ke setiap permintaan, yang membuat konteks trace tidak valid.
   </CodeGroupItem>
 
   ```csharp C#
   using System.Diagnostics;
 
   // SDK menulis header ini dengan DistributedContextPropagator milik .NET.
-  // Propagator tanpa output menghentikan header ini untuk setiap HttpClient dalam proses.
+  // Propagator tanpa output mencegah header ini dikirim oleh setiap HttpClient dalam proses.
   // Atur sebelum Anda membuat klien apa pun.
   DistributedContextPropagator.Current = DistributedContextPropagator.CreateNoOutputPropagator();
 
@@ -665,7 +679,7 @@ Saat SDK memanggil [alat MCP](https://platform.claude.com/docs/id/agents-and-too
 
 ### Identifikasi pengguna akhir Anda
 
-[Baggage](https://opentelemetry.io/docs/concepts/signals/baggage/) adalah sekumpulan pasangan kunci-nilai yang dibawa oleh sebuah permintaan dalam header W3C `baggage`-nya. Untuk mengatur atribut [`user.id`](https://platform.claude.com/docs/id/api/opentelemetry/spans#user.id) pada span API untuk sebuah permintaan, kirim permintaan dengan entri baggage `user.id` yang diatur ke ID pengguna akhir Anda. Gunakan ID yang buram (opaque), bukan alamat email: untuk melindungi privasi pengguna, API membuang setiap `user.id` yang berisi alamat email.
+[Baggage](https://opentelemetry.io/docs/concepts/signals/baggage/) adalah sekumpulan pasangan kunci-nilai dalam header W3C `baggage` sebuah permintaan. Untuk mengatur [`user.id`](https://platform.claude.com/docs/id/api/opentelemetry/spans#user.id) pada [span API](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api) untuk sebuah permintaan, kirim entri baggage `user.id` dengan ID pengguna akhir Anda. Gunakan ID yang buram (opaque), bukan alamat email: untuk melindungi privasi pengguna, API membuang setiap `user.id` yang berisi alamat email.
 
 <CodeGroup>
   ```bash cURL
@@ -807,9 +821,11 @@ Saat SDK memanggil [alat MCP](https://platform.claude.com/docs/id/agents-and-too
 | Masalah | Yang perlu diperiksa |
 | ----- | ----- |
 | Tidak ada span dari SDK | Daftarkan tracer provider sebelum panggilan pertama. Pastikan Anda menginstal SDK seperti pada [Instal SDK](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk#install-the-sdk) dan bahwa `ANTHROPIC_OPEN_TELEMETRY` tidak bernilai `false`. |
+| Di TypeScript, mengimpor `@opentelemetry/exporter-trace-otlp-http` gagal dengan “Named export ‘SeverityNumber’ not found” | Mulai versi 0.300.0, exporter membutuhkan `@opentelemetry/api` yang lebih baru daripada yang diizinkan oleh `@opentelemetry/sdk-trace-node`. Untuk tetap menggunakan `@opentelemetry/sdk-trace-node`, instal exporter versi sebelumnya dengan `npm install @opentelemetry/exporter-trace-otlp-http@"<0.300"`. Untuk menggunakan exporter terbaru, ganti `@opentelemetry/sdk-trace-node` dengan paket-paket di [Instal SDK](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk#install-the-sdk), lalu siapkan tracer provider Anda seperti pada [Daftarkan tracer provider](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk#register-a-tracer-provider). |
 | Java SDK tidak mengirim span ke tracer provider yang terdaftar, atau tidak mengirim konteks trace ke API | Dependensi lain menetapkan `opentelemetry-api` di bawah 1.57.0. Tingkatkan `opentelemetry-api` ke 1.57.0 atau lebih baru. |
-| Span SDK tidak bersarang di bawah span Anda, atau span yang dibuat alat Anda tidak bersarang di bawah span alat | Panggil SDK dari dalam salah satu span Anda sendiri, seperti yang dilakukan contoh di [Hubungkan span API ke trace Anda sendiri](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#connect-api-spans-to-your-own-traces). Di Go, mulai span yang dibuat alat Anda dari `ctx` yang diteruskan oleh tool runner kepadanya. |
+| Span SDK tidak bersarang di bawah span Anda, atau span yang dibuat alat Anda tidak bersarang di bawah span alat | Panggil SDK dari dalam salah satu span Anda sendiri, seperti yang dilakukan contoh di [Hubungkan span API ke trace Anda sendiri](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#connect-api-spans-to-your-own-traces). Di Go, mulai span yang dibuat alat Anda dari `ctx` yang diteruskan oleh tool runner kepadanya. Periksa juga bahwa tracer provider Anda disiapkan seperti pada [Daftarkan tracer provider](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk#register-a-tracer-provider). |
 | Permintaan dari SDK tidak memiliki header `traceparent` | Daftarkan propagator W3C trace context dengan OpenTelemetry. SDK menulis header dengan propagator aplikasi Anda. |
+| Span API tidak memiliki `user.id` | Kecuali di C#, daftarkan propagator W3C baggage dengan OpenTelemetry. Di TypeScript, daftarkan juga context manager, seperti yang ditunjukkan di [Daftarkan tracer provider](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk#register-a-tracer-provider). Pastikan ID tersebut tidak berisi alamat email. API tidak mengatur `user.id` jika organisasi Anda memiliki [pembatasan penanganan data HIPAA atau FERPA dengan Anthropic](https://platform.claude.com/docs/id/manage-claude/opentelemetry#choose-a-content-mode). Untuk giliran Managed Agents, lihat [`anthropic.session.turn`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-session-turn). |
 | Span SDK dari sebuah stream tidak berakhir atau tidak berisi respons | Lihat [Penelusuran stream](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk#trace-a-stream). |
 | Setiap permintaan muncul dua kali | Span SDK dan span API dari sebuah permintaan memiliki nama yang sama. Gunakan jenis span atau `service.name` untuk membedakannya. Jika pustaka lain juga melacak SDK, nonaktifkan salah satu dari keduanya. |
 
@@ -825,7 +841,7 @@ Tracing SDK dalam versi beta di semua model.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Beta | Claude API, [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
+| Beta | Semua platform yang didukung |
 
 #### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
 
@@ -834,4 +850,4 @@ Tracing SDK dalam versi beta di semua model.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |

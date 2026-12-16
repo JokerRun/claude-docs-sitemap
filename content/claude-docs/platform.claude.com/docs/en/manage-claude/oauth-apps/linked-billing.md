@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: c3ddb3107f59625d5d3df8ad74b67ae0c61b66baeffbf6ad07c8244f0e466d12
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 1655fbb55da6698f5ee2e3e204185ee90deed149364f5d27ef3ba31e3cb68b57
 ---
 
 ---
@@ -45,7 +45,7 @@ Linked billing lets your customers pay for the Claude usage in your product thro
 
 ## How it works
 
-Suppose Acme uses your product and already pays Anthropic for its own Claude usage. You create a [user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles) for Acme: a record in your organization that stands for that customer. Someone at Acme clicks the [Link your Claude organization button](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-button) in your product. On Claude’s approval page, they approve your app. Approving needs the Admin or Billing role in Acme’s Claude organization. They can also set a monthly [spend cap](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/what-your-customers-see#spend-caps) for it.
+Suppose Acme uses your product and already pays Anthropic for its own Claude usage. You create a [user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles) for Acme: a record in your organization that stands for that customer. Someone at Acme clicks the [Link your Claude organization button](https://platform.claude.com/docs/en/manage-claude/oauth-apps/buttons#linked-billing) in your product. On Claude’s approval page, they approve your app. Approving needs the Admin or Billing role in Acme’s Claude organization. They can also set a monthly [spend cap](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/what-your-customers-see#spend-caps) for it.
 
 From then on, your back end sends Acme’s Claude API requests as your app’s [operator service account](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/set-up-your-app#service-account), a non-human account in your Claude organization. Only that account can bill linked customers. A customer’s own OAuth access token counts as that account, so a request with it can bill that customer and no other. Your back end marks the requests that Acme pays for, and Anthropic bills those to Acme’s organization, not to yours, at Acme’s own rates. The [Linked Billing Beta Terms](https://www.anthropic.com/legal/linked-billing-terms) set out how customers are charged.
 

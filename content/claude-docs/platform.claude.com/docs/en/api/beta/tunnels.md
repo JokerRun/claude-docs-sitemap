@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: d3de296a2b353cf94b33992a490423ad08e03c72f77e31ede7087b015aecfc1c
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 8f6ab764db7d049d0c1c9f6834ef454c9baab19f3f1d4c6eab405761c1c4e750
 ---
 
 ---
@@ -964,6 +964,7 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 ```bash
 curl https://api.anthropic.com/v1/tunnels/$TUNNEL_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: mcp-tunnels-2026-06-22' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
@@ -1185,6 +1186,7 @@ Reveals a tunnel's connector token. The value is fetched live on each call; Anth
 ```bash
 curl https://api.anthropic.com/v1/tunnels/$TUNNEL_ID/reveal_token \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: mcp-tunnels-2026-06-22' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
@@ -2478,6 +2480,7 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
 ```bash
 curl https://api.anthropic.com/v1/tunnels/$TUNNEL_ID/certificates/$CERTIFICATE_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: mcp-tunnels-2026-06-22' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

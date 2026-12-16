@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 9e7393a2b578f932a85736a1fbb9b38b29a6805b05fe0f4164077493f272b716
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 57fd20fb674353dc5efa17ec60f70a3403e346515489d14ae0f42c143f9d93dc
 ---
 
 ---
@@ -640,6 +640,9 @@ The [Messages API](https://platform.claude.com/docs/en/api/messages/create), the
 * [Multilingual support](https://platform.claude.com/docs/en/build-with-claude/multilingual-support)
 * [On-demand compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand) (Beta)
   * [Tool runner compaction helper](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#compact-in-a-loop) (Beta)
+* [OpenTelemetry](https://platform.claude.com/docs/en/manage-claude/opentelemetry) (Beta)
+  * [API tracing](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api) (Beta)
+  * [SDK tracing](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk) (Beta)
 * [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use)
 * [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support)
 * [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling)

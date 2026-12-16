@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: e747267fe3d98d38e2317a6b4132e0b8e9d46bfd3eb66c675fdd42b03de28e0f
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: fc1796abbccea3cb923b3c5b514cef9eabfbfdd68d75a8868b8ad9542ce8fcbd
 ---
 
 ---
@@ -640,6 +640,9 @@ Untuk memeriksa model mana yang mendukung suatu fitur, lihat bagian **Ketersedia
 * [Dukungan multibahasa](https://platform.claude.com/docs/id/build-with-claude/multilingual-support)
 * [Compaction sesuai permintaan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand) (Beta)
   * [Helper compaction tool runner](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#compact-in-a-loop) (Beta)
+* [OpenTelemetry](https://platform.claude.com/docs/id/manage-claude/opentelemetry) (Beta)
+  * [Tracing API](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api) (Beta)
+  * [Tracing SDK](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk) (Beta)
 * [Penggunaan alat paralel](https://platform.claude.com/docs/id/agents-and-tools/tool-use/parallel-tool-use)
 * [Dukungan PDF](https://platform.claude.com/docs/id/build-with-claude/pdf-support)
 * [Pemanggilan alat secara programatik](https://platform.claude.com/docs/id/agents-and-tools/tool-use/programmatic-tool-calling)

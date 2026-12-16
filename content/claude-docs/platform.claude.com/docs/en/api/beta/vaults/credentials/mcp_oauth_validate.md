@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/mcp_oauth_validate
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 8f50410dd8e31e981a18180a06ef53307eccf80faeba81a369c83c0ef38c456d
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 5d8b02a97bb1c114006b6bfd683666554afa34bfd11473835a123c60b9d6e23d
 ---
 
 ---
@@ -299,6 +299,7 @@ Validate an MCP OAuth Credential
 ```bash
 curl https://api.anthropic.com/v1/vaults/$VAULT_ID/credentials/$CREDENTIAL_ID/mcp_oauth_validate \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

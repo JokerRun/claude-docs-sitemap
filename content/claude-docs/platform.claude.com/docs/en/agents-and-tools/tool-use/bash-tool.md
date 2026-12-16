@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 2818caac665c91a6712779163b03f616e831d28a20aad4cc702ba11ab2daaaca
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 23b2e95f38899e056fea19cc74af941bd70b2849ce26aa403c1f4c44305b956e
 ---
 
 ---
@@ -331,8 +331,11 @@ Claude determines which command to run. Your application owns everything else: t
           """A bash process that stays alive between commands so state persists."""
 
           def __init__(self):
+              # Unset the API key and tokens so Claude's commands don't inherit them
+              keys = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_IDENTITY_TOKEN"]
+              unset = [arg for key in keys for arg in ("-u", key)]
               self.process = subprocess.Popen(
-                  ["/bin/bash"],
+                  ["/usr/bin/env", *unset, "/bin/bash"],
                   stdin=subprocess.PIPE,
                   stdout=subprocess.PIPE,
                   stderr=subprocess.STDOUT,  # interleave errors with output, in order
@@ -379,7 +382,10 @@ Claude determines which command to run. Your application owns everything else: t
         }
 
         private start(): void {
-          this.process = spawn("/bin/bash", {
+          // Unset the API key and tokens so Claude's commands don't inherit them
+          const keys = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_IDENTITY_TOKEN"];
+          const unset = keys.flatMap((key) => ["-u", key]);
+          this.process = spawn("/usr/bin/env", [...unset, "/bin/bash"], {
             detached: true // own process group: a timeout can kill every child
           });
           this.process.stdin.write("exec 2>&1\n"); // interleave errors with output, in order
@@ -439,8 +445,14 @@ Claude determines which command to run. Your application owns everything else: t
 
           static Process Start()
           {
-              var process = Process.Start(new ProcessStartInfo("/bin/bash")
+              // Unset the API key and tokens so Claude's commands don't inherit them
+              var process = Process.Start(new ProcessStartInfo("/usr/bin/env")
               {
+                  ArgumentList =
+                  {
+                      "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+                      "-u", "ANTHROPIC_IDENTITY_TOKEN", "/bin/bash"
+                  },
                   RedirectStandardInput = true,
                   RedirectStandardOutput = true
               })!;
@@ -498,7 +510,9 @@ Claude determines which command to run. Your application owns everything else: t
       }
 
       func NewBashSession() (*BashSession, error) {
-      	cmd := exec.Command("/bin/bash")
+      	// Unset the API key and tokens so Claude's commands don't inherit them
+      	cmd := exec.Command("/usr/bin/env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+      		"-u", "ANTHROPIC_IDENTITY_TOKEN", "/bin/bash")
       	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true} // own process group: a timeout can kill every child
       	stdin, err := cmd.StdinPipe()
       	if err != nil {
@@ -574,7 +588,10 @@ Claude determines which command to run. Your application owns everything else: t
           }
 
           void start() throws IOException {
-              ProcessBuilder builder = new ProcessBuilder("/bin/bash");
+              // Unset the API key and tokens so Claude's commands don't inherit them
+              ProcessBuilder builder = new ProcessBuilder(
+                  "/usr/bin/env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+                  "-u", "ANTHROPIC_IDENTITY_TOKEN", "/bin/bash");
               builder.redirectErrorStream(true); // interleave errors with output, in order
               process = builder.start();
               stdin = new BufferedWriter(new OutputStreamWriter(process.getOutputStream()));
@@ -629,7 +646,11 @@ Claude determines which command to run. Your application owns everything else: t
           {
               // setsid gives the shell its own process group: a timeout can kill every child
               $this->process = proc_open(
-                  ['setsid', '/bin/bash'],
+                  // Unset the API key and tokens so Claude's commands don't inherit them
+                  [
+                      'setsid', '/usr/bin/env', '-u', 'ANTHROPIC_API_KEY', '-u', 'ANTHROPIC_AUTH_TOKEN',
+                      '-u', 'ANTHROPIC_IDENTITY_TOKEN', '/bin/bash',
+                  ],
                   [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['redirect', 1]], // interleave errors with output
                   $pipes
               );
@@ -705,7 +726,11 @@ Claude determines which command to run. Your application owns everything else: t
         def start
           # popen2e interleaves errors with output, in order; pgroup gives the shell its
           # own process group so a timeout can kill every child
-          @stdin, @output, @wait_thread = Open3.popen2e("/bin/bash", pgroup: true)
+          @stdin, @output, @wait_thread = Open3.popen2e(
+            # Unset the API key and tokens so Claude's commands don't inherit them
+            "/usr/bin/env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+            "-u", "ANTHROPIC_IDENTITY_TOKEN", "/bin/bash", pgroup: true
+          )
         end
       end
 

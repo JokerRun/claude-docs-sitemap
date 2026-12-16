@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/chrome
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: b520ac77af55669670be590e1e3fd4d2d87bb17a4a93971ae40eda8ccd2af427
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: b1d9d7e2a93d88144b59c69dd7401d5188527942f30fbed10cdf7d78aef28800
 ---
 
 ---
@@ -27,7 +27,7 @@ Claude opens new tabs for browser tasks and shares your browser's login state, s
 
 The extension collects the tabs Claude opens into a Chrome tab group tied to your session. In local sessions, whether Claude Code closes that group when the session ends depends on how it ends:
 
-* When you type `/clear`, Claude Code closes the group, open pages included, unless work that survives the clear is still running
+* When you type `/clear`, Claude Code closes the group, open pages included, unless work that survives the clear is still running. In VS Code on v2.1.347 or later, an existing tab you picked from the list that appears when you type [`@browser:`](https://code.claude.com/docs/en/vs-code-guide#automate-browser-tasks-with-chrome) stays open
 * When you switch sessions with a command like `/resume`, exit Claude Code, or run a `/clear` while work that survives it is still running, Claude Code closes the group only if it holds nothing but empty new tabs, so pages you may still be reading stay open
 
 > [!NOTE]

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/how-claude-code-works
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: ef20b16d842c0538b094e9b22ac115620a306d2c57983f98940e03f3c8c1832f
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: ec905916cdd453954371c69848e9eec00559c21654516caddc343cd1904a20de
 ---
 
 ---
@@ -174,7 +174,7 @@ Checkpoints are separate from git and remain available when you resume a convers
 
 ### Control what Claude can do
 
-Choose a permission mode to set what Claude can do without asking you. Press `Shift+Tab` to cycle through the permission modes:
+Choose a [permission mode](https://code.claude.com/docs/en/permission-modes.md#switch-permission-modes) to set what Claude can do without asking you:
 
 * **Auto**: a classifier reviews most actions in the background and blocks the risky ones instead of asking you. With Claude Code v2.1.283 or later, it's the [built-in starting permission mode](https://code.claude.com/docs/en/permission-modes.md#which-mode-a-session-starts-in) for interactive terminal and VS Code sessions. On earlier versions, it's the built-in starting permission mode only on Pro, Max, Ultra, and Team plans.
 * **Manual**: Claude asks before file edits and shell commands

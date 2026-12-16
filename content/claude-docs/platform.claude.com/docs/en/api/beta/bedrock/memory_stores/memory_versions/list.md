@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/memory_versions/list
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 8e6721528784014ae0e480fa8efba7ff98357e3b5851ace3d4abaf266bc7651a
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 2b0a23d7847c61bf33e6aa1947a8ec11dff52a0d92b3b112c8d7e173192c2062
 ---
 
 ---
@@ -354,6 +354,36 @@ List Memory Versions
 
         maxLength: 128
 
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
+
   - `memory_id: string`
 
     The ID of the memory that this version belongs to (`mem_...`). It stays valid as a filter after the memory is deleted.
@@ -403,6 +433,14 @@ List Memory Versions
     - `BetaManagedAgentsRoleActor object`
 
       An IAM role.
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
 
 - `next_page: string or null`
 

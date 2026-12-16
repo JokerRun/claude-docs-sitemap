@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 815ad7ecb7c53b7645384a21755834eb68b722890d281897b3ef76dac352b689
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: b064a539c90e044ef1f56c1233877f85287cbccd53f01258d82517660969634b
 ---
 
 ---
@@ -103,6 +103,8 @@ Accepting the terms also enables an Organization Admin to turn off Anthropic Hum
 
 Only eligible organizations can get Enterprise Frontier Safeguards. To request access, contact your Anthropic account team. If you don’t have an account team, complete the [Enterprise Frontier Safeguards request form](https://claude.com/form/enterprise-frontier-safeguards). EFS is currently available for your organization’s internal use only. If your organization has [HIPAA readiness](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-readiness) turned on, it can’t get EFS. You can’t combine EFS with some Anthropic access programs, so tell your Anthropic account team which programs your organizations use.
 
+You can combine EFS with the [Cyber Verification Program](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/cyber-verification-program).
+
 Accepting the terms changes more than the workspaces you plan to use. Read these main changes before you accept:
 
 <AccordionGroup>
@@ -129,7 +131,11 @@ Accepting the terms changes more than the workspaces you plan to use. Read these
 
 ### Accept the terms
 
+You get access only after you accept the terms and Anthropic has a record that your organization doesn’t process PHI. That record [rules out HIPAA readiness](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#phi) for your organization.
+
 To accept the terms, go to the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console and click **Accept terms** on the **Enterprise Frontier Safeguards** card. If you don’t see **Accept terms** there, click **Open Verification Portal** on the same page, and then click **Accept terms** in the Verification Portal.
+
+If the portal asks about PHI, follow its prompts. If it doesn’t, ask your Anthropic account team to add the record.
 
 Ask your Anthropic account team for access if you can’t open the Verification Portal or don’t see **Accept terms** there either. If you don’t have an account team, complete the [Enterprise Frontier Safeguards request form](https://claude.com/form/enterprise-frontier-safeguards).
 

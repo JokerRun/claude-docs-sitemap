@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: f035364cb45927dd7b3ce9fa67b38e6c0677ac0a526214f8654330b7b162b8d5
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 93136fb636265da6863fa67e01481520d9f20dcca161bd3c0895e9a4dac6638f
 ---
 
 ---
@@ -209,7 +209,7 @@ Respons berisi `id` profil, seperti `uprof_01HV9Z`.
 
 ### Mengarahkan pelanggan untuk memberikan persetujuan
 
-Tambahkan [tombol Link your Claude organization](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-button) ke produk Anda, di tempat pelanggan Anda mengelola penagihan atau integrasi. HTML, warna, dan logonya siap disalin.
+Tambahkan [tombol Link your Claude organization](https://platform.claude.com/docs/id/manage-claude/oauth-apps/buttons#linked-billing) ke produk Anda, di tempat pelanggan Anda mengelola penagihan atau integrasi. HTML, warna, dan logonya siap disalin.
 
 Halaman persetujuan hanya menawarkan organisasi dari akun Claude yang sedang masuk, dan organisasi yang dipilih pelanggan yang membayar. Untuk apa yang perlu ditampilkan di samping tombol, lihat [Apa yang perlu disampaikan kepada pelanggan Anda](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer#what-to-tell-your-customers).
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 5ac70003153bb30b492ee092c4931f3ba12fc369963afa61b4b2b2fc006bbd63
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: d90c34f5c48eb37c1a062dd9c4389786c37f08212cb27a9a14cbe12575ad9f06
 ---
 
 ---
@@ -106,9 +106,7 @@ Pemfilteran dinamis menjalankan pencarian web dari dalam [eksekusi kode](https:/
 
 Untuk memanggil pencarian web secara langsung, tanpa pemfilteran dinamis, atur `allowed_callers: ["direct"]`. Model yang tidak mendukung pemanggilan alat secara terprogram memerlukan pengaturan ini. Tanpanya, API mengembalikan error 400 yang memberi tahu Anda untuk mengaturnya.
 
-<Note>
-  Alat pencarian web (dengan dan tanpa pemfilteran dinamis) tersedia di Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), dan [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry). Di Microsoft Foundry, deployment yang [di-hosting di Azure](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#additional-features-not-supported-when-hosted-on-azure) hanya mendukung alat pencarian web dasar (`web_search_20250305`, tanpa pemfilteran dinamis). Deployment yang di-hosting di Anthropic mendukung semua versi. Di Claude Models on Google Cloud (Google managed), hanya alat pencarian web dasar (tanpa pemfilteran dinamis) yang tersedia.
-</Note>
+Pemfilteran dinamis tersedia di Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), dan deployment [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) yang di-host di Anthropic. Untuk setiap platform yang mendukung pencarian web, lihat [Ketersediaan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool#feature-availability).
 
 Contoh-contoh berikut menggunakan `web_search_20260318`:
 

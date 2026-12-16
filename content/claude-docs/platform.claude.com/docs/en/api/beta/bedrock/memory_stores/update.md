@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/update
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: b44147fd01c2617ea07fc622397f06534bc950b29e4449e5b86a168a9b8e2a5c
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 552d9ab89630e8e3a88edb3cf257eb96b7fc5e57cfe483bd70f99cdab613a7ca
 ---
 
 ---
@@ -281,6 +281,36 @@ Update a Memory Store
         The IAM role's unique ID.
 
         maxLength: 128
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
 
   - `description: string`
 

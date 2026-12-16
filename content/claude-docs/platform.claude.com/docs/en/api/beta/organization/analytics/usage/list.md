@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/analytics/usage/list
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: fc272b8d28234dec2f1719d044248ce825e67286abfe75128500334a69dc34a2
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 0d5556c4269925fb44ed029121f6d62c89ff3e07f8adfb0282c14d1d38d85307
 ---
 
 ---
@@ -684,7 +684,7 @@ returns a 400 error.
 
     - `model: string or null`
 
-      Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution.
+      Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees.
 
     - `organization_id: string or null`
 

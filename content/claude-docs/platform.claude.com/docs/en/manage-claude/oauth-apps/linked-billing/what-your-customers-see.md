@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/what-your-customers-see
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: a8d08bf05d7e88be4a179293dfbb8c7a01117bd7a2319e92e0987ae14e5ccd79
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 2ed65ea3869e904b32147d18e6d3b23e519fd4c93cbb6b3bcc551513bb75ef91
 ---
 
 ---
@@ -137,7 +137,7 @@ Your app can’t see some of what the customer sees, so plan what your product t
 ## Next steps
 
 <CardGroup cols={2}>
-  <Card title="Link your Claude organization button" icon="code" href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-button">
+  <Card title="Link your Claude organization button" icon="code" href="https://platform.claude.com/docs/en/manage-claude/oauth-apps/buttons#linked-billing">
     The button’s HTML, CSS, colors, and logo
   </Card>
 

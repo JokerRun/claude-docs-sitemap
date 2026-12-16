@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/admin-api
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 1d6da599810199f5504deb669723a6f2157204bc5f6569a7eebea07c6a7c4c4a
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 95c05ad9f65d3f05abcd4fcfded6695dc2b00e0b47c72cfe7d09c10bfe9d5d96
 ---
 
 ---
@@ -1837,6 +1837,7 @@ Di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.c
 * Endpoint [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api), yang masih dalam tahap beta: `/v1/organizations/analytics/usage` dan `/v1/organizations/analytics/cost`.
 * Endpoint penggunaan dari [API Penggunaan dan Biaya](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) versi lama: `/v1/organizations/usage_report/messages`.
 * Endpoint [Rate Limits API](https://platform.claude.com/docs/id/manage-claude/rate-limits-api) yang membaca batas: `GET /v1/organizations/rate_limits` dan `GET /v1/organizations/workspaces/{workspace_id}/rate_limits`.
+* Endpoint [API tujuan telemetri](https://platform.claude.com/docs/id/api/beta/organization/telemetry_destinations), untuk [mengirim trace OpenTelemetry](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#admin-api-and-cli) ke platform observabilitas Anda.
 
 ## Praktik terbaik
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/desktop-quickstart
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: e771040cf1fca3d7119119e9fbad9e1ff5a0e2088387c6f9f464f475596adc72
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 7fb4b3c380be2cc558559f3760e1149daab68044d028bf2c000409337ebcc01d
 ---
 
 ---
@@ -82,7 +82,7 @@ If a new session shows no environment under your prompt box, you have the earlie
 You can also select:
 
 * **Cloud**: Run sessions in the cloud that continue even if you close the app. See [Use Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web.md) for how cloud sessions work.
-* **SSH**: Connect to a remote machine over SSH, such as your own servers, cloud VMs, or dev containers. [Add a connection](https://code.claude.com/docs/en/desktop.md#ssh-sessions) first. Desktop installs Claude Code on the remote machine automatically the first time you connect. A running task can [keep going while Desktop is disconnected](https://code.claude.com/docs/en/desktop.md#keep-a-task-running-while-desktop-is-disconnected), but with a Claude account it can stop when its sign-in expires.
+* **SSH**: Connect to a remote machine over SSH, such as your own servers, cloud VMs, or dev containers. [Add a connection](https://code.claude.com/docs/en/desktop-ssh.md) first. Desktop installs Claude Code on the remote machine automatically the first time you connect. A running task can [keep going while Desktop is disconnected](https://code.claude.com/docs/en/desktop-ssh.md#leave-a-task-running), but with a Claude account it can stop when its sign-in expires.
 * **WSL** (Windows): Run the session inside a [WSL 2 distribution](https://code.claude.com/docs/en/desktop-wsl.md); Claude Code, tools, and git execute on the Linux side with native paths.
 
 **2. Choose a model**

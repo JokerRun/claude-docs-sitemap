@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-review-local
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: d0ecdf610994c5b95797aa29ce6cc0f9a87a34cc779a19bd9a6f8f7355c0b9eb
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: ac9c82c28fbb4168a62b2996bb615ed7de4309ac4d55ccc7e53b6ff1caab4fac
 ---
 
 ---
@@ -162,8 +162,6 @@ To stop both Claude and scheduled tasks from starting the review while keeping `
   }
 }
 ```
-
-Before v2.1.246, Claude started `/code-review` on its own only where a feature flag fetched from Anthropic turned it on. In [sessions that don't fetch feature flags](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching), `/code-review` ran only when you typed it, and a scheduled `/code-review` reached Claude as plain text.
 
 ## Escalate to ultrareview
 

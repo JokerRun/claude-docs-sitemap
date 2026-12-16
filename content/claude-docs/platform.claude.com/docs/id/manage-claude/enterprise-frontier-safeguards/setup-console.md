@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: eecea1b3b6c16872359f546f94584b8db4f195ed234ac223d0c2bd29bd585bf0
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: e72d6ae9d94143120f7d431075cc46e7046fe7231b08cd727464c14a74149069
 ---
 
 ---
@@ -31,13 +31,25 @@ Rencanakan penyiapan Anda terlebih dahulu, karena Anda tidak dapat membatalkan b
 
 Pertama, tentukan [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces) mana yang menggunakan Enterprise Frontier Safeguards. Di Claude Platform, EFS mencakup [setiap permintaan ke setiap model dalam sebuah workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview#workspace-scope). Untuk menggunakan EFS hanya untuk sebagian lalu lintas, gunakan workspace terpisah. Workspace default tidak dapat menggunakan EFS.
 
+### Jauhkan PHI dari EFS
+
+Di Claude Platform, menerima ketentuan memberikan akses ke EFS hanya kepada organisasi yang tidak memproses “protected health information” (informasi kesehatan yang dilindungi), atau PHI.
+
 <Warning>
   EFS bukan merupakan [layanan yang memenuhi syarat HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness) dan tidak tercakup dalam Business Associate Agreement (BAA) Anda. Jangan mengirimkan informasi kesehatan yang dilindungi (PHI) ke workspace yang menggunakan EFS.
 </Warning>
 
+Di [Verification Portal](https://portal.anthropic.com), Anda mengonfirmasi organisasi mana yang tidak memproses PHI. Membuat atau menautkan organisasi di sana biasanya mencakup konfirmasi tersebut. Anthropic menyimpan catatan konfirmasi tersebut, yang memiliki tiga dampak:
+
+* **PHI harus dijauhkan dari seluruh organisasi.** Workspace terpisah tidak cukup, jadi jalankan beban kerja tersebut di organisasi yang tidak mendapatkan EFS.
+* **Organisasi tersebut tidak dapat mengaktifkan [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness).**
+* **Hanya [dukungan Anthropic](https://support.claude.com/en/articles/9015913-how-to-get-support) yang dapat menghapus catatan tersebut.** Menghapusnya dapat mengakhiri akses organisasi ke EFS dan membuat permintaan API-nya gagal.
+
 Jika perusahaan Anda memiliki BAA dan sudah memiliki akses ke EFS, tentukan di mana beban kerja yang memproses PHI dijalankan. Jika cakupan BAA Anda bergantung pada pengaturan [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary), tetap gunakan workspace Legacy ZDR untuk beban kerja tersebut. Jika tidak, gunakan organisasi terpisah dengan kesiapan HIPAA yang diaktifkan. Untuk memeriksa apa yang dicakup oleh BAA Anda, lihat [Panduan Implementasi HIPAA](https://trust.anthropic.com/resources).
 
 “HIPAA readiness” (kesiapan HIPAA) memerlukan BAA dengan Anthropic, dan EFS saat ini tidak tersedia bagi perusahaan yang memiliki BAA. Tanyakan kepada tim akun Anthropic Anda sebelum Anda mengaktifkan kesiapan HIPAA.
+
+### Periksa pilihan Anda yang lain
 
 Kemudian, periksa langkah mana yang dapat Anda batalkan dan apa lagi yang diubah oleh setiap langkah. Hanya [kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys) yang bersifat opsional.
 
@@ -92,6 +104,8 @@ Untuk mendapatkan akses di Claude Platform, seorang Admin organisasi menerima ke
 
 Hanya organisasi yang memenuhi syarat yang dapat memperoleh Enterprise Frontier Safeguards. Untuk meminta akses, hubungi tim akun Anthropic Anda. Jika Anda tidak memiliki tim akun, lengkapi [formulir permintaan Enterprise Frontier Safeguards](https://claude.com/form/enterprise-frontier-safeguards). EFS saat ini hanya tersedia untuk penggunaan internal organisasi Anda. Jika organisasi Anda mengaktifkan [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness), organisasi tersebut tidak dapat memperoleh EFS. Anda tidak dapat menggabungkan EFS dengan beberapa program akses Anthropic, jadi beri tahu tim akun Anthropic Anda program mana yang digunakan oleh organisasi-organisasi Anda.
 
+Anda dapat menggabungkan EFS dengan [Cyber Verification Program](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/cyber-verification-program).
+
 Menerima ketentuan mengubah lebih dari sekadar workspace yang Anda rencanakan untuk digunakan. Bacalah perubahan utama berikut sebelum Anda menerima:
 
 <AccordionGroup>
@@ -118,24 +132,26 @@ Menerima ketentuan mengubah lebih dari sekadar workspace yang Anda rencanakan un
 
 ### Terima ketentuan
 
-Verification Portal dapat menanyakan bagaimana perusahaan Anda menggunakan organisasi Anda dan organisasi lain yang ditautkan dengannya. Portal ini bertanya sebelum Anda menerima ketentuan. Jawaban Anda dapat langsung berlaku:
+Sebelum Anda menerima ketentuan, Verification Portal dapat menanyakan tentang organisasi Anda dan organisasi yang ditautkan dengannya: apakah masing-masing [memproses PHI](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#phi) dan bagaimana perusahaan Anda menggunakannya. Ikuti petunjuknya. Jawaban Anda tentang penggunaan dapat langsung berlaku:
 
 * **Internal use (Penggunaan internal):** Hanya tim Anda yang menggunakan Claude, misalnya untuk bantuan coding.
 * **Customer use (Penggunaan oleh pelanggan):** Orang di luar bisnis Anda menggunakan produk atau layanan Anda, meskipun gratis atau pengguna akhir Anda tidak dapat memberikan prompt kepada model. Beralih ke **Customer use** mengakhiri akses yang hanya untuk penggunaan internal dan dapat memblokir beberapa permintaan.
 
 <Warning>
-  Anda tidak dapat beralih sendiri dari **Customer use** kembali ke **Internal use**. [Hubungi dukungan](https://support.claude.com/en/articles/9015913-how-to-get-support).
+  Anda tidak dapat beralih sendiri dari **Customer use** kembali ke **Internal use**, dan Anda tidak dapat menghapus catatan bahwa suatu organisasi tidak memproses PHI. [Hubungi dukungan](https://support.claude.com/en/articles/9015913-how-to-get-support).
 </Warning>
-
-Tim dukungan menangani beberapa peralihan dari **Internal use** ke **Customer use**. Contohnya termasuk organisasi yang perusahaannya telah menerima ketentuan dan organisasi dengan akses [Cyber Verification Program](https://support.claude.com/en/articles/14604842) atau bentuk apa pun dari [zero data retention](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention).
 
 Jika satu organisasi memiliki kedua penggunaan, pilih **Customer use**. Kemudian, pindahkan lalu lintas internal ke organisasi **Internal use** terpisah, yang dapat dibuat atau ditautkan oleh portal untuk Anda.
 
 Untuk menerima ketentuan, buka halaman [Programs](https://platform.claude.com/settings/programs) di Claude Console dan klik **Accept terms** pada kartu **Enterprise Frontier Safeguards**. Jika Anda tidak melihat **Accept terms** di sana, masuk ke [Verification Portal](https://portal.anthropic.com), pilih organisasi Anda, lalu klik **Accept terms**.
 
-Mintalah akses kepada tim akun Anthropic Anda jika Anda tidak dapat masuk ke Verification Portal atau juga tidak melihat **Accept terms** di sana. Jika Anda tidak memiliki tim akun, lengkapi [formulir permintaan Enterprise Frontier Safeguards](https://claude.com/form/enterprise-frontier-safeguards).
-
 Jika organisasi Anda memiliki akses, halaman [Program](https://platform.claude.com/settings/programs) menampilkan **Enterprise Frontier Safeguards** dengan tombol **Configure**.
+
+Beberapa kasus memerlukan langkah tambahan:
+
+* Jika Anda tidak dapat masuk ke Verification Portal atau juga tidak melihat **Accept terms** di sana, mintalah akses kepada tim akun Anthropic Anda.
+* Jika organisasi yang ditautkan tidak memproses PHI tetapi tidak memiliki akses, klik **Change** di akhir halaman **Enterprise Frontier Safeguards** pada portal dan jawab pertanyaan tentang PHI. Jika Anda tidak melihat **Change** atau pertanyaan tersebut, tanyakan kepada tim akun Anda.
+* Tim dukungan menangani beberapa peralihan dari **Internal use** ke **Customer use**. Contohnya termasuk organisasi yang perusahaannya telah menerima ketentuan dan organisasi dengan akses [Cyber Verification Program](https://support.claude.com/en/articles/14604842) atau bentuk apa pun dari [zero data retention](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention).
 
 ## 2. Tambahkan sumber daya cloud
 
@@ -168,7 +184,7 @@ Beberapa organisasi yang sudah memiliki akses ke EFS memiliki satu langkah tamba
 
     Untuk memilih kartu tersebut untuk workspace yang sudah Anda miliki, beralihlah dari **Organisasi** ke workspace tersebut di bagian atas halaman [Retensi data](https://platform.claude.com/data-controls/retention). Anda tidak dapat memilih **Enterprise Frontier Safeguards** untuk workspace default, yang selalu mengikuti pengaturan retensi data organisasi Anda.
 
-    Jika workspace tersebut menangani PHI, jangan pindahkan ke EFS. EFS bukan layanan yang memenuhi syarat HIPAA. BAA dengan Anthropic tidak mencakup EFS (lihat [Rencanakan penyiapan Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#plan-your-setup)).
+    Jika workspace tersebut menangani PHI, jangan pindahkan ke EFS. Lihat [Jauhkan PHI dari EFS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#phi).
 
     Jika tidak, pilih kartu **Enterprise Frontier Safeguards**. Jika Claude Console menandai kartu tersebut sebagai **Ineligible**, tooltip pada lencana tersebut menjelaskan alasannya dan apa yang harus dilakukan.
   </Step>

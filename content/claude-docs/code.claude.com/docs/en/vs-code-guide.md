@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/vs-code-guide
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: cdf3d8a3dc4543c34b069421c062d6b709e87026aacae5b42fcab6500443e984
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 44de43798d776657b23d567bb3bbad0a2a93cdbae88f947fad2084df2f4b0455
 ---
 
 ---
@@ -203,7 +203,7 @@ The finished plan opens in the editor as a Markdown document. To give feedback b
 
 ### Review a proposed edit
 
-When Claude asks permission to edit a text file, as it does in [Manual mode](#switch-permission-modes), a diff opens in the editor. Leave the diff open and unsaved until you click **Yes** or **No** in the chat panel. If you save the diff, you can accept the edit by accident. If you close it, you lose your adjustments and can reject the edit.
+When Claude asks permission to edit a text file, as it does in [Manual mode](#switch-permission-modes), a diff opens in the editor. Leave the diff open and unsaved until you click **Yes** or **No** in the chat panel. If you save the diff, you can accept the edit by accident. If you close it, you might lose your adjustments or reject the edit.
 
 For example, this screenshot shows a proposed edit to a Python file and the permission prompt:
 
@@ -218,7 +218,7 @@ To finish, click **Yes** in the chat panel to apply the edit with your adjustmen
 
 ### Review changes after Claude edits
 
-To see the files Claude edited in this session, run **Claude Code: Review Session Changes** from the Command Palette. A read-only diff tab opens. The tab omits some files, such as those changed only by shell commands.
+To see the files Claude edited in this session, run **Claude Code: Review Session Changes** from the Command Palette. A read-only diff tab opens. The tab can omit some files, such as those changed only by shell commands.
 
 ### Rewind with checkpoints
 

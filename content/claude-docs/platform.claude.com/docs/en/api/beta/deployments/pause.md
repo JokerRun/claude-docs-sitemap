@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/pause
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: d5bcca99e390277b1679bec64ec850b5d9a9e1649451d6bf691877f1c51bf9f8
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 21939865ae9a24bc1f274841a063bbec08a0ed04ecc9ba1a75a41bfac6ec13d2
 ---
 
 ---
@@ -733,6 +733,7 @@ Pause Deployment
 ```bash
 curl https://api.anthropic.com/v1/deployments/$DEPLOYMENT_ID/pause \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

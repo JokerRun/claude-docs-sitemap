@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 7ea48dfdf6e2797090258ed42d6e2568e27717fe0c648513d030dba248915896
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 067805f90c51f090640281915021ba69f480b54fa61fd98c3a0ff36f2dc00b49
 ---
 
 ---
@@ -148,7 +148,7 @@ Resource Managed Agents pada blok default ditempatkan di workspace tempat kreden
 
 Untuk mengelola [resource Managed Agents](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior#managed-agents-resources) di workspace yang dibuat oleh Terraform, gunakan dua konfigurasi. Satu `terraform apply` tidak dapat sekaligus membuat workspace dan mengelola sumber daya tersebut, karena provider mengautentikasi sebelum membuat plan, dan kredensial menentukan workspace-nya. Konfigurasi pertama membuat workspace dan aturan federasi untuknya, seperti yang dilakukan [Contoh: workspace dan identitas CI sebuah tim](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#example-a-teams-workspace-and-ci-identity). Konfigurasi kedua berjalan dengan kredensial untuk workspace tersebut.
 
-Atur `workspace_id` di blok provider konfigurasi kedua, sehingga provider berhenti jika kredensial bertindak di workspace lain.
+Atur `workspace_id` di blok provider konfigurasi kedua, sehingga provider berhenti jika kredensial bertindak di workspace lain. Untuk kunci pribadi atau kunci akun layanan yang memiliki scope organisasi, `workspace_id` yang menentukan workspace-nya, bukan kredensial.
 
 ## Beberapa identitas
 

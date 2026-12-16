@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/operations
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 8dbdb47be63c731796c6a678ae214f21efbc161a1a56998b14fa1fa0f317cc22
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 80be87e93001e03ed52016f3fc3ef89969b76574295bfe52257a7b3f34a7853f
 ---
 
 ---
@@ -28,6 +28,8 @@ Kemudian hancurkan atau ganti sumber daya tersebut. Setelah penggantian, atur ke
 ## Refaktor tanpa pengarsipan
 
 Ubah alamat sumber daya dengan blok `moved`, dan berhenti mengelola sumber daya dengan blok `removed` yang berisi `lifecycle { destroy = false }`. Tambahkan `lifecycle { prevent_destroy = true }` ke apa pun yang tidak boleh diarsipkan oleh plan yang keliru.
+
+Blok `moved` tidak dapat mengubah tipe sumber daya: plan berhenti dengan `Unable to Move Resource State`. Untuk mengubah workspace dari `anthropic_workspace` menjadi `anthropic_beta_workspace`, ikuti langkah-langkah di halaman referensi [`anthropic_beta_workspace`](https://registry.terraform.io/providers/anthropics/anthropic/latest/docs/resources/beta_workspace).
 
 ## Mengganti nama akun layanan
 

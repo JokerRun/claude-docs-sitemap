@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 626596e582880c25499a7798d736aa2426316c72e90a46cfbea7e18c36c2143f
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: ce656ba959c2737e5f4ecba6a90c841da766c8ecda9bf2a4db1d44de64c1f8fd
 ---
 
 ---
@@ -2013,7 +2013,7 @@ When using the text editor tool, various errors might occur. Here is guidance on
       ```python Python
       def safe_replace(file_path, old_text, new_text):
           """Replace text only if there's exactly one match."""
-          with open(file_path, "r") as f:
+          with open(file_path, "r", encoding="utf-8") as f:
               content = f.read()
 
           count = content.count(old_text)
@@ -2023,7 +2023,8 @@ When using the text editor tool, various errors might occur. Here is guidance on
               return f"Error: Found {count} matches"
           else:
               new_content = content.replace(old_text, new_text)
-              with open(file_path, "w") as f:
+              # Write ? for invalid Unicode, since an error here would leave the file empty
+              with open(file_path, "w", encoding="utf-8", errors="replace") as f:
                   f.write(new_content)
               return "Successfully replaced text"
       ```
@@ -2042,7 +2043,8 @@ When using the text editor tool, various errors might occur. Here is guidance on
         } else if (count > 1) {
           return `Error: Found ${count} matches`;
         } else {
-          const newContent = content.replace(oldText, newText);
+          // Passing a function keeps $ patterns, such as $&, in newText as written
+          const newContent = content.replace(oldText, () => newText);
           await writeFile(filePath, newContent, "utf8");
           return "Successfully replaced text";
         }
@@ -2124,7 +2126,9 @@ When using the text editor tool, various errors might occur. Here is guidance on
               return "Error: Found {$count} matches";
           } else {
               $newContent = str_replace($oldText, $newText, $content);
-              file_put_contents($filePath, $newContent);
+              if (file_put_contents($filePath, $newContent) === false) {
+                  return "Error: Can't write {$filePath}";
+              }
               return 'Successfully replaced text';
           }
       }

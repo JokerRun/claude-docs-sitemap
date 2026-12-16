@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/overview
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: a72eb7e5b485811360fb9da6dddb8f1332bfa963a5600dde175c43bfd618067d
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: ebbd3f70d6f6b95191e686863f1341e83a6cf6f831cf71e44b5b3cc431c9f4c3
 ---
 
 ---
@@ -15,7 +15,9 @@ description: Tempat memulai dengan Claude Platform OAuth dan Linked billing, ser
   Claude Platform OAuth adalah Beta Service: perangkat lunak prarilis yang disediakan berdasarkan perjanjian Anda dengan Anthropic, seperti [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms), dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Endpoint, parameter, dan perilaku dapat berubah selama beta. Ini mungkin tidak cocok untuk penggunaan produksi.
 </Warning>
 
-Claude Platform OAuth adalah cara pelanggan menyetujui produk Anda untuk menggunakan organisasi Claude mereka. Fitur ini menjadi dasar [Linked billing](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing), yang memungkinkan pelanggan Anda membayar penggunaan Claude di produk Anda melalui organisasi Claude mereka sendiri. Untuk memanggil Claude bagi produk Anda sendiri dengan kredensial organisasi Anda, Anda tidak memerlukan aplikasi OAuth: lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication).
+Claude Platform OAuth adalah cara pelanggan menyetujui produk Anda untuk menggunakan organisasi Claude mereka. Fitur ini menjadi dasar [Linked billing](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing), yang memungkinkan pelanggan Anda membayar penggunaan Claude di produk Anda melalui organisasi Claude mereka sendiri.
+
+Untuk memanggil Claude bagi produk Anda sendiri dengan kredensial organisasi Anda, Anda tidak memerlukan aplikasi OAuth: lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication).
 
 Untuk menawarkan Linked billing, Anda memerlukan aplikasi OAuth dan [penyedia identitas](https://platform.claude.com/docs/id/manage-claude/oauth-apps/overview#no-client-secret) yang menerbitkan token ke back end Anda. Pelanggan Anda memerlukan organisasi Claude yang membayar Anthropic secara langsung: lihat [Pelanggan yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#eligible-customers).
 
@@ -23,7 +25,7 @@ Untuk menawarkan Linked billing, Anda memerlukan aplikasi OAuth dan [penyedia id
 
 Pelanggan menyetujui aplikasi Anda satu kali. Hal itu membuat sebuah koneksi, yang mengikat organisasi Claude mereka ke aplikasi Anda hingga mereka atau Anda mengakhirinya.
 
-Seorang pengguna di perusahaan pelanggan Anda mengklik [tombol Link your Claude organization](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-button) di produk Anda. Back end Anda mengarahkan mereka ke halaman persetujuan Claude di `auth.claude.com`. Jika mereka memiliki peran Admin atau Billing di organisasi pelanggan, mereka menyetujui aplikasi Anda, dan browser kembali dengan kode sekali pakai. Back end Anda menukarkan kode tersebut dengan ID koneksi dan token OAuth. Setelah itu, Anthropic dapat menagih organisasi pelanggan untuk permintaan yang dibuat back end Anda atas nama mereka.
+Seorang pengguna di perusahaan pelanggan Anda mengklik [tombol Link your Claude organization](https://platform.claude.com/docs/id/manage-claude/oauth-apps/buttons#linked-billing) di produk Anda. Back end Anda mengarahkan mereka ke halaman persetujuan Claude di `auth.claude.com`. Jika mereka memiliki peran Admin atau Billing di organisasi pelanggan, mereka menyetujui aplikasi Anda, dan browser kembali dengan kode sekali pakai. Back end Anda menukarkan kode tersebut dengan ID koneksi dan token OAuth. Setelah itu, Anthropic dapat menagih organisasi pelanggan untuk permintaan yang dibuat back end Anda atas nama mereka.
 
 <Frame>
   ![Diagram urutan: orang tersebut menyetujui aplikasi Anda di auth.claude.com, lalu back end Anda menukarkan kode sekali pakai](https://platform.claude.com/docs/id/images/linked-billing-round-trip.svg)
@@ -37,9 +39,9 @@ Seseorang yang tidak memiliki salah satu peran tersebut tidak dapat memberikan p
 
 Aplikasi OAuth Anda adalah pendaftaran produk Anda di Anthropic. Seorang Admin organisasi Claude Anda membuatnya di Claude Console, dan aplikasi tersebut memberikan client ID kepada produk Anda. Di halaman persetujuan, pelanggan melihat nama, logo, dan apa yang diminta oleh aplikasi tersebut.
 
-### Penyedia identitas alih-alih client secret
+### Penyedia identitas untuk back end Anda
 
-Setiap permintaan yang dikirim back end Anda ke `auth.claude.com` membawa token dari penyedia identitas Anda, melalui [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation). Anthropic tidak menerbitkan “client secret” (rahasia klien) untuk aplikasi OAuth. Penerbit OpenID Connect apa pun dapat digunakan, dan tersedia [panduan untuk penyedia identitas umum](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#identity-providers).
+Back end Anda dapat mengautentikasi permintaannya ke `auth.claude.com` dengan token dari penyedia identitas Anda, melalui [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation). Penerbit OpenID Connect apa pun dapat digunakan, dan tersedia [panduan untuk penyedia identitas umum](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#identity-providers).
 
 ## Pilih jalur Anda
 

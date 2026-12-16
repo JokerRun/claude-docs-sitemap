@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 25619722bf17e2e640eaf9257c840b67cb12c586b80847026ce0f5dd8a348476
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 9eb0d33be83bc68822c8301951ebef9f7d28e3fbd0e4fe37e7883a3fe5d857a7
 ---
 
 ---
@@ -922,7 +922,7 @@ Penegakan menambahkan waktu bolak-balik server keamanan AI Anda ke “latency”
 
 ### Alamat IP sumber
 
-Permintaan ke server keamanan AI Anda berasal dari `160.79.106.0/24`, yang merupakan bagian dari [rentang IP keluar](https://platform.claude.com/docs/id/api/ip-addresses) yang dipublikasikan Anthropic. Masukkan blok tersebut ke allowlist, bukan rentang masuk di halaman yang sama, karena rentang masuk tidak mencakup blok ini. Allowlist mempersempit paparan server Anda, tetapi tidak menggantikan verifikasi tanda tangan, karena blok tersebut juga membawa lalu lintas keluar Anthropic di luar Inference hooks.
+Permintaan ke server keamanan AI Anda berasal dari `160.79.104.0/21` atau `153.61.216.0/21`, yang merupakan bagian dari [rentang IP keluar](https://platform.claude.com/docs/id/api/ip-addresses#outbound-ip-addresses) yang dipublikasikan Anthropic. Masukkan blok-blok tersebut ke allowlist, bukan rentang masuk di halaman yang sama, karena rentang masuk tidak mencakup semua blok ini. Allowlist mempersempit paparan server Anda, tetapi tidak menggantikan verifikasi tanda tangan, karena blok-blok tersebut juga membawa lalu lintas keluar Anthropic di luar Inference hooks.
 
 ## Kompatibilitas ke depan
 

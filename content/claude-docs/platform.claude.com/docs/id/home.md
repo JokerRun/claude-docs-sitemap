@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/home
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 4c3b557149af9d6f75c0030c73a0efa0a190f99e01b746aa9855d394c0195937
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 004b2e4e382370db89b0457680907d7d09f8855fa0e989f5c1c985fa8937472f
 ---
 
 ---
@@ -319,11 +319,11 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
 
   ## Yang baru
 
-  * December 14, 2026: [API Plugin keluar dari beta](https://platform.claude.com/docs/id/release-notes/overview#plugins-api-out-of-beta) — API Plugin telah keluar dari beta dan tidak lagi memerlukan header beta ce-plugins-2026-09-01.
-  * December 11, 2026: [Hapus proyek dalam pengalaman Projects baru melalui Compliance API](https://platform.claude.com/docs/id/release-notes/overview#compliance-api-delete-new-projects) — Compliance API dapat menghapus proyek dalam pengalaman Projects baru beserta file-filenya.
-  * December 10, 2026: [Tag proyek Admin API](https://platform.claude.com/docs/id/release-notes/overview#admin-api-project-tags) — Anda kini dapat menggunakan Admin API untuk mengelola “project tags” (tag proyek) yang mengklasifikasikan penggunaan dan biaya organisasi Claude Enterprise Anda.
-  * December 10, 2026: [Span OpenTelemetry untuk permintaan Message Batch](https://platform.claude.com/docs/id/release-notes/overview#opentelemetry-message-batch-spans) — API memancarkan span anthropic.messages.create untuk permintaan dalam Message Batch saat memprosesnya.
-  * December 10, 2026: [Usage and cost reports by project and project tag](https://platform.claude.com/docs/id/release-notes/overview#usage-cost-reports-by-project) — You can now break down usage and cost by claude.ai project and project tag in the Usage and Cost Analytics API.
+  * December 16, 2026: [Span OpenTelemetry untuk panggilan advisor](https://platform.claude.com/docs/id/release-notes/overview#opentelemetry-advisor-call-spans) — Penelusuran API kini mencakup panggilan alat advisor ke modelnya.
+  * December 16, 2026: [Span OpenTelemetry untuk kompaksi](https://platform.claude.com/docs/id/release-notes/overview#opentelemetry-compaction-spans) — Penelusuran API kini mencakup kompaksi dalam sesi Managed Agents.
+  * December 15, 2026: [Panggilan Claude API dari sandbox terbatas](https://platform.claude.com/docs/id/release-notes/overview#managed-agents-limited-sandbox-api-calls) — Claude API mulai menolak lebih banyak panggilan dari sandbox cloud Claude Managed Agents dengan akses jaringan limited, seperti panggilan yang menggunakan kunci API atau token milik organisasi lain.
+  * December 15, 2026: [Tracing API OpenTelemetry di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/release-notes/overview#opentelemetry-api-tracing-google-cloud) — Tracing API kini tersedia di Claude Models on Google Cloud (Anthropic managed).
+  * December 15, 2026: [Span OpenTelemetry untuk endpoint yang kompatibel dengan OpenAI](https://platform.claude.com/docs/id/release-notes/overview#opentelemetry-chat-completions-spans) — Penelusuran API kini mencakup permintaan ke endpoint yang kompatibel dengan OpenAI, POST /v1/chat/completions, dengan span anthropic.chat.completions.create.
 
   [Catatan rilis](https://platform.claude.com/docs/id/release-notes/overview)
 

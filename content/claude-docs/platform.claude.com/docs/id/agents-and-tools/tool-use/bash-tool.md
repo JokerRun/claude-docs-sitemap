@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/bash-tool
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: cce3171e9f29df8cc8f9e7a62be74990d1915f0ce6e5f454c9ea3c7ccf806db9
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 25e6f457fe877fe56208018e7ba254f9fed4b4339d8fd6673ce6ba7975b665a1
 ---
 
 ---
@@ -331,8 +331,11 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
           """A bash process that stays alive between commands so state persists."""
 
           def __init__(self):
+              # Hapus kunci API dan token agar perintah Claude tidak mewarisinya
+              keys = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_IDENTITY_TOKEN"]
+              unset = [arg for key in keys for arg in ("-u", key)]
               self.process = subprocess.Popen(
-                  ["/bin/bash"],
+                  ["/usr/bin/env", *unset, "/bin/bash"],
                   stdin=subprocess.PIPE,
                   stdout=subprocess.PIPE,
                   stderr=subprocess.STDOUT,  # interleave errors with output, in order
@@ -369,7 +372,7 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
       import { createInterface, type Interface } from "node:readline";
       import { randomUUID } from "node:crypto";
 
-      // Proses bash yang tetap hidup di antara perintah sehingga state tetap tersimpan.
+      // Proses bash yang tetap berjalan di antara perintah sehingga state tetap tersimpan.
       class BashSession {
         process!: ChildProcessWithoutNullStreams;
         private lines!: Interface;
@@ -379,7 +382,10 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
         }
 
         private start(): void {
-          this.process = spawn("/bin/bash", {
+          // Hapus kunci API dan token agar perintah Claude tidak mewarisinya
+          const keys = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_IDENTITY_TOKEN"];
+          const unset = keys.flatMap((key) => ["-u", key]);
+          this.process = spawn("/usr/bin/env", [...unset, "/bin/bash"], {
             detached: true // own process group: a timeout can kill every child
           });
           this.process.stdin.write("exec 2>&1\n"); // interleave errors with output, in order
@@ -439,8 +445,14 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
 
           static Process Start()
           {
-              var process = Process.Start(new ProcessStartInfo("/bin/bash")
+              // Hapus kunci API dan token agar perintah Claude tidak mewarisinya
+              var process = Process.Start(new ProcessStartInfo("/usr/bin/env")
               {
+                  ArgumentList =
+                  {
+                      "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+                      "-u", "ANTHROPIC_IDENTITY_TOKEN", "/bin/bash"
+                  },
                   RedirectStandardInput = true,
                   RedirectStandardOutput = true
               })!;
@@ -449,7 +461,7 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
               return process;
           }
 
-          // Jalankan perintah di sesi dan kembalikan output-nya.
+          // Jalankan perintah dalam sesi dan kembalikan output-nya.
           public string ExecuteCommand(string command)
           {
               var sentinel = $"__CLAUDE_BASH_DONE_{Guid.NewGuid():N}__"; // unique for each call
@@ -490,7 +502,7 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
       	"syscall"
       )
 
-      // BashSession adalah proses bash yang tetap hidup di antara perintah sehingga state tetap bertahan.
+      // BashSession adalah proses bash yang tetap hidup di antara perintah sehingga state tetap tersimpan.
       type BashSession struct {
       	cmd    *exec.Cmd
       	stdin  io.WriteCloser
@@ -498,7 +510,9 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
       }
 
       func NewBashSession() (*BashSession, error) {
-      	cmd := exec.Command("/bin/bash")
+      	// Hapus kunci API dan token agar perintah Claude tidak mewarisinya
+      	cmd := exec.Command("/usr/bin/env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+      		"-u", "ANTHROPIC_IDENTITY_TOKEN", "/bin/bash")
       	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true} // own process group: a timeout can kill every child
       	stdin, err := cmd.StdinPipe()
       	if err != nil {
@@ -533,7 +547,7 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
       	return output.String()
       }
 
-      // Restart mematikan shell dan memulai sesi baru sebagai penggantinya.
+      // Restart menghentikan shell dan memulai sesi baru sebagai penggantinya.
       func (s *BashSession) Restart() error {
       	s.cmd.Process.Kill()
       	s.cmd.Wait()
@@ -574,7 +588,10 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
           }
 
           void start() throws IOException {
-              ProcessBuilder builder = new ProcessBuilder("/bin/bash");
+              // Hapus kunci API dan token agar perintah Claude tidak mewarisinya
+              ProcessBuilder builder = new ProcessBuilder(
+                  "/usr/bin/env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+                  "-u", "ANTHROPIC_IDENTITY_TOKEN", "/bin/bash");
               builder.redirectErrorStream(true); // interleave errors with output, in order
               process = builder.start();
               stdin = new BufferedWriter(new OutputStreamWriter(process.getOutputStream()));
@@ -627,9 +644,13 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
 
           private function start(): void
           {
-              // setsid memberi shell grup prosesnya sendiri: timeout dapat menghentikan setiap proses anak
+              // setsid memberi shell grup prosesnya sendiri: timeout dapat mematikan semua proses anak
               $this->process = proc_open(
-                  ['setsid', '/bin/bash'],
+                  // Hapus kunci API dan token agar perintah Claude tidak mewarisinya
+                  [
+                      'setsid', '/usr/bin/env', '-u', 'ANTHROPIC_API_KEY', '-u', 'ANTHROPIC_AUTH_TOKEN',
+                      '-u', 'ANTHROPIC_IDENTITY_TOKEN', '/bin/bash',
+                  ],
                   [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['redirect', 1]], // interleave errors with output
                   $pipes
               );
@@ -671,7 +692,7 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
       require "open3"
       require "securerandom"
 
-      # Proses bash yang tetap hidup di antara perintah sehingga state tetap terjaga.
+      # Proses bash yang tetap hidup di antara perintah agar state tetap tersimpan.
       class BashSession
         attr_reader :output, :wait_thread
 
@@ -679,7 +700,7 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
           start
         end
 
-        # Jalankan perintah di sesi dan kembalikan output-nya.
+        # Jalankan perintah dalam sesi dan kembalikan output-nya.
         def execute_command(command)
           sentinel = "__CLAUDE_BASH_DONE_#{SecureRandom.hex(16)}__" # unique for each call
           @stdin.write("#{command}\necho #{sentinel}\n")
@@ -703,9 +724,13 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
         private
 
         def start
-          # popen2e menyisipkan error ke output secara berurutan; pgroup memberi shell
-          # grup prosesnya sendiri agar timeout dapat menghentikan setiap proses anak
-          @stdin, @output, @wait_thread = Open3.popen2e("/bin/bash", pgroup: true)
+          # popen2e menyisipkan error ke output sesuai urutan; pgroup memberi shell
+          # grup prosesnya sendiri agar timeout dapat menghentikan semua proses anak
+          @stdin, @output, @wait_thread = Open3.popen2e(
+            # Hapus kunci API dan token agar perintah Claude tidak mewarisinya
+            "/usr/bin/env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+            "-u", "ANTHROPIC_IDENTITY_TOKEN", "/bin/bash", pgroup: true
+          )
         end
       end
 
@@ -733,7 +758,7 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
                   command = content.input.get("command")
                   result = bash_session.execute_command(command)
 
-              # Satu tool_result untuk setiap blok tool_use, semuanya dikembalikan di pesan user berikutnya
+              # Satu tool_result untuk setiap blok tool_use, semuanya dikembalikan di pesan pengguna berikutnya
               tool_results.append(
                   {"type": "tool_result", "tool_use_id": content.id, "content": result}
               )
@@ -775,7 +800,7 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
                   result = bashSession.ExecuteCommand(command);
               }
 
-              // Satu tool_result untuk setiap blok tool_use, semuanya dikembalikan dalam pesan user berikutnya
+              // Satu tool_result untuk setiap blok tool_use, semuanya dikembalikan dalam pesan pengguna berikutnya
               toolResults.Add(new ToolResultBlockParam { ToolUseID = toolUse.ID, Content = result });
           }
       }
@@ -837,7 +862,7 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
                   $result = $bashSession->executeCommand($block->input['command']);
               }
 
-              // Satu tool_result untuk setiap blok tool_use, semuanya dikembalikan dalam pesan user berikutnya
+              // Satu tool_result untuk setiap blok tool_use, semuanya dikembalikan dalam pesan pengguna berikutnya
               $toolResults[] = ['type' => 'tool_result', 'tool_use_id' => $block->id, 'content' => $result];
           }
       }

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates/archive
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 40a35aaf6ed52b27b9afa3c3f732fd9fbe4c201297364694f5c197018c92b923
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 9a247542a2ec135113efb5b4b9d6aabccd2a1016cb3bdf67f27c2b7d522ffada
 ---
 
 ---
@@ -253,6 +253,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/organizations/tunnels/$TUNNEL_ID/certificates/$CERTIFICATE_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: mcp-tunnels-2026-05-19' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

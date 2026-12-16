@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/set-up-your-app
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 1730bb1f1097e2f92f15f06d4a94ea8ae898762e3b5674399ceaa81f942671f2
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 1fbf9c0f314f0f2f4a2813060cf18a3a287f0324bd7b173c1c13623275e9c126
 ---
 
 ---
@@ -80,12 +80,25 @@ Aplikasi baru dimulai dalam mode pengujian. Hingga aplikasi aktif, hanya orang-o
 
 ## Siapkan autentikasi klien
 
-Back end Anda membuktikan bahwa permintaan ke `auth.claude.com` berasal dari aplikasi Anda dengan “client assertion” (asersi klien): JWT berumur pendek yang diterbitkan oleh penyedia identitas Anda untuk back end Anda. Anthropic tidak menerbitkan client secret untuk aplikasi OAuth. Untuk menyiapkan autentikasi klien:
+Back end Anda membuktikan bahwa permintaan ke `auth.claude.com` berasal dari aplikasi Anda dengan mengirimkan “client assertion” (asersi klien). Client assertion adalah JWT berumur pendek yang diterbitkan oleh penyedia identitas Anda untuk back end Anda. Untuk menyiapkan autentikasi klien, ikuti langkah-langkah berikut:
 
-1. Pada tab **Client authentication** aplikasi, pilih **Identity provider** Anda, yaitu penerbit yang menandatangani token back end Anda, seperti AWS, Google Cloud, atau Kubernetes. Untuk menambahkannya, klik **Register a new issuer**, isi detailnya, lalu klik **Register**, atau lihat [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation).
-2. Atur **Subject pattern** yang harus dicocokkan oleh klaim `sub` pada token back end Anda, atau atur kondisi klaim di bawah **Advanced match options**. `auth.claude.com` menerima token apa pun dari penyedia identitas Anda yang cocok dengan pola atau kondisi tersebut, jadi buatlah sesempit yang dimungkinkan oleh back end Anda. Untuk sintaks pola, lihat [Semantik pencocokan aturan](https://platform.claude.com/docs/id/manage-claude/wif-reference#rule-matching-semantics).
-3. Klik **Save**. Tab tersebut kemudian menampilkan **Expected audience**.
-4. Pastikan penyedia identitas Anda menerbitkan client assertion untuk back end Anda dengan audiens tersebut secara persis pada klaim `aud`. Jaga agar masa berlakunya singkat, dalam batas [masa berlaku maksimum](https://platform.claude.com/docs/id/manage-claude/wif-reference#jwt-verification) penerbit Anda, yaitu 1 jam secara default: siapa pun yang mencegat client assertion dapat menggunakannya hingga kedaluwarsa.
+<Steps>
+  <Step title="Pilih penyedia identitas Anda">
+    Pada tab **Client authentication** aplikasi, pilih **Identity provider** Anda, yaitu penerbit yang menandatangani token back end Anda, seperti AWS, Google Cloud, atau Kubernetes. Untuk menambahkannya, klik **Register a new issuer**, isi detailnya, lalu klik **Register**, atau lihat [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation).
+  </Step>
+
+  <Step title="Atur token mana yang cocok">
+    Atur **Subject pattern** yang harus dicocokkan oleh klaim `sub` pada token back end Anda, atau atur kondisi klaim di bawah **Advanced match options**. `auth.claude.com` menerima token apa pun dari penyedia identitas Anda yang cocok dengan pola atau kondisi tersebut, jadi buatlah sesempit yang dimungkinkan oleh back end Anda. Untuk sintaks pola, lihat [Semantik pencocokan aturan](https://platform.claude.com/docs/id/manage-claude/wif-reference#rule-matching-semantics).
+  </Step>
+
+  <Step title="Simpan pengaturan">
+    Klik **Save**. Tab tersebut kemudian menampilkan **Expected audience**.
+  </Step>
+
+  <Step title="Terbitkan client assertion">
+    Pastikan penyedia identitas Anda menerbitkan client assertion untuk back end Anda dengan audiens tersebut secara persis pada klaim `aud`. Jaga agar masa berlakunya singkat, dalam batas [masa berlaku maksimum](https://platform.claude.com/docs/id/manage-claude/wif-reference#jwt-verification) penerbit Anda, yaitu 1 jam secara default: siapa pun yang mencegat client assertion dapat menggunakannya hingga kedaluwarsa.
+  </Step>
+</Steps>
 
 Untuk setiap klaim yang harus dimuat oleh client assertion, lihat [Klaim client assertion](https://platform.claude.com/docs/id/manage-claude/oauth-apps/endpoints-and-parameters#client-assertion-claims).
 
@@ -241,7 +254,7 @@ Untuk memberi pelanggan seperti itu token miliknya sendiri:
 ## Langkah selanjutnya
 
 <CardGroup cols={1}>
-  <Card title="Tombol Link your Claude organization" icon="link" href="https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-button">
+  <Card title="Tombol Link your Claude organization" icon="link" href="https://platform.claude.com/docs/id/manage-claude/oauth-apps/buttons#linked-billing">
     Tombol yang mengirim pelanggan dari produk Anda untuk menyetujui aplikasi Anda
   </Card>
 </CardGroup>

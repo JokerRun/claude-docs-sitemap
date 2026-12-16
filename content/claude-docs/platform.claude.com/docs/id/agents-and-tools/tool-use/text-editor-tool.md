@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/text-editor-tool
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: b838d5f22778da9832229ee4774e35540f44236c747f49ca78ca6d01dc4bd187
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: c0793ff1f9f91d23cb4502c2850d038b6c8fbc5d2b5a4dbc5d6d66fc4c6edde5
 ---
 
 ---
@@ -2013,7 +2013,7 @@ Saat menggunakan alat editor teks, berbagai kesalahan dapat terjadi. Berikut pan
       ```python Python
       def safe_replace(file_path, old_text, new_text):
           """Replace text only if there's exactly one match."""
-          with open(file_path, "r") as f:
+          with open(file_path, "r", encoding="utf-8") as f:
               content = f.read()
 
           count = content.count(old_text)
@@ -2023,7 +2023,8 @@ Saat menggunakan alat editor teks, berbagai kesalahan dapat terjadi. Berikut pan
               return f"Error: Found {count} matches"
           else:
               new_content = content.replace(old_text, new_text)
-              with open(file_path, "w") as f:
+              # Tulis ? untuk Unicode yang tidak valid, karena error di sini akan membuat file kosong
+              with open(file_path, "w", encoding="utf-8", errors="replace") as f:
                   f.write(new_content)
               return "Successfully replaced text"
       ```
@@ -2042,7 +2043,8 @@ Saat menggunakan alat editor teks, berbagai kesalahan dapat terjadi. Berikut pan
         } else if (count > 1) {
           return `Error: Found ${count} matches`;
         } else {
-          const newContent = content.replace(oldText, newText);
+          // Meneruskan fungsi membuat pola $, seperti $&, di newText tetap apa adanya
+          const newContent = content.replace(oldText, () => newText);
           await writeFile(filePath, newContent, "utf8");
           return "Successfully replaced text";
         }
@@ -2124,7 +2126,9 @@ Saat menggunakan alat editor teks, berbagai kesalahan dapat terjadi. Berikut pan
               return "Error: Found {$count} matches";
           } else {
               $newContent = str_replace($oldText, $newText, $content);
-              file_put_contents($filePath, $newContent);
+              if (file_put_contents($filePath, $newContent) === false) {
+                  return "Error: Can't write {$filePath}";
+              }
               return 'Successfully replaced text';
           }
       }

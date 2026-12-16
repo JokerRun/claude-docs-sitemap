@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces/update
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: ddeec62a9573e2ca4c1c1f6f0b8403928f44eb572b0b98284937906e774f2573
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 98be662238fc28fb65111c6e91ede6b2918224159fef0cf8ed4f08a38e11016a
 ---
 
 ---
@@ -22,6 +22,8 @@ Pass it as `default_installation_preference`. A member's personal marketplace
 cannot be updated here (403).
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
+
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/events/send
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 87ef68f6920a40f58a6b118c9a1309e6ac5d9989a86344ed7792d755f01a89bf
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 48c90ff0e00d29d5cc019c6428860420fadfcf28aa0666f4f8f4c40659b65714
 ---
 
 ---
@@ -242,7 +242,7 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
 
       - `BetaManagedAgentsBedrockDocumentBlock object`
 
-        Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF.
+        Document content, specified directly as base64 data or as text. Amazon Bedrock does not take a document by URL or by file ID. A base64 document must be a PDF, with `media_type` set to `application/pdf`.
 
         - `type: "document"`
 
@@ -747,6 +747,36 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
             The IAM role's unique ID.
 
             maxLength: 128
+
+        - `BetaManagedAgentsIAMUserActor object`
+
+          An IAM user.
+
+          - `type: "iam_user_actor"`
+
+          - `arn: string`
+
+            The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+            maxLength: 768
+
+          - `iam_user_id: string`
+
+            The IAM user's unique ID.
+
+            maxLength: 128
+
+        - `BetaManagedAgentsRootUserActor object`
+
+          The root user of an AWS account.
+
+          - `type: "root_user_actor"`
+
+          - `arn: string`
+
+            The root user's ARN.
+
+            maxLength: 768
 
       - `processed_at: optional string`
 

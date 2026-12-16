@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/retrieve
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: f50e0dceeaa91b837725195ea7011bef5b0ff4ebeb8605d85254a15ab9a07e5d
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: f5e97c7577aadf6cc3049ccd537e6a051cc8b386ab9e790630a9f203c8591dc5
 ---
 
 ---
@@ -259,6 +259,36 @@ Retrieve a Memory Store
         The IAM role's unique ID.
 
         maxLength: 128
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
 
   - `description: string`
 

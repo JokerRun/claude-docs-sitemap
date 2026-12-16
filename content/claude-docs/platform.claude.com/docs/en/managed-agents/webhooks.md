@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/webhooks
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 7f6abe1809074e120fbf3329a8f0ae113d1d6d09026e1d2b6b02e42bb8a09eff
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 519d7a8680cc279793a1ef072839f41c5ead03c4967f282faf6043d75ae790b4
 ---
 
 ---
@@ -145,7 +145,7 @@ A webhook endpoint consists of:
 
 ## Verify the signature
 
-Every delivery carries the `webhook-id`, `webhook-timestamp`, and `webhook-signature` headers. In every SDK except C#, use the `unwrap()` (csharp, go: `Unwrap()`) helper to verify the signature and parse the event in one step. It reports an error if the signature is invalid or the payload is more than 5 minutes old.
+Every delivery carries the `webhook-id`, `webhook-timestamp`, and `webhook-signature` headers. In every SDK except C#, use the `unwrap()` (go: `Unwrap()`) helper to verify the signature and parse the event in one step. It reports an error if the signature is invalid or the payload is more than 5 minutes old.
 
 Set `ANTHROPIC_WEBHOOK_SIGNING_KEY` to the `whsec_`-prefixed secret shown at endpoint creation.
 

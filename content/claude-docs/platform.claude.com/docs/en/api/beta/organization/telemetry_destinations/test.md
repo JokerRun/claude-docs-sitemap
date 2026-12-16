@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/test
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 8f9d4bc09333b9545e857cffd1ccb806a805325e8ff1f22ed29c48469876332b
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 4ca51ba826d0225bb7bbc4b61d6173fe7ebfceef0991bc36fe037c5a7f8f0871
 ---
 
 ---
@@ -217,6 +217,7 @@ Send one test span, named `anthropic.test`, to the destination with its register
 ```bash
 curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINATION_ID/test \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: telemetry-destinations-2026-08-11' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/delete
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 5b68b6ae891595e4ac3334e6b61541b73f73e720d2ecf4fdbad672a53f4d014e
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 5092048a78dd6d805dfe8dda22de7426dc8f30bb75bdcc4a325e601bcee0b460
 ---
 
 ---
@@ -30,6 +30,8 @@ Plugin in a `manual` marketplace can be deleted here; one synchronized from a
 repository is removed by removing it from the repository (400).
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
+
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 

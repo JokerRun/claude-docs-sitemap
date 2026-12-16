@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: fa9494eae16287c5a777bdf80707768ff0d51c5766ec9e03302ee02902f164b8
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 71eb110e626da52ea06d2a4ece2a2fe2aea9a7d145fc73293eb3b4bb624d3d8e
 ---
 
 ---
@@ -118,6 +118,8 @@ The error message lists the non-eligible features detected in the request; remov
 
 There are two ways to set up HIPAA-ready API access. Eligible organizations can enable it directly in the Claude Console with Anthropic’s standard BAA; organizations that require a negotiated BAA should work with their account team.
 
+An organization can’t turn on HIPAA readiness either way if Anthropic has a [record that it doesn’t process PHI](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#phi). Anthropic adds the record when your company makes that confirmation to get EFS for the organization.
+
 #### Enable in the Console (standard BAA)
 
 The self-serve HIPAA configuration isn’t available to an organization with a ZDR arrangement. For how the BAA applies to an organization with ZDR, see the [HIPAA Implementation Guide](https://trust.anthropic.com/resources).
@@ -144,10 +146,11 @@ For more requirements on cloud platforms, see [HIPAA readiness on Claude Models 
 
 #### Get help enabling in the Console
 
-If you’re an organization admin, whom to contact depends on the **HIPAA compliance** card:
+If you’re an organization admin, what to do depends on the **HIPAA compliance** card:
 
 * If the **Enable** button is disabled, contact [Anthropic support](https://support.claude.com) or your account team.
-* If you can’t see the card, contact the [Anthropic sales team](https://claude.com/contact-sales). Anthropic executes the BAA and enables HIPAA readiness for your organization.
+* If your company confirmed that the organization doesn’t process PHI, the Claude Console hides the card. Use a separate organization for workloads that process PHI.
+* If you can’t see the card for another reason, contact the [Anthropic sales team](https://claude.com/contact-sales). Anthropic executes the BAA and enables HIPAA readiness for your organization.
 
 #### Contact sales (custom BAA)
 

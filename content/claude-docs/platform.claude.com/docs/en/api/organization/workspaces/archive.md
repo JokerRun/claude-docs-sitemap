@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/workspaces/archive
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: c2588ee0626f509fa94d0f598e3a32674011606b594d7e39c46f18edf489bed4
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 1bbfa7237b08154f6c96f29bb50de213e17cc2d93a4f80775832b2c4b60612fd
 ---
 
 ---
@@ -148,6 +148,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/events/stream
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: a1cbf579c74908f02fe0812b199e2acda86538ba7eae73b2c5d29d31b0e0df33
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 5ec6ba1d58db1209666985d2587a8e7a5be80924d8b41d2637e318a2df9931ac
 ---
 
 ---
@@ -401,6 +401,36 @@ Stream Events
           The IAM role's unique ID.
 
           maxLength: 128
+
+      - `BetaManagedAgentsIAMUserActor object`
+
+        An IAM user.
+
+        - `type: "iam_user_actor"`
+
+        - `arn: string`
+
+          The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+          maxLength: 768
+
+        - `iam_user_id: string`
+
+          The IAM user's unique ID.
+
+          maxLength: 128
+
+      - `BetaManagedAgentsRootUserActor object`
+
+        The root user of an AWS account.
+
+        - `type: "root_user_actor"`
+
+        - `arn: string`
+
+          The root user's ARN.
+
+          maxLength: 768
 
     - `processed_at: optional string`
 

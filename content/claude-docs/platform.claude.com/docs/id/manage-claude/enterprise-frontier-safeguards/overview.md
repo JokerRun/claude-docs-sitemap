@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 1ff7748ceed6e51c7918257bb5464b508b9d0a28f5638294431dfb53d7b5098d
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 5488a8b4c14472c7dfb5e5b82d17c8870ee4cbabf75ebb552cdca302e665ba0d
 ---
 
 ---
@@ -65,6 +65,8 @@ EFS mencakup permintaan ke Messages API dalam workspace yang dikonfigurasi untuk
 
 Jika perusahaan Anda memiliki “Business Associate Agreement” (Perjanjian Rekanan Bisnis), atau BAA, dengan Anthropic, EFS saat ini tidak tersedia untuk organisasi Anda.
 
+Di Claude Platform, menerima ketentuan memberikan akses ke EFS hanya kepada organisasi yang [tidak memproses “protected health information” (informasi kesehatan yang dilindungi), atau PHI](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#phi).
+
 Untuk mendapatkan EFS, ikuti langkah-langkah berikut:
 
 1. Jika halaman [Programs](https://platform.claude.com/settings/programs) di Claude Console sudah menampilkan **Enterprise Frontier Safeguards**, lanjutkan ke langkah 2. Jika tidak, hubungi tim akun Anthropic Anda untuk meminta akses. Jika Anda tidak memiliki tim akun, lengkapi [formulir permintaan Enterprise Frontier Safeguards](https://claude.com/form/enterprise-frontier-safeguards).
@@ -96,6 +98,10 @@ Di Claude Platform, menerima [ketentuan EFS dan Enterprise Data Controls](https:
 
   <Card title="Gunakan kunci yang dikelola pelanggan" icon="lock" href="https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys">
     Enkripsi data Anda dengan kunci yang Anda simpan di layanan manajemen kunci Anda sendiri, dengan EFS atau dengan penyimpanan yang dikelola Anthropic.
+  </Card>
+
+  <Card title="Gunakan Cyber Verification Program" icon="shield" href="https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/cyber-verification-program">
+    Temukan di mana program ini berfungsi dengan EFS, dan apa yang dibutuhkannya.
   </Card>
 </CardGroup>
 

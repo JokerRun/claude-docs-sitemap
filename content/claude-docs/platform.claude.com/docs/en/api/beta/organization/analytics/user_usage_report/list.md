@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/analytics/user_usage_report/list
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 5ccf468c25a959f10460a7eb33c4d88da473d827418d8aa2750ada8fc5fc5f6c
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 180896dff9755f003bbdf6252ced043d85a134d86a1c94652870483d8fd521a7
 ---
 
 ---
@@ -312,7 +312,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `model: string or null`
 
-    Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution.
+    Model that produced the usage or cost, as a model name in the form the `models[]` filter accepts (for example, `claude-opus-5-5`). Null unless `model` is in `group_by[]`; it can also be null on grouped rows whose usage or cost is not attributed to a specific model, such as code execution or some flat fees.
 
   - `output_tokens: number`
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/ultrareview
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 47e2eb4a028084032664f1fd669bb64af29fffe20c8a1ca060164bddd9daf20b
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 53690c08a5230f18961ac507d4e6bfad42ce2ffb689985282e6cae920e78cbb4
 ---
 
 ---
@@ -46,8 +46,6 @@ To review the diff between your current branch and the default branch, including
 For a branch review, Claude Code bundles the repository state and uploads it to a cloud sandbox under the rules for [uploading a local repository to a cloud session](https://code.claude.com/docs/en/claude-code-on-the-web.md#send-local-repositories-without-github), which cover the size limits, the checkout requirements, and what happens to uncommitted changes in files named like credentials or keys, such as `.env` and `*.tfvars` files. When you [review a pull request](#review-a-pull-request), Claude Code uploads nothing from your machine.
 
 In an interactive terminal session, Claude Code shows a confirmation dialog before launching, with the review scope and your remaining free runs or the estimated cost. For a branch review, the scope includes the file and line count. After you confirm, the review continues in the background while you keep using your session.
-
-The command runs only when you invoke it with `/code-review ultra`; Claude doesn't start an ultrareview on its own.
 
 ### Review against a different base
 

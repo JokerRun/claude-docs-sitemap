@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/plugins/installation_settings/remove
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 3965e5e9a8493b62455b19079942b8bc57ea84593d4d4a0ee593b3e64d103b11
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: fd61de55ab5ac9f95559f7d92da3f25d236e5a6639298f518679bb61bed20383
 ---
 
 ---
@@ -33,6 +33,8 @@ handles them one after another and can answer some of them with `503` and
 removal again. A `404` on the repeat means the setting is already gone.
 
 **Accepted credentials:** an Admin API key with the `write:plugins` scope.
+
+**Rate limit:** 60 requests per minute per organization, shared by all Plugins API requests that create, change, or delete something.
 
 The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required. A request without it must send `anthropic-version`. The Plugins API is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 

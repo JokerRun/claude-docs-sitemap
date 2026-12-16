@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/run
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 9785bdf56b1b8079f440c74d56a901dfb5d3d7ed910ed2255ffb1f4e0a6d644a
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 2e21d6a4518af6494acca9fd79d5357d29490d442392901cd392d7d8223bc68d
 ---
 
 ---
@@ -419,6 +419,7 @@ Run Deployment Now
 ```bash
 curl https://api.anthropic.com/v1/deployments/$DEPLOYMENT_ID/run \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

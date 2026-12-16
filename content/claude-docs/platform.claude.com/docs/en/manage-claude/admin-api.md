@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/admin-api
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: b3a390c5e8dc7d03121725f4c2586945f98cf1a4835547a34f7c21bc785d33b7
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 9e91e0dbac1bf2e45e521669290afab0088a09585f8805f38d27f32c75fda5a8
 ---
 
 ---
@@ -1837,6 +1837,7 @@ On [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.c
 * The [Usage and Cost Analytics API](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api) endpoints, which are in beta: `/v1/organizations/analytics/usage` and `/v1/organizations/analytics/cost`.
 * The usage endpoint of the legacy [Usage and Cost API](https://platform.claude.com/docs/en/manage-claude/usage-cost-api): `/v1/organizations/usage_report/messages`.
 * The [Rate Limits API](https://platform.claude.com/docs/en/manage-claude/rate-limits-api) endpoints that read limits: `GET /v1/organizations/rate_limits` and `GET /v1/organizations/workspaces/{workspace_id}/rate_limits`.
+* The endpoints of the [telemetry destinations API](https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations), to [send OpenTelemetry traces](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api#admin-api-and-cli) to your observability platform.
 
 ## Best practices
 

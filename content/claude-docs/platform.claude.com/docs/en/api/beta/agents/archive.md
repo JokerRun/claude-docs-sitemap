@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/archive
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: c377cf1571f750b45a00931e945ebb68f9bc21fa0bef4334fd427f579841dd9d
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: f706133fa5336da13db35e9abeb5721ebb2743022359ed3413e2e9008bb679e9
 ---
 
 ---
@@ -999,6 +999,7 @@ Archive Agent
 ```bash
 curl https://api.anthropic.com/v1/agents/$AGENT_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

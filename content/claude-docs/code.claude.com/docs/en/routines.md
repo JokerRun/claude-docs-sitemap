@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/routines
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 260430b15f0a3b84861f39e3ee89efb21b3e19e3a5a2591b3d5c1af6baf2b887
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 4ca1dad241073c13a4fcfa9db0299a42cf9484e56bad3cac8403f6df944f4a65
 ---
 
 ---
@@ -374,6 +374,8 @@ From the detail page you can:
 * Use the on/off switch at the top of the page to pause or resume the schedule. Paused tasks keep their configuration but don't run until you turn them back on.
 * Open the menu next to the task's name and select **Edit** to change the name, prompt, repositories, environment, connectors, or any of the task's triggers. The **Edit scheduled task** dialog opens with the same layout as the [creation dialog](#create-from-the-web). To add a trigger, click **+** in the **Trigger** row. Click **Save changes** to apply your edits. API token actions take effect immediately, without **Save changes**.
 * Open the same menu and select **Delete** to delete the task.
+
+If a scheduled task turns itself off, such as after a [one-off run](#schedule-a-one-off-run), and stays off for 30 days, the task may be deleted automatically.
 
 ### Manage scheduled tasks from the CLI
 

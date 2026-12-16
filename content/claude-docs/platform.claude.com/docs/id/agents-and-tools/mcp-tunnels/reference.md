@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/reference
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 48befac302ffe28274006a9097fd31422263bf42bb91fb775c70a9e2b06e09af
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: f1c5a6a2aba576456623a589993da6bb7bb52b2b7195bf873d42c8ab00366cbb
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Field konfigurasi proxy, Tunnels REST API, persyaratan sertifikat, 
 ---
 
 <Note>
-  MCP tunnels (terowongan MCP) sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
+  Tunnel MCP sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
 </Note>
 
 ## Konfigurasi proxy

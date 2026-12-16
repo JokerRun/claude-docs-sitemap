@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/what-your-customers-see
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 8ec31808307db62df80e7c6b04191b5c13facb17875977787c38e7ddc5b7a773
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 390fa4adb36a854939bb7e45027012f95475555d9a26f84afa0870901a256446
 ---
 
 ---
@@ -137,7 +137,7 @@ Aplikasi Anda tidak dapat melihat sebagian dari apa yang dilihat pelanggan, jadi
 ## Langkah selanjutnya
 
 <CardGroup cols={2}>
-  <Card title="Tombol Link your Claude organization" icon="code" href="https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-button">
+  <Card title="Tombol Link your Claude organization" icon="code" href="https://platform.claude.com/docs/id/manage-claude/oauth-apps/buttons#linked-billing">
     HTML, CSS, warna, dan logo tombol
   </Card>
 

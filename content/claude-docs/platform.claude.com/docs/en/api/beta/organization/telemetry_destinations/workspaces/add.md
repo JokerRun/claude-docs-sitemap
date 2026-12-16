@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/workspaces/add
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 9dd7bc601ca7908032daeb2f3669207a8f100806b8e257b09b33a99be5f836f4
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: be4bae96c4d10d632ac3ae5461e57b7590acd25ed7e3a057cebdeae691565d59
 ---
 
 ---
@@ -223,6 +223,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 ```bash
 curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINATION_ID/workspaces/$WORKSPACE_ID \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: telemetry-destinations-2026-08-11' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

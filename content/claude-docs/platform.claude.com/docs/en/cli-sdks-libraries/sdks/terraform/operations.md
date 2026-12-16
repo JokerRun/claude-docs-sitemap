@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/operations
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: eb1e4769630bfa9dde804d79b2ced8d2691e7756561d0fdc3525489ba30cd41c
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: bcf37d873d36640acc69bef4d31ad913243754936ac97f713acc1f7f52ec15d4
 ---
 
 ---
@@ -28,6 +28,8 @@ Then destroy or replace the resource. After a replacement, set `deletion_protect
 ## Refactor without archiving
 
 Change a resource’s address with `moved` blocks, and stop managing one with a `removed` block with `lifecycle { destroy = false }`. Add `lifecycle { prevent_destroy = true }` to anything that a mistaken plan must never archive.
+
+A `moved` block can’t change a resource’s type: the plan stops with `Unable to Move Resource State`. To change a workspace from `anthropic_workspace` to `anthropic_beta_workspace`, follow the steps on the [`anthropic_beta_workspace`](https://registry.terraform.io/providers/anthropics/anthropic/latest/docs/resources/beta_workspace) reference page.
 
 ## Rename a service account
 

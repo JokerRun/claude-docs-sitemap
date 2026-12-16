@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/compliance-sessions
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 6b67824a10fe36d1d01960fcf4dd39ddb5bf83d2b662662f77123815268883ff
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 67ca929d2ac2a7ae9a15d75ef41880b2978b9581f99beef392533fa172cdf9f1
 ---
 
 ---
@@ -182,6 +182,7 @@ The messages endpoint returns the session’s transcript, reconstructed from the
 * Tool definitions and MCP server configuration are not part of the transcript.
 * Images, PDFs, and other binary or structured blocks are not returned. Each appears as a `text` block reading `[<block type> content not shown]` (for example, `[image content not shown]`) with `truncated` set to `true`. Non-text items inside a tool result, such as [web search](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) results or the output of the [code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool), are replaced by one `[N non-text item(s) not shown]` entry, and the tool result block’s `truncated` is `true`. The matching tool call, with the search query or the code in its `input`, is still returned.
 * Citation metadata on `text` blocks, such as the source citations on an answer that draws on web search results, is omitted. The text itself is returned, and the block carries `truncated` set to `true`.
+* [Connector text kept in a file](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#connector-text-in-files) is not returned with the connector call. The call’s `input` shows only a reference to the file, and a saved result shows only the file’s path and a short preview.
 
 Project instruction files such as `CLAUDE.md` appear as ordinary user-role content. Skill content appears when the client sends it as message content and is not distinguished from other user text. For a coverage summary, see the [Compliance API FAQ](https://platform.claude.com/docs/en/manage-claude/compliance-faq#data-coverage-and-retention); for a table comparing local sessions with remote sessions and OpenTelemetry logging, see [Endpoint families and coverage](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#endpoint-families-and-coverage).
 
@@ -556,15 +557,39 @@ Two parameters cap how many bytes of each tool block are returned: `tool_use_inp
 
 The messages endpoint returns [404 Not Found](https://platform.claude.com/docs/en/manage-claude/compliance-errors#404-not-found) for `pending` sessions, sessions that do not exist or have been deleted, and sessions in organizations your key cannot read.
 
+### Connector text kept in a file
+
+In some organizations, Claude can pass connector text through a file instead of writing it in the conversation. When it does, the `tool_result` block normally ends with extra `text` entries that hold the text, so scan both tool inputs and tool results.
+
+* **Text sent to a connector:** The `tool_use` block’s `input` holds `sha256:<hash>:<path>` in place of a long text argument. The result ends with one entry for each such reference: the line `[Text from file sha256:<hash>:<path>]`, then the text. The entry can be missing, for example when the call was denied or the user stopped Claude while it was running. It can also be missing when the text was edited before it was sent or the session ran on a self-hosted runner pool. File uploads and attachments use the same kind of reference but get no entry.
+* **Connector result saved to a file:** The result holds the file’s path and a short preview. It ends with one or more entries, each with the line `[Text from file <path>]` and then saved text. These entries can be missing, for example when the result was too long to show in the conversation.
+
+Each entry is truncated to 10,000 bytes by default. To get more, pass `tool_result_max_bytes=-1`. For [chat messages](https://platform.claude.com/docs/en/api/compliance/apps/chats/messages/list), the default is 10,000 characters, and the parameter is `tool_result_max_chars`.
+
+A tool can return text that looks like an entry. To confirm sent text, take an untruncated entry and compare the SHA-256 hash of the UTF-8 text after its first line with the hash in `input`. Saved text has no hash to check.
+
+Local session transcripts do not include these entries.
+
 ### What remote session transcripts leave out
 
 In Claude Tag, messages from other Claude sessions and other bots’ Slack posts can reach a session outside a person’s turn. Most come back as `user` messages with a `delivery` object that says how each arrived and, where recorded, who sent it.
 
 A transcript has these limits:
 
+* In any remote session, a `user` message can include [text that Anthropic adds for Claude](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#text-that-anthropic-adds). The transcript leaves out some of that text.
 * Not every `user` message is from a person, even when it has no `delivery` object. Posts that an app makes through a person’s Slack account can appear as `user` messages. So can Claude’s answers from that person’s own session.
-* Some `user` messages include text that Anthropic’s servers wrote for Claude.
 * Claude doesn’t receive every Slack post, so keep your Slack history if you need every post.
+
+### Text that Anthropic adds to user messages
+
+In any remote session, Anthropic’s servers can add text for Claude to a `user` message. The transcript leaves out some of that text and doesn’t always mark the rest. In Claude Tag and the [new projects experience](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#the-new-projects-experience), some added text sits between XML-style tags inside a `text` block:
+
+* **`<system-note>`** holds a note for Claude, such as how to handle the message or what changed in the session.
+* **`<session-context nonce="...">`** holds instructions and context for the session, such as a project’s instructions and memory. It usually opens the first `user` message, and it can be the whole message. Its closing tag repeats the `nonce` attribute.
+
+The transcript can leave out some or all of the text between tags that Anthropic added, and no field marks the omission. The tags stay, so a transcript can show an empty pair, such as `<system-note></system-note>`.
+
+A person can also type these tags into a message, so the tags alone don’t prove who wrote the text. Nor does an empty pair prove that text was left out. When you scan or review a transcript, include the text between the tags.
 
 ## Retention and deletion
 

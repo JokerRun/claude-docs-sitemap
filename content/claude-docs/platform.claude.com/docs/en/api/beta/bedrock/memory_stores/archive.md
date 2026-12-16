@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/archive
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: fbbd6911da00f7064d38803db3c3150940880129d90ba20ee654f1d84da726d3
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: a2492e7ab5bfc35bdce2ce8544224080fbc58980ff87b39049e7a2bfa543ccd9
 ---
 
 ---
@@ -259,6 +259,36 @@ Archive a Memory Store
         The IAM role's unique ID.
 
         maxLength: 128
+
+    - `BetaManagedAgentsIAMUserActor object`
+
+      An IAM user.
+
+      - `type: "iam_user_actor"`
+
+      - `arn: string`
+
+        The IAM user's ARN at the time of the request. Renaming the user changes its ARN and not its ID.
+
+        maxLength: 768
+
+      - `iam_user_id: string`
+
+        The IAM user's unique ID.
+
+        maxLength: 128
+
+    - `BetaManagedAgentsRootUserActor object`
+
+      The root user of an AWS account.
+
+      - `type: "root_user_actor"`
+
+      - `arn: string`
+
+        The root user's ARN.
+
+        maxLength: 768
 
   - `description: string`
 

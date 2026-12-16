@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 9b3da131bb772c617964e319509e4f5464c740f7e6837f90565566a7dd323ed9
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: dfa61f1207297a77db1dd5c1a3cd663ee7abc1aae52826395e86c00cb0d7cbf8
 ---
 
 ---
@@ -9425,6 +9425,7 @@ Archive Session
 ```bash
 curl https://api.anthropic.com/v1/sessions/$SESSION_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
@@ -32765,6 +32766,7 @@ Archive Session Thread
 ```bash
 curl https://api.anthropic.com/v1/sessions/$SESSION_ID/threads/$THREAD_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

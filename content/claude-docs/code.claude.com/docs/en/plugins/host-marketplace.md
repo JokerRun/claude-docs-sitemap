@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/host-marketplace
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: dfcc1205ea6988a6eed65d6c8508378a2661e74f109e7f19b814565db97366c0
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 8c9b0a5d5440c1a4d26204162cc7abc7135a6908723f22959dd2f58d2e1b9269
 ---
 
 ---
@@ -307,6 +307,8 @@ To uninstall a removed plugin from users' machines rather than leave a copy behi
 1. Compares what users installed from your marketplace against the entries and the `renames` map, and treats any plugin that is neither listed nor renamed as removed.
 2. Uninstalls each removed plugin from the user, project, and local scopes. Plugins that only managed settings installed stay in place.
 3. Lists each uninstalled plugin under **Needs attention** on the **Installed** tab in `/plugin`.
+
+On v2.1.348 or later, removed plugins stay installed for users whose `github` or `git` marketplace source has a [`path` field](https://code.claude.com/docs/en/plugins/marketplace-reference#fields-by-type) other than `.claude-plugin/marketplace.json`.
 
 ## Authenticate archive downloads
 

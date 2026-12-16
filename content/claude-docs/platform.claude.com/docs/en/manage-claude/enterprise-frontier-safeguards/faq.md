@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 23351d1263986fc7c33776a6c95e49ce2a83038c931e4a9762e3681c947ba991
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: d475f7c2deae1636e867af225e3721c682da3876606e100619a1334cbd93dc7e
 ---
 
 ---
@@ -62,6 +62,10 @@ To set up [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/m
 
   <Accordion title="Does EFS support the Batch API?">
     No, because the [Batch API](https://platform.claude.com/docs/en/build-with-claude/batch-processing) keeps no Transcript for your team to review. Send each request on its own through the Messages API instead, or send batches from a workspace that isn’t on EFS and has Anthropic Human Review on.
+  </Accordion>
+
+  <Accordion title="Can I use the Cyber Verification Program with EFS or Legacy ZDR?">
+    With EFS, yes, on [some platforms](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/cyber-verification-program#platforms). With Legacy ZDR, you need a [data retention exemption that covers the program](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/cyber-verification-program#legacy-zdr).
   </Accordion>
 
   <Accordion title="Does EFS support Anthropic’s Claude Managed Agents service?">

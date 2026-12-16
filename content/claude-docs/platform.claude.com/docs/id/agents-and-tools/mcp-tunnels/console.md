@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: e2f985152bd951eed81d10fb30039112d5a27bf179c4cedc37d3167476ed2b27
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 0eb075c8be2054f08fac301b5ebc0a34ab565a3a024b2fbe60d95059031f710b
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Buat tunnel, daftarkan sertifikat CA, ambil token tunnel, dan lampi
 ---
 
 <Note>
-  MCP tunnels (terowongan MCP) sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
+  Tunnel MCP sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
 </Note>
 
 Halaman ini membahas sisi Console dari deployment MCP tunnels: membuat tunnel, mendaftarkan sertifikat CA Anda, mengambil token tunnel, dan melampirkan [server MCP upstream](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) ke agen. [Menerapkan MCP tunnel dengan Helm](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-helm) dan [Menerapkan MCP tunnel dengan Docker Compose](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-compose) membahas cara menjalankan [tunnel stack](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) di dalam jaringan Anda.

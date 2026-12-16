@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/users
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: cc4fa63590c014643ac2bd8b2b08d27dee605ba59bf04215d2d8e09e97c1acf9
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: f71a23b737a92ef70f3908a9f4b34faab3df01f345f68c3029f6a0bed854ad2e
 ---
 
 ---
@@ -722,6 +722,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/organizations/users/$USER_ID/sign_out \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: admin-user-sign-out-2026-10-08' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

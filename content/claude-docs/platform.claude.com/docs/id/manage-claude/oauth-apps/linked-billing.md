@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 869cb975981e6fd253da4f49a9089702a0d49b3dc59bdbaf3da16186cfa552fe
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 6333c652831eea486ecafb9cffabbac18e6f8715500f1b3f6727aea1462185ca
 ---
 
 ---
@@ -45,7 +45,7 @@ Linked billing memungkinkan pelanggan Anda membayar penggunaan Claude di produk 
 
 ## Cara kerjanya
 
-Misalkan Acme menggunakan produk Anda dan sudah membayar Anthropic untuk penggunaan Claude-nya sendiri. Anda membuat [profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles) untuk Acme: sebuah catatan di organisasi Anda yang mewakili pelanggan tersebut. Seseorang di Acme mengklik [tombol Link your Claude organization](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-button) di produk Anda. Di halaman persetujuan Claude, mereka menyetujui aplikasi Anda. Persetujuan memerlukan peran Admin atau Billing di organisasi Claude milik Acme. Mereka juga dapat menetapkan [batas atas pengeluaran](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/what-your-customers-see#spend-caps) bulanan untuk aplikasi tersebut.
+Misalkan Acme menggunakan produk Anda dan sudah membayar Anthropic untuk penggunaan Claude-nya sendiri. Anda membuat [profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles) untuk Acme: sebuah catatan di organisasi Anda yang mewakili pelanggan tersebut. Seseorang di Acme mengklik [tombol Link your Claude organization](https://platform.claude.com/docs/id/manage-claude/oauth-apps/buttons#linked-billing) di produk Anda. Di halaman persetujuan Claude, mereka menyetujui aplikasi Anda. Persetujuan memerlukan peran Admin atau Billing di organisasi Claude milik Acme. Mereka juga dapat menetapkan [batas atas pengeluaran](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/what-your-customers-see#spend-caps) bulanan untuk aplikasi tersebut.
 
 Sejak saat itu, back end Anda mengirimkan permintaan Claude API milik Acme sebagai [akun layanan operator](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/set-up-your-app#service-account) aplikasi Anda, yaitu akun non-manusia di organisasi Claude Anda. Hanya akun tersebut yang dapat menagih pelanggan yang tertaut. Token akses OAuth milik pelanggan sendiri dihitung sebagai akun tersebut, sehingga permintaan dengan token itu dapat menagih pelanggan tersebut dan bukan pelanggan lain. Back end Anda menandai permintaan yang dibayar oleh Acme, dan Anthropic menagihkannya ke organisasi Acme, bukan ke organisasi Anda, dengan tarif Acme sendiri. [Linked Billing Beta Terms](https://www.anthropic.com/legal/linked-billing-terms) menjelaskan bagaimana pelanggan dikenai biaya.
 

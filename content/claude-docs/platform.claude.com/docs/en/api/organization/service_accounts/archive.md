@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/service_accounts/archive
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 0807f28fe10ff478518ebfcf7b0e0e32a8a5fa220de12dcf894f219c5efedd74
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 4da35086846267e78c25ce2dba542eb2efe8fa8e2dac522da32a4d5b0e2fd7bd
 ---
 
 ---
@@ -119,6 +119,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/organizations/service_accounts/$SERVICE_ACCOUNT_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```

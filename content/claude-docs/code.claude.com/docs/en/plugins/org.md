@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/org
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 3bf94e486452dfd104cb184d3a73fc5f7b3df08566da1b25fb8b40f91ece8db1
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 8681112c997745d35584d6a39fd9bcf062e45e4e1d84c584b2ccd2f8a6ffc187
 ---
 
 ---
@@ -21,7 +21,7 @@ agent:
 
 > Control which plugins Claude Code installs and allows across your organization through managed settings.
 
-Managed settings let you decide which plugins Claude Code installs and allows on every machine in your organization. Users can't override them. You deliver them either as [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md) from the claude.ai admin console or as endpoint-managed settings through MDM or a `managed-settings.json` file. Most controls on this page take effect only from managed settings.
+Managed settings let you decide which plugins Claude Code installs and allows on every machine in your organization. You deliver these settings either as [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md) from the claude.ai admin console or as endpoint-managed settings through MDM or a `managed-settings.json` file. Most controls on this page take effect only from managed settings.
 
 This page is for administrators, and the settings here govern Claude Code.
 

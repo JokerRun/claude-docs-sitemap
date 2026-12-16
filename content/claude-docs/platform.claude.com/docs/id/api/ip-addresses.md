@@ -1,14 +1,14 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/ip-addresses
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: ba329fc155fb0a1bfdee90a107b511590c371fc77a32c924aa1ff44694fa05f1
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 043f88c2b00a8e2390faac3197f5d17181561128bf77183aff6490bfb59f6cc8
 ---
 
 ---
 title: Alamat IP
 url: https://platform.claude.com/docs/id/api/ip-addresses
-description: Layanan Anthropic menggunakan alamat IP tetap untuk koneksi keluar dan masuk. Alamat-alamat ini tidak berubah tanpa pemberitahuan.
+description: Layanan Anthropic menggunakan alamat IP tetap untuk koneksi keluar dan masuk. Alamat-alamat ini tidak berubah tanpa pemberitahuan. Sebagian lalu lintas menggunakan alamat lain.
 ---
 
 Halaman ini mengelompokkan alamat IP Anthropic berdasarkan arah lalu lintas, dari sudut pandang Anthropic:
@@ -34,6 +34,31 @@ Di Claude Platform on AWS, [pengiriman trace OpenTelemetry](https://platform.cla
 160.79.104.0/21
 153.61.208.0/20
 ```
+
+### Lalu lintas mana yang menggunakan rentang mana
+
+`160.79.104.0/21` membawa campuran lalu lintas. `153.61.208.0/20` berisi dua rentang yang lebih kecil, `153.61.208.0/21` dan `153.61.216.0/21`. Aturan untuk `/20` mencakup keduanya. Aturan untuk `160.79.104.0/21` saja tidak mencakup rentang-rentang tersebut.
+
+Setiap jenis lalu lintas dapat berasal dari rentang mana pun yang tercantum untuknya.
+
+* **Dari `160.79.104.0/21` atau `153.61.216.0/21`:**
+
+  * Host Git
+  * Konektor
+  * Webhook
+  * Inference hooks
+  * Layanan kunci enkripsi
+  * Federasi identitas
+  * Pengiriman trace OpenTelemetry
+  * Layanan terhubung Claude Tag
+
+* **Unduhan file:** `160.79.104.0/21` atau `153.61.208.0/21`.
+
+Daftar ini tidak mencakup setiap jenis lalu lintas.
+
+Browser Claude yang di-host menggunakan alamat yang tercantum di bawah `Claude-Agent` di [claude.com/.well-known/sail](https://claude.com/.well-known/sail), yang dapat berubah seiring waktu. Untuk detailnya, lihat [bagaimana browser yang di-host Anthropic mengidentifikasi dirinya](https://support.claude.com/en/articles/18234133-how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s-behalf).
+
+Di Claude Platform on AWS serta beberapa cloud dan region lainnya, sebagian panggilan berasal dari alamat yang tidak tercantum, yang dapat berubah.
 
 ## Alamat IP masuk
 

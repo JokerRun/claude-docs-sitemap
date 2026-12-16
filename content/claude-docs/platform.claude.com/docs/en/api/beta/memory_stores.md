@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 13f1020101b36e161b54969226da78205f7e831c6890c34b368e41cc2f37eaad
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 53713a2f94362b75ddba4085070e937474ef963e9e3f156425b4d65281c2f50e
 ---
 
 ---
@@ -1565,6 +1565,7 @@ Archive a Memory Store
 ```bash
 curl https://api.anthropic.com/v1/memory_stores/$MEMORY_STORE_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: agent-memory-2026-07-22' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
@@ -4266,6 +4267,7 @@ Redact a Memory Version
 ```bash
 curl https://api.anthropic.com/v1/memory_stores/$MEMORY_STORE_ID/memory_versions/$MEMORY_VERSION_ID/redact \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: agent-memory-2026-07-22' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

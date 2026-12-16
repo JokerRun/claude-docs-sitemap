@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-sessions
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 84e3183fe2726f9de485c889bf0f2f2b1b33c7dbe17fe2d38c043e764bd2b56f
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 7b9bddb50d783e772b02ac86f0cd7bacbc764c68b2697aeb022f9494bd382606
 ---
 
 ---
@@ -182,6 +182,7 @@ Endpoint messages mengembalikan transkrip sesi, yang direkonstruksi dari panggil
 * Definisi alat dan konfigurasi server “Model Context Protocol”, atau MCP, bukan bagian dari transkrip.
 * Gambar, PDF, dan blok biner atau terstruktur lainnya tidak dikembalikan. Masing-masing muncul sebagai blok `text` yang berbunyi `[<block type> content not shown]` (misalnya, `[image content not shown]`) dengan `truncated` diatur ke `true`. Item non-teks di dalam hasil alat, seperti hasil [pencarian web](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool) atau output dari [alat eksekusi kode](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool), diganti dengan satu entri `[N non-text item(s) not shown]`, dan `truncated` pada blok hasil alat bernilai `true`. Panggilan alat yang sesuai, dengan kueri pencarian atau kode dalam `input`-nya, tetap dikembalikan.
 * Metadata sitasi pada blok `text`, seperti sitasi sumber pada jawaban yang memanfaatkan hasil pencarian web, dihilangkan. Teksnya sendiri dikembalikan, dan blok tersebut memiliki `truncated` yang diatur ke `true`.
+* [Teks konektor yang disimpan dalam file](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#connector-text-in-files) tidak dikembalikan bersama panggilan konektor. `input` panggilan tersebut hanya menampilkan referensi ke file, dan hasil yang disimpan hanya menampilkan path file dan pratinjau singkat.
 
 File instruksi proyek seperti `CLAUDE.md` muncul sebagai konten peran pengguna biasa. Konten skill muncul ketika klien mengirimkannya sebagai konten pesan dan tidak dibedakan dari teks pengguna lainnya. Untuk ringkasan cakupan, lihat [FAQ Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-faq#data-coverage-and-retention); untuk tabel yang membandingkan sesi lokal dengan sesi jarak jauh dan logging OpenTelemetry, lihat [Keluarga endpoint dan cakupan](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#endpoint-families-and-coverage).
 
@@ -556,15 +557,39 @@ Dua parameter membatasi berapa banyak byte dari setiap blok alat yang dikembalik
 
 Endpoint messages mengembalikan [404 Not Found](https://platform.claude.com/docs/id/manage-claude/compliance-errors#404-not-found) untuk sesi `pending`, sesi yang tidak ada atau telah dihapus, dan sesi di organisasi yang tidak dapat dibaca kunci Anda.
 
+### Teks konektor yang disimpan dalam file
+
+Di beberapa organisasi, Claude dapat meneruskan teks konektor melalui file alih-alih menuliskannya dalam percakapan. Jika demikian, blok `tool_result` biasanya diakhiri dengan entri `text` tambahan yang memuat teks tersebut, jadi pindai input alat dan hasil alat.
+
+* **Teks yang dikirim ke konektor:** `input` blok `tool_use` memuat `sha256:<hash>:<path>` sebagai pengganti argumen teks yang panjang. Hasilnya diakhiri dengan satu entri untuk setiap referensi tersebut: baris `[Text from file sha256:<hash>:<path>]`, lalu teksnya. Entri tersebut dapat tidak ada, misalnya ketika panggilan ditolak atau pengguna menghentikan Claude saat sedang berjalan. Entri tersebut juga dapat tidak ada ketika teks diedit sebelum dikirim atau sesi berjalan di pool runner yang di-hosting sendiri. Unggahan file dan lampiran menggunakan jenis referensi yang sama tetapi tidak mendapatkan entri.
+* **Hasil konektor yang disimpan ke file:** Hasilnya memuat path file dan pratinjau singkat. Hasil tersebut diakhiri dengan satu atau beberapa entri, masing-masing dengan baris `[Text from file <path>]` lalu teks yang disimpan. Entri-entri ini dapat tidak ada, misalnya ketika hasilnya terlalu panjang untuk ditampilkan dalam percakapan.
+
+Setiap entri dipotong menjadi 10.000 byte secara default. Untuk mendapatkan lebih banyak, teruskan `tool_result_max_bytes=-1`. Untuk [pesan chat](https://platform.claude.com/docs/id/api/compliance/apps/chats/messages/list), default-nya adalah 10.000 karakter, dan parameternya adalah `tool_result_max_chars`.
+
+Sebuah alat dapat mengembalikan teks yang terlihat seperti entri. Untuk mengonfirmasi teks yang dikirim, ambil entri yang tidak terpotong dan bandingkan hash SHA-256 dari teks UTF-8 setelah baris pertamanya dengan hash dalam `input`. Teks yang disimpan tidak memiliki hash untuk diperiksa.
+
+Transkrip sesi lokal tidak menyertakan entri-entri ini.
+
 ### Apa yang tidak disertakan dalam transkrip sesi jarak jauh
 
 Di Claude Tag, pesan dari sesi Claude lain dan postingan Slack dari bot lain dapat mencapai sesi di luar giliran seseorang. Sebagian besar dikembalikan sebagai pesan `user` dengan objek `delivery` yang menyatakan bagaimana masing-masing pesan tiba dan, jika tercatat, siapa pengirimnya.
 
 Transkrip memiliki batasan berikut:
 
+* Dalam sesi jarak jauh mana pun, pesan `user` dapat menyertakan [teks yang ditambahkan Anthropic untuk Claude](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#text-that-anthropic-adds). Transkrip menghilangkan sebagian teks tersebut.
 * Tidak setiap pesan `user` berasal dari seseorang, bahkan ketika pesan tersebut tidak memiliki objek `delivery`. Postingan yang dibuat aplikasi melalui akun Slack seseorang dapat muncul sebagai pesan `user`. Begitu pula jawaban Claude dari sesi milik orang tersebut.
-* Beberapa pesan `user` menyertakan teks yang ditulis oleh server Anthropic untuk Claude.
 * Claude tidak menerima setiap postingan Slack, jadi simpan riwayat Slack Anda jika Anda memerlukan setiap postingan.
+
+### Teks yang ditambahkan Anthropic ke pesan pengguna
+
+Dalam sesi jarak jauh mana pun, server Anthropic dapat menambahkan teks untuk Claude ke pesan `user`. Transkrip menghilangkan sebagian teks tersebut dan tidak selalu menandai sisanya. Di Claude Tag dan [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience), sebagian teks yang ditambahkan berada di antara tag bergaya XML di dalam blok `text`:
+
+* **`<system-note>`** memuat catatan untuk Claude, seperti cara menangani pesan atau apa yang berubah dalam sesi.
+* **`<session-context nonce="...">`** memuat instruksi dan konteks untuk sesi, seperti instruksi dan memori proyek. Tag ini biasanya membuka pesan `user` pertama, dan dapat mencakup seluruh pesan. Tag penutupnya mengulangi atribut `nonce`.
+
+Transkrip dapat menghilangkan sebagian atau seluruh teks di antara tag yang ditambahkan Anthropic, dan tidak ada field yang menandai penghilangan tersebut. Tag-nya tetap ada, sehingga transkrip dapat menampilkan pasangan kosong, seperti `<system-note></system-note>`.
+
+Seseorang juga dapat mengetikkan tag ini ke dalam pesan, sehingga tag saja tidak membuktikan siapa yang menulis teks tersebut. Pasangan kosong juga tidak membuktikan bahwa teks telah dihilangkan. Saat Anda memindai atau meninjau transkrip, sertakan teks di antara tag tersebut.
 
 ## Retensi dan penghapusan
 

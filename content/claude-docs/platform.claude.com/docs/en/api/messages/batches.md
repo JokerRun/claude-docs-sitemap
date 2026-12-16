@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/messages/batches
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 6ce9fe0818911c00ecb9edfc535ccc1ea770ae868508de44e421a20839baf5d4
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: e077d879d713d80bd64dd995fd7006bdb6258eff92204275cff75efa31b96731
 ---
 
 ---
@@ -3898,6 +3898,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/messages/batches/$MESSAGE_BATCH_ID/cancel \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```

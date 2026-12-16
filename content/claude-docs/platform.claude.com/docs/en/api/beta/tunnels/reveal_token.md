@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/reveal_token
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 2d0dbab4611a2a97a995f4bcfaa09435374745a04664e7ac832da39b916b6cf5
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: e784a03b2abfed103d987b3cef7a65ba6dbe3b4e0b46392b3891496baf42ba94
 ---
 
 ---
@@ -213,6 +213,7 @@ Reveals a tunnel's connector token. The value is fetched live on each call; Anth
 ```bash
 curl https://api.anthropic.com/v1/tunnels/$TUNNEL_ID/reveal_token \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: mcp-tunnels-2026-06-22' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/archive
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 537e868f7eb4d3ea99e0ed84a69fdb7696e219e9f5dd30b80db3c5a070a45681
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: b31063daca259fa1c177fb55f3a47c2b5512cc853d988238a8796acb8d309757
 ---
 
 ---
@@ -341,6 +341,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/environments/$ENVIRONMENT_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

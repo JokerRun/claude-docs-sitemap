@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/streaming
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 52f87ec606509f1599c3e944991cd450330654bdd2268b47a120e1ac9e5bc270
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 8440d1bb343badb718f2c280cde15d215a0ec8c3c704a5c3faebf81b06401474
 ---
 
 ---
@@ -323,7 +323,7 @@ If you don’t need to process text as it arrives, the SDK provides a way to use
   ```
 </CodeGroup>
 
-The `.stream()` (java: `.createStreaming()`; csharp: `.CreateStreaming()`; go: `.NewStreaming()`; php: `->createStream()`) call keeps the HTTP connection alive with server-sent events, and then the SDK’s message-accumulation helper, `stream.get_final_message()` (typescript: `stream.finalMessage()`; ruby: `stream.accumulated_message`; csharp: `.Aggregate()`; go: `message.Accumulate(event)`; java, php: `MessageAccumulator`), collects all events into the complete `Message` object.
+With the SDK, the `.stream()` (java: `.createStreaming()`; csharp: `.CreateStreaming()`; go: `.NewStreaming()`; php: `->createStream()`) call keeps the HTTP connection alive with server-sent events. The SDK’s message-accumulation helper, `stream.get_final_message()` (typescript: `stream.finalMessage()`; ruby: `stream.accumulated_message`; csharp: `.Aggregate()`; go: `message.Accumulate()`; java, php: `MessageAccumulator`), then collects all events into the complete `Message` object.
 
 ## Event types
 

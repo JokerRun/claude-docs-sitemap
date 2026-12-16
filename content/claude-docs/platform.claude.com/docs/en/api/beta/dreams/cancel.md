@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/dreams/cancel
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 38e837b89978a4ff16e2e2e752eabb9ebc0256c91d5964c55e33c48fe636d2a0
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: cad3ae714f9d4987318c9361b8dc95510e11f127abdc52aa0f9025c408be8f6c
 ---
 
 ---
@@ -421,6 +421,7 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
 ```bash
 curl https://api.anthropic.com/v1/dreams/$DREAM_ID/cancel \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: dreaming-2026-04-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

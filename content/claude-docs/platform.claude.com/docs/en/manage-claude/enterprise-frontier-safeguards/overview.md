@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: ca7124c2ac0a3aea41a0442e4135d4728eb19d8d21fcd9a7f6315c8a8123cc02
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: d1e2a76ce568f49714794a057254ef10778aae636133aa0e2deb515398933de6
 ---
 
 ---
@@ -65,6 +65,8 @@ EFS covers requests to the Messages API in a workspace configured for EFS regard
 
 If your company has a Business Associate Agreement (BAA) with Anthropic, EFS is not currently available for your organization.
 
+On Claude Platform, accepting the terms gives access to EFS only to organizations that [don’t process protected health information (PHI)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#phi).
+
 To get EFS, follow these steps:
 
 1. If the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console already shows **Enterprise Frontier Safeguards**, skip to step 2. Otherwise, contact your Anthropic account team to request access. If you don’t have an account team, complete the [Enterprise Frontier Safeguards request form](https://claude.com/form/enterprise-frontier-safeguards).
@@ -96,6 +98,10 @@ On Claude Platform, accepting the [EFS and Enterprise Data Controls terms](https
 
   <Card title="Use a customer-managed key" icon="lock" href="https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys">
     Encrypt your data using a key you hold in your own key management service, with EFS or with Anthropic-managed storage.
+  </Card>
+
+  <Card title="Use the Cyber Verification Program" icon="shield" href="https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/cyber-verification-program">
+    Find where the program works with EFS, and what it needs.
   </Card>
 </CardGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/overview
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 25b4988865e5b3d5d8a6d8e82e54d36d7f88dc0d05d52b69253ddcbba672d047
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 0504141983b51788c372c3a6cc17250da2a96264a3c571ebc09dc388b9581e5f
 ---
 
 ---
@@ -76,7 +76,7 @@ Setiap versi mayor SDK klien mengirimkan satu [versi API](https://platform.claud
 | Python | `2.21.0` | [`anthropic` di PyPI](https://pypi.org/project/anthropic/) |
 | TypeScript | `1.21.0` | [`@anthropic-ai/sdk`](https://www.npmjs.com/package/@anthropic-ai/sdk) |
 | C# | `13.21.0` | [`Anthropic`](https://www.nuget.org/packages/Anthropic) |
-| Go | `2.22.0` | [`github.com/anthropics/anthropic-sdk-go/v2`](https://pkg.go.dev/github.com/anthropics/anthropic-sdk-go/v2) |
+| Go | `2.23.0` | [`github.com/anthropics/anthropic-sdk-go/v2`](https://pkg.go.dev/github.com/anthropics/anthropic-sdk-go/v2) |
 | Java | `3.22.0` | [`com.anthropic:anthropic-java`](https://central.sonatype.com/artifact/com.anthropic/anthropic-java) |
 | PHP | `1.21.0` | [`anthropic-ai/sdk`](https://packagist.org/packages/anthropic-ai/sdk) |
 | Ruby | `2.21.0` | [`anthropic` di RubyGems](https://rubygems.org/gems/anthropic) |

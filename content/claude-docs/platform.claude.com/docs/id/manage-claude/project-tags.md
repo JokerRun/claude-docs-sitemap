@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/project-tags
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 420c2034846152c8f09ebe7c011703ae31c83c4c14106896ad7593e91fff0419
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 58d1487856ed7fa21fde4df2298ded18703f90893b13dbf96059f8326edba08a
 ---
 
 ---
@@ -744,7 +744,7 @@ Respons memuat tag yang tersisa.
 
 ## Melihat penggunaan dan biaya berdasarkan tag proyek
 
-Untuk melihat totalnya, buka halaman [pengeluaran berdasarkan proyek atau tag](https://claude.ai/admin-settings/usage/projects) di bawah **Pengaturan organisasi** di claude.ai, lalu kelompokkan berdasarkan kunci tag Anda. Untuk mendapatkannya dari sistem Anda sendiri, lihat contoh permintaan API di [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) di Claude Help Center.
+Untuk melihat totalnya, buka halaman [pengeluaran berdasarkan proyek atau tag](https://claude.ai/admin-settings/usage/projects) di bawah **Pengaturan organisasi** di claude.ai, lalu kelompokkan berdasarkan kunci tag Anda. Untuk mendapatkan penggunaan dan biaya berdasarkan tag proyek dari sistem Anda sendiri, lihat [Melaporkan penggunaan dan biaya berdasarkan proyek dan tag proyek](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags).
 
 ## Pertimbangan
 

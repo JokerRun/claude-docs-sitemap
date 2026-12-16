@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-google-cloud-agent-platform
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 3d73f52ef625bbb13662f1875c2b5e1174e65e243ecf5cbff45be933ec37da11
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 52615a7f3126aa2ceec3bf0778f10681421d03f33e312ce7f9ad586da54c91c8
 ---
 
 ---
@@ -18,3 +18,5 @@ Access Transparency tidak mencakup permintaan Agent Platform Anda.
 Untuk menyiapkan EFS, hubungi tim akun Anthropic Anda untuk mendapatkan akses dan panduan penyiapan. Beri tahu mereka terlebih dahulu jika “data retention” (retensi data) atau “data sharing” (berbagi data) aktif untuk model Claude mana pun di proyek Anda. EFS hanya mencakup endpoint dan model yang tercantum dalam panduan penyiapan, dan tidak mencakup “batch prediction” (prediksi batch).
 
 Tanyakan juga kepada tim akun Anda tentang penyimpanan, kunci, transkrip, dan Safety Cases, karena halaman EFS lainnya menjelaskan Claude Console. Jika Anda tidak memiliki tim akun, lengkapi [formulir permintaan Enterprise Frontier Safeguards](https://claude.com/form/enterprise-frontier-safeguards).
+
+Untuk menggunakan Cyber Verification Program, periksa [apa yang dibutuhkan program ini di platform ini](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/cyber-verification-program#agent-platform).

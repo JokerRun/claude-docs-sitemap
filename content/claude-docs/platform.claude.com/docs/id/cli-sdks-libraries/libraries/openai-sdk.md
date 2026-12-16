@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 41e8d9ca24f2d7665dd14bf1773618d4f185a21ae28a1f198efc1295e3ef1586
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 9dc6ee24233bf8dadbf98f8ef77217faf15fa26b667ec6f583ff03a3f0d1b153
 ---
 
 ---
@@ -211,15 +211,14 @@ Untuk menggunakan fitur kompatibilitas OpenAI SDK, Anda perlu:
 
 Berikut adalah perbedaan paling substansial dibandingkan menggunakan OpenAI:
 
-* Responses API (`/v1/responses`) tidak didukung. Gunakan Chat Completions.
+* Responses API (`POST /v1/responses`) tidak didukung. Gunakan Chat Completions (`POST /v1/chat/completions`).
 * Parameter `strict` untuk function calling diabaikan, yang berarti JSON penggunaan alat tidak dijamin mengikuti skema yang diberikan. Untuk kesesuaian skema yang terjamin, gunakan [Claude API native dengan output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs).
 * `response_format` hanya menerima `json_schema` dengan `strict: true`. Permintaan yang menetapkan `json_object` atau `text` mengembalikan error 400.
 * Pada model Claude 4.7 dan yang lebih baru serta Claude Mythos Preview, `temperature` di bawah 1 atau `top_p` selain `0.99` mengembalikan error 400. Hilangkan kedua field tersebut.
 * Pada [beberapa model](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk#simple-fields), `tool_choice` yang memaksa pemanggilan alat (`"required"` atau fungsi bernama) mengembalikan error 400. Gunakan `"auto"` sebagai gantinya.
 * `reasoning_effort` diabaikan. Untuk cara kerja pemikiran melalui lapisan kompatibilitas, lihat [Dukungan pemikiran](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk#thinking-support).
 * Input audio dan file tidak didukung. Permintaan yang menyertakan bagian konten `input_audio` atau `file` mengembalikan error 400.
-* Caching prompt tidak didukung, tetapi didukung di [Anthropic SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/overview).
-* API tidak memancarkan [span OpenTelemetry](https://platform.claude.com/docs/id/manage-claude/opentelemetry) untuk permintaan yang melalui lapisan kompatibilitas. Untuk mendapatkan span ini, gunakan Claude API native.
+* Caching prompt tidak didukung. Untuk menggunakan caching prompt, gunakan [Claude API](https://platform.claude.com/docs/id/api/overview) native.
 * Pesan sistem/developer diangkat (hoisted) dan digabungkan ke dalam field `system` tingkat atas, di mana pun pesan tersebut muncul dalam percakapan. Untuk menambahkan instruksi sistem di tengah percakapan, gunakan [pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages) di Claude API native.
 * Tergantung pada model, teks yang dihasilkan untuk permintaan yang menetapkan `temperature` atau `top_p` ke nilai selain default Claude API mungkin tidak membawa [watermark teks](https://platform.claude.com/docs/id/build-with-claude/text-watermark#sampling-settings). Jika Anda mengandalkan watermark, hilangkan kedua parameter tersebut.
 
@@ -227,7 +226,7 @@ Sebagian besar field lain yang tidak didukung diabaikan tanpa error. [Field perm
 
 ### Pertimbangan kualitas output
 
-Jika Anda telah menyesuaikan prompt Anda secara ekstensif, kemungkinan besar prompt tersebut disetel khusus untuk OpenAI. Pertimbangkan untuk menyusunnya ulang untuk Claude menggunakan panduan [praktik terbaik prompting](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices).
+Jika Anda telah menyesuaikan prompt Anda secara ekstensif, kemungkinan besar prompt tersebut disetel khusus untuk OpenAI. Pertimbangkan untuk menyusunnya ulang untuk Claude menggunakan panduan [Praktik terbaik prompting](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 ### Pengangkatan pesan sistem / developer
 
@@ -264,7 +263,7 @@ OpenAI SDK tidak memiliki parameter `thinking`, sehingga contoh berikut mengirim
   ```
 
   ```csharp C#
-  // SDK .NET tidak memiliki parameter extra_body seperti Python, jadi contoh ini
+  // SDK .NET tidak memiliki parameter untuk field body tambahan, jadi contoh ini
   // mengirim parameter thinking dengan metode protokol terdokumentasi milik SDK
   // (body permintaan JSON mentah).
   BinaryData input = BinaryData.FromString("""

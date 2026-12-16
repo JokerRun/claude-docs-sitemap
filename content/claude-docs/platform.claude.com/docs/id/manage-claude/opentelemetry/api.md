@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry/api
-fetched_at: 2026-12-13T02:16:31.977630Z
-sha256: 5cf53f2073626a262452040372e18c56bc093ad7690d0fbfa1f3668524d19536
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: e05cf5d6bd4a5cf669236e809014bcd2e049b21bef0b99339761e355dce13edf
 ---
 
 ---
@@ -39,11 +39,12 @@ featureMetadata:
   supportedPlatforms:
     Claude API: beta
     Claude Platform on AWS: beta
+    Claude Models on Google Cloud (Anthropic managed): beta
 ---
 
 Dengan OpenTelemetry, Claude API dapat memancarkan *Span* (rentang) untuk setiap permintaan model dan setiap penggunaan alat yang dijalankannya. Anda dapat melihat span ini di platform observabilitas Anda tanpa mengubah kode Anda.
 
-API memancarkan span untuk permintaan Messages API dan sesi Managed Agents Anda. Untuk menerimanya, tambahkan *destination* (tujuan). Tujuan memberi tahu API endpoint OTLP dari platform observabilitas Anda dan cara melakukan autentikasi dengannya.
+Untuk menerima span ini, tambahkan *destination* (tujuan). Tujuan memberi tahu API endpoint OTLP dari platform observabilitas Anda dan cara melakukan autentikasi dengannya.
 
 ## Yang Anda butuhkan
 
@@ -51,7 +52,7 @@ API memancarkan span untuk permintaan Messages API dan sesi Managed Agents Anda.
 * **Endpoint OTLP/HTTP** yang menerima encoding protobuf di URL HTTPS pada port 443. Receiver OTLP/HTTP dari [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/) mendengarkan pada port 4318 secara default. Atur receiver tersebut untuk menerima HTTPS pada port 443, atau tempatkan load balancer atau reverse proxy di depannya.
 * **Kredensial untuk endpoint**, seperti kunci API.
 
-Di Claude Platform on AWS, masuk ke Console melalui AWS Console, seperti yang dijelaskan di [Masuk](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#signing-in).
+Di Claude Platform on AWS, masuk ke Console melalui AWS Console, seperti yang dijelaskan di [Masuk](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#signing-in). Di Claude Models on Google Cloud (Anthropic managed), [peran IAM](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) Anda menentukan apa yang dapat Anda lakukan. `roles/claude.admin` memungkinkan Anda [membuka Console](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console) serta menambahkan dan mengubah tujuan. `roles/claude.user` memungkinkan Anda melihatnya melalui API.
 
 ## 1. Tambahkan tujuan
 
@@ -76,7 +77,7 @@ Di Claude Platform on AWS, masuk ke Console melalui AWS Console, seperti yang di
 
 3. Klik **Tambahkan tujuan** untuk menyimpan.
 
-4. Klik **Kirim pengujian** di halaman tujuan, yang terbuka setelah Anda menyimpan. Anda akan melihat pesan bahwa span pengujian telah terkirim ke kolektor Anda, atau bagaimana pengiriman gagal (lihat [Kesalahan pengiriman](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#delivery-errors)).
+4. Klik **Kirim pengujian** di halaman tujuan, yang terbuka setelah Anda menyimpan. Sebuah pesan menyatakan bahwa tujuan telah menerima span pengujian, atau bagaimana pengiriman gagal (lihat [Kesalahan pengiriman](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#delivery-errors)).
 
 5. Periksa apakah span `anthropic.test` telah sampai di platform observabilitas Anda.
 
@@ -86,6 +87,7 @@ Untuk menambahkan tujuan dengan [Admin API](https://platform.claude.com/docs/id/
 
 * **Claude API:** Masuk ke CLI sebagai admin, atau gunakan [token `org:admin`](https://platform.claude.com/docs/id/manage-claude/wif-admin-api#workload-ci-and-automation) untuk akun layanan dengan peran admin. Kunci API dari Claude Console, termasuk kunci Admin API, hanya dapat melihat dan menguji tujuan.
 * **Claude Platform on AWS:** Tandatangani permintaan dengan kredensial AWS Anda dan kirimkan ke `https://aws-external-anthropic.{region}.api.aws`, seperti di [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests). [Kebijakan IAM](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions) Anda menentukan siapa yang dapat mengelola tujuan.
+* **Claude Models on Google Cloud (Anthropic managed):** Gunakan kredensial Google Cloud Anda dengan SDK, CLI, atau permintaan HTTP, seperti yang dijelaskan di [Melakukan permintaan di Google Cloud](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests). Dengan CLI, jangan masuk dengan `ant auth login`, dan hapus kredensial CLI yang tercantum di [Prioritas kredensial](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#credential-precedence), seperti `--profile` dan `ANTHROPIC_API_KEY`. Untuk permintaan HTTP, seperti dengan cURL, gunakan URL dasar untuk rute tingkat organisasi, yang diakhiri dengan `/claudeOrganization/invoke`.
 
 <CodeGroup>
   ```bash cURL
@@ -297,7 +299,7 @@ Jika kolom menampilkan **Gagal**, arahkan penunjuk ke atasnya untuk melihat kesa
 
 ## 4. Hubungkan span API ke trace Anda sendiri
 
-Secara default, span API dari permintaan Messages API atau sesi Managed Agents berada di trace-nya sendiri. Hubungkan span tersebut ke trace aplikasi Anda, sehingga span tersebut bersarang di bawah span Anda sendiri.
+Secara default, span API berada di trace-nya sendiri. Hubungkan span tersebut ke trace aplikasi Anda, sehingga span tersebut bersarang di bawah span Anda sendiri.
 
 API membaca konteks trace dari setiap permintaan dari [header `traceparent`](https://www.w3.org/TR/trace-context/) W3C. Jika flag sampled di header tersebut nonaktif, API tidak memancarkan span dari permintaan tersebut maupun span di bawahnya.
 
@@ -680,8 +682,6 @@ API membaca konteks trace dari setiap permintaan dari [header `traceparent`](htt
   </Tab>
 </Tabs>
 
-Saat Anda menghubungkan server MCP Anda dengan [konektor MCP Messages API](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector) atau [konektor MCP Managed Agents](https://platform.claude.com/docs/id/managed-agents/mcp-connector), API juga meneruskan trace ke server Anda. Server tersebut kemudian dapat menempatkan span-nya sendiri di bawah span API. Di `params._meta` dari permintaan `tools/call`, API mengirimkan `traceparent` W3C yang merujuk span [`anthropic.mcp_tool_use`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use) untuk penggunaan alat tersebut. Dengan konektor MCP Messages API, permintaan dan notifikasi lainnya ke server MCP Anda juga memiliki `traceparent`, yang merujuk span [`anthropic.messages.create`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-messages-create). Jika API tidak melakukan trace pada permintaan Messages API Anda, seperti saat header `traceparent`-nya memiliki flag sampled tidak aktif, server MCP Anda tidak menerima `traceparent`.
-
 ## Langkah selanjutnya
 
 <CardGroup cols={2}>
@@ -744,11 +744,11 @@ Span memiliki kelayakan “zero data retention” (retensi data nol), atau ZDR, 
 
 | Masalah | Yang perlu diperiksa |
 | ----- | ----- |
-| Tidak ada span API | Workspace memerlukan tujuan aktif yang mencakupnya. Lihat [Pilih workspace untuk tujuan](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination). Setelah tujuan mulai mencakup workspace, span dari workspace tersebut dapat memerlukan waktu hingga satu menit untuk tiba. API tidak memancarkan span untuk permintaan yang header `traceparent`-nya memiliki flag sampled dalam keadaan nonaktif, atau untuk permintaan ke [endpoint yang kompatibel dengan OpenAI](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk). |
+| Tidak ada span API | Workspace memerlukan tujuan aktif yang mencakupnya. Lihat [Pilih workspace untuk tujuan](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#choose-workspaces-for-a-destination). Setelah tujuan mulai mencakup workspace, span dari workspace tersebut dapat memerlukan waktu hingga satu menit untuk tiba. API tidak memancarkan span untuk permintaan yang header `traceparent`-nya memiliki flag sampled dalam keadaan nonaktif. |
 | Di Claude API, API menolak permintaan untuk menambahkan atau mengubah tujuan | Biarkan `ANTHROPIC_API_KEY` tidak diatur, karena SDK dan CLI mengirimkannya sebagai pengganti sesi masuk atau token Anda. |
 | Kolom **Pengiriman** menampilkan **Gagal** | Arahkan pointer ke atasnya untuk melihat error terakhir. Untuk menemukan kemungkinan penyebabnya, lihat [Error pengiriman](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#delivery-errors). |
 | Kolom **Pengiriman** menampilkan **Dinonaktifkan** | Arahkan pointer ke atasnya untuk melihat alasannya. Untuk alasan-alasannya, lihat [kapan API menonaktifkan tujuan](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#delivery-and-health). |
-| Span tidak memiliki prompt atau respons, tetapi tujuan diatur ke **Konten lengkap** | Organisasi Anda mungkin memiliki pembatasan penanganan data HIPAA, FERPA, atau K-12 dengan Anthropic. Lihat [Mode konten](https://platform.claude.com/docs/id/manage-claude/opentelemetry#choose-a-content-mode). |
+| Span tidak memiliki prompt atau respons, tetapi tujuan diatur ke **Konten lengkap** | Organisasi Anda mungkin memiliki pembatasan penanganan data HIPAA atau FERPA dengan Anthropic. Lihat [Mode konten](https://platform.claude.com/docs/id/manage-claude/opentelemetry#choose-a-content-mode). |
 
 ### Error pengiriman
 
@@ -767,6 +767,14 @@ Ketika pengiriman gagal, kolom **Pengiriman** menampilkan **Gagal**. Arahkan poi
 | HTTP error (status 408, 429, atau 5xx) | Endpoint kelebihan beban, membatasi laju permintaan, atau mengalami error |
 | HTTP error (status 4xx lainnya) | Endpoint menolak permintaan, misalnya karena ukuran atau formatnya |
 
+## Detail teknis
+
+### Konteks trace untuk server MCP
+
+Untuk menempatkan span server MCP Anda di bawah span API, gunakan `traceparent` W3C yang dikirim API di [`params._meta`](https://modelcontextprotocol.io/seps/414-request-meta) pada permintaan seperti `tools/call`. Dalam permintaan `tools/call`, `traceparent` tersebut mereferensikan [span klien MCP](https://platform.claude.com/docs/id/api/opentelemetry/spans#mcp-client-spans).
+
+Ini berlaku untuk server yang Anda hubungkan dengan [konektor MCP Messages API](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector) atau [konektor MCP Managed Agents](https://platform.claude.com/docs/id/managed-agents/mcp-connector). API mengirimkan `traceparent` ketika permintaan Anda memiliki header `traceparent` atau ketika sebuah tujuan menerima span-nya. Jika flag sampled di header Anda nonaktif, API tetap mengirimkan `traceparent` dan mempertahankan flag tersebut. Server Anda kemudian dapat menentukan apakah akan merekam span-nya sendiri.
+
 ## Ketersediaan
 
 Tracing API dalam versi beta di semua model dan layak untuk retensi data nol.
@@ -779,7 +787,7 @@ Tracing API dalam versi beta di semua model dan layak untuk retensi data nol.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 #### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
 
@@ -787,7 +795,7 @@ Tracing API dalam versi beta di semua model dan layak untuk retensi data nol.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Penanganan data
 

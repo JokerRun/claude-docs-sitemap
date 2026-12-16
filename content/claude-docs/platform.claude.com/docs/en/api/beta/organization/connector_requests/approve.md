@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/connector_requests/approve
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 2b1f8678f0a66a7d8af9c7594861c0ab6f5398bc1339558f967f94ceab3b71cf
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 0cbf055348e1d444cb54a8f1b3996cbb90856f32dabfcd0d294290dc847f97b4
 ---
 
 ---
@@ -388,6 +388,7 @@ Each code below is the value of `error.details.error_code` in the response body.
 ```bash
 curl https://api.anthropic.com/v1/organizations/connector_requests/$DIRECTORY_CONNECTOR_ID/approve \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: ce-connectors-2026-09-16' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 7f091ead0b13735890b3ae14089fa118c975478c897c4d8eaed2096277ea381e
+fetched_at: 2026-12-16T02:11:42.247658Z
+sha256: 9ce98aa168e2ebeda7a834b58fd387160d42e4e3d79f091e72812ff299a5f383
 ---
 
 ---
@@ -517,7 +517,7 @@ The accumulation contract is the same as for standard tool-use streaming, so thi
 
 When a `tool_use` content block streams, the initial `content_block_start` event contains `input: {}` (an empty object). This is a placeholder. The actual input arrives as a series of `input_json_delta` events, each carrying a `partial_json` string fragment. To assemble the full input, concatenate these fragments and parse the result when the block closes.
 
-Where your SDK provides an accumulator helper (as the Python, TypeScript, Go, Java, and Ruby tabs in the previous example do), it handles this for you. Use the manual pattern when your SDK has no helper or when you want full control over how the input is assembled.
+Where your SDK provides an accumulator helper, it handles this for you. Use the manual pattern when your SDK has no helper or when you want full control over how the input is assembled.
 
 The accumulation contract:
 
@@ -924,7 +924,7 @@ The type mismatch between the initial `input: {}` (object) and `partial_json` (s
 </CodeGroup>
 
 <Tip>
-  Reacting to fragments and assembling them are separate concerns. The first example reacts to each fragment as it arrives and still hands assembly to the SDK in the tabs that use an accumulator helper. Use the manual pattern when you are not using an accumulator helper or when you want full control over assembly.
+  Reacting to fragments and assembling them are separate concerns. The first example reacts to each fragment as it arrives and, where it uses an accumulator helper, leaves assembly to the SDK.
 </Tip>
 
 ## Handling invalid JSON in tool responses
