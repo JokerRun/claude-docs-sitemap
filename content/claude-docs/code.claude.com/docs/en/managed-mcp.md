@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/managed-mcp
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 259453bf815f874e34fbf810916d52307c6ca863d9075c7b47934c45eaeef336
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 78f27fe606b015241750f39718a6bed4cd1059f7e64a55a2a139845fe074d959
 ---
 
 ---
@@ -380,6 +380,8 @@ Servers that skip the allowlist check include these groups, in addition to in-pr
 * Some built-in servers, such as the `ide` server Claude Code connects to in a running VS Code or JetBrains IDE, and Claude in Chrome in terminal sessions.
 * A [Claude Tag](https://code.claude.com/docs/en/claude-tag.md) session's Slack tools: the servers it uses to read the thread and post its replies load without an allowlist entry.
 * On a self-hosted runner, the `claude-code-remote` server, which loads with [only its repository tools](https://code.claude.com/docs/en/self-hosted-environments-configuration.md#turn-off-built-in-session-tools) when no entry matches it.
+
+On v2.1.337 or later, the `claude-artifacts` server that Claude uses to publish [artifacts](https://code.claude.com/docs/en/artifacts.md) also loads without an allowlist entry. If you add that server to the denylist, Claude might still publish with the built-in [`Artifact` tool](https://code.claude.com/docs/en/tools-reference). To stop Claude from publishing artifacts, [turn them off for your organization](https://code.claude.com/docs/en/artifacts.md#enable-or-disable-artifacts).
 
 For the versions that changed which `managed-mcp.json` servers are checked, and how to keep one from loading, see [How allowlists and denylists apply to the managed set](#how-allowlists-and-denylists-apply-to-the-managed-set).
 

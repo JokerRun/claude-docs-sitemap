@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/effort
-fetched_at: 2026-12-13T02:16:31.977630Z
-sha256: 9ed9f5e001cc50dedc40a21eef493de158c7b024f15652963761ba73249ecffb
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: da4fd62ea2ab47ccb088ec09c10e02879fa19cbcd86e13796b80b87103dddc81
 ---
 
 ---
@@ -242,6 +242,18 @@ Set `output_config.effort` on the request. The following example runs one reques
       puts block.text
     end
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user(
+      "Analyze the trade-offs between microservices and monolithic architectures",
+  );
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .output_config(OutputConfig::new().effort(EffortLevel::Medium));
+  let response = client.messages().create(params).await?;
+  println!("{}", response.text());
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-providers/gcp
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 5508876dc8e771e627b0e7c6cce664c78057cb8766eafe76935856921cd4f24e
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: e4fea0cb5e547d9dd42a5d28f686f296d7de1ff3ea9502163eaf7bc8df6953b7
 ---
 
 ---
@@ -135,7 +135,7 @@ Wizard membuat sumber daya ini untuk Anda. Gunakan nilai-nilai berikut, baik And
 
 ## Memperoleh dan menggunakan token
 
-Di dalam workload Google Cloud Anda, ambil token identitas dari server metadata, tukarkan di `POST /v1/oauth/token`, dan gunakan bearer token yang dikembalikan untuk memanggil Claude API. SDK menangani pertukaran dan loop refresh untuk Anda ketika Anda menyediakan `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`), seperti yang ditunjukkan dalam contoh berikut. Jika opsi itu menerima penyedia token, berikan penyedia yang mengembalikan token identitas baru dari server metadata.
+Di dalam workload Google Cloud Anda, ambil token identitas dari server metadata. Kemudian, tukarkan di `POST /v1/oauth/token` dan panggil Claude API dengan bearer token yang dikembalikan. SDK menangani pertukaran dan loop refresh untuk Anda ketika Anda menyediakan `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`; rust: `.identity_token()`), seperti yang ditunjukkan dalam contoh berikut. Jika opsi itu menerima penyedia token, berikan penyedia yang mengembalikan token identitas baru dari server metadata.
 
 <CodeGroup>
   ```bash cURL
@@ -461,6 +461,45 @@ Di dalam workload Google Cloud Anda, ambil token identitas dari server metadata,
     messages: [{role: "user", content: "Hello from Cloud Run"}]
   )
   puts message.content.find { it.type == :text }.text
+  ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      // cargo add google-cloud-auth --features idtoken
+      use std::env;
+
+      use anthropic::{
+          ClientBuilder,
+          credentials::{IdentityToken, WorkloadIdentity},
+          types::messages::{MessageCreateParams, MessageParam, Model},
+      };
+      use google_cloud_auth::credentials::idtoken;
+
+      const AUDIENCE: &str = "https://api.anthropic.com";
+
+      async fn fetch_google_identity_token() -> anyhow::Result<String> {
+          let credentials = idtoken::Builder::new(AUDIENCE)
+              .with_include_email()
+              .build()?;
+          Ok(credentials.id_token().await?)
+      }
+
+      let workload = WorkloadIdentity::builder()
+          .identity_token(IdentityToken::from_fn(fetch_google_identity_token))
+          .federation_rule_id(env::var("ANTHROPIC_FEDERATION_RULE_ID")?)
+          .organization_id(env::var("ANTHROPIC_ORGANIZATION_ID")?)
+          .service_account_id(env::var("ANTHROPIC_SERVICE_ACCOUNT_ID")?)
+          .workspace_id(env::var("ANTHROPIC_WORKSPACE_ID").unwrap_or_default())
+          .build();
+      let client = ClientBuilder::from_env().credentials(workload).build()?;
+
+      let question = MessageParam::user("Hello from Cloud Run");
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

@@ -1,21 +1,23 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/security
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: b05a1c5563c3ba2aaf744b77c65330efc303438f0e5b602bce9b24da39052fb5
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: d1329295666a086ddc5e5c7ba163ec87c23f1ec3e8cd33929eab1c533b008e9e
 ---
 
 ---
-title: Keamanan MCP tunnels
+title: Keamanan tunnel MCP di Claude Platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/security
 description: Panduan hardening, rotasi kredensial, respons terhadap pelanggaran, dan pembongkaran untuk deployment MCP tunnel.
 ---
 
 <Note>
-  Tunnel MCP sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
+  Tunnel MCP di Claude Platform sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya. Untuk Claude Enterprise, lihat [Tunnel MCP di Claude Enterprise](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-enterprise/overview).
 </Note>
 
 Arsitektur tunnel menyediakan default yang kuat (konektivitas hanya-keluar, enkripsi end-to-end, dan validasi IP), tetapi keamanan keseluruhan [tunnel stack](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) Anda juga bergantung pada cara Anda mengonfigurasi dan mengoperasikannya. Halaman ini membahas hardening (penguatan keamanan) yang direkomendasikan, respons terhadap pelanggaran, dan cara menonaktifkan tunnel.
+
+Claude Enterprise memiliki langkah-langkahnya sendiri untuk tugas-tugas ini. Lihat [Lacak tanggal kedaluwarsa](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-enterprise/maintain#track-expiry-dates), [Merespons tunnel MCP yang disusupi di Claude Enterprise](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-enterprise/respond-to-a-compromise), atau [Menghapus tunnel MCP di Claude Enterprise](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-enterprise/remove-a-tunnel).
 
 ## Praktik terbaik
 
@@ -25,7 +27,7 @@ Arsitektur tunnel menyediakan default yang kuat (konektivitas hanya-keluar, enkr
 * **Pantau log.** Buat peringatan untuk warning, error, dan pola lalu lintas yang tidak biasa dari tunnel stack.
 * **Rotasi kredensial.** Rotasi sertifikat server dan token tunnel secara terjadwal, dan segera lakukan jika Anda mencurigai adanya kompromi.
 * **Jaga image tetap terbaru.** Pantau rilis proxy baru dan sematkan image berdasarkan digest SHA-256.
-* **Batasi jangkauan jaringan.** Proxy dan [cloudflared](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) seharusnya hanya dapat menjangkau tujuan yang tercantum dalam [persyaratan jaringan](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/overview#network-requirements). Gunakan NetworkPolicy (Kubernetes) atau aturan firewall host (Compose).
+* **Batasi jangkauan jaringan.** Proxy dan [cloudflared](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) seharusnya hanya dapat menjangkau tujuan yang tercantum dalam [persyaratan jaringan](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-platform/overview#network-requirements). Gunakan NetworkPolicy (Kubernetes) atau aturan firewall host (Compose).
 * **Batasi cakupan server MCP.** Setiap server seharusnya hanya mengekspos alat dan data yang diperlukan untuk tujuannya.
 * **Lindungi kredensial saat disimpan (at rest).** Terapkan praktik manajemen rahasia organisasi Anda pada kunci privat dan token tunnel.
 

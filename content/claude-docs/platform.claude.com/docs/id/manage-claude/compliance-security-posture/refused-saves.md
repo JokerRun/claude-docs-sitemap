@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/refused-saves
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 6d665d33e8b2365bc13dca0e3b41a72f6152d5c2044fed8e611b5c8fa010cbf0
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: ec789d2ccec939f7fd04957f79e9304ac24b1ec6fb85ac793aa000fbb9e45805
 ---
 
 ---
@@ -45,7 +45,7 @@ Hal berikut berlaku untuk setiap pesan ini:
 
 Hubungi tim akun Anthropic Anda. Pesan itu sendiri meminta Anda melakukan hal ini sebelum Anda mencabut atestasi.
 
-Beberapa organisasi tidak dapat menyimpan komentar bersama atestasi karena pengaturan penanganan data seperti kunci enkripsi yang dikelola pelanggan (CMEK) atau zero data retention (ZDR). Komentar yang disimpan sebelum pengaturan tersebut diterapkan tetap tersimpan bersama atestasinya. Lihat [Apa yang disimpan Anthropic saat seseorang melakukan atestasi](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/overview#what-anthropic-stores-when-someone-attests).
+Beberapa organisasi [tidak dapat menyimpan komentar](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/attestation-retention#if-your-organization-cannot-save-comments) karena pengaturan penanganan data mereka. Komentar yang disimpan sebelum pengaturan tersebut diterapkan tetap tersimpan bersama atestasinya, tetapi halaman menyembunyikannya.
 
 Jangan mencoba menyimpan lagi, dan jangan meminta anggota lain untuk mencobanya:
 

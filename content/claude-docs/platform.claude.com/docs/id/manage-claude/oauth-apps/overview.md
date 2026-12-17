@@ -1,23 +1,28 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/overview
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: ebbd3f70d6f6b95191e686863f1341e83a6cf6f831cf71e44b5b3cc431c9f4c3
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: f5f895e08b57f2053247428a883fc8731cb299e54777776c31e6b5fa9db7ca99
 ---
 
 ---
 title: Claude Platform OAuth
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/overview
-description: Tempat memulai dengan Claude Platform OAuth dan Linked billing, serta bagaimana persetujuan pelanggan sampai ke back end Anda.
+description: Izinkan pengguna Anda masuk atau membayar penggunaan dengan akun Claude mereka.
 ---
 
 <Warning>
   Claude Platform OAuth adalah Beta Service: perangkat lunak prarilis yang disediakan berdasarkan perjanjian Anda dengan Anthropic, seperti [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms), dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Endpoint, parameter, dan perilaku dapat berubah selama beta. Ini mungkin tidak cocok untuk penggunaan produksi.
 </Warning>
 
-Claude Platform OAuth adalah cara pelanggan menyetujui produk Anda untuk menggunakan organisasi Claude mereka. Fitur ini menjadi dasar [Linked billing](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing), yang memungkinkan pelanggan Anda membayar penggunaan Claude di produk Anda melalui organisasi Claude mereka sendiri.
+Jika pengguna Anda sudah menggunakan Claude, Anda mungkin ingin mereka mendaftar tanpa kata sandi baru atau membayar penggunaan melalui organisasi mereka sendiri. Dengan Claude Platform OAuth, orang menggunakan akun Claude mereka untuk menyetujui apa yang diminta oleh produk Anda. Fitur ini menjadi dasar fitur-fitur seperti berikut:
+
+* [Masuk dengan Claude](https://platform.claude.com/docs/id/manage-claude/oauth-apps/sign-in-with-claude) memungkinkan pengguna Anda mendaftar dan masuk ke produk Anda dengan akun Claude mereka.
+* [Linked billing](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing) memungkinkan pelanggan Anda membayar penggunaan Claude di produk Anda melalui organisasi Claude mereka sendiri.
 
 Untuk memanggil Claude bagi produk Anda sendiri dengan kredensial organisasi Anda, Anda tidak memerlukan aplikasi OAuth: lihat [Autentikasi](https://platform.claude.com/docs/id/manage-claude/authentication).
+
+Bagian selanjutnya dari halaman ini, hingga [Pilih jalur Anda](https://platform.claude.com/docs/id/manage-claude/oauth-apps/overview#choose-your-path), menggunakan Linked billing untuk menjelaskan aplikasi OAuth. Untuk alur masuk, lihat [Cara kerja masuk dengan Claude](https://platform.claude.com/docs/id/manage-claude/oauth-apps/sign-in-with-claude#how-it-works).
 
 Untuk menawarkan Linked billing, Anda memerlukan aplikasi OAuth dan [penyedia identitas](https://platform.claude.com/docs/id/manage-claude/oauth-apps/overview#no-client-secret) yang menerbitkan token ke back end Anda. Pelanggan Anda memerlukan organisasi Claude yang membayar Anthropic secara langsung: lihat [Pelanggan yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing#eligible-customers).
 
@@ -45,7 +50,9 @@ Back end Anda dapat mengautentikasi permintaannya ke `auth.claude.com` dengan to
 
 ## Pilih jalur Anda
 
-Mulailah dengan tugas yang Anda hadapi sekarang. Untuk membangun integrasi, [siapkan aplikasi Anda](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/set-up-your-app), [tautkan dan tagih pelanggan uji](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer), lalu [uji dan publikasikan aplikasi Anda](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish). Sampai aplikasi Anda aktif, hanya pengguna ujinya yang dapat menautkannya, jadi terlebih dahulu [tambahkan pemberi persetujuan pelanggan uji Anda](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish#add-test-users).
+Mulailah dengan tugas yang Anda hadapi sekarang. Untuk membangun integrasi Linked billing, [siapkan aplikasi Anda](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/set-up-your-app), [tautkan dan tagih pelanggan uji](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer), lalu [uji dan publikasikan aplikasi Anda](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish). Sampai aplikasi Anda aktif, hanya pengguna ujinya yang dapat menautkannya, jadi terlebih dahulu [tambahkan pemberi persetujuan pelanggan uji Anda](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish#add-test-users).
+
+Untuk mendukung masuk dengan Claude, [siapkan aplikasi Anda untuk masuk](https://platform.claude.com/docs/id/manage-claude/oauth-apps/sign-in-with-claude-setup), lalu izinkan orang [mendaftar dari konektor Anda](https://platform.claude.com/docs/id/manage-claude/oauth-apps/sign-in-from-your-connector) atau [masuk dari produk Anda](https://platform.claude.com/docs/id/manage-claude/oauth-apps/sign-in-with-claude-flow). Untuk membuka aplikasi bagi pengguna Claude mana pun, [publikasikan untuk ditinjau](https://platform.claude.com/docs/id/manage-claude/oauth-apps/sign-in-with-claude-setup#publish-the-app).
 
 <CardGroup cols={2}>
   <Card title="Linked billing" icon="coins" href="https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing">
@@ -70,5 +77,13 @@ Mulailah dengan tugas yang Anda hadapi sekarang. Untuk membangun integrasi, [sia
 
   <Card title="Endpoint dan parameter OAuth" icon="book" href="https://platform.claude.com/docs/id/manage-claude/oauth-apps/endpoints-and-parameters">
     Cari endpoint, parameter, scope, field token OAuth, atau error yang tepat
+  </Card>
+
+  <Card title="Izinkan orang masuk dengan Claude" icon="fingerprint" href="https://platform.claude.com/docs/id/manage-claude/oauth-apps/sign-in-with-claude">
+    Tentukan apakah masuk dengan akun Claude sesuai untuk produk Anda
+  </Card>
+
+  <Card title="Tambahkan Claude sebagai opsi masuk untuk konektor Anda" icon="link" href="https://claude.com/docs/connectors/building/sign-in-with-claude">
+    Untuk pengembang konektor: manfaat, persyaratan, dan apa yang dilihat pengguna Anda
   </Card>
 </CardGroup>

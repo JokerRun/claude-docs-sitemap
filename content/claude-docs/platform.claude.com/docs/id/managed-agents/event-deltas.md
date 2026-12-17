@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/event-deltas
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 59f1d0c139ded1458ee62e1381a3fc4e21cb0f350d4f439c2a5df1dbe39cfc01
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 5f67ae5ca2f19ab33739f2d91945e40977cae37e6b640e44bdefabecd4bd0876
 ---
 
 ---
@@ -585,6 +585,72 @@ Contoh-contoh berikut mengaktifkan pratinjau `agent.message` dan merekonsiliasin
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::{
+      BetaManagedAgentsEventDelta as Delta,
+      events::{
+          BetaManagedAgentsAgentMessageContentBlock as Block,
+          BetaManagedAgentsStreamSessionEvents as Event,
+      },
+  };
+
+  // Aktifkan pratinjau agent.message pada koneksi ini
+  let events = client.beta().sessions().events();
+  let params = EventStreamParams::new(&session.id)
+      .add_event_delta(BetaManagedAgentsDeltaType::AgentMessage);
+  let mut stream = events.stream(params).await?;
+
+  let message =
+      BetaManagedAgentsEventParams::user_message("Describe the repo in one sentence.");
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([message])
+      .build();
+  events.send(params).await?;
+
+  // SDK Rust tidak memiliki helper akumulator untuk event ini, jadi simpan
+  // teks pratinjau berdasarkan ID event, lalu berdasarkan indeks konten.
+  let mut previews: HashMap<String, BTreeMap<i64, String>> = HashMap::new();
+
+  while let Some(event) = stream.try_next().await? {
+      match event {
+          Event::EventStart(start) => {
+              let id = start.event.id().unwrap_or_default();
+              println!("event_start             {} {id}", start.event.kind());
+          }
+          Event::EventDelta(event) => {
+              if let Delta::Content(delta) = event.delta {
+                  let preview = previews.entry(event.event_id).or_default();
+                  let block = preview.entry(delta.index.unwrap_or(0)).or_default();
+                  block.push_str(&delta.content.text);
+                  let text: String = preview.values().map(String::as_str).collect();
+                  println!("event_delta             preview: {text:?}");
+              }
+          }
+          Event::AgentMessage(event) => {
+              // Event yang di-buffer adalah catatannya: event ini menggantikan dan menutup pratinjau
+              previews.remove(&event.id);
+              let mut text = String::new();
+              for block in event.content {
+                  if let Block::Text(block) = block {
+                      text.push_str(&block.text);
+                  }
+              }
+              println!("agent.message           {} {text:?}", event.id);
+          }
+          Event::SpanModelRequestEnd(_) => {
+              // Tidak ada delta lagi yang akan datang. Tutup pratinjau mana pun yang
+              // event buffer-nya tidak pernah tiba.
+              for (event_id, _) in previews.drain() {
+                  println!("span.model_request_end  closing preview for {event_id}");
+              }
+          }
+          Event::SessionStatusIdle(_) => break,
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 ## Pratinjau event thread sesi
@@ -882,6 +948,56 @@ Path aliran thread diakhiri dengan `/threads/{thread_id}/stream`. `/events/strea
       # abaikan tipe event lainnya
     end
   end
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::{
+      BetaManagedAgentsEventDelta as Delta,
+      events::BetaManagedAgentsAgentMessageContentBlock as Block,
+      threads::BetaManagedAgentsStreamSessionThreadEvents as Event,
+  };
+
+  // Tampilkan daftar thread sesi dan pilih thread anak: thread anak memiliki
+  // parent_thread_id, dan parent_thread_id milik thread utama adalah None.
+  let threads = client.beta().sessions().threads();
+  let mut listed = threads.list(&session.id).auto_pager();
+  let child_thread = loop {
+      match listed.try_next().await? {
+          Some(thread) if thread.parent_thread_id.is_some() => break thread,
+          Some(_) => {}
+          None => anyhow::bail!("The session has no child thread"),
+      }
+  };
+
+  // Stream thread anak menerima parameter event_deltas yang sama dengan
+  // stream sesi.
+  let params = EventStreamParams::builder()
+      .session_id(&session.id)
+      .thread_id(&child_thread.id)
+      .add_event_delta(BetaManagedAgentsDeltaType::AgentMessage)
+      .build();
+  let mut stream = threads.events().stream(params).await?;
+  while let Some(event) = stream.try_next().await? {
+      match event {
+          Event::EventDelta(event) => {
+              if let Delta::Content(delta) = event.delta {
+                  print!("{}", delta.content.text);
+              }
+          }
+          Event::AgentMessage(event) => {
+              // Event yang di-buffer adalah catatan otoritatif; render kontennya.
+              println!();
+              for block in event.content {
+                  if let Block::Text(block) = block {
+                      print!("{}", block.text);
+                  }
+              }
+              println!();
+          }
+          Event::SessionThreadStatusIdle(_) => break,
+          _ => {}
+      }
+  }
   ```
 </CodeGroup>
 

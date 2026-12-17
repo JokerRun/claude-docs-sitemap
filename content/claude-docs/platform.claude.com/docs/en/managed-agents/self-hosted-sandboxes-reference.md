@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-reference
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: b7914d529b803fb11739b97411933ee447f1f2934163dcbac4c7572452ad3e26
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 4f63161c207145bdc8dcdfd5be04aa038b7fea964888efce18f9cfb25582536f
 ---
 
 ---
@@ -299,6 +299,10 @@ The Python, TypeScript, and Go SDKs provide three helpers at different levels of
   <CodeGroupItem language="Ruby">
     The Ruby SDK does not have `EnvironmentWorker`. To answer custom tool calls from your own code, send each result on the session’s event stream, as in [Return a custom tool result](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#return-a-custom-tool-result).
   </CodeGroupItem>
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK does not have `EnvironmentWorker`. To answer custom tool calls from your own code, send each result on the session’s event stream, as in [Return a custom tool result](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#return-a-custom-tool-result).
+  </CodeGroupItem>
 </CodeGroup>
 
 ### Work poller
@@ -377,6 +381,10 @@ For a complete example, see [Launch sandboxes from the SDK poller](https://platf
 
   <CodeGroupItem language="Ruby">
     The Ruby SDK does not have `AgentToolContext`.
+  </CodeGroupItem>
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK does not have `AgentToolContext`.
   </CodeGroupItem>
 </CodeGroup>
 

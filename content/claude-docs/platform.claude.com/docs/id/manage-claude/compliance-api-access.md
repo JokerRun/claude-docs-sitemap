@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-api-access
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: f2909c7dc5d34c0a43880829d9fb8fbe1c8dcf92be015c1f00ff3549dfe96797
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 5fe1964eaf6ef1da8f42fb8110b0543dab27375a281d037c8ef7127b68344fae
 ---
 
 ---
@@ -66,7 +66,7 @@ Menerima ketentuan Enterprise Frontier Safeguards (EFS) dan Enterprise Data Cont
     Langkah-langkah selanjutnya menyediakan Compliance Access Key, yang hanya tersedia bagi organisasi yang merupakan bagian dari tenant Claude Enterprise. Organisasi berikut melewati langkah-langkah tersebut setelah pengaktifan:
 
     * **Organisasi Claude Console mandiri di Claude API:** [Buat kunci Admin API baru](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#create-an-admin-api-key) sebagai gantinya.
-    * **Organisasi Claude Models on Google Cloud (Anthropic managed):** Untuk membaca Activity Feed, kirim permintaan ke [base URL tingkat organisasi](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests) dengan [kredensial Google Cloud](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication). Tambahkan `/v1/compliance/activities` ke URL tersebut, dan kirim permintaan melalui HTTP, misalnya dengan cURL, bukan melalui klien SDK.
+    * **Organisasi Claude Models on Google Cloud (Anthropic managed):** Untuk membaca Activity Feed, kirim permintaan ke [base URL tanpa workspace](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests) dengan [kredensial Google Cloud](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication). Tambahkan `/v1/compliance/activities` ke URL tersebut.
     * **Organisasi Claude Platform on AWS:** Untuk membaca Activity Feed, gunakan [kredensial AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#authentication). Principal yang memanggil memerlukan [tindakan IAM `ListComplianceActivities`](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#compliance).
   </Step>
 

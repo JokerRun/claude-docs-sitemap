@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools
-fetched_at: 2026-11-19T02:13:30.221159Z
-sha256: f7c05331416770bb5ba8feebbca853a1a5913a2d3be8444deec8e5d5ee58b436
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 1ad358157be0fea36ba86f1667cddd098159c0158c3f3b9f682903a26503f996
 ---
 
 ---
@@ -392,6 +392,30 @@ Berikut cara menangani alasan berhenti `pause_turn`:
     puts response
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Permintaan awal dengan pencarian web
+  let question = MessageParam::user(
+      "Search for comprehensive information about quantum computing breakthroughs in 2025",
+  );
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(WebSearchTool20250305::new().max_uses(10));
+  let response = client.messages().create(&params).await?;
+
+  // Periksa apakah respons memiliki stop reason pause_turn
+  if response.stop_reason == Some(StopReason::PauseTurn) {
+      // Lanjutkan percakapan dengan konten yang dijeda
+      let params = params.add_message(response);
+
+      // Kirim permintaan lanjutan
+      let continuation = client.messages().create(params).await?;
+      println!("{continuation:#?}");
+  } else {
+      println!("{response:#?}");
+  }
+  ```
 </CodeGroup>
 
 Saat menangani `pause_turn`:
@@ -509,9 +533,9 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
 <CodeGroup>
   ```bash cURL
   # Jika "stop_reason" adalah "tool_use" dan blok server_tool_use tidak memiliki
-  # blok hasil yang cocok, panggilan itu belum selesai. Jalankan alat klien, lalu POST
-  # lagi dengan konten asisten, satu pesan user tambahan yang hanya berisi
-  # blok tool_result-nya, dan array tools yang sama.
+  # blok hasil yang cocok, panggilan itu belum selesai. Jalankan alat klien, lalu kirim POST
+  # lagi dengan konten asisten, satu pesan pengguna tambahan yang hanya berisi
+  # blok tool_result dari alat tersebut, dan array tools yang sama.
   curl https://api.anthropic.com/v1/messages \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -1014,6 +1038,49 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
   else
     puts response
   end
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct RunCommand {
+      /// The command to run
+      command: String,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let run_command = Tool::for_type::<RunCommand>("run_command")
+      .description("Run a shell command on this computer and return its output.");
+
+  let prompt = "Summarize https://example.com/article and run uname -a to tell me what system \
+      this is on.";
+  let question = MessageParam::user(prompt);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(WebFetchTool20250910::new().max_uses(5))
+      .add_tool(run_command);
+  let response = client.messages().create(&params).await?;
+
+  let tool_results: Vec<_> = response
+      .tool_uses()
+      // Jalankan alat Anda di sini. Contoh ini mengembalikan string tetap.
+      .map(|call| call.result("Linux demo-host 6.8.0-52-generic x86_64 GNU/Linux"))
+      .collect();
+
+  if response.stop_reason == Some(StopReason::ToolUse) && !tool_results.is_empty() {
+      // Blok server_tool_use tanpa blok hasil dalam respons ini belum selesai;
+      // hasilnya akan tiba di respons berikutnya.
+      // Kirim kembali hanya blok tool_result klien, dengan alat yang sama.
+      let params = params
+          .add_message(response)
+          .add_message(MessageParam::user(tool_results));
+      let continuation = client.messages().create(params).await?;
+      // Jika web_fetch ditunda, ia dijalankan pada permintaan ini dan
+      // web_fetch_tool_result-nya adalah blok pertama dari continuation.content.
+      println!("{continuation:#?}");
+  } else {
+      println!("{response:#?}");
+  }
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/versions
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 75e031f514feddb84d3ce1dde194cb1750ac1df73da4aba7d7d04c7704ecb85f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 2b50cfeffe8e47e62d2eb1170665d808077a169df033e68bf25f3f7464609466
 ---
 
 ---
@@ -495,7 +495,7 @@ List a Plugin's versions, newest first.
 The first item of the first page is the version the Plugin's `latest_version_id`
 refers to.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
@@ -936,7 +936,7 @@ curl https://api.anthropic.com/v1/organizations/plugins/$PLUGIN_ID/versions \
 
 Retrieve one version of a Plugin by its ID, or the Plugin's newest version.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
@@ -1364,7 +1364,7 @@ The response body is the archive (`Content-Type: application/zip`), sent as an
 attachment whose filename is derived from the Plugin's name; name saved files from
 the IDs in the request path, since that filename is not unique.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every read scope above (`read:plugins`, `read:org_audit`, and
 `read:compliance_org_data`) can download the files of plugins in members' personal

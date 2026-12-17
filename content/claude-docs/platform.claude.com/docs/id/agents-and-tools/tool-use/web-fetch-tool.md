@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 2963ad6fa140b2e7170b84885848c01b89cec00876b88108ddfa6863ddc96d35
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: fa74d7272e73c7fb9251478d3b36e28ea8b362ffd99514bdd999dec1302bf0b4
 ---
 
 ---
@@ -272,6 +272,18 @@ Untuk mengaktifkan pemfilteran dinamis, gunakan `web_fetch_20260209` atau versi 
   )
   puts message
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user(
+      "Fetch the content at https://example.com/research-paper and extract the key findings.",
+  );
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(WebFetchTool20260318::new());
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 ## Cara menggunakan web fetch
@@ -446,6 +458,16 @@ Sediakan alat web fetch dalam permintaan API Anda:
     }]
   )
   puts message
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Please analyze the content at https://example.com/article");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(WebFetchTool20250910::new().max_uses(5));
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 
@@ -979,6 +1001,24 @@ Ketika alat pencarian web dan web fetch sama-sama diaktifkan, dan pengguna menye
     ]
   )
   puts message
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let web_search = WebSearchTool20250305::new().max_uses(3);
+  let web_fetch = WebFetchTool20250910::new()
+      .max_uses(5)
+      .citations(CitationsConfigParam::new().enabled(true));
+
+  let question = MessageParam::user(
+      "Find recent articles about quantum computing and analyze the most relevant one in detail",
+  );
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(web_search)
+      .add_tool(web_fetch);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 

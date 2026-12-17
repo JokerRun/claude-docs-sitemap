@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: fb4784810432e112827b8aae672a298fea203dd55d4d83bd805b8d0a678decc5
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 00a133d6ec50018403ff9ba6bb92c9c8f5a01e8dcc2b830e59d96e75ec6bcecd
 ---
 
 ---
@@ -297,6 +297,27 @@ The advisor is a weaker fit for single-turn Q\&A (nothing to plan), pure pass-th
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{BetaAdvisorTool20260301, BetaMessageParam, MessageCreateParams},
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let question = BetaMessageParam::user(
+      "Build a concurrent worker pool in Go with graceful shutdown. Keep it brief.",
+  );
+  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 16000)
+      .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
+      .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5));
+  let response = client.beta().messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 
@@ -756,6 +777,35 @@ Pass the full assistant content, including `advisor_tool_result` blocks, back to
     messages: messages,
     betas: ["advisor-tool-2026-03-01"]
   )
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{BetaAdvisorTool20260301, BetaMessageParam, MessageCreateParams},
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let question = BetaMessageParam::user(
+      "Build a concurrent worker pool in Go with graceful shutdown. Keep it brief.",
+  );
+  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 16000)
+      .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
+      .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5));
+  let response = client.beta().messages().create(&params).await?;
+
+  let params = params
+      // Append the full response content, including any advisor_tool_result blocks
+      .add_message(response)
+      // Continue the conversation
+      .add_message(BetaMessageParam::user(
+          "Now add a max-in-flight limit of 10.",
+      ));
+  let response = client.beta().messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -1284,6 +1334,74 @@ With the default `NUDGE_TURN` of 2, the reminder typically arrives after the mod
     messages << { role: "user", content: NUDGE_TEXT } if turn == NUDGE_TURN - 1 && !advisor_called
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaAdvisorTool20260301, BetaContentBlock, BetaMessage, BetaMessageParam,
+              BetaServerToolUseBlockName, BetaStopReason, BetaToolResultBlockParam,
+              MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  const NUDGE_TURN: u32 = 2; // inject before this assistant turn if no advisor call yet
+  const NUDGE_TEXT: &str = "You have not consulted the advisor yet. If the task has a \
+      non-obvious design decision or a failure mode you haven't ruled out, call advisor \
+      now before committing to an approach.";
+  const MAX_TURNS: u32 = 10; // agent loop cap
+
+  // Replace with your tool dispatch. Returns one tool_result block for each tool_use block.
+  fn run_your_tools(response: &BetaMessage) -> Vec<BetaToolResultBlockParam> {
+      response
+          .tool_uses()
+          .map(|call| call.result("Replace with your tool output."))
+          .collect()
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let task =
+      BetaMessageParam::user("Build a concurrent worker pool in Go with graceful shutdown.");
+  let mut params = MessageCreateParams::new(Model::ClaudeHaiku5_5, [task], 4096)
+      .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5))
+      // ... your other tools
+      .add_beta(AnthropicBeta::AdvisorTool2026_03_01);
+  let mut advisor_called = false;
+
+  for turn in 1..=MAX_TURNS {
+      let response = client.beta().messages().create(&params).await?;
+      params = params.add_message(response.clone());
+      for block in &response.content {
+          if let BetaContentBlock::ServerToolUse(call) = block
+              && call.name == BetaServerToolUseBlockName::Advisor
+          {
+              advisor_called = true;
+          }
+      }
+
+      match response.stop_reason {
+          Some(BetaStopReason::ToolUse) => {}
+          // Server tool pending; re-send to let the API complete it
+          Some(BetaStopReason::PauseTurn) => continue,
+          // end_turn, or a stop such as max_tokens that needs handling
+          // (explained after this example)
+          _ => break,
+      }
+
+      let results = run_your_tools(&response);
+      if !results.is_empty() {
+          params = params.add_message(BetaMessageParam::user(results));
+      }
+      // Skip this if your system prompt already tells the model to call sparingly.
+      if turn == NUDGE_TURN - 1 && !advisor_called {
+          params = params.add_message(BetaMessageParam::user(NUDGE_TEXT));
+      }
+  }
+  ```
 </CodeGroup>
 
 The loop ends on any stop reason other than `tool_use` or `pause_turn`. If `max_tokens` cuts a response off, drop the truncated assistant turn from `messages` and [retry with a higher `max_tokens`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#max-tokens). When that turn contains no `tool_use` block, you can instead keep it and [continue the response](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#ensuring-complete-responses) with a new user message. Re-sending the truncated assistant turn as the last message is a [prefill](https://platform.claude.com/docs/en/api/errors#prefill-not-supported), which Claude 4.6 and later models reject.
@@ -1448,6 +1566,19 @@ Set `caching` on the tool definition to enable prompt caching for the advisor’
       caching: { type: "ephemeral", ttl: "5m" }
     }
   ]
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::messages::{
+          BetaAdvisorTool20260301, BetaCacheControlEphemeral, BetaCacheControlEphemeralTtl,
+      },
+      messages::Model,
+  };
+
+  let advisor = BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5)
+      .caching(BetaCacheControlEphemeral::new().ttl(BetaCacheControlEphemeralTtl::FiveMinutes));
+  let tools = [advisor];
   ```
 </CodeGroup>
 
@@ -1626,6 +1757,30 @@ The advisor tool composes with other server-side and client-side tools. Add them
     }
   ]
   ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  use anthropic::types::{
+      beta::messages::{
+          BetaAdvisorTool20260301, BetaTool, BetaToolUnion, BetaWebSearchTool20250305,
+      },
+      messages::Model,
+  };
+  use schemars::JsonSchema;
+
+  #[derive(JsonSchema)]
+  struct RunBash {
+      command: Option<String>,
+  }
+
+  let run_bash = BetaTool::for_type::<RunBash>("run_bash").description("Run a bash command");
+
+  let tools: Vec<BetaToolUnion> = vec![
+      BetaWebSearchTool20250305::new().max_uses(5).into(),
+      BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5).into(),
+      run_bash.into(),
+  ];
+  ```
 </CodeGroup>
 
 The executor can search the web, call the advisor, and use your custom tools in the same turn. The advisor’s plan can inform which tools the executor reaches for next.
@@ -1633,7 +1788,7 @@ The executor can search the web, call the advisor, and use your custom tools in 
 | Feature | Interaction |
 | ----- | ----- |
 | [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) | Supported. `usage.iterations` is reported per item. |
-| [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) | Returns the executor’s first-iteration input tokens only. For a rough advisor estimate, call `client.beta.messages.count_tokens()` (typescript: `client.beta.messages.countTokens()`; go, csharp: `client.Beta.Messages.CountTokens()`; java: `client.beta().messages().countTokens()`; php: `$client->beta->messages->countTokens()`; cli: `ant beta:messages count-tokens`; curl: `POST /v1/messages/count_tokens`) with `model` set to the advisor model and the same messages. |
+| [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) | Returns the executor’s first-iteration input tokens only. For a rough advisor estimate, call `client.beta.messages.count_tokens()` (typescript: `client.beta.messages.countTokens()`; go, csharp: `client.Beta.Messages.CountTokens()`; java: `client.beta().messages().countTokens()`; php: `$client->beta->messages->countTokens()`; cli: `ant beta:messages count-tokens`; curl: `POST /v1/messages/count_tokens`; rust: `client.beta().messages().count_tokens()`) with `model` set to the advisor model and the same messages. |
 | [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) | `clear_tool_uses` is not fully compatible with advisor tool blocks. With `clear_thinking`, see the earlier caching warning. |
 | `pause_turn` | A dangling advisor call ends the response with `stop_reason: "pause_turn"` and a `server_tool_use` block with no result when no client `tool_use` block is awaiting your result in the same turn. The advisor runs on resumption. If the executor also called one of your tools in that turn, the response ends with `stop_reason: "tool_use"` instead, and the pending advisor call runs at the start of your next request, after you send the `tool_result` blocks. See [Resuming a paused turn](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool#resuming-a-paused-turn), [Mixing server tools and client tools in one turn](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools#mixing-server-tools-and-client-tools-in-one-turn), and [The server-side loop and pause\_turn](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools#the-server-side-loop-and-pause-turn). |
 
@@ -1818,6 +1973,12 @@ Set `max_tokens` on the tool definition to cap the advisor’s total output (thi
       max_tokens: 2048
     }
   ]
+  ```
+
+  ```rust Rust
+  use anthropic::types::{beta::messages::BetaAdvisorTool20260301, messages::Model};
+
+  let tools = [BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5).max_tokens(2048)];
   ```
 </CodeGroup>
 

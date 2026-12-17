@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 23221234b8953215eae525995cf1db3133c2a4c4282832764ca7f464694b6ad4
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 6a6dafd550f0aee7dfa9833af0995b899d4b791fc4c2cb2a0fba406ee61d3295
 ---
 
 ---
@@ -214,6 +214,16 @@ Untuk menggunakan alat penggunaan browser, tambahkan satu entri bertipe `browser
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Open example.com/docs and tell me how to get started.");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 2048)
+      .add_tool(BrowserToolset20260801::new());
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 
@@ -744,6 +754,52 @@ Berikut kerangka langkah panggilan alat dari loop tersebut dalam dua bagian. Per
     end
   end
   ```
+
+  ```rust Rust
+  // Data gambar placeholder; executor sungguhan menangkap viewport dan mengembalikan byte PNG
+  const PLACEHOLDER_PNG: &str = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+
+  fn navigate(input: BrowserNavigateInput) -> String {
+      format!("navigated to {}", input.url)
+  }
+
+  fn read_page() -> &'static str {
+      "link \"Docs\" [ref_1]\nbutton \"Search\" [ref_2]"
+  }
+
+  fn click(input: BrowserLeftClickInput) -> anyhow::Result<String> {
+      // Target adalah referensi elemen dari read_page atau find, atau koordinat viewport
+      match input.target {
+          BrowserClickTarget::Ref(target) => Ok(format!("clicked {}", target.element_ref)),
+          BrowserClickTarget::Coordinate(target) => {
+              Ok(format!("clicked at ({}, {})", target.x, target.y))
+          }
+          other => anyhow::bail!("Unknown target type: {}", other.kind()),
+      }
+  }
+
+  fn type_text(input: BrowserTypeInput) -> String {
+      format!("typed: {}", input.text)
+  }
+
+  fn capture_screenshot() -> Vec<ImageBlockParam> {
+      // screenshot menjawab dengan blok gambar, bukan teks: kembalikan daftar konten hasil
+      let image = ImageBlockParam::from_base64(PLACEHOLDER_PNG, Base64ImageSourceMediaType::Png);
+      vec![image]
+  }
+
+  fn handle_browser_action(call: &ToolUseBlock) -> anyhow::Result<ToolResultBlockParamContent> {
+      match call.name.as_str() {
+          "navigate" => Ok(navigate(call.parse_input()?).into()),
+          "read_page" => Ok(read_page().into()),
+          "left_click" => Ok(click(call.parse_input()?)?.into()),
+          "type" => Ok(type_text(call.parse_input()?).into()),
+          "screenshot" => Ok(capture_screenshot().into()),
+          // Tangani aksi lain sesuai kebutuhan
+          name => anyhow::bail!("Unknown or unimplemented member: {name}"),
+      }
+  }
+  ```
 </CodeGroup>
 
 Bagian kedua menjalankan batch secara berurutan, mengirimkan setiap blok ke handler tersebut, menggemakan `toolset_name` pada setiap hasil, dan menerapkan aturan penghentian dari [Tindakan batch](https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool#batch-actions), mengubah error handler menjadi hasil error. Loop sampling yang memanggilnya adalah yang ditunjukkan di [Memahami loop agen](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#understanding-the-agentic-loop), dengan toolset browser di `tools`.
@@ -1065,6 +1121,40 @@ Bagian kedua menjalankan batch secara berurutan, mengirimkan setiap blok ke hand
     end
     tool_results
   end
+  ```
+
+  ```rust Rust
+  const NOT_EXECUTED: &str = "Not executed: an earlier action in this turn failed.";
+
+  /// Menjalankan aksi browser dalam respons Claude secara berurutan dan menjawab masing-masing
+  /// aksi. Setelah kegagalan pertama, sisanya dilewati karena Claude merencanakannya
+  /// dengan asumsi aksi sebelumnya berhasil.
+  fn process_tool_calls(response: &Message) -> Vec<ToolResultBlockParam> {
+      let mut tool_results = Vec::new();
+      let mut failed = false;
+      for call in response.tool_uses() {
+          // Hanya toolset browser yang dideklarasikan; arahkan alat lain ke sini jika Anda menambahkannya
+          if call.toolset_name.as_deref() != Some("browser") {
+              continue;
+          }
+          // result() dan error_result() menggemakan toolset_name dari panggilan
+          let result = if failed {
+              call.error_result(NOT_EXECUTED)
+          } else {
+              match handle_browser_action(call) {
+                  // String atau daftar blok konten; executor sungguhan juga menambahkan
+                  // blok browser_state ke hasil navigasi dan pengelolaan tab
+                  Ok(content) => call.result(content),
+                  Err(error) => {
+                      failed = true;
+                      call.error_result(format!("Error: {error}"))
+                  }
+              }
+          };
+          tool_results.push(result);
+      }
+      tool_results
+  }
   ```
 </CodeGroup>
 

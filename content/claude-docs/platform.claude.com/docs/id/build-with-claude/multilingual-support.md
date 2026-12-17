@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/multilingual-support
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 7ae72bf9a2c3193f794c45a0994803348f20cbffbe1163d4d83e579ab9107a93
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 8525b33b37a7621dd8695ed3e9b6f8ff5bdccc80e29ca8d1d9e66cf4df280904
 ---
 
 ---
@@ -206,6 +206,17 @@ Claude menyimpulkan bahasa respons dari percakapan, tetapi untuk aplikasi produk
   )
 
   puts message.content
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("How do I reset my password?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .system("Always respond in French, regardless of the language the user writes in.");
+  let message = client.messages().create(params).await?;
+
+  println!("{:#?}", message.content);
   ```
 </CodeGroup>
 

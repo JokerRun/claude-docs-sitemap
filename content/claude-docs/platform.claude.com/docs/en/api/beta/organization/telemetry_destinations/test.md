@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/test
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 4ca51ba826d0225bb7bbc4b61d6173fe7ebfceef0991bc36fe037c5a7f8f0871
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 25546da0d88425fcef85b907ad8c2cb5d7b14d01368e05e2a0df16eafe601b68
 ---
 
 ---
@@ -32,7 +32,7 @@ Send one test span, named `anthropic.test`, to the destination with its register
 
 - `"anthropic-beta": optional array of AnthropicBeta`
 
-  This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -219,7 +219,6 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
     -X POST \
     -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: telemetry-destinations-2026-08-11' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 

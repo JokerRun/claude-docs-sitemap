@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/overview
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: b4da3c5bb2e9a32b937c7b28eb8040311f30eb79bd2e3b72bf24c4db85ff1c94
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 217431eb8dc65a7915d0b50ddc6509ea23cb839fe89df7fffdb2076e5c70ef0b
 ---
 
 ---
@@ -205,7 +205,7 @@ Claude API tersedia di [banyak negara dan wilayah](https://platform.claude.com/d
   </Card>
 
   <Card title="SDK Klien" icon="code" href="https://platform.claude.com/docs/id/cli-sdks-libraries/overview">
-    Python, TypeScript, C#, Go, Java, PHP, dan Ruby
+    Python, TypeScript, C#, Go, Java, PHP, Ruby, dan Rust (dalam beta)
   </Card>
 
   <Card title="Batas laju" icon="gauge" href="https://platform.claude.com/docs/id/api/rate-limits">

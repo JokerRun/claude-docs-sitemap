@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/sessions
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: e8aa0d12c237b82f859ac533514489d0d44c789bf7bd4982e5cc704ba448abfe
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 783f110aa3fd9085679c015c6a6736841b027749d962f4f6a79c7ffacf1bc09a
 ---
 
 ---
@@ -45,6 +45,8 @@ featureMetadata:
 ---
 
 Sesi adalah instans agen di dalam sebuah lingkungan. Setiap sesi mereferensikan sebuah [agen](https://platform.claude.com/docs/id/managed-agents/agent-setup) dan sebuah [lingkungan](https://platform.claude.com/docs/id/managed-agents/environments) (keduanya dibuat secara terpisah), serta mempertahankan riwayat percakapan di berbagai interaksi. Sesi mengikuti siklus hidup dua langkah: pertama [buat sesi](https://platform.claude.com/docs/id/managed-agents/sessions#creating-a-session), lalu [kirim event pengguna](https://platform.claude.com/docs/id/managed-agents/sessions#starting-the-session) untuk memulai pekerjaan. Anda juga dapat menggabungkan kedua langkah tersebut menjadi satu panggilan dengan [`initial_events` (java, php: `initialEvents`; csharp, go: `InitialEvents`)](https://platform.claude.com/docs/id/managed-agents/sessions#seed-the-session-with-initial-events).
+
+Di Amazon Bedrock, sebagian besar contoh di halaman ini memerlukan perubahan dan beberapa bagian tidak berlaku, jadi baca [Claude Managed Agents untuk Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock#what-differs-from-the-other-guides) terlebih dahulu.
 
 ## Membuat sesi
 
@@ -120,6 +122,14 @@ Sebuah sesi memerlukan ID `agent` dan ID `environment`. Agen adalah sumber daya 
     agent: agent.id,
     environment_id: environment.id
   )
+  ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
   ```
 </CodeGroup>
 
@@ -211,6 +221,14 @@ Untuk menyematkan sesi ke versi agen tertentu, teruskan sebuah objek. Ini memung
     agent: {type: :agent, id: agent.id, version: 1},
     environment_id: environment.id
   )
+  ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent(BetaManagedAgentsAgentParams::new(&agent.id).version(1))
+      .environment_id(&environment.id)
+      .build();
+  let pinned_session = client.beta().sessions().create(params).await?;
   ```
 </CodeGroup>
 
@@ -436,6 +454,34 @@ Contoh berikut membuat sesi dengan satu `user.message` di `initial_events` (java
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::events::{
+      BetaManagedAgentsSessionEvent as Event, BetaManagedAgentsUserContentBlock as Block,
+  };
+
+  let task = "List the files in the working directory.";
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .add_initial_event(BetaManagedAgentsUserMessageEventParams::new(task))
+      .build();
+  let seeded_session = client.beta().sessions().create(params).await?;
+
+  // initial_events tidak dikembalikan di respons create; baca kembali
+  // dari daftar event sesi.
+  let events = client.beta().sessions().events();
+  let mut history = events.list(&seeded_session.id).auto_pager();
+  while let Some(event) = history.try_next().await? {
+      if let Event::UserMessage(event) = event {
+          for block in event.content {
+              if let Block::Text(block) = block {
+                  println!("Seeded event: {}", block.text);
+              }
+          }
+      }
+  }
+  ```
 </CodeGroup>
 
 `initial_events` (java, php: `initialEvents`; csharp, go: `InitialEvents`) tidak ditampilkan kembali dalam respons pembuatan. Untuk melihat pesan yang diisikan, tampilkan daftar event sesi tersebut.
@@ -628,6 +674,23 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
   puts "Model: #{override_session.agent.model.id}"
   puts "System: #{override_session.agent.system_.inspect}"
   ```
+
+  ```rust Rust
+  let model =
+      BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeSonnet5_5);
+  let overrides = BetaManagedAgentsAgentWithOverridesParams::new(&agent.id)
+      .model(model)
+      .system(Nullable::Null); // clear the agent's system prompt for this session
+  let params = SessionCreateParams::builder()
+      .agent(overrides)
+      .environment_id(&environment.id)
+      .build();
+  let override_session = client.beta().sessions().create(params).await?;
+
+  // Agent pada respons adalah snapshot yang telah di-resolve dengan override diterapkan.
+  println!("Model: {}", override_session.agent.model.id);
+  println!("System: {:?}", override_session.agent.system);
+  ```
 </CodeGroup>
 
 #### Menyematkan geo inferensi untuk sebuah sesi
@@ -773,6 +836,20 @@ Contoh berikut memulai sesi dari agen yang modelnya tidak memiliki penyematan ge
   )
   puts "Inference geo: #{session.agent.model.inference_geo}"
   ```
+
+  ```rust Rust
+  // Mengganti `model` milik agen secara penuh: nyatakan ulang `id`, tambahkan `inference_geo` untuk menyematkan.
+  let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .inference_geo("us");
+  let params = SessionCreateParams::builder()
+      .agent(BetaManagedAgentsAgentWithOverridesParams::new(&agent.id).model(model))
+      .environment_id(&environment.id)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+  if let Some(geo) = &session.agent.model.inference_geo {
+      println!("Inference geo: {geo}");
+  }
+  ```
 </CodeGroup>
 
 <Tip>
@@ -903,6 +980,22 @@ Contoh berikut membuat sesi dengan anggaran $1,25 USD:
   )
   puts "#{session.id} #{session.budget.max_list_cost.amount}" # sesn_01... 125
   ```
+
+  ```rust Rust
+  let max_list_cost = BetaMonetaryAmount::builder()
+      .amount("125")
+      .currency(BetaCurrency::Usd)
+      .build();
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .budget(BetaManagedAgentsBudget::limit(max_list_cost))
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+  if let Some(BetaManagedAgentsBudget::Limit(budget)) = &session.budget {
+      println!("{} {}", session.id, budget.max_list_cost.amount); // sesn_01... 125
+  }
+  ```
 </CodeGroup>
 
 Lihat [Anggaran sesi](https://platform.claude.com/docs/id/managed-agents/budgets) untuk cara kerja penegakan, apa saja yang dihitung dalam biaya daftar, dan bagaimana anggaran berperilaku dalam sesi multiagen.
@@ -1000,6 +1093,15 @@ Jika agen Anda menggunakan alat MCP yang memerlukan autentikasi, teruskan `vault
     environment_id: environment.id,
     vault_ids: [vault.id]
   )
+  ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .add_vault_id(&vault.id)
+      .build();
+  let vault_session = client.beta().sessions().create(params).await?;
   ```
 </CodeGroup>
 
@@ -1126,6 +1228,16 @@ Membuat sesi tanpa `initial_events` (java, php: `initialEvents`; csharp, go: `In
       }
     ]
   )
+  ```
+
+  ```rust Rust
+  let message =
+      BetaManagedAgentsEventParams::user_message("List the files in the working directory.");
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([message])
+      .build();
+  client.beta().sessions().events().send(params).await?;
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/citations
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: c4dc87b3ce7143cc9142665e75d90969ba2f02b84f302a710f00efbd8322a712
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 528821eb805e2a8217e9bddeff7088a5e883c538675094a0b04d27cd82de2634
 ---
 
 ---
@@ -333,6 +333,22 @@ Contoh berikut menunjukkan cara mengaktifkan kutipan pada dokumen teks biasa den
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let document = DocumentBlockParam::from_text("The grass is green. The sky is blue.")
+      .title("My Document")
+      .context("This is a trustworthy document.")
+      .citations(CitationsConfigParam::new().enabled(true));
+  let question = MessageParam::user([
+      document.into(),
+      ContentBlockParam::text("What color is the grass and sky?"),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 
@@ -784,6 +800,25 @@ Blok kutipan yang dihasilkan dalam respons tidak dapat di-cache secara langsung,
 
   puts response
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Konten dokumen panjang (misalnya, dokumentasi teknis)
+  let padding = " ... ".repeat(1000); // Minimum cacheable length
+  let long_document = format!("This is a very long document with thousands of words...{padding}");
+
+  let document = DocumentBlockParam::from_text(long_document)
+      .citations(CitationsConfigParam::new().enabled(true))
+      .cache_control(CacheControl::ephemeral()); // Cache the document content
+  let question = MessageParam::user([
+      document.into(),
+      ContentBlockParam::text("What does this document say about API features?"),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 Dalam contoh ini:
@@ -1061,6 +1096,20 @@ Dokumen teks biasa secara otomatis dipotong menjadi kalimat. Anda dapat menyedia
       )
 
       puts cited_response
+      ```
+
+      ```rust Rust
+      let document = DocumentBlockParam::from_file_id(&file_id)
+          .title("Document Title")
+          .context("Context about the document that will not be cited from")
+          .citations(CitationsConfigParam::new().enabled(true));
+      let question = MessageParam::user([
+          document.into(),
+          ContentBlockParam::text("Summarize this document."),
+      ]);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let cited_response = client.messages().create(params).await?;
+      println!("{cited_response:#?}");
       ```
     </CodeGroup>
   </Tab>
@@ -1388,6 +1437,24 @@ Claude tidak dapat mengutip gambar, sehingga Claude tidak dapat mengutip PDF yan
 
       puts response
       ```
+
+      ```rust Rust
+      let client = anthropic::Client::from_env()?;
+
+      let pdf = tokio::fs::read("/path/to/document.pdf").await?;
+
+      let document = DocumentBlockParam::from_pdf_bytes(pdf)
+          .title("Document Title")
+          .context("Context about the document that will not be cited from")
+          .citations(CitationsConfigParam::new().enabled(true));
+      let question = MessageParam::user([
+          document.into(),
+          ContentBlockParam::text("Summarize this document."),
+      ]);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let response = client.messages().create(params).await?;
+      println!("{response:#?}");
+      ```
     </CodeGroup>
   </Tab>
 
@@ -1663,6 +1730,23 @@ Claude tidak dapat mengutip gambar, sehingga Claude tidak dapat mengutip PDF yan
 
       puts response
       ```
+
+      ```rust Rust
+      let client = anthropic::Client::from_env()?;
+
+      let url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
+      let document = DocumentBlockParam::from_pdf_url(url)
+          .title("Document Title")
+          .context("Context about the document that will not be cited from")
+          .citations(CitationsConfigParam::new().enabled(true));
+      let question = MessageParam::user([
+          document.into(),
+          ContentBlockParam::text("Summarize this document."),
+      ]);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let response = client.messages().create(params).await?;
+      println!("{response:#?}");
+      ```
     </CodeGroup>
   </Tab>
 
@@ -1895,6 +1979,20 @@ Claude tidak dapat mengutip gambar, sehingga Claude tidak dapat mengutip PDF yan
       )
 
       puts cited_response
+      ```
+
+      ```rust Rust
+      let document = DocumentBlockParam::from_file_id(&file_id)
+          .title("Document Title")
+          .context("Context about the document that will not be cited from")
+          .citations(CitationsConfigParam::new().enabled(true));
+      let question = MessageParam::user([
+          document.into(),
+          ContentBlockParam::text("Summarize this document."),
+      ]);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let cited_response = client.messages().create(params).await?;
+      println!("{cited_response:#?}");
       ```
     </CodeGroup>
   </Tab>
@@ -2224,6 +2322,23 @@ Dokumen konten kustom memberi Anda kontrol atas granularitas kutipan. Dalam `sou
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let source = ContentBlockSource::new(["First chunk", "Second chunk"]);
+  let document = DocumentBlockParam::new(source)
+      .title("Document Title")
+      .context("Context about the document that will not be cited from")
+      .citations(CitationsConfigParam::new().enabled(true));
+  let question = MessageParam::user([
+      document.into(),
+      ContentBlockParam::text("Summarize this document."),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 

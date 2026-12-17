@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/compaction-keep-recent-turns
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: e237b79fc43936b0c89b8f486fa2119c2f2bb5cd5856494b2f0656a1d7ef96f5
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: f35eb524dde6715fff946414da6343ea5c429c63266757778802882aa2a2ce6a
 ---
 
 ---
@@ -163,7 +163,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
     });
     history.push({ role: "assistant", content: response.content });
 
-    // Permintaan berikutnya juga mengirim balasan ini, jadi hitung juga.
+    // Permintaan berikutnya juga mengirim balasan ini, jadi sertakan dalam hitungan.
     const conversationTokens = response.usage.input_tokens + response.usage.output_tokens;
     if (conversationTokens > compactAtTokens && turn > keepTurns && turn < questions.length) {
       // Satu giliran terdiri dari satu pesan pengguna dan satu balasan asisten, jadi giliran yang disimpan diawali pesan pengguna.
@@ -423,7 +423,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
       );
       $history[] = BetaMessageParam::with(role: Role::ASSISTANT, content: $response->content);
 
-      // Permintaan berikutnya juga mengirim balasan ini, jadi hitung juga.
+      // Permintaan berikutnya juga mengirim balasan ini, jadi ikut hitung balasan ini.
       $conversationTokens = $response->usage->inputTokens + $response->usage->outputTokens;
       if ($conversationTokens > COMPACT_AT_TOKENS && $turn > KEEP_TURNS && $turn < count($questions)) {
           // Satu giliran terdiri dari satu pesan pengguna dan satu balasan asisten, jadi giliran yang disimpan diawali pesan pengguna.
@@ -495,6 +495,64 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
       end
     end
   end
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaCompactionConfig, BetaMessageParam, BetaStopReason, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
+  const COMPACT_AT_TOKENS: i64 = 2500;
+  const SYSTEM: &str = "You help design a recipe app's data model. Keep answers short.";
+  const KEEP_TURNS: usize = 2;
+
+  let questions = [
+      "What are the main entities in the data model?",
+      "Which fields should Recipe have?",
+      "Which fields should Ingredient have?",
+      "Which fields should RecipeIngredient have?",
+      "Which fields should Step have?",
+      "Which indexes should these tables have?",
+      "Which fields should be required?",
+      "Which fields should have default values?",
+  ];
+
+  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [], 8192)
+      .system(SYSTEM)
+      .add_beta(AnthropicBeta::Compact2026_09_04);
+  for (turn, question) in (1..).zip(questions) {
+      params = params.add_message(BetaMessageParam::user(question));
+      let response = client.beta().messages().create(&params).await?;
+      // Permintaan berikutnya juga mengirim balasan ini, jadi hitung juga.
+      let conversation_tokens = response.usage.input_tokens + response.usage.output_tokens;
+      params = params.add_message(response);
+
+      if conversation_tokens > COMPACT_AT_TOKENS && KEEP_TURNS < turn && turn < questions.len() {
+          // Satu giliran terdiri dari satu pesan pengguna dan satu balasan asisten,
+          // sehingga giliran yang dipertahankan dimulai dengan pesan pengguna.
+          let split = params.messages.len() - 2 * KEEP_TURNS;
+          let older = params.messages[..split].to_vec();
+          let summary_params = params
+              .clone()
+              .max_tokens(4096)
+              .messages(older)
+              .compaction(BetaCompactionConfig::summarize());
+          let summary = client.beta().messages().create(summary_params).await?;
+          if summary.stop_reason == Some(BetaStopReason::Compaction) {
+              params.messages.splice(..split, [summary.into()]);
+              println!("Kept {KEEP_TURNS} turns after the block");
+          }
+      }
+  }
   ```
 </CodeGroup>
 

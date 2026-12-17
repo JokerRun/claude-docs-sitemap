@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-api
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: ba36894ed2e21772696f22d898d178db15789307212a40b83c3e9595edc39a61
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 9a3b493111a7e73887b0624c906f795179ed1b7ed1833898043aa0d381aae011
 ---
 
 ---
@@ -61,10 +61,13 @@ Respons yang berhasil mengembalikan objek JSON yang berisi `data` (array berisi 
 Setiap endpoint berada di bawah `/v1/compliance/*` dan menerima header `anthropic-version` ([Versi API](https://platform.claude.com/docs/id/api/versioning)) pada setiap permintaan. Cara Anda mengirim permintaan bergantung pada organisasi Anda:
 
 * **Organisasi dengan Compliance Access Key atau kunci Admin API:** Kirim permintaan ke `https://api.anthropic.com` dan teruskan kunci tersebut di header `x-api-key`. Untuk menyediakan kunci, lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access).
-* **Organisasi Claude Models on Google Cloud (Anthropic managed):** Anda tidak membuat kunci-kunci ini. Untuk membaca Activity Feed, gunakan base URL tingkat organisasi dan kredensial platform tersebut. Lihat [Melakukan permintaan di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests).
-* **Organisasi Claude Platform on AWS:** Anda tidak membuat kunci-kunci ini. Untuk membaca Activity Feed, gunakan base URL dan kredensial platform tersebut. Lihat [Membuat permintaan di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests).
+* **Organisasi Claude Models on Google Cloud (Anthropic managed):** Anda tidak membuat kunci-kunci ini. Untuk membaca Activity Feed atau memanggil [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api?cloud=gcp#get-access), gunakan kredensial platform tersebut dan base URL-nya tanpa workspace. Lihat [Melakukan permintaan di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests).
+* **Organisasi Claude Platform on AWS:** Anda tidak membuat kunci-kunci ini. Untuk membaca Activity Feed atau memanggil [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api?cloud=aws#get-access), gunakan base URL dan kredensial platform tersebut. Lihat [Membuat permintaan di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests).
 
-Activity Feed (`GET /v1/compliance/activities`) tersedia untuk kunci apa pun yang memiliki scope `read:compliance_activities`; lihat [Mengkueri Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) untuk filter, paginasi, dan objek `Activity` lengkap. Endpoint lainnya memerlukan Compliance Access Key yang memiliki scope yang relevan. Pengecualiannya adalah [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access): kunci Admin API yang Anda buat saat API tersebut tersedia untuk organisasi Anda juga menjangkaunya.
+Jenis dan scope sebuah kunci menentukan apa yang dapat dijangkaunya:
+
+* Activity Feed (`GET /v1/compliance/activities`) tersedia untuk kunci apa pun yang memiliki scope `read:compliance_activities`. Untuk filter, paginasi, dan objek `Activity` lengkap, lihat [Mengkueri Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed).
+* Endpoint lainnya memerlukan Compliance Access Key yang memiliki scope yang relevan. Pengecualiannya adalah [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access). Kunci Admin API Console yang Anda buat saat API tersebut tersedia untuk organisasi Anda juga menjangkaunya.
 
 Tenant Claude Enterprise memiliki satu “parent organization” (organisasi induk), yaitu kontainer tingkat teratas yang memusatkan identitas, dengan organisasi tertaut dari dua jenis: organisasi claude.ai, tempat pengguna melakukan chat dan menyimpan konten, dan organisasi Claude Console, tempat pengguna mengelola beban kerja Claude API. Untuk kunci yang mencakup organisasi induk, endpoint direktori (organisasi, pengguna, peran, dan grup) mengembalikan data dari setiap organisasi tertaut dari kedua jenis tersebut. Endpoint konten (chat, file, proyek, lampiran proyek, dan sesi) hanya melayani data Claude Enterprise:
 

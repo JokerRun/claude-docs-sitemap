@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 1344187442ccd65603a544b005c0908432d6494c5eed2edc3e3210e6ef291dc7
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: dabbf5bcef2e82413fb53a68fe6ac91a7273e02f1dea5f1feea3061ef4fb8c4f
 ---
 
 ---
@@ -31,6 +31,8 @@ Untuk deployment yang di-hosting di Azure, Anthropic memproses prompt dan comple
 <Note>
   Anthropic bertindak sebagai pemroses independen untuk Microsoft. Pelanggan yang menggunakan Claude melalui Microsoft Foundry tunduk pada [ketentuan penggunaan data](https://www.anthropic.com/legal) Anthropic. Anthropic memberikan komitmennya terkait keamanan dan data.
 </Note>
+
+Jika Anda memiliki persyaratan retensi data atau HIPAA, lihat [Penanganan data pada Claude di Microsoft Foundry](https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling) sebelum Anda mengirim data.
 
 ## Prasyarat
 
@@ -83,8 +85,8 @@ Sebelum memulai, pastikan Anda memiliki:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.22.0")
-        implementation("com.anthropic:anthropic-java-foundry:3.22.0")
+        implementation("com.anthropic:anthropic-java:3.24.0")
+        implementation("com.anthropic:anthropic-java-foundry:3.24.0")
         ```
       </Tab>
 
@@ -93,12 +95,12 @@ Sebelum memulai, pastikan Anda memiliki:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.22.0</version>
+            <version>3.24.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-foundry</artifactId>
-            <version>3.22.0</version>
+            <version>3.24.0</version>
         </dependency>
         ```
       </Tab>
@@ -119,6 +121,16 @@ Sebelum memulai, pastikan Anda memiliki:
     ```
 
     Untuk autentikasi Entra ID, Anda memberikan penyedia token kepada klien. Penyedia di [Autentikasi Microsoft Entra](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#microsoft-entra-authentication) mendapatkan tokennya dari [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli), jadi instal Azure CLI untuk menggunakan penyedia tersebut.
+  </Tab>
+
+  <Tab title="Rust">
+    ```bash
+    cargo add anthropic --features foundry
+    cargo add tokio --features macros,rt-multi-thread
+
+    # Untuk autentikasi Entra ID, instal juga pustaka Azure Identity dan anyhow
+    cargo add anyhow azure_core azure_identity
+    ```
   </Tab>
 </Tabs>
 
@@ -368,6 +380,23 @@ Klien Foundry pada SDK memerlukan kunci API dan salah satu dari nama resource at
 
   message.content.grep(Anthropic::Models::TextBlock).each { |block| puts block.text }
   ```
+
+  ```rust Rust
+  use anthropic::{
+      platforms::foundry,
+      types::messages::{MessageCreateParams, MessageParam},
+  };
+
+  // Membaca kunci API dari ANTHROPIC_FOUNDRY_API_KEY
+  let client = foundry::ClientBuilder::from_env()
+      .resource("example-resource") // your resource name
+      .build()?;
+
+  let question = MessageParam::user("Hello!");
+  let params = MessageCreateParams::new("claude-opus-5-5", [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{}", message.text());
+  ```
 </CodeGroup>
 
 <Warning>
@@ -613,6 +642,38 @@ Autentikasi Entra ID memungkinkan Anda mengelola akses dengan Azure RBAC, berint
 
   message.content.grep(Anthropic::Models::TextBlock).each { |block| puts block.text }
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::{
+          platforms::foundry::{self, Auth, ENTRA_ID_SCOPE},
+          types::messages::{MessageCreateParams, MessageParam},
+      };
+      use azure_core::credentials::TokenCredential;
+      use azure_identity::DeveloperToolsCredential;
+
+      // Dapatkan token Microsoft Entra ID dari Azure CLI. Klien memanggil penyedia
+      // ini untuk setiap permintaan dan percobaan ulang, jadi di produksi, gunakan kredensial
+      // yang menyimpan token dalam cache, seperti ManagedIdentityCredential.
+      let credential = DeveloperToolsCredential::new(None)?;
+      let token_provider = Auth::token_provider(|| async move {
+          let result = credential.get_token(&[ENTRA_ID_SCOPE], None).await;
+          result.map(|access| access.token.secret().to_owned())
+      });
+
+      let client = foundry::Client::builder()
+          .resource("example-resource") // your resource name
+          .auth(token_provider)
+          .build()?;
+
+      let question = MessageParam::user("Hello!");
+      let params = MessageCreateParams::new("claude-opus-5-5", [question], 1024);
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ## ID permintaan korelasi
@@ -639,6 +700,7 @@ Di Microsoft Foundry, semua [model yang tersedia](https://platform.claude.com/do
 * Models API
 * Message Batches API
 * Fallback sisi server ([parameter `fallbacks`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback); gunakan [pola fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback) sebagai gantinya)
+* [Masuk dengan Claude](https://platform.claude.com/docs/id/manage-claude/oauth-apps/sign-in-with-claude) (buat aplikasi Anda di organisasi pada Claude API pihak pertama sebagai gantinya)
 * Endpoint profil pengguna (`/v1/user_profiles`; [buat profil di Claude API](https://platform.claude.com/docs/id/manage-claude/user-profiles#before-you-begin) sebagai gantinya)
 
 ### Fitur tambahan yang tidak didukung saat di-hosting di Azure
@@ -652,6 +714,15 @@ Fitur-fitur berikut tersedia untuk deployment yang di-hosting di Anthropic tetap
 * [Files API](https://platform.claude.com/docs/id/build-with-claude/files)
 
 Permintaan yang menggunakan fitur-fitur ini terhadap deployment yang di-hosting di Azure akan mengembalikan error `400 Bad Request` sesuai desain. Claude Code mendeteksi deployment yang di-hosting di Azure dan secara otomatis menyesuaikan set fiturnya.
+
+## Legacy zero data retention dan kesiapan HIPAA
+
+Anda dapat meminta dua pengaturan penanganan data di [opsi hosting](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#hosting-options) mana pun:
+
+* **[Legacy zero data retention (Legacy ZDR)](https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling#legacy-zero-data-retention):** Tersedia bagi pelanggan yang memenuhi syarat, berdasarkan permintaan dan dengan persetujuan Anthropic.
+* **[Kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling#hipaa-readiness):** Gunakan pengaturan ini jika organisasi Anda menangani “protected health information” (informasi kesehatan yang dilindungi), atau PHI. Claude di Microsoft Foundry adalah layanan yang memenuhi syarat jika Anda memenuhi persyaratannya.
+
+Untuk persyaratan dan pihak yang perlu dihubungi, lihat [Penanganan data pada Claude di Microsoft Foundry](https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling).
 
 ## Respons API
 

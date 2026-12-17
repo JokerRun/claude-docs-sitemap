@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/plugins/retrieve
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 1d599da2ab55af602db3f9773296245fa9e9b1d1728b38c0cc0d4a4102de2696
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 344fb007a5d67e48e61d47669e3978871d068877a4707e10918f610455ba9572
 ---
 
 ---
@@ -16,7 +16,7 @@ url: https://platform.claude.com/docs/en/api/organization/plugins/retrieve
 
 Retrieve a Plugin by ID.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 

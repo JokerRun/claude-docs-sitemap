@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 8ff6e9cb2a2807d5aa6573ea90e30e6888415b5be505af1655235b072dac0926
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 30c950b4ff4baa99422febc6fcc9d56776c8d8dee751c6ec4b28704966fec8af
 ---
 
 ---
@@ -210,9 +210,22 @@ Alasan berhenti yang paling umum. Menunjukkan bahwa Claude menyelesaikan respons
     end
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Hello!");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let response = client.messages().create(params).await?;
+
+  if response.stop_reason == Some(StopReason::EndTurn) {
+      // Proses respons lengkap
+      println!("{}", response.text());
+  }
+  ```
 </CodeGroup>
 
-Jika Anda menggunakan [alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools), Claude dapat mengakhiri gilirannya sementara panggilan alat yang Anda jawab dengan `status: "running"` belum selesai. Contoh-contoh di halaman ini tidak menunggu panggilan semacam itu, jadi ikuti [Lanjutkan setelah Claude mengakhiri gilirannya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async#continue-after-claude-ends-its-turn) di halaman “Menjadikan panggilan alat asinkron” sebagai gantinya.
+Jika Anda menggunakan [alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools), Claude dapat mengakhiri gilirannya sementara panggilan alat yang Anda jawab dengan `status: "running"` belum selesai. Contoh-contoh di halaman ini tidak menunggu panggilan semacam itu, jadi ikuti [Lanjutkan setelah Claude mengakhiri gilirannya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async#continue-after-claude-ends-its-turn) di Menjadikan panggilan alat asinkron sebagai gantinya.
 
 <Accordion title="Respons kosong dengan end_turn">
   Terkadang Claude mengembalikan respons kosong (tepat 2–3 token tanpa konten) dengan `stop_reason: "end_turn"`. Hal ini biasanya terjadi ketika Claude menentukan bahwa giliran assistant sudah selesai, terutama setelah hasil alat.
@@ -540,6 +553,35 @@ Jika Anda menggunakan [alat asinkron](https://platform.claude.com/docs/id/agents
       }
     ]
     ```
+
+    ```rust Rust
+    use anthropic::types::messages::{ContentBlockParam, MessageParam, ToolUseBlockParam};
+    use serde_json::json;
+
+    let tool_use = ToolUseBlockParam::builder()
+        .id("toolu_123")
+        .name("calculator")
+        .input(json!({ "operation": "add", "a": 1234, "b": 5678 }))
+        .build();
+
+    // SALAH: Menambahkan teks tepat setelah tool_result
+    let messages = [
+        MessageParam::user("Calculate the sum of 1234 and 5678"),
+        MessageParam::assistant([tool_use.clone()]),
+        MessageParam::user([
+            ContentBlockParam::tool_result("toolu_123", "6912"),
+            ContentBlockParam::text("Here's the result"), // Don't add text after tool_result
+        ]),
+    ];
+
+    // BENAR: Kirim hasil alat secara langsung tanpa teks tambahan
+    let messages = [
+        MessageParam::user("Calculate the sum of 1234 and 5678"),
+        MessageParam::assistant([tool_use]),
+        // Hanya tool_result, tanpa teks tambahan
+        MessageParam::user([ContentBlockParam::tool_result("toolu_123", "6912")]),
+    ];
+    ```
   </CodeGroup>
 
   Jika Anda menggunakan alat asinkron dan panggilan alat masih berjalan, jangan gunakan prompt lanjutan berikut. Sebagai gantinya, lihat [Jika responsnya kosong](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async#if-the-response-is-empty) di Menjadikan panggilan alat asinkron.
@@ -734,6 +776,28 @@ Jika Anda menggunakan [alat asinkron](https://platform.claude.com/docs/id/agents
       response
     end
     ```
+
+    ```rust Rust
+    async fn handle_empty_response(
+        client: &Client,
+        messages: Vec<MessageParam>,
+    ) -> anthropic::Result<Message> {
+        let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024);
+        let mut response = client.messages().create(&params).await?;
+
+        // Periksa apakah respons kosong
+        if response.stop_reason == Some(StopReason::EndTurn) && response.content.is_empty() {
+            // SALAH: Jangan hanya mencoba ulang dengan respons kosong
+            // Ini tidak akan berhasil karena Claude sudah menentukan bahwa ia telah selesai
+
+            // BENAR: Tambahkan prompt lanjutan dalam pesan pengguna BARU
+            let params = params.add_message(MessageParam::user("Please continue"));
+            response = client.messages().create(params).await?;
+        }
+
+        Ok(response)
+    }
+    ```
   </CodeGroup>
 
   **Praktik terbaik:**
@@ -891,6 +955,21 @@ Claude berhenti karena mencapai batas [`max_tokens`](https://platform.claude.com
     puts "Response was cut off at token limit"
     # Pertimbangkan untuk mengirim permintaan lain guna melanjutkan
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Permintaan dengan token terbatas
+  let question = MessageParam::user("Explain quantum physics");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 10);
+  let response = client.messages().create(params).await?;
+
+  if response.stop_reason == Some(StopReason::MaxTokens) {
+      // Respons terpotong
+      println!("Response was cut off at token limit");
+      // Pertimbangkan untuk membuat permintaan lain agar dapat melanjutkan
+  }
   ```
 </CodeGroup>
 
@@ -1052,6 +1131,18 @@ Claude berhenti karena mencapai batas [`max_tokens`](https://platform.claude.com
       end
     end
     ```
+
+    ```rust Rust
+    use anthropic::types::messages::{ContentBlock, StopReason};
+
+    // Periksa apakah respons terpotong selama penggunaan alat
+    if response.stop_reason == Some(StopReason::MaxTokens)
+        && let Some(ContentBlock::ToolUse(_)) = response.content.last()
+    {
+        // Kirim permintaan dengan max_tokens yang lebih tinggi
+        response = client.messages().create(params.max_tokens(4096)).await?;
+    }
+    ```
   </CodeGroup>
 </Accordion>
 
@@ -1192,6 +1283,21 @@ Claude menemukan salah satu [stop sequence](https://platform.claude.com/docs/id/
   if response.stop_reason == :stop_sequence
     puts "Stopped at sequence: #{response.stop_sequence}"
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Generate text until you say END");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .stop_sequences(["END", "STOP"]);
+  let response = client.messages().create(params).await?;
+
+  if response.stop_reason == Some(StopReason::StopSequence)
+      && let Some(sequence) = response.stop_sequence
+  {
+      println!("Stopped at sequence: {sequence}");
+  }
   ```
 </CodeGroup>
 
@@ -1485,6 +1591,38 @@ Claude sedang memanggil alat yang perlu Anda jalankan.
       # Jalankan block.name dengan block.input dan kembalikan hasilnya ke Claude
     end
   end
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
+  let client = anthropic::Client::from_env()?;
+
+  #[derive(Deserialize, JsonSchema)]
+  struct GetWeather {
+      /// City and state
+      location: String,
+  }
+
+  let weather_tool = Tool::for_type::<GetWeather>("get_weather")
+      .description("Get the current weather in a given location");
+
+  /// Jalankan alat dan kembalikan hasilnya.
+  fn execute_tool(name: &str, input: GetWeather) -> String {
+      format!("Weather in {}: 72°F", input.location)
+  }
+
+  let question = MessageParam::user("What is the weather in San Francisco?");
+  let params =
+      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).add_tool(weather_tool);
+  let response = client.messages().create(params).await?;
+
+  if response.stop_reason == Some(StopReason::ToolUse) {
+      // Ekstrak dan jalankan alat
+      for call in response.tool_uses() {
+          let result = execute_tool(&call.name, call.parse_input()?);
+          // Kembalikan hasil ke Claude untuk respons akhir
+      }
+  }
   ```
 </CodeGroup>
 
@@ -1785,6 +1923,19 @@ Jika respons menyertakan `container`, kirimkan juga ID-nya kembali agar giliran 
     )
   end
   ```
+
+  ```rust Rust
+  let question = MessageParam::user("Search for latest AI news");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(WebSearchTool20250305::new());
+  let response = client.messages().create(&params).await?;
+
+  if response.stop_reason == Some(StopReason::PauseTurn) {
+      // Lanjutkan percakapan dengan mengirimkan kembali respons tersebut
+      let params = params.add_message(response);
+      let continuation = client.messages().create(params).await?;
+  }
+  ```
 </CodeGroup>
 
 Aplikasi Anda harus menangani `pause_turn` dalam setiap loop agen yang menggunakan alat server. Untuk loop yang menangani jeda berulang dan mengirimkan kembali ID container, lihat [Implementasikan logika percobaan ulang untuk pause\_turn](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#implement-retry-logic-for-pause-turn).
@@ -1930,6 +2081,20 @@ Claude menolak untuk menghasilkan respons. Pengklasifikasi keamanan mengembalika
     puts "Claude was unable to process this request"
     # Pertimbangkan untuk menyusun ulang atau mengubah permintaan
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("[Unsafe request]");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let response = client.messages().create(params).await?;
+
+  if response.stop_reason == Some(StopReason::Refusal) {
+      // Claude menolak untuk merespons
+      println!("Claude was unable to process this request");
+      // Pertimbangkan untuk mengubah susunan kata atau memodifikasi permintaan
+  }
   ```
 </CodeGroup>
 
@@ -2093,6 +2258,21 @@ Pada Claude 4.5 dan model yang lebih baru, API dapat mengembalikan nilai ini. Pa
     # Respons tetap valid tetapi dibatasi oleh jendela konteks
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Permintaan dengan token maksimum untuk mendapatkan sebanyak mungkin
+  let question = BetaMessageParam::user("Large input that uses most of context window...");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 20_000);
+  let response = client.beta().messages().create(params).await?;
+
+  if response.stop_reason == Some(BetaStopReason::ModelContextWindowExceeded) {
+      // Respons mencapai batas jendela konteks sebelum max_tokens
+      println!("Response reached model's context window limit");
+      // Respons tetap valid tetapi dibatasi oleh jendela konteks
+  }
+  ```
 </CodeGroup>
 
 ## Praktik terbaik untuk menangani alasan berhenti
@@ -2238,6 +2418,20 @@ Biasakan untuk memeriksa `stop_reason` dalam logika penanganan respons Anda:
     end
   end
   ```
+
+  ```rust Rust
+  fn handle_response(response: &Message) -> String {
+      match response.stop_reason {
+          Some(StopReason::ToolUse) => handle_tool_use(response),
+          Some(StopReason::MaxTokens) => handle_truncation(response),
+          Some(StopReason::ModelContextWindowExceeded) => handle_context_limit(response),
+          Some(StopReason::PauseTurn) => handle_pause(response),
+          Some(StopReason::Refusal) => handle_refusal(response),
+          // Tangani end_turn dan kasus lainnya
+          _ => response.text(),
+      }
+  }
+  ```
 </CodeGroup>
 
 ### Tangani respons terpotong dengan baik
@@ -2364,6 +2558,18 @@ Ketika respons terpotong karena batas token atau jendela konteks, tambahkan pemb
     end
     text
   end
+  ```
+
+  ```rust Rust
+  fn handle_truncated_response(response: &Message) -> String {
+      let text = response.text();
+      let limit = match response.stop_reason {
+          Some(StopReason::MaxTokens) => "max_tokens",
+          Some(StopReason::ModelContextWindowExceeded) => "context window",
+          _ => return text,
+      };
+      format!("{text}\n\n[Response truncated due to {limit} limit]")
+  }
   ```
 </CodeGroup>
 
@@ -2720,6 +2926,47 @@ Ketika Anda menggunakan [server tool](https://platform.claude.com/docs/id/agents
   )
   puts response.stop_reason
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  async fn handle_server_tool_conversation(
+      client: &Client,
+      user_query: &str,
+      tools: Vec<ToolUnion>,
+      max_requests: usize,
+  ) -> anthropic::Result<Message> {
+      let question = MessageParam::user(user_query);
+      let mut params =
+          MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096).tools(tools);
+      let mut response = client.messages().create(&params).await?;
+
+      for _ in 1..max_requests {
+          if response.stop_reason != Some(StopReason::PauseTurn) {
+              break;
+          }
+
+          // Jika alat dijalankan di dalam kontainer, kirim kembali ID-nya agar file-nya tetap disimpan
+          if let Some(container) = &response.container {
+              params = params.container(&container.id);
+          }
+
+          // pause_turn: tambahkan respons yang dijeda sebagai pesan assistant, lalu lanjutkan
+          params = params.add_message(response);
+          response = client.messages().create(&params).await?;
+      }
+
+      // Tidak dijeda, atau masih dijeda setelah max_requests permintaan: kembalikan respons terakhir
+      Ok(response)
+  }
+
+  let query = "Use the code execution tool to find the 1,000th prime number.";
+  let tools = vec![CodeExecutionTool20250825::new().into()];
+  let response = handle_server_tool_conversation(&client, query, tools, 5).await?;
+  if let Some(stop_reason) = response.stop_reason {
+      println!("{stop_reason}");
+  }
+  ```
 </CodeGroup>
 
 Fungsi ini mengembalikan respons terakhir, yang hanya memuat bagian akhir dari giliran tersebut. Untuk menampilkan seluruh giliran atau untuk melanjutkan percakapan, simpan juga respons-respons yang dijeda.
@@ -2945,6 +3192,26 @@ Penting untuk membedakan antara nilai `stop_reason` dan error yang sebenarnya:
     puts "Server error" if e.status == 500
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Hello!");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+
+  match client.messages().create(params).await {
+      // Tangani respons yang berhasil dengan stop_reason
+      Ok(response) => {
+          if response.stop_reason == Some(StopReason::MaxTokens) {
+              println!("Response was truncated");
+          }
+      }
+      // Tangani error yang sebenarnya
+      Err(CallError::Api(error)) if error.status() == 429 => println!("Rate limit exceeded"),
+      Err(CallError::Api(error)) if error.status() == 500 => println!("Server error"),
+      Err(error) => return Err(error.into()),
+  }
+  ```
 </CodeGroup>
 
 ## Pertimbangan streaming
@@ -3108,6 +3375,22 @@ Saat menggunakan streaming, `stop_reason`:
     stop_reason = event.delta.stop_reason
     puts "Stream ended with: #{stop_reason}" if stop_reason
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Hello!");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+
+  let mut stream = client.messages().create_stream(params).await?;
+  while let Some(event) = stream.try_next().await? {
+      if let MessageStreamEvent::MessageDelta(event) = event
+          && let Some(stop_reason) = event.delta.stop_reason
+      {
+          println!("Stream ended with: {stop_reason}");
+      }
+  }
   ```
 </CodeGroup>
 
@@ -3325,6 +3608,32 @@ Baik loop berikut maupun tool runner tidak mendukung alat asinkron. Loop berakhi
       messages << { role: "user", content: tool_results }
     end
   end
+  ```
+
+  ```rust Rust
+  async fn complete_tool_workflow(
+      client: &Client,
+      user_query: &str,
+      tools: Vec<Tool>,
+  ) -> anthropic::Result<Message> {
+      let question = MessageParam::user(user_query);
+      let mut params =
+          MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).tools(tools);
+
+      loop {
+          let response = client.messages().create(&params).await?;
+          if response.stop_reason != Some(StopReason::ToolUse) {
+              // Respons akhir
+              return Ok(response);
+          }
+
+          // Jalankan alat dan lanjutkan
+          let tool_results = execute_tools(&response);
+          params = params
+              .add_message(response)
+              .add_message(MessageParam::user(tool_results));
+      }
+  }
   ```
 </CodeGroup>
 
@@ -3566,6 +3875,36 @@ Baik loop berikut maupun tool runner tidak mendukung alat asinkron. Loop berakhi
     full_response
   end
   ```
+
+  ```rust Rust
+  async fn get_complete_response(
+      client: &Client,
+      prompt: &str,
+      max_attempts: usize,
+  ) -> anthropic::Result<String> {
+      let mut messages = vec![MessageParam::user(prompt)];
+      let mut full_response = String::new();
+
+      for _ in 0..max_attempts {
+          let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 4096);
+          let response = client.messages().create(params).await?;
+          full_response += &response.text();
+
+          if response.stop_reason != Some(StopReason::MaxTokens) {
+              break;
+          }
+
+          // Lanjutkan dari titik terakhir yang ditinggalkan
+          messages = vec![
+              MessageParam::user(prompt),
+              MessageParam::assistant(&full_response),
+              MessageParam::user("Please continue from where you left off."),
+          ];
+      }
+
+      Ok(full_response)
+  }
+  ```
 </CodeGroup>
 
 ### Mendapatkan token maksimum tanpa mengetahui ukuran input
@@ -3785,6 +4124,36 @@ Dengan alasan berhenti `model_context_window_exceeded`, Anda dapat meminta token
 
     response.content.find { it.type == :text }.text
   end
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::messages::{BetaMessageParam, BetaStopReason, MessageCreateParams},
+          messages::Model,
+      },
+  };
+
+  /// Dapatkan token sebanyak mungkin dalam jendela konteks model
+  /// tanpa perlu menghitung jumlah token input
+  async fn get_max_possible_tokens(client: &Client, prompt: &str) -> anthropic::Result<String> {
+      let question = BetaMessageParam::user(prompt);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 20_000);
+      let response = client.beta().messages().create(params).await?;
+
+      let outcome = match response.stop_reason {
+          // Mendapatkan token maksimum yang mungkin berdasarkan ukuran input
+          Some(BetaStopReason::ModelContextWindowExceeded) => "context limit reached",
+          // Mendapatkan token tepat sebanyak yang diminta
+          Some(BetaStopReason::MaxTokens) => "max_tokens reached",
+          _ => "natural completion",
+      };
+      let tokens = response.usage.output_tokens;
+      println!("Generated {tokens} tokens ({outcome})");
+
+      Ok(response.text())
+  }
   ```
 </CodeGroup>
 

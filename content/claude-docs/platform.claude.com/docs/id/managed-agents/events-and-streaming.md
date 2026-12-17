@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/events-and-streaming
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 2bfe9988cd440c5a986e5f3e29c4848638870f4a9bccb842241d84608e1bc1d4
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 5adbd62114344195d4dd7708a37bc330b47f587b70916df453fdee41e98dbafb
 ---
 
 ---
@@ -298,6 +298,42 @@ Lakukan “streaming” (streaming) event dari sesi untuk menerima pembaruan rea
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::events::{
+      BetaManagedAgentsAgentMessageContentBlock as Block,
+      BetaManagedAgentsStreamSessionEvents as Event,
+  };
+
+  // Buka stream terlebih dahulu, lalu kirim pesan pengguna
+  let events = client.beta().sessions().events();
+  let mut stream = events.stream(&session.id).await?;
+
+  let message = BetaManagedAgentsEventParams::user_message("Summarize the repo README");
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([message])
+      .build();
+  events.send(params).await?;
+
+  while let Some(event) = stream.try_next().await? {
+      match event {
+          Event::AgentMessage(event) => {
+              for block in event.content {
+                  if let Block::Text(block) = block {
+                      print!("{}", block.text);
+                  }
+              }
+          }
+          Event::SessionStatusIdle(_) => break,
+          Event::SessionError(event) => {
+              println!("\n[Error: {}]", event.error.message().unwrap_or("unknown"));
+              break;
+          }
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 Sesi melaporkan error melalui event `session.error`. Lihat [Jenis event](https://platform.claude.com/docs/id/managed-agents/reference#event-types) untuk field-nya.
@@ -521,6 +557,43 @@ Dalam sesi dengan [alat asinkron](https://platform.claude.com/docs/id/managed-ag
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::events::{
+      BetaManagedAgentsAgentMessageContentBlock as Block,
+      BetaManagedAgentsStreamSessionEvents as Event,
+  };
+
+  let events = client.beta().sessions().events();
+  let mut stream = events.stream(&session.id).await?;
+
+  // Stream sudah terbuka dan melakukan buffering. Tampilkan riwayat sebelum mengikuti event langsung.
+  let mut seen_event_ids = HashSet::new();
+  let mut history = events.list(&session.id).auto_pager();
+  while let Some(past_event) = history.try_next().await? {
+      seen_event_ids.extend(past_event.id().map(str::to_owned));
+  }
+
+  // Ikuti event langsung, lewati apa pun yang sudah terlihat
+  while let Some(event) = stream.try_next().await? {
+      if let Some(id) = event.id()
+          && !seen_event_ids.insert(id.to_owned())
+      {
+          continue;
+      }
+      match event {
+          Event::AgentMessage(event) => {
+              for block in event.content {
+                  if let Block::Text(block) = block {
+                      print!("{}", block.text);
+                  }
+              }
+          }
+          Event::SessionStatusIdle(_) => break,
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 ## Mengirim event
@@ -667,9 +740,20 @@ Kirim event `user.message` untuk memulai atau melanjutkan pekerjaan agen:
     ]
   )
   ```
+
+  ```rust Rust
+  let message = BetaManagedAgentsEventParams::user_message(
+      "Analyze the performance of the sort function in utils.py",
+  );
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([message])
+      .build();
+  client.beta().sessions().events().send(params).await?;
+  ```
 </CodeGroup>
 
-Setiap event dalam riwayat sesi menyertakan timestamp `processed_at` (java, php: `processedAt`; csharp, go: `ProcessedAt`), yang ditetapkan ketika event selesai diproses. Pada event yang Anda kirim, `processed_at` (java, php: `processedAt`; csharp, go: `ProcessedAt`) bernilai `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `time.Time{}`) selama event masih mengantre di belakang event sebelumnya. Pengecualiannya adalah `user.define_outcome`, `user.custom_tool_result`, dan `user.tool_result`, yang diproses saat diterima dan dikembalikan dengan `processed_at` (java, php: `processedAt`; csharp, go: `ProcessedAt`) yang sudah terisi.
+Setiap event dalam riwayat sesi menyertakan timestamp `processed_at` (java, php: `processedAt`; csharp, go: `ProcessedAt`), yang ditetapkan ketika event selesai diproses. Pada event yang Anda kirim, `processed_at` (java, php: `processedAt`; csharp, go: `ProcessedAt`) bernilai `null` (python, rust: `None`; ruby: `nil`; java: `Optional.empty()`; go: `time.Time{}`) selama event masih mengantre di belakang event sebelumnya. Pengecualiannya adalah `user.define_outcome`, `user.custom_tool_result`, dan `user.tool_result`, yang diproses saat diterima dan dikembalikan dengan `processed_at` (java, php: `processedAt`; csharp, go: `ProcessedAt`) yang sudah terisi.
 
 ## Merespons ketika sesi menjadi idle
 
@@ -1121,6 +1205,60 @@ Contoh berikut menangani setiap panggilan alat kustom berdasarkan `evaluated_per
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::events::{
+      BetaManagedAgentsAgentEvaluatedPermission as Permission,
+      BetaManagedAgentsSessionStatusIdleEventStopReason as StopReason,
+      BetaManagedAgentsStreamSessionEvents as Event,
+      BetaManagedAgentsUserToolConfirmationResult as Confirmation,
+  };
+
+  let events = client.beta().sessions().events();
+  let mut stream = events.stream(&session.id).await?;
+  while let Some(event) = stream.try_next().await? {
+      match event {
+          Event::AgentCustomToolUse(call) => {
+              let allowed = match call.evaluated_permission {
+                  Some(Permission::Allow) => true,
+                  Some(Permission::Ask) => {
+                      let approved = approved_by_user(&call.name, &call.input);
+                      let answer = if approved {
+                          Confirmation::Allow
+                      } else {
+                          Confirmation::Deny
+                      };
+                      let confirmation =
+                          BetaManagedAgentsEventParams::user_tool_confirmation(&call.id, answer);
+                      let params = EventSendParams::builder()
+                          .session_id(&session.id)
+                          .events([confirmation])
+                          .build();
+                      events.send(params).await?;
+                      approved
+                  }
+                  // Jika ditolak, jangan lakukan apa pun: server akan menjawab panggilan itu sendiri.
+                  _ => false,
+              };
+              if allowed {
+                  let output = call_tool(&call.name, &call.input);
+                  let result =
+                      BetaManagedAgentsEventParams::user_custom_tool_result(call.id, output);
+                  let params = EventSendParams::builder()
+                      .session_id(&session.id)
+                      .events([result])
+                      .build();
+                  events.send(params).await?;
+              }
+          }
+          Event::SessionStatusIdle(idle) => match idle.stop_reason {
+              StopReason::RequiresAction(_) => {}
+              _ => break,
+          },
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 Contoh ini tidak menangani aliran yang terputus atau restart. Jika sebuah panggilan ditutup saat seseorang sedang menyetujuinya, seperti setelah interupsi atau penolakan dari klien lain, contoh ini tetap menjalankan alat. Contoh ini juga tidak menjawab konfirmasi untuk alat bawaan atau alat MCP. Untuk produksi di Python, TypeScript, atau Go, pertimbangkan [tool runner](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-reference#session-tool-runner) SDK, yang menyambung ulang secara otomatis untuk Anda. Untuk menyambung ulang dalam kode Anda sendiri, lihat [Menyambung ulang tanpa kehilangan event](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#reconnect-without-missing-events).
@@ -1320,6 +1458,39 @@ Contoh berikut menyetujui setiap panggilan yang tertunda. Gunakan contoh ini han
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::events::{
+      BetaManagedAgentsSessionStatusIdleEventStopReason as StopReason,
+      BetaManagedAgentsStreamSessionEvents as Event,
+      BetaManagedAgentsUserToolConfirmationResult as Confirmation,
+  };
+
+  let events = client.beta().sessions().events();
+  let mut stream = events.stream(&session.id).await?;
+  while let Some(event) = stream.try_next().await? {
+      let Event::SessionStatusIdle(idle) = event else {
+          continue;
+      };
+      match idle.stop_reason {
+          StopReason::RequiresAction(action) => {
+              for event_id in action.event_ids {
+                  let confirmation = BetaManagedAgentsEventParams::user_tool_confirmation(
+                      event_id,
+                      Confirmation::Allow,
+                  );
+                  let params = EventSendParams::builder()
+                      .session_id(&session.id)
+                      .events([confirmation])
+                      .build();
+                  events.send(params).await?;
+              }
+          }
+          StopReason::EndTurn(_) => break,
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 Contoh sebelumnya menyetujui setiap panggilan setelah sesi menjadi idle. Jika agen memiliki [eksekusi workflow](https://platform.claude.com/docs/id/managed-agents/workflow-runs) yang terbuka atau sesi memiliki alat asinkron, panggilan alat dapat menunggu konfirmasi Anda saat sesi tetap `running`. Jangan menunggu event idle: ketika event `agent.tool_use`, `agent.mcp_tool_use`, atau `agent.custom_tool_use` tiba dengan [nilai `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`)](https://platform.claude.com/docs/id/managed-agents/permission-policies#see-how-each-call-was-evaluated) `ask`, jawablah. Untuk panggilan alat kustom, lihat [Bertindak berdasarkan hasil setiap panggilan](https://platform.claude.com/docs/id/managed-agents/permission-policies#act-on-the-outcome-of-each-call).
@@ -1480,6 +1651,19 @@ Sesi tetap ada di antara interaksi. Untuk melanjutkan sesi, kirim event `user.me
       }
     ]
   )
+  ```
+
+  ```rust Rust
+  // Lanjutkan sesi yang telah dibuat sebelumnya dengan mengirimkan event user.message baru.
+  // Di produksi, berikan ID tersimpan dari sesi yang ingin Anda lanjutkan.
+  let message = BetaManagedAgentsEventParams::user_message(
+      "Now run the tests against the changes you made earlier.",
+  );
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([message])
+      .build();
+  client.beta().sessions().events().send(params).await?;
   ```
 </CodeGroup>
 
@@ -1661,11 +1845,24 @@ Kirim event `user.interrupt` untuk menghentikan agen saat sedang berjalan, lalu 
     ]
   )
   ```
+
+  ```rust Rust
+  // Agen sedang menganalisis sebuah file...
+  // Interupsi dengan arahan baru:
+  let message = BetaManagedAgentsEventParams::user_message(
+      "Instead, focus on fixing the bug in line 42.",
+  );
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([BetaManagedAgentsEventParams::user_interrupt(), message])
+      .build();
+  client.beta().sessions().events().send(params).await?;
+  ```
 </CodeGroup>
 
 Panggilan kembali segera setelah event dimasukkan ke antrean. Interupsi kemudian berlaku dalam urutan berikut:
 
-1. Agen menerapkan interupsi. Hingga saat itu, `processed_at` (java, php: `processedAt`; csharp, go: `ProcessedAt`) dari interupsi tetap bernilai `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `time.Time{}`) dan sesi tetap `running`. Respons model yang sedang berlangsung langsung berhenti, tetapi interupsi dapat memerlukan waktu lebih lama untuk diterapkan saat panggilan alat sedang berjalan.
+1. Agen menerapkan interupsi. Hingga saat itu, `processed_at` (java, php: `processedAt`; csharp, go: `ProcessedAt`) dari interupsi tetap bernilai `null` (python, rust: `None`; ruby: `nil`; java: `Optional.empty()`; go: `time.Time{}`) dan sesi tetap `running`. Respons model yang sedang berlangsung langsung berhenti, tetapi interupsi dapat memerlukan waktu lebih lama untuk diterapkan saat panggilan alat sedang berjalan.
 2. Event `user.interrupt` muncul di aliran, dan giliran yang diinterupsi berakhir dengan event `session.status_idle`.
 3. Agen memulai giliran berikutnya dengan `user.message` yang Anda kirim setelah interupsi.
 
@@ -1739,6 +1936,13 @@ Ambil riwayat event lengkap untuk sebuah sesi:
   ```ruby Ruby
   events = client.beta.sessions.events.list(session.id)
   events.data.each { puts "[#{it.type}] #{it.processed_at}" }
+  ```
+
+  ```rust Rust
+  let page = client.beta().sessions().events().list(&session.id).await?;
+  for event in page.data {
+      println!("[{}] {:?}", event.kind(), event.processed_at());
+  }
   ```
 </CodeGroup>
 
@@ -1834,6 +2038,17 @@ Teruskan filter `types` (curl: `types[]`; cli: `--type`; csharp, go: `Types`) un
     types: ["agent.tool_use", "agent.tool_result"]
   )
   events.data.each { puts "[#{it.type}] #{it.processed_at}" }
+  ```
+
+  ```rust Rust
+  let params = EventListParams::new(&session.id).types([
+      BetaManagedAgentsSessionEventType::AgentToolUse,
+      BetaManagedAgentsSessionEventType::AgentToolResult,
+  ]);
+  let page = client.beta().sessions().events().list(params).await?;
+  for event in page.data {
+      println!("[{}] {:?}", event.kind(), event.processed_at());
+  }
   ```
 </CodeGroup>
 
@@ -1977,6 +2192,17 @@ Pada [model yang didukung](https://platform.claude.com/docs/id/managed-agents/ev
       }
     ]
   )
+  ```
+
+  ```rust Rust
+  let message = BetaManagedAgentsEventParams::system_message(
+      "The user's current timezone is America/New_York.",
+  );
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([message])
+      .build();
+  client.beta().sessions().events().send(params).await?;
   ```
 </CodeGroup>
 

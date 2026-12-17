@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/workspaces/add
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: be4bae96c4d10d632ac3ae5461e57b7590acd25ed7e3a057cebdeae691565d59
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 5620dc987aa79b1c65fa21bf5cd612b675e3febf619f75bbd48e3589f20bd570
 ---
 
 ---
@@ -42,7 +42,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
 - `"anthropic-beta": optional array of AnthropicBeta`
 
-  This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -225,7 +225,6 @@ curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINAT
     -X POST \
     -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: telemetry-destinations-2026-08-11' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 

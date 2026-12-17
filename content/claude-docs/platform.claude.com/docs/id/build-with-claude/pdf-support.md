@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/pdf-support
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 697c6016236aa5f20a040cc023042ad75608dabe5e44b84ef956a5e4ba317c1f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 5d55959e19aac9fe2669b1ed257c59c5c2baf6915804e28885d64ae57b66ee78
 ---
 
 ---
@@ -339,6 +339,19 @@ Referensikan PDF melalui URL-nya:
 
   puts(message.content)
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
+  let question = MessageParam::user([
+      DocumentBlockParam::from_pdf_url(pdf_url).into(),
+      ContentBlockParam::text("What are the key findings in this document?"),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{:#?}", message.content);
+  ```
 </CodeGroup>
 
 Respons mengembalikan analisis Claude sebagai blok teks dalam `content`, dengan konsumsi token dalam `usage`:
@@ -362,6 +375,8 @@ Respons mengembalikan analisis Claude sebagai blok teks dalam `content`, dengan 
   }
 }
 ```
+
+Admin organisasi dapat [menonaktifkan PDF melalui URL](https://platform.claude.com/docs/id/build-with-claude/vision#turn-off-images-and-pdfs-by-url) di Claude Console. Permintaan yang mereferensikan PDF melalui URL kemudian akan gagal dengan kode error `organization_media_urls_disabled`. Sebagai gantinya, kirimkan PDF [sebagai data base64](https://platform.claude.com/docs/id/build-with-claude/pdf-support#option-2-base64-encoded-pdf-document) atau [melalui `file_id`](https://platform.claude.com/docs/id/build-with-claude/pdf-support#option-3-files-api).
 
 #### Opsi 2: Dokumen PDF yang dienkode base64
 
@@ -710,6 +725,30 @@ Kirimkan PDF sebagai data yang dienkode base64 dalam permintaan itu sendiri. Seb
 
   puts(message.content)
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = anthropic::Client::from_env()?;
+
+      // Pertama, muat PDF
+      let pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
+      let pdf_data = reqwest::get(pdf_url).await?.bytes().await?;
+
+      // Alternatif: Muat dari file lokal
+      // let pdf_data = tokio::fs::read("document.pdf").await?;
+
+      // Kirim ke Claude menggunakan encoding base64
+      let question = MessageParam::user([
+          DocumentBlockParam::from_pdf_bytes(pdf_data).into(),
+          ContentBlockParam::text("What are the key findings in this document?"),
+      ]);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let message = client.messages().create(params).await?;
+      println!("{:#?}", message.content);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 #### Opsi 3: Files API
@@ -1015,6 +1054,25 @@ Untuk PDF yang akan Anda gunakan berulang kali, atau ketika Anda ingin menghinda
   )
 
   puts(message.content)
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Unggah file PDF
+  let upload = Upload::from_path("/path/to/document.pdf")
+      .await?
+      .content_type("application/pdf");
+  let file = client.files().upload(upload).await?;
+
+  // Gunakan file yang diunggah dalam pesan
+  let question = MessageParam::user([
+      DocumentBlockParam::from_file_id(&file.id).into(),
+      ContentBlockParam::text("What are the key findings in this document?"),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{:#?}", message.content);
   ```
 </CodeGroup>
 
@@ -1397,6 +1455,27 @@ Cache PDF dengan [caching prompt](https://platform.claude.com/docs/id/build-with
   )
 
   puts(message.content)
+  ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = anthropic::Client::from_env()?;
+
+      // Pertama, muat PDF
+      let pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
+      let pdf_data = reqwest::get(pdf_url).await?.bytes().await?;
+
+      // Buat pesan dengan dokumen yang di-cache
+      let document =
+          DocumentBlockParam::from_pdf_bytes(pdf_data).cache_control(CacheControl::ephemeral());
+      let prompt = "Which model has the highest human preference win rates across each use-case?";
+      let question = MessageParam::user([document.into(), ContentBlockParam::text(prompt)]);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let message = client.messages().create(params).await?;
+      println!("{:#?}", message.content);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1987,6 +2066,44 @@ Gunakan [Message Batches API](https://platform.claude.com/docs/id/build-with-cla
   )
 
   puts(message_batch)
+  ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = anthropic::Client::from_env()?;
+
+      // Pertama, muat PDF
+      let pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
+      let pdf_data = reqwest::get(pdf_url).await?.bytes().await?;
+
+      // Buat batch permintaan yang menggunakan dokumen tersebut
+      let prompts = [
+          (
+              "my-first-request",
+              "Which model has the highest human preference win rates across each use-case?",
+          ),
+          (
+              "my-second-request",
+              "Extract 5 key insights from this document.",
+          ),
+      ];
+      let requests = prompts.map(|(custom_id, prompt)| {
+          let question = MessageParam::user([
+              DocumentBlockParam::from_pdf_bytes(&pdf_data).into(),
+              ContentBlockParam::text(prompt),
+          ]);
+          let params = BatchCreateRequestParams::new(Model::ClaudeOpus5_5, [question], 1024);
+          BatchCreateRequest::builder()
+              .custom_id(custom_id)
+              .params(params)
+              .build()
+      });
+
+      let message_batch = client.messages().batches().create(requests).await?;
+      println!("{message_batch:#?}");
+      Ok(())
+  }
   ```
 </CodeGroup>
 

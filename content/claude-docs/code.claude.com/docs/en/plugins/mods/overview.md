@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/mods/overview
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: d16a3a899ee8c633909d7bb7c83818081b94aa79570b7d5b6822e49f8afaf751
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 734ddc44e4165904599f401886335627eeaab5fd6d61f12a691932137cd7bb68
 ---
 
 ---
@@ -250,7 +250,7 @@ This table lists some built-in mods by a name you can search for on the **Built-
 | `cc-plugin-sec-default` | Guards what your organization manages from the mods a user installs | [Where the guard loads](https://code.claude.com/docs/en/plugins/mods/admin.md#know-what-happens-by-default) | You can't. An administrator [sets the order](https://code.claude.com/docs/en/plugins/mods/admin.md#install-your-organizations-mods) in managed settings |
 | `cc-plugin-telemetry` | Sends the analytics records that some mods log, such as built-in ones | Wherever Claude Code's own analytics are on | Disable it in `/plugin`, or turn analytics off, for example with [`DISABLE_TELEMETRY`](https://code.claude.com/docs/en/env-vars) |
 | `cc-plugin-you-should-know` | [You should know](https://code.claude.com/docs/en/interactive-mode.md#you-should-know-suggestions): a side agent shows a note above the prompt when it finds something you might have missed | Off until you [turn it on](https://code.claude.com/docs/en/interactive-mode.md#you-should-know-suggestions) | Disable it in `/plugin` |
-| `cc-plugin-easel` | Gives Claude a tool for drawing charts, and draws a chart automatically under MCP results in a supported time-series format, such as a Prometheus range query result | Sessions that meet its [requirements](#check-the-charts-mod-requirements) | Disable it in `/plugin`. To stop only the automatic charts, turn off **Auto charts** in `/config`. |
+| `cc-plugin-easel` | Gives Claude a tool for drawing charts. You can also get a chart automatically for MCP results in a supported time-series format, such as a Prometheus range query result | Sessions that meet its [requirements](#check-the-charts-mod-requirements) | Disable it in `/plugin`. To stop only the automatic charts, turn off **Auto charts** in `/config`. |
 
 For a **Built-in** plugin that isn't in the table, [open its details in `/plugin`](https://code.claude.com/docs/en/plugins/install#manage-installed-plugins) to read what it does.
 

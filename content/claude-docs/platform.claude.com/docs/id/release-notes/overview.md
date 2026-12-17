@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/release-notes/overview
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 34f8a0118198999350b9b524e774be12d14cda4a304af61d14ad832b9c7ddc0f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 09ea1ccf5a8835a63b187e61c35986e67712646990d2abf1591babbb981172dd
 ---
 
 ---
@@ -21,8 +21,14 @@ Catatan rilis Claude Platform mencantumkan perubahan pada Claude API, SDK klien,
 
 ### 16 Desember 2026
 
+* [Ekspor OpenTelemetry](https://platform.claude.com/docs/id/manage-claude/opentelemetry) kini tidak lagi dalam tahap beta, dan API tujuan telemetri tidak lagi memerlukan header beta `telemetry-destinations-2026-08-11`. Lihat [Bermigrasi dari beta](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#moving-from-the-beta).
+* Dalam [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) Compliance API, aktivitas `platform_telemetry_destination_created` dan `platform_telemetry_destination_updated` kini hanya mencatat skema, host, dan port (jika ada) dari setiap URL tujuan, seperti `https://collector.example.com`. Aktivitas yang dicatat sebelum perubahan ini tetap menyimpan URL lengkapnya.
+* Kami telah meluncurkan dukungan untuk [masuk dengan Claude](https://platform.claude.com/docs/id/manage-claude/oauth-apps/sign-in-with-claude) dalam versi beta. Pengguna Anda dapat mendaftar atau masuk dengan akun Claude mereka dari konektor, aplikasi, atau situs web Anda.
+* Anda kini dapat membuat aplikasi untuk masuk dengan Claude di Claude Console tanpa meminta akses. Uji aplikasi tersebut dengan hingga 10 pengguna uji, lalu publikasikan untuk ditinjau. Lihat [Siapkan dan publikasikan aplikasi masuk Anda](https://platform.claude.com/docs/id/manage-claude/oauth-apps/sign-in-with-claude-setup).
 * [Penelusuran API](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api) kini mencakup panggilan [alat advisor](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool) ke modelnya. Setiap panggilan memiliki span [`anthropic.model_request`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-model-request) yang berisi model advisor dan penggunaan token.
 * [Penelusuran API](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api) kini mencakup kompaksi dalam sesi Managed Agents. Model dan penggunaan token dari sebuah kompaksi kini berada pada span untuk permintaan modelnya, jadi perbarui setiap kueri yang membacanya dari span kompaksi. Lihat [`anthropic.compaction`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-compaction).
+* Kami telah meluncurkan [Rust SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/rust) dalam beta publik. Anda dapat memanggil Claude API dari Rust dengan permintaan dan respons bertipe, streaming, “structured outputs” (output terstruktur), percobaan ulang, paginasi, dan tracing OpenTelemetry. Untuk menginstalnya dari [crates.io](https://crates.io/crates/anthropic), jalankan `cargo add anthropic`. Anda dapat melakukan autentikasi dengan kunci API, [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation), atau profil CLI `ant`. SDK ini juga berfungsi dengan Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed dan Google managed), serta Microsoft Foundry. Hingga versi 1.0, rilis minor dapat menyertakan perubahan yang merusak kompatibilitas.
+* Usage and Cost Analytics API kini dapat merinci penggunaan dan biaya berdasarkan tag, seperti kode biaya, di seluruh proyek serta chat dan sesi di luarnya. Fitur ini tersedia dalam versi beta untuk organisasi Claude Enterprise yang memenuhi syarat. Lihat [Sertakan tag chat dan sesi dalam laporan](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags).
 
 ### 15 Desember 2026
 
@@ -71,6 +77,7 @@ Catatan rilis Claude Platform mencantumkan perubahan pada Claude API, SDK klien,
 
 ### 3 Desember 2026
 
+* [Claude Tag API](https://platform.claude.com/docs/id/manage-claude/claude-tag-api) kini dapat membaca dan mengganti repositori GitHub serta plugin dalam Paket akses. Endpoint ini tersedia dalam versi beta untuk organisasi Claude Enterprise, dengan header beta `experimental-claude-tag-2026-10-21`. Lihat [Mengelola repositori Claude Tag Bundle](https://platform.claude.com/docs/id/manage-claude/claude-tag-bundle-repositories) dan [Mengelola plugin Claude Tag Bundle](https://platform.claude.com/docs/id/manage-claude/claude-tag-bundle-plugins).
 * The Compliance API’s [remote session list](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#retrieve-remote-sessions) can now return only the sessions with activity since a given time: use `order_by=updated_at` with `updated_at.gte` or `updated_at.gt`. See [Poll for sessions with new activity](https://platform.claude.com/docs/en/manage-claude/compliance-sessions#poll-for-sessions-with-new-activity).
 * Kami telah meluncurkan [provider Terraform](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform) dalam versi beta, sehingga Anda dapat mengelola sumber daya Claude Platform sebagai kode. Provider ini mengelola sumber daya organisasi, seperti workspace, service account, issuer Workload Identity Federation, dan aturan federasi. Provider ini juga mengelola sumber daya Claude Managed Agents, seperti agen, environment, vault, dan skill. Di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#claude-models-on-google-cloud-anthropic-managed) dan [Claude Platform on AWS](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#claude-platform-on-aws), Anda dapat mengelola [banyak dari sumber daya ini](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior#resources-on-each-cloud-platform). Di [Claude Managed Agents on Amazon Bedrock](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#claude-managed-agents-on-amazon-bedrock), Anda dapat mengelola agen, memory store, dan memori. Instal dari Terraform Registry dengan alamat sumber `anthropics/anthropic`.
 

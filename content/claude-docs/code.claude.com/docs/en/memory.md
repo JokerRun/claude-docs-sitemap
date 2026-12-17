@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/memory
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 534a15134f7d9c40be25a275b21d490cdd29243e6e2dd2752ac509d5ee5477d3
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: dbef605750395591a44b2d4c02d9306bc5ecb142dd4f7c9693ecf7a3054581c2
 ---
 
 ---
@@ -118,7 +118,7 @@ The audit runs through the bundled `/claude-api` skill. It's unavailable while t
 
 CLAUDE.md files can import additional files using `@path/to/import` syntax. Imported files are expanded and loaded into context alongside the CLAUDE.md that references them.
 
-Both relative and absolute paths are allowed. Relative paths resolve relative to the file containing the import, not the working directory. Imported files can recursively import other files, with a maximum depth of four hops.
+Relative paths resolve relative to the file containing the import, not the working directory. Imported files can recursively import other files, with a maximum depth of four hops.
 
 > [!NOTE]
 >
@@ -649,7 +649,7 @@ Run `/memory` and select the auto memory folder to browse what Claude has saved.
 
 Files over 200 lines consume more context and may reduce adherence. Claude Code skips a file over 4 MiB. Use [path-scoped rules](#path-specific-rules) to load instructions only when Claude works with matching files, or trim content that isn't needed in every session. Splitting into [`@path` imports](#import-additional-files) helps organization but doesn't reduce context, since imported files load with the CLAUDE.md importing them.
 
-In the terminal, you see a warning at startup and in `/status` when a CLAUDE.md, rules file, or `@path` import that loads at session start is too large. With a 200K context window, the warning starts at 40,000 characters per file. You also see a warning when files under that size add up past a combined limit.
+In the terminal, you see a warning in `/status` when a CLAUDE.md, rules file, or `@path` import that loads at session start is too large. With a 200K context window, the warning starts at 40,000 characters per file. You also see a warning when files under that size add up past a combined limit.
 
 The [`/doctor`](https://code.claude.com/docs/en/commands#all-commands) checkup proposes trims for a checked-in CLAUDE.md: it cuts content Claude can derive from the codebase, such as directory layouts, dependency lists, and architecture overviews, and keeps pitfalls, rationale, and conventions that differ from tool defaults.
 

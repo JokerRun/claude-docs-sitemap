@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: d90c34f5c48eb37c1a062dd9c4389786c37f08212cb27a9a14cbe12575ad9f06
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 9155b5a9febfc5802cf082bbce4ae377113cfdf2d9d7a9ff6e01faf55e02a50a
 ---
 
 ---
@@ -271,6 +271,18 @@ Contoh-contoh berikut menggunakan `web_search_20260318`:
   )
   puts message
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let prompt = "Search for the current prices of AAPL and GOOGL, then calculate which has a \
+      better P/E ratio.";
+  let question = MessageParam::user(prompt);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(WebSearchTool20260318::new());
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 ## Cara menggunakan pencarian web
@@ -443,6 +455,16 @@ Sediakan alat pencarian web dalam permintaan API Anda:
     }]
   )
   puts message
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("What's the weather in NYC?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(WebSearchTool20250305::new().max_uses(5));
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 

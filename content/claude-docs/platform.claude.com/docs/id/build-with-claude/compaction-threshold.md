@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/compaction-threshold
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 812665dded55f5371c814d43137417c7c4fc9e91cb28c5a00e572f2fda871d65
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 41c4d8a55767d38ceee6aae42c9162b94d66e33229de3323e58ff74789721826
 ---
 
 ---
@@ -309,6 +309,20 @@ Aktifkan compaction dengan menambahkan strategi `compact_20260112` ke `context_m
 
   puts response
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaCompact20260112Edit::new();
+  let question = BetaMessageParam::user("Help me build a website");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_beta(AnthropicBeta::Compact2026_01_12)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(&params).await?;
+
+  // Tambahkan respons (termasuk blok compaction apa pun) untuk melanjutkan percakapan
+  let params = params.add_message(response);
+  ```
 </CodeGroup>
 
 ## Parameter
@@ -536,6 +550,17 @@ Konfigurasikan kapan compaction dipicu menggunakan parameter `trigger`:
   )
   puts response
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaCompact20260112Edit::new().trigger(BetaInputTokensTrigger::new(150_000));
+  let question = BetaMessageParam::user("Help me build a website");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_beta(AnthropicBeta::Compact2026_01_12)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(params).await?;
+  ```
 </CodeGroup>
 
 ### Instruksi peringkasan kustom
@@ -762,6 +787,19 @@ Anda dapat memberikan instruksi kustom melalui parameter `instructions`. Instruk
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaCompact20260112Edit::new().instructions(
+      "Focus on preserving code snippets, variable names, and technical decisions.",
+  );
+  let question = BetaMessageParam::user("Help me build a website");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_beta(AnthropicBeta::Compact2026_01_12)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -1106,6 +1144,28 @@ Ketika diaktifkan, API mengembalikan pesan dengan alasan berhenti `compaction` s
 
   puts response
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaCompact20260112Edit::new().pause_after_compaction(true);
+  let question = BetaMessageParam::user("Help me build a website");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_beta(AnthropicBeta::Compact2026_01_12)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let mut response = client.beta().messages().create(&params).await?;
+
+  // Periksa apakah compaction memicu jeda
+  if response.stop_reason == Some(BetaStopReason::Compaction) {
+      // Respons hanya berisi blok compaction
+      let params = params.add_message(response);
+
+      // Lanjutkan permintaan
+      let edit = BetaCompact20260112Edit::new();
+      let params = params.context_management(BetaContextManagementConfig::new().add_edit(edit));
+      response = client.beta().messages().create(params).await?;
+  }
+  ```
 </CodeGroup>
 
 API berhenti sejenak bahkan jika tidak ada ringkasan yang dihasilkan. `content` dari blok `compaction` kemudian bernilai `null`, jadi pertahankan pesan asli saat Anda melanjutkan. Jika perlindungan memblokir ringkasan, `content` juga bernilai `null` dan alasan berhentinya adalah `refusal`, bukan `compaction`. [`stop_details`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#refusal) memberikan kategori kebijakan, jika ada. Lanjutkan dengan cara yang sama dalam kedua kasus: cari blok `compaction` alih-alih memeriksa `stop_reason`, seperti yang dilakukan oleh [contoh yang mempertahankan pesan terbaru](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold#examples).
@@ -1410,6 +1470,35 @@ Permintaan ini menggabungkan `trigger` dari [Konfigurasi pemicu](https://platfor
     end
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  const TRIGGER_THRESHOLD: i64 = 100_000;
+  const TOTAL_TOKEN_BUDGET: i64 = 3_000_000;
+  let mut compactions = 0;
+
+  let edit = BetaCompact20260112Edit::new()
+      .trigger(BetaInputTokensTrigger::new(TRIGGER_THRESHOLD))
+      .pause_after_compaction(true);
+  let question = BetaMessageParam::user("Help me build a website");
+  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_beta(AnthropicBeta::Compact2026_01_12)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(&params).await?;
+
+  if response.stop_reason == Some(BetaStopReason::Compaction) {
+      compactions += 1;
+      params = params.add_message(response);
+
+      // Perkirakan total token yang digunakan; minta penyelesaian jika melebihi anggaran
+      if compactions * TRIGGER_THRESHOLD >= TOTAL_TOKEN_BUDGET {
+          params = params.add_message(BetaMessageParam::user(
+              "Please wrap up your current work and summarize the final state.",
+          ));
+      }
+  }
+  ```
 </CodeGroup>
 
 ## Bekerja dengan blok compaction
@@ -1700,6 +1789,24 @@ Anda harus mengirimkan kembali blok `compaction` ke API pada permintaan berikutn
   )
 
   puts next_response.content
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaCompact20260112Edit::new();
+  let question = BetaMessageParam::user("Help me build a website");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_beta(AnthropicBeta::Compact2026_01_12)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(&params).await?;
+
+  // Setelah menerima respons dengan blok compaction (pemadatan)
+  let params = params.add_message(response);
+
+  // Lanjutkan percakapan
+  let params = params.add_message(BetaMessageParam::user("Now add error handling"));
+  let response = client.beta().messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -2055,6 +2162,48 @@ Blok compaction di-stream secara berbeda dari blok teks. Anda menerima event `co
     end
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaCompact20260112Edit::new();
+  let question = BetaMessageParam::user("Help me build a website");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_beta(AnthropicBeta::Compact2026_01_12)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+
+  let call = client.beta().messages().create_stream(&params);
+  let mut stream = call.accumulate().await?;
+  while let Some(event) = stream.try_next().await? {
+      match event {
+          BetaMessageStreamEvent::ContentBlockStart(event) => match event.content_block {
+              BetaContentBlockStartEventContentBlock::Compaction(_) => {
+                  println!("Compaction started...")
+              }
+              BetaContentBlockStartEventContentBlock::Text(_) => {
+                  println!("Text response started...")
+              }
+              _ => {}
+          },
+          BetaMessageStreamEvent::ContentBlockDelta(event) => match event.delta {
+              BetaContentBlockDelta::Compaction(delta) => {
+                  let summary = delta.content.unwrap_or_default();
+                  println!("Compaction complete: {} chars", summary.chars().count());
+              }
+              BetaContentBlockDelta::Text(delta) => {
+                  print!("{}", delta.text);
+                  stdout().flush()?;
+              }
+              _ => {}
+          },
+          _ => {}
+      }
+  }
+
+  // Ambil pesan akhir yang telah diakumulasi
+  let message = stream.final_message().await?;
+  let params = params.add_message(message);
+  ```
 </CodeGroup>
 
 ### Caching prompt
@@ -2317,6 +2466,22 @@ Untuk memaksimalkan tingkat cache hit, tambahkan breakpoint `cache_control` di a
     }
   )
   puts response
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Cache prompt sistem secara terpisah
+  let system = BetaTextBlockParam::new("You are a helpful coding assistant...")
+      .cache_control(BetaCacheControl::ephemeral());
+
+  let edit = BetaCompact20260112Edit::new();
+  let question = BetaMessageParam::user("Help me build a website");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .system([system])
+      .add_beta(AnthropicBeta::Compact2026_01_12)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -2628,6 +2793,24 @@ Endpoint penghitungan token (`/v1/messages/count_tokens`) menerapkan blok `compa
   puts "Current tokens: #{count_response.input_tokens}"
   puts "Original tokens: #{count_response.context_management.original_input_tokens}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaCompact20260112Edit::new();
+  let params = MessageCountTokensParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .messages([BetaMessageParam::user("Help me build a website")])
+      .add_beta(AnthropicBeta::Compact2026_01_12)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit))
+      .build();
+  let count = client.beta().messages().count_tokens(params).await?;
+
+  println!("Current tokens: {}", count.input_tokens);
+  if let Some(context) = count.context_management {
+      println!("Original tokens: {}", context.original_input_tokens);
+  }
+  ```
 </CodeGroup>
 
 ## Contoh
@@ -2926,6 +3109,40 @@ Berikut adalah contoh lengkap percakapan yang berjalan lama dengan compaction:
   puts chat(client, messages, "Briefly, help me build a Python web scraper")
   puts chat(client, messages, "Briefly, add support for JavaScript-rendered pages")
   puts chat(client, messages, "Briefly, add rate limiting and error handling")
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  async fn chat(
+      client: &anthropic::Client,
+      messages: &mut Vec<BetaMessageParam>,
+      user_message: &str,
+  ) -> anthropic::Result<String> {
+      messages.push(BetaMessageParam::user(user_message));
+
+      let edit = BetaCompact20260112Edit::new().trigger(BetaInputTokensTrigger::new(100_000));
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages.clone(), 4096)
+          .add_beta(AnthropicBeta::Compact2026_01_12)
+          .context_management(BetaContextManagementConfig::new().add_edit(edit));
+      let response = client.beta().messages().create(params).await?;
+      let text = response.text();
+
+      // Tambahkan respons (blok compaction otomatis disertakan)
+      messages.push(response.into());
+      Ok(text)
+  }
+
+  // Jalankan percakapan panjang
+  let mut messages = Vec::new();
+  for prompt in [
+      "Briefly, help me build a Python web scraper",
+      "Briefly, add support for JavaScript-rendered pages",
+      "Briefly, add rate limiting and error handling",
+  ] {
+      println!("{}", chat(&client, &mut messages, prompt).await?);
+  }
+  // Terus panggil chat() selama percakapan membutuhkannya
   ```
 </CodeGroup>
 
@@ -3580,6 +3797,85 @@ Berikut adalah contoh yang menggunakan `pause_after_compaction` untuk mempertaha
   puts chat(client, messages, "Briefly, help me build a Python web scraper")
   puts chat(client, messages, "Briefly, add support for JavaScript-rendered pages")
   puts chat(client, messages, "Briefly, add rate limiting and error handling")
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  async fn chat(
+      client: &anthropic::Client,
+      messages: &mut Vec<BetaMessageParam>,
+      user_message: &str,
+  ) -> anthropic::Result<String> {
+      messages.push(BetaMessageParam::user(user_message));
+
+      let edit = BetaCompact20260112Edit::new()
+          .trigger(BetaInputTokensTrigger::new(100_000))
+          .pause_after_compaction(true);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages.clone(), 4096)
+          .add_beta(AnthropicBeta::Compact2026_01_12)
+          .context_management(BetaContextManagementConfig::new().add_edit(edit));
+      let mut response = client.beta().messages().create(&params).await?;
+
+      // Cari blok compaction, bukan alasan berhenti:
+      // stop_reason bernilai Refusal, bukan Compaction, jika ringkasan diblokir
+      let compaction_block = response.content.iter().find_map(|block| match block {
+          BetaContentBlock::Compaction(block) => Some(block.clone()),
+          _ => None,
+      });
+
+      if let Some(block) = compaction_block {
+          // Ganti riwayat hanya jika ringkasan berhasil dibuat
+          if block.content.is_some() {
+              // Pertahankan pertukaran sebelumnya + pesan pengguna saat ini (3 pesan)
+              // dengan menyertakannya setelah blok compaction, tanpa blok
+              // thinking; giliran asisten yang tidak memiliki konten akan dibuang
+              let preserved = messages.split_off(messages.len().saturating_sub(3));
+              *messages = vec![BetaMessageParam::assistant([BetaContentBlock::from(block)])];
+              messages.extend(preserved.into_iter().filter_map(without_thinking));
+          }
+
+          // Lanjutkan permintaan, dengan riwayat lengkap jika tidak ada ringkasan
+          let edit = BetaCompact20260112Edit::new();
+          let params = params
+              .messages(messages.clone())
+              .context_management(BetaContextManagementConfig::new().add_edit(edit));
+          response = client.beta().messages().create(params).await?;
+      }
+      let text = response.text();
+
+      // Tambahkan respons akhir
+      messages.push(response.into());
+      Ok(text)
+  }
+
+  fn without_thinking(mut message: BetaMessageParam) -> Option<BetaMessageParam> {
+      if let BetaMessageParam::Assistant(reply) = &mut message
+          && let BetaMessageContentParam::Blocks(blocks) = &mut reply.content
+      {
+          blocks.retain(|block| {
+              !matches!(
+                  block,
+                  BetaContentBlockParam::Thinking(_) | BetaContentBlockParam::RedactedThinking(_)
+              )
+          });
+          if blocks.is_empty() {
+              return None;
+          }
+      }
+      Some(message)
+  }
+
+  // Jalankan percakapan panjang
+  let mut messages = Vec::new();
+  for prompt in [
+      "Briefly, help me build a Python web scraper",
+      "Briefly, add support for JavaScript-rendered pages",
+      "Briefly, add rate limiting and error handling",
+  ] {
+      println!("{}", chat(&client, &mut messages, prompt).await?);
+  }
+  // Terus panggil chat() selama percakapan masih membutuhkannya
   ```
 </CodeGroup>
 

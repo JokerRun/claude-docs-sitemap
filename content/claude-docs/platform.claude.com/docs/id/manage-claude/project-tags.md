@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/project-tags
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 58d1487856ed7fa21fde4df2298ded18703f90893b13dbf96059f8326edba08a
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: d68ae883344e0247bee11561d5be8949a41be2584e6b33ed5fca0f943bff744d
 ---
 
 ---
@@ -160,6 +160,24 @@ Permintaan ini mencantumkan kunci tag aktif organisasi Anda, dimulai dari yang t
     puts "#{tag_key.key}: #{tag_key.id}"
   end
   ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  let client = anthropic::Client::from_env()?;
+
+  let params = ProjectTagKeyListParams::new();
+  let mut tag_keys = client
+      .beta()
+      .organization()
+      .apps()
+      .project_tag_keys()
+      .list(params)
+      .auto_pager();
+
+  while let Some(tag_key) = tag_keys.try_next().await? {
+      println!("{}: {}", tag_key.key, tag_key.id);
+  }
+  ```
 </CodeGroup>
 
 Respons berisi satu objek untuk setiap kunci tag:
@@ -306,6 +324,25 @@ Tambahkan nilai saat kunci tag hanya menerima nilai di daftarnya dan nilai Anda 
   )
 
   puts tag_value.value
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = ValueCreateParams::builder()
+      .project_tag_key_id("tkey_011CApj74oBi3YEPAowfXi4W")
+      .value("CC-4410")
+      .build();
+  let tag_value = client
+      .beta()
+      .organization()
+      .apps()
+      .project_tag_keys()
+      .values()
+      .create(params)
+      .await?;
+
+  println!("{}", tag_value.value);
   ```
 </CodeGroup>
 
@@ -471,6 +508,27 @@ Kirimkan nama kunci tag dan nilai dari setiap tag yang ingin Anda atur atau ubah
     puts "#{key}: #{value}"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = TagUpdateParams::builder()
+      .claude_project_id("claude_proj_01KGp4eZNug9ri4kE35RSppq")
+      .tags([("cost_code", "CC-4410"), ("team", "research")])
+      .build();
+  let project_tags = client
+      .beta()
+      .organization()
+      .apps()
+      .projects()
+      .tags()
+      .update(params)
+      .await?;
+
+  for (key, value) in project_tags.tags {
+      println!("{key}: {value}");
+  }
+  ```
 </CodeGroup>
 
 Respons berisi semua tag proyek setelah perubahan:
@@ -591,6 +649,23 @@ Untuk memeriksa perubahan atau melihat apa yang dimiliki proyek sebelum Anda men
   project_tags.tags.each do |key, value|
     puts "#{key}: #{value}"
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let project_tags = client
+      .beta()
+      .organization()
+      .apps()
+      .projects()
+      .tags()
+      .retrieve("claude_proj_01KGp4eZNug9ri4kE35RSppq")
+      .await?;
+
+  for (key, value) in project_tags.tags {
+      println!("{key}: {value}");
+  }
   ```
 </CodeGroup>
 
@@ -738,6 +813,27 @@ Untuk menghapus tag, atur kunci tag-nya ke `null`:
     puts "#{key}: #{value}"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = TagUpdateParams::builder()
+      .claude_project_id("claude_proj_01KGp4eZNug9ri4kE35RSppq")
+      .tags([("team", None)])
+      .build();
+  let project_tags = client
+      .beta()
+      .organization()
+      .apps()
+      .projects()
+      .tags()
+      .update(params)
+      .await?;
+
+  for (key, value) in project_tags.tags {
+      println!("{key}: {value}");
+  }
+  ```
 </CodeGroup>
 
 Respons memuat tag yang tersisa.
@@ -745,6 +841,8 @@ Respons memuat tag yang tersisa.
 ## Melihat penggunaan dan biaya berdasarkan tag proyek
 
 Untuk melihat totalnya, buka halaman [pengeluaran berdasarkan proyek atau tag](https://claude.ai/admin-settings/usage/projects) di bawah **Pengaturan organisasi** di claude.ai, lalu kelompokkan berdasarkan kunci tag Anda. Untuk mendapatkan penggunaan dan biaya berdasarkan tag proyek dari sistem Anda sendiri, lihat [Melaporkan penggunaan dan biaya berdasarkan proyek dan tag proyek](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags).
+
+Total di halaman pengeluaran mencakup tag pada chat dan sesi. Untuk menyertakannya dalam laporan Anda sendiri, lihat [Sertakan tag chat dan sesi dalam laporan](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags).
 
 ## Pertimbangan
 

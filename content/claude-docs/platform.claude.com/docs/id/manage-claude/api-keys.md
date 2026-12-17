@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/api-keys
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: c4b1a92bf9220084dd938da100fa67e4f2caca4afa2e78cb6b885c97dd5061c8
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: d607d65ca151ddb8a8ffbb2c70f7ada7423d9d224a5e631c20256af2e396e533
 ---
 
 ---
@@ -153,6 +153,13 @@ Contoh berikut menunjukkan cara setiap alat menerima kunci:
   client = Anthropic::Client.new # reads ANTHROPIC_API_KEY
   # Atau teruskan kunci yang Anda muat dari pengelola rahasia:
   # client = Anthropic::Client.new(api_key: key_from_your_secrets_manager)
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?; // reads ANTHROPIC_API_KEY
+
+  // Atau teruskan kunci yang Anda muat dari pengelola rahasia:
+  // let client = anthropic::Client::new(key_from_your_secrets_manager)?;
   ```
 </CodeGroup>
 
@@ -372,6 +379,27 @@ Contoh berikut mengatur header pada satu permintaan. Dengan SDK, Anda juga dapat
   end
 
   workspace_client = Anthropic::Client.new(middleware: [workspace_middleware])
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?; // reads ANTHROPIC_API_KEY
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+
+  // Wajib pada setiap permintaan Claude API untuk kunci yang cakupannya organisasi.
+  // Hilangkan header ini untuk kunci yang cakupannya satu workspace.
+  let message = client
+      .messages()
+      .create(params)
+      .header("anthropic-workspace-id", "wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
+      .await?;
+  println!("{:?}", message.content);
+
+  // Atau atur sekali untuk setiap permintaan dari klien ini:
+  let workspace_client = anthropic::ClientBuilder::from_env()
+      .default_header("anthropic-workspace-id", "wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
+      .build()?;
   ```
 </CodeGroup>
 

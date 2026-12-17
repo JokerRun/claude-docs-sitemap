@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: e4e89e3445feb69329681db711011ea911acda54eb24d8626fb1e6c79836196f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 3d7b8c9981eee7c39b1d51bfe6583c3466f080b596be9d13479e935caa946461
 ---
 
 ---
@@ -211,6 +211,22 @@ Permintaan ini berfungsi di Claude Sonnet 5.5 sebagaimana tertulis. Permintaan i
     puts block.text if block.is_a?(Anthropic::Models::TextBlock)
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user(
+      "Analyze the trade-offs between microservices and monolithic architectures",
+  );
+  let params = MessageCreateParams::new(Model::ClaudeSonnet5_5, [question], 4096)
+      .output_config(OutputConfig::new().effort(EffortLevel::Medium));
+  let response = client.messages().create(params).await?;
+
+  if let Some(stop_reason) = &response.stop_reason {
+      println!("Stop reason: {stop_reason}");
+  }
+  println!("{}", response.text());
+  ```
 </CodeGroup>
 
 ## Pemikiran berjalan secara default
@@ -352,6 +368,17 @@ Sebelum (Claude Sonnet 5):
     messages: [{ role: "user", content: "..." }]
   )
   ```
+
+  ```rust Rust
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet5)
+      .max_tokens(16_000)
+      .thinking(ThinkingConfigParam::disabled())
+      .output_config(OutputConfig::new().effort(EffortLevel::XHigh))
+      .messages([MessageParam::user("...")])
+      .build();
+  client.messages().create(params).await?;
+  ```
 </CodeGroup>
 
 Sesudah (Claude Sonnet 5.5):
@@ -459,6 +486,17 @@ Sesudah (Claude Sonnet 5.5):
     output_config: { effort: Anthropic::OutputConfig::Effort::HIGH },
     messages: [{ role: "user", content: "..." }]
   )
+  ```
+
+  ```rust Rust
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet5_5)
+      .max_tokens(16_000)
+      .thinking(ThinkingConfigParam::between_tools())
+      .output_config(OutputConfig::new().effort(EffortLevel::High))
+      .messages([MessageParam::user("...")])
+      .build();
+  client.messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -655,6 +693,17 @@ Sebelum (Claude Sonnet 5):
     messages: [{ role: "user", content: "What's the weather in Paris?" }]
   )
   ```
+
+  ```rust Rust
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet5)
+      .max_tokens(1024)
+      .tools(tools)
+      .tool_choice(ToolChoice::tool("get_weather"))
+      .messages([MessageParam::user("What's the weather in Paris?")])
+      .build();
+  client.messages().create(params).await?;
+  ```
 </CodeGroup>
 
 Sesudah (Claude Sonnet 5.5):
@@ -708,7 +757,7 @@ Sesudah (Claude Sonnet 5.5):
             description: The city and state, e.g. San Francisco, CA
         required: [location]
         additionalProperties: false
-      # penggunaan alat ketat (strict tool use): setiap panggilan cocok dengan input_schema alat
+      # strict tool use (penggunaan alat ketat): setiap panggilan cocok dengan input_schema alat
       strict: true
   tool_choice:
     type: auto
@@ -722,7 +771,7 @@ Sesudah (Claude Sonnet 5.5):
   client.messages.create(
       model="claude-sonnet-5-5",
       max_tokens=1024,
-      # penggunaan alat ketat (strict tool use): setiap panggilan sesuai dengan input_schema alat
+      # strict tool use (penggunaan alat ketat): setiap panggilan sesuai dengan input_schema alat
       tools=[{**tool, "strict": True} for tool in tools],
       tool_choice={"type": "auto"},
       messages=[
@@ -836,6 +885,19 @@ Sesudah (Claude Sonnet 5.5):
       { role: "user", content: "What's the weather in Paris? Use the get_weather tool." }
     ]
   )
+  ```
+
+  ```rust Rust
+  let question = MessageParam::user("What's the weather in Paris? Use the get_weather tool.");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet5_5)
+      .max_tokens(1024)
+      // strict tool use (penggunaan alat ketat): setiap panggilan cocok dengan input_schema milik alat
+      .tools(tools.map(|tool| tool.strict(true)))
+      .tool_choice(ToolChoice::auto())
+      .messages([question])
+      .build();
+  client.messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -1034,6 +1096,16 @@ Sebelum (Claude Sonnet 4.6):
     ]
   )
   ```
+
+  ```rust Rust
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet4_6)
+      .max_tokens(16_000)
+      .thinking(ThinkingConfigParam::enabled(10_000))
+      .messages([MessageParam::user("...")])
+      .build();
+  client.messages().create(params).await?;
+  ```
 </CodeGroup>
 
 Sesudah (Claude Sonnet 5.5):
@@ -1174,6 +1246,17 @@ Sesudah (Claude Sonnet 5.5):
       { role: "user", content: "..." }
     ]
   )
+  ```
+
+  ```rust Rust
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet5_5)
+      .max_tokens(16_000)
+      .thinking(ThinkingConfigParam::adaptive())
+      .output_config(OutputConfig::new().effort(EffortLevel::High)) // or Max, XHigh, Medium, Low
+      .messages([MessageParam::user("...")])
+      .build();
+  client.messages().create(params).await?;
   ```
 </CodeGroup>
 

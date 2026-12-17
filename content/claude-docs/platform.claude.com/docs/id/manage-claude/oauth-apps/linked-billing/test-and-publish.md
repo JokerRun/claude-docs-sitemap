@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/test-and-publish
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 1530e620629636d6edff149b82ea5a8d8dee84371c7e0f1c136694bc407b1b08
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 9a1e0be03761377f2e6260abb12e56f297236bcb900040d224878366f5d84f48
 ---
 
 ---
@@ -116,6 +116,10 @@ Saat Anda memublikasikan, kotak dialog mungkin meminta Anda menerima [Linked Bil
 
   <Step title="Buktikan domain Anda">
     Jika kotak dialog menampilkan **Prove your domain**, tambahkan catatan TXT yang diberikannya di tempat Anda mengelola DNS domain Anda. Kemudian, klik **Check**. Ketika domain menunjukkan **Proven**, klik **Continue**.
+  </Step>
+
+  <Step title="Pilih apakah akan menyertakan konektor">
+    Jika kotak dialog menampilkan **Include your connectors**, lihat [Ajukan konektor bersama peninjauan aplikasi](https://platform.claude.com/docs/id/manage-claude/oauth-apps/sign-in-from-your-connector-test#include-connectors) sebelum Anda memilih konektor apa pun.
   </Step>
 
   <Step title="Ajukan aplikasi">

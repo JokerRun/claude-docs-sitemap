@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/overview
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 513c1c570458f69b95d9c4c1fdb376e756fbcee77799b237258c6731b1757215
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: d7699d9d8c891c40fe793a46fb664e3847cd1a349ceee87734df9176a5dc9d20
 ---
 
 ---
@@ -205,7 +205,7 @@ The Claude API is available in [many countries and regions](https://platform.cla
   </Card>
 
   <Card title="Client SDKs" icon="code" href="https://platform.claude.com/docs/en/cli-sdks-libraries/overview">
-    Python, TypeScript, C#, Go, Java, PHP, and Ruby
+    Python, TypeScript, C#, Go, Java, PHP, Ruby, and Rust (in beta)
   </Card>
 
   <Card title="Rate limits" icon="gauge" href="https://platform.claude.com/docs/en/api/rate-limits">

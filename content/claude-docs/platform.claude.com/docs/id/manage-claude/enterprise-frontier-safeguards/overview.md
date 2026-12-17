@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 5488a8b4c14472c7dfb5e5b82d17c8870ee4cbabf75ebb552cdca302e665ba0d
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: c00b7ecaf6ca991d8c1c6dd378d2e3878d9c9faa0a3d0dff8fa9e6bcac2b1662
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Zero Data Retention (ZDR) bagi organisasi yang memenuhi syarat yang
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan Internal use only, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms), dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 Enterprise Frontier Safeguards (EFS) adalah [Zero Data Retention (ZDR)](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention) bagi organisasi yang memenuhi syarat yang menggunakan [model Claude yang paling mumpuni](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), seperti Claude Fable 5.1. Anthropic tidak menyimpan prompt dan respons Anda. Data keselamatan tersegel ditulis ke penyimpanan milik Anda. EFS memerlukan bucket Anda sendiri. Workspace yang menggunakan [penyimpanan yang dikelola Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary) tidak menggunakan EFS, karena Anthropic menyimpan salinan terenkripsi dari prompt dan respons workspace tersebut.
@@ -55,7 +55,7 @@ Gunakan EFS saat Anda menginginkan model Claude yang paling mumpuni, tetapi perl
 
 Anthropic tidak mengenakan biaya untuk EFS, dan EFS tidak mengubah perilaku model, harga API, atau batas laju. Penyedia cloud Anda menagih Anda untuk penyimpanan tersebut seperti biasa, termasuk operasi baca, operasi tulis, dan data egress.
 
-EFS mencakup permintaan ke Messages API dalam workspace yang dikonfigurasi untuk EFS, apa pun modelnya. EFS tidak mencakup data yang disimpan oleh fitur Claude Platform untuk penggunaannya sendiri, bahkan dalam permintaan Messages API, seperti container eksekusi kode, unggahan Files API, hasil Batch API, dan sesi Claude Managed Agents. Lihat [Data dan retensi](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#data-and-retention) di FAQ.
+EFS mencakup permintaan ke Messages API dalam workspace yang dikonfigurasi untuk EFS, apa pun modelnya. EFS tidak mencakup data yang disimpan oleh fitur Claude Platform untuk penggunaannya sendiri, bahkan dalam permintaan Messages API. Contohnya adalah container eksekusi kode, unggahan Files API, hasil Batch API, dan sesi Claude Managed Agents. Lihat [Data dan retensi](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#data-and-retention) di FAQ.
 
 <Warning>
   EFS bukan merupakan [layanan yang memenuhi syarat HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness) dan tidak tercakup dalam Business Associate Agreement (BAA) Anda. Jangan mengirimkan informasi kesehatan yang dilindungi (PHI) ke workspace yang menggunakan EFS.
@@ -69,8 +69,8 @@ Di Claude Platform, menerima ketentuan memberikan akses ke EFS hanya kepada orga
 
 Untuk mendapatkan EFS, ikuti langkah-langkah berikut:
 
-1. Jika halaman [Programs](https://platform.claude.com/settings/programs) di Claude Console sudah menampilkan **Enterprise Frontier Safeguards**, lanjutkan ke langkah 2. Jika tidak, hubungi tim akun Anthropic Anda untuk meminta akses. Jika Anda tidak memiliki tim akun, lengkapi [formulir permintaan Enterprise Frontier Safeguards](https://claude.com/form/enterprise-frontier-safeguards).
-2. Setelah Anthropic mengonfirmasi bahwa organisasi Anda memenuhi syarat, seorang Admin organisasi menerima ketentuan dari halaman [Programs](https://platform.claude.com/settings/programs) di Claude Console.
+1. Jika halaman [Program](https://platform.claude.com/settings/programs) di Claude Console sudah menampilkan **Enterprise Frontier Safeguards**, lanjutkan ke langkah 2. Jika tidak, hubungi tim akun Anthropic Anda untuk meminta akses. Jika Anda tidak memiliki tim akun, lengkapi [formulir permintaan Enterprise Frontier Safeguards](https://claude.com/form/enterprise-frontier-safeguards).
+2. Setelah Anthropic mengonfirmasi bahwa organisasi Anda memenuhi syarat, seorang Admin organisasi menerima ketentuan dari halaman [Program](https://platform.claude.com/settings/programs) di Claude Console.
 3. Untuk menyiapkan EFS, ikuti [panduan penyiapan EFS untuk platform Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console).
 
 Di Amazon Bedrock, Anda mendapatkan akses melalui AWS. Lihat [Enterprise Frontier Safeguards di Amazon Bedrock](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock).
@@ -79,11 +79,11 @@ Di Amazon Bedrock, Anda mendapatkan akses melalui AWS. Lihat [Enterprise Frontie
 
 Setelah EFS mulai berlaku untuk sebuah workspace, EFS berlaku untuk setiap permintaan ke setiap model dalam workspace tersebut, termasuk model yang tidak memerlukan retensi data.
 
-Untuk menggunakan EFS hanya bagi sebagian lalu lintas, gunakan workspace yang terpisah. [Kunci API](https://platform.claude.com/docs/id/manage-claude/workspaces#api-keys-and-resource-scoping) atau ID workspace yang Anda kirim menentukan kartu mana yang digunakan oleh sebuah permintaan. Workspace baru membiarkan workspace Anda yang sudah ada beserta kunci API-nya tetap seperti semula.
+Untuk menggunakan EFS hanya bagi sebagian lalu lintas, gunakan workspace yang terpisah. [Kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/workspaces#api-keys-and-resource-scoping) atau ID workspace yang Anda kirim menentukan workspace mana yang digunakan oleh sebuah permintaan. Workspace baru membiarkan workspace Anda yang sudah ada beserta kunci API pengembangnya tetap seperti semula.
 
 ## Enterprise Data Controls
 
-Di Claude Platform, menerima [ketentuan EFS dan Enterprise Data Controls](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#get-access) memberi Anda keduanya. Dengan Enterprise Data Controls, Anda dapat [menggunakan kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys) atau [menonaktifkan Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) pada penyimpanan yang dikelola Anthropic. Dengan salah satunya, [Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) aktif untuk organisasi Anda.
+Di Claude Platform, menerima [ketentuan EFS dan Enterprise Data Controls](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#get-access) memberi Anda keduanya. Dengan Enterprise Data Controls, Anda dapat [menggunakan kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys) atau [menonaktifkan Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) pada penyimpanan yang dikelola Anthropic. Masing-masing dapat mengaktifkan [Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency).
 
 ## Lihat juga
 

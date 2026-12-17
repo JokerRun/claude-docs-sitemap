@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/sandbox-admin-config
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 1073fe30a0024640895f72fcd790511e9f6fe2d1d521374654858b21e35215b0
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: e459b2a35b866eab9a9c3d91e7bf2b0b400cb2b1a835423466d60747216ed17a
 ---
 
 ---
@@ -93,7 +93,7 @@ The following table shows what each key in the example policy does once you depl
 | [`allowUnsandboxedCommands`](https://code.claude.com/docs/en/settings-reference#sandbox-allowunsandboxedcommands) | Claude Code ignores Claude's requests to [run a command unsandboxed](https://code.claude.com/docs/en/sandbox-setup.md#the-unsandboxed-retry-escape-hatch) |
 | [`autoAllowBashIfSandboxed`](https://code.claude.com/docs/en/settings-reference#sandbox-autoallowbashifsandboxed) | Sandboxed commands follow permission rules and the permission mode. Set the key to `true` to turn on [auto-allow](https://code.claude.com/docs/en/sandbox-setup.md#auto-allow-mode), which approves most sandboxed Bash commands with no prompt. |
 | [`network.allowManagedDomainsOnly`](https://code.claude.com/docs/en/settings-reference#sandbox-network-allowmanageddomainsonly), [`network.allowedDomains`](https://code.claude.com/docs/en/settings-reference#sandbox-network-alloweddomains) | The [sandbox network proxy](https://code.claude.com/docs/en/sandbox-reference.md#sandbox-network-proxy) refuses hosts you haven't allowed in managed settings, including [hosts Claude names for a command in auto mode](https://code.claude.com/docs/en/sandbox-reference.md#per-command-allowed-domains-in-auto-mode) |
-| [`credentials`](https://code.claude.com/docs/en/settings-reference#sandbox-credentials) | The sandbox hides the contents of the listed files, and Claude Code removes the listed variables from the environment it starts sandboxed commands with. If you deny `~/.ssh`, [git over SSH can fail](https://code.claude.com/docs/en/sandbox-troubleshooting.md#git-over-ssh-fails) in sandboxed commands. |
+| [`credentials`](https://code.claude.com/docs/en/settings-reference#sandbox-credentials) | The sandbox blocks reads of the listed paths, and Claude Code removes the listed variables from the environment it starts sandboxed commands with. If you deny `~/.ssh`, [git over SSH can fail](https://code.claude.com/docs/en/sandbox-troubleshooting.md#git-over-ssh-fails) in sandboxed commands. |
 | The other keys set to `false` | [Settings that loosen sandboxing](#keep-developers-from-widening-the-policy) stay off |
 
 If you remove the `failIfUnavailable` key from the example, Claude Code runs Bash commands unsandboxed when sandboxing fails its startup check.

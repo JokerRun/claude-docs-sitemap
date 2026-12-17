@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 93136fb636265da6863fa67e01481520d9f20dcca161bd3c0895e9a4dac6638f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: f2ea64019bfca2f223cc81cdc786a3a97bef767adc784e3802de075c132b9afc
 ---
 
 ---
@@ -202,6 +202,18 @@ Jika Anthropic telah [membatasi organisasi Anda untuk hanya menagih pelanggan](h
   )
 
   puts(profile.id)
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let details = UserProfileExternalUserDetailsParams::new().reference_id("cust_2abc3def");
+  let params = UserProfileCreateParams::new()
+      .name("Example Customer Inc.")
+      .external_user_details(details);
+  let profile = client.user_profiles().create(params).await?;
+
+  println!("{}", profile.id);
   ```
 </CodeGroup>
 
@@ -616,6 +628,69 @@ Tidak ada SDK yang mencakup `auth.claude.com`, jadi contoh untuk langkah-langkah
     { approval_url: "https://auth.claude.com/oauth/authorize?#{query}", state:, code_verifier: }
   end
   ```
+
+  ```rust Rust
+  // cargo add reqwest --features json
+  use std::{env, time::Duration};
+
+  use anyhow::{Context, Result, bail};
+  use base64::prelude::*;
+  use reqwest::Url;
+  use serde_json::{Value, json};
+  use sha2::{Digest, Sha256};
+  use tokio::fs;
+
+  const CLIENT_ID: &str = "clid_01ABcDeFgHiJkLmNoPqRsTuV";
+
+  struct AuthorizationRequest {
+      approval_url: Url,
+      state: String,
+      code_verifier: String,
+  }
+
+  async fn push_authorization_request(user_profile_id: &str) -> Result<AuthorizationRequest> {
+      let state = BASE64_URL_SAFE_NO_PAD.encode(rand::random::<[u8; 32]>());
+      let code_verifier = BASE64_URL_SAFE_NO_PAD.encode(rand::random::<[u8; 64]>());
+      let assertion = fs::read_to_string(env::var("CLIENT_ASSERTION_FILE")?).await?;
+
+      let request = json!({
+          "response_type": "code",
+          "client_id": CLIENT_ID,
+          "redirect_uri": "https://app.example.com/claude/billing/callback",
+          "scope": "billing:attribution",
+          "connection_type": "organization_shared",
+          "connection_auth_target": "platform",
+          "user_profile_id": user_profile_id,
+          "state": state,
+          "code_challenge": BASE64_URL_SAFE_NO_PAD.encode(Sha256::digest(&code_verifier)),
+          "code_challenge_method": "S256",
+          "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+          "client_assertion": assertion.trim(),
+      });
+      let http = reqwest::Client::builder()
+          .redirect(reqwest::redirect::Policy::none())
+          .build()?;
+      let response = http
+          .post("https://auth.claude.com/v1/oauth/par")
+          .json(&request)
+          .timeout(Duration::from_secs(10))
+          .send()
+          .await?;
+      let status = response.status();
+      if !status.is_success() {
+          bail!("Request failed: {status} {}", response.text().await?);
+      }
+
+      let body: Value = response.json().await?;
+      let request_uri = body["request_uri"].as_str().context("no request_uri")?;
+      let query = [("client_id", CLIENT_ID), ("request_uri", request_uri)];
+      Ok(AuthorizationRequest {
+          approval_url: Url::parse_with_params("https://auth.claude.com/oauth/authorize", query)?,
+          state,
+          code_verifier,
+      })
+  }
+  ```
 </CodeGroup>
 
 Pushed authorization request membawa client ID dan client assertion Anda, ID profil pengguna pelanggan, dan scope. Permintaan ini juga membawa redirect URI terdaftar Anda, `state`, dan code challenge yang dibuat dari verifier. `connection_type` dan `connection_auth_target` menandainya sebagai permintaan Linked billing. Untuk setiap field dan nilainya, lihat [Endpoint dan parameter OAuth](https://platform.claude.com/docs/id/manage-claude/oauth-apps/endpoints-and-parameters#authorization-requests).
@@ -973,6 +1048,59 @@ Contoh-contoh ini mengirim penukaran kode ke `auth.claude.com` melalui HTTP:
     JSON.parse(response.body) # connection_id and the tokens
   end
   ```
+
+  ```rust Rust
+  // cargo add reqwest --features json
+  use std::{collections::HashMap, env, time::Duration};
+
+  use anyhow::{Context, Result, bail};
+  use serde_json::{Value, json};
+  use subtle::ConstantTimeEq;
+  use tokio::fs;
+
+  async fn handle_callback(
+      params: &HashMap<String, String>,
+      state: &str,
+      code_verifier: &str,
+  ) -> Result<Value> {
+      let param = |name| params.get(name).with_context(|| format!("no {name}"));
+      if param("state")?.as_bytes().ct_ne(state.as_bytes()).into() {
+          bail!("state does not match");
+      }
+      if param("iss")? != "https://identity.anthropic.com/users" {
+          bail!("iss does not match");
+      }
+      if let Some(error) = params.get("error") {
+          bail!("{error}");
+      }
+
+      let assertion = fs::read_to_string(env::var("CLIENT_ASSERTION_FILE")?).await?;
+
+      let request = json!({
+          "grant_type": "authorization_code",
+          "code": param("code")?,
+          "code_verifier": code_verifier,
+          "redirect_uri": "https://app.example.com/claude/billing/callback",
+          "client_id": "clid_01ABcDeFgHiJkLmNoPqRsTuV",
+          "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+          "client_assertion": assertion.trim(),
+      });
+      let http = reqwest::Client::builder()
+          .redirect(reqwest::redirect::Policy::none())
+          .build()?;
+      let response = http
+          .post("https://auth.claude.com/v1/oauth/token")
+          .json(&request)
+          .timeout(Duration::from_secs(10))
+          .send()
+          .await?;
+      let status = response.status();
+      if !status.is_success() {
+          bail!("Exchange failed: {status} {}", response.text().await?);
+      }
+      Ok(response.json().await?) // connection_id and the tokens
+  }
+  ```
 </CodeGroup>
 
 Respons berisi nilai-nilai berikut:
@@ -1190,6 +1318,26 @@ Periksa ID profil setiap permintaan. Pelanggan uji Anda membayar uang sungguhan 
     puts(block.text) if block.is_a?(Anthropic::Beta::BetaTextBlock)
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{BetaBillTo, BetaBillingPolicy, BetaMessageParam, MessageCreateParams},
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let question = BetaMessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .add_beta(AnthropicBeta::UserProfilesBilling2026_10_01)
+      .user_profile_id("uprof_01HV9Z")
+      .billing_policy(BetaBillingPolicy::new().bill_to(BetaBillTo::UserProfile));
+  let message = client.beta().messages().create(params).await?;
+  println!("{}", message.text());
+  ```
 </CodeGroup>
 
 Claude API menagih pelanggan atau menolak permintaan. Claude API tidak pernah menagih Anda sebagai gantinya. Pada `/v1/messages`, permintaan yang ditolak membawa kodenya di `error.details.error_code`. Penolakan dapat memiliki penyebab berikut:
@@ -1361,6 +1509,18 @@ Tanpa `billing_policy`, beta header bersifat opsional:
   message.content.each do |block|
     puts(block.text) if block.is_a?(Anthropic::Models::TextBlock)
   end
+  ```
+
+  ```rust Rust
+  use anthropic::types::messages::{MessageCreateParams, MessageParam, Model};
+
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .user_profile_id("uprof_01HV9Z");
+  let message = client.messages().create(params).await?;
+  println!("{}", message.text());
   ```
 </CodeGroup>
 
@@ -1545,6 +1705,26 @@ Dengan `bill_to` diatur ke `"self"`, permintaan memerlukan beta header:
   message.content.each do |block|
     puts(block.text) if block.is_a?(Anthropic::Beta::BetaTextBlock)
   end
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{BetaBillTo, BetaBillingPolicy, BetaMessageParam, MessageCreateParams},
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let question = BetaMessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .add_beta(AnthropicBeta::UserProfilesBilling2026_10_01)
+      .user_profile_id("uprof_01HV9Z")
+      .billing_policy(BetaBillingPolicy::new().bill_to(BetaBillTo::Self_));
+  let message = client.beta().messages().create(params).await?;
+  println!("{}", message.text());
   ```
 </CodeGroup>
 

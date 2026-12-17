@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-errors
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 1058f07c9e9265e44eab9081eeda388060988c88a94e27165046c736f59b797e
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 6f300fa07625708bb0db4ce38b9473c96ac5e7777f5ceb84837f5092fdb26020
 ---
 
 ---
@@ -755,17 +755,23 @@ Captured content is temporarily unavailable. Try again shortly.
 The local-sessions index cannot currently evaluate retention overrides for this page. Try again later.
 ```
 
-**Penyebab:** [Endpoint sesi lokal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-local-sessions) mengembalikan 503 dengan salah satu body berikut. Ketiganya memiliki tipe `overloaded_error` yang sama. Karena itu, ini adalah salah satu dari sedikit error di halaman ini yang mengharuskan Anda membaca teks pesan, bukan `error.type`, untuk membedakan kondisinya:
+```text wrap
+The tags of one or more sessions can't be read right now. Try again after the number of seconds in the `Retry-After` header.
+```
+
+**Penyebab:** [Endpoint sesi lokal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-local-sessions) mengembalikan 503 dengan salah satu body berikut. Keempatnya memiliki tipe `overloaded_error` yang sama. Karena itu, ini adalah salah satu dari sedikit error di halaman ini yang mengharuskan Anda membaca teks pesan, bukan `error.type`, untuk membedakan kondisinya:
 
 * Body `index is temporarily unavailable` berarti daftar sesi tidak tersedia untuk sementara karena beban atau kondisi backend. Kondisi ini bersifat sementara.
 * Body `Captured content` berarti konten transkrip sebuah sesi tidak dapat dikembalikan saat ini. Kondisi ini biasanya juga bersifat sementara. Di organisasi yang menggunakan [“customer-managed encryption keys” (kunci enkripsi yang dikelola pelanggan)](https://platform.claude.com/docs/id/manage-claude/cmek), endpoint messages juga mengembalikan body ini untuk setiap halaman yang berisi konten yang tidak dapat didekripsi oleh kunci yang dikelola pelanggan milik Anda. Misalnya, Anda telah menonaktifkan, mencabut, atau menghancurkan kunci tersebut, atau kunci tersebut tidak dapat dijangkau. Dalam kasus ini, error akan terus muncul selama kunci tidak dapat digunakan. Teks pesannya sama dalam kedua kasus, sehingga satu-satunya tanda bahwa kunci adalah penyebabnya adalah error yang terus berulang untuk organisasi tersebut. Kunci yang tidak dapat digunakan tidak pernah dilaporkan sebagai `not_captured`.
 * Body `retention overrides` berarti pengaturan “retention” (retensi) atau penanganan data yang berlaku untuk satu atau beberapa sesi dalam rentang yang diminta belum dapat dievaluasi. Pada endpoint pengambilan dan messages, body ini berbunyi `for this session`, bukan `for this page`. Kondisi ini bergantung pada data dan pengaturan organisasi yang menjalankan sesi, bukan pada beban, dan dapat berlangsung dalam waktu yang lama.
+* Body `tags of one or more sessions` berarti API tidak dapat membaca [tag sesi](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#tags-on-a-local-session).
 
 **Perbaikan:** Tangani setiap body sebagai berikut:
 
 * Untuk kedua body `Try again shortly.`, coba lagi dengan “exponential backoff” (backoff eksponensial) dan jangan majukan kursor `page` Anda, karena permintaan yang gagal tidak mengembalikan data apa pun.
 * Jika body `Captured content` terus berulang pada endpoint messages untuk organisasi yang menggunakan kunci yang dikelola pelanggan, anggap kondisi ini persisten. Hentikan penelusuran transkrip organisasi tersebut dan periksa status kunci di “key management service” (layanan manajemen kunci) Anda. Transkrip di organisasi tertaut lainnya, serta metadata sesi di semua organisasi, tidak terpengaruh. Jika Anda mencoba lagi pada proses berikutnya, mulai ulang penelusuran setiap sesi tanpa `page`, karena kursor halaman messages kedaluwarsa 24 jam setelah halaman pertama penelusuran.
 * Untuk body `Try again later.`, jangan biarkan penelusuran tetap terbuka sambil menunggu kondisi ini pulih. Pada endpoint daftar, coba lagi nanti dengan memulai ulang tanpa parameter `page` (token halaman daftar yang berusia lebih dari 24 jam masih diterima, tetapi dievaluasi ulang terhadap batas retensi saat ini, sehingga penelusuran yang ditunda dapat melewatkan sesi), atau persempit jendela `created_at` hingga permintaan berhasil, lalu ekspor rentang yang terlewat secara terpisah pada proses berikutnya. Pada endpoint pengambilan dan messages, lewati ID sesi tersebut, lanjutkan sisa ekspor Anda, dan coba lagi sesi tersebut pada proses berikutnya. Kursor halaman messages kedaluwarsa 24 jam setelah halaman pertama penelusuran, jadi mulai ulang penelusuran sesi tersebut tanpa `page` saat Anda kembali ke sesi itu.
+* Untuk body `tags of one or more sessions`, coba lagi dengan exponential backoff, dengan menunggu setidaknya sejumlah detik yang tertera di header `retry-after`. Jangan majukan kursor `page` Anda.
 
 Jika salah satu kondisi ini terus berulang di beberapa proses, hubungi perwakilan Anthropic Anda dan sertakan header respons `request-id`. Untuk kasus kunci yang dikelola pelanggan, lakukan ini hanya jika error terus muncul saat kunci tersebut dapat digunakan.
 

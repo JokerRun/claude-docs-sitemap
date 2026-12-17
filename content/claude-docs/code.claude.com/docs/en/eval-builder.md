@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/eval-builder
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 6bdb93fa267b71de7cd5ba794bdd659abcf4505fca17bc192c591b1cd898eaf7
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: eebce2ea135dc167f6babd67859c2cbc51c84a34b37c24eae07e6da93ab9dac6
 ---
 
 ---
@@ -97,7 +97,7 @@ Noise       4.1 comments per review of a healthy PR, 0.3 of them important
 These lines show how well `/code-review` did:
 
 * **Recall**: how many of the known bugs `/code-review` caught. Each bug is one finding, and a pull request can have more than one. A bug counts as caught when more than half of its pull request's reviews give it a severity of important.
-* **Noise**: how many comments `/code-review` makes, on average, when it reviews a healthy pull request. Comments that you label as real bugs don't count.
+* **Noise**: how many comments `/code-review` makes, on average, when it reviews a healthy pull request. The count includes [nits and pre-existing bugs that a review can hide](https://code.claude.com/docs/en/code-review-local.md#show-nits-and-pre-existing-bugs). Comments that you label as real bugs don't count.
 
 > [!NOTE]
 >

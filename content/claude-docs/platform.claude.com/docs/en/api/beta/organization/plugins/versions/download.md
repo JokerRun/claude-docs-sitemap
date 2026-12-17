@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/versions/download
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: b393cf14b6b3edbebe5549e56a377b6cad7c2810f61d2da29982f16bbf818771
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 91b7636f742f658fb824fb4419834c7c24a53d80069893b5873ce3d6537a8c58
 ---
 
 ---
@@ -22,7 +22,7 @@ The response body is the archive (`Content-Type: application/zip`), sent as an
 attachment whose filename is derived from the Plugin's name; name saved files from
 the IDs in the request path, since that filename is not unique.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every read scope above (`read:plugins`, `read:org_audit`, and
 `read:compliance_org_data`) can download the files of plugins in members' personal

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-admin-api-key-scopes
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: d948cb6fcf571f4855417229e72979ec23abbcd7058513bf61f84d0538aade85
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 889c10ec5759eb60bc854dc4a4601e327a2b8090a029fe28bc74f275bb1fd8e9
 ---
 
 ---
@@ -66,7 +66,7 @@ The Connectors API is in beta. For what its read endpoints return, see [Read con
 Claude Tag is Claude working as a teammate in Slack. An Access bundle is a named set of access, such as connectors and repositories, that Claude can use in a Slack channel or workspace.
 
 * `read:claude_tag`: Read Claude Tag’s Slack settings and Access bundles.
-* `write:claude_tag`: Set up and remove channels, change settings, change Access bundles’ instructions, and attach and detach Access bundles.
+* `write:claude_tag`: Set up and remove channels; change settings; change Access bundles’ instructions, repositories, plugins, and credentials; and attach and detach Access bundles.
 
 For the endpoints these scopes cover, see [Claude Tag API](https://platform.claude.com/docs/en/manage-claude/claude-tag-api).
 

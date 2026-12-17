@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/accept-workload-authorization-grants
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 410843d93051d30a938c5ad8c4e345a87c1a70a3f96a5b0ece0edb1bd1c1cf73
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 9952a2d8d5585daf057770567cef145413ecb2d11fccef73b949d202b665452f
 ---
 
 ---
@@ -19,7 +19,7 @@ Grant tersebut adalah “JSON Web Token” (token web JSON), atau JWT, yang diki
 
 Pengguna deployment membuat agen serta memilih server MCP, scope, dan tenant (`aud_tenant`), jadi lakukan setiap pemeriksaan pada setiap permintaan:
 
-* Tanda tangannya adalah `RS256` atau `ES256` di bawah set kunci yang Anda percayai untuk `iss`.
+* Tanda tangannya adalah `RS256`, `ES256`, `ES384`, atau `ES512` di bawah set kunci yang Anda percayai untuk `iss`.
 * Header `typ` pada grant adalah `oauth-wag+jwt`, `aud` berisi URL issuer Anda, `exp` belum lewat, dan `jti` masih baru.
 * Klaim `iss` dan `agent_id` bersama-sama menyebutkan agen yang telah didaftarkan untuk Anda oleh operator deployment. Jangan berpatokan pada `sub`, yang dapat berubah, atau pada klaim yang digunakan bersama oleh beberapa agen.
 * Agen tersebut boleh menggunakan server MCP di `resource`.

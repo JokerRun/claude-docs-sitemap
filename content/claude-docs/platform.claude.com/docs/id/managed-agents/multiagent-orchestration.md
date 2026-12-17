@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 02242b2c24d11a506e86d9ce4a7cb604b7e60668f26549e5d2f19ce9e26cd02e
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 63d526c5df991e861ca606cd67e90c6765465408a6e87301dfe4594d544dddea
 ---
 
 ---
@@ -370,6 +370,22 @@ Saat [mendefinisikan agen Anda](https://platform.claude.com/docs/id/managed-agen
   )
   ```
 
+  ```rust Rust
+  let system = "You coordinate engineering work. Delegate code review to the reviewer agent \
+                and test writing to the test agent.";
+  let subagents = BetaManagedAgentsMultiagentSubagentsEnabledParams::new()
+      .add_predefined_agent(BetaManagedAgentsAgentParams::new(&reviewer_agent.id))
+      .add_predefined_agent(BetaManagedAgentsAgentParams::new(&test_writer_agent.id));
+  let params = AgentCreateParams::builder()
+      .name("Engineering Lead")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .system(system)
+      .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
+      .multiagent(BetaManagedAgentsMultiagent20261001Params::new().subagents(subagents))
+      .build();
+  let lead_agent = client.beta().agents().create(params).await?;
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "reviewer" {
     name   = "reviewer"
@@ -495,6 +511,14 @@ Buat sesi yang mereferensikan agen. Agen mendelegasikan ke agen-agen yang Anda c
     agent: lead_agent.id,
     environment_id: environment.id
   )
+  ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent(&lead_agent.id)
+      .environment_id(&environment.id)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
   ```
 </CodeGroup>
 
@@ -796,6 +820,30 @@ Buat researcher, yang mendeklarasikan server MCP GitHub, dan agen yang mendelega
   )
   ```
 
+  ```rust Rust
+  let github = BetaManagedAgentsUrlMcpServerParams::builder()
+      .name("github")
+      .url("https://api.githubcopilot.com/mcp/")
+      .build();
+  let params = AgentCreateParams::builder()
+      .name("researcher")
+      .model(BetaManagedAgentsModel::ClaudeHaiku5_5)
+      .add_mcp_server(github)
+      .add_tool(BetaManagedAgentsAgentToolParams::mcp_toolset("github"))
+      .build();
+  let research_agent = client.beta().agents().create(params).await?;
+
+  let subagents = BetaManagedAgentsMultiagentSubagentsEnabledParams::new()
+      .add_predefined_agent(BetaManagedAgentsAgentParams::new(&research_agent.id));
+  let params = AgentCreateParams::builder()
+      .name("lead")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
+      .multiagent(BetaManagedAgentsMultiagent20261001Params::new().subagents(subagents))
+      .build();
+  let lead_agent = client.beta().agents().create(params).await?;
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "researcher" {
     name  = "researcher"
@@ -923,6 +971,16 @@ Kemudian buat sesi dengan vault yang menyimpan kredensial GitHub:
     vault_ids: [vault.id]
   )
   puts session.id
+  ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent(&lead_agent.id)
+      .environment_id(&environment.id)
+      .add_vault_id(&vault.id)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+  println!("{}", session.id);
   ```
 </CodeGroup>
 
@@ -1159,6 +1217,25 @@ Contoh ini juga menonaktifkan pencarian web dan web fetch, karena peninjauan kon
     ],
     multiagent: {type: "multiagent_20261001", workflows: {type: "enabled"}}
   )
+  ```
+
+  ```rust Rust
+  let system = "You review contracts. When you're asked to review more than a few contracts, \
+                start a workflow run that reads them in parallel and combines the findings. \
+                Review one or two contracts yourself, without a run.";
+  let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+      .add_config(BetaManagedAgentsWebSearchToolConfigParams::new().enabled(false))
+      .add_config(BetaManagedAgentsWebFetchToolConfigParams::new().enabled(false));
+  let multiagent = BetaManagedAgentsMultiagent20261001Params::new()
+      .workflows(BetaManagedAgentsMultiagentWorkflowsParams::enabled());
+  let params = AgentCreateParams::builder()
+      .name("Contract Reviewer")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .system(system)
+      .add_tool(toolset)
+      .multiagent(multiagent)
+      .build();
+  let agent = client.beta().agents().create(params).await?;
   ```
 
   ```hcl Terraform
@@ -1404,6 +1481,20 @@ Pengaturan `advisor` (csharp, go: `Advisor`) yang aktif di blok `multiagent` (cs
     }
   )
   puts agent.id
+  ```
+
+  ```rust Rust
+  let system = "You implement backend features end to end. \
+                Consult the advisor before major backend design decisions.";
+  let advisor = BetaManagedAgentsMultiagentAdvisorParams::enabled("claude-opus-5-5");
+  let params = AgentCreateParams::builder()
+      .name("Backend engineer")
+      .model(BetaManagedAgentsModel::ClaudeSonnet5)
+      .system(system)
+      .multiagent(BetaManagedAgentsMultiagent20261001Params::new().advisor(advisor))
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+  println!("{}", agent.id);
   ```
 
   ```hcl Terraform

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/budgets
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 77fb7c0e49ec2c1960d6713fb3a43cedf8e9663d8d081f5ec9cd092c1d83c8e8
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 9f32724faf6bbb647c12eb6296e41de9711681ee2f95a7d1d0d8b156e2e573e2
 ---
 
 ---
@@ -167,6 +167,22 @@ Berikan field opsional `budget` (csharp, go: `Budget`) saat Anda membuat sesi:
   )
   puts "#{session.id} #{session.budget.max_list_cost.amount}" # sesn_01... 125
   ```
+
+  ```rust Rust
+  let max_list_cost = BetaMonetaryAmount::builder()
+      .amount("125")
+      .currency(BetaCurrency::Usd)
+      .build();
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .budget(BetaManagedAgentsBudget::limit(max_list_cost))
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+  if let Some(BetaManagedAgentsBudget::Limit(budget)) = &session.budget {
+      println!("{} {}", session.id, budget.max_list_cost.amount); // sesn_01... 125
+  }
+  ```
 </CodeGroup>
 
 Objek `budget` (csharp, go: `Budget`) memiliki dua field:
@@ -330,11 +346,24 @@ Perbarui sesi dengan `max_list_cost` (java, php: `maxListCost`; csharp, go: `Max
   )
   puts updated_session.budget.max_list_cost.amount # 500
   ```
+
+  ```rust Rust
+  let max_list_cost = BetaMonetaryAmount::builder()
+      .amount("500")
+      .currency(BetaCurrency::Usd)
+      .build();
+  let params = SessionUpdateParams::new(&session.id)
+      .budget(BetaManagedAgentsBudget::limit(max_list_cost));
+  let updated_session = client.beta().sessions().update(params).await?;
+  if let Some(BetaManagedAgentsBudget::Limit(budget)) = &updated_session.budget {
+      println!("{}", budget.max_list_cost.amount); // 500
+  }
+  ```
 </CodeGroup>
 
 ### Menghapus anggaran
 
-Berikan `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`) untuk menghapus batas sepenuhnya. Pekerjaan yang dijeda oleh anggaran dilanjutkan, dan event `session.updated` yang dihasilkan membawa `budget` (csharp, go: `Budget`) yang diatur ke `null`.
+Berikan `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`; rust: `.budget(Nullable::Null)`) untuk menghapus batas sepenuhnya. Pekerjaan yang dijeda oleh anggaran dilanjutkan, dan event `session.updated` yang dihasilkan membawa `budget` (csharp, go: `Budget`) yang diatur ke `null`.
 
 <CodeGroup>
   ```bash cURL
@@ -399,6 +428,12 @@ Berikan `"budget": null` (python: `budget=None`; typescript: `budget: null`; rub
   unbudgeted_session = client.beta.sessions.update(session.id, budget: nil)
   p unbudgeted_session.budget # nil
   ```
+
+  ```rust Rust
+  let params = SessionUpdateParams::new(&session.id).budget(Nullable::Null);
+  let unbudgeted_session = client.beta().sessions().update(params).await?;
+  println!("{:?}", unbudgeted_session.budget); // None
+  ```
 </CodeGroup>
 
 <Warning>
@@ -432,7 +467,7 @@ Permintaan yang tertunda lebih diutamakan daripada batas: sesi dengan satu threa
 }
 ```
 
-Batas disalin ke setiap sesi yang dimulai oleh deployment, sehingga batas tersebut membatasi setiap eksekusi secara terpisah, bukan pengeluaran kumulatif deployment. Mengubah anggaran deployment berlaku untuk sesi yang dimulai deployment setelahnya, bukan untuk sesi yang sudah berjalan. Tidak seperti sesi, anggaran deployment dapat dihapus dengan `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`) dan ditetapkan lagi nanti. Lihat [Menetapkan anggaran untuk setiap eksekusi](https://platform.claude.com/docs/id/managed-agents/scheduled-deployments#set-a-budget-on-each-run).
+Batas disalin ke setiap sesi yang dimulai oleh deployment, sehingga batas tersebut membatasi setiap eksekusi secara terpisah, bukan pengeluaran kumulatif deployment. Mengubah anggaran deployment berlaku untuk sesi yang dimulai deployment setelahnya, bukan untuk sesi yang sudah berjalan. Tidak seperti sesi, anggaran deployment dapat dihapus dengan `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`; rust: `.budget(Nullable::Null)`) dan ditetapkan lagi nanti. Lihat [Menetapkan anggaran untuk setiap eksekusi](https://platform.claude.com/docs/id/managed-agents/scheduled-deployments#set-a-budget-on-each-run).
 
 ## Model tanpa harga daftar
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/async-tools-tutorial
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 29a70529654a550c85b2fa647ca2797e3e16451a95c9868b967252af9cd0df94
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 93949a901ce6eb3a4a061d0714c9a513eaf198a395f4dfec8c16d29910b7f766
 ---
 
 ---
@@ -297,6 +297,36 @@ Buat agen dengan satu [alat kustom](https://platform.claude.com/docs/id/managed-
   )
   puts agent.id
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
+      BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
+  };
+  use serde_json::json;
+
+  let client = anthropic::Client::from_env()?;
+
+  let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
+      "type": "object",
+      "properties": {
+          "branch": { "type": "string", "description": "Branch name" },
+      },
+      "required": ["branch"],
+  }))?;
+  let deploy = BetaManagedAgentsCustomToolParams::builder()
+      .name("deploy")
+      .description("Deploy a Git branch to staging")
+      .input_schema(schema)
+      .build();
+  let params = AgentCreateParams::builder()
+      .name("Release Agent")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_tool(deploy)
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+  println!("{}", agent.id);
+  ```
 </CodeGroup>
 
 Simpan ID agen, yang diawali dengan `agent_`.
@@ -456,6 +486,36 @@ Bagian pertama membuat klien dan mendefinisikan pengganti sementara untuk kode d
     raise ArgumentError, "branch is required" unless input.key?(:branch)
     "Deployed to staging."
   end
+  ```
+
+  ```rust Rust
+  use std::time::Duration;
+
+  use anthropic::{
+      Client,
+      types::beta::sessions::events::{
+          BetaManagedAgentsAgentCustomToolUseEvent,
+          BetaManagedAgentsAgentMessageContentBlock as Block, BetaManagedAgentsEventParams,
+          BetaManagedAgentsSessionStatusIdleEventStopReason as StopReason,
+          BetaManagedAgentsStreamSessionEvents as Event,
+          BetaManagedAgentsUserCustomToolResultEventParams, EventSendParams,
+      },
+  };
+  use serde_json::Value;
+
+  const SESSION_ID: &str = "sesn_...";
+
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = Client::from_env()?;
+      serve(&client).await
+  }
+
+  async fn run_deploy(input: &Value) -> anyhow::Result<&'static str> {
+      tokio::time::sleep(Duration::from_secs(2)).await;
+      anyhow::ensure!(input.get("branch").is_some(), "branch is required");
+      Ok("Deployed to staging.")
+  }
   ```
 </CodeGroup>
 
@@ -688,6 +748,36 @@ Selanjutnya, tambahkan kode yang mengirim pesan dan kode yang menjalankan alat. 
       }]
     )
   end
+  ```
+
+  ```rust Rust
+  async fn send(client: &Client, event: BetaManagedAgentsEventParams) -> anyhow::Result<()> {
+      let params = EventSendParams::builder()
+          .session_id(SESSION_ID)
+          .events([event])
+          .build();
+      client.beta().sessions().events().send(params).await?;
+      Ok(())
+  }
+
+  async fn send_message(client: &Client, text: &str) -> anyhow::Result<()> {
+      send(client, BetaManagedAgentsEventParams::user_message(text)).await
+  }
+
+  async fn deploy(
+      client: Client,
+      call: BetaManagedAgentsAgentCustomToolUseEvent,
+  ) -> anyhow::Result<()> {
+      let result = BetaManagedAgentsUserCustomToolResultEventParams::new(call.id);
+      // Kode Anda sendiri
+      let result = match run_deploy(&call.input).await {
+          Ok(text) => result.content(text),
+          Err(error) => result
+              .content(format!("Deploy failed: {error}"))
+              .is_error(true),
+      };
+      send(&client, result.into()).await
+  }
   ```
 </CodeGroup>
 
@@ -957,6 +1047,50 @@ Program tidak memeriksa [hasil izin](https://platform.claude.com/docs/id/managed
     end
   end
   deploys.each(&:join)
+  ```
+
+  ```rust Rust
+  async fn serve(client: &Client) -> anyhow::Result<()> {
+      // Buka stream terlebih dahulu, lalu kirim pesan pengguna
+      let events = client.beta().sessions().events();
+      let mut stream = events.stream(SESSION_ID).await?;
+      send_message(client, "Deploy main to staging.").await?;
+
+      let mut deploys = tokio::task::JoinSet::new();
+      while let Some(event) = stream.try_next().await? {
+          match event {
+              Event::AgentCustomToolUse(call) if call.name == "deploy" => {
+                  // Jalankan alat di latar belakang
+                  let deploy = deploy(client.clone(), call);
+                  deploys.spawn(async move {
+                      if let Err(error) = deploy.await {
+                          eprintln!("{error}");
+                      }
+                  });
+                  send_message(client, "While that runs, draft the release note.").await?;
+              }
+              Event::AgentMessage(message) => {
+                  for block in message.content {
+                      if let Block::Text(block) = block {
+                          println!("{}", block.text);
+                      }
+                  }
+              }
+              // Saat requires_action, ada panggilan yang menunggu Anda, jadi terus baca
+              Event::SessionStatusIdle(idle) => match idle.stop_reason {
+                  StopReason::RequiresAction(_) => {}
+                  reason => {
+                      println!("Session idle: {}", reason.kind());
+                      break;
+                  }
+              },
+              Event::SessionStatusTerminated(_) => break,
+              _ => {}
+          }
+      }
+      deploys.join_all().await;
+      Ok(())
+  }
   ```
 </CodeGroup>
 

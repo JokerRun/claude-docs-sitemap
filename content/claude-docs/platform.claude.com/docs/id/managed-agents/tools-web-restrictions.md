@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/tools-web-restrictions
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: b405e79b319957332c9a24d47f2a5588ebaa3fe9a92493acc72b62eefc850684
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: ed9a6db573d63e9a004f6d82aa67aba5edac8747c8a8061cb1a8ffefeb509da7
 ---
 
 ---
@@ -401,6 +401,42 @@ Contoh berikut membuat agen yang membatasi `web_search` ke dua situs dan memblok
       puts JSON.pretty_generate(tool.configs.map(&:to_h))
     end
   end
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsAgentTool, BetaManagedAgentsAgentToolset20260401Params,
+      BetaManagedAgentsModel, BetaManagedAgentsUserLocation,
+      BetaManagedAgentsWebFetchToolConfigParams, BetaManagedAgentsWebSearchToolConfigParams,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let location = BetaManagedAgentsUserLocation::new()
+      .country("US")
+      .timezone("America/Los_Angeles");
+  let web_search = BetaManagedAgentsWebSearchToolConfigParams::new()
+      .allowed_domains(["docs.example.com", "arxiv.org"])
+      .user_location(location);
+  let web_fetch = BetaManagedAgentsWebFetchToolConfigParams::new()
+      .blocked_domains(["ads.example.com"])
+      .max_content_tokens(50_000);
+  let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+      .add_config(web_search)
+      .add_config(web_fetch);
+
+  let params = AgentCreateParams::builder()
+      .name("Research Agent")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_tool(toolset)
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+
+  for tool in &agent.tools {
+      if let BetaManagedAgentsAgentTool::AgentToolset20260401(toolset) = tool {
+          println!("{}", serde_json::to_string_pretty(&toolset.configs)?);
+      }
+  }
   ```
 
   ```hcl Terraform

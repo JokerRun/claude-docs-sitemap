@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 0c957a7df6a8b3f27e40bd25a963a5d2177ab2f74396c60379e9b1b17712778e
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: d63ec8ebcb618432a0048dc7501ca6eb454382128ea645b4aada01b5ed56c14c
 ---
 
 ---
@@ -59,7 +59,7 @@ Pertama, [temukan versi terbaru](https://platform.claude.com/docs/id/api/beta/us
 
 <CodeGroup>
   <CodeGroupItem>
-    Contoh cURL di halaman ini mendapatkan token akses dari [masuk melalui CLI](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication). Workload mengirimkan [token federasi](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#authenticate-from-your-workload) miliknya sebagai gantinya, dan pemegang kunci mengirimkan kunci API pengembang di header `x-api-key`.
+    Contoh cURL di halaman ini mendapatkan token akses dari [masuk melalui CLI](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication). Workload, seperti server, mengirimkan [token federasi](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#authenticate-from-your-workload) miliknya di header `Authorization` sebagai gantinya.
 
     ```bash cURL
     curl "https://api.anthropic.com/v1/user_profiles/eligibility_lists?policy=efs_edc_20261119&limit=1" \
@@ -175,6 +175,19 @@ Pertama, [temukan versi terbaru](https://platform.claude.com/docs/id/api/beta/us
   page.data.each do |version|
     puts "#{version.id} #{version.file.size_bytes} #{version.file.sha256}"
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = EligibilityListListParams::new("efs_edc_20261119").limit(1);
+  let lists = client.beta().user_profiles().eligibility_lists();
+  let page = lists.list(params).await?;
+
+  for version in page.data {
+      let file = version.file;
+      println!("{} {} {}", version.id, file.size_bytes, file.sha256);
+  }
   ```
 </CodeGroup>
 
@@ -302,6 +315,15 @@ Kemudian, [unduh file versi tersebut](https://platform.claude.com/docs/id/api/be
 
   IO.copy_stream(file, "eligibility_list.csv")
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let lists = client.beta().user_profiles().eligibility_lists();
+  let file = lists.download("elst_011CZkZEw1jJdr7oATSiWoB2").await?;
+
+  file.save_to("eligibility_list.csv").await?;
+  ```
 </CodeGroup>
 
 Sebelum Anda menggunakan file, periksa bahwa ukuran dan hash SHA-256-nya cocok dengan `size_bytes` dan `sha256`. Jika salah satu nilai berbeda, unduh seluruh file lagi.
@@ -336,42 +358,55 @@ Untuk pelanggan akhir yang tidak cocok, [terapkan kriteria apa pun yang disetuju
 
 ## Pisahkan lalu lintas yang memenuhi syarat
 
-Untuk model yang dicakup oleh ketentuan Anda, kirimkan permintaan untuk pelanggan akhir yang memenuhi syarat melalui [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces) dengan ZDR. Kirimkan permintaan untuk pelanggan akhir yang tidak memenuhi syarat melalui workspace terpisah dengan [retensi 30 hari](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace).
+Untuk model yang dicakup oleh ketentuan Anda, bagi lalu lintas menjadi dua kelompok:
+
+* Kirimkan permintaan untuk **pelanggan akhir yang memenuhi syarat** melalui [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces) dengan ZDR.
+* Kirimkan permintaan untuk **pelanggan akhir yang tidak memenuhi syarat** melalui workspace terpisah dengan [retensi 30 hari](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace).
 
 Jika pelanggan akhir yang memenuhi syarat menyediakan Claude kepada pelanggan mereka sendiri, hanya penggunaan internal mereka yang dapat memperoleh ZDR. Kirimkan permintaan mereka yang lain melalui workspace dengan retensi 30 hari.
 
-Menyetujui ketentuan di Verification Portal akan mengaktifkan akses ke model-model ini dengan ZDR untuk workspace Anda. Saat akses aktif, akses tersebut mencakup setiap workspace tanpa retensi 30 hari di organisasi yang melayani pelanggan akhir Anda, termasuk Default Workspace. Jadi, siapkan workspace untuk pelanggan akhir yang tidak memenuhi syarat sebelum Anda mengirimkan permintaan mereka ke model-model ini.
-
-Workspace yang Anda buat untuk keperluan ini tidak menyalin pengaturan dari workspace Anda yang lain. Sebelum Anda mengirimkan permintaan melaluinya, periksa [pengaturan residensi data](https://platform.claude.com/docs/id/manage-claude/data-residency#workspace-level-restrictions) workspace tersebut jika Anda menggunakan inferensi khusus AS. Periksa juga [batas pengeluaran dan batas laju](https://platform.claude.com/docs/id/manage-claude/workspaces#setting-workspace-limits) workspace tersebut.
-
-Tempat Anda memisahkan kedua kelompok ini bergantung pada platform Anda:
+Cara Anda memisahkan kelompok-kelompok tersebut bergantung pada platform:
 
 * **Claude API, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed):** Gunakan workspace terpisah untuk setiap kelompok.
-* **Amazon Bedrock:** Tanyakan kepada tim akun Anda.
-* **Claude Models on Google Cloud (Google managed):** Tanyakan kepada tim akun Anda.
-* **Microsoft Foundry:** Tanyakan kepada tim akun Anda.
+* **Amazon Bedrock:** Gunakan akun AWS terpisah untuk setiap kelompok, dan kirimkan ID akun tersebut kepada tim akun Anda.
+* **Claude Models on Google Cloud (Google managed):** Gunakan proyek Google Cloud terpisah untuk setiap kelompok, dan kirimkan ID proyek tersebut kepada tim akun Anda.
+* **Microsoft Foundry:** Tanyakan kepada tim akun Anda cara memisahkan kedua kelompok tersebut.
 
-Di platform cloud mana pun, hubungi tim akun Anthropic Anda sebelum Anda menyetujui ketentuan, karena mereka mungkin perlu menyiapkan akses terlebih dahulu. Di Amazon Bedrock, Claude Models on Google Cloud (Google managed), dan Microsoft Foundry, menyetujui ketentuan saja tidak mengaktifkan akses dengan ZDR. Sebelum Anda memindahkan lalu lintas yang memenuhi syarat ke platform cloud mana pun, tunggu hingga tim akun Anthropic Anda mengonfirmasi bahwa akses dengan ZDR sudah aktif.
+Jika penggunaan Anda sendiri berada di organisasi yang sama dengan lalu lintas pelanggan akhir, kirimkan melalui workspace ketiga. Jika Anda berencana mengadopsi [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview), gunakan [organisasi terpisah](https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console#h_816b6c2559) untuk penggunaan Anda sendiri sebagai gantinya, sehingga Anda hanya memindahkan lalu lintas Anda satu kali. Rencanakan penyiapan organisasi tersebut bersama tim akun Anda sebelum Anda membuatnya, karena organisasi baru mungkin dimulai tanpa [Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope).
 
-Jika penggunaan Anda sendiri berada di organisasi yang sama dengan lalu lintas pelanggan akhir, kirimkan melalui workspace ketiga. Jika Anda berencana mengadopsi [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview), gunakan organisasi terpisah untuk penggunaan Anda sendiri sebagai gantinya. Dengan begitu, Anda hanya memindahkan lalu lintas Anda satu kali.
+Dengan [Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope), menyetujui ketentuan di Verification Portal akan mengaktifkan akses ke model-model ini dengan ZDR untuk workspace Anda. Di Amazon Bedrock, Claude Models on Google Cloud (Google managed), dan Microsoft Foundry, menyetujui ketentuan saja tidak mengaktifkan akses dengan ZDR.
 
-Untuk menyiapkan workspace, ikuti langkah-langkah berikut:
+<Warning>
+  Saat akses aktif, akses tersebut mencakup setiap workspace tanpa retensi 30 hari di organisasi yang melayani pelanggan akhir Anda, termasuk Default Workspace. Jadi, siapkan workspace untuk pelanggan akhir yang tidak memenuhi syarat sebelum Anda mengirimkan permintaan mereka ke model-model ini.
+</Warning>
+
+Di platform cloud mana pun, hubungi tim akun Anthropic Anda sebelum Anda menyetujui ketentuan, karena mereka mungkin perlu menyiapkan akses terlebih dahulu. Tunggu hingga mereka mengonfirmasi bahwa akses dengan ZDR sudah aktif sebelum Anda memindahkan lalu lintas yang memenuhi syarat ke platform tersebut.
+
+Langkah-langkah berikut menyiapkan workspace di Claude API, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed):
 
 <Steps>
   <Step title="Buat workspace">
-    Minta admin organisasi untuk [membuat workspace](https://platform.claude.com/docs/id/manage-claude/workspaces#create-a-workspace) untuk setiap kelompok lalu lintas. Jangan gunakan Default Workspace untuk kelompok mana pun, karena workspace tersebut selalu mengikuti pengaturan retensi data organisasi.
+    Minta admin organisasi untuk [membuat workspace](https://platform.claude.com/docs/id/manage-claude/workspaces#create-a-workspace) untuk setiap kelompok lalu lintas. Jangan gunakan Default Workspace untuk kelompok mana pun. Di Claude API, setiap pengguna yang peran organisasinya mengizinkan akses API dapat menggunakan Default Workspace.
+
+    Workspace baru tidak menyalin pengaturan dari workspace lain. Sebelum Anda menggunakannya, periksa [batas pengeluaran dan batas laju](https://platform.claude.com/docs/id/manage-claude/workspaces#setting-workspace-limits) workspace tersebut dan, jika Anda menggunakan inferensi khusus AS, [pengaturan residensi data](https://platform.claude.com/docs/id/manage-claude/data-residency#workspace-level-restrictions) workspace tersebut. Jika Anda menandatangani ketentuan ZDR di luar portal, tanyakan kepada tim akun Anda sebelum Anda mengirimkan lalu lintas melalui workspace baru.
   </Step>
 
   <Step title="Aktifkan retensi 30 hari">
-    Langkah ini hanya untuk organisasi dengan [pengaturan Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope). Di organisasi lain, workspace memiliki retensi data standar, dan menyetujui ketentuan tidak mengubah hal tersebut. Hubungi tim akun Anda untuk mendapatkan ZDR, lalu kembali ke langkah ini. Jika Anda tidak yakin mana yang berlaku bagi Anda, periksa pengaturan workspace baru di halaman [Data retention](https://platform.claude.com/data-controls/retention) di Claude Console.
+    <Warning>
+      Jika [Business Associate Agreement (BAA)](https://support.claude.com/en/articles/15455031) Anda mencakup “protected health information” (informasi kesehatan yang dilindungi), atau PHI, hanya saat Anda menggunakan ZDR, jangan kirim PHI melalui workspace dengan retensi 30 hari.
+    </Warning>
 
-    Minta admin organisasi untuk [mengaktifkan retensi 30 hari](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace) untuk workspace yang melayani pelanggan akhir yang tidak memenuhi syarat.
+    Langkah ini hanya untuk organisasi dengan Legacy ZDR. Jika Anda tidak memilikinya atau tidak yakin, lihat [Jika Anda tidak memiliki Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#without-legacy-zdr).
+
+    Minta admin organisasi untuk [mengaktifkan retensi 30 hari](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace) untuk workspace bagi pelanggan akhir yang tidak memenuhi syarat.
+
+    Untuk menggunakan PHI dengan model yang [mewajibkan retensi 30 hari](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), tanyakan kepada tim akun Anda tentang [organisasi yang siap HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness) yang terpisah. Jangan kirimkan PHI sampai mereka mengonfirmasi bahwa organisasi tersebut sudah siap.
   </Step>
 
-  <Step title="Siapkan workload Anda">
-    Di Claude API, berikan workload Anda kredensial untuk setiap workspace yang digunakannya untuk mengirim permintaan. Gunakan [token federasi akun layanan](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#service-accounts) atau [kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys#scope). Di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS, [setiap permintaan menyebutkan workspace-nya](https://platform.claude.com/docs/id/manage-claude/workspaces#access-on-cloud-platforms) sebagai gantinya.
+  <Step title="Siapkan workload">
+    Di Claude API, berikan workload Anda kredensial untuk setiap workspace yang digunakannya: [token federasi akun layanan](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#service-accounts) atau [kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys#scope). Di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS, [setiap permintaan menyebutkan workspace-nya](https://platform.claude.com/docs/id/manage-claude/workspaces#access-on-cloud-platforms) sebagai gantinya.
 
-    Jika sebuah workload melayani lebih dari satu kelompok, minta workload tersebut memilih workspace untuk setiap permintaan berdasarkan hasil kelayakan Anda. Workload yang pindah ke workspace baru tidak dapat menjangkau beberapa sumber daya dari workspace lamanya, jadi periksa [sumber daya mana yang dicakup dalam workspace](https://platform.claude.com/docs/id/manage-claude/workspaces#api-keys-and-resource-scoping).
+    Jika sebuah workload melayani lebih dari satu kelompok, minta workload tersebut memilih workspace untuk setiap permintaan berdasarkan hasil kelayakan Anda. Workload yang berganti workspace tidak dapat menjangkau beberapa sumber daya dari workspace lamanya, jadi periksa [sumber daya mana yang dicakup dalam workspace](https://platform.claude.com/docs/id/manage-claude/workspaces#api-keys-and-resource-scoping).
   </Step>
 
   <Step title="Uji setiap workspace">
@@ -381,13 +416,21 @@ Untuk menyiapkan workspace, ikuti langkah-langkah berikut:
 
 ### Periksa bahwa akses sudah aktif
 
-Sebelum Anda memindahkan lalu lintas yang memenuhi syarat, periksa penyiapan Anda:
+Sebelum Anda memindahkan lalu lintas yang memenuhi syarat, periksa penyiapan Anda. Di Amazon Bedrock, Claude Models on Google Cloud (Google managed), dan Microsoft Foundry, tanyakan kepada tim akun Anda cara memeriksanya. Di platform lainnya, pastikan pengaturan retensi dan kirimkan permintaan uji:
 
-1. Minta admin organisasi untuk membuka halaman [Data retention](https://platform.claude.com/data-controls/retention) di Claude Console. Jika halaman tersebut memiliki menu dropdown di bagian atas, pilih setiap workspace di sana.
-2. Pastikan bahwa workspace untuk pelanggan akhir yang tidak memenuhi syarat memiliki retensi data standar, dan workspace untuk pelanggan akhir yang memenuhi syarat tidak. Pengaturan yang salah tidak mengembalikan error.
-3. Kirimkan satu permintaan melalui workspace untuk pelanggan akhir yang memenuhi syarat ke model yang dicakup oleh ketentuan Anda. Sampai akses aktif, permintaan tersebut mengembalikan error `404` atau `400`. Untuk error `400`, lihat [Persyaratan retensi data khusus model](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
+<Steps>
+  <Step title="Pastikan pengaturan retensi">
+    Minta admin organisasi untuk membuka halaman [Data retention](https://platform.claude.com/data-controls/retention) di Claude Console. Jika halaman tersebut memiliki menu dropdown di bagian atas, pilih setiap workspace di sana.
 
-Jangan aktifkan retensi 30 hari di workspace tersebut untuk menghilangkan error. Jika error berlanjut, atau jika workspace tersebut memiliki retensi data standar, hubungi tim akun Anda. Di Amazon Bedrock, Claude Models on Google Cloud (Google managed), dan Microsoft Foundry, tanyakan kepada tim akun Anda cara memeriksanya.
+    Pastikan bahwa workspace untuk pelanggan akhir yang tidak memenuhi syarat memiliki retensi data standar (30 hari) dan workspace untuk pelanggan akhir yang memenuhi syarat tidak. Pengaturan yang salah tidak mengembalikan error.
+  </Step>
+
+  <Step title="Kirimkan permintaan uji">
+    Kirimkan satu permintaan melalui workspace untuk pelanggan akhir yang memenuhi syarat ke model yang dicakup oleh ketentuan Anda. Sampai akses aktif, permintaan tersebut mengembalikan error `404` atau error `400` yang dijelaskan di [Persyaratan retensi data khusus model](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Jangan aktifkan retensi 30 hari di workspace tersebut untuk menghilangkan error.
+  </Step>
+</Steps>
+
+Jika error berlanjut atau workspace tersebut memiliki retensi data standar, hubungi tim akun Anda.
 
 Saat akses aktif, pindahkan lalu lintas yang memenuhi syarat ke workspace untuk pelanggan akhir yang memenuhi syarat. Jangan memberi tahu pelanggan akhir bahwa ZDR berlaku sampai akses aktif dan Anda telah mencatat bahwa mereka memenuhi syarat, menandai mereka, dan memindahkan lalu lintas mereka.
 
@@ -564,6 +607,23 @@ Gunakan ID profil pengguna Anda sendiri sebagai pengganti yang ada dalam contoh.
 
   puts profile.policy_attestations
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::{
+      AnthropicBeta,
+      user_profiles::{BetaUserProfilePolicyAttestationParams, UserProfileUpdateParams},
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let attestation = BetaUserProfilePolicyAttestationParams::list("elst_011CZkZEw1jJdr7oATSiWoB2");
+  let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+      .policy_attestations([("efs_edc_20261119", attestation)])
+      .add_beta(AnthropicBeta::PlatformEfsAttestation2026_11_05);
+  let profile = client.beta().user_profiles().update(params).await?;
+
+  println!("{:?}", profile.policy_attestations);
+  ```
 </CodeGroup>
 
 Respons menampilkan tanda di `policy_attestations`. Untuk membacanya nanti, ambil profil pengguna dengan header beta yang sama. Jika pembaruan gagal, periksa statusnya:
@@ -577,6 +637,10 @@ Respons menampilkan tanda di `policy_attestations`. Untuk membacanya nanti, ambi
 Kemudian, [kirimkan ID profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#attribute-each-request) pada setiap permintaan untuk pelanggan akhir ini.
 
 ## Aturan dan kasus khusus
+
+### Jika Anda tidak memiliki Legacy ZDR
+
+Untuk mengetahui apakah Anda memiliki Legacy ZDR, periksa pengaturan workspace baru di halaman [Data retention](https://platform.claude.com/data-controls/retention). Tanpa Legacy ZDR, workspace Anda memiliki retensi data standar, dan menyetujui ketentuan tidak mengubah hal tersebut. Hubungi tim akun Anda untuk mendapatkan ZDR, lalu kembali ke langkah **Aktifkan retensi 30 hari** di [Pisahkan lalu lintas yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic).
 
 ### Jika pengguna akhir Anda tidak dapat memberikan prompt ke model
 
@@ -725,6 +789,19 @@ Pertama, hentikan pengiriman permintaan pelanggan akhir tersebut dengan ZDR. Men
   )
 
   puts profile.policy_attestations
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::{AnthropicBeta, user_profiles::UserProfileUpdateParams};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+      .policy_attestations([("efs_edc_20261119", None)])
+      .add_beta(AnthropicBeta::PlatformEfsAttestation2026_11_05);
+  let profile = client.beta().user_profiles().update(params).await?;
+
+  println!("{:?}", profile.policy_attestations);
   ```
 </CodeGroup>
 

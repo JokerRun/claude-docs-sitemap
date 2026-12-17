@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/access-transparency
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 840dbee35888be381ec463055f8f76a45e95bc3ce626b9d6140ea9c17b686af4
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 984c3941112aaaa35cb3bd116ed90afd1e6a8c958fd4779bd110c455ea899316
 ---
 
 ---
@@ -34,7 +34,11 @@ Personel Anthropic mengakses konten pelanggan hanya dalam kondisi yang telah dit
 
 ## Apa yang dicakup Access Transparency
 
-* **Konten yang dicakup:** Access Transparency mencakup konten prompt dan respons yang dikirim melalui Claude Messages API atau sesi Claude Code. Halaman [API dan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention) menjelaskan API dan fitur mana yang dicakup oleh ZDR. API dan fitur yang sama dicakup oleh Access Transparency.
+* **Konten yang dicakup:** Access Transparency mencakup konten prompt dan respons yang dikirim melalui Claude Messages API atau sesi Claude Code. Dua daftar mempersempit cakupan ini, dan pengecualian di [Apa yang tidak dicakup Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-does-not-cover) juga berlaku:
+
+  * **API dan fitur:** Sama dengan yang dicakup oleh “zero data retention” (retensi data nol), atau ZDR. [Tabel kelayakan fitur](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility) dalam panduan retensi data Anthropic menandainya sebagai memenuhi syarat ZDR.
+  * **Produk dan platform:** Hanya yang dicantumkan sebagai dicakup dalam tabel [Kelayakan permukaan](https://platform.claude.com/docs/id/manage-claude/access-transparency#surface-eligibility).
+
 * **Tampilan manual oleh personel Anthropic:** Tampilan manual atas konten Anda yang dicakup oleh peninjau Anthropic menghasilkan event.
 
 ## Apa yang tidak dicakup Access Transparency
@@ -44,17 +48,15 @@ Personel Anthropic mengakses konten pelanggan hanya dalam kondisi yang telah dit
 * **Claude for Enterprise dan Claude Apps:** Seat claude.ai Enterprise, Claude for Work, Cowork, dan Claude in Chrome tidak dicakup.
 * **Produk konsumen Claude:** paket Claude Free, Pro, Max, atau Ultra.
 * **Platform yang dioperasikan mitra:** Claude Models on Google Cloud (Google managed) dan Amazon Bedrock. Lihat kontrol transparansi platform tersebut.
-* **Apa pun yang tidak dicakup ZDR:** Produk yang tidak dicakup oleh ZDR (misalnya, Files API, aplikasi stateful yang di-host Anthropic, dan Batch API) tidak dicakup oleh Access Transparency. Lihat [Legacy zero data retention (Legacy ZDR)](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope) untuk detail tambahan.
+* **Apa pun yang tidak dicakup ZDR:** API, fitur, dan produk seperti Files API, aplikasi stateful yang di-host Anthropic, dan Message Batches API.
 * **Data di penyimpanan milik pelanggan:** Di Claude Platform (Claude API), Access Transparency tidak memiliki catatan untuk data di [penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-owned-storage).
 * **Workspace tanpa Access Transparency:** Jika Access Transparency hanya aktif untuk sebagian workspace Anda, workspace Anda yang lain tidak mendapatkan catatan.
 
 ## Memulai
 
-Jika organisasi Anda memiliki [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) atau Enterprise Data Controls dan belum memiliki Access Transparency, Anda tidak perlu memintanya. Di Claude Platform atau Claude Models on Google Cloud (Anthropic managed), fitur ini aktif secara otomatis saat pertama kali Anda mulai menghubungkan penyimpanan milik pelanggan, melampirkan kunci yang dikelola pelanggan, atau menonaktifkan Anthropic Human Review.
+Jika organisasi Anda memiliki [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) atau Enterprise Data Controls, Anda tidak perlu meminta Access Transparency. Di Claude Platform, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed), fitur ini aktif secara otomatis saat Anda mengambil langkah-langkah tertentu. [Periksa Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) menjelaskan langkah-langkah mana yang dimaksud dan apakah fitur ini mencakup organisasi Anda atau satu workspace.
 
-Di Claude Platform on AWS, fitur ini diaktifkan per workspace, satu per satu, saat Anda mengaktifkan Enterprise Frontier Safeguards atau melampirkan kunci.
-
-Untuk mengaktifkan Access Transparency:
+Untuk mengaktifkan Access Transparency untuk seluruh organisasi Anda:
 
 <Steps>
   <Step title="Minta Access Transparency">
@@ -66,7 +68,7 @@ Untuk mengaktifkan Access Transparency:
   </Step>
 
   <Step title="Terima event melalui Compliance API">
-    Aktivitas `anthropic_access` muncul di Activity Feed Anda yang sudah ada di bawah Compliance Access Key Anda yang sudah ada; tidak diperlukan endpoint atau kredensial baru.
+    Aktivitas `anthropic_access` muncul di Activity Feed Anda yang sudah ada di bawah Compliance Access Key Anda yang sudah ada; tidak diperlukan endpoint atau kredensial baru. Jika Compliance API nonaktif untuk organisasi Anda, lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) untuk mengaktifkannya dan membuat kunci.
   </Step>
 </Steps>
 
@@ -74,28 +76,24 @@ Ketika Anthropic mengaktifkan Access Transparency untuk organisasi Anda, fitur i
 
 ### Access Transparency dengan kunci yang dikelola pelanggan
 
-Ketika Anthropic menyetujui seluruh organisasi Anda untuk [kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek) (CMEK), Anthropic juga mengaktifkan Access Transparency untuk organisasi tersebut. Hal ini terjadi saat persetujuan, sebelum Anda melampirkan kunci. Di Claude Platform atau Claude Models on Google Cloud (Anthropic managed), jika Anda mendapatkan akses melalui Enterprise Frontier Safeguards atau Enterprise Data Controls, melampirkan kunci pertama Anda akan mengaktifkan Access Transparency sebagai gantinya, kecuali fitur ini sudah aktif. Anda tidak perlu meminta Access Transparency secara terpisah. Access Transparency tetap tidak mencakup konten di claude.ai. Lihat [Apa yang tidak dicakup Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-does-not-cover).
+Sebelum Anda melampirkan [kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek) (CMEK), [aktifkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) dan periksa bahwa Anthropic telah menyetujui organisasi Anda untuk Access Transparency. Jika salah satunya tidak terpenuhi, Anthropic dapat menolak untuk melampirkan kunci tersebut. Enterprise Frontier Safeguards dan Enterprise Data Controls mencakup persetujuan tersebut. Untuk meminta persetujuan tersebut tanpa keduanya, hubungi perwakilan akun Anthropic Anda. Persetujuan itu saja tidak mengaktifkan Access Transparency.
 
-Di Claude Platform on AWS, dengan akses melalui Enterprise Frontier Safeguards, melampirkan kunci ke sebuah workspace akan mengaktifkan Access Transparency hanya untuk workspace tersebut.
+Melampirkan kunci dapat mengaktifkan Access Transparency. Kasus pertama yang sesuai dengan organisasi Anda menentukan di mana fitur ini aktif:
 
-Perhatikan hal-hal berikut tentang persetujuan tersebut:
+* **Claude Platform on AWS:** Access Transparency hanya aktif untuk workspace tempat Anda melampirkan kunci.
+* **Claude Platform atau Claude Models on Google Cloud (Anthropic managed):** Access Transparency aktif untuk seluruh organisasi Anda.
+* **Claude Enterprise:** Access Transparency aktif untuk seluruh organisasi Anda, tetapi tidak mencakup konten di claude.ai. Lihat [Apa yang tidak dicakup Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-does-not-cover).
 
-* **Organisasi yang ditautkan:** Jika organisasi Anda ditautkan ke [organisasi induk](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need), persetujuan tersebut tidak menjamin Access Transparency untuk organisasi Claude Console lain yang ditautkan ke induk tersebut, baik sekarang maupun nanti. Beberapa organisasi tersebut mungkin memilikinya.
-* **Panggilan dari browser:** Organisasi yang mengaktifkan Access Transparency tidak dapat memanggil Claude API langsung dari browser. Lihat [Aplikasi berbasis browser](https://platform.claude.com/docs/id/manage-claude/authentication#browser-based-applications).
+Melampirkan kunci tidak mengaktifkan Access Transparency untuk organisasi lain di bawah [organisasi induk](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need) Anda.
 
-Persetujuan tersebut tidak mengubah pengaturan Compliance API Anda. Anthropic mencatat event Access Transparency bahkan saat Compliance API nonaktif, tetapi Anda hanya dapat membacanya saat Compliance API aktif. Untuk membacanya:
+Jika Anda sudah memiliki kunci yang terlampir, Access Transparency mungkin belum aktif. Untuk memeriksanya, hubungi perwakilan akun Anthropic Anda.
+
+Anthropic mencatat event Access Transparency bahkan saat Compliance API nonaktif, tetapi Anda hanya dapat membacanya saat Compliance API aktif. Untuk membacanya:
 
 1. [Aktifkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api).
 2. Baca [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) dengan [Compliance Access Key atau kunci Admin API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need). Buat kunci Admin API setelah Anda mengaktifkan Compliance API, karena kunci yang dibuat sebelumnya tidak dapat membaca feed.
 
 Di Claude Platform on AWS, masuk ke Claude Console dari AWS Console dengan peran Admin. Aktifkan sakelar **Compliance API** di halaman [Kepatuhan](https://platform.claude.com/data-controls/compliance). Kemudian, baca feed. Kebijakan IAM Anda harus mengizinkan `UpdateComplianceSettings` untuk sakelar dan [`ListComplianceActivities`](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#compliance) untuk feed. Kebijakan `AnthropicFullAccess` mencakup keduanya.
-
-Tidak setiap organisasi yang menggunakan CMEK memiliki Access Transparency. Misalnya, fitur ini mungkin tidak diaktifkan dalam kasus-kasus berikut:
-
-* Anthropic menyetujui workspace individual untuk CMEK, bukan seluruh organisasi Anda.
-* Anthropic menyetujui organisasi Anda untuk CMEK sebelum 2 November 2026.
-
-Untuk memeriksanya, hubungi perwakilan akun Anthropic Anda.
 
 ## Menerima event Access Transparency
 
@@ -254,7 +252,7 @@ Untuk organisasi yang juga mengaktifkan CMEK, log audit KMS cloud Anda (CloudTra
   </Accordion>
 
   <Accordion title="Dapatkah platform yang menyajikan Claude kepada pengguna akhirnya sendiri mengaktifkan Access Transparency?">
-    Access Transparency tidak tersedia berdasarkan permintaan untuk deployment platform. Anthropic memang mengaktifkannya ketika menyetujui seluruh organisasi sebuah platform untuk CMEK. Lihat [Access Transparency dengan kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys). Hubungi perwakilan akun Anthropic Anda untuk mendiskusikan kasus penggunaan Anda.
+    Access Transparency tidak tersedia berdasarkan permintaan untuk deployment platform. [Melampirkan kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys) dapat mengaktifkan Access Transparency. Hubungi perwakilan akun Anthropic Anda untuk mendiskusikan kasus penggunaan Anda.
   </Accordion>
 
   <Accordion title="Apakah saya akan melihat event untuk akses yang terjadi sebelum organisasi saya mendaftar, atau untuk data lamanya?">
@@ -270,7 +268,7 @@ Untuk organisasi yang juga mengaktifkan CMEK, log audit KMS cloud Anda (CloudTra
   </Accordion>
 
   <Accordion title="Bagaimana hubungan Access Transparency dengan CMEK?">
-    Access Transparency tidak memerlukan CMEK. Ketika Anthropic menyetujui seluruh organisasi Anda untuk CMEK, Anthropic juga mengaktifkan Access Transparency. Lihat [Access Transparency dengan kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys). Dengan CMEK, preservasi keselamatan di luar kunci Anda memancarkan event `cmek_preserve` terpisah di feed yang sama. Lihat [Preservasi konten CMEK](https://platform.claude.com/docs/id/manage-claude/access-transparency#cmek-content-preservation) dan [Preservasi terbatas di luar kunci Anda](https://platform.claude.com/docs/id/manage-claude/cmek-data-retention#limited-preservation-outside-your-key).
+    Access Transparency tidak memerlukan CMEK. Melampirkan kunci dapat mengaktifkan Access Transparency. Lihat [Access Transparency dengan kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys). Dengan CMEK, preservasi keselamatan di luar kunci Anda memancarkan event `cmek_preserve` terpisah di feed yang sama. Lihat [Preservasi konten CMEK](https://platform.claude.com/docs/id/manage-claude/access-transparency#cmek-content-preservation) dan [Preservasi terbatas di luar kunci Anda](https://platform.claude.com/docs/id/manage-claude/cmek-data-retention#limited-preservation-outside-your-key).
   </Accordion>
 
   <Accordion title="Bagaimana saya dapat memastikan bahwa catatan Access Transparency saya belum diubah?">

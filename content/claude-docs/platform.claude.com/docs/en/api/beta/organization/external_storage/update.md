@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/update
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: dd651d628d81529e8d529645da0a5f14421f7290474dc4ccca7edd6eeb4d6ff0
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: f4ba9aa3e77b049e02ad811d4c5e9901d09dea494b5f781770c4b50728b247e4
 ---
 
 ---
@@ -378,7 +378,7 @@ curl https://api.anthropic.com/v1/organizations/external_storage/$EXTERNAL_STORA
   "provider_config": {
     "account_id": "111122223333",
     "bucket_name": "acme-safety-retention",
-    "region": "us-east-2",
+    "region": "us-east-1",
     "type": "aws"
   },
   "setup_template_version": "2",

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-per-session
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: a7ac09bec75b6693c9127ce89984243925338d020d8a986ee0aa6624cfc925a1
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: d2869dc586e4978ad3344cfa392d8a0dffadc1056cc9724272a0c2cfdc221431
 ---
 
 ---
@@ -140,7 +140,7 @@ Poller di host mengklaim pekerjaan dan memanggil skrip Anda sekali untuk setiap 
     <File filename="Dockerfile">
       ```dockerfile
       FROM your-base-image
-      ARG ANT_VERSION=2.20.0
+      ARG ANT_VERSION=2.21.0
       ARG TARGETARCH
       RUN ARCH=$([ "$TARGETARCH" = "arm64" ] && echo arm64 || echo amd64) && \
           curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${ANT_VERSION}/ant_${ANT_VERSION}_linux_${ARCH}.tar.gz" \
@@ -408,6 +408,10 @@ Untuk mengklaim pekerjaan dari kode Anda sendiri alih-alih `ant beta:worker poll
   <CodeGroupItem language="Ruby">
     SDK Ruby tidak memiliki helper yang melakukan polling untuk pekerjaan. Untuk mengklaim pekerjaan dari kode Anda sendiri, panggil [endpoint Environments Work](https://platform.claude.com/docs/id/api/beta/environments/work) untuk melakukan polling item dan melakukan acknowledge terhadapnya.
   </CodeGroupItem>
+
+  <CodeGroupItem language="Rust">
+    SDK Rust tidak memiliki helper yang melakukan polling untuk pekerjaan. Untuk mengklaim pekerjaan dari kode Anda sendiri, panggil [endpoint Environments Work](https://platform.claude.com/docs/id/api/beta/environments/work) untuk melakukan polling item dan melakukan acknowledge terhadapnya.
+  </CodeGroupItem>
 </CodeGroup>
 
 ## Menjalankan worker SDK di dalam sandbox
@@ -516,6 +520,10 @@ Ganti entrypoint `ant beta:worker run` dengan entrypoint SDK ketika sandbox haru
   <CodeGroupItem language="Ruby">
     SDK Ruby tidak memiliki `EnvironmentWorker`.
   </CodeGroupItem>
+
+  <CodeGroupItem language="Rust">
+    SDK Rust tidak memiliki `EnvironmentWorker`.
+  </CodeGroupItem>
 </CodeGroup>
 
 ## Menyiapkan file untuk sesi
@@ -611,6 +619,15 @@ Contoh cURL membaca token akses dari `ANTHROPIC_AUTH_TOKEN`. Untuk mendapatkanny
     environment_id: environment.id,
     metadata: {input_file: "s3://my-bucket/data.csv"}
   )
+  ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .metadata([("input_file", "s3://my-bucket/data.csv")])
+      .build();
+  let session = client.beta().sessions().create(params).await?;
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/desktop-quickstart
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 7fb4b3c380be2cc558559f3760e1149daab68044d028bf2c000409337ebcc01d
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: f921b857e15e3587a4859bd8106faf29ddc8516de788562c61528cc855d20c72
 ---
 
 ---
@@ -67,13 +67,13 @@ The desktop app includes Claude Code, so you don't need to install Node.js or th
 
 ## Start your first session
 
-With the Code tab open, choose a project and give Claude something to do.
+With the Code tab open, choose a project and give Claude something to do. If the prompt box is in the middle of the window, see [where to choose a folder](https://code.claude.com/docs/en/desktop.md#start-a-session-from-a-centered-prompt-box).
 
 **1. Choose an environment and folder**
 
 In the [row under the prompt box](https://code.claude.com/docs/en/desktop.md#start-a-session), click the first control, the environment selector, and select the top entry in the **Local** group. Then click the project folder control beside the environment selector, select **Open folder…**, and choose your project's directory.
 
-If a new session shows no environment under your prompt box, you have the earlier layout. See [Check which layout you have](https://code.claude.com/docs/en/desktop.md#check-which-layout-you-have).
+If a new session shows the environment above your prompt box instead of under it, you have the earlier layout. See [Check which layout you have](https://code.claude.com/docs/en/desktop.md#check-which-layout-you-have).
 
 > [!TIP]
 >

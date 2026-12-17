@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/skills-guide
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: e60b9e7f063dabd444b7214084d29588e3b6f984cea7acc65e3c41820a0d4f0c
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: aefde35d883f6999756ddcf01a2e19cc09c4a835fc860df2fff18ce724efd0ab
 ---
 
 ---
@@ -332,6 +332,17 @@ Strukturnya identik untuk Skills Anthropic maupun Skills kustom. Tentukan `type`
     ]
   )
   puts message
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let skill = SkillParams::anthropic("pptx").version("latest");
+  let question = MessageParam::user("Create a presentation about renewable energy");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .container(ContainerParams::new().add_skill(skill))
+      .add_tool(CodeExecutionTool20250825::new());
+  let response = client.messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -723,13 +734,45 @@ Untuk menyediakan file input yang akan dikerjakan oleh Skills, [unggah file ters
     puts "Downloaded: #{file_metadata.filename}"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Langkah 1: Gunakan Skill untuk membuat file
+  let skill = SkillParams::anthropic("xlsx").version("latest");
+  let question = MessageParam::user("Create an Excel file with a simple budget spreadsheet");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .container(ContainerParams::new().add_skill(skill))
+      .add_tool(CodeExecutionTool20250825::new());
+  let response = client.messages().create(params).await?;
+
+  // Langkah 2: Ekstrak ID file dari respons
+  let mut file_ids = Vec::new();
+  for block in &response.content {
+      if let ContentBlock::BashCodeExecutionToolResult(block) = block
+          && let BashCodeExecutionToolResultBlockContent::Result(result) = &block.content
+      {
+          file_ids.extend(result.content.iter().map(|output| &output.file_id));
+      }
+  }
+
+  // Langkah 3: Unduh file menggunakan Files API
+  for file_id in file_ids {
+      let file_metadata = client.files().retrieve_metadata(file_id).await?;
+      let file_content = client.files().download(file_id).await?;
+
+      // Langkah 4: Simpan ke disk
+      file_content.save_to(&file_metadata.filename).await?;
+      println!("Downloaded: {}", file_metadata.filename);
+  }
+  ```
 </CodeGroup>
 
 **Operasi Files API tambahan:**
 
 <CodeGroup>
   ```bash cURL
-  # Dapatkan metadata file
+  # Ambil metadata file
   curl "https://api.anthropic.com/v1/files/file_011CNha8iCJcU1wXNR6q4V8w" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21"
@@ -746,10 +789,10 @@ Untuk menyediakan file input yang akan dikerjakan oleh Skills, [unggah file ters
   ```
 
   ```bash CLI
-  # Dapatkan metadata file
+  # Ambil metadata file
   ant files retrieve-metadata --file-id "$FILE_ID"
 
-  # Daftar semua file
+  # Tampilkan daftar semua file
   ant files list
 
   # Hapus file
@@ -759,11 +802,11 @@ Untuk menyediakan file input yang akan dikerjakan oleh Skills, [unggah file ters
   ```python Python
   client = anthropic.Anthropic()
   file_id = "file_011CNha8iCJcU1wXNR6q4V8w"
-  # Dapatkan metadata file
+  # Ambil metadata file
   file_info = client.files.retrieve_metadata(file_id=file_id)
   print(f"Filename: {file_info.filename}, Size: {file_info.size_bytes} bytes")
 
-  # Daftar semua file
+  # Tampilkan daftar semua file
   for file in client.files.list():
       print(f"{file.filename} - {file.created_at}")
 
@@ -811,7 +854,7 @@ Untuk menyediakan file input yang akan dikerjakan oleh Skills, [unggah file ters
   client := anthropic.NewClient()
   fileID := "file_011CNha8iCJcU1wXNR6q4V8w"
 
-  // Dapatkan metadata file
+  // Ambil metadata file
   fileInfo, err := client.Files.GetMetadata(context.TODO(), fileID, anthropic.FileGetMetadataParams{})
   if err != nil {
   	log.Fatal(err)
@@ -843,7 +886,7 @@ Untuk menyediakan file input yang akan dikerjakan oleh Skills, [unggah file ters
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
       String fileId = "file_011CNha8iCJcU1wXNR6q4V8w";
 
-      // Dapatkan metadata file
+      // Ambil metadata file
       FileMetadata fileInfo = client.files().retrieveMetadata(fileId);
       System.out.println("Filename: " + fileInfo.filename() + ", Size: " + fileInfo.sizeBytes() + " bytes");
 
@@ -879,7 +922,7 @@ Untuk menyediakan file input yang akan dikerjakan oleh Skills, [unggah file ters
   client = Anthropic::Client.new
   file_id = "file_011CNha8iCJcU1wXNR6q4V8w"
 
-  # Dapatkan metadata file
+  # Ambil metadata file
   file_info = client.files.retrieve_metadata(file_id)
   puts "Filename: #{file_info.filename}, Size: #{file_info.size_bytes} bytes"
 
@@ -890,6 +933,27 @@ Untuk menyediakan file input yang akan dikerjakan oleh Skills, [unggah file ters
 
   # Hapus file
   client.files.delete(file_id)
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+  let file_id = "file_011CNha8iCJcU1wXNR6q4V8w";
+
+  // Ambil metadata file
+  let file = client.files().retrieve_metadata(file_id).await?;
+  println!(
+      "Filename: {}, Size: {} bytes",
+      file.filename, file.size_bytes
+  );
+
+  // Tampilkan daftar semua file
+  let mut files = client.files().list(FileListParams::new()).auto_pager();
+  while let Some(file) = files.try_next().await? {
+      println!("{} - {}", file.filename, file.created_at);
+  }
+
+  // Hapus file
+  client.files().delete(file_id).await?;
   ```
 </CodeGroup>
 
@@ -1263,6 +1327,33 @@ Objek `container` pada respons membawa `id` container dan timestamp `expires_at`
   )
 
   puts response2
+  ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = anthropic::Client::from_env()?;
+
+      // Permintaan pertama membuat container
+      let skill = SkillParams::anthropic("xlsx").version("latest");
+      let container = ContainerParams::new().add_skill(skill);
+      let question = MessageParam::user("Create a sample sales dataset and analyze it");
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+          .container(container.clone())
+          .add_tool(CodeExecutionTool20250825::new());
+      let response1 = client.messages().create(&params).await?;
+
+      // Lanjutkan percakapan dengan container yang sama
+      // Teruskan teks asisten; container.id membawa status eksekusi
+      let reply = MessageParam::assistant(response1.text());
+      let container_id = response1.container.context("No container")?.id;
+      let params = params
+          .container(container.id(container_id)) // Reuse container
+          .add_message(reply)
+          .add_message(MessageParam::user("What was the total revenue?"));
+      let response2 = client.messages().create(params).await?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1651,6 +1742,37 @@ Skills mungkin melakukan operasi yang memerlukan beberapa giliran. Tangani alasa
     )
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::messages::{
+      CodeExecutionTool20250825, ContainerParams, MessageCreateParams, MessageParam, Model,
+      SkillParams, StopReason,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let max_retries = 10;
+  let skill = SkillParams::custom("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
+  let container = ContainerParams::new().add_skill(skill);
+  let question = MessageParam::user("Generate and process a large sample dataset");
+  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .container(container.clone())
+      .add_tool(CodeExecutionTool20250825::new());
+  let mut response = client.messages().create(&params).await?;
+
+  // Tangani pause_turn untuk operasi yang berjalan lama
+  for _ in 0..max_retries {
+      if response.stop_reason != Some(StopReason::PauseTurn) {
+          break;
+      }
+
+      if let Some(running) = &response.container {
+          params = params.container(container.clone().id(&running.id));
+      }
+      params = params.add_message(response);
+      response = client.messages().create(&params).await?;
+  }
+  ```
 </CodeGroup>
 
 <Note>
@@ -1976,6 +2098,21 @@ Gabungkan beberapa Skills dalam satu permintaan untuk menangani alur kerja yang 
   )
   puts message
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let container = ContainerParams::new().skills([
+      SkillParams::anthropic("xlsx").version("latest"),
+      SkillParams::anthropic("pptx").version("latest"),
+      SkillParams::custom("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest"),
+  ]);
+  let question = MessageParam::user("Analyze sales data and create a presentation");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .container(container)
+      .add_tool(CodeExecutionTool20250825::new());
+  let response = client.messages().create(params).await?;
+  ```
 </CodeGroup>
 
 ***
@@ -1999,7 +2136,7 @@ Sebelum Anda mengandalkan workspace untuk memisahkan tenant di platform-platform
 
 Bundle Skill adalah direktori yang berisi file `SKILL.md` di tingkat teratas dengan frontmatter YAML `name` dan `description`, ditambah skrip atau sumber daya pendukung apa pun. Lihat [Praktik terbaik penulisan Skill](https://platform.claude.com/docs/id/agents-and-tools/agent-skills/best-practices) untuk menulisnya, dan daftar **Persyaratan** setelah contoh-contoh berikut untuk batasan lengkapnya.
 
-Unggah Skill kustom Anda agar tersedia di workspace Anda. Anda dapat mengunggah arsip zip atau objek file individual. Python SDK juga menyediakan helper `files_from_dir` yang menerima path direktori, dan `ant apply` pada CLI mengunggah direktori itu sendiri.
+Unggah Skill kustom Anda agar tersedia di workspace Anda. Anda dapat mengunggah arsip zip atau objek file individual. Untuk mengunggah direktori, gunakan `files_from_dir()` dari Python SDK, `Upload::from_dir()` dari Rust SDK, atau `ant apply` dari CLI.
 
 File diidentifikasi berdasarkan nama file yang Anda lampirkan (akhiran `;filename=` dalam contoh cURL dan argumen nama file dalam contoh SDK). Untuk skill dalam panduan ini, buat zip dengan `zip -r financial_skill.zip financial_skill/` dan gantikan placeholder `example_skill.zip` dengannya pada opsi unggahan zip.
 
@@ -2286,6 +2423,23 @@ File diidentifikasi berdasarkan nama file yang Anda lampirkan (akhiran `;filenam
   puts "Created skill: #{skill.id}"
   puts "Latest version: #{skill.latest_version_id}"
   ```
+
+  ```rust Rust
+  use anthropic::Upload;
+
+  let client = anthropic::Client::from_env()?;
+
+  // Opsi 1: Menggunakan file zip
+  let zip = Upload::from_path("example_skill.zip").await?;
+  let skill = client.skills().create(zip).await?;
+
+  // Opsi 2: Menggunakan direktori
+  let files = Upload::from_dir("financial_skill").await?;
+  let skill = client.skills().create(files).await?;
+
+  println!("Created skill: {}", skill.id);
+  println!("Latest version: {}", skill.latest_version_id);
+  ```
 </CodeGroup>
 
 **Persyaratan:**
@@ -2342,12 +2496,12 @@ Ambil semua Skills yang tersedia untuk workspace Anda, termasuk Skills bawaan An
   ```typescript TypeScript
   const client = new Anthropic();
 
-  // Daftar semua Skill
+  // Tampilkan daftar semua Skill
   for await (const skill of client.skills.list()) {
     console.log(`${skill.id}: ${skill.display_name} (source: ${skill.source.type})`);
   }
 
-  // Daftar hanya Skill kustom
+  // Tampilkan daftar Skill kustom saja
   const customSkills = await client.skills.list({
     source: "custom"
   });
@@ -2444,6 +2598,21 @@ Ambil semua Skills yang tersedia untuk workspace Anda, termasuk Skills bawaan An
   custom_skills = client.skills.list(
     source: "custom"
   )
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Tampilkan daftar semua Skills
+  let mut skills = client.skills().list(SkillListParams::new()).auto_pager();
+  while let Some(skill) = skills.try_next().await? {
+      let source = skill.source.source_type;
+      println!("{}: {} (source: {source})", skill.id, skill.display_name);
+  }
+
+  // Tampilkan daftar Skills kustom saja
+  let params = SkillListParams::new().source("custom");
+  let custom_skills = client.skills().list(params).await?;
   ```
 </CodeGroup>
 
@@ -2544,6 +2713,17 @@ Dapatkan detail tentang Skill tertentu:
   puts "Latest version: #{skill.latest_version_id}"
   puts "Created: #{skill.created_at}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let skill_id = "skill_01AbCdEfGhIjKlMnOpQrStUv";
+  let skill = client.skills().retrieve(skill_id).await?;
+
+  println!("Skill: {}", skill.display_name);
+  println!("Latest version: {}", skill.latest_version_id);
+  println!("Created: {}", skill.created_at);
+  ```
 </CodeGroup>
 
 ### Menghapus Skill
@@ -2610,6 +2790,13 @@ Menghapus Skill juga akan menghapus semua versinya.
   client = Anthropic::Client.new
 
   client.skills.delete("skill_01AbCdEfGhIjKlMnOpQrStUv")
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let skill_id = "skill_01AbCdEfGhIjKlMnOpQrStUv";
+  client.skills().delete(skill_id).await?;
   ```
 </CodeGroup>
 
@@ -3144,6 +3331,45 @@ Versi baru adalah snapshot lengkap, bukan delta: unggah seluruh kumpulan file Sk
   )
   puts latest_response
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Upload,
+      types::{
+          messages::{
+              CodeExecutionTool20250825, ContainerParams, MessageCreateParams, MessageParam,
+              Model, SkillParams,
+          },
+          skills::versions::VersionCreateParams,
+      },
+  };
+
+  let client = anthropic::Client::from_env()?;
+  let skill_id = "skill_01AbCdEfGhIjKlMnOpQrStUv";
+
+  // Buat versi baru
+  let params = VersionCreateParams::builder()
+      .skill_id(skill_id)
+      .files(Upload::from_dir("financial_skill").await?)
+      .build();
+  let new_version = client.skills().versions().create(params).await?;
+
+  // Gunakan versi tertentu
+  let skill = SkillParams::custom(skill_id).version(new_version.id);
+  let question = MessageParam::user("Use updated Skill");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .container(ContainerParams::new().add_skill(skill))
+      .add_tool(CodeExecutionTool20250825::new());
+  let response = client.messages().create(params).await?;
+
+  // Gunakan versi terbaru
+  let skill = SkillParams::custom(skill_id).version("latest");
+  let question = MessageParam::user("Use latest Skill version");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .container(ContainerParams::new().add_skill(skill))
+      .add_tool(CodeExecutionTool20250825::new());
+  let response = client.messages().create(params).await?;
+  ```
 </CodeGroup>
 
 Lihat [referensi API Buat Versi Skill](https://platform.claude.com/docs/id/api/skills/versions/create) untuk detail lengkap.
@@ -3296,6 +3522,16 @@ Gabungkan Skill Excel dan Skill analisis DCF kustom. Pertama, buat Skill analisi
     ]
   )
   puts dcf_skill.id
+  ```
+
+  ```rust Rust
+  use anthropic::Upload;
+
+  let client = anthropic::Client::from_env()?;
+
+  let files = Upload::from_dir("/path/to/dcf_skill").await?;
+  let dcf_skill = client.skills().create(files).await?;
+  println!("{}", dcf_skill.id);
   ```
 </CodeGroup>
 
@@ -3573,6 +3809,25 @@ Kemudian gunakan bersama Skill Excel untuk membuat model keuangan. Berikan ID Sk
   )
   puts response
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Skill analisis DCF kustom (ID diperoleh dari respons pembuatan Skills API)
+  let dcf_skill_id = "skill_01AbCdEfGhIjKlMnOpQrStUv";
+
+  // Gunakan bersama Excel untuk membuat model keuangan
+  let container = ContainerParams::new().skills([
+      SkillParams::anthropic("xlsx").version("latest"),
+      SkillParams::custom(dcf_skill_id).version("latest"),
+  ]);
+  let question = MessageParam::user("Build a DCF valuation model for a SaaS company");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .container(container)
+      .add_tool(CodeExecutionTool20250825::new());
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 ***
@@ -3761,6 +4016,15 @@ Tab SDK di bagian ini menunjukkan nilai `container` yang perlu disertakan dalam 
     }]
   }
   ```
+
+  ```rust Rust
+  use anthropic::types::messages::{ContainerParams, SkillParams};
+
+  // Sematkan ke versi tertentu demi stabilitas
+  let skill = SkillParams::custom("skill_01AbCdEfGhIjKlMnOpQrStUv")
+      .version("skver_01AbCdEfGhIjKlMnOpQrStUv");
+  let container = ContainerParams::new().add_skill(skill);
+  ```
 </CodeGroup>
 
 **Untuk pengembangan:** gunakan `latest` untuk mengambil versi terbaru secara otomatis saat Anda beriterasi.
@@ -3901,6 +4165,14 @@ Tab SDK di bagian ini menunjukkan nilai `container` yang perlu disertakan dalam 
       version: "latest"
     }]
   }
+  ```
+
+  ```rust Rust
+  use anthropic::types::messages::{ContainerParams, SkillParams};
+
+  // Gunakan latest untuk pengembangan aktif
+  let skill = SkillParams::custom("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
+  let container = ContainerParams::new().add_skill(skill);
   ```
 </CodeGroup>
 
@@ -4294,6 +4566,27 @@ Jika Anda menggunakan [Caching prompt](https://platform.claude.com/docs/id/build
   )
   puts response2
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Skills dirender ke dalam prompt sistem dalam urutan tetap yang ramah cache
+  let xlsx = SkillParams::anthropic("xlsx").version("latest");
+  let question = MessageParam::user("Analyze sales data");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .container(ContainerParams::new().skills([xlsx.clone()]))
+      .add_tool(CodeExecutionTool20250825::new());
+  let response1 = client.messages().create(params).await?;
+
+  // Mengubah daftar Skills ([xlsx] versus [xlsx, pptx]) mengubah prefiks: terjadi cache miss,
+  // sedangkan daftar yang identik menghasilkan cache hit
+  let pptx = SkillParams::anthropic("pptx").version("latest");
+  let question = MessageParam::user("Create a presentation");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .container(ContainerParams::new().skills([xlsx, pptx]))
+      .add_tool(CodeExecutionTool20250825::new());
+  let response2 = client.messages().create(params).await?;
+  ```
 </CodeGroup>
 
 Untuk performa caching terbaik, jaga agar daftar Skills Anda, termasuk urutannya, konsisten di seluruh permintaan. Menyematkan versi Skill kustom juga membantu: dengan `"latest"`, menerbitkan versi baru dapat membatalkan prefiks yang di-cache jika versi tersebut mengubah deskripsi Skill.
@@ -4536,6 +4829,35 @@ Tangani error terkait Skill dengan baik:
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::{
+      CallError,
+      types::messages::{
+          CodeExecutionTool20250825, ContainerParams, MessageCreateParams, MessageParam, Model,
+          SkillParams,
+      },
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let skill = SkillParams::custom("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
+  let question = MessageParam::user("Process data");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .container(ContainerParams::new().add_skill(skill))
+      .add_tool(CodeExecutionTool20250825::new());
+
+  match client.messages().create(params).await {
+      Ok(response) => println!("{response:#?}"),
+      Err(CallError::Api(error))
+          if error.status() == 400 && error.to_string().contains("skill") =>
+      {
+          println!("Skill error: {error}");
+          // Tangani error yang spesifik untuk skill
+      }
+      Err(error) => return Err(error.into()),
+  }
+  ```
 </CodeGroup>
 
 ***
@@ -4560,20 +4882,20 @@ Skills API telah keluar dari beta dan tidak memerlukan header beta. Migrasi dari
 
 Untuk bermigrasi:
 
-1. **Hapus header beta.** Hilangkan `anthropic-beta: skills-2025-10-02` dari permintaan Anda. Dengan SDK, panggil `client.skills` (csharp, go: `client.Skills`; java: `client.skills()`; php: `$client->skills`) alih-alih `client.beta.skills` (csharp, go: `client.Beta.Skills`; java: `client.beta().skills()`; php: `$client->beta->skills`); tetap menggunakan `client.beta.skills` (csharp, go: `client.Beta.Skills`; java: `client.beta().skills()`; php: `$client->beta->skills`) hanya berfungsi pada [rilis SDK yang tidak lagi mengirimkan header tersebut](https://platform.claude.com/docs/id/build-with-claude/skills-guide#sdk-beta-namespace). Rilis sebelumnya mengirimkannya dari `client.beta.skills` (csharp, go: `client.Beta.Skills`; java: `client.beta().skills()`; php: `$client->beta->skills`) bahkan ketika Anda tidak meneruskan nama beta apa pun.
+1. **Hapus header beta.** Hilangkan `anthropic-beta: skills-2025-10-02` dari permintaan Anda. Dengan SDK, panggil `client.skills` (csharp, go: `client.Skills`; java, rust: `client.skills()`; php: `$client->skills`) alih-alih `client.beta.skills` (csharp, go: `client.Beta.Skills`; java, rust: `client.beta().skills()`; php: `$client->beta->skills`); tetap menggunakan `client.beta.skills` (csharp, go: `client.Beta.Skills`; java, rust: `client.beta().skills()`; php: `$client->beta->skills`) hanya berfungsi pada [rilis SDK yang tidak lagi mengirimkan header tersebut](https://platform.claude.com/docs/id/build-with-claude/skills-guide#sdk-beta-namespace). Rilis sebelumnya mengirimkannya dari `client.beta.skills` (csharp, go: `client.Beta.Skills`; java, rust: `client.beta().skills()`; php: `$client->beta->skills`) bahkan ketika Anda tidak meneruskan nama beta apa pun.
 2. **Ganti nama field** dalam kode Anda: `display_title` menjadi `display_name` dan `latest_version` menjadi `latest_version_id`. Baca `source.type` alih-alih membandingkan `source` dengan sebuah string.
 3. **Gunakan ID versi.** Di mana pun Anda menyimpan versi epoch-mikrodetik, simpan `id` versi sebagai gantinya, atau gunakan `latest`. Referensi Skill dalam permintaan Messages menerima ID versi, `latest`, atau (untuk Skills Anthropic) versi katalog.
 4. **Tinjau panggilan delete.** `DELETE /v1/skills/{skill_id}` kini menghapus setiap versi bersama Skill. Jika Anda mengandalkan penolakan pada beta sebagai pengaman, tambahkan pemeriksaan Anda sendiri.
 
 <Warning>
-  Setelah bermigrasi, menghapus Skill melalui `client.skills` (csharp, go: `client.Skills`; java: `client.skills()`; php: `$client->skills`) atau `client.beta.skills` (csharp, go: `client.Beta.Skills`; java: `client.beta().skills()`; php: `$client->beta->skills`) juga menghapus semua versinya dalam satu panggilan.
+  Setelah bermigrasi, menghapus Skill melalui `client.skills` (csharp, go: `client.Skills`; java, rust: `client.skills()`; php: `$client->skills`) atau `client.beta.skills` (csharp, go: `client.Beta.Skills`; java, rust: `client.beta().skills()`; php: `$client->beta->skills`) juga menghapus semua versinya dalam satu panggilan.
 </Warning>
 
 Skill yang semua versinya dihapus di bawah beta tidak memiliki versi terkini untuk dikembalikan: `GET /v1/skills/{skill_id}` mengembalikan error 400 dan Skill tersebut dihilangkan dari respons daftar sampai Anda mengunggah versi ke dalamnya. Anda masih dapat menghapusnya.
 
 ### Namespace beta SDK
 
-Mulai dari Python SDK 1.2.0, TypeScript SDK 0.122.0, Go SDK 1.68.0, Java SDK 2.59.0, PHP SDK 0.45.0, Ruby SDK 1.67.0, dan C# SDK 12.44.0, `client.beta.skills` (csharp, go: `client.Beta.Skills`; java: `client.beta().skills()`; php: `$client->beta->skills`) tidak lagi mengirimkan `skills-2025-10-02` dan mengembalikan bentuk yang sama seperti `client.skills` (csharp, go: `client.Skills`; java: `client.skills()`; php: `$client->skills`), dengan nama tipe beta (`BetaSkill`, `BetaSkillVersion` (php: `SkillVersion`), `BetaDeletedSkill`, `BetaDeletedSkillVersion` (php: `DeletedSkillVersion`)). Namespace ini menerima nama beta melalui `betas` (csharp, go: `Betas`; java: `.addBeta()`) untuk fitur Skills yang masih dalam beta. Dalam tipe Messages beta, tipe referensi Skill container diganti namanya dari `BetaSkill` menjadi `BetaContainerSkill` (field yang sama: `type`, `skill_id`, `version`); `BetaSkill` kini menamai resource Skill, selaras dengan `Skill` dan `ContainerSkill` dalam tipe non-beta. Rilis SDK sebelumnya memiliki tipe sesuai bentuk beta; jika Anda bergantung pada tipe tersebut, tetap gunakan rilis sebelumnya sampai Anda bermigrasi.
+Mulai dari Python SDK 1.2.0, TypeScript SDK 0.122.0, Go SDK 1.68.0, Java SDK 2.59.0, PHP SDK 0.45.0, Ruby SDK 1.67.0, dan C# SDK 12.44.0, `client.beta.skills` (csharp, go: `client.Beta.Skills`; java, rust: `client.beta().skills()`; php: `$client->beta->skills`) tidak lagi mengirimkan `skills-2025-10-02` dan mengembalikan bentuk yang sama seperti `client.skills` (csharp, go: `client.Skills`; java, rust: `client.skills()`; php: `$client->skills`), dengan nama tipe beta (`BetaSkill`, `BetaSkillVersion` (php: `SkillVersion`), `BetaDeletedSkill`, `BetaDeletedSkillVersion` (php: `DeletedSkillVersion`)). Namespace ini menerima nama beta melalui `betas` (csharp, go: `Betas`; java: `.addBeta()`; rust: `.add_beta()`) untuk fitur Skills yang masih dalam beta. Dalam tipe Messages beta, tipe referensi Skill container diganti namanya dari `BetaSkill` menjadi `BetaContainerSkill` (field yang sama: `type`, `skill_id`, `version`); `BetaSkill` kini menamai resource Skill, selaras dengan `Skill` dan `ContainerSkill` dalam tipe non-beta. Rilis SDK sebelumnya memiliki tipe sesuai bentuk beta; jika Anda bergantung pada tipe tersebut, tetap gunakan rilis sebelumnya sampai Anda bermigrasi.
 
 ## Retensi data
 
@@ -4583,7 +4905,7 @@ Untuk kelayakan ZDR di semua fitur, lihat [API dan retensi data](https://platfor
 
 ## Pencatatan audit
 
-Jika organisasi Anda mengaktifkan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api), [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed)-nya mencatat pembuatan dan penghapusan Skills serta versi Skill. Ini mencakup perubahan dari Claude Console, “CLI sign-in” ([masuk melalui CLI](https://platform.claude.com/docs/id/manage-claude/authentication#sign-in-with-the-cli)), atau “Developer API key” ([kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys)). Operasi yang terjadi saat Compliance API nonaktif tidak dicatat dan tidak dapat dipulihkan. Ikuti panduan [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access) sebelum Anda mengandalkan jejak audit ini.
+Jika organisasi Anda mengaktifkan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api), [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed)-nya mencatat pembuatan dan penghapusan Skills serta versi Skill. Ini mencakup perubahan dari Claude Console, “CLI sign-in” ([masuk melalui CLI](https://platform.claude.com/docs/id/manage-claude/authentication#sign-in-with-the-cli)), atau “Developer API key” ([kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys)). Operasi yang terjadi saat Compliance API nonaktif tidak dicatat dan tidak dapat dipulihkan. [Siapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access) sebelum Anda mengandalkan jejak audit ini.
 
 Pada platform berikut, aktifkan log penyedia cloud untuk mengaudit permintaan Skills API:
 

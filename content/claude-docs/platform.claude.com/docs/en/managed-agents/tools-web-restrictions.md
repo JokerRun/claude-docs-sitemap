@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: e2d1c84f6dd3efece67e3f90d69f61d763da51d788b7cfab8c6889567719663f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: aa663028fb5ecec798983e9cc4159d8c7df3ac9471887dc328d45362871036e6
 ---
 
 ---
@@ -401,6 +401,42 @@ The following example creates an agent that limits `web_search` to two sites and
       puts JSON.pretty_generate(tool.configs.map(&:to_h))
     end
   end
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsAgentTool, BetaManagedAgentsAgentToolset20260401Params,
+      BetaManagedAgentsModel, BetaManagedAgentsUserLocation,
+      BetaManagedAgentsWebFetchToolConfigParams, BetaManagedAgentsWebSearchToolConfigParams,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let location = BetaManagedAgentsUserLocation::new()
+      .country("US")
+      .timezone("America/Los_Angeles");
+  let web_search = BetaManagedAgentsWebSearchToolConfigParams::new()
+      .allowed_domains(["docs.example.com", "arxiv.org"])
+      .user_location(location);
+  let web_fetch = BetaManagedAgentsWebFetchToolConfigParams::new()
+      .blocked_domains(["ads.example.com"])
+      .max_content_tokens(50_000);
+  let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+      .add_config(web_search)
+      .add_config(web_fetch);
+
+  let params = AgentCreateParams::builder()
+      .name("Research Agent")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_tool(toolset)
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+
+  for tool in &agent.tools {
+      if let BetaManagedAgentsAgentTool::AgentToolset20260401(toolset) = tool {
+          println!("{}", serde_json::to_string_pretty(&toolset.configs)?);
+      }
+  }
   ```
 
   ```hcl Terraform

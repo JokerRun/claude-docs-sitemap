@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/troubleshooting
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 2ffbc60409af52213dedca4dd85ef888abf22a32783e3bbabe147ed1fec64874
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 7eb86e09a8cd5bfd322308cfafa862f81cf85b9e6a0e1ec5ca39f0c0ca8bd896
 ---
 
 ---
@@ -221,6 +221,6 @@ If you're experiencing issues not covered here:
 1. Run `/doctor` for a setup checkup and `/mcp` to check MCP server status
 2. Use the `/feedback` command within Claude Code to report problems directly to Anthropic
 3. Check the [GitHub repository](https://github.com/anthropics/claude-code) for known issues
-4. Ask Claude directly about its capabilities and features. Claude has built-in access to its documentation.
+4. Ask Claude directly about its capabilities and features
 
 For account, billing, or subscription problems, contact Anthropic support instead. See [How to get support](https://support.claude.com/en/articles/9015913-how-to-get-support) for the steps and who can reach a human agent on each plan.

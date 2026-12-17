@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/plugins-api
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: af9e926bc42c277e60cfd56f563df9c3f561df148d8e38196bf64c5a1c97ffda
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 5b735429f13d3d76d55c96eb344d6f69fdb999d22fe13a1a946c00988088aee1
 ---
 
 ---
@@ -52,7 +52,7 @@ Anggota dan administrator dapat menambahkan plugin di claude.ai, sehingga invent
 * Pemilik utama Anda membuat kunci Admin API Enterprise di halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**API** di bawah **Pengaturan organisasi**). Lihat [Membuat kunci untuk organisasi Claude Enterprise](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization). Kunci tersebut memerlukan cakupan `read:plugins`, cakupan `write:plugins`, atau keduanya. Dua cakupan lain juga mengizinkan operasi baca: lihat [Cakupan](https://platform.claude.com/docs/id/manage-claude/plugins-api#scopes).
 * Tanpa SDK atau CLI, permintaan membawa header `x-api-key` dan `anthropic-version: 2026-10-21`. Permintaan dengan body JSON juga membawa `content-type: application/json`. Untuk nilai-nilai header `anthropic-version`, lihat [Versi API](https://platform.claude.com/docs/id/api/versioning).
 
-SDK menyediakan endpoint ini di bawah `client.beta.organization` (csharp, go: `client.Beta.Organization`; java: `client.beta().organization()`; php: `$client->beta->organization`), dan [CLI `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart) di bawah `ant beta:organization`; keduanya mengirimkan header `anthropic-version` untuk Anda. Contoh-contoh di halaman ini membaca kunci Admin API dari variabel lingkungan `ANTHROPIC_API_KEY`. Jika SDK atau CLI mengambil halaman tambahan untuk Anda, `limit` menentukan ukuran halaman, bukan total (lihat [Paginasi](https://platform.claude.com/docs/id/manage-claude/plugins-api#pagination)).
+SDK menyediakan endpoint ini di bawah `client.beta.organization` (csharp, go: `client.Beta.Organization`; java, rust: `client.beta().organization()`; php: `$client->beta->organization`), dan [CLI `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart) di bawah `ant beta:organization`; keduanya mengirimkan header `anthropic-version` untuk Anda. Contoh-contoh di halaman ini membaca kunci Admin API dari variabel lingkungan `ANTHROPIC_API_KEY`. Jika SDK atau CLI mengambil halaman tambahan untuk Anda, `limit` menentukan ukuran halaman, bukan total (lihat [Paginasi](https://platform.claude.com/docs/id/manage-claude/plugins-api#pagination)).
 
 Permintaan yang mengirimkan [header beta](https://platform.claude.com/docs/id/api/beta-headers) `anthropic-beta: ce-plugins-2026-09-01` mendapatkan nilai `content_scan.reason` dengan tanda hubung sebagai pengganti garis bawah, seperti `credential-exposure` untuk `credential_exposure`. Beberapa rilis SDK dan CLI `ant` mengirimkan header ini untuk Anda. Meningkatkan ke rilis yang tidak mengirimkannya akan mengubah nilai yang Anda dapatkan.
 
@@ -174,6 +174,28 @@ Cantumkan plugin di marketplace milik organisasi Anda sendiri, dimulai dari yang
     puts "#{plugin.id}: #{plugin.name}"
   end
   ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  use anthropic::types::beta::organization::plugins::{BetaPluginOwnerType, PluginListParams};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = PluginListParams::new()
+      .owner_type(BetaPluginOwnerType::Organization)
+      .limit(20);
+  let mut plugins = client
+      .beta()
+      .organization()
+      .plugins()
+      .list(params)
+      .auto_pager();
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
+  while let Some(plugin) = plugins.try_next().await? {
+      println!("{}: {}", plugin.id, plugin.name);
+  }
+  ```
 </CodeGroup>
 
 ```json
@@ -220,7 +242,7 @@ Dalam contoh ini plugin disematkan ke versi sebelumnya: versi yang lebih baru (`
 | ----- | ----- |
 | `read:plugins` | Setiap endpoint `GET` di halaman ini, termasuk unduhan arsip, ditambah validasi marketplace. |
 | `write:plugins` | Setiap endpoint `POST` dan `DELETE` di halaman ini: membuat plugin, membuat versi, mengubah versi yang disajikan, menghapus plugin, menetapkan dan menghapus pengaturan instalasi, dan menetapkan default marketplace, ditambah validasi marketplace. Cakupan ini tidak memberikan akses baca. |
-| `read:org_audit` | Cakupan hanya-baca untuk integrasi audit keamanan: setiap endpoint `GET` di halaman ini, termasuk unduhan arsip, ditambah endpoint baca [manajemen pengguna](https://platform.claude.com/docs/id/manage-claude/user-management) dan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api). Cakupan ini tidak memberikan validasi marketplace atau operasi tulis apa pun. |
+| `read:org_audit` | Cakupan hanya-baca untuk integrasi audit keamanan: setiap endpoint `GET` di halaman ini, termasuk unduhan arsip, ditambah endpoint baca [Manajemen pengguna](https://platform.claude.com/docs/id/manage-claude/user-management) dan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api). Cakupan ini tidak memberikan validasi marketplace atau operasi tulis apa pun. |
 | `read:compliance_org_data` | Cakupan Compliance API untuk metadata organisasi (nama, jenis, peran, dan grup) dan pengaturan efektif. Memberikan setiap endpoint `GET` di halaman ini, persis seperti `read:org_audit`, sehingga Compliance Access Key dapat membaca plugin tanpa kunci kedua. Cakupan ini tidak memberikan validasi marketplace atau operasi tulis apa pun. |
 
 Sebuah kunci dapat membawa beberapa cakupan. Integrasi yang mengunggah plugin lalu membacanya kembali memerlukan `read:plugins` dan `write:plugins`. Di mana pun halaman ini menyatakan bahwa suatu endpoint memerlukan cakupan `read:plugins`, kunci dengan `read:org_audit` atau `read:compliance_org_data` juga berfungsi.
@@ -597,6 +619,33 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
      puts "plugin_id: #{setting.plugin_id}"
      puts "installation_preference: #{setting.installation_preference}"
      ```
+
+     ```rust Rust
+     use anthropic::types::beta::organization::plugins::{
+         BetaPluginInstallationPreference, installation_settings::InstallationSettingUpdateParams,
+     };
+
+     let client = anthropic::Client::from_env()?;
+
+     let params = InstallationSettingUpdateParams::builder()
+         .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+         .target("organization")
+         .installation_preference(BetaPluginInstallationPreference::Required)
+         .build();
+     let setting = client
+         .beta()
+         .organization()
+         .plugins()
+         .installation_settings()
+         .update(params)
+         .await?;
+
+     println!("plugin_id: {}", setting.plugin_id);
+     println!(
+         "installation_preference: {}",
+         setting.installation_preference
+     );
+     ```
    </CodeGroup>
 
    Kemudian hapus pengaturan grup dengan `DELETE /v1/organizations/plugins/{plugin_id}/installation_settings/{target}`, di mana `{target}` adalah ID grup. Pengaturan grup menggantikan nilai tingkat organisasi untuk anggotanya alih-alih menambahkannya, sehingga pengaturan grup `available` yang tersisa akan membuat anggota tersebut tetap pada `available`.
@@ -821,6 +870,27 @@ Untuk menemukan plugin yang baru sejak terakhir kali Anda mencantumkannya, bandi
     puts "#{plugin.id}: #{plugin.name}"
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::organization::plugins::{BetaPluginOwnerType, PluginListParams};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = PluginListParams::new()
+      .owner_type(BetaPluginOwnerType::Organization)
+      .limit(20);
+  let mut plugins = client
+      .beta()
+      .organization()
+      .plugins()
+      .list(params)
+      .auto_pager();
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
+  while let Some(plugin) = plugins.try_next().await? {
+      println!("{}: {}", plugin.id, plugin.name);
+  }
+  ```
 </CodeGroup>
 
 ### Membuat plugin
@@ -969,6 +1039,22 @@ Mengunggah arsip:
 
   puts "id: #{plugin.id}"
   puts "served_version_id: #{plugin.served_version_id}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let archive = Upload::from_path("dist/sales-toolkit.zip").await?;
+  let params = PluginCreateParams::new([archive]).release_notes("First release");
+  let plugin = client
+      .beta()
+      .organization()
+      .plugins()
+      .create(params)
+      .await?;
+
+  println!("id: {}", plugin.id);
+  println!("served_version_id: {}", plugin.served_version_id);
   ```
 </CodeGroup>
 
@@ -1195,6 +1281,33 @@ Untuk mengunggah file satu per satu, lampirkan setiap file dengan path-nya di da
   puts "id: #{plugin.id}"
   puts "served_version_id: #{plugin.served_version_id}"
   ```
+
+  ```rust Rust
+  use anthropic::{Upload, types::beta::organization::plugins::PluginCreateParams};
+
+  let client = anthropic::Client::from_env()?;
+
+  // filename() mempertahankan path setiap file di dalam plugin;
+  // tanpanya, file hanya dikirim dengan nama dasarnya.
+  let mut files = Vec::new();
+  for path in [
+      ".claude-plugin/plugin.json",
+      "skills/account-research/SKILL.md",
+  ] {
+      files.push(Upload::from_path(path).await?.filename(path));
+  }
+  let params =
+      PluginCreateParams::new(files).marketplace_id("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r");
+  let plugin = client
+      .beta()
+      .organization()
+      .plugins()
+      .create(params)
+      .await?;
+
+  println!("id: {}", plugin.id);
+  println!("served_version_id: {}", plugin.served_version_id);
+  ```
 </CodeGroup>
 
 Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platform.claude.com/docs/id/manage-claude/plugins-api#upload-requirements) (`413` untuk body permintaan lebih dari 200 MB) dan respons bersama (`403` ketika `marketplace_id` adalah marketplace pribadi milik anggota; lihat [Respons error](https://platform.claude.com/docs/id/manage-claude/plugins-api#error-responses)), pembuatan dapat gagal dengan:
@@ -1300,6 +1413,20 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
 
   puts "id: #{plugin.id}"
   puts "name: #{plugin.name}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let plugin = client
+      .beta()
+      .organization()
+      .plugins()
+      .retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .await?;
+
+  println!("id: {}", plugin.id);
+  println!("name: {}", plugin.name);
   ```
 </CodeGroup>
 
@@ -1426,6 +1553,24 @@ Jika plugin sudah tersemat dan tidak ada versi yang menunggu, memberikan versi y
   puts "id: #{plugin.id}"
   puts "served_version_id: #{plugin.served_version_id}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = PluginUpdateParams::builder()
+      .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .served_version_id("pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p")
+      .build();
+  let plugin = client
+      .beta()
+      .organization()
+      .plugins()
+      .update(params)
+      .await?;
+
+  println!("id: {}", plugin.id);
+  println!("served_version_id: {}", plugin.served_version_id);
+  ```
 </CodeGroup>
 
 ```json
@@ -1478,7 +1623,16 @@ Selain respons bersama (`403` untuk plugin milik anggota, serta `409 scan_pendin
 
 `DELETE /v1/organizations/plugins/{plugin_id}` menghapus plugin secara permanen beserta setiap versi yang dimilikinya, sama seperti penghapusan oleh administrator di claude.ai. Endpoint ini berfungsi untuk plugin apa pun di marketplace `manual`, termasuk plugin milik anggota, bahkan jika anggota tersebut telah keluar dari organisasi. Saat penghapusan selesai, plugin, versinya, dan file-filenya hilang dari setiap pembacaan, dan plugin tersebut tidak lagi disajikan kepada anggota. Pengaturan instalasi plugin milik organisasi ikut dihapus; pembagian plugin milik anggota ditarik, dan plugin tersebut juga hilang bagi pemiliknya. Plugin di marketplace yang disinkronkan dari Git mengembalikan `400`: hapus plugin tersebut dari repositori, atau hapus marketplace di claude.ai. Memerlukan scope `write:plugins`.
 
-Penghapusan tidak dapat dibatalkan, dan tidak ada penghapusan per versi. Untuk menahan plugin milik organisasi secara reversibel, atur pengaturan instalasi tingkat organisasinya ke `not_available` (plugin yang mewarisi default marketplace-nya akan mendapatkan pengaturannya sendiri, dan [menghapus pengaturan tingkat organisasi tersebut](https://platform.claude.com/docs/id/manage-claude/plugins-api#remove-an-installation-setting) nantinya akan mengembalikan plugin ke default), dan hapus (atau atur ke `not_available`) setiap pengaturan grup yang dicantumkan oleh `GET /v1/organizations/plugins/{plugin_id}/installation_settings`, karena pengaturan grup menimpa nilai tingkat organisasi bagi anggotanya. Kirim penulisan ini satu per satu, bukan secara paralel (lihat [Menetapkan pengaturan instalasi](https://platform.claude.com/docs/id/manage-claude/plugins-api#set-an-installation-setting)). Plugin milik anggota tidak dapat ditahan melalui API ini kecuali dengan menghapusnya, dan hanya jika marketplace-nya adalah `manual`.
+Penghapusan tidak dapat dibatalkan, dan Anda tidak dapat menghapus satu versi saja. Untuk menahan plugin milik organisasi secara reversibel, lakukan hal berikut:
+
+1. Atur pengaturan instalasi tingkat organisasinya ke `not_available`. Plugin yang mewarisi default marketplace-nya akan mendapatkan pengaturannya sendiri. [Menghapus pengaturan tingkat organisasi tersebut](https://platform.claude.com/docs/id/manage-claude/plugins-api#remove-an-installation-setting) nantinya akan mengembalikan plugin ke default.
+2. Hapus setiap pengaturan grup yang dicantumkan oleh `GET /v1/organizations/plugins/{plugin_id}/installation_settings`, atau atur ke `not_available`. Pengaturan grup menimpa nilai tingkat organisasi bagi anggotanya.
+
+Kirim penulisan ini satu per satu, bukan secara paralel (lihat [Menetapkan pengaturan instalasi](https://platform.claude.com/docs/id/manage-claude/plugins-api#set-an-installation-setting)).
+
+Langkah-langkah ini tidak menghentikan plugin yang sudah berada dalam Claude Tag Bundle agar tidak dimuat di sana. Lihat [Menghentikan plugin agar tidak dimuat](https://platform.claude.com/docs/id/manage-claude/claude-tag-bundle-plugins#stop-a-plugin-from-loading).
+
+Plugin milik anggota tidak dapat ditahan melalui API ini kecuali dengan menghapusnya, dan hanya jika marketplace-nya adalah `manual`.
 
 Inventaris mencakup apa yang dibuat anggota di claude.ai, dan penghapusan akan menghilangkannya bagi mereka secara permanen. Jadi, jangan menghapus plugin hanya karena pipeline Anda tidak membuatnya: anggota atau administrator mungkin telah menambahkannya. Sebelum skrip menghapus plugin sebagai milik pipeline Anda sendiri, periksa `created_by` plugin tersebut. Nilainya harus berupa `api_actor` dengan `api_key_id` dari salah satu kunci pipeline Anda. Dengan nilai lain apa pun, termasuk `null`, jangan berasumsi bahwa pipeline Anda yang membuat plugin tersebut. Penghapusan juga menghapus versi apa pun yang ditambahkan orang lain ke plugin tersebut. Lakukan pemeriksaan yang sama pada `created_by` setiap versi dan baca setiap halaman [Mencantumkan versi plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#list-a-plugins-versions). Jangan menghapus plugin secara otomatis jika ada versi yang tidak lolos pemeriksaan tersebut, termasuk versi yang `created_by`-nya bernilai `null`.
 
@@ -1565,6 +1719,19 @@ Inventaris mencakup apa yang dibuat anggota di claude.ai, dan penghapusan akan m
   deleted_plugin = client.beta.organization.plugins.delete(plugin_id)
 
   puts "id: #{deleted_plugin.id}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let deleted_plugin = client
+      .beta()
+      .organization()
+      .plugins()
+      .delete("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .await?;
+
+  println!("id: {}", deleted_plugin.plugin_id);
   ```
 </CodeGroup>
 
@@ -1696,6 +1863,24 @@ Versi plugin adalah snapshot yang tidak dapat diubah dari file-file plugin dari 
   page.auto_paging_each do |version|
     puts "#{version.id}: #{version.manifest_version}"
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = VersionListParams::new("plugin_01Hq3vX8kZcN2mB7pR4tY9wL").limit(50);
+  let mut versions = client
+      .beta()
+      .organization()
+      .plugins()
+      .versions()
+      .list(params)
+      .auto_pager();
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
+  while let Some(version) = versions.try_next().await? {
+      println!("{}: {:?}", version.id, version.manifest_version);
+  }
   ```
 </CodeGroup>
 
@@ -1859,6 +2044,27 @@ Unggah arsip sebagai versi baru:
   puts "id: #{version.id}"
   puts "manifest_version: #{version.manifest_version}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let archive = Upload::from_path("dist/sales-toolkit.zip").await?;
+  let params = VersionCreateParams::builder()
+      .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .files([archive])
+      .release_notes("Adds the call-prep command.")
+      .build();
+  let version = client
+      .beta()
+      .organization()
+      .plugins()
+      .versions()
+      .create(params)
+      .await?;
+
+  println!("id: {}", version.id);
+  println!("manifest_version: {:?}", version.manifest_version);
+  ```
 </CodeGroup>
 
 ```json
@@ -2011,6 +2217,25 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   puts "id: #{version.id}"
   puts "manifest_version: #{version.manifest_version}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = VersionRetrieveParams::builder()
+      .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .version("latest")
+      .build();
+  let version = client
+      .beta()
+      .organization()
+      .plugins()
+      .versions()
+      .retrieve(params)
+      .await?;
+
+  println!("id: {}", version.id);
+  println!("manifest_version: {:?}", version.manifest_version);
+  ```
 </CodeGroup>
 
 ### Mengunduh file versi
@@ -2155,6 +2380,27 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   # SDK mengembalikan arsip yang sudah dibaca ke dalam memori, sebagai StringIO.
   File.binwrite("#{plugin_id}_#{version_id}.zip", archive.string)
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL";
+  let version_id = "pluginver_01Km7tL4pR9xF5sU2zV3jP6q";
+  let params = VersionDownloadParams::builder()
+      .plugin_id(plugin_id)
+      .version(version_id)
+      .build();
+  let archive = client
+      .beta()
+      .organization()
+      .plugins()
+      .versions()
+      .download(params)
+      .await?;
+
+  let path = format!("{plugin_id}_{version_id}.zip");
+  archive.save_to(path).await?;
+  ```
 </CodeGroup>
 
 Arsip dikembalikan apa pun hasil pemindaian kontennya, sehingga Anda dapat memeriksa versi yang ditahan dari anggota. Arsip disajikan persis seperti yang tersimpan. Untuk plugin milik organisasi di marketplace `manual`, Anda dapat mengunggahnya tanpa perubahan sebagai versi baru, asalkan memenuhi persyaratan unggahan saat ini.
@@ -2277,11 +2523,28 @@ Endpoint ini berlaku untuk plugin milik organisasi. Endpoint ini mengembalikan `
     puts "#{setting.plugin_id}: #{setting.installation_preference}"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let mut settings = client
+      .beta()
+      .organization()
+      .plugins()
+      .installation_settings()
+      .list("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .auto_pager();
+
+  // Secara otomatis mengambil lebih banyak halaman sesuai kebutuhan.
+  while let Some(setting) = settings.try_next().await? {
+      println!("{}: {}", setting.plugin_id, setting.installation_preference);
+  }
+  ```
 </CodeGroup>
 
 ### Menetapkan pengaturan instalasi
 
-`POST /v1/organizations/plugins/{plugin_id}/installation_settings/{target}` mengatur pengaturan instalasi satu target untuk plugin milik organisasi, dengan membuatnya atau mengubah nilai yang sudah dimilikinya. Satu-satunya field body adalah `installation_preference` (`required`, `auto_install`, `available`, atau `not_available`), dan field ini wajib. Mengatur nilai yang sudah dimiliki target tidak mengubah apa pun. Mengatur target `organization` menghentikan plugin mewarisi default marketplace-nya (`organization_installation_preference_inherited` menjadi `false`), bahkan ketika nilainya sama dengan default, sehingga plugin tidak lagi mengikuti perubahan default marketplace berikutnya. Untuk mengembalikan plugin ke default marketplace-nya, [hapus pengaturan tingkat organisasi](https://platform.claude.com/docs/id/manage-claude/plugins-api#remove-an-installation-setting); pengaturan grup tidak terpengaruh. Target grup harus berupa grup yang dapat dilihat organisasi Anda di `GET /v1/organizations/rbac_groups`, atau permintaan mengembalikan `404`. Perubahan tidak mengubah `updated_at` plugin; perubahan dicatat di Activity Feed. Mengembalikan pengaturan. Memerlukan scope `write:plugins`.
+`POST /v1/organizations/plugins/{plugin_id}/installation_settings/{target}` mengatur pengaturan instalasi satu target untuk plugin milik organisasi, dengan membuatnya atau mengubah nilai yang sudah dimilikinya. Satu-satunya field body adalah `installation_preference` (java, php: `installationPreference`; csharp, go: `InstallationPreference`) (`required`, `auto_install`, `available`, atau `not_available`), dan field ini wajib. Mengatur nilai yang sudah dimiliki target tidak mengubah apa pun. Mengatur target `organization` menghentikan plugin mewarisi default marketplace-nya, bahkan ketika nilainya sama dengan default. `organization_installation_preference_inherited` (java, php: `organizationInstallationPreferenceInherited`; csharp, go: `OrganizationInstallationPreferenceInherited`) menjadi `false`, dan plugin tidak lagi mengikuti perubahan default marketplace berikutnya. Untuk mengembalikan plugin ke default marketplace-nya, [hapus pengaturan tingkat organisasi](https://platform.claude.com/docs/id/manage-claude/plugins-api#remove-an-installation-setting); pengaturan grup tidak terpengaruh. Target grup harus berupa grup yang dapat dilihat organisasi Anda di `GET /v1/organizations/rbac_groups`, atau permintaan mengembalikan `404`. Perubahan tidak mengubah `updated_at` plugin; perubahan dicatat di Activity Feed. Mengembalikan pengaturan. Memerlukan scope `write:plugins`.
 
 Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika beberapa penulisan untuk plugin yang sama tiba bersamaan, server menanganinya satu per satu dan dapat menjawab sebagian di antaranya dengan `503` alih-alih menerapkannya. `503` tersebut menyertakan `x-should-retry: true`, dan penulisan tersebut aman untuk diulang: tunggu satu atau dua detik, lalu kirim lagi.
 
@@ -2416,6 +2679,33 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   puts "plugin_id: #{setting.plugin_id}"
   puts "installation_preference: #{setting.installation_preference}"
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::organization::plugins::{
+      BetaPluginInstallationPreference, installation_settings::InstallationSettingUpdateParams,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = InstallationSettingUpdateParams::builder()
+      .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .target("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK")
+      .installation_preference(BetaPluginInstallationPreference::Available)
+      .build();
+  let setting = client
+      .beta()
+      .organization()
+      .plugins()
+      .installation_settings()
+      .update(params)
+      .await?;
+
+  println!("plugin_id: {}", setting.plugin_id);
+  println!(
+      "installation_preference: {}",
+      setting.installation_preference
+  );
+  ```
 </CodeGroup>
 
 ```json
@@ -2536,6 +2826,24 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
 
   puts "plugin_id: #{removed_setting.plugin_id}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = InstallationSettingRemoveParams::builder()
+      .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+      .target("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK")
+      .build();
+  let removed_setting = client
+      .beta()
+      .organization()
+      .plugins()
+      .installation_settings()
+      .remove(params)
+      .await?;
+
+  println!("plugin_id: {}", removed_setting.plugin_id);
+  ```
 </CodeGroup>
 
 ```json
@@ -2653,6 +2961,23 @@ Halaman kosong merupakan seluruh daftar hanya jika `next_page`-nya bernilai `nul
   page.auto_paging_each do |share|
     puts "plugin_id: #{share.plugin_id}"
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let mut shares = client
+      .beta()
+      .organization()
+      .plugins()
+      .shares()
+      .list("plugin_01Mr2wP7sU3aJ8vX5cY6nS9t")
+      .auto_pager();
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
+  while let Some(share) = shares.try_next().await? {
+      println!("plugin_id: {}", share.plugin_id);
+  }
   ```
 </CodeGroup>
 
@@ -2818,6 +3143,27 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
     puts "#{marketplace.id}: #{marketplace.name}"
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::organization::{
+      plugin_marketplaces::PluginMarketplaceListParams, plugins::BetaPluginOwnerType,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = PluginMarketplaceListParams::new().owner_type(BetaPluginOwnerType::Organization);
+  let mut marketplaces = client
+      .beta()
+      .organization()
+      .plugin_marketplaces()
+      .list(params)
+      .auto_pager();
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
+  while let Some(marketplace) = marketplaces.try_next().await? {
+      println!("{}: {}", marketplace.id, marketplace.name);
+  }
+  ```
 </CodeGroup>
 
 ### Mendapatkan marketplace
@@ -2915,6 +3261,20 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
 
   puts "id: #{marketplace.id}"
   puts "name: #{marketplace.name}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let marketplace = client
+      .beta()
+      .organization()
+      .plugin_marketplaces()
+      .retrieve("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r")
+      .await?;
+
+  println!("id: {}", marketplace.id);
+  println!("name: {}", marketplace.name);
   ```
 </CodeGroup>
 
@@ -3041,6 +3401,33 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
 
   puts "id: #{marketplace.id}"
   puts "default_installation_preference: #{marketplace.default_installation_preference}"
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::organization::{
+      plugin_marketplaces::PluginMarketplaceUpdateParams,
+      plugins::BetaPluginInstallationPreference,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let preference = BetaPluginInstallationPreference::Available;
+  let params = PluginMarketplaceUpdateParams::builder()
+      .marketplace_id("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r")
+      .default_installation_preference(preference)
+      .build();
+  let marketplace = client
+      .beta()
+      .organization()
+      .plugin_marketplaces()
+      .update(params)
+      .await?;
+
+  println!("id: {}", marketplace.id);
+  println!(
+      "default_installation_preference: {:?}",
+      marketplace.default_installation_preference
+  );
   ```
 </CodeGroup>
 
@@ -3182,6 +3569,22 @@ Memvalidasi repositori publik pada suatu branch:
 
   puts "valid: #{report.valid}"
   puts "total_plugin_count: #{report.total_plugin_count}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let url = "https://github.com/example-org/claude-plugins";
+  let params = PluginMarketplaceValidateRepositoryParams::new(url).git_ref("release-candidate");
+  let report = client
+      .beta()
+      .organization()
+      .plugin_marketplaces()
+      .validate_repository(params)
+      .await?;
+
+  println!("valid: {}", report.valid);
+  println!("total_plugin_count: {}", report.total_plugin_count);
   ```
 </CodeGroup>
 
@@ -3340,6 +3743,22 @@ Sebagai alternatif, validasi salinan lokal direktori marketplace sebagai `.zip`;
   puts "valid: #{report.valid}"
   puts "total_plugin_count: #{report.total_plugin_count}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let archive = Upload::from_path("marketplace.zip").await?;
+  let params = PluginMarketplaceValidateArchiveParams::new(archive);
+  let report = client
+      .beta()
+      .organization()
+      .plugin_marketplaces()
+      .validate_archive(params)
+      .await?;
+
+  println!("valid: {}", report.valid);
+  println!("total_plugin_count: {}", report.total_plugin_count);
+  ```
 </CodeGroup>
 
 Selain respons yang dimiliki bersama oleh setiap endpoint (lihat [Respons error](https://platform.claude.com/docs/id/manage-claude/plugins-api#error-responses) dan [Pembatasan laju](https://platform.claude.com/docs/id/manage-claude/plugins-api#rate-limiting)), permintaan itu sendiri dapat gagal dengan cara berikut:
@@ -3454,7 +3873,7 @@ Unggahan, perubahan versi yang disajikan, atau validasi juga dapat mengembalikan
 
 ## Paginasi
 
-Endpoint daftar menggunakan **kursor opak**. Permintaan pertama mengembalikan hingga `limit` baris ditambah kursor `next_page`. Teruskan kursor tersebut tanpa diubah sebagai parameter `page` pada permintaan berikutnya, dan ulangi hingga `next_page` bernilai `null`. Perlakukan string kursor sebagai opak: jangan mengurai, memodifikasi, atau membuatnya sendiri. [Mencantumkan plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#list-plugins) dapat mengembalikan halaman dengan baris yang lebih sedikit dari `limit` atau tanpa baris sama sekali sementara `next_page` masih terisi. Oleh karena itu, halaman yang pendek atau kosong belum tentu merupakan halaman terakhir. Iterator daftar pada SDK Python, TypeScript, C#, Go, Java, dan Ruby memperhitungkan hal ini. CLI juga memperhitungkan hal ini, kecuali dengan `--format raw`. Keduanya meminta halaman berikutnya selama `next_page` terisi. Di PHP dan cURL, minta setiap halaman sendiri dan teruskan `next_page`-nya sebagai `page`.
+Endpoint daftar menggunakan **kursor opak**. Permintaan pertama mengembalikan hingga `limit` baris ditambah kursor `next_page`. Teruskan kursor tersebut tanpa diubah sebagai parameter `page` pada permintaan berikutnya, dan ulangi hingga `next_page` bernilai `null`. Perlakukan string kursor sebagai opak: jangan mengurai, memodifikasi, atau membuatnya sendiri. [Mencantumkan plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#list-plugins) dapat mengembalikan halaman dengan baris yang lebih sedikit dari `limit` atau tanpa baris sama sekali sementara `next_page` masih terisi. Oleh karena itu, halaman yang pendek atau kosong belum tentu merupakan halaman terakhir. Di setiap SDK kecuali PHP, iterator daftar memperhitungkan hal ini. CLI juga memperhitungkan hal ini, kecuali dengan `--format raw`. Keduanya meminta halaman berikutnya selama `next_page` terisi. Di PHP dan cURL, minta setiap halaman sendiri dan teruskan `next_page`-nya sebagai `page`.
 
 `limit` memiliki default 20 dan minimum 1. Maksimumnya adalah 100 untuk plugin, pengaturan instalasi, dan pembagian, serta 1.000 untuk versi dan marketplace. Setiap daftar diurutkan dari yang terbaru.
 

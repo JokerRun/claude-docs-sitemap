@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/fallback-credit
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 253b640b91c5171427ea8984ca6c40a8be3fb3bf425e1d7d592e7b45e94c96ba
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 0b580f2c1b4e4bf9ec88982f3e047c36260b8f20505ce33a6ab772d496a6b669
 ---
 
 ---
@@ -534,6 +534,53 @@ Contoh berikut membuat permintaan yang mungkin ditolak dan menukarkan token kred
   end
 
   puts JSON.generate({stop_reason: response.stop_reason, model: response.model})
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+  let messages = client.beta().messages();
+
+  fn is_rejection(error: &ApiError) -> bool {
+      // Sementara: coba lagi dengan token dalam jendela lima menitnya
+      let transient = "redemption temporarily unavailable";
+      error.status() == 400 && !error.message().is_some_and(|text| text.contains(transient))
+  }
+
+  let question = BetaMessageParam::user("Hello, Claude");
+  let request = MessageCreateParams::new(Model::ClaudeFable5, [question], 1024)
+      .add_beta(AnthropicBeta::FallbackCredit2026_07_01);
+  let mut response = messages.create(&request).await?;
+
+  if response.stop_reason == Some(BetaStopReason::Refusal)
+      && let Some(BetaStopDetails::Refusal(details)) = &response.stop_details
+      && let Some(token) = &details.fallback_credit_token
+  {
+      let request = request.model(Model::ClaudeOpus4_8);
+      let exact_body = request.clone().fallback_credit_token(token);
+      let mut attempt = exact_body.clone();
+      // Utamakan bentuk lanjutan kecuali klaimnya salah
+      if details.fallback_has_prefill_claim != Some(false) {
+          let mut echoed = response.clone();
+          if let Some(BetaContentBlock::Text(block)) = echoed.content.last_mut() {
+              block.text.truncate(block.text.trim_end().len());
+          }
+          attempt = attempt.add_message(echoed);
+      }
+
+      let mut result = messages.create(attempt).await;
+      if matches!(&result, Err(CallError::Api(error)) if is_rejection(error)) {
+          // Kembali ke body yang tidak diubah, tetap dengan token
+          result = messages.create(exact_body).await;
+      }
+      if matches!(&result, Err(CallError::Api(error)) if is_rejection(error)) {
+          // Token itu sendiri ditolak: lepaskan token dan coba lagi tanpanya.
+          result = messages.create(request).await;
+      }
+      response = result?;
+  }
+
+  println!("stop_reason: {:?}", response.stop_reason);
+  println!("model: {}", response.model);
   ```
 </CodeGroup>
 

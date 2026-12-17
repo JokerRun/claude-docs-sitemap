@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 8b56371e3c0f69ad48803ec9ae7fdf8edf03b2395888549ec76f4fef2680fc2c
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: f93bd42ab5a26a11b984b053bbc498158b04b9c443433ee9b3152742409527de
 ---
 
 ---
@@ -329,6 +329,29 @@ Here’s how to detect and handle streaming refusals in your application:
   rescue => e
     puts "Error: #{e.message}"
   end
+  ```
+
+  ```rust Rust
+  /// Reset conversation context after refusal
+  fn reset_conversation(messages: &mut Vec<MessageParam>) {
+      messages.clear();
+      println!("Conversation reset due to refusal");
+  }
+
+  let client = anthropic::Client::from_env()?;
+  let mut messages = vec![MessageParam::user("Hello")];
+
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages.clone(), 1024);
+  let mut stream = client.messages().create_stream(params).await?;
+  while let Some(event) = stream.try_next().await? {
+      // Check for refusal in message delta
+      if let MessageStreamEvent::MessageDelta(event) = event
+          && event.delta.stop_reason == Some(StopReason::Refusal)
+      {
+          reset_conversation(&mut messages);
+          break;
+      }
+  }
   ```
 </CodeGroup>
 

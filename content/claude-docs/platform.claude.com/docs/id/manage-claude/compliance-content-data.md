@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-content-data
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: cbb8ecb40e9fa1d68895ec757d3bbc2f3a07e88ec53ab67ced59a22c5526aa22
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 787505b28340fbaca1ad2b580d3d6e833bc68ccc9a452d6e3c9c7c2c2b4aa3ed
 ---
 
 ---
@@ -57,10 +57,13 @@ curl --fail-with-body -sS -G \
       "href": "https://claude.ai/chat/abcdef01-2345-6789-abcd-ef0123456789",
       "model": "claude-opus-5-5",
       "organization_uuid": "91012d09-e48b-438e-a489-1bebfd8fa6f9",
-      "project_id": "claude_proj_01KGp4eZNug9ri4kE35RSppq",
+      "project_id": null,
       "user": {
         "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
         "email_address": "user@example.com"
+      },
+      "tags": {
+        "cost_code": "CC-4410"
       }
     }
   ],
@@ -109,10 +112,13 @@ Endpoint pesan mengembalikan metadata chat beserta array `chat_messages` yang di
   "href": "https://claude.ai/chat/abcdef01-2345-6789-abcd-ef0123456789",
   "model": "claude-opus-5-5",
   "organization_uuid": "91012d09-e48b-438e-a489-1bebfd8fa6f9",
-  "project_id": "claude_proj_01KGp4eZNug9ri4kE35RSppq",
+  "project_id": null,
   "user": {
     "id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
     "email_address": "user@example.com"
+  },
+  "tags": {
+    "cost_code": "CC-4410"
   },
   "chat_messages": [
     {
@@ -181,6 +187,27 @@ Endpoint pesan mengembalikan metadata chat beserta array `chat_messages` yang di
 `files`, `generated_files`, dan `artifacts` masing-masing dapat bernilai `null` pada pesan tertentu. `files` adalah file dan lampiran teks (misalnya, PDF, gambar, spreadsheet, dokumen, dan teks yang ditempel) yang dilampirkan pengguna ke pesan, sebagaimana disimpan oleh claude.ai. Pada pesan asisten, `files` juga dapat menyertakan file yang diberikan Claude kepada pengguna dari sesi di cloud. `generated_files` adalah file biner yang dibuat asisten selama percakapan melalui penggunaan alat (misalnya, PDF, spreadsheet, atau slide deck). `artifacts` adalah dokumen berversi (misalnya, kode atau markdown) yang dihasilkan atau diperbarui asisten dalam responsnya; sebuah artifact dapat direvisi di beberapa giliran asisten dalam chat yang sama, dan setiap revisi muncul sebagai `version_id` baru di bawah `id` artifact yang sama. Kirimkan `id` setiap entri (atau `version_id` untuk artifact) ke endpoint konten yang sesuai di [Mengambil file dan artifact](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#retrieve-files-and-artifacts) untuk mengunduhnya. `id` di `generated_files` diawali dengan `claude_gen_file_` atau `claude_file_`. Pilih endpoint berdasarkan prefiks, bukan berdasarkan array asal entri.
 
 Sebagai gantinya, artifact yang dibuat Claude dalam chat dapat berupa artifact kode (prefiks ID `cart_`). Artifact kode tidak ada di `artifacts`. [Mencantumkan artifact kode](https://platform.claude.com/docs/id/api/compliance/apps/code/artifacts/list) mengembalikannya, tetapi tidak mengidentifikasi chat asal masing-masing artifact.
+
+### Tag pada chat
+
+Pengguna dapat menetapkan tag, seperti kode biaya, pada chat yang tidak berada dalam proyek. Tag tersedia dalam tahap beta untuk organisasi Claude Enterprise yang memenuhi syarat. Untuk mengetahui apakah organisasi Anda memenuhi syarat, lihat [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) di Pusat Bantuan Claude.
+
+[Mencantumkan chat](https://platform.claude.com/docs/id/api/compliance/apps/chats/list) dan [Mendapatkan pesan chat](https://platform.claude.com/docs/id/api/compliance/apps/chats/messages/list) mengembalikan tag sebuah chat dalam objek `tags`. Objek tersebut memetakan kunci setiap tag ke nilai tag saat ini, seperti `{"cost_code": "CC-4410"}`.
+
+`tags` tidak pernah bernilai `null`: chat tanpa tag memiliki `{}`. Sebuah chat juga memiliki `{}` dalam kasus-kasus seperti berikut:
+
+* Chat berada dalam proyek. `tags` tidak pernah memuat [tag proyek](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#tags-on-a-project). Jika chat dipindahkan keluar dari proyek, `tags` kembali memuat tag milik chat itu sendiri.
+* Chat telah dihapus, sehingga `deleted_at` terisi.
+* Organisasi chat tidak memenuhi syarat untuk tag.
+
+Jika API tidak dapat membaca tag sebuah chat, permintaan mengembalikan error 503. Ulangi permintaan dengan backoff, sebagaimana dijelaskan di [500 Internal Server Error](https://platform.claude.com/docs/id/manage-claude/compliance-errors#500-internal-server-error). Pada Mencantumkan chat, satu chat dengan tag yang tidak dapat dibaca menggagalkan seluruh halaman hasil.
+
+Perubahan tag mungkin tidak mengubah `updated_at` sebuah chat, sehingga ekspor yang Anda jaga tetap mutakhir berdasarkan `updated_at` dapat melewatkan perubahan tag tersebut. Untuk mengikuti perubahan tag, baca aktivitas `claude_chat_tags_updated` di [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed). Aktivitas ini memiliki batasan berikut:
+
+* Aktivitas mencantumkan ID (prefiks ID `tkey_`) dari kunci tag yang berubah, tidak pernah teks kunci tag atau nilainya. Untuk membaca teks kunci tag, [ambil kunci tag berdasarkan ID-nya](https://platform.claude.com/docs/id/manage-claude/project-tags/rules-and-limits#endpoints) dengan kunci Admin API Enterprise yang memiliki [scope `read:project_tags`](https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes#admin-api-project-tags).
+* Memindahkan chat ke dalam atau keluar dari proyek tidak mencatat aktivitas tersebut.
+
+Pengguna juga dapat menetapkan tag pada sesi. Lihat [Tag pada sesi lokal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#tags-on-a-local-session) dan [Tag pada sesi jarak jauh](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#tags-on-a-remote-session).
 
 ### Apa yang tidak dikembalikan oleh pesan chat
 
@@ -298,6 +325,14 @@ Proyek menggabungkan chat yang terkait bersama dengan instruksi kustom, konten b
 Endpoint yang sama juga mengembalikan proyek dalam pengalaman Projects baru, tempat Claude menjalankan pekerjaan dalam [sesi jarak jauh](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-remote-sessions). Lihat [Pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience) untuk perbedaannya.
 
 Hasil proyek diurutkan berdasarkan tanggal pembuatan secara menaik. Hasil lampiran diurutkan berdasarkan `created_at` secara menaik, dengan nilai yang sama diurutkan berdasarkan `id`. Respons daftar proyek dan daftar lampiran melakukan paginasi dengan token halaman `next_page` yang opak, alih-alih kursor `first_id`/`last_id` yang digunakan oleh chat dan Activity Feed. Kirimkan token kembali sebagai parameter kueri `page` pada permintaan berikutnya. Satu halaman dari kedua daftar tersebut dapat memuat lebih sedikit entri daripada `limit`, atau tidak ada sama sekali, bahkan ketika `has_more` bernilai `true`. Teruskan paginasi hingga `has_more` bernilai `false`. Untuk proyek dalam pengalaman Projects baru, hasil lampiran diurutkan berdasarkan path file, bukan `created_at`.
+
+### Tag pada proyek
+
+[Mendapatkan detail proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/retrieve) mengembalikan tag proyek dalam objek `tags`. [Mencantumkan proyek](https://platform.claude.com/docs/id/api/compliance/apps/projects/list) tidak mengembalikan tag.
+
+Objek `tags` proyek bekerja seperti [objek `tags` chat](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#tags-on-a-chat). Objek tersebut tidak pernah bernilai `null`. Nilainya `{}` dalam kasus seperti proyek yang dihapus atau organisasi yang tidak memenuhi syarat untuk tag. Permintaan mengembalikan error 503 jika API tidak dapat membaca tag. Perubahan tag mungkin tidak mengubah `updated_at`.
+
+Untuk mengikuti perubahan tag, baca aktivitas `claude_project_tags_updated` di [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed). Aktivitas mencantumkan ID dari kunci tag yang berubah, tidak pernah teks kunci tag atau nilainya. Untuk membaca teks kunci tag, lihat [Tag pada chat](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#tags-on-a-chat).
 
 ### File proyek versus dokumen proyek
 

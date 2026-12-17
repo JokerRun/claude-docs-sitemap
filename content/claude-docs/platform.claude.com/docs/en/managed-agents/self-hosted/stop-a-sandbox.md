@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/stop-a-sandbox
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 7d7b1bed6cd0e2fd693587c0fcf3e5f7e26eb80b16d3dc39598b3eea080bcd61
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 40067d3452d1b56d28303f251e233059dba2b71669c0e80a26922188cb802fb1
 ---
 
 ---
@@ -16,8 +16,6 @@ description: Learn how to stop a sandbox by hand on a self-hosted Claude Managed
 </Note>
 
 Compromised code can freeze its worker and keep running with the sandbox’s network access. Stop a sandbox yourself if you suspect that it’s compromised or if its session is still `pausing` after a minute.
-
-This page covers the same releases as [Pause an agent on your server](https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent#pause-the-agent).
 
 ## Before you begin
 
@@ -189,6 +187,18 @@ First, [pause the session’s own agent](https://platform.claude.com/docs/en/man
         force: true
       )
       puts work.state
+      ```
+
+      ```rust Rust
+      let client = anthropic::Client::from_env()?;
+
+      let params = WorkStopParams::builder()
+          .environment_id("env_local_01595EKxaaTTGwwY3kyXdtbs")
+          .work_id("sesn_local_011CZkZAtmR3yMPDzynEDxu7")
+          .force(true)
+          .build();
+      let work = client.beta().environments().work().stop(params).await?;
+      println!("{}", work.state);
       ```
     </CodeGroup>
   </Step>

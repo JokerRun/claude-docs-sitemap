@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/agent-setup
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 0e3f9bec0427f60208f9eaebf59b226fa09f9054b3dadb807bd94de5eee36626
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 7e22701ea22756e81e5a2ec819f408a5b2bd4aadfcc699964af49dce50555757
 ---
 
 ---
@@ -183,6 +183,16 @@ Contoh-contoh ini menggunakan curl, CLI `ant`, atau SDK. Jika Anda belum menyiap
     system_: "You are a helpful coding agent.",
     tools: [{type: "agent_toolset_20260401"}]
   )
+  ```
+
+  ```rust Rust
+  let params = AgentCreateParams::builder()
+      .name("Coding Assistant")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .system("You are a helpful coding agent.")
+      .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
+      .build();
+  let agent = client.beta().agents().create(params).await?;
   ```
 
   ```hcl Terraform
@@ -373,6 +383,21 @@ Contoh berikut menyematkan agen ke inferensi AS. Respons membawa nilai `inferenc
   puts "Inference geo: #{agent.model.inference_geo}"
   ```
 
+  ```rust Rust
+  let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .inference_geo("us");
+  let params = AgentCreateParams::builder()
+      .name("Geo-pinned assistant")
+      .model(model)
+      .system("You are a helpful assistant.")
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+
+  if let Some(geo) = &agent.model.inference_geo {
+      println!("Inference geo: {geo}");
+  }
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "geo_pinned_assistant" {
     name = "Geo-pinned assistant"
@@ -510,6 +535,15 @@ Untuk memindahkan agen dari model yang akan dipensiunkan, lihat [Ketika model di
   puts "New version: #{updated_agent.version}"
   ```
 
+  ```rust Rust
+  let params = AgentUpdateParams::new(&agent.id)
+      .version(agent.version)
+      .system("You are a helpful coding agent. Always write tests.");
+  let updated_agent = client.beta().agents().update(params).await?;
+
+  println!("New version: {}", updated_agent.version);
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "coding_assistant" {
     name   = "Coding Assistant"
@@ -607,6 +641,13 @@ Contoh sebelumnya memberikan `version` (csharp, go: `Version`), sehingga pembaru
 
   puts "New version: #{unconditional_agent.version}"
   ```
+
+  ```rust Rust
+  let params = AgentUpdateParams::new(&agent.id).description("Writes and reviews code.");
+  let unconditional_agent = client.beta().agents().update(params).await?;
+
+  println!("New version: {}", unconditional_agent.version);
+  ```
 </CodeGroup>
 
 ### Semantik pembaruan
@@ -615,16 +656,16 @@ Contoh sebelumnya memberikan `version` (csharp, go: `Version`), sehingga pembaru
 
 * **Bidang yang dihilangkan dipertahankan.** Anda hanya perlu menyertakan bidang yang ingin Anda ubah.
 
-* **`model` (csharp, go: `Model`), `system` (csharp, go: `System`; ruby: `system_`), `name` (csharp, go: `Name`), dan `description` (csharp, go: `Description`)** diganti dengan nilai baru. Untuk menghapus `system` (csharp, go: `System`; ruby: `system_`) atau `description` (csharp, go: `Description`), berikan `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `param.Null[string]()`; php: `requestOptions: ['extraBodyParams' => ['system' => null, 'description' => null]]`). Setiap agen memerlukan `model` (csharp, go: `Model`) dan `name` (csharp, go: `Name`), sehingga keduanya tidak dapat dihapus. Ketika Anda memberikan `model` (csharp, go: `Model`), nilai tersebut menggantikan objek yang tersimpan secara keseluruhan, sehingga bidang `model` (csharp, go: `Model`) yang Anda hilangkan tidak dipertahankan. Misalnya, memberikan `model` (csharp, go: `Model`) tanpa `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) akan menghapus penyematan geo inferensi agen. Satu-satunya pengecualian untuk aturan ini adalah `effort` (csharp, go: `Effort`). Jika `id` (csharp, go: `ID`) model tidak berubah, menghilangkan `effort` (csharp, go: `Effort`) membuat tingkat effort yang tersimpan tidak berubah. Jika Anda mengubah `id` (csharp, go: `ID`) model, `effort` (csharp, go: `Effort`) yang dihilangkan akan direset ke default model baru.
+* **`model` (csharp, go: `Model`), `system` (csharp, go: `System`; ruby: `system_`), `name` (csharp, go: `Name`), dan `description` (csharp, go: `Description`)** diganti dengan nilai baru. Untuk menghapus `system` (csharp, go: `System`; ruby: `system_`) atau `description` (csharp, go: `Description`), berikan `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `param.Null[string]()`; php: `requestOptions: ['extraBodyParams' => ['system' => null, 'description' => null]]`; rust: `Nullable::Null`). Setiap agen memerlukan `model` (csharp, go: `Model`) dan `name` (csharp, go: `Name`), sehingga keduanya tidak dapat dihapus. Ketika Anda memberikan `model` (csharp, go: `Model`), nilai tersebut menggantikan objek yang tersimpan secara keseluruhan, sehingga bidang `model` (csharp, go: `Model`) yang Anda hilangkan tidak dipertahankan. Misalnya, memberikan `model` (csharp, go: `Model`) tanpa `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) akan menghapus penyematan geo inferensi agen. Satu-satunya pengecualian untuk aturan ini adalah `effort` (csharp, go: `Effort`). Jika `id` (csharp, go: `ID`) model tidak berubah, menghilangkan `effort` (csharp, go: `Effort`) membuat tingkat effort yang tersimpan tidak berubah. Jika Anda mengubah `id` (csharp, go: `ID`) model, `effort` (csharp, go: `Effort`) yang dihilangkan akan direset ke default model baru.
 
-* **Bidang array** (`tools` (csharp, go: `Tools`), `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`), `skills` (csharp, go: `Skills`)) menerima array baru, yang sepenuhnya menggantikan array yang tersimpan. Untuk menghapus bidang array sepenuhnya, berikan array kosong atau null. Misalnya, untuk menghapus `tools` (csharp, go: `Tools`), berikan `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `param.NullSlice[[]anthropic.BetaAgentUpdateParamsToolUnion]()`; php: `requestOptions: ['extraBodyParams' => ['tools' => null]]`). Ketika Anda memperbarui agen atau sesi, sertakan `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) milik setiap alat kustom, atau kebijakan tersebut akan kembali ke `always_allow`. Jika Anda mengirim kembali alat yang Anda baca, periksa bahwa permintaan masih menyertakan bidang tersebut.
+* **Bidang array** (`tools` (csharp, go: `Tools`), `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`), `skills` (csharp, go: `Skills`)) menerima array baru, yang sepenuhnya menggantikan array yang tersimpan. Untuk menghapus bidang array sepenuhnya, berikan array kosong atau null. Misalnya, untuk menghapus `tools` (csharp, go: `Tools`), berikan `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `param.NullSlice[[]anthropic.BetaAgentUpdateParamsToolUnion]()`; php: `requestOptions: ['extraBodyParams' => ['tools' => null]]`; rust: `Nullable::Null`). Ketika Anda memperbarui agen atau sesi, sertakan `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) milik setiap alat kustom, atau kebijakan tersebut akan kembali ke `always_allow`. Jika Anda mengirim kembali alat yang Anda baca, periksa bahwa permintaan masih menyertakan bidang tersebut.
 
 * Pembaruan **`multiagent` (csharp, go: `Multiagent`)** digabungkan ke dalam blok yang tersimpan atau menggantikannya, tergantung pada tipenya:
 
   * Ketika blok yang tersimpan dan pembaruan sama-sama menggunakan tipe `multiagent_20261001`, pembaruan digabungkan ke dalam blok yang tersimpan. Pengaturan yang Anda hilangkan mempertahankan nilai tersimpannya, baik di tingkat teratas blok maupun di dalam `subagents` (csharp, go: `Subagents`) atau `workflows` (csharp, go: `Workflows`). Daftar `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) yang Anda kirim menggantikan daftar yang tersimpan. Pengaturan yang Anda kirim dengan `type` baru, seperti `{"type": "disabled"}`, menggantikan pengaturan yang tersimpan. Bidang yang dihilangkannya mengambil nilai default.
   * Jika blok yang tersimpan atau pembaruan menggunakan [tipe `coordinator`](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#move-from-the-coordinator-type), pembaruan menggantikan blok yang tersimpan secara keseluruhan. Pengaturan yang dihilangkannya mengambil nilai default.
 
-  Untuk menghapus seluruh blok, berikan `"multiagent": null` (python: `multiagent=None`; typescript: `multiagent: null`; ruby: `multiagent: nil`; go: `Multiagent: param.NullStruct[anthropic.BetaManagedAgentsMultiagentParamsUnion]()`; java: `.multiagent(Optional.empty())`; csharp: `Multiagent = null`; php: `requestOptions: ['extraBodyParams' => ['multiagent' => null]]`). Untuk mereset satu pengaturan ke default-nya, atur pengaturan tersebut ke `null` di dalam blok. Misalnya, mengatur `workflows` (csharp, go: `Workflows`) ke `null` akan mengaktifkan alur kerja dinamis, karena itulah default-nya. Lihat [Aktifkan alur kerja dinamis](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#turn-on-dynamic-workflows).
+  Untuk menghapus seluruh blok, berikan `"multiagent": null` (python: `multiagent=None`; typescript: `multiagent: null`; ruby: `multiagent: nil`; go: `Multiagent: param.NullStruct[anthropic.BetaManagedAgentsMultiagentParamsUnion]()`; java: `.multiagent(Optional.empty())`; csharp: `Multiagent = null`; php: `requestOptions: ['extraBodyParams' => ['multiagent' => null]]`; rust: `.multiagent(Nullable::Null)`). Untuk mereset satu pengaturan ke default-nya, atur pengaturan tersebut ke `null` di dalam blok. Misalnya, mengatur `workflows` (csharp, go: `Workflows`) ke `null` akan mengaktifkan alur kerja dinamis, karena itulah default-nya. Lihat [Aktifkan alur kerja dinamis](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#turn-on-dynamic-workflows).
 
 * **Metadata** digabungkan pada tingkat kunci. Kunci yang Anda berikan ditambahkan atau diperbarui. Kunci yang Anda hilangkan dipertahankan. Untuk menghapus kunci tertentu, atur nilainya ke `null`.
 
@@ -770,6 +811,16 @@ Pembaruan berikut menghapus deskripsi, menghapus kunci `team` dari `metadata` (c
 
   puts "Description: #{cleared_agent.description.inspect}"
   ```
+
+  ```rust Rust
+  let params = AgentUpdateParams::new(&agent.id)
+      .description(Nullable::Null)
+      .metadata([("team", None)])
+      .multiagent(BetaManagedAgentsMultiagent20261001Params::new().workflows(Nullable::Null));
+  let cleared_agent = client.beta().agents().update(params).await?;
+
+  println!("Description: {:?}", cleared_agent.description);
+  ```
 </CodeGroup>
 
 ## Siklus hidup agen
@@ -843,6 +894,18 @@ Ambil riwayat versi lengkap untuk melacak bagaimana agen berubah dari waktu ke w
     puts "Version #{agent_version.version}: #{agent_version.updated_at.iso8601}"
   end
   ```
+
+  ```rust Rust
+  let mut versions = client
+      .beta()
+      .agents()
+      .versions()
+      .list(&agent.id)
+      .auto_pager();
+  while let Some(version) = versions.try_next().await? {
+      println!("Version {}: {}", version.version, version.updated_at);
+  }
+  ```
 </CodeGroup>
 
 ### Arsipkan agen
@@ -899,6 +962,14 @@ Pengarsipan membuat agen menjadi hanya-baca dan tidak dapat dibatalkan. Sesi yan
   ```ruby Ruby
   archived = client.beta.agents.archive(agent.id)
   puts "Archived at: #{archived.archived_at.iso8601}"
+  ```
+
+  ```rust Rust
+  let archived = client.beta().agents().archive(&agent.id).await?;
+
+  if let Some(archived_at) = archived.archived_at {
+      println!("Archived at: {archived_at}");
+  }
   ```
 </CodeGroup>
 

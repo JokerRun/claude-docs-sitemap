@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 77d7f3c29b3704f2270de6a2905478404574a257ef1dd7e32590244e497298ee
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 01d7270e07a876e47de92ee8414daa9f5e0d57a41f10bda426c3d9558da4e78f
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Check your bucket's status, fix the bucket if it stops working, and
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+  Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 Use this page after a workspace uses [customer-owned storage](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-owned-storage) with [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) (EFS). It covers how to check your bucket’s status, fix the bucket if it stops working, and change or stop using it.
@@ -129,6 +129,18 @@ Get one bucket to see its status:
   storage = client.beta.organization.external_storage.retrieve("estrg_01SDCCSbTxrXDpWc1phhtcfK")
 
   puts "status: #{storage.status.type}"
+  ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  let client = anthropic::Client::from_env()?;
+
+  let external_storage = client.beta().organization().external_storage();
+  let storage = external_storage
+      .retrieve("estrg_01SDCCSbTxrXDpWc1phhtcfK")
+      .await?;
+
+  println!("status: {}", storage.status.kind());
   ```
 </CodeGroup>
 
@@ -459,6 +471,35 @@ To detach your bucket from a workspace, set each storage field that names your b
 
   puts "safeguards_storage: #{workspace.inference_data_privacy&.safeguards_storage&.type}"
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::{
+      AnthropicBeta,
+      organization::workspaces::{
+          BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
+          BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+      },
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let storage = BetaStorageMemberParam::internal();
+  let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Enabled);
+  let privacy = BetaInferenceDataPrivacyUpdateParam::new()
+      .safeguards_storage(storage)
+      .human_review(review);
+  let params = WorkspaceUpdateParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+      .inference_data_privacy(privacy)
+      .add_beta(AnthropicBeta::Efs2026_10_01);
+  let workspaces = client.beta().organization().workspaces();
+  let workspace = workspaces.update(params).await?;
+
+  if let Some(privacy) = workspace.inference_data_privacy
+      && let Some(storage) = privacy.safeguards_storage
+  {
+      println!("safeguards_storage: {}", storage.kind());
+  }
+  ```
 </CodeGroup>
 
 If [your organization’s policy](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#set-organization-defaults) requires customer-owned storage or requires Anthropic Human Review to be off, Anthropic refuses this request with `workspace_policy_violation` for a workspace that keeps Sealed Safety Data. Change the policy first, then send the request.
@@ -558,6 +599,17 @@ If [your organization’s policy](https://platform.claude.com/docs/en/manage-cla
   deleted = client.beta.organization.external_storage.delete("estrg_01SDCCSbTxrXDpWc1phhtcfK")
 
   puts "id: #{deleted.id}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let external_storage = client.beta().organization().external_storage();
+  let deleted = external_storage
+      .delete("estrg_01SDCCSbTxrXDpWc1phhtcfK")
+      .await?;
+
+  println!("id: {}", deleted.external_storage_id);
   ```
 </CodeGroup>
 

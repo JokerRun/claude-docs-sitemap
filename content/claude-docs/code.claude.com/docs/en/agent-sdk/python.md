@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/python
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: ab6685b639ead1eea1f11716c939b2ca3bdbf8fbc978dca4a5f6e208306b939b
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 2113a5b430a48ab55bdca852ba6b2e96512c7502d82f6877da5d2cde7dc5c861
 ---
 
 ---
@@ -3091,7 +3091,7 @@ The output takes one of the following shapes depending on what Claude read. Chec
     "filenames": list[str],  # Matching files in files_with_matches mode; empty in the other modes
     "content": str | None,  # Matching lines in content mode, or per-file counts in count mode
     "numLines": int | None,  # Number of lines in content, present in content mode
-    "numMatches": int | None,  # Total match count, present in count mode
+    "numMatches": int | None,  # Total matching lines, present in count mode; total matches when multiline is True and the pattern can match a line break
     "totalFiles": int | None,  # Optional total before head_limit and offset, in files_with_matches mode
     "totalLines": int | None,  # Optional total before head_limit and offset, in content mode
     "appliedLimit": int | None,  # Present when head_limit truncated the result

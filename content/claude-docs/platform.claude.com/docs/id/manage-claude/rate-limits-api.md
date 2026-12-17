@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/rate-limits-api
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 26cc9f24f8553ba552373f9af72b776aad48d4d7a0a10d54f88a80eba7dc83a4
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 2691665a5aa143921e5317c7a84831bbca85b46c8e84a870bea5c354a451e533
 ---
 
 ---
@@ -32,7 +32,7 @@ Gunakan API ini untuk:
 
 Lakukan autentikasi dengan [kunci Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api-keys) atau token OAuth dengan cakupan `org:admin`. Anda juga dapat menggunakan kunci akun pribadi atau akun layanan yang dicakupkan ke organisasi. Kunci akun pribadi atau akun layanan memiliki izin dari pengguna atau akun layanannya. Kunci yang dicakupkan ke satu workspace, termasuk kunci workspace, tidak dapat digunakan. Lihat bagian [Autentikasi](https://platform.claude.com/docs/id/manage-claude/admin-api#authentication) di halaman Admin API.
 
-Klien default SDK dan CLI membaca kunci Admin API dari variabel lingkungan `ANTHROPIC_API_KEY`. SDK mengekspos endpoint ini sebagai `client.organization.rate_limits` (typescript: `client.organization.rateLimits`; csharp, go: `client.Organization.RateLimits`; java: `client.organization().rateLimits()`; php: `$client->organization->rateLimits`) dan `client.organization.workspaces.rate_limits` (typescript: `client.organization.workspaces.rateLimits`; csharp, go: `client.Organization.Workspaces.RateLimits`; java: `client.organization().workspaces().rateLimits()`; php: `$client->organization->workspaces->rateLimits`). Komentar di setiap contoh daftar menyatakan apakah contoh tersebut mengambil halaman-halaman berikutnya atau hanya membaca halaman pertama.
+Klien default SDK dan CLI membaca kunci Admin API dari variabel lingkungan `ANTHROPIC_API_KEY`. SDK mengekspos endpoint ini sebagai `client.organization.rate_limits` (typescript: `client.organization.rateLimits`; csharp, go: `client.Organization.RateLimits`; java: `client.organization().rateLimits()`; php: `$client->organization->rateLimits`; rust: `client.organization().rate_limits()`) dan `client.organization.workspaces.rate_limits` (typescript: `client.organization.workspaces.rateLimits`; csharp, go: `client.Organization.Workspaces.RateLimits`; java: `client.organization().workspaces().rateLimits()`; php: `$client->organization->workspaces->rateLimits`; rust: `client.organization().workspaces().rate_limits()`). Komentar di setiap contoh daftar menyatakan apakah contoh tersebut mengambil halaman-halaman berikutnya atau hanya membaca halaman pertama.
 
 ## Mulai cepat
 
@@ -163,6 +163,30 @@ Tampilkan daftar batas laju yang dikonfigurasi untuk organisasi Anda:
       puts "  #{limit.type}: #{limit.value}"
     end
   end
+  ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  let client = anthropic::Client::from_env()?;
+
+  let params = RateLimitListParams::new();
+  let mut rate_limits = client
+      .organization()
+      .rate_limits()
+      .list(params)
+      .auto_pager();
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
+  while let Some(entry) = rate_limits.try_next().await? {
+      let group = entry.group.kind();
+      match entry.models {
+          Some(models) => println!("{group} ({})", models.join(", ")),
+          None => println!("{group}"),
+      }
+      for limit in entry.limits {
+          println!("  {}: {}", limit.limit_type, limit.value);
+      }
+  }
   ```
 </CodeGroup>
 
@@ -311,6 +335,29 @@ Untuk detail parameter lengkap dan skema respons, lihat [referensi API batas laj
       puts "  #{limit.type}: #{limit.value}"
     end
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = RateLimitListParams::new();
+  let mut rate_limits = client
+      .organization()
+      .rate_limits()
+      .list(params)
+      .auto_pager();
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
+  while let Some(entry) = rate_limits.try_next().await? {
+      let group = entry.group.kind();
+      match entry.models {
+          Some(models) => println!("{group} ({})", models.join(", ")),
+          None => println!("{group}"),
+      }
+      for limit in entry.limits {
+          println!("  {}: {}", limit.limit_type, limit.value);
+      }
+  }
   ```
 </CodeGroup>
 
@@ -514,6 +561,29 @@ Berikan ID model atau alias apa pun sebagai parameter kueri `model` untuk hanya 
     end
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = RateLimitListParams::new().model(Model::ClaudeOpus5_5.as_str());
+  let mut rate_limits = client
+      .organization()
+      .rate_limits()
+      .list(params)
+      .auto_pager();
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
+  while let Some(entry) = rate_limits.try_next().await? {
+      let group = entry.group.kind();
+      match entry.models {
+          Some(models) => println!("{group} ({})", models.join(", ")),
+          None => println!("{group}"),
+      }
+      for limit in entry.limits {
+          println!("  {}: {}", limit.limit_type, limit.value);
+      }
+  }
+  ```
 </CodeGroup>
 
 Jika string model tidak cocok dengan grup mana pun, endpoint mengembalikan error 404. Setiap model yang dapat diakses oleh organisasi Anda cocok dengan grupnya. Parameter `model` hanya didukung pada endpoint organisasi; endpoint workspace tidak menerimanya.
@@ -674,6 +744,29 @@ Untuk detail parameter lengkap dan skema respons, lihat [referensi API batas laj
       puts "  #{limit.type}: #{limit.value}"
     end
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let mut rate_limits = client
+      .organization()
+      .workspaces()
+      .rate_limits()
+      .list("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+      .auto_pager();
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
+  while let Some(entry) = rate_limits.try_next().await? {
+      let group = entry.group.kind();
+      match entry.models {
+          Some(models) => println!("{group} ({})", models.join(", ")),
+          None => println!("{group}"),
+      }
+      for limit in entry.limits {
+          println!("  {}: {}", limit.limit_type, limit.value);
+      }
+  }
   ```
 </CodeGroup>
 
@@ -904,6 +997,32 @@ Untuk membaca batas yang berlaku pada sebuah workspace dalam satu permintaan, ta
       puts "  #{limit.type}: #{limit.value} (#{limit.source.type})"
     end
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params =
+      RateLimitListParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ").include_inherited(true);
+  let mut rate_limits = client
+      .organization()
+      .workspaces()
+      .rate_limits()
+      .list(params)
+      .auto_pager();
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
+  while let Some(entry) = rate_limits.try_next().await? {
+      let group = entry.group.kind();
+      match entry.models {
+          Some(models) => println!("{group} ({})", models.join(", ")),
+          None => println!("{group}"),
+      }
+      for limit in entry.limits {
+          let source = limit.source.kind();
+          println!("  {}: {} ({source})", limit.limit_type, limit.value);
+      }
+  }
   ```
 </CodeGroup>
 
@@ -1210,6 +1329,34 @@ Naikkan request per menit workspace untuk grup Claude Opus 5.5 menjadi 2.000 dan
     puts "#{limit.type}: #{limit.value}"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let requests = WorkspaceRateLimitUpdateValue::builder()
+      .limit_type(WorkspaceRateLimitType::RequestsPerMinute)
+      .value(2000)
+      .build();
+  let input_tokens = WorkspaceRateLimitUpdateValue::builder()
+      .limit_type(WorkspaceRateLimitType::InputTokensPerMinute)
+      .value(None)
+      .build();
+  let params = RateLimitUpdateParams::builder()
+      .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+      .rate_limit_id("rlt_01NwFawrTvAijwqn8AjKVBPS")
+      .limits([requests, input_tokens])
+      .build();
+  let entry = client
+      .organization()
+      .workspaces()
+      .rate_limits()
+      .update(params)
+      .await?;
+
+  for limit in entry.limits {
+      println!("{}: {}", limit.limit_type, limit.value);
+  }
+  ```
 </CodeGroup>
 
 Respons berupa entri grup tersebut, dalam bentuk satu entri pada daftar `data` endpoint daftar workspace. `limits`-nya mencantumkan override workspace pada grup tersebut setelah perubahan: jenis limiter yang dihapus tidak dicantumkan, dan `limits` kosong ketika tidak ada override yang tersisa. Respons menyertakan perubahan dari permintaan bahkan ketika permintaan daftar yang dibuat segera setelahnya belum menampilkannya.
@@ -1386,6 +1533,33 @@ Kedua endpoint daftar menerima parameter kueri opsional `group_type` yang membat
       puts "  #{limit.type}: #{limit.value}"
     end
   end
+  ```
+
+  ```rust Rust
+  use anthropic::types::organization::rate_limits::{
+      RateLimitListGroupType, RateLimitListParams,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = RateLimitListParams::new().group_type(RateLimitListGroupType::Batch);
+  let mut rate_limits = client
+      .organization()
+      .rate_limits()
+      .list(params)
+      .auto_pager();
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
+  while let Some(entry) = rate_limits.try_next().await? {
+      let group = entry.group.kind();
+      match entry.models {
+          Some(models) => println!("{group} ({})", models.join(", ")),
+          None => println!("{group}"),
+      }
+      for limit in entry.limits {
+          println!("  {}: {}", limit.limit_type, limit.value);
+      }
+  }
   ```
 </CodeGroup>
 

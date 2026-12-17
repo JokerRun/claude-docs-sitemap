@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/workload-identity-federation
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: a9e570c2592de2256609849735a90f5f3046140c12c2b7c4a2621cc0665cb821
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: ef51dd121c4edf3c45a3c62753b3da0881ded934695a3397a63b96779527488c
 ---
 
 ---
@@ -348,6 +348,28 @@ You can construct the client with explicit credentials or with no arguments. Wit
   )
 
   puts message.content.find { it.type == :text }.text
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      ClientBuilder,
+      credentials::{IdentityToken, WorkloadIdentity},
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  let workload = WorkloadIdentity::builder()
+      .identity_token(IdentityToken::file("/var/run/secrets/anthropic.com/token"))
+      .federation_rule_id("fdrl_...")
+      .organization_id("00000000-0000-0000-0000-000000000000")
+      .service_account_id("svac_...")
+      .workspace_id("wrkspc_...")
+      .build();
+  let client = ClientBuilder::from_env().credentials(workload).build()?;
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{}", message.text());
   ```
 </CodeGroup>
 

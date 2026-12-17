@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 31e93483156aaea6f47dc5ffec45fb521b5a8427af8147b4086eff98481d0f1a
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 4b5ec6141e60e90d312455b2cfc97df04a01ca598aaae5b254e632fac0750ab8
 ---
 
 ---
@@ -29,7 +29,7 @@ featureMetadata:
     Microsoft Foundry: stable
 ---
 
-Mengirim permintaan yang sama lagi tidak akan berhasil, karena riwayat Anda masih memuat apa yang diubah oleh kode Anda. Kirim `"drop_block"` sesuai langkah [Hentikan error sekarang](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#prefix-mismatch-error). Perbaikan jangka panjangnya adalah membuat kode Anda [“append-only” (hanya menambah di akhir)](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check).
+Mengirim permintaan yang sama lagi tidak akan berhasil, karena riwayat Anda masih memuat apa yang diubah oleh kode Anda. Kirim `"drop_block"` untuk [menghentikan error sekarang](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#prefix-mismatch-error). Perbaikan jangka panjangnya adalah membuat kode Anda [“append-only” (hanya menambah di akhir)](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check).
 
 ## Kesalahan: The block is bound to a different conversation
 
@@ -74,7 +74,7 @@ Jika aplikasi tersebut bukan milik Anda, mulailah percakapan baru dan beri tahu 
   </Step>
 </Steps>
 
-Jika perubahan itu baru saja dilakukan, Anda dapat membatalkannya sebagai gantinya: kembalikan apa yang diubah kode Anda. Pemikiran dari sebelum perubahan menjadi valid kembali. Pemikiran yang dihasilkan sejak saat itu gagal dalam pemeriksaan prefiks, jadi hapus pemikiran tersebut atau terus kirim `"drop_block"`.
+Jika perubahan itu baru saja dilakukan, Anda dapat membatalkannya sebagai gantinya: kembalikan apa yang diubah kode Anda. Pemikiran dari sebelum perubahan menjadi valid kembali. Pemikiran yang dihasilkan sejak saat itu gagal, jadi hapus pemikiran tersebut atau terus kirim `"drop_block"`.
 
 ## Biaya tidak menyertakan pemikiran
 
@@ -180,7 +180,7 @@ Untuk berhenti mengirim `"drop_block"`, hapus blok yang tidak disertakannya dala
 
 ### Tangani error dalam kode
 
-Untuk menangani error dalam kode, kirim header beta dan `"error"` pada setiap permintaan, sehingga kegagalan pemeriksaan prefiks menjadi error 400 di setiap model. Ketika error itu muncul, alihkan hanya percakapan tersebut ke `"drop_block"` untuk setiap permintaan berikutnya, simpan pilihan itu bersama percakapan tersebut, kirim lagi satu kali, dan catat error-nya. Jika error yang sama muncul kembali, pengaturan tersebut tidak sampai ke API: lihat [Error masih meminta header, atau menyatakan `Extra inputs are not permitted`](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#setting-not-received).
+Untuk menangani error dalam kode, kirim header beta dan `"error"` pada setiap permintaan, sehingga kegagalan menjadi error 400 di setiap model. Ketika error itu muncul, alihkan hanya percakapan tersebut ke `"drop_block"` untuk setiap permintaan berikutnya, simpan pilihan itu bersama percakapan tersebut, kirim lagi satu kali, dan catat error-nya. Jika error yang sama muncul kembali, pengaturan tersebut tidak sampai ke API: lihat [Error masih meminta header, atau menyatakan `Extra inputs are not permitted`](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#setting-not-received).
 
 Kode Anda harus mengenali error ini dari field `message`-nya, sebagai pengecualian dari saran umum untuk tidak mencocokkan teks error. Setiap error 400 memiliki tipe `invalid_request_error`, dan error ini tidak memiliki `error.details.error_code`. Cocokkan hanya pada “The block is bound to a different conversation”, karena sisa pesannya dapat berubah.
 
@@ -521,6 +521,63 @@ Program ini melakukan langkah 1, 2, 4, dan 5. Program ini mencetak berapa banyak
       end
     end
   end
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaContentBlock, BetaInputTransformation, BetaMessageParam,
+              BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
+              BetaThinkingPrefixMismatchBehavior, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let user_turns = [
+      "How many positive integers below 500 have exactly 6 positive divisors?",
+      "How many have exactly 8?",
+      "How many have exactly 10?",
+  ];
+
+  let binding = BetaThinkingBlockBinding::new()
+      .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::DropBlock);
+  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [], 16_000)
+      .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))
+      .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01);
+
+  for (turn, user_turn) in (1..).zip(user_turns) {
+      params = params.add_message(BetaMessageParam::user(user_turn));
+      // Hanya permintaan terakhir yang menambahkan prompt sistem, yang sengaja mengubah prefiks
+      if turn == user_turns.len() {
+          params = params.system("Answer briefly.");
+      }
+      let response = client.beta().messages().create(&params).await?;
+
+      let thinking_blocks = response
+          .content
+          .iter()
+          .filter(|block| matches!(block, BetaContentBlock::Thinking(_)))
+          .count();
+      let entries = response
+          .input_transformations
+          .as_deref()
+          .unwrap_or_default();
+      println!(
+          "thinking blocks: {thinking_blocks}, entries: {}",
+          entries.len()
+      );
+      for entry in entries {
+          if let BetaInputTransformation::ThinkingDropped(dropped) = entry {
+              println!("{} {} {}", entry.kind(), dropped.path, dropped.reason);
+          }
+      }
+      params = params.add_message(response);
+  }
   ```
 </CodeGroup>
 

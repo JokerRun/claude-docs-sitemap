@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/files
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: f1a630bd6ee01f2f613f6b7742e135c101b855fa4728cbd268177870524e7231
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 0f8637f96b4d271d307bde47567a40a6230f3aeaafd19a25e3a6ca6cc97bf7b3
 ---
 
 ---
@@ -180,6 +180,15 @@ Unggah file untuk dirujuk dalam panggilan API berikutnya:
 
   file_id = file.id
   puts file_id
+  ```
+
+  ```rust Rust
+  let upload = Upload::from_path("/path/to/document.pdf")
+      .await?
+      .content_type("application/pdf");
+  let uploaded = client.files().upload(upload).await?;
+  let file_id = uploaded.id;
+  println!("{file_id}");
   ```
 </CodeGroup>
 
@@ -414,6 +423,16 @@ Setelah diunggah, referensikan file dengan meneruskan `id` dari respons unggahan
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  let question = MessageParam::user([
+      ContentBlockParam::text("Please summarize this document for me."),
+      DocumentBlockParam::from_file_id(&file_id).into(),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 
@@ -736,6 +755,23 @@ Contoh berikut membaca file teks dan mengirim kontennya sebagai teks biasa:
     puts block.text if block.is_a?(Anthropic::Models::TextBlock)
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Baca file teks
+  let text_content = tokio::fs::read_to_string("document.txt").await?;
+
+  let question = MessageParam::user(indoc::formatdoc! {"
+      Here's the document content:
+
+      {text_content}
+
+      Please summarize this document."});
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let response = client.messages().create(params).await?;
+  println!("{}", response.text());
+  ```
 </CodeGroup>
 
 <Note>
@@ -813,6 +849,13 @@ Ambil daftar file yang telah Anda unggah. Endpoint ini menggunakan “pagination
   files = client.files.list
   puts files
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let files = client.files().list(FileListParams::new()).await?;
+  println!("{files:#?}");
+  ```
 </CodeGroup>
 
 Untuk memeriksa sekumpulan file yang sudah diketahui dalam satu permintaan alih-alih melakukan paginasi, teruskan hingga 100 ID file sebagai parameter query `ids[]`. Permintaan `ids[]` berbeda dari daftar berpaginasi dalam tiga hal:
@@ -875,6 +918,11 @@ Ambil informasi tentang file tertentu:
   file = client.files.retrieve_metadata(file_id)
   puts file
   ```
+
+  ```rust Rust
+  let file = client.files().retrieve_metadata(&file_id).await?;
+  println!("{file:#?}");
+  ```
 </CodeGroup>
 
 #### Menghapus file
@@ -921,6 +969,10 @@ Hapus file dari workspace Anda:
 
   ```ruby Ruby
   client.files.delete(file_id)
+  ```
+
+  ```rust Rust
+  client.files().delete(&file_id).await?;
   ```
 </CodeGroup>
 
@@ -998,6 +1050,12 @@ Unduh file yang dibuat oleh [skill](https://platform.claude.com/docs/id/build-wi
 
   IO.copy_stream(file_content, "downloaded_file.txt")
   ```
+
+  ```rust Rust
+  let file_content = client.files().download(&file_id).await?;
+
+  file_content.save_to("downloaded_file.txt").await?;
+  ```
 </CodeGroup>
 
 <Note>
@@ -1071,7 +1129,7 @@ Files API telah keluar dari beta dan tidak memerlukan header beta. Migrasi dari 
 
 Untuk bermigrasi:
 
-1. **Hapus header beta.** Hilangkan `anthropic-beta: files-api-2025-04-14` dari permintaan Anda. Dengan SDK, panggil `client.files` (csharp, go: `client.Files`; java: `client.files()`; php: `$client->files`) alih-alih `client.beta.files` (csharp, go: `client.Beta.Files`; java: `client.beta().files()`; php: `$client->beta->files`); tetap menggunakan `client.beta.files` (csharp, go: `client.Beta.Files`; java: `client.beta().files()`; php: `$client->beta->files`) hanya berfungsi pada [rilis SDK yang tidak lagi mengirimkan header tersebut](https://platform.claude.com/docs/id/build-with-claude/files#sdk-beta-namespace). Rilis sebelumnya mengirimkannya dari `client.beta.files` (csharp, go: `client.Beta.Files`; java: `client.beta().files()`; php: `$client->beta->files`) bahkan ketika Anda tidak meneruskan nama beta apa pun.
+1. **Hapus header beta.** Hilangkan `anthropic-beta: files-api-2025-04-14` dari permintaan Anda. Dengan SDK, panggil `client.files` (csharp, go: `client.Files`; java, rust: `client.files()`; php: `$client->files`) alih-alih `client.beta.files` (csharp, go: `client.Beta.Files`; java, rust: `client.beta().files()`; php: `$client->beta->files`); tetap menggunakan `client.beta.files` (csharp, go: `client.Beta.Files`; java, rust: `client.beta().files()`; php: `$client->beta->files`) hanya berfungsi pada [rilis SDK yang tidak lagi mengirimkan header tersebut](https://platform.claude.com/docs/id/build-with-claude/files#sdk-beta-namespace). Rilis sebelumnya mengirimkannya dari `client.beta.files` (csharp, go: `client.Beta.Files`; java, rust: `client.beta().files()`; php: `$client->beta->files`) bahkan ketika Anda tidak meneruskan nama beta apa pun.
 2. **Perbarui paginasi.** Ganti loop `after_id`/`before_id` dengan kursor `page`/`next_page`, atau gunakan helper paginasi otomatis SDK yang ditunjukkan di [Mengelola file](https://platform.claude.com/docs/id/build-with-claude/files#managing-files).
 3. **Baca `expires_at`.** Field ini hanya muncul tanpa header; `null` berarti file tidak memiliki kedaluwarsa (lihat [Kedaluwarsa file](https://platform.claude.com/docs/id/build-with-claude/files#file-expiration)).
 
@@ -1095,6 +1153,7 @@ Tabel ini juga mencantumkan nama namespace setiap SDK dan tempat namespace beta 
 | Java | `client.files()` | `client.beta().files()` | 2.59.0 | `.addBeta()` |
 | PHP | `$client->files` | `$client->beta->files` (kelas berada dalam `Anthropic\Beta`) | 0.45.0 | `betas` |
 | Ruby | `client.files` | `client.beta.files` | 1.67.0 | `betas` |
+| Rust | `client.files()` | `client.beta().files()` | 0.1.0, rilis pertama | `.add_beta()` |
 
 Untuk fitur Files yang masih dalam beta, gunakan namespace beta dan teruskan beta fitur tersebut seperti yang ditunjukkan tabel. Misalnya, di bawah header beta Managed Agents, `scope_id` membatasi daftar file pada file dari satu sesi. Untuk menggunakan `scope_id`, lihat [Mendaftarkan dan mengunduh file sesi](https://platform.claude.com/docs/id/managed-agents/files#listing-and-downloading-session-files).
 

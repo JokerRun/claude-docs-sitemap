@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-platform
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 4c0a07b159cc37ae4078822e6820e58076522de183a8d8bbda5a0f78ba7ca981
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 0723b2a09eff99f6c9a16e3f798ae2e74f1021a49366c566ac6aa4b00278ef94
 ---
 
 ---
@@ -45,12 +45,12 @@ Fitur yang menyimpan data ini tetap tersedia, tetapi datanya tidak dienkripsi de
 | ----- | ----- |
 | Data yang sudah ada sebelum penyiapan kunci | Ditulis sebelum [kunci Anda mulai berlaku](https://platform.claude.com/docs/id/manage-claude/cmek-how-it-works#when-your-key-takes-effect). |
 | Data yang tidak dalam keadaan diam (at rest), dan data dengan TTL lebih pendek dari 24 jam | Misalnya, cache. |
-| Activity Feed, log audit, dan lalu lintas jaringan telemetri seperti OpenTelemetry (beta) | Tetap berada di bawah kunci Anthropic agar Anda dapat mempertahankan kepatuhan bahkan jika kunci Anda tidak dapat digunakan. |
+| Activity Feed, log audit, dan lalu lintas jaringan telemetri seperti OpenTelemetry | Tetap berada di bawah kunci Anthropic agar Anda dapat mempertahankan kepatuhan bahkan jika kunci Anda tidak dapat digunakan. |
 | Nilai [kredensial vault](https://platform.claude.com/docs/id/managed-agents/vaults) Claude Managed Agents (beta), seperti token OAuth dan client secret | Hanya-tulis dan tidak pernah dikembalikan dalam respons API. |
 | [Profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles) | Field profil seperti `name` dan `metadata`. Jangan simpan data pribadi sensitif di `metadata` profil. |
 | [Webhook organisasi](https://platform.claude.com/docs/id/manage-claude/organization-webhooks#if-your-default-workspace-uses-an-encryption-key) (beta): URL endpoint dan jenis event | Setiap field selain nama, deskripsi, dan signing secret. |
 | Umpan balik Claude Console | Rating dan komentar yang dipilih anggota untuk dikirim melalui opsi **Masukan**. Tidak ada pengaturan yang menonaktifkannya. |
-| Pengaturan [destinasi OpenTelemetry](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#add-a-destination) (beta), termasuk nama, URL endpoint, dan header permintaan | Nilai header permintaan bersifat hanya-tulis dan tidak pernah dikembalikan dalam respons API. |
+| Pengaturan [destinasi OpenTelemetry](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api#add-a-destination), termasuk nama, URL endpoint, dan header permintaan | Nilai header permintaan bersifat hanya-tulis dan tidak pernah dikembalikan dalam respons API. |
 | Data akun untuk pengguna di organisasi Anda | Mencakup nama, alamat email, dan foto profil. |
 | Catatan yang dipreservasi | Anthropic dapat mempreservasi catatan tertentu [dalam tiga kasus sempit](https://platform.claude.com/docs/id/manage-claude/cmek-data-retention#limited-preservation-outside-your-key). |
 | Telemetri Claude Code | Saat Claude Code terhubung melalui gateway atau proxy LLM (`ANTHROPIC_BASE_URL` kustom), CMEK tidak berlaku untuk telemetri operasional Claude Code. Untuk menonaktifkan telemetri ini, atur variabel lingkungan `DISABLE_TELEMETRY` ke `1`, sebagaimana dijelaskan di bagian [Layanan telemetri](https://code.claude.com/docs/id/data-usage#telemetry-services) dalam dokumentasi Claude Code. |

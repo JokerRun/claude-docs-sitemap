@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-claude-platform-on-aws
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 1460cb1bc7f673202d182256d2e095b5ff757bae51f589a67e0abf663d398578
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: ee61d70ca72f536de275d86ddd9ef1f59464c87fece58b0f35855807474038f1
 ---
 
 ---
@@ -31,7 +31,9 @@ Jika sidebar Claude Console Anda tidak menampilkan **Akun dikelola oleh AWS**, i
 
   Untuk membatasi cakupannya, lihat [tindakan IAM](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#encryption-keys).
 
-* Jika Anda mendapatkan akses melalui [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview), Anda juga memerlukan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) yang diaktifkan dan workspace selain Default Workspace. Jika tidak, Anthropic dapat menolak untuk melampirkan kunci.
+* [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) telah diaktifkan, dan Anthropic telah [menyetujui organisasi Anda untuk Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys). Jika tidak, Anthropic dapat menolak untuk melampirkan kunci.
+
+* Jika Anda mendapatkan akses ke CMEK melalui [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview), Anda memiliki workspace selain Default Workspace.
 
 * Anda memiliki workspace tanpa kunci yang dilampirkan, idealnya workspace baru, karena [data yang sudah ada tetap berada di bawah kunci Anthropic](https://platform.claude.com/docs/id/manage-claude/cmek-how-it-works#when-your-key-takes-effect). Anda memerlukan ID kompartemen workspace tersebut untuk contoh kebijakan kunci.
 

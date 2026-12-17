@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-search-tool
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 366b7e37f8636ed4ef1aa1e163c5c17bed47f3683d549bdeb85285669027f14f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: c903ac4a423e45302069f0b7fbf98c73a9ca338829f006abfc3933f68b111c48
 ---
 
 ---
@@ -558,6 +558,50 @@ Contoh berikut menyertakan alat pencarian alat dan dua alat yang ditangguhkan:
   )
 
   puts message
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      location: String,
+      unit: Option<Unit>,
+  }
+
+  #[derive(JsonSchema)]
+  #[serde(rename_all = "lowercase")]
+  enum Unit {
+      Celsius,
+      Fahrenheit,
+  }
+
+  #[derive(JsonSchema)]
+  struct SearchFiles {
+      query: String,
+      file_types: Option<Vec<String>>,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let tool_search = ToolSearchToolRegex20251119::new(
+      ToolSearchToolRegex20251119Type::ToolSearchToolRegex20251119,
+  );
+
+  let get_weather = Tool::for_type::<GetWeather>("get_weather")
+      .description("Get the weather at a specific location")
+      .defer_loading(true);
+
+  let search_files = Tool::for_type::<SearchFiles>("search_files")
+      .description("Search through files in the workspace")
+      .defer_loading(true);
+
+  let question = MessageParam::user("What is the weather in San Francisco?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 2048)
+      .add_tool(tool_search)
+      .add_tool(get_weather)
+      .add_tool(search_files);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 

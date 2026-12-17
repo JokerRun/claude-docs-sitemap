@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/sessions
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 1df512333baf99e9d2293427d37e72d9f811b97cab8977c34572db55d6f43ba2
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: faa1ff2acbc65b553e49568a16ae790b5b2efcb150d11c98f8ee22749dc49ea4
 ---
 
 ---
@@ -132,6 +132,10 @@ On Pro, Max, and Ultra plans, the dialog can appear when you resume a long conve
 
 * **Resume**: keep working in the saved conversation.
 * **Start a new conversation**: switch to work that doesn't need the saved conversation. To reopen it later, run [`/resume`](#use-the-session-picker) at the prompt. The estimate doesn't apply to your first message in the new conversation. If the option says that Claude can look up this conversation, you can still refer to earlier work in the new conversation.
+
+> [!NOTE]
+>
+> If you see a different dialog with a **Resume from summary** option, select that option to use less of your limit by continuing from a saved [background summary](https://code.claude.com/docs/en/settings-reference.md#precomputecompactionenabled). If you select **Don't ask again** in that dialog, you also turn off the "Resume this conversation?" dialog.
 
 ### Where the session picker looks
 

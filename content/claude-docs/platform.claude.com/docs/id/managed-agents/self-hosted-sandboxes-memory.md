@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-memory
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 430524253b982c7c7ab99722909765690063ee3edb1101afecdfed6cbc8998e3
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 44fd8b06e7ea1eb995457d1fe3200aac165fee45ff193744fd68a7ba900cd277
 ---
 
 ---
@@ -298,6 +298,10 @@ Misalnya, untuk menyinkronkan paling banyak sekali setiap 10 detik dan hanya men
 
   <CodeGroupItem language="Ruby">
     SDK Ruby tidak memiliki `EnvironmentWorker`.
+  </CodeGroupItem>
+
+  <CodeGroupItem language="Rust">
+    SDK Rust tidak memiliki `EnvironmentWorker`.
   </CodeGroupItem>
 </CodeGroup>
 

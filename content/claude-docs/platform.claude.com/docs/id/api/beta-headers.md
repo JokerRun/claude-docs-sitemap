@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/beta-headers
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: b4bc6a21b6cb54d46a8fc87c610073418764a4eb381a24a3f4b75db8afa80989
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 425b7b16e1267f6db003560e71d05b11270d264990688cff90d7c643b6b526e8
 ---
 
 ---
@@ -14,7 +14,7 @@ description: Akses fitur eksperimental sebelum menjadi bagian dari API standar d
 “Beta headers” (header beta) memungkinkan Anda mengakses fitur eksperimental dan kemampuan model baru sebelum menjadi bagian dari API standar.
 
 <Info>
-  [SDK klien](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) menyediakan namespace `client.beta` (csharp, go: `client.Beta`; java: `client.beta()`; php: `$client->beta`) untuk memanggil API dengan fitur beta yang diaktifkan.
+  [SDK klien](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) menyediakan namespace `client.beta` (csharp, go: `client.Beta`; java, rust: `client.beta()`; php: `$client->beta`) untuk memanggil API dengan fitur beta yang diaktifkan.
 </Info>
 
 ## Cara menggunakan header beta
@@ -31,7 +31,7 @@ content-type: application/json
 
 Dokumentasi setiap fitur menyebutkan nama beta persis yang harus dikirim. [Ikhtisar API](https://platform.claude.com/docs/id/api/overview) mencantumkan API yang berstatus beta.
 
-Contoh berikut mengirimkan permintaan dengan beta [pengeditan konteks](https://platform.claude.com/docs/id/build-with-claude/context-editing). SDK menerima nama beta melalui `betas` (csharp, go: `Betas`; java: `.addBeta()`) dan mengirimkan header `anthropic-beta` untuk Anda:
+Contoh berikut mengirimkan permintaan dengan beta [pengeditan konteks](https://platform.claude.com/docs/id/build-with-claude/context-editing). SDK menerima nama beta melalui `betas` (csharp, go: `Betas`; java: `.addBeta()`; rust: `.add_beta()`) dan mengirimkan header `anthropic-beta` untuk Anda:
 
 <CodeGroup>
   ```bash cURL
@@ -156,6 +156,17 @@ Contoh berikut mengirimkan permintaan dengan beta [pengeditan konteks](https://p
 
   puts(message.content)
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = BetaMessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27);
+  let response = client.beta().messages().create(params).await?;
+
+  println!("{:#?}", response.content);
+  ```
 </CodeGroup>
 
 <Warning>
@@ -183,11 +194,18 @@ anthropic-beta: feature2
 anthropic-beta: feature3
 ```
 
-Dengan SDK, cantumkan setiap fitur (misalnya, `betas=["feature1", "feature2"]` (typescript, ruby: `betas: ["feature1", "feature2"]`; php: `betas: ['feature1', 'feature2']`; csharp: `Betas = ["feature1", "feature2"]`; go: `Betas: []anthropic.AnthropicBeta{"feature1", "feature2"}`; java: `.addBeta("feature1").addBeta("feature2")`)). Dengan CLI, berikan satu flag `--beta` dengan nama-nama fitur yang dipisahkan koma (misalnya, `--beta feature1,feature2`). Anda juga dapat mengulang flag tersebut (misalnya, `--beta feature1 --beta feature2`).
+Dengan SDK, cantumkan setiap fitur (misalnya, `betas=["feature1", "feature2"]` (typescript, ruby: `betas: ["feature1", "feature2"]`; php: `betas: ['feature1', 'feature2']`; csharp: `Betas = ["feature1", "feature2"]`; go: `Betas: []anthropic.AnthropicBeta{"feature1", "feature2"}`; java: `.addBeta("feature1").addBeta("feature2")`; rust: `.betas(["feature1", "feature2"])`)). Dengan CLI, berikan satu flag `--beta` dengan nama-nama fitur yang dipisahkan koma (misalnya, `--beta feature1,feature2`). Anda juga dapat mengulang flag tersebut (misalnya, `--beta feature1 --beta feature2`).
 
 ### Fitur beta di platform lain
 
-Nama beta sama di setiap platform yang menerimanya, tetapi tidak setiap platform menerima setiap beta. [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry), dan [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed) menerima nama beta di header `anthropic-beta`, seperti halnya Claude API. Untuk mengirim beberapa beta, letakkan nama-namanya dalam satu header, dipisahkan dengan koma: Claude Models on Google Cloud (Google managed) hanya membaca satu header `anthropic-beta` dan mengabaikan sisanya, sehingga beta di header lainnya tidak berlaku.
+Nama beta sama di setiap platform yang menerimanya, tetapi tidak setiap platform menerima setiap beta. Platform-platform berikut menerima nama beta di header `anthropic-beta`, seperti halnya Claude API:
+
+* [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws)
+* [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
+* [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed)
+* [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
+
+Untuk mengirim beberapa beta, letakkan nama-namanya dalam satu header, dipisahkan dengan koma. Claude Models on Google Cloud (Google managed) hanya membaca satu header `anthropic-beta` dan mengabaikan sisanya, sehingga beta di header lainnya tidak berlaku.
 
 Di Amazon Bedrock, lokasi nama beta bergantung pada API yang Anda panggil:
 
@@ -204,9 +222,11 @@ Beberapa API beta dibatasi pada endpoint tertentu dan memerlukan header beta khu
 | `/v1/tunnels` | `mcp-tunnels-2026-06-22` |
 | `/v1/memory_stores` dan sub-resource-nya | `agent-memory-2026-07-22` |
 
-Namespace `client.beta` (csharp, go: `client.Beta`; java: `client.beta()`; php: `$client->beta`) pada SDK menambahkan header ini secara otomatis. Tambahkan sendiri hanya saat membuat permintaan HTTP mentah. Lihat [ikhtisar Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview), [Menggunakan memori agen](https://platform.claude.com/docs/id/managed-agents/memory), dan [referensi MCP tunnels](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/reference#tunnels-api) untuk detailnya.
+Namespace `client.beta` (csharp, go: `client.Beta`; java, rust: `client.beta()`; php: `$client->beta`) pada SDK menambahkan header ini secara otomatis. Tambahkan sendiri hanya saat membuat permintaan HTTP mentah. Lihat [ikhtisar Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview), [Menggunakan memori agen](https://platform.claude.com/docs/id/managed-agents/memory), dan [referensi MCP tunnels](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/reference#tunnels-api) untuk detailnya.
 
 Header khusus endpoint yang berlaku untuk endpoint yang sama tidak selalu dapat digabungkan. Pada endpoint memory store, `agent-memory-2026-07-22` menggantikan `managed-agents-2026-04-01`: mengirim keduanya pada permintaan yang sama akan menghasilkan error `400`. SDK mengirimkan header yang benar untuk setiap endpoint secara otomatis.
+
+Di [Claude Managed Agents untuk Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock), endpoint memory store menggunakan `managed-agents-2026-04-01` sebagai gantinya.
 
 ### Konvensi penamaan versi
 

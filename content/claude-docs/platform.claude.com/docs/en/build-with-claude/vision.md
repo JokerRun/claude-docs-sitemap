@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/vision
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 08cc9f18dab51895c3015f23bfeb9842caa31e7cdc45744e86339af771bb4bd1
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 66401b95d4a7378675e7efc5c43f00d2471dbdaa17e40c9228e3aea6dc17b26c
 ---
 
 ---
@@ -335,6 +335,20 @@ On the API, provide images to Claude as `image` content blocks using one of thre
 
   puts message
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let image1_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC";
+
+  let question = MessageParam::user([
+      ImageBlockParam::from_base64(image1_data, Base64ImageSourceMediaType::Png).into(),
+      ContentBlockParam::text("Describe this image."),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
+  ```
 </CodeGroup>
 
 ### URL-based image example
@@ -567,6 +581,19 @@ On the API, provide images to Claude as `image` content blocks using one of thre
   )
 
   puts message
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let image_url = "https://platform.claude.com/docs/images/vision-example.jpg";
+  let question = MessageParam::user([
+      ImageBlockParam::from_url(image_url).into(),
+      ContentBlockParam::text("Describe this image."),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
   ```
 </CodeGroup>
 
@@ -904,6 +931,32 @@ To follow the examples with the image that they use, first download the [sample 
   )
 
   puts message.content
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Upload,
+      types::messages::{
+          ContentBlockParam, ImageBlockParam, MessageCreateParams, MessageParam, Model,
+      },
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  // Upload the image file
+  let upload = Upload::from_path("vision-example.jpg")
+      .await?
+      .content_type("image/jpeg");
+  let file = client.files().upload(upload).await?;
+
+  // Use the uploaded file in a message
+  let question = MessageParam::user([
+      ImageBlockParam::from_file_id(&file.id).into(),
+      ContentBlockParam::text("Describe this image."),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{:#?}", message.content);
   ```
 </CodeGroup>
 
@@ -1274,6 +1327,24 @@ You can include multiple images in a single request, and Claude analyzes them jo
 
   puts message
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let image1_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC";
+  let image2_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNgYPgPAAEDAQAIicLsAAAAAElFTkSuQmCC";
+
+  let question = MessageParam::user([
+      ContentBlockParam::text("Image 1:"),
+      ImageBlockParam::from_base64(image1_data, Base64ImageSourceMediaType::Png).into(),
+      ContentBlockParam::text("Image 2:"),
+      ImageBlockParam::from_base64(image2_data, Base64ImageSourceMediaType::Png).into(),
+      ContentBlockParam::text("How are these images different?"),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
+  ```
 </CodeGroup>
 
 In a multi-turn conversation, add new images in later `user` turns the same way. Claude has access to every image from earlier turns, so follow-up questions such as “Are these similar to the first two?” work without including the earlier images again in the new turn’s content.
@@ -1373,6 +1444,22 @@ Always carefully review and verify Claude’s image interpretations, especially 
 
 ***
 
+## Turn off images and PDFs by URL
+
+An organization admin can turn off **Allow images and PDFs by URL** on the [**Capabilities**](https://platform.claude.com/settings/capabilities) page of the Claude Console. The setting is on by default, and a change can take up to an hour to apply. With the setting off:
+
+* A Messages API request that includes an image or PDF with a `url` source fails with the error code `organization_media_urls_disabled`.
+* In a [message batch](https://platform.claude.com/docs/en/build-with-claude/batch-processing), each such request gets an `errored` result.
+* In a [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) session, the agent continues without any image or PDF that has a `url` source, including one sent before the setting was turned off. The agent doesn’t get a dropped file back when the setting is turned on again, so send it again in a new message.
+
+Base64-encoded and `file_id` sources keep working.
+
+The setting is available only on the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed).
+
+The **Capabilities** page has separate settings for [web search](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool), [web fetch](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool), and the [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#turn-off-the-mcp-connector-for-your-organization).
+
+***
+
 ## FAQ
 
 <AccordionGroup>
@@ -1381,7 +1468,7 @@ Always carefully review and verify Claude’s image interpretations, especially 
   </Accordion>
 
   <Accordion title="Can Claude read image URLs?">
-    Yes. Use the `url` source type instead of `base64` in the `image` content block. See the [URL-based image example](https://platform.claude.com/docs/en/build-with-claude/vision#url-based-image-example).
+    Yes. Use the `url` source type instead of `base64` in the `image` content block. See the [URL-based image example](https://platform.claude.com/docs/en/build-with-claude/vision#url-based-image-example). An organization admin can [turn off images by URL](https://platform.claude.com/docs/en/build-with-claude/vision#turn-off-images-and-pdfs-by-url).
   </Accordion>
 
   <Accordion title="Is there a limit to the image file size I can upload?">

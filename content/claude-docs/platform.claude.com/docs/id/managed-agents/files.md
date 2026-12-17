@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/files
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 4e57e1124a803148b2885c37aa4733264e416091d3ee09621fa1784631d20eeb
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 604c6e5d519a87728d0c30a8e4de8d544e52080c0a41ffc57d069e15e00255bc
 ---
 
 ---
@@ -45,6 +45,8 @@ featureMetadata:
 ---
 
 Anda dapat menyediakan file untuk agen Anda dengan mengunggahnya melalui Files API dan me-mount-nya di sandbox sesi.
+
+Di Amazon Bedrock, sesi mendapatkan file tanpa Files API, sebagaimana dijelaskan dalam [Claude Managed Agents untuk Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock#what-differs-from-the-other-guides).
 
 ## Mengunggah file
 
@@ -115,6 +117,12 @@ Pertama, unggah file menggunakan [Files API](https://platform.claude.com/docs/id
   ```ruby Ruby
   file = client.files.upload(file: Pathname(csv_path))
   puts "File ID: #{file.id}"
+  ```
+
+  ```rust Rust
+  let upload = Upload::from_path("data.csv").await?;
+  let file = client.files().upload(upload).await?;
+  println!("File ID: {}", file.id);
   ```
 </CodeGroup>
 
@@ -260,6 +268,15 @@ Mount file yang telah diunggah ke dalam sandbox dengan menambahkannya ke array `
     ]
   )
   ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .add_resource(BetaManagedAgentsFileResourceParams::new(&file.id).mount_path("/data.csv"))
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+  ```
 </CodeGroup>
 
 Dengan `mount_path` (java, php: `mountPath`; csharp, go: `MountPath`) di atas, agen membaca file di `/mnt/session/uploads/data.csv` (lihat [Path file](https://platform.claude.com/docs/id/managed-agents/files#file-paths)).
@@ -387,6 +404,16 @@ Mount beberapa file dengan menambahkan entri ke array `resources` (csharp, go: `
     {type: "file", file_id: "file_ghi789", mount_path: "/src/main.py"}
   ]
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::BetaManagedAgentsFileResourceParams;
+
+  let resources = [
+      BetaManagedAgentsFileResourceParams::new("file_abc123").mount_path("/data.csv"),
+      BetaManagedAgentsFileResourceParams::new("file_def456").mount_path("/config.json"),
+      BetaManagedAgentsFileResourceParams::new("file_ghi789").mount_path("/src/main.py"),
+  ];
+  ```
 </CodeGroup>
 
 Maksimal 500 file didukung untuk setiap sesi.
@@ -485,9 +512,18 @@ Anda dapat menambahkan atau menghapus file dari sesi setelah dibuat menggunakan 
   )
   puts resource.id # "sesrsc_01ABC..."
   ```
+
+  ```rust Rust
+  let params = ResourceAddParams::builder()
+      .session_id(&session.id)
+      .body(ResourceAddBody::file(&file.id))
+      .build();
+  let resource = client.beta().sessions().resources().add(params).await?;
+  println!("{}", resource.id); // "sesrsc_01ABC..."
+  ```
 </CodeGroup>
 
-Tampilkan daftar semua resource pada sesi dengan `GET /v1/sessions/{session_id}/resources` (python, typescript, ruby: `client.beta.sessions.resources.list()`; go, csharp: `client.Beta.Sessions.Resources.List()`; java: `client.beta().sessions().resources().list()`; php: `$client->beta->sessions->resources->list()`; cli: `ant beta:sessions:resources list`). Untuk menghapus file, panggil `DELETE /v1/sessions/{session_id}/resources/{resource_id}` (python, typescript, ruby: `client.beta.sessions.resources.delete()`; go, csharp: `client.Beta.Sessions.Resources.Delete()`; java: `client.beta().sessions().resources().delete()`; php: `$client->beta->sessions->resources->delete()`; cli: `ant beta:sessions:resources delete`) dengan ID resource:
+Tampilkan daftar semua resource pada sesi dengan `GET /v1/sessions/{session_id}/resources` (python, typescript, ruby: `client.beta.sessions.resources.list()`; go, csharp: `client.Beta.Sessions.Resources.List()`; java, rust: `client.beta().sessions().resources().list()`; php: `$client->beta->sessions->resources->list()`; cli: `ant beta:sessions:resources list`). Untuk menghapus file, panggil `DELETE /v1/sessions/{session_id}/resources/{resource_id}` (python, typescript, ruby: `client.beta.sessions.resources.delete()`; go, csharp: `client.Beta.Sessions.Resources.Delete()`; java, rust: `client.beta().sessions().resources().delete()`; php: `$client->beta->sessions->resources->delete()`; cli: `ant beta:sessions:resources delete`) dengan ID resource:
 
 <CodeGroup>
   ```bash cURL
@@ -595,13 +631,27 @@ Tampilkan daftar semua resource pada sesi dengan `GET /v1/sessions/{session_id}/
 
   client.beta.sessions.resources.delete(resource.id, session_id: session.id)
   ```
+
+  ```rust Rust
+  let resources = client.beta().sessions().resources();
+  let listed = resources.list(&session.id).await?;
+  for entry in listed.data {
+      println!("{} {}", entry.id().unwrap_or_default(), entry.kind());
+  }
+
+  let params = ResourceDeleteParams::builder()
+      .session_id(&session.id)
+      .resource_id(&resource.id)
+      .build();
+  resources.delete(params).await?;
+  ```
 </CodeGroup>
 
 ## Mendaftarkan dan mengunduh file sesi
 
 Gunakan [Files API](https://platform.claude.com/docs/id/build-with-claude/files) untuk mencantumkan file yang dicakup pada suatu sesi dan mengunduhnya. File yang ditulis agen ke `/mnt/session/outputs/` akan muncul dalam daftar tidak lama setelah agen selesai menulisnya, terkadang beberapa detik setelah sesi menjadi idle. Jika file output yang Anda harapkan tidak ada, cantumkan lagi setelah jeda singkat; setelah file muncul dalam daftar, unggahannya sudah selesai.
 
-Pemfilteran berdasarkan `scope_id` (java: `scopeId`; php: `scopeID`; csharp, go: `ScopeID`) memerlukan header beta `managed-agents-2026-04-01`, sehingga contoh daftar memanggil `GET /v1/files` (python, typescript, ruby: `client.beta.files.list()`; go, csharp: `client.Beta.Files.List()`; java: `client.beta().files().list()`; php: `$client->beta->files->list()`; cli: `ant beta:files list`) dan meneruskan header tersebut secara eksplisit.
+Pemfilteran berdasarkan `scope_id` (java: `scopeId`; php: `scopeID`; csharp, go: `ScopeID`) memerlukan header beta `managed-agents-2026-04-01`, sehingga contoh daftar memanggil `GET /v1/files` (python, typescript, ruby: `client.beta.files.list()`; go, csharp: `client.Beta.Files.List()`; java, rust: `client.beta().files().list()`; php: `$client->beta->files->list()`; cli: `ant beta:files list`) dan meneruskan header tersebut secara eksplisit.
 
 <CodeGroup>
   ```bash cURL
@@ -737,6 +787,23 @@ Pemfilteran berdasarkan `scope_id` (java: `scopeId`; php: `scopeID`; csharp, go:
   # Unduh sebuah file
   content = client.files.download(files.data[0].id)
   File.binwrite("output.txt", content.read)
+  ```
+
+  ```rust Rust
+  // Daftar file yang terkait dengan sebuah sesi
+  let params = FileListParams::new()
+      .scope_id("sesn_abc123")
+      .add_beta(AnthropicBeta::ManagedAgents2026_04_01);
+  let files = client.beta().files().list(params).await?;
+  for file in &files.data {
+      println!("{} {}", file.id, file.filename);
+  }
+
+  // Unduh sebuah file
+  if let Some(file) = files.data.first() {
+      let content = client.files().download(&file.id).await?;
+      content.save_to("output.txt").await?;
+  }
   ```
 </CodeGroup>
 

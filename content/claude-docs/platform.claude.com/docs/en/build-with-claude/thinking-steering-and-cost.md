@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: f5a1a85360f553ea2a851a4aa8b30af18a0ad3d69a53b892a08ea3e3413ff97d
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 4f194946841eea1fefbe5c4abaf3cd11dd558b3049b574135b476d1199bdf9a3
 ---
 
 ---
@@ -834,6 +834,55 @@ The following example demonstrates the invalidation with a multi-turn script you
     )
 
     puts "Third response usage: #{response3.usage}"
+    ```
+
+    ```rust Rust
+    #[tokio::main]
+    async fn main() -> anyhow::Result<()> {
+        let client = anthropic::Client::from_env()?;
+
+        // Fetch the content of the article
+        let book_url = "https://www.gutenberg.org/cache/epub/1342/pg1342.txt";
+        let book = reqwest::get(book_url).await?.text().await?;
+        let lines: Vec<_> = book
+            .lines()
+            .map(str::trim)
+            .filter(|line| !line.is_empty())
+            .collect();
+        // Use just enough text for caching (first few chapters)
+        let large_text: String = lines.join("\n").chars().take(10_000).collect();
+
+        // No system prompt: caching in messages instead
+        let question = MessageParam::user([
+            TextBlockParam::new(large_text).cache_control(CacheControl::ephemeral()),
+            TextBlockParam::new("Analyze the tone of this passage."),
+        ]);
+
+        // First request: establish cache
+        println!("First request - establishing cache");
+        let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+            .thinking(ThinkingConfigAdaptive::new());
+        let response1 = client.messages().create(&params).await?;
+        println!("First response usage: {:?}", response1.usage);
+
+        // Second request: same configuration (cache hit expected)
+        println!("\nSecond request - same configuration (cache hit expected)");
+        let question = MessageParam::user("Analyze the characters in this passage.");
+        let params = params.add_message(response1).add_message(question);
+        let response2 = client.messages().create(&params).await?;
+        println!("Second response usage: {:?}", response2.usage);
+
+        // Third request: different effort level (cache miss expected)
+        println!("\nThird request - different effort level (cache miss expected)");
+        let question = MessageParam::user("Analyze the setting in this passage.");
+        let params = params
+            .add_message(response2)
+            .add_message(question)
+            .output_config(OutputConfig::new().effort(EffortLevel::Low));
+        let response3 = client.messages().create(params).await?;
+        println!("Third response usage: {:?}", response3.usage);
+        Ok(())
+    }
     ```
   </CodeGroup>
 

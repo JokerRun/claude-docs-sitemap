@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/test-and-publish
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 0aaca09a3ffd317758f6418617185470c745a909a6bdbac36415d1dd6d3e9313
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 97d22156ea78fc912ec6eb16aeace27a8aa01390253b1dc6113bdc2833e424ab
 ---
 
 ---
@@ -116,6 +116,10 @@ When you publish, a dialog box might ask you to accept the [Linked Billing Beta 
 
   <Step title="Prove your domain">
     If the dialog box displays **Prove your domain**, add the TXT record that it gives you where you manage your domain’s DNS. Then, click **Check**. When the domain reads **Proven**, click **Continue**.
+  </Step>
+
+  <Step title="Choose whether to include connectors">
+    If the dialog box displays **Include your connectors**, see [Submit connectors with the app’s review](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-from-your-connector-test#include-connectors) before you select any.
   </Step>
 
   <Step title="Submit the app">

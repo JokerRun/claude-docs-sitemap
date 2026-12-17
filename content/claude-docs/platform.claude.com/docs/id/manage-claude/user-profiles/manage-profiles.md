@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: f900eb9ae4f71084a6f0430116d89295ab6076dc3b0f8185bd7fcf75237d082d
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: db5096f2eaa9fd2cc99c143d54e024f0d98d8251a83471d9986711a35e2fe1c7
 ---
 
 ---
@@ -223,6 +223,19 @@ Contoh berikut menandai akun sebagai ditangguhkan dan menghapus kunci metadata `
 
   puts profile
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let details = UserProfileExternalUserDetailsParams::new()
+      .account_status(UserProfileExternalUserAccountStatus::Suspended);
+  let params = UserProfileUpdateParams::new(&profile_id)
+      .external_user_details(details)
+      .metadata([("trial_cohort", "")]);
+  let profile = client.user_profiles().update(params).await?;
+
+  println!("{profile:#?}");
+  ```
 </CodeGroup>
 
 `enforcement_status` terpisah dari `external_user_details.account_status`, yang mencatat keputusan Anda sendiri tentang akun tersebut. Anthropic yang menetapkan `enforcement_status` dan `enforcement_actions`, sehingga jika permintaan pembuatan atau pembaruan menyertakan salah satu dari field tersebut, API mengembalikan `400`.
@@ -321,6 +334,14 @@ Contoh berikut menghapus sebuah profil pengguna:
 
   puts deleted.id
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let deleted = client.user_profiles().delete(profile_id).await?;
+
+  println!("{}", deleted.id);
+  ```
 </CodeGroup>
 
 Respons mengulang ID dengan `"type": "user_profile_deleted"`. Jika penghapusan mengembalikan error server, coba lagi. Jika percobaan ulang mengembalikan `404`, penghapusan pertama telah berhasil.
@@ -361,7 +382,7 @@ Jangan mengandalkan `updated_at` untuk mendeteksi perubahan, karena perubahan pa
 
 Jika sebuah respons tidak memiliki `enforcement_status` maupun `enforcement_actions`, periksa header `anthropic-beta` pada permintaan. Beta `user-profiles-2026-09-04` dan beta profil pengguna mana pun yang lebih awal menghilangkan kedua field tersebut dan membuat filter daftar `enforcement_status[]` mengembalikan `400`. Hapus beta tersebut, tetapi pertahankan beta lainnya.
 
-Dengan SDK atau CLI, panggil `client.user_profiles` (typescript: `client.userProfiles`; csharp, go: `client.UserProfiles`; java: `client.userProfiles()`; php: `$client->userProfiles`; cli: `ant user-profiles`) alih-alih `client.beta.user_profiles` (typescript: `client.beta.userProfiles`; csharp, go: `client.Beta.UserProfiles`; java: `client.beta().userProfiles()`; php: `$client->beta->userProfiles`; cli: `ant beta:user-profiles`). Beberapa rilis namespace beta menambahkan beta profil pengguna ke header dengan sendirinya.
+Dengan SDK atau CLI, panggil `client.user_profiles` (typescript: `client.userProfiles`; csharp, go: `client.UserProfiles`; java: `client.userProfiles()`; php: `$client->userProfiles`; cli: `ant user-profiles`; rust: `client.user_profiles()`) alih-alih `client.beta.user_profiles` (typescript: `client.beta.userProfiles`; csharp, go: `client.Beta.UserProfiles`; java: `client.beta().userProfiles()`; php: `$client->beta->userProfiles`; cli: `ant beta:user-profiles`; rust: `client.beta().user_profiles()`). Beberapa rilis namespace beta menambahkan beta profil pengguna ke header dengan sendirinya.
 
 ### Jika Anda menggunakan Claude Platform on AWS
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/context-editing
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 71235419ecfcd9a650666cc85add9f4718793d91144049691e09fee1175303fe
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 0e4f81eed2f05cf0916a9334cbb0309f9cf81946cdbfa6b3f17bea46b2dcf3d5
 ---
 
 ---
@@ -324,6 +324,29 @@ Salah satu cara untuk mengaktifkan pembersihan hasil alat adalah dengan hanya me
     betas: ["context-management-2025-06-27"]
   )
   puts response
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaClearToolUses20250919Edit, BetaContextManagementConfig, BetaMessageParam,
+              BetaWebSearchTool20250305, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaClearToolUses20250919Edit::new();
+  let question = BetaMessageParam::user("Search for recent developments in AI");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(BetaWebSearchTool20250305::new())
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -728,6 +751,42 @@ Anda dapat menyesuaikan perilaku pembersihan hasil alat dengan parameter tambaha
   )
   puts response
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaClearToolUses20250919Edit, BetaContextManagementConfig,
+              BetaInputTokensClearAtLeast, BetaInputTokensTrigger, BetaMessageParam,
+              BetaToolTextEditor20250728, BetaToolUsesKeep, BetaWebSearchTool20250305,
+              MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaClearToolUses20250919Edit::new()
+      // Picu pembersihan saat ambang batas terlampaui
+      .trigger(BetaInputTokensTrigger::new(30_000))
+      // Jumlah penggunaan alat yang dipertahankan setelah pembersihan
+      .keep(BetaToolUsesKeep::new(3))
+      // Opsional: Bersihkan setidaknya sebanyak token ini
+      .clear_at_least(BetaInputTokensClearAtLeast::new(5000))
+      // Kecualikan alat-alat ini dari pembersihan
+      .exclude_tools(["web_search"]);
+
+  let question =
+      BetaMessageParam::user("Create a simple command line calculator app using Python");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(BetaToolTextEditor20250728::new().max_characters(10_000))
+      .add_tool(BetaWebSearchTool20250305::new().max_uses(3))
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(params).await?;
+  ```
 </CodeGroup>
 
 ## Penggunaan pembersihan blok pemikiran
@@ -948,6 +1007,28 @@ Gunakan pembersihan blok pemikiran untuk mengelola konteks dan caching prompt da
     }
   )
   puts response
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaClearThinking20251015Edit, BetaContextManagementConfig, BetaMessageParam,
+              BetaThinkingTurns, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaClearThinking20251015Edit::new().keep(BetaThinkingTurns::new(2));
+  let question = BetaMessageParam::user("Hello");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -1175,6 +1256,28 @@ Simpan blok pemikiran dari 3 giliran asisten terakhir, termasuk giliran yang sed
   )
   puts response
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaClearThinking20251015Edit, BetaContextManagementConfig, BetaMessageParam,
+              BetaThinkingTurns, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaClearThinking20251015Edit::new().keep(BetaThinkingTurns::new(3));
+  let question = BetaMessageParam::user("Hello");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(params).await?;
+  ```
 </CodeGroup>
 
 Simpan semua blok pemikiran (memaksimalkan cache hit):
@@ -1368,6 +1471,28 @@ Simpan semua blok pemikiran (memaksimalkan cache hit):
     }
   )
   puts response
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaClearThinking20251015Edit, BetaClearThinking20251015EditKeep,
+              BetaContextManagementConfig, BetaMessageParam, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaClearThinking20251015Edit::new().keep(BetaClearThinking20251015EditKeep::All);
+  let question = BetaMessageParam::user("Hello");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -1761,6 +1886,42 @@ Anda dapat menggunakan pembersihan blok pemikiran dan pembersihan hasil alat sec
   )
   puts response
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaClearThinking20251015Edit, BetaClearToolUses20250919Edit,
+              BetaContextManagementConfig, BetaInputTokensTrigger, BetaMessageParam,
+              BetaThinkingTurns, BetaToolUsesKeep, BetaWebSearchTool20250305,
+              MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let clear_thinking = BetaClearThinking20251015Edit::new().keep(BetaThinkingTurns::new(2));
+  let clear_tool_uses = BetaClearToolUses20250919Edit::new()
+      .trigger(BetaInputTokensTrigger::new(50_000))
+      .keep(BetaToolUsesKeep::new(5));
+  let context_management = BetaContextManagementConfig::new()
+      .add_edit(clear_thinking)
+      .add_edit(clear_tool_uses);
+
+  let question = BetaMessageParam::user(
+      "Search for the latest developments in quantum error correction and summarize the key \
+       breakthroughs.",
+  );
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+      .add_tool(BetaWebSearchTool20250305::new().max_uses(5))
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+      .context_management(context_management);
+  let response = client.beta().messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 ## Opsi konfigurasi untuk pembersihan hasil alat
@@ -2111,6 +2272,42 @@ Endpoint [penghitungan token](https://platform.claude.com/docs/id/build-with-cla
   puts "After clearing: #{response.input_tokens}"
   puts "Savings: #{response.context_management.original_input_tokens - response.input_tokens} tokens"
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaClearToolUses20250919Edit, BetaContextManagementConfig, BetaInputTokensTrigger,
+              BetaMessageParam, BetaToolUsesKeep, MessageCountTokensParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaClearToolUses20250919Edit::new()
+      .trigger(BetaInputTokensTrigger::new(30_000))
+      .keep(BetaToolUsesKeep::new(5));
+  let params = MessageCountTokensParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .messages([BetaMessageParam::user("Continue our conversation...")])
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit))
+      .build();
+  let response = client.beta().messages().count_tokens(params).await?;
+
+  if let Some(context) = response.context_management {
+      let original_tokens = context.original_input_tokens;
+      println!("Original tokens: {original_tokens}");
+      println!("After clearing: {}", response.input_tokens);
+      println!(
+          "Savings: {} tokens",
+          original_tokens - response.input_tokens
+      );
+  }
+  ```
 </CodeGroup>
 
 ```json Output
@@ -2342,6 +2539,29 @@ Untuk menggunakan kedua fitur secara bersamaan, aktifkan keduanya dalam perminta
   )
   puts response
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaClearToolUses20250919Edit, BetaContextManagementConfig, BetaMemoryTool20250818,
+              BetaMessageParam, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let edit = BetaClearToolUses20250919Edit::new();
+  let question = BetaMessageParam::user("Hello");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(BetaMemoryTool20250818::new())
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+      .context_management(BetaContextManagementConfig::new().add_edit(edit));
+  let response = client.beta().messages().create(params).await?;
+  ```
 </CodeGroup>
 
 Untuk referensi lengkap alat memori termasuk perintah dan contoh, lihat [Alat memori](https://platform.claude.com/docs/id/agents-and-tools/tool-use/memory-tool).
@@ -2450,6 +2670,10 @@ Tambahkan `compaction_control` ke panggilan `tool_runner` Anda untuk mengaktifka
       puts "Tokens used: #{message.usage.input_tokens}"
     end
     ```
+  </Tab>
+
+  <Tab title="Rust">
+    SDK Rust tidak memiliki tool runner, sehingga tidak mendukung `compaction_control` sisi klien. Gunakan [compaction sisi server pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) sebagai gantinya.
   </Tab>
 </Tabs>
 
@@ -2585,6 +2809,10 @@ Ambang batas menentukan kapan kompaksi terjadi. Ambang batas yang lebih rendah b
     end
     ```
   </Tab>
+
+  <Tab title="Rust">
+    SDK Rust tidak memiliki tool runner, sehingga tidak mendukung `compaction_control` sisi klien. Gunakan [compaction sisi server pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) sebagai gantinya.
+  </Tab>
 </Tabs>
 
 #### Menggunakan model yang berbeda untuk ringkasan
@@ -2676,6 +2904,10 @@ Anda dapat menggunakan model yang lebih cepat atau lebih murah untuk menghasilka
       puts "Tokens used: #{message.usage.input_tokens}"
     end
     ```
+  </Tab>
+
+  <Tab title="Rust">
+    SDK Rust tidak memiliki tool runner, sehingga tidak mendukung `compaction_control` sisi klien. Gunakan [compaction sisi server pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) sebagai gantinya.
   </Tab>
 </Tabs>
 
@@ -2780,6 +3012,10 @@ Anda dapat menyediakan prompt kustom untuk kebutuhan spesifik domain. Prompt And
       puts "Tokens used: #{message.usage.input_tokens}"
     end
     ```
+  </Tab>
+
+  <Tab title="Rust">
+    SDK Rust tidak memiliki tool runner, sehingga tidak mendukung `compaction_control` sisi klien. Gunakan [compaction sisi server pada ambang batas token](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) sebagai gantinya.
   </Tab>
 </Tabs>
 
@@ -2951,6 +3187,10 @@ Memahami kapan kompaksi dipicu membantu Anda menyetel ambang batas dan memverifi
       puts "Tokens: #{message.usage.input_tokens}"
     end
     ```
+  </Tab>
+
+  <Tab title="Rust">
+    SDK Rust tidak memiliki tool runner, sehingga tidak mendukung `compaction_control`. Gunakan [kompaksi sisi server](https://platform.claude.com/docs/id/build-with-claude/compaction) sebagai gantinya.
   </Tab>
 </Tabs>
 

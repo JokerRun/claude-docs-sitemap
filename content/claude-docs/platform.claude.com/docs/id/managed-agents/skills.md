@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/skills
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 9d808ee173dd03d848d3a8c4a28552c4ab2b6c482906844aaf732d0afd5f501e
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: d0035c43db8c20393ec5df91c38f91fb2463dfaf0ee00960ca506beed5a97408
 ---
 
 ---
@@ -52,6 +52,8 @@ Skills mencapai agent Anda melalui dua cara: lampirkan melalui array `skills` (c
 * **Skill kustom:** Skill yang Anda tulis dan unggah ke workspace Anda.
 
 Untuk mempelajari cara menulis skill kustom, lihat [Agent Skills](https://platform.claude.com/docs/id/agents-and-tools/agent-skills/overview) dan [Praktik terbaik penulisan skill](https://platform.claude.com/docs/id/agents-and-tools/agent-skills/best-practices). Untuk mengunggah skill kustom ke workspace Anda, lihat [Membuat skill kustom](https://platform.claude.com/docs/id/managed-agents/skills#create-a-custom-skill).
+
+Di Amazon Bedrock, agen mendapatkan skill dari folder, tanpa Skills API atau repositori GitHub, sebagaimana dijelaskan dalam [Claude Managed Agents untuk Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock#what-differs-from-the-other-guides).
 
 ## Membuat skill kustom
 
@@ -231,10 +233,22 @@ Contoh-contoh ini menghilangkan field opsional `display_name` (java, php: `displ
   puts "Latest version: #{skill.latest_version_id}"
   ```
 
+  ```rust Rust
+  use anthropic::Upload;
+
+  let client = anthropic::Client::from_env()?;
+
+  let files = Upload::from_dir("example_skill").await?;
+  let skill = client.skills().create(files).await?;
+
+  println!("Created skill: {}", skill.id);
+  println!("Latest version: {}", skill.latest_version_id);
+  ```
+
   ```hcl Terraform
-  # Publishes skills/pr-summary/ (SKILL.md at its root) as one skill.
-  # Paths are relative to skills/, so the skill's top-level directory
-  # is pr-summary/, matching the `name` in SKILL.md's frontmatter.
+  # Menerbitkan skills/pr-summary/ (SKILL.md di root-nya) sebagai satu skill.
+  # Path bersifat relatif terhadap skills/, sehingga direktori tingkat atas skill
+  # adalah pr-summary/, sesuai dengan `name` di frontmatter SKILL.md.
   resource "anthropic_skill" "pr_summary" {
     # ...
     dynamic "file" {
@@ -429,6 +443,24 @@ Setiap entri dalam array `skills` (csharp, go: `Skills`) menggunakan field berik
       {type: "custom", skill_id: "skill_01AbCdEfGhIjKlMnOpQrStUv", version: "latest"}
     ]
   )
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsAnthropicSkillParams,
+      BetaManagedAgentsCustomSkillParams, BetaManagedAgentsModel,
+  };
+
+  let custom_skill =
+      BetaManagedAgentsCustomSkillParams::new("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
+  let params = AgentCreateParams::builder()
+      .name("Financial Analyst")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .system("You are a financial analysis agent.")
+      .add_skill(BetaManagedAgentsAnthropicSkillParams::new("xlsx"))
+      .add_skill(custom_skill)
+      .build();
+  let agent = client.beta().agents().create(params).await?;
   ```
 
   ```hcl Terraform
@@ -637,6 +669,18 @@ Untuk memuat skill dari repositori, buat sesi yang me-mount repositori tersebut.
       }
     ]
   )
+  ```
+
+  ```rust Rust
+  let repo = BetaManagedAgentsGitHubRepositoryResourceParams::new("https://github.com/org/repo")
+      .mount_path("/workspace/repo")
+      .authorization_token("ghp_your_github_token");
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .add_resource(repo)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
   ```
 </CodeGroup>
 

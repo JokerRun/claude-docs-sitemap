@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/async-tools-run
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 8673aa5a35ec3912ef1bd2d20c269b9f8082f98a76da0162edbd46653bdbc537
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: b94cbfa0317ad08765eefde5c742600431da351361c5fa60d2c8207c2c8df937
 ---
 
 ---
@@ -128,6 +128,17 @@ Set `async_tools` (java, php: `asyncTools`; csharp, go: `AsyncTools`) to `{"type
     async_tools: { type: :enabled }
   )
   puts "#{session.id} #{session.async_tools.type}" # sesn_01... enabled
+  ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .async_tools(BetaManagedAgentsSessionAsyncToolsParams::enabled())
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+  let kind = session.async_tools.as_ref().map(|tools| tools.kind());
+  println!("{} {}", session.id, kind.unwrap_or_default()); // sesn_01... enabled
   ```
 </CodeGroup>
 

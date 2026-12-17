@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-data-retention
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 8fb9f8b1c6c0d30cd07a6cd49c975137cc9246a9d9954b08d4dcffceae99893f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 9e5378c534a387e4d5d1c80d0a0d6c965cf9bb33b1213bb19b8d38614f9be3ad
 ---
 
 ---
@@ -23,9 +23,13 @@ Setelah Anda melampirkan kunci, Anda tidak dapat menonaktifkan retensi data untu
 
 ## Dalam organisasi Legacy ZDR
 
-Organisasi Legacy ZDR di Claude Platform dapat menggunakan CMEK. Anda mengalihkan satu workspace ke **Retensi data standar**, menyetujui ketentuan retensi data, dan melampirkan kunci Anda ke workspace tersebut. Workspace yang Anda alihkan tidak boleh berupa workspace default, yang retensinya mengikuti retensi organisasi. Workspace Anda yang lain tetap menggunakan Legacy ZDR.
+Organisasi Legacy ZDR di Claude Platform dapat menggunakan CMEK di workspace yang Anda alihkan ke **Retensi data standar**. Workspace Anda yang lain tetap menggunakan Legacy ZDR.
 
-[Pilih halaman penyiapan Anda](https://platform.claude.com/docs/id/manage-claude/cmek#set-it-up) dan ikuti langkah melampirkan di halaman tersebut.
+<Warning>
+  Jika Anda melampirkan kunci ke workspace default, Anda tidak dapat menonaktifkan retensi di sana, bahkan untuk [permintaan dari orang yang tidak memilih workspace](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#retention-in-the-default-workspace).
+</Warning>
+
+Untuk memulai, [pilih halaman penyiapan Anda](https://platform.claude.com/docs/id/manage-claude/cmek#set-it-up). Dalam langkah melampirkan di halaman tersebut, Anda mengalihkan workspace ke retensi standar, melampirkan kunci Anda, dan menyetujui ketentuan retensi data.
 
 ## Preservasi terbatas di luar kunci Anda
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/email
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 031979a032d723b0e56ceaa6b0094891d01c6d78e89aa6ca3a10f603e958c218
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 25b1984e3157d2a6a7e978f0c6fc0146db02124003e3179c4f26d8b4be468b13
 ---
 
 ---
@@ -57,7 +57,7 @@ description: Hubungkan server Claude Managed Agents yang di-host sendiri ke serv
        IFS= read -rs SMTP_PASSWORD
        ```
 
-       Kemudian, tambahkan ke Secret `cma-server-keys` dengan perintah ini, yang mempertahankan kunci lain dalam Secret tersebut. Jika `server.secretName` ditetapkan, gunakan nama tersebut sebagai gantinya. Jika file values Anda memiliki `earlierNames: true`, temukan nama yang digunakan di halaman ini di [Kubernetes: nama objek Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#object-names).
+       Kemudian, tambahkan ke Secret `cma-server-keys` dengan perintah ini, yang mempertahankan kunci lain dalam Secret tersebut. Jika `server.secretName` ditetapkan, gunakan nama tersebut sebagai gantinya. Jika file values Anda memiliki `earlierNames: true`, temukan nama yang harus Anda gunakan untuk halaman ini di [Nama objek dan perintah sebelumnya](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade/special-cases#object-names).
 
        ```bash
        [ -n "$SMTP_PASSWORD" ] && printf '{"data":{"CMA_MAIL__PASSWORD":"%s"}}' "$(printf %s "$SMTP_PASSWORD" | base64 | tr -d '\n')" \

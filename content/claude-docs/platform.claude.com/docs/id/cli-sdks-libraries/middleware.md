@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/middleware
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: a41aeee95b0b8e4fb03b5a4f4928ab60afd627ed4929293c7d82609d07962171
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: eca566e13342b061536a88e7aa42e07326a7c17a1e509a4c17d8da41195e8ea8
 ---
 
 ---
@@ -71,7 +71,7 @@ Middleware dijalankan pada setiap percobaan pengiriman permintaan, sehingga seti
 
 Anda dapat menulis setiap middleware sebagai fungsi. Parameter fungsi tersebut mencakup permintaan keluar dan handler berikutnya. Handler berikutnya adalah middleware berikutnya. Untuk middleware terakhir, handler berikutnya mengirim permintaan menggunakan klien HTTP.
 
-Panggil `call_next(request)` (typescript: `next(request)`; csharp: `next(request, cancellationToken)`; go: `next(req)`; java: `nextClient.execute(request, requestOptions)`; php: `$next($request)`; ruby: `call_next.call(request)`) untuk meneruskan permintaan ke handler berikutnya. Kembalikan respons dari panggilan tersebut atau penggantinya. Apa pun sebelum panggilan tersebut berjalan saat permintaan keluar; apa pun setelah panggilan tersebut berjalan saat respons kembali.
+Panggil `call_next(request)` (typescript: `next(request)`; csharp: `next(request, cancellationToken)`; go: `next(req)`; java: `nextClient.execute(request, requestOptions)`; php: `$next($request)`; ruby: `call_next.call(request)`; rust: `next.run(request)`) untuk meneruskan permintaan ke handler berikutnya. Kembalikan respons dari panggilan tersebut atau penggantinya. Apa pun sebelum panggilan tersebut berjalan saat permintaan keluar; apa pun setelah panggilan tersebut berjalan saat respons kembali.
 
 <CodeGroup exclude="shell">
   <CodeGroupItem language="cURL">
@@ -239,9 +239,28 @@ Panggil `call_next(request)` (typescript: `next(request)`; csharp: `next(request
 
   client = Anthropic::Client.new(middleware: [logging_middleware])
   ```
+
+  ```rust Rust
+  use anthropic::{ClientBuilder, middleware};
+
+  let logging = middleware::from_fn(|request, next| async move {
+      // Sebelum permintaan
+      println!("-> {} {}", request.method(), request.uri());
+
+      // Teruskan permintaan ke handler berikutnya
+      let response = next.run(request).await?;
+
+      // Setelah permintaan
+      println!("<- {}", response.status());
+
+      Ok(response)
+  });
+
+  let client = ClientBuilder::from_env().middleware(logging).build()?;
+  ```
 </CodeGroup>
 
-Untuk mendaftarkan lebih dari satu middleware, teruskan semua middleware tersebut saat Anda membuat klien (misalnya, `middleware=[first, second]` (typescript, ruby: `middleware: [first, second]`; csharp: `Handlers = [first, second]`; go: `option.WithMiddleware(first, second)`; java: `.addInterceptor(first).addInterceptor(second)`; php: `'middleware' => [$first, $second]`)).
+Untuk mendaftarkan lebih dari satu middleware, teruskan semua middleware tersebut saat Anda membuat klien (misalnya, `middleware=[first, second]` (typescript, ruby: `middleware: [first, second]`; csharp: `Handlers = [first, second]`; go: `option.WithMiddleware(first, second)`; java: `.addInterceptor(first).addInterceptor(second)`; php: `'middleware' => [$first, $second]`; rust: `.middleware(first).middleware(second)`)).
 
 ### Menambahkan middleware untuk satu permintaan
 
@@ -260,9 +279,9 @@ Anda dapat menambahkan middleware ke satu permintaan tanpa mengubah klien. Dalam
   client = Anthropic(middleware=[logging_middleware])
 
   # with_middleware() mengembalikan salinan klien. Untuk menambahkan lebih dari satu middleware,
-  # teruskan masing-masing sebagai argumen tersendiri: with_middleware(first, second). Dalam salinan,
-  # middleware milik klien berada di urutan pertama dan middleware yang ditambahkan di urutan
-  # terakhir. Salinan berbagi klien HTTP milik klien, jadi jangan tutup salinan tersebut.
+  # teruskan masing-masing sebagai argumen tersendiri: with_middleware(first, second).
+  # Dalam salinan, middleware milik klien berada di urutan pertama dan middleware tambahan di urutan terakhir.
+  # Salinan berbagi klien HTTP milik klien, jadi jangan tutup salinan tersebut.
   message = client.with_middleware(timing_middleware).messages.create(
       model="claude-opus-5-5",
       max_tokens=1024,
@@ -347,9 +366,9 @@ Anda dapat menambahkan middleware ke satu permintaan tanpa mengubah klien. Dalam
       .addUserMessage("Hello, Claude")
       .build();
 
-  // withOptions() mengembalikan salinan klien beserta interceptor milik klien. Salinan tersebut
-  // berbagi klien HTTP milik klien, jadi jangan tutup salinan tersebut. addInterceptor() menempatkan
-  // timingInterceptor di posisi terakhir dalam daftar interceptor milik salinan.
+  // withOptions() mengembalikan salinan klien beserta interceptor milik klien.
+  // Salinan tersebut berbagi klien HTTP milik klien, jadi jangan tutup salinan tersebut.
+  // addInterceptor() menempatkan timingInterceptor di posisi terakhir dalam daftar interceptor salinan.
   Message message = client
       .withOptions(options -> options.addInterceptor(timingInterceptor))
       .messages()
@@ -360,7 +379,7 @@ Anda dapat menambahkan middleware ke satu permintaan tanpa mengubah klien. Dalam
   $client = new Client(requestOptions: ['middleware' => [$loggingMiddleware]]);
 
   // Untuk permintaan ini, SDK menambahkan $timingMiddleware ke akhir daftar middleware
-  // klien. SDK tidak mengganti middleware klien.
+  // klien. SDK tidak menggantikan middleware klien.
   $message = $client->messages->create(
       maxTokens: 1024,
       messages: [['role' => 'user', 'content' => 'Hello, Claude']],
@@ -380,6 +399,17 @@ Anda dapat menambahkan middleware ke satu permintaan tanpa mengubah klien. Dalam
     messages: [{ role: "user", content: "Hello, Claude" }],
     request_options: { middleware: [timing_middleware] }
   )
+  ```
+
+  ```rust Rust
+  let client = ClientBuilder::from_env().middleware(logging).build()?;
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+
+  // Untuk permintaan ini, SDK menambahkan `timing` ke akhir daftar middleware milik klien.
+  // SDK tidak menggantikan middleware milik klien.
+  let message = client.messages().create(params).middleware(timing).await?;
   ```
 </CodeGroup>
 

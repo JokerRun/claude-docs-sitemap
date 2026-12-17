@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-providers/aws
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: b035cdb872bc6a870ff2f0747d0e8813e7cc1d8b67ebbee86ecb9d30aea38e83
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 99ddaedc062ae38ad29153514e1b21fef6acf3e3bedbbbd09d1a3362da0b5ce5
 ---
 
 ---
@@ -102,7 +102,7 @@ Buatlah sespesifik mungkin sesuai yang diizinkan beban kerja. Cocokkan ARN peran
 
 ### Memperoleh dan menggunakan token
 
-Panggil `GetWebIdentityToken` dengan `https://api.anthropic.com` sebagai audience, lalu teruskan hasilnya ke kredensial federasi SDK melalui `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`). Jika opsi tersebut menerima penyedia token, SDK memanggil STS lagi pada setiap penyegaran.
+Panggil `GetWebIdentityToken` dengan `https://api.anthropic.com` sebagai audience, lalu teruskan hasilnya ke kredensial federasi SDK melalui `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`; rust: `.identity_token()`). Jika opsi tersebut menerima penyedia token, SDK memanggil STS lagi pada setiap penyegaran.
 
 <Note>
   `GetWebIdentityToken` hanya tersedia di endpoint STS regional. Jika klien STS Anda melaporkan bahwa operasi tersebut tidak ada, sematkan klien ke suatu region (misalnya, `us-east-1`). Pastikan juga versi AWS SDK Anda menyertakan API tersebut.
@@ -461,6 +461,51 @@ Panggil `GetWebIdentityToken` dengan `https://api.anthropic.com` sebagai audienc
   )
   puts message.content.find { it.type == :text }.text
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use std::env;
+
+      use anthropic::{
+          ClientBuilder,
+          credentials::{IdentityToken, WorkloadIdentity},
+          types::messages::{MessageCreateParams, MessageParam, Model},
+      };
+      use anyhow::Context;
+      use aws_config::BehaviorVersion;
+
+      async fn get_sts_web_identity_token() -> anyhow::Result<String> {
+          let config = aws_config::defaults(BehaviorVersion::latest())
+              .region("us-east-1")
+              .load()
+              .await;
+          let response = aws_sdk_sts::Client::new(&config)
+              .get_web_identity_token()
+              .audience("https://api.anthropic.com")
+              .signing_algorithm("RS256")
+              .duration_seconds(900)
+              .send()
+              .await?;
+          response.web_identity_token.context("STS returned no token")
+      }
+
+      let workload = WorkloadIdentity::builder()
+          .identity_token(IdentityToken::from_fn(get_sts_web_identity_token))
+          .federation_rule_id(env::var("ANTHROPIC_FEDERATION_RULE_ID")?)
+          .organization_id(env::var("ANTHROPIC_ORGANIZATION_ID")?)
+          .service_account_id(env::var("ANTHROPIC_SERVICE_ACCOUNT_ID")?)
+          .workspace_id(env::var("ANTHROPIC_WORKSPACE_ID").unwrap_or_default())
+          .build();
+      let client = ClientBuilder::from_env().credentials(workload).build()?;
+
+      let question = MessageParam::user("Hello from AWS");
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ### Memverifikasi penyiapan
@@ -818,6 +863,27 @@ Di dalam pod, token yang diproyeksikan berada di `/var/run/secrets/anthropic.com
     messages: [{role: "user", content: "Hello from EKS"}]
   )
   puts message.content.find { it.type == :text }.text
+  ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let token_file = env::var("ANTHROPIC_IDENTITY_TOKEN_FILE")?;
+      let workload = WorkloadIdentity::builder()
+          .identity_token(IdentityToken::file(token_file))
+          .federation_rule_id(env::var("ANTHROPIC_FEDERATION_RULE_ID")?)
+          .organization_id(env::var("ANTHROPIC_ORGANIZATION_ID")?)
+          .service_account_id(env::var("ANTHROPIC_SERVICE_ACCOUNT_ID")?)
+          .workspace_id(env::var("ANTHROPIC_WORKSPACE_ID").unwrap_or_default())
+          .build();
+      let client = ClientBuilder::from_env().credentials(workload).build()?;
+
+      let question = MessageParam::user("Hello from EKS");
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/fast-mode
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: d5a2fae4d00d795e05cffdaaa37195176cd0985ed489a04fde8c3cb750db8de0
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 7511cec45bb9fa297245018e3ecbc14849cf8870d4e21b3a271cadc7f3f207d4
 ---
 
 ---
@@ -205,6 +205,16 @@ Mode cepat hanya berfungsi pada model yang didukung. Lihat [Ketersediaan](https:
     puts block.text if block.is_a?(Anthropic::Models::TextBlock)
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Refactor this module to use dependency injection");
+  let params =
+      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096).speed(Speed::Fast);
+  let response = client.messages().create(params).await?;
+  println!("{}", response.text());
+  ```
 </CodeGroup>
 
 Di [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry), mode cepat memiliki ID model tersendiri, dan deployment yang menentukan kecepatan. Kirim permintaan mode cepat ke deployment model mode cepat, dan jangan sertakan `speed`:
@@ -363,6 +373,19 @@ Objek `usage` pada respons menyertakan field `speed` yang menunjukkan apakah per
 
   puts(response.usage.speed)  # "fast" or "standard"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Hello");
+  let params =
+      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).speed(Speed::Fast);
+  let response = client.messages().create(params).await?;
+
+  if let Some(speed) = response.usage.speed {
+      println!("{speed}"); // "fast" or "standard"
+  }
+  ```
 </CodeGroup>
 
 ```json Output
@@ -392,11 +415,11 @@ Untuk melacak penggunaan dan biaya mode cepat di seluruh organisasi Anda, lihat 
 
 ### Percobaan ulang otomatis
 
-SDK secara otomatis mencoba ulang error `429` mode cepat hingga dua kali secara default (dapat dikonfigurasi dengan `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`)). Sebelum setiap percobaan ulang, SDK menunggu jeda yang ditentukan di header `retry-after`. Karena batas laju mode cepat menggunakan pengisian ulang token secara berkelanjutan, jeda `retry-after`-nya biasanya singkat dan permintaan berhasil setelah kapasitas tersedia.
+SDK secara otomatis mencoba ulang error `429` mode cepat hingga dua kali secara default (dapat dikonfigurasi dengan `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`; rust: `.max_retries()`)). Sebelum setiap percobaan ulang, SDK menunggu jeda yang ditentukan di header `retry-after`. Karena batas laju mode cepat menggunakan pengisian ulang token secara berkelanjutan, jeda `retry-after`-nya biasanya singkat dan permintaan berhasil setelah kapasitas tersedia.
 
 ### Fallback ke kecepatan standar
 
-Jika Anda lebih suka beralih ke kecepatan standar daripada menunggu kapasitas mode cepat, tangkap error batas laju dan coba ulang tanpa `speed: "fast"`. Di Claude di Microsoft Foundry, deployment yang menentukan kecepatan, jadi coba ulang pada deployment model standar sebagai gantinya. Atur `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`) ke `0` pada permintaan cepat awal untuk melewati percobaan ulang otomatis dan langsung gagal pada error batas laju.
+Jika Anda lebih suka beralih ke kecepatan standar daripada menunggu kapasitas mode cepat, tangkap error batas laju dan coba ulang tanpa `speed: "fast"`. Di Claude di Microsoft Foundry, deployment yang menentukan kecepatan, jadi coba ulang pada deployment model standar sebagai gantinya. Atur `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`; rust: `.max_retries()`) ke `0` pada permintaan cepat awal untuk melewati percobaan ulang otomatis dan langsung gagal pada error batas laju.
 
 <Note>
   Beralih dari kecepatan cepat ke standar mengakibatkan cache miss pada [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching). Permintaan dengan kecepatan berbeda tidak berbagi prefiks yang di-cache.
@@ -404,7 +427,7 @@ Jika Anda lebih suka beralih ke kecepatan standar daripada menunggu kapasitas mo
 
 Jika Claude menolak permintaan mode cepat, [Fallback untuk permintaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#falling-back-from-fast-mode) menunjukkan cara melakukan fallback dengan kecepatan standar.
 
-Karena mengatur `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`) ke `0` juga menonaktifkan percobaan ulang untuk error sementara lainnya (overloaded, error server internal), contoh berikut mengirim ulang permintaan setelah error tersebut.
+Karena mengatur `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`; rust: `.max_retries()`) ke `0` juga menonaktifkan percobaan ulang untuk error sementara lainnya (overloaded, error server internal), contoh berikut mengirim ulang permintaan setelah error tersebut.
 
 <CodeGroup exclude="shell:cURL, shell:CLI">
   ```python Python
@@ -689,6 +712,44 @@ Karena mengatur `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries
     speed: "fast",
     request_options: { max_retries: 0 }
   )
+  ```
+
+  ```rust Rust
+  async fn create_message_with_fast_fallback(
+      client: &Client,
+      mut params: MessageCreateParams,
+      mut max_attempts: u32,
+  ) -> anthropic::Result<Message> {
+      loop {
+          let is_fast = params.speed == Nullable::Some(Speed::Fast);
+          let max_retries = if is_fast { 0 } else { 2 };
+          let call = client.messages().create(&params).max_retries(max_retries);
+          match call.await {
+              Ok(message) => return Ok(message),
+              Err(CallError::Api(error))
+                  if error.kind() == ApiErrorKind::RateLimit && is_fast =>
+              {
+                  params.speed = Nullable::Unset;
+              }
+              Err(CallError::Api(error))
+                  if error.status().is_server_error() && max_attempts > 1 =>
+              {
+                  max_attempts -= 1;
+              }
+              Err(CallError::Connection(_) | CallError::Timeout(_)) if max_attempts > 1 => {
+                  max_attempts -= 1;
+              }
+              Err(error) => return Err(error.into()),
+          }
+      }
+  }
+
+  let client = Client::from_env()?;
+
+  let question = MessageParam::user("Hello");
+  let params =
+      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).speed(Speed::Fast);
+  let message = create_message_with_fast_fallback(&client, params, 3).await?;
   ```
 </CodeGroup>
 

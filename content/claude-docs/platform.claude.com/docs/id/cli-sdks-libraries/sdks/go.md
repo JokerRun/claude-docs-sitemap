@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/go
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: b35a25974e484dd69f21227fc6f6d9b797a830ee8815f46336346938bdc9a203
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 466da438a78d1ca2e8d6ee35b39d7571e6b99cf69ee6fc4822b6aa8e24da33b7
 ---
 
 ---
@@ -668,14 +668,26 @@ Untuk mengatur keduanya sendiri, bungkus reader dengan helper `anthropic.File()`
 ```go
 // Sebuah file dari sistem file
 file, err := os.Open("/path/to/file.json")
-anthropic.FileUploadParams{
-	File: anthropic.File(file, "custom-name.json", "application/json"),
+if err != nil {
+	panic(err)
 }
+defer file.Close()
+fileMetadata, err := client.Files.Upload(context.TODO(), anthropic.FileUploadParams{
+	File: anthropic.File(file, "custom-name.json", "application/json"),
+})
+if err != nil {
+	panic(err)
+}
+fmt.Println(fileMetadata.ID)
 
 // Sebuah file dari string
-anthropic.FileUploadParams{
+fileMetadata, err = client.Files.Upload(context.TODO(), anthropic.FileUploadParams{
 	File: anthropic.File(strings.NewReader("my file contents"), "custom-name.json", "application/json"),
+})
+if err != nil {
+	panic(err)
 }
+fmt.Println(fileMetadata.ID)
 ```
 
 ## Paginasi

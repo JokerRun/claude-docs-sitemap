@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: b7c93b113be54112ec46f85ec493d2f395a389f34455b5e843414d63b4a75a26
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 9564765d7ec4620ddff6df1f138b489a842d6d622b61805f0b1c0212c2df4a0b
 ---
 
 ---
@@ -201,6 +201,11 @@ Update your model ID:
   ```ruby Ruby
   model = Anthropic::Model::CLAUDE_SONNET_5 # Before
   model = Anthropic::Model::CLAUDE_SONNET_5_5 # After
+  ```
+
+  ```rust Rust
+  let model = Model::ClaudeSonnet5; // Before
+  let model = Model::ClaudeSonnet5_5; // After
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: b6cb7ebc09b4fc4a8ec5ae6b886e0df1c06ba979a846cf1913b8ee00b9f6da20
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 5cea9eda3bc87b5ea364a606f5e7201454bfd91ea3de07c6d4bd18e0b400909e
 ---
 
 ---
@@ -329,6 +329,29 @@ Berikut cara mendeteksi dan menangani penolakan streaming dalam aplikasi Anda:
   rescue => e
     puts "Error: #{e.message}"
   end
+  ```
+
+  ```rust Rust
+  /// Setel ulang konteks percakapan setelah penolakan
+  fn reset_conversation(messages: &mut Vec<MessageParam>) {
+      messages.clear();
+      println!("Conversation reset due to refusal");
+  }
+
+  let client = anthropic::Client::from_env()?;
+  let mut messages = vec![MessageParam::user("Hello")];
+
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages.clone(), 1024);
+  let mut stream = client.messages().create_stream(params).await?;
+  while let Some(event) = stream.try_next().await? {
+      // Periksa penolakan dalam delta pesan
+      if let MessageStreamEvent::MessageDelta(event) = event
+          && event.delta.stop_reason == Some(StopReason::Refusal)
+      {
+          reset_conversation(&mut messages);
+          break;
+      }
+  }
   ```
 </CodeGroup>
 

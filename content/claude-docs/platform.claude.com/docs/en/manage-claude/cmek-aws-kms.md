@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/cmek-aws-kms
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 6fe49670b540db4cd40a5e27095bd4472defba74131456fb4d5143a2b9f07627
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 3570864d694e15db4d90aab777e5791ca0adfe4a8ebb99b3a258c4a96bcc6890
 ---
 
 ---
@@ -24,6 +24,7 @@ If your Claude Console sidebar shows **Account managed by AWS**, follow [Set up 
 In Claude:
 
 * Customer-managed encryption keys (CMEK) are [turned on for your organization](https://platform.claude.com/docs/en/manage-claude/cmek#availability).
+* The Compliance API is on, and Anthropic has [approved your organization for Access Transparency](https://platform.claude.com/docs/en/manage-claude/access-transparency#access-transparency-with-customer-managed-keys).
 * You have your Anthropic organization ID, the UUID without the `org_` prefix. Copy it from [Organization](https://platform.claude.com/settings/organization) in the Claude Console or from the **Organization and access** page under **Organization settings** in claude.ai. Whoever creates the key needs it.
 * You’re an Organization Admin on Claude Platform, or an Owner or Primary Owner on Claude Enterprise.
 * On Claude Platform, you have a workspace that [retains data](https://platform.claude.com/docs/en/manage-claude/cmek-data-retention#data-retention), ideally a new one, because [existing data stays under Anthropic’s key](https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works#when-your-key-takes-effect).

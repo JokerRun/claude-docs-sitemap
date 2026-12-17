@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/sessions/remote/list
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: efc472bf5834fb0d5b6624e48f9151bf833788699f0cf0efd3663cf5bf3b6958
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 06d1cbea7b11aa6229e1f415030712e933d2c26c5c20fc50bcc2d66b4a9a064a
 ---
 
 ---
@@ -163,6 +163,18 @@ returned, and the error does not say which organization it is.
   - `scheduled_task_id: string or null`
 
     ID of the scheduled task whose run started the session, prefixed `trig_`. The task may no longer exist. Null when no task is recorded, even if a task started or ran in the session.
+
+  - `scheduled_task_trigger: "api" or "github_event" or "on_demand" or "scheduled" or null`
+
+    What started the scheduled task's run that created the session: its schedule (`scheduled`), a GitHub event (`github_event`), a call to the task's endpoint (`api`) or a request to run it now (`on_demand`). More values may be added. Set only on sessions returned as the user's chat. Null when not known, and always on the list endpoint.
+
+    - `"api"`
+
+    - `"github_event"`
+
+    - `"on_demand"`
+
+    - `"scheduled"`
 
   - `slack: object or null`
 

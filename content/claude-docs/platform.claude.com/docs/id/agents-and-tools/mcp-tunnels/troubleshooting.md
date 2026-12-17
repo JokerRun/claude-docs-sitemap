@@ -1,18 +1,18 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/troubleshooting
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: c49f260dcf259e94ddb6c179c1332e7fc3d88168bc30c4217c114a74a6eaddd7
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 258255dc2a19fd3bcecac3a6dff8307d3bf531beb2596851f7d8c3ef364c8309
 ---
 
 ---
-title: Memecahkan masalah tunnel MCP
+title: Memecahkan masalah tunnel MCP di Claude Platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/troubleshooting
 description: Mendiagnosis masalah konektivitas, TLS, validasi IP, dan perutean OAuth dalam stack tunnel.
 ---
 
 <Note>
-  Tunnel MCP sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
+  Tunnel MCP di Claude Platform sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya. Untuk Claude Enterprise, lihat [Tunnel MCP di Claude Enterprise](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-enterprise/overview).
 </Note>
 
 Sebuah permintaan melalui tunnel dapat gagal di salah satu dari tiga lapisan; diagnosis secara berurutan: koneksi keluar ke [tunnel edge](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components), [TLS dalam](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) dari Anthropic ke [proxy](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) Anda, lalu perutean dan validasi IP menuju [server MCP upstream](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components).
@@ -27,7 +27,7 @@ Sebuah permintaan melalui tunnel dapat gagal di salah satu dari tiga lapisan; di
 | Proxy mencatat log `IP validation failed: <ip> is not a private address` | Server MCP upstream ter-resolve di luar RFC1918. | Lihat [Validasi IP upstream](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/troubleshooting#upstream-ip-validation). |
 | Proxy keluar dengan `cannot unmarshal !!seq into map[string]string` | `routes` berupa daftar YAML. | Gunakan `routes: { name: http://host:port }`. |
 | Proxy keluar dengan `open /data/tls.key: permission denied` | Kunci memiliki izin `0600`; container proxy berjalan sebagai non-root. | `chmod 644 data/tls.key`. |
-| `curl https://<proxy>:8080` gagal dengan `wrong version number` | Ini memang diharapkan; listener adalah WebSocket plaintext. TLS terjadi di dalam stream WS. | Verifikasi melalui [Managed Agent atau Messages API](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/overview#use-the-tunneled-mcp-servers) sebagai gantinya. |
+| `curl https://<proxy>:8080` gagal dengan `wrong version number` | Ini memang diharapkan; listener adalah WebSocket plaintext. TLS terjadi di dalam stream WS. | Verifikasi melalui [Managed Agent atau Messages API](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-platform/overview#use-the-tunneled-mcp-servers) sebagai gantinya. |
 
 Bagian-bagian berikut membahas kegagalan yang memerlukan lebih dari perbaikan satu baris.
 
@@ -111,7 +111,7 @@ Lihat [persyaratan sertifikat](https://platform.claude.com/docs/id/agents-and-to
 
 ## Validasi IP upstream
 
-Untuk perlindungan SSRF, proxy secara default hanya menghubungi alamat dalam rentang privat RFC1918 (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`). Hanya IPv4 yang didukung untuk koneksi proxy-ke-upstream. (Rentang egress cloudflared-ke-edge di [Persyaratan jaringan](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/overview#network-requirements) adalah hop yang berbeda.)
+Untuk perlindungan SSRF, proxy secara default hanya menghubungi alamat dalam rentang privat RFC1918 (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`). Hanya IPv4 yang didukung untuk koneksi proxy-ke-upstream. (Rentang egress cloudflared-ke-edge di [Persyaratan jaringan](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-platform/overview#network-requirements) adalah hop yang berbeda.)
 
 Jika proxy mencatat log `IP validation failed: <ip> is not a private address`, hostname upstream ter-resolve di luar rentang tersebut. Pada Kubernetes, beberapa distribusi terkelola mengalokasikan Service CIDR di luar RFC1918; jika `kubectl get svc kubernetes -n default -o jsonpath='{.spec.clusterIP}'` mengembalikan alamat di luar rentang privat, cari Service CIDR cluster Anda dan tambahkan.
 

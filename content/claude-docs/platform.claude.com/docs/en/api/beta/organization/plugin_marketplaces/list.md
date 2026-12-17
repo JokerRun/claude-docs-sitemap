@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces/list
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: a36f0f71815c1f646cdb42f1072c3feff9fccff516b7754b8b6ee14b93a08b08
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 753c0cfba47aea4a023652ae617bcf47d29aebe95c09115b0c6575feccee8fef
 ---
 
 ---
@@ -22,7 +22,7 @@ claude.ai, not through this API. The organization's library marketplace, the
 organization-owned `manual` marketplace that uploads go to when no marketplace is
 named, is created the first time something is put in it and is listed from then on.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 

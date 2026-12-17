@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/versions/retrieve
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 738bb2d4944317ac94f6c6ddd02d06107160ec9f9f53bbcb8776bd2dc7a2d4f9
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 3daeb472827b4e08f2527f4acdac2f9714767b40d291b1fa95004127b69da9c4
 ---
 
 ---
@@ -16,7 +16,7 @@ url: https://platform.claude.com/docs/en/api/beta/organization/plugins/versions/
 
 Retrieve one version of a Plugin by its ID, or the Plugin's newest version.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 

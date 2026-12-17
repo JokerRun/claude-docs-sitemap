@@ -1,21 +1,21 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: cbc91c4177201800936a95f7dfb2facf8d45c6338a7c8a7dbfc25072cb2caaa7
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: bbd3b36f320e78bdb487db2c94ed74d53f4103ab3392f71c48ac65b03b8aba05
 ---
 
 ---
-title: Arsitektur dan komponen
+title: Arsitektur tunnel MCP di Claude Platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts
 description: Nama kanonis untuk bagian-bagian deployment tunnel MCP, dua mode penyediaan kredensial, dan model koneksi.
 ---
 
 <Note>
-  Tunnel MCP sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
+  Tunnel MCP di Claude Platform sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya. Untuk Claude Enterprise, lihat [Tunnel MCP di Claude Enterprise](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-enterprise/overview).
 </Note>
 
-Halaman ini mendefinisikan istilah yang digunakan di seluruh dokumentasi [Tunnel MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/overview). Beberapa komponen muncul dengan nama yang berbeda dalam file konfigurasi, image container, dan teks prosa; tabel-tabel berikut memberikan satu nama kanonis untuk masing-masing komponen dan mencantumkan alias yang mungkin Anda temui.
+Halaman ini mendefinisikan istilah yang digunakan di seluruh dokumentasi [Tunnel MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/overview) untuk Claude Platform. Beberapa komponen muncul dengan nama yang berbeda dalam file konfigurasi, image container, dan teks prosa; tabel-tabel berikut memberikan satu nama kanonis untuk masing-masing komponen dan mencantumkan alias yang mungkin Anda temui.
 
 ## Komponen
 
@@ -77,5 +77,5 @@ sequenceDiagram
 
 ## Lihat juga
 
-* [Tunnel MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/overview) untuk model keamanan dan tabel tanggung jawab bersama
+* [Tunnel MCP di Claude Platform](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-platform/overview) untuk model keamanan dan tabel tanggung jawab bersama
 * [Referensi MCP tunnels](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/reference) untuk field konfigurasi proxy, persyaratan sertifikat, dan komponen setup

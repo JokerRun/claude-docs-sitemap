@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/vision-coordinates
-fetched_at: 2026-11-06T02:14:07.030986Z
-sha256: 498cd5b66a6a57f649ecf472ca14faa37a1d51b24bf2c3348af61d498d57ef1e
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: da0f7903ee483c807190be83e001c48821a61bdbda6033093d02f597e70a978a
 ---
 
 ---
@@ -441,6 +441,51 @@ Pertama, periksa tingkat resolusi model Anda (lihat [Resolusi dan biaya token](h
   # Contoh A4 dari "Bagaimana Claude mengubah ukuran dan menambahkan padding pada gambar":
   p resized_size(1075, 1520) # => [924, 1307]
   ```
+
+  ```rust Rust
+  /// Token visual yang dipakai oleh gambar: satu token untuk setiap patch piksel 28x28.
+  fn count_image_tokens(width: u32, height: u32) -> u32 {
+      width.div_ceil(28) * height.div_ceil(28)
+  }
+
+  /// Ukuran yang digunakan Claude untuk mengubah ukuran gambar sebelum padding, sebagai (width, height).
+  ///
+  /// Berikan max_edge 1568 dan max_tokens 1568 untuk tingkat resolusi standar, atau 2576 dan 4784 untuk
+  /// tingkat resolusi tinggi. Gambar yang sudah sesuai batas dikembalikan tanpa perubahan.
+  ///
+  /// Contoh A4 dari "Cara Claude mengubah ukuran dan menambahkan padding pada gambar":
+  /// resized_size(1075, 1520, 1568, 1568) mengembalikan (924, 1307).
+  fn resized_size(width: u32, height: u32, max_edge: u32, max_tokens: u32) -> (u32, u32) {
+      let fits = |width: u32, height: u32| {
+          width.max(height).next_multiple_of(28) <= max_edge
+              && count_image_tokens(width, height) <= max_tokens
+      };
+
+      if fits(width, height) {
+          return (width, height);
+      }
+      if height > width {
+          let (resized_height, resized_width) = resized_size(height, width, max_edge, max_tokens);
+          return (resized_width, resized_height);
+      }
+
+      // Sisi pendek dibulatkan half-to-even, sesuai dengan API langsung pada nilai seri tepat 0,5.
+      let aspect_ratio = f64::from(width) / f64::from(height);
+      let short_edge = |long: u32| (f64::from(long) / aspect_ratio).round_ties_even().max(1.0) as u32;
+
+      // Pencarian biner di sepanjang sisi panjang untuk ukuran terbesar yang menjaga rasio aspek dan muat.
+      let (mut lo, mut hi) = (1, width); // lo always fits; hi never fits
+      while lo + 1 < hi {
+          let mid = (lo + hi) / 2;
+          if fits(mid, short_edge(mid)) {
+              lo = mid;
+          } else {
+              hi = mid;
+          }
+      }
+      (lo, short_edge(lo))
+  }
+  ```
 </CodeGroup>
 
 1. Ubah ukuran gambar ke dimensi yang dikembalikan oleh helper pengubah ukuran. Jika gambar sudah sesuai dengan batas model, helper mengembalikan dimensinya tanpa perubahan dan tidak diperlukan pengubahan ukuran.
@@ -653,6 +698,32 @@ Tangkapan layar dan gambar zoom yang Anda kembalikan ke toolset [penggunaan komp
   # dipetakan kembali ke gambar asli 1075x1520 seperti ini:
   rel_x, rel_y = to_relative_coordinates(462, 653.5, 1075, 1520)
   p [rel_x * 1075, rel_y * 1520] # => [537.5, 760.0]
+  ```
+
+  ```rust Rust
+  // Helper ini memanggil resized_size dari contoh resize di halaman ini.
+
+  /// Petakan koordinat piksel yang dikembalikan Claude ke koordinat relatif dalam [0, 1].
+  ///
+  /// Berikan dimensi gambar yang Anda unggah, dan batas tingkat yang sama dengan yang dipakai untuk resized_size.
+  fn to_relative_coordinates(
+      x: f64,
+      y: f64,
+      original_width: u32,
+      original_height: u32,
+      max_edge: u32,
+      max_tokens: u32,
+  ) -> (f64, f64) {
+      let (width, height) = resized_size(original_width, original_height, max_edge, max_tokens);
+      (x / f64::from(width), y / f64::from(height))
+  }
+
+  fn main() {
+      // Sudut tabel yang dikembalikan Claude di (462, 653.5) pada halaman A4 yang diubah ukurannya dipetakan
+      // kembali ke gambar asli 1075x1520 seperti ini:
+      let (rel_x, rel_y) = to_relative_coordinates(462.0, 653.5, 1075, 1520, 1568, 1568);
+      println!("{:?}", (rel_x * 1075.0, rel_y * 1520.0)); // (537.5, 760.0)
+  }
   ```
 </CodeGroup>
 

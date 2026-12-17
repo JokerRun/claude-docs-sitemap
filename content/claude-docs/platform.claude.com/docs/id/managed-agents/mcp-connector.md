@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/mcp-connector
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: a90e87f0a7e7ac0b5b90ed6fc858269a1f066aa008987602b991979613e08313
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 1bd956b2d92b5e234279aef7789e3c92c1dbb96f654542876d90b82f19b762f8
 ---
 
 ---
@@ -53,7 +53,7 @@ Konfigurasi MCP dibagi menjadi dua langkah:
 
 Pemisahan ini menjaga rahasia agar tidak masuk ke dalam definisi agen yang dapat digunakan ulang, sekaligus memungkinkan setiap sesi melakukan autentikasi dengan kredensialnya sendiri.
 
-Di Amazon Bedrock, sebagian dari apa yang dijelaskan di halaman ini bekerja secara berbeda: lihat [Claude Managed Agents untuk Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock).
+Di Amazon Bedrock, AgentCore Gateway menggantikan URL server dan kebijakan izin default-nya berbeda, jadi baca [Claude Managed Agents untuk Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock#what-differs-from-the-other-guides) terlebih dahulu.
 
 ## Mendeklarasikan server MCP pada agen
 
@@ -243,6 +243,21 @@ Setiap server yang dideklarasikan juga memerlukan entri `mcp_toolset` yang sesua
       {type: "mcp_toolset", mcp_server_name: "github"}
     ]
   )
+  ```
+
+  ```rust Rust
+  let server = BetaManagedAgentsUrlMcpServerParams::builder()
+      .name("github")
+      .url("https://api.githubcopilot.com/mcp/")
+      .build();
+  let params = AgentCreateParams::builder()
+      .name("GitHub Assistant")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_mcp_server(server)
+      .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
+      .add_tool(BetaManagedAgentsAgentToolParams::mcp_toolset("github"))
+      .build();
+  let agent = client.beta().agents().create(params).await?;
   ```
 
   ```hcl Terraform
@@ -441,20 +456,40 @@ Dengan jaringan `limited`, pembuatan sesi gagal dengan error 400 ketika agen men
     vault_ids: [vault.id]
   )
   ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .add_vault_id(&vault.id)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+  ```
 </CodeGroup>
 
 Kredensial dicocokkan berdasarkan URL, sehingga vault harus berisi kredensial yang `mcp_server_url` (java: `mcpServerUrl`; php: `mcpServerURL`; csharp: `McpServerUrl`; go: `MCPServerURL`)-nya merujuk ke server yang sama dengan `url` (csharp: `Url`; go: `URL`) yang dideklarasikan dalam `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`). Kedua URL dinormalisasi sebelum dicocokkan (skema dan host diubah menjadi huruf kecil, port default dan garis miring di akhir dihapus), sehingga perbedaan huruf besar/kecil pada host, port default, atau garis miring di akhir tidak mencegah kecocokan; sedangkan path, subdomain, atau port non-default yang berbeda akan mencegahnya. Jika tidak ada yang cocok, koneksi dicoba tanpa autentikasi. Lihat [Menambahkan kredensial](https://platform.claude.com/docs/id/managed-agents/vaults#add-a-credential) untuk jenis kredensial `static_bearer` dan `mcp_oauth`.
 
 ### Menangani kegagalan koneksi dan autentikasi
 
-Pembuatan sesi tidak memvalidasi konektivitas atau kredensial MCP. Pembuatan sesi memang memeriksa host setiap server yang dideklarasikan terhadap pengaturan jaringan environment. Dengan jaringan `limited`, pembuatan sesi gagal dengan error 400 ketika sebuah host tidak diizinkan, seperti yang dijelaskan di bagian [Menyediakan autentikasi saat pembuatan sesi](https://platform.claude.com/docs/id/managed-agents/mcp-connector#provide-authentication-at-session-creation). Jika server MCP tidak dapat dijangkau atau menolak kredensial yang diberikan, sesi tetap dimulai, dan Anda tetap dapat berinteraksi dengannya. Sesi memancarkan event [`session.error`](https://platform.claude.com/docs/id/managed-agents/reference#event-types) dengan `mcp_server_name` (java, php: `mcpServerName`; csharp: `McpServerName`; go: `MCPServerName`) dari server yang terdampak dan sebuah `retry_status` (java, php: `retryStatus`; csharp, go: `RetryStatus`):
+Pembuatan sesi tidak memvalidasi konektivitas atau kredensial MCP. Pembuatan sesi memang memeriksa host setiap server yang dideklarasikan terhadap pengaturan jaringan environment. Dengan jaringan `limited`, pembuatan sesi gagal dengan error 400 ketika sebuah host tidak diizinkan, seperti yang dijelaskan di bagian [Menyediakan autentikasi saat pembuatan sesi](https://platform.claude.com/docs/id/managed-agents/mcp-connector#provide-authentication-at-session-creation). Pembuatan sesi juga gagal [ketika organisasi Anda menonaktifkan konektor MCP](https://platform.claude.com/docs/id/managed-agents/mcp-connector#when-your-organization-turns-off-the-mcp-connector). Jika server MCP tidak dapat dijangkau atau menolak kredensial yang diberikan, sesi tetap dimulai, dan Anda tetap dapat berinteraksi dengannya. Sesi memancarkan event [`session.error`](https://platform.claude.com/docs/id/managed-agents/reference#event-types) dengan `mcp_server_name` (java, php: `mcpServerName`; csharp: `McpServerName`; go: `MCPServerName`) dari server yang terdampak dan sebuah `retry_status` (java, php: `retryStatus`; csharp, go: `RetryStatus`):
 
 | Jenis error | Arti |
 | ----- | ----- |
-| `mcp_connection_failed_error` | Server MCP tidak dapat dijangkau (error jaringan, timeout, atau kegagalan HTTP non-autentikasi). |
+| `mcp_connection_failed_error` | Server MCP tidak dapat dijangkau (error jaringan, timeout, atau kegagalan HTTP non-autentikasi), atau [organisasi Anda menonaktifkan konektor MCP](https://platform.claude.com/docs/id/managed-agents/mcp-connector#when-your-organization-turns-off-the-mcp-connector). |
 | `mcp_authentication_failed_error` | Autentikasi dengan server MCP gagal: server menolak kredensial dari vault yang dilampirkan, server memerlukan autentikasi padahal tidak ada kredensial yang cocok yang dikonfigurasi, atau refresh token OAuth gagal. |
 
 Anda dapat memutuskan apakah akan memblokir interaksi lebih lanjut pada error ini, memicu rotasi kredensial, atau membiarkan sesi berlanjut tanpa alat dari server yang terdampak. Koneksi dicoba ulang pada transisi `session.status_idle` ke `session.status_running` berikutnya.
+
+## Ketika organisasi Anda menonaktifkan konektor MCP
+
+Admin organisasi dapat [menonaktifkan konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#turn-off-the-mcp-connector-for-your-organization) di Claude Console. Saat konektor dinonaktifkan:
+
+* Pembuatan sesi yang agennya memiliki server MCP akan gagal.
+* [Memperbarui sesi](https://platform.claude.com/docs/id/managed-agents/session-operations#updating-the-agent-configuration) untuk menambahkan server MCP akan gagal.
+* Sesi yang sudah ada tetap berlanjut tanpa alat MCP-nya. Di awal setiap giliran, sesi memancarkan `mcp_connection_failed_error` untuk setiap server MCP.
+* [Memvalidasi kredensial OAuth MCP](https://platform.claude.com/docs/id/managed-agents/vaults#diagnose-an-o-auth-refresh-failure) dalam vault akan gagal.
+
+Pengaturan Console ini tidak tersedia di Amazon Bedrock.
 
 ## Langkah selanjutnya
 

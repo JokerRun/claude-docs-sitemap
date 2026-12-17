@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: c9b29011f4a795066c0125e1b0e7ee65dcf31d54e6a6e4467c6b1edbe2799bb8
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: f4c24173ccd0ffa89c09eb9bab07df4643ff850bc75327b6fbcda9e42df4f9b6
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Periksa status bucket Anda, perbaiki bucket jika berhenti berfungsi
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan Internal use only, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms), dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 Gunakan halaman ini setelah sebuah workspace menggunakan [penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-owned-storage) dengan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (EFS). Halaman ini menjelaskan cara memeriksa status bucket Anda, memperbaiki bucket jika berhenti berfungsi, serta mengubah atau berhenti menggunakannya.
@@ -129,6 +129,18 @@ Ambil satu bucket untuk melihat statusnya:
   storage = client.beta.organization.external_storage.retrieve("estrg_01SDCCSbTxrXDpWc1phhtcfK")
 
   puts "status: #{storage.status.type}"
+  ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  let client = anthropic::Client::from_env()?;
+
+  let external_storage = client.beta().organization().external_storage();
+  let storage = external_storage
+      .retrieve("estrg_01SDCCSbTxrXDpWc1phhtcfK")
+      .await?;
+
+  println!("status: {}", storage.status.kind());
   ```
 </CodeGroup>
 
@@ -459,6 +471,35 @@ Untuk melepas bucket Anda dari workspace, atur setiap field penyimpanan yang men
 
   puts "safeguards_storage: #{workspace.inference_data_privacy&.safeguards_storage&.type}"
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::{
+      AnthropicBeta,
+      organization::workspaces::{
+          BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
+          BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+      },
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let storage = BetaStorageMemberParam::internal();
+  let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Enabled);
+  let privacy = BetaInferenceDataPrivacyUpdateParam::new()
+      .safeguards_storage(storage)
+      .human_review(review);
+  let params = WorkspaceUpdateParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+      .inference_data_privacy(privacy)
+      .add_beta(AnthropicBeta::Efs2026_10_01);
+  let workspaces = client.beta().organization().workspaces();
+  let workspace = workspaces.update(params).await?;
+
+  if let Some(privacy) = workspace.inference_data_privacy
+      && let Some(storage) = privacy.safeguards_storage
+  {
+      println!("safeguards_storage: {}", storage.kind());
+  }
+  ```
 </CodeGroup>
 
 Jika [kebijakan organisasi Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#set-organization-defaults) mewajibkan penyimpanan milik pelanggan atau mewajibkan Anthropic Human Review dinonaktifkan, Anthropic menolak permintaan ini dengan `workspace_policy_violation` untuk workspace yang menyimpan data keselamatan tersegel. Ubah kebijakan tersebut terlebih dahulu, lalu kirim permintaan.
@@ -558,6 +599,17 @@ Jika [kebijakan organisasi Anda](https://platform.claude.com/docs/id/manage-clau
   deleted = client.beta.organization.external_storage.delete("estrg_01SDCCSbTxrXDpWc1phhtcfK")
 
   puts "id: #{deleted.id}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let external_storage = client.beta().organization().external_storage();
+  let deleted = external_storage
+      .delete("estrg_01SDCCSbTxrXDpWc1phhtcfK")
+      .await?;
+
+  println!("id: {}", deleted.external_storage_id);
   ```
 </CodeGroup>
 

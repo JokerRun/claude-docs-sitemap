@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/parallel-tool-use
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 34871b9762b740fa0a7b5a9c7ee69cb08e373212bb8b86c577ef92397207015e
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 4f54649e8b8b7530990cf60d60289262ebf8fb0b1342072cc4025e0e1b321799
 ---
 
 ---
@@ -831,6 +831,90 @@ Skrip berikut mengirim permintaan yang seharusnya memicu panggilan alat paralel,
   puts "✓ No text before tool results in content array"
   puts "✓ Conversation formatted correctly for future parallel tool use"
   ```
+
+  ```rust Rust
+  // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
+  #[derive(Deserialize, JsonSchema)]
+  struct GetWeather {
+      /// The city and state, e.g. San Francisco, CA
+      location: String,
+  }
+
+  #[derive(Deserialize, JsonSchema)]
+  struct GetTime {
+      /// The timezone, e.g. America/New_York
+      timezone: String,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  // Definisikan alat
+  let get_weather = Tool::for_type::<GetWeather>("get_weather")
+      .description("Get the current weather in a given location");
+
+  let get_time = Tool::for_type::<GetTime>("get_time")
+      .description("Get the current time in a given timezone");
+
+  // Uji percakapan dengan panggilan alat paralel
+  let question =
+      MessageParam::user("What's the weather in SF and NYC, and what time is it there?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .tools([get_weather, get_time]);
+
+  // Buat permintaan awal
+  println!("Requesting parallel tool calls...");
+  let response = client.messages().create(&params).await?;
+
+  // Periksa panggilan alat paralel
+  let call_count = response.tool_uses().count();
+  println!("\n✓ Claude made {call_count} tool calls");
+
+  if call_count > 1 {
+      println!("✓ Parallel tool calls detected!");
+      for call in response.tool_uses() {
+          println!("  - {}: {}", call.name, call.input);
+      }
+  } else {
+      println!("✗ No parallel tool calls detected");
+  }
+
+  // Simulasikan eksekusi alat dan format hasilnya dengan benar
+  let mut tool_results = Vec::new();
+  for call in response.tool_uses() {
+      let result = if call.name == "get_weather" {
+          let input: GetWeather = call.parse_input()?;
+          if input.location.contains("San Francisco") {
+              "San Francisco: 68°F, partly cloudy"
+          } else {
+              "New York: 45°F, clear skies"
+          }
+      } else {
+          let input: GetTime = call.parse_input()?;
+          if input.timezone.contains("Los_Angeles") {
+              "2:30 PM PST"
+          } else {
+              "5:30 PM EST"
+          }
+      };
+      tool_results.push(call.result(result));
+  }
+
+  // Lanjutkan percakapan dengan hasil alat
+  let params = params
+      .add_message(response)
+      .add_message(MessageParam::user(tool_results)); // All results in one message!
+
+  // Dapatkan respons akhir
+  println!("\nGetting final response...");
+  let final_response = client.messages().create(params).await?;
+  println!("\nClaude's response:\n{}", final_response.text());
+
+  // Verifikasi pemformatan
+  println!("\n--- Verification ---");
+  println!("✓ Tool results sent in single user message: {call_count} results");
+  println!("✓ No text before tool results in content array");
+  println!("✓ Conversation formatted correctly for future parallel tool use");
+  ```
 </CodeGroup>
 
 Baris ringkasan di bagian akhir menyatakan kembali dua aturan pemformatan yang menjaga paralelisme tetap berfungsi: setiap hasil alat dikembalikan dalam satu pesan pengguna, dan tidak ada konten teks yang muncul sebelum hasil alat dalam pesan tersebut.
@@ -1163,11 +1247,32 @@ Ketika tipe `tool_choice` adalah `auto` (default), mengatur `disable_parallel_to
   )
   puts response.content
   ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      /// The city and state, e.g. San Francisco, CA
+      location: String,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let get_weather = Tool::for_type::<GetWeather>("get_weather")
+      .description("Get the current weather in a given location");
+
+  let question = MessageParam::user("What is the weather in San Francisco and New York?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .add_tool(get_weather)
+      .tool_choice(ToolChoiceAuto::new().disable_parallel_tool_use(true));
+  let response = client.messages().create(params).await?;
+  println!("{:#?}", response.content);
+  ```
 </CodeGroup>
 
 ### Tepat satu panggilan alat
 
-Ketika tipe `tool_choice` adalah `any` atau `tool`, mengatur `disable_parallel_tool_use: true` berarti Claude memanggil tepat satu alat. Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, dan Claude Sonnet 5.5 tidak mendukung tipe `tool_choice` ini (lihat [Memaksa penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use)). Contoh berikut menggunakan `any`. Field yang sama berfungsi dengan `tool`:
+Ketika tipe `tool_choice` adalah `any` atau `tool`, mengatur `disable_parallel_tool_use: true` berarti Claude memanggil tepat satu alat. Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, dan Claude Sonnet 5.5 tidak mendukung kedua tipe `tool_choice` ini (lihat [Memaksa penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use)). Contoh berikut menggunakan `any`. Field yang sama berfungsi dengan `tool`:
 
 <CodeGroup>
   ```bash cURL
@@ -1446,6 +1551,27 @@ Ketika tipe `tool_choice` adalah `any` atau `tool`, mengatur `disable_parallel_t
   )
   puts response.content
   ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      /// The city and state, e.g. San Francisco, CA
+      location: String,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let get_weather = Tool::for_type::<GetWeather>("get_weather")
+      .description("Get the current weather in a given location");
+
+  let question = MessageParam::user("What is the weather in San Francisco and New York?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5, [question], 1024)
+      .add_tool(get_weather)
+      .tool_choice(ToolChoiceAny::new().disable_parallel_tool_use(true));
+  let response = client.messages().create(params).await?;
+  println!("{:#?}", response.content);
+  ```
 </CodeGroup>
 
 ## Pemecahan masalah
@@ -1608,6 +1734,21 @@ Untuk memverifikasi bahwa panggilan alat paralel berfungsi:
   avg_tools_per_message = tool_call_messages.empty? ? 0.0 : total_tool_calls.to_f / tool_call_messages.size
   puts "Average tools per message: #{avg_tools_per_message}"
   # Seharusnya > 1.0 jika panggilan paralel berfungsi
+  ```
+
+  ```rust Rust
+  // Pesan yang dikembalikan oleh client.messages().create() selama eksekusi Anda
+  let messages: Vec<Message> = Vec::new();
+
+  let calls_per_message: Vec<_> = messages
+      .iter()
+      .map(|message| message.tool_uses().count())
+      .filter(|&count| count > 0)
+      .collect();
+  let total_tool_calls: usize = calls_per_message.iter().sum();
+  let average = total_tool_calls as f64 / calls_per_message.len().max(1) as f64;
+  println!("Average tools per message: {average}");
+  // Seharusnya > 1.0 jika panggilan paralel berfungsi
   ```
 </CodeGroup>
 

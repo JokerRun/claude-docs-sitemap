@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 33b473e75a7b2f9eb9fbe4d033c2638f9d8eea69618a2e1a03df7b09ce2f76df
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: ee52a414661c1569b447cff08a1c15d7b0012aa564e95cc28941c3b016f8d3cc
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Enkripsi data Anda menggunakan kunci yang Anda simpan di layanan ma
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan Internal use only, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms), dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 Dengan “customer-managed key” (kunci yang dikelola pelanggan), atau CMEK, Anthropic mengenkripsi data Anda menggunakan kunci yang Anda simpan di layanan manajemen kunci milik Anda sendiri: AWS KMS, Google Cloud KMS, atau Azure Key Vault. Dalam waktu sekitar satu jam setelah [menonaktifkan kunci Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#revoke-your-key), Anthropic tidak dapat lagi mendekripsi data yang dilindungi oleh kunci Anda.
@@ -25,9 +25,7 @@ Anda harus menjadi Admin organisasi untuk melampirkan kunci.
 
 Organisasi Anda juga memerlukan akses ke kunci yang dikelola pelanggan. Untuk mendapatkan akses dengan EFS, ikuti bagian “Dapatkan akses” di [Menyiapkan Enterprise Frontier Safeguards di Claude Platform](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#get-access). Untuk mendapatkan akses tanpa EFS, hubungi tim akun Anthropic Anda, seperti yang dijelaskan di [Siapa yang dapat menggunakan CMEK](https://platform.claude.com/docs/id/manage-claude/cmek#availability).
 
-Melampirkan kunci pertama Anda akan mengaktifkan [Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys) untuk seluruh organisasi Anda, kecuali jika sudah aktif. Anda tidak dapat menonaktifkannya. Dengan Access Transparency aktif, organisasi Anda tidak dapat [memanggil Claude API langsung dari browser](https://platform.claude.com/docs/id/manage-claude/authentication#browser-based-applications).
-
-Di Claude Platform on AWS, melampirkan kunci ke workspace akan mengaktifkan Access Transparency hanya untuk workspace tersebut.
+Melampirkan kunci dapat mengaktifkan Access Transparency, yang tidak dapat Anda nonaktifkan. Terlebih dahulu, periksa apakah fitur ini akan aktif untuk [seluruh organisasi Anda atau hanya satu workspace](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys).
 
 Kunci menonaktifkan beberapa fitur, dan [melampirkan kunci bersifat permanen](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#attach-a-customer-managed-key), jadi Anthropic menyarankan untuk membaca bagian-bagian berikut dari panduan kunci enkripsi yang dikelola pelanggan terlebih dahulu:
 

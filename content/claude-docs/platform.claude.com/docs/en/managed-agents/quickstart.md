@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/quickstart
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 6fa25624b10c57d9bd549568462b5c92e1e44cacb89f28c4866eb3b4fc078cc8
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: e3d77fd4e3ced60f3980c11799dff2bec27624f63dec0c37761147b7f32dba17
 ---
 
 ---
@@ -97,7 +97,7 @@ The examples use the Claude API. If you use one of the following cloud platforms
         For Linux environments, download the release binary directly.
 
         ```bash
-        VERSION=2.20.0
+        VERSION=2.21.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -172,7 +172,7 @@ To run the CLI examples, install the CLI:
     For Linux environments, download the release binary directly.
 
     ```bash
-    VERSION=2.20.0
+    VERSION=2.21.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -221,7 +221,7 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.22.0")
+        implementation("com.anthropic:anthropic-java:3.24.0")
         ```
       </Tab>
 
@@ -230,7 +230,7 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.22.0</version>
+            <version>3.24.0</version>
         </dependency>
         ```
       </Tab>
@@ -258,6 +258,13 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
   <Tab title="PHP">
     ```bash
     composer require "anthropic-ai/sdk" "guzzlehttp/guzzle:^7"
+    ```
+  </Tab>
+
+  <Tab title="Rust">
+    ```bash
+    cargo add anthropic
+    cargo add tokio --features macros,rt-multi-thread
     ```
   </Tab>
 </Tabs>
@@ -579,6 +586,44 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
       </CodeGroupItem>
 
       <CodeGroupItem>
+        ```rust Rust
+        use anthropic::types::beta::{
+            agents::{
+                AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params, BetaManagedAgentsModel,
+                BetaManagedAgentsWebFetchToolConfigParams, BetaManagedAgentsWebSearchToolConfigParams,
+            },
+            environments::{BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams},
+            sessions::{
+                SessionCreateParams,
+                events::{
+                    BetaManagedAgentsAgentMessageContentBlock as Block, BetaManagedAgentsEventParams,
+                    BetaManagedAgentsStreamSessionEvents as Event, EventSendParams,
+                },
+            },
+        };
+
+        #[tokio::main]
+        async fn main() -> anthropic::Result<()> {
+            let client = anthropic::Client::from_env()?;
+
+            let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+                .add_config(BetaManagedAgentsWebSearchToolConfigParams::new().enabled(false))
+                .add_config(BetaManagedAgentsWebFetchToolConfigParams::new().enabled(false));
+            let params = AgentCreateParams::builder()
+                .name("Coding Assistant")
+                .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+                .system("You are a helpful coding assistant. Write clean, well-documented code.")
+                .add_tool(toolset)
+                .build();
+            let agent = client.beta().agents().create(params).await?;
+
+            println!("Agent ID: {}, version: {}", agent.id, agent.version);
+        ```
+
+        Save the returned `agent.id`. You’ll reference it in every session you create.
+      </CodeGroupItem>
+
+      <CodeGroupItem>
         ```hcl Terraform
         terraform {
           required_providers {
@@ -810,6 +855,19 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
       </CodeGroupItem>
 
       <CodeGroupItem>
+        ```rust Rust
+        let networking = BetaLimitedNetworkParams::new().allow_package_managers(true);
+        let params = EnvironmentCreateParams::new("quickstart-env")
+            .config(BetaCloudConfigParams::new().networking(networking));
+        let environment = client.beta().environments().create(params).await?;
+
+        println!("Environment ID: {}", environment.id);
+        ```
+
+        Save the returned `environment.id` too.
+      </CodeGroupItem>
+
+      <CodeGroupItem>
         ```hcl Terraform
         resource "anthropic_beta_environment" "quickstart_env" {
           name = "quickstart-env"
@@ -951,6 +1009,17 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
       )
 
       puts "Session ID: #{session.id}"
+      ```
+
+      ```rust Rust
+      let params = SessionCreateParams::builder()
+          .agent(&agent.id)
+          .environment_id(&environment.id)
+          .title("Quickstart session")
+          .build();
+      let session = client.beta().sessions().create(params).await?;
+
+      println!("Session ID: {}", session.id);
       ```
     </CodeGroup>
   </Step>
@@ -1208,6 +1277,39 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
           # ignore other event types
         end
       end
+      ```
+
+      ```rust Rust
+      let events = client.beta().sessions().events();
+      let mut stream = events.stream(&session.id).await?;
+
+      // Send the user message after the stream opens
+      let task = "Create a Python script that generates the first 20 Fibonacci numbers \
+                  and saves them to fibonacci.txt";
+      let params = EventSendParams::builder()
+          .session_id(&session.id)
+          .events([BetaManagedAgentsEventParams::user_message(task)])
+          .build();
+      events.send(params).await?;
+
+      // Process streaming events
+      while let Some(event) = stream.try_next().await? {
+          match event {
+              Event::AgentMessage(event) => {
+                  for block in event.content {
+                      if let Block::Text(block) = block {
+                          print!("{}", block.text);
+                      }
+                  }
+              }
+              Event::AgentToolUse(event) => println!("\n[Using tool: {}]", event.name),
+              Event::SessionStatusIdle(_) => {
+                  println!("\n\nAgent finished.");
+                  break;
+              }
+              _ => {}
+          }
+      }
       ```
     </CodeGroup>
 

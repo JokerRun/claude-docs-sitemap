@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 4058f353d6e55b6669d3b1c12cbc9c020f87982eb2657e754652e55987e76de5
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 817c358b08f04cf22b5e57ce2d99796f702f6bb07fbe9ebfc93a85638293ecc9
 ---
 
 ---
@@ -128,6 +128,20 @@ Untuk membuat tautan pendaftaran untuk sebuah profil pengguna, panggil [`POST /v
 
   puts action_url.url
   ```
+
+  ```rust Rust
+  use anthropic::types::user_profiles::action_urls::{ActionUrlCreateParams, UserProfileAction};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = ActionUrlCreateParams::builder()
+      .user_profile_id("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+      .action(UserProfileAction::enroll_end_user())
+      .build();
+  let action_url = client.user_profiles().action_urls().create(params).await?;
+
+  println!("{}", action_url.url);
+  ```
 </CodeGroup>
 
 Respons berisi tautan dan waktu tautan tersebut berhenti berfungsi:
@@ -146,7 +160,7 @@ Siapa pun yang memiliki tautan dapat menggunakannya hingga kedaluwarsa, jadi ber
 
 Panggilan ini mengembalikan `404` jika pembuatan tautan pendaftaran tidak diaktifkan untuk organisasi Anda. Status tersebut sama dengan status untuk ID profil pengguna yang tidak dapat ditemukan, jadi periksa ID terlebih dahulu.
 
-Jika Anda menggunakan Claude Platform on AWS, buat tautan dengan `POST /v1/user_profiles/{id}/enrollment_url` sebagai gantinya, dan kirimkan header `anthropic-beta: user-profiles-2026-08-18`. Permintaan tersebut tidak menerima body, dan responsnya memiliki field `url` dan `expires_at` yang sama. Di SDK dan CLI, panggilan tersebut berada di namespace beta: `client.beta.user_profiles.create_enrollment_url()` (typescript: `client.beta.userProfiles.createEnrollmentURL()`; csharp: `client.Beta.UserProfiles.CreateEnrollmentUrl()`; go: `client.Beta.UserProfiles.NewEnrollmentURL()`; java: `client.beta().userProfiles().createEnrollmentUrl()`; php: `$client->beta->userProfiles->createEnrollmentURL()`; cli: `ant beta:user-profiles create-enrollment-url`).
+Jika Anda menggunakan Claude Platform on AWS, buat tautan dengan `POST /v1/user_profiles/{id}/enrollment_url` sebagai gantinya, dan kirimkan header `anthropic-beta: user-profiles-2026-08-18`. Permintaan tersebut tidak menerima body, dan responsnya memiliki field `url` dan `expires_at` yang sama. Di SDK dan CLI, panggilan tersebut berada di namespace beta: `client.beta.user_profiles.create_enrollment_url()` (typescript: `client.beta.userProfiles.createEnrollmentURL()`; csharp: `client.Beta.UserProfiles.CreateEnrollmentUrl()`; go: `client.Beta.UserProfiles.NewEnrollmentURL()`; java: `client.beta().userProfiles().createEnrollmentUrl()`; php: `$client->beta->userProfiles->createEnrollmentURL()`; cli: `ant beta:user-profiles create-enrollment-url`; rust: `client.beta().user_profiles().create_enrollment_url()`).
 
 Jika Anda menggunakan deployment Microsoft Foundry yang di-hosting di Anthropic, buat tautan dari organisasi Claude API yang membuat profil pengguna tersebut. `POST /v1/user_profiles/{id}/action_urls` tidak tersedia di Microsoft Foundry.
 
@@ -212,9 +226,25 @@ Jika Anda mengirimkan ID profil pengguna ke Claude Models on Google Cloud (Googl
 
 Menautkan akun atau proyek terdiri dari langkah-langkah berikut:
 
-1. Admin atau pemilik organisasi tempat Anda membuat profil pengguna membuka **Linked accounts** di Verification Portal milik Anthropic di `portal.anthropic.com`. Di sana, mereka mulai menautkan akun atau proyek tersebut.
-2. Seseorang yang dapat mengelola IAM di akun AWS atau proyek Google Cloud mengikuti instruksi yang diberikan portal.
-3. Admin atau pemilik organisasi tempat Anda membuat profil pengguna menyelesaikan verifikasi di portal. Penautan selesai ketika portal menampilkan akun atau proyek tersebut sebagai **Linked**.
+<Steps>
+  <Step title="Mulai penautan">
+    Minta admin atau pemilik organisasi tempat Anda membuat profil pengguna untuk membuka **Linked accounts** di Verification Portal milik Anthropic di `portal.anthropic.com`. Di sana, mereka mulai menautkan akun atau proyek tersebut.
+  </Step>
+
+  <Step title="Ikuti instruksi portal">
+    Minta seseorang yang dapat mengelola IAM di akun AWS atau proyek Google Cloud untuk mengikuti instruksi yang diberikan portal.
+  </Step>
+
+  <Step title="Selesaikan verifikasi">
+    Minta admin atau pemilik organisasi yang sama untuk menyelesaikan verifikasi di portal.
+
+    Portal dapat menanyakan untuk apa akun atau proyek tersebut digunakan, dan Anda mungkin memerlukan [dukungan Anthropic](https://support.claude.com/en/articles/9015913-how-to-get-support) untuk mengubah jawabannya nanti. Pisahkan penggunaan Anda sendiri di akun atau proyek terpisah, dan pilih **Customer use** untuk setiap akun atau proyek yang melayani pelanggan akhir.
+  </Step>
+
+  <Step title="Periksa penautan">
+    Penautan selesai ketika portal menampilkan akun atau proyek tersebut sebagai **Linked**.
+  </Step>
+</Steps>
 
 ## Langkah selanjutnya
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 1e10c2d78ded679c0c0e836075478167c76cb13ae10fb2486835340b756c70e3
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 1bda84db9abf272ac8fe69d462f9f4d0d55f1ce4da857f470e806b019cf5a11b
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Turn off Anthropic Human Review and check your record of Anthropic'
 ---
 
 <Warning>
-  Enterprise Data Controls is in beta on Claude Platform. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+  Enterprise Data Controls is in beta on Claude Platform. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 Anthropic’s automated safety monitoring checks your prompts and responses, and a small, specialized team at Anthropic can review what it finds. This is called Anthropic Human Review, and it’s on by default for new workspaces that use Anthropic-managed storage.

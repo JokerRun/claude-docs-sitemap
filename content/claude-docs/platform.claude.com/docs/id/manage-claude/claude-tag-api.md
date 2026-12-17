@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/claude-tag-api
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: c7d8c472fbc5b8b91a29d69826a85c801b25abc9be07b576fdf63f769115720e
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: ec0427775a9fea5990260a46e219f98200953ff196507ec941f385ff9d5be15b
 ---
 
 ---
@@ -49,7 +49,7 @@ API ini mencakup Slack. Tugas-tugas berikut tetap dilakukan di claude.ai:
 * Pemilik utama Anda membuat kunci Admin API Enterprise di halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**API** di bawah **Pengaturan organisasi**). Kunci tersebut memerlukan scope `read:claude_tag`, scope `write:claude_tag`, atau keduanya. Lihat [Membuat kunci untuk organisasi Claude Enterprise](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization).
 * Setiap permintaan cURL membawa header `x-api-key`, `anthropic-version: 2026-10-21`, dan `anthropic-beta: experimental-claude-tag-2026-10-21`. Permintaan dengan body JSON juga membawa `content-type: application/json`. Untuk nilai header `anthropic-version`, lihat [Versi API](https://platform.claude.com/docs/id/api/versioning).
 
-Di Python, TypeScript, C#, Go, Java, PHP, dan Ruby, SDK menyediakan endpoint ini di bawah `client.beta.organization.claude_tag` (typescript: `client.beta.organization.claudeTag`; csharp, go: `client.Beta.Organization.ClaudeTag`; java: `client.beta().organization().claudeTag()`; php: `$client->beta->organization->claudeTag`), dan [CLI `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart) di bawah `ant beta:organization:claude-tag`; keduanya mengirimkan header `anthropic-version` dan `anthropic-beta` untuk Anda. Contoh di halaman ini membaca kunci Admin API dari variabel lingkungan `ANTHROPIC_API_KEY`. Ketika SDK atau CLI mengambil halaman berikutnya untuk Anda, `limit` menetapkan ukuran halaman, bukan total (lihat [Paginasi](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#pagination)).
+SDK menyediakan endpoint ini di bawah `client.beta.organization.claude_tag` (typescript: `client.beta.organization.claudeTag`; csharp, go: `client.Beta.Organization.ClaudeTag`; java: `client.beta().organization().claudeTag()`; php: `$client->beta->organization->claudeTag`; rust: `client.beta().organization().claude_tag()`), dan [CLI `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart) di bawah `ant beta:organization:claude-tag`; keduanya mengirimkan header `anthropic-version` dan `anthropic-beta` untuk Anda. Contoh di halaman ini membaca kunci Admin API dari variabel lingkungan `ANTHROPIC_API_KEY`. Ketika SDK atau CLI mengambil halaman berikutnya untuk Anda, `limit` menetapkan ukuran halaman, bukan total (lihat [Paginasi](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#pagination)).
 
 Kunci API adalah milik organisasi dan tetap berfungsi setelah orang yang membuatnya keluar. Jangan membagikan kunci tersebut atau memasukkannya ke kontrol sumber.
 
@@ -146,6 +146,25 @@ Cantumkan workspace Slack organisasi Anda di Claude Tag:
   page.auto_paging_each do |workspace|
     puts "#{workspace.id}: #{workspace.slack.workspace_id}"
   end
+  ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  let client = anthropic::Client::from_env()?;
+
+  let params = SlackWorkspaceListParams::new();
+  let mut workspaces = client
+      .beta()
+      .organization()
+      .claude_tag()
+      .slack_workspaces()
+      .list(params)
+      .auto_pager();
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
+  while let Some(workspace) = workspaces.try_next().await? {
+      println!("{}: {}", workspace.id, workspace.slack.workspace_id);
+  }
   ```
 </CodeGroup>
 
@@ -690,6 +709,27 @@ Objek channel menggambarkan satu channel Slack:
 
   puts channel.id
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let slack = BetaClaudeTagSlackChannelIdentifiers::builder()
+      .workspace_id("T01ABCD2EFG")
+      .channel_id("C05HJKL6MNP")
+      .build();
+  let settings =
+      BetaClaudeTagSettingsCreate::new().instructions("Answer in the language of the question.");
+  let params = SlackChannelCreateParams::new(slack).settings(settings);
+  let channel = client
+      .beta()
+      .organization()
+      .claude_tag()
+      .slack_channels()
+      .create(params)
+      .await?;
+
+  println!("{}", channel.id);
+  ```
 </CodeGroup>
 
 ```json Response
@@ -839,6 +879,24 @@ Menyiapkan channel dan menerapkan `settings` adalah dua langkah. Ketika perminta
     puts "#{channel.id}: #{channel.slack.channel_id}"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = SlackChannelListParams::new("T01ABCD2EFG");
+  let mut channels = client
+      .beta()
+      .organization()
+      .claude_tag()
+      .slack_channels()
+      .list(params)
+      .auto_pager();
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
+  while let Some(channel) = channels.try_next().await? {
+      println!("{}: {}", channel.id, channel.slack.channel_id);
+  }
+  ```
 </CodeGroup>
 
 Responsnya adalah `{"data": [...], "next_page": ...}`, yang setiap itemnya adalah objek channel. `slack_workspace_id` yang menyebutkan workspace yang bukan milik organisasi Anda mengembalikan `404`, demikian pula workspace yang dimilikinya hanya melalui Enterprise Grid hingga workspace tersebut disiapkan (lihat [Channel dan workspace yang sudah disiapkan](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#set-up-channels-and-workspaces)).
@@ -961,6 +1019,23 @@ Tambahkan `slack_channel_id`, ID milik Slack sendiri untuk channel, untuk mencar
     puts channel.id
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = SlackChannelListParams::new("T01ABCD2EFG").slack_channel_id("C05HJKL6MNP");
+  let page = client
+      .beta()
+      .organization()
+      .claude_tag()
+      .slack_channels()
+      .list(params)
+      .await?;
+
+  for channel in page {
+      println!("{}", channel.id);
+  }
+  ```
 </CodeGroup>
 
 Mengirimkan ID `slch_` sebagai `slack_channel_id` mengembalikan `400`.
@@ -1053,6 +1128,20 @@ Mengirimkan ID `slch_` sebagai `slack_channel_id` mengembalikan `400`.
   channel = client.beta.organization.claude_tag.slack_channels.retrieve(channel_id)
 
   puts channel.settings.enabled
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let channel = client
+      .beta()
+      .organization()
+      .claude_tag()
+      .slack_channels()
+      .retrieve("slch_011CZkZmRt4vNq8sHbYw2KdX")
+      .await?;
+
+  println!("{:?}", channel.settings.enabled);
   ```
 </CodeGroup>
 
@@ -1158,6 +1247,22 @@ Permintaan yang sama dengan `include_inherited=true` mengembalikan objek channel
   channel = client.beta.organization.claude_tag.slack_channels.retrieve(channel_id, include_inherited: true)
 
   puts channel.settings.instructions
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params =
+      SlackChannelRetrieveParams::new("slch_011CZkZmRt4vNq8sHbYw2KdX").include_inherited(true);
+  let channel = client
+      .beta()
+      .organization()
+      .claude_tag()
+      .slack_channels()
+      .retrieve(params)
+      .await?;
+
+  println!("{:?}", channel.settings.instructions);
   ```
 </CodeGroup>
 
@@ -1276,6 +1381,24 @@ Nonaktifkan Claude di satu channel dan biarkan pengaturan lainnya apa adanya:
 
   puts channel.settings.enabled
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = SlackChannelUpdateParams::builder()
+      .id("slch_011CZkZmRt4vNq8sHbYw2KdX")
+      .settings(BetaClaudeTagSettingsUpdate::new().enabled(false))
+      .build();
+  let channel = client
+      .beta()
+      .organization()
+      .claude_tag()
+      .slack_channels()
+      .update(params)
+      .await?;
+
+  println!("{:?}", channel.settings.enabled);
+  ```
 </CodeGroup>
 
 Hapus instruksi channel, sehingga hanya instruksi yang diwarisi yang berlaku:
@@ -1393,6 +1516,24 @@ Hapus instruksi channel, sehingga hanya instruksi yang diwarisi yang berlaku:
 
   puts channel.settings.instructions
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = SlackChannelUpdateParams::builder()
+      .id("slch_011CZkZmRt4vNq8sHbYw2KdX")
+      .settings(BetaClaudeTagSettingsUpdate::new().instructions(Nullable::Null))
+      .build();
+  let channel = client
+      .beta()
+      .organization()
+      .claude_tag()
+      .slack_channels()
+      .update(params)
+      .await?;
+
+  println!("{:?}", channel.settings.instructions);
+  ```
 </CodeGroup>
 
 ### Menghapus channel
@@ -1501,6 +1642,20 @@ Dua jenis channel sama sekali tidak dapat dihapus di sini, baik Claude aktif mau
   deleted_channel = client.beta.organization.claude_tag.slack_channels.delete(channel_id)
 
   puts deleted_channel.id
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let deleted_channel = client
+      .beta()
+      .organization()
+      .claude_tag()
+      .slack_channels()
+      .delete("slch_011CZkZmRt4vNq8sHbYw2KdX")
+      .await?;
+
+  println!("{}", deleted_channel.id);
   ```
 </CodeGroup>
 
@@ -1611,6 +1766,20 @@ Objek workspace menggambarkan satu workspace Slack. Objek ini memiliki field yan
   workspace = client.beta.organization.claude_tag.slack_workspaces.retrieve(workspace_id)
 
   puts workspace.settings.instructions
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let workspace = client
+      .beta()
+      .organization()
+      .claude_tag()
+      .slack_workspaces()
+      .retrieve("slws_011CZkZnWa7xPc3uJfZe5LgT")
+      .await?;
+
+  println!("{:?}", workspace.settings.instructions);
   ```
 </CodeGroup>
 
@@ -1732,6 +1901,31 @@ Objek workspace menggambarkan satu workspace Slack. Objek ini memiliki field yan
 
   puts workspace.settings.guest_policy&.type
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::organization::claude_tag::{
+      BetaClaudeTagGuestPolicy, BetaClaudeTagSettingsUpdate,
+      slack_workspaces::SlackWorkspaceUpdateParams,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let settings =
+      BetaClaudeTagSettingsUpdate::new().guest_policy(BetaClaudeTagGuestPolicy::restrict());
+  let params = SlackWorkspaceUpdateParams::builder()
+      .id("slws_011CZkZnWa7xPc3uJfZe5LgT")
+      .settings(settings)
+      .build();
+  let workspace = client
+      .beta()
+      .organization()
+      .claude_tag()
+      .slack_workspaces()
+      .update(params)
+      .await?;
+
+  println!("{:?}", workspace.settings.guest_policy);
+  ```
 </CodeGroup>
 
 ## Bundle
@@ -1842,6 +2036,24 @@ Bundle adalah apa yang disebut claude.ai sebagai [Paket akses](https://claude.co
     puts "#{bundle.id}: #{bundle.display_name}"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = BundleListParams::new();
+  let mut bundles = client
+      .beta()
+      .organization()
+      .claude_tag()
+      .bundles()
+      .list(params)
+      .auto_pager();
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
+  while let Some(bundle) = bundles.try_next().await? {
+      println!("{}: {}", bundle.id, bundle.display_name);
+  }
+  ```
 </CodeGroup>
 
 ```json Response
@@ -1948,6 +2160,20 @@ Bundle adalah apa yang disebut claude.ai sebagai [Paket akses](https://claude.co
   bundle = client.beta.organization.claude_tag.bundles.retrieve(bundle_id)
 
   puts bundle.display_name
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let bundle = client
+      .beta()
+      .organization()
+      .claude_tag()
+      .bundles()
+      .retrieve("capp_011CZkZjLP1cWxj5EtMmdgbq")
+      .await?;
+
+  println!("{}", bundle.display_name);
   ```
 </CodeGroup>
 
@@ -2074,6 +2300,24 @@ Bundle yang dilampirkan claude.ai sebagai bagian dari penyiapan on-call dicantum
   page.auto_paging_each do |target|
     puts "#{target.id}: #{target.type}"
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let mut targets = client
+      .beta()
+      .organization()
+      .claude_tag()
+      .bundles()
+      .targets()
+      .list("capp_011CZkZjLP1cWxj5EtMmdgbq")
+      .auto_pager();
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
+  while let Some(target) = targets.try_next().await? {
+      println!("{:?}: {}", target.id(), target.kind());
+  }
   ```
 </CodeGroup>
 
@@ -2233,6 +2477,30 @@ Lampirkan Bundle ke sebuah channel:
 
   puts target.id
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::organization::claude_tag::bundles::targets::{
+      BetaClaudeTagBundleTargetCreate, TargetCreateParams,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let channel = BetaClaudeTagBundleTargetCreate::slack_channel("slch_011CZkZmRt4vNq8sHbYw2KdX");
+  let params = TargetCreateParams::builder()
+      .bundle_id("capp_011CZkZjLP1cWxj5EtMmdgbq")
+      .target(channel)
+      .build();
+  let target = client
+      .beta()
+      .organization()
+      .claude_tag()
+      .bundles()
+      .targets()
+      .create(params)
+      .await?;
+
+  println!("{:?}", target.id());
+  ```
 </CodeGroup>
 
 ```json Response
@@ -2374,6 +2642,31 @@ Lampirkan Bundle ke sebuah workspace:
 
   puts target.id
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::organization::claude_tag::bundles::targets::{
+      BetaClaudeTagBundleTargetCreate, TargetCreateParams,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let workspace =
+      BetaClaudeTagBundleTargetCreate::slack_workspace("slws_011CZkZnWa7xPc3uJfZe5LgT");
+  let params = TargetCreateParams::builder()
+      .bundle_id("capp_011CZkZjLP1cWxj5EtMmdgbq")
+      .target(workspace)
+      .build();
+  let target = client
+      .beta()
+      .organization()
+      .claude_tag()
+      .bundles()
+      .targets()
+      .create(params)
+      .await?;
+
+  println!("{:?}", target.id());
+  ```
 </CodeGroup>
 
 Lampiran ke sebuah channel memiliki kondisi yang menentukan kapan lampiran itu berlaku, seperti hanya selama tidak ada tamu Slack di channel tersebut. Kondisi diatur di claude.ai dan tidak dikembalikan di sini. Melampirkan melalui API ini menggunakan kondisi default, dan melampirkan pasangan yang sudah dilampirkan tidak mengubah kondisinya.
@@ -2485,6 +2778,25 @@ Lampiran ke sebuah channel memiliki kondisi yang menentukan kapan lampiran itu b
 
   puts target.type
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = TargetRetrieveParams::builder()
+      .bundle_id("capp_011CZkZjLP1cWxj5EtMmdgbq")
+      .target_id("btgt_011CZkZpBv9yQd6wKhAr8MnU1CZkZwPd5fSj8tMxUr3ZcH")
+      .build();
+  let target = client
+      .beta()
+      .organization()
+      .claude_tag()
+      .bundles()
+      .targets()
+      .retrieve(params)
+      .await?;
+
+  println!("{}", target.kind());
+  ```
 </CodeGroup>
 
 ### Melepaskan Bundle
@@ -2594,6 +2906,25 @@ Lampiran ke sebuah channel memiliki kondisi yang menentukan kapan lampiran itu b
 
   puts deleted_target.id
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = TargetDeleteParams::builder()
+      .bundle_id("capp_011CZkZjLP1cWxj5EtMmdgbq")
+      .target_id("btgt_011CZkZpBv9yQd6wKhAr8MnU1CZkZwPd5fSj8tMxUr3ZcH")
+      .build();
+  let deleted_target = client
+      .beta()
+      .organization()
+      .claude_tag()
+      .bundles()
+      .targets()
+      .delete(params)
+      .await?;
+
+  println!("{}", deleted_target.id);
+  ```
 </CodeGroup>
 
 ```json Response
@@ -2620,7 +2951,7 @@ Permintaan yang melebihi anggaran mengembalikan **429 Too Many Requests** dengan
 
 ## Paginasi
 
-Endpoint daftar menggunakan **kursor opak**. Permintaan pertama mengembalikan hingga `limit` baris ditambah kursor `next_page`; teruskan kursor tanpa diubah sebagai parameter `page` pada permintaan berikutnya, dengan parameter query lainnya tidak diubah, dan ulangi hingga `next_page` bernilai `null`. Kursor yang dikirim dengan nilai `include_inherited` yang berbeda dari permintaan yang mengembalikannya mengembalikan `400`. Perlakukan string kursor sebagai opak: jangan mengurai, memodifikasi, atau menyusunnya sendiri. [Mencantumkan channel](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#list-channels) dapat mengembalikan halaman dengan channel lebih sedikit dari `limit`, atau tidak sama sekali, sementara `next_page` masih ditetapkan, jadi terus minta halaman hingga `next_page` bernilai `null`. Iterator daftar pada SDK Python, TypeScript, C#, Go, Java, dan Ruby serta CLI (kecuali dengan `--format raw`) melakukannya untuk Anda. Di PHP dan curl, minta setiap halaman sendiri dan teruskan `next_page`-nya sebagai `page`.
+Endpoint daftar menggunakan **kursor opak**. Permintaan pertama mengembalikan hingga `limit` baris ditambah kursor `next_page`; teruskan kursor tanpa diubah sebagai parameter `page` pada permintaan berikutnya, dengan parameter query lainnya tidak diubah, dan ulangi hingga `next_page` bernilai `null`. Sebuah kursor hanya berfungsi dengan nilai `include_inherited` dari permintaan yang mengembalikannya. Dengan nilai lainnya, permintaan mengembalikan `400`. Perlakukan string kursor sebagai opak: jangan mengurai, memodifikasi, atau menyusunnya sendiri. [Mencantumkan channel](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#list-channels) dapat mengembalikan halaman dengan channel lebih sedikit dari `limit`, atau tidak sama sekali, sementara `next_page` masih ditetapkan, jadi terus minta halaman hingga `next_page` bernilai `null`. Di setiap SDK kecuali PHP, iterator daftar melakukannya untuk Anda. Begitu pula CLI, kecuali dengan `--format raw`. Di PHP dan cURL, minta setiap halaman sendiri dan teruskan `next_page`-nya sebagai `page`.
 
 `limit` default-nya 20, dengan minimum 1 dan maksimum 100; nilai di luar rentang tersebut mengembalikan `400` pada setiap daftar. Setiap daftar diurutkan dari yang terbaru berdasarkan `created_at`, dan tidak menerima urutan lain.
 

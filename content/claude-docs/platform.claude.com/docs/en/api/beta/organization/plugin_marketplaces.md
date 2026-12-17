@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 490071335d4bfa435fe793116f565aade7c3a69ba313b1f325a4bbee5ebe8c57
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 4b672ff9bf7fb9ad2e58e13f495506dfd3008967f216d9a65a2135dfc91bba58
 ---
 
 ---
@@ -24,7 +24,7 @@ claude.ai, not through this API. The organization's library marketplace, the
 organization-owned `manual` marketplace that uploads go to when no marketplace is
 named, is created the first time something is put in it and is listed from then on.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
@@ -376,7 +376,7 @@ curl https://api.anthropic.com/v1/organizations/plugin_marketplaces \
 
 Retrieve a plugin marketplace by ID.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-reference
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 33dcd49974f33f116ae0ada8056bdfc956ad1b0c945a3fd3d7547137464d2d5d
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 34678b6c178f62dd357428edb7915084fc4d9b8e6ae3ba343844491a3019e548
 ---
 
 ---
@@ -299,6 +299,10 @@ SDK Python, TypeScript, dan Go menyediakan tiga helper dengan tingkat kontrol ya
   <CodeGroupItem language="Ruby">
     Ruby SDK tidak memiliki `EnvironmentWorker`. Untuk menjawab pemanggilan alat kustom dari kode Anda sendiri, kirim setiap hasil pada aliran event sesi, seperti pada [Mengembalikan hasil alat kustom](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#return-a-custom-tool-result).
   </CodeGroupItem>
+
+  <CodeGroupItem language="Rust">
+    Rust SDK tidak memiliki `EnvironmentWorker`. Untuk menjawab pemanggilan alat kustom dari kode Anda sendiri, kirim setiap hasil pada aliran event sesi, seperti pada [Mengembalikan hasil alat kustom](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#return-a-custom-tool-result).
+  </CodeGroupItem>
 </CodeGroup>
 
 ### Work poller
@@ -377,6 +381,10 @@ Untuk contoh lengkap, lihat [Meluncurkan sandbox dari poller SDK](https://platfo
 
   <CodeGroupItem language="Ruby">
     Ruby SDK tidak memiliki `AgentToolContext`.
+  </CodeGroupItem>
+
+  <CodeGroupItem language="Rust">
+    Rust SDK tidak memiliki `AgentToolContext`.
   </CodeGroupItem>
 </CodeGroup>
 

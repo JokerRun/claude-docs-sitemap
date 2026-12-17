@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces/retrieve
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 22f8dd55c8254b42017a66908a1b1b282af14c93cbbfc7ddcf990e88d7e0dc57
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 6ffa488da2ad9a37761b5ce22d9922c70c6d179605bb670a7bdd8f3f5bb0ff81
 ---
 
 ---
@@ -16,7 +16,7 @@ url: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplac
 
 Retrieve a plugin marketplace by ID.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 

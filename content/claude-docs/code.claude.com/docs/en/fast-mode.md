@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/fast-mode
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 41dad4a254e94b8477cfc330be508299776b4b082966477e58b7f1565882640d
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: db02a0c24cd937bca47996781e71b2a6bc8728e8e2b0a35921ba432c97298c7f
 ---
 
 ---
@@ -175,7 +175,7 @@ Fast mode requires all of the following:
 
 Where you enable fast mode depends on which product your organization uses:
 
-* **Console** (API customers): an admin enables it in [Claude Code preferences](https://platform.claude.com/claude-code/preferences)
+* **Console** (API customers): an admin enables it at [**Capabilities > Claude Code**](https://platform.claude.com/settings/claude-code)
 * **Claude AI** (Team and Enterprise): an Owner enables it at [**Organization settings > Claude Code**](https://claude.ai/admin-settings/claude-code)
 
 Console organizations that use Claude Opus 5 also need provisioned access, as described in [fast mode on the Claude API](https://platform.claude.com/docs/en/build-with-claude/fast-mode). Until your organization has that access, fast mode requests on Opus 5 hit the [fast mode rate limit](#handle-rate-limits) and fall back to standard speed.

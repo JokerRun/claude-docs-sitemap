@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/cmek-claude-platform-on-aws
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: c63302e4ea907e346de31b1625cdfb5536aec104e910baae46e203822258e51b
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 941a8cfd2a859df826f0a2c8096228bff98a03f05a1d0f6436d4a1d88a3572c0
 ---
 
 ---
@@ -31,7 +31,9 @@ If your Claude Console sidebar doesn’t show **Account managed by AWS**, follow
 
   To scope them, see [IAM actions](https://platform.claude.com/docs/en/api/claude-platform-on-aws-iam-actions#encryption-keys).
 
-* If you got access through [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview), you also need the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#set-up-the-compliance-api) turned on and a workspace other than the Default Workspace. Otherwise, Anthropic can refuse to attach the key.
+* The [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#set-up-the-compliance-api) is on, and Anthropic has [approved your organization for Access Transparency](https://platform.claude.com/docs/en/manage-claude/access-transparency#access-transparency-with-customer-managed-keys). Otherwise, Anthropic can refuse to attach the key.
+
+* If you got access to CMEK through [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview), you have a workspace other than the Default Workspace.
 
 * You have a workspace with no key attached, ideally a new one, because [existing data stays under Anthropic’s key](https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works#when-your-key-takes-effect). You need its compartment ID for the sample key policy.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/shares/list
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 5ab2edd31bba8830577351f5a467c408db0c1949d659f301118c46a1365f911f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 8a3e6cfa7963af32e6000dfb1344e77d51d2ed89d0d06a9a51388641a1b390bf
 ---
 
 ---
@@ -21,7 +21,7 @@ Shares are read-only in this API: members give and withdraw them in claude.ai. T
 Plugin's `owner` gave each share listed. An organization-owned Plugin has installation
 settings instead of shares, so this path returns 404 for one.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/environments
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 3192becc4e1878fcee76c3770b16c33d6826eb1a3c9e9762faa50c467aa072f4
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 824ed2072dfda7c12195f74a42f5f9ae063a00f68d47d12efb3acef9608def09
 ---
 
 ---
@@ -180,6 +180,15 @@ Halaman ini membahas environment `type: cloud`. Untuk menjalankan sandbox di inf
   puts "Environment ID: #{environment.id}"
   ```
 
+  ```rust Rust
+  let networking = BetaLimitedNetworkParams::new().allow_package_managers(true);
+  let config = BetaCloudConfigParams::new().networking(networking);
+  let params = EnvironmentCreateParams::new("python-dev").config(config);
+  let environment = client.beta().environments().create(params).await?;
+
+  println!("Environment ID: {}", environment.id);
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_environment" "python_dev" {
     name = "python-dev"
@@ -272,6 +281,14 @@ Teruskan ID environment sebagai string saat Anda membuat sesi (lihat [Memulai se
     agent: agent.id,
     environment_id: environment.id
   )
+  ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
   ```
 </CodeGroup>
 
@@ -441,6 +458,23 @@ Field `packages` (csharp, go: `Packages`) menginstal paket ke dalam sandbox sebe
       networking: {type: "limited", allow_package_managers: true}
     }
   )
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::environments::{
+      BetaCloudConfigParams, BetaLimitedNetworkParams, BetaPackagesParams,
+      EnvironmentCreateParams,
+  };
+
+  let packages = BetaPackagesParams::new()
+      .pip(["pandas", "numpy", "scikit-learn"])
+      .npm(["express"]);
+  let networking = BetaLimitedNetworkParams::new().allow_package_managers(true);
+  let config = BetaCloudConfigParams::new()
+      .packages(packages)
+      .networking(networking);
+  let params = EnvironmentCreateParams::new("data-analysis").config(config);
+  let environment = client.beta().environments().create(params).await?;
   ```
 
   ```hcl Terraform
@@ -645,6 +679,20 @@ Contoh berikut membuat environment dengan jaringan `limited`:
       }
     }
   )
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::environments::{
+      BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams,
+  };
+
+  let networking = BetaLimitedNetworkParams::new()
+      .allowed_hosts(["api.example.com"])
+      .allow_mcp_servers(true)
+      .allow_package_managers(true);
+  let config = BetaCloudConfigParams::new().networking(networking);
+  let params = EnvironmentCreateParams::new("api-access").config(config);
+  let environment = client.beta().environments().create(params).await?;
   ```
 
   ```hcl Terraform
@@ -899,6 +947,22 @@ Gunakan `unrestricted` hanya ketika agen harus menjangkau situs yang tidak dapat
 
   # Hapus environment
   client.beta.environments.delete(environment.id)
+  ```
+
+  ```rust Rust
+  let environments = client.beta().environments();
+
+  // Daftar environment
+  let page = environments.list(EnvironmentListParams::new()).await?;
+
+  // Ambil environment tertentu
+  let env = environments.retrieve(&environment.id).await?;
+
+  // Arsipkan environment (hanya-baca, tanpa sesi baru)
+  environments.archive(&environment.id).await?;
+
+  // Hapus environment
+  environments.delete(&environment.id).await?;
   ```
 </CodeGroup>
 

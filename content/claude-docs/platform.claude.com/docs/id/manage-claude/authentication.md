@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/authentication
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: f9d50ac9140adf6e9b839c78239a9d13dfebfa13f7e82a0aa15dcfc419d1fe86
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 0b6e6c7f4ec6d43bcdadb2860e7e89d242048cbf4d2c5fcfa4a8a81958fb1b7a
 ---
 
 ---
@@ -76,7 +76,7 @@ Di komputer Anda sendiri, Anda dapat masuk dengan CLI `ant` alih-alih membuat ku
         Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
         ```bash
-        VERSION=2.20.0
+        VERSION=2.21.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -177,8 +177,8 @@ Permintaan yang dikirim langsung dari browser adalah permintaan “cross-origin�
 
 Beberapa pengaturan organisasi dan workspace memblokir permintaan browser, bahkan dengan header tersebut. Pengaturan ini mencakup hal-hal berikut:
 
-* [“Zero data retention” (retensi data nol), atau ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope)
-* [Kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek) yang terpasang pada workspace
+* [“Legacy zero data retention” (retensi data nol lama), atau Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope)
+* [Kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness)
 
 Tidak ada pengaturan Claude Console yang dapat mengesampingkan pemblokiran ini. Untuk permintaan yang diblokir, API mengembalikan 401 `authentication_error`, meskipun kredensial tersebut valid. Pesan kesalahannya diawali dengan `CORS requests are not allowed for this Organization`.
 

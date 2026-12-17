@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-providers/spiffe
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: f91aaf096645f1dfb5bbd362eff623e6a03d512451c476aa0edc74f17bfd5af3
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 94ebe901eb4a62a8025d3369a677578523edde7303cda30d33a86d392cf23a17
 ---
 
 ---
@@ -355,6 +355,18 @@ SDK dapat memperoleh JWT-SVID dengan dua cara:
         messages: [{role: "user", content: "Hello, Claude"}]
       )
       puts message.content.find { it.type == :text }.text
+      ```
+
+      ```rust Rust
+      // Membaca JWT-SVID yang ditulis spiffe-helper ke
+      // ANTHROPIC_IDENTITY_TOKEN_FILE, serta ANTHROPIC_FEDERATION_RULE_ID,
+      // ANTHROPIC_ORGANIZATION_ID, ANTHROPIC_SERVICE_ACCOUNT_ID, dan ANTHROPIC_WORKSPACE_ID.
+      let client = anthropic::Client::from_env()?;
+
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
       ```
     </CodeGroup>
   </Tab>

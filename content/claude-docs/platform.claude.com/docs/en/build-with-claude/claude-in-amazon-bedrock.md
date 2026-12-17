@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: d080181fd087934259efcebef2cd262cd892e39b7bc4bdd83d2d54e15fe987d4
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: db244b1b4390daf32529a24e3eeea99b1a117f6e22d859e883f31d125463b870
 ---
 
 ---
@@ -142,8 +142,8 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.22.0")
-        implementation("com.anthropic:anthropic-java-bedrock:3.22.0")
+        implementation("com.anthropic:anthropic-java:3.24.0")
+        implementation("com.anthropic:anthropic-java-bedrock:3.24.0")
         ```
       </Tab>
 
@@ -152,12 +152,12 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.22.0</version>
+            <version>3.24.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-bedrock</artifactId>
-            <version>3.22.0</version>
+            <version>3.24.0</version>
         </dependency>
         ```
       </Tab>
@@ -174,6 +174,13 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
     ```bash
     bundle add anthropic
     bundle add aws-sdk-core
+    ```
+  </Tab>
+
+  <Tab title="Rust">
+    ```bash
+    cargo add anthropic --features bedrock
+    cargo add tokio --features macros,rt-multi-thread
     ```
   </Tab>
 </Tabs>
@@ -375,10 +382,28 @@ For credentials, the client uses what you pass when you create it. Otherwise, th
     puts text_block.text if text_block
     ```
   </Tab>
+
+  <Tab title="Rust">
+    ```rust
+    use anthropic::{
+        platforms::bedrock_mantle,
+        types::messages::{MessageCreateParams, MessageParam},
+    };
+
+    let client = bedrock_mantle::ClientBuilder::from_env()
+        .region("us-east-1")
+        .build()?;
+
+    let question = MessageParam::user("Hello, Claude");
+    let params = MessageCreateParams::new("anthropic.claude-opus-5-5", [question], 1024);
+    let message = client.messages().create(params).await?;
+    println!("{}", message.text());
+    ```
+  </Tab>
 </Tabs>
 
 <Tip>
-  With the SDK, you can also create the standard client with `Anthropic` (go: `anthropic.NewClient()`; java: `AnthropicOkHttpClient.builder()`; csharp: `AnthropicClient`; php: `Anthropic\Client`; ruby: `Anthropic::Client`): set `base_url` (typescript: `baseURL`; go: `option.WithBaseURL()`; java: `.baseUrl()`; csharp: `BaseUrl`; php: `baseUrl`) to `https://bedrock-mantle.{region}.api.aws/anthropic` and pass your bearer token as `api_key` (typescript, php: `apiKey`; go: `option.WithAPIKey()`; java: `.apiKey()`; csharp: `ApiKey`). This path supports bearer-token authentication only. To sign with SigV4, the SDK requires `AnthropicBedrockMantle` (csharp: `AnthropicBedrockMantleClient`; go: `bedrock.NewMantleClient()`; java: `BedrockMantleBackend`; php: `MantleClient`; ruby: `Anthropic::BedrockMantleClient`).
+  With the SDK, you can also create the standard client with `Anthropic` (go: `anthropic.NewClient()`; java: `AnthropicOkHttpClient.builder()`; csharp: `AnthropicClient`; php: `Anthropic\Client`; ruby: `Anthropic::Client`; rust: `Client::builder()`): set `base_url` (typescript: `baseURL`; go: `option.WithBaseURL()`; java: `.baseUrl()`; csharp: `BaseUrl`; php: `baseUrl`; rust: `.base_url()`) to `https://bedrock-mantle.{region}.api.aws/anthropic` and pass your bearer token as `api_key` (typescript, php: `apiKey`; go: `option.WithAPIKey()`; java: `.apiKey()`; csharp: `ApiKey`; rust: `.api_key()`). This path supports bearer-token authentication only. To sign with SigV4, the SDK requires `AnthropicBedrockMantle` (csharp: `AnthropicBedrockMantleClient`; go: `bedrock.NewMantleClient()`; java: `BedrockMantleBackend`; php: `MantleClient`; ruby: `Anthropic::BedrockMantleClient`; rust: `bedrock_mantle::Client`).
 </Tip>
 
 ## Supported models
@@ -429,11 +454,15 @@ The table under [Regions](https://platform.claude.com/docs/en/build-with-claude/
 
 ### Features not supported
 
+On `bedrock-mantle`, these features are not available:
+
 * Input sources (URL sources for images and documents, Files API)
 * Server-side tools (code execution, web search, web fetch, advisor)
-* Agent infrastructure (Agent Skills, MCP connector, programmatic tool calling)
+* Agent infrastructure ([Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector), programmatic tool calling)
 * API endpoints (Message Batches, Models, Admin, Compliance, Usage and Cost)
 * Server-side fallback (the [`fallbacks` parameter](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback); use the [client-side fallback pattern](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback) instead)
+
+This list doesn’t cover Claude Managed Agents, which has its own endpoint. For what is not available there, see [what differs for Claude Managed Agents on Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#what-differs-from-the-other-guides).
 
 ## Regions
 

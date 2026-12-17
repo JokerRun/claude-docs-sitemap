@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/agent-skills/quickstart
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 183095dca275754d0b2bd19e5528178d515ed759069bdbe9d26c9001fec65988
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 0e19e7e8896c704efe190a401be789ab3c3301bdccc9d32273b3d82a843b0f3c
 ---
 
 ---
@@ -46,7 +46,7 @@ Anda memerlukan [SDK klien](https://platform.claude.com/docs/id/cli-sdks-librari
         Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
         ```bash
-        VERSION=2.20.0
+        VERSION=2.21.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -121,7 +121,7 @@ Untuk menjalankan contoh CLI, instal CLI:
     Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
     ```bash
-    VERSION=2.20.0
+    VERSION=2.21.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -262,6 +262,15 @@ Pertama, periksa Skills apa saja yang tersedia. Gunakan Skills API untuk menampi
   skills.data.each do |skill|
     puts "#{skill.id}: #{skill.display_name}"
   end
+  ```
+
+  ```rust Rust
+  // Daftar Skills yang dikelola Anthropic
+  let params = SkillListParams::new().source("anthropic");
+  let mut skills = client.skills().list(params).auto_pager();
+  while let Some(skill) = skills.try_next().await? {
+      println!("{}: {}", skill.id, skill.display_name);
+  }
   ```
 </CodeGroup>
 
@@ -509,6 +518,23 @@ Gunakan Skill PowerPoint untuk membuat presentasi tentang energi terbarukan. Ten
   )
 
   puts "stop_reason=#{response.stop_reason}, blocks=#{response.content.length}"
+  ```
+
+  ```rust Rust
+  // Buat pesan dengan Skill PowerPoint
+  let container =
+      ContainerParams::new().add_skill(SkillParams::anthropic("pptx").version("latest"));
+  let question = MessageParam::user("Create a presentation about renewable energy with 5 slides");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+      .container(container)
+      .add_tool(CodeExecutionTool20260521::new());
+  let response = client.messages().create(params).await?;
+
+  println!(
+      "stop_reason={:?}, blocks={}",
+      response.stop_reason,
+      response.content.len()
+  );
   ```
 </CodeGroup>
 
@@ -787,6 +813,29 @@ Presentasi dibuat di dalam container eksekusi kode dan disimpan sebagai file. `r
     puts "Presentation saved to #{output_path}"
   end
   ```
+
+  ```rust Rust
+  // Ekstrak ID file. Alat eksekusi kode menjalankan kode Skill melalui
+  // sub-alat Bash-nya, dan file yang dihasilkan muncul sebagai item bash_code_execution_output
+  // di dalam blok bash_code_execution_tool_result.
+  let mut file_id = None;
+  for block in &response.content {
+      if let ContentBlock::BashCodeExecutionToolResult(block) = block
+          && let BashCodeExecutionToolResultBlockContent::Result(result) = &block.content
+          && let Some(output) = result.content.last()
+      {
+          file_id = Some(&output.file_id);
+      }
+  }
+
+  if let Some(file_id) = file_id {
+      // Unduh file dan simpan
+      let output_path = std::env::temp_dir().join("renewable_energy.pptx");
+      let file_content = client.files().download(file_id).await?;
+      file_content.save_to(&output_path).await?;
+      println!("Presentation saved to {}", output_path.display());
+  }
+  ```
 </CodeGroup>
 
 <Note>
@@ -1009,6 +1058,17 @@ Coba variasi berikut:
     tools: [{type: "code_execution_20260521", name: "code_execution"}]
   )
   ```
+
+  ```rust Rust
+  let container =
+      ContainerParams::new().add_skill(SkillParams::anthropic("xlsx").version("latest"));
+  let question =
+      MessageParam::user("Create a quarterly sales tracking spreadsheet with sample data");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+      .container(container)
+      .add_tool(CodeExecutionTool20260521::new());
+  let response = client.messages().create(params).await?;
+  ```
 </CodeGroup>
 
 ### Buat dokumen Word
@@ -1223,6 +1283,16 @@ Coba variasi berikut:
     tools: [{type: "code_execution_20260521", name: "code_execution"}]
   )
   ```
+
+  ```rust Rust
+  let container =
+      ContainerParams::new().add_skill(SkillParams::anthropic("docx").version("latest"));
+  let question = MessageParam::user("Write a 2-page report on the benefits of renewable energy");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+      .container(container)
+      .add_tool(CodeExecutionTool20260521::new());
+  let response = client.messages().create(params).await?;
+  ```
 </CodeGroup>
 
 ### Hasilkan PDF
@@ -1430,6 +1500,16 @@ Coba variasi berikut:
     ],
     tools: [{type: "code_execution_20260521", name: "code_execution"}]
   )
+  ```
+
+  ```rust Rust
+  let container =
+      ContainerParams::new().add_skill(SkillParams::anthropic("pdf").version("latest"));
+  let question = MessageParam::user("Generate a PDF invoice template");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+      .container(container)
+      .add_tool(CodeExecutionTool20260521::new());
+  let response = client.messages().create(params).await?;
   ```
 </CodeGroup>
 

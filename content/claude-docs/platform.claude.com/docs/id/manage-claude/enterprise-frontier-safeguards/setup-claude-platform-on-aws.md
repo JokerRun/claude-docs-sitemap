@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 2576319b02a689d4c2f79348ed3a28ec222ee200ac2649467d38bfe8238f9cdb
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 821b56b1ed11c623a02cbdc3d6eef3326d814d4b8b17b7abb671b3ef0861f450
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Aktifkan Enterprise Frontier Safeguards untuk workspace Claude Plat
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan Internal use only, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms), dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 Anda menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (EFS) di Claude Console, yang Anda buka dari AWS Console. EFS berlaku untuk setiap permintaan ke setiap model dalam workspace tempat Anda mengaktifkannya. Untuk menentukan workspace mana yang sebaiknya menggunakannya, lihat [Rencanakan penyiapan Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws#plan-your-setup).
@@ -37,15 +37,15 @@ Jika organisasi Anda memiliki perjanjian Legacy Zero Data Retention (ZDR), gunak
 
 Untuk beban kerja yang melibatkan PHI, gunakan organisasi terpisah dengan kesiapan HIPAA diaktifkan.
 
-“HIPAA readiness” (kesiapan HIPAA) memerlukan BAA dengan Anthropic, dan EFS saat ini tidak tersedia bagi perusahaan yang memiliki BAA. Tanyakan kepada tim akun Anthropic Anda sebelum Anda mengaktifkan kesiapan HIPAA.
+Kesiapan HIPAA memerlukan BAA dengan Anthropic, dan EFS saat ini tidak tersedia bagi perusahaan yang memiliki BAA. Tanyakan kepada tim akun Anthropic Anda sebelum Anda mengaktifkan kesiapan HIPAA.
 
 Kemudian, periksa langkah mana yang dapat Anda batalkan dan apa lagi yang diubah oleh setiap langkah. Hanya [kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys) yang bersifat opsional.
 
 | Langkah | Dapatkah Anda membatalkannya? | Apa lagi yang diubahnya |
 | ----- | ----- | ----- |
-| Mendapatkan akses untuk sebuah organisasi | Tidak dapat Anda lakukan sendiri. Mendapatkan akses dapat mengaktifkan [Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency), yang tidak dapat Anda nonaktifkan. Untuk menghapus akses organisasi Anda, hubungi tim akun Anthropic Anda. | Mengaktifkan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) untuk organisasi Anda. Mendapatkan akses tidak mengaktifkan EFS untuk workspace mana pun. |
-| [Melampirkan kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#attach-a-customer-managed-key) | Tidak. Ini bersifat permanen. | Mengaktifkan Access Transparency dan menonaktifkan beberapa fitur. Lihat [apa yang berubah dengan kunci](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-platform#turned-off-or-changed). |
-| Menggunakan [penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage) | Sebagian. Anda dapat [mengganti atau berhenti menggunakan bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#change-or-stop-using-your-bucket), tetapi berhenti menggunakannya akan mengeluarkan workspace dari EFS. | Mengaktifkan Access Transparency. Memerlukan [Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) oleh Anthropic dalam keadaan nonaktif, sehingga orang-orang di organisasi Anda harus meninjau [Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases#where-cases-arrive). Rencanakan untuk menggunakan bucket tersebut dengan [hanya satu organisasi Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#before-you-begin). |
+| Mendapatkan akses untuk sebuah organisasi | Tidak dapat Anda lakukan sendiri. Untuk menghapus akses organisasi Anda, hubungi tim akun Anthropic Anda. | Mengaktifkan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) untuk organisasi Anda. Mendapatkan akses tidak mengaktifkan EFS untuk workspace mana pun. |
+| [Melampirkan kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#attach-a-customer-managed-key) | Tidak. Ini bersifat permanen. | Dapat mengaktifkan [Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) secara permanen. Juga menonaktifkan beberapa fitur. Lihat [apa yang berubah dengan kunci](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-platform#turned-off-or-changed). |
+| Menggunakan [penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage) | Sebagian. Anda dapat [mengganti atau berhenti menggunakan bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#change-or-stop-using-your-bucket), tetapi berhenti menggunakannya akan mengeluarkan workspace dari EFS. | Dapat mengaktifkan Access Transparency secara permanen. Memerlukan [Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) oleh Anthropic dalam keadaan nonaktif, sehingga orang-orang di organisasi Anda harus meninjau [Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases#where-cases-arrive). Rencanakan untuk menggunakan bucket tersebut dengan [hanya satu organisasi Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#before-you-begin). |
 
 Terakhir, jawab pertanyaan-pertanyaan berikut:
 
@@ -53,7 +53,7 @@ Terakhir, jawab pertanyaan-pertanyaan berikut:
   <Accordion title="Di mana seharusnya bucket saya berada, dan berapa biayanya?">
     Pilih akun cloud dan region untuk bucket Anda sebelum Anda memulai:
 
-    * **Amazon S3:** Lihat [Buat dan hubungkan bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#create-the-bucket-and-roles) serta [region AWS yang didukung](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#create-the-bucket). Anthropic merekomendasikan `us-east-2`.
+    * **Amazon S3:** Lihat [Buat dan hubungkan bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#create-the-bucket-and-roles) serta [region AWS yang didukung](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#create-the-bucket). Anthropic merekomendasikan `us-east-1`.
 
     Jika organisasi AWS Anda memblokir akun luar dengan kebijakan kontrol sumber daya (RCP), mintalah sejak awal [pengecualian untuk akun AWS Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#if-an-aws-organization-policy-blocks-anthropic).
 
@@ -101,7 +101,7 @@ Jika perusahaan Anda memiliki “Business Associate Agreement” (Perjanjian Rek
 
 Menerima ketentuan juga memungkinkan Admin organisasi untuk menonaktifkan Anthropic Human Review. Jika tim akun Anthropic Anda telah memberikan akses kepada organisasi Anda, lewati bagian ini.
 
-Hanya organisasi yang memenuhi syarat yang dapat memperoleh Enterprise Frontier Safeguards. Untuk meminta akses, hubungi tim akun Anthropic Anda. Jika Anda tidak memiliki tim akun, lengkapi [formulir permintaan Enterprise Frontier Safeguards](https://claude.com/form/enterprise-frontier-safeguards). EFS saat ini hanya tersedia untuk penggunaan internal organisasi Anda. Jika organisasi Anda mengaktifkan [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness), organisasi tersebut tidak dapat memperoleh EFS. Anda tidak dapat menggabungkan EFS dengan beberapa program akses Anthropic, jadi beri tahu tim akun Anthropic Anda program mana yang digunakan oleh organisasi-organisasi Anda.
+Hanya organisasi yang memenuhi syarat yang dapat memperoleh Enterprise Frontier Safeguards. Untuk meminta akses ke EFS, hubungi tim akun Anthropic Anda. Jika Anda tidak memiliki tim akun, lengkapi [formulir permintaan Enterprise Frontier Safeguards](https://claude.com/form/enterprise-frontier-safeguards). EFS saat ini hanya tersedia untuk penggunaan internal organisasi Anda. Jika organisasi Anda mengaktifkan [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness), organisasi tersebut tidak dapat memperoleh EFS. Anda tidak dapat menggabungkan EFS dengan beberapa program akses Anthropic, jadi beri tahu tim akun Anthropic Anda program mana yang digunakan oleh organisasi-organisasi Anda.
 
 Anda dapat menggabungkan EFS dengan [Cyber Verification Program](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/cyber-verification-program).
 
@@ -112,10 +112,9 @@ Menerima ketentuan mengubah lebih dari sekadar workspace yang Anda rencanakan un
     [Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) mencatat akses personel Anthropic ke [data yang dicakupnya](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-covers). Kapan fitur ini menjadi aktif, dan untuk workspace mana, bergantung pada tempat Anda menggunakan Claude:
 
     * **Claude Platform atau Claude Models on Google Cloud (Anthropic managed):** Fitur ini menjadi aktif untuk seluruh organisasi Anda saat pertama kali Anda mulai menghubungkan bucket, melampirkan kunci yang dikelola pelanggan, atau menonaktifkan Anthropic Human Review.
-    * **Claude Platform on AWS:** Fitur ini menjadi aktif per workspace, saat Anda mengaktifkan EFS untuk workspace tersebut atau melampirkan kunci yang dikelola pelanggan ke workspace tersebut.
-    * **Ketiganya, saat Anda mendapatkan akses ke EFS:** Fitur ini menjadi aktif untuk seluruh organisasi Anda jika sebuah workspace sudah memiliki kunci yang dikelola pelanggan, bucket, atau Anthropic Human Review dalam keadaan nonaktif.
+    * **Claude Platform on AWS:** Fitur ini menjadi aktif satu per satu untuk setiap workspace, saat Anda mengaktifkan EFS untuk workspace tersebut atau melampirkan kunci yang dikelola pelanggan ke workspace tersebut.
 
-    Jika organisasi Claude Console lain di bawah [organisasi induk](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need) yang sama memiliki Access Transparency, saat ini atau nanti, Anda juga tidak dapat menonaktifkannya di organisasi tersebut. Organisasi yang terhubung ke profil Verification Portal Anda, saat ini atau di kemudian hari, juga dapat memperoleh Access Transparency. Untuk mengetahui organisasi dan workspace mana saja yang memiliki Access Transparency, tanyakan kepada tim akun Anthropic Anda.
+    Untuk mengetahui organisasi dan workspace mana saja yang memiliki Access Transparency, tanyakan kepada tim akun Anthropic Anda.
   </Accordion>
 
   <Accordion title="Compliance API menjadi aktif dan mulai mencatat aktivitas">
@@ -131,13 +130,13 @@ Menerima ketentuan mengubah lebih dari sekadar workspace yang Anda rencanakan un
 
 ### Terima ketentuan
 
-Anda mendapatkan akses hanya setelah Anda menerima ketentuan dan Anthropic memiliki catatan bahwa organisasi Anda tidak memproses PHI. Catatan tersebut [membuat kesiapan HIPAA tidak dapat diaktifkan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#phi) untuk organisasi Anda.
+Anda mendapatkan akses ke EFS hanya setelah Anda menerima ketentuan dan Anthropic memiliki catatan bahwa organisasi Anda tidak memproses PHI. Catatan tersebut [membuat kesiapan HIPAA tidak dapat diaktifkan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#phi) untuk organisasi Anda.
 
-Untuk menerima ketentuan, buka halaman [Programs](https://platform.claude.com/settings/programs) di Claude Console dan klik **Accept terms** pada kartu **Enterprise Frontier Safeguards**. Jika Anda tidak melihat **Accept terms** di sana, klik **Open Verification Portal** di halaman yang sama, lalu klik **Accept terms** di Verification Portal.
+Untuk menerima ketentuan, buka halaman [Program](https://platform.claude.com/settings/programs) di Claude Console dan klik **Terima ketentuan** pada kartu **Enterprise Frontier Safeguards**. Jika Anda tidak melihat **Terima ketentuan** di sana, klik **Buka Portal Verifikasi** di halaman yang sama, lalu klik **Setujui ketentuan** di Verification Portal.
 
 Jika portal menanyakan tentang PHI, ikuti petunjuknya. Jika tidak, mintalah tim akun Anthropic Anda untuk menambahkan catatan tersebut.
 
-Mintalah akses kepada tim akun Anthropic Anda jika Anda tidak dapat membuka Verification Portal atau juga tidak melihat **Accept terms** di sana. Jika Anda tidak memiliki tim akun, lengkapi [formulir permintaan Enterprise Frontier Safeguards](https://claude.com/form/enterprise-frontier-safeguards).
+Mintalah akses kepada tim akun Anthropic Anda jika Anda tidak dapat membuka Verification Portal atau juga tidak melihat **Setujui ketentuan** di sana. Jika Anda tidak memiliki tim akun, lengkapi [formulir permintaan Enterprise Frontier Safeguards](https://claude.com/form/enterprise-frontier-safeguards).
 
 ## 1. Tambahkan sumber daya cloud
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: fc1796abbccea3cb923b3c5b514cef9eabfbfdd68d75a8868b8ad9542ce8fcbd
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 3b593575d5c0be1e9cb9420fe9a2308897db6dfd1e2a0ad790f38cc05a08fe98
 ---
 
 ---
@@ -199,7 +199,7 @@ export ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID="wrkspc_01AbCdEf23GhIj"
 
 ### Menginstal SDK
 
-[Klien SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) untuk Claude Models on Google Cloud (Anthropic managed) adalah `AnthropicGoogleCloud` (csharp: `AnthropicGoogleCloudClient`; go: `googlecloud.NewClient()`; java: `GoogleCloudBackend`; php: `Anthropic\GoogleCloud\Client`; ruby: `Anthropic::GoogleCloudClient`). Klien ini menyelesaikan kredensial Google Anda. Klien ini juga membangun base URL dari proyek, lokasi, dan ID workspace Anda.
+[Klien SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) untuk Claude Models on Google Cloud (Anthropic managed) adalah `AnthropicGoogleCloud` (csharp: `AnthropicGoogleCloudClient`; go: `googlecloud.NewClient()`; java: `GoogleCloudBackend`; php: `Anthropic\GoogleCloud\Client`; ruby: `Anthropic::GoogleCloudClient`; rust: `google_cloud::Client`). Klien ini menyelesaikan kredensial Google Anda. Klien ini juga membangun base URL dari proyek, lokasi, dan ID workspace Anda.
 
 <Note>
   Klien SDK untuk Claude Models on Google Cloud (Anthropic managed) masih dalam tahap beta.
@@ -236,8 +236,8 @@ Instal paket yang menyediakan klien tersebut:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.22.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.22.0")
+        implementation("com.anthropic:anthropic-java:3.24.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.24.0")
         ```
       </Tab>
 
@@ -246,12 +246,12 @@ Instal paket yang menyediakan klien tersebut:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.22.0</version>
+            <version>3.24.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.22.0</version>
+            <version>3.24.0</version>
         </dependency>
         ```
       </Tab>
@@ -269,6 +269,13 @@ Instal paket yang menyediakan klien tersebut:
     gem install anthropic googleauth
     ```
   </Tab>
+
+  <Tab title="Rust">
+    ```bash
+    cargo add anthropic --features google-cloud
+    cargo add tokio --features macros,rt-multi-thread
+    ```
+  </Tab>
 </Tabs>
 
 Untuk menggunakan `ant` CLI sebagai gantinya, [instal atau perbarui CLI](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart#installation) ke versi terbaru. Versi tanpa dukungan untuk Claude Models on Google Cloud (Anthropic managed) akan mengabaikan variabel `ANTHROPIC_GOOGLE_CLOUD_*`. Versi tersebut kemudian melakukan salah satu hal berikut:
@@ -284,13 +291,13 @@ Claude Models on Google Cloud (Anthropic managed) menyajikan endpoint Claude API
 https://claude.googleapis.com/v1/projects/{project}/locations/global/workspaces/{workspace}/invoke
 ```
 
-[Rute tingkat organisasi](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles), yang path-nya diawali dengan `/v1/organizations/`, dan rute [profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles) di bawah `/v1/user_profiles` menggunakan base URL tanpa workspace:
+[Rute tingkat organisasi](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) di bawah `/v1/organizations/`, rute [profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles) di bawah `/v1/user_profiles`, dan rute di bawah `/v1/compliance/` menggunakan base URL tanpa workspace:
 
 ```text wrap
 https://claude.googleapis.com/v1/projects/{project}/locations/global/claudeOrganization/invoke
 ```
 
-Jika Anda tidak [menetapkan base URL](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#project-location-and-workspace-resolution), klien SDK akan memilih di antara keduanya untuk setiap permintaan.
+Jika Anda tidak [menetapkan base URL](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#project-location-and-workspace-resolution), klien SDK versi terbaru akan memilih di antara keduanya untuk setiap permintaan.
 
 Tambahkan path Claude API ke base URL. Sebagai contoh, [Messages API](https://platform.claude.com/docs/id/api/messages/create) berada di `.../invoke/v1/messages`. Tiga hal berbeda dari permintaan Claude API:
 
@@ -459,6 +466,20 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
 
   puts message
   ```
+
+  ```rust Rust
+  use anthropic::{
+      platforms::google_cloud,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  let client = google_cloud::Client::from_env()?;
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
+  ```
 </CodeGroup>
 
 Untuk memanggil API melalui HTTP mentah, kirim token akses dari Application Default Credentials. Di mesin yang memiliki gcloud CLI, `gcloud auth application-default print-access-token` akan mencetak satu token. Token akses berumur pendek, jadi buat token baru saat Anda membutuhkannya alih-alih menyimpannya. Untuk sumber kredensial lainnya, lihat [Autentikasi](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication).
@@ -493,12 +514,12 @@ Permintaan untuk model yang tidak dapat diakses oleh organisasi Anthropic Anda a
 
 ## Resolusi proyek, lokasi, dan workspace
 
-Klien untuk Claude Models on Google Cloud (Anthropic managed) menerima pengaturan dalam tabel berikut. Nilai yang Anda berikan saat membuat klien lebih diutamakan daripada variabel lingkungan. Untuk menetapkan proyek dan ID workspace secara eksplisit, berikan `project` (go: `Project`; java: `.project()`; csharp: `GoogleCloudClientOptions.Project`; cli: `--google-cloud-project`) dan `workspace_id` (typescript, php: `workspaceId`; go: `WorkspaceID`; java: `.workspaceId()`; csharp: `GoogleCloudClientOptions.WorkspaceId`; cli: `--google-cloud-workspace-id`).
+Klien untuk Claude Models on Google Cloud (Anthropic managed) menerima pengaturan dalam tabel berikut. Nilai yang Anda berikan saat membuat klien lebih diutamakan daripada variabel lingkungan. Untuk menetapkan proyek dan ID workspace secara eksplisit, berikan `project` (go: `Project`; java, rust: `.project()`; csharp: `GoogleCloudClientOptions.Project`; cli: `--google-cloud-project`) dan `workspace_id` (typescript, php: `workspaceId`; go: `WorkspaceID`; java: `.workspaceId()`; csharp: `GoogleCloudClientOptions.WorkspaceId`; cli: `--google-cloud-workspace-id`; rust: `.workspace_id()`).
 
 | Pengaturan | Variabel lingkungan | Jika tidak ditetapkan |
 | ----- | ----- | ----- |
 | ID proyek | `ANTHROPIC_GOOGLE_CLOUD_PROJECT`, lalu `GOOGLE_CLOUD_PROJECT` | Proyek yang dilaporkan Application Default Credentials, jika jenis kredensial membawanya |
-| ID workspace | `ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID` | Klien memunculkan error kecuali Anda menetapkan base URL. [Rute tingkat organisasi](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) dan rute [profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles) tidak memerlukan ID workspace. |
+| ID workspace | `ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID` | Klien memunculkan error kecuali Anda menetapkan base URL. [Rute tingkat organisasi](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles), rute [profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles), dan rute di bawah `/v1/compliance/` tidak memerlukan ID workspace. |
 | Lokasi | `ANTHROPIC_GOOGLE_CLOUD_LOCATION` | `global` |
 | Base URL | `ANTHROPIC_GOOGLE_CLOUD_BASE_URL` | Diturunkan dari proyek, lokasi, dan ID workspace |
 
@@ -548,8 +569,8 @@ Claude Models on Google Cloud (Anthropic managed) tidak menggunakan kunci API. D
 
 Klien SDK untuk Claude Models on Google Cloud (Anthropic managed) memeriksa kredensial dalam urutan berikut. Klien menggunakan yang pertama kali ditemukannya:
 
-1. Penyedia token yang Anda berikan sebagai `token_provider` (typescript: `bearerTokenProvider`; csharp: `GoogleCloudClientOptions.TokenProvider`; go: `TokenSource`; java: `.bearerTokenSupplier()`; php: `tokenProvider`) saat Anda membuat klien. Ini adalah fungsi atau sumber token yang mengembalikan token akses. Klien memintanya untuk token pada setiap permintaan. Caching dan penyegaran token menjadi tanggung jawab Anda.
-2. Objek kredensial Google yang Anda berikan sebagai `credentials` (typescript: `googleAuth`; csharp: `GoogleCloudClientOptions.GoogleCredential`; java: `.googleCredentials()`; php: `googleCredentials`; ruby: `google_credentials`) saat Anda membuat klien. Go SDK tidak memiliki opsi ini.
+1. Penyedia token yang Anda berikan sebagai `token_provider` (typescript: `bearerTokenProvider`; csharp: `GoogleCloudClientOptions.TokenProvider`; go: `TokenSource`; java: `.bearerTokenSupplier()`; php: `tokenProvider`; rust: `Auth::token_provider()`) saat Anda membuat klien. Ini adalah fungsi atau sumber token yang mengembalikan token akses. Klien memintanya untuk token pada setiap permintaan. Caching dan penyegaran token menjadi tanggung jawab Anda.
+2. Objek kredensial Google yang Anda berikan sebagai `credentials` (typescript: `googleAuth`; csharp: `GoogleCloudClientOptions.GoogleCredential`; java: `.googleCredentials()`; php: `googleCredentials`; ruby: `google_credentials`; rust: `.auth(credentials)`) saat Anda membuat klien. Go SDK tidak memiliki opsi ini.
 3. Application Default Credentials.
 
 Go dan Java berbeda dari SDK lainnya:
@@ -559,7 +580,7 @@ Go dan Java berbeda dari SDK lainnya:
 
 Klien tidak memiliki variabel lingkungan sendiri untuk kredensial. Gunakan `GOOGLE_APPLICATION_CREDENTIALS` milik ADC sebagai gantinya.
 
-Jika permintaan Anda melewati proxy yang melampirkan token untuk Anda, tetapkan `skip_auth` (typescript, php: `skipAuth`; go: `SkipAuth`; java: `.skipAuth()`; csharp: `GoogleCloudClientOptions.SkipAuth`). Klien kemudian tidak mengirim header `Authorization`. Anda tidak dapat menggabungkan pengaturan ini dengan opsi kredensial sebelumnya.
+Jika permintaan Anda melewati proxy yang melampirkan token untuk Anda, tetapkan `skip_auth` (typescript, php: `skipAuth`; go: `SkipAuth`; java: `.skipAuth()`; csharp: `GoogleCloudClientOptions.SkipAuth`; rust: `.auth(Auth::None)`). Klien kemudian tidak mengirim header `Authorization`. Anda tidak dapat menggabungkan pengaturan ini dengan opsi kredensial sebelumnya.
 
 Ketika `ant` CLI menggunakan Claude Models on Google Cloud (Anthropic managed), CLI selalu mendapatkan token dari Application Default Credentials. CLI tidak menerima penyedia token, objek kredensial, atau pengaturan untuk melewati autentikasi.
 
@@ -592,7 +613,7 @@ Bagian-bagian berikut mencantumkan fitur yang tersedia di Claude Models on Googl
 * **[Fitur Messages API](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#messages-api-features):** Kemampuan model, alat, manajemen konteks, file, dan skill
 * **[Fitur Claude Managed Agents](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#claude-managed-agents):** Agen, sesi, sandbox, dan deployment terjadwal
 * **[Claude Code](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#claude-code):** Penyiapan dan ketersediaan fitur
-* **[Administrasi dan kepatuhan](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#administration-and-compliance):** Workspace, profil pengguna, laporan penggunaan dan biaya, batas laju, pengaturan Compliance API dan Activity Feed, kunci enkripsi, zero data retention, dan kesiapan HIPAA
+* **[Administrasi dan kepatuhan](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#administration-and-compliance):** Workspace, profil pengguna, API pelaporan dan kepatuhan, kunci enkripsi, dan opsi penanganan data
 
 Untuk fitur yang tidak didukung, lihat bagian [Fitur yang tidak didukung](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#features-not-supported). Jika tidak ada satu pun dari bagian ini yang mencantumkan fitur yang Anda butuhkan, tanyakan kepada perwakilan akun Anthropic Anda apakah fitur tersebut tersedia.
 
@@ -624,6 +645,7 @@ Untuk memeriksa model mana yang mendukung suatu fitur, lihat bagian **Ketersedia
 * [Effort](https://platform.claude.com/docs/id/build-with-claude/effort)
   * [Effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) (Beta)
 * [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (Beta)
+  * [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api) (Beta)
 * [Mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode)
 * [Files API](https://platform.claude.com/docs/id/build-with-claude/files)
 * [Penggunaan alat paksa](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use)
@@ -640,9 +662,9 @@ Untuk memeriksa model mana yang mendukung suatu fitur, lihat bagian **Ketersedia
 * [Dukungan multibahasa](https://platform.claude.com/docs/id/build-with-claude/multilingual-support)
 * [Compaction sesuai permintaan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand) (Beta)
   * [Helper compaction tool runner](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#compact-in-a-loop) (Beta)
-* [OpenTelemetry](https://platform.claude.com/docs/id/manage-claude/opentelemetry) (Beta)
-  * [Tracing API](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api) (Beta)
-  * [Tracing SDK](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk) (Beta)
+* [OpenTelemetry](https://platform.claude.com/docs/id/manage-claude/opentelemetry)
+  * [Tracing API](https://platform.claude.com/docs/id/manage-claude/opentelemetry/api)
+  * [Tracing SDK](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk)
 * [Penggunaan alat paralel](https://platform.claude.com/docs/id/agents-and-tools/tool-use/parallel-tool-use)
 * [Dukungan PDF](https://platform.claude.com/docs/id/build-with-claude/pdf-support)
 * [Pemanggilan alat secara programatik](https://platform.claude.com/docs/id/agents-and-tools/tool-use/programmatic-tool-calling)
@@ -729,11 +751,12 @@ Hal-hal berikut juga tersedia di Claude Models on Google Cloud (Anthropic manage
 * [Rate Limits API](https://platform.claude.com/docs/id/manage-claude/rate-limits-api), untuk membaca batas
 * [Pengaturan Compliance API](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#compliance-api) di Claude Console
 * [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) melalui API (lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access))
+* [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api?cloud=gcp#get-access) (beta)
 * [Kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek) (CMEK), dengan kunci Google Cloud KMS
 * [Zero data retention](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#data-retention) (retensi data nol), atau ZDR, berdasarkan permintaan
 * [Kesiapan HIPAA](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#hipaa-readiness)
 
-Endpoint workspace, penggunaan, biaya, dan batas laju serta Activity Feed menggunakan [base URL tanpa workspace](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests). Dari tiga [peran IAM](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) yang telah ditentukan sebelumnya, hanya `roles/claude.admin` yang mengizinkan panggilan penggunaan dan biaya.
+Endpoint workspace, penggunaan, biaya, dan batas laju, Activity Feed, serta API Safety Cases menggunakan [base URL tanpa workspace](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests). Dari tiga [peran IAM](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) yang telah ditentukan sebelumnya, hanya `roles/claude.admin` yang mengizinkan panggilan penggunaan, biaya, dan API Safety Cases.
 
 #### Compliance API
 
@@ -785,6 +808,7 @@ Beberapa fitur beta hanya terbuka untuk organisasi tertentu. Untuk menggunakanny
 Hal-hal berikut tidak didukung di Claude Models on Google Cloud (Anthropic managed):
 
 * **Kunci API, termasuk kunci Admin API:** Lakukan autentikasi dengan [kredensial Google Cloud](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication) sebagai gantinya.
+* **Masuk dengan Claude (beta):** Untuk mendukung [masuk dengan Claude](https://platform.claude.com/docs/id/manage-claude/oauth-apps/sign-in-with-claude), buat aplikasi Anda di organisasi pada Claude API pihak pertama sebagai gantinya.
 * **Tunnel MCP:** [Tunnel MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/overview) tidak tersedia di Claude Models on Google Cloud (Anthropic managed).
 * **[Memory store di sandbox self-hosted](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-memory):** Di Claude Models on Google Cloud (Anthropic managed), memory store tidak didukung di sandbox self-hosted. Untuk menggunakannya, jalankan sesi di [environment cloud](https://platform.claude.com/docs/id/managed-agents/environments).
 * **Worker sandbox self-hosted yang sudah jadi:** [Worker self-hosted](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-workers) di `ant` CLI dan di SDK Python, TypeScript, dan Go tidak mendukung Claude Models on Google Cloud (Anthropic managed). Sebagai gantinya, implementasikan worker Anda sendiri yang memanggil [endpoint Environments Work](https://platform.claude.com/docs/id/api/beta/environments/work) secara langsung. Untuk peran dan izin yang dibutuhkan worker Anda, lihat [izin IAM untuk environment](https://platform.claude.com/docs/id/api/claude-models-on-google-cloud-anthropic-managed-iam-permissions#environments).
@@ -847,7 +871,7 @@ Jika Anda memiliki komitmen pembelanjaan Google Cloud, penggunaan dihitung terha
 
 Anthropic adalah pemroses data untuk Claude Models on Google Cloud (Anthropic managed). Beberapa layanan pendukung, seperti sistem kepercayaan dan keamanan Anthropic, memproses data di luar Google Cloud.
 
-Claude Models on Google Cloud (Anthropic managed) mengikuti kebijakan retensi data yang sama dengan Claude API. Lihat [API dan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention). “Zero Data Retention” (retensi data nol), atau ZDR, tersedia berdasarkan permintaan. Hubungi perwakilan akun Anthropic Anda.
+Claude Models on Google Cloud (Anthropic managed) mengikuti kebijakan retensi data yang sama dengan Claude API. Lihat [API dan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention). “Zero data retention” (retensi data nol), atau ZDR, tersedia berdasarkan permintaan. Hubungi perwakilan akun Anthropic Anda.
 
 Pengaturan ZDR pada organisasi Anthropic lain tidak berlaku untuk organisasi Anda untuk Claude Models on Google Cloud (Anthropic managed).
 
@@ -898,7 +922,7 @@ Untuk beralih ke Claude Models on Google Cloud (Anthropic managed), selesaikan l
   </Step>
 
   <Step title="Ganti impor dan klien">
-    Ubah kode yang mengimpor dan membuat klien Anda. Gunakan `AnthropicGoogleCloud` (csharp: `AnthropicGoogleCloudClient`; go: `googlecloud.NewClient()`; java: `GoogleCloudBackend`; php: `Anthropic\GoogleCloud\Client`; ruby: `Anthropic::GoogleCloudClient`) sebagai pengganti `AnthropicVertex` (csharp: `AnthropicVertexClient`; go: `vertex.WithGoogleAuth()`; java: `VertexBackend`; php: `Anthropic\Vertex\Client`; ruby: `Anthropic::VertexClient`). Dalam permintaan cURL, ubah URL, header, dan body. Kode Anda saat ini membuat klien untuk Claude Models on Google Cloud (Google managed). Misalnya, kode berikut membuat klien tersebut dengan endpoint global:
+    Ubah kode yang mengimpor dan membuat klien Anda. Gunakan `AnthropicGoogleCloud` (csharp: `AnthropicGoogleCloudClient`; go: `googlecloud.NewClient()`; java: `GoogleCloudBackend`; php: `Anthropic\GoogleCloud\Client`; ruby: `Anthropic::GoogleCloudClient`; rust: `google_cloud::Client`) sebagai pengganti `AnthropicVertex` (csharp: `AnthropicVertexClient`; go: `vertex.WithGoogleAuth()`; java: `VertexBackend`; php: `Anthropic\Vertex\Client`; ruby: `Anthropic::VertexClient`; rust: `vertex::ClientBuilder`). Dalam permintaan cURL, ubah URL, header, dan body. Kode Anda saat ini membuat klien untuk Claude Models on Google Cloud (Google managed). Misalnya, kode berikut membuat klien tersebut dengan endpoint global:
 
     <CodeGroup exclude="shell:CLI">
       ```bash cURL
@@ -996,6 +1020,15 @@ Untuk beralih ke Claude Models on Google Cloud (Anthropic managed), selesaikan l
         project_id: "MY_PROJECT_ID"
       )
       ```
+
+      ```rust Rust
+      use anthropic::platforms::vertex;
+
+      let client = vertex::ClientBuilder::from_env()
+          .region("global")
+          .project("MY_PROJECT_ID")
+          .build()?;
+      ```
     </CodeGroup>
 
     Kode berikut membuat klien untuk Claude Models on Google Cloud (Anthropic managed):
@@ -1076,6 +1109,12 @@ Untuk beralih ke Claude Models on Google Cloud (Anthropic managed), selesaikan l
       require "anthropic"
 
       client = Anthropic::GoogleCloudClient.new
+      ```
+
+      ```rust Rust
+      use anthropic::platforms::google_cloud;
+
+      let client = google_cloud::Client::from_env()?;
       ```
     </CodeGroup>
 

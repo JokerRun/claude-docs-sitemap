@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/sandbox-setup
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 09718a8be9810539f22df7c0c42e0ed649db2f7567cd261f7f49e7111bf2b4b8
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 3c6152879b4ca023a0904742533d9ac29643a23cfa2c74728bf03ce3b7547954
 ---
 
 ---
@@ -214,8 +214,6 @@ This `sandbox.credentials` setting denies two credential locations and one varia
   }
 }
 ```
-
-After that, the sandbox hides the contents of a denied file or folder.
 
 To block Claude's Read tool too, add a [`Read` deny rule](https://code.claude.com/docs/en/permissions#read-and-edit).
 

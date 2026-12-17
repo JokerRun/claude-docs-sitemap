@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/features-overview
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 49fef5b9816d2b19810dc3f46f25917b65f261e35db8f1b7e1c55ef6bcd1bda3
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: b285dc3ea9753e79cefa9f5da7c277ebf5fa594438451d6a071a057121cfea83
 ---
 
 ---
@@ -313,7 +313,7 @@ Each feature loads at different points in your session. The tabs below explain w
 >
 > **What loads:** Fresh, isolated context containing:
 >
-> * The agent's own system prompt, not the Claude Code system prompt
+> * The agent's own system prompt
 > * Full content of skills listed in the agent's `skills:` field
 > * CLAUDE.md and git status. The built-in Explore and Plan agents [start with neither](https://code.claude.com/docs/en/sub-agents.md#what-loads-at-startup), and an agent whose definition sets [`omitClaudeMd`](https://code.claude.com/docs/en/sub-agents#supported-frontmatter-fields) starts without the user, project, and local CLAUDE.md files.
 > * Whatever context the lead agent passes in the prompt

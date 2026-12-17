@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: f8a119cbf133880e6bb254208eadcaa24bb83dbe5f25a7d6a39a7b5c88b40832
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: bc762d3f9662cc8b0c71893bb75f79bd2cf9f45f91833c2be9ff86ae072f4eba
 ---
 
 ---
@@ -133,6 +133,15 @@ aws sts get-caller-identity
     ```
 
     Contoh di [Daftar model yang tersedia](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#list-available-models) juga memerlukan klien Bedrock dari AWS. Tambahkan `gem "aws-sdk-bedrock"` ke `Gemfile` Anda.
+  </Tab>
+
+  <Tab title="Rust">
+    ```bash
+    cargo add anthropic --features bedrock
+    cargo add tokio --features macros,rt-multi-thread
+    ```
+
+    SDK Rust tidak memiliki versi dari sebelum versi API `2026-10-21`. Untuk memanggil model bernomor 4.6 atau lebih rendah, tetapkan header `anthropic-version` klien ke `bedrock-2023-05-31`.
   </Tab>
 
   <Tab title="Boto3 (Python)">
@@ -409,7 +418,7 @@ Contoh berikut menunjukkan cara menghasilkan teks dari Claude di Bedrock:
       // Baca selengkapnya di https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html.
       awsSessionToken: "<session_token>",
 
-      // awsRegion mengubah region AWS tujuan permintaan
+      // awsRegion mengubah region AWS tempat permintaan
       // dikirim. Secara default, SDK membaca AWS_REGION, dan jika
       // tidak ada, menggunakan default us-east-1. Perhatikan bahwa
       // SDK tidak membaca ~/.aws/config untuk region.
@@ -545,6 +554,29 @@ Contoh berikut menunjukkan cara menghasilkan teks dari Claude di Bedrock:
     )
 
     puts message.content.first.text
+    ```
+  </Tab>
+
+  <Tab title="Rust">
+    ```rust
+    use anthropic::{
+        platforms::bedrock,
+        types::messages::{MessageCreateParams, MessageParam},
+    };
+
+    // Menggunakan penyedia kredensial AWS default, seperti ~/.aws/credentials atau
+    // variabel lingkungan AWS_ACCESS_KEY_ID dan AWS_SECRET_ACCESS_KEY.
+    let client = bedrock::ClientBuilder::from_env()
+        .region("us-west-2")
+        // Wajib untuk model bernomor 4.6 atau lebih rendah
+        .default_header("anthropic-version", "bedrock-2023-05-31")
+        .build()?;
+
+    let model = "global.anthropic.claude-opus-4-6-v1";
+    let question = MessageParam::user("Hello, world");
+    let params = MessageCreateParams::new(model, [question], 256);
+    let message = client.messages().create(params).await?;
+    println!("{}", message.text());
     ```
   </Tab>
 
@@ -758,6 +790,28 @@ Untuk memberikan token secara terprogram:
       messages: [{role: "user", content: "Hello!"}]
     )
     puts message.content.first.text
+    ```
+  </Tab>
+
+  <Tab title="Rust">
+    ```rust
+    use anthropic::{
+        platforms::bedrock,
+        types::messages::{MessageCreateParams, MessageParam},
+    };
+
+    let client = bedrock::ClientBuilder::from_env()
+        .auth(bedrock::Auth::ApiKey("your-bearer-token".into()))
+        .region("us-west-2")
+        // Wajib untuk model bernomor 4.6 atau lebih rendah
+        .default_header("anthropic-version", "bedrock-2023-05-31")
+        .build()?;
+
+    let model = "us.anthropic.claude-opus-4-6-v1";
+    let question = MessageParam::user("Hello!");
+    let params = MessageCreateParams::new(model, [question], 1024);
+    let message = client.messages().create(params).await?;
+    println!("{}", message.text());
     ```
   </Tab>
 </Tabs>
@@ -1001,6 +1055,26 @@ Untuk menggunakan endpoint global, tambahkan prefiks `global.` ke ID model dasar
     )
     ```
   </Tab>
+
+  <Tab title="Rust">
+    ```rust
+    use anthropic::{
+        platforms::bedrock,
+        types::messages::{MessageCreateParams, MessageParam},
+    };
+
+    let client = bedrock::ClientBuilder::from_env()
+        .region("us-west-2")
+        // Wajib untuk model bernomor 4.6 atau lebih rendah
+        .default_header("anthropic-version", "bedrock-2023-05-31")
+        .build()?;
+
+    let model = "global.anthropic.claude-opus-4-6-v1";
+    let question = MessageParam::user("Hello, world");
+    let params = MessageCreateParams::new(model, [question], 256);
+    let message = client.messages().create(params).await?;
+    ```
+  </Tab>
 </Tabs>
 
 **Menggunakan endpoint regional (CRIS):**
@@ -1158,6 +1232,27 @@ Untuk menggunakan endpoint regional, ganti prefiks `global.` dengan prefiks regi
       max_tokens: 256,
       messages: [{role: "user", content: "Hello, world"}]
     )
+    ```
+  </Tab>
+
+  <Tab title="Rust">
+    ```rust
+    use anthropic::{
+        platforms::bedrock,
+        types::messages::{MessageCreateParams, MessageParam},
+    };
+
+    let client = bedrock::ClientBuilder::from_env()
+        .region("us-west-2")
+        // Wajib untuk model bernomor 4.6 atau lebih rendah
+        .default_header("anthropic-version", "bedrock-2023-05-31")
+        .build()?;
+
+    // Menggunakan endpoint regional AS (CRIS)
+    let model = "us.anthropic.claude-opus-4-6-v1"; // Regional prefix
+    let question = MessageParam::user("Hello, world");
+    let params = MessageCreateParams::new(model, [question], 256);
+    let message = client.messages().create(params).await?;
     ```
   </Tab>
 </Tabs>

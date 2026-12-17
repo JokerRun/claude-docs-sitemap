@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 28417361fd53896cc7e1f575d4ef7c1858582eda581cdc42b1a6b84c746efc98
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 33cb5142969fd7e66040baf49f3e2e69866da5d7848e7e70e29f0c8553135e06
 ---
 
 ---
@@ -834,6 +834,55 @@ Contoh berikut mendemonstrasikan pembatalan tersebut dengan skrip multi-giliran 
     )
 
     puts "Third response usage: #{response3.usage}"
+    ```
+
+    ```rust Rust
+    #[tokio::main]
+    async fn main() -> anyhow::Result<()> {
+        let client = anthropic::Client::from_env()?;
+
+        // Ambil konten artikel
+        let book_url = "https://www.gutenberg.org/cache/epub/1342/pg1342.txt";
+        let book = reqwest::get(book_url).await?.text().await?;
+        let lines: Vec<_> = book
+            .lines()
+            .map(str::trim)
+            .filter(|line| !line.is_empty())
+            .collect();
+        // Gunakan teks secukupnya untuk caching (beberapa bab pertama)
+        let large_text: String = lines.join("\n").chars().take(10_000).collect();
+
+        // Tanpa prompt sistem: caching dilakukan di pesan
+        let question = MessageParam::user([
+            TextBlockParam::new(large_text).cache_control(CacheControl::ephemeral()),
+            TextBlockParam::new("Analyze the tone of this passage."),
+        ]);
+
+        // Permintaan pertama: buat cache
+        println!("First request - establishing cache");
+        let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+            .thinking(ThinkingConfigAdaptive::new());
+        let response1 = client.messages().create(&params).await?;
+        println!("First response usage: {:?}", response1.usage);
+
+        // Permintaan kedua: konfigurasi sama (diharapkan cache hit)
+        println!("\nSecond request - same configuration (cache hit expected)");
+        let question = MessageParam::user("Analyze the characters in this passage.");
+        let params = params.add_message(response1).add_message(question);
+        let response2 = client.messages().create(&params).await?;
+        println!("Second response usage: {:?}", response2.usage);
+
+        // Permintaan ketiga: tingkat effort berbeda (diharapkan cache miss)
+        println!("\nThird request - different effort level (cache miss expected)");
+        let question = MessageParam::user("Analyze the setting in this passage.");
+        let params = params
+            .add_message(response2)
+            .add_message(question)
+            .output_config(OutputConfig::new().effort(EffortLevel::Low));
+        let response3 = client.messages().create(params).await?;
+        println!("Third response usage: {:?}", response3.usage);
+        Ok(())
+    }
     ```
   </CodeGroup>
 

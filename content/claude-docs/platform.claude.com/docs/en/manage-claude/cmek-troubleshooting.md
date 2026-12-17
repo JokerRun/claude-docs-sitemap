@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/cmek-troubleshooting
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 5d22d4cacbcbeddea796ac07c763bbb0fcffed3de898e7722a06584becd8482e
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 6a66cfabf911ad7922e96c8e7cac90478455a543ed566f42d559caadef9c4dd2
 ---
 
 ---
@@ -140,7 +140,7 @@ CMEK keys can only be attached to workspaces in this organization that have infe
 
 ### The workspace has no Encryption key setting
 
-Only [a workspace that retains data](https://platform.claude.com/docs/en/manage-claude/cmek-data-retention#data-retention) has this setting, so select **Standard data retention** for the workspace first. A Legacy ZDR organization’s default workspace can’t be switched, so use another.
+Only [a workspace that retains data](https://platform.claude.com/docs/en/manage-claude/cmek-data-retention#data-retention) has this setting, so select **Standard data retention** for the workspace first.
 
 ### There is no Encryption keys section
 

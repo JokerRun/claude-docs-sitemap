@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/workload-authorization-grants
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: df2580e40c04a2b77a9affb840dbcb995a183d1a7b500f94ad12c056df8295aa
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: cdbe5e66a3ff10da55eea65939f27e264d2bdd2d435ec97eea993e07cd446185
 ---
 
 ---
@@ -82,7 +82,7 @@ Jangan pernah mengizinkan port tempat suatu layanan memercayai permintaan dari j
     Periksa setiap entri untuk kasus-kasus berikut:
 
     * **Tanpa port:** Entri ini mengizinkan setiap port, jadi sebutkan setiap port yang digunakan sebagai gantinya.
-    * **Host privat baru:** Jika Anda mengontrol record DNS-nya, cantumkan juga namanya di bawah [`mcp.private_hostnames`](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences#mcp-servers-need-an-allowlist-entry), tanpa port.
+    * **Host privat baru:** Jika Anda mengontrol record DNS-nya, cantumkan juga namanya di bawah [`mcp.private_hostnames`](https://platform.claude.com/docs/id/managed-agents/self-hosted/mcp-servers#private-addresses). Jangan sertakan port-nya.
     * **`CMA_MCP__ALLOWED_HOSTNAMES` diatur, meskipun kosong:** Variabel ini menimpa file, jadi [ubah juga variabelnya](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#pass-a-credential-to-the-compose-stack).
   </Step>
 
@@ -163,7 +163,7 @@ Jika suatu langkah gagal, perbaiki penyebabnya, tunggu 5 menit, dan ulangi setia
 
 [Endpoint validasi untuk kredensial OAuth](https://platform.claude.com/docs/id/api/beta/vaults/credentials/mcp_oauth_validate) tidak dapat menguji kredensial `wag`, sehingga mengembalikan error `400`.
 
-Jika kredensial ini menggantikan kredensial lain, cabut rahasia sebelumnya di tempat rahasia itu diterbitkan setelah tidak ada lagi yang menggunakannya, lalu hapus kredensialnya. [Pengarsipan dapat membiarkan rahasia tetap tersimpan](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences#features-that-behave-differently).
+Jika kredensial ini menggantikan kredensial lain, cabut rahasia sebelumnya di tempat rahasia itu diterbitkan setelah tidak ada lagi yang menggunakannya, lalu hapus kredensialnya. [Pengarsipan dapat membiarkan rahasia tetap tersimpan](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences#vault-credentials).
 
 ## Hentikan akses agen
 
@@ -191,9 +191,9 @@ Untuk memutus kunci yang bocor, ikuti langkah-langkah berikut:
 
 [Sebelum Anda meningkatkan](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#before-you-upgrade), periksa `CHANGELOG.md` rilis baru untuk melihat perubahan pada grant. Beri tahu administrator setiap server otorisasi tentang perubahan tersebut.
 
-### Jika Anda kembali ke rilis lama
+### Jika Anda melakukan rollback upgrade
 
-Sebelum Anda [kembali ke rilis lama](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#roll-back), simpan record API dari setiap kredensial `wag` yang aktif. Gunakan pemanggil yang dapat membaca setiap vault, seperti `admin`. Untuk langkah lengkapnya, lihat [dokumentasi dalam arsip](https://platform.claude.com/docs/id/managed-agents/self-hosted#where-to-start) rilis yang akan Anda tinggalkan. Rilis 0.17 atau sebelumnya tidak memiliki grant dan tidak dapat dimulai jika `agent_identity.wag` diatur. Rilis yang tidak memiliki `client_id` di bawah pengaturan tersebut tidak dapat dimulai jika `client_id` diatur.
+Sebelum Anda [melakukan rollback upgrade](https://platform.claude.com/docs/id/managed-agents/self-hosted/roll-back), simpan record API dari setiap kredensial `wag` yang aktif. Gunakan pemanggil yang dapat membaca setiap vault, seperti `admin`. Untuk langkah lengkapnya, lihat [dokumentasi dalam arsip](https://platform.claude.com/docs/id/managed-agents/self-hosted#where-to-start) rilis yang akan Anda tinggalkan. Rilis 0.17 atau sebelumnya tidak memiliki grant dan tidak dapat dimulai jika `agent_identity.wag` diatur. Rilis yang tidak memiliki `client_id` di bawah pengaturan tersebut tidak dapat dimulai jika `client_id` diatur.
 
 <Warning>
   Pemulihan (restore) dapat menghapus kredensial `wag`. Sesi kemudian akan memanggil server MCP-nya dengan kredensial lain atau tanpa kredensial.

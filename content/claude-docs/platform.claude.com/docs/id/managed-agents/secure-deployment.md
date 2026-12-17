@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/secure-deployment
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 7a7eaf2abc700b9c59598bde168800f09222b084f0b904413c80cabfe6ae0aea
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 0baa049c7340cfb579277a0a0ddf65cc3343bf19db0b26e766be25bb3d9e5236
 ---
 
 ---
@@ -62,6 +62,8 @@ Panduan ini mencantumkan pengaturan yang membatasi apa yang dapat dijangkau dan 
 | [Pantau sesi dan tinjau retensi](https://platform.claude.com/docs/id/managed-agents/secure-deployment-monitoring#monitor-sessions-and-review-retention) | Webhook dan penghapusan sesi | Peringatan saat sesi menjadi idle, mencapai anggarannya, atau dihentikan, serta pemeriksaan mengapa sesi menjadi idle. Simpan event yang ingin Anda pertahankan di log Anda sendiri, dan hapus sesi yang tidak lagi Anda perlukan |
 
 [Risiko keamanan dan batasan sandbox](https://platform.claude.com/docs/id/managed-agents/secure-deployment-risks) menjelaskan mengapa pengaturan ini penting dan apa yang tidak dilindunginya. Untuk meninjau dan memantau sesi, lihat [Tinjau dan pantau sesi agen](https://platform.claude.com/docs/id/managed-agents/secure-deployment-monitoring).
+
+Di Amazon Bedrock, beberapa pengaturan ini tidak tersedia atau memiliki default yang berbeda, jadi periksa terlebih dahulu [apa yang berbeda di Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock#what-differs-from-the-other-guides). Untuk apa yang Anda amankan di sana, lihat [Security and IAM roles for Claude Managed Agents](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-security.html) dari AWS.
 
 Jika Anda menggunakan Claude Models on Google Cloud (Anthropic managed), baca [Akses melalui Google Cloud IAM](https://platform.claude.com/docs/id/managed-agents/secure-deployment#access-through-google-cloud-iam) sebelum Anda mengandalkan workspace untuk membatasi akses.
 
@@ -232,6 +234,17 @@ Contoh di halaman ini menggunakan agen dukungan. Agen ini membaca tiket pelangga
       }
     }
   )
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::environments::{
+      BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams,
+  };
+
+  let networking = BetaLimitedNetworkParams::new().allowed_hosts(["help.example.com"]);
+  let config = BetaCloudConfigParams::new().networking(networking);
+  let params = EnvironmentCreateParams::new("support-agent").config(config);
+  let environment = client.beta().environments().create(params).await?;
   ```
 </CodeGroup>
 
@@ -799,6 +812,53 @@ Contoh berikut membatasi `web_fetch` ke `help.example.com` dengan `allowed_domai
       }
     }
   ]
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      BetaManagedAgentsAgentToolParams, BetaManagedAgentsAgentToolset20260401Params,
+      BetaManagedAgentsAgentToolsetDefaultConfigParams, BetaManagedAgentsCustomToolInputSchema,
+      BetaManagedAgentsCustomToolParams, BetaManagedAgentsPermissionPolicy,
+      BetaManagedAgentsReadToolConfigParams, BetaManagedAgentsWebFetchToolConfigParams,
+      BetaManagedAgentsWriteToolConfigParams,
+  };
+  use serde_json::json;
+
+  let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
+      .enabled(false)
+      .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
+  let read = BetaManagedAgentsReadToolConfigParams::new()
+      .enabled(true)
+      .permission_policy(BetaManagedAgentsPermissionPolicy::always_allow());
+  let write = BetaManagedAgentsWriteToolConfigParams::new()
+      .enabled(true)
+      .permission_policy(BetaManagedAgentsPermissionPolicy::auto());
+  let web_fetch = BetaManagedAgentsWebFetchToolConfigParams::new()
+      .enabled(true)
+      .allowed_domains(["help.example.com"])
+      .permission_policy(BetaManagedAgentsPermissionPolicy::auto());
+  let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+      .default_config(defaults)
+      .add_config(read)
+      .add_config(write)
+      .add_config(web_fetch);
+
+  let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
+      "type": "object",
+      "properties": {
+          "order_id": { "type": "string", "description": "The order ID from the ticket" },
+      },
+      "required": ["order_id"],
+  }))?;
+  let lookup_order = BetaManagedAgentsCustomToolParams::builder()
+      .name("lookup_order")
+      .description(
+          "Look up one order by its ID. Returns the status, the items, and the delivery date.",
+      )
+      .input_schema(schema)
+      .build();
+
+  let tools: Vec<BetaManagedAgentsAgentToolParams> = vec![toolset.into(), lookup_order.into()];
   ```
 </CodeGroup>
 

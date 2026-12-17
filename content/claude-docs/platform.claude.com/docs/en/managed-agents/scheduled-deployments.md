@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/scheduled-deployments
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: a83dce96a07cc404da3413a1157c9da5dda12ed67b50afa81e54622934b2f2fd
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: ba50a5a5ea47f7cdf67339517d76b7354f91c9ca41ebb6ce11e28e83bee0d724
 ---
 
 ---
@@ -253,6 +253,24 @@ The following example creates a deployment:
   )
   ```
 
+  ```rust Rust
+  let task = "Run the weekly compliance scan.";
+  let event = BetaManagedAgentsDeploymentInitialEventParams::user_message(task);
+  let schedule = BetaManagedAgentsCronScheduleParams::builder()
+      .expression("0 20 * * 5")
+      .timezone("America/New_York")
+      .build();
+
+  let params = DeploymentCreateParams::builder()
+      .name("Weekly compliance scan")
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .add_initial_event(event)
+      .schedule(schedule)
+      .build();
+  let deployment = client.beta().deployments().create(params).await?;
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_deployment" "weekly_compliance_scan" {
     name = "Weekly compliance scan"
@@ -321,7 +339,7 @@ See the [Create Deployment](https://platform.claude.com/docs/en/api/beta/deploym
 
 Pass the optional `budget` (csharp, go: `Budget`) object when you create or update the deployment. It takes the same shape as a [session budget](https://platform.claude.com/docs/en/managed-agents/budgets). The deployment copies the cap onto each session it starts, so the budget bounds every run separately rather than acting as a cumulative ceiling across runs: a deployment with a `"2000"` cap can spend up to about $20 USD on every run.
 
-A session started by the deployment behaves like any other budgeted session. It pauses with `budget_reached` when its own list cost [reaches the cap](https://platform.claude.com/docs/en/managed-agents/budgets#when-a-session-reaches-its-budget). Changing the deployment’s budget applies to runs started afterward. A session already running keeps the cap it started with, which you can [change through the session itself](https://platform.claude.com/docs/en/managed-agents/session-operations#updating-the-session-budget). You can remove a deployment’s budget with `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`). Unlike with a session, you can set one again later.
+A session started by the deployment behaves like any other budgeted session. It pauses with `budget_reached` when its own list cost [reaches the cap](https://platform.claude.com/docs/en/managed-agents/budgets#when-a-session-reaches-its-budget). Changing the deployment’s budget applies to runs started afterward. A session already running keeps the cap it started with, which you can [change through the session itself](https://platform.claude.com/docs/en/managed-agents/session-operations#updating-the-session-budget). You can remove a deployment’s budget with `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`; rust: `.budget(Nullable::Null)`). Unlike with a session, you can set one again later.
 
 The following example sets a budget on an existing deployment:
 
@@ -450,6 +468,20 @@ The following example sets a budget on an existing deployment:
   )
   puts updated_deployment.budget.max_list_cost.amount # 2000
   ```
+
+  ```rust Rust
+  let max_list_cost = BetaMonetaryAmount::builder()
+      .amount("2000")
+      .currency(BetaCurrency::Usd)
+      .build();
+  let params = DeploymentUpdateParams::new(&deployment.id)
+      .budget(BetaManagedAgentsBudget::limit(max_list_cost));
+  let updated_deployment = client.beta().deployments().update(params).await?;
+
+  if let Some(BetaManagedAgentsBudget::Limit(budget)) = updated_deployment.budget {
+      println!("{}", budget.max_list_cost.amount); // 2000
+  }
+  ```
 </CodeGroup>
 
 ### Run sessions with async tools
@@ -547,6 +579,18 @@ List all deployment runs for a deployment as follows:
     puts "#{it.created_at} #{it.session_id || it.error.type}"
   end
   ```
+
+  ```rust Rust
+  let params = DeploymentRunListParams::new().deployment_id(&deployment.id);
+  let mut runs = client.beta().deployment_runs().list(params).auto_pager();
+  while let Some(run) = runs.try_next().await? {
+      if let Some(session_id) = run.session_id {
+          println!("{} {session_id}", run.created_at);
+      } else if let Some(error) = run.error {
+          println!("{} {}", run.created_at, error.kind());
+      }
+  }
+  ```
 </CodeGroup>
 
 You can additionally filter on deployment runs with errors:
@@ -634,6 +678,19 @@ You can additionally filter on deployment runs with errors:
     puts "#{it.created_at} #{it.error.type} #{it.error.message}"
   end
   ```
+
+  ```rust Rust
+  let params = DeploymentRunListParams::new()
+      .deployment_id(&deployment.id)
+      .has_error(true);
+  let mut runs = client.beta().deployment_runs().list(params).auto_pager();
+  while let Some(run) = runs.try_next().await? {
+      if let Some(error) = run.error {
+          let message = error.message().unwrap_or_default();
+          println!("{} {} {message}", run.created_at, error.kind());
+      }
+  }
+  ```
 </CodeGroup>
 
 A failed run includes an `error` with a `type` describing why session creation was rejected (for example, `environment_archived_error`, `agent_archived_error`, or `session_rate_limited_error`). See the [List Deployment Runs](https://platform.claude.com/docs/en/api/beta/deployment_runs/list) reference for all filter parameters and the response schema.
@@ -703,6 +760,10 @@ Each lifecycle change emits a [webhook event](https://platform.claude.com/docs/e
   ```ruby Ruby
   client.beta.deployments.pause(deployment.id)
   ```
+
+  ```rust Rust
+  client.beta().deployments().pause(&deployment.id).await?;
+  ```
 </CodeGroup>
 
 **Unpause** resumes the schedule from the next scheduled occurrence. Missed triggers are not backfilled.
@@ -748,6 +809,10 @@ Each lifecycle change emits a [webhook event](https://platform.claude.com/docs/e
   ```ruby Ruby
   client.beta.deployments.unpause(deployment.id)
   ```
+
+  ```rust Rust
+  client.beta().deployments().unpause(&deployment.id).await?;
+  ```
 </CodeGroup>
 
 **Archive**, unlike **pause**, is terminal: the schedule ends and the deployment cannot be modified.
@@ -792,6 +857,10 @@ Each lifecycle change emits a [webhook event](https://platform.claude.com/docs/e
 
   ```ruby Ruby
   client.beta.deployments.archive(deployment.id)
+  ```
+
+  ```rust Rust
+  client.beta().deployments().archive(&deployment.id).await?;
   ```
 </CodeGroup>
 
@@ -860,6 +929,10 @@ To run a deployment outside its schedule, call the [`run` endpoint](https://plat
 
   ```ruby Ruby
   run = client.beta.deployments.run(deployment.id)
+  ```
+
+  ```rust Rust
+  let run = client.beta().deployments().run(&deployment.id).await?;
   ```
 </CodeGroup>
 

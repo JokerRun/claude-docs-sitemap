@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/vaults
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 3de24e786fd6eda805708df8229a093fbf3308659a14c7c9c782762167d6f2d2
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 04833ab821fb105b1c99192799c3e981f88b565c27663d47094d237c95222bd8
 ---
 
 ---
@@ -143,6 +143,12 @@ Vault adalah kumpulan `credentials` yang terkait dengan seorang pengguna akhir. 
     metadata: {external_user_id: "usr_abc123"}
   )
   puts vault.id # "vlt_01ABC..."
+  ```
+
+  ```rust Rust
+  let params = VaultCreateParams::new("Alice").metadata([("external_user_id", "usr_abc123")]);
+  let vault = client.beta().vaults().create(params).await?;
+  println!("{}", vault.id); // "vlt_01ABC..."
   ```
 
   ```hcl Terraform
@@ -397,6 +403,29 @@ Untuk mendapatkan perilaku yang sama dengan sandbox yang di-host sendiri, Anda d
       )
       ```
 
+      ```rust Rust
+      let client_secret_post = BetaManagedAgentsTokenEndpointAuthPostParam::new("abc123...");
+      let refresh = BetaManagedAgentsMcpOAuthRefreshParams::builder()
+          .token_endpoint("https://slack.com/api/oauth.v2.user.access")
+          .client_id("1234567890.0987654321")
+          .scope("channels:read chat:write")
+          .refresh_token("xoxe-1-...")
+          .token_endpoint_auth(client_secret_post)
+          .build();
+      let auth = BetaManagedAgentsMcpOAuthCreateParams::builder()
+          .mcp_server_url("https://mcp.slack.com/mcp")
+          .access_token("xoxp-...")
+          .expires_at("2099-12-31T23:59:59Z".parse::<Timestamp>()?)
+          .refresh(refresh)
+          .build();
+      let params = CredentialCreateParams::builder()
+          .vault_id(&vault.id)
+          .display_name("Alice's Slack")
+          .auth(auth)
+          .build();
+      let credential = client.beta().vaults().credentials().create(params).await?;
+      ```
+
       ```hcl Terraform
       # Memerlukan Terraform 1.11 atau lebih baru untuk argumen write-only.
       variable "slack_access_token" {
@@ -562,6 +591,19 @@ Untuk mendapatkan perilaku yang sama dengan sandbox yang di-host sendiri, Anda d
           token: "lin_api_your_linear_key"
         }
       )
+      ```
+
+      ```rust Rust
+      let auth = BetaManagedAgentsStaticBearerCreateParams::builder()
+          .mcp_server_url("https://mcp.linear.app/mcp")
+          .token("lin_api_your_linear_key")
+          .build();
+      let params = CredentialCreateParams::builder()
+          .vault_id(&vault.id)
+          .display_name("Linear API key")
+          .auth(auth)
+          .build();
+      let bearer_credential = client.beta().vaults().credentials().create(params).await?;
       ```
 
       ```hcl Terraform
@@ -790,6 +832,28 @@ Untuk mendapatkan perilaku yang sama dengan sandbox yang di-host sendiri, Anda d
       end
       ```
 
+      ```rust Rust
+      let networking = BetaManagedAgentsCredentialNetworkingParams::limited(["api.notion.com"]);
+      let auth = BetaManagedAgentsEnvironmentVariableCreateParams::builder()
+          .secret_name("NOTION_API_KEY")
+          .secret_value("ntn_your-secret-here")
+          .networking(networking)
+          .injection_location(BetaManagedAgentsInjectionLocationParams::new().header(true))
+          .build();
+      let params = CredentialCreateParams::builder()
+          .vault_id(&vault.id)
+          .display_name("Notion API key for sandbox")
+          .auth(auth)
+          .build();
+      let env_credential = client.beta().vaults().credentials().create(params).await?;
+
+      if let BetaManagedAgentsCredentialAuth::EnvironmentVariable(auth) = env_credential.auth {
+          let location = auth.injection_location;
+          // header: true, body: false
+          println!("header: {}, body: {}", location.header, location.body);
+      }
+      ```
+
       ```hcl Terraform
       # Memerlukan Terraform 1.11 atau lebih baru untuk argumen write-only.
       variable "notion_api_key" {
@@ -953,6 +1017,16 @@ Teruskan `vault_ids` (java: `vaultIds`; php: `vaultIDs`; csharp: `VaultIds`; go:
     title: "Alice's Slack digest"
   )
   ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .add_vault_id(&vault.id)
+      .title("Alice's Slack digest")
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+  ```
 </CodeGroup>
 
 Perilaku runtime:
@@ -1094,6 +1168,21 @@ Nilai rahasia, `display_name` (java, php: `displayName`; csharp, go: `DisplayNam
     }
   )
   ```
+
+  ```rust Rust
+  let refresh =
+      BetaManagedAgentsMcpOAuthRefreshUpdateParams::new().refresh_token("xoxe-1-new-...");
+  let auth = BetaManagedAgentsMcpOAuthUpdateParams::new()
+      .access_token("xoxp-new-...")
+      .expires_at("2099-12-31T23:59:59Z".parse::<Timestamp>()?)
+      .refresh(refresh);
+  let params = CredentialUpdateParams::builder()
+      .vault_id(&vault.id)
+      .credential_id(&credential.id)
+      .auth(auth)
+      .build();
+  client.beta().vaults().credentials().update(params).await?;
+  ```
 </CodeGroup>
 
 ## Siklus hidup kredensial
@@ -1118,7 +1207,7 @@ Untuk kredensial `mcp_oauth`, penyelesaian ulang juga me-refresh token akses jik
 
 ### Mendiagnosis kegagalan refresh OAuth
 
-Untuk mendiagnosis mengapa refresh gagal, panggil `POST /v1/vaults/{vault_id}/credentials/{credential_id}/mcp_oauth_validate` (atau `client.beta.vaults.credentials.mcp_oauth_validate(...)` (typescript: `client.beta.vaults.credentials.mcpOAuthValidate(...)`; csharp: `client.Beta.Vaults.Credentials.McpOAuthValidate(...)`; go: `client.Beta.Vaults.Credentials.MCPOAuthValidate(...)`; java: `client.beta().vaults().credentials().mcpOAuthValidate(...)`; php: `$client->beta->vaults->credentials->mcpOAuthValidate(...)`) di SDK). Ini memungkinkan Anda memutuskan cara menangani kegagalan tersebut; tindakan yang tepat bergantung pada jenis error.
+Untuk mendiagnosis mengapa refresh gagal, panggil `POST /v1/vaults/{vault_id}/credentials/{credential_id}/mcp_oauth_validate` (atau `client.beta.vaults.credentials.mcp_oauth_validate(...)` (typescript: `client.beta.vaults.credentials.mcpOAuthValidate(...)`; csharp: `client.Beta.Vaults.Credentials.McpOAuthValidate(...)`; go: `client.Beta.Vaults.Credentials.MCPOAuthValidate(...)`; java: `client.beta().vaults().credentials().mcpOAuthValidate(...)`; php: `$client->beta->vaults->credentials->mcpOAuthValidate(...)`; rust: `client.beta().vaults().credentials().mcp_oauth_validate(...)`) di SDK). Ini memungkinkan Anda memutuskan cara menangani kegagalan tersebut; tindakan yang tepat bergantung pada jenis error.
 
 `status` (csharp, go: `Status`) tingkat atas memberi tahu Anda apa yang harus dilakukan selanjutnya:
 
@@ -1196,6 +1285,16 @@ Untuk mendiagnosis mengapa refresh gagal, panggil `POST /v1/vaults/{vault_id}/cr
     vault_id: vault.id
   )
   puts validation.status # :valid, :invalid, or :unknown
+  ```
+
+  ```rust Rust
+  let credentials = client.beta().vaults().credentials();
+  let params = CredentialMcpOAuthValidateParams::builder()
+      .vault_id(&vault.id)
+      .credential_id(&credential.id)
+      .build();
+  let validation = credentials.mcp_oauth_validate(params).await?;
+  println!("{}", validation.status); // "valid", "invalid", or "unknown"
   ```
 </CodeGroup>
 

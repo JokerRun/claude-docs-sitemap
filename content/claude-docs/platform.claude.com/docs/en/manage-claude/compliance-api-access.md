@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/compliance-api-access
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 7a7cebcf397887bda5528a31fa1f7508adca745d5209c9e7ef7a08824e2fc4ff
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: adc9a778d253f1b461895a49b11dd59b342c3e3d222bebcccc228dc284a75265
 ---
 
 ---
@@ -66,7 +66,7 @@ Accepting the Enterprise Frontier Safeguards (EFS) and Enterprise Data Controls 
     The remaining steps provision Compliance Access Keys, which are available only to organizations that are part of a Claude Enterprise tenant. The following organizations skip those steps after enablement:
 
     * **Standalone Claude Console organizations on the Claude API:** [Create a new Admin API key](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#create-an-admin-api-key) instead.
-    * **Claude Models on Google Cloud (Anthropic managed) organizations:** To read the Activity Feed, send requests to the [organization-level base URL](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests) with [Google Cloud credentials](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication). Append `/v1/compliance/activities` to that URL, and send the request over HTTP, such as with cURL, not through the SDK client.
+    * **Claude Models on Google Cloud (Anthropic managed) organizations:** To read the Activity Feed, send requests to the [base URL without the workspace](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests) with [Google Cloud credentials](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication). Append `/v1/compliance/activities` to that URL.
     * **Claude Platform on AWS organizations:** To read the Activity Feed, use [AWS credentials](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws#authentication). The calling principal needs the [`ListComplianceActivities` IAM action](https://platform.claude.com/docs/en/api/claude-platform-on-aws-iam-actions#compliance).
   </Step>
 

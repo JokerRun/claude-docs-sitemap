@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-owned-storage
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 7ca0105cf7dc8e2d2d1ec12530b8e57fb67ecd6fef15ef15236ef4a06b189630
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 5d18e4458d2d331e2d579311b1a3c8cf364efaca9d18fdda56a976bd553c8bd4
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Simpan data di sebuah bucket di akun cloud Anda sendiri.
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan Internal use only, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms), dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 <Where cloud="aws" label="Claude Platform on AWS">

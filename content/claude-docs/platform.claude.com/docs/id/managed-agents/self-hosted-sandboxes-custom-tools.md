@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-custom-tools
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 6225200793a8b7e8361d9b5c606146a94f744be8300467b563d2068f7820dc30
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 0ce1d553e4e3c6f29306014813f82cc6ae5b62cd1907e39c295938f8acd3f47e
 ---
 
 ---
@@ -223,6 +223,10 @@ Untuk melayani alat kustom dari worker siap pakai, Anda memerlukan worker SDK. W
       <CodeGroupItem language="Ruby">
         SDK Ruby tidak memiliki `EnvironmentWorker`. Untuk menjawab panggilan alat kustom dari kode Anda sendiri, kirim setiap hasil pada aliran event sesi, seperti dalam [Mengembalikan hasil alat kustom](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#return-a-custom-tool-result).
       </CodeGroupItem>
+
+      <CodeGroupItem language="Rust">
+        SDK Rust tidak memiliki `EnvironmentWorker`. Untuk menjawab panggilan alat kustom dari kode Anda sendiri, kirim setiap hasil pada aliran event sesi, seperti dalam [Mengembalikan hasil alat kustom](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#return-a-custom-tool-result).
+      </CodeGroupItem>
     </CodeGroup>
   </Step>
 </Steps>
@@ -247,9 +251,9 @@ Saat runtime, model memanggil alat yang dibungkus seperti alat kustom lainnya:
 
 ### Menginstal SDK MCP
 
-[Helper MCP sisi klien](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#client-side-mcp-helpers) milik SDK mengonversi alat-alat server menjadi alat yang dapat dijalankan yang diterima oleh worker. Instal SDK MCP bersama dengan SDK Anthropic: `pip install "anthropic[mcp]" "mcp>=1.24"` (typescript: `npm install @modelcontextprotocol/sdk`; go: `go get github.com/modelcontextprotocol/go-sdk`; csharp: `dotnet add package ModelContextProtocol`; java: `com.anthropic:anthropic-java-mcp`; php: `composer require mcp/sdk`; ruby: `bundle add mcp faraday event_stream_parser`).
+[Helper MCP sisi klien](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#client-side-mcp-helpers) milik SDK mengonversi alat-alat server menjadi alat yang dapat dijalankan yang diterima oleh worker. Instal SDK MCP bersama dengan SDK Anthropic: `pip install "anthropic[mcp]" "mcp>=1.24"` (typescript: `npm install @modelcontextprotocol/sdk`; go: `go get github.com/modelcontextprotocol/go-sdk`; csharp: `dotnet add package ModelContextProtocol`; java: `com.anthropic:anthropic-java-mcp`; php: `composer require mcp/sdk`; ruby: `bundle add mcp faraday event_stream_parser`; rust: `cargo add rmcp --features client,transport-streamable-http-client-reqwest`).
 
-Contoh-contoh ini terhubung tanpa autentikasi. Untuk mengirim kredensial, konfigurasikan `http_client` (typescript: `requestInit`; go: `HTTPClient`; csharp: `AdditionalHeaders`; java: `.customizeRequest()`; php, ruby: `headers`) yang Anda berikan ke transport MCP.
+Contoh-contoh ini terhubung tanpa autentikasi. Untuk mengirim kredensial, konfigurasikan `http_client` (typescript: `requestInit`; go: `HTTPClient`; csharp: `AdditionalHeaders`; java: `.customizeRequest()`; php, ruby: `headers`; rust: `.custom_headers()`) yang Anda berikan ke transport MCP.
 
 ### Mendeklarasikan dan melayani alat
 
@@ -693,6 +697,53 @@ Contoh-contoh ini terhubung tanpa autentikasi. Untuk mengirim kredensial, konfig
 
       transport.close
       ```
+
+      ```rust Rust
+      // cargo add rmcp --features client,transport-streamable-http-client-reqwest
+
+      use anthropic::types::beta::agents::{
+          AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params,
+          BetaManagedAgentsCustomToolInputSchema, BetaManagedAgentsCustomToolParams,
+          BetaManagedAgentsModel, BetaManagedAgentsWebFetchToolConfigParams,
+          BetaManagedAgentsWebSearchToolConfigParams,
+      };
+      use rmcp::{ServiceExt, transport::StreamableHttpClientTransport};
+
+      const MCP_SERVER_URL: &str = "http://mcp.internal.example.com:8000/mcp";
+
+      // Jalankan ini di tempat Anda membuat agen, bukan di host worker.
+      let client = anthropic::Client::from_env()?;
+
+      let transport = StreamableHttpClientTransport::from_uri(MCP_SERVER_URL);
+      let mcp_client = ().serve(transport).await?;
+
+      let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+          .add_config(BetaManagedAgentsWebSearchToolConfigParams::new().enabled(false))
+          .add_config(BetaManagedAgentsWebFetchToolConfigParams::new().enabled(false));
+      let mut params = AgentCreateParams::builder()
+          .name("Internal tools agent")
+          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .add_tool(toolset)
+          .build();
+
+      for tool in mcp_client.list_all_tools().await? {
+          // Field MCP dipetakan satu per satu ke deklarasi alat kustom. Kata kunci
+          // skema diteruskan ke SDK tanpa perubahan.
+          let schema = BetaManagedAgentsCustomToolInputSchema::try_from(tool.schema_as_json_value())?;
+          let description = tool.description.filter(|text| !text.is_empty());
+          let custom_tool = BetaManagedAgentsCustomToolParams::builder()
+              .name(tool.name.clone())
+              .description(description.unwrap_or(tool.name))
+              .input_schema(schema)
+              .build();
+          params = params.add_tool(custom_tool);
+      }
+
+      let agent = client.beta().agents().create(params).await?;
+      println!("{}", agent.id);
+
+      mcp_client.cancel().await?;
+      ```
     </CodeGroup>
   </Step>
 
@@ -871,6 +922,10 @@ Contoh-contoh ini terhubung tanpa autentikasi. Untuk mengirim kredensial, konfig
 
       <CodeGroupItem language="Ruby">
         SDK Ruby tidak memiliki `EnvironmentWorker`.
+      </CodeGroupItem>
+
+      <CodeGroupItem language="Rust">
+        SDK Rust tidak memiliki `EnvironmentWorker`.
       </CodeGroupItem>
     </CodeGroup>
   </Step>

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 905fae4089b0fd1930477d2389c5396f6c8f2098e6d225d09d725b1197e1e87b
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: ce3ea47c0fb21c8e561765d30ccbba80692d420b96902cb9433cd1f9e78a6e9d
 ---
 
 ---
@@ -203,6 +203,20 @@ Contoh ini membuat profil pengguna untuk perusahaan yang membeli akses API dari 
 
   puts profile.id
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let details = UserProfileExternalUserDetailsParams::new()
+      .reference_id("cust-8f2a1c")
+      .country("US");
+  let params = UserProfileCreateParams::new()
+      .access_type(UserProfileAccessType::Passthrough)
+      .external_user_details(details);
+  let profile = client.user_profiles().create(params).await?;
+
+  println!("{}", profile.id);
+  ```
 </CodeGroup>
 
 Anda menerima profil pengguna baru sebagai respons, yang diringkas di sini:
@@ -376,6 +390,17 @@ Ambil ID dari catatan Anda sendiri tentang pelanggan akhir yang sedang masuk, ja
   )
 
   puts message
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .user_profile_id(&profile_id);
+  let message = client.messages().create(params).await?;
+
+  println!("{message:#?}");
   ```
 </CodeGroup>
 

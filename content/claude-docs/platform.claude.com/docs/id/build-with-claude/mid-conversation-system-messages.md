@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 4d0d334ec634a4a00ffbeee6c9693b5225cd4f4678e2cb9722270073eb74711b
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 8af73209184e1b4db75bc2b5895a2e5122a95d5f81e2cdaa1bb153920915b289
 ---
 
 ---
@@ -163,7 +163,7 @@ Permintaan berikut mendeklarasikan `get_weather` di `tools`, lalu menariknya set
               "role": "user",
               "content": "Say OK.",
           },
-          # Tarik get_weather mulai dari titik ini. Blok ini merujuk
+          # Cabut get_weather mulai dari titik ini. Blok ini merujuk
           # alat berdasarkan nama alih-alih mengedit `tools`, sehingga giliran sebelumnya tetap
           # identik per byte dan cache tetap hit.
           {
@@ -484,6 +484,48 @@ Permintaan berikut mendeklarasikan `get_weather` di `tools`, lalu menariknya set
   response.content.each do |block|
     puts block.text if block.type == :text
   end
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaMessageParam, BetaRequestToolRemovalBlock, BetaTool,
+              BetaToolChangeToolReference, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+  use schemars::JsonSchema;
+
+  let client = anthropic::Client::from_env()?;
+
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      /// City name
+      location: String,
+  }
+
+  let get_weather = BetaTool::for_type::<GetWeather>("get_weather")
+      .description("Get the current weather for a location.");
+
+  let removal = BetaRequestToolRemovalBlock::new(BetaToolChangeToolReference::new("get_weather"));
+  let messages = [
+      BetaMessageParam::user("Say OK."),
+      // Tarik get_weather mulai dari titik ini. Blok ini merujuk
+      // alat berdasarkan nama alih-alih mengedit `tools`, sehingga giliran sebelumnya tetap
+      // identik per byte dan cache tetap terkena (hit).
+      BetaMessageParam::system([removal]),
+  ];
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
+      .add_beta(AnthropicBeta::InlineTools2026_09_15)
+      // Seluruh set alat dideklarasikan di awal dan tidak pernah berubah, sehingga
+      // prefiks yang di-cache tetap utuh.
+      .add_tool(get_weather);
+  let response = client.beta().messages().create(params).await?;
+  println!("{}", response.text());
   ```
 </CodeGroup>
 
@@ -1027,6 +1069,58 @@ Permintaan berikut mempertahankan `get_weather` di `tools` dan mendefinisikan `d
   response.content.each do |block|
     puts "#{block.name} #{block.input}" if block.is_a?(Anthropic::Beta::BetaToolUseBlock)
   end
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaMessageParam, BetaRequestToolAdditionBlock, BetaTool,
+              BetaToolChangeToolDefinitionParam, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+  use schemars::JsonSchema;
+
+  let client = anthropic::Client::from_env()?;
+
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      /// City name
+      location: String,
+  }
+
+  let get_weather = BetaTool::for_type::<GetWeather>("get_weather")
+      .description("Get the current weather for a location.");
+
+  #[derive(JsonSchema)]
+  struct DbQuery {
+      sql: String,
+  }
+
+  let db_query = BetaTool::for_type::<DbQuery>("db_query")
+      .description("Run a read-only SQL query against the analytics database.");
+
+  let definition = BetaToolChangeToolDefinitionParam::new(db_query);
+  let messages = [
+      BetaMessageParam::user("How many orders shipped yesterday?"),
+      // Definisikan db_query berdasarkan nilai mulai titik ini. `tools` dan
+      // pesan sebelumnya tetap persis seperti yang dikirim, sehingga cache tetap hit.
+      BetaMessageParam::system([BetaRequestToolAdditionBlock::new(definition)]),
+  ];
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
+      .add_beta(AnthropicBeta::InlineTools2026_09_15)
+      // Pertahankan setidaknya satu alat non-deferred di `tools`, agar alat yang didefinisikan
+      // kemudian tidak mengubah awal prompt yang dirender.
+      .add_tool(get_weather);
+  let response = client.beta().messages().create(params).await?;
+
+  for call in response.tool_uses() {
+      println!("{} {}", call.name, call.input);
+  }
   ```
 </CodeGroup>
 
@@ -1645,6 +1739,66 @@ Permintaan berikut mempertahankan `get_weather` di `tools`, mencantumkan server 
     end
   end
   ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaContentBlock, BetaMcpToolset, BetaMessageParam,
+              BetaRequestMcpServerUrlDefinition, BetaRequestToolAdditionBlock, BetaTool,
+              BetaToolChangeToolDefinitionParam, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+  use schemars::JsonSchema;
+
+  let client = anthropic::Client::from_env()?;
+
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      /// City name
+      location: String,
+  }
+
+  let get_weather = BetaTool::for_type::<GetWeather>("get_weather")
+      .description("Get the current weather for a location.");
+
+  let calendar = BetaRequestMcpServerUrlDefinition::builder()
+      .url("https://mcp.example.com/calendar")
+      .name("calendar")
+      .authorization_token("YOUR_TOKEN")
+      .build();
+
+  let definition = BetaToolChangeToolDefinitionParam::new(BetaMcpToolset::new("calendar"));
+  let messages = [
+      BetaMessageParam::user("What is on my calendar tomorrow?"),
+      // Sediakan alat server kalender mulai dari titik ini dan seterusnya.
+      // Blok ini menyebutkan nama server; blok ini tidak pernah memuat URL atau token.
+      BetaMessageParam::system([BetaRequestToolAdditionBlock::new(definition)]),
+  ];
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
+      .add_beta(AnthropicBeta::InlineTools2026_09_15)
+      .add_beta(AnthropicBeta::McpClient2026_09_15)
+      .add_mcp_server(calendar)
+      .add_tool(get_weather);
+  let response = client.beta().messages().create(params).await?;
+
+  // Respons diawali dengan blok mcp_tool_listing untuk server kalender,
+  // jadi periksa tipe setiap blok alih-alih membaca content[0].
+  for block in &response.content {
+      match block {
+          BetaContentBlock::McpToolListing(listing) => {
+              let names: Vec<_> = listing.tools.iter().map(|tool| &tool.name).collect();
+              println!("{} {names:?}", listing.mcp_server_name);
+          }
+          BetaContentBlock::Text(block) => println!("{}", block.text),
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 Dengan `mcp-client-2026-09-15`, respons yang memerlukan API mengambil daftar alat server diawali dengan blok `mcp_tool_listing`, satu untuk setiap server yang diambil. Jika kode Anda membaca `content[0]`, lewati blok-blok ini. Kirim kembali pesan asisten tanpa perubahan, termasuk blok ini, dan terus kirim `mcp-client-2026-09-15` pada setiap permintaan yang membawanya. Permintaan berikutnya kemudian menggunakan daftar yang tercatat alih-alih menanyakan server lagi. Untuk menyematkan toolset sendiri, salin daftar tersebut ke field `tools` milik `mcp_toolset`, seperti yang dijelaskan dalam [Menyematkan daftar alat server MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#pin-mcp-tool-list).
@@ -1898,14 +2052,14 @@ Pesan `role: "system"` juga dapat membawa `output_config.effort` untuk mengubah 
       MessageCreateParams params = MessageCreateParams.builder()
           .model(Model.CLAUDE_OPUS_5_5)
           .maxTokens(1024)
-          // Caching prompt otomatis: setiap request meng-cache percakapan sejauh ini,
+          // Caching prompt otomatis: setiap permintaan meng-cache percakapan sejauh ini,
           // dan permintaan berikutnya membaca prefiks yang tidak berubah dari cache.
           .cacheControl(CacheControlEphemeral.builder().build())
           .system("You are a code review assistant. Be concise.")
           .addUserMessage("Review process() in utils.py for performance issues.")
           .addAssistantMessage("The list comprehension is fine for small inputs. For large inputs, consider a generator to avoid materializing the full list.")
           .addUserMessage("Now review the calling code that invokes process().")
-          // Di tengah sesi, reviewer menyadari bahwa semua saran juga harus lolos
+          // Di tengah sesi, peninjau menyadari bahwa semua saran juga harus lolos
           // kebijakan typing ketat milik tim. Menambahkan instruksi di sini menjaga
           // giliran sebelumnya tetap identik per byte, sehingga prefiks yang di-cache oleh
           // permintaan sebelumnya tetap dibaca dari cache.
@@ -1975,6 +2129,33 @@ Pesan `role: "system"` juga dapat membawa `output_config.effort` untuk mengubah 
   response.content.each do |block|
     puts block.text if block.type == :text
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let messages = [
+      MessageParam::user("Review process() in utils.py for performance issues."),
+      MessageParam::assistant(
+          "The list comprehension is fine for small inputs. For large inputs, consider a \
+           generator to avoid materializing the full list.",
+      ),
+      MessageParam::user("Now review the calling code that invokes process()."),
+      // Di tengah sesi, peninjau menyadari bahwa semua saran harus
+      // juga lolos kebijakan typing ketat tim. Menambahkan
+      // instruksi di sini menjaga giliran sebelumnya tetap identik byte demi byte, sehingga
+      // prefiks yang di-cache oleh permintaan sebelumnya tetap dibaca dari cache.
+      MessageParam::system(
+          "From now on, every suggestion must include explicit type annotations.",
+      ),
+  ];
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
+      // Caching prompt otomatis: setiap permintaan meng-cache percakapan sejauh ini,
+      // dan permintaan berikutnya membaca prefiks yang tidak berubah dari cache.
+      .cache_control(CacheControl::ephemeral())
+      .system("You are a code review assistant. Be concise.");
+  let response = client.messages().create(params).await?;
+  println!("{}", response.text());
   ```
 </CodeGroup>
 
@@ -2387,6 +2568,36 @@ Atur `clear_at` pada entri `role: "system"` di `messages` dan kirim header beta.
   response.content.each do |block|
     puts block.text if block.type == :text
   end
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaMessageParam, BetaSystemMessageParam, BetaSystemMessageParamClearAt,
+              MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let question = BetaMessageParam::user(
+      "Draft a short status update on the database migration for the team channel.",
+  );
+  // Pengingat lingkup giliran: dirender untuk giliran ini, lalu berhenti dirender setelah ada
+  // pesan pengguna berikutnya.
+  let reminder =
+      BetaSystemMessageParam::new("The reader is on call: keep this reply under 50 words.")
+          .clear_at(BetaSystemMessageParamClearAt::NextUserMessage);
+
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_message(reminder)
+      .add_beta(AnthropicBeta::MidConversationSystemClearAt2026_08_21);
+  let response = client.beta().messages().create(params).await?;
+  println!("{}", response.text());
   ```
 </CodeGroup>
 

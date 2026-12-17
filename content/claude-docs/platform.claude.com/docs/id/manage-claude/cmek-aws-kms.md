@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-aws-kms
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 3e0d71ffb13106d2a96e0f7f423b40d194f9e09de8a71452e15702f34a0d37c2
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 9976b0eb466e3c15eb683f423b3e2bca9a9bbd5b0cdb45c0dabebacc3040686c
 ---
 
 ---
@@ -24,6 +24,7 @@ Jika sidebar Claude Console Anda menampilkan **Akun dikelola oleh AWS**, ikuti [
 Di Claude:
 
 * Kunci enkripsi yang dikelola pelanggan (CMEK) telah [diaktifkan untuk organisasi Anda](https://platform.claude.com/docs/id/manage-claude/cmek#availability).
+* Compliance API telah diaktifkan, dan Anthropic telah [menyetujui organisasi Anda untuk Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys).
 * Anda memiliki ID organisasi Anthropic Anda, yaitu UUID tanpa awalan `org_`. Salin ID tersebut dari [Organisasi](https://platform.claude.com/settings/organization) di Claude Console, atau dari halaman **Organisasi dan akses** di bawah **Pengaturan organisasi** di claude.ai. Siapa pun yang membuat kunci memerlukannya.
 * Anda adalah Admin organisasi di Claude Platform, atau Pemilik atau Pemilik utama di Claude Enterprise.
 * Di Claude Platform, Anda memiliki workspace yang [menyimpan data](https://platform.claude.com/docs/id/manage-claude/cmek-data-retention#data-retention), idealnya workspace baru, karena [data yang sudah ada tetap berada di bawah kunci milik Anthropic](https://platform.claude.com/docs/id/manage-claude/cmek-how-it-works#when-your-key-takes-effect).

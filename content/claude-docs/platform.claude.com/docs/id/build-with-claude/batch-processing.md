@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/batch-processing
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 88a59de3cc09e9a09c250f85d221a6a982dd752c927a1b71c35ddbdf696bdf83
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 143d89beb8928b5b731f44fe88206a967b73601c5e00c1fa1e1a824ec3b9a055
 ---
 
 ---
@@ -440,6 +440,31 @@ Anda dapat [membuat batch](https://platform.claude.com/docs/id/api/messages/batc
 
   puts batch
   ```
+
+  ```rust Rust
+  use anthropic::types::messages::{
+      MessageParam, Model,
+      batches::{BatchCreateRequest, BatchCreateRequestParams},
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let prompts = [
+      ("my-first-request", "Hello, world"),
+      ("my-second-request", "Hi again, friend"),
+  ];
+  let requests = prompts.map(|(custom_id, prompt)| {
+      let question = MessageParam::user(prompt);
+      let params = BatchCreateRequestParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      BatchCreateRequest::builder()
+          .custom_id(custom_id)
+          .params(params)
+          .build()
+  });
+
+  let message_batch = client.messages().batches().create(requests).await?;
+  println!("{message_batch:#?}");
+  ```
 </CodeGroup>
 
 Dalam contoh ini, dua permintaan terpisah digabungkan dalam batch untuk pemrosesan asinkron. Setiap permintaan memiliki `custom_id` unik dan berisi parameter standar yang akan Anda gunakan untuk panggilan Messages API.
@@ -623,6 +648,23 @@ Untuk melakukan polling pada Message Batch, Anda memerlukan `id`-nya, yang diber
   end
   puts message_batch
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let batch_id = "msgbatch_01HkcTjaV5uDC8jWR4ZsDV8d";
+
+  let message_batch = loop {
+      let batch = client.messages().batches().retrieve(batch_id).await?;
+      if batch.processing_status == MessageBatchProcessingStatus::Ended {
+          break batch;
+      }
+
+      println!("Batch {batch_id} is still processing...");
+      tokio::time::sleep(Duration::from_secs(60)).await;
+  };
+  println!("{message_batch:#?}");
+  ```
 </CodeGroup>
 
 ### Menampilkan daftar semua Message Batch
@@ -728,6 +770,17 @@ Anda dapat menampilkan daftar semua Message Batch di Workspace Anda menggunakan 
   client.messages.batches.list(limit: 20).auto_paging_each do |message_batch|
     puts message_batch
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
+  let params = BatchListParams::new().limit(20);
+  let mut batches = client.messages().batches().list(params).auto_pager();
+  while let Some(message_batch) = batches.try_next().await? {
+      println!("{message_batch:#?}");
+  }
   ```
 </CodeGroup>
 
@@ -949,6 +1002,29 @@ Hasil batch tersedia untuk diunduh di properti [`results_url`](https://platform.
     end
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let batch_id = "msgbatch_01HkcTjaV5uDC8jWR4ZsDV8d";
+
+  // Lakukan streaming file hasil dalam potongan hemat memori, memproses satu per satu
+  let mut results = client.messages().batches().results(batch_id).await?;
+  while let Some(entry) = results.try_next().await? {
+      let custom_id = entry.custom_id;
+      match entry.result {
+          MessageBatchResult::Succeeded(_) => println!("Success! {custom_id}"),
+          MessageBatchResult::Errored(result) => match result.error.error {
+              // Body permintaan harus diperbaiki sebelum mengirim ulang permintaan
+              ErrorObject::InvalidRequest(_) => println!("Validation error {custom_id}"),
+              // Permintaan dapat langsung dicoba ulang
+              _ => println!("Server error {custom_id}"),
+          },
+          MessageBatchResult::Expired(_) => println!("Request expired {custom_id}"),
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 Hasilnya dalam format `.jsonl`, di mana setiap baris adalah objek JSON valid yang mewakili hasil dari satu permintaan dalam Message Batch. Untuk setiap hasil yang di-stream, Anda dapat melakukan tindakan yang berbeda tergantung pada `custom_id` dan jenis hasilnya. Berikut adalah contoh kumpulan hasil:
@@ -1047,6 +1123,15 @@ Anda dapat membatalkan Message Batch yang sedang diproses menggunakan [endpoint 
   message_batch_id = ENV.fetch("MESSAGE_BATCH_ID")
   message_batch = client.messages.batches.cancel(message_batch_id)
   puts message_batch
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let batch_id = "msgbatch_01HkcTjaV5uDC8jWR4ZsDV8d";
+
+  let message_batch = client.messages().batches().cancel(batch_id).await?;
+  println!("{message_batch:#?}");
   ```
 </CodeGroup>
 
@@ -1567,6 +1652,45 @@ Contoh implementasi caching prompt dalam batch:
     ]
   )
   ```
+
+  ```rust Rust
+  use anthropic::types::messages::{
+      CacheControl, MessageParam, Model, TextBlockParam,
+      batches::{BatchCreateRequest, BatchCreateRequestParams},
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let instructions = "You are an AI assistant tasked with analyzing literary works. Your goal \
+      is to provide insightful commentary on themes, characters, and writing style.\n";
+  let system = [
+      TextBlockParam::new(instructions),
+      TextBlockParam::new("<the entire contents of Pride and Prejudice>")
+          .cache_control(CacheControl::ephemeral()),
+  ];
+
+  let prompts = [
+      (
+          "my-first-request",
+          "Analyze the major themes in Pride and Prejudice.",
+      ),
+      (
+          "my-second-request",
+          "Write a summary of Pride and Prejudice.",
+      ),
+  ];
+  let requests = prompts.map(|(custom_id, prompt)| {
+      let question = MessageParam::user(prompt);
+      let params = BatchCreateRequestParams::new(Model::ClaudeOpus5_5, [question], 1024)
+          .system(system.clone());
+      BatchCreateRequest::builder()
+          .custom_id(custom_id)
+          .params(params)
+          .build()
+  });
+
+  let message_batch = client.messages().batches().create(requests).await?;
+  ```
 </CodeGroup>
 
 Dalam contoh ini, kedua permintaan dalam batch menyertakan pesan sistem yang identik dan teks lengkap Pride and Prejudice yang ditandai dengan `cache_control` untuk meningkatkan kemungkinan cache hit.
@@ -1812,6 +1936,35 @@ Satu pembuatan 300k token dapat memerlukan waktu lebih dari satu jam untuk seles
   )
 
   puts batch
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaMessageParam,
+              batches::{BatchCreateParams, BatchCreateRequest, BatchCreateRequestParams},
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let prompt = "Write a comprehensive technical guide to building distributed systems, \
+      covering architecture patterns, consistency models, fault tolerance, and operational \
+      best practices.";
+  let question = BetaMessageParam::user(prompt);
+  let params = BatchCreateRequestParams::new(Model::ClaudeOpus5_5, [question], 300_000);
+  let request = BatchCreateRequest::builder()
+      .custom_id("long-form-request")
+      .params(params)
+      .build();
+
+  let batch = BatchCreateParams::new([request]).add_beta(AnthropicBeta::Output300k2026_03_24);
+  let message_batch = client.beta().messages().batches().create(batch).await?;
+  println!("{message_batch:#?}");
   ```
 </CodeGroup>
 

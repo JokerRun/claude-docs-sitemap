@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/analytics-api
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 7df2ffe62ca28f5c319b866625674657559bd7dee6c512b99f3f713f18dd557d
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: e44ac0526b2d90c33a7e10b0d869ac9c090348812cfa0061feb1fa1136bb41c4
 ---
 
 ---
@@ -162,6 +162,8 @@ Jika organisasi Anda menggunakan [kunci enkripsi yang dikelola pelanggan](https:
 * **Perubahan kode:** Dalam aktivitas pengguna, field berikut di `claude_code_metrics.core_metrics` dapat bernilai nol: `lines_of_code` (baris yang ditambahkan dan dihapus) dan `commit_count`. Field `pull_request_count` dapat lebih rendah dari jumlah pull request yang sebenarnya.
 * **Skill yang dimulai dengan perintah slash:** Jika pengguna memulai skill di Claude Code atau Cowork dengan mengetik perintah slash, seperti `/skill-name`, penggunaan tersebut tidak dihitung. Hal ini berlaku untuk penggunaan skill, dan untuk hitungan skill Cowork dalam aktivitas pengguna. Skill yang dipanggil Claude tanpa perintah slash tetap dihitung.
 
+Angka konektor juga dapat bernilai rendah. Lihat [Panggilan konektor Cowork dalam sesi cloud](https://platform.claude.com/docs/id/manage-claude/analytics-api#cowork-connector-calls-in-cloud-sessions).
+
 Untuk perubahan analitik lainnya dengan kunci enkripsi yang dikelola pelanggan, lihat [Apa yang dicakup CMEK di Claude Enterprise](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise#turned-off-or-changed).
 
 ### Panggilan konektor Cowork dalam sesi cloud
@@ -170,10 +172,17 @@ Beberapa sesi Cowork berjalan di cloud dalam lingkungan yang dikelola Anthropic,
 
 Data untuk tanggal-tanggal sebelumnya tidak dihitung ulang. Jika organisasi Anda menjalankan sesi Cowork di cloud, hitungan ini naik pada 9 November 2026, tanpa adanya perubahan penggunaan. Akibatnya, jangan bandingkan total dari sebelum dan sesudah tanggal tersebut. Hitungan untuk hari terbaru yang tersedia juga dapat lebih rendah hingga data hari berikutnya tiba.
 
-Angka-angka berikut tidak menyertakan sebagian besar penggunaan konektor dalam sesi cloud untuk semua tanggal:
+Untuk tanggal sebelum 14 Desember 2026, angka-angka berikut tidak menyertakan sebagian besar penggunaan konektor dalam sesi cloud:
 
 * **Konektor berbeda:** Dalam aktivitas pengguna, hal ini berlaku untuk `distinct_connectors_used_count` di dua objek yang sama. Seorang pengguna dapat memiliki panggilan konektor dan nol konektor berbeda pada hari yang sama.
-* **Penggunaan konektor:** Dalam [penggunaan konektor](https://platform.claude.com/docs/id/api/beta/organization/analytics/connectors/list), hal ini berlaku untuk angka Cowork untuk setiap konektor, seperti `cowork_metrics.distinct_session_connector_used_count`. Angka-angka tersebut dapat lebih rendah daripada yang ditunjukkan oleh hitungan panggilan dalam aktivitas pengguna.
+* **Penggunaan konektor:** Dalam [penggunaan konektor](https://platform.claude.com/docs/id/api/beta/organization/analytics/connectors/list), hal ini berlaku untuk `distinct_user_count` dan `unclassified_call_count` untuk setiap konektor.
+
+Data untuk tanggal-tanggal ini tidak dihitung ulang. Jika organisasi Anda menjalankan sesi Cowork di cloud, angka-angka ini dapat naik pada 14 Desember tanpa adanya perubahan penggunaan. `read_call_count` dan `write_call_count` dapat turun, karena sebagian panggilan berpindah ke `unclassified_call_count`. Jangan bandingkan total dari sebelum dan sesudah tanggal tersebut.
+
+Beberapa angka dapat bernilai rendah pada tanggal mana pun:
+
+* **Organisasi yang dibatasi:** Angka-angka dalam daftar sebelumnya dapat bernilai rendah jika organisasi Anda menggunakan [kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek). Hal yang sama berlaku di bawah beberapa pembatasan penanganan data lainnya. Untuk memeriksa apakah salah satunya berlaku untuk organisasi Anda, tanyakan kepada tim akun Anthropic Anda.
+* **Hitungan sesi:** Dalam penggunaan konektor, `distinct_session_connector_used_count` dapat tidak menyertakan banyak sesi cloud. Hal ini berlaku untuk `cowork_metrics` dan `chat_cowork_unified_metrics.sessions`.
 
 ## Langkah selanjutnya
 

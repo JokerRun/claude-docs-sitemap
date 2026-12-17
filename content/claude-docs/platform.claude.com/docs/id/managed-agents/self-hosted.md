@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: e644c7c14f5a6e0841a7c2dcea3eb8670cb2fe01f43cb361a791c1ec705303e4
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 99c7c17ecdec1b305fa3040fecf9a1417a904df6816a98ccb550141c3c9811d8
 ---
 
 ---
@@ -30,7 +30,7 @@ Sandbox yang di-host sendiri memindahkan bagian pertama kepada Anda. Managed Age
 | [Sandbox yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes) | Anda | Anthropic | Anthropic |
 | Managed Agents yang di-host sendiri | Anda | Anda | Anthropic, atau penyedia yang Anda pilih |
 
-Di halaman-halaman ini, layanan yang di-hosting adalah layanan sebagaimana dijalankan oleh Anthropic, dan server Anda adalah layanan sebagaimana Anda jalankan, dengan database-nya sendiri. Keduanya memiliki API yang sama, sehingga SDK dan CLI `ant` berfungsi dengan server Anda, dan dokumentasi Managed Agents lainnya tetap berlaku. [Perbedaan dari layanan yang di-hosting](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences) mencantumkan pengecualiannya.
+Di halaman-halaman ini, layanan yang di-hosting adalah layanan sebagaimana dijalankan oleh Anthropic. Server Anda adalah layanan sebagaimana Anda jalankan, dengan database-nya sendiri. Keduanya memiliki API yang sama, sehingga SDK dan CLI `ant` berfungsi dengan server Anda, dan dokumentasi Managed Agents lainnya tetap berlaku. [Perbedaan dari layanan yang di-hosting](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences) mencantumkan pengecualian utamanya.
 
 <Note title="Baru mengenal Claude Managed Agents?">
   Claude Managed Agents menjalankan Claude sebagai agen otonom: Anda mendefinisikan agen, memulai sesi, dan bertukar event dengan agen selama agen bekerja. [Konsep inti](https://platform.claude.com/docs/id/managed-agents/overview#core-concepts) menjelaskan agen, environment, sesi, dan event. Anda tidak perlu menggunakan layanan yang di-hosting terlebih dahulu.
@@ -78,11 +78,13 @@ flowchart LR
 
 [Model keamanan](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-security) untuk sandbox yang di-host sendiri berlaku di sini, dengan dua perbedaan. Hal-hal yang oleh halaman tersebut ditetapkan sebagai tanggung jawab Anthropic menjadi tanggung jawab Anda, termasuk mengamankan server, meng-host memory store, dan mendeteksi penggunaan yang tidak biasa. Halaman tersebut juga menyarankan workspace dan environment terpisah untuk setiap batas kepercayaan. Di sini, setiap tingkat kepercayaan memerlukan deployment-nya sendiri, seperti yang dijelaskan di [Multitenansi](https://platform.claude.com/docs/id/managed-agents/self-hosted-data-and-access#multitenancy).
 
+Dengan “dynamic workflows” (alur kerja dinamis), agen menulis skrip yang berjalan di dalam proses server Anda sendiri, di luar sandbox mana pun. Alur kerja aktif secara default, jadi tinjau [cara alur kerja berjalan di server Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/dynamic-workflows#how-it-works).
+
 ## Tiga kredensial
 
 | Kredensial | Siapa yang memegangnya | Apa yang diautentikasi |
 | ----- | ----- | ----- |
-| **Kunci API server** | Aplikasi Anda, CLI `ant`, dan admin CLI | Permintaan ke server Anda. Proses penyiapan menghasilkan kunci ini. Kunci ini memainkan peran yang dimainkan kunci API Claude pada layanan yang di-hosting. |
+| **Kunci API server** | Aplikasi Anda, CLI `ant`, dan CLI admin | Permintaan ke server Anda. Proses penyiapan menghasilkan kunci ini. Kunci ini memainkan peran yang dimainkan kunci API Claude pada layanan yang di-hosting. |
 | **Kredensial inferensi** | Server | Panggilan model dari server ke penyedia inferensi Anda. Misalnya, kredensial ini dapat berupa kunci API Claude, kredensial penyedia cloud Anda, atau token yang diterima gateway model Anda. Aplikasi dan worker tidak memerlukannya. |
 | **Kunci environment** | Worker Anda yang melakukan polling ke server | Antrean pekerjaan satu environment dan sesi-sesi environment tersebut. |
 

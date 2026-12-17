@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/endpoints-and-parameters
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 654579c5dad031e241cb06e64215ffc067d3e889a4a5e028a87cdf8511acbccf
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: f61ba00e815f5aa52d93c564934e439a7366ecd27d6380d60b1e08d4521a5e5b
 ---
 
 ---
@@ -15,7 +15,7 @@ description: Endpoint, parameter, scope, token OAuth, masa berlaku, dan error da
   Claude Platform OAuth adalah Beta Service: perangkat lunak prarilis yang disediakan berdasarkan perjanjian Anda dengan Anthropic, seperti [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms), dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Endpoint, parameter, dan perilaku dapat berubah selama beta. Ini mungkin tidak cocok untuk penggunaan produksi.
 </Warning>
 
-Sesuai urutan permintaan, halaman ini mencantumkan nilai-nilai yang digunakan oleh permintaan [Claude Platform OAuth](https://platform.claude.com/docs/id/manage-claude/oauth-apps/overview), lalu [istilah yang digunakan di halaman-halaman ini](https://platform.claude.com/docs/id/manage-claude/oauth-apps/endpoints-and-parameters#terms).
+Sesuai urutan permintaan, halaman ini mencantumkan nilai-nilai yang digunakan oleh permintaan [Claude Platform OAuth](https://platform.claude.com/docs/id/manage-claude/oauth-apps/overview), lalu [istilah yang digunakan di halaman-halaman ini](https://platform.claude.com/docs/id/manage-claude/oauth-apps/endpoints-and-parameters#terms). Untuk permintaan masuk, gunakan juga [Scope, token, dan klaim masuk](https://platform.claude.com/docs/id/manage-claude/oauth-apps/sign-in-with-claude-scopes-tokens-and-claims) dan ikuti halaman tersebut jika keduanya berbeda.
 
 ## Endpoint
 
@@ -44,6 +44,8 @@ Aturan berikut berlaku untuk setiap permintaan:
 * **Body:** Dapat berupa JSON atau form-encoded (`application/x-www-form-urlencoded`). Atur header `Content-Type` agar sesuai.
 * **Query string:** `auth.claude.com` menolak kredensial di query string URL.
 * **HTTP Basic:** Jangan kirim header `Authorization` HTTP Basic. `auth.claude.com` tidak membaca kredensial darinya, dan endpoint PAR dapat menolak permintaan yang memilikinya.
+
+Halaman ini menampilkan client assertion. “Confidential client” (klien rahasia) dapat menggunakan [client secret](https://platform.claude.com/docs/id/manage-claude/oauth-apps/sign-in-with-claude-setup#use-a-client-secret) sebagai gantinya: kirim `client_secret` di body permintaan sebagai pengganti `client_assertion_type` dan `client_assertion`.
 
 ### Klaim client assertion
 
@@ -299,6 +301,6 @@ Makna berikut hanya berlaku untuk Claude Platform OAuth.
 | Pushed authorization request (PAR) | Permintaan di mana back end Anda mengirim parameter otorisasi ke `auth.claude.com` dan mendapatkan `request_uri` untuk digunakan dalam redirect browser |
 | Workload Identity Federation | Fitur Claude Console tempat organisasi Anda mendaftarkan penyedia identitas Anda sehingga Anthropic menerima JWT yang ditandatangani dengan kunci Anda |
 | Profil pengguna | Catatan di organisasi Claude Anda sendiri yang mewakili salah satu pelanggan Anda |
-| Koneksi | Catatan yang mengikat organisasi Claude pelanggan ke salah satu profil pengguna Anda, dibuat ketika pelanggan menautkan aplikasi Anda. ID-nya diawali dengan `ocon_`. |
+| Koneksi | Catatan tautan ke aplikasi Anda, dengan ID yang diawali dengan `ocon_`. Koneksi pelanggan mengikat organisasi Claude pelanggan ke salah satu profil pengguna Anda. [Koneksi masuk](https://platform.claude.com/docs/id/manage-claude/oauth-apps/sign-in-with-claude-connections) mengikat akun Claude seseorang ke aplikasi Anda. |
 | Akun layanan | Akun non-manusia di organisasi Claude Anda. Akun layanan operator aplikasi Anda adalah akun yang digunakan back end Anda untuk mengautentikasi guna menagih pelanggan. |
-| Token OAuth koneksi | Token akses yang dikembalikan `auth.claude.com` untuk sebuah koneksi dan refresh token yang dikembalikannya dengan `offline_access`. Token akses hanya dapat menagih pelanggan koneksi tersebut. |
+| Token OAuth koneksi | Token akses yang dikembalikan `auth.claude.com` untuk sebuah koneksi dan refresh token yang dikembalikannya dengan `offline_access`. Token akses pelanggan hanya dapat menagih pelanggan tersebut. Token akses koneksi masuk tidak dapat menagih siapa pun. |

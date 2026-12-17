@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-data-and-access
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: f4dc29993311c3ad8560cc7b9c7766bcedcfd65250d24cafb57f8fd7a6744f71
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 609abcdf35939af9f4323436970f36d9a474562d3150cf5f3f209db71423ba10
 ---
 
 ---
@@ -15,7 +15,9 @@ description: Apa yang dikirim oleh Claude Managed Agents yang di-host sendiri ke
   Untuk meminta akses ke Claude Managed Agents yang di-host sendiri, hubungi tim akun Anthropic Anda. Jika Anda tergabung dalam organisasi Claude Console yang sudah memiliki akses, [masuk ke Claude Console](https://platform.claude.com) dan beralih ke organisasi tersebut. Lalu muat ulang halaman ini.
 </Note>
 
-Dengan [Claude Managed Agents yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted), Anda menjalankan server, database-nya, dan sandbox tempat worker menjalankan alat shell dan file milik agen. Halaman ini menjawab pertanyaan-pertanyaan dalam tinjauan keamanan. Penyedia inferensi server adalah layanan yang menjawab panggilan modelnya. Server terhubung ke Anthropic hanya ketika penyedia tersebut adalah Claude API. Anthropic tidak memiliki akses jarak jauh ke server atau lognya.
+Dengan [Claude Managed Agents yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted), Anda menjalankan server, database-nya, dan sandbox. Program yang disebut worker mengambil pekerjaan dari server dan menjalankan alat shell dan file milik agen di sandbox tersebut. Halaman ini menjawab pertanyaan-pertanyaan dalam tinjauan keamanan.
+
+Penyedia inferensi server adalah layanan yang menjawab panggilan modelnya. Server terhubung langsung ke Anthropic hanya ketika penyedia tersebut adalah Claude API. Dengan Microsoft Foundry sebagai penyedia, server terhubung ke Microsoft Foundry, dan Anthropic tetap mengoperasikan model serta memproses panggilan tersebut.
 
 ## Apa yang keluar dari jaringan Anda
 
@@ -28,6 +30,7 @@ Server hanya terhubung ke tujuan-tujuan berikut:
 * Layanan-layanan yang menerbitkan kredensial server untuk panggilan model, jika server memperoleh kredensial tersebut dari suatu layanan
 * Layanan penyedia cloud untuk mencantumkan model, jika penyedia inferensi Anda mencantumkan modelnya pada layanan terpisah
 * Server MCP yang Anda izinkan
+* Token endpoint yang memperbarui kredensial vault `mcp_oauth`, jika host-nya ada di `mcp.allowed_hostnames`
 * Server otorisasi OAuth yang Anda cantumkan untuk [workload authorization grant](https://platform.claude.com/docs/id/managed-agents/self-hosted/workload-authorization-grants)
 * Token endpoint yang disebutkan oleh server tersebut, pada host di `mcp.allowed_hostnames`
 * Host Git yang Anda izinkan, untuk repositori yang digunakan sesi
@@ -37,11 +40,11 @@ Server hanya terhubung ke tujuan-tujuan berikut:
 * Layanan yang menerbitkan kredensial server untuk pengelola rahasia atau layanan manajemen kunci tersebut
 * Layanan lain apa pun yang Anda konfigurasi untuk dipanggil oleh server
 
-Penyedia inferensi default adalah Claude API. Jika Anda mengonfigurasi penyedia inferensi lain, panggilan model dikirim ke sana sebagai gantinya. Server terhubung ke Anthropic hanya ketika Claude API menjadi penyedia inferensinya.
+Untuk memeriksa lalu lintas server, catat host mana yang digunakan deployment Anda untuk tujuan-tujuan ini, lalu cari host lain apa pun di log proxy egress atau firewall Anda.
 
-Jika penyedia inferensi menyediakan alat pencarian web dan pengambilan web, penyedia tersebut yang menjalankannya. Server tidak membuat koneksi sendiri untuk alat-alat tersebut. Alat-alat tersebut nonaktif sampai Anda mengaktifkannya di pengaturan server.
+Penyedia inferensi default adalah Claude API, dan Anda dapat [mengonfigurasi penyedia inferensi lain](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider).
 
-Untuk memeriksa lalu lintas server, bandingkan log proxy egress atau firewall Anda dengan daftar ini. Permintaan server ke Claude API membawa header `User-Agent`. Lihat [Field yang menyebutkan perangkat lunak server](https://platform.claude.com/docs/id/managed-agents/self-hosted-data-and-access#fields-that-name-the-server-software).
+Jika penyedia inferensi menyediakan alat pencarian web dan pengambilan web, penyedia tersebut yang menjalankannya. Server tidak membuat koneksi sendiri untuk alat-alat tersebut. Keduanya nonaktif sampai Anda [mengaktifkan alat web di pengaturan server](https://platform.claude.com/docs/id/managed-agents/self-hosted/web-tools#turn-on-web-tools).
 
 ### Apa yang dapat dijangkau worker
 
@@ -65,20 +68,24 @@ Ketika Claude API menjadi penyedia inferensi, server juga memeriksa ke Claude AP
 
 ### Field yang menyebutkan perangkat lunak server
 
-Setiap permintaan ke Claude API memiliki header `User-Agent` yang menyebutkan perangkat lunak server dan versinya. Header itu sendiri tidak mengidentifikasi deployment Anda. Seperti pada setiap permintaan Claude API, kunci API mengidentifikasi organisasi Anda. Anthropic dapat menggunakan header tersebut untuk menghitung penggunaan Managed Agents yang di-host sendiri.
+Setiap panggilan model dan setiap permintaan untuk mencantumkan model memiliki header `User-Agent` yang menyebutkan perangkat lunak server dan versinya. Header itu sendiri tidak mengidentifikasi deployment Anda. Pada panggilan ke Claude API, kredensial server mengidentifikasi organisasi Anda. Untuk panggilan Microsoft Foundry, lihat [Pengenal akun pada Claude di Microsoft Foundry](https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling#account-identifiers).
+
+Jika header `User-Agent` mencapai Anthropic, seperti pada panggilan ke Claude API dan ke Microsoft Foundry, Anthropic dapat menggunakannya untuk menghitung penggunaan Managed Agents yang di-host sendiri.
 
 Panggilan model juga dapat membawa label `cma-server`, di badan permintaan sebagai `metadata.user_id`. Label tersebut sama di setiap server, sehingga label itu sendiri tidak mengidentifikasi deployment Anda, pengguna Anda, atau sesi Anda. Ketika sebuah panggilan mencapai Anthropic, Anthropic dapat menggunakan label tersebut untuk menghitung penggunaan Managed Agents yang di-host sendiri, bahkan jika proxy telah menghapus header `User-Agent`.
 
-Apakah sebuah panggilan membawa label tersebut bergantung pada tujuan panggilan:
+Apakah sebuah panggilan membawa `metadata.user_id` bergantung pada tujuan panggilan:
 
-* **Server mengirimkan label pada panggilan berikut:** panggilan ke Claude API, ke Microsoft Foundry, dan ke model gateway yang menerima permintaan yang sama seperti Claude API.
+* **Server mengirimkan `metadata.user_id` pada panggilan berikut:** panggilan ke Claude API, ke Microsoft Foundry, dan ke model gateway yang menerima permintaan yang sama seperti Claude API.
 * **Server tidak pernah mengirimkan `metadata.user_id` pada panggilan berikut:** panggilan ke Amazon Bedrock, ke Claude Models on Google Cloud (Google managed), dan ke model gateway yang menggunakan format permintaan lain.
+
+Jika server mengirimkan field tersebut, Anda dapat mengatur [`inference.metadata.user_id`](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#inference-provider) untuk mengirimkan pengenal yang Anda pilih sebagai pengganti label tersebut.
 
 Jika model gateway atau proxy meneruskan panggilan ke penyedia lain, `metadata.user_id` dapat ikut terkirim bersamanya. Pada panggilan yang membawa `metadata.user_id`, proxy atau gateway milik Anda sendiri harus menerimanya di badan permintaan. Jika proxy atau gateway tersebut menolak field itu, setiap panggilan model akan gagal.
 
 ## Ke mana log, trace, dan metrik dikirim
 
-Server menulis log-nya ke standard error. Ketika Anda menjalankan server di bawah Docker, Kubernetes, atau pengelola layanan, sistem tersebut mengumpulkan log dari standard error.
+Server menulis log-nya ke standard error. Ketika Anda menjalankan server di bawah Docker, Kubernetes, atau pengelola layanan, sistem tersebut mengumpulkan log dari standard error. Jika Anda mengatur `OTEL_LOGS_EXPORTER` ke `otlp`, server juga mengirimkan baris-baris log-nya, yang dapat mengidentifikasi orang, ke collector OpenTelemetry Anda.
 
 Server tidak merekam trace atau metrik apa pun sampai Anda mengaktifkannya dengan variabel lingkungan OpenTelemetry standar. Server mengirimkannya hanya ke tujuan yang ditunjuk oleh variabel tersebut. Endpoint Prometheus juga dapat mengekspos metrik. Lihat [Tempat server mendengarkan](https://platform.claude.com/docs/id/managed-agents/self-hosted-data-and-access#where-the-server-listens).
 
@@ -86,16 +93,32 @@ Server tidak merekam trace atau metrik apa pun sampai Anda mengaktifkannya denga
 
 Pipeline log Anda, collector Anda, dan backend tracing Anda yang menentukan berapa lama log, trace, dan metrik disimpan. Server tidak menyimpan file log dan tidak menyimpan trace atau metrik apa pun.
 
-Server menyimpan semua hal lainnya, seperti agen, sesi, dan riwayat sesi, di database Anda. Jika Anda tidak menyiapkan database, yang merupakan default, server menyimpan data tersebut di memori, dan restart akan menghapusnya. Jika Anda mengonfigurasi pengelola rahasia, server menyimpan rahasia setiap [kredensial vault](https://platform.claude.com/docs/id/managed-agents/vaults) baru di sana sebagai gantinya, bukan di database. Rahasia yang disimpannya sebelumnya tetap berada di database. Server juga menyimpan catatan setiap balasan model, secara default selama 45 hari, bahkan setelah Anda menghapus sesi. Administrator dapat menggunakannya untuk menemukan sesi dan orang-orang di balik sebuah balasan. Catatan tersebut tidak berisi konten percakapan. Catatan tersebut berisi ID dan, dengan single sign-on, pengenal orang-orang, yang dapat berupa alamat email. Mengatur `store.model_request_retention_days` ke `0` menghentikan pencatatan tersebut, dan menghapus catatan tersebut secara permanen dari database Anda, biasanya dalam 2 jam setelah restart terakhir. Cadangan tetap menyimpan salinannya. Tanpa catatan tersebut, server tidak dapat menemukan sesi di balik sebuah balasan. Rilis sebelumnya gagal dimulai dengan pengaturan ini, jadi [tingkatkan setiap server](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade) ke rilis terbaru terlebih dahulu. Kemudian, atur pengaturan tersebut dan [restart server Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file).
+Server menyimpan semua hal lainnya, seperti agen, sesi, dan riwayat sesi, di database Anda. Jika Anda tidak menyiapkan database, yang merupakan default, server menyimpan data tersebut di memori, dan restart akan menghapusnya. Jika Anda mengonfigurasi pengelola rahasia, server menyimpan rahasia setiap [kredensial vault](https://platform.claude.com/docs/id/managed-agents/vaults) baru di sana sebagai gantinya, bukan di database. Rahasia yang disimpannya sebelumnya tetap berada di database.
+
+Jika Anda mengaktifkan [Files API](https://platform.claude.com/docs/id/managed-agents/self-hosted/files), server menyimpan konten setiap file di penyimpanan file Anda, yang berupa bucket atau direktori. Database menyimpan nama, ukuran, dan pemilik file tersebut.
+
+Server juga menyimpan catatan setiap balasan model, secara default selama 45 hari, bahkan setelah Anda menghapus sesi. Administrator dapat menggunakannya untuk menemukan sesi dan orang-orang di balik sebuah balasan. Catatan tersebut tidak berisi konten percakapan. Catatan tersebut berisi ID dan, dengan single sign-on, pengenal orang-orang, yang dapat berupa alamat email.
+
+Mengatur `store.model_request_retention_days` ke `0` menghentikan pencatatan tersebut, dan menghapus catatan tersebut secara permanen dari database Anda, biasanya dalam 2 jam setelah restart terakhir. Cadangan tetap menyimpan salinannya. Tanpa catatan tersebut, server tidak dapat menemukan sesi di balik sebuah balasan. Rilis sebelumnya gagal dimulai dengan pengaturan ini, jadi [tingkatkan setiap server](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade) ke rilis terbaru terlebih dahulu. Kemudian, atur pengaturan tersebut dan [restart server Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file).
 
 Sesi dan riwayatnya tetap tersimpan di database Anda sampai Anda menghapusnya. Server tidak menghapus sesi karena usianya, baik diarsipkan maupun tidak. Menghapus sesi melalui API akan menghapus sesi tersebut beserta riwayatnya dari database Anda, meskipun server tetap menyimpan ID sesi tersebut. Server dapat menolak penghapusan saat sesi sedang berjalan. Penghapusan tersebut tidak menjangkau salinan di tempat lain, seperti cadangan database, log dan trace yang diekspor, atau apa yang ditulis agen ke [memory store](https://platform.claude.com/docs/id/managed-agents/memory). Di Kubernetes, volume `/workspace` milik sesi dapat tetap ada setelah penghapusan, sebagaimana dijelaskan di [Membebaskan volume sesi](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#free-a-sessions-volume).
 
-Apa yang dikirim server ke model, dan apa yang dikembalikan model, tunduk pada perjanjian organisasi Anda dengan penyedia yang melayani model tersebut. Ketentuan retensi data dalam perjanjian tersebut berlaku. Ketika Claude API yang melayani model, perjanjian dan pengaturan retensi data yang dimiliki organisasi Anda dengan Anthropic yang berlaku. Jika organisasi Anda memiliki pengaturan [zero data retention (ZDR)](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope), pengaturan tersebut mencakup panggilan model ini dengan cara yang sama seperti panggilan Messages API lainnya.
+### Ketentuan untuk panggilan model
 
-Halaman API dan retensi data mencantumkan Claude Managed Agents sebagai [tidak tercakup oleh ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#what-zdr-does-not-cover). Hal ini karena, ketika Anthropic yang menjalankan layanan tersebut, Anthropic menyimpan transkrip sesi hingga Anda menghapusnya. Siapa yang menyimpan transkrip tersebut bergantung pada siapa yang menjalankan layanan:
+Untuk apa yang dikirim server ke model dan apa yang dikembalikan model, ketentuan dan pengaturan retensi bergantung pada penyedia inferensi Anda:
 
-* **Anthropic yang menjalankannya:** Anthropic yang menyimpannya. Dengan [sandbox yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes), Anda hanya meng-host sandbox, dan Anthropic yang menjalankan sisanya.
-* **Anda yang menjalankannya, dengan Managed Agents yang di-host sendiri:** Anda sendiri yang menyimpannya.
+* **Claude API:** Perjanjian dan pengaturan retensi data yang dimiliki organisasi Anda dengan Anthropic berlaku. Jika organisasi Anda memiliki pengaturan [legacy zero data retention (Legacy ZDR)](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope), pengaturan tersebut mencakup panggilan Claude API ini dengan cara yang sama seperti panggilan lain ke [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). Untuk retensi standar Anthropic, lihat [kebijakan retensi data komersial](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data).
+* **[Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed) atau Amazon Bedrock:** Perjanjian organisasi Anda dengan penyedia cloud tersebut berlaku, termasuk ketentuan retensi data dalam perjanjian tersebut.
+* **Microsoft Foundry:** Di bawah kedua [opsi hosting](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#hosting-options) Foundry, [ketentuan penggunaan data](https://www.anthropic.com/legal) Anthropic berlaku untuk panggilan ini, dan ketentuan Microsoft juga berlaku untuk penggunaan Foundry oleh Anda. Untuk dokumen, pengaturan retensi, Legacy ZDR, dan kontak, lihat [Penanganan data pada Claude di Microsoft Foundry](https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling).
+* **[Model gateway](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider#model-gateway):** Ketentuannya bergantung pada penyedia yang menerima panggilan tersebut dari gateway Anda. Lihat item penyedia tersebut dalam daftar ini. Untuk penyedia yang tidak tercantum, lihat [API dan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention), yang menyebutkan siapa pemroses data di setiap platform.
+
+Beberapa model memiliki persyaratan retensi datanya sendiri, yang berlaku di mana pun model tersebut ditawarkan. Untuk model-model tersebut dan apa arti persyaratan tersebut bagi Legacy ZDR, lihat bagian [Persyaratan retensi data khusus model](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) dalam panduan retensi data Anthropic.
+
+### Siapa yang menyimpan transkrip sesi
+
+Dengan Managed Agents yang di-host sendiri, Anda sendiri yang menyimpan transkrip setiap sesi (riwayatnya). Panggilan model membawa percakapan ke penyedia inferensi Anda. Untuk apa yang disimpan dari panggilan tersebut, dan kapan Legacy ZDR mencakupnya, lihat bagian [Ketentuan untuk panggilan model](https://platform.claude.com/docs/id/managed-agents/self-hosted-data-and-access#terms-for-model-calls).
+
+Ketika Anthropic yang menjalankan Claude Managed Agents, Anthropic menyimpan transkrip hingga Anda menghapusnya. Hal ini mencakup [sandbox yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes), di mana Anda hanya meng-host sandbox dan Anthropic yang menjalankan sisanya. Legacy ZDR tidak mencakup transkrip ini (lihat [Apa yang tidak dicakup Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#what-zdr-does-not-cover)).
 
 ### Grant dan token akses
 

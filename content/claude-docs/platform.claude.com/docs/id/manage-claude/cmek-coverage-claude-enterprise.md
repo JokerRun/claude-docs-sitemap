@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 8d4086206e625ef12e084046898afccf5206cbc21a2f33712ea391cba8f94853
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 8dc8fc2d569d471f2bd5b8ad68b6c01ea8d1d41ccbd0ac702ca7c0302e1084b7
 ---
 
 ---
@@ -27,6 +27,7 @@ Untuk Claude Platform, lihat [Cakupan CMEK di Claude Platform](https://platform.
 * Claude Science, yang masih dalam versi beta.
 * Versi plugin di [Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api#customer-managed-encryption-keys): nama tampilan, deskripsi, nomor versi, catatan rilis, file, dan daftar komponen setiap versi, seperti skill dan perintahnya.
 * [Transkrip sesi lokal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-local-sessions) Compliance API dari sesi di mesin pengguna. Jika kunci Anda tidak dapat digunakan, endpoint messages mengembalikan [503 Service Unavailable](https://platform.claude.com/docs/id/manage-claude/compliance-errors#local-sessions-temporarily-unavailable) alih-alih konten transkrip. Metadata sesi tetap dicantumkan.
+* [Komentar pada atestasi Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/attestation-retention#data-handling-settings), tetapi tidak termasuk bagian lain dari setiap atestasi.
 * Backup dan snapshot, yang mewarisi kunci tersebut.
 
 ## Dinonaktifkan atau berubah

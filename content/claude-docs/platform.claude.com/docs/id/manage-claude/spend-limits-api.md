@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/spend-limits-api
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: f901f68e073b7730ec51a044650100743916891aa1e5c4aa6737cf73f0601a24
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: e84714b258f80a744140bb27606b0bf8b96e30b4d4d237a7c594740892ff0a05
 ---
 
 ---
@@ -43,7 +43,7 @@ Organisasi Anda harus menggunakan paket Claude Enterprise. Lihat [How am I bille
 * **Paket Enterprise berbasis penggunaan:** Anda tidak perlu menyiapkan [kredit penggunaan](https://support.claude.com/en/articles/12005970).
 * **Paket Enterprise berbasis kursi:** Aktifkan kredit penggunaan di [Pengaturan organisasi claude.ai](https://claude.ai/admin-settings/usage). Tombol pengaturannya berlabel **Turn on usage credits** atau **Enable extra usage**. Untuk langkah-langkahnya, lihat [Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970). Jika Anda tidak dapat mengaktifkan tombol tersebut, mintalah bantuan kepada pemilik utama Anda, pemilik organisasi, atau tim akun Anthropic Anda.
 
-SDK menyediakan endpoint ini di bawah `client.beta.organization.spend_limits` (typescript: `client.beta.organization.spendLimits`; csharp, go: `client.Beta.Organization.SpendLimits`; java: `client.beta().organization().spendLimits()`; php: `$client->beta->organization->spendLimits`), dan CLI `ant` di bawah `ant beta:organization:spend-limits`. Keduanya mengirimkan header `anthropic-version` untuk Anda. Contoh-contoh membaca kunci Admin API dari variabel lingkungan `ANTHROPIC_API_KEY`. SDK dan CLI mengambil halaman berikutnya untuk Anda saat Anda menelusuri hasil, sehingga `limit` menetapkan ukuran halaman, bukan total (lihat [Paginasi](https://platform.claude.com/docs/id/manage-claude/spend-limits-api#pagination)).
+SDK menyediakan endpoint ini di bawah `client.beta.organization.spend_limits` (typescript: `client.beta.organization.spendLimits`; csharp, go: `client.Beta.Organization.SpendLimits`; java: `client.beta().organization().spendLimits()`; php: `$client->beta->organization->spendLimits`; rust: `client.beta().organization().spend_limits()`), dan CLI `ant` di bawah `ant beta:organization:spend-limits`. Keduanya mengirimkan header `anthropic-version` untuk Anda. Contoh-contoh membaca kunci Admin API dari variabel lingkungan `ANTHROPIC_API_KEY`. SDK dan CLI mengambil halaman berikutnya untuk Anda saat Anda menelusuri hasil, sehingga `limit` menetapkan ukuran halaman, bukan total (lihat [Paginasi](https://platform.claude.com/docs/id/manage-claude/spend-limits-api#pagination)).
 
 ## Mulai cepat
 
@@ -176,6 +176,28 @@ Tampilkan daftar batas pengeluaran bulanan efektif dan pengeluaran periode berja
       puts "#{scope.user_id}: #{effective_limit.period_to_date_spend} of #{amount}"
     end
   end
+  ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  let client = anthropic::Client::from_env()?;
+
+  let params = EffectiveListParams::new().limit(20);
+  let mut effective_limits = client
+      .beta()
+      .organization()
+      .spend_limits()
+      .effective()
+      .list(params)
+      .auto_pager();
+
+  while let Some(effective_limit) = effective_limits.try_next().await? {
+      if let BetaSpendSummaryScope::User(scope) = effective_limit.scope {
+          let spend = effective_limit.period_to_date_spend;
+          let amount = effective_limit.amount.as_deref().unwrap_or("unlimited");
+          println!("{}: {spend} of {amount}", scope.user_id);
+      }
+  }
   ```
 </CodeGroup>
 
@@ -379,6 +401,27 @@ Untuk detail parameter lengkap dan skema respons, lihat [Menampilkan daftar bata
     end
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = EffectiveListParams::new().limit(20);
+  let mut effective_limits = client
+      .beta()
+      .organization()
+      .spend_limits()
+      .effective()
+      .list(params)
+      .auto_pager();
+
+  while let Some(effective_limit) = effective_limits.try_next().await? {
+      if let BetaSpendSummaryScope::User(scope) = effective_limit.scope {
+          let spend = effective_limit.period_to_date_spend;
+          let amount = effective_limit.amount.as_deref().unwrap_or("unlimited");
+          println!("{}: {spend} of {amount}", scope.user_id);
+      }
+  }
+  ```
 </CodeGroup>
 
 ```json
@@ -506,6 +549,21 @@ Untuk detail parameter lengkap dan skema respons, lihat [Mengambil batas pengelu
   puts "id: #{spend_limit.id}"
   puts "amount: #{amount}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let spend_limit = client
+      .beta()
+      .organization()
+      .spend_limits()
+      .retrieve("spl_01AbCdEfGhIjKlMnOpQrSt")
+      .await?;
+
+  let amount = spend_limit.amount.as_deref().unwrap_or("none");
+  println!("id: {}", spend_limit.id);
+  println!("amount: {amount}");
+  ```
 </CodeGroup>
 
 ### Menetapkan override per pengguna
@@ -632,6 +690,28 @@ Untuk detail parameter lengkap dan skema respons, lihat [Membuat batas pengeluar
   puts "id: #{spend_limit.id}"
   puts "amount: #{spend_limit.amount}"
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::organization::spend_limits::{
+      SpendLimitSetParams, SpendLimitSetScope,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = SpendLimitSetParams::builder()
+      .scope(SpendLimitSetScope::user("user_01AbCdEfGh"))
+      .amount("75000")
+      .build();
+  let spend_limit = client
+      .beta()
+      .organization()
+      .spend_limits()
+      .set(params)
+      .await?;
+
+  println!("id: {}", spend_limit.id);
+  println!("amount: {:?}", spend_limit.amount);
+  ```
 </CodeGroup>
 
 ```json
@@ -729,6 +809,19 @@ Untuk detail parameter lengkap dan skema respons, lihat [Menghapus batas pengelu
   deleted_spend_limit = client.beta.organization.spend_limits.delete("spl_01RsTuVwXyZaBcDeFgHiJk")
 
   puts "id: #{deleted_spend_limit.id}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let deleted_spend_limit = client
+      .beta()
+      .organization()
+      .spend_limits()
+      .delete("spl_01RsTuVwXyZaBcDeFgHiJk")
+      .await?;
+
+  println!("id: {}", deleted_spend_limit.spend_limit_id);
   ```
 </CodeGroup>
 
@@ -850,6 +943,29 @@ Untuk detail parameter lengkap dan skema respons, lihat [Menampilkan daftar perm
     puts "#{increase_request.id}: #{increase_request.status}"
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::organization::spend_limits::increase_requests::{
+      BetaSpendLimitIncreaseRequestStatus, IncreaseRequestListParams,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = IncreaseRequestListParams::new()
+      .status([BetaSpendLimitIncreaseRequestStatus::Pending])
+      .limit(50);
+  let mut increase_requests = client
+      .beta()
+      .organization()
+      .spend_limits()
+      .increase_requests()
+      .list(params)
+      .auto_pager();
+
+  while let Some(increase_request) = increase_requests.try_next().await? {
+      println!("{}: {}", increase_request.id, increase_request.status);
+  }
+  ```
 </CodeGroup>
 
 Setiap permintaan pending membawa `spend_summary` langsung yang menunjukkan batas pengeluaran efektif pemohon saat ini dan pengeluaran periode berjalan, cukup untuk memutuskan tanpa pencarian terpisah.
@@ -947,6 +1063,21 @@ Untuk detail parameter lengkap dan skema respons, lihat [Mengambil permintaan ke
 
   puts "id: #{increase_request.id}"
   puts "status: #{increase_request.status}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let increase_request = client
+      .beta()
+      .organization()
+      .spend_limits()
+      .increase_requests()
+      .retrieve("slir_01AbCdEfGhIjKlMnOpQrSt")
+      .await?;
+
+  println!("id: {}", increase_request.id);
+  println!("status: {}", increase_request.status);
   ```
 </CodeGroup>
 
@@ -1072,6 +1203,26 @@ Untuk detail parameter lengkap dan skema respons, lihat [Menyetujui permintaan k
   puts "id: #{increase_request.id}"
   puts "status: #{increase_request.status}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = IncreaseRequestApproveParams::builder()
+      .spend_limit_increase_request_id("slir_01AbCdEfGhIjKlMnOpQrSt")
+      .amount("75000")
+      .suppress_notification(true)
+      .build();
+  let increase_request = client
+      .beta()
+      .organization()
+      .spend_limits()
+      .increase_requests()
+      .approve(params)
+      .await?;
+
+  println!("id: {}", increase_request.id);
+  println!("status: {}", increase_request.status);
+  ```
 </CodeGroup>
 
 ### Menolak permintaan kenaikan
@@ -1189,6 +1340,23 @@ Untuk detail parameter lengkap dan skema respons, lihat [Menolak permintaan kena
 
   puts "id: #{increase_request.id}"
   puts "status: #{increase_request.status}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params =
+      IncreaseRequestDenyParams::new("slir_01AbCdEfGhIjKlMnOpQrSt").suppress_notification(true);
+  let increase_request = client
+      .beta()
+      .organization()
+      .spend_limits()
+      .increase_requests()
+      .deny(params)
+      .await?;
+
+  println!("id: {}", increase_request.id);
+  println!("status: {}", increase_request.status);
   ```
 </CodeGroup>
 
@@ -1318,6 +1486,29 @@ Jalankan job terjadwal yang mengambil permintaan pending, menerapkan kebijakan p
        puts "#{increase_request.id}: #{increase_request.status}"
      end
      ```
+
+     ```rust Rust
+     use anthropic::types::beta::organization::spend_limits::increase_requests::{
+         BetaSpendLimitIncreaseRequestStatus, IncreaseRequestListParams,
+     };
+
+     let client = anthropic::Client::from_env()?;
+
+     let params = IncreaseRequestListParams::new()
+         .status([BetaSpendLimitIncreaseRequestStatus::Pending])
+         .limit(100);
+     let mut increase_requests = client
+         .beta()
+         .organization()
+         .spend_limits()
+         .increase_requests()
+         .list(params)
+         .auto_pager();
+
+     while let Some(increase_request) = increase_requests.try_next().await? {
+         println!("{}: {}", increase_request.id, increase_request.status);
+     }
+     ```
    </CodeGroup>
 
    Setiap permintaan membawa `actor.user_id` pemohon dan `spend_summary` langsung dengan `amount` efektif mereka saat ini dan `period_to_date_spend`, cukup untuk memutuskan tanpa pencarian terpisah.
@@ -1441,6 +1632,26 @@ Jalankan job terjadwal yang mengambil permintaan pending, menerapkan kebijakan p
 
      puts "id: #{increase_request.id}"
      puts "status: #{increase_request.status}"
+     ```
+
+     ```rust Rust
+     let client = anthropic::Client::from_env()?;
+
+     let params = IncreaseRequestApproveParams::builder()
+         .spend_limit_increase_request_id("slir_01AbCdEfGhIjKlMnOpQrSt")
+         .amount("75000")
+         .suppress_notification(true)
+         .build();
+     let increase_request = client
+         .beta()
+         .organization()
+         .spend_limits()
+         .increase_requests()
+         .approve(params)
+         .await?;
+
+     println!("id: {}", increase_request.id);
+     println!("status: {}", increase_request.status);
      ```
    </CodeGroup>
 
@@ -1615,6 +1826,38 @@ Temukan anggota yang mendekati batas mereka sehingga Anda dapat menaikkannya seb
        end
      end
      ```
+
+     ```rust Rust
+     use anthropic::{
+         Timestamp,
+         types::beta::organization::analytics::{
+             BetaAnalyticsActor, BetaAnalyticsActorType,
+             cost::{BetaAnalyticsCostGroupBy, CostListParams},
+         },
+     };
+
+     let client = anthropic::Client::from_env()?;
+
+     let params = CostListParams::builder()
+         .starting_at(Timestamp::try_from("2026-06-01T00:00:00Z")?)
+         .actor_types([BetaAnalyticsActorType::UserActor])
+         .group_by([BetaAnalyticsCostGroupBy::Actor])
+         .limit(1000)
+         .build();
+     let mut cost_rows = client
+         .beta()
+         .organization()
+         .analytics()
+         .cost()
+         .list(params)
+         .auto_pager();
+
+     while let Some(cost_row) = cost_rows.try_next().await? {
+         if let Some(BetaAnalyticsActor::User(actor)) = cost_row.group.actor {
+             println!("{}: {}", actor.user_id, cost_row.cost.amount);
+         }
+     }
+     ```
    </CodeGroup>
 
    Setiap baris berisi `group.actor.user_id`, `group.actor.email_address`, dan `cost.amount` (pengeluaran anggota dalam satuan minor dari `cost.currency` baris tersebut, seperti sen).
@@ -1763,6 +2006,29 @@ Temukan anggota yang mendekati batas mereka sehingga Anda dapat menaikkannya seb
          puts "#{scope.user_id}: #{effective_limit.period_to_date_spend} of #{amount}"
        end
      end
+     ```
+
+     ```rust Rust
+     let client = anthropic::Client::from_env()?;
+
+     let params = EffectiveListParams::new()
+         .user_ids(["user_01AbCdEfGh", "user_01JkLmNoPq"])
+         .limit(100);
+     let mut effective_limits = client
+         .beta()
+         .organization()
+         .spend_limits()
+         .effective()
+         .list(params)
+         .auto_pager();
+
+     while let Some(effective_limit) = effective_limits.try_next().await? {
+         if let BetaSpendSummaryScope::User(scope) = effective_limit.scope {
+             let spend = effective_limit.period_to_date_spend;
+             let amount = effective_limit.amount.as_deref().unwrap_or("unlimited");
+             println!("{}: {spend} of {amount}", scope.user_id);
+         }
+     }
      ```
    </CodeGroup>
 
@@ -1961,6 +2227,43 @@ Munculkan anggota yang pengeluarannya melonjak dari minggu ke minggu.
        end
      end
      ```
+
+     ```rust Rust
+     use anthropic::{
+         Timestamp,
+         types::beta::organization::analytics::{
+             BetaAnalyticsActor, BetaAnalyticsActorType, BetaAnalyticsTimeBucketWidth,
+             cost::{BetaAnalyticsCostGroupBy, CostListParams},
+         },
+     };
+
+     let client = anthropic::Client::from_env()?;
+
+     let params = CostListParams::builder()
+         .starting_at(Timestamp::try_from("2026-06-09T00:00:00Z")?)
+         .ending_at(Timestamp::try_from("2026-06-23T00:00:00Z")?)
+         .time_bucket_width(BetaAnalyticsTimeBucketWidth::Day)
+         .actor_types([BetaAnalyticsActorType::UserActor])
+         .group_by([BetaAnalyticsCostGroupBy::Actor])
+         .limit(1000)
+         .build();
+     let mut cost_rows = client
+         .beta()
+         .organization()
+         .analytics()
+         .cost()
+         .list(params)
+         .auto_pager();
+
+     while let Some(cost_row) = cost_rows.try_next().await? {
+         if let Some(BetaAnalyticsActor::User(actor)) = cost_row.group.actor {
+             println!(
+                 "{} {}: {}",
+                 actor.user_id, cost_row.starting_at, cost_row.cost.amount
+             );
+         }
+     }
+     ```
    </CodeGroup>
 
    Dengan `time_bucket_width` ditetapkan, setiap anggota memiliki satu baris untuk setiap hari yang memiliki penggunaan. Telusuri setiap halaman untuk mengumpulkan seluruh rangkaian data setiap anggota.
@@ -2119,6 +2422,33 @@ Berikan ruang bagi penanggap insiden untuk bekerja selama insiden masih terbuka:
        end
      end
      ```
+
+     ```rust Rust
+     use anthropic::types::beta::organization::spend_limits::{
+         BetaSpendLimitPeriod, BetaSpendSummaryScope, effective::EffectiveListParams,
+     };
+
+     let client = anthropic::Client::from_env()?;
+
+     let params = EffectiveListParams::new()
+         .user_ids(["user_01AbCdEfGh"])
+         .period([BetaSpendLimitPeriod::Monthly]);
+     let mut effective_limits = client
+         .beta()
+         .organization()
+         .spend_limits()
+         .effective()
+         .list(params)
+         .auto_pager();
+
+     while let Some(effective_limit) = effective_limits.try_next().await? {
+         if let BetaSpendSummaryScope::User(scope) = effective_limit.scope {
+             let spend = effective_limit.period_to_date_spend;
+             let amount = effective_limit.amount.as_deref().unwrap_or("unlimited");
+             println!("{}: {spend} of {amount}", scope.user_id);
+         }
+     }
+     ```
    </CodeGroup>
 
 2. Naikkan batas:
@@ -2252,6 +2582,29 @@ Berikan ruang bagi penanggap insiden untuk bekerja selama insiden masih terbuka:
      puts "id: #{spend_limit.id}"
      puts "amount: #{spend_limit.amount}"
      ```
+
+     ```rust Rust
+     use anthropic::types::beta::organization::spend_limits::{
+         BetaSpendLimitPeriod, SpendLimitSetParams, SpendLimitSetScope,
+     };
+
+     let client = anthropic::Client::from_env()?;
+
+     let params = SpendLimitSetParams::builder()
+         .scope(SpendLimitSetScope::user("user_01AbCdEfGh"))
+         .amount("500000")
+         .period(BetaSpendLimitPeriod::Monthly)
+         .build();
+     let spend_limit = client
+         .beta()
+         .organization()
+         .spend_limits()
+         .set(params)
+         .await?;
+
+     println!("id: {}", spend_limit.id);
+     println!("amount: {:?}", spend_limit.amount);
+     ```
    </CodeGroup>
 
 3. Jika penanggap memerlukan akses yang lebih luas selama insiden, sediakan terlebih dahulu grup incident-responders yang [peran kustomnya](https://platform.claude.com/docs/id/manage-claude/user-management#custom-roles) memberikan akses tersebut, dan tambahkan anggota selama durasi insiden:
@@ -2365,6 +2718,25 @@ Berikan ruang bagi penanggap insiden untuk bekerja selama insiden masih terbuka:
 
      puts "user_id: #{member.user_id}"
      puts "rbac_group_id: #{member.rbac_group_id}"
+     ```
+
+     ```rust Rust
+     let client = anthropic::Client::from_env()?;
+
+     let params = MemberAddParams::builder()
+         .rbac_group_id("rbac_group_01UvWxYzAbCdEfGhIjKlMn")
+         .user_id("user_01AbCdEfGh")
+         .build();
+     let member = client
+         .beta()
+         .organization()
+         .rbac_groups()
+         .members()
+         .add(params)
+         .await?;
+
+     println!("user_id: {}", member.user_id);
+     println!("rbac_group_id: {}", member.rbac_group_id);
      ```
    </CodeGroup>
 

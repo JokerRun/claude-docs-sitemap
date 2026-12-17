@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: c170d6360e92b96164e7d21623a3ddde67ffed20fad27e8c0cdaa60d4fcc926f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 56818eda2f07331ce133a2fff1d727ade841fd661c78fe0e6a497b89305c7c1a
 ---
 
 ---
@@ -250,13 +250,28 @@ Tindakan mengikuti konvensi AWS `VerbNoun` dan menggunakan disiplin kata kerja s
 | ----- | ----- |
 | `ListComplianceActivities` | `GET /v1/compliance/activities` |
 
-<Note>
-  `ListComplianceActivities` mengotorisasi pembacaan [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) dari [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api), yaitu log audit seluruh organisasi yang mencakup event transparansi akses. Rute ini mengembalikan error hingga Compliance API [diaktifkan untuk organisasi Anda](https://platform.claude.com/docs/id/manage-claude/compliance-api-access); pengaktifan dilakukan atas permintaan melalui tim akun Anthropic Anda. Wildcard `List*` pada kebijakan `AnthropicReadOnlyAccess`, `AnthropicInferenceAccess`, dan `AnthropicLimitedAccess` mencakup tindakan ini.
-</Note>
+`ListComplianceActivities` mengotorisasi pembacaan [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) dari [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api). Feed ini adalah log audit seluruh organisasi yang mencakup event transparansi akses. Rute ini mengembalikan error hingga Anda [menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access) untuk organisasi Anda.
 
-<Note>
-  `ListComplianceActivities` bercakupan akun, seperti `ListWorkspaces`. Menentukan ARN workspace pada tindakan ini tidak berpengaruh; gunakan `Resource: "*"`.
-</Note>
+Tindakan ini bercakupan akun, jadi gunakan `Resource: "*"`. ARN workspace tidak berpengaruh. Kebijakan terkelola dengan [wildcard `List*`](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#what-the-read-wildcards-grant) mencakup tindakan ini.
+
+#### Safety Cases
+
+Tindakan-tindakan ini mengotorisasi [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api?cloud=aws#get-access), yang digunakan tim Anda untuk meninjau pesan yang ditandai oleh pemantauan keselamatan otomatis:
+
+| Tindakan | Rute yang diotorisasi |
+| ----- | ----- |
+| `RevealAccountComplianceReviewCases` | `GET /v1/compliance/review/cases`<br />`GET /v1/compliance/review/cases/{id}` |
+| `RevealAccountComplianceReviewNotices` | `GET /v1/compliance/review/notices` |
+| `RevealAccountComplianceReviewItem` | `GET /v1/compliance/review/items/{id}` |
+| `RespondToAccountComplianceReviewCase` | `POST /v1/compliance/review/cases/{id}/respond` |
+
+Saat Anda memberikan tindakan-tindakan ini, pertimbangkan hal berikut:
+
+* **Konten pesan:** Hanya `RevealAccountComplianceReviewItem` yang mengotorisasi pembacaan prompt dan respons dari pesan yang ditandai.
+* **Respons:** `RespondToAccountComplianceReviewCase` mengotorisasi pemberian respons terhadap sebuah Safety Case, yang akan menutupnya.
+* **Cakupan:** Tindakan-tindakan ini bercakupan akun, jadi gunakan `Resource: "*"`. Anda tidak dapat membatasinya ke Safety Cases dari satu workspace atau region. Berikan hanya kepada principal yang Anda percayai dengan semua Safety Cases dan pesan yang ditandai di organisasi Anda.
+* **Wildcard:** `Get*` dan `List*` tidak cocok dengan tindakan-tindakan ini dalam pernyataan `Allow` maupun `Deny`.
+* **Kebijakan terkelola:** Hanya `AnthropicFullAccess` yang mencakup tindakan-tindakan ini.
 
 ### Tujuan telemetri
 
@@ -369,6 +384,11 @@ CloudTrail mengklasifikasikan setiap tindakan sebagai Data event (operasi data-p
 | `POST` | `/v1/organizations/telemetry_destinations/{id}/workspaces/{workspace_id}` | `AddTelemetryDestinationWorkspace` | Management |
 | `DELETE` | `/v1/organizations/telemetry_destinations/{id}/workspaces/{workspace_id}` | `RemoveTelemetryDestinationWorkspace` | Management |
 | `GET` | `/v1/compliance/activities` | `ListComplianceActivities` | Management |
+| `GET` | `/v1/compliance/review/cases` | `RevealAccountComplianceReviewCases` | Management |
+| `GET` | `/v1/compliance/review/cases/{id}` | `RevealAccountComplianceReviewCases` | Management |
+| `POST` | `/v1/compliance/review/cases/{id}/respond` | `RespondToAccountComplianceReviewCase` | Management |
+| `GET` | `/v1/compliance/review/notices` | `RevealAccountComplianceReviewNotices` | Management |
+| `GET` | `/v1/compliance/review/items/{id}` | `RevealAccountComplianceReviewItem` | Management |
 | `POST` | `/v1/agents` | `CreateAgent` | Data |
 | `GET` | `/v1/agents` | `ListAgents` | Data |
 | `GET` | `/v1/agents/{id}` | `GetAgent` | Data |
@@ -461,24 +481,56 @@ AWS menyediakan lima kebijakan terkelola untuk Claude Platform on AWS. Semua keb
 | `AnthropicFullAccess` | `aws-external-anthropic:*` |
 | `AnthropicReadOnlyAccess` | `Get*`, `List*`, `CallWithBearerToken` |
 | `AnthropicInferenceAccess` | `Get*`, `List*`, `CreateInference`, `CreateBatchInference`, `CancelBatchInference`, `DeleteBatchInference`, `CountTokens`, `CallWithBearerToken` |
-| `AnthropicLimitedAccess` | Semua tindakan `AnthropicInferenceAccess`, ditambah semua tindakan Claude Managed Agents (agen, sesi, environment, vault, memory store, webhook, dan pekerjaan environment self-hosted) |
+| `AnthropicLimitedAccess` | Semua tindakan `AnthropicInferenceAccess`, ditambah semua tindakan Claude Managed Agents (agen, sesi, environment, vault, memory store, webhook, dan pekerjaan environment self-hosted) dan [`AssumeConsole` bersyarat](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#policies-for-the-claude-console) |
 | `AnthropicSelfHostedEnvironmentAccess` | `GetEnvironment`, `ProcessEnvironmentWork`, `GetSession`, `UpdateSession`, `GetSkill`, `CallWithBearerToken` |
 
-`AnthropicInferenceAccess` adalah kebijakan terkelola paling sempit yang cukup untuk menjalankan inferensi. Kebijakan ini mencakup inferensi sinkron maupun batch dan, melalui wildcard `Get*` dan `List*`, memberikan akses baca ke setiap sumber daya API dalam namespace, termasuk sumber daya Claude Managed Agents (CMA) (agen, sesi, environment, vault, memory store, dan webhook). Ini mencakup pengunduhan konten file melalui `GetFile` (lihat catatan [File](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#files)), pengunduhan konten skill melalui `GetSkill` (lihat catatan [Skill](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#skills)), dan isi memori melalui `GetMemoryStore`. Rahasia kredensial vault dan rahasia penandatanganan webhook tidak diekspos: field tersebut bersifat hanya-tulis dan tidak pernah dikembalikan oleh `GetVault` atau `GetWebhook` (lihat [Autentikasi dengan vault](https://platform.claude.com/docs/id/managed-agents/vaults)). `AnthropicInferenceAccess` tidak memberikan pembuatan atau penghapusan file, manajemen skill, manajemen profil pengguna, mutasi workspace, manajemen kunci enkripsi, manajemen tujuan telemetri, atau tindakan tulis Claude Managed Agents apa pun (pembuatan, pembaruan, pengarsipan, penghapusan, pemrosesan, atau rotasi). Untuk mengecualikan pembacaan CMA, ganti `AnthropicInferenceAccess` dengan kebijakan kustom yang hanya menyebutkan tindakan non-CMA spesifik yang Anda perlukan.
+### Apa yang diberikan oleh wildcard baca
 
-<Note>
-  `AnthropicReadOnlyAccess`, `AnthropicInferenceAccess`, dan `AnthropicLimitedAccess` semuanya membawa wildcard `Get*` dan `List*`, yang memberikan akses baca ke semua konten di workspace: byte file, konten skill, hasil batch, riwayat percakapan sesi, dan isi memori. Wildcard tersebut juga memberikan `GetKey` dan `ListKeys`, yang membaca konfigurasi kunci enkripsi terdaftar milik organisasi (ARN kunci dan metadata, tidak pernah material kunci). Wildcard tersebut juga memberikan `GetUserProfile` dan `ListUserProfiles` yang bercakupan akun, yang membaca profil pengguna. Wildcard `List*` juga memberikan `ListComplianceActivities`, yang membaca [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) kepatuhan organisasi setelah Compliance API diaktifkan untuk organisasi (lihat [Kepatuhan](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#compliance)). Wildcard ini juga memberikan `ListAccountUsage` dan `ListAccountCost`, yang membaca data penggunaan dan biaya organisasi (lihat [Penggunaan dan biaya](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#usage-and-cost)). Wildcard tersebut juga memberikan `GetAccountTelemetryDestination`, `ListAccountTelemetryDestinations`, dan `ListAccountTelemetryDestinationWorkspaces`, yang membaca tujuan telemetri organisasi tetapi tidak pernah nilai header-nya. Rahasia kredensial vault dan rahasia penandatanganan webhook tidak diekspos; field tersebut bersifat hanya-tulis dan tidak pernah dikembalikan oleh `GetVault` atau `GetWebhook`. Jika principal Anda tidak boleh membaca konten yang sudah ada, gunakan kebijakan kustom yang hanya menyebutkan tindakan yang Anda perlukan.
-</Note>
+`AnthropicReadOnlyAccess`, `AnthropicInferenceAccess`, dan `AnthropicLimitedAccess` mencakup wildcard `Get*` dan `List*`. Principal dengan salah satu kebijakan ini dapat membaca setiap sumber daya API kecuali yang berada di bawah [Safety Cases](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#safety-cases). Untuk membatasi apa yang dapat dibaca principal, ganti kebijakan terkelola dengan kebijakan kustom yang hanya menyebutkan tindakan yang diperlukannya.
 
-`AnthropicLimitedAccess` mencakup semua tindakan Claude Managed Agents selain tindakan inferensi.
+Wildcard tersebut memberikan akses baca ke semua konten di setiap workspace:
+
+* [Konten file](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#files)
+* [Konten skill](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#skills)
+* [Hasil batch](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#batch-processing)
+* [Riwayat percakapan sesi](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#sessions)
+* [Isi memory store](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#memory-stores)
+
+Wildcard tersebut juga memberikan akses baca ke pengaturan dan catatan, termasuk yang berikut:
+
+| Sumber daya | Yang dapat dibaca principal |
+| ----- | ----- |
+| [Agen](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#agents) dan [environment](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#environments) | Setiap agen dan environment |
+| [Vault](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#vaults) dan [webhook](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#webhooks) | Setiap vault dan webhook, tetapi tidak pernah rahasia kredensial atau rahasia penandatanganan |
+| [Profil pengguna](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#user-profiles) | Setiap profil pengguna di akun |
+| [Kunci enkripsi](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#encryption-keys) | ARN kunci terdaftar dan metadata, tetapi tidak pernah material kunci |
+| [Kepatuhan](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#compliance) | Activity Feed organisasi, jika Compliance API aktif |
+| [Tujuan telemetri](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#telemetry-destinations) | Tujuan telemetri organisasi, tetapi tidak pernah nilai header-nya |
+| [Penggunaan dan biaya](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#usage-and-cost) | Data penggunaan dan biaya organisasi |
+
+### Kebijakan untuk inferensi
+
+`AnthropicInferenceAccess` adalah kebijakan terkelola paling sempit yang cukup untuk menjalankan inferensi. Kebijakan ini mencakup inferensi sinkron maupun batch, dan mencakup [wildcard baca](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#what-the-read-wildcards-grant). Kebijakan ini tidak memberikan hal-hal berikut:
+
+* Pembuatan atau penghapusan file
+* Manajemen skill
+* Manajemen profil pengguna
+* Mutasi workspace
+* Manajemen kunci enkripsi
+* Manajemen tujuan telemetri
+* Tindakan tulis Claude Managed Agents apa pun (pembuatan, pembaruan, pengarsipan, penghapusan, pemrosesan, atau rotasi)
+
+Untuk menjalankan inferensi sekaligus menggunakan setiap tindakan Claude Managed Agents, lampirkan `AnthropicLimitedAccess`.
+
+Untuk mencegah semua panggilan model, tolak `CreateInference` dan `CreateBatchInference`. Keduanya adalah tindakan terpisah, sehingga menolak salah satunya tidak memblokir yang lain.
+
+### Kebijakan untuk sandbox self-hosted
 
 `AnthropicSelfHostedEnvironmentAccess` adalah kebijakan terkelola paling sempit yang cukup untuk menjalankan worker [sandbox self-hosted](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes). Lampirkan ke principal yang digunakan worker environment Anda untuk autentikasi.
 
-Untuk membuka Claude Console, principal memerlukan `AssumeConsole` (lihat [Akses konsol](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#console-access)). `AnthropicFullAccess` mengizinkannya melalui `aws-external-anthropic:*`. `AnthropicLimitedAccess` mengizinkannya hanya dengan suatu kondisi (lihat [AnthropicLimitedAccess di AWS Managed Policy Reference](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AnthropicLimitedAccess.html)). Kebijakan kustom juga dapat memberikan `aws-external-anthropic:AssumeConsole`.
+### Kebijakan untuk Claude Console
 
-<Note>
-  `CreateInference` dan `CreateBatchInference` adalah tindakan terpisah. Menolak salah satunya tidak memblokir yang lain. Jika Anda bermaksud mencegah semua pemanggilan model, tolak keduanya.
-</Note>
+Untuk membuka Claude Console, principal memerlukan `AssumeConsole` (lihat [Akses konsol](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#console-access)). `AnthropicFullAccess` mengizinkannya melalui `aws-external-anthropic:*`. `AnthropicLimitedAccess` mengizinkannya hanya dengan suatu kondisi (lihat [AnthropicLimitedAccess di AWS Managed Policy Reference](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AnthropicLimitedAccess.html)). Kebijakan kustom juga dapat memberikan `aws-external-anthropic:AssumeConsole`.
 
 ## Contoh kebijakan
 

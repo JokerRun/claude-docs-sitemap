@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/cmek-data-retention
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 0cb9a67f2936a93817f1ccff26c015ddd501962b15f50c56f9090f3e6383f35d
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: e22398bd0542934e77a935a9c739b80b28a056059556e53e1e15a233256bd77e
 ---
 
 ---
@@ -23,9 +23,13 @@ After you attach a key, you can’t turn off data retention for that workspace. 
 
 ## In a Legacy ZDR organization
 
-A Legacy ZDR organization on Claude Platform can use CMEK. You switch one workspace to **Standard data retention**, accept the data retention terms, and attach your key to it. The workspace you switch can’t be the default workspace, whose retention follows the organization’s. Your other workspaces keep Legacy ZDR.
+A Legacy ZDR organization on Claude Platform can use CMEK in a workspace that you switch to **Standard data retention**. Your other workspaces keep Legacy ZDR.
 
-[Choose your setup page](https://platform.claude.com/docs/en/manage-claude/cmek#set-it-up) and follow its attach step.
+<Warning>
+  If you attach a key to the default workspace, you can’t turn off retention there, even for [requests from people who didn’t choose a workspace](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#retention-in-the-default-workspace).
+</Warning>
+
+To start, [choose your setup page](https://platform.claude.com/docs/en/manage-claude/cmek#set-it-up). In its attach step, you switch the workspace, attach your key, and accept the data retention terms.
 
 ## Limited preservation outside your key
 

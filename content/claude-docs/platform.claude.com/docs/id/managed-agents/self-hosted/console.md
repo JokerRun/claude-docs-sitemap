@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/console
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 528865c20a73b063c64799b3561d124f740da8bb95125d2bea7d9d7e417751d8
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: ae5e037943d2f2878c7d0acbee3bda332c1e57f500aea9d97a14c9f34bfa6b77
 ---
 
 ---
@@ -73,7 +73,7 @@ Untuk membuka sesi lain, seperti sesi yang dimulai oleh aplikasi melalui API, pi
 
 Peran Anda menentukan apa yang ditampilkan konsol, sama seperti di API:
 
-* **Administrator** melihat dan mengubah semua hal di server.
+* **Administrator** melihat semua hal di server.
 * **Orang dengan peran `developer` atau `user`** melihat setiap environment. Dari agen, sesi, vault, memory store, dan skill, mereka hanya melihat apa yang mereka buat dengan akun masuk mereka sendiri.
 
 Agen atau sesi yang dibuat dengan kunci API server, seperti yang ada di quickstart, hanya terlihat oleh administrator. Untuk tabel lengkapnya, lihat [Apa yang dapat dilakukan setiap peran](https://platform.claude.com/docs/id/managed-agents/self-hosted/configure#what-each-role-can-do).

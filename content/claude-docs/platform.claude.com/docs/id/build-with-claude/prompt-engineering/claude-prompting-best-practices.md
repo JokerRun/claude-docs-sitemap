@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: ca50c2f3bb07c9290c2872c5ccb152aa3c894daaa611b892a9843d1301181f1a
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 5d41ffe24c449babedc15525cfe46d02d0540b943d8a5faf3178b4ac963e8b32
 ---
 
 ---
@@ -241,6 +241,17 @@ Menetapkan peran dalam “system prompt” (prompt sistem) memfokuskan perilaku 
   )
 
   puts message.content
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("How do I sort a list of dictionaries by key?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .system("You are a helpful coding assistant specializing in Python.");
+  let message = client.messages().create(params).await?;
+
+  println!("{:#?}", message.content);
   ```
 </CodeGroup>
 
@@ -720,6 +731,16 @@ Permintaan berikut menggunakan anggaran manual, yaitu bentuk yang perlu ditingga
     messages: [{ role: "user", content: "..." }]
   )
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Sebelumnya: extended thinking (pemikiran diperpanjang) dengan anggaran manual
+  let question = MessageParam::user("...");
+  let params = MessageCreateParams::new(Model::ClaudeOpus4_6, [question], 16_000)
+      .thinking(ThinkingConfigEnabled::new(10_000)); // budget_tokens
+  client.messages().create(params).await?;
+  ```
 </CodeGroup>
 
 Permintaan berikut menggunakan pemikiran adaptif. Permintaan ini berbeda dari permintaan pertama pada tiga bidang:
@@ -864,6 +885,17 @@ Kedua permintaan menetapkan `max_tokens` ke `16000`.
     output_config: { effort: "high" },
     messages: [{ role: "user", content: "..." }]
   )
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Sesudah: pemikiran adaptif dengan effort
+  let question = MessageParam::user("...");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+      .thinking(ThinkingConfigAdaptive::new())
+      .output_config(OutputConfig::new().effort(EffortLevel::High));
+  client.messages().create(params).await?;
   ```
 </CodeGroup>
 

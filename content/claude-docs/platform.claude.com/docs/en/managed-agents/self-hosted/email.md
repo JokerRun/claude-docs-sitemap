@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/email
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 3fa3ab66c1ca59520418b4e54f3a06485e1df77252b13977bf720bb369e48927
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: a070416606543749b940a397d6beea60c6633f9e32a739367a9cd325d828cb92
 ---
 
 ---
@@ -57,7 +57,7 @@ description: Connect your self-hosted Claude Managed Agents server to an SMTP se
        IFS= read -rs SMTP_PASSWORD
        ```
 
-       Then, add it to the `cma-server-keys` Secret with this command, which keeps the Secret’s other keys. If `server.secretName` is set, use that name instead. If your values file has `earlierNames: true`, find the names to use on this page in [Kubernetes: the names of your objects](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#object-names).
+       Then, add it to the `cma-server-keys` Secret with this command, which keeps the Secret’s other keys. If `server.secretName` is set, use that name instead. If your values file has `earlierNames: true`, find the names to use on this page in [Earlier object and command names](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#object-names).
 
        ```bash
        [ -n "$SMTP_PASSWORD" ] && printf '{"data":{"CMA_MAIL__PASSWORD":"%s"}}' "$(printf %s "$SMTP_PASSWORD" | base64 | tr -d '\n')" \

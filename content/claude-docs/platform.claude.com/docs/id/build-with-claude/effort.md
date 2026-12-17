@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/effort
-fetched_at: 2026-12-13T02:16:31.977630Z
-sha256: 4ded456c5f885c7b309396e24352938cc05231617054c757a9b6d13ab025b164
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 581c18777988b89a85cefb4bef5f32bc820ed16f02bb73a2872418330143234a
 ---
 
 ---
@@ -242,6 +242,18 @@ Atur `output_config.effort` pada permintaan. Contoh berikut menjalankan satu per
       puts block.text
     end
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user(
+      "Analyze the trade-offs between microservices and monolithic architectures",
+  );
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .output_config(OutputConfig::new().effort(EffortLevel::Medium));
+  let response = client.messages().create(params).await?;
+  println!("{}", response.text());
   ```
 </CodeGroup>
 

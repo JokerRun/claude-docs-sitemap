@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: fe27ad8e347db2525c7f9d2f24e5f391cc64e7397efcdfe1aca2eb16e85e777e
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 2f94144cd8655e17e13e8aaaecde94c1317abafb9a2aba16a961b91f09753975
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Cara tim Anda menerima, menyelidiki, dan menanggapi Safety Cases ya
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan Internal use only, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms), dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 Pemantauan keselamatan otomatis memeriksa prompt dan respons Anda untuk mencari tanda-tanda penyalahgunaan serius, seperti upaya mengembangkan kemampuan siber ofensif atau biologis. Enterprise Frontier Safeguards mengharuskan [Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) dinonaktifkan. Saat fitur tersebut nonaktif, potensi pelanggaran Kebijakan Penggunaan Anthropic yang ditemukan pemantauan keselamatan otomatis dapat menjadi Safety Case untuk ditinjau oleh tim Anda sendiri. Anthropic memperkirakan Safety Cases akan jarang terjadi bagi sebagian besar organisasi.
@@ -29,11 +29,14 @@ Pemantauan keselamatan otomatis memeriksa prompt dan respons Anda untuk mencari 
 
 Safety Cases dapat sampai kepada Anda dengan dua cara: sebagai file di penyimpanan Anda sendiri dan melalui API.
 
-Di Claude Platform, biarkan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) tetap aktif. Permintaan yang Anda kirim saat API tersebut nonaktif tidak memiliki transkrip baik di [bucket kasus](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary) Anda maupun melalui API Safety Cases. Tanpa bucket kasus, Anda juga tidak mendapatkan Safety Cases selama API tersebut nonaktif.
+Di [platform yang memiliki API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#feature-availability), biarkan Compliance API tetap aktif, bahkan jika Anda hanya menggunakan file (lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api)). Dampak menonaktifkannya meliputi hal-hal berikut:
+
+* **Safety Cases:** Saat Compliance API nonaktif, Anda tidak mendapatkan Safety Cases untuk workspace yang tidak memiliki [bucket kasus](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary).
+* **Transkrip:** Di Claude Platform, permintaan yang Anda kirim saat Compliance API nonaktif tidak memiliki [transkrip](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-case-files#transcript) baik di bucket kasus Anda maupun melalui API Safety Cases.
 
 ### Di penyimpanan Anda sendiri
 
-Anthropic menulis Safety Cases dan transkrip yang dapat dibaca ke [bucket di akun cloud Anda sendiri](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-owned-storage#what-is-stored). Untuk memilih salah satunya:
+Anthropic menulis Safety Cases dan transkrip yang dapat dibaca ke [bucket di akun cloud Anda sendiri](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-owned-storage#what-is-stored), yang disebut bucket kasus. Untuk memilih salah satunya:
 
 1. Baca [Transkrip dan Safety Cases di bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#case-and-transcript-bucket) sebelum Anda memilih bucket. Tidak setiap bucket Amazon S3 dapat menerima Safety Cases.
 2. Untuk setiap workspace, pilih bucket tersebut di bawah **Safety Case and Transcript storage** di Claude Console.
@@ -47,12 +50,15 @@ Ada dua batasan yang berlaku:
 
 ### Melalui API
 
-[API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api) menyajikan Safety Cases yang sama melalui HTTP. API ini memungkinkan Anda membaca dan menanggapi Safety Cases. API ini hanya tersedia di Claude Platform. API ini sedang dalam beta.
+[API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api) menyajikan Safety Cases yang sama melalui HTTP, sehingga Anda dapat membaca dan menanggapinya. API ini sedang dalam beta dan tersedia di [platform tertentu](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#feature-availability).
 
-Apakah Anda juga memerlukan bucket kasus bergantung pada platform Anda:
+### Safety Cases mana yang Anda dapatkan
 
-* **Claude Platform:** Anda juga dapat memilih bucket kasus untuk setiap workspace di bawah **Safety Case and Transcript storage**. Tanpa bucket tersebut, Anda tidak mendapatkan Safety Cases untuk pesan dengan profil pengguna.
-* **Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS:** Safety Cases hanya dapat sampai ke tim Anda melalui bucket kasus. Pantau bucket tersebut, karena 7 hari untuk menanggapi dimulai saat Anthropic mengirimkan Safety Case.
+Anda hanya mendapatkan Safety Cases untuk workspace tanpa Anthropic Human Review.
+
+Jika Anda mengirim pesan dengan [profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles), workspace tersebut memerlukan [bucket kasus](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary). Tanpa bucket tersebut, Anda tidak mendapatkan Safety Cases untuk pesan-pesan tersebut.
+
+Di luar kasus tersebut, di Claude Platform, bucket kasus bersifat opsional. Untuk platform lain, lihat “bucket kasus” di [glosarium Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary).
 
 ### Cara mengetahui kapan Safety Case dibuat
 
@@ -71,7 +77,7 @@ Setiap Safety Case mencakup:
 
 Di bucket Anda, Safety Case berupa file JSON. [File Safety Case](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-case-files#safety-case-file) menjelaskan field-field-nya.
 
-Melalui API, [tampilkan daftar Safety Cases Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#poll), lalu [baca setiap pesan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message). API juga mengembalikan pengguna atau kunci API yang dicatat Anthropic untuk sebuah pesan.
+Melalui API, [tampilkan daftar Safety Cases Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#poll), lalu [baca setiap pesan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#read-a-message). API mengembalikan pengirim setiap pesan, jika Anthropic mencatatnya.
 
 ### Menyelidiki Safety Case
 

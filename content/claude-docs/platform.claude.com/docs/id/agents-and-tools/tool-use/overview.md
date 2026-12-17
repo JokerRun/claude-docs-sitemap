@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: c4617d69d5704824d4df77eb927ed947e8f7d1c2c3743efa72b51db9bd83dd89
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: f62996e1f11f718b69665b21008ce2ee17a6e966db68f6dedd3b6abbfdf01c4e
 ---
 
 ---
@@ -138,6 +138,16 @@ Berikut contoh minimal menggunakan alat server, yaitu [alat pencarian web](https
     messages: [{ role: "user", content: "What is the latest on the Mars rover?" }]
   )
   puts message.content
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("What is the latest on the Mars rover?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(WebSearchTool20260209::new());
+  let response = client.messages().create(params).await?;
+  println!("{:#?}", response.content);
   ```
 </CodeGroup>
 
@@ -626,6 +636,43 @@ Berikut adalah siklus bolak-balik tersebut secara lengkap untuk alat klien. Perm
   # Claude menggunakan hasil tersebut untuk menjawab pertanyaan awal.
   final_text = followup.content.find { |block| block.type == :text }
   puts final_text.text
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      /// City and state, e.g. San Francisco, CA
+      location: String,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let tool = Tool::for_type::<GetWeather>("get_weather")
+      .description("Get the current weather for a given location.");
+  let question = MessageParam::user("What's the weather in San Francisco?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .add_tool(tool)
+      // Minta paling banyak satu pemanggilan alat di setiap giliran.
+      .tool_choice(ToolChoiceAuto::new().disable_parallel_tool_use(true));
+
+  // Claude membalas dengan blok tool_use yang menyebutkan nama alat dan argumennya.
+  let response = client.messages().create(&params).await?;
+  let mut results = Vec::new();
+  for tool_use in response.tool_uses() {
+      println!("Claude called {} with {}", tool_use.name, tool_use.input);
+
+      // Jalankan alat, lalu kirim hasilnya kembali dalam blok tool_result.
+      let weather = "15 degrees Celsius, partly cloudy"; // your weather lookup goes here
+      results.push(tool_use.result(weather));
+  }
+  let params = params
+      .add_message(response)
+      .add_message(MessageParam::user(results));
+  let followup = client.messages().create(params).await?;
+
+  // Claude menggunakan hasil tersebut untuk menjawab pertanyaan awal.
+  println!("{}", followup.text());
   ```
 </CodeGroup>
 

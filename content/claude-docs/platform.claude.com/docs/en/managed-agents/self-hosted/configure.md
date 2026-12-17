@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/configure
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: c18182f40a931da25758b5475de2c0848d166824978f16799d41573f142d98bf
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 40601620747dcee19f05e90700456d786bef68419fb60a67dac84ab1702210a5
 ---
 
 ---
@@ -78,10 +78,12 @@ Entra ID differs from other providers in two ways. Both settings go in the issue
 | `admin`, and the server API key | Sees and changes everything | Creates, changes, and deletes them, and creates their keys |
 | `developer` or `user` | Sees and changes only what that caller created | Lists them, reads them, and runs sessions in them |
 
-`developer` and `user` have the same access. A caller with either role:
+`developer` and `user` have the same access to these resources. A caller with either role:
 
 * **Can’t see a resource that someone else created.** The resource is absent from lists, and a request for its ID gets the same answer as a request for an unknown ID. That includes everything created with the server API key before you turned on single sign-on.
 * **Can’t share a resource** with another caller or a group.
+
+The two roles differ if your server forwards session metadata to other services in request headers or agent tokens. A `developer` can set the forwarded keys to any value, but a `user` who sets one gets a `403` error. Those services might rely on the values, so give `developer` only to people you trust to choose them. Give everyone else `user`.
 
 Map `admin` to exact group names. An administrator can also start a session that uses any user’s vault. So give the role only to groups that you trust with every user’s MCP tokens.
 
@@ -136,7 +138,7 @@ Developers can log in through your identity provider and then use the `ant` CLI 
 
     Don’t run Claude Code or `docker compose` in that terminal, because they read the same variable.
 
-    With the variable set, `ant beta:worker` commands reach your server. To use the profile with other `ant` commands, pass `--profile cma-server` or run `ant profile activate cma-server` to make it the default.
+    With the variable set, `ant beta:worker` commands reach your server. To use the profile with other `ant` commands, pass `--profile cma-server`. If you also use Claude Code, make sure that a different profile is the default. Otherwise, Claude Code can send your token to the Claude API.
   </Step>
 </Steps>
 

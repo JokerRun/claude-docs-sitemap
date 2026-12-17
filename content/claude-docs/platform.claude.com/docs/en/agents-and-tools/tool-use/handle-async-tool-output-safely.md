@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 0fede00958a33c5a3d6182b96972c7309c5652afe5eec55c3a9b936c57d16ec5
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 1305fcb38d51323bb7f1cb8f6e0efc4b3612cfacb323925e337da67bb6d21650
 ---
 
 ---
@@ -196,6 +196,38 @@ For example, an `issue_refund` tool takes only the refund’s ID. The function b
 
   outcome = issue_refund("refund_2abc3def")
   puts "#{outcome[:status]}: #{outcome[:content]}"
+  ```
+
+  ```rust Rust
+  use std::collections::HashSet;
+
+  struct ToolOutcome {
+      status: &'static str,
+      content: String,
+  }
+
+  // Runs when Claude calls the issue_refund tool. Your approval system fills
+  // approved_refunds. Nothing in the conversation can write to it.
+  fn issue_refund(refund_id: &str, approved_refunds: &HashSet<String>) -> ToolOutcome {
+      if !approved_refunds.contains(refund_id) {
+          return ToolOutcome {
+              status: "failed",
+              content: format!("Refund {refund_id} has no approval on record. Nothing was paid."),
+          };
+      }
+      // Your payment code goes here. Pay each refund only once.
+      // Take the amount and the payee from your own record of the refund.
+      ToolOutcome {
+          status: "completed",
+          content: format!("Refund {refund_id} is paid."),
+      }
+  }
+
+  fn main() {
+      let approved_refunds = HashSet::new();
+      let outcome = issue_refund("refund_2abc3def", &approved_refunds);
+      println!("{}: {}", outcome.status, outcome.content);
+  }
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/permission-policies
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: f9b88b7ca993aa62585ce42d6f4a96a9a506ffd69cf0aaecad7b2ee9d7f8c93d
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: e6f16b661b439b941d5b675e7b23896caab70fa5fa1dbe5690970503ac27ca95
 ---
 
 ---
@@ -41,7 +41,7 @@ featureMetadata:
     Claude API: beta
     Amazon Bedrock:
       availability: beta
-      note: Di Amazon Bedrock, toolset agen atau toolset MCP yang dikirim oleh sebuah permintaan tanpa kebijakan izin mendapatkan `auto`, atau `always_ask` jika `auto` tidak tersedia. Lihat [Default kebijakan izin](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#permission-policy-defaults).
+      note: Di Amazon Bedrock, toolset agen atau toolset MCP yang dikirim dalam permintaan tanpa kebijakan izin akan mendapatkan `auto`, atau `always_ask` jika `auto` tidak tersedia. Lihat [Default kebijakan izin](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock#permission-policy-defaults).
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
@@ -237,6 +237,23 @@ Saat membuat agen, Anda dapat menerapkan kebijakan ke setiap alat dalam `agent_t
   )
   ```
 
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params,
+      BetaManagedAgentsAgentToolsetDefaultConfigParams, BetaManagedAgentsModel,
+      BetaManagedAgentsPermissionPolicy,
+  };
+
+  let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
+      .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
+  let params = AgentCreateParams::builder()
+      .name("Coding Assistant")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_tool(BetaManagedAgentsAgentToolset20260401Params::new().default_config(defaults))
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "coding_assistant" {
     name  = "Coding Assistant"
@@ -258,9 +275,11 @@ Saat membuat agen, Anda dapat menerapkan kebijakan ke setiap alat dalam `agent_t
 
 ### Izin toolset MCP
 
-Toolset MCP secara default menggunakan `always_ask`. Jika seseorang harus menyetujui panggilan alat yang ditambahkan server MCP di kemudian hari, tetapkan `default_config.permission_policy` (java, php: `defaultConfig.permissionPolicy`; csharp, go: `DefaultConfig.PermissionPolicy`) toolset tersebut ke `always_ask`. Untuk menyetujui secara otomatis alat dari server MCP tepercaya, tetapkan `default_config.permission_policy` (java, php: `defaultConfig.permissionPolicy`; csharp, go: `DefaultConfig.PermissionPolicy`) pada entri `mcp_toolset`.
+Kebijakan yang Anda tetapkan di `default_config.permission_policy` (java, php: `defaultConfig.permissionPolicy`; csharp, go: `DefaultConfig.PermissionPolicy`) pada entri `mcp_toolset` mencakup alat-alat server MCP, termasuk alat yang ditambahkannya di kemudian hari.
 
 `mcp_server_name` (java, php: `mcpServerName`; csharp: `McpServerName`; go: `MCPServerName`) harus cocok dengan `name` (csharp, go: `Name`) dari sebuah server dalam array `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`).
+
+Jika seseorang harus menyetujui setiap panggilan, gunakan `always_ask`, bukan [kebijakan `auto`](https://platform.claude.com/docs/id/managed-agents/permission-policies#let-the-server-evaluate-each-call-with-auto), yang dapat menjalankan panggilan tanpa persetujuan. Gunakan `always_allow` hanya untuk server MCP yang Anda percayai.
 
 Contoh ini menghubungkan server MCP GitHub dan mengizinkan alat-alatnya berjalan tanpa konfirmasi:
 
@@ -491,6 +510,31 @@ Contoh ini menghubungkan server MCP GitHub dan mengizinkan alat-alatnya berjalan
   )
   ```
 
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params,
+      BetaManagedAgentsMcpToolsetDefaultConfigParams, BetaManagedAgentsMcpToolsetParams,
+      BetaManagedAgentsModel, BetaManagedAgentsPermissionPolicy,
+      BetaManagedAgentsUrlMcpServerParams,
+  };
+
+  let server = BetaManagedAgentsUrlMcpServerParams::builder()
+      .name("github")
+      .url("https://mcp.example.com/github")
+      .build();
+  let defaults = BetaManagedAgentsMcpToolsetDefaultConfigParams::new()
+      .permission_policy(BetaManagedAgentsPermissionPolicy::always_allow());
+
+  let params = AgentCreateParams::builder()
+      .name("Dev Assistant")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_mcp_server(server)
+      .add_tool(BetaManagedAgentsAgentToolset20260401Params::new())
+      .add_tool(BetaManagedAgentsMcpToolsetParams::new("github").default_config(defaults))
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "dev_assistant" {
     name  = "Dev Assistant"
@@ -702,6 +746,22 @@ Gunakan array `configs` (csharp, go: `Configs`) untuk mengganti default untuk al
       ]
     }
   ]
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      BetaManagedAgentsAgentToolset20260401Params,
+      BetaManagedAgentsAgentToolsetDefaultConfigParams, BetaManagedAgentsBashToolConfigParams,
+      BetaManagedAgentsPermissionPolicy,
+  };
+
+  let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
+      .permission_policy(BetaManagedAgentsPermissionPolicy::always_allow());
+  let bash = BetaManagedAgentsBashToolConfigParams::new()
+      .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
+  let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+      .default_config(defaults)
+      .add_config(bash);
   ```
 
   ```hcl Terraform
@@ -1053,6 +1113,42 @@ Contoh berikut menetapkan `auto` sebagai default untuk toolset agen dan untuk to
   )
   ```
 
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params,
+      BetaManagedAgentsAgentToolsetDefaultConfigParams, BetaManagedAgentsBashToolConfigParams,
+      BetaManagedAgentsMcpToolsetDefaultConfigParams, BetaManagedAgentsMcpToolsetParams,
+      BetaManagedAgentsModel, BetaManagedAgentsPermissionPolicy,
+      BetaManagedAgentsUrlMcpServerParams,
+  };
+
+  let server = BetaManagedAgentsUrlMcpServerParams::builder()
+      .name("github")
+      .url("https://mcp.example.com/github")
+      .build();
+
+  let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
+      .permission_policy(BetaManagedAgentsPermissionPolicy::auto());
+  let bash = BetaManagedAgentsBashToolConfigParams::new()
+      .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
+  let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+      .default_config(defaults)
+      .add_config(bash);
+
+  let mcp_defaults = BetaManagedAgentsMcpToolsetDefaultConfigParams::new()
+      .permission_policy(BetaManagedAgentsPermissionPolicy::auto());
+  let mcp_toolset = BetaManagedAgentsMcpToolsetParams::new("github").default_config(mcp_defaults);
+
+  let params = AgentCreateParams::builder()
+      .name("Ops Agent")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_mcp_server(server)
+      .add_tool(toolset)
+      .add_tool(mcp_toolset)
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "ops_agent" {
     name  = "Ops Agent"
@@ -1138,7 +1234,7 @@ Ketika `evaluation.type` adalah `"auto"`, `evaluated_permission.type` yang bersa
 
 `evaluation` tidak ada dalam dua kasus. Ketika agen menyebutkan alat yang tidak diaktifkan dalam sesi, server menolak panggilan tanpa mengevaluasi kebijakan: event membawa `evaluated_permission: "deny"` dan tanpa `evaluation`. Event yang dicatat sebelum `evaluation` diperkenalkan juga tidak menyertakannya: baca event tersebut sebagai `always_allow` ketika `evaluated_permission` adalah `"allow"` dan sebagai `always_ask` ketika nilainya `"ask"`. Dalam sesi dengan alat asinkron, lihat [Cara skrip berjalan](https://platform.claude.com/docs/id/managed-agents/async-tools-rules#how-scripts-run) untuk mengetahui panggilan mana ke alat yang tidak diaktifkan yang memiliki event.
 
-Di [Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock#permission-policy-defaults) dan [Claude Managed Agents yang di-hosting sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences#features-that-behave-differently), event `agent.custom_tool_use` memiliki `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) hanya jika salah satu alat kustom agen menetapkan `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`).
+Di [Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock#permission-policy-defaults), event `agent.custom_tool_use` memiliki `evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) hanya jika salah satu alat kustom agen menetapkan `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`).
 
 Tulis klien Anda agar dapat menoleransi `type` (csharp, go: `Type`) dalam `evaluation` (csharp, go: `Evaluation`) atau `reason_code` (java, php: `reasonCode`; csharp, go: `ReasonCode`) yang tidak dikenalinya.
 
@@ -1423,6 +1519,36 @@ Dalam contoh berikut, ID event penggunaan alat berasal dari array `stop_reason.e
     ]
   )
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::events::{
+      BetaManagedAgentsUserToolConfirmationEventParams,
+      BetaManagedAgentsUserToolConfirmationResult, EventSendParams,
+  };
+
+  // Izinkan alat untuk berjalan
+  let allow = BetaManagedAgentsUserToolConfirmationEventParams::builder()
+      .tool_use_id("sevt_011CZkZbMpR8aS3Wtv5Yq2Ln")
+      .result(BetaManagedAgentsUserToolConfirmationResult::Allow)
+      .build();
+  let params = EventSendParams::builder()
+      .session_id("sesn_011CZkZAtmR3yMPDzynEDxu7")
+      .add_event(allow)
+      .build();
+  client.beta().sessions().events().send(params).await?;
+
+  // Tolak panggilan lain disertai penjelasan
+  let deny = BetaManagedAgentsUserToolConfirmationEventParams::builder()
+      .tool_use_id("sevt_011CZkZcNqT9bT4Xuw6Zr3Mo")
+      .result(BetaManagedAgentsUserToolConfirmationResult::Deny)
+      .deny_message("Do not create issues in the production project. Use the staging project.")
+      .build();
+  let params = EventSendParams::builder()
+      .session_id("sesn_011CZkZAtmR3yMPDzynEDxu7")
+      .add_event(deny)
+      .build();
+  client.beta().sessions().events().send(params).await?;
+  ```
 </CodeGroup>
 
 ## Alat kustom
@@ -1698,6 +1824,37 @@ Contoh berikut menetapkan `auto` pada alat yang menambahkan catatan ke tiket duk
     ]
   )
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
+      BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
+      BetaManagedAgentsPermissionPolicy,
+  };
+  use serde_json::json;
+
+  let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
+      "type": "object",
+      "properties": {
+          "ticket_id": { "type": "string", "description": "The ticket ID" },
+          "note": { "type": "string", "description": "The text of the note" },
+      },
+      "required": ["ticket_id", "note"],
+  }))?;
+  let tool = BetaManagedAgentsCustomToolParams::builder()
+      .name("add_ticket_note")
+      .description("Add an internal note to one support ticket and return the note ID.")
+      .input_schema(schema)
+      .permission_policy(BetaManagedAgentsPermissionPolicy::auto())
+      .build();
+
+  let params = AgentCreateParams::builder()
+      .name("Support Agent")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_tool(tool)
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+  ```
 </CodeGroup>
 
 ### Bertindak berdasarkan hasil setiap panggilan
@@ -1739,7 +1896,7 @@ Kebijakan izin dalam versi beta di semua model.
 | Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 | Beta<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) |
 
-1. Di Amazon Bedrock, toolset agen atau toolset MCP yang dikirim oleh sebuah permintaan tanpa kebijakan izin mendapatkan `auto`, atau `always_ask` jika `auto` tidak tersedia. Lihat [Default kebijakan izin](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#permission-policy-defaults).
+1. Di Amazon Bedrock, toolset agen atau toolset MCP yang dikirim dalam permintaan tanpa kebijakan izin akan mendapatkan `auto`, atau `always_ask` jika `auto` tidak tersedia. Lihat [Default kebijakan izin](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock#permission-policy-defaults).
 
 ### Header beta yang diperlukan
 

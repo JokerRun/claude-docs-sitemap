@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: c32264c2d1e4b321199d25211969667a6aee9dd1bd0d3ba77cbd3a349fb7e715
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: e1385160cf58f68915bd75ac87256892bc19204d87660ea9c51931eaef3808f4
 ---
 
 ---
@@ -614,6 +614,10 @@ Bergantung pada signature alat di SDK, sebuah alat mengembalikan hasilnya sebaga
 
     Kelas `Anthropic::BaseTool` menggunakan metode `doc` untuk deskripsi alat dan `input_schema` untuk mendefinisikan parameter yang diharapkan. SDK secara otomatis mengonversinya ke format skema JSON yang sesuai.
   </Tab>
+
+  <Tab title="Rust">
+    Rust SDK tidak memiliki tool runner. Gunakan [loop manual](https://platform.claude.com/docs/id/agents-and-tools/tool-use/handle-tool-calls) sebagai gantinya.
+  </Tab>
 </Tabs>
 
 Tool runner tidak mendukung [alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools), yaitu fitur Messages API yang memungkinkan Claude tetap bekerja selagi alat yang lambat berjalan. Fitur ini tidak terkait dengan fungsi async dalam kode Anda, seperti fungsi alat yang Anda definisikan sebagai async. Dengan tool runner, Claude menunggu hasil dari setiap alat. Runner menjawab panggilan ke [alat wait](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async#declare-the-wait-tool) milik fitur tersebut dengan error-nya untuk alat yang tidak dikenal, seperti `Error: Tool 'wait' not found`. Fungsi alat juga tidak dapat mengembalikan hasil yang menyatakan bahwa alat tersebut masih berjalan. Untuk menggunakan alat asinkron, tulis loop sendiri seperti pada [Membangun loop alat asinkron](https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tool-loop).
@@ -810,6 +814,10 @@ Jika Anda tidak memerlukan pesan perantara, Anda dapat memperoleh pesan akhir se
     all_messages = runner.run_until_finished
     all_messages.each { |msg| puts msg.content }
     ```
+  </Tab>
+
+  <Tab title="Rust">
+    Rust SDK tidak memiliki tool runner. Gunakan [loop manual](https://platform.claude.com/docs/id/agents-and-tools/tool-use/handle-tool-calls) sebagai gantinya.
   </Tab>
 </Tabs>
 
@@ -1133,6 +1141,10 @@ Ketika Anda mengambil alih untuk suatu iterasi, runner tidak menambahkan pesan a
     runner.run_until_finished
     ```
   </Tab>
+
+  <Tab title="Rust">
+    Rust SDK tidak memiliki tool runner. Gunakan [loop manual](https://platform.claude.com/docs/id/agents-and-tools/tool-use/handle-tool-calls) sebagai gantinya.
+  </Tab>
 </Tabs>
 
 ### Memadatkan percakapan panjang
@@ -1341,6 +1353,10 @@ Secara default, tool runner meneruskan error alat kembali ke Claude, yang kemudi
     <Note>
       Tool runner Ruby tidak memiliki hook yang mengembalikan hasil alat. Setelah `runner.next_message` kembali, hasil alat tersebut merupakan entri terakhir di `runner.params[:messages]`, jadi periksa di sana sebelum permintaan berikutnya mengirimkannya ke Claude.
     </Note>
+  </Tab>
+
+  <Tab title="Rust">
+    Rust SDK tidak memiliki tool runner. Gunakan [loop manual](https://platform.claude.com/docs/id/agents-and-tools/tool-use/handle-tool-calls) sebagai gantinya.
   </Tab>
 </Tabs>
 
@@ -1595,6 +1611,10 @@ Anda dapat memodifikasi hasil alat sebelum dikirim kembali ke Claude. Ini bergun
       Tool runner Ruby tidak memiliki hook yang mengembalikan hasil alat. Setelah `runner.next_message` kembali, hasil alat tersebut merupakan entri terakhir di `runner.params[:messages]`, jadi modifikasi di sana sebelum permintaan berikutnya mengirimkannya ke Claude.
     </Note>
   </Tab>
+
+  <Tab title="Rust">
+    Rust SDK tidak memiliki tool runner. Gunakan [loop manual](https://platform.claude.com/docs/id/agents-and-tools/tool-use/handle-tool-calls) sebagai gantinya.
+  </Tab>
 </Tabs>
 
 <Tip>
@@ -1787,6 +1807,10 @@ Aktifkan streaming untuk memproses respons setiap giliran secara bertahap. Setia
       puts
     end
     ```
+  </Tab>
+
+  <Tab title="Rust">
+    Rust SDK tidak memiliki tool runner. Gunakan [loop manual](https://platform.claude.com/docs/id/agents-and-tools/tool-use/handle-tool-calls) sebagai gantinya.
   </Tab>
 </Tabs>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: d10eee4dbafaa4de5ffd33a3703a5fb2a10287295c4654472b4f99c12e12bc52
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: c9512665e1c766ec056a2246741825c4e87aa826fd35c105bc72640d5cf61144
 ---
 
 ---
@@ -170,6 +170,17 @@ Pengaturan paling sederhana tersedia dalam beta di Claude API dan di [Claude Mod
   )
 
   puts response.model
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = BetaMessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeFable5, [question], 1024)
+      .fallbacks(BetaFallbacksParam::Default)
+      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01);
+  let response = client.beta().messages().create(params).await?;
+  println!("{}", response.model);
   ```
 </CodeGroup>
 
@@ -342,8 +353,8 @@ Perutean default tidak pernah memunculkan [penolakan gambar berukuran berlebih](
     betas: ["server-side-fallback-2026-07-01"]
   });
 
-  // Entri fallback_message di usage.iterations berarti model fallback dijalankan;
-  // pasangkan dengan stop_reason untuk memastikan fallback yang melayani respons.
+  // Entri fallback_message di usage.iterations berarti model fallback telah dijalankan;
+  // periksa bersama stop_reason untuk memastikan fallback yang melayani respons.
   const { stop_reason, model, usage } = response;
   const servedByFallback =
     (usage.iterations ?? []).some((entry) => entry.type === "fallback_message") &&
@@ -504,6 +515,28 @@ Perutean default tidak pernah memunculkan [penolakan gambar berukuran berlebih](
   model = response.model
   puts JSON.generate({stop_reason:, model:, served_by_fallback:})
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = BetaMessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeFable5, [question], 1024)
+      .fallbacks(BetaFallbacksParam::Default)
+      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01);
+  let response = client.beta().messages().create(params).await?;
+
+  // Entri fallback_message di usage.iterations berarti model fallback telah dijalankan;
+  // pasangkan dengan stop_reason untuk memastikan fallback yang melayani respons.
+  let iterations = response.usage.iterations.unwrap_or_default();
+  let fallback_ran = iterations
+      .iter()
+      .any(|iteration| matches!(iteration, BetaIterationsUsageItem::FallbackMessage(_)));
+  let served_by_fallback = fallback_ran && response.stop_reason != Some(BetaStopReason::Refusal);
+
+  println!("stop_reason: {:?}", response.stop_reason);
+  println!("model: {}", response.model);
+  println!("served_by_fallback: {served_by_fallback}");
+  ```
 </CodeGroup>
 
 Anthropic menetapkan perlindungan untuk setiap model secara individual dan untuk setiap kategori kebijakan, sesuai dengan kemampuan model: tergantung kategorinya, permintaan yang ditandai mungkin dialihkan ke model yang kurang mampu atau ditolak. Mode `"default"` mengodekan rekomendasi per model dan per kategori ini untuk Anda, sehingga permintaan yang ditolak dicoba ulang pada model yang direkomendasikan Anthropic untuk kategori tersebut. Fallback terlihat dalam kedua cara: respons menyebutkan model yang melayaninya, dan blok konten `fallback` menandai peralihannya.
@@ -654,6 +687,17 @@ Baris yang disorot adalah satu-satunya perbedaan dari permintaan perutean defaul
   )
 
   puts response.model
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = BetaMessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeFable5, [question], 1024)
+      .fallbacks([BetaFallbackParam::new(Model::ClaudeOpus4_8)])
+      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01);
+  let response = client.beta().messages().create(params).await?;
+  println!("{}", response.model);
   ```
 </CodeGroup>
 
@@ -1139,6 +1183,10 @@ Berikan `BetaRefusalFallbackMiddleware` (typescript: `betaRefusalFallbackMiddlew
   )
   puts "served by: #{message.model}"
   ```
+
+  <CodeGroupItem language="Rust">
+    SDK Rust tidak memiliki middleware refusal-fallback. Gunakan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) atau [percobaan ulang manual](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#manual-retry).
+  </CodeGroupItem>
 </CodeGroup>
 
 Untuk permintaan mode cepat, gunakan `null` (python: `None`; go: `ExtraFields: map[string]any{"speed": nil}`; java: `Optional.empty()`; ruby: `nil`) untuk `speed` pada setiap entri fallback, seperti yang ditunjukkan di [Fallback untuk permintaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#falling-back-from-fast-mode).
@@ -1190,7 +1238,7 @@ Ketika permintaan mode cepat mengalami fallback, setiap percobaan berjalan, dan 
 
 `speed` pada entri `fallbacks` percobaan tersebut menimpa perilaku ini, sehingga Anda mengetahui kecepatannya terlebih dahulu:
 
-* `null` (python: `None`; go: `ExtraFields: map[string]any{"speed": nil}`; java: `Optional.empty()`; php: `BetaFallbackParam::with(model: $model)->withSpeed(null)`; ruby: `nil`) menjalankan percobaan tersebut dengan kecepatan standar jika permintaan mengirim header `server-side-fallback-2026-07-01`.
+* `null` (python: `None`; go: `ExtraFields: map[string]any{"speed": nil}`; java: `Optional.empty()`; php: `BetaFallbackParam::with(model: $model)->withSpeed(null)`; ruby: `nil`; rust: `Nullable::Null`) menjalankan percobaan tersebut dengan kecepatan standar jika permintaan mengirim header `server-side-fallback-2026-07-01`.
 * `"fast"` menjalankan percobaan tersebut hanya dengan kecepatan cepat. Jika model tidak memiliki mode cepat, API menolak seluruh permintaan di awal. Jika batas mode cepat Anda pada model tersebut adalah 0, atau Anda telah mencapainya, Anda mendapatkan penolakan dari percobaan sebelumnya.
 
 Dengan `fallbacks: "default"`, tidak ada entri yang dapat mengatur `speed`, jadi sebutkan model Anda sendiri untuk mengontrolnya.
@@ -1315,6 +1363,10 @@ Dengan klien ini, permintaan mode cepat pada Claude Opus 5.5 yang ditolak akan d
     ]
   )
   ```
+
+  <CodeGroupItem language="Rust">
+    SDK Rust tidak memiliki middleware refusal-fallback. Gunakan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) atau [percobaan ulang manual](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#manual-retry).
+  </CodeGroupItem>
 </CodeGroup>
 
 ### Dengan percobaan ulang manual

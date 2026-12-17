@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 06f1db7eb4c573b6124a95300e86a15a985e5f0b51a593e95e88739549cc8f99
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 018712d6aa887fb2591d07ceca197f0fb21f80cb25e996524484ec493f6d20c8
 ---
 
 ---
@@ -38,7 +38,7 @@ Kedua penawaran memungkinkan Anda menggunakan Claude melalui AWS, tetapi keduany
 | **Autentikasi** | AWS IAM (SigV4) atau [kunci API Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#api-key-authentication) | AWS IAM (SigV4) atau kunci API Amazon Bedrock | AWS IAM (SigV4) atau kunci API Amazon Bedrock |
 | **Penagihan** | AWS Marketplace | AWS (layanan native) | AWS (layanan native) |
 | **Base URL** | `aws-external-anthropic.{region}.api.aws` | `bedrock-mantle.{region}.api.aws` | `bedrock-runtime.{region}.amazonaws.com` |
-| **Klien SDK** | `AnthropicAWS` (typescript: `AnthropicAws`; csharp: `AnthropicAwsClient`; go: `anthropicaws.NewClient()`; java: `AwsBackend`; php: `Anthropic\Aws\Client`; ruby: `Anthropic::AWSClient`), dalam beta | `AnthropicBedrockMantle` | `AnthropicBedrock` / Bedrock SDK |
+| **Klien SDK** | `AnthropicAWS` (typescript: `AnthropicAws`; csharp: `AnthropicAwsClient`; go: `anthropicaws.NewClient()`; java: `AwsBackend`; php: `Anthropic\Aws\Client`; ruby: `Anthropic::AWSClient`; rust: `aws::Client`), dalam beta | `AnthropicBedrockMantle` | `AnthropicBedrock` / Bedrock SDK |
 | **Konsol** | Claude Console (`platform.claude.com`, diakses melalui AWS Console) | Bedrock Console | Bedrock Console |
 | **Batas laju dan kuota** | Dikelola oleh Anthropic | Dikelola oleh AWS | Dikelola oleh AWS |
 | **Pemroses data inferensi** | Anthropic | AWS | AWS |
@@ -178,7 +178,7 @@ export ANTHROPIC_AWS_WORKSPACE_ID='wrkspc_01AbCdEf23GhIj'
 export AWS_REGION='us-west-2'
 ```
 
-Teruskan `aws_region` (typescript, php: `awsRegion`; go: `AWSRegion`; java: `.region()`; csharp: `AwsClientOptions.AwsRegion`) saat Anda membuat klien, atau atur `AWS_REGION`. Semua region komersial AWS didukung. Untuk cara klien menemukan region, lihat [Resolusi region](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#region-resolution).
+Teruskan `aws_region` (typescript, php: `awsRegion`; go: `AWSRegion`; java, rust: `.region()`; csharp: `AwsClientOptions.AwsRegion`) saat Anda membuat klien, atau atur `AWS_REGION`. Semua region komersial AWS didukung. Untuk cara klien menemukan region, lihat [Resolusi region](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#region-resolution).
 
 ## Autentikasi
 
@@ -203,7 +203,7 @@ aws sts get-caller-identity
 
 ### Autentikasi kunci API
 
-Untuk jalur integrasi yang lebih sederhana (pengembangan lokal dan skrip), Anda dapat mengautentikasi dengan kunci API alih-alih SigV4. Atur variabel lingkungan `ANTHROPIC_AWS_API_KEY` atau teruskan `api_key` (typescript, php: `apiKey`; go: `APIKey`; java: `.apiKey()`; csharp: `AwsClientOptions.ApiKey`) saat Anda membuat klien.
+Untuk jalur integrasi yang lebih sederhana (pengembangan lokal dan skrip), Anda dapat mengautentikasi dengan kunci API alih-alih SigV4. Atur variabel lingkungan `ANTHROPIC_AWS_API_KEY` atau teruskan `api_key` (typescript, php: `apiKey`; go: `APIKey`; java: `.apiKey()`; csharp: `AwsClientOptions.ApiKey`; rust: `Auth::ApiKey`) saat Anda membuat klien.
 
 Buat kunci API di **AWS Console** di bawah **Claude Platform on AWS → API keys**. Klik **Generate a key**, lalu salin nilai kuncinya. Principal yang menggunakan kunci API memerlukan izin IAM yang sama dengan principal yang menandatangani permintaan dengan SigV4, termasuk dua tindakan STS (lihat [Kebijakan IAM](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#iam-policies)). Berikan juga tindakan IAM `aws-external-anthropic:CallWithBearerToken` kepada principal yang boleh menggunakan autentikasi kunci API.
 
@@ -271,21 +271,21 @@ SDK tidak memperbarui kunci jangka pendek secara otomatis. Saat token kedaluwars
 
 Klien khusus platform menyelesaikan autentikasi dalam urutan berikut, dimulai dari apa yang Anda teruskan saat membuatnya:
 
-1. `api_key` (typescript, php: `apiKey`; go: `APIKey`; java: `.apiKey()`; csharp: `AwsClientOptions.ApiKey`) → header `Authorization: Bearer`
-2. `aws_access_key` (typescript, php: `awsAccessKey`; go: `AWSAccessKey`; java: `.awsAccessKey()`; csharp: `AwsClientOptions.AwsAccessKey`) + `aws_secret_key` (ruby: `aws_secret_access_key`; typescript, php: `awsSecretAccessKey`; go: `AWSSecretAccessKey`; java: `.awsSecretAccessKey()`; csharp: `AwsClientOptions.AwsSecretAccessKey`) → AWS SigV4
-3. `aws_profile` (typescript, php: `awsProfile`; go: `AWSProfile`; java: `.awsProfile()`; csharp: `AwsClientOptions.AwsProfile`) → AWS SigV4 dengan profil bernama
+1. `api_key` (typescript, php: `apiKey`; go: `APIKey`; java: `.apiKey()`; csharp: `AwsClientOptions.ApiKey`; rust: `Auth::ApiKey`) → header `Authorization: Bearer`
+2. `aws_access_key` (typescript, php: `awsAccessKey`; go: `AWSAccessKey`; java: `.awsAccessKey()`; csharp: `AwsClientOptions.AwsAccessKey`; rust: `Auth::provider()`) + `aws_secret_key` (ruby: `aws_secret_access_key`; typescript, php: `awsSecretAccessKey`; go: `AWSSecretAccessKey`; java: `.awsSecretAccessKey()`; csharp: `AwsClientOptions.AwsSecretAccessKey`; rust: `aws_credential_types::Credentials`) → AWS SigV4
+3. `aws_profile` (typescript, php: `awsProfile`; go: `AWSProfile`; java: `.awsProfile()`; csharp: `AwsClientOptions.AwsProfile`; rust: `Auth::Profile`) → AWS SigV4 dengan profil bernama
 4. Variabel lingkungan `ANTHROPIC_AWS_API_KEY` → header `Authorization: Bearer`
 5. Rantai penyedia kredensial AWS default → AWS SigV4
 
 ### Resolusi region
 
-Jika Anda tidak mengatur `aws_region` (typescript, php: `awsRegion`; go: `AWSRegion`; java: `.region()`; csharp: `AwsClientOptions.AwsRegion`), klien membaca `AWS_REGION` dari lingkungan. SDK Python, TypeScript, C#, Go, PHP, dan Ruby kemudian mencoba `AWS_DEFAULT_REGION`. SDK TypeScript kemudian memeriksa file konfigurasi AWS Anda. SDK Java membaca lingkungan hanya saat Anda memanggil `AwsBackend.fromEnv()`, yang menggunakan [rantai penyedia AWS Region default](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/region-selection.html). Rantai tersebut juga memeriksa file konfigurasi AWS Anda dan metadata instance EC2.
+Jika Anda tidak mengatur `aws_region` (typescript, php: `awsRegion`; go: `AWSRegion`; java, rust: `.region()`; csharp: `AwsClientOptions.AwsRegion`), klien membaca `AWS_REGION` dari lingkungan. Setiap SDK kecuali Java kemudian mencoba `AWS_DEFAULT_REGION`. SDK TypeScript dan Rust kemudian memeriksa file konfigurasi AWS Anda. SDK Java membaca lingkungan hanya saat Anda memanggil `AwsBackend.fromEnv()`, yang menggunakan [rantai penyedia AWS Region default](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/region-selection.html). Rantai tersebut juga memeriksa file konfigurasi AWS Anda dan metadata instance EC2.
 
-Klien memerlukan region untuk menandatangani permintaan dengan SigV4 dan untuk membentuk base URL. Tidak ada nilai default, sehingga `AnthropicAWS` (typescript: `AnthropicAws`; csharp: `AnthropicAwsClient`; go: `anthropicaws.NewClient()`; java: `AwsBackend`; php: `Anthropic\Aws\Client`; ruby: `Anthropic::AWSClient`) gagal dengan error jika memerlukan region dan tidak dapat menemukannya. Dengan kunci API dan base URL di variabel lingkungan `ANTHROPIC_AWS_BASE_URL`, klien tidak memerlukan region.
+Klien memerlukan region untuk menandatangani permintaan dengan SigV4 dan untuk membentuk base URL. Tidak ada nilai default, sehingga `AnthropicAWS` (typescript: `AnthropicAws`; csharp: `AnthropicAwsClient`; go: `anthropicaws.NewClient()`; java: `AwsBackend`; php: `Anthropic\Aws\Client`; ruby: `Anthropic::AWSClient`; rust: `aws::Client`) gagal dengan error jika memerlukan region dan tidak dapat menemukannya. Dengan kunci API dan base URL di variabel lingkungan `ANTHROPIC_AWS_BASE_URL`, klien tidak memerlukan region.
 
 ## Menginstal SDK
 
-[SDK klien](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) mendukung Claude Platform on AWS dan menyediakan `AnthropicAWS` (typescript: `AnthropicAws`; csharp: `AnthropicAwsClient`; go: `anthropicaws.NewClient()`; java: `AwsBackend`; php: `Anthropic\Aws\Client`; ruby: `Anthropic::AWSClient`), yang menangani penandatanganan SigV4, pembentukan base URL berbasis region, dan header `anthropic-workspace-id`.
+[SDK klien](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) mendukung Claude Platform on AWS dan menyediakan `AnthropicAWS` (typescript: `AnthropicAws`; csharp: `AnthropicAwsClient`; go: `anthropicaws.NewClient()`; java: `AwsBackend`; php: `Anthropic\Aws\Client`; ruby: `Anthropic::AWSClient`; rust: `aws::Client`), yang menangani penandatanganan SigV4, pembentukan base URL berbasis region, dan header `anthropic-workspace-id`.
 
 <Tabs>
   <Tab title="Python">
@@ -320,8 +320,8 @@ Klien memerlukan region untuk menandatangani permintaan dengan SigV4 dan untuk m
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.22.0")
-        implementation("com.anthropic:anthropic-java-aws:3.22.0")
+        implementation("com.anthropic:anthropic-java:3.24.0")
+        implementation("com.anthropic:anthropic-java-aws:3.24.0")
         ```
       </Tab>
 
@@ -330,12 +330,12 @@ Klien memerlukan region untuk menandatangani permintaan dengan SigV4 dan untuk m
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.22.0</version>
+            <version>3.24.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-aws</artifactId>
-            <version>3.22.0</version>
+            <version>3.24.0</version>
         </dependency>
         ```
       </Tab>
@@ -351,6 +351,13 @@ Klien memerlukan region untuk menandatangani permintaan dengan SigV4 dan untuk m
   <Tab title="Ruby">
     ```bash
     gem install anthropic aws-sdk-core
+    ```
+  </Tab>
+
+  <Tab title="Rust">
+    ```bash
+    cargo add anthropic --features aws
+    cargo add tokio --features macros,rt-multi-thread
     ```
   </Tab>
 </Tabs>
@@ -548,9 +555,23 @@ Sebelum menjalankan contoh-contoh ini, selesaikan langkah-langkah di [Sebelum me
 
   puts message
   ```
+
+  ```rust Rust
+  use anthropic::{
+      platforms::aws,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  let client = aws::Client::from_env()?;
+
+  let question = MessageParam::user("Hello!");
+  let params = MessageCreateParams::new(Model::ClaudeSonnet5_5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
+  ```
 </CodeGroup>
 
-Klien membaca `AWS_REGION` dan `ANTHROPIC_AWS_WORKSPACE_ID` dari lingkungan. Anda dapat menimpa salah satunya dengan meneruskan `aws_region` (typescript, php: `awsRegion`; go: `AWSRegion`; java: `.region()`; csharp: `AwsClientOptions.AwsRegion`) atau `workspace_id` (typescript, php: `workspaceId`; go: `WorkspaceID`; java: `.workspaceId()`; csharp: `AwsClientOptions.WorkspaceId`) saat Anda membuat klien. Klien gagal dengan error jika tidak dapat menemukan ID workspace, atau jika memerlukan region dan tidak dapat menemukannya.
+Klien membaca `AWS_REGION` dan `ANTHROPIC_AWS_WORKSPACE_ID` dari lingkungan. Anda dapat menimpa salah satunya dengan meneruskan `aws_region` (typescript, php: `awsRegion`; go: `AWSRegion`; java, rust: `.region()`; csharp: `AwsClientOptions.AwsRegion`) atau `workspace_id` (typescript, php: `workspaceId`; go: `WorkspaceID`; java: `.workspaceId()`; csharp: `AwsClientOptions.WorkspaceId`; rust: `.workspace_id()`) saat Anda membuat klien. Klien gagal dengan error jika tidak dapat menemukan ID workspace, atau jika memerlukan region dan tidak dapat menemukannya.
 
 <Note>
   Header `x-amz-security-token` (cURL) hanya diperlukan untuk kredensial sementara seperti IAM role, SSO, atau STS. Hilangkan header ini saat menggunakan kredensial pengguna IAM jangka panjang. Klien SDK menangani hal ini secara otomatis berdasarkan sumber kredensial.
@@ -595,7 +616,7 @@ Claude Platform on AWS menggunakan endpoint Claude API secara langsung, yang ber
 * **Caching prompt:** Cache alat, prompt sistem, dan riwayat pesan untuk mengurangi latensi dan biaya. Semua kemampuan caching prompt (TTL 5 menit, TTL 1 jam, dan caching otomatis) tersedia.
 * **Files API:** Unggah dan referensikan file di berbagai permintaan.
 * **“Customer-managed encryption keys” (kunci enkripsi yang dikelola pelanggan), atau CMEK:** [CMEK](https://platform.claude.com/docs/id/manage-claude/cmek) hanya tersedia dengan kunci [AWS KMS](https://platform.claude.com/docs/id/manage-claude/cmek-aws-kms). Kunci Google Cloud KMS dan Azure Key Vault tidak dapat didaftarkan. Kunci harus berupa kunci KMS single-region di akun dan region AWS yang sama dengan workspace tempat kunci tersebut dilampirkan, dan kebijakan kuncinya harus memberikan akses ke service principal `aws-external-anthropic.amazonaws.com`; lihat [Menyiapkan CMEK di Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/cmek-claude-platform-on-aws). Daftarkan dan lampirkan kunci di [Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#using-the-claude-console); endpoint kunci eksternal juga tersedia, yang diotorisasi melalui [tindakan IAM](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#encryption-keys). Tidak ada langkah validasi terpisah: kunci divalidasi secara implisit saat Anda melampirkannya ke workspace (panggilan attach melakukan satu putaran enkripsi/dekripsi), sehingga masalah kebijakan kunci muncul saat attach, bukan saat pendaftaran.
-* **Compliance API:** Dengan peran Admin dan tindakan IAM `UpdateComplianceSettings`, Anda dapat mengaktifkan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) di [Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#using-the-claude-console). Setelah diaktifkan, Anda dapat membaca [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed)-nya dengan kredensial AWS. Lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api).
+* **Compliance API:** Dengan peran Admin dan tindakan IAM `UpdateComplianceSettings`, Anda dapat mengaktifkan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) di [Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#using-the-claude-console). Setelah diaktifkan, Anda dapat membaca [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed)-nya dan menggunakan [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api?cloud=aws#get-access) dengan kredensial AWS. API Safety Cases masih dalam beta. Lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api).
 
 Lihat [tabel perbandingan](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#claude-platform-on-aws-vs-amazon-bedrock) untuk perbedaan ketersediaan fitur dibandingkan Amazon Bedrock.
 
@@ -641,6 +662,7 @@ Kemampuan berikut saat ini tidak tersedia di Claude Platform on AWS:
 * **Workspace Claude Code dan Claude Code Analytics API:** Workspace Claude Code dengan batas laju otomatis tidak tersedia. Penggunaan Claude Code muncul di tampilan penggunaan umum, bukan di layar khusus.
 * **Autentikasi OAuth:** Tidak didukung. Gunakan autentikasi SigV4 atau kunci API.
 * **Mode cepat:** Tidak tersedia di Claude Platform on AWS.
+* **Masuk dengan Claude (beta):** Untuk mendukung [masuk dengan Claude](https://platform.claude.com/docs/id/manage-claude/oauth-apps/sign-in-with-claude), buat aplikasi Anda di organisasi pada Claude API pihak pertama sebagai gantinya.
 * **Endpoint API yang kompatibel dengan OpenAI:** Tidak tersedia di Claude Platform on AWS.
 * **Tunnel MCP:** Hanya server MCP yang diekspos melalui internet publik yang didukung.
 * **Linked billing (beta):** [Linked billing](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing) tidak tersedia di Claude Platform on AWS.
@@ -814,6 +836,21 @@ Atur geografi inferensi untuk setiap permintaan dengan parameter `inference_geo`
   )
 
   puts message
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      platforms::aws,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  let client = aws::Client::from_env()?;
+
+  let question = MessageParam::user("Hello!");
+  let params =
+      MessageCreateParams::new(Model::ClaudeSonnet5_5, [question], 1024).inference_geo("us");
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
   ```
 </CodeGroup>
 
@@ -1173,6 +1210,26 @@ Setiap respons menyertakan dua ID permintaan di header respons:
   puts anthropic_request_id # Anthropic request ID
   puts message.content
   ```
+
+  ```rust Rust
+  use anthropic::{
+      platforms::aws,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  let client = aws::Client::from_env()?;
+
+  let question = MessageParam::user("Hello!");
+  let params = MessageCreateParams::new(Model::ClaudeSonnet5_5, [question], 1024);
+  let response = client.messages().create(params).with_response().await?;
+
+  let headers = response.headers();
+  println!("{:?}", headers.get("x-amzn-requestid")); // AWS request ID
+  println!("{:?}", headers.get("request-id")); // Anthropic request ID
+
+  let message = response.into_body();
+  println!("{:#?}", message.content);
+  ```
 </CodeGroup>
 
 Anthropic merekomendasikan untuk mencatat aktivitas Anda setidaknya secara bergulir selama 30 hari untuk memahami pola penggunaan dan menyelidiki masalah.
@@ -1195,7 +1252,7 @@ Selisih migrasi bergantung pada integrasi Bedrock mana yang Anda gunakan sebelum
 | **Format API** | Messages API di `/anthropic/v1/messages` | Bedrock Converse / InvokeModel | Claude API (`/v1/{endpoint}`) |
 | **ID model** | anthropic.claude-haiku-4-5 | anthropic.claude-haiku-4-5-20251001-v1:0 (dengan awalan profil inferensi `us.` atau `global.`) | claude-haiku-4-5 |
 | **Klien SDK** | `AnthropicBedrockMantle` | `AnthropicBedrock` / Bedrock SDK | Klien khusus platform (lihat [Menginstal SDK](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#install-an-sdk)), dalam beta |
-| **Paket SDK** | `anthropic[bedrock]` (typescript: `@anthropic-ai/bedrock-sdk`; csharp: `Anthropic.Bedrock`; go: `github.com/anthropics/anthropic-sdk-go/v2/bedrock`; java: `com.anthropic:anthropic-java-bedrock`; php: `anthropic-ai/sdk`; ruby: `anthropic`) | `anthropic[bedrock]` (typescript: `@anthropic-ai/bedrock-sdk`; csharp: `Anthropic.Bedrock`; go: `github.com/anthropics/anthropic-sdk-go/bedrock`; java: `com.anthropic:anthropic-java-bedrock`; php: `anthropic-ai/sdk`; ruby: `anthropic`), atau AWS SDK | `anthropic[aws]` (typescript: `@anthropic-ai/aws-sdk`; csharp: `Anthropic.Aws`; go: `github.com/anthropics/anthropic-sdk-go/v2/aws`; java: `com.anthropic:anthropic-java-aws`; php: `anthropic-ai/sdk`; ruby: `anthropic`) (lihat [Menginstal SDK](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#install-an-sdk)) |
+| **Paket SDK** | `anthropic[bedrock]` (typescript: `@anthropic-ai/bedrock-sdk`; csharp: `Anthropic.Bedrock`; go: `github.com/anthropics/anthropic-sdk-go/v2/bedrock`; java: `com.anthropic:anthropic-java-bedrock`; php: `anthropic-ai/sdk`; ruby: `anthropic`; rust: `anthropic --features bedrock`) | `anthropic[bedrock]` (typescript: `@anthropic-ai/bedrock-sdk`; csharp: `Anthropic.Bedrock`; go: `github.com/anthropics/anthropic-sdk-go/bedrock`; java: `com.anthropic:anthropic-java-bedrock`; php: `anthropic-ai/sdk`; ruby: `anthropic`; rust: `anthropic --features bedrock`), atau AWS SDK | `anthropic[aws]` (typescript: `@anthropic-ai/aws-sdk`; csharp: `Anthropic.Aws`; go: `github.com/anthropics/anthropic-sdk-go/v2/aws`; java: `com.anthropic:anthropic-java-aws`; php: `anthropic-ai/sdk`; ruby: `anthropic`; rust: `anthropic --features aws`) (lihat [Menginstal SDK](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#install-an-sdk)) |
 | **Nama layanan SigV4 dan namespace tindakan IAM** | `bedrock-mantle` | `bedrock` | `aws-external-anthropic`, ditambah dua tindakan STS (lihat [Kebijakan IAM](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#iam-policies)) |
 | **Kunci API, jika Anda menggunakannya** | Kunci API Amazon Bedrock | Kunci API Amazon Bedrock | [Kunci API Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#api-key-authentication) baru, ditambah izin IAM untuk menggunakannya |
 | **Format streaming** | SSE | AWS EventStream | SSE (sama seperti Claude API) |

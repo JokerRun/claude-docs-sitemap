@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: d2e684459727e386c22344ecafc798c8f8ce366c4c8450cf9d88a226f173b606
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 466397e72290798bea36a39373095b3512f20110f8a36ded383b2957a2b7f2d3
 ---
 
 ---
@@ -24,7 +24,7 @@ Untuk menggunakan Claude Models on Google Cloud (Google managed), Anda memerluka
 
 ### Menginstal SDK
 
-[SDK klien](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) mendukung Claude Models on Google Cloud (Google managed) melalui `AnthropicVertex` (csharp: `AnthropicVertexClient`; go: `vertex.WithGoogleAuth()`; java: `VertexBackend`; php: `Anthropic\Vertex\Client`; ruby: `Anthropic::VertexClient`). Instal paket yang menyediakannya:
+[SDK klien](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) mendukung Claude Models on Google Cloud (Google managed) melalui `AnthropicVertex` (csharp: `AnthropicVertexClient`; go: `vertex.WithGoogleAuth()`; java: `VertexBackend`; php: `Anthropic\Vertex\Client`; ruby: `Anthropic::VertexClient`; rust: `vertex::Client`). Instal paket yang menyediakannya:
 
 <Tabs>
   <Tab title="Python">
@@ -56,8 +56,8 @@ Untuk menggunakan Claude Models on Google Cloud (Google managed), Anda memerluka
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.22.0")
-        implementation("com.anthropic:anthropic-java-vertex:3.22.0")
+        implementation("com.anthropic:anthropic-java:3.24.0")
+        implementation("com.anthropic:anthropic-java-vertex:3.24.0")
         ```
       </Tab>
 
@@ -66,12 +66,12 @@ Untuk menggunakan Claude Models on Google Cloud (Google managed), Anda memerluka
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.22.0</version>
+            <version>3.24.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-vertex</artifactId>
-            <version>3.22.0</version>
+            <version>3.24.0</version>
         </dependency>
         ```
       </Tab>
@@ -88,6 +88,13 @@ Untuk menggunakan Claude Models on Google Cloud (Google managed), Anda memerluka
     ```bash
     bundle add anthropic
     bundle add googleauth
+    ```
+  </Tab>
+
+  <Tab title="Rust">
+    ```bash
+    cargo add anthropic --features vertex
+    cargo add tokio --features macros,rt-multi-thread
     ```
   </Tab>
 </Tabs>
@@ -295,6 +302,23 @@ Contoh-contoh berikut menggunakan endpoint global. Untuk jenis endpoint lainnya,
 
   message.content.grep(Anthropic::Models::TextBlock).each { |block| puts block.text }
   ```
+
+  ```rust Rust
+  use anthropic::{
+      platforms::vertex,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  let client = vertex::ClientBuilder::from_env()
+      .region("global")
+      .project("MY_PROJECT_ID")
+      .build()?;
+
+  let question = MessageParam::user("Hey Claude!");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 100);
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
+  ```
 </CodeGroup>
 
 ### ID model API
@@ -463,6 +487,15 @@ Contoh-contoh berikut menggunakan endpoint multi-region `us`. Baris yang disorot
     project_id: "MY_PROJECT_ID"
   )
   ```
+
+  ```rust Rust
+  use anthropic::platforms::vertex;
+
+  let client = vertex::ClientBuilder::from_env()
+      .region("us") // Multi-region identifier: "us" or "eu"
+      .project("MY_PROJECT_ID")
+      .build()?;
+  ```
 </CodeGroup>
 
 ## Dukungan fitur
@@ -567,7 +600,7 @@ Untuk mengetahui apa yang berubah saat Anda berpindah, lihat [Perbedaan kedua pe
   </Step>
 
   <Step title="Ganti impor dan klien">
-    Ubah kode yang mengimpor dan membuat klien Anda. Gunakan `AnthropicVertex` (csharp: `AnthropicVertexClient`; go: `vertex.WithGoogleAuth()`; java: `VertexBackend`; php: `Anthropic\Vertex\Client`; ruby: `Anthropic::VertexClient`) sebagai pengganti `AnthropicGoogleCloud` (csharp: `AnthropicGoogleCloudClient`; go: `googlecloud.NewClient()`; java: `GoogleCloudBackend`; php: `Anthropic\GoogleCloud\Client`; ruby: `Anthropic::GoogleCloudClient`). Permintaan cURL memerlukan URL baru, header baru, dan body baru. Kode berikut membuat klien untuk Claude Models on Google Cloud (Anthropic managed) yang Anda gunakan saat ini:
+    Ubah kode yang mengimpor dan membuat klien Anda. Gunakan `AnthropicVertex` (csharp: `AnthropicVertexClient`; go: `vertex.WithGoogleAuth()`; java: `VertexBackend`; php: `Anthropic\Vertex\Client`; ruby: `Anthropic::VertexClient`; rust: `vertex::Client`) sebagai pengganti `AnthropicGoogleCloud` (csharp: `AnthropicGoogleCloudClient`; go: `googlecloud.NewClient()`; java: `GoogleCloudBackend`; php: `Anthropic\GoogleCloud\Client`; ruby: `Anthropic::GoogleCloudClient`; rust: `google_cloud::Client`). Permintaan cURL memerlukan URL baru, header baru, dan body baru. Kode berikut membuat klien untuk Claude Models on Google Cloud (Anthropic managed) yang Anda gunakan saat ini:
 
     <CodeGroup>
       ```bash cURL
@@ -647,6 +680,12 @@ Untuk mengetahui apa yang berubah saat Anda berpindah, lihat [Perbedaan kedua pe
       require "anthropic"
 
       client = Anthropic::GoogleCloudClient.new
+      ```
+
+      ```rust Rust
+      use anthropic::platforms::google_cloud;
+
+      let client = google_cloud::Client::from_env()?;
       ```
     </CodeGroup>
 
@@ -750,6 +789,15 @@ Untuk mengetahui apa yang berubah saat Anda berpindah, lihat [Perbedaan kedua pe
         region: "global",
         project_id: "MY_PROJECT_ID"
       )
+      ```
+
+      ```rust Rust
+      use anthropic::platforms::vertex;
+
+      let client = vertex::ClientBuilder::from_env()
+          .region("global")
+          .project("MY_PROJECT_ID")
+          .build()?;
       ```
     </CodeGroup>
 

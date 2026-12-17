@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/analytics/plugins
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: ec7b785695e6289da17b9ee0cd253bd95a8e028ffd231e4ae05fd401f8eb733b
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 8d10c8febfb52f2b357779194c28088d838e7f787569db8802b062a4caacc6a9
 ---
 
 ---
@@ -145,13 +145,21 @@ range-rollup mode like `/skills`.
 
     Number of plugin invocations on the requested day
 
+  - `organization_plugin_id: string or null`
+
+    ID of the organization's own plugin, as the Plugins API returns it. Null for other plugins, and if the ID isn't known. A future API version will return it as `plugin_id` instead.
+
   - `plugin_id: string or null`
 
-    Stable plugin identifier when available (e.g. `serena@claude-plugins-official`). Null for third-party Claude Code plugins (redacted at the source) and Cowork slash commands that carry only a hashed id.
+    Same as `qualified_plugin_name`. A future API version will return the plugin's ID here instead.
 
   - `plugin_name: string`
 
     Name of the plugin
+
+  - `qualified_plugin_name: string or null`
+
+    Plugin and marketplace name (e.g. `serena@claude-plugins-official`). Null if it isn't known.
 
   - `chat_cowork_unified_metrics: optional BetaAnalyticsPluginChatCoworkUnifiedMetrics or null`
 
@@ -204,8 +212,10 @@ curl https://api.anthropic.com/v1/organizations/analytics/plugins \
       "distinct_user_count": 0,
       "install_count": 0,
       "invocation_count": 0,
+      "organization_plugin_id": "organization_plugin_id",
       "plugin_id": "plugin_id",
       "plugin_name": "plugin_name",
+      "qualified_plugin_name": "qualified_plugin_name",
       "chat_cowork_unified_metrics": {
         "distinct_session_plugin_used_count": 0
       },

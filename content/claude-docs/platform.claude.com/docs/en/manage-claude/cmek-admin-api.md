@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/cmek-admin-api
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 33bbe8c91b58503047f87c583c31404a5c17fdd8928f6923c2e6d11f4bfed8f0
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 38dac8b0c43f8eab3cb0c506163182679334a3884016d7a351378a993707bd80
 ---
 
 ---
@@ -18,6 +18,7 @@ Creating an external key is what **Add key** does in the Claude Console, and val
 ## Before you start
 
 * CMEK is [turned on for your organization](https://platform.claude.com/docs/en/manage-claude/cmek#availability).
+* The Compliance API is on, and Anthropic has [approved your organization for Access Transparency](https://platform.claude.com/docs/en/manage-claude/access-transparency#access-transparency-with-customer-managed-keys).
 * You have an [Admin API key](https://platform.claude.com/docs/en/manage-claude/admin-api-keys). The samples read it from `ANTHROPIC_API_KEY`.
 * You’ve created your key in [AWS KMS](https://platform.claude.com/docs/en/manage-claude/cmek-aws-kms#encryption-key-setup), [Google Cloud KMS](https://platform.claude.com/docs/en/manage-claude/cmek-google-cloud-kms#encryption-key-setup), or [Azure Key Vault](https://platform.claude.com/docs/en/manage-claude/cmek-azure-key-vault#encryption-key-setup), and kept the values the setup steps tell you to copy.
 * You have a workspace that [retains data](https://platform.claude.com/docs/en/manage-claude/cmek-data-retention#data-retention), ideally a new one, because [existing data stays under Anthropic’s key](https://platform.claude.com/docs/en/manage-claude/cmek-how-it-works#when-your-key-takes-effect).
@@ -179,6 +180,24 @@ Creating an external key is what **Add key** does in the Claude Console, and val
           puts "id: #{external_key.id}"
           puts "display_name: #{external_key.display_name}"
           ```
+
+          ```rust Rust
+          // cargo add anthropic --features admin
+          use anthropic::types::organization::external_keys::{
+              AwsExternalKeyConfig, ExternalKeyCreateParams,
+          };
+
+          let client = anthropic::Client::from_env()?;
+
+          let config = AwsExternalKeyConfig::new("<key-arn-from-create-key-step>");
+          let params = ExternalKeyCreateParams::new(config)
+              .display_name("<friendly-name>")
+              .geo("us");
+          let external_key = client.organization().external_keys().create(params).await?;
+
+          println!("id: {}", external_key.id);
+          println!("display_name: {:?}", external_key.display_name);
+          ```
         </CodeGroup>
       </Tab>
 
@@ -334,6 +353,27 @@ Creating an external key is what **Add key** does in the Claude Console, and val
 
           puts "id: #{external_key.id}"
           puts "display_name: #{external_key.display_name}"
+          ```
+
+          ```rust Rust
+          // cargo add anthropic --features admin
+          use anthropic::types::organization::external_keys::{
+              ExternalKeyCreateParams, GcpExternalKeyConfig,
+          };
+
+          let client = anthropic::Client::from_env()?;
+
+          let config = GcpExternalKeyConfig::new(
+              "projects/<your-project-id>/locations/<region>\
+               /keyRings/<your-keyring-name>/cryptoKeys/<your-key-name>",
+          );
+          let params = ExternalKeyCreateParams::new(config)
+              .display_name("<friendly-name>")
+              .geo("us");
+          let external_key = client.organization().external_keys().create(params).await?;
+
+          println!("id: {}", external_key.id);
+          println!("display_name: {:?}", external_key.display_name);
           ```
         </CodeGroup>
       </Tab>
@@ -516,6 +556,28 @@ Creating an external key is what **Add key** does in the Claude Console, and val
           puts "id: #{external_key.id}"
           puts "display_name: #{external_key.display_name}"
           ```
+
+          ```rust Rust
+          // cargo add anthropic --features admin
+          use anthropic::types::organization::external_keys::{
+              AzureExternalKeyConfigParam, ExternalKeyCreateParams,
+          };
+
+          let client = anthropic::Client::from_env()?;
+
+          let config = AzureExternalKeyConfigParam::builder()
+              .vault_uri("https://<your-vault-name>.vault.azure.net/")
+              .key_name("<your-key-name>")
+              .tenant_id("<your-tenant-id>")
+              .build();
+          let params = ExternalKeyCreateParams::new(config)
+              .display_name("<friendly-name>")
+              .geo("us");
+          let external_key = client.organization().external_keys().create(params).await?;
+
+          println!("id: {}", external_key.id);
+          println!("display_name: {:?}", external_key.display_name);
+          ```
         </CodeGroup>
       </Tab>
     </Tabs>
@@ -612,6 +674,16 @@ Creating an external key is what **Add key** does in the Claude Console, and val
 
       puts "status: #{validation.status}"
       puts "error: #{validation.error}"
+      ```
+
+      ```rust Rust
+      let client = anthropic::Client::from_env()?;
+
+      let external_keys = client.organization().external_keys();
+      let validation = external_keys.validate("ekey_<id>").await?;
+
+      println!("status: {}", validation.status);
+      println!("error: {:?}", validation.error);
       ```
     </CodeGroup>
 
@@ -739,6 +811,16 @@ Creating an external key is what **Add key** does in the Claude Console, and val
 
       puts "id: #{workspace.id}"
       puts "external_key_id: #{workspace.external_key_id}"
+      ```
+
+      ```rust Rust
+      let client = anthropic::Client::from_env()?;
+
+      let params = WorkspaceUpdateParams::new("<workspace-id>").external_key_id("ekey_<id>");
+      let workspace = client.organization().workspaces().update(params).await?;
+
+      println!("id: {}", workspace.id);
+      println!("external_key_id: {:?}", workspace.external_key_id);
       ```
     </CodeGroup>
 

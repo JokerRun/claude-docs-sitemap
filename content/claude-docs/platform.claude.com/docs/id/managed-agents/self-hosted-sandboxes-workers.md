@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-workers
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 2f461ff6b9b2bb85801772cd01520db5e47481e23fef4fa150ce549c6005da6f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 5ef2a30c64bbd9b00c38d42a26d988f1aa07ea8c4fce36e682ca7dc97552a4d3
 ---
 
 ---
@@ -194,6 +194,10 @@ Mulai worker yang melakukan polling antrean secara terus-menerus. Worker ini mel
 
   <CodeGroupItem language="Ruby">
     SDK Ruby tidak memiliki `EnvironmentWorker`. Jalankan worker CLI `ant` sebagai gantinya: `ant beta:worker poll --workdir /workspace`.
+  </CodeGroupItem>
+
+  <CodeGroupItem language="Rust">
+    SDK Rust tidak memiliki `EnvironmentWorker`. Jalankan worker CLI `ant` sebagai gantinya: `ant beta:worker poll --workdir /workspace`.
   </CodeGroupItem>
 </CodeGroup>
 
@@ -472,6 +476,10 @@ Mulai worker yang melakukan polling antrean secara terus-menerus. Worker ini mel
 
       <CodeGroupItem language="Ruby">
         SDK Ruby tidak memiliki `EnvironmentWorker`. Untuk menangani item pekerjaan dari kode Anda sendiri, implementasikan worker Anda sendiri, seperti yang dijelaskan di [Pilih pola deployment](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-workers#choose-a-deployment-pattern).
+      </CodeGroupItem>
+
+      <CodeGroupItem language="Rust">
+        SDK Rust tidak memiliki `EnvironmentWorker`. Untuk menangani item pekerjaan dari kode Anda sendiri, implementasikan worker Anda sendiri, seperti yang dijelaskan di [Pilih pola deployment](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-workers#choose-a-deployment-pattern).
       </CodeGroupItem>
     </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/plugins/installation_settings
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 4daa49d6602bf0dab2921b8de37dbcd35fe31bc547af4994171cec6f56f4209e
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 126117d04960ce0b9e66ec148bcee2e7df05e45148e24143f6a48ef4bfb865d4
 ---
 
 ---
@@ -23,7 +23,7 @@ The list holds the Plugin's own organization-wide setting (absent while the Plug
 inherits its marketplace's default) and each RBAC Group's own setting. A
 member-owned Plugin has shares instead, so this path returns 404 for one.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 

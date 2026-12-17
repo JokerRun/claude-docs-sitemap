@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/stop-a-sandbox
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 4daa44e2f609d602f7ab85ce2162a677411747e11c3a825e6090f20f4d7c36af
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 9f26528c2af519e4897c974a42900238f0dcfa14bad41a191e5d0c63416c4dc0
 ---
 
 ---
@@ -16,8 +16,6 @@ description: Pelajari cara menghentikan sandbox secara manual di server Claude M
 </Note>
 
 Kode yang disusupi dapat membekukan worker-nya dan terus berjalan dengan akses jaringan sandbox. Hentikan sendiri sebuah sandbox jika Anda mencurigai bahwa sandbox tersebut telah disusupi atau jika sesinya masih `pausing` setelah satu menit.
-
-Halaman ini mencakup rilis yang sama seperti [Menjeda agen di server Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/pause-an-agent#pause-the-agent).
 
 ## Sebelum Anda memulai
 
@@ -189,6 +187,18 @@ Pertama, [jeda agen milik sesi tersebut](https://platform.claude.com/docs/id/man
         force: true
       )
       puts work.state
+      ```
+
+      ```rust Rust
+      let client = anthropic::Client::from_env()?;
+
+      let params = WorkStopParams::builder()
+          .environment_id("env_local_01595EKxaaTTGwwY3kyXdtbs")
+          .work_id("sesn_local_011CZkZAtmR3yMPDzynEDxu7")
+          .force(true)
+          .build();
+      let work = client.beta().environments().work().stop(params).await?;
+      println!("{}", work.state);
       ```
     </CodeGroup>
   </Step>

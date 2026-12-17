@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/define-outcomes
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 82b04a98d02b88f1dc065611a90f2e823e3787fa3e1c0cab365d075c4f86f189
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 76049eaf6dd7bf00c65d9af709f89423893812f35eb0476e7d8d193b7ec72c51
 ---
 
 ---
@@ -313,6 +313,29 @@ Pass the rubric as inline text on `user.define_outcome` (see [Create a session w
   rubric = client.files.upload(file: Pathname.new("/tmp/rubric.md"))
   puts "Uploaded rubric: #{rubric.id}"
   ```
+
+  ```rust Rust
+  use anthropic::Upload;
+  use indoc::indoc;
+
+  let client = anthropic::Client::from_env()?;
+
+  let rubric_text = indoc! {"
+      # DCF Model Rubric
+
+      ## Revenue Projections
+      - Uses historical revenue data from the last 5 fiscal years
+      - Projects revenue for at least 5 years forward
+
+      ## Output Quality
+      - All figures are in a single .xlsx file with clearly labeled sheets
+  "};
+  std::fs::write("/tmp/rubric.md", rubric_text)?;
+
+  let upload = Upload::from_path("/tmp/rubric.md").await?;
+  let rubric = client.files().upload(upload).await?;
+  println!("Uploaded rubric: {}", rubric.id);
+  ```
 </CodeGroup>
 
 ## Create a session with an outcome
@@ -544,6 +567,29 @@ The following examples create a [session](https://platform.claude.com/docs/en/ma
     ]
   )
   ```
+
+  ```rust Rust
+  // Create a session
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .title("Financial analysis on Costco")
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+
+  // Define the outcome. The agent starts working on receipt.
+  let outcome = BetaManagedAgentsUserDefineOutcomeEventParams::builder()
+      .description("Build a DCF model for Costco in .xlsx")
+      .rubric(BetaManagedAgentsRubricParams::text(rubric_text))
+      // or: .rubric(BetaManagedAgentsRubricParams::file(&rubric.id))
+      .max_iterations(5) // optional; default 3, max 20
+      .build();
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .add_event(outcome)
+      .build();
+  client.beta().sessions().events().send(params).await?;
+  ```
 </CodeGroup>
 
 <Note>
@@ -717,6 +763,15 @@ You can either listen on the [event stream](https://platform.claude.com/docs/en/
     # outc_01a...: satisfied
   end
   ```
+
+  ```rust Rust
+  let session = client.beta().sessions().retrieve(&session.id).await?;
+
+  for outcome in &session.outcome_evaluations {
+      println!("{}: {}", outcome.outcome_id, outcome.result);
+      // outc_01a...: satisfied
+  }
+  ```
 </CodeGroup>
 
 ## Retrieve deliverables
@@ -881,6 +936,24 @@ The agent writes output files to `/mnt/session/outputs/` inside the sandbox. To 
     content = client.files.download(first.id)
     File.binwrite("/tmp/output.txt", content.read)
   end
+  ```
+
+  ```rust Rust
+  // List files produced by this session
+  // scope_id filtering requires the managed-agents beta on the files request
+  let params = FileListParams::new()
+      .scope_id(&session.id)
+      .add_beta(AnthropicBeta::ManagedAgents2026_04_01);
+  let files = client.beta().files().list(params).await?;
+  for file in &files.data {
+      println!("{} {}", file.id, file.filename);
+  }
+
+  // Download a file
+  if let Some(file) = files.data.first() {
+      let content = client.files().download(&file.id).await?;
+      content.save_to("/tmp/output.txt").await?;
+  }
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/claude-models-on-google-cloud-anthropic-managed-iam-permissions
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 94857c5d179a3b9522c53321a3c027f5e813be59e0ec49d40ffd544605328e3d
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 979c3c6381361cc05e95f8cab0858e331ce613da356d27a9572e49867af8678d
 ---
 
 ---
@@ -41,7 +41,7 @@ In the following tables, **Admin**, **User**, and **Viewer** stand for these thr
 
 ## Permissions
 
-The following tables list 69 permissions across 113 routes.
+The following tables list 74 permissions across 118 routes.
 
 The `get` and `list` permissions are the read-only ones.
 
@@ -233,6 +233,22 @@ Google Cloud records these routes in Admin Activity audit logs.
 | `externalKeys.delete` | Admin | `DELETE /v1/organizations/external_keys/{external_key_id}` |
 
 These permissions manage your organization’s encryption key registrations. Of the three predefined roles, only `roles/claude.admin` includes them.
+
+### Compliance
+
+These permissions authorize the [Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api?cloud=gcp#get-access) for every workspace in your organization. Of the three predefined roles, only `roles/claude.admin` includes them.
+
+| Permission | Roles | Routes authorized |
+| ----- | ----- | ----- |
+| `complianceReviewCases.get` | Admin | `GET /v1/compliance/review/cases/{id}` |
+| `complianceReviewCases.list` | Admin | `GET /v1/compliance/review/cases` |
+| `complianceReviewCases.update` | Admin | `POST /v1/compliance/review/cases/{id}/respond` |
+| `complianceReviewNotices.list` | Admin | `GET /v1/compliance/review/notices` |
+| `complianceReviewItems.get` | Admin | `GET /v1/compliance/review/items/{id}` |
+
+`complianceReviewItems.get` authorizes reading the prompts and responses of flagged messages. `complianceReviewCases.update` authorizes responding to a Safety Case, which closes it.
+
+Google Cloud records the `respond` route in Admin Activity audit logs. It records the read routes in Data Access logs, which are off by default. To turn them on, see [Monitoring and logging](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#monitoring-and-logging).
 
 ### Usage reports
 

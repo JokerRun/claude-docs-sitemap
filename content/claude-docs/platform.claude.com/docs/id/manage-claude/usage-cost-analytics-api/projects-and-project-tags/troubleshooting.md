@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/troubleshooting
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: fd613da1bb4cbf2e6b9ff6961025d3ec622c22a43fe5142adae1da2e1fb5ac46
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 62cbf2502264b9bdddef95dd711fc13664cea925415191d60e71184ce9d988a7
 ---
 
 ---
@@ -43,6 +43,8 @@ Periksa penyebab berikut:
 Jika tidak ada penyebab yang sesuai, lihat [Sebagian baris tidak memiliki proyek atau nilai tag](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/troubleshooting#rows-with-no-project-or-tag-value).
 
 ## Sebagian baris tidak memiliki proyek atau nilai tag
+
+Jika laporan Anda menyertakan tag chat dan sesi, lihat [Nilai `tags.claude_apps` bernilai `null`](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/troubleshooting#claude-apps-value-is-null) sebagai gantinya.
 
 Baris-baris ini memang wajar. Ada dua jenis, dan laporan yang dikelompokkan berdasarkan proyek dan tag proyek sekaligus akan menampilkannya secara terpisah.
 
@@ -102,3 +104,20 @@ Periksa ID proyek:
 
 * **ID yang diawali dengan `chan_`:** Panggil [Get Project Usage](https://platform.claude.com/docs/id/api/beta/organization/analytics/projects/list), bukan Get Chat Project Usage. `project_name` (java, php: `projectName`; csharp, go: `ProjectName`)-nya bernilai `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) untuk proyek privat, proyek yang dihapus, atau proyek tanpa nama. Anda mungkin tidak dapat mencocokkan ID tersebut dengan nama.
 * **ID yang diawali dengan `claude_proj_`:** [Get Chat Project Usage](https://platform.claude.com/docs/id/api/beta/organization/analytics/apps/chat/projects/list) tidak menyertakan proyek tanpa aktivitas chat dalam rentang dari `starting_date` (java, php: `startingDate`; csharp, go: `StartingDate`) hingga `ending_date` (java, php: `endingDate`; csharp, go: `EndingDate`). Jika sebuah proyek memiliki aktivitas chat di luar rentang, rentang yang lebih luas dapat mengembalikan namanya. Rentang dapat dimulai paling awal pada 1 Januari 2026.
+
+## Nilai `tags.claude_apps` bernilai `null`
+
+Jika setiap baris tidak memiliki nilai, periksa bahwa permintaan mengelompokkan berdasarkan `tags.claude_apps[<key>]` dan bahwa kode Anda membaca nilai dari `claude_apps` dengan [kunci tag sebagaimana disimpan](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits#project-tag-keys-and-values). Periksa juga bahwa tag tersebut [diizinkan pada chat dan sesi](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags#before-you-begin).
+
+Baris tanpa nilai memang wajar, meskipun tag tersebut wajib. Baris tersebut berisi penggunaan dan biaya berikut:
+
+* Penggunaan dalam proyek yang tidak memiliki nilai untuk tag tersebut, meskipun chat atau sesinya memiliki nilai sebelum dipindahkan ke sana
+* Penggunaan dalam chat atau sesi yang tidak memiliki nilai untuk tag tersebut, termasuk setiap chat incognito
+* Penggunaan dari [aplikasi tempat anggota tidak dapat menetapkan tag](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags)
+* Penggunaan yang terjadi dalam proyek tetapi tidak memiliki proyek yang tercatat
+* Sebagian penggunaan dalam chat atau sesi yang diberi tag, karena aplikasi tidak mengirimkan tag bersamanya
+* Sebagian biaya dari setiap proses Research claude.ai, meskipun chat-nya memiliki tag
+
+## Nilai `tags.claude_apps` diawali dengan `anthropic:unknown`
+
+Untuk mengetahui siapa yang perlu ditanya tentang nilai yang benar, filter berdasarkan teks yang ditampilkan baris tersebut dan kelompokkan berdasarkan `actor` sebagai pengganti tag. Teks ini muncul ketika aplikasi Claude milik seorang anggota mengirimkan nilai yang tidak cocok dengan nilai mana pun dari tag tersebut.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/opentelemetry/spans
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: ecc376b184bb0f81d512a666323d6ebe6b00ccfb12c0480cd7ee2583990f9e56
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 3ce2b3764bc031ff37de70a5caba4ccd70ece165fa98dab5b08b7b77057a3d1e
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   topic:
     title: OpenTelemetry
     url: https://platform.claude.com/docs/en/manage-claude/opentelemetry
-  status: beta
+  status: stable
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -34,18 +34,14 @@ featureMetadata:
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
   supportedPlatforms:
-    Claude API: beta
-    Amazon Bedrock: beta
-    Amazon Bedrock (bedrock-runtime): beta
-    Claude Platform on AWS: beta
-    Claude Models on Google Cloud (Anthropic managed): beta
-    Claude Models on Google Cloud (Google managed): beta
-    Microsoft Foundry: beta
+    Claude API: stable
+    Amazon Bedrock: stable
+    Amazon Bedrock (bedrock-runtime): stable
+    Claude Platform on AWS: stable
+    Claude Models on Google Cloud (Anthropic managed): stable
+    Claude Models on Google Cloud (Google managed): stable
+    Microsoft Foundry: stable
 ---
-
-<Note>
-  OpenTelemetry export is in beta. It’s provided under your agreement with Anthropic, including the Beta Services section of the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Span names and attributes can change during the beta.
-</Note>
 
 To get spans, see [Set up OpenTelemetry with the Anthropic SDK](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk) and [Set up OpenTelemetry with the Claude API](https://platform.claude.com/docs/en/manage-claude/opentelemetry/api).
 

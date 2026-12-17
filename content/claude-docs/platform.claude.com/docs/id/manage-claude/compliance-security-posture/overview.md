@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/overview
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: fa7d76d0ea4e2b3deaafdf410da39bb3866ecaa82c003e28072817667b43545d
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 8f9103d4481c7a28fbfbd1e6af86a0dcc8187c5de15ce29fc1db87b4773b03bc
 ---
 
 ---
@@ -31,9 +31,11 @@ Untuk bekerja dengan hasil saat ini dari endpoint, gunakan halaman-halaman berik
 * Untuk memverifikasi peristiwa yang tersimpan, lihat [Mencocokkan peristiwa Security posture yang tersimpan dengan hasil saat ini](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/check-events-against-results).
 * Jika endpoint dan halaman tidak sesuai, lihat [Bagaimana atestasi ditampilkan dalam respons](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference#how-an-attestation-shows-in-the-response).
 
-Untuk mengetahui siapa yang dapat melihat halaman Security posture, melakukan atestasi di halaman tersebut, atau menonaktifkan dan mengaktifkannya, lihat [Peran untuk halaman Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/roles).
+Untuk bantuan terkait halaman Security posture itu sendiri, gunakan halaman-halaman berikut:
 
-Jika halaman Security posture menolak untuk menyimpan atestasi karena komentarnya, lihat [Penyimpanan yang ditolak di halaman Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/refused-saves).
+* Untuk mengetahui siapa yang dapat melihat halaman Security posture, melakukan atestasi di halaman tersebut, atau menonaktifkan dan mengaktifkannya, lihat [Peran untuk halaman Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/roles).
+* Jika halaman Security posture menolak untuk menyimpan atestasi karena komentarnya, lihat [Penyimpanan yang ditolak di halaman Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/refused-saves).
+* Untuk mengetahui berapa lama Anthropic menyimpan atestasi dan bagaimana atestasi tersebut dienkripsi, lihat [Retensi dan enkripsi atestasi](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/attestation-retention).
 
 Untuk memahami datanya, baca terus.
 
@@ -59,7 +61,7 @@ Atestasi adalah pernyataan tercatat dari seseorang tentang posisi organisasi ter
 * Risiko diterima (`accepted_risk`): kontrol tidak diterapkan, dan organisasi menerima risikonya.
 * Gagal (`control_failed`): kontrol tidak diterapkan.
 
-Seseorang yang dapat melakukan atestasi melakukannya di halaman. API membaca atestasi dan tidak dapat membuatnya. Halaman dapat mengajukan pertanyaan ketika seseorang melakukan atestasi, dan terkadang mewajibkan jawaban. Halaman menyimpan jawaban tersebut bersama atestasi sebagai komentar atestasi tersebut, paling banyak 2.000 karakter (lihat [Apa yang disimpan Anthropic saat seseorang melakukan atestasi](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/overview#what-anthropic-stores-when-someone-attests)). Aktivitas di Activity Feed tidak pernah menyertakan komentar tersebut atau menunjukkan bahwa komentar tersebut ada. Endpoint juga tidak mengembalikan komentar.
+Seseorang yang dapat melakukan atestasi melakukannya di halaman. API membaca atestasi dan tidak dapat membuatnya. Halaman dapat mengajukan pertanyaan ketika seseorang melakukan atestasi, dan terkadang mewajibkan jawaban. Halaman menyimpan jawaban tersebut bersama atestasi sebagai komentar atestasi tersebut, paling banyak 2.000 karakter (lihat [Retensi dan enkripsi atestasi](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/attestation-retention)). Aktivitas di Activity Feed tidak pernah menyertakan komentar tersebut atau menunjukkan bahwa komentar tersebut ada. Endpoint juga tidak mengembalikan komentar.
 
 Untuk mengetahui siapa yang dapat melakukan atestasi, lihat [Peran untuk halaman Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/roles).
 
@@ -126,16 +128,4 @@ Nilai-nilai ini adalah data pribadi; salinan Anda tetap ada lebih lama daripada 
 
 ## Apa yang disimpan Anthropic saat seseorang melakukan atestasi
 
-Anthropic menyimpan satu atestasi untuk setiap kontrol, termasuk nilainya, kapan atestasi tersebut dibuat, tanggal berakhir jika ada, dan akun orang yang melakukan atestasi. Melakukan atestasi lagi akan menggantikannya, kecuali penyimpanan tersebut ditolak (lihat [Penyimpanan yang ditolak di halaman Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/refused-saves)).
-
-Anthropic tetap menyimpan atestasi setelah tanggal berakhirnya tiba atau setelah atestasi tersebut [berhenti berlaku secara otomatis](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/overview#what-ends-an-attestation), sampai seseorang mencabutnya atau Anthropic menghapusnya saat menghapus organisasi. Jika akun orang yang melakukan atestasi dihapus, Anthropic tetap menyimpan atestasi tersebut, yang tidak lagi menyebutkan siapa yang melakukan atestasi. Aktivitas apa pun di Activity Feed yang disebabkan oleh orang ini tetap menyebutkan orang tersebut. Mencabut atau mengganti atestasi tersebut tidak menghapus apa pun dari Activity Feed (lihat [Siapa yang dapat melihat siapa yang melakukan atestasi](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/overview#who-can-see-who-attested)).
-
-[Kunci enkripsi yang dikelola pelanggan (CMEK)](https://platform.claude.com/docs/id/manage-claude/cmek), [zero data retention (ZDR) untuk Claude Code](https://code.claude.com/docs/en/zero-data-retention), dan [paket Enterprise siap HIPAA](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans) tidak mengubah apa yang disimpan Anthropic dari kontrol, nilai, tanggal, dan akun suatu atestasi. Tidak satu pun dari ketiganya memperpendek berapa lama Anthropic menyimpan keempatnya. CMEK tidak mengenkripsi keempat bagian tersebut.
-
-Komentar suatu atestasi adalah jawaban atas pertanyaan yang dapat diajukan halaman Security posture ketika seseorang melakukan atestasi. Anthropic menyimpan komentar suatu atestasi sampai seseorang mencabut atestasi tersebut atau Anthropic menghapus komentar tersebut saat menghapus organisasi. Melakukan atestasi lagi dapat menggantikan atau menghapus komentar tersebut. Periode retensi percakapan kustom tidak memperpendek berapa lama Anthropic menyimpan atestasi atau komentar tersebut. Aktivitas di Activity Feed tidak pernah menyertakan komentar tersebut (lihat [Apa yang tidak dicatat oleh feed](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/events-reference#what-the-feed-does-not-record)).
-
-Beberapa organisasi tidak dapat menyimpan komentar bersama atestasi karena pengaturan penanganan datanya, seperti CMEK atau ZDR. Untuk organisasi tersebut, halaman Security posture tidak menampilkan kotak komentar dan tidak meminta jawaban ketika seseorang melakukan atestasi.
-
-Jika suatu organisasi telah menyimpan komentar sebelum pengaturan tersebut berlaku untuknya, komentar tersebut tetap tersimpan bersama atestasinya. Halaman Security posture tidak menampilkan komentar tersebut, dan penyimpanan ulang atestasi tersebut dapat ditolak atau dapat menghapus komentar tersebut tanpa menampilkannya. Lihat [Jika organisasi Anda tidak dapat melihat komentar](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/refused-saves#if-your-organization-cannot-see-the-comment).
-
-Selama Security posture tidak tersedia untuk suatu organisasi, Anthropic tetap menyimpan atestasi dan komentar organisasi tersebut. Selama waktu itu, tidak seorang pun dapat melihat atau mencabutnya di halaman Security posture.
+Anthropic menyimpan atestasi terbaru suatu kontrol dan komentar apa pun yang disimpan bersamanya. Anthropic tetap menyimpan atestasi meskipun organisasi Anda menggunakan kunci enkripsi yang dikelola pelanggan, zero data retention untuk Claude Code, atau paket Enterprise siap HIPAA. Untuk retensi, enkripsi, dan batasan dalam menyimpan komentar, lihat [Retensi dan enkripsi atestasi](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/attestation-retention).

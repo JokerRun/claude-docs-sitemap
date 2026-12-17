@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: e20082aa177afaaed00c51418dad93e1c450ae88e670bebc2dfb38c3d6016c21
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: ad1e5268027137b8bf1ef6e48ac32165d0ac2b531794adff77557502919db74b
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Jawaban singkat atas pertanyaan umum tentang Enterprise Frontier Sa
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan Internal use only, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms), dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 Untuk menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (EFS), ikuti [panduan penyiapan EFS untuk platform Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console).
@@ -25,8 +25,8 @@ Untuk menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/do
   </Accordion>
 
   <Accordion title="Bagaimana cara saya mendapatkan akses ke EFS?">
-    1. Jika halaman [Programs](https://platform.claude.com/settings/programs) di Claude Console sudah menampilkan **Enterprise Frontier Safeguards**, lanjutkan ke langkah 2. Jika tidak, hubungi tim akun Anthropic Anda untuk meminta akses. Jika Anda tidak memiliki tim akun, lengkapi [formulir permintaan Enterprise Frontier Safeguards](https://claude.com/form/enterprise-frontier-safeguards).
-    2. Setelah Anthropic mengonfirmasi bahwa organisasi Anda memenuhi syarat, seorang Admin organisasi menerima ketentuan dari halaman [Programs](https://platform.claude.com/settings/programs) di Claude Console.
+    1. Jika halaman [Program](https://platform.claude.com/settings/programs) di Claude Console sudah menampilkan **Enterprise Frontier Safeguards**, lanjutkan ke langkah 2. Jika tidak, hubungi tim akun Anthropic Anda untuk meminta akses. Jika Anda tidak memiliki tim akun, lengkapi [formulir permintaan Enterprise Frontier Safeguards](https://claude.com/form/enterprise-frontier-safeguards).
+    2. Setelah Anthropic mengonfirmasi bahwa organisasi Anda memenuhi syarat, seorang Admin organisasi menerima ketentuan dari halaman [Program](https://platform.claude.com/settings/programs) di Claude Console.
     3. Untuk menyiapkan EFS, ikuti [panduan penyiapan EFS untuk platform Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console).
 
     Di Amazon Bedrock, Anda mendapatkan akses melalui AWS. Lihat [Enterprise Frontier Safeguards di Amazon Bedrock](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock).
@@ -41,7 +41,9 @@ Untuk menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/do
   </Accordion>
 
   <Accordion title="Apakah saya harus mengaktifkan EFS untuk seluruh organisasi saya?">
-    Tidak. Di Claude Platform, mendapatkan akses ke EFS tidak mengaktifkan EFS untuk workspace mana pun. Memilih EFS untuk satu workspace tidak mengubah workspace Anda yang lain. Access Transparency merupakan pengecualian di Claude Platform dan Claude Models on Google Cloud (Anthropic managed): fitur ini aktif untuk seluruh organisasi Anda. Anda tidak dapat menonaktifkannya. Lihat [Periksa Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency). Jika organisasi Anda memiliki perjanjian Legacy ZDR, workspace yang menggunakan **Legacy ZDR** tetap di sana hingga Anda memindahkannya, seperti yang dijelaskan dalam [Aktifkan EFS untuk workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). Di Claude Models on Google Cloud (Anthropic managed) atau Claude Platform on AWS, buat workspace baru sebagai gantinya, dan pilih **Enterprise Frontier Safeguards** saat Anda membuatnya.
+    Tidak. Di Claude Platform, Anda [mengaktifkan EFS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace) per workspace. Workspace Anda yang lain, termasuk yang menggunakan **Legacy ZDR**, tidak berubah. Access Transparency merupakan pengecualian. Fitur ini dapat menjadi aktif untuk seluruh organisasi Anda, dan Anda tidak dapat menonaktifkannya. Lihat [Periksa Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency).
+
+    Jika Anda menggunakan Legacy ZDR di Claude Models on Google Cloud (Anthropic managed) atau Claude Platform on AWS, buat workspace baru. Pilih **Enterprise Frontier Safeguards** saat Anda membuatnya.
 
     Permintaan dari workspace yang menggunakan **Legacy ZDR** ke model yang [memerlukan retensi data 30 hari](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) akan gagal dengan error 400, kecuali Anthropic telah mengizinkan organisasi Anda untuk menggunakannya di bawah Legacy ZDR. Kirim permintaan tersebut dari workspace yang menggunakan EFS atau penyimpanan yang dikelola Anthropic sebagai gantinya.
   </Accordion>
@@ -145,7 +147,7 @@ Untuk menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/do
 
 ## EFS di Claude Platform on AWS
 
-Untuk menyiapkan EFS di Claude Platform on AWS, ikuti [Menyiapkan Enterprise Frontier Safeguards di Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws). Kunci enkripsi yang dikelola pelanggan tersedia di sana dengan AWS KMS. Access Transparency diaktifkan untuk satu workspace pada satu waktu. Lihat [Periksa Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency).
+Untuk menyiapkan EFS di Claude Platform on AWS, ikuti [Menyiapkan Enterprise Frontier Safeguards di Claude Platform on AWS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws). Kunci enkripsi yang dikelola pelanggan tersedia di sana dengan AWS KMS. Access Transparency menjadi aktif per workspace. Lihat [Periksa Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency).
 
 ## EFS di Claude Models on Google Cloud (Anthropic managed)
 

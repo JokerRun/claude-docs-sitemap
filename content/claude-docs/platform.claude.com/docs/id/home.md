@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/home
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 004b2e4e382370db89b0457680907d7d09f8855fa0e989f5c1c985fa8937472f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: b9d76a535ce8bd5886a8285204b894a17fbf76d3f0249dd9e557ecaaf1e7979e
 ---
 
 ---
@@ -168,7 +168,7 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
   * [Maven Central](https://central.sonatype.com/artifact/com.anthropic/anthropic-java)
 
   ```kotlin
-  implementation("com.anthropic:anthropic-java:3.22.0")
+  implementation("com.anthropic:anthropic-java:3.24.0")
   ```
 
   ```java Java
@@ -232,6 +232,36 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
     messages: [{ role: "user", content: "Hello, Claude" }]
   )
   puts(message.content)
+  ```
+
+  ### Rust (beta)
+
+  * [Rust SDK docs](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/rust)
+  * [crates.io](https://crates.io/crates/anthropic)
+
+  ```bash
+  cargo add anthropic
+  cargo add tokio --features macros,rt-multi-thread
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+      let params = MessageCreateParams::new(
+          Model::ClaudeOpus5_5,
+          [MessageParam::user("Hello, Claude")],
+          1024, // max_tokens
+      );
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 
   ### CLI
@@ -319,11 +349,11 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
 
   ## Yang baru
 
+  * December 16, 2026: [Ekspor OpenTelemetry kini tidak lagi dalam tahap beta](https://platform.claude.com/docs/id/release-notes/overview#opentelemetry-out-of-beta) — Ekspor OpenTelemetry kini tidak lagi dalam tahap beta, dan API tujuan telemetri tidak lagi memerlukan header beta telemetry-destinations-2026-08-11.
+  * December 16, 2026: [Activity Feed kini hanya mencatat origin dari URL tujuan telemetri](https://platform.claude.com/docs/id/release-notes/overview#activity-feed-telemetry-destination-urls) — Dalam Activity Feed Compliance API, aktivitas platform\_telemetry\_destination\_created dan platform\_telemetry\_destination\_updated kini hanya mencatat skema, host, dan port (jika ada) dari setiap URL tujuan, seperti https\://collector.example.com.
+  * December 16, 2026: [Masuk dengan Claude](https://platform.claude.com/docs/id/release-notes/overview#sign-in-with-claude) — Kami telah meluncurkan dukungan untuk masuk dengan Claude dalam versi beta.
+  * December 16, 2026: [Aplikasi swalayan untuk masuk dengan Claude](https://platform.claude.com/docs/id/release-notes/overview#sign-in-with-claude-self-serve) — Anda kini dapat membuat aplikasi untuk masuk dengan Claude di Claude Console tanpa meminta akses.
   * December 16, 2026: [Span OpenTelemetry untuk panggilan advisor](https://platform.claude.com/docs/id/release-notes/overview#opentelemetry-advisor-call-spans) — Penelusuran API kini mencakup panggilan alat advisor ke modelnya.
-  * December 16, 2026: [Span OpenTelemetry untuk kompaksi](https://platform.claude.com/docs/id/release-notes/overview#opentelemetry-compaction-spans) — Penelusuran API kini mencakup kompaksi dalam sesi Managed Agents.
-  * December 15, 2026: [Panggilan Claude API dari sandbox terbatas](https://platform.claude.com/docs/id/release-notes/overview#managed-agents-limited-sandbox-api-calls) — Claude API mulai menolak lebih banyak panggilan dari sandbox cloud Claude Managed Agents dengan akses jaringan limited, seperti panggilan yang menggunakan kunci API atau token milik organisasi lain.
-  * December 15, 2026: [Tracing API OpenTelemetry di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/release-notes/overview#opentelemetry-api-tracing-google-cloud) — Tracing API kini tersedia di Claude Models on Google Cloud (Anthropic managed).
-  * December 15, 2026: [Span OpenTelemetry untuk endpoint yang kompatibel dengan OpenAI](https://platform.claude.com/docs/id/release-notes/overview#opentelemetry-chat-completions-spans) — Penelusuran API kini mencakup permintaan ke endpoint yang kompatibel dengan OpenAI, POST /v1/chat/completions, dengan span anthropic.chat.completions.create.
 
   [Catatan rilis](https://platform.claude.com/docs/id/release-notes/overview)
 

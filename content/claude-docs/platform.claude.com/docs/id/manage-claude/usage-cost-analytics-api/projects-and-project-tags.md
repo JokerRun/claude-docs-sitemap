@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: f89e543ba2b4352e298305cc24aaa9e2a455714824e951c87b9f548f30a1c91b
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 9111675c29f562eb4018198efdabd1fdc9172c51fddc09b0ca159e29045889c0
 ---
 
 ---
@@ -28,7 +28,7 @@ Gunakan laporan berdasarkan proyek dan tag proyek ketika Anda:
 Gunakan cara lain ketika Anda:
 
 * Menginginkan total atau file CSV tanpa menulis kode: halaman [pengeluaran berdasarkan proyek atau tag](https://claude.ai/admin-settings/usage/projects) di claude.ai, untuk periode yang ditawarkannya
-* Menginginkan total yang mencakup tag pada chat dan sesi, seperti total di halaman pengeluaran: nilai group-by `tags.claude_apps[<key>]` dalam [referensi endpoint biaya](https://platform.claude.com/docs/id/api/beta/organization/analytics/cost/list)
+* Menginginkan total yang mencakup tag pada chat dan sesi, seperti total di halaman pengeluaran: [Sertakan tag chat dan sesi dalam laporan](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags)
 * Ingin menetapkan batas pengeluaran pada setiap anggota: [Spend Limits API](https://platform.claude.com/docs/id/manage-claude/spend-limits-api)
 
 Laporan ini hanya untuk organisasi Claude Enterprise. Dalam organisasi Claude Console, rinci biaya berdasarkan workspace dengan [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api).

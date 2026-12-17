@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/scheduled-deployments
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 29e061bacdac76afc89f158f81d220c34a5dcff00b16bc8cc8f9300ad7b1a145
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: c65e3aafde576ed21d2f46a1629e1f969b954c6ade1a8b8b4f3c99c6290ceb12
 ---
 
 ---
@@ -253,6 +253,24 @@ Contoh berikut membuat deployment:
   )
   ```
 
+  ```rust Rust
+  let task = "Run the weekly compliance scan.";
+  let event = BetaManagedAgentsDeploymentInitialEventParams::user_message(task);
+  let schedule = BetaManagedAgentsCronScheduleParams::builder()
+      .expression("0 20 * * 5")
+      .timezone("America/New_York")
+      .build();
+
+  let params = DeploymentCreateParams::builder()
+      .name("Weekly compliance scan")
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .add_initial_event(event)
+      .schedule(schedule)
+      .build();
+  let deployment = client.beta().deployments().create(params).await?;
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_deployment" "weekly_compliance_scan" {
     name = "Weekly compliance scan"
@@ -321,7 +339,7 @@ Lihat referensi [Buat Deployment](https://platform.claude.com/docs/id/api/beta/d
 
 Teruskan objek opsional `budget` (csharp, go: `Budget`) saat Anda membuat atau memperbarui deployment. Objek ini memiliki bentuk yang sama dengan [anggaran sesi](https://platform.claude.com/docs/id/managed-agents/budgets). Deployment menyalin batas tersebut ke setiap sesi yang dimulainya, sehingga anggaran membatasi setiap eksekusi secara terpisah alih-alih bertindak sebagai batas kumulatif di seluruh eksekusi: deployment dengan batas `"2000"` dapat menghabiskan hingga sekitar $20 USD pada setiap eksekusi.
 
-Sesi yang dimulai oleh deployment berperilaku persis seperti sesi beranggaran lainnya: sesi dijeda dengan `budget_reached` ketika biaya daftarnya sendiri [mencapai batas](https://platform.claude.com/docs/id/managed-agents/budgets#when-a-session-reaches-its-budget). Mengubah anggaran deployment berlaku untuk eksekusi yang dimulai setelahnya; sesi yang sudah berjalan mempertahankan batas yang digunakannya saat dimulai, yang dapat Anda [ubah melalui sesi itu sendiri](https://platform.claude.com/docs/id/managed-agents/session-operations#updating-the-session-budget). Tidak seperti anggaran sesi, anggaran deployment dapat dihapus dengan `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`) dan ditetapkan kembali nanti.
+Sesi yang dimulai oleh deployment berperilaku seperti sesi beranggaran lainnya. Sesi dijeda dengan `budget_reached` ketika biaya daftarnya sendiri [mencapai batas](https://platform.claude.com/docs/id/managed-agents/budgets#when-a-session-reaches-its-budget). Mengubah anggaran deployment berlaku untuk eksekusi yang dimulai setelahnya. Sesi yang sudah berjalan mempertahankan batas yang digunakannya saat dimulai, yang dapat Anda [ubah melalui sesi itu sendiri](https://platform.claude.com/docs/id/managed-agents/session-operations#updating-the-session-budget). Anda dapat menghapus anggaran deployment dengan `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`; rust: `.budget(Nullable::Null)`). Tidak seperti pada sesi, Anda dapat menetapkannya kembali nanti.
 
 Contoh berikut menetapkan anggaran pada deployment yang sudah ada:
 
@@ -450,6 +468,20 @@ Contoh berikut menetapkan anggaran pada deployment yang sudah ada:
   )
   puts updated_deployment.budget.max_list_cost.amount # 2000
   ```
+
+  ```rust Rust
+  let max_list_cost = BetaMonetaryAmount::builder()
+      .amount("2000")
+      .currency(BetaCurrency::Usd)
+      .build();
+  let params = DeploymentUpdateParams::new(&deployment.id)
+      .budget(BetaManagedAgentsBudget::limit(max_list_cost));
+  let updated_deployment = client.beta().deployments().update(params).await?;
+
+  if let Some(BetaManagedAgentsBudget::Limit(budget)) = updated_deployment.budget {
+      println!("{}", budget.max_list_cost.amount); // 2000
+  }
+  ```
 </CodeGroup>
 
 ### Menjalankan sesi dengan alat asinkron
@@ -547,6 +579,18 @@ Tampilkan daftar semua eksekusi deployment untuk sebuah deployment sebagai berik
     puts "#{it.created_at} #{it.session_id || it.error.type}"
   end
   ```
+
+  ```rust Rust
+  let params = DeploymentRunListParams::new().deployment_id(&deployment.id);
+  let mut runs = client.beta().deployment_runs().list(params).auto_pager();
+  while let Some(run) = runs.try_next().await? {
+      if let Some(session_id) = run.session_id {
+          println!("{} {session_id}", run.created_at);
+      } else if let Some(error) = run.error {
+          println!("{} {}", run.created_at, error.kind());
+      }
+  }
+  ```
 </CodeGroup>
 
 Anda juga dapat memfilter eksekusi deployment yang mengalami error:
@@ -634,6 +678,19 @@ Anda juga dapat memfilter eksekusi deployment yang mengalami error:
     puts "#{it.created_at} #{it.error.type} #{it.error.message}"
   end
   ```
+
+  ```rust Rust
+  let params = DeploymentRunListParams::new()
+      .deployment_id(&deployment.id)
+      .has_error(true);
+  let mut runs = client.beta().deployment_runs().list(params).auto_pager();
+  while let Some(run) = runs.try_next().await? {
+      if let Some(error) = run.error {
+          let message = error.message().unwrap_or_default();
+          println!("{} {} {message}", run.created_at, error.kind());
+      }
+  }
+  ```
 </CodeGroup>
 
 Eksekusi yang gagal menyertakan `error` dengan `type` yang menjelaskan mengapa pembuatan sesi ditolak (misalnya, `environment_archived_error`, `agent_archived_error`, atau `session_rate_limited_error`). Lihat referensi [Daftar Eksekusi Deployment](https://platform.claude.com/docs/id/api/beta/deployment_runs/list) untuk semua parameter filter dan skema respons.
@@ -703,6 +760,10 @@ Setiap perubahan siklus hidup memancarkan [event webhook](https://platform.claud
   ```ruby Ruby
   client.beta.deployments.pause(deployment.id)
   ```
+
+  ```rust Rust
+  client.beta().deployments().pause(&deployment.id).await?;
+  ```
 </CodeGroup>
 
 **Unpause** (lanjutkan) melanjutkan jadwal dari kemunculan terjadwal berikutnya. Pemicu yang terlewat tidak diisi ulang.
@@ -748,6 +809,10 @@ Setiap perubahan siklus hidup memancarkan [event webhook](https://platform.claud
   ```ruby Ruby
   client.beta.deployments.unpause(deployment.id)
   ```
+
+  ```rust Rust
+  client.beta().deployments().unpause(&deployment.id).await?;
+  ```
 </CodeGroup>
 
 **Archive** (arsipkan), tidak seperti **jeda**, bersifat final: jadwal berakhir dan deployment tidak dapat dimodifikasi.
@@ -792,6 +857,10 @@ Setiap perubahan siklus hidup memancarkan [event webhook](https://platform.claud
 
   ```ruby Ruby
   client.beta.deployments.archive(deployment.id)
+  ```
+
+  ```rust Rust
+  client.beta().deployments().archive(&deployment.id).await?;
   ```
 </CodeGroup>
 
@@ -860,6 +929,10 @@ Untuk menjalankan deployment di luar jadwalnya, panggil [endpoint `run`](https:/
 
   ```ruby Ruby
   run = client.beta.deployments.run(deployment.id)
+  ```
+
+  ```rust Rust
+  let run = client.beta().deployments().run(&deployment.id).await?;
   ```
 </CodeGroup>
 

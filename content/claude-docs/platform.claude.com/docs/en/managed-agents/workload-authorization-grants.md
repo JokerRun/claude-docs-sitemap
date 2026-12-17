@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: c915dc91ce797eb8957422fa1c416f86d8e9e2524800b8956da74171af857ccb
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 2e8ae074da54a085425ece1fd5f6d1c72475a163bdf83279bd26182d2dd4da97
 ---
 
 ---
@@ -141,6 +141,12 @@ You need the following:
       ```ruby Ruby
       vault = client.beta.vaults.create(display_name: "Service accounts")
       puts vault.id
+      ```
+
+      ```rust Rust
+      let params = VaultCreateParams::new("Service accounts");
+      let vault = client.beta().vaults().create(params).await?;
+      println!("{}", vault.id);
       ```
 
       ```hcl Terraform

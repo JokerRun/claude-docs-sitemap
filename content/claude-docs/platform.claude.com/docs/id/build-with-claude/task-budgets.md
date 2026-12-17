@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/task-budgets
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 3301a79ddd9196128d1396eb61d3c89b1377de09f3343af300784ab2c2ca6245
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: fbe8bc829bb7b4ac39a7aa72333a41d6cadb3acc434046db94153691b4b037ad
 ---
 
 ---
@@ -255,6 +255,22 @@ Tambahkan `task_budget` ke `output_config` dan sertakan header beta:
 
   puts response.usage
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let output_config = BetaOutputConfig::new()
+      .effort(BetaEffortLevel::High)
+      .task_budget(BetaTokenTaskBudget::new(64_000));
+  let question = BetaMessageParam::user("Review the codebase and propose a refactor plan.");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 128_000)
+      .output_config(output_config)
+      .add_beta(AnthropicBeta::TaskBudgets2026_03_13);
+
+  let call = client.beta().messages().create_stream(params);
+  let response = call.accumulate().await?.final_message().await?;
+  println!("{:#?}", response.usage);
+  ```
 </CodeGroup>
 
 Objek `task_budget` memiliki tiga field:
@@ -496,6 +512,16 @@ Jika kode Anda sendiri memadatkan atau menulis ulang riwayat pesan di antara per
     }
   }
   ```
+
+  ```rust Rust
+  // Token yang terpakai sebelum pemadatan, dilacak di sisi klien
+  let tokens_spent_so_far = 45_000;
+
+  let task_budget = BetaTokenTaskBudget::new(128_000).remaining(128_000 - tokens_spent_so_far);
+  let output_config = BetaOutputConfig::new()
+      .effort(BetaEffortLevel::High)
+      .task_budget(task_budget);
+  ```
 </CodeGroup>
 
 Dalam contoh ini, token yang digunakan sebelum compaction adalah penggunaan dari semua pesan yang telah Anda hapus dari riwayat sejauh ini, diukur seperti dalam [Ukur penggunaan Anda saat ini](https://platform.claude.com/docs/id/build-with-claude/task-budgets#measure-your-current-usage). Jangan sertakan apa pun yang masih ada dalam pesan yang Anda kirim, termasuk ringkasan apa pun yang Anda tambahkan, karena server menghitung token tersebut sendiri. Perbarui angka ini hanya ketika Anda mengganti riwayat dengan cara ini; jangan menguranginya pada setiap permintaan. Teruskan `remaining` yang dihasilkan pada setiap permintaan, bukan hanya pada permintaan yang melakukan compaction.
@@ -658,6 +684,17 @@ Jalankan sampel tugas yang representatif **tanpa** menetapkan `task_budget` dan 
 
   # Jumlahkan output_tokens (teks + thinking + panggilan alat) dari setiap permintaan dalam loop Anda.
   puts response.usage.output_tokens
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Review the codebase and propose a refactor plan.");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096);
+  let response = client.messages().create(params).await?;
+
+  // Jumlahkan output_tokens (teks + thinking + panggilan alat) di seluruh permintaan dalam loop Anda.
+  println!("{}", response.usage.output_tokens);
   ```
 </CodeGroup>
 

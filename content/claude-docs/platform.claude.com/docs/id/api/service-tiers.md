@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/service-tiers
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 9840f087600210b0d3f403aff489398f3d5dcefb2b8322d8911cbcedf2cc2c13
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: fb9821dc3d1cc8baafe99fcffd8aab5c1dd25b2c8da8baf4e1519794d9433ed7
 ---
 
 ---
@@ -200,6 +200,19 @@ Anda dapat mengontrol tingkat layanan mana yang dapat digunakan untuk suatu perm
     service_tier: :auto # Automatically use Priority Tier when available, fall back to standard
   )
   puts(message.usage.service_tier)
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Hello, Claude!");
+  let params = MessageCreateParams::new(Model::ClaudeOpus4_8, [question], 1024)
+      // Otomatis gunakan Priority Tier jika tersedia, kembali ke standar jika tidak
+      .service_tier(MessageCreateServiceTier::Auto);
+  let message = client.messages().create(params).await?;
+  if let Some(service_tier) = message.usage.service_tier {
+      println!("{service_tier}");
+  }
   ```
 </CodeGroup>
 

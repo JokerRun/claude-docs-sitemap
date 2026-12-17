@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/accept-workload-authorization-grants
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 192982c39b8d8e7a6a2910bfeabcc91d87762247b36d0108ad680a24fdf65ea1
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 2a3f3c00714abb1387b5e5e07f481ecb92951414dc001e4ef97ada466b3df50e
 ---
 
 ---
@@ -19,7 +19,7 @@ The grant is a JSON Web Token (JWT), sent under the JWT bearer grant type ([RFC 
 
 The deployment’s users create agents and choose the MCP server, scope, and tenant (`aud_tenant`), so make every check on each request:
 
-* The signature is `RS256` or `ES256` under the key set that you trust for `iss`.
+* The signature is `RS256`, `ES256`, `ES384`, or `ES512` under the key set that you trust for `iss`.
 * The grant’s `typ` header is `oauth-wag+jwt`, `aud` holds your issuer URL, `exp` hasn’t passed, and `jti` is new.
 * The `iss` and `agent_id` claims together name an agent that the deployment’s operator listed for you. Don’t go by `sub`, which can change, or by a claim that agents share.
 * The agent can use the MCP server in `resource`.

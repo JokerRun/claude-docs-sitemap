@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/onboarding
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 202fb3aae2ffa1019632c143edfa9e0b32095abfa57fef8184f92ac3fafe0a3d
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 00b20e04a50dc471327d4e3d3619707c37e40c76561bb846b0ef383b033d7f69
 ---
 
 ---
@@ -149,6 +149,15 @@ Setelah agen Anda berfungsi sesuai harapan:
     environment_id: "env_01K2mPsT7hNwR4jXuLvCqD8",
     title: "My first session"
   )
+  ```
+
+  ```rust Rust
+  let params = SessionCreateParams::builder()
+      .agent("agent_01J8XkN5uT3vHpLqRfWdY2")
+      .environment_id("env_01K2mPsT7hNwR4jXuLvCqD8")
+      .title("My first session")
+      .build();
+  let session = client.beta().sessions().create(params).await?;
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/pause-an-agent
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 260ff807652de52ea76c0a60f4569306005adb2a1033b2cf6742b0901988a8ec
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 6a946771d42ae4c4c948c06d36c2c4bdda1e04031e912910b3d7ac65a6adf6c7
 ---
 
 ---
@@ -34,8 +34,6 @@ Untuk mengirim permintaan di halaman ini, Anda memerlukan hal-hal berikut:
 <Warning>
   Jeda mengakhiri sandbox dari sesi-sesi agen, termasuk yang idle, dan dari sesi coordinator tempat agen sedang menjalankan perintah. Melanjutkan agen tidak mengembalikan proses, log, atau file mereka di luar volume `/workspace`.
 </Warning>
-
-Halaman ini menjelaskan server dan stack sandbox pada rilis saat ini. Di rilis 0.17.x, panggilan alat masih dapat berjalan setelah jeda. Di Kubernetes, rilis tersebut juga dapat menghapus volume idle selama jeda, jadi atur `dispatcher.retentionDays` ke `0` hingga sesi berjalan kembali.
 
 Jika konsol di server Anda menampilkan [deteksi risiko](https://platform.claude.com/docs/id/managed-agents/self-hosted/risk-detection), Anda dapat menggunakan konsol sebagai gantinya untuk agen yang tidak diarsipkan dan tidak dijeda. Di bagian **Agents**, buka agen tersebut dan periksa ID-nya di URL. Kemudian, klik **Pause agent** lalu konfirmasi.
 
@@ -70,8 +68,8 @@ Respons-nya adalah agen dengan objek `status`, yang dipersingkat di sini:
 
 Selama jeda, klien Anda melihat perubahan seperti berikut:
 
-* **Permintaan:** Sesi baru, pesan, dan konfirmasi alat mendapatkan error `400` yang `error.details.error_code`-nya adalah `agent_paused`. Begitu pula sesi baru dari coordinator yang [mencantumkan agen sebagai subagen](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences#features-that-behave-differently). Server tetap menerima hasil alat kecuali jika permintaan tersebut juga memiliki interupsi.
-* **Status sesi:** Untuk setiap sesi yang belum berakhir, field `status` (csharp, go: `Status`) dalam respons adalah objek seperti milik agen, bukan string. SDK C#, Java, PHP, dan Ruby dapat melempar error saat kode Anda membacanya. Contoh berikutnya membacanya dengan aman.
+* **Permintaan:** Sesi baru, pesan, dan konfirmasi alat mendapatkan error `400` yang `error.details.error_code`-nya adalah `agent_paused`. Begitu pula sesi baru dari coordinator yang [mencantumkan agen sebagai subagen](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#predefined-and-inline-agents). Server tetap menerima hasil alat kecuali jika permintaan tersebut juga memiliki interupsi.
+* **Status sesi:** Untuk setiap sesi yang belum berakhir, field `status` (csharp, go: `Status`) dalam respons adalah objek seperti milik agen, bukan string. SDK C#, Java, PHP, Ruby, dan Rust dapat melempar error saat kode Anda membacanya. Contoh berikutnya membacanya dengan aman.
 
 Kunci API server dianggap sebagai administrator. Dengan peran bawaan, hanya administrator yang dapat mencabut jeda yang ditetapkan oleh administrator. Jika administrator menjeda agen yang sudah dijeda oleh non-administrator, jeda tersebut menjadi milik administrator.
 
@@ -212,6 +210,27 @@ Jalankan contoh ini hingga `status.type` agen adalah `paused`, biasanya dalam 30
     puts "#{session.id} #{session.environment_id} #{session[:status]}"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let agents = client.beta().agents();
+  let agent = agents
+      .retrieve("agent_local_011CYm1BLqPXpQRk5khsSXrs")
+      .await?;
+  println!("{}", agent.field("status").unwrap_or_default());
+
+  let params = SessionListParams::new()
+      .agent_id(&agent.id)
+      .include_archived(true);
+  let call = client.beta().sessions().list(params);
+  // unvalidated() menerima sesi yang status-nya bukan string.
+  let mut sessions = call.unvalidated().auto_pager();
+  while let Some(session) = sessions.try_next().await? {
+      let status = session.field("status").unwrap_or_default();
+      println!("{} {} {status}", session.id()?, session.environment_id()?);
+  }
+  ```
 </CodeGroup>
 
 Konsol di server Anda dapat menampilkan sesi-sesi agen sebagai **Idle**, bahkan saat konsol memberi label agen **Pausing…** atau **Paused**.
@@ -236,6 +255,8 @@ Periksa poin-poin berikut terlebih dahulu:
 * **Alat:** Sesi yang sudah ada mempertahankan alat yang digunakannya saat dimulai. Jika Anda mengubah alat agen, [perbarui alat setiap sesi](https://platform.claude.com/docs/id/managed-agents/session-operations#updating-the-agent-configuration) selama agen dalam status `paused`, atau [arsipkan sesi](https://platform.claude.com/docs/id/managed-agents/session-operations#archiving-a-session).
 * **Pengarsipan:** Mengarsipkan sesi mencegah panggilan berulang, tetapi Anda tidak dapat membatalkan pengarsipan, dan sesi dapat kehilangan `/workspace` pada pemeriksaan stack berikutnya, yang dapat terjadi seketika. Untuk melakukannya, ikuti [semua langkah penghentian](https://platform.claude.com/docs/id/managed-agents/self-hosted/stop-a-sandbox), salin file-nya, dan [arsipkan sesi](https://platform.claude.com/docs/id/managed-agents/session-operations#archiving-a-session). Dengan peran bawaan, hanya administrator yang dapat mengarsipkannya selama jeda administrator.
 * **Giliran yang belum selesai:** Jika panggilan model terakhir suatu sesi gagal atau kembali kosong, pesan berikutnya dapat membuat server mengulanginya. Agen kemudian dapat memanggil alat sebelum membaca pesan tersebut. Hasil alat yang terlambat atau berulang juga dapat memulai ulang panggilan model yang gagal. Mengarsipkan sesi mencegah keduanya. Jika tidak, tahan aplikasi dan worker Anda sendiri hingga Anda [mengakhiri giliran tersebut](https://platform.claude.com/docs/id/managed-agents/self-hosted/pause-an-agent#end-unfinished-turns).
+* **Deployment terjadwal:** [Deployment terjadwal](https://platform.claude.com/docs/id/managed-agents/self-hosted/scheduled-deployments) milik agen memulai sesi lagi setelah Anda melanjutkan agen. Jeda atau arsipkan deployment yang tidak ingin Anda jalankan.
+* **Run alur kerja:** Jika suatu run berakhir setelah Anda melanjutkan agen, misalnya pada batas waktunya, agen dapat memulai giliran tanpa pesan. Untuk mencegahnya, [akhiri run setiap sesi](https://platform.claude.com/docs/id/managed-agents/self-hosted/dynamic-workflows#end-a-run) dan tunggu hingga run tersebut keluar dari daftar run yang terbuka.
 * **File:** Sesi yang telah melewati batas idle-nya dapat kehilangan `/workspace` tidak lama setelah Anda melanjutkan agen. [Reset waktu idle-nya](https://platform.claude.com/docs/id/managed-agents/self-hosted/pause-an-agent#files-in-workspace) terlebih dahulu.
 * **Deteksi risiko:** Hanya administrator yang dapat mencabut [jeda otomatis](https://platform.claude.com/docs/id/managed-agents/self-hosted/risk-detection#pause-agents-automatically), dan pemeriksaan berikutnya dapat menjeda agen lagi. Konsol menyebut tindakan melanjutkan sebagai **Resume**.
 
@@ -251,7 +272,9 @@ curl "$ANTHROPIC_BASE_URL/v1/agents/agent_local_011CYm1BLqPXpQRk5khsSXrs/unpause
   -H "anthropic-beta: managed-agents-2026-04-01"
 ```
 
-Respons-nya adalah agen tanpa `status`. Setiap sesi milik agen itu sendiri menunggu pesan atau jawaban atas panggilan yang terbuka. Sesi coordinator dapat langsung menjalankan pekerjaan agen.
+Respons-nya adalah agen dengan `status.type` bernilai `active`. Setiap sesi milik agen itu sendiri menunggu pesan atau jawaban atas panggilan yang terbuka kecuali salah satu run alur kerja sesi tersebut berakhir. Sesi coordinator dapat langsung menjalankan pekerjaan agen.
+
+Run alur kerja yang dijeda bersama agen tetap dijeda, dan waktu tersebut dihitung terhadap batas waktunya. Untuk melanjutkan suatu run, kirim pesan ke sesinya yang meminta agen untuk melanjutkannya.
 
 ### Mengakhiri giliran yang belum selesai
 
@@ -301,7 +324,7 @@ Salin file dari container atau pod yang sedang berjalan, atau mount volume secar
 Waktu idle dapat terus dihitung selama jeda:
 
 * **Docker Compose:** Pemeriksaan berikutnya setelah Anda melanjutkan agen, setiap jam atau saat restart, dapat menghapus volume yang telah melewati batas idle. `CMA_SANDBOX_WORKSPACE_KEEP` di `.env` mengaturnya, dan default-nya adalah 7 hari.
-* **Kubernetes:** Hari-hari dari [`dispatcher.retentionDays`](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#free-a-sessions-volume) dimulai ulang dari nol hanya jika dispatcher mencatat jeda tersebut. Dispatcher memeriksa setiap 5 menit, dan mencatat jeda hanya selama pengaturan tersebut di atas `0`.
+* **Kubernetes:** Hari-hari dari [`dispatcher.retentionDays`](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#free-a-sessions-volume) dimulai ulang dari nol hanya jika dispatcher mencatat jeda tersebut. Dispatcher memeriksa setiap 5 menit, dan mencatat jeda hanya selama pengaturan tersebut di atas `0`. Jika Anda tidak menjalankan rilis terbaru, periksa [apakah pengaturan ini dapat menghapus file selama jeda](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#from-0-17-0).
 
 Untuk mereset waktu idle, sebagai administrator, kirim [permintaan pembaruan sesi](https://platform.claude.com/docs/id/api/beta/sessions/update) tanpa perubahan ke setiap sesi yang idle atau `paused`. Untuk agen yang dijeda, tunggu hingga `paused`, dan kirim permintaan tepat sebelum Anda melanjutkan agen:
 
@@ -430,5 +453,20 @@ Untuk mereset waktu idle, sebagai administrator, kirim [permintaan pembaruan ses
     updated = client.beta.sessions.update(session.id)
     puts "#{updated.id} #{updated.updated_at}"
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let sessions = client.beta().sessions();
+  let params = SessionListParams::new()
+      .agent_id("agent_local_011CYm1BLqPXpQRk5khsSXrs")
+      .add_status(BetaManagedAgentsSessionStatus::Idle);
+  // unvalidated() menerima sesi yang status-nya bukan string.
+  let mut idle = sessions.list(params).unvalidated().auto_pager();
+  while let Some(session) = idle.try_next().await? {
+      let updated = sessions.update(session.id()?).unvalidated().await?;
+      println!("{} {}", updated.id()?, updated.updated_at()?);
+  }
   ```
 </CodeGroup>

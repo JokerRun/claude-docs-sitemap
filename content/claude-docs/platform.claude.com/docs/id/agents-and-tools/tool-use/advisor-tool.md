@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: df764a3e3be7649abd52f528a974a4ec9b7b861175896c7f8416912ac02ef3b8
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 5c6edb08a021ecf14f817fa202d6d20afe712847af427205799145d6b700b9e5
 ---
 
 ---
@@ -297,6 +297,27 @@ Advisor kurang cocok untuk tanya-jawab satu giliran (tidak ada yang perlu direnc
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{BetaAdvisorTool20260301, BetaMessageParam, MessageCreateParams},
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let question = BetaMessageParam::user(
+      "Build a concurrent worker pool in Go with graceful shutdown. Keep it brief.",
+  );
+  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 16000)
+      .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
+      .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5));
+  let response = client.beta().messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 
@@ -757,6 +778,35 @@ Kirimkan kembali konten asisten lengkap, termasuk blok `advisor_tool_result`, ke
     betas: ["advisor-tool-2026-03-01"]
   )
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{BetaAdvisorTool20260301, BetaMessageParam, MessageCreateParams},
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let question = BetaMessageParam::user(
+      "Build a concurrent worker pool in Go with graceful shutdown. Keep it brief.",
+  );
+  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 16000)
+      .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
+      .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5));
+  let response = client.beta().messages().create(&params).await?;
+
+  let params = params
+      // Tambahkan seluruh konten respons, termasuk blok advisor_tool_result apa pun
+      .add_message(response)
+      // Lanjutkan percakapan
+      .add_message(BetaMessageParam::user(
+          "Now add a max-in-flight limit of 10.",
+      ));
+  let response = client.beta().messages().create(params).await?;
+  ```
 </CodeGroup>
 
 Anda dapat menghapus alat advisor dari `tools` pada permintaan lanjutan sementara riwayat pesan masih berisi blok `advisor_tool_result`. API menerima permintaan dan mempertahankan blok historis, tetapi model tidak dapat memanggil advisor pada permintaan tersebut. Dua ketentuan berlaku:
@@ -998,7 +1048,7 @@ Dengan `NUDGE_TURN` default bernilai 2, pengingat biasanya tiba setelah model me
       {
           messages.Add(new BetaUserMessageParam { Content = results });
       }
-      // Lewati ini jika prompt sistem Anda sudah menyuruh model untuk jarang memanggil.
+      // Lewati ini jika prompt sistem Anda sudah menginstruksikan model untuk memanggil secara hemat.
       if (turn == NudgeTurn - 1 && !advisorCalled)
       {
           messages.Add(new BetaUserMessageParam { Content = NudgeText });
@@ -1284,6 +1334,74 @@ Dengan `NUDGE_TURN` default bernilai 2, pengingat biasanya tiba setelah model me
     messages << { role: "user", content: NUDGE_TEXT } if turn == NUDGE_TURN - 1 && !advisor_called
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaAdvisorTool20260301, BetaContentBlock, BetaMessage, BetaMessageParam,
+              BetaServerToolUseBlockName, BetaStopReason, BetaToolResultBlockParam,
+              MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  const NUDGE_TURN: u32 = 2; // inject before this assistant turn if no advisor call yet
+  const NUDGE_TEXT: &str = "You have not consulted the advisor yet. If the task has a \
+      non-obvious design decision or a failure mode you haven't ruled out, call advisor \
+      now before committing to an approach.";
+  const MAX_TURNS: u32 = 10; // agent loop cap
+
+  // Ganti dengan dispatch alat Anda. Mengembalikan satu blok tool_result untuk setiap blok tool_use.
+  fn run_your_tools(response: &BetaMessage) -> Vec<BetaToolResultBlockParam> {
+      response
+          .tool_uses()
+          .map(|call| call.result("Replace with your tool output."))
+          .collect()
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let task =
+      BetaMessageParam::user("Build a concurrent worker pool in Go with graceful shutdown.");
+  let mut params = MessageCreateParams::new(Model::ClaudeHaiku5_5, [task], 4096)
+      .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5))
+      // ... alat Anda yang lain
+      .add_beta(AnthropicBeta::AdvisorTool2026_03_01);
+  let mut advisor_called = false;
+
+  for turn in 1..=MAX_TURNS {
+      let response = client.beta().messages().create(&params).await?;
+      params = params.add_message(response.clone());
+      for block in &response.content {
+          if let BetaContentBlock::ServerToolUse(call) = block
+              && call.name == BetaServerToolUseBlockName::Advisor
+          {
+              advisor_called = true;
+          }
+      }
+
+      match response.stop_reason {
+          Some(BetaStopReason::ToolUse) => {}
+          // Alat server tertunda; kirim ulang agar API dapat menyelesaikannya
+          Some(BetaStopReason::PauseTurn) => continue,
+          // end_turn, atau penghentian seperti max_tokens yang perlu ditangani
+          // (dijelaskan setelah contoh ini)
+          _ => break,
+      }
+
+      let results = run_your_tools(&response);
+      if !results.is_empty() {
+          params = params.add_message(BetaMessageParam::user(results));
+      }
+      // Lewati ini jika prompt sistem Anda sudah meminta model untuk jarang memanggil alat.
+      if turn == NUDGE_TURN - 1 && !advisor_called {
+          params = params.add_message(BetaMessageParam::user(NUDGE_TEXT));
+      }
+  }
+  ```
 </CodeGroup>
 
 Loop berakhir pada alasan berhenti apa pun selain `tool_use` atau `pause_turn`. Jika `max_tokens` memotong respons, jangan sertakan giliran asisten yang terpotong dalam `messages` dan [coba lagi dengan `max_tokens` yang lebih tinggi](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#max-tokens). Jika giliran tersebut tidak berisi blok `tool_use`, Anda dapat mempertahankannya dan [melanjutkan respons](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#ensuring-complete-responses) dengan pesan pengguna baru. Mengirim ulang giliran asisten yang terpotong sebagai pesan terakhir merupakan [prefill](https://platform.claude.com/docs/id/api/errors#prefill-not-supported), yang ditolak oleh Claude 4.6 dan model yang lebih baru.
@@ -1448,6 +1566,19 @@ Tetapkan `caching` pada definisi alat untuk mengaktifkan caching prompt untuk tr
       caching: { type: "ephemeral", ttl: "5m" }
     }
   ]
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::messages::{
+          BetaAdvisorTool20260301, BetaCacheControlEphemeral, BetaCacheControlEphemeralTtl,
+      },
+      messages::Model,
+  };
+
+  let advisor = BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5)
+      .caching(BetaCacheControlEphemeral::new().ttl(BetaCacheControlEphemeralTtl::FiveMinutes));
+  let tools = [advisor];
   ```
 </CodeGroup>
 
@@ -1626,6 +1757,30 @@ Alat advisor dapat dikomposisikan dengan alat sisi server dan sisi klien lainnya
     }
   ]
   ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  use anthropic::types::{
+      beta::messages::{
+          BetaAdvisorTool20260301, BetaTool, BetaToolUnion, BetaWebSearchTool20250305,
+      },
+      messages::Model,
+  };
+  use schemars::JsonSchema;
+
+  #[derive(JsonSchema)]
+  struct RunBash {
+      command: Option<String>,
+  }
+
+  let run_bash = BetaTool::for_type::<RunBash>("run_bash").description("Run a bash command");
+
+  let tools: Vec<BetaToolUnion> = vec![
+      BetaWebSearchTool20250305::new().max_uses(5).into(),
+      BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5).into(),
+      run_bash.into(),
+  ];
+  ```
 </CodeGroup>
 
 Executor dapat mencari di web, memanggil advisor, dan menggunakan alat kustom Anda dalam giliran yang sama. Rencana advisor dapat memengaruhi alat mana yang akan digunakan executor selanjutnya.
@@ -1633,7 +1788,7 @@ Executor dapat mencari di web, memanggil advisor, dan menggunakan alat kustom An
 | Fitur | Interaksi |
 | ----- | ----- |
 | [Pemrosesan batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing) | Didukung. `usage.iterations` dilaporkan per item. |
-| [Penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting) | Hanya mengembalikan token input iterasi pertama executor. Untuk perkiraan kasar advisor, panggil `client.beta.messages.count_tokens()` (typescript: `client.beta.messages.countTokens()`; go, csharp: `client.Beta.Messages.CountTokens()`; java: `client.beta().messages().countTokens()`; php: `$client->beta->messages->countTokens()`; cli: `ant beta:messages count-tokens`; curl: `POST /v1/messages/count_tokens`) dengan `model` diatur ke model advisor dan pesan yang sama. |
+| [Penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting) | Hanya mengembalikan token input iterasi pertama executor. Untuk perkiraan kasar advisor, panggil `client.beta.messages.count_tokens()` (typescript: `client.beta.messages.countTokens()`; go, csharp: `client.Beta.Messages.CountTokens()`; java: `client.beta().messages().countTokens()`; php: `$client->beta->messages->countTokens()`; cli: `ant beta:messages count-tokens`; curl: `POST /v1/messages/count_tokens`; rust: `client.beta().messages().count_tokens()`) dengan `model` diatur ke model advisor dan pesan yang sama. |
 | [Pengeditan konteks](https://platform.claude.com/docs/id/build-with-claude/context-editing) | `clear_tool_uses` tidak sepenuhnya kompatibel dengan blok alat advisor. Untuk `clear_thinking`, lihat peringatan caching sebelumnya. |
 | `pause_turn` | Panggilan advisor yang menggantung mengakhiri respons dengan `stop_reason: "pause_turn"` dan blok `server_tool_use` tanpa hasil ketika tidak ada blok `tool_use` klien yang menunggu hasil Anda dalam giliran yang sama. Advisor berjalan saat dilanjutkan. Jika executor juga memanggil salah satu alat Anda dalam giliran tersebut, respons justru berakhir dengan `stop_reason: "tool_use"`, dan panggilan advisor yang tertunda berjalan di awal permintaan berikutnya, setelah Anda mengirim blok `tool_result`. Lihat [Melanjutkan giliran yang dijeda](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#resuming-a-paused-turn), [Mencampur alat server dan alat klien dalam satu giliran](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools#mixing-server-tools-and-client-tools-in-one-turn), dan [Loop sisi server dan pause\_turn](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools#the-server-side-loop-and-pause-turn). |
 
@@ -1818,6 +1973,12 @@ Atur `max_tokens` pada definisi alat untuk membatasi total output advisor (pemik
       max_tokens: 2048
     }
   ]
+  ```
+
+  ```rust Rust
+  use anthropic::types::{beta::messages::BetaAdvisorTool20260301, messages::Model};
+
+  let tools = [BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5).max_tokens(2048)];
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/thinking
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: 50568589aa7342de09d5d03064a1f0845568289288b413bf5e06514e9f8ae2a7
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: a4afcb57455a1e599dca6b07f5c0a4cbd2afd5b20c3a61c8ff226d0c4f93ab2f
 ---
 
 ---
@@ -369,6 +369,23 @@ Pada Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, dan Claude Sonnet 4.6, p
     end
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("What is the greatest common divisor of 1071 and 462?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+      .thinking(ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized));
+  let response = client.messages().create(params).await?;
+
+  for block in &response.content {
+      match block {
+          ContentBlock::Thinking(block) => println!("\nThinking: {}", block.thinking),
+          ContentBlock::Text(block) => println!("\nResponse: {}", block.text),
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 Respons membawa pemikiran yang diringkas, lalu jawabannya:
@@ -519,6 +536,15 @@ Pada Claude Sonnet 5, di mana pemikiran aktif secara default, Anda dapat menonak
       }
     ]
   )
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Summarize this article in one sentence.");
+  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 4096)
+      .thinking(ThinkingConfigParam::disabled());
+  let response = client.messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -873,9 +899,33 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
     end
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("What is the greatest common divisor of 1071 and 462?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+      .thinking(ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized));
+
+  let mut stream = client.messages().create_stream(params).await?;
+  while let Some(event) = stream.try_next().await? {
+      match event {
+          MessageStreamEvent::ContentBlockStart(event) => {
+              println!("\nStarting {} block...", event.content_block.kind());
+          }
+          MessageStreamEvent::ContentBlockDelta(event) => match event.delta {
+              ContentBlockDelta::Thinking(delta) => print!("{}", delta.thinking),
+              ContentBlockDelta::Text(delta) => print!("{}", delta.text),
+              _ => {}
+          },
+          _ => {}
+      }
+      stdout().flush()?;
+  }
+  ```
 </CodeGroup>
 
-Untuk menyusun kembali blok pemikiran lengkap beserta signature-nya setelah streaming, gunakan helper akumulasi pesan dari SDK Anda, `stream.get_final_message()` (typescript: `stream.finalMessage()`; ruby: `stream.accumulated_message`; csharp: `.Aggregate()`; go: `message.Accumulate(event)`; java, php: `MessageAccumulator`), alih-alih menggabungkan delta sendiri.
+Untuk menyusun kembali blok pemikiran lengkap beserta signature-nya setelah streaming, gunakan helper akumulasi pesan dari SDK Anda, `stream.get_final_message()` (typescript: `stream.finalMessage()`; ruby: `stream.accumulated_message`; csharp: `.Aggregate()`; go: `message.Accumulate(event)`; java, php: `MessageAccumulator`; rust: `.accumulate()`), alih-alih menggabungkan delta sendiri.
 
 <Accordion title="Jejak event streaming lengkap">
   ```sse Output
@@ -1394,7 +1444,7 @@ Untuk membaca batasan model secara terprogram, lihat [Menggunakan Models API](ht
 
 ### Permintaan panjang
 
-SDK mewajibkan streaming ketika `max_tokens` lebih besar dari 21.333, untuk menghindari timeout HTTP pada permintaan yang berjalan lama. Ini adalah validasi sisi klien, bukan pembatasan API. Jika Anda tidak perlu memproses event secara bertahap, gunakan `.stream()` (java: `.createStreaming()`; csharp: `.CreateStreaming()`; go: `.NewStreaming()`; php: `->createStream()`) dengan `.get_final_message()` (typescript: `.finalMessage()`; ruby: `.accumulated_message`; csharp: `.Aggregate()`; go: `message.Accumulate(event)`; java, php: `MessageAccumulator`) untuk mendapatkan objek `Message` lengkap tanpa harus menyusunnya sendiri dari event-event individual. Lihat [Mendapatkan pesan akhir tanpa menangani event](https://platform.claude.com/docs/id/build-with-claude/streaming#get-the-final-message-without-handling-events). Perkirakan waktu respons yang lebih lama saat pemikiran aktif, karena pembuatan blok pemikiran menambah waktu pemrosesan. Untuk beban kerja yang mendorong pemikiran di atas sekitar 32 ribu token per permintaan, gunakan [pemrosesan batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing) untuk menghindari masalah jaringan: permintaan seperti itu dapat berjalan cukup lama hingga mencapai timeout sistem dan batas koneksi terbuka.
+SDK mewajibkan streaming ketika `max_tokens` lebih besar dari 21.333, untuk menghindari timeout HTTP pada permintaan yang berjalan lama. Ini adalah validasi sisi klien, bukan pembatasan API. Jika Anda tidak perlu memproses event secara bertahap, gunakan `.stream()` (java: `.createStreaming()`; csharp: `.CreateStreaming()`; go: `.NewStreaming()`; php: `->createStream()`; rust: `.create_stream()`) dengan `.get_final_message()` (typescript: `.finalMessage()`; ruby: `.accumulated_message`; csharp: `.Aggregate()`; go: `message.Accumulate(event)`; java, php: `MessageAccumulator`; rust: `.accumulate()`) untuk mendapatkan objek `Message` lengkap tanpa harus menyusunnya sendiri dari event-event individual. Lihat [Mendapatkan pesan akhir tanpa menangani event](https://platform.claude.com/docs/id/build-with-claude/streaming#get-the-final-message-without-handling-events). Perkirakan waktu respons yang lebih lama saat pemikiran aktif, karena pembuatan blok pemikiran menambah waktu pemrosesan. Untuk beban kerja yang mendorong pemikiran di atas sekitar 32 ribu token per permintaan, gunakan [pemrosesan batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing) untuk menghindari masalah jaringan: permintaan seperti itu dapat berjalan cukup lama hingga mencapai timeout sistem dan batas koneksi terbuka.
 
 ## Langkah selanjutnya
 

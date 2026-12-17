@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 78f77d359b9bedd5db26b9a1eb470e92d74ffedf6c6a43020a9445857f6d762a
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 6720909f952a3e8669b9acf74d5d9400c76ecae4dbd9b3c16302d3189478caf1
 ---
 
 ---
@@ -12,6 +12,8 @@ description: Find AWS's setup guide for Enterprise Frontier Safeguards on Amazon
 ---
 
 To use [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) (EFS) on Amazon Bedrock, you get access and set it up through AWS, not in the Claude Console. EFS on Bedrock is in beta.
+
+Do not use EFS for traffic that includes protected health information (PHI), even if you have a Business Associate Agreement (BAA) with your cloud provider.
 
 <Warning>
   EFS is only live once you connect your own Amazon S3 bucket, even if Bedrock already shows EFS as `enabled`. Until then, Bedrock stores copies of your prompts and responses in storage that AWS manages, and that setup isn’t EFS.

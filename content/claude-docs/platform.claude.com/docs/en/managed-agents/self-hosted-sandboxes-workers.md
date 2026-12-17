@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 24d095c23e90942e5d25215ba8f27dc11513cc48865ca9d25511dddccab84c00
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: dde45ea622db313497be73d4bd2c1ed9c6f8384186ac1eb88824671ef7ffd3fa
 ---
 
 ---
@@ -194,6 +194,10 @@ Start a worker that polls the queue continuously. It authenticates with the [env
 
   <CodeGroupItem language="Ruby">
     The Ruby SDK does not have `EnvironmentWorker`. Run the `ant` CLI worker instead: `ant beta:worker poll --workdir /workspace`.
+  </CodeGroupItem>
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK does not have `EnvironmentWorker`. Run the `ant` CLI worker instead: `ant beta:worker poll --workdir /workspace`.
   </CodeGroupItem>
 </CodeGroup>
 
@@ -472,6 +476,10 @@ Start a worker that polls the queue continuously. It authenticates with the [env
 
       <CodeGroupItem language="Ruby">
         The Ruby SDK does not have `EnvironmentWorker`. To handle work items from your own code, implement your own worker, as [Choose a deployment pattern](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers#choose-a-deployment-pattern) describes.
+      </CodeGroupItem>
+
+      <CodeGroupItem language="Rust">
+        The Rust SDK does not have `EnvironmentWorker`. To handle work items from your own code, implement your own worker, as [Choose a deployment pattern](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers#choose-a-deployment-pattern) describes.
       </CodeGroupItem>
     </CodeGroup>
 

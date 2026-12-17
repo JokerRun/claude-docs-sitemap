@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/cyber-verification-program
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 8ef08afc29b932dbb2b5f3b2cd8955354cb5ade2ad81e3097c68d4d83d65392c
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 57c82d9b137ca1dec1a67820a8bc4e4e93768469a52354a0cc1276824b61045e
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Temukan di mana Anda dapat menggunakan Cyber Verification Program d
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan Internal use only, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms), dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 [Cyber Verification Program](https://support.claude.com/en/articles/14604842) membantu tim keamanan Anda menggunakan Claude untuk pekerjaan yang diblokir oleh “standard cyber safeguards” (perlindungan siber standar). [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (EFS) menjaga prompt dan respons yang tersimpan tetap berada di akun cloud milik organisasi Anda sendiri. Anda dapat menggunakan program tersebut dan EFS secara bersamaan di [beberapa platform](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/cyber-verification-program#platforms).

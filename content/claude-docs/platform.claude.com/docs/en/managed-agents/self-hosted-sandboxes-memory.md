@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-memory
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: c9d521300bd02be5671bc4e1706e9b9a0375d2003dfa6030446992cfc62cdbda
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 2a9255d32a35cdf7be23d2045d435f34e31f8d74b21ab4deb94666b01239d534
 ---
 
 ---
@@ -298,6 +298,10 @@ For example, to sync at most once every 10 seconds and only log the deletions th
 
   <CodeGroupItem language="Ruby">
     The Ruby SDK does not have `EnvironmentWorker`.
+  </CodeGroupItem>
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK does not have `EnvironmentWorker`.
   </CodeGroupItem>
 </CodeGroup>
 

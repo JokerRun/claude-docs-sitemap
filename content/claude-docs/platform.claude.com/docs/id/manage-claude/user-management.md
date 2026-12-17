@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-management
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 9782ac234421a34428777429aeec3ed426dd05f28782298b0599bc39e3ee63fb
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: f8c10161b4a5dc73afe46f84e9b6cf3237fdf06efae3e009c1375da2291c7f35
 ---
 
 ---
@@ -169,6 +169,18 @@ Tampilkan daftar anggota organisasi, yang terbaru terlebih dahulu:
     puts "#{user.id}: #{user.email} (#{user.role})"
   end
   ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  let client = anthropic::Client::from_env()?;
+
+  let params = UserListParams::new().limit(20);
+  let mut users = client.organization().users().list(params).auto_pager();
+
+  while let Some(user) = users.try_next().await? {
+      println!("{}: {} ({})", user.id, user.email, user.role);
+  }
+  ```
 </CodeGroup>
 
 ```json
@@ -334,6 +346,17 @@ Untuk detail parameter lengkap dan skema respons, lihat [Daftar pengguna](https:
     puts "#{user.id}: #{user.email} (#{user.role})"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = UserListParams::new().email("jane@example.com");
+  let mut users = client.organization().users().list(params).auto_pager();
+
+  while let Some(user) = users.try_next().await? {
+      println!("{}: {} ({})", user.id, user.email, user.role);
+  }
+  ```
 </CodeGroup>
 
 ### Mendapatkan anggota
@@ -427,6 +450,20 @@ Untuk detail parameter lengkap dan skema respons, lihat [Dapatkan pengguna](http
   puts "id: #{user.id}"
   puts "email: #{user.email}"
   puts "role: #{user.role}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let user = client
+      .organization()
+      .users()
+      .retrieve("user_01AbCdEfGhIjKlMnOpQrSt")
+      .await?;
+
+  println!("id: {}", user.id);
+  println!("email: {}", user.email);
+  println!("role: {}", user.role);
   ```
 </CodeGroup>
 
@@ -545,6 +582,21 @@ Untuk detail parameter lengkap dan skema respons, lihat [Perbarui pengguna](http
   puts "id: #{user.id}"
   puts "role: #{user.role}"
   ```
+
+  ```rust Rust
+  use anthropic::types::organization::users::{UserUpdateParams, UserUpdateRole};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = UserUpdateParams::builder()
+      .user_id("user_01AbCdEfGhIjKlMnOpQrSt")
+      .role(UserUpdateRole::Managed)
+      .build();
+  let user = client.organization().users().update(params).await?;
+
+  println!("id: {}", user.id);
+  println!("role: {}", user.role);
+  ```
 </CodeGroup>
 
 ### Menghapus anggota
@@ -625,6 +677,18 @@ Untuk detail parameter lengkap dan skema respons, lihat [Keluarkan pengguna](htt
   removed_user = client.organization.users.remove(user_id)
 
   puts "id: #{removed_user.id}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let removed_user = client
+      .organization()
+      .users()
+      .remove("user_01AbCdEfGhIjKlMnOpQrSt")
+      .await?;
+
+  println!("id: {}", removed_user.user_id);
   ```
 </CodeGroup>
 
@@ -725,6 +789,19 @@ Permintaan ini tidak memiliki body. Teruskan `id` anggota, yang dikembalikan ole
   user = client.beta.organization.users.sign_out("user_01AbCdEfGhIjKlMnOpQrSt")
 
   puts "id: #{user.id}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let user = client
+      .beta()
+      .organization()
+      .users()
+      .sign_out("user_01AbCdEfGhIjKlMnOpQrSt")
+      .await?;
+
+  println!("id: {}", user.id);
   ```
 </CodeGroup>
 
@@ -960,6 +1037,24 @@ Untuk detail parameter lengkap dan skema respons, lihat [Buat undangan](https://
   puts "status: #{invite.status}"
   puts "expires_at: #{invite.expires_at.iso8601}"
   ```
+
+  ```rust Rust
+  use anthropic::types::organization::invites::{InviteCreateParams, InviteCreateRole};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = InviteCreateParams::builder()
+      .email("newhire@example.com")
+      .role(InviteCreateRole::Managed)
+      .rbac_group_ids(["rbac_group_01UvWxYzAbCdEfGhIjKlMn"])
+      .build();
+  let invite = client.organization().invites().create(params).await?;
+
+  println!("id: {}", invite.id);
+  println!("email: {}", invite.email);
+  println!("status: {}", invite.status);
+  println!("expires_at: {}", invite.expires_at);
+  ```
 </CodeGroup>
 
 ```json
@@ -1075,6 +1170,17 @@ Untuk detail parameter lengkap dan skema respons, lihat [Daftar undangan](https:
     puts "#{invite.id}: #{invite.email} (#{invite.status})"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = InviteListParams::new().limit(20);
+  let mut invites = client.organization().invites().list(params).auto_pager();
+
+  while let Some(invite) = invites.try_next().await? {
+      println!("{}: {} ({})", invite.id, invite.email, invite.status);
+  }
+  ```
 </CodeGroup>
 
 ### Mendapatkan undangan
@@ -1169,6 +1275,20 @@ Untuk detail parameter lengkap dan skema respons, lihat [Dapatkan undangan](http
   puts "email: #{invite.email}"
   puts "status: #{invite.status}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let invite = client
+      .organization()
+      .invites()
+      .retrieve("invite_01QrStUvWxYzAbCdEfGhIj")
+      .await?;
+
+  println!("id: {}", invite.id);
+  println!("email: {}", invite.email);
+  println!("status: {}", invite.status);
+  ```
 </CodeGroup>
 
 ### Menarik undangan
@@ -1251,6 +1371,18 @@ Untuk detail parameter lengkap dan skema respons, lihat [Hapus undangan](https:/
   deleted_invite = client.organization.invites.delete(invite_id)
 
   puts "id: #{deleted_invite.id}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let deleted_invite = client
+      .organization()
+      .invites()
+      .delete("invite_01QrStUvWxYzAbCdEfGhIj")
+      .await?;
+
+  println!("id: {}", deleted_invite.invite_id);
   ```
 </CodeGroup>
 
@@ -1356,6 +1488,22 @@ Untuk detail parameter lengkap dan skema respons, lihat [Daftar grup](https://pl
   groups.auto_paging_each do |group|
     puts "#{group.id}: #{group.name} (#{group.source_type})"
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = RbacGroupListParams::new().limit(20);
+  let mut groups = client
+      .beta()
+      .organization()
+      .rbac_groups()
+      .list(params)
+      .auto_pager();
+
+  while let Some(group) = groups.try_next().await? {
+      println!("{}: {} ({})", group.id, group.name, group.source_type);
+  }
   ```
 </CodeGroup>
 
@@ -1475,6 +1623,21 @@ Untuk detail parameter lengkap dan skema respons, lihat [Dapatkan grup](https://
   puts "name: #{group.name}"
   puts "source_type: #{group.source_type}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let group = client
+      .beta()
+      .organization()
+      .rbac_groups()
+      .retrieve("rbac_group_01UvWxYzAbCdEfGhIjKlMn")
+      .await?;
+
+  println!("id: {}", group.id);
+  println!("name: {}", group.name);
+  println!("source_type: {}", group.source_type);
+  ```
 </CodeGroup>
 
 ### Membuat grup
@@ -1574,6 +1737,21 @@ Untuk detail parameter lengkap dan skema respons, lihat [Buat grup](https://plat
 
   puts "id: #{group.id}"
   puts "name: #{group.name}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = RbacGroupCreateParams::new("Engineering");
+  let group = client
+      .beta()
+      .organization()
+      .rbac_groups()
+      .create(params)
+      .await?;
+
+  println!("id: {}", group.id);
+  println!("name: {}", group.name);
   ```
 </CodeGroup>
 
@@ -1701,6 +1879,22 @@ Untuk detail parameter lengkap dan skema respons, lihat [Perbarui grup](https://
   puts "id: #{group.id}"
   puts "name: #{group.name}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = RbacGroupUpdateParams::new("rbac_group_01UvWxYzAbCdEfGhIjKlMn")
+      .name("Platform Engineering");
+  let group = client
+      .beta()
+      .organization()
+      .rbac_groups()
+      .update(params)
+      .await?;
+
+  println!("id: {}", group.id);
+  println!("name: {}", group.name);
+  ```
 </CodeGroup>
 
 ### Menghapus grup
@@ -1788,6 +1982,19 @@ Untuk detail parameter lengkap dan skema respons, lihat [Hapus grup](https://pla
   deleted_group = client.beta.organization.rbac_groups.delete(rbac_group_id)
 
   puts "id: #{deleted_group.id}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let deleted_group = client
+      .beta()
+      .organization()
+      .rbac_groups()
+      .delete("rbac_group_01UvWxYzAbCdEfGhIjKlMn")
+      .await?;
+
+  println!("id: {}", deleted_group.rbac_group_id);
   ```
 </CodeGroup>
 
@@ -1915,6 +2122,23 @@ Untuk detail parameter lengkap dan skema respons, lihat [Daftar anggota grup](ht
   members.auto_paging_each do |member|
     puts "#{member.user_id}: #{member.email}"
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = MemberListParams::new("rbac_group_01UvWxYzAbCdEfGhIjKlMn").limit(100);
+  let mut members = client
+      .beta()
+      .organization()
+      .rbac_groups()
+      .members()
+      .list(params)
+      .auto_pager();
+
+  while let Some(member) = members.try_next().await? {
+      println!("{}: {}", member.user_id, member.email);
+  }
   ```
 </CodeGroup>
 
@@ -2049,6 +2273,25 @@ Untuk detail parameter lengkap dan skema respons, lihat [Menambahkan anggota gru
   puts "user_id: #{member.user_id}"
   puts "email: #{member.email}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = MemberAddParams::builder()
+      .rbac_group_id("rbac_group_01UvWxYzAbCdEfGhIjKlMn")
+      .user_id("user_01AbCdEfGhIjKlMnOpQrSt")
+      .build();
+  let member = client
+      .beta()
+      .organization()
+      .rbac_groups()
+      .members()
+      .add(params)
+      .await?;
+
+  println!("user_id: {}", member.user_id);
+  println!("email: {}", member.email);
+  ```
 </CodeGroup>
 
 ```json
@@ -2167,6 +2410,24 @@ Untuk detail parameter lengkap dan skema respons, lihat [Menghapus anggota grup]
 
   puts "user_id: #{removed_member.user_id}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = MemberRemoveParams::builder()
+      .rbac_group_id("rbac_group_01UvWxYzAbCdEfGhIjKlMn")
+      .user_id("user_01AbCdEfGhIjKlMnOpQrSt")
+      .build();
+  let removed_member = client
+      .beta()
+      .organization()
+      .rbac_groups()
+      .members()
+      .remove(params)
+      .await?;
+
+  println!("user_id: {}", removed_member.user_id);
+  ```
 </CodeGroup>
 
 ```json
@@ -2282,6 +2543,22 @@ Untuk detail parameter lengkap dan skema respons, lihat [Daftar peran](https://p
     puts "#{role.id}: #{role.display_name}"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = RbacRoleListParams::new().limit(20);
+  let mut roles = client
+      .beta()
+      .organization()
+      .rbac_roles()
+      .list(params)
+      .auto_pager();
+
+  while let Some(role) = roles.try_next().await? {
+      println!("{}: {}", role.id, role.display_name);
+  }
+  ```
 </CodeGroup>
 
 ```json
@@ -2388,6 +2665,20 @@ Untuk detail parameter lengkap dan skema respons, lihat [Dapatkan peran](https:/
 
   puts "id: #{role.id}"
   puts "display_name: #{role.display_name}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let role = client
+      .beta()
+      .organization()
+      .rbac_roles()
+      .retrieve("rbac_role_01CdEfGhIjKlMnOpQrStUv")
+      .await?;
+
+  println!("id: {}", role.id);
+  println!("display_name: {}", role.display_name);
   ```
 </CodeGroup>
 
@@ -2510,6 +2801,23 @@ Untuk detail parameter lengkap dan skema respons, lihat [Daftar izin peran](http
   permissions.auto_paging_each do |permission|
     puts permission.action
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = PermissionListParams::new("rbac_role_01CdEfGhIjKlMnOpQrStUv").limit(20);
+  let mut permissions = client
+      .beta()
+      .organization()
+      .rbac_roles()
+      .permissions()
+      .list(params)
+      .auto_pager();
+
+  while let Some(permission) = permissions.try_next().await? {
+      println!("{}", permission.action);
+  }
   ```
 </CodeGroup>
 
@@ -2637,6 +2945,17 @@ Untuk detail parameter lengkap dan skema respons, lihat [Daftar izin peran](http
      users.auto_paging_each do |user|
        puts "#{user.id}: #{user.email} (#{user.role})"
      end
+     ```
+
+     ```rust Rust
+     let client = anthropic::Client::from_env()?;
+
+     let params = UserListParams::new().email("departing@example.com");
+     let mut users = client.organization().users().list(params).auto_pager();
+
+     while let Some(user) = users.try_next().await? {
+         println!("{}: {} ({})", user.id, user.email, user.role);
+     }
      ```
    </CodeGroup>
 

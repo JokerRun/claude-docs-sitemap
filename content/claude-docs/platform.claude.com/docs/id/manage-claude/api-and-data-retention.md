@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/api-and-data-retention
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 6a507d56d483d0fca9cc5f78b6e1b7baa4c97c41fa3264c054a63fc5b8468e80
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 275fe083fe34a620ce1829a4d55b7579647c157853cb956d820fbfaed489456f
 ---
 
 ---
@@ -31,7 +31,15 @@ Beberapa model retensi berada di luar pengaturan Legacy ZDR dan HIPAA yang dijel
 
 ## Legacy zero data retention (Legacy ZDR)
 
-Dalam pengaturan Legacy ZDR, Anthropic tidak menyimpan prompt atau respons pelanggan saat tidak aktif (at rest) setelah respons API dikembalikan. Untuk meminta ZDR bagi organisasi Anda, hubungi [tim penjualan Anthropic](https://claude.com/contact-sales). ZDR diaktifkan per organisasi; setiap organisasi baru memerlukan ZDR untuk diaktifkan secara terpisah oleh tim akun Anda, dan pengaktifan tidak otomatis berlaku untuk organisasi lain di bawah akun yang sama.
+Dalam pengaturan Legacy ZDR, Anthropic tidak menyimpan prompt atau respons pelanggan saat tidak aktif (at rest) setelah respons API dikembalikan, kecuali jika diperlukan untuk mematuhi hukum atau memerangi penyalahgunaan. Untuk mengetahui apa yang tetap disimpan Anthropic berdasarkan perjanjian ZDR, lihat [artikel zero data retention](https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to) Anthropic.
+
+Pihak yang perlu dihubungi untuk ZDR bergantung pada platform Anda:
+
+* **Claude API:** Hubungi [tim penjualan Anthropic](https://claude.com/contact-sales).
+* **Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS:** Hubungi perwakilan akun Anthropic Anda.
+* **Claude di Microsoft Foundry:** Lihat [Legacy ZDR di Claude di Microsoft Foundry](https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling#legacy-zero-data-retention), yang juga menjelaskan di mana ZDR diaktifkan.
+
+Di Claude API, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed), ZDR diaktifkan untuk setiap organisasi. Tim akun Anthropic Anda harus mengaktifkannya untuk setiap organisasi baru. ZDR tidak otomatis berlaku untuk organisasi lain di bawah akun yang sama.
 
 Organisasi dengan pengaturan ZDR tidak dapat memanggil Claude API secara langsung dari browser: API menolak permintaan lintas asal (CORS) mereka. Untuk memanggil API dari aplikasi web, kirim permintaan dari back end Anda sendiri. Lihat [Aplikasi berbasis browser](https://platform.claude.com/docs/id/manage-claude/authentication#browser-based-applications).
 
@@ -39,8 +47,9 @@ Organisasi dengan pengaturan ZDR tidak dapat memanggil Claude API secara langsun
 
 * **Claude Messages API dan Token Counting API:** Legacy ZDR berlaku untuk endpoint ini bagi fitur yang memenuhi syarat yang tercantum dalam [tabel kelayakan fitur](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility). Fitur yang menggunakan `/v1/messages` tetapi ditandai “Tidak” dalam tabel (seperti eksekusi kode) tidak tercakup.
 * **Claude Code dengan kunci API:** Legacy ZDR berlaku ketika Claude Code digunakan dengan kunci API dari organisasi Komersial (organisasi di bawah Ketentuan Layanan Komersial Anthropic, berbeda dari akun Claude konsumen). Jika pencatatan metrik diaktifkan di Claude Code, data produktivitas seperti statistik penggunaan dikecualikan dari Legacy ZDR dan dapat disimpan. Claude Code di Claude Enterprise tidak tercakup oleh pengaturan ini dan memiliki penawaran ZDR tersendiri; lihat [Apa yang tidak dicakup Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#what-zdr-does-not-cover).
-* **Claude Platform on AWS:** [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) mengikuti kebijakan retensi data yang sama dengan Claude API pihak pertama. ZDR tersedia berdasarkan permintaan; hubungi perwakilan akun Anthropic Anda untuk mengaktifkannya.
-* **Claude Models on Google Cloud (Anthropic managed):** [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) mengikuti kebijakan retensi data yang sama dengan Claude API pihak pertama. ZDR tersedia berdasarkan permintaan; hubungi perwakilan akun Anthropic Anda untuk mengaktifkannya.
+* **Claude Platform on AWS:** [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) mengikuti kebijakan retensi data yang sama dengan Claude API pihak pertama. ZDR tersedia berdasarkan permintaan.
+* **Claude Models on Google Cloud (Anthropic managed):** [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) mengikuti kebijakan retensi data yang sama dengan Claude API pihak pertama. ZDR tersedia berdasarkan permintaan.
+* **Claude di Microsoft Foundry:** Legacy ZDR tersedia di [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) bagi pelanggan yang memenuhi syarat, berdasarkan permintaan dan dengan persetujuan Anthropic. Untuk detailnya, lihat [Legacy ZDR di Claude di Microsoft Foundry](https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling#legacy-zero-data-retention).
 
 ### Apa yang tidak dicakup Legacy ZDR
 
@@ -70,7 +79,7 @@ Claude API mendukung integrasi yang siap HIPAA untuk organisasi yang menangani �
 * **Claude API:** Kesiapan HIPAA berlaku untuk Claude API (`api.anthropic.com`) bagi fitur yang memenuhi syarat yang tercantum dalam [tabel kelayakan fitur](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility).
 * **Claude Platform on AWS:** Kesiapan HIPAA berlaku untuk [fitur yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility) yang didukung oleh Claude Platform on AWS. Untuk persyaratan dan penyiapan, lihat [Kesiapan HIPAA di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#hipaa-readiness).
 * **Claude Models on Google Cloud (Anthropic managed):** Kesiapan HIPAA berlaku untuk [fitur yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility) yang didukung oleh Claude Models on Google Cloud (Anthropic managed). Untuk persyaratan dan penyiapan, lihat [Kesiapan HIPAA di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#hipaa-readiness).
-* **Claude di Microsoft Foundry:** [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) (Hosted on Anthropic atau Hosted on Azure) adalah layanan yang memenuhi syarat bagi pelanggan yang memiliki BAA dengan Anthropic serta konfigurasi HIPAA yang diaktifkan pada langganan Azure. Minta konfigurasi HIPAA melalui tim akun Anthropic Anda. Untuk persyaratan dan fitur yang tercakup, lihat [Panduan Implementasi HIPAA](https://trust.anthropic.com/resources).
+* **Claude di Microsoft Foundry:** [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) adalah layanan yang memenuhi syarat di kedua [opsi hosting](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#hosting-options) ketika Anda memenuhi persyaratan kesiapan HIPAA untuk Microsoft Foundry. Untuk persyaratan tersebut, pihak yang perlu dihubungi, dan tempat menemukan fitur yang tercakup, lihat [Kesiapan HIPAA di Claude di Microsoft Foundry](https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling#hipaa-readiness).
 
 ### Apa yang tidak dicakup kesiapan HIPAA
 
@@ -182,21 +191,33 @@ Persyaratan retensi data 30 hari berlaku di mana pun Covered Models ditawarkan. 
 
 ### Aktifkan retensi 30 hari untuk workspace
 
-Organisasi dengan pengaturan Legacy ZDR dapat menyediakan model-model ini di workspace tertentu dengan mengaktifkan retensi 30 hari hanya untuk workspace tersebut. Workspace lain dalam organisasi tetap menggunakan Legacy ZDR. Workspace default selalu mengikuti pengaturan organisasi, jadi gunakan workspace lain.
+Organisasi dengan pengaturan Legacy ZDR dapat menggunakan [Covered Models](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) di workspace dengan mengaktifkan retensi 30 hari untuk workspace tersebut. Pengaturan ini mencakup permintaan workspace tersebut ke setiap model, bukan hanya ke Covered Models. Workspace lain dalam organisasi tetap menggunakan Legacy ZDR.
 
 <Steps>
   <Step title="Buka pengaturan retensi data workspace">
     Di Claude Console, buka halaman [Retensi data](https://platform.claude.com/data-controls/retention) (`platform.claude.com/data-controls/retention`) dan pilih workspace dari menu dropdown di bagian atas halaman.
+
+    Di workspace default, retensi 30 hari juga dapat mencakup [permintaan dari orang-orang yang tidak memilih workspace](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#retention-in-the-default-workspace).
   </Step>
 
   <Step title="Aktifkan retensi data 30 hari">
+    <Warning>
+      Jika [Business Associate Agreement (BAA)](https://support.claude.com/en/articles/15455031) Anda mencakup “protected health information” (informasi kesehatan yang dilindungi), atau PHI, hanya saat Anda menggunakan ZDR, jangan kirim PHI melalui workspace dengan retensi 30 hari.
+    </Warning>
+
     Pilih **Retensi data standar** (retensi 30 hari) dan klik **Simpan**. Kotak dialog konfirmasi kemudian meminta Anda untuk meninjau dan menerima ketentuan yang berlaku untuk retensi data bagi workspace tersebut. Retensi data baru aktif untuk workspace setelah Anda menerimanya.
   </Step>
 
   <Step title="Verifikasi">
-    Permintaan ke Covered Models dari workspace ini sekarang berhasil. Workspace tanpa pengaturan override tetap mengikuti default organisasi.
+    Muat ulang halaman dan pastikan bahwa workspace tersebut memiliki **Retensi data standar** yang dipilih. Permintaan ke Covered Models dari workspace ini kemudian berhasil.
   </Step>
 </Steps>
+
+#### Retensi di workspace default
+
+Beberapa aplikasi memungkinkan orang masuk dengan akun Claude Console tanpa memilih workspace. Permintaan mereka kemudian dialihkan ke [workspace default](https://platform.claude.com/docs/id/manage-claude/workspaces#how-workspaces-work). Jika Anda mengaktifkan retensi 30 hari di sana, retensi tersebut juga mencakup permintaan-permintaan itu. Agar permintaan tersebut tidak disimpan, aktifkan retensi 30 hari untuk workspace lain sebagai gantinya.
+
+Jika Claude Console menyatakan bahwa retensi workspace default dikelola di tingkat organisasi, gunakan workspace lain.
 
 ## Kelayakan fitur
 
@@ -232,7 +253,7 @@ Bagian ini mencantumkan fitur yang terkait dengan [Messages API](https://platfor
 | [Mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode) | `/v1/messages` dengan `speed: "fast"` | Ya | Ya | Endpoint Messages API yang sama dengan inferensi lebih cepat. ZDR berlaku terlepas dari pengaturan kecepatan. |
 | [Files API](https://platform.claude.com/docs/id/build-with-claude/files) | `/v1/files` | Tidak | Tidak | File disimpan hingga dihapus secara eksplisit atau mencapai masa kedaluwarsa yang dikonfigurasi. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/build-with-claude/files#data-retention) |
 | [Konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector) | `/v1/messages` dengan `mcp_servers` | Tidak | Tidak | Data disimpan sesuai kebijakan standar. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#data-retention) |
-| [Tunnel MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/overview) | `/v1/tunnels` | Tidak | Tidak | Pratinjau riset. Halaman keamanan Tunnel MCP menjelaskan batas aliran data dan detail subprosesor. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/security) |
+| [Tunnel MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-platform/overview) | `/v1/tunnels` | Tidak | Tidak | Research preview. The Security model section of the MCP tunnels on Claude Platform page describes the data-flow boundary and subprocessor details. |
 | [Pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages) | `/v1/messages` dengan pesan `role: "system"` | Ya | Ya | Kapabilitas bentuk permintaan dari Messages API; pesan sistem di tengah percakapan mengalir melalui jalur inferensi standar dan tidak ada yang disimpan di sisi server setelah respons. |
 | [Dukungan PDF](https://platform.claude.com/docs/id/build-with-claude/pdf-support) | `/v1/messages` | Ya | Ya | Kelayakan HIPAA berlaku untuk PDF yang dikirim secara inline melalui Messages API, bukan melalui Files API. |
 | [Pemanggilan alat secara programatik](https://platform.claude.com/docs/id/agents-and-tools/tool-use/programmatic-tool-calling) | `/v1/messages` dengan alat `code_execution` | Tidak | Tidak | Dibangun di atas kontainer eksekusi kode; data disimpan hingga 30 hari. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/agents-and-tools/tool-use/programmatic-tool-calling#data-retention) |
@@ -275,7 +296,7 @@ Bagian ini mencantumkan fitur yang terkait dengan [Messages API](https://platfor
 | Fitur | Endpoint | Layak ZDR (Legacy dan EFS) | Layak HIPAA | Detail |
 | ----- | ----- | ----- | ----- | ----- |
 | [“Context window” (jendela konteks) 1M token](https://platform.claude.com/docs/id/build-with-claude/context-windows) | `/v1/messages` | Ya | Ya |  |
-| [Ekspor OpenTelemetry](https://platform.claude.com/docs/id/manage-claude/opentelemetry) | `/v1/organizations/telemetry_destinations` | Ya | Tidak | Beta. Span memiliki kelayakan ZDR yang sama dengan fitur yang menghasilkannya. Organisasi HIPAA dapat mengekspor metadata. Span SDK dikirim langsung dari lingkungan Anda ke exporter Anda. Setelah dikirim, data disimpan oleh layanan yang Anda pilih, di luar Anthropic, di bawah kontrol retensi dan akses layanan tersebut. |
+| [Ekspor OpenTelemetry](https://platform.claude.com/docs/id/manage-claude/opentelemetry) | `/v1/organizations/telemetry_destinations` | Ya | Tidak | Span memiliki kelayakan ZDR yang sama dengan fitur yang menghasilkannya. Organisasi HIPAA dapat mengekspor metadata. Span SDK dikirim langsung dari lingkungan Anda ke exporter Anda. Setelah dikirim, data disimpan oleh layanan yang Anda pilih, di luar Anthropic, di bawah kontrol retensi dan akses layanan tersebut. |
 | [Profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles) | `/v1/user_profiles` | Tidak | Tidak | Profil adalah metadata tentang pelanggan akhir Anda dan tidak berisi prompt atau output. Data profil yang Anda kirim disimpan sesuai kebijakan standar hingga Anda menghapus profil tersebut. Organisasi yang mengaktifkan HIPAA dapat menggunakan profil pengguna, tetapi API profil pengguna bukan layanan yang memenuhi syarat HIPAA dan PHI tidak boleh disertakan dalam data profil yang Anda kirim. Lihat [Apa isi profil dan bagaimana Anthropic menggunakannya](https://platform.claude.com/docs/id/manage-claude/user-profiles#what-a-profile-contains-and-how-anthropic-uses-it). |
 
 ## Retensi terlepas dari pengaturan
@@ -302,7 +323,7 @@ Bahkan dengan pengaturan ZDR atau HIPAA yang berlaku, Anthropic dapat menyimpan 
   </Accordion>
 
   <Accordion title="Apa perbedaan kesiapan HIPAA dengan ZDR?">
-    ZDR mencegah data pelanggan disimpan saat tidak aktif (at rest) setelah respons API dikembalikan. Kesiapan HIPAA melibatkan serangkaian perlindungan privasi dan keamanan yang lebih luas yang melindungi PHI sepanjang siklus hidupnya, termasuk enkripsi, kontrol akses, dan pencatatan audit. Dalam kesiapan HIPAA, data dapat disimpan dengan perlindungan ini alih-alih mewajibkan penghapusan segera. Kedua pengaturan mencakup kumpulan fitur yang berbeda; lihat [tabel kelayakan fitur](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility).
+    ZDR mencegah prompt dan respons pelanggan disimpan saat tidak aktif (at rest) setelah respons API dikembalikan, kecuali jika diperlukan untuk mematuhi hukum atau memerangi penyalahgunaan. Dalam [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness), data dapat disimpan dengan perlindungan yang melindungi PHI. Kedua pengaturan mencakup kumpulan fitur yang berbeda. Lihat [tabel kelayakan fitur](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#feature-eligibility).
   </Accordion>
 
   <Accordion title="Apakah saya masih memerlukan ZDR jika saya memiliki kesiapan HIPAA?">
@@ -350,7 +371,7 @@ Bahkan dengan pengaturan ZDR atau HIPAA yang berlaku, Anthropic dapat menyimpan 
   </Accordion>
 
   <Accordion title="Bagaimana cara meminta ZDR?">
-    Untuk meminta pengaturan ZDR, hubungi [tim penjualan Anthropic](https://claude.com/contact-sales).
+    Di Claude API, hubungi [tim penjualan Anthropic](https://claude.com/contact-sales). Untuk platform lain, lihat [Legacy zero data retention (Legacy ZDR)](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope).
   </Accordion>
 </AccordionGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/cyber-verification-program
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 9b09888a72c050be80c6295843fd439ce0f01acaf6349bea4acc91e492555e7c
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 1d9bba449a35ce00d1ac307d6a4f047ecdace44790c10981b012c2f85dc09bd2
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Find where you can use the Cyber Verification Program with Enterpri
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+  Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 The [Cyber Verification Program](https://support.claude.com/en/articles/14604842) helps your security team use Claude for work that standard cyber safeguards block. [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) (EFS) keeps stored prompts and responses in your organization’s own cloud account. You can use the program and EFS together on [some platforms](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/cyber-verification-program#platforms).

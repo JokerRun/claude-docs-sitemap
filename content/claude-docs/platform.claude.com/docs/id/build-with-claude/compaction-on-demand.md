@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: e4eda31de0c88ab99f3eee3f31808703a806353d77c7b16c96b12f643932e6a7
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: eaeb93dbb6cd415f8276726c5e9cf78bc4d26593adcac5cf71411e75600e6486
 ---
 
 ---
@@ -212,7 +212,7 @@ Kirim percakapan apa adanya dengan `"compaction": {"type": "summarize"}`. API me
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
   	Model: anthropic.ModelClaudeOpus5_5,
-  	// max_tokens membatasi seluruh panggilan, termasuk proses thinking, jadi sediakan beberapa ribu token.
+  	// max_tokens membatasi seluruh panggilan, termasuk proses pemikiran, jadi sediakan beberapa ribu token.
   	MaxTokens: 4096,
   	Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaCompact2026_09_04},
   	Messages:  history,
@@ -306,6 +306,38 @@ Kirim percakapan apa adanya dengan `"compaction": {"type": "summarize"}`. API me
     compaction: { type: "summarize" }
   )
   puts "Stop reason: #{response.stop_reason}"
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{BetaCompactionConfig, BetaMessageParam, MessageCreateParams},
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let history = [
+      BetaMessageParam::user(
+          "I am building a recipe app. Help me name the main entities in the data model.",
+      ),
+      BetaMessageParam::assistant(
+          "Start with Recipe, Ingredient, and Step. Add a RecipeIngredient entry that holds \
+           the quantity and unit for each ingredient in a recipe.",
+      ),
+      BetaMessageParam::user("Good. Now suggest field names for Recipe."),
+  ];
+
+  // max_tokens membatasi seluruh panggilan, termasuk proses pemikiran, jadi sediakan beberapa ribu token.
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, history, 4096)
+      .add_beta(AnthropicBeta::Compact2026_09_04)
+      .compaction(BetaCompactionConfig::summarize());
+  let response = client.beta().messages().create(params).await?;
+  if let Some(stop_reason) = response.stop_reason {
+      println!("Stop reason: {stop_reason}");
+  }
   ```
 </CodeGroup>
 
@@ -798,6 +830,58 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
       end
     end
   end
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaCompactionConfig, BetaMessageParam, BetaStopReason, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini dibuat rendah agar percakapan singkat pun dipadatkan.
+  const COMPACT_AT_TOKENS: i64 = 2500;
+  const SYSTEM: &str = "You help design a recipe app's data model. Keep answers short.";
+
+  let questions = [
+      "What are the main entities in the data model?",
+      "Which fields should Recipe have?",
+      "Which fields should Ingredient have?",
+      "Which fields should RecipeIngredient have?",
+      "Which fields should Step have?",
+      "Which indexes should these tables have?",
+      "Which fields should be required?",
+      "Which fields should have default values?",
+  ];
+
+  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [], 8192)
+      .system(SYSTEM)
+      .add_beta(AnthropicBeta::Compact2026_09_04);
+  for (turn, question) in (1..).zip(questions) {
+      params = params.add_message(BetaMessageParam::user(question));
+      let response = client.beta().messages().create(&params).await?;
+      // Permintaan berikutnya juga mengirim balasan ini, jadi hitung juga.
+      let conversation_tokens = response.usage.input_tokens + response.usage.output_tokens;
+      params = params.add_message(response);
+
+      if conversation_tokens > COMPACT_AT_TOKENS && turn < questions.len() {
+          let summary_params = params
+              .clone()
+              .max_tokens(4096)
+              .compaction(BetaCompactionConfig::summarize());
+          let summary = client.beta().messages().create(summary_params).await?;
+          if summary.stop_reason == Some(BetaStopReason::Compaction) {
+              params.messages = vec![summary.into()];
+              println!("Compacted before turn {}", turn + 1);
+          }
+      }
+  }
   ```
 </CodeGroup>
 

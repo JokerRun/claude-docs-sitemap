@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/analytics/skills
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: e572f02e45ff4e8ed9183f10207748082f3c401d87c4af7f7140923836f5b33a
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 1e9935ce944953c45af721efa702e225cf5a31324b421a842f354c54f708f7d7
 ---
 
 ---
@@ -171,7 +171,7 @@ on a Claude Enterprise plan. Requires an API key with the
 
   - `plugin_id: string or null`
 
-    ID of the plugin recorded as having delivered the skill (for example `plugin_01JyHfbRkZvD1gW7oTqXc3Ne`): the `id` that the Plugins API (`/v1/organizations/plugins`) returns for that plugin, so that a skill's usage can be matched to its plugin. The value is the same on every `group_by[]` and `filter[]` cut of the skill. In date-range rollup mode (`starting_date`/`ending_date`) it is the one ID recorded in the range, or null if more than one was. Null when `skill_name` is a name rather than an opaque skill id, when no plugin is recorded as having delivered the skill, for skills from plugins that Anthropic publishes, and when plugin IDs are not enabled for this organization. One skill's usage can be split between a row keyed by its id and a row keyed by its name, so a sum by `plugin_id` can under-count a plugin's use. The plugin may since have been deleted, so a lookup of the ID can return 404. This is not the `plugin_id` of `/v1/organizations/analytics/plugins`, which is a `name@marketplace` identifier.
+    ID of the plugin that the skill came from, as the Plugins API returns it. Null if that isn't known, and for Anthropic's plugins.
 
   - `share_status: "organization" or "private" or "public" or null`
 

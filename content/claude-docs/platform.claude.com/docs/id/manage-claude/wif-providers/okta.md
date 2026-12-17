@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-providers/okta
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: a8b05128691ac585effba1ac1ae82ae83bfd5ffddc59b495857c842631c358ab
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 9de453e266f1e5111c586fdc1995f44e7251a9b7a8f8d513df4d981ad6502d18
 ---
 
 ---
@@ -499,9 +499,58 @@ Penyedia platform-native (AWS, Google Cloud, Kubernetes) menyediakan token di da
   )
   puts message.content.find { it.type == :text }.text
   ```
+
+  ```rust Rust
+  // cargo add reqwest --features form,json
+  use std::env;
+
+  use anthropic::{
+      ClientBuilder,
+      credentials::{IdentityToken, WorkloadIdentity},
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  const JWT_BEARER: &str = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer";
+
+  #[derive(serde::Deserialize)]
+  struct TokenResponse {
+      access_token: String,
+  }
+
+  async fn fetch_okta_token() -> anyhow::Result<String> {
+      // Bangun JWT client_assertion RFC 7523 yang ditandatangani dengan kunci privat aplikasi Okta Anda
+      let assertion = build_signed_client_assertion();
+      let response = reqwest::Client::new()
+          .post(format!("{}/v1/token", env::var("OKTA_ISSUER")?))
+          .form(&[
+              ("grant_type", "client_credentials"),
+              ("scope", "anthropic.access"),
+              ("client_assertion_type", JWT_BEARER),
+              ("client_assertion", &assertion),
+          ])
+          .send()
+          .await?;
+      let token: TokenResponse = response.error_for_status()?.json().await?;
+      Ok(token.access_token)
+  }
+
+  let workload = WorkloadIdentity::builder()
+      .identity_token(IdentityToken::from_fn(fetch_okta_token))
+      .federation_rule_id(env::var("ANTHROPIC_FEDERATION_RULE_ID")?)
+      .organization_id(env::var("ANTHROPIC_ORGANIZATION_ID")?)
+      .service_account_id(env::var("ANTHROPIC_SERVICE_ACCOUNT_ID")?)
+      .workspace_id(env::var("ANTHROPIC_WORKSPACE_ID").unwrap_or_default())
+      .build();
+  let client = ClientBuilder::from_env().credentials(workload).build()?;
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{}", message.text());
+  ```
 </CodeGroup>
 
-Di SDK, teruskan token Okta Anda ke `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`). Jika opsi tersebut menerima penyedia token, SDK memanggil penyedia tersebut setiap kali token akses Anthropic mendekati masa kedaluwarsa. Penyedia tersebut harus mengembalikan token baru pada setiap panggilan alih-alih menyimpan satu token dalam cache tanpa batas waktu. CLI `ant` membaca ulang `ANTHROPIC_IDENTITY_TOKEN_FILE` pada setiap pertukaran, jadi perbarui file tersebut secara berkala dengan timer untuk shell yang berjalan lama.
+Di SDK, teruskan token Okta Anda ke `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`; rust: `.identity_token()`). Jika opsi tersebut menerima penyedia token, SDK memanggil penyedia tersebut setiap kali token akses Anthropic mendekati masa kedaluwarsa. Penyedia tersebut harus mengembalikan token baru pada setiap panggilan alih-alih menyimpan satu token dalam cache tanpa batas waktu. CLI `ant` membaca ulang `ANTHROPIC_IDENTITY_TOKEN_FILE` pada setiap pertukaran, jadi perbarui file tersebut secara berkala dengan timer untuk shell yang berjalan lama.
 
 ## Memverifikasi penyiapan
 

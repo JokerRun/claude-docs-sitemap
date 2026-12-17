@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/tools
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 8835f3a67984cd4e685c3e0c8b93a563383eb0de4daabcef374afc7529d6ffc4
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: f8d87af9feaf4814876c954b767fef0cd43752d0efba46d94727f929c04ea0f1
 ---
 
 ---
@@ -233,6 +233,22 @@ Contoh berikut mengaktifkan toolset dan menonaktifkan `web_fetch`:
   )
   ```
 
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params, BetaManagedAgentsModel,
+      BetaManagedAgentsWebFetchToolConfigParams,
+  };
+
+  let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+      .add_config(BetaManagedAgentsWebFetchToolConfigParams::new().enabled(false));
+  let params = AgentCreateParams::builder()
+      .name("Coding Assistant")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_tool(toolset)
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "coding_assistant" {
     name  = "Coding Assistant"
@@ -320,7 +336,7 @@ Entri `web_search` dan `web_fetch` juga menerima daftar domain, batas konten yan
 
 SDK memberikan tipe pada setiap entri `configs` (csharp, go: `Configs`) berdasarkan alat. Tipe tersebut adalah union dengan satu anggota untuk setiap alat bawaan, yang dibedakan oleh `type` (csharp, go: `Type`).
 
-Di Go, Java, C#, dan PHP, Anda membuat entri dari nilai bertipe, bukan dari dictionary atau hash biasa. Di SDK tersebut, tipe elemen dari `configs` (csharp, go: `Configs`) adalah union itu sendiri, jadi buat setiap entri dari tipe anggota per alatnya.
+Jika SDK Anda menerima nilai bertipe, bukan dictionary atau hash biasa, tipe elemen dari `configs` (csharp, go: `Configs`) adalah union itu sendiri. Buat setiap entri dari tipe anggota per alatnya.
 
 Anda dapat menghilangkan `type` (csharp, go: `Type`) saat membuat entri, karena server menyimpulkannya dari `name` (csharp, go: `Name`). Respons selalu menyertakannya. Pemberian tipe ini tidak mengubah JSON hasil serialisasi sebuah entri. Permintaan yang entrinya hanya menetapkan `name`, `enabled`, dan `permission_policy` valid dengan atau tanpa `type`.
 
@@ -543,6 +559,32 @@ Contoh berikut membuat agen dengan satu alat kustom, `get_weather`, dan tanpa al
       }
     ]
   )
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
+      BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
+  };
+  use serde_json::json;
+
+  let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
+      "type": "object",
+      "properties": { "location": { "type": "string", "description": "City name" } },
+      "required": ["location"],
+  }))?;
+  let tool = BetaManagedAgentsCustomToolParams::builder()
+      .name("get_weather")
+      .description("Get current weather for a location")
+      .input_schema(schema)
+      .build();
+
+  let params = AgentCreateParams::builder()
+      .name("Weather Agent")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_tool(tool)
+      .build();
+  let agent = client.beta().agents().create(params).await?;
   ```
 
   ```hcl Terraform

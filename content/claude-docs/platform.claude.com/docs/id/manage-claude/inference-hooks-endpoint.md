@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/inference-hooks-endpoint
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 9eb0d33be83bc68822c8301951ebef9f7d28e3fbd0e4fe37e7883a3fe5d857a7
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: fb7e58be66672eed3b9e79c431be82f54a42712fb80c57844c44a935c7376fc8
 ---
 
 ---
@@ -123,7 +123,7 @@ Integrasi terkecil yang berfungsi adalah server yang membaca setiap permintaan d
   <?php
   // Jalankan dengan: php -S 0.0.0.0:8000 server.php
 
-  // Kuras isi body; transkrip bisa berukuran megabyte.
+  // Baca habis body; transkrip bisa berukuran megabyte.
   file_get_contents('php://input');
 
   http_response_code(200);
@@ -144,6 +144,23 @@ Integrasi terkecil yang berfungsi adalah server yang membaca setiap permintaan d
     response.body = '{"action": "allow"}'
   end
   server.start
+  ```
+
+  ```rust Rust
+  // Jalankan dengan: cargo run
+  // Kuras body-nya; transkrip bisa berukuran megabita.
+  async fn verdict(_body: Bytes) -> Json<Value> {
+      Json(json!({ "action": "allow" }))
+  }
+
+  #[tokio::main]
+  async fn main() -> std::io::Result<()> {
+      let app = Router::new()
+          .fallback(post(verdict))
+          .layer(DefaultBodyLimit::max(64 * 1024 * 1024));
+      let listener = TcpListener::bind("0.0.0.0:8000").await?;
+      axum::serve(listener, app).await
+  }
   ```
 </CodeGroup>
 
@@ -504,7 +521,7 @@ Setelah organisasi Anda memiliki rahasia penandatanganan, setiap permintaan yang
 
 [Merotasi secret](https://platform.claude.com/docs/id/manage-claude/inference-hooks-configuration#rotate-your-signing-secret) berlaku seketika. Namun, permintaan yang ditandatangani dengan secret sebelumnya masih dapat tiba selama sekitar satu menit setelahnya, ditambah permintaan yang sudah dalam perjalanan. Konfigurasikan server keamanan AI Anda agar menerima tanda tangan dari kedua secret selama masa peralihan, sehingga permintaan yang terlambat tersebut tidak ditolak.
 
-Contoh-contoh berikut adalah implementasi server, sehingga tidak ada tab shell. Server keamanan AI adalah layanan HTTPS yang berjalan lama, bukan permintaan sekali jalan. Setiap contoh hanya menggunakan pustaka standar bahasa yang bersangkutan. Proyek [Standard Webhooks](https://www.standardwebhooks.com/) juga menerbitkan pustaka verifikasi untuk sebagian besar bahasa.
+Contoh-contoh berikut adalah implementasi server. Server keamanan AI adalah layanan HTTPS yang berjalan lama, bukan permintaan sekali jalan. Jika pustaka standar suatu bahasa menyediakan HMAC, contoh tersebut tidak menggunakan pustaka lain. Proyek [Standard Webhooks](https://www.standardwebhooks.com/) juga menerbitkan pustaka verifikasi untuk sebagian besar bahasa.
 
 <CodeGroup exclude="shell">
   ```python Python
@@ -891,6 +908,54 @@ Contoh-contoh berikut adalah implementasi server, sehingga tidak ada tab shell. 
         OpenSSL.fixed_length_secure_compare(candidate, expected)
     end
   end
+  ```
+
+  ```rust Rust
+  use std::time::{SystemTime, UNIX_EPOCH};
+
+  use base64::prelude::*;
+  use hmac::{Hmac, KeyInit, Mac};
+  use http::HeaderMap;
+  use sha2::Sha256;
+
+  const TOLERANCE_SECONDS: u64 = 300;
+
+  /// Mengembalikan true jika body ditandatangani oleh Anthropic untuk organisasi ini.
+  fn verify(secret: &str, headers: &HeaderMap, body: &[u8]) -> bool {
+      // HeaderMap mencari nama tanpa membedakan huruf besar/kecil.
+      let header = |name| headers.get(name)?.to_str().ok();
+      let (Some(message_id), Some(timestamp), Some(signatures)) = (
+          header("webhook-id"),
+          header("webhook-timestamp"),
+          header("webhook-signature"),
+      ) else {
+          return false; // unsigned request: not from Anthropic
+      };
+
+      let now = SystemTime::now().duration_since(UNIX_EPOCH);
+      let (Ok(now), Ok(signed_at)) = (now, timestamp.parse()) else {
+          return false;
+      };
+      if now.as_secs().abs_diff(signed_at) > TOLERANCE_SECONDS {
+          return false; // replayed, or the clocks disagree
+      }
+
+      let key = match BASE64_STANDARD.decode(secret.trim_start_matches("whsec_")) {
+          Ok(key) if !key.is_empty() => key,
+          _ => return false, // misconfigured secret: reject rather than crash
+      };
+
+      let mac = Hmac::<Sha256>::new_from_slice(&key)
+          .expect("HMAC takes a key of any length")
+          .chain_update(format!("{message_id}.{timestamp}."))
+          .chain_update(body);
+
+      // verify_slice() membandingkan dalam waktu konstan.
+      signatures
+          .split_whitespace()
+          .filter_map(|candidate| BASE64_STANDARD.decode(candidate.strip_prefix("v1,")?).ok())
+          .any(|signature| mac.clone().verify_slice(&signature).is_ok())
+  }
   ```
 </CodeGroup>
 

@@ -1,42 +1,72 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: ad85a42047898afa4b6e556f4e6a498a6640033ba9f26f2e061b671a23447a66
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: aed1f35bd12c496315ea77c370f30258039a67f2bcc550e4d8569a6031a0e363
 ---
 
 ---
 title: API Safety Cases
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api
 description: Cantumkan, baca, dan tanggapi Safety Cases melalui HTTP dengan Compliance API.
+featureMetadata:
+  status: beta
+  supportedModels:
+    - claude-fable-5-2
+    - claude-mythos-5-2
+    - claude-fable-5-1
+    - claude-mythos-5-1
+    - claude-fable-5
+    - claude-mythos-5
+    - claude-mythos-preview
+    - claude-opus-5-5
+    - claude-opus-5
+    - claude-sonnet-5-5
+    - claude-sonnet-5
+    - claude-haiku-5-5
+    - claude-haiku-4-5-20251001
+    - claude-opus-4-8
+    - claude-opus-4-7
+    - claude-opus-4-6
+    - claude-sonnet-4-6
+    - claude-opus-4-5-20251101
+  supportedPlatforms:
+    Claude API: beta
+    Claude Platform on AWS: beta
+    Claude Models on Google Cloud (Anthropic managed): beta
 ---
 
-API Safety Cases menyajikan Safety Cases melalui HTTP. API ini sedang dalam beta. Anda dapat memilih [bucket kasus](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary) untuk setiap workspace di bawah **Safety Case and Transcript storage**. Tanpa bucket, Anda tidak mendapatkan Safety Cases untuk pesan dengan profil pengguna. API ini merupakan bagian dari [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api), dan hanya tersedia di Claude Platform. Untuk mempelajari cara tim Anda meninjau dan menanggapi Safety Case, lihat [Tinjau Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases).
+Misalkan Anthropic mengirimkan Safety Case kepada Anda, dan tim Anda memiliki 7 hari kalender untuk mengetahuinya, menyelidikinya, dan menanggapinya. Dengan API Safety Cases, alat Anda sendiri dapat menemukan setiap Safety Case baru, membaca pesan yang ditandai di dalamnya, dan mengirimkan tanggapan tim Anda.
+
+API ini sedang dalam beta dan merupakan bagian dari [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api). Untuk mempelajari Safety Cases mana yang Anda dapatkan dan cara tim Anda meninjaunya, lihat [Tinjau Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases).
 
 <Warning>
-  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan Internal use only, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms), dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 ## Dapatkan akses
 
 Untuk mendapatkan akses ke API Safety Cases:
 
-1. **Aktifkan Compliance API.** Compliance API harus aktif untuk organisasi Anda. Jika nonaktif, lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) untuk mengaktifkannya.
-2. **Buat kunci Admin API Console.** Sebagai admin organisasi, [buat kunci tersebut](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-console-organization) di Claude Console. Tidak ada scope yang perlu dipilih. Kunci tersebut mendapatkan akses ke API Safety Cases hanya jika Anda membuatnya saat API tersebut tersedia untuk organisasi Anda. Kunci Admin API Console yang Anda buat sebelumnya tidak akan pernah mendapatkan akses ini. Jika Anda menonaktifkan Compliance API, API Safety Cases menolak permintaan kunci Anda dengan error 400.
+<Where cloud="claude" label="Claude Platform">
+
+1. **Aktifkan Compliance API.** Jika nonaktif, lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api).
+2. **Buat kunci Admin API Console.** Selama API Safety Cases tersedia untuk organisasi Anda, setiap kunci seperti itu yang Anda buat mendapatkan akses ke API tersebut. Karena itu, batasi siapa yang dapat membuat dan memegang kunci-kunci ini. Sebagai admin organisasi, ikuti [Membuat kunci untuk organisasi Claude Console](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-console-organization). Tidak ada scope yang perlu dipilih.
+
+Kunci mendapatkan akses ini hanya jika Anda membuatnya saat API tersebut tersedia untuk organisasi Anda. Kunci yang dibuat sebelumnya tidak akan pernah mendapatkannya.
 
 Untuk menguji kunci tersebut, [tampilkan daftar Safety Cases Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#poll) dengan kunci tersebut:
 
 | Respons | Artinya dan yang perlu dilakukan |
 | ----- | ----- |
-| 200, bahkan dengan daftar kosong | Kunci Anda dapat menampilkan daftar Safety Cases. Anda hanya mendapatkan Safety Cases untuk workspace tanpa Anthropic Human Review. |
+| 200, bahkan dengan daftar kosong | Kunci Anda dapat menampilkan daftar Safety Cases. |
 | 401, 403, atau 404 | Kunci Anda tidak dapat menampilkan daftar Safety Cases. Periksa bahwa Anda mengirimkan kunci tersebut secara utuh, lalu buat kunci Admin API Console lain dan coba lagi. |
 | 403 atau 404 dengan kunci baru | API tidak tersedia untuk organisasi Anda. |
+| 403, setelah organisasi Anda bergabung dengan organisasi induk | Kunci yang Anda buat sebelum itu kehilangan akses. Buat kunci Admin API Console lain. |
 
 Hapus kunci Admin API Console yang tidak Anda perlukan.
 
-Kunci tersebut hanya menjangkau Safety Cases dan pesan milik organisasinya sendiri, bahkan di bawah organisasi induk. Kunci ini adalah kunci Admin API Console penuh. Selama API tersedia untuk organisasi Anda, setiap kunci Admin API Console yang Anda buat mendapatkan akses ini. Karena itu, batasi siapa yang dapat membuat dan memegang kunci-kunci ini. Kunci milik organisasi uji tidak mendapatkan akses ini.
-
-Kunci tersebut mendapatkan ketiga scope berikut:
+Kunci tersebut hanya menjangkau Safety Cases dan pesan milik organisasinya sendiri, bahkan di bawah organisasi induk. Kunci ini adalah kunci Admin API Console penuh, dan mendapatkan ketiga scope berikut secara otomatis:
 
 | Scope | Yang diizinkan |
 | ----- | ----- |
@@ -49,7 +79,33 @@ Kunci lain juga dapat membaca data ini:
 * **Safety Cases dan Safety Notices:** Di tempat API tersedia, kunci dengan [`read:org_audit`](https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes#across-several-apis) hanya dapat membaca Safety Cases dan Safety Notices milik organisasinya sendiri. Kunci tersebut hanya dapat melakukannya jika organisasi tersebut memiliki organisasi induk.
 * **Pesan yang ditandai:** Di beberapa organisasi, kunci dengan `read:org_audit` juga dapat membaca pesan yang ditandai, begitu pula kunci dengan `read:compliance_user_data`. Beberapa kunci ini menjangkau pesan yang ditandai dari setiap organisasi di bawah organisasi induknya.
 
-Kirimkan header [`anthropic-version`](https://platform.claude.com/docs/id/api/versioning) pada setiap permintaan. Permintaan tanpa header tersebut dapat mengembalikan error 400. Setelah error 429 atau 503, coba lagi permintaan tersebut nanti.
+</Where>
+
+<Where cloud="aws" label="Claude Platform on AWS">
+
+1. **Aktifkan Compliance API.** Jika nonaktif, lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api).
+2. **Izinkan tindakan IAM.** Principal IAM yang memanggil memerlukan [tindakan IAM untuk Safety Cases](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions#safety-cases) dan [dua tindakan AWS STS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#iam-policies) yang diperlukan setiap pemanggil. Tindakan Safety Case mencakup setiap workspace, jadi batasi siapa yang mendapatkannya.
+3. **Pilih base URL.** Gunakan [base URL](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests) wilayah mana pun, karena masing-masing mengembalikan Safety Cases dari setiap wilayah.
+4. **Lakukan autentikasi dengan [kredensial AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#authentication) Anda.** Anda tidak memerlukan header `anthropic-workspace-id`.
+5. **Sesuaikan contoh.** Contoh di halaman ini mengirimkan kunci Admin API Console ke `https://api.anthropic.com`. Gunakan kredensial dan base URL Anda sendiri di setiap contoh, seperti yang dilakukan contoh di [Membuat permintaan di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests).
+
+Untuk menguji akses Anda, [tampilkan daftar Safety Cases Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#poll). Respons 200 berarti Anda dapat menampilkan daftarnya, bahkan jika daftarnya kosong.
+
+</Where>
+
+<Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">
+
+1. **Aktifkan Compliance API.** Jika nonaktif, lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api).
+2. **Berikan izin IAM.** Pemanggil memerlukan [izin untuk Safety Cases](https://platform.claude.com/docs/id/api/claude-models-on-google-cloud-anthropic-managed-iam-permissions#compliance), yang disertakan dalam `roles/claude.admin`. Izin tersebut mencakup setiap workspace, jadi batasi siapa yang mendapatkannya.
+3. **Gunakan [base URL tanpa workspace](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests).** Tambahkan path API ke URL tersebut, seperti `/v1/compliance/review/cases`.
+4. **Lakukan autentikasi dengan [kredensial Google Cloud](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication) Anda.**
+5. **Sesuaikan contoh.** Contoh di halaman ini mengirimkan kunci Admin API Console ke `https://api.anthropic.com`. Gunakan kredensial dan base URL Anda sendiri di setiap contoh, seperti yang dilakukan contoh di [Melakukan permintaan di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests).
+
+Untuk menguji akses Anda, [tampilkan daftar Safety Cases Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#poll). Respons 200 berarti Anda dapat menampilkan daftarnya, bahkan jika daftarnya kosong.
+
+</Where>
+
+Kirimkan header [`anthropic-version`](https://platform.claude.com/docs/id/api/versioning) pada setiap permintaan. Jika permintaan gagal, lihat [Pemecahan masalah API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api-troubleshooting).
 
 ## Polling untuk Safety Cases
 
@@ -212,6 +268,39 @@ Pada eksekusi pertama Anda, jangan sertakan `updated_at[gte]`. Kemudian, simpan 
     puts "#{review_case.id} #{review_case.status.type} #{review_case.updated_at}"
   end
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      // cargo add anthropic --features admin
+      use anthropic::{
+          Timestamp,
+          types::beta::compliance::review::{
+              BetaComplianceReviewOrder,
+              cases::{BetaComplianceReviewCaseOrderBy, CaseListParams},
+          },
+      };
+
+      let admin_key = std::env::var("ANTHROPIC_ADMIN_KEY")?;
+      let client = anthropic::ClientBuilder::from_env()
+          .api_key(admin_key)
+          .build()?;
+
+      let review = client.beta().compliance().review();
+      let params = CaseListParams::new()
+          .updated_at_gte("2026-11-23T18:15:34Z".parse::<Timestamp>()?)
+          .order_by(BetaComplianceReviewCaseOrderBy::UpdatedAt)
+          .order(BetaComplianceReviewOrder::Asc)
+          .limit(100);
+
+      // Otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan total.
+      let mut cases = review.cases().list(params).auto_pager();
+      while let Some(case) = cases.try_next().await? {
+          println!("{} {} {}", case.id, case.status.kind(), case.updated_at);
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ```json Response
@@ -313,10 +402,11 @@ Anthropic juga dapat menulis Safety Cases ke bucket di akun cloud Anda sendiri, 
 
 ## Membaca pesan
 
-Ambil setiap `item_id` di `transcripts`. Apakah Anda dapat membaca pesan yang Anda kirim dengan profil pengguna bergantung pada kuncinya:
+Untuk menyelidiki Safety Case, baca pesan yang ditandai yang dicantumkannya di `transcripts`.
 
-* **Kunci Admin API Console** tidak dapat membaca pesan seperti itu. Permintaan tersebut mengembalikan error 404. Anthropic menulis [transkrip](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-case-files#transcript) pesan tersebut ke bucket kasus workspace, jika workspace tersebut memilikinya.
-* **Kunci lain** dapat membaca pesan seperti itu di beberapa organisasi (lihat [Dapatkan akses](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access)). Dengan kunci tersebut, kirimkan ID profil pengguna di header `anthropic-user-profile-id`. Untuk pesan lainnya, jangan sertakan header tersebut. ID yang tidak disertakan atau ID profil pengguna lain akan mengembalikan error 404, begitu pula ID pada pesan yang Anda kirim tanpa profil pengguna.
+Pesan akan kedaluwarsa, jadi baca dan simpan setiap pesan segera setelah Safety Case tiba. Pembacaan mengembalikan waktu kedaluwarsa pesan di `content_expires_at`. Waktu tersebut paling lama 28 hari setelah `created_at` milik pesan itu sendiri, dan Safety Case yang masih terbuka tidak memperpanjangnya. Pesan dapat berhenti dapat dibaca sebelum waktu tersebut.
+
+Untuk membaca pesan, kirimkan `item_id`-nya:
 
 <CodeGroup>
   ```bash cURL
@@ -397,6 +487,22 @@ Ambil setiap `item_id` di `transcripts`. Apakah Anda dapat membaca pesan yang An
 
   puts item.to_json
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let admin_key = std::env::var("ANTHROPIC_ADMIN_KEY")?;
+      let client = anthropic::ClientBuilder::from_env()
+          .api_key(admin_key)
+          .build()?;
+
+      let items = client.beta().compliance().review().items();
+      let item = items.retrieve("msg_01XFDUDYJgAACzvnptvVoYEL").await?;
+
+      println!("{}", serde_json::to_string_pretty(&item)?);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 Respons memuat pesan tersebut serta pengirim yang dicatat oleh Anthropic:
@@ -418,6 +524,7 @@ Respons memuat pesan tersebut serta pengirim yang dicatat oleh Anthropic:
   "read_reason": { "type": "safeguards_review" },
   "details": {
     "type": "message",
+    "message_id": "msg_01XFDUDYJgAACzvnptvVoYEL",
     "model": "claude-opus-5-5",
     "content": {
       "type": "create_message",
@@ -438,32 +545,84 @@ Respons memuat pesan tersebut serta pengirim yang dicatat oleh Anthropic:
 }
 ```
 
-`details.content` memuat permintaan dan respons yang disimpan. Ini bukan salinan persis: Anthropic memotong beberapa URL menjadi host-nya, menyamarkan token server MCP, menghapus blok thinking, dan dapat mengganti gambar atau dokumen dengan gambar yang diubah ukurannya atau placeholder. `details.content.response` bernilai `null` jika tidak ada respons yang disimpan.
+`details.content` memuat permintaan dan respons yang disimpan. `response`-nya bernilai `null` jika tidak ada respons yang disimpan. Konten tersebut bukan salinan persis, karena Anthropic membuat perubahan berikut:
 
-Anthropic mencatat satu pengirim untuk setiap pesan, di `actor`:
+* Memotong beberapa URL menjadi host-nya
+* Menyamarkan token server MCP
+* Menghapus blok thinking
+* Dapat mengganti gambar atau dokumen dengan gambar yang diubah ukurannya atau placeholder
+
+Anthropic dapat menambahkan tipe `actor`, `read_reason`, dan `content_unavailable_reason` lain, jadi terimalah tipe yang tidak Anda kenali. Jika pembacaan mengembalikan error atau tidak ada konten, lihat [Pemecahan masalah API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api-troubleshooting).
+
+### Mengidentifikasi pengirim
+
+Anthropic mencatat paling banyak satu pengirim untuk setiap pesan, di `actor`. Jika Anthropic tidak mencatat pengirim, `actor` bernilai `null`.
+
+<Where cloud="claude" label="Claude Platform">
+
+Tipe `actor` bergantung pada pengirimnya:
 
 | Pengirim | `actor` |
 | ----- | ----- |
 | [Kunci pribadi](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types) atau proses masuk pengguna | `user_actor`, dengan `user_id` dan `email_address` akun tersebut |
 | Kunci workspace | `api_actor`, dengan `api_key_id` kunci tersebut |
 | Akun layanan | `service_account_actor`, dengan `service_account_id`-nya |
-| Tidak ada pengirim yang dicatat | `null` |
 
-`user_actor` mengidentifikasi akun tersebut, bukan orang yang menulis prompt. Untuk menemukan orang tersebut, gunakan log Anda sendiri (lihat [Catat ID pesan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases#log-message-ids)). `email_address` selalu bernilai `null` di organisasi tanpa organisasi induk, dan dapat bernilai `null` di organisasi lainnya.
+`user_actor` mengidentifikasi akun tersebut, bukan orang yang menulis prompt. `email_address` selalu bernilai `null` di organisasi tanpa organisasi induk, dan dapat bernilai `null` di organisasi lainnya.
 
-Anthropic dapat menambahkan tipe `actor`, `read_reason`, dan `content_unavailable_reason` lain, jadi terimalah tipe yang tidak Anda kenali.
+</Where>
 
-Safety Case dapat mencantumkan pesan yang tidak dapat Anda baca. Tabel ini menunjukkan apa yang dapat dikembalikan oleh permintaan:
+<Where cloud="aws" label="Claude Platform on AWS">
 
-| Hasil | Artinya | Yang perlu dilakukan |
-| ----- | ----- | ----- |
-| Error 404 | Misalnya, pesan telah kedaluwarsa atau tidak lagi ditandai. | Error 404 dapat bersifat sementara, jadi coba lagi nanti sebelum Anda menganggap pesan tidak dapat dibaca. |
-| Error 404 untuk setiap pesan | Hal ini terjadi jika Anthropic belum mengaktifkan pembacaan pesan untuk organisasi Anda, atau jika organisasi Anda tidak lagi memiliki persetujuan Anthropic untuk menonaktifkan Anthropic Human Review. | Lihat [Menghubungi untuk mendapatkan bantuan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases#get-help). Error 404 dapat bersifat sementara, jadi coba lagi nanti sebelum Anda menganggap pesan tidak dapat dibaca. |
-| Error 503 | Error ini dapat bersifat sementara. | Coba lagi nanti sebelum Anda menganggap pesan tidak dapat dibaca. Jika error berlanjut dan workspace memiliki kunci yang dikelola pelanggan, periksa kunci tersebut. |
-| Error 400 dengan `error.details.error_code` yang diatur ke `cmek_key_disabled`, `storage_bucket_unreadable`, atau `customer_storage_refusal_unattributed` | Kunci yang dikelola pelanggan Anda menolak pembacaan, bucket Anda menolaknya, atau Anthropic tidak dapat mengetahui yang mana. | Lihat [`cmek_key_disabled`](https://platform.claude.com/docs/id/manage-claude/cmek-troubleshooting#cmek-key-disabled) atau [Jika bucket Anda berhenti berfungsi](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#if-your-bucket-stops-working), lalu coba lagi. Jika tidak ada yang berubah di pihak Anda, lihat [Menghubungi untuk mendapatkan bantuan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases#get-help). |
-| Pesan, dengan `details.content` yang diatur ke `null` | Anthropic tidak dapat mengembalikan teksnya. `details.content_unavailable_reason.type` bernilai `not_captured` jika tidak ada salinan yang disimpan, atau `stored_copy_unavailable` jika Anthropic tidak dapat mengembalikan salinan yang disimpan. `details.model` juga dapat bernilai `null`. | Gunakan log Anda sendiri (lihat [Catat ID pesan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases#log-message-ids)). |
+Pengirimnya adalah `federated_actor`, yang menyebutkan pemanggil AWS:
 
-Baca dan simpan setiap pesan segera setelah Safety Case tiba, dan tidak lebih lambat dari `content_expires_at`. Waktu tersebut paling lama 28 hari setelah `created_at`, dan Safety Case yang masih terbuka tidak memperpanjangnya. Pesan dapat berhenti dapat dibaca sebelum waktu tersebut.
+| Field | Isinya |
+| ----- | ----- |
+| `provider.signed_principal` | ARN principal IAM, yang ditandatangani oleh AWS. |
+| `subject` | Pengidentifikasi pemanggil. Jika berupa ARN sesi role, pemanggil mungkin telah memilih nama sesi tersebut. |
+
+</Where>
+
+<Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">
+
+Pengirimnya adalah `federated_actor`, yang menyebutkan pemanggil Google Cloud:
+
+| Field | Isinya |
+| ----- | ----- |
+| `subject` | Pengidentifikasi pemanggil |
+| `provider.project_number` | Nomor proyek |
+
+</Where>
+
+Untuk menemukan orang yang menulis prompt, gunakan log Anda sendiri (lihat [Catat ID pesan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases#log-message-ids)).
+
+### Batasan pembacaan pesan
+
+<Where cloud="claude" label="Claude Platform">
+
+Apakah Anda dapat membaca pesan yang Anda kirim dengan profil pengguna bergantung pada kuncinya:
+
+* **Kunci Admin API Console** tidak dapat membaca pesan seperti itu. Permintaan tersebut mengembalikan error 404. Anthropic menulis [transkrip](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-case-files#transcript) pesan tersebut ke bucket kasus workspace, jika workspace tersebut memilikinya.
+* **Kunci lain** dapat membaca pesan seperti itu di beberapa organisasi (lihat [Dapatkan akses](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api#get-access)).
+
+Dengan kunci yang dapat membaca pesan seperti itu, apa yang Anda kirim di header `anthropic-user-profile-id` bergantung pada pesannya:
+
+* **Pesan dengan profil pengguna:** Kirimkan ID profil pengguna. ID yang tidak disertakan atau ID profil pengguna lain akan mengembalikan error 404.
+* **Pesan lainnya:** Jangan sertakan header tersebut. Pembacaan yang mengirimkan ID akan mengembalikan error 404.
+
+</Where>
+
+<Where cloud="aws gcp" label="Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed)">
+
+Batasan berikut berlaku untuk setiap pembacaan:
+
+* **Pesan yang dicantumkan:** Anda hanya dapat membaca pesan jika salah satu Safety Cases Anda mencantumkannya.
+* **Profil pengguna:** Anda tidak dapat membaca pesan yang Anda kirim dengan profil pengguna. Jika workspace memiliki bucket kasus, gunakan [transkrip](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-case-files#transcript) pesan tersebut di bucket itu.
+* **Batas laju:** Organisasi Anda dapat mengirimkan 40 pembacaan pesan per menit. Pembacaan yang melebihi batas tersebut mengembalikan error 429.
+
+Jangan sertakan header `anthropic-user-profile-id` di setiap pembacaan pesan, karena pembacaan yang mengirimkannya akan gagal.
+
+</Where>
 
 ## Menanggapi Safety Case
 
@@ -599,6 +758,32 @@ Kirimkan satu permintaan dalam 7 hari kalender sejak `created_at` Safety Case:
 
   puts review_case.status.type
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::types::beta::compliance::review::cases::{
+          BetaComplianceReviewDetermination, BetaComplianceReviewViolatedPolicyCategory,
+          CaseRespondParams,
+      };
+
+      let admin_key = std::env::var("ANTHROPIC_ADMIN_KEY")?;
+      let client = anthropic::ClientBuilder::from_env()
+          .api_key(admin_key)
+          .build()?;
+
+      let review = client.beta().compliance().review();
+      let params = CaseRespondParams::builder()
+          .case_id("rvc_01Hq3Zt8KpWv5NcR2yLbXs7D")
+          .determination(BetaComplianceReviewDetermination::Violation)
+          .policy_categories([BetaComplianceReviewViolatedPolicyCategory::Cyber])
+          .build();
+      let case = review.cases().respond(params).await?;
+
+      println!("{}", case.status.kind());
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 `determination` wajib diisi, `policy_categories` wajib diisi bersama `violation`, dan `verdicts` bersifat opsional:
@@ -617,3 +802,17 @@ Anthropic menghitung tanggapan pertama, baik yang masuk melalui API maupun sebag
 | ----- | ----- |
 | Tanggapan yang sama lagi | Respons 200. Tidak ada yang berubah, sehingga aman untuk mencoba ulang. |
 | Tanggapan valid lainnya untuk Safety Case yang telah ditutup | Error 400 dengan `error.details.error_code` yang diatur ke `case_closed`. |
+
+## Ketersediaan
+
+API Safety Cases dalam versi beta di semua model.
+
+### Dukungan API
+
+#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+
+* Ketersediaan: Tersedia
+
+| Status | Platform cloud |
+| ----- | ----- |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |

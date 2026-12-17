@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/webhooks
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: e59462cfeb9ecb889b5d0219c9a097192ff93e36e52865a29cd024800d7c0b85
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: c0cc84b8e3466126010e8d29b17c83761c32bca2d7d68580d6228c2568ef2c6d
 ---
 
 ---
@@ -145,7 +145,7 @@ Endpoint webhook terdiri dari:
 
 ## Memverifikasi tanda tangan
 
-Setiap pengiriman membawa header `webhook-id`, `webhook-timestamp`, dan `webhook-signature`. Di setiap SDK kecuali C#, gunakan helper `unwrap()` (csharp, go: `Unwrap()`) untuk memverifikasi tanda tangan dan mem-parsing event dalam satu langkah. Helper ini akan melaporkan error jika tanda tangan tidak valid atau payload berusia lebih dari 5 menit.
+Setiap pengiriman membawa header `webhook-id`, `webhook-timestamp`, dan `webhook-signature`. Di setiap SDK kecuali C#, gunakan helper `unwrap()` (go: `Unwrap()`; rust: `verify()`) untuk memverifikasi tanda tangan dan mem-parsing event dalam satu langkah. Helper ini akan melaporkan error jika tanda tangan tidak valid atau payload berusia lebih dari 5 menit.
 
 Atur `ANTHROPIC_WEBHOOK_SIGNING_KEY` ke secret berawalan `whsec_` yang ditampilkan saat pembuatan endpoint.
 
@@ -342,6 +342,48 @@ Atur `ANTHROPIC_WEBHOOK_SIGNING_KEY` ke secret berawalan `whsec_` yang ditampilk
     status 200
   end
   ```
+
+  ```rust Rust
+  use anthropic::{Client, types::beta::webhooks::BetaWebhookEventData};
+  use axum::{
+      Router,
+      body::Bytes,
+      extract::State,
+      http::{HeaderMap, StatusCode},
+      routing::post,
+  };
+
+  async fn webhook(
+      State(client): State<Client>,
+      headers: HeaderMap,
+      body: Bytes,
+  ) -> (StatusCode, &'static str) {
+      // verify() gagal jika tanda tangan tidak valid atau payload sudah kedaluwarsa
+      let Ok(event) = client.beta().webhooks().verify(body, &headers) else {
+          return (StatusCode::BAD_REQUEST, "invalid signature");
+      };
+
+      if let BetaWebhookEventData::SessionStatusIdled(data) = event.data
+          && let Some(session_id) = data.session_id
+      {
+          println!("session idled: {session_id}");
+      }
+      // tangani jenis event lainnya
+
+      (StatusCode::OK, "")
+  }
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?; // reads ANTHROPIC_WEBHOOK_SIGNING_KEY from env
+      let app = Router::new()
+          .route("/webhook", post(webhook))
+          .with_state(client);
+      let listener = tokio::net::TcpListener::bind("127.0.0.1:8000").await?;
+      axum::serve(listener, app).await?;
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ## Menangani event
@@ -422,6 +464,18 @@ Setiap payload event memiliki struktur yang sama, termasuk jenis event, pengiden
     notify_user(session)
   end
   status 204
+  ```
+
+  ```rust Rust
+  if let BetaWebhookEventData::SessionStatusIdled(data) = event.data
+      && let Some(session_id) = data.session_id
+  {
+      let Ok(session) = client.beta().sessions().retrieve(session_id).await else {
+          return (StatusCode::INTERNAL_SERVER_ERROR, "session lookup failed");
+      };
+      notify_user(&session);
+  }
+  (StatusCode::NO_CONTENT, "")
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/computer-use
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 613a1b27d6ca1e88982a36dcba1024828ae5e683d38d594a6a910f4fc65383af
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 61e471660d4c11f7d1cf79c2a73ee416d66c29b52bf3de7c7144e31a13543905
 ---
 
 ---
@@ -78,7 +78,7 @@ Select `computer-use` and choose **Enable**. If Claude Code asks **Turn on compu
 
 The first time Claude tries to use your computer, you'll see a prompt to grant two macOS permissions:
 
-* **Accessibility**: lets Claude click, type, and scroll
+* **Accessibility**: lets Claude click, type, and scroll. On macOS 27.0 to 27.2, look for **Device Control and Data Access** in System Settings instead.
 * **Screen Recording**: lets Claude see what's on your screen
 
 The prompt includes links to open the relevant System Settings pane. Grant both, then select **Try again** in the prompt. macOS may require you to restart Claude Code after granting Screen Recording.

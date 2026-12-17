@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 40751c77062cd2eca729273dc72f503b496bfa884038a853913225732a2a0108
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 09d25b5893c816376e2640b4304f62227d790f80a9901ef53b468462ee783802
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Nonaktifkan Anthropic Human Review dan periksa catatan akses Anthro
 ---
 
 <Warning>
-  Enterprise Data Controls berada dalam beta di Claude Platform. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Data Controls berada dalam beta di Claude Platform. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan Internal use only, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms), dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 Pemantauan keselamatan otomatis Anthropic memeriksa prompt dan respons Anda, dan tim kecil khusus di Anthropic dapat meninjau temuannya. Hal ini disebut Anthropic Human Review, dan secara default aktif untuk workspace baru yang menggunakan penyimpanan yang dikelola Anthropic.

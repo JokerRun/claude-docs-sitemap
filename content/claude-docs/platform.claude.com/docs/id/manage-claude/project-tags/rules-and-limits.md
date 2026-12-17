@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/project-tags/rules-and-limits
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 0e070c1227749c7d91ebb923bb94eb340f5d1b4fecebcbbd1d81e83df85c4298
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 7a8b29ee737f83dd86025077b5cdba7a64b5fbf003b0f32f3fbb13e4370dc08f
 ---
 
 ---
@@ -82,6 +82,7 @@ Admin API tidak dapat membuat kunci tag atau proyek. Pemilik organisasi juga mel
 * Mengarsipkan atau memulihkan nilai dalam daftar suatu kunci tag
 * Mengalihkan kunci tag antara **Predefined values only** dan **Any value**
 * Menjadikan kunci tag wajib pada proyek yang baru dibuat
+* Mengizinkan kunci tag pada chat dan sesi atau mewajibkannya pada chat dan sesi baru
 
 ## Batas laju
 

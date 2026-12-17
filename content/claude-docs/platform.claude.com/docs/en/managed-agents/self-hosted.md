@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 33eb57efc472292a9cd4670c099afe780a193aa667c5da4e914c87245c3414bf
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: e203d98dc1cd52dcfa37dc322c38c8d34028df9f4cbb6bc4a6c3edc63ac25aae
 ---
 
 ---
@@ -30,7 +30,7 @@ Self-hosted sandboxes move the first part to you. Self-hosted Managed Agents ext
 | [Self-hosted sandboxes](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes) | You | Anthropic | Anthropic |
 | Self-hosted Managed Agents | You | You | Anthropic, or a provider that you choose |
 
-On these pages, the hosted service is the service as Anthropic runs it, and your server is the service as you run it, with its own database. Both have the same API, so the SDK and the `ant` CLI work with your server, and the rest of the Managed Agents documentation applies. [Differences from the hosted service](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences) lists the exceptions.
+On these pages, the hosted service is the service as Anthropic runs it. Your server is the service as you run it, with its own database. Both have the same API, so the SDK and the `ant` CLI work with your server, and the rest of the Managed Agents documentation applies. [Differences from the hosted service](https://platform.claude.com/docs/en/managed-agents/self-hosted/differences) lists the main exceptions.
 
 <Note title="New to Claude Managed Agents?">
   Claude Managed Agents runs Claude as an autonomous agent: you define an agent, start a session, and exchange events with the agent while it works. [Core concepts](https://platform.claude.com/docs/en/managed-agents/overview#core-concepts) explains agents, environments, sessions, and events. You don’t need to use the hosted service first.
@@ -77,6 +77,8 @@ flowchart LR
 </Warning>
 
 The self-hosted sandboxes [Security model](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-security) applies here, with two differences. What that page assigns to Anthropic is your responsibility, including securing the server, hosting memory stores, and detecting unusual usage. That page also suggests a separate workspace and environment for each trust boundary. Here, each trust level needs its own deployment, as [Multitenancy](https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access#multitenancy) explains.
+
+With dynamic workflows, agents write scripts that run in your server’s own process, outside any sandbox. Workflows are on by default, so review [how workflows run on your server](https://platform.claude.com/docs/en/managed-agents/self-hosted/dynamic-workflows#how-it-works).
 
 ## The three credentials
 

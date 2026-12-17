@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/managed-settings
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: eb8bf8a20da1eda17e682b8579dcecaf2cce6d83d5d4349652eee3c2a53d6c6f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 2bf973c65dd0da7695bf589a4c90435497fe8cfadb21eb4b5dd6065b4cc45c05
 ---
 
 ---
@@ -381,7 +381,7 @@ When a managed source sets a top-level key that has a single restrictive value, 
 These cases don't fail closed:
 
 * A `null` removes the key.
-* An invalid `disableAllHooks`, even a quoted Boolean, is dropped with a warning, because enforcing `true` would also unload the hooks your own managed settings deploy.
+* In settings you deploy, an invalid `disableAllHooks`, even a quoted Boolean, is dropped with a warning, because enforcing `true` would also unload your managed hooks. An invalid value from an [embedding host](#let-an-embedding-host-add-policy) can still turn off user, project, and local hooks.
 * For every other Boolean key the rule covers, the string `"true"` or `"false"` reads as that Boolean, with a notice in `/status` asking you to drop the quotes.
 
 Claude Code repairs the `permissions`, `autoMode`, `worktree`, and `attribution` blocks per field instead of dropping them whole:

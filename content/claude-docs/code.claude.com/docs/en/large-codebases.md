@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/large-codebases
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 0363bbbe7a2871664f7e95201776f42ce96ec88f29eac1e81b75a58f5fbe8cb4
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 5277ec4293c0691dc07f760ec8c868ab90386c502152228ba84dc51ed2e98bff
 ---
 
 ---
@@ -310,7 +310,7 @@ However you add a directory, Claude can read and edit files in it. Whether the d
 
 | Added with | Loads CLAUDE.md and rules | Loads skills |
 | :- | :- | :- |
-| `additionalDirectories` setting | Never | Never |
+| `additionalDirectories` setting | No | [When you set it in `.claude/settings.local.json`](https://code.claude.com/docs/en/permissions#load-skills-from-a-listed-directory), in v2.1.349 or later |
 | `--add-dir` flag or `/add-dir` command | Only with the environment variable below | Yes |
 
 To load CLAUDE.md and rules files from a directory added with `--add-dir` or `/add-dir`, set the `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD` environment variable:
@@ -379,8 +379,8 @@ With skills spread across many directories, the list Claude chooses from can gro
 Which skills are in scope depends on where you start Claude:
 
 * **From a subdirectory such as `packages/api/`**: skills from that directory, every parent up to the repository root, and the user and enterprise levels
-* **From the repository root**: root skills, plus skills from every subdirectory Claude touches during the session, which can accumulate into the hundreds
-* **After adding a sibling with [`--add-dir`](#grant-access-across-packages-or-repositories)**: that sibling's skills load too. The `additionalDirectories` setting grants file access only and does not load skills
+* **From the repository root**: root skills, plus skills from subdirectories Claude touches during the session, which can accumulate into the hundreds
+* **After adding a sibling with [`--add-dir`](#grant-access-across-packages-or-repositories)**: that sibling's skills load too
 
 Names always load, but [when there are many, some skills lose their descriptions entirely](https://code.claude.com/docs/en/skills.md#skill-descriptions-are-cut-short), which can strip the keywords Claude uses to decide whether a skill applies. Keep descriptions short and lead with words a request would contain, like "writing or modifying tests in `packages/api/`".
 

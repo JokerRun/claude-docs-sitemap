@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/manage-customers
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 0f583b44f00653c245f397803a3e6aef9603b44ba2e96eef368771d6e7380998
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 961b799cc8ac7702497210f267be91837c5f52e1f409f6acbdf4d174a20653c9
 ---
 
 ---
@@ -330,6 +330,43 @@ From your back end, send a revocation request to `auth.claude.com` with your app
   raise "Revoke failed: #{response.code} #{response.body}" unless response.is_a?(Net::HTTPSuccess)
 
   puts(JSON.parse(response.body).fetch("revoked_connection_ids"))
+  ```
+
+  ```rust Rust
+  // cargo add reqwest --features json
+  use std::{env, time::Duration};
+
+  use anyhow::bail;
+  use serde_json::{Value, json};
+  use tokio::fs;
+
+  // The connection ID that you stored when you linked the customer
+  let connection_id = "ocon_01HV9Z";
+
+  let assertion = fs::read_to_string(env::var("CLIENT_ASSERTION_FILE")?).await?;
+
+  let request = json!({
+      "connection_id": connection_id,
+      "client_id": "clid_01ABcDeFgHiJkLmNoPqRsTuV",
+      "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+      "client_assertion": assertion.trim(),
+  });
+  let http = reqwest::Client::builder()
+      .redirect(reqwest::redirect::Policy::none())
+      .build()?;
+  let response = http
+      .post("https://auth.claude.com/v1/oauth/revoke")
+      .json(&request)
+      .timeout(Duration::from_secs(10))
+      .send()
+      .await?;
+  let status = response.status();
+  if !status.is_success() {
+      bail!("Revoke failed: {status} {}", response.text().await?);
+  }
+
+  let body: Value = response.json().await?;
+  println!("{}", body["revoked_connection_ids"]);
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/call-the-api
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 5b143b455ddda7b1af54e36ecf86f400e9249f7e6478b9b0354fc8375e2a3f33
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 5bb890e92ff9837d7f4e97fe7ef923fa232b1b21ee7bfe22c90a8d606e0f5ebc
 ---
 
 ---
@@ -243,13 +243,35 @@ Contoh berikut membuat sesi dan mengirim pesan pertamanya dalam permintaan yang 
   )
   puts session.id
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::types::beta::sessions::{
+          BetaManagedAgentsSessionInitialEventParams, SessionCreateParams,
+      };
+
+      let client = anthropic::Client::from_env()?;
+
+      let task = "List the files in the working directory.";
+      let event = BetaManagedAgentsSessionInitialEventParams::user_message(task);
+      let params = SessionCreateParams::builder()
+          .agent(std::env::var("AGENT_ID")?)
+          .environment_id(std::env::var("ENVIRONMENT_ID")?)
+          .add_initial_event(event)
+          .build();
+      let session = client.beta().sessions().create(params).await?;
+      println!("{}", session.id);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 Respons berisi ID sesi, yang diawali dengan `sesn_`. Agen langsung mulai bekerja. Alat bawaannya, seperti `bash`, berjalan pada worker yang melayani environment tersebut.
 
 Untuk memantau sesi, buka [konsol di server Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/console) di browser, pilih **Sessions**, lalu pilih sesi tersebut. Sesi yang Anda mulai dengan kunci API server, seperti di halaman ini, hanya terlihat oleh administrator.
 
-Untuk mengikuti sesi di terminal Anda, teruskan ID-nya ke [`ant beta:sessions connect`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/sessions-connect):
+Untuk mengikuti sesi di terminal Anda sebagai gantinya, teruskan ID-nya ke [`ant beta:sessions connect`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/sessions-connect):
 
 ```bash
 ant beta:sessions connect sesn_011CZkZAtmR3yMPDzynEDxu7
@@ -594,6 +616,55 @@ Contoh berikut mengirim pesan dan mencetak balasan agen. Contoh ini membuka alir
     end
   end
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::types::beta::sessions::events::{
+          BetaManagedAgentsAgentMessageContentBlock, BetaManagedAgentsEventParams,
+          BetaManagedAgentsSessionStatusIdleEventStopReason, BetaManagedAgentsStreamSessionEvents,
+          EventSendParams,
+      };
+
+      let client = anthropic::Client::from_env()?;
+      let session_id = std::env::var("SESSION_ID")?;
+
+      let events = client.beta().sessions().events();
+      let mut stream = events.stream(&session_id).await?;
+
+      let task = "Summarize what you did in one sentence.";
+      let params = EventSendParams::builder()
+          .session_id(&session_id)
+          .add_event(BetaManagedAgentsEventParams::user_message(task))
+          .build();
+      events.send(params).await?;
+
+      while let Some(event) = stream.try_next().await? {
+          match event {
+              BetaManagedAgentsStreamSessionEvents::AgentMessage(event) => {
+                  for block in event.content {
+                      if let BetaManagedAgentsAgentMessageContentBlock::Text(block) = block {
+                          print!("{}", block.text);
+                      }
+                  }
+              }
+              BetaManagedAgentsStreamSessionEvents::SessionError(event) => {
+                  let message = event.error.message().unwrap_or("unknown");
+                  println!("\n[Error: {message}]");
+              }
+              BetaManagedAgentsStreamSessionEvents::SessionStatusIdle(event) => {
+                  match event.stop_reason {
+                      BetaManagedAgentsSessionStatusIdleEventStopReason::RequiresAction(_) => {}
+                      _ => break,
+                  }
+              }
+              BetaManagedAgentsStreamSessionEvents::SessionStatusTerminated(_) => break,
+              _ => {}
+          }
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 Selain mencetak teks `agent.message`, loop menangani tiga event:
@@ -611,22 +682,7 @@ Untuk event lain yang dikirim sesi, dan cara menyambung ulang tanpa melewatkan s
 
 ## Memindahkan data masuk dan keluar dari sesi
 
-Data masuk ke sesi dan keluar darinya melalui direktori kerja worker.
-
-Pada stack quickstart, container setiap sesi dimulai dengan direktori `/workspace` yang kosong, kecuali clone dari repositori sesi tersebut. Secara default, sekitar satu menit setelah sebuah giliran berakhir, container berhenti, dan Docker menghapusnya bersama direktori tersebut. Apa pun yang harus disimpan oleh sesi harus dikeluarkan melalui pemanggilan alat, seperti unggahan atau `git push`, sebelum itu terjadi.
-
-Container juga berhenti sekitar satu jam setelah dimulai, bahkan di tengah sebuah giliran. Tidak ada pengaturan yang mengubah hal tersebut. Giliran berlanjut di container baru, biasanya setelah satu atau dua menit, dan klien Anda tidak menerima event apa pun untuk peralihan tersebut. Peralihan ini memiliki dua konsekuensi:
-
-* **Perintah:** Semua yang berjalan di container lama berhenti. Container baru menjalankan ulang panggilan alat yang terputus dari awal, tetapi tidak ada yang memulai ulang perintah yang dibiarkan agen berjalan di latar belakang.
-* **File:** Direktori `/workspace` milik container baru kembali kosong, kecuali clone baru dari repositori sesi tersebut.
-
-Dalam giliran yang panjang, minta agen mengunggah atau melakukan push atas pekerjaannya secara bertahap, dan hindari perintah yang menimbulkan masalah jika dijalankan dua kali.
-
-Di Kubernetes, sebuah sesi mempertahankan satu pod paling lama sekitar satu jam, dan giliran berlanjut dengan cara yang sama. Ada dua hal yang berbeda: pod baru menemukan file sesi di `/workspace`, dan pod tersebut dimulai sekitar 6 menit setelah pod lama berhenti.
-
-Untuk worker yang Anda mulai sendiri, letakkan file input di direktori kerja sebelum Anda mengirim pesan yang membutuhkannya. Baca file output darinya setelahnya.
-
-Jika Anda sendiri yang memulai container untuk setiap sesi, mount direktori yang berisi file input sesi sebagai direktori kerja container. Kumpulkan file output darinya setelah container berhenti. Lihat [Menyiapkan file untuk sesi](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-per-session#stage-files-for-a-session).
+Data masuk ke sesi dan keluar darinya melalui direktori kerja sandbox atau Files API. [File sandbox dan batas waktu](https://platform.claude.com/docs/id/managed-agents/self-hosted/sandbox-files) menjelaskan cara memindahkan file dan berapa lama file tersebut bertahan.
 
 ## Menemukan contoh lainnya di panduan layanan yang di-hosting
 
@@ -636,17 +692,17 @@ Untuk beberapa fitur, server Anda memerlukan pengaturan terlebih dahulu, atau se
 
 | Tugas | Panduan layanan yang di-hosting | Di server Anda |
 | ----- | ----- | ----- |
-| Mengatur model, prompt sistem, dan versi agen | [Definisikan agen Anda](https://platform.claude.com/docs/id/managed-agents/agent-setup) | Beberapa field [bergantung pada penyedia inferensi Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences#differences-that-depend-on-your-inference-provider). |
-| Memilih alat bawaan, atau menambahkan alat kustom | [Alat](https://platform.claude.com/docs/id/managed-agents/tools) | Untuk menggunakan alat web, aktifkan alat tersebut terlebih dahulu, seperti yang dijelaskan di [Alat web memerlukan pengaturan server](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences#web-tools-need-a-server-setting). Alat mana yang tersedia bergantung pada penyedia inferensi Anda. |
-| Menghubungkan server MCP dan menyimpan token-nya | [Konektor MCP](https://platform.claude.com/docs/id/managed-agents/mcp-connector) dan [Autentikasi dengan vault](https://platform.claude.com/docs/id/managed-agents/vaults) | Tambahkan host server MCP ke [allowlist untuk server MCP](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences#mcp-servers-need-an-allowlist-entry). Simpan token sebagai kredensial `static_bearer`. |
-| Memberikan skill kepada agen | [Skill](https://platform.claude.com/docs/id/managed-agents/skills) | Unggah setiap skill sebagai file-file terpisah, karena server Anda menolak arsip zip. [Skill bawaan](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences#features-that-arent-available) dalam contoh panduan tersebut tidak tersedia. |
+| Mengatur model, prompt sistem, dan versi agen | [Definisikan agen Anda](https://platform.claude.com/docs/id/managed-agents/agent-setup) | Beberapa field [bergantung pada penyedia inferensi Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider/feature-support). |
+| Memilih alat bawaan atau menambahkan alat kustom | [Alat](https://platform.claude.com/docs/id/managed-agents/tools) | Untuk mengizinkan agen melakukan pencarian atau pengambilan, [aktifkan alat web](https://platform.claude.com/docs/id/managed-agents/self-hosted/web-tools#turn-on-web-tools) terlebih dahulu. Alat mana yang tersedia bergantung pada penyedia inferensi Anda. |
+| Menghubungkan server MCP dan menyimpan token-nya | [Konektor MCP](https://platform.claude.com/docs/id/managed-agents/mcp-connector) dan [Autentikasi dengan vault](https://platform.claude.com/docs/id/managed-agents/vaults) | Tambahkan host server MCP ke [allowlist untuk server MCP](https://platform.claude.com/docs/id/managed-agents/self-hosted/mcp-servers#allow-an-mcp-server). Untuk [menggunakan kredensial OAuth](https://platform.claude.com/docs/id/managed-agents/self-hosted/mcp-servers#oauth), tambahkan juga host endpoint token. |
+| Memberikan skill kepada agen | [Skill](https://platform.claude.com/docs/id/managed-agents/skills) | Simpan file setiap skill dalam satu folder tingkat atas, seperti pada `my-skill/SKILL.md`. [Skill bawaan](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences#features-that-arent-available) dalam contoh panduan tersebut tidak tersedia, jadi unggah skill kustom sebagai gantinya. |
 | Menyimpan memori antarsesi | [Menggunakan memori agen](https://platform.claude.com/docs/id/managed-agents/memory) | Jika Anda menjalankan worker sendiri, berikan direktori `/mnt/memory` yang dapat ditulisi kepada worker tersebut, seperti di [Penyimpanan memori di sandbox yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-memory). |
-| Menyerahkan pekerjaan ke agen lain | [Orkestrasi multiagen](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration) | Ganti blok `multiagent_20261001` dalam contoh panduan tersebut dengan [blok `coordinator`](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences#features-that-behave-differently). |
-| Bekerja di repositori Git | [Mengakses GitHub](https://platform.claude.com/docs/id/managed-agents/github) | Daftarkan host Git di pengaturan server Anda, seperti yang dijelaskan di [Repositori Git memerlukan entri allowlist](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences#git-repositories-need-an-allowlist-entry). Contoh agen dalam panduan tersebut juga memerlukan `api.githubcopilot.com` di allowlist untuk server MCP. |
-| Meminta grader memeriksa pekerjaan berdasarkan rubrik | [Mendefinisikan hasil](https://platform.claude.com/docs/id/managed-agents/define-outcomes) | Kirim rubrik sebagai teks. Files API tidak tersedia, jadi [kumpulkan file output](https://platform.claude.com/docs/id/managed-agents/self-hosted/call-the-api#move-data-in-and-out-of-a-session) dari direktori kerja. |
+| Menyerahkan pekerjaan ke agen lain | [Orkestrasi multiagen](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration) | Pengaturan server Anda dapat membatasi atau menonaktifkan [alur kerja dinamis](https://platform.claude.com/docs/id/managed-agents/self-hosted/dynamic-workflows). |
+| Bekerja di repositori Git | [Mengakses GitHub](https://platform.claude.com/docs/id/managed-agents/github) | [Izinkan host Git](https://platform.claude.com/docs/id/managed-agents/self-hosted/git-repositories#allow-a-git-host) di pengaturan server Anda. Contoh agen dalam panduan tersebut juga memerlukan `api.githubcopilot.com` di allowlist untuk server MCP. |
+| Meminta grader memeriksa pekerjaan berdasarkan rubrik | [Mendefinisikan outcome](https://platform.claude.com/docs/id/managed-agents/define-outcomes) | Outcome tidak tersedia, dan event `user.define_outcome` mendapatkan error `400`. Jelaskan tugas dalam event `user.message` sebagai gantinya. |
 | Mengikuti sesi dan menjawab panggilan alatnya | [Aliran event sesi](https://platform.claude.com/docs/id/managed-agents/events-and-streaming) | Contoh pertama dalam panduan tersebut menutup aliran pada jeda apa pun, jadi mulailah dari loop di [Mengirim pesan dan membaca balasan](https://platform.claude.com/docs/id/managed-agents/self-hosted/call-the-api#send-a-message-and-read-the-reply) sebagai gantinya. |
 
-[Perbedaan dari layanan yang di-hosting](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences) berisi daftar lengkapnya. Periksa daftar tersebut sebelum Anda memindahkan aplikasi yang sudah ada.
+[Perbedaan dari layanan yang di-hosting](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences) membahas lebih banyak fitur. Periksa daftar tersebut sebelum Anda memindahkan aplikasi yang sudah ada.
 
 ## Menjalankan worker Anda sendiri
 

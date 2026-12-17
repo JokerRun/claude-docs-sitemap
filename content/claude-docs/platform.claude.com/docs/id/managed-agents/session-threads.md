@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/session-threads
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 552723d34d98094ae1eba2095f46f18ca4db6f770c2d4289df6124c539c92d13
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 2856b121ec29b1f23903627179c8a4f0c582790a93c90a7dd8293d9a2db43330
 ---
 
 ---
@@ -134,9 +134,22 @@ Cantumkan semua thread yang terkait dengan sebuah sesi sebagai berikut:
     puts "[#{label}] #{thread.status}"
   end
   ```
+
+  ```rust Rust
+  let mut threads = client
+      .beta()
+      .sessions()
+      .threads()
+      .list(&session.id)
+      .auto_pager();
+  while let Some(thread) = threads.try_next().await? {
+      let label = thread.agent.name().unwrap_or(thread.agent.kind());
+      println!("[{label}] {}", thread.status);
+  }
+  ```
 </CodeGroup>
 
-Daftar lengkap mencakup thread utama. `parent_thread_id` (java: `parentThreadId`; php: `parentThreadID`; csharp, go: `ParentThreadID`) bernilai `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) untuk thread utama. Setiap thread lainnya adalah thread anak. `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) bernilai `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) kecuali pada [thread milik sebuah eksekusi](https://platform.claude.com/docs/id/managed-agents/workflow-runs#a-runs-threads).
+Daftar lengkap mencakup thread utama. `parent_thread_id` (java: `parentThreadId`; php: `parentThreadID`; csharp, go: `ParentThreadID`) bernilai `null` (python, rust: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) untuk thread utama. Setiap thread lainnya adalah thread anak. `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) bernilai `null` (python, rust: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) kecuali pada [thread milik sebuah eksekusi](https://platform.claude.com/docs/id/managed-agents/workflow-runs#a-runs-threads).
 
 Untuk mencantumkan hanya thread yang memiliki status tertentu, tambahkan `statuses[]` ke permintaan, dan ulangi untuk memberikan lebih dari satu status, seperti pada `?statuses[]=running&statuses[]=idle`. Hilangkan parameter ini untuk mengembalikan thread dengan semua status.
 
@@ -221,6 +234,16 @@ Kirim `user.interrupt` dengan `session_thread_id` (java: `sessionThreadId`; php:
     events: [{type: "user.interrupt", session_thread_id: thread.id}]
   )
   ```
+
+  ```rust Rust
+  let interrupt =
+      BetaManagedAgentsUserInterruptEventParams::new().session_thread_id(&thread.id);
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .add_event(interrupt)
+      .build();
+  client.beta().sessions().events().send(params).await?;
+  ```
 </CodeGroup>
 
 Terhadap thread subagen yang terblokir pada `requires_action`, interupsi menutup setiap panggilan alat yang tertunda dengan hasil alat berupa error (“Tool execution was interrupted before completion. Please retry.”) dan langsung memancarkan ulang `session.thread_status_idle` dengan `stop_reason: end_turn`; model tidak di-sampling. Terhadap thread anak yang idle dengan `end_turn` atau `budget_reached`, interupsi tidak berpengaruh apa pun. Interupsi yang menyebut thread yang telah dihentikan mengembalikan error 400. Thread anak yang diinterupsi tidak mengirimkan kepada agen thread utama laporan yang biasanya dikirimkannya saat sebuah giliran berakhir. Selama agen tersebut menunggu thread anak, agen tidak memulai giliran lain hingga ada hal lain yang mencapainya, seperti `user.message` atau laporan dari thread lain.
@@ -287,6 +310,15 @@ Secara opsional, arsipkan thread sesi ketika thread tersebut telah menyelesaikan
   ```ruby Ruby
   archived = client.beta.sessions.threads.archive(thread.id, session_id: session.id)
   puts "#{archived.status} #{archived.archived_at}"
+  ```
+
+  ```rust Rust
+  let params = ThreadArchiveParams::builder()
+      .session_id(&session.id)
+      .thread_id(&thread.id)
+      .build();
+  let archived = client.beta().sessions().threads().archive(params).await?;
+  println!("{} {:?}", archived.status, archived.archived_at);
   ```
 </CodeGroup>
 
@@ -403,6 +435,23 @@ Pengarsipan hanya berhasil jika thread berstatus `idle`. Thread yang menunggu pa
   )
   archived = client.beta.sessions.threads.archive(thread.id, session_id: session.id)
   puts "#{archived.status} #{archived.archived_at}"
+  ```
+
+  ```rust Rust
+  let interrupt =
+      BetaManagedAgentsUserInterruptEventParams::new().session_thread_id(&thread.id);
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .add_event(interrupt)
+      .build();
+  client.beta().sessions().events().send(params).await?;
+
+  let params = ThreadArchiveParams::builder()
+      .session_id(&session.id)
+      .thread_id(&thread.id)
+      .build();
+  let archived = client.beta().sessions().threads().archive(params).await?;
+  println!("{} {:?}", archived.status, archived.archived_at);
   ```
 </CodeGroup>
 
@@ -590,6 +639,33 @@ Aliran sebuah thread tidak memutar ulang event sebelumnya. Tepat setelah `sessio
         end
       end
       ```
+
+      ```rust Rust
+      use anthropic::types::beta::sessions::{
+          events::BetaManagedAgentsAgentMessageContentBlock as Block,
+          threads::BetaManagedAgentsStreamSessionThreadEvents as Event,
+      };
+
+      let events = client.beta().sessions().threads().events();
+      let params = EventStreamParams::builder()
+          .session_id(&session.id)
+          .thread_id(&thread.id)
+          .build();
+      let mut stream = events.stream(params).await?;
+      while let Some(event) = stream.try_next().await? {
+          match event {
+              Event::AgentMessage(event) => {
+                  for block in event.content {
+                      if let Block::Text(block) = block {
+                          print!("{}", block.text);
+                      }
+                  }
+              }
+              Event::SessionThreadStatusIdle(_) => break,
+              _ => {}
+          }
+      }
+      ```
     </CodeGroup>
   </Tab>
 
@@ -677,6 +753,18 @@ Aliran sebuah thread tidak memutar ulang event sebelumnya. Tepat setelah `sessio
       ).auto_paging_each do |event|
         puts "[#{event.type}] #{event.processed_at}"
       end
+      ```
+
+      ```rust Rust
+      let events = client.beta().sessions().threads().events();
+      let params = EventListParams::builder()
+          .session_id(&session.id)
+          .thread_id(&thread.id)
+          .build();
+      let mut history = events.list(params).auto_pager();
+      while let Some(event) = history.try_next().await? {
+          println!("[{}] {:?}", event.kind(), event.processed_at());
+      }
       ```
     </CodeGroup>
   </Tab>
@@ -807,6 +895,19 @@ Contoh berikut ditempatkan di dalam loop event dari [handler konfirmasi alat](ht
       result: "allow"
     }])
   end
+  ```
+
+  ```rust Rust
+  for event_id in stop.event_ids {
+      let allow = BetaManagedAgentsUserToolConfirmationResult::Allow;
+      let confirmation =
+          BetaManagedAgentsEventParams::user_tool_confirmation(event_id, allow);
+      let params = EventSendParams::builder()
+          .session_id(&session.id)
+          .events([confirmation])
+          .build();
+      client.beta().sessions().events().send(params).await?;
+  }
   ```
 </CodeGroup>
 

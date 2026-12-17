@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/cache-diagnostics
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 83ad23b2b13ab111de2a9503335307e0f5005ad064c257084df138803a0b0a89
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: c7bbb291eea075028320cb2f033d5f4905c43d6ae1cfbc70b571e1ec4290d5e3
 ---
 
 ---
@@ -426,6 +426,45 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
     puts "cache_miss_reason: #{type}"
   end
   ```
+
+  ```rust Rust
+  use anthropic::{
+      Nullable,
+      types::{
+          beta::messages::{
+              BetaCacheControl, BetaDiagnosticsParam, BetaMessageParam, MessageCreateParams,
+          },
+          messages::Model,
+      },
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let system = "You are an AI assistant analyzing a large document. <document>...</document>";
+
+  // Giliran 1: ikut serta dengan previous_message_id bernilai null
+  let question = BetaMessageParam::user("Summarize section 1.");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .cache_control(BetaCacheControl::ephemeral())
+      .system(system)
+      .diagnostics(BetaDiagnosticsParam::new().previous_message_id(Nullable::Null));
+  let first = client.beta().messages().create(&params).await?;
+
+  // Giliran 2: rujuk id respons sebelumnya
+  let params = params
+      .diagnostics(BetaDiagnosticsParam::new().previous_message_id(&first.id))
+      .add_message(first)
+      .add_message(BetaMessageParam::user("Now summarize section 2."));
+  let second = client.beta().messages().create(params).await?;
+
+  match second.diagnostics {
+      None => println!("No divergence detected."),
+      Some(diagnostics) => match diagnostics.cache_miss_reason {
+          None => println!("Comparison still pending."),
+          Some(reason) => println!("cache_miss_reason: {}", reason.kind()),
+      },
+  }
+  ```
 </CodeGroup>
 
 ## Streaming
@@ -727,6 +766,32 @@ Dalam respons streaming, `diagnostics` muncul pada event `message_start`.
     puts "cache_miss_reason: #{type}"
   end
   ```
+
+  ```rust Rust
+  // Giliran 2: streaming, merujuk ke id respons sebelumnya
+  let params = params
+      .diagnostics(BetaDiagnosticsParam::new().previous_message_id(&first.id))
+      .add_message(first)
+      .add_message(BetaMessageParam::user("Now summarize section 2."));
+  let call = client.beta().messages().create_stream(params);
+  let mut stream = call.accumulate().await?;
+  while let Some(event) = stream.try_next().await? {
+      if let Some(text) = event.text_delta() {
+          print!("{text}");
+          stdout().flush()?;
+      }
+  }
+  println!();
+  let second = stream.final_message().await?;
+
+  match second.diagnostics {
+      None => println!("No divergence detected."),
+      Some(diagnostics) => match diagnostics.cache_miss_reason {
+          None => println!("Comparison still pending."),
+          Some(reason) => println!("cache_miss_reason: {}", reason.kind()),
+      },
+  }
+  ```
 </CodeGroup>
 
 Event `message_start` membawa field `diagnostics` lengkap; lihat [Format respons](https://platform.claude.com/docs/id/build-with-claude/cache-diagnostics#response-format) untuk nilai-nilai yang mungkin.
@@ -998,6 +1063,44 @@ Dalam percakapan multi-giliran, bawa `id` respons terbaru ke depan sebagai `prev
     messages << {role: "assistant", content: response.content}
     prev_id = response.id
   end
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Nullable,
+      types::{
+          beta::messages::{
+              BetaCacheControl, BetaDiagnosticsParam, BetaMessageParam, MessageCreateParams,
+          },
+          messages::Model,
+      },
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let system = "You are an AI assistant analyzing a large document. <document>...</document>";
+  let questions = ["Summarize section 1.", "Now section 2.", "Now section 3."];
+
+  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [], 1024)
+      .cache_control(BetaCacheControl::ephemeral())
+      .system(system);
+  let mut previous_id = Nullable::Null;
+
+  for (turn, question) in (1..).zip(questions) {
+      params = params
+          .add_message(BetaMessageParam::user(question))
+          .diagnostics(BetaDiagnosticsParam::new().previous_message_id(previous_id));
+      let response = client.beta().messages().create(&params).await?;
+
+      if let Some(diagnostics) = &response.diagnostics
+          && let Some(reason) = &diagnostics.cache_miss_reason
+      {
+          println!("Turn {turn} cache_miss_reason: {}", reason.kind());
+      }
+
+      previous_id = Nullable::Some(response.id.clone());
+      params = params.add_message(response);
+  }
   ```
 </CodeGroup>
 

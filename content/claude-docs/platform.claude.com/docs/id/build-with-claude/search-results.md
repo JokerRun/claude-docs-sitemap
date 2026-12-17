@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/search-results
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: d59de5c1cf093a0136237d285a029eba220a9403a98ed631956f2e0a414ecbcc
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 069255404e986bde9df548b06ed5932761caf437f7d6b86b5660516cf361ee7a
 ---
 
 ---
@@ -819,6 +819,67 @@ Mengembalikan hasil pencarian dari alat kustom Anda memungkinkan Anda membangun 
     puts final_response
   end
   ```
+
+  ```rust Rust
+  // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
+  let client = anthropic::Client::from_env()?;
+
+  // Definisikan alat pencarian basis pengetahuan
+  #[derive(Deserialize, JsonSchema)]
+  struct SearchKnowledgeBase {
+      /// The search query
+      query: String,
+  }
+
+  let knowledge_base_tool = Tool::for_type::<SearchKnowledgeBase>("search_knowledge_base")
+      .description("Search the company knowledge base for information");
+
+  // Fungsi untuk menangani pemanggilan alat
+  fn search_knowledge_base(query: &str) -> Vec<SearchResultBlockParam> {
+      // Logika pencarian Anda di sini
+      // Mengembalikan hasil pencarian dalam format yang benar
+      let text = "To configure the product, navigate to Settings > Configuration. The default \
+          timeout is 30 seconds, but can be adjusted between 10-120 seconds based on your \
+          needs.";
+      let product_guide = SearchResultBlockParam::builder()
+          .source("https://docs.company.com/product-guide")
+          .title("Product Configuration Guide")
+          .content([text])
+          .citations(CitationsConfigParam::new().enabled(true))
+          .build();
+
+      let text = "If you encounter timeout errors, first check the configuration settings. \
+          Common causes include network latency and incorrect timeout values.";
+      let troubleshooting = SearchResultBlockParam::builder()
+          .source("https://docs.company.com/troubleshooting")
+          .title("Troubleshooting Guide")
+          .content([text])
+          .citations(CitationsConfigParam::new().enabled(true))
+          .build();
+
+      vec![product_guide, troubleshooting]
+  }
+
+  // Buat pesan dengan alat tersebut
+  let question = MessageParam::user("How do I configure the timeout settings?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5, [question.clone()], 1024)
+      .add_tool(knowledge_base_tool)
+      .tool_choice(ToolChoiceTool::new("search_knowledge_base").disable_parallel_tool_use(true));
+  let response = client.messages().create(params).await?;
+
+  // Saat Claude memanggil alat, berikan hasil pencariannya.
+  let tool_use = response.tool_uses().next();
+  if let Some(call) = tool_use {
+      let input = call.parse_input::<SearchKnowledgeBase>()?;
+      let tool_result = call.result(search_knowledge_base(&input.query));
+
+      // Kirim kembali giliran Claude, lalu hasil alatnya
+      let messages = [question, response.into(), MessageParam::user([tool_result])];
+      let params = MessageCreateParams::new(Model::ClaudeOpus5, messages, 1024);
+      let final_response = client.messages().create(params).await?;
+      println!("{final_response:#?}");
+  }
+  ```
 </CodeGroup>
 
 ## Metode 2: Hasil pencarian sebagai konten tingkat atas
@@ -1233,6 +1294,41 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
 
   puts message
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let text = "All API requests must include an API key in the Authorization header. Keys can \
+      be generated from the dashboard. Rate limits: 1000 requests per hour for standard tier, \
+      10000 for premium.";
+  let api_reference = SearchResultBlockParam::builder()
+      .source("https://docs.company.com/api-reference")
+      .title("API Reference - Authentication")
+      .content([text])
+      .citations(CitationsConfigParam::new().enabled(true))
+      .build();
+
+  let text = "To get started: 1) Sign up for an account, 2) Generate an API key from the \
+      dashboard, 3) Install our SDK, 4) Initialize the client with your API key.";
+  let quickstart = SearchResultBlockParam::builder()
+      .source("https://docs.company.com/quickstart")
+      .title("Getting Started Guide")
+      .content([text])
+      .citations(CitationsConfigParam::new().enabled(true))
+      .build();
+
+  // Berikan hasil pencarian langsung di dalam pesan pengguna
+  let prompt = "Based on these search results, how do I authenticate API requests and what are \
+      the rate limits?";
+  let question = MessageParam::user([
+      api_reference.into(),
+      quickstart.into(),
+      ContentBlockParam::text(prompt),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 ## Respons Claude dengan sitasi
@@ -1597,7 +1693,7 @@ Contoh berikut memutar ulang percakapan lengkap. Pesan pengguna pertama membawa 
   };
 
   // Putar ulang percakapan yang menyediakan hasil pencarian dengan dua cara: pesan
-  // pengguna pertama membawa hasil yang sudah diambil, dan hasil alat mengembalikan yang lain
+  // pengguna pertama membawa hasil yang sudah diambil sebelumnya, dan hasil alat mengembalikan yang lain
   const response = await client.messages.create({
     model: "claude-opus-5-5",
     max_tokens: 1024,
@@ -1669,7 +1765,7 @@ Contoh berikut memutar ulang percakapan lengkap. Pesan pengguna pertama membawa 
   AnthropicClient client = new();
 
   // Putar ulang percakapan yang menyediakan hasil pencarian dengan dua cara: pesan
-  // pengguna pertama membawa hasil yang sudah diambil, dan hasil alat mengembalikan yang lain
+  // pengguna pertama membawa hasil yang telah diambil sebelumnya, dan hasil alat mengembalikan hasil lain
   var response = await client.Messages.Create(new()
   {
       Model = Model.ClaudeOpus5_5,
@@ -1765,7 +1861,7 @@ Contoh berikut memutar ulang percakapan lengkap. Pesan pengguna pertama membawa 
   }
 
   // Putar ulang percakapan yang menyediakan hasil pencarian dengan dua cara: pesan
-  // pengguna pertama membawa hasil yang sudah diambil, dan hasil alat mengembalikan satu lagi
+  // pengguna pertama membawa hasil yang diambil sebelumnya, dan hasil alat mengembalikan satu lagi
   response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
   	Model:     anthropic.ModelClaudeOpus5_5,
   	MaxTokens: 1024,
@@ -1840,7 +1936,7 @@ Contoh berikut memutar ulang percakapan lengkap. Pesan pengguna pertama membawa 
           .build();
 
       // Putar ulang percakapan yang menyediakan hasil pencarian dengan dua cara: pesan
-      // pengguna pertama membawa hasil yang sudah diambil, dan hasil alat mengembalikan hasil lain
+      // pengguna pertama membawa hasil yang sudah diambil sebelumnya, dan hasil alat mengembalikan hasil lain
       MessageCreateParams params = MessageCreateParams.builder()
           .model(Model.CLAUDE_OPUS_5_5)
           .maxTokens(1024L)
@@ -1910,7 +2006,7 @@ Contoh berikut memutar ulang percakapan lengkap. Pesan pengguna pertama membawa 
   ];
 
   // Putar ulang percakapan yang menyediakan hasil pencarian dengan dua cara: pesan
-  // pengguna pertama membawa hasil yang sudah diambil, dan hasil alat mengembalikan hasil lain
+  // pengguna pertama membawa hasil yang sudah diambil sebelumnya, dan hasil alat mengembalikan hasil lain
   $response = $client->messages->create(
       maxTokens: 1024,
       tools: [$knowledgeBaseTool],
@@ -2060,6 +2156,64 @@ Contoh berikut memutar ulang percakapan lengkap. Pesan pengguna pertama membawa 
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
+  let client = anthropic::Client::from_env()?;
+
+  #[derive(Serialize, JsonSchema)]
+  struct SearchKnowledgeBase {
+      /// The search query
+      query: String,
+  }
+
+  let knowledge_base_tool = Tool::for_type::<SearchKnowledgeBase>("search_knowledge_base")
+      .description("Search the company knowledge base for information");
+
+  let text = "Acme Dashboard is a monitoring tool for distributed systems. It supports \
+      real-time alerting and custom metric dashboards.";
+  let overview = SearchResultBlockParam::builder()
+      .source("https://docs.company.com/overview")
+      .title("Product Overview")
+      .content([text])
+      .citations(CitationsConfigParam::new().enabled(true))
+      .build();
+
+  let text = "Acme Dashboard is available on the Starter plan at $10 per user per month and \
+      the Enterprise plan with custom pricing.";
+  let pricing = SearchResultBlockParam::builder()
+      .source("https://docs.company.com/pricing")
+      .title("Pricing Plans")
+      .content([text])
+      .citations(CitationsConfigParam::new().enabled(true))
+      .build();
+
+  let input = SearchKnowledgeBase {
+      query: "Acme Dashboard pricing plans".into(),
+  };
+  let tool_use_id = "toolu_01A09q90qw90lq917835lq9";
+  let tool_use = ToolUseBlockParam::builder()
+      .id(tool_use_id)
+      .name("search_knowledge_base")
+      .input(serde_json::to_value(input)?)
+      .build();
+
+  // Putar ulang percakapan yang menyediakan hasil pencarian dengan dua cara: pesan
+  // pengguna pertama membawa hasil yang sudah diambil, dan hasil alat mengembalikan yang lain
+  let question = "What does Acme Dashboard do, and what plans is it available on?";
+  let messages = [
+      MessageParam::user([overview.into(), ContentBlockParam::text(question)]),
+      MessageParam::assistant([
+          ContentBlockParam::text("Let me check the pricing information."),
+          tool_use.into(),
+      ]),
+      MessageParam::user([ContentBlockParam::tool_result(tool_use_id, [pricing])]),
+  ];
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
+      .add_tool(knowledge_base_tool);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 

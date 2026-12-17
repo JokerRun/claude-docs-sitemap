@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/github
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: ae6376e2ffac4bef5550147e2364d6667affde7a88079ea74ce5c66d591fc229
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 82896f6c16cc8d77defb9f93673d055d5d65a0a5d2a72a14fb75b2c4ed2a085d
 ---
 
 ---
@@ -317,6 +317,26 @@ Pertama, buat agen yang mendeklarasikan server GitHub MCP. Definisi agen menyimp
   )
   ```
 
+  ```rust Rust
+  let server = BetaManagedAgentsUrlMcpServerParams::builder()
+      .name("github")
+      .url("https://api.githubcopilot.com/mcp/")
+      .build();
+  let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+      .add_config(BetaManagedAgentsWebSearchToolConfigParams::new().enabled(false))
+      .add_config(BetaManagedAgentsWebFetchToolConfigParams::new().enabled(false));
+
+  let params = AgentCreateParams::builder()
+      .name("Code Reviewer")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .system("You are a code review assistant with access to GitHub.")
+      .add_mcp_server(server)
+      .add_tool(toolset)
+      .add_tool(BetaManagedAgentsMcpToolsetParams::new("github"))
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_agent" "code_reviewer" {
     name  = "Code Reviewer"
@@ -487,6 +507,18 @@ Kemudian buat sesi yang memasang repositori GitHub. Dengan [lingkungan](https://
       }
     ]
   )
+  ```
+
+  ```rust Rust
+  let repo = BetaManagedAgentsGitHubRepositoryResourceParams::new("https://github.com/org/repo")
+      .mount_path("/workspace/repo")
+      .authorization_token("ghp_your_github_token");
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .add_resource(repo)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
   ```
 </CodeGroup>
 
@@ -684,11 +716,22 @@ Pasang beberapa repositori dengan menambahkan entri ke array `resources` (csharp
     }
   ]
   ```
+
+  ```rust Rust
+  let resources = [
+      BetaManagedAgentsGitHubRepositoryResourceParams::new("https://github.com/org/frontend")
+          .mount_path("/workspace/frontend")
+          .authorization_token("ghp_your_github_token"),
+      BetaManagedAgentsGitHubRepositoryResourceParams::new("https://github.com/org/backend")
+          .mount_path("/workspace/backend")
+          .authorization_token("ghp_your_github_token"),
+  ];
+  ```
 </CodeGroup>
 
 ## Mengelola repositori pada sesi yang sedang berjalan
 
-Setelah sesi dibuat, Anda dapat menampilkan daftar sumber daya repositorinya dan merotasi token otorisasinya. Setiap sumber daya memiliki `id` (csharp, go: `ID`) yang dikembalikan saat pembuatan sesi (atau melalui `GET /v1/sessions/{session_id}/resources` (python, typescript, ruby: `client.beta.sessions.resources.list()`; go, csharp: `client.Beta.Sessions.Resources.List()`; java: `client.beta().sessions().resources().list()`; php: `$client->beta->sessions->resources->list()`; cli: `ant beta:sessions:resources list`)) yang Anda gunakan untuk pembaruan. Repositori terpasang selama masa hidup sesi; untuk mengubah repositori mana yang dipasang, buat sesi baru.
+Setelah Anda membuat sesi, Anda dapat menampilkan daftar sumber daya repositorinya dan merotasi token otorisasinya. Setiap sumber daya memiliki `id` (csharp, go: `ID`) yang dikembalikan saat pembuatan sesi (atau melalui `GET /v1/sessions/{session_id}/resources` (python, typescript, ruby: `client.beta.sessions.resources.list()`; go, csharp: `client.Beta.Sessions.Resources.List()`; java, rust: `client.beta().sessions().resources().list()`; php: `$client->beta->sessions->resources->list()`; cli: `ant beta:sessions:resources list`)) yang Anda gunakan untuk pembaruan. Repositori terpasang selama masa hidup sesi; untuk mengubah repositori mana yang dipasang, buat sesi baru.
 
 <CodeGroup>
   ```bash cURL
@@ -824,6 +867,23 @@ Setelah sesi dibuat, Anda dapat menampilkan daftar sumber daya repositorinya dan
     session_id: session.id,
     authorization_token: "ghp_your_new_github_token"
   )
+  ```
+
+  ```rust Rust
+  let resources = client.beta().sessions().resources();
+
+  // Tampilkan daftar sumber daya pada sesi
+  let listed = resources.list(&session.id).await?;
+  let repo_resource_id = listed.data[0].id().context("the resource has no ID")?;
+  println!("{repo_resource_id}"); // "sesrsc_01ABC..."
+
+  // Rotasi token otorisasi
+  let params = ResourceUpdateParams::builder()
+      .session_id(&session.id)
+      .resource_id(repo_resource_id)
+      .authorization_token("ghp_your_new_github_token")
+      .build();
+  resources.update(params).await?;
   ```
 </CodeGroup>
 
@@ -978,6 +1038,15 @@ Dengan server GitHub MCP, agen dapat membuat branch, melakukan commit perubahan,
       }
     ]
   )
+  ```
+
+  ```rust Rust
+  let task = "Fix the type error in src/utils.ts, commit it to a new branch, and push it.";
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .add_event(BetaManagedAgentsEventParams::user_message(task))
+      .build();
+  client.beta().sessions().events().send(params).await?;
   ```
 </CodeGroup>
 

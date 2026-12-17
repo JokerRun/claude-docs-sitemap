@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-google-cloud-agent-platform
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 52615a7f3126aa2ceec3bf0778f10681421d03f33e312ce7f9ad586da54c91c8
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: ade70c6455cf0ef06d1259cf482d34e3d9fbc9a5e1eeb8f2b81a7c20590c749b
 ---
 
 ---
@@ -13,7 +13,9 @@ description: Dapatkan akses ke Enterprise Frontier Safeguards di Google Cloud's 
 
 Dengan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (EFS), bucket Cloud Storage di proyek Google Cloud Anda menyimpan salinan terenkripsi dari prompt dan respons yang dicakup oleh EFS. EFS masih dalam tahap beta. Untuk model yang didukung dan langkah-langkah pendaftaran, lihat [dokumentasi EFS dari Google](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/enterprise-frontier-safeguards).
 
-Access Transparency tidak mencakup permintaan Agent Platform Anda.
+Access Transparency tidak mencakup permintaan Anda ke Claude Models on Google Cloud (Google managed).
+
+Jangan gunakan EFS untuk lalu lintas yang mencakup “protected health information” (informasi kesehatan yang dilindungi), atau PHI, meskipun Anda memiliki “Business Associate Agreement” (Perjanjian Rekanan Bisnis), atau BAA, dengan penyedia cloud Anda.
 
 Untuk menyiapkan EFS, hubungi tim akun Anthropic Anda untuk mendapatkan akses dan panduan penyiapan. Beri tahu mereka terlebih dahulu jika “data retention” (retensi data) atau “data sharing” (berbagi data) aktif untuk model Claude mana pun di proyek Anda. EFS hanya mencakup endpoint dan model yang tercantum dalam panduan penyiapan, dan tidak mencakup “batch prediction” (prediksi batch).
 

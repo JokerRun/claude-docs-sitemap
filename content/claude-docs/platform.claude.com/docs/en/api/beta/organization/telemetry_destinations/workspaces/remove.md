@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/workspaces/remove
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 44b6143fac09fe306d62e0c0dbf07de2e0fca390fb595d689e071341de00b68e
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: f778c8f0dd05ae254048f748f9cc60cea11157d2a8b3635dcfb020fdd69c8ce1
 ---
 
 ---
@@ -42,7 +42,7 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 
 - `"anthropic-beta": optional array of AnthropicBeta`
 
-  This endpoint is in beta: requests must send `telemetry-destinations-2026-08-11` in this header.
+  Optional header to specify the beta version(s) you want to use.
 
   - `string`
 
@@ -216,7 +216,6 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
 curl https://api.anthropic.com/v1/organizations/telemetry_destinations/$DESTINATION_ID/workspaces/$WORKSPACE_ID \
     -X DELETE \
     -H 'anthropic-version: 2026-10-21' \
-    -H 'anthropic-beta: telemetry-destinations-2026-08-11' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"
 ```
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/analytics
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 6df631d7b011adb3ddc1ff4a8e323e02331552052a6bae3639412315a0613939
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 9ff4bdcb40dca2624cbcb5d7adb34f19a2bbacf392b4ad1c8e4b1db3c39e60ff
 ---
 
 ---
@@ -186,7 +186,7 @@ On the Enterprise plan, the [Claude Enterprise Analytics API](https://platform.c
 
 ## Access analytics for API customers
 
-API customers using the Claude Console can access analytics at [platform.claude.com/claude-code](https://platform.claude.com/claude-code). You need the UsageView permission to access the dashboard. The Developer, Billing, Admin, Owner, and Primary Owner roles have this permission. To pull daily per-user metrics programmatically, use the [Claude Code Analytics API](https://platform.claude.com/docs/en/build-with-claude/claude-code-analytics-api) with an Admin API key.
+API customers using the Claude Console can access analytics at [platform.claude.com/claude-code](https://platform.claude.com/claude-code). The Developer, Billing, Admin, Owner, and Primary Owner roles can open the dashboard. To pull daily per-user metrics programmatically, use the [Claude Code Analytics API](https://platform.claude.com/docs/en/build-with-claude/claude-code-analytics-api) with an Admin API key.
 
 > [!NOTE]
 >

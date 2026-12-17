@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: df3970245cd6d7164286792dd9b049f93670039fe794225f1fa4d3ac0e50bbba
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: d62058f54cebf1392a560f6b63a6bdbb9735e28b33e280f03ff1df138a1b7523
 ---
 
 ---
@@ -64,7 +64,7 @@ Aturan berikut berlaku untuk kunci dan nilai dalam permintaan dan dalam baris:
 
 ## Batasan pengelompokan berdasarkan proyek atau tag proyek
 
-Batasan ini berlaku untuk permintaan yang mengelompokkan berdasarkan proyek, berdasarkan tag proyek, atau keduanya. Batasan ini tidak berlaku untuk permintaan yang hanya memfilter berdasarkan proyek atau tag proyek.
+Batasan ini berlaku untuk permintaan yang mengelompokkan berdasarkan proyek, berdasarkan tag proyek, atau keduanya. Batasan ini tidak berlaku untuk permintaan yang hanya memfilter berdasarkan proyek atau tag proyek. Untuk laporan yang menyertakan tag chat dan sesi, lihat [Batasan pengelompokan berdasarkan `tags.claude_apps`](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits#limits-on-grouping-by-claude-apps).
 
 Batasan bergantung pada apakah permintaan juga mengelompokkan berdasarkan dimensi lain, seperti `model`. Setiap dimensi dihitung sebagai dimensi lain kecuali `claude_project_id`, tag proyek, `cost_type`, dan `token_type`.
 
@@ -114,3 +114,18 @@ Dalam laporan berdasarkan tag proyek, upgrade memiliki efek berikut:
 
 * **Jika upgrade menyalin tag proyek klasik:** Penggunaan kedua ID berada di bawah nilai tag yang sama hingga tag berubah pada salah satunya.
 * **Jika tidak:** Penggunaan di bawah ID `chan_` dari sebelum tag ditetapkan pada ID tersebut tidak memiliki nilai tag.
+
+## Tag chat dan sesi
+
+Untuk [menyertakan tag chat dan sesi](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags), gunakan `claude_apps` sebagai pengganti `claude_project` saat Anda [mengelompokkan atau memfilter berdasarkan tag](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits#group-and-filter-parameters). Misalnya, filter dalam URL adalah `tags[claude_apps][cost_code][]=CC-4410`. Dengan SDK atau CLI `ant`, filter `tags` (cli: `--tags`; csharp, go: `Tags`) menempatkan setiap kunci beserta nilainya di bawah `claude_apps` (java, php: `claudeApps`; csharp, go: `ClaudeApps`).
+
+Aturan untuk [log permintaan](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits#project-tag-filters-in-request-logs), [kunci dan nilai](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits#project-tag-keys-and-values), dan [kunci organisasi induk](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits#if-you-use-a-parent-organizations-key) juga berlaku untuk tag ini.
+
+Anggota dapat menambahkan tag ke chat dan sesi jika `allow_on_chats_and_sessions` (java, php: `allowOnChatsAndSessions`; csharp, go: `AllowOnChatsAndSessions`) miliknya bernilai `true` dalam [Daftar Kunci Tag Proyek](https://platform.claude.com/docs/id/api/beta/organization/apps/project_tag_keys/list). Permintaan tersebut memerlukan kunci Admin API Enterprise dengan cakupan `read:project_tags`.
+
+### Batasan pengelompokan berdasarkan `tags.claude_apps`
+
+`tags.claude_apps[<key>]` memiliki [batasan pengelompokan berdasarkan tag proyek](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits#limits-on-grouping), dengan perbedaan berikut:
+
+* **Dengan `claude_project_id`:** `time_bucket_width` (java, php: `timeBucketWidth`; csharp, go: `TimeBucketWidth`) harus `1d` atau tidak ditetapkan.
+* **Dengan tag lain apa pun, termasuk tag proyek:** Batasan untuk pengelompokan dengan dimensi lain berlaku, sehingga rentang terpanjang adalah 3 hari. Kedua jenis tag dihitung dalam batas lima tag, dan keduanya tidak dihitung dalam batas lima dimensi.

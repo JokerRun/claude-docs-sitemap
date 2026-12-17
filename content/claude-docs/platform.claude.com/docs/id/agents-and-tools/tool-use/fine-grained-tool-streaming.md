@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/fine-grained-tool-streaming
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 389e54841708d8ee3fb25c39fdda0aa126fcfdeb770eb851c19877d357ad4b47
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: a05b28bccbd024a2f3a730785294fcb3e90318bf770d22ded4bffbc7705b5a04
 ---
 
 ---
@@ -500,6 +500,43 @@ Contoh berikut mengaktifkan streaming fine-grained untuk alat `make_file` dan me
     puts "Complete tool input: #{block.input}" if block.type == :tool_use
   end
   ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct MakeFile {
+      /// The filename to write text to
+      filename: String,
+      /// An array of lines of text to write to the file
+      lines_of_text: Vec<String>,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let make_file = Tool::for_type::<MakeFile>("make_file")
+      .description("Write text to a file")
+      .eager_input_streaming(true);
+
+  let question = MessageParam::user("Can you write a long poem and make a file called poem.txt?");
+  let params =
+      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 65536).add_tool(make_file);
+
+  let mut stream = client.messages().create_stream(params).accumulate().await?;
+  while let Some(event) = stream.try_next().await? {
+      if let MessageStreamEvent::ContentBlockDelta(event) = event
+          && let ContentBlockDelta::InputJson(delta) = event.delta
+      {
+          print!("{}", delta.partial_json);
+          std::io::stdout().flush()?;
+      }
+  }
+  let final_message = stream.final_message().await?;
+
+  println!();
+  for call in final_message.tool_uses() {
+      println!("Complete tool input: {}", call.input);
+  }
+  ```
 </CodeGroup>
 
 Setiap fragmen input tiba begitu Claude menulisnya, dan fragmen-fragmen tersebut bergabung menjadi input alat lengkap, sehingga puisi tersebut tiba sepotong demi sepotong:
@@ -517,7 +554,7 @@ Kontrak akumulasinya sama seperti untuk streaming penggunaan alat standar, jadi 
 
 Ketika blok konten `tool_use` di-streaming, event `content_block_start` awal berisi `input: {}` (objek kosong). Ini adalah placeholder. Input sebenarnya tiba sebagai serangkaian event `input_json_delta`, masing-masing membawa fragmen string `partial_json`. Untuk menyusun input lengkap, gabungkan fragmen-fragmen ini dan parse hasilnya ketika blok ditutup.
 
-Jika SDK Anda menyediakan helper akumulator (seperti yang dilakukan tab Python, TypeScript, Go, Java, dan Ruby pada contoh sebelumnya), helper tersebut menangani hal ini untuk Anda. Gunakan pola manual ketika SDK Anda tidak memiliki helper atau ketika Anda menginginkan kontrol penuh atas cara input disusun.
+Jika SDK Anda menyediakan helper akumulator, helper tersebut menangani hal ini untuk Anda. Gunakan pola manual ketika SDK Anda tidak memiliki helper atau ketika Anda menginginkan kontrol penuh atas cara input disusun.
 
 Kontrak akumulasinya:
 
@@ -921,10 +958,59 @@ Ketidakcocokan tipe antara `input: {}` awal (objek) dan `partial_json` (string) 
     end
   end
   ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      city: String,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let get_weather = Tool::for_type::<GetWeather>("get_weather")
+      .description("Get current weather for a city")
+      .eager_input_streaming(true);
+
+  let question = MessageParam::user("Weather in Paris?");
+  let params =
+      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).add_tool(get_weather);
+
+  let mut tool_inputs = HashMap::new(); // index -> accumulated JSON string
+
+  let mut stream = client.messages().create_stream(params).await?;
+  while let Some(event) = stream.try_next().await? {
+      match event {
+          MessageStreamEvent::ContentBlockStart(event) => {
+              if let ContentBlockStartEventContentBlock::ToolUse(_) = event.content_block {
+                  tool_inputs.insert(event.index, String::new());
+              }
+          }
+          MessageStreamEvent::ContentBlockDelta(event) => {
+              if let ContentBlockDelta::InputJson(delta) = event.delta
+                  && let Some(raw_input) = tool_inputs.get_mut(&event.index)
+              {
+                  raw_input.push_str(&delta.partial_json);
+              }
+          }
+          MessageStreamEvent::ContentBlockStop(event) => {
+              if let Some(raw_input) = tool_inputs.get(&event.index) {
+                  match serde_json::from_str::<Value>(raw_input) {
+                      Ok(parsed) => println!("Tool input: {parsed}"),
+                      // String yang terakumulasi tidak dijamin merupakan JSON yang valid.
+                      // Lihat "Handling invalid JSON in tool responses" di halaman ini.
+                      Err(_) => println!("Invalid tool input: {raw_input}"),
+                  }
+              }
+          }
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 <Tip>
-  Bereaksi terhadap fragmen dan menyusunnya adalah dua hal yang terpisah. Contoh pertama bereaksi terhadap setiap fragmen saat tiba dan tetap menyerahkan penyusunan kepada SDK pada tab yang menggunakan helper akumulator. Gunakan pola manual ketika Anda tidak menggunakan helper akumulator atau ketika Anda menginginkan kendali penuh atas penyusunan.
+  Bereaksi terhadap fragmen dan menyusunnya adalah dua hal yang terpisah. Contoh pertama bereaksi terhadap setiap fragmen saat tiba dan, jika menggunakan helper akumulator, menyerahkan penyusunan kepada SDK.
 </Tip>
 
 ## Menangani JSON tidak valid dalam respons alat

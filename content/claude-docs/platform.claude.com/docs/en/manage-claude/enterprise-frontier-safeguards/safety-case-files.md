@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-case-files
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: 72af12f616862753b4da1b531454c2b43f21f88f90196c7384f670789d7a09fd
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 3fd0a4896afbfc715aa23e927c0cfd7c172f3ff70ba8a8f81e3e68e534600275
 ---
 
 ---
@@ -12,7 +12,7 @@ description: The files that Anthropic writes to your Case bucket and the respons
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+  Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 This page describes the Safety Case and Transcript files in your [Case bucket](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#glossary) and the format of each. You select that bucket under **Safety Case and Transcript storage**. To set up that bucket, see [Set up customer-owned storage](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage). To learn how your team reviews and responds to a Safety Case, see [Review Safety Cases](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/flagged-cases).

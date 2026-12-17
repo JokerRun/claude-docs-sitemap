@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: f44ce0ab37bfea46f5cd7082295d18003f9f4e8ef3595b6405e24826537c26a1
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 60301aecab342ef306759087ea21b67f619e9d3b987991b5569a861fd3ec8133
 ---
 
 ---
@@ -142,8 +142,8 @@ Kebijakan ini memblokir penggunaan token jangka panjang, bukan pembuatannya. Unt
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.22.0")
-        implementation("com.anthropic:anthropic-java-bedrock:3.22.0")
+        implementation("com.anthropic:anthropic-java:3.24.0")
+        implementation("com.anthropic:anthropic-java-bedrock:3.24.0")
         ```
       </Tab>
 
@@ -152,12 +152,12 @@ Kebijakan ini memblokir penggunaan token jangka panjang, bukan pembuatannya. Unt
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.22.0</version>
+            <version>3.24.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-bedrock</artifactId>
-            <version>3.22.0</version>
+            <version>3.24.0</version>
         </dependency>
         ```
       </Tab>
@@ -176,13 +176,20 @@ Kebijakan ini memblokir penggunaan token jangka panjang, bukan pembuatannya. Unt
     bundle add aws-sdk-core
     ```
   </Tab>
+
+  <Tab title="Rust">
+    ```bash
+    cargo add anthropic --features bedrock
+    cargo add tokio --features macros,rt-multi-thread
+    ```
+  </Tab>
 </Tabs>
 
 ## Membuat permintaan pertama Anda
 
 Endpoint mengikuti pola `https://bedrock-mantle.{region}.api.aws/anthropic/v1/messages`. Endpoint ini menggunakan streaming SSE standar dan bentuk body permintaan yang sama dengan Claude API.
 
-Teruskan region saat Anda membuat klien, atau atur variabel lingkungan `AWS_REGION`. Jika Anda tidak melakukan keduanya, SDK Python, TypeScript, C#, Go, PHP, dan Ruby mencoba `AWS_DEFAULT_REGION`. SDK Java hanya membaca lingkungan saat Anda memanggil `BedrockMantleBackend.fromEnv()`, yang menggunakan [rantai penyedia AWS Region default](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/region-selection.html). Rantai tersebut juga memeriksa file konfigurasi AWS dan metadata instans EC2 Anda.
+Teruskan region saat Anda membuat klien, atau atur variabel lingkungan `AWS_REGION`. Jika Anda tidak melakukan keduanya, setiap SDK kecuali Java mencoba `AWS_DEFAULT_REGION`. SDK Java hanya membaca lingkungan saat Anda memanggil `BedrockMantleBackend.fromEnv()`, yang menggunakan [rantai penyedia AWS Region default](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/region-selection.html). Rantai tersebut juga memeriksa file konfigurasi AWS dan metadata instans EC2 Anda.
 
 Untuk kredensial, klien menggunakan apa yang Anda teruskan saat membuatnya. Jika tidak, variabel lingkungan `AWS_BEARER_TOKEN_BEDROCK` lebih diprioritaskan daripada rantai kredensial AWS milik klien, yang mencakup variabel lingkungan `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, dan `AWS_SESSION_TOKEN`.
 
@@ -375,10 +382,28 @@ Untuk kredensial, klien menggunakan apa yang Anda teruskan saat membuatnya. Jika
     puts text_block.text if text_block
     ```
   </Tab>
+
+  <Tab title="Rust">
+    ```rust
+    use anthropic::{
+        platforms::bedrock_mantle,
+        types::messages::{MessageCreateParams, MessageParam},
+    };
+
+    let client = bedrock_mantle::ClientBuilder::from_env()
+        .region("us-east-1")
+        .build()?;
+
+    let question = MessageParam::user("Hello, Claude");
+    let params = MessageCreateParams::new("anthropic.claude-opus-5-5", [question], 1024);
+    let message = client.messages().create(params).await?;
+    println!("{}", message.text());
+    ```
+  </Tab>
 </Tabs>
 
 <Tip>
-  Anda juga dapat membuat klien standar dengan `Anthropic` (go: `anthropic.NewClient()`; java: `AnthropicOkHttpClient.builder()`; csharp: `AnthropicClient`; php: `Anthropic\Client`; ruby: `Anthropic::Client`): atur `base_url` (typescript: `baseURL`; go: `option.WithBaseURL()`; java: `.baseUrl()`; csharp: `BaseUrl`; php: `baseUrl`) ke `https://bedrock-mantle.{region}.api.aws/anthropic` dan teruskan bearer token Anda sebagai `api_key` (typescript, php: `apiKey`; go: `option.WithAPIKey()`; java: `.apiKey()`; csharp: `ApiKey`). Jalur ini hanya mendukung autentikasi bearer token. Penandatanganan SigV4 memerlukan `AnthropicBedrockMantle` (csharp: `AnthropicBedrockMantleClient`; go: `bedrock.NewMantleClient()`; java: `BedrockMantleBackend`; php: `MantleClient`; ruby: `Anthropic::BedrockMantleClient`).
+  Dengan SDK, Anda juga dapat membuat klien standar dengan `Anthropic` (go: `anthropic.NewClient()`; java: `AnthropicOkHttpClient.builder()`; csharp: `AnthropicClient`; php: `Anthropic\Client`; ruby: `Anthropic::Client`; rust: `Client::builder()`): atur `base_url` (typescript: `baseURL`; go: `option.WithBaseURL()`; java: `.baseUrl()`; csharp: `BaseUrl`; php: `baseUrl`; rust: `.base_url()`) ke `https://bedrock-mantle.{region}.api.aws/anthropic` dan teruskan bearer token Anda sebagai `api_key` (typescript, php: `apiKey`; go: `option.WithAPIKey()`; java: `.apiKey()`; csharp: `ApiKey`; rust: `.api_key()`). Jalur ini hanya mendukung autentikasi bearer token. Untuk menandatangani dengan SigV4, SDK memerlukan `AnthropicBedrockMantle` (csharp: `AnthropicBedrockMantleClient`; go: `bedrock.NewMantleClient()`; java: `BedrockMantleBackend`; php: `MantleClient`; ruby: `Anthropic::BedrockMantleClient`; rust: `bedrock_mantle::Client`).
 </Tip>
 
 ## Model yang didukung
@@ -429,11 +454,15 @@ Tabel di bawah [Region](https://platform.claude.com/docs/id/build-with-claude/cl
 
 ### Fitur yang tidak didukung
 
+Pada `bedrock-mantle`, fitur-fitur berikut tidak tersedia:
+
 * Sumber input (sumber URL untuk gambar dan dokumen, Files API)
 * Alat sisi server (eksekusi kode, pencarian web, pengambilan web, advisor)
-* Infrastruktur agen (Agent Skills, konektor MCP, pemanggilan alat terprogram)
+* Infrastruktur agen ([Agent Skills](https://platform.claude.com/docs/id/agents-and-tools/agent-skills/overview), [konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector), pemanggilan alat terprogram)
 * Endpoint API (Message Batches, Models, Admin, Compliance, Usage and Cost)
 * Fallback sisi server ([parameter `fallbacks`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback); gunakan [pola fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback) sebagai gantinya)
+
+Daftar ini tidak mencakup Claude Managed Agents, yang memiliki endpoint sendiri. Untuk fitur yang tidak tersedia di sana, lihat [perbedaan untuk Claude Managed Agents di Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock#what-differs-from-the-other-guides).
 
 ## Region
 

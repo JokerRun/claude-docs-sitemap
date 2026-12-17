@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/workflow-runs
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: a4e3e7b640265b65bd5841c0afe637c3e89e11b55077492824f5cacb283c2ed5
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: a7adf36aa1e3cb684f79fbd6f428e00ced7bedf502afbe43ad40e4fd93da227c
 ---
 
 ---
@@ -110,7 +110,7 @@ Tidak ada langkah persetujuan sebelum eksekusi dimulai: agen memulai eksekusi da
 
 Eksekusi dimulai dalam status running atau idle. Mencapai anggaran, misalnya, menjeda eksekusi yang sedang berjalan, sehingga eksekusi menjadi idle. Menaikkan atau menghapus anggaran kemudian membuatnya berjalan lagi, kecuali jika interupsi juga menjedanya. Eksekusi yang sedang berjalan berakhir ketika workflow-nya selesai, agen menghentikannya, eksekusi gagal, masa hidupnya habis, atau sesi diarsipkan. Eksekusi yang idle juga dapat berakhir, misalnya ketika agen menghentikannya atau sesi diarsipkan.
 
-Eksekusi dianggap **terbuka** sejak event `workflow_run.created` hingga event `workflow_run.status_ended`, baik saat berjalan maupun idle. Eksekusi berstatus idle saat dijeda, misalnya pada anggaran sesi. Eksekusi memiliki [batas masa hidup](https://platform.claude.com/docs/id/managed-agents/workflow-runs#limits), yang dapat ditetapkan agen saat memulai eksekusi. Waktu yang dihabiskan eksekusi untuk menunggu klien Anda dihitung dalam masa hidup tersebut. Jeda tidak menghentikan berjalannya masa hidup eksekusi, sehingga eksekusi yang tetap dijeda dapat berakhir dengan `timeout_error`. Event-event berikut melaporkan dimulainya eksekusi, fase-fasenya, dan akhirnya. Jeda pada anggaran juga mengirim satu event. Jeda setelah interupsi mungkin tidak mengirim event apa pun. Setiap event `workflow_run.*` menyertakan `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`), yang bernilai `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) hanya pada `workflow_run.error` ketika tidak ada eksekusi yang dibuat.
+Eksekusi dianggap **terbuka** sejak event `workflow_run.created` hingga event `workflow_run.status_ended`, baik saat berjalan maupun idle. Eksekusi berstatus idle saat dijeda, misalnya pada anggaran sesi. Eksekusi memiliki [batas masa hidup](https://platform.claude.com/docs/id/managed-agents/workflow-runs#limits), yang dapat ditetapkan agen saat memulai eksekusi. Waktu yang dihabiskan eksekusi untuk menunggu klien Anda dihitung dalam masa hidup tersebut. Jeda tidak menghentikan berjalannya masa hidup eksekusi, sehingga eksekusi yang tetap dijeda dapat berakhir dengan `timeout_error`. Event-event berikut melaporkan dimulainya eksekusi, fase-fasenya, dan akhirnya. Jeda pada anggaran juga mengirim satu event. Jeda setelah interupsi mungkin tidak mengirim event apa pun. Setiap event `workflow_run.*` menyertakan `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`), yang bernilai `null` (python, rust: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) hanya pada `workflow_run.error` ketika tidak ada eksekusi yang dibuat.
 
 ## Event eksekusi
 
@@ -118,12 +118,12 @@ Event eksekusi tiba di aliran event sesi, yaitu aliran thread utama, dan mencant
 
 | Event | Kapan tiba | Apa yang harus dilakukan |
 | ----- | ----- | ----- |
-| `workflow_run.created` | Agen memulai eksekusi. Menyertakan `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) (`wrun_…`), `name` (csharp, go: `Name`) dan `description` (csharp, go: `Description`) eksekusi, serta `phases` (csharp, go: `Phases`), fase-fase yang dideklarasikan workflow, masing-masing dengan `id` (csharp, go: `ID`), `name` (csharp, go: `Name`), dan `description` (csharp, go: `Description`). `description` (csharp, go: `Description`) bernilai `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) ketika workflow tidak memberikannya. `phases` (csharp, go: `Phases`) selalu ada dan dapat kosong. `name` (csharp, go: `Name`) dan `description` (csharp, go: `Description`) eksekusi dan fase adalah teks yang ditulis model, sehingga dapat mengulang kata-kata dari permintaan Anda. `name` (csharp, go: `Name`) eksekusi juga dapat berupa nama yang ditetapkan server. | Lacak eksekusi sebagai terbuka. Tampilkan `name` (csharp, go: `Name`)-nya, dan kemajuan terhadap `phases` (csharp, go: `Phases`). |
+| `workflow_run.created` | Agen memulai eksekusi. Menyertakan `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) (`wrun_…`), `name` (csharp, go: `Name`) dan `description` (csharp, go: `Description`) eksekusi, serta `phases` (csharp, go: `Phases`), fase-fase yang dideklarasikan workflow, masing-masing dengan `id` (csharp, go: `ID`), `name` (csharp, go: `Name`), dan `description` (csharp, go: `Description`). `description` (csharp, go: `Description`) bernilai `null` (python, rust: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) ketika workflow tidak memberikannya. `phases` (csharp, go: `Phases`) selalu ada dan dapat kosong. `name` (csharp, go: `Name`) dan `description` (csharp, go: `Description`) eksekusi dan fase adalah teks yang ditulis model, sehingga dapat mengulang kata-kata dari permintaan Anda. `name` (csharp, go: `Name`) eksekusi juga dapat berupa nama yang ditetapkan server. | Lacak eksekusi sebagai terbuka. Tampilkan `name` (csharp, go: `Name`)-nya, dan kemajuan terhadap `phases` (csharp, go: `Phases`). |
 | `workflow_run.status_running` | Ketika eksekusi memulai pekerjaannya, yang bisa beberapa saat setelah `created`, dan setiap kali eksekusi dilanjutkan setelah jeda pada anggaran. Melanjutkan setelah interupsi mungkin tidak mengirimnya. Eksekusi yang dimulai dalam status idle mungkin mendapat `workflow_run.status_idle` terlebih dahulu. | Tampilkan eksekusi sebagai sedang berjalan. |
 | `workflow_run.status_idle` | Eksekusi dijeda, misalnya pada anggaran sesi. Event ini tidak menyebutkan alasannya. Jeda setelah interupsi mungkin tidak mengirimnya. | Untuk melanjutkan, lihat [Biaya dan anggaran](https://platform.claude.com/docs/id/managed-agents/workflow-runs#cost-and-budgets) atau [Menginterupsi sesi dengan eksekusi yang terbuka](https://platform.claude.com/docs/id/managed-agents/workflow-runs#interrupt-a-session-with-runs-open). |
 | `workflow_run.phase_started`, `workflow_run.phase_ended` | Workflow memasuki atau meninggalkan sebuah fase, atau berakhirnya run menutup fase yang masih terbuka. Event akhir tidak menyebutkan apakah pekerjaan fase tersebut selesai. Keduanya menyertakan `workflow_run_phase_id` (java: `workflowRunPhaseId`; php: `workflowRunPhaseID`; csharp, go: `WorkflowRunPhaseID`). Event akhir juga memiliki `phase_started_id` (java: `phaseStartedId`; php: `phaseStartedID`; csharp, go: `PhaseStartedID`), yaitu `id` (csharp, go: `ID`) dari event awal yang ditutupnya. Keduanya tidak memiliki nama fase: cari berdasarkan `workflow_run_phase_id` (java: `workflowRunPhaseId`; php: `workflowRunPhaseID`; csharp, go: `WorkflowRunPhaseID`) dalam `phases` (csharp, go: `Phases`) milik `workflow_run.created`. | Perbarui kemajuan. Fase berjalan satu per satu, dalam urutan `phases` (csharp, go: `Phases`), masing-masing paling banyak sekali, tetapi API tidak menjaminnya. Cocokkan akhir fase dengan awalnya melalui `phase_started_id` (java: `phaseStartedId`; php: `phaseStartedID`; csharp, go: `PhaseStartedID`). Tangani lebih dari satu fase yang terbuka, fase yang tidak ada dalam `phases` (csharp, go: `Phases`), dan fase tercantum yang tidak pernah dimulai, bahkan dalam eksekusi yang selesai. Setiap fase yang dimulai juga berakhir, sebelum `workflow_run.status_ended` milik eksekusi. |
 | `workflow_run.status_ended` | Eksekusi berakhir. Selalu menjadi event `workflow_run.*` terakhir dari eksekusi. Menyertakan `result` (csharp, go: `Result`). | Baca `result` (csharp, go: `Result`) (tabel berikutnya). Agen kemudian mendapat giliran untuk membaca bagaimana eksekusi berakhir. Pada anggaran, atau saat thread utama menunggu klien Anda, giliran tersebut datang belakangan. Setelah interupsi, giliran tersebut mungkin tidak datang: kirim `user.message`, atau baca `result` (csharp, go: `Result`) sendiri. Setelah pengarsipan atau penghentian, giliran tersebut tidak datang. |
-| `workflow_run.error` | Server melaporkan error dari sebuah eksekusi, atau permulaan yang ditolaknya. Eksekusi yang berakhir dengan `error` mendapat event ini, dengan error yang sama, sebelum `workflow_run.status_ended`-nya. Menyertakan `error` (csharp, go: `Error`): sebuah `type` (csharp, go: `Type`) dan `message` (csharp, go: `Message`) yang aman untuk dicatat di log. `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) bernilai `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) ketika tidak ada eksekusi yang dibuat. | Catat di log, dan jangan anggap sebagai akhir eksekusi. Jika `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) bernilai `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`), tidak ada eksekusi yang dimulai. Jika tidak, terus lacak eksekusi hingga `workflow_run.status_ended`-nya. |
+| `workflow_run.error` | Server melaporkan error dari sebuah eksekusi, atau permulaan yang ditolaknya. Eksekusi yang berakhir dengan `error` mendapat event ini, dengan error yang sama, sebelum `workflow_run.status_ended`-nya. Menyertakan `error` (csharp, go: `Error`): sebuah `type` (csharp, go: `Type`) dan `message` (csharp, go: `Message`) yang aman untuk dicatat di log. `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) bernilai `null` (python, rust: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) ketika tidak ada eksekusi yang dibuat. | Catat di log, dan jangan anggap sebagai akhir eksekusi. Jika `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) bernilai `null` (python, rust: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`), tidak ada eksekusi yang dimulai. Jika tidak, terus lacak eksekusi hingga `workflow_run.status_ended`-nya. |
 
 Dengan [alat asinkron](https://platform.claude.com/docs/id/managed-agents/async-tools), agen dapat membaca bagaimana sebuah eksekusi berakhir selagi sebuah panggilan menunggu klien Anda.
 
@@ -194,7 +194,7 @@ Event terakhir eksekusi melaporkan bagaimana eksekusi berakhir:
 
 Setiap agen dalam eksekusi bekerja di [thread sesi](https://platform.claude.com/docs/id/managed-agents/session-threads) miliknya sendiri, yang dibuat server sesuai kebutuhan workflow. Anda dapat mencantumkan, membaca, dan melakukan streaming thread-thread eksekusi seperti thread anak mana pun, dan menjawab panggilan alatnya dari aliran utama. Untuk menghentikannya, minta agen untuk menghentikan eksekusi (lihat [Menginterupsi sesi dengan eksekusi yang terbuka](https://platform.claude.com/docs/id/managed-agents/workflow-runs#interrupt-a-session-with-runs-open)).
 
-* **Pengelompokan:** Thread eksekusi memiliki `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) eksekusi, begitu pula event `session.thread_created` yang mengumumkannya. Thread lain, dan event `session.thread_created` yang mengumumkannya, memiliki `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) yang diatur ke `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`).
+* **Pengelompokan:** Thread eksekusi memiliki `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) eksekusi, begitu pula event `session.thread_created` yang mengumumkannya. Thread lain, dan event `session.thread_created` yang mengumumkannya, memiliki `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) yang diatur ke `null` (python, rust: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`).
 * **Agen:** `agent` (csharp, go: `Agent`) menunjukkan agen yang dijalankan thread. Untuk agen yang Anda cantumkan dalam [daftar `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) dari `workflows` (csharp, go: `Workflows`)](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#turn-on-dynamic-workflows) di `multiagent` (csharp, go: `Multiagent`), `agent` (csharp, go: `Agent`) memiliki `id` (csharp, go: `ID`) dan `version` (csharp, go: `Version`) agen tersebut. Thread subagen yang Anda cantumkan juga menampilkannya. Untuk agen yang didefinisikan workflow (agen inline), `agent` (csharp, go: `Agent`) memiliki `type` `inline` dan tidak memiliki `id` (csharp, go: `ID`) atau `version` (csharp, go: `Version`). Agen ini memiliki prompt sistem yang ditulis workflow, bukan milik agen sesi. Agen ini juga memiliki nama dan deskripsi yang diberikan workflow. Server menetapkan nama jika workflow tidak memberikannya. Agen ini menggunakan model dari agen sesi, yaitu agen yang dijalankan sesi. Alat, server MCP, dan skill-nya adalah subset dari milik agen sesi. Agen ini mendapatkan semuanya, tetapi API tidak menjaminnya. Alat-alatnya mempertahankan kebijakan izinnya.
 * **Apa yang dibagikan thread:** Thread-thread eksekusi bekerja di sandbox sesi, sehingga setiap thread bekerja dengan file yang sama. Itu termasuk file dari memory store yang di-mount sesi. Agen yang didefinisikan workflow menggunakan server MCP-nya dengan kredensial yang di-resolve sesi untuknya. Setiap thread memiliki riwayat percakapannya sendiri.
 * **Event:** Event `session.thread_created`, `session.thread_status_running`, `session.thread_status_idle`, dan `session.thread_status_terminated` dari thread eksekusi juga tiba di aliran utama (lihat [Event eksekusi](https://platform.claude.com/docs/id/managed-agents/workflow-runs#run-events)). Event pesannya tetap di alirannya sendiri. Server mengirim webhook thread-nya seperti untuk thread anak mana pun. Untuk apa yang dicatat aliran thread itu sendiri, lihat [Event thread sesi](https://platform.claude.com/docs/id/managed-agents/session-threads#session-thread-events).
@@ -973,6 +973,105 @@ Contoh ini menangani satu panggilan dalam satu waktu, sehingga panggilan lain me
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::sessions::events::{
+      BetaManagedAgentsAgentEvaluatedPermission as Permission,
+      BetaManagedAgentsSessionStatusIdleEventStopReason as StopReason,
+      BetaManagedAgentsStreamSessionEvents as Event,
+      BetaManagedAgentsUserToolConfirmationResult as Confirmation,
+  };
+
+  let mut open_runs = HashMap::new(); // workflow_run_id -> run name
+  let mut phase_names = HashMap::new(); // (run ID, phase ID) -> phase name
+
+  // Buka stream terlebih dahulu, lalu kirim pesan pengguna
+  let events = client.beta().sessions().events();
+  let mut stream = events.stream(&session_id).await?;
+
+  let send = |event| {
+      let params = EventSendParams::builder()
+          .session_id(&session_id)
+          .events([event])
+          .build();
+      events.send(params)
+  };
+  let question = "Which contracts in /contracts have a change-of-control clause?";
+  send(BetaManagedAgentsEventParams::user_message(question)).await?;
+
+  while let Some(event) = stream.try_next().await? {
+      match event {
+          Event::WorkflowRunCreated(run) => {
+              println!("Run started: {}", run.name);
+              for phase in run.phases {
+                  phase_names.insert((run.workflow_run_id.clone(), phase.id), phase.name);
+              }
+              open_runs.insert(run.workflow_run_id, run.name);
+          }
+          Event::WorkflowRunPhaseStarted(phase) => {
+              let key = (phase.workflow_run_id, phase.workflow_run_phase_id);
+              println!("  Phase: {}", phase_names.get(&key).unwrap_or(&key.1));
+          }
+          Event::WorkflowRunStatusEnded(run) => {
+              let name = open_runs
+                  .remove(&run.workflow_run_id)
+                  .unwrap_or(run.workflow_run_id);
+              println!("Run ended: {name} ({})", run.result.kind());
+          }
+          Event::AgentCustomToolUse(call) => {
+              // Jawab saat tiba.
+              let answered = async {
+                  let allowed = match call.evaluated_permission {
+                      Some(Permission::Allow) => true,
+                      Some(Permission::Ask) => {
+                          let approved = approved_by_user(&call.name, &call.input);
+                          let answer = if approved {
+                              Confirmation::Allow
+                          } else {
+                              Confirmation::Deny
+                          };
+                          let confirmation = BetaManagedAgentsEventParams::user_tool_confirmation(
+                              &call.id, answer,
+                          );
+                          send(confirmation).await?;
+                          approved
+                      }
+                      _ => false,
+                  };
+                  // Jalankan hanya panggilan yang diizinkan.
+                  if allowed {
+                      let output = call_tool(&call.name, &call.input);
+                      let result =
+                          BetaManagedAgentsEventParams::user_custom_tool_result(call.id, output);
+                      send(result).await?;
+                  }
+                  Ok::<_, CallError>(())
+              };
+              match answered.await {
+                  Ok(()) => {}
+                  // Hasil yang terlambat dapat ditolak.
+                  Err(CallError::Api(error)) if error.kind() == ApiErrorKind::BadRequest => {
+                      println!("  Answer to {} refused: {error}", call.name);
+                  }
+                  Err(error) => return Err(error.into()),
+              }
+          }
+          Event::SessionStatusIdle(idle) => match idle.stop_reason {
+              // Selesai saat setiap run telah berakhir dan agen telah menyelesaikan gilirannya
+              StopReason::EndTurn(_) if open_runs.is_empty() => break,
+              // Status idle dengan requires_action menunggu klien Anda, jadi teruslah membaca.
+              StopReason::EndTurn(_) | StopReason::RequiresAction(_) => {}
+              // Pada stop reason lainnya, cetak lalu berhenti.
+              other => {
+                  println!("Session idle: {}", other.kind());
+                  break;
+              }
+          },
+          Event::SessionStatusTerminated(_) => break,
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 ## Menginterupsi sesi dengan eksekusi yang terbuka
@@ -995,13 +1094,13 @@ Kirim [`user.interrupt`](https://platform.claude.com/docs/id/managed-agents/even
 
 ### Membangun ulang status eksekusi setelah Anda terhubung kembali
 
-Bangun ulang status setiap eksekusi dari event sesi. Stream tidak memutar ulang apa yang Anda lewatkan: koneksi baru hanya mengirimkan event yang dipancarkan setelah koneksi tersebut dibuka. Jadi, daftarkan event dengan filter `types` (curl: `types[]`; cli: `--type`; csharp, go: `Types`), satu entri untuk setiap jenis event, seperti dalam [Mendaftar event sebelumnya](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#list-past-events). Teruskan `next_page` (ruby: `next_page_`; java, php: `nextPage`; csharp, go: `NextPage`) dari setiap respons sebagai `page` (cli: `--page`; csharp, go: `Page`) hingga `next_page` (ruby: `next_page_`; java, php: `nextPage`; csharp, go: `NextPage`) bernilai `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) atau tidak ada. `workflow_run.created`, `workflow_run.status_running`, `workflow_run.status_idle`, dan `workflow_run.status_ended` memberikan status setiap eksekusi, kecuali bahwa eksekusi yang dijeda setelah interupsi mungkin masih ditampilkan sebagai sedang berjalan. `workflow_run.phase_started` dan `workflow_run.phase_ended` membangun ulang progres. Eksekusi yang belum memiliki event status belum mulai berjalan. Tidak ada endpoint yang mendaftar eksekusi.
+Bangun ulang status setiap eksekusi dari event sesi. Stream tidak memutar ulang apa yang Anda lewatkan: koneksi baru hanya mengirimkan event yang dipancarkan setelah koneksi tersebut dibuka. Jadi, daftarkan event dengan filter `types` (curl: `types[]`; cli: `--type`; csharp, go: `Types`), satu entri untuk setiap jenis event, seperti dalam [Mendaftar event sebelumnya](https://platform.claude.com/docs/id/managed-agents/events-and-streaming#list-past-events). Teruskan `next_page` (ruby: `next_page_`; java, php: `nextPage`; csharp, go: `NextPage`) dari setiap respons sebagai `page` (cli: `--page`; csharp, go: `Page`) hingga `next_page` (ruby: `next_page_`; java, php: `nextPage`; csharp, go: `NextPage`) bernilai `null` (python, rust: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) atau tidak ada. `workflow_run.created`, `workflow_run.status_running`, `workflow_run.status_idle`, dan `workflow_run.status_ended` memberikan status setiap eksekusi, kecuali bahwa eksekusi yang dijeda setelah interupsi mungkin masih ditampilkan sebagai sedang berjalan. `workflow_run.phase_started` dan `workflow_run.phase_ended` membangun ulang progres. Eksekusi yang belum memiliki event status belum mulai berjalan. Tidak ada endpoint yang mendaftar eksekusi.
 
 ## Biaya dan anggaran
 
 Permintaan model dari sebuah eksekusi dihitung dalam [anggaran sesi](https://platform.claude.com/docs/id/managed-agents/budgets). Eksekusi tidak memiliki harga tersendiri. Token yang digunakan agen-agennya ditagih seperti token sesi lainnya, sesuai tarif setiap model. Untuk semua biaya sesi, lihat [Harga Claude Managed Agents](https://platform.claude.com/docs/id/about-claude/pricing#claude-managed-agents-pricing).
 
-* **Penggunaan satu eksekusi:** Cantumkan thread sesi dan jumlahkan hitungan token dalam `usage` (csharp, go: `Usage`) dari thread yang memiliki `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) eksekusi tersebut. Daftar ini mencakup thread yang diarsipkan, yang statusnya `terminated`, sehingga thread dari eksekusi yang sudah selesai ikut dihitung. Teruskan `next_page` (ruby: `next_page_`; java, php: `nextPage`; csharp, go: `NextPage`) dari setiap respons sebagai `page` (cli: `--page`; csharp, go: `Page`) hingga `next_page` (ruby: `next_page_`; java, php: `nextPage`; csharp, go: `NextPage`) bernilai `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) atau tidak ada, dan lewati thread yang tidak memiliki `usage` (csharp, go: `Usage`). Jika Anda menjumlahkan `list_cost` (java, php: `listCost`; csharp, go: `ListCost`) dari thread sebagai gantinya, totalnya tidak mencakup runtime sesi, dan setiap angka dibulatkan secara terpisah.
+* **Penggunaan satu eksekusi:** Cantumkan thread sesi dan jumlahkan hitungan token dalam `usage` (csharp, go: `Usage`) dari thread yang memiliki `workflow_run_id` (java: `workflowRunId`; php: `workflowRunID`; csharp, go: `WorkflowRunID`) eksekusi tersebut. Daftar ini mencakup thread yang diarsipkan, yang statusnya `terminated`, sehingga thread dari eksekusi yang sudah selesai ikut dihitung. Teruskan `next_page` (ruby: `next_page_`; java, php: `nextPage`; csharp, go: `NextPage`) dari setiap respons sebagai `page` (cli: `--page`; csharp, go: `Page`) hingga `next_page` (ruby: `next_page_`; java, php: `nextPage`; csharp, go: `NextPage`) bernilai `null` (python, rust: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) atau tidak ada, dan lewati thread yang tidak memiliki `usage` (csharp, go: `Usage`). Jika Anda menjumlahkan `list_cost` (java, php: `listCost`; csharp, go: `ListCost`) dari thread sebagai gantinya, totalnya tidak mencakup runtime sesi, dan setiap angka dibulatkan secara terpisah.
 * **Saat mencapai anggaran:** Setiap eksekusi yang terbuka akan dijeda, dan sesi melaporkan `idle` dengan `budget_reached`, atau `requires_action` jika ada panggilan alat yang juga sedang menunggu. Setiap thread menyelesaikan permintaan model yang sudah dimulainya, sehingga sebuah eksekusi dapat melampaui anggaran sebanyak satu permintaan untuk setiap thread yang sedang bekerja. Menaikkan atau menghapus anggaran akan melanjutkan eksekusi yang dijeda olehnya, kecuali jika interupsi juga menjedanya. Jika penggunaan sesi mencakup model tanpa harga daftar, hanya menghapus anggaran yang dapat melakukannya; lihat [Model tanpa harga daftar](https://platform.claude.com/docs/id/managed-agents/budgets#models-without-a-list-price). Masa hidup eksekusi yang dijeda terus berjalan, sehingga eksekusi dapat berakhir dengan `timeout_error` saat sedang dijeda.
 
 ## Batas

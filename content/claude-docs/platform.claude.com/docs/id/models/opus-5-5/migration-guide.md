@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/opus-5-5/migration-guide
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: fbac5fcfa68116ac5cbb0862f11149f0448704a9939cbe393df0522e5c81d395
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 7285ec70969d7ce3b70a98e66f645b73b41810c9b312f9ba2529bd651f4499bc
 ---
 
 ---
@@ -215,6 +215,19 @@ Permintaan berikut memenuhi setiap item dalam daftar: effort diatur, dan tidak a
     puts block.text if block.is_a?(Anthropic::Models::TextBlock)
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user(
+      "Analyze the trade-offs between microservices and monolithic architectures",
+  );
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .output_config(OutputConfig::new().effort(EffortLevel::Medium));
+  let response = client.messages().create(params).await?;
+
+  println!("{}", response.text());
+  ```
 </CodeGroup>
 
 ## Menangani pemikiran di setiap respons
@@ -271,6 +284,10 @@ Pemikiran berjalan pada setiap permintaan Claude Opus 5.5, sehingga setiap respo
        type: "adaptive",
        display: "summarized"
      }
+     ```
+
+     ```rust Rust
+     let thinking = ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized);
      ```
    </CodeGroup>
 
@@ -338,7 +355,7 @@ Telusuri grup-grup ini dari atas ke bawah dan berhentilah setelah grup yang meny
 
 * Hapus prefill pesan asisten apa pun; Claude Opus 4.6 sudah menolaknya.
 * Verifikasi bahwa parsing JSON pemanggilan alat menggunakan parser JSON standar.
-* Pindah dari `client.beta.messages.create()` (csharp: `client.Beta.Messages.Create()`; go: `client.Beta.Messages.New()`; java: `client.beta().messages().create()`; php: `$client->beta->messages->create()`; cli: `ant beta:messages create`) ke `client.messages.create()` (csharp: `client.Messages.Create()`; go: `client.Messages.New()`; java: `client.messages().create()`; php: `$client->messages->create()`; cli: `ant messages create`): pemikiran adaptif dan effort tidak memerlukan namespace beta.
+* Pindah dari `client.beta.messages.create()` (csharp: `client.Beta.Messages.Create()`; go: `client.Beta.Messages.New()`; java, rust: `client.beta().messages().create()`; php: `$client->beta->messages->create()`; cli: `ant beta:messages create`) ke `client.messages.create()` (csharp: `client.Messages.Create()`; go: `client.Messages.New()`; java, rust: `client.messages().create()`; php: `$client->messages->create()`; cli: `ant messages create`): pemikiran adaptif dan effort tidak memerlukan namespace beta.
 * Hapus header beta `effort-2025-11-24` (parameter effort tidak memerlukannya).
 * Ganti header beta `fine-grained-tool-streaming-2025-05-14` dengan `eager_input_streaming: true` pada setiap alat yang ditentukan pengguna yang memerlukan streaming fine-grained.
 * Hapus header beta `interleaved-thinking-2025-05-14` (pemikiran adaptif mengaktifkan pemikiran berselang secara otomatis).
@@ -472,6 +489,16 @@ Sebelum. Claude Opus 5 menerima permintaan ini, dan Claude Opus 5.5 menolaknya d
     messages: [{ role: "user", content: "..." }]
   )
   ```
+
+  ```rust Rust
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5)
+      .max_tokens(16_000)
+      .thinking(ThinkingConfigParam::disabled())
+      .messages([MessageParam::user("...")])
+      .build();
+  client.messages().create(params).await?;
+  ```
 </CodeGroup>
 
 Sesudah:
@@ -573,6 +600,17 @@ Sesudah:
     output_config: { effort: Anthropic::OutputConfig::Effort::LOW },
     messages: [{ role: "user", content: "..." }]
   )
+  ```
+
+  ```rust Rust
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(16_000)
+      // thinking selalu aktif; effort adalah kontrolnya
+      .output_config(OutputConfig::new().effort(EffortLevel::Low))
+      .messages([MessageParam::user("...")])
+      .build();
+  client.messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -708,6 +746,17 @@ Sebelum. Claude Opus 5 menerima permintaan ini, dan Claude Opus 5.5 menolaknya d
     tool_choice: Anthropic::ToolChoiceTool.new(name: "get_weather"),
     messages: [{ role: "user", content: "What is the weather in Paris?" }]
   )
+  ```
+
+  ```rust Rust
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5)
+      .max_tokens(1024)
+      .tools(tools)
+      .tool_choice(ToolChoice::tool("get_weather"))
+      .messages([MessageParam::user("What is the weather in Paris?")])
+      .build();
+  client.messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -888,6 +937,19 @@ Sesudah:
     ]
   )
   ```
+
+  ```rust Rust
+  let question = MessageParam::user("What is the weather in Paris? Use the get_weather tool.");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      // penggunaan alat ketat: setiap panggilan sesuai dengan input_schema alat
+      .tools(tools.map(|tool| tool.strict(true)))
+      .tool_choice(ToolChoice::auto())
+      .messages([question])
+      .build();
+  client.messages().create(params).await?;
+  ```
 </CodeGroup>
 
 #### Blok pemikiran terikat pada model dan percakapan
@@ -1057,6 +1119,21 @@ Sebelum. Claude Opus 5 menerima permintaan ini, dan Claude Opus 5.5 menolaknya d
     messages: [{ role: "user", content: "Open the display settings." }]
   )
   ```
+
+  ```rust Rust
+  let computer = BetaToolComputerUse20251124::builder()
+      .display_width_px(1024)
+      .display_height_px(768)
+      .build();
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5)
+      .max_tokens(4096)
+      .add_beta(AnthropicBeta::ComputerUse2025_11_24)
+      .add_tool(computer)
+      .messages([BetaMessageParam::user("Open the display settings.")])
+      .build();
+  client.beta().messages().create(params).await?;
+  ```
 </CodeGroup>
 
 Sesudah:
@@ -1160,6 +1237,17 @@ Sesudah:
     tools: [Anthropic::ComputerToolset20260801.new],
     messages: [{ role: "user", content: "Open the display settings." }]
   )
+  ```
+
+  ```rust Rust
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      // tanpa header beta; entri toolset tidak menerima nama atau ukuran tampilan
+      .add_tool(ComputerToolset20260801::new())
+      .messages([MessageParam::user("Open the display settings.")])
+      .build();
+  client.messages().create(params).await?;
   ```
 </CodeGroup>
 
@@ -1364,6 +1452,16 @@ Kemudian terapkan perubahan berikut, yang mulai berlaku di Claude Opus 4.7. ID m
        ]
      )
      ```
+
+     ```rust Rust
+     let params = MessageCreateParams::builder()
+         .model(Model::ClaudeOpus4_6)
+         .max_tokens(16_000)
+         .thinking(ThinkingConfigParam::enabled(10_000))
+         .messages([MessageParam::user("...")])
+         .build();
+     client.messages().create(params).await?;
+     ```
    </CodeGroup>
 
    Sesudah (Claude Opus 5.5), dengan perbedaan pada baris ID model, `thinking`, dan `output_config`:
@@ -1505,6 +1603,17 @@ Kemudian terapkan perubahan berikut, yang mulai berlaku di Claude Opus 4.7. ID m
        ]
      )
      ```
+
+     ```rust Rust
+     let params = MessageCreateParams::builder()
+         .model(Model::ClaudeOpus5_5)
+         .max_tokens(16_000)
+         .thinking(ThinkingConfigParam::adaptive())
+         .output_config(OutputConfig::new().effort(EffortLevel::High)) // or Max, XHigh, Medium, Low
+         .messages([MessageParam::user("...")])
+         .build();
+     client.messages().create(params).await?;
+     ```
    </CodeGroup>
 
    Pemikiran adaptif dapat diarahkan melalui prompting dan [parameter effort](https://platform.claude.com/docs/id/build-with-claude/effort), yang menggantikan anggaran pemikiran sebagai cara untuk mengontrol seberapa banyak model bernalar. Jalankan sweep effort pada eval Anda sendiri alih-alih menerjemahkan nilai `budget_tokens`. [Tabel tingkat effort](https://platform.claude.com/docs/id/build-with-claude/effort#effort-levels) menjelaskan kapan harus menggunakan setiap tingkat, dan [Tingkat effort yang direkomendasikan untuk Claude Opus 5.5](https://platform.claude.com/docs/id/build-with-claude/effort#recommended-effort-levels-for-claude-opus-5-5) membahas model ini.
@@ -1558,7 +1667,7 @@ Untuk bermigrasi dari Claude Opus 4.5, Claude Opus 4.1, atau model sebelumnya la
 
 Butir pertama wajib pada Claude Opus 5.5; sisanya direkomendasikan.
 
-1. **Migrasi ke pemikiran adaptif (wajib):** `thinking: {"type": "enabled", "budget_tokens": N}` mengembalikan error 400 pada Claude Opus 4.7 dan model yang lebih baru. Contoh sebelum dan sesudahnya ada di butir 1 dari [perubahan yang merusak kompatibilitas untuk migrasi dari Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#opus-46-breaking-changes). Migrasi ini juga berpindah dari `client.beta.messages.create()` (csharp: `client.Beta.Messages.Create()`; go: `client.Beta.Messages.New()`; java: `client.beta().messages().create()`; php: `$client->beta->messages->create()`; cli: `ant beta:messages create`) ke `client.messages.create()` (csharp: `client.Messages.Create()`; go: `client.Messages.New()`; java: `client.messages().create()`; php: `$client->messages->create()`; cli: `ant messages create`): pemikiran adaptif dan effort tidak memerlukan namespace SDK beta atau beta header apa pun.
+1. **Migrasi ke pemikiran adaptif (wajib):** `thinking: {"type": "enabled", "budget_tokens": N}` mengembalikan error 400 pada Claude Opus 4.7 dan model yang lebih baru. Contoh sebelum dan sesudahnya ada di butir 1 dari [perubahan yang merusak kompatibilitas untuk migrasi dari Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#opus-46-breaking-changes). Migrasi ini juga berpindah dari `client.beta.messages.create()` (csharp: `client.Beta.Messages.Create()`; go: `client.Beta.Messages.New()`; java, rust: `client.beta().messages().create()`; php: `$client->beta->messages->create()`; cli: `ant beta:messages create`) ke `client.messages.create()` (csharp: `client.Messages.Create()`; go: `client.Messages.New()`; java, rust: `client.messages().create()`; php: `$client->messages->create()`; cli: `ant messages create`): pemikiran adaptif dan effort tidak memerlukan namespace SDK beta atau beta header apa pun.
 
 2. **Hapus header beta effort:** Parameter effort tidak memerlukan header beta. Hapus beta `effort-2025-11-24` dari permintaan Anda.
 
@@ -1650,6 +1759,14 @@ Untuk bermigrasi dari Claude Opus 4.1 atau model sebelumnya langsung ke Claude O
      # Sesudah
      tools = [{ type: "text_editor_20250728", name: "str_replace_based_edit_tool" }]
      ```
+
+     ```rust Rust
+     // Sebelum
+     let tools = [ToolTextEditor20250124::new()];
+
+     // Sesudah
+     let tools = [ToolTextEditor20250728::new()];
+     ```
    </CodeGroup>
 
    * **Editor teks:** Gunakan `text_editor_20250728` dan `str_replace_based_edit_tool`. Lihat dokumentasi [Alat editor teks](https://platform.claude.com/docs/id/agents-and-tools/tool-use/text-editor-tool) untuk detailnya.
@@ -1718,6 +1835,14 @@ Untuk bermigrasi dari Claude Opus 4.1 atau model sebelumnya langsung ke Claude O
        # Tangani penolakan dengan tepat
      end
      ```
+
+     ```rust Rust
+     let response = client.messages().create(params).await?; // your existing request
+
+     if response.stop_reason == Some(StopReason::Refusal) {
+         // Tangani penolakan dengan tepat
+     }
+     ```
    </CodeGroup>
 
 4. **Tangani alasan berhenti `model_context_window_exceeded`**
@@ -1781,6 +1906,14 @@ Untuk bermigrasi dari Claude Opus 4.1 atau model sebelumnya langsung ke Claude O
      if response.stop_reason == :model_context_window_exceeded
        # Tangani batas jendela konteks dengan tepat
      end
+     ```
+
+     ```rust Rust
+     let response = client.messages().create(params).await?; // your existing request
+
+     if response.stop_reason == Some(StopReason::ModelContextWindowExceeded) {
+         // Tangani batas jendela konteks dengan tepat
+     }
      ```
    </CodeGroup>
 

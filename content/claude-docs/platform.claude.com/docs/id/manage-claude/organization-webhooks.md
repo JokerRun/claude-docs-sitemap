@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/organization-webhooks
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 00cbbaed07710f32809804c955c6e6513bff2628ec2e7508ddac34e601030cd0
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 0a7da652a8cfec06f3cd86310675f6004c3ddeaa35c62d6205df476760836a8c
 ---
 
 ---
@@ -88,7 +88,7 @@ Event profil pengguna membawa ID, bukan tindakan atau profilnya. `data.id` adala
 }
 ```
 
-Untuk melihat apa yang berubah, [ambil profil tersebut](https://platform.claude.com/docs/id/api/user_profiles/retrieve) dengan `GET /v1/user_profiles/{id}` (python, ruby: `client.user_profiles.retrieve()`; typescript: `client.userProfiles.retrieve()`; go: `client.UserProfiles.Get()`; java: `client.userProfiles().retrieve()`; csharp: `client.UserProfiles.Retrieve()`; php: `$client->userProfiles->retrieve()`; cli: `ant user-profiles retrieve`), menggunakan `data.id`. Daftar `enforcement_actions`-nya menunjukkan tindakan-tindakan terbukanya. Setiap tindakan memiliki `type` (`restriction` atau `ban`), `id`, `reason`, waktu `opened_at`, dan waktu `expires_at` atau `null`. `enforcement_status` merangkumnya: `banned` selama ada pemblokiran yang terbuka, `restricted` selama ada tindakan lain yang terbuka, dan `unrestricted` ketika tidak ada. Perlakukan nilai lain apa pun sebagai `restricted`.
+Untuk melihat apa yang berubah, [ambil profil tersebut](https://platform.claude.com/docs/id/api/user_profiles/retrieve) dengan `GET /v1/user_profiles/{id}` (python, ruby: `client.user_profiles.retrieve()`; typescript: `client.userProfiles.retrieve()`; go: `client.UserProfiles.Get()`; java: `client.userProfiles().retrieve()`; csharp: `client.UserProfiles.Retrieve()`; php: `$client->userProfiles->retrieve()`; cli: `ant user-profiles retrieve`; rust: `client.user_profiles().retrieve()`), menggunakan `data.id`. Daftar `enforcement_actions`-nya menunjukkan tindakan-tindakan terbukanya. Setiap tindakan memiliki `type` (`restriction` atau `ban`), `id`, `reason`, waktu `opened_at`, dan waktu `expires_at` atau `null`. `enforcement_status` merangkumnya: `banned` selama ada pemblokiran yang terbuka, `restricted` selama ada tindakan lain yang terbuka, dan `unrestricted` ketika tidak ada. Perlakukan nilai lain apa pun sebagai `restricted`.
 
 Anthropic mengirimkan event hanya setelah profil menunjukkan perubahan tersebut, sehingga profil yang Anda ambil menunjukkan perubahan itu atau perubahan yang lebih baru. Event mungkin tiba terlambat atau tidak berurutan, jadi gunakan status profil saat ini, bukan urutan kedatangan event. Setelah `user_profile.enforcement_action_resolved`, tindakan yang telah diselesaikan tidak lagi ada dalam daftar. `404` berarti profil tersebut telah dihapus.
 
@@ -207,7 +207,7 @@ Event menyebutkan bucket di `data.id`, yang diawali dengan `estrg_`:
 
 ### Menanggapi event penyimpanan
 
-Setelah Anda mengembalikan `2xx` untuk salah satu event, [ambil bucket tersebut](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage?method=api#api-check) dengan `GET /v1/organizations/external_storage/{external_storage_id}`. Gunakan `data.id` sebagai ID, serta kunci Admin API atau token `org:admin`. Permintaan di bagian ini memerlukan header `anthropic-beta: efs-2026-10-01`.
+Setelah Anda mengembalikan `2xx` untuk salah satu event, [ambil bucket tersebut](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage?method=api#api-check) dengan `GET /v1/organizations/external_storage/{external_storage_id}`. Gunakan `data.id` sebagai ID, serta kunci Admin API atau token `org:admin`. Permintaan di bagian ini memerlukan header `anthropic-beta: efs-2026-10-01`. Untuk bucket Google Cloud Storage, permintaan yang sama beserta status-statusnya ada di [Memeriksa status bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage?bucket=gcs\&method=api#gcs-api-check).
 
 Respons bukanlah pengujian langsung. `status.healthy` menunjukkan apakah bucket lolos pemeriksaan terbaru yang mencapai hasil, dan `status.last_checked_at` menunjukkan kapan pemeriksaan itu dijalankan.
 
@@ -434,6 +434,18 @@ Kirim header `anthropic-beta: webhooks-2026-10-07` dengan setiap permintaan. SDK
     puts "#{endpoint.id}: #{endpoint.url} (#{endpoint.state})"
   end
   ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  let client = anthropic::Client::from_env()?;
+
+  let webhooks = client.beta().organization().webhooks();
+  let mut endpoints = webhooks.list(WebhookListParams::new()).auto_pager();
+
+  while let Some(endpoint) = endpoints.try_next().await? {
+      println!("{}: {} ({})", endpoint.id, endpoint.url, endpoint.state);
+  }
+  ```
 </CodeGroup>
 
 Tanpa endpoint, API mengembalikan daftar kosong:
@@ -588,6 +600,27 @@ Contoh ini membuat endpoint untuk dua event profil pengguna, yang tidak dikirimk
   )
 
   puts endpoint.id
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::organization::webhooks::{
+      WebhookCreateEnabledEvent, WebhookCreateParams,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = WebhookCreateParams::builder()
+      .url("https://example.com/anthropic-webhooks")
+      .name("Enforcement actions")
+      .enabled_events([
+          WebhookCreateEnabledEvent::UserProfileEnforcementActionOpened,
+          WebhookCreateEnabledEvent::UserProfileEnforcementActionResolved,
+      ])
+      .build();
+  let webhooks = client.beta().organization().webhooks();
+  let endpoint = webhooks.create(params).await?;
+
+  println!("{}", endpoint.id);
   ```
 </CodeGroup>
 

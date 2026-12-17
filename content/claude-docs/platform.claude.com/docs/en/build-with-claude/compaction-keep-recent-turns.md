@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/compaction-keep-recent-turns
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 367f88c3740dd4836f9bb8eca0013df668f68d191905fc3366d87269c4964519
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: d8b35a991987d2e78a844e93a65be519c02e5654fc150af80c48aac2c264bff9
 ---
 
 ---
@@ -495,6 +495,64 @@ The following program is the loop from [Compact in a loop](https://platform.clau
       end
     end
   end
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaCompactionConfig, BetaMessageParam, BetaStopReason, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  // Set this near your real input budget. It is low here so a short conversation compacts.
+  const COMPACT_AT_TOKENS: i64 = 2500;
+  const SYSTEM: &str = "You help design a recipe app's data model. Keep answers short.";
+  const KEEP_TURNS: usize = 2;
+
+  let questions = [
+      "What are the main entities in the data model?",
+      "Which fields should Recipe have?",
+      "Which fields should Ingredient have?",
+      "Which fields should RecipeIngredient have?",
+      "Which fields should Step have?",
+      "Which indexes should these tables have?",
+      "Which fields should be required?",
+      "Which fields should have default values?",
+  ];
+
+  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [], 8192)
+      .system(SYSTEM)
+      .add_beta(AnthropicBeta::Compact2026_09_04);
+  for (turn, question) in (1..).zip(questions) {
+      params = params.add_message(BetaMessageParam::user(question));
+      let response = client.beta().messages().create(&params).await?;
+      // The next request sends this reply too, so count it.
+      let conversation_tokens = response.usage.input_tokens + response.usage.output_tokens;
+      params = params.add_message(response);
+
+      if conversation_tokens > COMPACT_AT_TOKENS && KEEP_TURNS < turn && turn < questions.len() {
+          // A turn is one user message and one assistant reply,
+          // so the kept turns start with a user message.
+          let split = params.messages.len() - 2 * KEEP_TURNS;
+          let older = params.messages[..split].to_vec();
+          let summary_params = params
+              .clone()
+              .max_tokens(4096)
+              .messages(older)
+              .compaction(BetaCompactionConfig::summarize());
+          let summary = client.beta().messages().create(summary_params).await?;
+          if summary.stop_reason == Some(BetaStopReason::Compaction) {
+              params.messages.splice(..split, [summary.into()]);
+              println!("Kept {KEEP_TURNS} turns after the block");
+          }
+      }
+  }
   ```
 </CodeGroup>
 

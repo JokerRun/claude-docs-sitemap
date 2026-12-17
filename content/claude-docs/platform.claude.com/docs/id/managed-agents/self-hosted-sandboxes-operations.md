@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-operations
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 814e8873c0b0a7d4289335c54f864d82753c53f608543d5d636daf03ae3c6813
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: f237d9f5b60048dac3cd151b69081ee1f9720073527b05719485de695a23ae0d
 ---
 
 ---
@@ -55,13 +55,13 @@ Untuk kredensial yang menggantikan kunci API organisasi dan kunci lingkungan di 
 
 ## Membaca kedalaman antrean
 
-`GET /v1/environments/{environment_id}/work/stats` (python, typescript, ruby: `client.beta.environments.work.stats()`; go, csharp: `client.Beta.Environments.Work.Stats()`; java: `client.beta().environments().work().stats()`; php: `$client->beta->environments->work->stats()`; cli: `ant beta:environments:work stats`) mengembalikan status antrean untuk sebuah environment:
+`GET /v1/environments/{environment_id}/work/stats` (python, typescript, ruby: `client.beta.environments.work.stats()`; go, csharp: `client.Beta.Environments.Work.Stats()`; java, rust: `client.beta().environments().work().stats()`; php: `$client->beta->environments->work->stats()`; cli: `ant beta:environments:work stats`) mengembalikan status antrean untuk sebuah environment:
 
 | Field | Arti | Gunakan untuk |
 | ----- | ----- | ----- |
 | `depth` (csharp, go: `Depth`) | Item yang menunggu untuk diklaim. | Menskalakan armada worker Anda atau memberi peringatan saat terjadi backlog. |
 | `pending` (csharp, go: `Pending`) | Item yang telah diklaim oleh worker tetapi belum di-acknowledge. Helper worker melakukan acknowledge pada setiap item sebelum memprosesnya, sehingga nilai ini tetap mendekati nol dalam operasi normal. | Mendeteksi worker yang macet antara mengklaim dan melakukan acknowledge: beri peringatan pada nilai bukan nol yang bertahan lama. |
-| `oldest_queued_at` (java, php: `oldestQueuedAt`; csharp, go: `OldestQueuedAt`) | Timestamp item tertua yang masih berada di antrean, baik yang menunggu untuk diklaim maupun yang sudah diklaim tetapi belum di-acknowledge. `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) jika tidak ada item seperti itu. | Melihat berapa lama item tertua telah menunggu. |
+| `oldest_queued_at` (java, php: `oldestQueuedAt`; csharp, go: `OldestQueuedAt`) | Timestamp item tertua yang masih berada di antrean, baik yang menunggu untuk diklaim maupun yang sudah diklaim tetapi belum di-acknowledge. `null` (python, rust: `None`; ruby: `nil`; java: `Optional.empty()`; go: `""`) jika tidak ada item seperti itu. | Melihat berapa lama item tertua telah menunggu. |
 | `workers_polling` (java, php: `workersPolling`; csharp, go: `WorkersPolling`) | Worker yang telah melakukan polling dalam 30 detik terakhir. | Memberi peringatan terkait liveness. |
 
 <CodeGroup>
@@ -175,6 +175,20 @@ Untuk kredensial yang menggantikan kunci API organisasi dan kunci lingkungan di 
 
   puts "depth=#{stats.depth} pending=#{stats.pending}"
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = anthropic::Client::from_env()?;
+
+      let environment_id = std::env::var("ANTHROPIC_ENVIRONMENT_ID")?;
+      let work = client.beta().environments().work();
+      let stats = work.stats(environment_id).await?;
+
+      println!("depth={} pending={}", stats.depth, stats.pending);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ```json
@@ -189,11 +203,11 @@ Untuk kredensial yang menggantikan kunci API organisasi dan kunci lingkungan di 
 
 ## Menghentikan sesi dengan baik
 
-Gunakan `POST /v1/environments/{environment_id}/work/{work_id}/stop` (python, typescript, ruby: `client.beta.environments.work.stop()`; go, csharp: `client.Beta.Environments.Work.Stop()`; java: `client.beta().environments().work().stop()`; php: `$client->beta->environments->work->stop()`; cli: `ant beta:environments:work stop`) untuk meminta worker yang menangani sesi tertentu agar mematikannya.
+Gunakan `POST /v1/environments/{environment_id}/work/{work_id}/stop` (python, typescript, ruby: `client.beta.environments.work.stop()`; go, csharp: `client.Beta.Environments.Work.Stop()`; java, rust: `client.beta().environments().work().stop()`; php: `$client->beta->environments->work->stop()`; cli: `ant beta:environments:work stop`) untuk meminta worker yang menangani sesi tertentu agar mematikannya.
 
 Secara default, item pekerjaan berpindah ke `stopping`. Worker mendeteksi hal ini pada heartbeat lease berikutnya, membatalkan panggilan alat sesi yang sedang berjalan, dan mengonfirmasi penghentian. Item pekerjaan kemudian menjadi `stopped`. Worker SDK Python tidak dapat membatalkan alat kustom sinkron (alat yang didefinisikan dengan `@beta_tool`). Worker tersebut terlebih dahulu menunggu hingga total 150 detik agar panggilan ke alat semacam itu selesai. Kemudian, worker membiarkan alat yang belum selesai tetap berjalan dan mengirimkan hasil error untuk panggilannya.
 
-Berikan `force: true` (python: `force=True`; csharp: `Force = true`; go: `BetaSelfHostedWorkStopRequest: anthropic.BetaSelfHostedWorkStopRequestParam{Force: anthropic.Bool(true)}`; java: `.force(true)`; cli: `--force`) untuk menandai item pekerjaan sebagai `stopped` secara langsung alih-alih menunggu konfirmasi dari worker. Penghentian paksa tidak membuat panggilan alat yang sedang berjalan berakhir lebih cepat, karena worker tetap mendeteksi penghentian pada heartbeat berikutnya.
+Berikan `force: true` (python: `force=True`; csharp: `Force = true`; go: `BetaSelfHostedWorkStopRequest: anthropic.BetaSelfHostedWorkStopRequestParam{Force: anthropic.Bool(true)}`; java, rust: `.force(true)`; cli: `--force`) untuk menandai item pekerjaan sebagai `stopped` secara langsung alih-alih menunggu konfirmasi dari worker. Penghentian paksa tidak membuat panggilan alat yang sedang berjalan berakhir lebih cepat, karena worker tetap mendeteksi penghentian pada heartbeat berikutnya.
 
 Karena panggilan ini dijalankan dari alat operasional Anda, bukan dari host worker, `ANTHROPIC_WORK_ID` tidak ditetapkan secara otomatis. Tetapkan ke ID item pekerjaan target sebelum menjalankan contoh berikut. Untuk menemukan ID item pekerjaan, panggil [Daftar Item Pekerjaan](https://platform.claude.com/docs/id/api/beta/environments/work/list) dengan kunci lingkungan, yang dikirim sebagai `Authorization: Bearer $ANTHROPIC_ENVIRONMENT_KEY`. Endpoint tersebut menolak kunci API organisasi Anda.
 
@@ -331,6 +345,24 @@ Karena panggilan ini dijalankan dari alat operasional Anda, bukan dari host work
   )
 
   puts work.state
+  ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::types::beta::environments::work::WorkStopParams;
+
+      let client = anthropic::Client::from_env()?;
+
+      let params = WorkStopParams::builder()
+          .environment_id(std::env::var("ANTHROPIC_ENVIRONMENT_ID")?)
+          .work_id(std::env::var("ANTHROPIC_WORK_ID")?)
+          .build();
+      let work = client.beta().environments().work().stop(params).await?;
+
+      println!("{}", work.state);
+      Ok(())
+  }
   ```
 </CodeGroup>
 

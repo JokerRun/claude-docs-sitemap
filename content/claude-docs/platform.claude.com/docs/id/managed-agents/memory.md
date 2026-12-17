@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/memory
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: c709f82f7052410362f7b9efdfeaa090595af9fdaf2ee283a6d8bd3db7574c47
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: dfc04c5d0035736ec0badde9a4926987d8e1b7023c74f673b7fc929aef3290d9
 ---
 
 ---
@@ -165,6 +165,13 @@ Berikan store sebuah `name` (csharp, go: `Name`) dan `description` (csharp, go: 
   puts store.id # memstore_01Hx...
   ```
 
+  ```rust Rust
+  let params = MemoryStoreCreateParams::new("User Preferences")
+      .description("Per-user preferences and project context.");
+  let store = client.beta().memory_stores().create(params).await?;
+  println!("{}", store.id); // memstore_01Hx...
+  ```
+
   ```hcl Terraform
   resource "anthropic_beta_memory_store" "user_preferences" {
     name        = "User Preferences"
@@ -256,6 +263,16 @@ Muat store terlebih dahulu dengan materi referensi sebelum agen apa pun berjalan
     path: "/formatting_standards.md",
     content: "All reports use GAAP formatting. Dates are ISO-8601..."
   )
+  ```
+
+  ```rust Rust
+  let memories = client.beta().memory_stores().memories();
+  let params = MemoryCreateParams::builder()
+      .memory_store_id(&store.id)
+      .path("/formatting_standards.md")
+      .content("All reports use GAAP formatting. Dates are ISO-8601...")
+      .build();
+  memories.create(params).await?;
   ```
 
   ```hcl Terraform
@@ -428,6 +445,18 @@ Anda juga dapat mengonfigurasi `access` (csharp, go: `Access`). Nilai default-ny
     ]
   )
   ```
+
+  ```rust Rust
+  let resource = BetaManagedAgentsMemoryStoreResourceParam::new(&store.id)
+      .access(BetaManagedAgentsMountMode::ReadWrite)
+      .instructions("User preferences and project context. Check before starting any task.");
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .add_resource(resource)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+  ```
 </CodeGroup>
 
 <Warning>
@@ -553,6 +582,15 @@ Daftar memori dalam sebuah store. Hasil dikembalikan dalam urutan yang stabil da
     puts "#{entry.type}  #{entry.path}"
   end
   ```
+
+  ```rust Rust
+  let memories = client.beta().memory_stores().memories();
+  let params = MemoryListParams::new(&store.id).path_prefix("/");
+  let page = memories.list(params).await?;
+  for item in page.data {
+      println!("{} {}", item.kind(), item.path().unwrap_or_default());
+  }
+  ```
 </CodeGroup>
 
 Lihat referensi [Mendaftar memori](https://platform.claude.com/docs/id/api/beta/memory_stores/memories/list) untuk parameter lengkap dan skema respons.
@@ -630,13 +668,23 @@ Mengambil memori individual mengembalikan konten lengkapnya.
   )
   puts retrieved.content
   ```
+
+  ```rust Rust
+  let memories = client.beta().memory_stores().memories();
+  let params = MemoryRetrieveParams::builder()
+      .memory_store_id(&store.id)
+      .memory_id(&memory.id)
+      .build();
+  let retrieved = memories.retrieve(params).await?;
+  println!("{}", retrieved.content.unwrap_or_default());
+  ```
 </CodeGroup>
 
 Lihat referensi [Mengambil memori](https://platform.claude.com/docs/id/api/beta/memory_stores/memories/retrieve) untuk parameter lengkap dan skema respons.
 
 ### Membuat memori
 
-`POST /v1/memory_stores/{memory_store_id}/memories` (python, ruby: `client.beta.memory_stores.memories.create()`; typescript: `client.beta.memoryStores.memories.create()`; go: `client.Beta.MemoryStores.Memories.New()`; java: `client.beta().memoryStores().memories().create()`; csharp: `client.Beta.MemoryStores.Memories.Create()`; php: `$client->beta->memoryStores->memories->create()`; cli: `ant beta:memory-stores:memories create`) membuat memori pada `path` (csharp, go: `Path`) tertentu. Create tidak menimpa; untuk [memperbarui memori yang sudah ada](https://platform.claude.com/docs/id/managed-agents/memory#update-a-memory), gunakan `POST /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.update()`; typescript: `client.beta.memoryStores.memories.update()`; go, csharp: `client.Beta.MemoryStores.Memories.Update()`; java: `client.beta().memoryStores().memories().update()`; php: `$client->beta->memoryStores->memories->update()`; cli: `ant beta:memory-stores:memories update`).
+`POST /v1/memory_stores/{memory_store_id}/memories` (python, ruby: `client.beta.memory_stores.memories.create()`; typescript: `client.beta.memoryStores.memories.create()`; go: `client.Beta.MemoryStores.Memories.New()`; java: `client.beta().memoryStores().memories().create()`; csharp: `client.Beta.MemoryStores.Memories.Create()`; php: `$client->beta->memoryStores->memories->create()`; cli: `ant beta:memory-stores:memories create`; rust: `client.beta().memory_stores().memories().create()`) membuat memori pada `path` (csharp, go: `Path`) tertentu. Create tidak menimpa; untuk [memperbarui memori yang sudah ada](https://platform.claude.com/docs/id/managed-agents/memory#update-a-memory), gunakan `POST /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.update()`; typescript: `client.beta.memoryStores.memories.update()`; go, csharp: `client.Beta.MemoryStores.Memories.Update()`; java: `client.beta().memoryStores().memories().update()`; php: `$client->beta->memoryStores->memories->update()`; cli: `ant beta:memory-stores:memories update`; rust: `client.beta().memory_stores().memories().update()`).
 
 <CodeGroup>
   ```bash cURL
@@ -716,13 +764,23 @@ Lihat referensi [Mengambil memori](https://platform.claude.com/docs/id/api/beta/
     content: "Always use tabs, not spaces."
   )
   ```
+
+  ```rust Rust
+  let memories = client.beta().memory_stores().memories();
+  let params = MemoryCreateParams::builder()
+      .memory_store_id(&store.id)
+      .path("/preferences/formatting.md")
+      .content("Always use tabs, not spaces.")
+      .build();
+  let memory = memories.create(params).await?;
+  ```
 </CodeGroup>
 
 Lihat referensi [Membuat memori](https://platform.claude.com/docs/id/api/beta/memory_stores/memories/create) untuk parameter lengkap dan skema respons.
 
 ### Memperbarui memori
 
-`POST /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.update()`; typescript: `client.beta.memoryStores.memories.update()`; go, csharp: `client.Beta.MemoryStores.Memories.Update()`; java: `client.beta().memoryStores().memories().update()`; php: `$client->beta->memoryStores->memories->update()`; cli: `ant beta:memory-stores:memories update`) memodifikasi memori yang sudah ada berdasarkan ID. Anda dapat mengubah `content` (csharp, go: `Content`), `path` (csharp, go: `Path`) (penggantian nama), atau keduanya. Contoh berikut mengganti nama memori ke path arsip:
+`POST /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.update()`; typescript: `client.beta.memoryStores.memories.update()`; go, csharp: `client.Beta.MemoryStores.Memories.Update()`; java: `client.beta().memoryStores().memories().update()`; php: `$client->beta->memoryStores->memories->update()`; cli: `ant beta:memory-stores:memories update`; rust: `client.beta().memory_stores().memories().update()`) memodifikasi memori yang sudah ada berdasarkan ID. Anda dapat mengubah `content` (csharp, go: `Content`), `path` (csharp, go: `Path`) (penggantian nama), atau keduanya. Contoh berikut mengganti nama memori ke path arsip:
 
 <CodeGroup>
   ```bash cURL
@@ -798,6 +856,16 @@ Lihat referensi [Membuat memori](https://platform.claude.com/docs/id/api/beta/me
     memory_store_id: store.id,
     path: "/archive/2026_q1_formatting.md"
   )
+  ```
+
+  ```rust Rust
+  let memories = client.beta().memory_stores().memories();
+  let params = MemoryUpdateParams::builder()
+      .memory_store_id(&store.id)
+      .memory_id(&memory.id)
+      .path("/archive/2026_q1_formatting.md")
+      .build();
+  memories.update(params).await?;
   ```
 </CodeGroup>
 
@@ -899,6 +967,18 @@ Untuk menghindari penimpaan penulisan yang terjadi secara bersamaan, teruskan pr
     precondition: {type: "content_sha256", content_sha256: mem.content_sha256}
   )
   ```
+
+  ```rust Rust
+  let memories = client.beta().memory_stores().memories();
+  let precondition = BetaManagedAgentsPrecondition::content_sha256(&memory.content_sha256);
+  let params = MemoryUpdateParams::builder()
+      .memory_store_id(&store.id)
+      .memory_id(&memory.id)
+      .content("CORRECTED: Always use 2-space indentation.")
+      .precondition(precondition)
+      .build();
+  memories.update(params).await?;
+  ```
 </CodeGroup>
 
 ### Menghapus memori
@@ -965,6 +1045,15 @@ Untuk menghindari penimpaan penulisan yang terjadi secara bersamaan, teruskan pr
     memory_store_id: store.id
   )
   ```
+
+  ```rust Rust
+  let memories = client.beta().memory_stores().memories();
+  let params = MemoryDeleteParams::builder()
+      .memory_store_id(&store.id)
+      .memory_id(&memory.id)
+      .build();
+  memories.delete(params).await?;
+  ```
 </CodeGroup>
 
 Lihat referensi [Menghapus memori](https://platform.claude.com/docs/id/api/beta/memory_stores/memories/delete) untuk parameter lengkap dan skema respons.
@@ -973,9 +1062,9 @@ Lihat referensi [Menghapus memori](https://platform.claude.com/docs/id/api/beta/
 
 Setiap mutasi pada memori menciptakan **versi memori** yang tidak dapat diubah (`memver_...`). Gunakan endpoint versi untuk mengaudit siapa yang mengubah apa dan kapan, untuk memeriksa atau memulihkan snapshot sebelumnya, dan untuk membersihkan konten sensitif dari riwayat dengan redact.
 
-Versi dimiliki oleh store (bukan memori individual) dan tidak dihapus ketika memori itu sendiri dihapus, sehingga jejak audit juga mencakup memori yang telah dihapus, dengan tunduk pada retensi yang dijelaskan nanti. Versi disimpan selama 30 hari setelah ditulis; namun, versi terbaru dari memori yang aktif selalu disimpan tanpa memandang usianya, sehingga memori yang jarang berubah mungkin menyimpan riwayat lebih dari 30 hari. Panggilan `GET /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.retrieve()`; typescript: `client.beta.memoryStores.memories.retrieve()`; go: `client.Beta.MemoryStores.Memories.Get()`; java: `client.beta().memoryStores().memories().retrieve()`; csharp: `client.Beta.MemoryStores.Memories.Retrieve()`; php: `$client->beta->memoryStores->memories->retrieve()`; cli: `ant beta:memory-stores:memories retrieve`) langsung selalu mengembalikan versi terbaru; endpoint versi memberi Anda riwayat yang disimpan.
+Versi dimiliki oleh store, bukan memori individual. Menghapus memori tidak menghapus versinya, sehingga jejak audit juga mencakup memori yang telah dihapus. Setiap versi disimpan selama 30 hari setelah ditulis. Namun, versi terbaru dari memori yang aktif selalu disimpan, berapa pun usianya. Jadi, memori yang jarang berubah mungkin menyimpan riwayat lebih dari 30 hari. Panggilan `GET /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.retrieve()`; typescript: `client.beta.memoryStores.memories.retrieve()`; go: `client.Beta.MemoryStores.Memories.Get()`; java: `client.beta().memoryStores().memories().retrieve()`; csharp: `client.Beta.MemoryStores.Memories.Retrieve()`; php: `$client->beta->memoryStores->memories->retrieve()`; cli: `ant beta:memory-stores:memories retrieve`; rust: `client.beta().memory_stores().memories().retrieve()`) langsung selalu mengembalikan versi terbaru. Endpoint versi memberi Anda riwayat yang disimpan.
 
-Tidak ada endpoint pemulihan khusus; untuk melakukan rollback, ambil versi yang Anda inginkan dan tulis kembali `content` (csharp, go: `Content`)-nya dengan `POST /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.update()`; typescript: `client.beta.memoryStores.memories.update()`; go, csharp: `client.Beta.MemoryStores.Memories.Update()`; java: `client.beta().memoryStores().memories().update()`; php: `$client->beta->memoryStores->memories->update()`; cli: `ant beta:memory-stores:memories update`) (atau `POST /v1/memory_stores/{memory_store_id}/memories` (python, ruby: `client.beta.memory_stores.memories.create()`; typescript: `client.beta.memoryStores.memories.create()`; go: `client.Beta.MemoryStores.Memories.New()`; java: `client.beta().memoryStores().memories().create()`; csharp: `client.Beta.MemoryStores.Memories.Create()`; php: `$client->beta->memoryStores->memories->create()`; cli: `ant beta:memory-stores:memories create`) jika memori induk telah dihapus, asalkan versi yang Anda inginkan masih disimpan).
+Tidak ada endpoint pemulihan khusus; untuk melakukan rollback, ambil versi yang Anda inginkan dan tulis kembali `content` (csharp, go: `Content`)-nya dengan `POST /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.update()`; typescript: `client.beta.memoryStores.memories.update()`; go, csharp: `client.Beta.MemoryStores.Memories.Update()`; java: `client.beta().memoryStores().memories().update()`; php: `$client->beta->memoryStores->memories->update()`; cli: `ant beta:memory-stores:memories update`; rust: `client.beta().memory_stores().memories().update()`) (atau `POST /v1/memory_stores/{memory_store_id}/memories` (python, ruby: `client.beta.memory_stores.memories.create()`; typescript: `client.beta.memoryStores.memories.create()`; go: `client.Beta.MemoryStores.Memories.New()`; java: `client.beta().memoryStores().memories().create()`; csharp: `client.Beta.MemoryStores.Memories.Create()`; php: `$client->beta->memoryStores->memories->create()`; cli: `ant beta:memory-stores:memories create`; rust: `client.beta().memory_stores().memories().create()`) jika memori induk telah dihapus, asalkan versi yang Anda inginkan masih disimpan).
 
 Versi memori lama mungkin dihapus setelah 30 hari. Untuk mempertahankan riwayat memori lebih lama, ekspor versi melalui API.
 
@@ -1093,6 +1182,19 @@ Daftar riwayat versi untuk sebuah store, yang terbaru lebih dulu. Contoh berikut
 
   version_id = versions.data[1].id
   ```
+
+  ```rust Rust
+  let memory_versions = client.beta().memory_stores().memory_versions();
+  let params = MemoryVersionListParams::new(&store.id).memory_id(&memory.id);
+  let mut versions = memory_versions.list(params).auto_pager();
+  let mut version_ids = Vec::new();
+  while let Some(version) = versions.try_next().await? {
+      println!("{}: {}", version.id, version.operation);
+      version_ids.push(version.id);
+  }
+
+  let version_id = &version_ids[1];
+  ```
 </CodeGroup>
 
 Lihat referensi [Mendaftar versi memori](https://platform.claude.com/docs/id/api/beta/memory_stores/memory_versions/list) untuk parameter lengkap dan skema respons.
@@ -1173,6 +1275,16 @@ Mengambil versi individual mengembalikan field yang sama dengan respons daftar d
   )
   puts version.content
   ```
+
+  ```rust Rust
+  let memory_versions = client.beta().memory_stores().memory_versions();
+  let params = MemoryVersionRetrieveParams::builder()
+      .memory_store_id(&store.id)
+      .memory_version_id(version_id)
+      .build();
+  let version = memory_versions.retrieve(params).await?;
+  println!("{}", version.content.unwrap_or_default());
+  ```
 </CodeGroup>
 
 Lihat referensi [Mengambil versi memori](https://platform.claude.com/docs/id/api/beta/memory_stores/memory_versions/retrieve) untuk parameter lengkap dan skema respons.
@@ -1249,6 +1361,15 @@ Versi yang merupakan head saat ini dari memori yang masih aktif tidak dapat dire
     version_id,
     memory_store_id: store.id
   )
+  ```
+
+  ```rust Rust
+  let memory_versions = client.beta().memory_stores().memory_versions();
+  let params = MemoryVersionRedactParams::builder()
+      .memory_store_id(&store.id)
+      .memory_version_id(version_id)
+      .build();
+  memory_versions.redact(params).await?;
   ```
 </CodeGroup>
 
@@ -1329,6 +1450,14 @@ Daftar store di workspace. Store yang diarsipkan dikecualikan secara default; at
     puts "#{memory_store.id} #{memory_store.name} #{memory_store.archived_at}"
   end
   ```
+
+  ```rust Rust
+  let params = MemoryStoreListParams::new().include_archived(true);
+  let mut stores = client.beta().memory_stores().list(params).auto_pager();
+  while let Some(store) = stores.try_next().await? {
+      println!("{} {} {:?}", store.id, store.name, store.archived_at);
+  }
+  ```
 </CodeGroup>
 
 Lihat referensi [Mendaftar memory store](https://platform.claude.com/docs/id/api/beta/memory_stores/list) untuk parameter lengkap dan skema respons.
@@ -1379,19 +1508,23 @@ Pengarsipan membuat store menjadi read-only dan mencegahnya dilampirkan ke sesi 
   ```ruby Ruby
   client.beta.memory_stores.archive(store.id)
   ```
+
+  ```rust Rust
+  client.beta().memory_stores().archive(&store.id).await?;
+  ```
 </CodeGroup>
 
 Lihat referensi [Mengarsipkan memory store](https://platform.claude.com/docs/id/api/beta/memory_stores/archive) untuk parameter lengkap dan skema respons.
 
-Untuk [menghapus store secara permanen](https://platform.claude.com/docs/id/api/beta/memory_stores/delete) beserta semua memori dan versinya, panggil `DELETE /v1/memory_stores/{memory_store_id}` (python, ruby: `client.beta.memory_stores.delete()`; typescript: `client.beta.memoryStores.delete()`; go, csharp: `client.Beta.MemoryStores.Delete()`; java: `client.beta().memoryStores().delete()`; php: `$client->beta->memoryStores->delete()`; cli: `ant beta:memory-stores delete`).
+Untuk [menghapus store secara permanen](https://platform.claude.com/docs/id/api/beta/memory_stores/delete) beserta semua memori dan versinya, panggil `DELETE /v1/memory_stores/{memory_store_id}` (python, ruby: `client.beta.memory_stores.delete()`; typescript: `client.beta.memoryStores.delete()`; go, csharp: `client.Beta.MemoryStores.Delete()`; java: `client.beta().memoryStores().delete()`; php: `$client->beta->memoryStores->delete()`; cli: `ant beta:memory-stores delete`; rust: `client.beta().memory_stores().delete()`).
 
 ## Praktik terbaik untuk pengelolaan memori
 
-Ketika sebuah store mencapai batas 10.000 memori, penulisan ke memori baru akan gagal: baik panggilan `POST /v1/memory_stores/{memory_store_id}/memories` (python, ruby: `client.beta.memory_stores.memories.create()`; typescript: `client.beta.memoryStores.memories.create()`; go: `client.Beta.MemoryStores.Memories.New()`; java: `client.beta().memoryStores().memories().create()`; csharp: `client.Beta.MemoryStores.Memories.Create()`; php: `$client->beta->memoryStores->memories->create()`; cli: `ant beta:memory-stores:memories create`) langsung maupun penulisan file oleh agen ke path yang belum dipetakan. Memori yang sudah ada tetap dapat dibaca dan diedit. Praktik berikut membantu Anda tetap jauh di bawah batas dan pulih dengan baik jika Anda mencapainya.
+Ketika sebuah store mencapai batas 10.000 memori, penulisan ke memori baru akan gagal: baik panggilan `POST /v1/memory_stores/{memory_store_id}/memories` (python, ruby: `client.beta.memory_stores.memories.create()`; typescript: `client.beta.memoryStores.memories.create()`; go: `client.Beta.MemoryStores.Memories.New()`; java: `client.beta().memoryStores().memories().create()`; csharp: `client.Beta.MemoryStores.Memories.Create()`; php: `$client->beta->memoryStores->memories->create()`; cli: `ant beta:memory-stores:memories create`; rust: `client.beta().memory_stores().memories().create()`) langsung maupun penulisan file oleh agen ke path yang belum dipetakan. Memori yang sudah ada tetap dapat dibaca dan diedit. Praktik berikut membantu Anda tetap jauh di bawah batas dan pulih dengan baik jika Anda mencapainya.
 
 * **Gunakan store yang terfokus.** Alih-alih satu store besar serba guna, gunakan store yang lebih kecil dan dibuat untuk tujuan tertentu: satu untuk setiap pengguna, satu untuk pengetahuan domain bersama, dan satu untuk konteks khusus proyek. Setiap store memiliki batas 10.000 memorinya sendiri, sehingga menjaga cakupan store mengurangi kemungkinan salah satunya penuh.
 
-* **Ringkas atau pangkas sebelum store penuh.** Hapus memori yang usang atau redundan dengan `DELETE /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.delete()`; typescript: `client.beta.memoryStores.memories.delete()`; go, csharp: `client.Beta.MemoryStores.Memories.Delete()`; java: `client.beta().memoryStores().memories().delete()`; php: `$client->beta->memoryStores->memories->delete()`; cli: `ant beta:memory-stores:memories delete`). Anda juga dapat menjalankan [sesi dreaming](https://platform.claude.com/docs/id/managed-agents/dreams), yang mengonsolidasikan konten yang terfragmentasi ke dalam store output baru yang terpisah alih-alih memodifikasi store asli. Alihkan sesi Anda ke store output tersebut, lalu arsipkan atau hapus store asli.
+* **Ringkas atau pangkas sebelum store penuh.** Hapus memori yang usang atau redundan dengan `DELETE /v1/memory_stores/{memory_store_id}/memories/{memory_id}` (python, ruby: `client.beta.memory_stores.memories.delete()`; typescript: `client.beta.memoryStores.memories.delete()`; go, csharp: `client.Beta.MemoryStores.Memories.Delete()`; java: `client.beta().memoryStores().memories().delete()`; php: `$client->beta->memoryStores->memories->delete()`; cli: `ant beta:memory-stores:memories delete`; rust: `client.beta().memory_stores().memories().delete()`). Anda juga dapat menjalankan [sesi dreaming](https://platform.claude.com/docs/id/managed-agents/dreams), yang mengonsolidasikan konten yang terfragmentasi ke dalam store output baru yang terpisah alih-alih memodifikasi store asli. Alihkan sesi Anda ke store output tersebut, lalu arsipkan atau hapus store asli.
 
 * **Lampirkan store baru bila masuk akal.** Jika sebuah store telah tumbuh melampaui cakupan kegunaannya, lampirkan store baru untuk konten baru dan lampirkan store asli dengan akses `read_only`. Agen dapat membaca dari keduanya sambil hanya menulis ke store yang baru.
 

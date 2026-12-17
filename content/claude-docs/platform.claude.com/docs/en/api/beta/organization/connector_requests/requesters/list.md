@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/connector_requests/requesters/list
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 8bc70646d2f33760ffceb2c231d11ba80b012c268d6f03b4f4fb46f41db0d40b
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: b5c1ef6650a1328199d0ffdb0cfe5c87ed7f392d47222e8966667bb387026538
 ---
 
 ---
@@ -23,7 +23,7 @@ members' requests are listed. The entries that one decision answered share its
 answered. Returns `404` when no current member of the organization has asked for the
 connector.
 
-**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:connectors` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 Every request must include the beta header `anthropic-beta: ce-connectors-2026-09-16`. A request without it returns `404`, exactly as if the endpoint did not exist. The Connectors API is in beta and is available to Claude Enterprise organizations only. It is not available to Claude Platform (Claude Console) organizations, or to organizations with HIPAA readiness enabled.
 

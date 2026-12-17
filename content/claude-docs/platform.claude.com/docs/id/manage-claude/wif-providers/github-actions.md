@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-providers/github-actions
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 1352b4a3c1c93edc4d88d54bf3485efa82213ab29533a4da278b37b51124ca8c
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 2059baf6aa675c158ee3eeb0c33c680e0d77552719bba90c6dc686458dca47d1
 ---
 
 ---
@@ -251,7 +251,7 @@ Kemudian panggil Claude API dari skrip Anda. Klien SDK yang Anda buat tanpa kred
   ```go Go
   // Membaca ANTHROPIC_FEDERATION_RULE_ID, ANTHROPIC_ORGANIZATION_ID,
   // ANTHROPIC_SERVICE_ACCOUNT_ID, ANTHROPIC_WORKSPACE_ID, dan ANTHROPIC_IDENTITY_TOKEN_FILE
-  // dari environment job.
+  // dari lingkungan job.
   client := anthropic.NewClient()
 
   message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
@@ -306,7 +306,7 @@ Kemudian panggil Claude API dari skrip Anda. Klien SDK yang Anda buat tanpa kred
 
   # Membaca ANTHROPIC_FEDERATION_RULE_ID, ANTHROPIC_ORGANIZATION_ID,
   # ANTHROPIC_SERVICE_ACCOUNT_ID, ANTHROPIC_WORKSPACE_ID, dan ANTHROPIC_IDENTITY_TOKEN_FILE
-  # dari environment job.
+  # dari lingkungan job.
   client = Anthropic::Client.new
 
   message = client.messages.create(
@@ -315,6 +315,18 @@ Kemudian panggil Claude API dari skrip Anda. Klien SDK yang Anda buat tanpa kred
     messages: [{role: "user", content: "Hello, Claude"}]
   )
   puts message.content.find { it.type == :text }.text
+  ```
+
+  ```rust Rust
+  // Membaca ANTHROPIC_FEDERATION_RULE_ID, ANTHROPIC_ORGANIZATION_ID,
+  // ANTHROPIC_SERVICE_ACCOUNT_ID, ANTHROPIC_WORKSPACE_ID, dan ANTHROPIC_IDENTITY_TOKEN_FILE
+  // dari lingkungan job.
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{}", message.text());
   ```
 </CodeGroup>
 

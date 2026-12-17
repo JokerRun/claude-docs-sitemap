@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/errors
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: d47cb902c0c84cc38bc45e4e0668391020fe264458a5761dfd68a746e93f83b3
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 8aa6ff795d4a3d3de633455eeeaa856968ffea6e86f0b194bfbb02aa86225552
 ---
 
 ---
@@ -61,7 +61,7 @@ SDK tidak mencoba ulang error di dalam stream. Untuk menangkapnya, lihat [Menang
 
 ### Percobaan ulang
 
-Secara default, SDK mencoba ulang permintaan yang gagal hingga dua kali (total tiga percobaan). Untuk mengubah jumlah percobaan ulang, atur `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`) pada klien. Nilai `0` menonaktifkan percobaan ulang.
+Secara default, SDK mencoba ulang permintaan yang gagal hingga dua kali (total tiga percobaan). Untuk mengubah jumlah percobaan ulang, atur `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`; rust: `.max_retries()`) pada klien. Nilai `0` menonaktifkan percobaan ulang.
 
 Untuk setiap percobaan yang gagal, SDK menentukan dua hal:
 
@@ -321,6 +321,25 @@ Bagian ini mencantumkan apa yang perlu ditangkap atau diperiksa di SDK untuk set
 
     Untuk mengakses exception yang mendasarinya, lihat [Menangani error di Ruby](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/ruby#handling-errors).
   </Tab>
+
+  <Tab title="Rust">
+    Panggilan yang gagal mengembalikan `CallError`, dan stream yang gagal setelah dimulai mengembalikan `StreamError`. Tipe-tipe ini berada di root crate `anthropic`, dan `ErrorCode` berada di `anthropic::error`. Arm pertama yang cocok yang berlaku, jadi letakkan pola yang lebih sempit terlebih dahulu.
+
+    | Untuk menangani | Cocokkan |
+    | ----- | ----- |
+    | Satu [kode error](https://platform.claude.com/docs/id/api/errors#error-codes) | `CallError::Api(error) if error.error_code() == Some(&ErrorCode::EnforcedSpendLimitReached)` (lihat [Menangani kode error tertentu](https://platform.claude.com/docs/id/api/handle-errors#handle-a-specific-error-code)) |
+    | Satu status HTTP, seperti 429 | `CallError::Api(error) if error.kind() == ApiErrorKind::RateLimit` |
+    | Setiap 4xx | `CallError::Api(error) if error.is_client_error()` |
+    | Setiap 5xx, seperti 500, 504, dan 529 | `CallError::Api(error) if error.is_server_error()` |
+    | Setiap respons error | `CallError::Api(error)` |
+    | Event error di dalam stream | `StreamError::Event(error)` |
+    | Timeout klien (SDK berhenti menunggu) | `CallError::Timeout(error)`, atau `StreamError::Timeout(error)` di tengah stream |
+    | Kegagalan koneksi | `CallError::Connection(error)`, atau `StreamError::Connection(error)` di tengah stream |
+
+    Untuk status yang tidak memiliki varian `ApiErrorKind`, bandingkan `error.status()`.
+
+    Untuk informasi lebih lanjut, lihat [Menangani error di Rust](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/rust#handling-errors).
+  </Tab>
 </Tabs>
 
 Tabel ini didasarkan pada status HTTP dan kode error, bukan pada `error.type`:
@@ -328,7 +347,7 @@ Tabel ini didasarkan pada status HTTP dan kode error, bukan pada `error.type`:
 * Error 503 dengan `overloaded_error` dihitung sebagai 5xx, bukan sebagai 529.
 * Event error di dalam stream tidak pernah cocok dengan baris status atau kelas suatu kode. Status HTTP-nya adalah 200 milik stream atau tidak ada.
 
-Untuk menangani berdasarkan `error.type`, periksa `type` (csharp: `Type`; go: `Type()`; java: `type()`; php: `getType()`) pada error, seperti dalam [Menangani error dalam stream](https://platform.claude.com/docs/id/api/handle-errors#handle-an-error-in-a-stream).
+Untuk menangani berdasarkan `error.type`, periksa `type` (csharp: `Type`; go: `Type()`; java: `type()`; php: `getType()`; rust: `error_type()`) pada error, seperti dalam [Menangani error dalam stream](https://platform.claude.com/docs/id/api/handle-errors#handle-an-error-in-a-stream).
 
 ## ID permintaan
 
@@ -336,9 +355,9 @@ Setiap respons API menyertakan header `request-id` yang unik. Header ini berisi 
 
 Pada [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), respons menyertakan dua ID permintaan: ID permintaan AWS (`x-amzn-requestid`, primer, diindeks di CloudTrail) dan ID permintaan Anthropic (`request-id`, sekunder). Gunakan ID permintaan AWS untuk pencarian CloudTrail dan ID permintaan Anthropic untuk tiket dukungan Anthropic.
 
-Ketika API mengembalikan respons error, baca ID dari error SDK, di `request_id` (typescript: `requestID`; csharp, go: `RequestID`; java: `requestId()`; php: `getRequestID()`). Untuk contohnya, lihat [Menangkap error berdasarkan jenisnya](https://platform.claude.com/docs/id/api/handle-errors#catch-errors-by-kind). Ketika permintaan berhasil, baca ID dari respons.
+Ketika API mengembalikan respons error, baca ID dari error SDK, di `request_id` (typescript: `requestID`; csharp, go: `RequestID`; java: `requestId()`; php: `getRequestID()`; rust: `request_id()`). Untuk contohnya, lihat [Menangkap error berdasarkan jenisnya](https://platform.claude.com/docs/id/api/handle-errors#catch-errors-by-kind). Ketika permintaan berhasil, baca ID dari respons.
 
-SDK Python dan TypeScript menyediakan ID permintaan sebagai properti `_request_id` pada objek respons tingkat teratas. SDK C#, Go, Java, dan PHP menyediakannya melalui accessor respons mentah masing-masing, sedangkan SDK Ruby menyediakannya melalui [middleware](https://platform.claude.com/docs/id/cli-sdks-libraries/middleware). Di semua SDK kecuali Ruby, gunakan `with_raw_response` (typescript: `.withResponse()`; java: `.withRawResponse()`; csharp: `WithRawResponse`; go: `option.WithResponseInto()`; php: `->raw`) untuk membaca [header respons](https://platform.claude.com/docs/id/api/overview#response-headers) lainnya, seperti `anthropic-organization-id` dan [`anthropic-workspace-id`](https://platform.claude.com/docs/id/manage-claude/workspaces#identify-the-workspace-behind-an-api-response). Di Ruby, gunakan middleware yang sama. Di Claude Platform on AWS, gunakan juga accessor respons mentah untuk membaca ID permintaan AWS (`x-amzn-requestid`):
+SDK Python, TypeScript, dan Rust menyediakan ID permintaan pada objek respons tingkat teratas, sebagai `_request_id` (rust: `request_id()`). SDK C#, Go, Java, dan PHP menyediakannya melalui accessor respons mentah masing-masing, sedangkan SDK Ruby menyediakannya melalui [middleware](https://platform.claude.com/docs/id/cli-sdks-libraries/middleware). Di semua SDK kecuali Ruby, gunakan `with_raw_response` (typescript: `.withResponse()`; java: `.withRawResponse()`; csharp: `WithRawResponse`; go: `option.WithResponseInto()`; php: `->raw`; rust: `.with_response()`) untuk membaca [header respons](https://platform.claude.com/docs/id/api/overview#response-headers) lainnya, seperti `anthropic-organization-id` dan [`anthropic-workspace-id`](https://platform.claude.com/docs/id/manage-claude/workspaces#identify-the-workspace-behind-an-api-response). Di Ruby, gunakan middleware yang sama. Di Claude Platform on AWS, gunakan juga accessor respons mentah untuk membaca ID permintaan AWS (`x-amzn-requestid`):
 
 <CodeGroup>
   ```bash cURL
@@ -503,6 +522,15 @@ SDK Python dan TypeScript menyediakan ID permintaan sebagai properti `_request_i
     .withResponse();
   console.log("AWS request ID:", raw.headers.get("x-amzn-requestid"));
   console.log("Anthropic request ID:", request_id);
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("Request ID: {}", message.request_id().unwrap_or_default());
   ```
 </CodeGroup>
 
@@ -675,6 +703,17 @@ Jika Anda tidak perlu memproses event secara bertahap, SDK dapat mengonsumsi str
   ).accumulated_message
 
   puts message.content.find { it.type == :text }.text
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Write a detailed analysis...");
+  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 128_000);
+  let stream = client.messages().create_stream(params).accumulate().await?;
+  let message = stream.final_message().await?;
+
+  println!("{}", message.text());
   ```
 </CodeGroup>
 

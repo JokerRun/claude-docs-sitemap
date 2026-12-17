@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/authentication
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 7d54421cbbeb63779ed74550cabfe3489ab39bf46fef5c6ba8865c6b27b9afa8
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 65b05ea72a9945ad2dd3f5c9c05d60dfaf2dd7bb360ef01945fa652b1e80cd76
 ---
 
 ---
@@ -76,7 +76,7 @@ On your own computer, you can sign in with the `ant` CLI instead of creating a k
         For Linux environments, download the release binary directly.
 
         ```bash
-        VERSION=2.20.0
+        VERSION=2.21.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -177,8 +177,8 @@ A request sent directly from a browser is a cross-origin (CORS) request. The API
 
 Some organization and workspace settings block browser requests, even with that header. These settings include the following:
 
-* [Zero data retention (ZDR)](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope)
-* A [customer-managed encryption key](https://platform.claude.com/docs/en/manage-claude/cmek) attached to a workspace
+* [Legacy zero data retention (Legacy ZDR)](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope)
+* [HIPAA readiness](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-readiness)
 
 No Claude Console setting overrides the block. For a blocked request, the API returns a 401 `authentication_error`, even though the credential is valid. The error’s message begins `CORS requests are not allowed for this Organization`.
 

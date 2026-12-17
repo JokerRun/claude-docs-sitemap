@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 5860722d7d56508a25429a8feb28a4105ac9b4692b878a9fb0ed59a6a151f49f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: dae473f389507df3998bfaad9d4ad6a51ec1e22057a1b3f48a47d8efc9fe23b0
 ---
 
 ---
@@ -368,6 +368,31 @@ Here’s an example where Claude programmatically queries a database multiple ti
   )
 
   puts message
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct QueryDatabase {
+      /// SQL query to execute
+      sql: String,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let description =
+      "Execute a SQL query against the sales database. Returns a list of rows as JSON objects.";
+  let query_database = Tool::for_type::<QueryDatabase>("query_database")
+      .description(description)
+      .allowed_callers([AllowedCaller::CodeExecution20260120]);
+
+  let prompt = "Query sales data for the West, East, and Central regions, then tell me which \
+      region had the highest revenue";
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [MessageParam::user(prompt)], 4096)
+      .add_tool(CodeExecutionTool20260120::new())
+      .add_tool(query_database);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 
@@ -1151,6 +1176,59 @@ Send the full conversation history plus your tool result. Three details matter o
   )
 
   puts message
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct QueryDatabase {
+      /// SQL query to execute
+      sql: String,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let description =
+      "Execute a SQL query against the sales database. Returns a list of rows as JSON objects.";
+  let query_database = Tool::for_type::<QueryDatabase>("query_database")
+      .description(description)
+      .allowed_callers([AllowedCaller::CodeExecution20260120]);
+
+  let prompt = "Query customer purchase history from the last quarter and identify our top 5 \
+      customers by revenue";
+  let code = ContentBlockParam::server_tool_use(
+      "srvtoolu_abc123",
+      json!({ "code": "..." }),
+      ServerToolUseBlockParamName::CodeExecution,
+  );
+  let caller = ToolUseBlockParamCaller::code_execution_20260120("srvtoolu_abc123");
+  let call = ToolUseBlockParam::builder()
+      .id("toolu_def456")
+      .name("query_database")
+      .input(json!({ "sql": "<sql>" }))
+      .caller(caller)
+      .build();
+  let rows = concat!(
+      r#"[{"customer_id": "C1", "revenue": 45000}, "#,
+      r#"{"customer_id": "C2", "revenue": 38000}, ...]"#
+  );
+  let messages = [
+      MessageParam::user(prompt),
+      MessageParam::assistant([
+          ContentBlockParam::text("I'll query the purchase history and analyze the results."),
+          code,
+          call.into(),
+      ]),
+      MessageParam::user([ContentBlockParam::tool_result("toolu_def456", rows)]),
+  ];
+
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 4096)
+      .container("container_xyz789") // Reuse the container
+      // Same tools array as the original request
+      .add_tool(CodeExecutionTool20260120::new())
+      .add_tool(query_database);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 

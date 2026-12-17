@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 8846fe7f1342e50b011e38cca3f783449f6be42ba18a0504606731beb8e9cb6d
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 59b0541823409bb604b06abec8475a7062aff4541461e1ad36473d96bc0604ba
 ---
 
 ---
@@ -241,6 +241,17 @@ Setting a role in the system prompt focuses Claude’s behavior and tone for you
   )
 
   puts message.content
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("How do I sort a list of dictionaries by key?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .system("You are a helpful coding assistant specializing in Python.");
+  let message = client.messages().create(params).await?;
+
+  println!("{:#?}", message.content);
   ```
 </CodeGroup>
 
@@ -720,6 +731,16 @@ The following request uses a manual budget, which is the form to move away from.
     messages: [{ role: "user", content: "..." }]
   )
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Before: extended thinking with a manual budget
+  let question = MessageParam::user("...");
+  let params = MessageCreateParams::new(Model::ClaudeOpus4_6, [question], 16_000)
+      .thinking(ThinkingConfigEnabled::new(10_000)); // budget_tokens
+  client.messages().create(params).await?;
+  ```
 </CodeGroup>
 
 The following request uses adaptive thinking. It differs from the first request in three fields:
@@ -864,6 +885,17 @@ Both requests set `max_tokens` to `16000`.
     output_config: { effort: "high" },
     messages: [{ role: "user", content: "..." }]
   )
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // After: adaptive thinking with effort
+  let question = MessageParam::user("...");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+      .thinking(ThinkingConfigAdaptive::new())
+      .output_config(OutputConfig::new().effort(EffortLevel::High));
+  client.messages().create(params).await?;
   ```
 </CodeGroup>
 

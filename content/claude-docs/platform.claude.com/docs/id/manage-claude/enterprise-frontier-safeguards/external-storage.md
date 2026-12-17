@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage
-fetched_at: 2026-12-13T02:16:31.977630Z
-sha256: c13bf44faf271b50039d998936ee0b10ee8eb3a35104cf30fb5e07c9711168ec
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: d982515987489bd3d17e464bfee37f660b50cd728e9e966e34b673501da65d80
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Buat bucket di akun cloud Anda sendiri, hubungkan bucket tersebut d
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan Internal use only, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms), dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 Dengan Enterprise Frontier Safeguards (EFS), [penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-owned-storage) menyimpan data keselamatan tersegel sebuah workspace di bucket dalam akun cloud Anda sendiri.
@@ -163,6 +163,20 @@ Pastikan Anda memiliki hal-hal berikut:
 
     Ketika API menolak permintaan, panggilan SDK gagal dengan error yang teksnya memuat seluruh body respons. Cari di sana `error.details.error_code`.
   </Tab>
+
+  <Tab title="Rust">
+    Aktifkan metode Admin API milik SDK dengan `cargo add anthropic --features admin`.
+
+    Gunakan satu kredensial untuk setiap permintaan di halaman ini. Gunakan [bearer token OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan cakupan `org:admin`. Atau gunakan kunci pribadi atau kunci akun layanan yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types)). Apa pun pilihannya, akun tersebut harus memiliki peran admin. Jangan gunakan kunci Admin API: kunci tersebut tidak dapat melampirkan atau melepas penyimpanan.
+
+    Atur `ANTHROPIC_AUTH_TOKEN` ke token, atau `ANTHROPIC_API_KEY` ke kunci. Atur hanya salah satunya: jika keduanya diatur, SDK mengirim kunci. Token tersebut berumur pendek: jika permintaan mengembalikan error 401, dapatkan token baru.
+
+    SDK mengirim kredensial Anda dan header `anthropic-version` untuk Anda. Pada permintaan External Storage, SDK juga mengirim `anthropic-beta: efs-2026-10-01`. Pada permintaan workspace yang mengatur `inference_data_privacy`, SDK tidak mengirimnya, jadi teruskan sendiri `efs-2026-10-01` ke SDK, seperti yang ditunjukkan contoh-contoh lampirkan dan lepas.
+
+    Ketika API menolak permintaan, panggilan SDK gagal dengan error yang teksnya memuat seluruh body respons. Cari di sana `error.details.error_code`.
+
+    Di Rust, teks error tidak memuat body, jadi panggil `error_code()` pada error API sebagai gantinya. [Menangkap error berdasarkan jenisnya](https://platform.claude.com/docs/id/api/handle-errors#catch-errors-by-kind) menunjukkan caranya.
+  </Tab>
 </Tabs>
 
 ## Daftarkan bucket Anda
@@ -184,7 +198,7 @@ Beri tahu Anthropic bucket mana yang akan Anda gunakan:
         "type": "aws",
         "account_id": "111122223333",
         "bucket_name": "acme-claude-retention",
-        "region": "us-east-2"
+        "region": "us-east-1"
       }
     }'
   ```
@@ -192,7 +206,7 @@ Beri tahu Anthropic bucket mana yang akan Anda gunakan:
   ```bash CLI
   ant beta:organization:external-storage create \
     --display-name "Claude retention" \
-    --provider-config '{type: aws, account_id: "111122223333", bucket_name: acme-claude-retention, region: us-east-2}'
+    --provider-config '{type: aws, account_id: "111122223333", bucket_name: acme-claude-retention, region: us-east-1}'
   ```
 
   ```python Python
@@ -204,7 +218,7 @@ Beri tahu Anthropic bucket mana yang akan Anda gunakan:
           "type": "aws",
           "account_id": "111122223333",
           "bucket_name": "acme-claude-retention",
-          "region": "us-east-2",
+          "region": "us-east-1",
       },
   )
 
@@ -221,7 +235,7 @@ Beri tahu Anthropic bucket mana yang akan Anda gunakan:
       type: "aws",
       account_id: "111122223333",
       bucket_name: "acme-claude-retention",
-      region: "us-east-2"
+      region: "us-east-1"
     }
   });
 
@@ -241,7 +255,7 @@ Beri tahu Anthropic bucket mana yang akan Anda gunakan:
       {
           AccountID = "111122223333",
           BucketName = "acme-claude-retention",
-          Region = "us-east-2",
+          Region = "us-east-1",
       },
   });
 
@@ -260,7 +274,7 @@ Beri tahu Anthropic bucket mana yang akan Anda gunakan:
   			OfAWS: &anthropic.BetaAWSExternalStorageConfigParam{
   				AccountID:  "111122223333",
   				BucketName: "acme-claude-retention",
-  				Region:     "us-east-2",
+  				Region:     "us-east-1",
   			},
   		},
   	},
@@ -285,7 +299,7 @@ Beri tahu Anthropic bucket mana yang akan Anda gunakan:
           .providerConfig(BetaAwsExternalStorageConfigParam.builder()
               .accountId("111122223333")
               .bucketName("acme-claude-retention")
-              .region("us-east-2")
+              .region("us-east-1")
               .build())
           .build();
       var storage = client.beta().organization().externalStorage().create(params);
@@ -304,7 +318,7 @@ Beri tahu Anthropic bucket mana yang akan Anda gunakan:
           'type' => 'aws',
           'accountID' => '111122223333',
           'bucketName' => 'acme-claude-retention',
-          'region' => 'us-east-2',
+          'region' => 'us-east-1',
       ],
   );
 
@@ -321,12 +335,32 @@ Beri tahu Anthropic bucket mana yang akan Anda gunakan:
       type: :aws,
       account_id: "111122223333",
       bucket_name: "acme-claude-retention",
-      region: "us-east-2"
+      region: "us-east-1"
     }
   )
 
   puts "id: #{storage.id}"
   puts "status: #{storage.status.type}"
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::organization::external_storage::{
+      BetaAwsExternalStorageConfigParam, ExternalStorageCreateParams,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let config = BetaAwsExternalStorageConfigParam::builder()
+      .account_id("111122223333")
+      .bucket_name("acme-claude-retention")
+      .region("us-east-1")
+      .build();
+  let params = ExternalStorageCreateParams::new(config).display_name("Claude retention");
+  let external_storage = client.beta().organization().external_storage();
+  let storage = external_storage.create(params).await?;
+
+  println!("id: {}", storage.id);
+  println!("status: {}", storage.status.kind());
   ```
 </CodeGroup>
 
@@ -348,7 +382,7 @@ Responsnya terlihat seperti ini:
     "type": "aws",
     "account_id": "111122223333",
     "bucket_name": "acme-claude-retention",
-    "region": "us-east-2"
+    "region": "us-east-1"
   },
   "status": {
     "type": "pending_configuration"
@@ -427,9 +461,19 @@ Untuk memeriksa perubahan, jalankan **Test setup** di langkah 4. Jika sebuah keb
 
 ### 2. Buat bucket Anda dan kunci KMS-nya
 
-Pada langkah ini, Anda membuat bucket yang menyimpan data Anda, beserta kunci KMS-nya. Kunci KMS adalah kunci enkripsi default bucket, sehingga kunci tersebut mengenkripsi apa yang ditulis Anthropic di sana. Kunci ini terpisah dari [kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#attach-a-customer-managed-key) yang Anda lampirkan ke workspace.
+Pada langkah ini, Anda membuat bucket yang menyimpan data Anda, beserta kunci KMS-nya. Jangan gunakan bucket yang sama untuk [Enterprise Frontier Safeguards di Amazon Bedrock](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock). Kunci KMS adalah kunci enkripsi default bucket, sehingga kunci tersebut mengenkripsi apa yang ditulis Anthropic di sana. Kunci ini terpisah dari [kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#attach-a-customer-managed-key) yang Anda lampirkan ke workspace.
 
-Buat bucket Anda dan kunci KMS-nya di salah satu region AWS berikut: `us-east-2`, `us-east-1`, `us-west-2`, `eu-central-1`, `eu-west-1`, `ap-northeast-1`, atau `ap-southeast-2`. Anda tidak dapat mengubah region bucket di kemudian hari. Region bucket Anda menentukan tempat penyedia cloud Anda menyimpan objek-objek bucket. Region tersebut tidak mengubah [tempat inferensi model berjalan](https://platform.claude.com/docs/id/manage-claude/data-residency#inference-geo) atau tempat Anthropic memproses data Anda. Anthropic merekomendasikan `us-east-2` karena Anthropic membaca dan menulis bucket Anda dari `us-east-2`.
+Buat bucket Anda dan kunci KMS-nya di salah satu region AWS berikut:
+
+* `us-east-1` (direkomendasikan)
+* `us-east-2`
+* `us-west-2`
+* `eu-central-1`
+* `eu-west-1`
+* `ap-northeast-1`
+* `ap-southeast-2`
+
+Anda tidak dapat mengubah region bucket di kemudian hari. Region bucket Anda menentukan tempat penyedia cloud Anda menyimpan objek-objek bucket. Region tersebut tidak mengubah [tempat inferensi model berjalan](https://platform.claude.com/docs/id/manage-claude/data-residency#inference-geo) atau tempat Anthropic memproses data Anda.
 
 File penyiapan membuat kunci dan bucket dengan pengaturan berikut:
 
@@ -468,7 +512,7 @@ Dapatkan file penyiapan dan perintah-perintahnya dari Claude Console, yang mengi
 
 </Where>
 
-Buat semuanya di region yang Anda masukkan di dialog, meskipun header file menyebut `us-east-2`. Untuk bucket baru, jalankan hanya file yang diberikan dialog, yang membuat tujuh peran. Jika Anda sudah menjalankan file sebelumnya yang membuat peran dengan nama tetap, lihat “Test setup menyatakan bahwa Anthropic tidak dapat mengambil alih peran verify” di [Pemecahan masalah](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#troubleshooting).
+Buat semuanya di region yang Anda masukkan di dialog, meskipun header file menyebut region lain. Untuk bucket baru, jalankan hanya file yang diberikan dialog, yang membuat tujuh peran. Jika Anda sudah menjalankan file sebelumnya yang membuat peran dengan nama tetap, lihat “Test setup menyatakan bahwa Anthropic tidak dapat mengambil alih peran verify” di [Pemecahan masalah untuk penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#troubleshooting).
 
 <Warning title="Jangan jalankan file tujuh peran di atas penyiapan dengan nama peran tetap">
   Jika Anda memiliki penyiapan yang telah lolos **Test setup** dan perannya memiliki nama tetap, seperti `anthropic-efs-ingest`, biarkan penyiapan tersebut dan tujuan penyimpanannya apa adanya. Di folder Terraform penyiapan tersebut, jangan terapkan file yang membuat tujuh peran, karena apply akan menghapus peran-peran bernama tetap tersebut dan memutus akses Anthropic.
@@ -530,7 +574,7 @@ Langkah ini membahas tujuh peran IAM yang memberi Anthropic akses ke bucket Anda
 | `maintenance` | Membaca dan menulis objek di bawah `slab/`, `media/`, dan `slab-manifest/`, serta menambahkan penanda hapus pada objek tersebut. Membaca laporan inventaris di bawah `inventory/` dan konfigurasi bucket. Mencantumkan `slab/`, `media/`, `slab-manifest/`, dan `inventory/`. Dapat mencantumkan multipart upload yang belum selesai di mana saja di dalam bucket. Peran ini tidak pernah menghapus versi objek. | `kms:GenerateDataKey` dan `kms:Decrypt` |
 | `media-erasure` | Mencantumkan `media/` dan menghapus versi objek di bawahnya secara permanen, dan tidak melakukan hal lain. | Tidak ada |
 | `verify` | Menulis, membaca, dan menghapus objek uji beserta versinya di bawah `verify/`, serta mencantumkan versi objek di sana. Membaca konfigurasi bucket. Dapat membaca manifes laporan inventaris di bawah `inventory/`, dan mencantumkan `inventory/`. | `kms:GenerateDataKey`, `kms:Decrypt`, dan `kms:DescribeKey` |
-| `transcripts` | Menulis transkrip di bawah `transcripts/`. Mencantumkan dan menghapus versinya secara permanen. Peran ini tidak dapat membaca transkrip. | `kms:GenerateDataKey` dan `kms:Decrypt` |
+| `transcripts` | Menulis transkrip di bawah `transcripts/`. Dapat mencantumkan dan menghapus versinya secara permanen. Peran ini tidak dapat membaca transkrip. | `kms:GenerateDataKey` dan `kms:Decrypt` |
 | `review` | Menulis, membaca, dan mencantumkan Safety Cases di bawah `review-cases/`. Menulis ringkasan dan Safety Notices di bawah `review-summaries/` dan `review-notices/`. Membaca dan mencantumkan respons tim Anda di bawah `review-responses/`. Dapat menghapus kasus, ringkasan, dan Safety Notices secara permanen. Peran ini tidak dapat membaca transkrip, atau menulis, mengubah, maupun menghapus respons. | `kms:GenerateDataKey` dan `kms:Decrypt` |
 
 Setiap peran hanya memercayai peran di akun AWS Anthropic, `804820989669`, yang namanya diawali dengan `anthropic-storage-broker-` (untuk peran review, `anthropic-review-broker-`). Pemanggil harus berada di organisasi AWS milik Anthropic. Setiap peran juga mewajibkan external ID Anda dan source identity dari kumpulan yang diizinkan untuk peran tersebut. File penyiapan Anda berisi kebijakan lengkap setiap peran.
@@ -683,6 +727,17 @@ Minta Anthropic untuk memeriksa penyiapan Anda. Permintaan ini tidak memiliki bo
   storage = client.beta.organization.external_storage.activate("estrg_01SDCCSbTxrXDpWc1phhtcfK")
 
   puts "status: #{storage.status.type}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let external_storage = client.beta().organization().external_storage();
+  let storage = external_storage
+      .activate("estrg_01SDCCSbTxrXDpWc1phhtcfK")
+      .await?;
+
+  println!("status: {}", storage.status.kind());
   ```
 </CodeGroup>
 
@@ -921,6 +976,35 @@ Untuk melampirkan bucket Anda, perbarui workspace dengan `POST /v1/organizations
   )
 
   puts "safeguards_storage: #{workspace.inference_data_privacy&.safeguards_storage&.type}"
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::{
+      AnthropicBeta,
+      organization::workspaces::{
+          BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
+          BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+      },
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let storage = BetaStorageMemberParam::external("estrg_01SDCCSbTxrXDpWc1phhtcfK");
+  let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Disabled);
+  let privacy = BetaInferenceDataPrivacyUpdateParam::new()
+      .safeguards_storage(storage)
+      .human_review(review);
+  let params = WorkspaceUpdateParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+      .inference_data_privacy(privacy)
+      .add_beta(AnthropicBeta::Efs2026_10_01);
+  let workspaces = client.beta().organization().workspaces();
+  let workspace = workspaces.update(params).await?;
+
+  if let Some(privacy) = workspace.inference_data_privacy
+      && let Some(storage) = privacy.safeguards_storage
+  {
+      println!("safeguards_storage: {}", storage.kind());
+  }
   ```
 </CodeGroup>
 
@@ -1289,6 +1373,20 @@ Pastikan Anda memiliki hal-hal berikut:
 
     Ketika API menolak permintaan, panggilan SDK gagal dengan error yang teksnya memuat seluruh body respons. Cari di sana `error.details.error_code`.
   </Tab>
+
+  <Tab title="Rust">
+    Aktifkan metode Admin API pada SDK dengan `cargo add anthropic --features admin`.
+
+    Gunakan satu kredensial untuk setiap permintaan di halaman ini. Gunakan [bearer token OAuth](https://platform.claude.com/docs/id/manage-claude/admin-api#oauth-bearer-token) dengan cakupan `org:admin`. Atau gunakan kunci pribadi atau kunci akun layanan yang tidak dibatasi pada sebuah workspace (lihat [Jenis kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-types)). Apa pun pilihannya, akun tersebut harus memiliki peran admin. Jangan gunakan kunci Admin API: kunci tersebut tidak dapat melampirkan atau melepas penyimpanan.
+
+    Atur `ANTHROPIC_AUTH_TOKEN` ke token, atau `ANTHROPIC_API_KEY` ke kunci. Atur hanya salah satunya: jika keduanya diatur, SDK mengirim kunci. Token tersebut berumur pendek: jika permintaan mengembalikan error 401, dapatkan token baru.
+
+    SDK mengirim kredensial Anda dan header `anthropic-version` untuk Anda. Pada permintaan External Storage, SDK juga mengirim `anthropic-beta: efs-2026-10-01`. Pada permintaan workspace yang mengatur `inference_data_privacy`, SDK tidak mengirimnya, jadi teruskan sendiri `efs-2026-10-01` ke SDK, seperti yang ditunjukkan contoh-contoh lampirkan dan lepas.
+
+    Ketika API menolak permintaan, panggilan SDK gagal dengan error yang teksnya memuat seluruh body respons. Cari di sana `error.details.error_code`.
+
+    Di Rust, teks error tidak memuat body, jadi panggil `error_code()` pada error API sebagai gantinya. [Menangkap error berdasarkan jenisnya](https://platform.claude.com/docs/id/api/handle-errors#catch-errors-by-kind) menunjukkan caranya.
+  </Tab>
 </Tabs>
 
 </Where>
@@ -1526,6 +1624,26 @@ Beri tahu Anthropic bucket mana yang akan Anda gunakan, agar Claude Console dapa
   puts "id: #{storage.id}"
   puts "status: #{storage.status.type}"
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::organization::external_storage::{
+      BetaGcpExternalStorageConfigParam, ExternalStorageCreateParams,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let config = BetaGcpExternalStorageConfigParam::builder()
+      .project_number("123456789012")
+      .bucket_name("acme-claude-retention")
+      .region("us-east5")
+      .build();
+  let params = ExternalStorageCreateParams::new(config).display_name("Claude retention");
+  let external_storage = client.beta().organization().external_storage();
+  let storage = external_storage.create(params).await?;
+
+  println!("id: {}", storage.id);
+  println!("status: {}", storage.status.kind());
+  ```
 </CodeGroup>
 
 Atur field-field berikut di `provider_config`:
@@ -1717,6 +1835,17 @@ Minta Anthropic untuk memeriksa penyiapan Anda. Permintaan ini tidak memiliki bo
 
   puts "status: #{storage.status.type}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let external_storage = client.beta().organization().external_storage();
+  let storage = external_storage
+      .activate("estrg_01SDCCSbTxrXDpWc1phhtcfK")
+      .await?;
+
+  println!("status: {}", storage.status.kind());
+  ```
 </CodeGroup>
 
 Jika setiap pemeriksaan lolos, statusnya menjadi `available`. **Test setup** di Claude Console mengirim permintaan yang sama.
@@ -1851,6 +1980,17 @@ Anda dapat menghapus External Storage hanya jika belum pernah ada workspace yang
   deleted = client.beta.organization.external_storage.delete("estrg_01SDCCSbTxrXDpWc1phhtcfK")
 
   puts "id: #{deleted.id}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let external_storage = client.beta().organization().external_storage();
+  let deleted = external_storage
+      .delete("estrg_01SDCCSbTxrXDpWc1phhtcfK")
+      .await?;
+
+  println!("id: {}", deleted.external_storage_id);
   ```
 </CodeGroup>
 
@@ -2115,6 +2255,35 @@ Untuk melampirkan bucket Anda, perbarui workspace dengan `POST /v1/organizations
 
   puts "safeguards_storage: #{workspace.inference_data_privacy&.safeguards_storage&.type}"
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::{
+      AnthropicBeta,
+      organization::workspaces::{
+          BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
+          BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+      },
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let storage = BetaStorageMemberParam::external("estrg_01SDCCSbTxrXDpWc1phhtcfK");
+  let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Disabled);
+  let privacy = BetaInferenceDataPrivacyUpdateParam::new()
+      .safeguards_storage(storage)
+      .human_review(review);
+  let params = WorkspaceUpdateParams::new("wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
+      .inference_data_privacy(privacy)
+      .add_beta(AnthropicBeta::Efs2026_10_01);
+  let workspaces = client.beta().organization().workspaces();
+  let workspace = workspaces.update(params).await?;
+
+  if let Some(privacy) = workspace.inference_data_privacy
+      && let Some(storage) = privacy.safeguards_storage
+  {
+      println!("safeguards_storage: {}", storage.kind());
+  }
+  ```
 </CodeGroup>
 
 Status bucket Anda menjadi `active`. Contoh ini juga mengatur `inference_data_privacy.human_review` ke tipe `disabled`, karena pelampiran saja tidak menonaktifkan [Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review).
@@ -2255,6 +2424,17 @@ Ambil External Storage bucket Anda untuk melihat statusnya:
   storage = client.beta.organization.external_storage.retrieve("estrg_01SDCCSbTxrXDpWc1phhtcfK")
 
   puts "status: #{storage.status.type}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let external_storage = client.beta().organization().external_storage();
+  let storage = external_storage
+      .retrieve("estrg_01SDCCSbTxrXDpWc1phhtcfK")
+      .await?;
+
+  println!("status: {}", storage.status.kind());
   ```
 </CodeGroup>
 
@@ -2487,6 +2667,35 @@ Sebelum Anda mengubah atau menghapus bucket workspace, [tanggapi Safety Cases ya
      )
 
      puts "safeguards_storage: #{workspace.inference_data_privacy&.safeguards_storage&.type}"
+     ```
+
+     ```rust Rust
+     use anthropic::types::beta::{
+         AnthropicBeta,
+         organization::workspaces::{
+             BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
+             BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+         },
+     };
+
+     let client = anthropic::Client::from_env()?;
+
+     let storage = BetaStorageMemberParam::internal();
+     let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Enabled);
+     let privacy = BetaInferenceDataPrivacyUpdateParam::new()
+         .safeguards_storage(storage)
+         .human_review(review);
+     let params = WorkspaceUpdateParams::new("wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
+         .inference_data_privacy(privacy)
+         .add_beta(AnthropicBeta::Efs2026_10_01);
+     let workspaces = client.beta().organization().workspaces();
+     let workspace = workspaces.update(params).await?;
+
+     if let Some(privacy) = workspace.inference_data_privacy
+         && let Some(storage) = privacy.safeguards_storage
+     {
+         println!("safeguards_storage: {}", storage.kind());
+     }
      ```
    </CodeGroup>
 

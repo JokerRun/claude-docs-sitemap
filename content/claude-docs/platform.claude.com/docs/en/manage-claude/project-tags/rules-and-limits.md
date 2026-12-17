@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/project-tags/rules-and-limits
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 315ab021555b8790d83c6960bdfa99420f16048d400e5dc8169a3106163e66e4
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: dead470259383c9382aa636c4328e50b74d3e1a2071f82cd08059b6240f6d04c
 ---
 
 ---
@@ -82,6 +82,7 @@ The Admin API can’t create tag keys or projects. An organization owner also do
 * Archive or restore a value on a tag key’s list
 * Switch a tag key between **Predefined values only** and **Any value**
 * Make a tag key required on newly created projects
+* Allow a tag key on chats and sessions or require it on new ones
 
 ## Rate limits
 

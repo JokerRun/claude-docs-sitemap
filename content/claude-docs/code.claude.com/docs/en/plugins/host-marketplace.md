@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/host-marketplace
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 8c9b0a5d5440c1a4d26204162cc7abc7135a6908723f22959dd2f58d2e1b9269
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 4c9f28637af5157d97a3a9c2af63fd848320aa9cbd28d962c53376c6061bcb80
 ---
 
 ---
@@ -117,7 +117,7 @@ When a user adds, installs from, or updates your marketplace, Claude Code runs `
 
 You choose whether the clone runs over SSH or HTTPS by the form of the add command you send users:
 
-* **GitHub `owner/repo`**: Claude Code probes `ssh -T git@github.com` and clones over SSH when the probe succeeds. If the probe fails, or the SSH clone itself fails, it clones over HTTPS. Users on machines without a GitHub SSH key can set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` to skip the probe and clone over HTTPS.
+* **GitHub `owner/repo`**: Claude Code probes `ssh -T git@github.com` and clones over SSH when the probe succeeds. If the probe fails, or the SSH clone itself fails, it usually clones over HTTPS. Users on machines without a GitHub SSH key can set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` to skip the probe and clone over HTTPS.
 * **`git@host:path.git`**: SSH.
 * **`https://example.com/repo.git`**: HTTPS.
 
@@ -194,7 +194,7 @@ Background auto-update is off for your marketplace by default, and `marketplace.
 
 Without auto-update, users receive your changes when they run `/plugin marketplace update <name>` in a session or `claude plugin update <plugin>@<name>` in the shell.
 
-For what users see when an update reaches them, see [When auto-update runs](https://code.claude.com/docs/en/plugins/loading.md#when-auto-update-runs).
+For auto-update timing, see [When auto-update runs](https://code.claude.com/docs/en/plugins/loading.md#when-auto-update-runs).
 
 ### Release a new version
 

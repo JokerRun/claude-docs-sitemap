@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/ip-allowlist-api
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: ee98ce3c0e38288c8d376fb64fb545e896254e572241d9890e32b8312c502135
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 06e822633aa8b2d1a54281758f7aa28af8aa67327e4d20860e0eadff2820c2c4
 ---
 
 ---
@@ -132,6 +132,22 @@ Setiap permintaan harus menyertakan [header `anthropic-version`](https://platfor
 
       puts "ranges: #{allowlist.ip_ranges.join(", ")}"
       puts "version: #{allowlist.ip_ranges_version}"
+      ```
+
+      ```rust Rust
+      // cargo add anthropic --features admin
+      let client = anthropic::Client::from_env()?;
+
+      let params = IpAllowlistRetrieveParams::new();
+      let allowlist = client
+          .beta()
+          .organization()
+          .ip_allowlist()
+          .retrieve(params)
+          .await?;
+
+      println!("ranges: {}", allowlist.ip_ranges.join(", "));
+      println!("version: {}", allowlist.ip_ranges_version);
       ```
     </CodeGroup>
 
@@ -275,6 +291,24 @@ Setiap permintaan harus menyertakan [header `anthropic-version`](https://platfor
 
       puts "ranges: #{allowlist.ip_ranges.join(", ")}"
       puts "version: #{allowlist.ip_ranges_version}"
+      ```
+
+      ```rust Rust
+      let client = anthropic::Client::from_env()?;
+
+      let params = IpAllowlistUpdateParams::builder()
+          .ip_ranges(["198.51.100.0/24", "203.0.113.0/24", "2001:db8::/48"])
+          .ip_ranges_version("09b7842f4c2732d8848f1d4c2fa72b037903aaa8568c48d3db55a3c7bed395a8")
+          .build();
+      let allowlist = client
+          .beta()
+          .organization()
+          .ip_allowlist()
+          .update(params)
+          .await?;
+
+      println!("ranges: {}", allowlist.ip_ranges.join(", "));
+      println!("version: {}", allowlist.ip_ranges_version);
       ```
     </CodeGroup>
 

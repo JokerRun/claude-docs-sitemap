@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 5b57af581bcb890bc3029cab7f9fe2303f54d636fc5489ee73b943f9df6814d8
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: feaa6ff6a3a62079430161e9820e88ba2b3c5b188b07703f34c85954c387dc63
 ---
 
 ---
@@ -179,6 +179,11 @@ Update your model ID:
   ```ruby Ruby
   model = Anthropic::Model::CLAUDE_OPUS_5 # Before
   model = Anthropic::Model::CLAUDE_OPUS_5_5 # After
+  ```
+
+  ```rust Rust
+  let model = Model::ClaudeOpus5; // Before
+  let model = Model::ClaudeOpus5_5; // After
   ```
 </CodeGroup>
 

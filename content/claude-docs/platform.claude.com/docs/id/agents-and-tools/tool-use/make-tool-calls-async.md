@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 5add6b47b87746ae0c4079e88ee3c15cefff38ebc7d38844cd5d38890b9d58c0
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 239c13040f56ff33f36fb3b3159aaa7d885ee24bcd995da53b46f4408433bb61
 ---
 
 ---
@@ -206,7 +206,7 @@ Suatu panggilan dapat menjadi asinkron hanya jika alatnya adalah alat kustom yan
 * Panggilan ke [server tool](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools) atau ke alat dari [Konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector)
 * Panggilan ke [client tool berskema Anthropic](https://platform.claude.com/docs/id/agents-and-tools/tool-use/how-tool-use-works#anthropic-schema-tools-client-executed), seperti alat bash, text editor, memory, atau computer use
 * Panggilan ke alat wait
-* Panggilan yang dibuat oleh kode Claude ([Pemanggilan alat secara programatik](https://platform.claude.com/docs/id/agents-and-tools/tool-use/programmatic-tool-calling))
+* Panggilan yang dibuat oleh kode Claude ([pemanggilan alat secara programatik](https://platform.claude.com/docs/id/agents-and-tools/tool-use/programmatic-tool-calling))
 * Panggilan yang alatnya tidak lagi didefinisikan oleh request (lihat “Pertahankan definisi alat” di [Kirim hasil susulan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async#send-a-late-result))
 * Panggilan yang hasilnya memiliki [blok `tool_reference`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-search-tool#custom-tool-search-implementation)
 
@@ -838,6 +838,56 @@ Permintaan berikut adalah request 3 dan berisi seluruh percakapan. Loop Anda mem
   response.content.each do |block|
     puts block.text if block.is_a?(Anthropic::Models::TextBlock)
   end
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct RunTests {
+      package: String,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let run_tests = Tool::for_type::<RunTests>("run_tests")
+      .description("Run the test suite of one package. A run takes minutes.");
+  let tools: [ToolUnion; 2] = [run_tests.into(), WaitTool20261101::new().into()];
+
+  let run_tests_call = ToolUseBlockParam::builder()
+      .id("toolu_01")
+      .name("run_tests")
+      .input(json!({ "package": "api" }))
+      .build();
+  // Hasil pertama, dikirim segera: panggilan sedang berjalan
+  let first_result = ToolResultBlockParam::new("toolu_01")
+      .content("Started job 12. The tests are still running.")
+      .status(ToolResultBlockParamStatus::Running);
+  let wait_call = ToolUseBlockParam::builder()
+      .id("toolu_02")
+      .name("wait")
+      .input(json!({}))
+      .build();
+  let wait_turn: [ContentBlockParam; 2] = [
+      TextBlockParam::new("The tests are running.").into(),
+      wait_call.into(),
+  ];
+  // Dikirim saat pengujian selesai: jawaban untuk wait dan hasil yang terlambat
+  let late_results = [
+      ToolResultBlockParam::new("toolu_02").content("A result arrived."),
+      ToolResultBlockParam::new("toolu_01").content("227 passed, 1 failed: test_login"),
+  ];
+
+  let messages = [
+      MessageParam::user("Run the tests of the api package and tell me what failed."),
+      MessageParam::assistant([run_tests_call]),
+      MessageParam::user([first_result]),
+      MessageParam::assistant(wait_turn),
+      MessageParam::user(late_results),
+  ];
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024).tools(tools);
+  let response = client.messages().create(params).await?;
+
+  println!("{}", response.text());
   ```
 </CodeGroup>
 

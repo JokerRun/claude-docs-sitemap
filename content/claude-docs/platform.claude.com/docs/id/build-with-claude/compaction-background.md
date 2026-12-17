@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/compaction-background
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: e0732dc9b37823cd7e35c3f8d77934f77c61912c469dd417415fa238bd50924c
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: e86b87fad6a6c86dcdc2644b3e5efca48f733df530c979eaeeab886f2fdea6b4
 ---
 
 ---
@@ -315,7 +315,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
           Content = response.Content.Select(block => new BetaContentBlockParam(block.Json)).ToList(),
       });
 
-      // Permintaan berikutnya juga mengirim balasan ini, jadi hitung juga balasan ini.
+      // Permintaan berikutnya juga mengirim balasan ini, jadi sertakan balasan ini dalam hitungan.
       var conversationTokens = response.Usage.InputTokens + response.Usage.OutputTokens;
       if (conversationTokens > CompactAtTokens && turn < questions.Length && pending is null)
       {
@@ -571,6 +571,83 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
 
   # Ganti dengan ringkasan yang masih dalam proses sebelum Anda menyimpan atau melanjutkan percakapan.
   history = swap_in(history, pending.value, sent) if pending
+  ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaCompactionConfig, BetaMessage, BetaMessageParam, BetaStopReason,
+                  MessageCreateParams,
+              },
+          },
+          messages::Model,
+      };
+      use tokio::task::JoinHandle;
+
+      let client = anthropic::Client::from_env()?;
+
+      // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
+      const COMPACT_AT_TOKENS: i64 = 2500;
+      const SYSTEM: &str = "You help design a recipe app's data model. Keep answers short.";
+
+      let questions = [
+          "What are the main entities in the data model?",
+          "Which fields should Recipe have?",
+          "Which fields should Ingredient have?",
+          "Which fields should RecipeIngredient have?",
+          "Which fields should Step have?",
+          "Which indexes should these tables have?",
+          "Which fields should be required?",
+          "Which fields should have default values?",
+      ];
+
+      fn swap_in(history: &mut Vec<BetaMessageParam>, summary: BetaMessage, sent: usize) {
+          if summary.stop_reason == Some(BetaStopReason::Compaction) {
+              // Ganti persis pesan-pesan yang dimuat oleh permintaan pemadatan.
+              // Giliran berikutnya tetap berada setelah blok tersebut.
+              history.splice(..sent, [summary.into()]);
+              println!("Swapped {sent} messages");
+          }
+      }
+
+      let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [], 8192)
+          .system(SYSTEM)
+          .add_beta(AnthropicBeta::Compact2026_09_04);
+      let mut pending: Option<JoinHandle<Result<BetaMessage, _>>> = None;
+      let mut sent = 0;
+      for (turn, question) in (1..).zip(questions) {
+          if let Some(task) = pending.take_if(|task| task.is_finished()) {
+              swap_in(&mut params.messages, task.await??, sent);
+          }
+
+          params = params.add_message(BetaMessageParam::user(question));
+          let response = client.beta().messages().create(&params).await?;
+          // Permintaan berikutnya juga mengirimkan balasan ini, jadi hitunglah.
+          let conversation_tokens = response.usage.input_tokens + response.usage.output_tokens;
+          params = params.add_message(response);
+
+          if conversation_tokens > COMPACT_AT_TOKENS && turn < questions.len() && pending.is_none() {
+              sent = params.messages.len();
+              let summary_params = params
+                  .clone()
+                  .max_tokens(4096)
+                  .compaction(BetaCompactionConfig::summarize());
+              let call = client.beta().messages().create(summary_params);
+              pending = Some(tokio::spawn(call.send()));
+          }
+      }
+
+      // Tukar dengan ringkasan yang masih dalam proses sebelum Anda menyimpan
+      // atau melanjutkan percakapan.
+      if let Some(task) = pending {
+          swap_in(&mut params.messages, task.await??, sent);
+      }
+      Ok(())
+  }
   ```
 </CodeGroup>
 

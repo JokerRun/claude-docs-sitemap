@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 64f441b527c3d2bcfbd30d6cb97d1a727f3a444c208ab494e9ca5b69cb134bc2
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 3a277a55d37c2a35a30b0632536e89c54261a02a9516bb636515976c6a8dceab
 ---
 
 ---
@@ -91,13 +91,16 @@ Database PostgreSQL Anda tetap berada di luar keduanya. Pada jenis klaster lain,
     ENCRYPTION_KEY=$(openssl rand -base64 32)
     kubectl create namespace cma-server
     kubectl label namespace cma-server pod-security.kubernetes.io/enforce=restricted pod-security.kubernetes.io/enforce-version=latest
-    kubectl -n cma-server create secret generic cma-server-db \
-      --from-literal=PGPASSWORD="$PG_PASSWORD"
-    kubectl -n cma-server create secret generic cma-server-keys \
-      --from-literal=CMA_SERVER__API_KEY="$(openssl rand -hex 32)" \
-      --from-literal=CMA_STORE__CREDENTIALS_ENCRYPTION_KEY="$ENCRYPTION_KEY"
-    kubectl -n cma-server create secret generic cma-server-upstream \
-      --from-literal=ANTHROPIC_API_KEY="$UPSTREAM_KEY"
+    kubectl -n cma-server create secret generic cma-server-db --from-env-file=/dev/stdin <<EOF
+    PGPASSWORD=$PG_PASSWORD
+    EOF
+    kubectl -n cma-server create secret generic cma-server-keys --from-env-file=/dev/stdin <<EOF
+    CMA_SERVER__API_KEY=$(openssl rand -hex 32)
+    CMA_STORE__CREDENTIALS_ENCRYPTION_KEY=$ENCRYPTION_KEY
+    EOF
+    kubectl -n cma-server create secret generic cma-server-upstream --from-env-file=/dev/stdin <<EOF
+    ANTHROPIC_API_KEY=$UPSTREAM_KEY
+    EOF
     ```
 
     Cetak kunci enkripsi dengan `echo "$ENCRYPTION_KEY"`, dan simpan salinannya di luar klaster. Server menggunakan kunci ini untuk mengenkripsi kredensial yang disimpannya, dan database yang dipulihkan membutuhkannya. Kemudian hapus `secrets.env`. Secret `cma-server-db` menyimpan kata sandi database.
@@ -126,11 +129,20 @@ Database PostgreSQL Anda tetap berada di luar keduanya. Pada jenis klaster lain,
     image:
       registry: us-docker.pkg.dev/my-project/cma   # REGISTRY in the build commands
     database:
-      url: host=10.20.0.5 port=5432 user=cma_server dbname=cma_server sslmode=require   # your database's address
+      # If the database doesn't store passwords as SCRAM, leave out require_auth.
+      url: host=10.20.0.5 port=5432 user=cma_server dbname=cma_server sslmode=require require_auth=scram-sha-256   # your database's address
     environments:
       - name: default
         namespace: cma
     ```
+
+    Tambahkan baris ini di tingkat teratas file. Ganti `1.2.3` dengan versi yang Anda atur sebagai `TAG` pada langkah pertama:
+
+    ```yaml
+    release: 1.2.3
+    ```
+
+    Tanpa `release`, instalasi tetap berhasil, tetapi chart menolak setiap `helm upgrade` berikutnya, bahkan yang hanya mengubah satu pengaturan.
 
     Kemudian instal chart tersebut:
 
@@ -169,6 +181,8 @@ Database PostgreSQL Anda tetap berada di luar keduanya. Pada jenis klaster lain,
         port: 8400
     ```
 
+    Salin baris `release` dari `cma-server-values.yaml` ke file ini, karena chart ini juga menolak `helm upgrade` tanpanya.
+
     `egress.cmaServer` membuka jalur ke server Anda. Untuk membandingkan `publicInternet` dengan dua mode lainnya, lihat [Apa yang dapat dijangkau sandbox](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes#what-sandboxes-can-reach).
 
     Jika klaster Anda menggunakan salah satu penyiapan DNS ini, tambahkan satu baris ke file tersebut:
@@ -186,7 +200,7 @@ Database PostgreSQL Anda tetap berada di luar keduanya. Pada jenis klaster lain,
 
 ## Menjalankan sesi
 
-Langkah-langkah ini menggunakan nama dari instalasi baru. Jika file values server Anda memiliki `earlierNames: true`, temukan nama yang harus digunakan sebagai gantinya di [Kubernetes: nama objek Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#object-names).
+Langkah-langkah ini menggunakan nama dari instalasi baru. Jika file values server Anda memiliki `earlierNames: true`, temukan nama yang harus digunakan sebagai gantinya di [Nama objek dan perintah sebelumnya](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade/special-cases#object-names).
 
 <Steps>
   <Step title="Meneruskan port server">
@@ -221,8 +235,8 @@ Langkah-langkah ini menggunakan nama dari instalasi baru. Jika file values serve
 
 Server berbicara HTTP biasa pada port 8400, dan permintaan dari aplikasi Anda membawa kunci API server. Sebelum klien di luar klaster terhubung, tempatkan “load balancer” (penyeimbang beban) atau ingress yang melakukan terminasi TLS di depan Service `cma-server`. Komponen tersebut harus:
 
-* Meneruskan path permintaan tanpa perubahan.
-* Menerima body permintaan hingga 32 MiB.
+* Meneruskan path dan header permintaan tanpa perubahan.
+* Menerima body permintaan hingga 32 MiB. Jika Anda menggunakan Files API, tetapkan [batas yang lebih tinggi untuk unggahan](https://platform.claude.com/docs/id/managed-agents/self-hosted/files#considerations).
 * Meneruskan respons tanpa buffer.
 * Menetapkan batas waktu baca default 2 menit. Untuk permintaan Git, tetapkan batas waktu baca 10 menit untuk path yang cocok dengan `^/cma-[a-z]+/git/`.
 * Mengirim lalu lintas hanya ke server yang siap. Service `cma-server` sudah melakukan ini. Load balancer yang menjangkau pod secara langsung harus memeriksa `/cma-server/readyz` pada setiap pod dan melewati pod yang mengembalikan `503`.
@@ -243,6 +257,35 @@ Tabel ini membandingkannya dengan dua mode lainnya:
 | `publicInternet` | Server Anda, dispatcher, server DNS, dan internet publik |
 | `gateway` | Server Anda, dispatcher, dan, melalui egress gateway, host yang Anda cantumkan. Lihat [Aktifkan gateway di Kubernetes](https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity#turn-on-the-gateway-on-kubernetes). |
 
+### Memeriksa bahwa ping diblokir
+
+Beberapa plugin jaringan, seperti kube-router di k3s, memungkinkan ping melewati kebijakan jaringan. Kode di sandbox kemudian dapat mengirim data ke alamat mana pun di dalam sebuah ping, apa pun `egress.mode` yang Anda atur.
+
+Untuk menguji klaster Anda dan memblokir ping, ikuti langkah-langkah berikut:
+
+1. Tampilkan daftar pod sandbox beserta alamatnya dengan `kubectl -n cma get pods -l anthropic.com/role=sandbox -o wide`.
+
+2. Pilih dua pod yang sedang berjalan dan belum pernah menjalankan perintah dari sesi mana pun. Jika Anda tidak memiliki dua pod seperti itu, mulai dua sesi dari agen yang tidak memiliki alat dan kirimi masing-masing sebuah pesan.
+
+3. Lakukan ping ke pod kedua dari pod pertama:
+
+   ```bash
+   kubectl -n cma exec <first-pod-name> -c worker -- ping -c 2 -W 2 <second-pod-address>
+   ```
+
+   Jika perintah tersebut melaporkan `100% packet loss`, ping diblokir, dan Anda sudah selesai. Error lain apa pun tidak membuktikan apa-apa, jadi perbaiki error tersebut dan ulangi pengujian.
+
+4. Jika ping mendapat jawaban, jalankan perintah-perintah ini di setiap node sandbox dan atur agar node menjalankannya setiap kali boot.
+
+   Ganti `veth` dengan prefiks antarmuka pod, yang ditampilkan oleh `ip link`. Jika antarmuka tersebut memiliki `master`, seperti `cni0` di k3s, tulis nama tersebut sebagai pengganti `veth+`:
+
+   ```bash
+   iptables -w -t mangle -I PREROUTING 1 -i veth+ -p icmp --icmp-type echo-request -j DROP
+   ip6tables -w -t mangle -I PREROUTING 1 -i veth+ -p ipv6-icmp --icmpv6-type echo-request -j DROP
+   ```
+
+5. Ulangi ping dan pastikan ping tersebut melaporkan `100% packet loss`.
+
 ## Menyiapkan add-on di GKE
 
 Rilis 0.16.0 memerlukan klaster pada GKE 1.35 dan API `v1alpha1` milik add-on Agent Sandbox. GKE tidak dapat memindahkan klaster kembali ke versi minor yang lebih lama. Jika klaster Anda berada pada 1.36 atau lebih baru, buat klaster baru. Klaster baru tidak memiliki volume `/workspace` dari sesi-sesi Anda yang sudah ada, jadi salin file apa pun yang Anda perlukan sebelum Anda menghapus klaster lama.
@@ -261,20 +304,26 @@ Atur `platform` di `cma-values.yaml` ke `eks` untuk Amazon EKS, ke `aks` untuk A
 * **AKS:** Node pool dengan Pod Sandboxing, dengan label dan taint yang sama seperti di Amazon EKS. Masukkan nama mesin kebijakan jaringan klaster (`cilium`, `calico`, atau `azure`) di `aks.networkPolicy`. Pertahankan `egress.mode: publicInternet`, satu-satunya mode yang diterima chart di AKS. Ujilah chart ini di klaster Anda sebelum agen melakukan pekerjaan nyata di sana.
 * **Klaster lain mana pun:** Sebuah RuntimeClass untuk gVisor atau runtime tersandbox lainnya. Masukkan namanya di `runtimeClass.name`.
 
+Jika node dari salah satu klaster ini tidak dapat menjalankan gVisor atau Kata, Anda dapat [menjalankan sandbox di bawah `runc`](https://platform.claude.com/docs/id/managed-agents/self-hosted/kubernetes/runc). Sandbox kemudian berbagi kernel dengan node-nya, sehingga isolasinya lebih lemah.
+
 Folder `kubernetes/chart/examples/` di dalam arsip berisi file values lengkap untuk setiap jenis klaster.
 
 ## Membebaskan volume sesi
 
-Dengan default chart, setiap sesi memiliki volume 10 GiB untuk `/workspace`. Volume tersebut tetap ada setelah pod sesi hilang, sehingga pesan berikutnya dari sesi tersebut menemukan file-filenya.
+Dengan default chart, setiap sesi memiliki volume 10 GiB untuk `/workspace`. Volume tersebut tetap ada setelah pod sesi hilang, sehingga pesan berikutnya dari sesi tersebut menemukan file-filenya. Jika sebuah error mengakhiri sesi, dispatcher biasanya menghapus volume sesi tersebut dalam sekitar 5 menit.
+
+Dengan `dispatcher.retentionDays` diatur, dispatcher dapat menghapus volume setelah sandbox sesinya berhenti selama jumlah hari tersebut. Sandbox berikutnya dari sesi tersebut kemudian dimulai tanpa file-file sesi di `/workspace`, kecuali clone baru dari repositorinya. Dispatcher dapat menyimpan volume lebih lama, jadi arsipkan sesi yang file-filenya harus dihapus.
 
 | Untuk membebaskan | Lakukan ini |
 | ----- | ----- |
 | Volume satu sesi | Arsipkan sesi setelah gilirannya berakhir. Dispatcher biasanya menghapus volume tersebut dalam sekitar 5 menit. |
-| Volume sesi yang tidak diarsipkan oleh siapa pun | Atur `dispatcher.retentionDays` di `cma-values.yaml`. Dispatcher kemudian menghapus volume setelah sesinya menganggur selama jumlah hari tersebut, dan pesan berikutnya dari sesi tersebut dimulai dengan `/workspace` yang kosong. Default chart, `0`, menyimpan setiap volume. |
+| Volume sesi yang tidak diarsipkan oleh siapa pun | Atur `dispatcher.retentionDays` di `cma-values.yaml`. Hari-hari saat sandbox berhenti sebelum Anda mengatur nilai tersebut juga dihitung, sehingga penghapusan dapat dimulai dalam sekitar 5 menit setelah Anda menerapkannya. Default chart, `0`, menonaktifkan fitur ini. |
+
+Menghapus sesi juga membebaskan volumenya, biasanya dalam 20 menit. Dispatcher tidak membebaskan volume apa pun selama tidak dapat menjangkau server Anda atau selama server menolak kunci environment-nya.
+
+Beberapa rilis sebelumnya menyimpan [volume sesi yang telah dihapus](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade/special-cases#deleted-sessions-volumes). Meningkatkan dari salah satu rilis tersebut akan menghapus volume tersebut secara permanen, jadi salin terlebih dahulu file apa pun yang Anda perlukan.
 
 Perintah-perintah di bagian ini ditujukan untuk GKE. Di klaster lain, gunakan `sandboxclaims` sebagai pengganti `sandboxes`.
-
-Menghapus sesi mungkin tidak membebaskan volumenya, jadi arsipkan sesi terlebih dahulu. Hapus sesi tersebut hanya setelah `kubectl -n cma get sandboxes -l anthropic.com/session-id=<session-id>` tidak menampilkan apa pun. Peningkatan dapat menghapus volume dari sesi yang telah dihapus, seperti yang dijelaskan di [Kubernetes: volume dari sesi yang dihapus](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#deleted-sessions-volumes).
 
 Jika Anda menghapus sesi tanpa mengarsipkannya dan volumenya tetap ada, bebaskan volume tersebut sendiri:
 
@@ -352,6 +401,8 @@ Jalankan perintah-perintah tersebut di terminal kedua dari [Menjalankan sesi](ht
 </Steps>
 
 ## Menghapus instalasi stack
+
+Jika alat seperti Argo CD mengelola deployment Anda, nonaktifkan sinkronisasi otomatisnya secara permanen.
 
 Hapus sandbox terlebih dahulu. `helm uninstall` menghapus kebijakan jaringan yang membatasi sandbox, tetapi sandbox yang dibuat oleh dispatcher untuk sesi tetap berjalan.
 

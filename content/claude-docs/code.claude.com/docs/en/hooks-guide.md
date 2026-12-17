@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/hooks-guide
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: a7d1bea50e55fded4d928396f0e6dd8fb62804eb08e93013e5bcaa56bc882c92
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 34df55dcf386a032b7ea5392f5a9afacafa4930847a26134b6f53dbaeb1a911e
 ---
 
 ---
@@ -197,7 +197,7 @@ The empty `matcher` fires on all notification types. To fire only on specific ev
 | Matcher | Fires when |
 | :- | :- |
 | `permission_prompt` | Claude needs you to approve a tool use or a sandboxed command's [network request](https://code.claude.com/docs/en/sandbox-setup.md#network-isolation), and the prompt has waited about six seconds |
-| `idle_prompt` | Claude finished responding about 60 seconds ago and you haven't typed since |
+| `idle_prompt` | In a terminal or [background session](https://code.claude.com/docs/en/agent-view.md), Claude finished responding about 60 seconds ago and you haven't typed since |
 | `auth_success` | Authentication completes |
 | `auth_storage_failure` | Your sign-in completes, but Claude Code can't save the new credentials to its [credential storage](https://code.claude.com/docs/en/authentication.md#credential-management). Fires in place of `auth_success` |
 | `elicitation_dialog` | An MCP server opens an elicitation form and you haven't typed for about six seconds |
@@ -393,6 +393,7 @@ Pairing a `SessionStart` hook with a `CwdChanged` hook fixes this. `SessionStart
   "hooks": {
     "SessionStart": [
       {
+        "matcher": "startup|resume|clear|fork",
         "hooks": [
           {
             "type": "command",

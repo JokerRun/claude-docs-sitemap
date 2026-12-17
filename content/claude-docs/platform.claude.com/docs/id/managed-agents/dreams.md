@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/dreams
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 0be86e5112a24cc08baf6ae83dd4cf609b902566ba1059eee5fb2ff3cec52c5d
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 1061b91a83b470ed6a0b7e25ded56ab334b7984cc2d394cd9bc217d3aba3f987
 ---
 
 ---
@@ -177,6 +177,17 @@ Dream menghasilkan **memory store output** lain, terpisah dari input. ID store o
   )
   puts dream.id # drm_01...
   ```
+
+  ```rust Rust
+  let params = DreamCreateParams::builder()
+      .add_input(BetaDreamInput::memory_store(store_id))
+      .add_input(BetaDreamInput::sessions([session_a, session_b]))
+      .model("claude-opus-5-5")
+      .instructions("Focus on coding-style preferences; ignore one-off debugging notes.")
+      .build();
+  let mut dream = client.beta().dreams().create(params).await?;
+  println!("{}", dream.id); // drm_01...
+  ```
 </CodeGroup>
 
 Input dreaming mencakup memory store yang sudah ada dan sebuah array sesi. Model yang Anda pilih menjalankan pipeline dreaming. Hanya [model tertentu](https://platform.claude.com/docs/id/managed-agents/dreams#feature-availability) yang didukung. Anda dapat secara opsional meneruskan `instructions` (csharp, go: `Instructions`) untuk mengarahkan proses dreaming. Lihat [Mengarahkan dengan instruksi](https://platform.claude.com/docs/id/managed-agents/dreams#steer-with-instructions).
@@ -293,6 +304,17 @@ Dreams berjalan secara asinkron dan biasanya memakan waktu beberapa menit hingga
     dream = client.beta.dreams.retrieve(dream.id)
     puts "status=#{dream.status} input_tokens=#{dream.usage.input_tokens}"
   end
+  ```
+
+  ```rust Rust
+  while let BetaDreamStatus::Pending | BetaDreamStatus::Running = dream.status {
+      tokio::time::sleep(Duration::from_secs(10)).await;
+      dream = client.beta().dreams().retrieve(&dream.id).await?;
+      println!(
+          "status={} input_tokens={}",
+          dream.status, dream.usage.input_tokens
+      );
+  }
   ```
 </CodeGroup>
 
@@ -457,6 +479,26 @@ Ketika `status` (csharp, go: `Status`) mencapai `completed`, entri `memory_store
     )
   end
   ```
+
+  ```rust Rust
+  // Setelah dream selesai, output berisi memory store yang telah dibangun ulang
+  let output_store_id = dream
+      .outputs
+      .iter()
+      .find_map(|output| match output {
+          BetaDreamOutput::MemoryStore(store) => Some(&store.memory_store_id),
+          _ => None,
+      })
+      .expect("the dream has a memory store");
+
+  let resource = BetaManagedAgentsSessionResourceParams::memory_store(output_store_id);
+  let params = SessionCreateParams::builder()
+      .agent(agent_id)
+      .environment_id(environment_id)
+      .add_resource(resource)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+  ```
 </CodeGroup>
 
 Dream itu sendiri tidak pernah menghapus atau memodifikasi inputnya. Pada status `failed` atau `canceled`, store output tetap ada dengan konten parsial sehingga Anda dapat memeriksa apa yang telah dihasilkan sebelum berhenti; bersihkan melalui Memory Stores API jika Anda tidak membutuhkannya.
@@ -515,6 +557,10 @@ Pembatalan memindahkan dream yang `pending` atau `running` ke `canceled` dengan 
   ```ruby Ruby
   client.beta.dreams.cancel(dream.id)
   ```
+
+  ```rust Rust
+  client.beta().dreams().cancel(&dream.id).await?;
+  ```
 </CodeGroup>
 
 ## Mengarsipkan dream
@@ -562,6 +608,10 @@ Pengarsipan mengatur `archived_at` (java, php: `archivedAt`; csharp, go: `Archiv
 
   ```ruby Ruby
   client.beta.dreams.archive(dream.id)
+  ```
+
+  ```rust Rust
+  client.beta().dreams().archive(&dream.id).await?;
   ```
 </CodeGroup>
 
@@ -635,6 +685,14 @@ Mengembalikan semua dream yang tidak diarsipkan di workspace, dari yang terbaru.
   client.beta.dreams.list(limit: 20).auto_paging_each do
     puts "#{it.id} #{it.status}"
   end
+  ```
+
+  ```rust Rust
+  let params = DreamListParams::new().limit(20);
+  let mut dreams = client.beta().dreams().list(params).auto_pager();
+  while let Some(dream) = dreams.try_next().await? {
+      println!("{} {}", dream.id, dream.status);
+  }
   ```
 </CodeGroup>
 

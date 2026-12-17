@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-troubleshooting
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: 074eb0ecfd6c0d5f9a2dfe91faa063d523874c9b72f5a6d700cd276b065e053f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 0f4bbde9314c57d403527108b0cce7b6fabd5b57316ef42667f20592742eb336
 ---
 
 ---
@@ -140,7 +140,7 @@ CMEK keys can only be attached to workspaces in this organization that have infe
 
 ### Workspace tidak memiliki pengaturan Kunci enkripsi
 
-Hanya [workspace yang menyimpan data](https://platform.claude.com/docs/id/manage-claude/cmek-data-retention#data-retention) yang memiliki pengaturan ini, jadi pilih **Retensi data standar** untuk workspace tersebut terlebih dahulu. Workspace default organisasi Legacy ZDR tidak dapat dialihkan, jadi gunakan workspace lain.
+Hanya [workspace yang menyimpan data](https://platform.claude.com/docs/id/manage-claude/cmek-data-retention#data-retention) yang memiliki pengaturan ini, jadi pilih **Retensi data standar** untuk workspace tersebut terlebih dahulu.
 
 ### Tidak ada bagian Kunci enkripsi
 

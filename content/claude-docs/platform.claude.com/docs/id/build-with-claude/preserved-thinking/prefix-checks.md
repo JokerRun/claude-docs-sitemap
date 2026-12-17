@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 4c8dcb458d4cc96c7630274609669a5c7e64d3aa2287603098970bd1a4a8128e
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 0f88214552ff568896009744e55e4b637a08a7e98fef4716ff0afadaef312292
 ---
 
 ---
@@ -448,6 +448,33 @@ Permintaan berikut mengatur `prefix_mismatch_behavior` ke `"drop_block"`. Pada g
   end
 
   puts "Input transformations: #{response.input_transformations&.length || 0}"
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaMessageParam, BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
+              BetaThinkingPrefixMismatchBehavior, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let binding = BetaThinkingBlockBinding::new()
+      .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::DropBlock);
+  let question = BetaMessageParam::user("What is the greatest common divisor of 1071 and 462?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+      .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))
+      .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01);
+  let response = client.beta().messages().create(params).await?;
+  println!("{}", response.text());
+
+  let transformations = response.input_transformations.unwrap_or_default();
+  println!("Input transformations: {}", transformations.len());
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-providers/azure
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: d11e87a8955ac4198cb30bb1cf0a292f75fe96aa8d00b6d6543fee0e3559e008
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 512e0940459bc74c24fcc82d80511ba51e23a0ad7a71ce7cf5154cba932db306
 ---
 
 ---
@@ -148,12 +148,12 @@ Masa berlaku yang diterima lebih panjang berarti token Entra yang bocor tetap da
 
 ### Peroleh dan gunakan token
 
-Saat runtime, workload Anda mengambil token Entra-nya, menukarkannya di `POST /v1/oauth/token`, dan menggunakan bearer token yang dikembalikan untuk memanggil Claude. SDK menangani pertukaran dan loop refresh ketika Anda menyediakan `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`), seperti ditunjukkan dalam contoh berikut. Jika opsi itu menerima penyedia token, SDK memanggilnya lagi untuk setiap refresh.
+Saat runtime, workload Anda mengambil token Entra-nya, menukarkannya di `POST /v1/oauth/token`, dan menggunakan bearer token yang dikembalikan untuk memanggil Claude. SDK menangani pertukaran dan loop refresh ketika Anda menyediakan `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`; rust: `.identity_token()`), seperti ditunjukkan dalam contoh berikut. Jika opsi itu menerima penyedia token, SDK memanggilnya lagi untuk setiap refresh.
 
 Sampel mengambil token managed identity dari endpoint token platform. Endpoint tersebut adalah IMDS pada VM dan VM Scale Sets, atau layanan `IDENTITY_ENDPOINT` pada App Service, Functions, dan Container Apps. Ganti `<APP_ID>` dalam nilai resource `api://<APP_ID>` dengan client ID app registration audience dari [Daftarkan audience token](https://platform.claude.com/docs/id/manage-claude/wif-providers/azure#register-the-token-audience).
 
 <Tip>
-  Jika workload Anda sudah menggunakan pustaka klien Azure Identity, ambil token Entra darinya (`DefaultAzureCredential` dengan scope `api://<APP_ID>/.default`) alih-alih memanggil endpoint token secara langsung. Berikan token tersebut ke `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`) seperti yang dilakukan contoh-contoh. Pustaka tersebut memilih endpoint yang benar di setiap platform Azure, termasuk AKS dengan Entra Workload Identity.
+  Jika workload Anda sudah menggunakan pustaka klien Azure Identity, ambil token Entra darinya (`DefaultAzureCredential` dengan scope `api://<APP_ID>/.default`) alih-alih memanggil endpoint token secara langsung. Berikan token tersebut ke `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`; rust: `.identity_token()`) seperti yang dilakukan contoh-contoh. Pustaka tersebut memilih endpoint yang benar di setiap platform Azure, termasuk AKS dengan Entra Workload Identity.
 </Tip>
 
 <CodeGroup>
@@ -232,7 +232,7 @@ Sampel mengambil token managed identity dari endpoint token platform. Endpoint t
   import requests
   from anthropic import WorkloadIdentityCredentials
 
-  # URI pengenal pendaftaran aplikasi audiens (lihat Daftarkan audience token).
+  # URI pengenal pendaftaran aplikasi audiens (lihat Daftarkan audiens token).
   AUDIENCE = "api://<APP_ID>"
 
 
@@ -355,7 +355,7 @@ Sampel mengambil token managed identity dari endpoint token platform. Endpoint t
 
   class EntraTokenProvider : IIdentityTokenProvider
   {
-      // URI pengenal dari registrasi aplikasi audiens (lihat Daftarkan audience token).
+      // URI pengenal dari registrasi aplikasi audiens (lihat Daftarkan audiens token).
       private const string Audience = "api://<APP_ID>";
 
       private static readonly HttpClient httpClient = new();
@@ -534,7 +534,7 @@ Sampel mengambil token managed identity dari endpoint token platform. Endpoint t
   use Anthropic\Lib\Credentials\TokenCache;
   use Anthropic\Lib\Credentials\WorkloadIdentityCredentials;
 
-  // URI pengenal dari pendaftaran aplikasi audiens (lihat Daftarkan audience token).
+  // URI pengenal dari pendaftaran aplikasi audiens (lihat Daftarkan audiens token).
   const AUDIENCE = 'api://<APP_ID>';
 
   class EntraIdentityToken implements IdentityTokenProvider
@@ -585,7 +585,7 @@ Sampel mengambil token managed identity dari endpoint token platform. Endpoint t
   require "json"
   require "net/http"
 
-  # URI pengenal dari pendaftaran aplikasi audiens (lihat Daftarkan audience token).
+  # URI pengenal dari pendaftaran aplikasi audiens (lihat Daftarkan audiens token).
   AUDIENCE = "api://<APP_ID>"
 
   def fetch_entra_token
@@ -618,6 +618,64 @@ Sampel mengambil token managed identity dari endpoint token platform. Endpoint t
     messages: [{role: "user", content: "Hello from Azure"}]
   )
   puts message.content.find { it.type == :text }.text
+  ```
+
+  ```rust Rust
+  // cargo add reqwest --features json,query
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use std::{env, time::Duration};
+
+      use anthropic::{
+          ClientBuilder,
+          credentials::{IdentityToken, WorkloadIdentity},
+          types::messages::{MessageCreateParams, MessageParam, Model},
+      };
+
+      // URI pengenal dari pendaftaran aplikasi audiens (lihat Register the token audience).
+      const AUDIENCE: &str = "api://<APP_ID>";
+
+      #[derive(serde::Deserialize)]
+      struct TokenResponse {
+          access_token: String,
+      }
+
+      /// Mengambil token managed identity dari endpoint token platform.
+      async fn fetch_entra_token() -> anyhow::Result<String> {
+          let http = reqwest::Client::new();
+          // Dengan beberapa identitas user-assigned, tambahkan client_id=<IDENTITY_CLIENT_ID>
+          // ke query untuk memilih salah satunya.
+          let request = if let Ok(endpoint) = env::var("IDENTITY_ENDPOINT") {
+              // App Service, Functions, Container Apps
+              http.get(endpoint)
+                  .header("X-IDENTITY-HEADER", env::var("IDENTITY_HEADER")?)
+                  .query(&[("api-version", "2019-08-01"), ("resource", AUDIENCE)])
+          } else {
+              // VM atau VM Scale Set: Azure Instance Metadata Service (IMDS)
+              http.get("http://169.254.169.254/metadata/identity/oauth2/token")
+                  .header("Metadata", "true")
+                  .query(&[("api-version", "2018-02-01"), ("resource", AUDIENCE)])
+          };
+          let response = request.timeout(Duration::from_secs(5)).send().await?;
+          let token: TokenResponse = response.error_for_status()?.json().await?;
+          Ok(token.access_token)
+      }
+
+      let workload = WorkloadIdentity::builder()
+          .identity_token(IdentityToken::from_fn(fetch_entra_token))
+          .federation_rule_id(env::var("ANTHROPIC_FEDERATION_RULE_ID")?)
+          .organization_id(env::var("ANTHROPIC_ORGANIZATION_ID")?)
+          .service_account_id(env::var("ANTHROPIC_SERVICE_ACCOUNT_ID")?)
+          .workspace_id(env::var("ANTHROPIC_WORKSPACE_ID").unwrap_or_default())
+          .build();
+      let client = ClientBuilder::from_env().credentials(workload).build()?;
+
+      let question = MessageParam::user("Hello from Azure");
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -798,12 +856,12 @@ Masa berlaku yang diterima lebih panjang berarti token Entra yang bocor tetap da
 
 ### Peroleh dan gunakan token
 
-Saat runtime, pod melakukan pertukaran dua tahap. Pod mengirim token yang diproyeksikan Kubernetes (file di `AZURE_FEDERATED_TOKEN_FILE`) ke endpoint token Entra sebagai assertion `client_credentials` terfederasi. Pod kemudian menukarkan token akses Entra yang dihasilkan di `POST /v1/oauth/token`. SDK menangani pertukaran kedua dan loop refresh ketika Anda menyediakan `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`), seperti ditunjukkan dalam contoh berikut. Jika opsi itu menerima penyedia token, SDK memanggilnya lagi untuk setiap refresh.
+Saat runtime, pod melakukan pertukaran dua tahap. Pod mengirim token yang diproyeksikan Kubernetes (file di `AZURE_FEDERATED_TOKEN_FILE`) ke endpoint token Entra sebagai assertion `client_credentials` terfederasi. Pod kemudian menukarkan token akses Entra yang dihasilkan di `POST /v1/oauth/token`. SDK menangani pertukaran kedua dan loop refresh ketika Anda menyediakan `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`; rust: `.identity_token()`), seperti ditunjukkan dalam contoh berikut. Jika opsi itu menerima penyedia token, SDK memanggilnya lagi untuk setiap refresh.
 
 Dua client ID berbeda muncul dalam sampel. `<APP_ID>` adalah client ID app registration audience dari [Daftarkan audience token](https://platform.claude.com/docs/id/manage-claude/wif-providers/azure#register-the-token-audience). Scope `api://<APP_ID>/.default` meminta Entra untuk token yang dialamatkan ke audience tersebut. `AZURE_CLIENT_ID`, yang diinjeksikan oleh webhook, adalah client ID managed identity dan mengidentifikasi pemanggil. Jangan menukar satu dengan yang lain.
 
 <Tip>
-  Jika workload Anda sudah menggunakan pustaka klien Azure Identity, ambil token Entra darinya (`DefaultAzureCredential` dengan scope `api://<APP_ID>/.default`) alih-alih melakukan pertukaran dua tahap sendiri. Berikan token tersebut ke `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`) seperti yang dilakukan contoh-contoh. Pustaka tersebut membaca environment variable `AZURE_FEDERATED_TOKEN_FILE`, `AZURE_CLIENT_ID`, dan `AZURE_TENANT_ID` yang sama dan menangani pertukaran Entra.
+  Jika workload Anda sudah menggunakan pustaka klien Azure Identity, ambil token Entra darinya (`DefaultAzureCredential` dengan scope `api://<APP_ID>/.default`) alih-alih melakukan pertukaran dua tahap sendiri. Berikan token tersebut ke `identity_token_provider` (typescript: `identityTokenProvider`; php: `identityProvider`; csharp: `IdentityTokenProvider`; go: `option.WithFederationTokenProvider()`; java: `IdentityTokenConfig`; rust: `.identity_token()`) seperti yang dilakukan contoh-contoh. Pustaka tersebut membaca environment variable `AZURE_FEDERATED_TOKEN_FILE`, `AZURE_CLIENT_ID`, dan `AZURE_TENANT_ID` yang sama dan menangani pertukaran Entra.
 </Tip>
 
 <CodeGroup>
@@ -1247,6 +1305,63 @@ Dua client ID berbeda muncul dalam sampel. `<APP_ID>` adalah client ID app regis
     messages: [{role: "user", content: "Hello from Azure"}]
   )
   puts message.content.find { it.type == :text }.text
+  ```
+
+  ```rust Rust
+  // cargo add reqwest --features form,json
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use std::{env, time::Duration};
+
+      use anthropic::{
+          ClientBuilder,
+          credentials::{IdentityToken, WorkloadIdentity},
+          types::messages::{MessageCreateParams, MessageParam, Model},
+      };
+      use tokio::fs;
+
+      const JWT_BEARER: &str = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer";
+
+      #[derive(serde::Deserialize)]
+      struct TokenResponse {
+          access_token: String,
+      }
+
+      async fn fetch_entra_token_via_federation() -> anyhow::Result<String> {
+          let federated_token = fs::read_to_string(env::var("AZURE_FEDERATED_TOKEN_FILE")?).await?;
+          let tenant_id = env::var("AZURE_TENANT_ID")?;
+          let url = format!("https://login.microsoftonline.com/{tenant_id}/oauth2/v2.0/token");
+          let response = reqwest::Client::new()
+              .post(url)
+              .form(&[
+                  ("client_id", env::var("AZURE_CLIENT_ID")?.as_str()),
+                  ("grant_type", "client_credentials"),
+                  ("scope", "api://<APP_ID>/.default"),
+                  ("client_assertion_type", JWT_BEARER),
+                  ("client_assertion", &federated_token),
+              ])
+              .timeout(Duration::from_secs(5))
+              .send()
+              .await?;
+          let token: TokenResponse = response.error_for_status()?.json().await?;
+          Ok(token.access_token)
+      }
+
+      let workload = WorkloadIdentity::builder()
+          .identity_token(IdentityToken::from_fn(fetch_entra_token_via_federation))
+          .federation_rule_id(env::var("ANTHROPIC_FEDERATION_RULE_ID")?)
+          .organization_id(env::var("ANTHROPIC_ORGANIZATION_ID")?)
+          .service_account_id(env::var("ANTHROPIC_SERVICE_ACCOUNT_ID")?)
+          .workspace_id(env::var("ANTHROPIC_WORKSPACE_ID").unwrap_or_default())
+          .build();
+      let client = ClientBuilder::from_env().credentials(workload).build()?;
+
+      let question = MessageParam::user("Hello from Azure");
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

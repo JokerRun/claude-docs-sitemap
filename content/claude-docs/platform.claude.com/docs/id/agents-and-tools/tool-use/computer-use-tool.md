@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: a72d0d2685d436b4369f60e244bf83ca19b12e2992d4c7647faa33af08c30319
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 808fa8ae05c7ae430d231a73dfb0121bdba948fe8872e07f3b828f5f5010e4e5
 ---
 
 ---
@@ -282,6 +282,18 @@ Tambahkan toolset penggunaan komputer ke array `tools` dari permintaan [Messages
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Save a picture of a cat to my desktop.");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .add_tool(ComputerToolset20260801::new())
+      .add_tool(ToolTextEditor20250728::new())
+      .add_tool(ToolBash20250124::new());
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 
@@ -708,6 +720,38 @@ Inti dari penggunaan komputer adalah “loop agen”: sebuah siklus di mana Clau
 
     messages
   end
+  ```
+
+  ```rust Rust
+  /// Menjalankan loop agen computer-use hingga Claude berhenti meminta alat
+  /// atau batas iterasi tercapai.
+  async fn sampling_loop(
+      client: &anthropic::Client,
+      model: Model,
+      messages: Vec<MessageParam>,
+      max_iterations: usize,
+  ) -> anthropic::Result<Vec<MessageParam>> {
+      let mut params =
+          MessageCreateParams::new(model, messages, 4096).add_tool(ComputerToolset20260801::new());
+
+      for _ in 0..max_iterations {
+          let response = client.messages().create(&params).await?;
+
+          // Jalankan aksi yang diminta Claude, secara berurutan, dan kumpulkan hasilnya
+          let tool_results = process_tool_calls(&response);
+
+          // Tambahkan respons Claude ke riwayat percakapan
+          params = params.add_message(response);
+          if tool_results.is_empty() {
+              break; // No more tool use; task complete
+          }
+
+          // Kirim semua hasil kembali ke Claude dalam satu pesan pengguna
+          params = params.add_message(MessageParam::user(tool_results));
+      }
+
+      Ok(params.messages)
+  }
   ```
 </CodeGroup>
 
@@ -1256,6 +1300,39 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
         end
       end
       ```
+
+      ```rust Rust
+      // Data gambar placeholder; eksekutor sungguhan menangkap layar dan mengembalikan byte PNG
+      const PLACEHOLDER_PNG: &str = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+
+      fn capture_screenshot() -> Vec<ImageBlockParam> {
+          // screenshot menjawab dengan blok gambar, bukan teks: kembalikan daftar konten hasil
+          let image = ImageBlockParam::from_base64(PLACEHOLDER_PNG, Base64ImageSourceMediaType::Png);
+          vec![image]
+      }
+
+      fn click(input: ComputerLeftClickInput) -> String {
+          // coordinate bersifat opsional; tanpanya, klik di posisi kursor saat ini
+          match input.coordinate.as_deref() {
+              Some([x, y]) => format!("clicked at ({x}, {y})"),
+              _ => "clicked at current cursor".to_string(),
+          }
+      }
+
+      fn type_text(input: ComputerTypeInput) -> String {
+          format!("typed: {}", input.text)
+      }
+
+      fn handle_computer_action(call: &ToolUseBlock) -> anyhow::Result<ToolResultBlockParamContent> {
+          match call.name.as_str() {
+              "screenshot" => Ok(capture_screenshot().into()),
+              "left_click" => Ok(click(call.parse_input()?).into()),
+              "type" => Ok(type_text(call.parse_input()?).into()),
+              // Tangani aksi lain sesuai kebutuhan
+              name => anyhow::bail!("Unknown or unimplemented member: {name}"),
+          }
+      }
+      ```
     </CodeGroup>
   </Step>
 
@@ -1575,6 +1652,39 @@ Alat penggunaan komputer diimplementasikan sebagai alat tanpa skema. Saat menggu
         tool_results
       end
       ```
+
+      ```rust Rust
+      const NOT_EXECUTED: &str = "Not executed: an earlier computer action in this turn failed.";
+
+      /// Menjalankan aksi komputer dalam respons Claude secara berurutan dan menjawab masing-
+      /// masing. Setelah kegagalan pertama, sisanya dilewati, karena Claude merencanakan
+      /// aksi tersebut dengan asumsi aksi sebelumnya berhasil.
+      fn process_tool_calls(response: &Message) -> Vec<ToolResultBlockParam> {
+          let mut tool_results = Vec::new();
+          let mut failed = false;
+          for call in response.tool_uses() {
+              // Hanya toolset komputer yang dideklarasikan; arahkan alat lain ke sini jika Anda menambahkannya
+              if call.toolset_name.as_deref() != Some("computer") {
+                  continue;
+              }
+              // result() dan error_result() menggemakan toolset_name dari panggilan
+              let result = if failed {
+                  call.error_result(NOT_EXECUTED)
+              } else {
+                  match handle_computer_action(call) {
+                      // Sebuah string, atau daftar blok konten seperti gambar screenshot
+                      Ok(content) => call.result(content),
+                      Err(error) => {
+                          failed = true;
+                          call.error_result(format!("Error: {error}"))
+                      }
+                  }
+              };
+              tool_results.push(result);
+          }
+          tool_results
+      }
+      ```
     </CodeGroup>
   </Step>
 
@@ -1810,6 +1920,29 @@ Jika layar Anda lebih besar dari batas tersebut, ubah ukuran setiap screenshot s
   # Saat menangani koordinat dari Claude, skalakan kembali ke ukuran semula
   execute_click = ->(x, y) { perform_click(x / scale, y / scale) }
   ```
+
+  ```rust Rust
+  let (screen_width, screen_height) = (1512.0, 982.0);
+
+  /// Menghitung faktor skala agar memenuhi batasan API.
+  fn scale_factor(width: f64, height: f64) -> f64 {
+      let long_edge_scale = 1568.0 / width.max(height);
+      let total_pixels_scale = (1_150_000.0 / (width * height)).sqrt();
+
+      long_edge_scale.min(total_pixels_scale).min(1.0)
+  }
+
+  // Saat mengambil tangkapan layar
+  let scale = scale_factor(screen_width, screen_height);
+  let scaled_width = (screen_width * scale) as u32;
+  let scaled_height = (screen_height * scale) as u32;
+
+  // Ubah ukuran gambar ke dimensi yang diskalakan sebelum dikirim ke Claude
+  let screenshot = capture_and_resize(scaled_width, scaled_height);
+
+  // Saat menangani koordinat dari Claude, skalakan kembali ke ukuran semula
+  let execute_click = |x: f64, y: f64| perform_click(x / scale, y / scale);
+  ```
 </CodeGroup>
 
 <Note>
@@ -1920,6 +2053,13 @@ Jika klik meleset dari targetnya, penyebabnya biasanya salah satu dari berikut:
         click_at(x, y)
         sleep(wait_time) # Allow UI to update
       end
+      ```
+
+      ```rust Rust
+      async fn click_and_wait(x: i64, y: i64, wait: Duration) {
+          click_at(x, y);
+          tokio::time::sleep(wait).await; // Allow UI to update
+      }
       ```
     </CodeGroup>
   </Accordion>
@@ -2050,6 +2190,22 @@ Jika klik meleset dari targetnya, penyebabnya biasanya salah satu dari berikut:
         [true, nil]
       end
       ```
+
+      ```rust Rust
+      const DISPLAY_WIDTH: i64 = 1024;
+      const DISPLAY_HEIGHT: i64 = 768;
+
+      fn validate_action(call: &ToolUseBlock) -> anyhow::Result<()> {
+          if call.name == "left_click" {
+              let input: ComputerLeftClickInput = call.parse_input()?;
+              if let Some([x, y]) = input.coordinate.as_deref() {
+                  let in_bounds = (0..DISPLAY_WIDTH).contains(x) && (0..DISPLAY_HEIGHT).contains(y);
+                  anyhow::ensure!(in_bounds, "Coordinates out of bounds");
+              }
+          }
+          Ok(())
+      }
+      ```
     </CodeGroup>
   </Accordion>
 
@@ -2119,6 +2275,12 @@ Jika klik meleset dari targetnya, penyebabnya biasanya salah satu dari berikut:
         LOGGER.info("Action: #{action_type}, Params: #{params}, Result: #{result}")
       end
       ```
+
+      ```rust Rust
+      fn log_action(action_type: &str, params: &serde_json::Value, result: &str) {
+          eprintln!("Action: {action_type}, Params: {params}, Result: {result}");
+      }
+      ```
     </CodeGroup>
   </Accordion>
 </AccordionGroup>
@@ -2131,7 +2293,7 @@ Integrasi `computer_20251124` berfungsi tanpa perubahan pada model yang tercantu
 
 Untuk melakukan peningkatan, terapkan perubahan berikut secara bersamaan:
 
-1. **Hapus header beta.** Jangan sertakan lagi `anthropic-beta: computer-use-2025-11-24` dalam permintaan Anda. Dengan SDK, hapus `betas` (csharp, go: `Betas`; java: `.addBeta()`) dan panggil Messages API melalui klien standar, bukan namespace beta.
+1. **Hapus header beta.** Jangan sertakan lagi `anthropic-beta: computer-use-2025-11-24` dalam permintaan Anda. Dengan SDK, hapus `betas` (csharp, go: `Betas`; java: `.addBeta()`; rust: `.add_beta()`) dan panggil Messages API melalui klien standar, bukan namespace beta.
 2. **Ubah entri `tools`.** Atur `type` ke `computer_toolset_20260801` dan hapus `name`, `display_width_px`, `display_height_px`, `display_number`, dan `enable_zoom`. Toolset menolak setiap field tersebut.
 3. **Pilih apakah zoom tetap diaktifkan.** Zoom diaktifkan secara default pada toolset, sedangkan `enable_zoom` default-nya `false`. Jika lingkungan Anda tidak mengimplementasikan zoom, tambahkan `"configs": {"zoom": {"enabled": false}}` untuk mempertahankan perilaku sebelumnya; jika tidak, implementasikan zoom (lihat [Tindakan yang tersedia](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#available-actions)).
 4. **Tangani setiap blok dalam satu giliran.** Perbarui loop agen Anda untuk melakukan iterasi atas setiap blok `tool_use` dalam respons alih-alih hanya membaca yang pertama, dan untuk melakukan dispatch berdasarkan `name` blok bersama dengan `toolset_name`, bukan berdasarkan `input.action`. Input anggota tidak lagi berisi field `action`; field lainnya tidak berubah.
@@ -2188,7 +2350,7 @@ Pasangan berikut menunjukkan blok `tool_use` sebelum dan sesudah perubahan. Nama
 
 ## Versi alat sebelumnya
 
-Dua versi sebelumnya dari alat penggunaan komputer tersedia dalam beta. Masing-masing memerlukan [header beta](https://platform.claude.com/docs/id/api/beta-headers) miliknya pada setiap permintaan, dan parameternya didokumentasikan dalam [referensi Messages API beta](https://platform.claude.com/docs/id/api/beta/messages/create). Dengan SDK, teruskan header melalui `betas` (csharp, go: `Betas`; java: `.addBeta()`) dan gunakan namespace beta; hanya alat penggunaan komputer yang memerlukan header tersebut, bukan alat bash atau editor teks dalam permintaan yang sama.
+Dua versi sebelumnya dari alat penggunaan komputer tersedia dalam beta. Masing-masing memerlukan [header beta](https://platform.claude.com/docs/id/api/beta-headers) miliknya pada setiap permintaan, dan parameternya didokumentasikan dalam [referensi Messages API beta](https://platform.claude.com/docs/id/api/beta/messages/create). Dengan SDK, teruskan header melalui `betas` (csharp, go: `Betas`; java: `.addBeta()`; rust: `.add_beta()`) dan gunakan namespace beta; hanya alat penggunaan komputer yang memerlukan header tersebut, bukan alat bash atau editor teks dalam permintaan yang sama.
 
 | Versi alat | Header beta | Gunakan dengan | Parameter |
 | ----- | ----- | ----- | ----- |

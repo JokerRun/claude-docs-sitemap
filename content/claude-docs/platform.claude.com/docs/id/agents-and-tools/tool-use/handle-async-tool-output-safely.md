@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/handle-async-tool-output-safely
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: dd8177f90394b0434d4ba2d46d927da0496a76b9cec6f9a130aa06ce3c3f03d4
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 80d66b623840abe24d1df464d4ccacdd22a29edbba4467ad96340aace6373de1
 ---
 
 ---
@@ -196,6 +196,38 @@ Misalnya, alat `issue_refund` hanya menerima ID refund. Fungsi di baliknya menca
 
   outcome = issue_refund("refund_2abc3def")
   puts "#{outcome[:status]}: #{outcome[:content]}"
+  ```
+
+  ```rust Rust
+  use std::collections::HashSet;
+
+  struct ToolOutcome {
+      status: &'static str,
+      content: String,
+  }
+
+  // Berjalan saat Claude memanggil alat issue_refund. Sistem persetujuan Anda mengisi
+  // approved_refunds. Tidak ada apa pun dalam percakapan yang dapat menulis ke sana.
+  fn issue_refund(refund_id: &str, approved_refunds: &HashSet<String>) -> ToolOutcome {
+      if !approved_refunds.contains(refund_id) {
+          return ToolOutcome {
+              status: "failed",
+              content: format!("Refund {refund_id} has no approval on record. Nothing was paid."),
+          };
+      }
+      // Letakkan kode pembayaran Anda di sini. Bayar setiap refund hanya sekali.
+      // Ambil jumlah dan penerima dari catatan refund milik Anda sendiri.
+      ToolOutcome {
+          status: "completed",
+          content: format!("Refund {refund_id} is paid."),
+      }
+  }
+
+  fn main() {
+      let approved_refunds = HashSet::new();
+      let outcome = issue_refund("refund_2abc3def", &approved_refunds);
+      println!("{}: {}", outcome.status, outcome.content);
+  }
   ```
 </CodeGroup>
 

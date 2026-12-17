@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 2e4b40faef6a105f36b2bde8355d65a4d4d12b6ccf6feae1373bb57aa72140c0
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 2c8376a7e9fea5fa1dbf381fd711cf8148f993c1ca8d8c1aeda5398dc8fca0aa
 ---
 
 ---
@@ -63,7 +63,7 @@ featureMetadata:
 | `name` | Nama alat. Harus cocok dengan regex `^[a-zA-Z0-9_-]{1,128}$`. |
 | `description` | Deskripsi teks biasa yang terperinci tentang apa yang dilakukan alat, kapan alat harus digunakan, dan bagaimana alat berperilaku. |
 | `input_schema` | Objek [JSON Schema](https://json-schema.org/) yang mendefinisikan parameter yang diharapkan untuk alat. |
-| `input_examples` | (Opsional) Array berisi objek input contoh yang menunjukkan kepada Claude cara menggunakan alat. Lihat [Memberikan contoh penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#providing-tool-use-examples). |
+| `input_examples` | (Opsional) Array berisi objek input contoh yang menunjukkan kepada Claude cara menggunakan alat. Lihat [Menyediakan contoh penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#providing-tool-use-examples). |
 
 Untuk kumpulan lengkap properti opsional yang tersedia pada setiap definisi alat tunggal, termasuk `cache_control`, `strict`, `defer_loading`, dan `allowed_callers`, lihat [Properti definisi alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-reference#tool-definition-properties). Entri toolset klien menerima `cache_control` dan `allowed_callers` pada entri tersebut dan menetapkan `defer_loading` untuk setiap anggota; lihat [Toolset klien](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-reference#client-toolsets).
 
@@ -577,6 +577,39 @@ Tambahkan field `input_examples` opsional ke definisi alat Anda dengan array obj
   )
   puts message
   ```
+
+  ```rust Rust
+  // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      /// The city and state, e.g. San Francisco, CA
+      location: String,
+      /// The unit of temperature
+      unit: Option<Unit>,
+  }
+
+  #[derive(JsonSchema)]
+  #[serde(rename_all = "lowercase")]
+  enum Unit {
+      Celsius,
+      Fahrenheit,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let tool = Tool::for_type::<GetWeather>("get_weather")
+      .description("Get the current weather in a given location")
+      .input_examples([
+          json!({ "location": "San Francisco, CA", "unit": "fahrenheit" }),
+          json!({ "location": "Tokyo, Japan", "unit": "celsius" }),
+          json!({ "location": "New York, NY" }), // 'unit' is optional
+      ]);
+
+  let question = MessageParam::user("What's the weather like in San Francisco?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).add_tool(tool);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 Contoh disertakan dalam prompt bersama skema alat Anda, menunjukkan kepada Claude pola konkret untuk panggilan alat yang tersusun dengan baik. Pola-pola ini menunjukkan kapan harus menyertakan parameter opsional, format apa yang digunakan, dan bagaimana menyusun input yang kompleks.
@@ -872,6 +905,27 @@ Pada model yang mendukungnya, baris yang disorot adalah satu-satunya perbedaan d
     ]
   )
   puts message
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      /// The city and state, e.g. San Francisco, CA
+      location: String,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let tool = Tool::for_type::<GetWeather>("get_weather")
+      .description("Get the current weather in a given location");
+
+  let question = MessageParam::user("What's the weather like in San Francisco?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5, [question], 1024)
+      .add_tool(tool)
+      .tool_choice(ToolChoice::tool("get_weather"));
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry/api
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: e05cf5d6bd4a5cf669236e809014bcd2e049b21bef0b99339761e355dce13edf
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 4b05a13b3a7f93cb1413f424d981c94cbba288d632d730f7b86def4afb14a613
 ---
 
 ---
@@ -13,10 +13,10 @@ featureMetadata:
   topic:
     title: OpenTelemetry
     url: https://platform.claude.com/docs/en/manage-claude/opentelemetry
-  status: beta
+  status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Beta. Span memiliki kelayakan ZDR yang sama dengan fitur yang menghasilkannya. Organisasi HIPAA dapat mengekspor metadata. Span SDK dikirim langsung dari environment Anda ke exporter Anda. Setelah dikirim, data disimpan oleh layanan yang Anda pilih, di luar Anthropic, di bawah kontrol retensi dan akses layanan tersebut.
+    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Span memiliki kelayakan ZDR yang sama dengan fitur yang menghasilkannya. Organisasi HIPAA dapat mengekspor metadata. Span SDK dikirim langsung dari environment Anda ke exporter Anda. Setelah dikirim, data disimpan oleh layanan yang Anda pilih, di luar Anthropic, di bawah kontrol retensi dan akses layanan tersebut.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -37,9 +37,9 @@ featureMetadata:
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
   supportedPlatforms:
-    Claude API: beta
-    Claude Platform on AWS: beta
-    Claude Models on Google Cloud (Anthropic managed): beta
+    Claude API: stable
+    Claude Platform on AWS: stable
+    Claude Models on Google Cloud (Anthropic managed): stable
 ---
 
 Dengan OpenTelemetry, Claude API dapat memancarkan *Span* (rentang) untuk setiap permintaan model dan setiap penggunaan alat yang dijalankannya. Anda dapat melihat span ini di platform observabilitas Anda tanpa mengubah kode Anda.
@@ -85,19 +85,18 @@ Di Claude Platform on AWS, masuk ke Console melalui AWS Console, seperti yang di
 
 Untuk menambahkan tujuan dengan [Admin API](https://platform.claude.com/docs/id/manage-claude/admin-api), gunakan kredensial admin untuk platform Anda:
 
-* **Claude API:** Masuk ke CLI sebagai admin, atau gunakan [token `org:admin`](https://platform.claude.com/docs/id/manage-claude/wif-admin-api#workload-ci-and-automation) untuk akun layanan dengan peran admin. Kunci API dari Claude Console, termasuk kunci Admin API, hanya dapat melihat dan menguji tujuan.
+* **Claude API:** Masuk ke CLI sebagai admin, atau gunakan [token `org:admin`](https://platform.claude.com/docs/id/manage-claude/wif-admin-api#workload-ci-and-automation) untuk akun layanan dengan peran admin. Kunci API dari Claude Console, termasuk kunci Admin API, hanya dapat melihat dan menguji tujuan. Pekerjaan yang menggunakan kunci tersebut untuk merotasi kredensial di header sebuah tujuan akan ditolak. Pengiriman tujuan tersebut kemudian gagal setelah platform observabilitas Anda mencabut kredensial lama.
 * **Claude Platform on AWS:** Tandatangani permintaan dengan kredensial AWS Anda dan kirimkan ke `https://aws-external-anthropic.{region}.api.aws`, seperti di [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#making-requests). [Kebijakan IAM](https://platform.claude.com/docs/id/api/claude-platform-on-aws-iam-actions) Anda menentukan siapa yang dapat mengelola tujuan.
 * **Claude Models on Google Cloud (Anthropic managed):** Gunakan kredensial Google Cloud Anda dengan SDK, CLI, atau permintaan HTTP, seperti yang dijelaskan di [Melakukan permintaan di Google Cloud](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests). Dengan CLI, jangan masuk dengan `ant auth login`, dan hapus kredensial CLI yang tercantum di [Prioritas kredensial](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#credential-precedence), seperti `--profile` dan `ANTHROPIC_API_KEY`. Untuk permintaan HTTP, seperti dengan cURL, gunakan URL dasar untuk rute tingkat organisasi, yang diakhiri dengan `/claudeOrganization/invoke`.
 
 <CodeGroup>
   ```bash cURL
   # Masuk sekali sebagai admin, yang akan membuka browser.
-  ant auth login --profile admin --admin
+  ant auth login --admin --profile otel-setup
 
   curl --fail-with-body -sS "https://api.anthropic.com/v1/organizations/telemetry_destinations" \
-    -H "authorization: Bearer $(ant auth print-credentials --profile admin --access-token)" \
+    -H "authorization: Bearer $(ant auth print-credentials --profile otel-setup --access-token)" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: telemetry-destinations-2026-08-11" \
     -H "content-type: application/json" \
     -d @- <<'JSON'
   {
@@ -110,9 +109,9 @@ Untuk menambahkan tujuan dengan [Admin API](https://platform.claude.com/docs/id/
   ```
 
   ```bash CLI
-  # Masuk sekali sebagai admin, yang akan membuka browser.
-  ant auth login --profile admin --scope "org:admin"
-  ant --profile admin beta:organization:telemetry-destinations create <<'YAML'
+  # Masuk sekali sebagai admin; ini akan membuka browser.
+  ant auth login --admin --profile otel-setup
+  ant --profile otel-setup organization:telemetry-destinations create <<'YAML'
   endpoint_url: https://gateway.example.com/otlp
   headers:
     authorization: Bearer YOUR_OBSERVABILITY_API_KEY
@@ -126,7 +125,7 @@ Untuk menambahkan tujuan dengan [Admin API](https://platform.claude.com/docs/id/
   ```python Python
   client = anthropic.Anthropic()
 
-  destination = client.beta.organization.telemetry_destinations.create(
+  destination = client.organization.telemetry_destinations.create(
       endpoint_url="https://gateway.example.com/otlp",
       headers={"authorization": "Bearer YOUR_OBSERVABILITY_API_KEY"},
       traces={"content_mode": "metadata_only"},
@@ -139,7 +138,7 @@ Untuk menambahkan tujuan dengan [Admin API](https://platform.claude.com/docs/id/
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const destination = await client.beta.organization.telemetryDestinations.create({
+  const destination = await client.organization.telemetryDestinations.create({
     endpoint_url: "https://gateway.example.com/otlp",
     headers: { authorization: "Bearer YOUR_OBSERVABILITY_API_KEY" },
     traces: { content_mode: "metadata_only" },
@@ -150,11 +149,11 @@ Untuk menambahkan tujuan dengan [Admin API](https://platform.claude.com/docs/id/
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.TelemetryDestinations;
+  using Anthropic.Models.Organization.TelemetryDestinations;
 
   AnthropicClient client = new();
 
-  var destination = await client.Beta.Organization.TelemetryDestinations.Create(
+  var destination = await client.Organization.TelemetryDestinations.Create(
       new()
       {
           EndpointUrl = "https://gateway.example.com/otlp",
@@ -162,8 +161,8 @@ Untuk menambahkan tujuan dengan [Admin API](https://platform.claude.com/docs/id/
           {
               ["authorization"] = "Bearer YOUR_OBSERVABILITY_API_KEY",
           },
-          Traces = new() { ContentMode = BetaTelemetryDestinationContentMode.MetadataOnly },
-          Workspaces = new BetaTelemetryDestinationWorkspacesAllParams(),
+          Traces = new() { ContentMode = TelemetryDestinationContentMode.MetadataOnly },
+          Workspaces = new TelemetryDestinationWorkspacesAllParams(),
       }
   );
 
@@ -173,18 +172,18 @@ Untuk menambahkan tujuan dengan [Admin API](https://platform.claude.com/docs/id/
   ```go Go
   client := anthropic.NewClient()
 
-  destination, err := client.Beta.Organization.TelemetryDestinations.New(
+  destination, err := client.Organization.TelemetryDestinations.New(
   	context.Background(),
-  	anthropic.BetaOrganizationTelemetryDestinationNewParams{
+  	anthropic.OrganizationTelemetryDestinationNewParams{
   		EndpointURL: "https://gateway.example.com/otlp",
   		Headers: map[string]string{
   			"authorization": "Bearer YOUR_OBSERVABILITY_API_KEY",
   		},
-  		Traces: anthropic.BetaTelemetryDestinationTracesParams{
-  			ContentMode: anthropic.BetaTelemetryDestinationContentModeMetadataOnly,
+  		Traces: anthropic.TelemetryDestinationTracesParams{
+  			ContentMode: anthropic.TelemetryDestinationContentModeMetadataOnly,
   		},
-  		Workspaces: anthropic.BetaTelemetryDestinationWorkspacesParamsUnion{
-  			OfAll: &anthropic.BetaTelemetryDestinationWorkspacesAllParams{},
+  		Workspaces: anthropic.TelemetryDestinationWorkspacesParamsUnion{
+  			OfAll: &anthropic.TelemetryDestinationWorkspacesAllParams{},
   		},
   	},
   )
@@ -197,10 +196,10 @@ Untuk menambahkan tujuan dengan [Admin API](https://platform.claude.com/docs/id/
 
   ```java Java
   import com.anthropic.core.JsonValue;
-  import com.anthropic.models.beta.organization.telemetrydestinations.BetaTelemetryDestinationContentMode;
-  import com.anthropic.models.beta.organization.telemetrydestinations.BetaTelemetryDestinationTracesParams;
-  import com.anthropic.models.beta.organization.telemetrydestinations.BetaTelemetryDestinationWorkspacesAllParams;
-  import com.anthropic.models.beta.organization.telemetrydestinations.TelemetryDestinationCreateParams;
+  import com.anthropic.models.organization.telemetrydestinations.TelemetryDestinationContentMode;
+  import com.anthropic.models.organization.telemetrydestinations.TelemetryDestinationCreateParams;
+  import com.anthropic.models.organization.telemetrydestinations.TelemetryDestinationTracesParams;
+  import com.anthropic.models.organization.telemetrydestinations.TelemetryDestinationWorkspacesAllParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -210,12 +209,12 @@ Untuk menambahkan tujuan dengan [Admin API](https://platform.claude.com/docs/id/
           .headers(TelemetryDestinationCreateParams.DestinationHeaders.builder()
               .putAdditionalProperty("authorization", JsonValue.from("Bearer YOUR_OBSERVABILITY_API_KEY"))
               .build())
-          .traces(BetaTelemetryDestinationTracesParams.builder()
-              .contentMode(BetaTelemetryDestinationContentMode.METADATA_ONLY)
+          .traces(TelemetryDestinationTracesParams.builder()
+              .contentMode(TelemetryDestinationContentMode.METADATA_ONLY)
               .build())
-          .workspaces(BetaTelemetryDestinationWorkspacesAllParams.builder().build())
+          .workspaces(TelemetryDestinationWorkspacesAllParams.builder().build())
           .build();
-      var destination = client.beta().organization().telemetryDestinations().create(params);
+      var destination = client.organization().telemetryDestinations().create(params);
 
       IO.println(destination.id());
   }
@@ -224,7 +223,7 @@ Untuk menambahkan tujuan dengan [Admin API](https://platform.claude.com/docs/id/
   ```php PHP
   $client = new Client();
 
-  $destination = $client->beta->organization->telemetryDestinations->create(
+  $destination = $client->organization->telemetryDestinations->create(
       endpointURL: 'https://gateway.example.com/otlp',
       headers: ['authorization' => 'Bearer YOUR_OBSERVABILITY_API_KEY'],
       traces: ['contentMode' => 'metadata_only'],
@@ -237,7 +236,7 @@ Untuk menambahkan tujuan dengan [Admin API](https://platform.claude.com/docs/id/
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  destination = client.beta.organization.telemetry_destinations.create(
+  destination = client.organization.telemetry_destinations.create(
     endpoint_url: "https://gateway.example.com/otlp",
     headers: {authorization: "Bearer YOUR_OBSERVABILITY_API_KEY"},
     traces: {content_mode: :metadata_only},
@@ -245,6 +244,29 @@ Untuk menambahkan tujuan dengan [Admin API](https://platform.claude.com/docs/id/
   )
 
   puts destination.id
+  ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  use anthropic::types::beta::organization::telemetry_destinations::{
+      BetaTelemetryDestinationContentMode, BetaTelemetryDestinationTracesParams,
+      BetaTelemetryDestinationWorkspacesParams, TelemetryDestinationCreateParams,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let traces = BetaTelemetryDestinationTracesParams::new()
+      .content_mode(BetaTelemetryDestinationContentMode::MetadataOnly);
+  let params = TelemetryDestinationCreateParams::builder()
+      .endpoint_url("https://gateway.example.com/otlp")
+      .headers([("authorization", "Bearer YOUR_OBSERVABILITY_API_KEY")])
+      .traces(traces)
+      .workspaces(BetaTelemetryDestinationWorkspacesParams::all())
+      .build();
+  let destinations = client.beta().organization().telemetry_destinations();
+  let destination = destinations.create(params).await?;
+
+  println!("{}", destination.id);
   ```
 
   <CodeGroupItem>
@@ -272,6 +294,8 @@ Untuk menambahkan tujuan dengan [Admin API](https://platform.claude.com/docs/id/
     ```
   </CodeGroupItem>
 </CodeGroup>
+
+Masuk dengan `--profile` menjadikan profil tersebut sebagai [profil aktif](https://platform.claude.com/docs/id/manage-claude/wif-reference#active-profile). Klien SDK dan perintah `ant` yang tidak menyebutkan profil kemudian menggunakannya, kecuali `ANTHROPIC_API_KEY` diatur. Untuk beralih kembali, jalankan `ant profile activate` dengan profil yang aktif sebelumnya. Proses masuk mencetak nama profil tersebut.
 
 Dalam permintaan, masukkan URL endpoint dan header platform observabilitas Anda, dan atur `traces.max_content_bytes` (csharp, go: `Traces.MaxContentBytes`; java, php: `traces.maxContentBytes`) ke ukuran dalam byte yang diterima platform observabilitas Anda (lihat [Batas konten](https://platform.claude.com/docs/id/manage-claude/opentelemetry#content-limits)). Untuk mencantumkan, menguji, mengubah, atau menghapus tujuan, atau untuk menambahkan atau menghapus satu workspace, gunakan metode lain dari [API tujuan telemetri](https://platform.claude.com/docs/id/api/beta/organization/telemetry_destinations).
 
@@ -422,6 +446,26 @@ API membaca konteks trace dari setiap permintaan dari [header `traceparent`](htt
           ]
         )
       end
+      ```
+
+      ```rust Rust
+      use anthropic::types::beta::sessions::events::{
+          BetaManagedAgentsEventParams, BetaManagedAgentsTextBlock, EventSendParams,
+      };
+      use opentelemetry::{
+          Context, global,
+          trace::{FutureExt, TraceContextExt, Tracer},
+      };
+
+      let text = BetaManagedAgentsTextBlock::new("Summarize the open issues");
+      let params = EventSendParams::builder()
+          .session_id(&session.id)
+          .events([BetaManagedAgentsEventParams::user_message([text])])
+          .build();
+
+      let span = global::tracer("my-service").start("summarize_issues");
+      let send = async { client.beta().sessions().events().send(params).await };
+      send.with_context(Context::current_with_span(span)).await?;
       ```
     </CodeGroup>
 
@@ -678,6 +722,44 @@ API membaca konteks trace dari setiap permintaan dari [header `traceparent`](htt
         headers
       )
       ```
+
+      ```rust Rust
+      // cargo add reqwest --features json
+      #[tokio::main]
+      async fn main() -> anyhow::Result<()> {
+          use std::{collections::HashMap, env};
+
+          use opentelemetry::propagation::TextMapPropagator;
+          use opentelemetry_sdk::propagation::TraceContextPropagator;
+          use reqwest::header::HeaderMap;
+          use serde_json::json;
+
+          // Salin konteks trace dari span aktif ke dalam header permintaan.
+          let mut trace_headers = HashMap::new();
+          TraceContextPropagator::new().inject(&mut trace_headers);
+
+          let session_id = env::var("SESSION_ID")?;
+          let url = format!("https://api.anthropic.com/v1/sessions/{session_id}/events");
+          let body = json!({
+              "events": [
+                  {
+                      "type": "user.message",
+                      "content": [{ "type": "text", "text": "Summarize the open issues" }],
+                  },
+              ],
+          });
+          reqwest::Client::new()
+              .post(url)
+              .header("x-api-key", env::var("ANTHROPIC_API_KEY")?)
+              .header("anthropic-version", "2026-10-21")
+              .header("anthropic-beta", "managed-agents-2026-04-01")
+              .headers(HeaderMap::try_from(&trace_headers)?)
+              .json(&body)
+              .send()
+              .await?;
+          Ok(())
+      }
+      ```
     </CodeGroup>
   </Tab>
 </Tabs>
@@ -693,6 +775,21 @@ API membaca konteks trace dari setiap permintaan dari [header `traceparent`](htt
     Ikuti permintaan dari klien Anda hingga ke Claude API.
   </Card>
 </CardGroup>
+
+## Bermigrasi dari beta
+
+Permintaan yang mengirimkan header `anthropic-beta: telemetry-destinations-2026-08-11` tetap berfungsi, termasuk permintaan dari versi SDK dan CLI yang dirilis selama masa beta. Responsnya tetap menggunakan nama field dari beta. Untuk bermigrasi, hapus header tersebut dan gunakan nama-nama baru:
+
+| Di beta | Tanpa header |
+| ----- | ----- |
+| `delivery_health.last_error` | `delivery_health.traces.last_error` |
+| `delivery_health.last_success_at` | `delivery_health.traces.last_success_at` |
+| `delivery_health.last_error_at` | `delivery_health.traces.last_error_at` |
+| `id` dalam respons terhadap permintaan hapus | `telemetry_destination_id` |
+
+Jika Anda menggunakan SDK atau CLI, tingkatkan versinya dan pindahkan panggilan Anda keluar dari `beta`. Di versi yang telah ditingkatkan, metode di bawah `beta` tetap ada tetapi tidak mengirimkan header, sehingga metode tersebut juga hanya mengembalikan nama-nama baru.
+
+Untuk memigrasikan kueri yang membaca model atau penggunaan token dari sebuah compaction dari span [`anthropic.compaction`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-compaction), gunakan span [`anthropic.model_request`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-model-request) di bawahnya.
 
 ## Pengiriman dan kesehatan
 
@@ -723,6 +820,10 @@ API menonaktifkan tujuan ketika:
 Selama tujuan dinonaktifkan, API membuang span-nya, dan span tersebut tidak dikirim setelah Anda mengaktifkannya kembali. Untuk melanjutkan ekspor, perbaiki penyebabnya, lalu klik tujuan tersebut di [halaman pengaturan OpenTelemetry](https://platform.claude.com/settings/opentelemetry) di Console saat filter **Ruang kerja** menampilkan **Semua**. Periksa perbaikannya dengan **Kirim pengujian**, lalu klik **Aktifkan**. Ekspor dimulai lagi dalam sekitar satu menit. Hingga pengiriman berikutnya, kolom **Pengiriman** masih dapat menampilkan **Gagal** dengan error yang lama.
 
 Untuk mengubah sebuah tujuan, buka halamannya dengan cara yang sama, ubah pengaturannya, lalu klik **Simpan**. Anda juga dapat mengklik **Nonaktifkan** atau **Aktifkan** di sana, atau **Hapus** di menu **Tindakan lainnya**. Pengiriman berhenti dalam waktu sekitar satu menit setelah Anda menonaktifkan atau menghapus sebuah tujuan. Jika Anda mengubah host dari **URL endpoint OTLP**, masukkan kembali nilai header. Jika tujuan memiliki **URL endpoint trace**, berikan host baru yang sama, atau kosongkan.
+
+### Notifikasi email
+
+Admin organisasi Anda dapat menerima email ketika seseorang menambahkan tujuan atau mengubah ke mana atau apa yang dikirimkannya. Mereka juga dapat menerimanya ketika pengiriman sebuah tujuan terus gagal atau API menonaktifkannya.
 
 ## Batas
 
@@ -777,7 +878,7 @@ Ini berlaku untuk server yang Anda hubungkan dengan [konektor MCP Messages API](
 
 ## Ketersediaan
 
-Tracing API dalam versi beta di semua model dan layak untuk retensi data nol.
+Tracing API tersedia di semua model dan layak untuk retensi data nol.
 
 ### Dukungan API
 
@@ -787,7 +888,7 @@ Tracing API dalam versi beta di semua model dan layak untuk retensi data nol.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 #### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
 
@@ -795,7 +896,7 @@ Tracing API dalam versi beta di semua model dan layak untuk retensi data nol.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Penanganan data
 
@@ -804,7 +905,7 @@ Tracing API dalam versi beta di semua model dan layak untuk retensi data nol.
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
 | Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Tidak layak |
-| Detail | Beta. Span memiliki kelayakan ZDR yang sama dengan fitur yang menghasilkannya. Organisasi HIPAA dapat mengekspor metadata. Span SDK dikirim langsung dari environment Anda ke exporter Anda. Setelah dikirim, data disimpan oleh layanan yang Anda pilih, di luar Anthropic, di bawah kontrol retensi dan akses layanan tersebut. | Organisasi HIPAA dapat mengekspor metadata. |
+| Detail | Span memiliki kelayakan ZDR yang sama dengan fitur yang menghasilkannya. Organisasi HIPAA dapat mengekspor metadata. Span SDK dikirim langsung dari environment Anda ke exporter Anda. Setelah dikirim, data disimpan oleh layanan yang Anda pilih, di luar Anthropic, di bawah kontrol retensi dan akses layanan tersebut. | Organisasi HIPAA dapat mengekspor metadata. |
 
 Endpoint yang berlaku:
 

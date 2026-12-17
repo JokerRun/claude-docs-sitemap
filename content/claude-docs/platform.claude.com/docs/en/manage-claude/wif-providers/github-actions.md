@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/wif-providers/github-actions
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 6fb352791af21d74f4a292c56b99a845032bf3daff90abcfd87e6b1474c5e051
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 3860909f248c48d8e0ecf37df35cd724afce62e91ac39c1025593b904b9794ee
 ---
 
 ---
@@ -315,6 +315,18 @@ Then call the Claude API from your script. An SDK client that you create without
     messages: [{role: "user", content: "Hello, Claude"}]
   )
   puts message.content.find { it.type == :text }.text
+  ```
+
+  ```rust Rust
+  // Reads ANTHROPIC_FEDERATION_RULE_ID, ANTHROPIC_ORGANIZATION_ID,
+  // ANTHROPIC_SERVICE_ACCOUNT_ID, ANTHROPIC_WORKSPACE_ID, and ANTHROPIC_IDENTITY_TOKEN_FILE
+  // from the job environment.
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{}", message.text());
   ```
 </CodeGroup>
 

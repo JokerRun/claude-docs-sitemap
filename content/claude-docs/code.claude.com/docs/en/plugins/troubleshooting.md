@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/troubleshooting
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: eb79791564401279f3abd07c8b25e143d39b3617cd6b767b694dee064f4cc728
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: ff268484bb0eeb1db8b768ce3e406e5b36c8cb8a32a15c2bababeea94cd128c9
 ---
 
 ---
@@ -43,11 +43,7 @@ Search for the exact message you saw. Each message is listed under the stage tha
 
 ### `/plugin isn't available in this environment`
 
-You typed `/plugin` somewhere other than a Claude Code terminal session, and Claude replied with this line instead of opening anything.
-
-For example, you see this reply in [non-interactive mode](https://code.claude.com/docs/en/headless.md) with `claude -p`, the Agent SDK, and the VS Code extension panel.
-
-In the VS Code extension panel, only a `/plugin` line with something after it, such as `/plugin install <plugin>@<marketplace>`, gets this reply. `/plugin` or `/plugins` typed alone opens the **Manage plugins** dialog.
+You typed `/plugin` somewhere other than a Claude Code terminal session, and Claude replied with this line. For example, you see this reply in [non-interactive mode](https://code.claude.com/docs/en/headless.md) with `claude -p` and in the Agent SDK.
 
 Install the plugin from the surface you're on instead:
 
@@ -371,7 +367,7 @@ You added a marketplace and ran an install, and the install stopped with a messa
 
 You ran `/plugin install <name>@<marketplace>` or `claude plugin install <name>@<marketplace>`, and the plugin name isn't in the copy of that marketplace's catalog on your machine.
 
-`claude plugin install` in your shell prints the same message when you haven't added the marketplace at all. If `claude plugin marketplace update <marketplace>` then answers `Marketplace '<marketplace>' not found`, [add the marketplace](#add-a-marketplace) first.
+You can also see this message when you haven't added the marketplace. If the message says so, follow the step it gives. Otherwise, if `claude plugin marketplace update <marketplace>` in your shell prints `Marketplace '<marketplace>' not found`, [add the marketplace](https://code.claude.com/docs/en/plugins/install.md#add-a-marketplace) first.
 
 #### `not found in marketplace` with a refresh hint
 
@@ -505,7 +501,7 @@ When `(see the debug log)` follows `is added but ignored` in place of a reason, 
 
 **What to do:**
 
-* Follow the fix in the message. In your shell, run `claude plugin marketplace remove <name>`, then add the marketplace again from a supported source or a local path and reinstall its plugins, which the remove command uninstalls. The remove command works on an ignored entry
+* Follow the fix in the message. In your shell, run `claude plugin marketplace remove <name>`, then add the marketplace again from a supported source or a local path and reinstall its plugins, which the remove command uninstalls
 * To keep a marketplace on a network location, declare it under [`extraKnownMarketplaces`](https://code.claude.com/docs/en/settings-reference#extraknownmarketplaces) in your user or managed settings; a declaration in a repository's `.claude/settings.json` or `.claude/settings.local.json` doesn't count
 * For a source that differs from its settings declaration, re-add the marketplace from the declared source or change the declaration. `claude plugin marketplace add` refuses the same mismatch; see [the matching `Cannot add marketplace` entry](#cannot-add-marketplace-source-doesnt-match)
 * For a refused name, remove the marketplace, using the command after `Remove it:` when the line gives one; adding it again under the same name is refused again
@@ -676,7 +672,7 @@ If the plugin loads with no error and its skills still don't appear, the next st
 
 ### `Run /reload-plugins to apply.`
 
-The install summary in `/plugin` ended with `Run /reload-plugins to apply.` instead of `Plugin is now active.` A `Plugins changed. Run /reload-plugins to activate.` notice can appear above the prompt at the same time.
+The install summary in `/plugin` ended with `Run /reload-plugins to apply.` instead of `Plugin is now active.` A `Plugins changed. Run /reload-plugins to activate.` notice can appear at the same time.
 
 You don't need to type the command. The panel closes and Claude Code runs `/reload-plugins` for you, or queues it until the response that's streaming finishes.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/claude-models-on-google-cloud-anthropic-managed-iam-permissions
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: b9fca25eb8be4892f21ab9e8ae72acdb396ec897d29fefb5309c85f3120f539a
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 4a00bcb25bb74bdfe6386a961f4b4e1970cdf18e36225bd1cd630fb151fb56da
 ---
 
 ---
@@ -41,7 +41,7 @@ Dalam tabel-tabel berikut, **Admin**, **User**, dan **Viewer** mewakili ketiga p
 
 ## Izin
 
-Tabel-tabel berikut mencantumkan 69 izin di 113 rute.
+Tabel-tabel berikut mencantumkan 74 izin di 118 rute.
 
 Izin `get` dan `list` adalah izin yang bersifat hanya-baca.
 
@@ -233,6 +233,22 @@ Google Cloud mencatat rute-rute ini dalam log audit Admin Activity.
 | `externalKeys.delete` | Admin | `DELETE /v1/organizations/external_keys/{external_key_id}` |
 
 Izin-izin ini mengelola pendaftaran kunci enkripsi organisasi Anda. Dari ketiga peran bawaan, hanya `roles/claude.admin` yang menyertakannya.
+
+### Kepatuhan
+
+Izin-izin ini mengotorisasi [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api?cloud=gcp#get-access) untuk setiap workspace di organisasi Anda. Dari ketiga peran bawaan, hanya `roles/claude.admin` yang menyertakannya.
+
+| Izin | Peran | Rute yang diotorisasi |
+| ----- | ----- | ----- |
+| `complianceReviewCases.get` | Admin | `GET /v1/compliance/review/cases/{id}` |
+| `complianceReviewCases.list` | Admin | `GET /v1/compliance/review/cases` |
+| `complianceReviewCases.update` | Admin | `POST /v1/compliance/review/cases/{id}/respond` |
+| `complianceReviewNotices.list` | Admin | `GET /v1/compliance/review/notices` |
+| `complianceReviewItems.get` | Admin | `GET /v1/compliance/review/items/{id}` |
+
+`complianceReviewItems.get` mengotorisasi pembacaan prompt dan respons dari pesan yang ditandai. `complianceReviewCases.update` mengotorisasi pemberian respons terhadap sebuah Safety Case, yang akan menutupnya.
+
+Google Cloud mencatat rute `respond` dalam log audit Admin Activity. Rute-rute baca dicatat dalam log Data Access, yang nonaktif secara default. Untuk mengaktifkannya, lihat [Pemantauan dan logging](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#monitoring-and-logging).
 
 ### Laporan penggunaan
 

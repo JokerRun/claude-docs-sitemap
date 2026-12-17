@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/choosing-an-environment
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 69bde1e960d7f538d39b13e849e33eadf4a059a82ad6ab980b6dd2d4c8e5a39b
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: dbb74d70ab31e3af69f979ee9589156ffa3e9349b828855c6e220976653c309c
 ---
 
 ---
@@ -124,4 +124,4 @@ Untuk beralih ke sandbox yang di-host sendiri, Anda mempertahankan agen, membuat
 * **Apa yang baru:** Lingkungan `self_hosted`, kunci lingkungan yang Anda buat di Claude Console, dan worker yang Anda jalankan. [Panduan memulai cepat sandbox yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes#quickstart) mencakup ketiganya.
 * **Apa yang berhenti berfungsi:** Fitur-fitur yang tercantum di [Apa yang Anda tanggung dan lepaskan dengan sandbox yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/choosing-an-environment#what-you-take-on-and-give-up-with-a-self-hosted-sandbox).
 
-Jika Anda menggunakan Managed Agents melalui platform cloud, memory store tidak ikut terbawa, dan worker tidak menggunakan kunci lingkungan. Lihat [Perbedaan pada platform cloud](https://platform.claude.com/docs/id/managed-agents/choosing-an-environment#differences-on-cloud-platforms).
+Di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS, memory store tidak ikut terbawa. Worker di sana tidak menggunakan kunci lingkungan. Untuk perbedaan lainnya, lihat [Perbedaan pada platform cloud](https://platform.claude.com/docs/id/managed-agents/choosing-an-environment#differences-on-cloud-platforms).

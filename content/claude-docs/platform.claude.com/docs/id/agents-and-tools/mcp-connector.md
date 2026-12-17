@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-connector
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: a1e7f01fc74cf2813311ddc2d44510ae4927fdf2260dab7164763f486b7b4368
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: bc0d7baa4ca95b992a40ecdb029fcf80b1fdebb6d12d3c417ad156abff7f1123
 ---
 
 ---
@@ -334,6 +334,34 @@ Contoh ini mengaktifkan semua alat dari server MCP dengan konfigurasi default:
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaMcpToolset, BetaMessageParam, BetaRequestMcpServerUrlDefinition,
+              MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let server = BetaRequestMcpServerUrlDefinition::builder()
+      .name("example-mcp")
+      .url("https://example-server.modelcontextprotocol.io/sse")
+      .authorization_token("YOUR_TOKEN")
+      .build();
+  let question = BetaMessageParam::user("What tools do you have available?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1000)
+      .add_mcp_server(server)
+      .add_tool(BetaMcpToolset::new("example-mcp"))
+      .add_beta(AnthropicBeta::McpClient2025_11_20);
+  let response = client.beta().messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 
@@ -1167,6 +1195,60 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
   # Dengan toolset yang disematkan, respons tidak berisi blok mcp_tool_listing.
   puts second.content.map(&:type).inspect
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaContentBlock, BetaMcpToolParam, BetaMcpToolset, BetaMessageParam,
+                  BetaRequestMcpServerUrlDefinition, MessageCreateParams,
+              },
+          },
+          messages::Model,
+      };
+
+      let client = anthropic::Client::from_env()?;
+
+      let server = BetaRequestMcpServerUrlDefinition::builder()
+          .name("example-mcp")
+          .url("https://example-server.modelcontextprotocol.io/sse")
+          .authorization_token("YOUR_TOKEN")
+          .build();
+      let question = BetaMessageParam::user("What tools do you have available?");
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+          .add_beta(AnthropicBeta::McpClient2026_09_15)
+          .add_mcp_server(server)
+          .add_tool(BetaMcpToolset::new("example-mcp"));
+
+      // Permintaan pertama: toolset belum disematkan, jadi API meminta server untuk
+      // menyediakan daftar alatnya dan respons diawali dengan blok mcp_tool_listing.
+      let first = client.beta().messages().create(&params).await?;
+
+      let Some(BetaContentBlock::McpToolListing(listing)) = first.content.into_iter().next() else {
+          anyhow::bail!("The response has no mcp_tool_listing block");
+      };
+      let names: Vec<_> = listing.tools.iter().map(|tool| &tool.name).collect();
+      println!("{names:?}");
+
+      // Sematkan daftar: salin alat dari blok tersebut ke toolset. API menggunakan
+      // persis entri-entri ini dan tidak meminta ke server lagi.
+      let tools: Vec<_> = listing
+          .tools
+          .into_iter()
+          .map(BetaMcpToolParam::from)
+          .collect();
+      let params = params.tools([BetaMcpToolset::new("example-mcp").tools(tools)]);
+      let second = client.beta().messages().create(params).await?;
+
+      // Dengan toolset yang disematkan, respons tidak berisi blok mcp_tool_listing.
+      let kinds: Vec<_> = second.content.iter().map(|block| block.kind()).collect();
+      println!("{kinds:?}");
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 Dengan tambahan header beta `inline-tools-2026-09-15`, Anda dapat menambahkan server MCP di tengah percakapan. Lihat [Menambahkan server MCP di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#add-an-mcp-server-mid-conversation-beta).
@@ -1314,8 +1396,8 @@ Instal Anthropic SDK dan MCP SDK:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.22.0")
-        implementation("com.anthropic:anthropic-java-mcp:3.22.0")
+        implementation("com.anthropic:anthropic-java:3.24.0")
+        implementation("com.anthropic:anthropic-java-mcp:3.24.0")
         ```
       </Tab>
 
@@ -1324,12 +1406,12 @@ Instal Anthropic SDK dan MCP SDK:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.22.0</version>
+            <version>3.24.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-mcp</artifactId>
-            <version>3.22.0</version>
+            <version>3.24.0</version>
         </dependency>
         ```
       </Tab>
@@ -1350,6 +1432,10 @@ Instal Anthropic SDK dan MCP SDK:
     ```bash
     bundle add anthropic mcp
     ```
+  </Tab>
+
+  <Tab title="Rust">
+    Rust SDK tidak memiliki helper MCP sisi klien. Untuk menggunakan alat dari server jarak jauh, atur [parameter API `mcp_servers`](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#using-the-mcp-connector-in-the-messages-api).
   </Tab>
 </Tabs>
 
@@ -1401,6 +1487,10 @@ Impor helper untuk bahasa Anda:
 
   # Helper tersedia pada modul Anthropic::Mcp
   ```
+
+  <CodeGroupItem language="Rust">
+    Rust SDK tidak memiliki helper MCP sisi klien.
+  </CodeGroupItem>
 </CodeGroup>
 
 | Helper | Deskripsi |
@@ -1655,6 +1745,10 @@ Konversi alat MCP untuk digunakan dengan [tool runner](https://platform.claude.c
   final_message = runner.run_until_finished.last
   puts final_message
   ```
+
+  <CodeGroupItem language="Rust">
+    Rust SDK tidak memiliki helper MCP sisi klien. Untuk menggunakan alat dari server jarak jauh, atur [parameter API `mcp_servers`](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#using-the-mcp-connector-in-the-messages-api).
+  </CodeGroupItem>
 </CodeGroup>
 
 ### Menggunakan prompt MCP
@@ -1764,6 +1858,10 @@ Konversi pesan prompt MCP ke format pesan Claude API:
 
   puts response
   ```
+
+  <CodeGroupItem language="Rust">
+    Rust SDK tidak memiliki helper MCP sisi klien.
+  </CodeGroupItem>
 </CodeGroup>
 
 ### Menggunakan resource MCP
@@ -2012,6 +2110,10 @@ Konversi resource MCP menjadi blok konten untuk disertakan dalam pesan, atau men
   uploaded_file = anthropic.files.upload(file: file)
   puts uploaded_file.id
   ```
+
+  <CodeGroupItem language="Rust">
+    Rust SDK tidak memiliki helper MCP sisi klien.
+  </CodeGroupItem>
 </CodeGroup>
 
 ### Penanganan error
@@ -2021,6 +2123,18 @@ Fungsi konversi gagal dengan `UnsupportedMCPValueError` (go: `UnsupportedValueEr
 ## Permintaan batch
 
 Anda dapat menyertakan `mcp_servers` dalam permintaan [Message Batches API](https://platform.claude.com/docs/id/build-with-claude/batch-processing). Pemanggilan alat MCP melalui Batches API dikenai harga yang sama dengan pemanggilan dalam permintaan Messages API biasa.
+
+## Menonaktifkan konektor MCP untuk organisasi Anda
+
+Admin organisasi dapat menonaktifkan **Allow access to the MCP connector** di halaman [**Kemampuan**](https://platform.claude.com/settings/capabilities) pada Claude Console. Pengaturan ini aktif secara default, dan perubahan dapat memerlukan waktu hingga satu jam untuk diterapkan. Ketika pengaturan ini dinonaktifkan:
+
+* Permintaan Messages API yang menyertakan `mcp_servers` akan gagal dengan kode error `organization_mcp_servers_disabled`.
+* Dalam message batch, setiap permintaan yang menyertakan `mcp_servers` mendapatkan hasil `errored`.
+* Di Claude Managed Agents, [sesi tidak dapat menggunakan server MCP](https://platform.claude.com/docs/id/managed-agents/mcp-connector#when-your-organization-turns-off-the-mcp-connector).
+
+Pengaturan ini hanya tersedia di Claude API, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed).
+
+Pengaturan ini tidak memengaruhi klien MCP yang Anda jalankan sendiri. Untuk tetap menggunakan alat MCP, Anda dapat menjalankan klien Anda sendiri dengan [helper MCP sisi klien](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#client-side-mcp-helpers).
 
 ## Retensi data
 

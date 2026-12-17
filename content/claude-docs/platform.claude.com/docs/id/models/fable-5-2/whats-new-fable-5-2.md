@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: f0209e1b7c08269a5d93f8c128ec476ff8c5a8dbe88dbb16234d2de9cb7ab983
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 3124eae0b2f50c392fe5db3de69c033746404738b68c2f3e50d444d6d6d2a339
 ---
 
 ---
@@ -202,6 +202,11 @@ Untuk bermigrasi dari Claude Fable 5.1, perbarui ID model Anda:
   ```ruby Ruby
   model = Anthropic::Model::CLAUDE_FABLE_5_1 # Before
   model = Anthropic::Model::CLAUDE_FABLE_5_2 # After
+  ```
+
+  ```rust Rust
+  let model = Model::ClaudeFable5_1; // Before
+  let model = Model::ClaudeFable5_2; // After
   ```
 </CodeGroup>
 

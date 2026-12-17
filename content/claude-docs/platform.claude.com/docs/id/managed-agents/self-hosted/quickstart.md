@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/quickstart
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 1dfc70f82848432da1b83e7043b1644cfb81ddb516af728d752fa9aeee6cb1e1
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: e34a06ce744f03839bd9a986e837756675a55eed559e5299b6b6dd018a658bc6
 ---
 
 ---
@@ -61,17 +61,16 @@ Jika Anda adalah agen yang menjalankan langkah-langkah ini untuk seseorang:
   </Step>
 
   <Step title="Buat file .env">
-    Compose membaca secret stack dari file `.env` di sebelah `docker-compose.yml`. Buat file-nya:
+    Compose membaca secret stack dari file `.env` di sebelah `docker-compose.yml`. Jika Anda sudah memilikinya dari eksekusi sebelumnya, pertahankan file tersebut dan lewati perintah ini. Jika tidak, buat file-nya:
 
     ```bash
-    cat > .env <<EOF
+    (umask 077; set -C; cat > .env) <<EOF
     CMA_PG_USER=cma_server
     CMA_PG_PASSWORD=$(openssl rand -hex 32)
     ANTHROPIC_API_KEY=sk-ant-...
     CMA_SERVER__API_KEY=$(openssl rand -hex 32)
     CMA_STORE__CREDENTIALS_ENCRYPTION_KEY=$(openssl rand -base64 32)
     EOF
-    chmod 600 .env
     ```
 
     Buka `.env` di editor dan ganti `sk-ant-...` dengan kunci API pengembang Anda. `CMA_PG_USER` menamai role database, dan stack tidak dapat dimulai tanpanya. Blok tersebut menghasilkan sisanya: kata sandi database, kunci API server yang dikirim aplikasi Anda, dan kunci yang mengenkripsi secret yang disimpan server.
@@ -223,7 +222,7 @@ Perintah ini menghapus container dan mempertahankan database. Untuk juga menghap
 
 ## Pemecahan masalah
 
-* **`docker compose up` berhenti dengan `required variable CMA_PG_USER is missing a value`:** Pada instalasi baru, tambahkan baris `CMA_PG_USER=cma_server` ke `.env`, lalu jalankan `docker compose up --build -d` lagi. Untuk meningkatkan stack, jangan tambahkan baris tersebut. Lihat [Jika peningkatan gagal](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#if-the-upgrade-fails).
+* **`docker compose up` berhenti dengan `required variable CMA_PG_USER is missing a value`:** Pada instalasi baru, tambahkan baris `CMA_PG_USER=cma_server` ke `.env`, lalu jalankan `docker compose up --build -d` lagi. Untuk meningkatkan stack, jangan tambahkan baris tersebut. Sebagai gantinya, ikuti [perbaikan peningkatan untuk `CMA_PG_USER` yang hilang](https://platform.claude.com/docs/id/managed-agents/self-hosted/troubleshooting#missing-pg-user).
 
 * **Arsip Anda tidak memiliki direktori `compose`:** Arsip tersebut berisi rilis yang lebih lama, dan perintah di halaman ini tidak sesuai dengannya. Mintalah rilis terbaru kepada tim akun Anthropic Anda. Untuk memindahkan deployment yang sedang berjalan ke rilis terbaru, lihat [Meningkatkan Claude Managed Agents yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade).
 

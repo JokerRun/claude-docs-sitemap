@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: c6f54cf42ad003e6c597d7bad7d2eb435ef9c987949c8d7ad78821ef123343ef
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: ea5d9bbbaf58dd37339b45771349169f02c27a8ecf61601ebdfe19a8e99b0953
 ---
 
 ---
@@ -203,6 +203,20 @@ This example creates a user profile for a company that buys API access from you,
 
   puts profile.id
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let details = UserProfileExternalUserDetailsParams::new()
+      .reference_id("cust-8f2a1c")
+      .country("US");
+  let params = UserProfileCreateParams::new()
+      .access_type(UserProfileAccessType::Passthrough)
+      .external_user_details(details);
+  let profile = client.user_profiles().create(params).await?;
+
+  println!("{}", profile.id);
+  ```
 </CodeGroup>
 
 You get the new user profile back, abridged here:
@@ -376,6 +390,17 @@ Take the ID from your own record of the signed-in end customer, never from a val
   )
 
   puts message
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .user_profile_id(&profile_id);
+  let message = client.messages().create(params).await?;
+
+  println!("{message:#?}");
   ```
 </CodeGroup>
 

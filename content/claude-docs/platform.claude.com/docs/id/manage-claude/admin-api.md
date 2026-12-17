@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/admin-api
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 95c05ad9f65d3f05abcd4fcfded6695dc2b00e0b47c72cfe7d09c10bfe9d5d96
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 257519996497aea1c29be1d01a82a9bf9b875bd0b1a46eba2d8703bcf9aeb56c
 ---
 
 ---
@@ -44,7 +44,7 @@ Admin API menerima salah satu dari tiga kredensial berikut:
 
 Kunci Admin API mencakup sebagian besar endpoint, tetapi endpoint akun layanan, penerbit federasi, dan aturan federasi hanya menerima token OAuth `org:admin`. Contoh berikut memanggil [endpoint info organisasi](https://platform.claude.com/docs/id/manage-claude/admin-api#accessing-organization-info) dengan token OAuth dan dengan kunci Admin API.
 
-SDK mengekspos endpoint di halaman ini di bawah `client.organization` (csharp, go: `client.Organization`; java: `client.organization()`; php: `$client->organization`), dan CLI `ant` di bawah `ant organization`. Contoh-contoh di halaman ini menggunakan klien default, yang membaca kunci Admin API dari `ANTHROPIC_API_KEY` atau token bearer OAuth dari `ANTHROPIC_AUTH_TOKEN`. Komentar di setiap contoh daftar menyatakan apakah contoh tersebut mengambil halaman berikutnya atau hanya membaca halaman pertama. Untuk parameter dan respons setiap endpoint, lihat [referensi Admin API](https://platform.claude.com/docs/id/api/organization).
+SDK mengekspos endpoint di halaman ini di bawah `client.organization` (csharp, go: `client.Organization`; java, rust: `client.organization()`; php: `$client->organization`), dan CLI `ant` di bawah `ant organization`. Contoh-contoh di halaman ini menggunakan klien default, yang membaca kunci Admin API dari `ANTHROPIC_API_KEY` atau token bearer OAuth dari `ANTHROPIC_AUTH_TOKEN`. Komentar di setiap contoh daftar menyatakan apakah contoh tersebut mengambil halaman berikutnya atau hanya membaca halaman pertama. Untuk parameter dan respons setiap endpoint, lihat [referensi Admin API](https://platform.claude.com/docs/id/api/organization).
 
 ### Token bearer OAuth
 
@@ -152,6 +152,17 @@ Panggil Admin API dengan token yang telah diekspor:
   puts "id: #{organization.id}"
   puts "name: #{organization.name}"
   ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  let client = anthropic::Client::from_env()?;
+
+  let params = OrganizationRetrieveParams::new();
+  let organization = client.organization().retrieve(params).await?;
+
+  println!("id: {}", organization.id);
+  println!("name: {}", organization.name);
+  ```
 </CodeGroup>
 
 Token di `ANTHROPIC_AUTH_TOKEN` berumur pendek, dan tidak ada yang memperbaruinya di sana. Ketika permintaan mulai mengembalikan 401, ikuti langkah-langkah berikut:
@@ -252,6 +263,16 @@ Untuk membuat kunci Admin API sesuai jenis organisasi Anda, lihat [Kunci dan tok
 
   puts "id: #{organization.id}"
   puts "name: #{organization.name}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = OrganizationRetrieveParams::new();
+  let organization = client.organization().retrieve(params).await?;
+
+  println!("id: {}", organization.id);
+  println!("name: {}", organization.name);
   ```
 </CodeGroup>
 
@@ -391,6 +412,18 @@ Tampilkan daftar anggota organisasi Anda:
     puts "#{user.id}: #{user.email} (#{user.role})"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = UserListParams::new().limit(10);
+  let mut users = client.organization().users().list(params).auto_pager();
+
+  // Secara otomatis mengambil halaman tambahan sesuai kebutuhan, jadi `limit` menetapkan ukuran halaman, bukan jumlah total.
+  while let Some(user) = users.try_next().await? {
+      println!("{}: {} ({})", user.id, user.email, user.role);
+  }
+  ```
 </CodeGroup>
 
 Perbarui peran anggota:
@@ -506,6 +539,21 @@ Perbarui peran anggota:
   puts "id: #{user.id}"
   puts "role: #{user.role}"
   ```
+
+  ```rust Rust
+  use anthropic::types::organization::users::{UserUpdateParams, UserUpdateRole};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = UserUpdateParams::builder()
+      .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+      .role(UserUpdateRole::Developer)
+      .build();
+  let user = client.organization().users().update(params).await?;
+
+  println!("id: {}", user.id);
+  println!("role: {}", user.role);
+  ```
 </CodeGroup>
 
 Hapus anggota dari organisasi:
@@ -582,6 +630,18 @@ Hapus anggota dari organisasi:
   removed_user = client.organization.users.remove(user_id)
 
   puts "id: #{removed_user.id}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let removed_user = client
+      .organization()
+      .users()
+      .remove("user_01WxYzAbCdEfGhJkMnPqRsTu")
+      .await?;
+
+  println!("id: {}", removed_user.user_id);
   ```
 </CodeGroup>
 
@@ -713,6 +773,23 @@ Undang pengguna ke organisasi Anda:
   puts "status: #{invite.status}"
   puts "expires_at: #{invite.expires_at.iso8601}"
   ```
+
+  ```rust Rust
+  use anthropic::types::organization::invites::{InviteCreateParams, InviteCreateRole};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = InviteCreateParams::builder()
+      .email("user@example.com")
+      .role(InviteCreateRole::Developer)
+      .build();
+  let invite = client.organization().invites().create(params).await?;
+
+  println!("id: {}", invite.id);
+  println!("email: {}", invite.email);
+  println!("status: {}", invite.status);
+  println!("expires_at: {}", invite.expires_at);
+  ```
 </CodeGroup>
 
 Tampilkan daftar undangan yang tertunda, diterima, dan kedaluwarsa:
@@ -819,6 +896,18 @@ Tampilkan daftar undangan yang tertunda, diterima, dan kedaluwarsa:
     puts "#{invite.id}: #{invite.email} (#{invite.status})"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = InviteListParams::new().limit(10);
+  let mut invites = client.organization().invites().list(params).auto_pager();
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menetapkan ukuran halaman, bukan jumlah total.
+  while let Some(invite) = invites.try_next().await? {
+      println!("{}: {} ({})", invite.id, invite.email, invite.status);
+  }
+  ```
 </CodeGroup>
 
 Hapus undangan:
@@ -899,6 +988,18 @@ Hapus undangan:
   deleted_invite = client.organization.invites.delete(invite_id)
 
   puts "id: #{deleted_invite.id}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let deleted_invite = client
+      .organization()
+      .invites()
+      .delete("invite_015gWxHNr6h6TdRPZTmuCGnn")
+      .await?;
+
+  println!("id: {}", deleted_invite.invite_id);
   ```
 </CodeGroup>
 
@@ -1044,6 +1145,29 @@ Tambahkan anggota ke workspace:
   puts "user_id: #{member.user_id}"
   puts "workspace_role: #{member.workspace_role}"
   ```
+
+  ```rust Rust
+  use anthropic::types::organization::workspaces::{
+      NoBillingWorkspaceRole, members::MemberAddParams,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = MemberAddParams::builder()
+      .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+      .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+      .workspace_role(NoBillingWorkspaceRole::WorkspaceDeveloper)
+      .build();
+  let member = client
+      .organization()
+      .workspaces()
+      .members()
+      .add(params)
+      .await?;
+
+  println!("user_id: {}", member.user_id);
+  println!("workspace_role: {}", member.workspace_role);
+  ```
 </CodeGroup>
 
 Tampilkan daftar anggota workspace:
@@ -1168,6 +1292,23 @@ Tampilkan daftar anggota workspace:
   members.data.each do |member|
     puts "#{member.user_id}: #{member.workspace_role}"
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = MemberListParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ").limit(10);
+  let mut members = client
+      .organization()
+      .workspaces()
+      .members()
+      .list(params)
+      .auto_pager();
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menetapkan ukuran halaman, bukan jumlah total.
+  while let Some(member) = members.try_next().await? {
+      println!("{}: {}", member.user_id, member.workspace_role);
+  }
   ```
 </CodeGroup>
 
@@ -1302,6 +1443,27 @@ Perbarui peran anggota workspace:
   puts "user_id: #{member.user_id}"
   puts "workspace_role: #{member.workspace_role}"
   ```
+
+  ```rust Rust
+  use anthropic::types::organization::workspaces::{WorkspaceRole, members::MemberUpdateParams};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = MemberUpdateParams::builder()
+      .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+      .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+      .workspace_role(WorkspaceRole::WorkspaceAdmin)
+      .build();
+  let member = client
+      .organization()
+      .workspaces()
+      .members()
+      .update(params)
+      .await?;
+
+  println!("user_id: {}", member.user_id);
+  println!("workspace_role: {}", member.workspace_role);
+  ```
 </CodeGroup>
 
 Hapus anggota dari workspace:
@@ -1405,6 +1567,23 @@ Hapus anggota dari workspace:
   )
 
   puts "user_id: #{removed_member.user_id}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = MemberRemoveParams::builder()
+      .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+      .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+      .build();
+  let removed_member = client
+      .organization()
+      .workspaces()
+      .members()
+      .remove(params)
+      .await?;
+
+  println!("user_id: {}", removed_member.user_id);
   ```
 </CodeGroup>
 
@@ -1553,6 +1732,23 @@ Tampilkan daftar kunci API aktif di sebuah workspace:
     puts "#{api_key.id}: #{api_key.name} (#{api_key.status})"
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::organization::api_keys::{ApiKeyListParams, ApiKeyListStatus};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = ApiKeyListParams::new()
+      .limit(10)
+      .status(ApiKeyListStatus::Active)
+      .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ");
+  let mut api_keys = client.organization().api_keys().list(params).auto_pager();
+
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menetapkan ukuran halaman, bukan total.
+  while let Some(api_key) = api_keys.try_next().await? {
+      println!("{}: {} ({})", api_key.id, api_key.name, api_key.status);
+  }
+  ```
 </CodeGroup>
 
 Ganti nama atau nonaktifkan kunci API:
@@ -1690,6 +1886,21 @@ Ganti nama atau nonaktifkan kunci API:
   puts "name: #{api_key.name}"
   puts "status: #{api_key.status}"
   ```
+
+  ```rust Rust
+  use anthropic::types::organization::api_keys::{ApiKeyUpdateParams, ApiKeyUpdateStatus};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = ApiKeyUpdateParams::new("apikey_01Rj2N8SVvo6BePZj99NhmiT")
+      .status(ApiKeyUpdateStatus::Inactive)
+      .name("New Key Name");
+  let api_key = client.organization().api_keys().update(params).await?;
+
+  println!("id: {}", api_key.id);
+  println!("name: {}", api_key.name);
+  println!("status: {}", api_key.status);
+  ```
 </CodeGroup>
 
 ### Akun layanan
@@ -1783,6 +1994,16 @@ Endpoint `/v1/organizations/me` mengembalikan organisasi tempat kredensial Anda 
 
   puts "id: #{organization.id}"
   puts "name: #{organization.name}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = OrganizationRetrieveParams::new();
+  let organization = client.organization().retrieve(params).await?;
+
+  println!("id: {}", organization.id);
+  println!("name: {}", organization.name);
   ```
 </CodeGroup>
 

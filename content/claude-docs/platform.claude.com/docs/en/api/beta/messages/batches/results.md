@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/batches/results
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 4dd2470e4cc7d0f4e0eddffd315ec2aaf24eed0c091e09cc5aaec089f262ca18
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 79d4d320c4902f77317e92ab61da9ed130f0882c1054caa1670cdd15c0b50a9a
 ---
 
 ---
@@ -1101,11 +1101,12 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
           - `BetaCompactionBlock object`
 
-            A compaction block returned when autocompact is triggered.
+            A summary that stands in for the messages it summarizes.
 
-            When content is None, it indicates the compaction failed to produce a valid
-            summary (e.g., malformed output from the model). Clients may round-trip
-            compaction blocks with null content; the server treats them as no-ops.
+            A block that carries a `signature` (the compact-2026-09-04 beta) never has
+            null content. A block without a `signature` has null content when no
+            summary was produced. A block with null content can be sent back as
+            returned, and the server ignores it.
 
             - `type: "compaction"`
 
@@ -1113,7 +1114,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `content: string or null`
 
-              Summary of compacted content, or null if compaction failed
+              The summary text, or null when no summary was produced. Never null on a block that carries a `signature`.
 
             - `encrypted_content: string or null`
 
@@ -1125,7 +1126,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `tool_changes: optional array of BetaResponseToolAdditionBlock or BetaResponseToolRemovalBlock or null`
 
-              The tool changes of the compacted range: the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect at the end of the range, or `[]` when the range changed no tool. Absent when the server did not compute them. Send the block back unchanged.
+              Under compact-2026-09-04, the `tool_addition` and `tool_removal` blocks that take the request's `tools` to the tool set in effect when the summarized messages end. Absent, never `[]`, when those messages held no tool block or the server did not record the changes. The request's `tools` then apply after the summary, and a caller that still needs the changes sends them itself in a `role: "system"` message after the block. Send the block back unchanged. `null` and `[]` sent back mean absent.
 
               - `BetaResponseToolAdditionBlock object`
 

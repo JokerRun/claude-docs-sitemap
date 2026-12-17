@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-google-cloud-agent-platform
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 3a379550b2dc357672c09f7f69ad4b9cecfd04c15eca316dd23e229c038af663
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 8ff4b05000331eb42a9472bc0b9e18d82b9e3cb7c270f57c5d625fba8e9455fc
 ---
 
 ---
@@ -13,7 +13,9 @@ description: Get access to Enterprise Frontier Safeguards on Google Cloud's Agen
 
 With [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) (EFS), Cloud Storage buckets in your Google Cloud project hold encrypted copies of the prompts and responses that EFS covers. EFS is in beta. For supported models and enrollment steps, see [Google’s EFS documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/enterprise-frontier-safeguards).
 
-Access Transparency doesn’t cover your Agent Platform requests.
+Access Transparency doesn’t cover your requests to Claude Models on Google Cloud (Google managed).
+
+Do not use EFS for traffic that includes protected health information (PHI), even if you have a Business Associate Agreement (BAA) with your cloud provider.
 
 To set up EFS, contact your Anthropic account team for access and for the setup guide. Tell them first if data retention or data sharing is on for any Claude model in your projects. EFS covers only the endpoints and models that the setup guide lists, and it doesn’t cover batch prediction.
 

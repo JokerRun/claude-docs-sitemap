@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: a4103019b1863d601bcdb48f15640deedfaa33d19d71ccfc11cf8f59941ff94f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 2553984906d66d10707fab2fca3a8eec96f25a96b9c78ba57bd47f319ab033a6
 ---
 
 ---
@@ -232,6 +232,18 @@ Berikut contoh yang meminta Claude melakukan perhitungan:
   )
 
   puts message.to_json
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let prompt = "Use the code execution tool to calculate the mean and standard deviation of \
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]";
+  let question = MessageParam::user(prompt);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(CodeExecutionTool20250825::new());
+  let response = client.messages().create(params).await?;
+  println!("{}", serde_json::to_string_pretty(&response)?);
   ```
 </CodeGroup>
 
@@ -561,6 +573,24 @@ Lingkungan Python dapat memproses berbagai tipe file yang diunggah melalui Files
   )
 
   puts response.to_json
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Unggah file
+  let upload = Upload::from_path("data.csv").await?;
+  let file = client.files().upload(upload).await?;
+
+  // Gunakan file_id dengan eksekusi kode
+  let question = MessageParam::user([
+      ContentBlockParam::text("Analyze this CSV data"),
+      ContentBlockParam::container_upload(file.id),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(CodeExecutionTool20250825::new());
+  let response = client.messages().create(params).await?;
+  println!("{}", serde_json::to_string_pretty(&response)?);
   ```
 </CodeGroup>
 
@@ -898,6 +928,36 @@ Ketika Claude menyimpan file ke direktori output-nya selama eksekusi kode (lihat
 
     puts "Downloaded: #{file_metadata.filename}"
   end
+  ```
+
+  ```rust Rust
+  // Inisialisasi klien
+  let client = anthropic::Client::from_env()?;
+
+  // Minta eksekusi kode yang membuat file
+  let question =
+      MessageParam::user("Create a matplotlib visualization and save it as output.png");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(CodeExecutionTool20250825::new());
+  let response = client.messages().create(params).await?;
+
+  // Ekstrak ID file dari respons
+  let mut file_ids = Vec::new();
+  for block in &response.content {
+      if let ContentBlock::BashCodeExecutionToolResult(block) = block
+          && let BashCodeExecutionToolResultBlockContent::Result(result) = &block.content
+      {
+          file_ids.extend(result.content.iter().map(|output| &output.file_id));
+      }
+  }
+
+  // Unduh file yang telah dibuat
+  for file_id in file_ids {
+      let metadata = client.files().retrieve_metadata(file_id).await?;
+      let content = client.files().download(file_id).await?;
+      content.save_to(&metadata.filename).await?;
+      println!("Downloaded: {}", metadata.filename);
+  }
   ```
 </CodeGroup>
 
@@ -1430,6 +1490,33 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
 
   puts response2.to_json
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = anthropic::Client::from_env()?;
+
+      // Permintaan pertama: buat file berisi angka acak di dalam container baru
+      let question =
+          MessageParam::user("Write a file with a random number and save it to '/tmp/number.txt'");
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+          .add_tool(CodeExecutionTool20250825::new());
+      let response = client.messages().create(params).await?;
+      let container = response
+          .container
+          .context("The response has no container")?;
+
+      // Permintaan kedua: kirim kembali ID container agar Claude menggunakan ulang container yang sama
+      let question =
+          MessageParam::user("Read the number from '/tmp/number.txt' and calculate its square");
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+          .container(container.id)
+          .add_tool(CodeExecutionTool20250825::new());
+      let response = client.messages().create(params).await?;
+      println!("{}", serde_json::to_string_pretty(&response)?);
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 ## Menggunakan eksekusi kode dengan alat eksekusi lain
@@ -1534,7 +1621,7 @@ Untuk meningkatkan, perbarui tipe alat dalam permintaan API Anda:
 
 ## Retensi data
 
-Eksekusi kode berjalan dalam container sandbox sisi server. Data container, termasuk artefak eksekusi, file yang diunggah, dan output, disimpan hingga 30 hari. Retensi ini berlaku untuk semua data yang diproses di dalam lingkungan container. File yang dibuat eksekusi kode di [Files API](https://platform.claude.com/docs/id/build-with-claude/files) (dapat diambil dengan `client.files.download()` (csharp, go: `client.Files.Download()`; java: `client.files().download()`; php: `$client->files->download()`)) tetap ada hingga dihapus secara eksplisit.
+Eksekusi kode berjalan dalam container sandbox sisi server. Data container, termasuk artefak eksekusi, file yang diunggah, dan output, disimpan hingga 30 hari. Retensi ini berlaku untuk semua data yang diproses di dalam lingkungan container. File yang dibuat eksekusi kode di [Files API](https://platform.claude.com/docs/id/build-with-claude/files) (dapat diambil dengan `GET /v1/files/{file_id}/content` (cli: `ant files download`; python, typescript, ruby: `client.files.download()`; csharp, go: `client.Files.Download()`; java, rust: `client.files().download()`; php: `$client->files->download()`)) tetap ada hingga Anda menghapusnya.
 
 ## Langkah selanjutnya
 

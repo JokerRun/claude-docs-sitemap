@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/configure
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 4307f6ab17445c20e04e305acd3ce0ffc2038e6565e6b3aa6de15431624adfda
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 3488af310157eec27f4e0922e28bd93f738c595b45c84b74e42b6c3f1157d5e7
 ---
 
 ---
@@ -78,10 +78,12 @@ Entra ID berbeda dari penyedia lain dalam dua hal. Kedua pengaturan dimasukkan k
 | `admin`, dan kunci API server | Melihat dan mengubah semuanya | Membuat, mengubah, dan menghapusnya, serta membuat kuncinya |
 | `developer` atau `user` | Melihat dan mengubah hanya apa yang dibuat oleh pemanggil tersebut | Mencantumkannya, membacanya, dan menjalankan sesi di dalamnya |
 
-`developer` dan `user` memiliki akses yang sama. Pemanggil dengan salah satu peran tersebut:
+`developer` dan `user` memiliki akses yang sama ke resource ini. Pemanggil dengan salah satu peran tersebut:
 
 * **Tidak dapat melihat resource yang dibuat oleh orang lain.** Resource tersebut tidak muncul dalam daftar, dan permintaan untuk ID-nya mendapatkan respons yang sama seperti permintaan untuk ID yang tidak dikenal. Hal ini mencakup semua yang dibuat dengan kunci API server sebelum Anda mengaktifkan single sign-on.
 * **Tidak dapat membagikan resource** dengan pemanggil lain atau grup.
+
+Kedua peran tersebut berbeda jika server Anda meneruskan metadata sesi ke layanan lain dalam header permintaan atau token agen. Seorang `developer` dapat mengatur kunci yang diteruskan ke nilai apa pun, tetapi seorang `user` yang mengatur salah satunya akan mendapatkan error `403`. Layanan tersebut mungkin mengandalkan nilai-nilai itu, jadi berikan `developer` hanya kepada orang yang Anda percayai untuk memilihnya. Berikan `user` kepada semua orang lainnya.
 
 Petakan `admin` ke nama grup yang persis. Seorang administrator juga dapat memulai sesi yang menggunakan vault milik pengguna mana pun. Jadi berikan peran tersebut hanya kepada grup yang Anda percayai untuk memegang token MCP setiap pengguna.
 
@@ -136,7 +138,7 @@ Developer dapat login melalui penyedia identitas Anda lalu menggunakan CLI `ant`
 
     Jangan menjalankan Claude Code atau `docker compose` di terminal tersebut, karena keduanya membaca variabel yang sama.
 
-    Dengan variabel tersebut diatur, perintah `ant beta:worker` menjangkau server Anda. Untuk menggunakan profil dengan perintah `ant` lainnya, berikan `--profile cma-server` atau jalankan `ant profile activate cma-server` untuk menjadikannya sebagai default.
+    Dengan variabel tersebut diatur, perintah `ant beta:worker` menjangkau server Anda. Untuk menggunakan profil dengan perintah `ant` lainnya, berikan `--profile cma-server`. Jika Anda juga menggunakan Claude Code, pastikan profil lain yang menjadi default. Jika tidak, Claude Code dapat mengirim token Anda ke Claude API.
   </Step>
 </Steps>
 

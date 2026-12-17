@@ -1,18 +1,18 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 0eb075c8be2054f08fac301b5ebc0a34ab565a3a024b2fbe60d95059031f710b
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: e683bc824ccdce5b6f218446974d041a57d9c8c592e58d13424a9f2f76ff552d
 ---
 
 ---
-title: Mengelola tunnel di Claude Console
+title: Mengelola tunnel MCP di Claude Platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/console
 description: Buat tunnel, daftarkan sertifikat CA, ambil token tunnel, dan lampirkan server MCP yang di-tunnel ke agen dari Claude Console.
 ---
 
 <Note>
-  Tunnel MCP sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya.
+  Tunnel MCP di Claude Platform sedang dalam pratinjau riset. [Minta akses](https://claude.com/form/mcp-tunnels) untuk mencobanya. Untuk Claude Enterprise, lihat [Tunnel MCP di Claude Enterprise](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-enterprise/overview).
 </Note>
 
 Halaman ini membahas sisi Console dari deployment MCP tunnels: membuat tunnel, mendaftarkan sertifikat CA Anda, mengambil token tunnel, dan melampirkan [server MCP upstream](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) ke agen. [Menerapkan MCP tunnel dengan Helm](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-helm) dan [Menerapkan MCP tunnel dengan Docker Compose](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/deploy-compose) membahas cara menjalankan [tunnel stack](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/concepts#components) di dalam jaringan Anda.
@@ -123,7 +123,7 @@ Tunnel sudah ada di Console, tetapi tidak ada lalu lintas yang mengalir hingga t
 
 ## Menggunakan tunnel dalam agen
 
-Setelah stack Anda berjalan, tambahkan server MCP yang di-tunnel ke agen saat Anda membuat sesi [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview). Untuk memanggil server yang sama dari Messages API sebagai gantinya, lihat [Menggunakan server MCP yang di-tunnel](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/overview#use-the-tunneled-mcp-servers).
+Setelah stack Anda berjalan, tambahkan server MCP yang di-tunnel ke agen saat Anda membuat sesi [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview). Untuk memanggil server yang sama dari Messages API sebagai gantinya, lihat [Menggunakan server MCP yang di-tunnel](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-platform/overview#use-the-tunneled-mcp-servers).
 
 <Steps>
   <Step title="Buka kotak dialog Buat sesi">

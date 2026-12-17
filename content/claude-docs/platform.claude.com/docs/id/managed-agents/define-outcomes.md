@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/define-outcomes
-fetched_at: 2026-12-05T02:13:22.434539Z
-sha256: 0a0777dd28196cda209607df4f752cedbfccbb2100e4ad65e60dc0c54865f89f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: f46a1d7bbebc57e31b051fa012fbc647e7d42461775a498b3cc57dff0ec36059
 ---
 
 ---
@@ -313,6 +313,29 @@ Teruskan rubrik sebagai teks inline pada `user.define_outcome` (lihat [Membuat s
   rubric = client.files.upload(file: Pathname.new("/tmp/rubric.md"))
   puts "Uploaded rubric: #{rubric.id}"
   ```
+
+  ```rust Rust
+  use anthropic::Upload;
+  use indoc::indoc;
+
+  let client = anthropic::Client::from_env()?;
+
+  let rubric_text = indoc! {"
+      # DCF Model Rubric
+
+      ## Revenue Projections
+      - Uses historical revenue data from the last 5 fiscal years
+      - Projects revenue for at least 5 years forward
+
+      ## Output Quality
+      - All figures are in a single .xlsx file with clearly labeled sheets
+  "};
+  std::fs::write("/tmp/rubric.md", rubric_text)?;
+
+  let upload = Upload::from_path("/tmp/rubric.md").await?;
+  let rubric = client.files().upload(upload).await?;
+  println!("Uploaded rubric: {}", rubric.id);
+  ```
 </CodeGroup>
 
 ## Membuat sesi dengan outcome
@@ -544,6 +567,29 @@ Contoh berikut membuat [sesi](https://platform.claude.com/docs/id/managed-agents
     ]
   )
   ```
+
+  ```rust Rust
+  // Buat sesi
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .title("Financial analysis on Costco")
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+
+  // Tentukan hasil (outcome). Agen mulai bekerja saat menerimanya.
+  let outcome = BetaManagedAgentsUserDefineOutcomeEventParams::builder()
+      .description("Build a DCF model for Costco in .xlsx")
+      .rubric(BetaManagedAgentsRubricParams::text(rubric_text))
+      // atau: .rubric(BetaManagedAgentsRubricParams::file(&rubric.id))
+      .max_iterations(5) // optional; default 3, max 20
+      .build();
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .add_event(outcome)
+      .build();
+  client.beta().sessions().events().send(params).await?;
+  ```
 </CodeGroup>
 
 <Note>
@@ -717,6 +763,15 @@ Anda dapat mendengarkan [stream event](https://platform.claude.com/docs/id/manag
     # outc_01a...: satisfied
   end
   ```
+
+  ```rust Rust
+  let session = client.beta().sessions().retrieve(&session.id).await?;
+
+  for outcome in &session.outcome_evaluations {
+      println!("{}: {}", outcome.outcome_id, outcome.result);
+      // outc_01a...: satisfied
+  }
+  ```
 </CodeGroup>
 
 ## Mengambil deliverable
@@ -881,6 +936,24 @@ Agen menulis file output ke `/mnt/session/outputs/` di dalam sandbox. Untuk meng
     content = client.files.download(first.id)
     File.binwrite("/tmp/output.txt", content.read)
   end
+  ```
+
+  ```rust Rust
+  // Daftar file yang dihasilkan oleh sesi ini
+  // Pemfilteran scope_id memerlukan beta managed-agents pada permintaan files
+  let params = FileListParams::new()
+      .scope_id(&session.id)
+      .add_beta(AnthropicBeta::ManagedAgents2026_04_01);
+  let files = client.beta().files().list(params).await?;
+  for file in &files.data {
+      println!("{} {}", file.id, file.filename);
+  }
+
+  // Unduh file
+  if let Some(file) = files.data.first() {
+      let content = client.files().download(&file.id).await?;
+      content.save_to("/tmp/output.txt").await?;
+  }
   ```
 </CodeGroup>
 

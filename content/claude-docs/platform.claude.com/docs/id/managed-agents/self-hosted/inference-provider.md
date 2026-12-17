@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 1203d5479ff481844a0e39f8ce3ebe8e105534fb95bad944e5f3af672c552810
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: da7a70c986fc63866d38c9d81afcced1abc454c2cbdac451185f226d8c86e52b
 ---
 
 ---
@@ -36,7 +36,7 @@ Untuk setiap nilai kecuali `anthropic`, server tidak memerlukan kunci API Claude
 
 Agen menamai model berdasarkan ID Claude API-nya, seperti `claude-opus-5-5`. Server menerjemahkan ID tersebut, sehingga definisi agen tetap berfungsi tanpa perubahan di bawah penyedia mana pun yang menyediakan model tersebut.
 
-Beberapa alat dan pengaturan agen bergantung pada penyedia. Lihat [Perbedaan yang bergantung pada penyedia inferensi Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences#differences-that-depend-on-your-inference-provider).
+Beberapa alat dan pengaturan agen bergantung pada penyedia. Sebelum Anda memilih salah satunya, periksa [Dukungan fitur berdasarkan penyedia inferensi](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider/feature-support).
 
 ## Memberikan kredensial cloud kepada server
 
@@ -95,7 +95,7 @@ inference:
 
 Kredensial berasal dari environment server:
 
-* **Kunci API Foundry:** Atur `ANTHROPIC_FOUNDRY_API_KEY`. Di stack Compose, [teruskan variabel tersebut ke server](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#pass-a-credential-to-the-compose-stack). Di Kubernetes, letakkan di Secret `cma-server-upstream`. Dengan `earlierNames: true` di file values server Anda, Secret tersebut memiliki nama lain. Temukan nama tersebut di [Kubernetes: nama objek Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#object-names).
+* **Kunci API Foundry:** Atur `ANTHROPIC_FOUNDRY_API_KEY`. Di stack Compose, [teruskan variabel tersebut ke server](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#pass-a-credential-to-the-compose-stack). Di Kubernetes, letakkan di Secret `cma-server-upstream`. Dengan `earlierNames: true` di file values server Anda, Secret tersebut memiliki nama lain. Temukan nama tersebut di [Nama objek dan perintah sebelumnya](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade/special-cases#object-names).
 * **Microsoft Entra ID:** Biarkan `ANTHROPIC_FOUNDRY_API_KEY` tidak diatur. Server kemudian mendapatkan token untuk service principal, workload identity di Azure Kubernetes Service, atau managed identity. Identitas tersebut memerlukan role Azure pada resource Foundry yang mengizinkan panggilan ke deployment modelnya. Untuk service principal, atur `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, dan `AZURE_CLIENT_SECRET`.
 
 Permintaan ke Foundry menyebutkan sebuah deployment, dan server mengirim ID model sebagai nama deployment. Jika sebuah deployment memiliki nama lain, petakan dengan [`model_id_overrides`](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider#map-a-model-id-that-differs).
@@ -139,10 +139,11 @@ inference:
 
 * Di stack Compose, [teruskan variabel tersebut](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#pass-a-credential-to-the-compose-stack) ke server.
 
-* Di Kubernetes, chart server tidak dapat meneruskan variabel milik Anda sendiri. Chart tersebut memang meneruskan `ANTHROPIC_AUTH_TOKEN`, yang dibacanya dari Secret `cma-server-upstream`, jadi gunakan nama tersebut:
+* Di Kubernetes, letakkan kunci di Secret `cma-server-upstream` sebelum Anda menjalankan `helm install` atau `helm upgrade`, karena pod server baru tidak akan dimulai selama Secret tersebut belum berisi kunci:
 
-  1. Atur `env: { var: ANTHROPIC_AUTH_TOKEN }`.
-  2. Letakkan kunci gateway di Secret `cma-server-upstream`, dengan nama `ANTHROPIC_AUTH_TOKEN`. Dengan `earlierNames: true` di file values server Anda, Secret tersebut memiliki nama lain. Temukan nama tersebut di [Kubernetes: nama objek Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#object-names).
+  * Dengan `earlierNames: true` di file values server Anda, Secret tersebut memiliki nama lain. Temukan nama tersebut di [Nama objek dan perintah sebelumnya](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade/special-cases#object-names).
+  * Simpan kunci dengan nama yang diberikan oleh `env`. Dalam contoh ini, nama tersebut adalah `LLM_GATEWAY_KEY`. Chart server kemudian meneruskan variabel tersebut ke server.
+  * Nama tersebut menerima huruf kapital, angka, dan garis bawah. Chart menolak nama yang digunakan oleh chart itu sendiri atau server untuk keperluan lain, seperti `HTTPS_PROXY`.
 
 Untuk `format: anthropic-messages`, ganti blok `gateway` dengan blok ini:
 

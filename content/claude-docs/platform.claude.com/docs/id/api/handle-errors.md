@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/handle-errors
-fetched_at: 2026-11-26T02:13:38.275404Z
-sha256: a9aeb4f19936cbd6c570fa09c9a787de0775ce6d0f64f11b656ecb3a9d3a849d
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 1469fd668a912b86563018600392952f6a6d0a1c3c6e42b3030c168159997b44
 ---
 
 ---
@@ -267,6 +267,48 @@ Contoh ini menangani satu [kode error](https://platform.claude.com/docs/id/api/e
     puts e.request_id # request_id
   end
   ```
+
+  ```rust Rust
+  use anthropic::{
+      ApiErrorKind, CallError,
+      error::ErrorCode,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  match client.messages().create(params).await {
+      Ok(_) => {}
+      Err(CallError::Api(error))
+          if error.error_code() == Some(&ErrorCode::EnforcedSpendLimitReached) =>
+      {
+          // Satu kode error: enforced_spend_limit_reached
+          let message = error.message().unwrap_or_default();
+          println!("Monthly spend cap reached: {message}");
+      }
+      Err(CallError::Api(error)) if error.kind() == ApiErrorKind::RateLimit => {
+          // Satu status HTTP: 429 lainnya
+          let request_id = error.request_id().unwrap_or_default();
+          println!("Rate limited. Request ID: {request_id}");
+      }
+      Err(CallError::Connection(_) | CallError::Timeout(_)) => {
+          // Error tanpa respons, seperti kegagalan jaringan atau timeout
+          println!("Connection failed");
+      }
+      Err(CallError::Api(error)) => {
+          // Semua respons error lainnya
+          println!("{}", error.status()); // HTTP status
+          println!("{:?}", error.error_type().map(|kind| kind.as_str())); // error.type
+          println!("{:?}", error.message()); // error.message
+          println!("{:?}", error.error_code().map(|code| code.as_str())); // error.details.error_code if any
+          println!("{:?}", error.details()); // error.details if any
+          println!("{:?}", error.request_id()); // request_id
+      }
+      Err(error) => return Err(error.into()),
+  }
+  ```
 </CodeGroup>
 
 Error sampai ke kode Anda setelah percobaan ulang milik SDK sendiri, jika ada, gagal (lihat [Percobaan ulang](https://platform.claude.com/docs/id/api/errors#retries)). Untuk arti setiap status, lihat [Error HTTP](https://platform.claude.com/docs/id/api/errors#http-errors).
@@ -279,7 +321,7 @@ Untuk menangani kasus lain, seperti 404, lihat [Tipe error SDK](https://platform
 
 Untuk menangani kode error lain, tambahkan cabangnya ke [Menangkap error berdasarkan jenisnya](https://platform.claude.com/docs/id/api/handle-errors#catch-errors-by-kind) sebelum cabang yang lebih luas.
 
-Setiap kode memiliki kelas atau konstantanya sendiri yang dinamai sesuai kodenya, seperti `anthropic.EnforcedSpendLimitReachedError` (typescript: `Anthropic.EnforcedSpendLimitReachedError`; ruby: `Anthropic::EnforcedSpendLimitReachedError`; java: `com.anthropic.models.EnforcedSpendLimitReachedException`; php: `Anthropic\EnforcedSpendLimitReachedException`; csharp: `Anthropic.Models.AnthropicEnforcedSpendLimitReachedException`; go: `anthropic.ErrorCodeEnforcedSpendLimitReached`). Kelas untuk kode lain mungkin berada di namespace lain. Untuk menemukannya, cari nama kelas tersebut di kode sumber SDK. Komentar dokumentasi sebuah metode mencantumkan kelas atau konstanta untuk setiap kode yang dapat dikembalikan oleh metode tersebut.
+Setiap kode memiliki kelas atau konstantanya sendiri yang dinamai sesuai kodenya, seperti `anthropic.EnforcedSpendLimitReachedError` (typescript: `Anthropic.EnforcedSpendLimitReachedError`; ruby: `Anthropic::EnforcedSpendLimitReachedError`; java: `com.anthropic.models.EnforcedSpendLimitReachedException`; php: `Anthropic\EnforcedSpendLimitReachedException`; csharp: `Anthropic.Models.AnthropicEnforcedSpendLimitReachedException`; go: `anthropic.ErrorCodeEnforcedSpendLimitReached`; rust: `ErrorCode::EnforcedSpendLimitReached`). Kelas untuk kode lain mungkin berada di namespace lain. Untuk menemukannya, cari nama kelas tersebut di kode sumber SDK. Komentar dokumentasi sebuah metode mencantumkan kelas atau konstanta untuk setiap kode yang dapat dikembalikan oleh metode tersebut.
 
 Untuk daftar lengkap kode, lihat [`ErrorDetails`](https://platform.claude.com/docs/id/api/$shared#error_details) di referensi API.
 
@@ -287,7 +329,7 @@ Untuk daftar lengkap kode, lihat [`ErrorDetails`](https://platform.claude.com/do
 
 Setelah stream dimulai, API telah mengembalikan status 200, sehingga API mengirimkan error sebagai [event error](https://platform.claude.com/docs/id/build-with-claude/streaming#error-events). SDK tidak mencoba ulang permintaan tersebut.
 
-Setiap event error sampai kepada Anda sebagai `APIStatusError` (typescript: `APIError`; csharp: `AnthropicSseException`; java: `SseException`; php: `APIStatusException`; go: `*anthropic.Error`). Status HTTP-nya adalah 200 milik stream atau tidak ada. Jadi cabang untuk satu status atau untuk kelas satu kode tidak akan menangkapnya. Sebagai gantinya, periksa apakah `error.type`-nya merupakan salah satu tipe di [Error HTTP](https://platform.claude.com/docs/id/api/errors#http-errors):
+Setiap event error sampai kepada Anda sebagai `APIStatusError` (typescript: `APIError`; csharp: `AnthropicSseException`; java: `SseException`; php: `APIStatusException`; go: `*anthropic.Error`; rust: `StreamError::Event`). Status HTTP-nya adalah 200 milik stream atau tidak ada. Jadi cabang untuk satu status atau untuk kelas satu kode tidak akan menangkapnya. Sebagai gantinya, periksa apakah `error.type`-nya merupakan salah satu tipe di [Error HTTP](https://platform.claude.com/docs/id/api/errors#http-errors):
 
 <CodeGroup exclude="shell:cURL, shell:CLI">
   ```python Python
@@ -490,9 +532,42 @@ Setiap event error sampai kepada Anda sebagai `APIStatusError` (typescript: `API
     end
   end
   ```
+
+  ```rust Rust
+  use std::io::{Write, stdout};
+
+  use anthropic::{
+      ErrorType, StreamError,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let mut stream = client.messages().create_stream(params).await?;
+  while let Some(event) = stream.try_next().await.transpose() {
+      match event {
+          Ok(event) => {
+              if let Some(text) = event.text_delta() {
+                  print!("{text}");
+                  stdout().flush()?;
+              }
+          }
+          Err(StreamError::Event(error))
+              if error.error_type() == Some(&ErrorType::Overloaded) =>
+          {
+              // Satu error.type: overloaded_error
+              println!("\nOverloaded: {}", error.message().unwrap_or_default());
+              break;
+          }
+          Err(error) => return Err(error.into()),
+      }
+  }
+  ```
 </CodeGroup>
 
-Event error juga dapat memiliki [kode error](https://platform.claude.com/docs/id/api/errors#error-codes). Baca kode tersebut dari `error_code` (typescript: `errorCode`; csharp: `ErrorCode`; java: `errorCode().orElse(null)`; php: `getErrorCode()`; go: `ErrorCode()`) dan bandingkan dengan kode yang ingin Anda tangani, seperti `"enforced_spend_limit_reached"` (ruby: `:enforced_spend_limit_reached`; go: `anthropic.ErrorCodeEnforcedSpendLimitReached`).
+Event error juga dapat memiliki [kode error](https://platform.claude.com/docs/id/api/errors#error-codes). Baca kode tersebut dari `error_code` (typescript: `errorCode`; csharp: `ErrorCode`; java: `errorCode().orElse(null)`; php: `getErrorCode()`; go: `ErrorCode()`; rust: `error_code()`) dan bandingkan dengan kode yang ingin Anda tangani, seperti `"enforced_spend_limit_reached"` (ruby: `:enforced_spend_limit_reached`; go: `anthropic.ErrorCodeEnforcedSpendLimitReached`; rust: `ErrorCode::EnforcedSpendLimitReached`).
 
 Stream dapat gagal dengan dua cara lain:
 

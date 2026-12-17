@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/session-operations
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 8ac21bd25903292d51ad67702d245291316039c1a5aadde1066a5d573d7ebc87
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 4877f702d6d77224d0807a8980f41aa68d29e3b51051cadfa5d14ce415f9d68b
 ---
 
 ---
@@ -228,11 +228,24 @@ Sesi harus berstatus `idle` untuk memperbarui agen. Untuk memperbarui agen saat 
     }
   )
   ```
+
+  ```rust Rust
+  let linear = BetaManagedAgentsUrlMcpServerParams::builder()
+      .name("linear")
+      .url("https://mcp.linear.app/sse")
+      .build();
+  let update = BetaManagedAgentsSessionAgentUpdate::new()
+      .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
+      .add_tool(BetaManagedAgentsAgentToolParams::mcp_toolset("linear"))
+      .add_mcp_server(linear);
+  let params = SessionUpdateParams::new(&session.id).agent(update);
+  client.beta().sessions().update(params).await?;
+  ```
 </CodeGroup>
 
 ## Memperbarui anggaran sesi
 
-Sesi yang [dibuat dengan anggaran](https://platform.claude.com/docs/id/managed-agents/sessions#set-a-session-budget) menerima dua jenis pembaruan anggaran: mengganti batas dengan `max_list_cost` (java, php: `maxListCost`; csharp, go: `MaxListCost`) baru, dan menghapusnya dengan meneruskan `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`). Keduanya secara otomatis melanjutkan pekerjaan yang dijeda ketika sesi mencapai batasnya. Batas pengganti dapat lebih tinggi atau lebih rendah dari batas saat ini, tetapi harus benar-benar lebih besar dari biaya daftar (list cost) yang telah digunakan sesi. Penghapusan bersifat satu arah: `budget` (csharp, go: `Budget`) yang tidak null hanya diterima pada sesi yang saat ini memilikinya. Oleh karena itu, Anda tidak dapat menambahkan kembali anggaran yang telah dihapus atau menambahkannya ke sesi yang dibuat tanpa anggaran. Lihat [Anggaran sesi](https://platform.claude.com/docs/id/managed-agents/budgets#resume-a-session-at-its-budget) untuk contoh permintaan, perilaku kesalahan, dan apa saja yang dihitung terhadap biaya daftar.
+Sesi yang [dibuat dengan anggaran](https://platform.claude.com/docs/id/managed-agents/sessions#set-a-session-budget) menerima dua jenis pembaruan anggaran: mengganti batas dengan `max_list_cost` (java, php: `maxListCost`; csharp, go: `MaxListCost`) baru, dan menghapusnya dengan meneruskan `"budget": null` (python: `budget=None`; typescript: `budget: null`; ruby: `budget: nil`; go: `Budget: param.NullStruct[anthropic.BetaManagedAgentsBudgetLimitParam]()`; java: `.budget(Optional.empty())`; csharp: `Budget = null`; php: `requestOptions: ['extraBodyParams' => ['budget' => null]]`; cli: `--budget null`; rust: `.budget(Nullable::Null)`). Keduanya secara otomatis melanjutkan pekerjaan yang dijeda ketika sesi mencapai batasnya. Batas pengganti dapat lebih tinggi atau lebih rendah dari batas saat ini, tetapi harus benar-benar lebih besar dari biaya daftar (list cost) yang telah digunakan sesi. Penghapusan bersifat satu arah: `budget` (csharp, go: `Budget`) yang tidak null hanya diterima pada sesi yang saat ini memilikinya. Oleh karena itu, Anda tidak dapat menambahkan kembali anggaran yang telah dihapus atau menambahkannya ke sesi yang dibuat tanpa anggaran. Lihat [Anggaran sesi](https://platform.claude.com/docs/id/managed-agents/budgets#resume-a-session-at-its-budget) untuk contoh permintaan, perilaku kesalahan, dan apa saja yang dihitung terhadap biaya daftar.
 
 ## Mengambil sesi
 
@@ -284,6 +297,11 @@ Sesi yang [dibuat dengan anggaran](https://platform.claude.com/docs/id/managed-a
   ```ruby Ruby
   retrieved = client.beta.sessions.retrieve(session.id)
   puts "Status: #{retrieved.status}"
+  ```
+
+  ```rust Rust
+  let retrieved = client.beta().sessions().retrieve(&session.id).await?;
+  println!("Status: {}", retrieved.status);
   ```
 </CodeGroup>
 
@@ -522,6 +540,33 @@ Kursor `page` bersifat opaque dan mengodekan `order` dari permintaan yang mengha
   end
   # Untuk iterasi maju saja, page.auto_paging_each otomatis mengikuti next_page.
   ```
+
+  ```rust Rust
+  let sessions = client.beta().sessions();
+
+  // Atur `limit` rendah agar hasilnya mencakup lebih dari satu halaman.
+  let params = SessionListParams::new().limit(1).agent_id(&agent.id);
+  let first_page = sessions.list(&params).await?;
+  // `prev_cursor()` bernilai None di halaman pertama; `next_cursor()` bernilai None di halaman terakhir.
+  println!("prev_page: {:?}", first_page.prev_cursor());
+  println!("next_page: {:?}", first_page.next_cursor());
+
+  // Teruskan `next_cursor()` sebagai `page` untuk mengambil halaman berikutnya.
+  if let Some(cursor) = first_page.next_cursor() {
+      let second_page = sessions.list(params.clone().page(cursor)).await?;
+      for listed_session in &second_page.data {
+          println!("{}: {}", listed_session.id, listed_session.status);
+      }
+
+      // Teruskan `prev_cursor()` sebagai `page` untuk kembali ke halaman sebelumnya.
+      if let Some(cursor) = second_page.prev_cursor() {
+          let previous_page = sessions.list(params.page(cursor)).await?;
+          for listed_session in &previous_page.data {
+              println!("{}: {}", listed_session.id, listed_session.status);
+          }
+      }
+  }
+  ```
 </CodeGroup>
 
 ## Mengarsipkan sesi
@@ -569,6 +614,10 @@ Arsipkan sesi untuk mencegah event baru dikirim sambil tetap mempertahankan riwa
 
   ```ruby Ruby
   client.beta.sessions.archive(session.id)
+  ```
+
+  ```rust Rust
+  client.beta().sessions().archive(&session.id).await?;
   ```
 </CodeGroup>
 
@@ -619,5 +668,9 @@ Memory store, vault, skill, environment, dan agen adalah sumber daya independen 
 
   ```ruby Ruby
   client.beta.sessions.delete(session.id)
+  ```
+
+  ```rust Rust
+  client.beta().sessions().delete(&session.id).await?;
   ```
 </CodeGroup>

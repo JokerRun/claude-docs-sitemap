@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/server-managed-settings
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: ff0a20eddd578529afe116fb2dd16fb0265d01b45785f2dc99b11b93b33c0ac8
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 2473dc372bcd519a9f4231993bf287733b7c0c5f4b2a96474523325402a2a2c0
 ---
 
 ---
@@ -457,7 +457,7 @@ A session receives the managed settings of the organization that owns the creden
 
 A session that uses an [organization service key](https://code.claude.com/docs/en/model-config.md#organization-model-restrictions), which isn't tied to a member, doesn't receive server-managed settings. For example, [Claude Tag sessions](https://code.claude.com/docs/en/managed-settings.md#where-and-when-a-policy-applies) in Slack channels don't receive them.
 
-In a [Cowork](https://claude.com/docs/cowork/overview) session in the Claude Desktop app, Claude Code doesn't fetch server-managed settings from the claude.ai admin console, even when the user signs in with a Team or Enterprise account. [Where and when a policy applies](https://code.claude.com/docs/en/managed-settings.md#where-and-when-a-policy-applies) covers which policy reaches Cowork sessions on the user's machine and remote Cowork sessions. claude.ai still applies your [`strictKnownMarketplaces`](https://code.claude.com/docs/en/settings-reference#strictknownmarketplaces) and [`blockedMarketplaces`](https://code.claude.com/docs/en/settings-reference#blockedmarketplaces) lists itself when a Cowork user adds a marketplace from a git repository on claude.ai or from **Customize** in Cowork. [How restrictions work](https://code.claude.com/docs/en/plugins/org.md#restrict-what-users-can-install) describes that check.
+In a [Cowork](https://claude.com/docs/cowork/overview) session on the user's machine, Claude Code doesn't fetch server-managed settings from the claude.ai admin console. [Where and when a policy applies](https://code.claude.com/docs/en/managed-settings.md#where-and-when-a-policy-applies) covers which policy reaches local and remote Cowork sessions. claude.ai still applies your [`strictKnownMarketplaces`](https://code.claude.com/docs/en/settings-reference#strictknownmarketplaces) and [`blockedMarketplaces`](https://code.claude.com/docs/en/settings-reference#blockedmarketplaces) lists itself when a Cowork user adds a marketplace from a git repository on claude.ai or from Cowork's **Customize** or **Plugins** page. [How restrictions work](https://code.claude.com/docs/en/plugins/org.md#restrict-what-users-can-install) describes that check.
 
 If you set [`browserExternalPageTools`](https://code.claude.com/docs/en/settings-reference#browserexternalpagetools) or [`disableBrowserExternalNavigation`](https://code.claude.com/docs/en/settings-reference#disablebrowserexternalnavigation) in server-managed settings, you also [restrict the desktop app's built-in browser in Cowork and chat](https://code.claude.com/docs/en/desktop.md#external-browsing-settings-also-apply-to-cowork-and-chat), because the desktop app reads these two keys itself.
 

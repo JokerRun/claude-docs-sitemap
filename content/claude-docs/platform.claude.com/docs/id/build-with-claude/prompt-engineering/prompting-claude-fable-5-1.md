@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-1
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: 480d8e68f3014c44a646a8b3b8c55bfa62dce89169e027bd858ec600bd74f1a6
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: aace3fc3bcd21af8ed9607fadcf7b500dd7b39ac3b3418ee4e1d57bb08c51ef3
 ---
 
 ---
@@ -758,6 +758,88 @@ Loop berikut menunjukkan penempatan ini. Setiap giliran asisten dikirim kembali 
   end
 
   puts response.content.find { it.type == :text }&.text
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaMessageParam, BetaStopReason, BetaSystemMessageParam,
+                  BetaSystemMessageParamClearAt, BetaTool, BetaToolResultBlockParam,
+                  BetaToolUseBlock, MessageCreateParams,
+              },
+          },
+          messages::Model,
+      },
+  };
+  use schemars::JsonSchema;
+  use serde::Deserialize;
+
+  const BATCH_NUDGE: &str = "First privately list what you need next; then request every item \
+      that doesn't depend on another's result in this one response.";
+
+  // File dalam memori menggantikan direktori kerja agar contoh ini dapat berjalan di mana saja.
+  const PYPROJECT: &str = r#"[project]
+  name = "demo"
+  version = "0.1.0"
+  description = "Demo project for the batching example"
+  "#;
+  const README: &str = "# demo
+
+  A small demo project. Run `demo --help` for usage.
+  ";
+
+  #[derive(Deserialize, JsonSchema)]
+  struct ReadFile {
+      path: String,
+  }
+
+  fn read_file(call: &BetaToolUseBlock) -> BetaToolResultBlockParam {
+      let input = match call.parse_input::<ReadFile>() {
+          Ok(input) => input,
+          Err(error) => return call.error_result(error.to_string()),
+      };
+      match input.path.as_str() {
+          "pyproject.toml" => call.result(PYPROJECT),
+          "README.md" => call.result(README),
+          path => call.error_result(format!("File not found: {path}")),
+      }
+  }
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let tool = BetaTool::for_type::<ReadFile>("read_file")
+          .description("Read a UTF-8 text file from the working directory.");
+      let question = BetaMessageParam::user("Summarize pyproject.toml and README.md.");
+      let mut params = MessageCreateParams::new(Model::ClaudeFable5_1, [question], 16_000)
+          .add_beta(AnthropicBeta::MidConversationSystemClearAt2026_08_21)
+          .add_tool(tool);
+
+      let mut response = client.beta().messages().create(&params).await?;
+      while response.stop_reason == Some(BetaStopReason::ToolUse) {
+          let tool_results: Vec<_> = response.tool_uses().map(read_file).collect();
+          let nudge = BetaSystemMessageParam::new(BATCH_NUDGE)
+              .clear_at(BetaSystemMessageParamClearAt::NextUserMessage);
+          params = params
+              // Tambahkan giliran asisten persis seperti yang dikembalikan, termasuk blok thinking.
+              .add_message(response)
+              // Kirim hasil alat sebagai giliran pengguna, lalu salinan baru dari nudge sebagai
+              // pesan sistem yang berlaku per giliran. Biarkan salinan sebelumnya: API menghapusnya,
+              // sehingga model hanya melihat yang terbaru.
+              .add_message(BetaMessageParam::user(tool_results))
+              .add_message(nudge);
+          response = client.beta().messages().create(&params).await?;
+      }
+
+      println!("{}", response.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

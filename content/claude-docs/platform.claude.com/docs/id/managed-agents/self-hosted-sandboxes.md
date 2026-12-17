@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: ac07071e9824f583cb5a252e34b229e503c803dfc2f8107ac6eb5f1ad2c26451
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: d96f7c124ce8ca9f110181fb1febe722372ee0ee8c5176a62237f992a207462e
 ---
 
 ---
@@ -202,6 +202,19 @@ Langkah-langkah ini menggunakan Claude API dan worker `ant`. Untuk mengetahui ap
       puts environment.id
       ```
 
+      ```rust Rust
+      use anthropic::types::beta::environments::{
+          BetaSelfHostedConfigParams, EnvironmentCreateParams,
+      };
+
+      let client = anthropic::Client::from_env()?;
+
+      let config = BetaSelfHostedConfigParams::new();
+      let params = EnvironmentCreateParams::new("self-hosted").config(config);
+      let environment = client.beta().environments().create(params).await?;
+      println!("{}", environment.id);
+      ```
+
       ```hcl Terraform
       resource "anthropic_beta_environment" "self_hosted" {
         name = "self-hosted"
@@ -238,7 +251,7 @@ Langkah-langkah ini menggunakan Claude API dan worker `ant`. Untuk mengetahui ap
         Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
         ```bash
-        VERSION=2.20.0
+        VERSION=2.21.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -302,7 +315,7 @@ Langkah-langkah ini menggunakan Claude API dan worker `ant`. Untuk mengetahui ap
   </Step>
 
   <Step title="Verifikasi bahwa worker terhubung">
-    Di mesin Anda sendiri, atur `ANTHROPIC_API_KEY` ke kunci API Claude Anda (bukan kunci lingkungan) dan `ANTHROPIC_ENVIRONMENT_ID` (python, ruby: `environment_id`; typescript, java, csharp: `environmentId`; go: `environmentID`; php: `$environmentId`) ke ID lingkungan. Pastikan bahwa `workers_polling` (java, php: `workersPolling`; csharp, go: `WorkersPolling`) bernilai setidaknya 1:
+    Di mesin Anda sendiri, atur `ANTHROPIC_API_KEY` ke kunci API Claude Anda (bukan kunci lingkungan) dan `ANTHROPIC_ENVIRONMENT_ID` (python, ruby, rust: `environment_id`; typescript, java, csharp: `environmentId`; go: `environmentID`; php: `$environmentId`) ke ID lingkungan. Pastikan bahwa `workers_polling` (java, php: `workersPolling`; csharp, go: `WorkersPolling`) bernilai setidaknya 1:
 
     <CodeGroup>
       ```bash cURL
@@ -377,13 +390,22 @@ Langkah-langkah ini menggunakan Claude API dan worker `ant`. Untuk mengetahui ap
 
       puts "workers_polling=#{stats.workers_polling}"
       ```
+
+      ```rust Rust
+      let client = anthropic::Client::from_env()?;
+
+      let work = client.beta().environments().work();
+      let stats = work.stats(environment_id).await?;
+
+      println!("workers_polling={}", stats.workers_polling.unwrap_or(0));
+      ```
     </CodeGroup>
 
     Jika `workers_polling` (java, php: `workersPolling`; csharp, go: `WorkersPolling`) tetap bernilai 0, lihat [Pemecahan masalah](https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-operations#troubleshooting).
   </Step>
 
   <Step title="Mulai sesi">
-    Atur `AGENT_ID` (python, ruby: `agent_id`; typescript, java, csharp: `agentId`; go: `agentID`; php: `$agentId`) ke ID agen Anda. Buat sesi yang menargetkan lingkungan tersebut, lalu kirimkan sebuah tugas:
+    Atur `AGENT_ID` (python, ruby, rust: `agent_id`; typescript, java, csharp: `agentId`; go: `agentID`; php: `$agentId`) ke ID agen Anda. Buat sesi yang menargetkan lingkungan tersebut, lalu kirimkan sebuah tugas:
 
     <CodeGroup>
       ```bash cURL
@@ -575,6 +597,21 @@ Langkah-langkah ini menggunakan Claude API dan worker `ant`. Untuk mengetahui ap
           }
         ]
       )
+      ```
+
+      ```rust Rust
+      let params = SessionCreateParams::builder()
+          .agent(agent_id)
+          .environment_id(environment_id)
+          .build();
+      let session = client.beta().sessions().create(params).await?;
+
+      let task = r#"Write the output of "uname -a" to hello.txt in your working directory."#;
+      let params = EventSendParams::builder()
+          .session_id(&session.id)
+          .add_event(BetaManagedAgentsEventParams::user_message(task))
+          .build();
+      client.beta().sessions().events().send(params).await?;
       ```
     </CodeGroup>
 

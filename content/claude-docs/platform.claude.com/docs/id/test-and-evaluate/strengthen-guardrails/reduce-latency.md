@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/reduce-latency
-fetched_at: 2026-12-13T02:16:31.977630Z
-sha256: e399719867ba55822ac47c0777ba780bd0a0a27e94bae36c55573aa9f8ed64ff
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: d1a76fd097cfc449ab3149777d76e94e50e205d90320f497ae83d87738887c7a
 ---
 
 ---
@@ -200,6 +200,21 @@ Untuk aplikasi yang mengutamakan kecepatan, **Claude Haiku 5.5** menawarkan wakt
     messages: [{ role: "user", content: "Summarize this customer feedback in 2 sentences: [feedback text]" }]
   )
   puts message.content.find { |block| block.type == :text }&.text
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Untuk aplikasi yang sensitif terhadap waktu, gunakan Claude Haiku 5.5 dengan effort rendah
+  let prompt = "Summarize this customer feedback in 2 sentences: [feedback text]";
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeHaiku5_5)
+      .max_tokens(1024)
+      .output_config(OutputConfig::new().effort(EffortLevel::Low))
+      .messages([MessageParam::user(prompt)])
+      .build();
+  let message = client.messages().create(params).await?;
+  println!("{}", message.text());
   ```
 </CodeGroup>
 

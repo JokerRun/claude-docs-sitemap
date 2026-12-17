@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/compaction-thinking-blocks
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: e4a82940f34d32f9e73fabb9d0a51881ba403dae6ea9a9e351af2582230c45ea
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 6a2d6e400860f53520f450c6e354b5403e3d1ba8336d50076d09c5abea4273d3
 ---
 
 ---
@@ -116,7 +116,7 @@ Program berikut menjalankan keempat langkah tersebut. Program ini mencetak berap
   MODEL = "claude-fable-5-1"
   BETAS = ["compact-2026-09-04", "thinking-binding-controls-2026-08-01"]
   SYSTEM = "You help plan a recipe app's release. Keep answers short."
-  # Dengan "error", blok pemikiran yang gagal dalam pemeriksaan prefiks membuat permintaan gagal dengan 400.
+  # Dengan "error", blok thinking yang gagal dalam pemeriksaan prefiks membuat permintaan gagal dengan 400.
   THINKING: BetaThinkingConfigParam = {
       "type": "adaptive",
       "block_binding": {"prefix_mismatch_behavior": "error"},
@@ -181,7 +181,7 @@ Program berikut menjalankan keempat langkah tersebut. Program ini mencetak berap
       messages=history,
   )
 
-  # 4. Respons 200 tanpa blok yang tidak disertakan berarti thinking yang dipertahankan tetap valid.
+  # 4. Respons 200 tanpa blok yang dibuang berarti thinking yang dipertahankan tetap valid.
   print(f"Dropped thinking blocks: {len(third.input_transformations or [])}")
   ```
 
@@ -195,7 +195,7 @@ Program berikut menjalankan keempat langkah tersebut. Program ini mencetak berap
     "thinking-binding-controls-2026-08-01"
   ];
   const systemPrompt = "You help plan a recipe app's release. Keep answers short.";
-  // Dengan "error", blok pemikiran yang gagal dalam pemeriksaan prefiks membuat permintaan gagal dengan kode 400.
+  // Dengan "error", blok thinking yang gagal dalam pemeriksaan prefiks membuat permintaan gagal dengan kode 400.
   const thinking: Anthropic.Beta.Messages.BetaThinkingConfigParam = {
     type: "adaptive",
     block_binding: { prefix_mismatch_behavior: "error" }
@@ -262,7 +262,7 @@ Program berikut menjalankan keempat langkah tersebut. Program ini mencetak berap
     messages: history
   });
 
-  // 4. Respons 200 tanpa ada blok yang tidak disertakan berarti thinking yang dipertahankan tetap valid.
+  // 4. Respons 200 tanpa ada blok yang dibuang berarti thinking yang dipertahankan tetap valid.
   console.log(`Dropped thinking blocks: ${third.input_transformations?.length ?? 0}`);
   ```
 
@@ -277,7 +277,7 @@ Program berikut menjalankan keempat langkah tersebut. Program ini mencetak berap
   const Model ModelId = Model.ClaudeFable5_1;
   AnthropicBeta[] betas = [AnthropicBeta.Compact2026_09_04, AnthropicBeta.ThinkingBindingControls2026_08_01];
   const string SystemPrompt = "You help plan a recipe app's release. Keep answers short.";
-  // Dengan "error", blok pemikiran yang gagal dalam pemeriksaan prefiks membuat permintaan gagal dengan kode 400.
+  // Dengan "error", blok thinking yang gagal dalam pemeriksaan prefiks membuat permintaan gagal dengan kode 400.
   BetaThinkingConfigAdaptive thinking = new()
   {
       BlockBinding = new() { PrefixMismatchBehavior = BetaThinkingPrefixMismatchBehavior.Error },
@@ -360,7 +360,7 @@ Program berikut menjalankan keempat langkah tersebut. Program ini mencetak berap
       Messages = history,
   });
 
-  // 4. Respons 200 tanpa blok yang tidak disertakan berarti thinking yang dipertahankan tetap valid.
+  // 4. Respons 200 tanpa blok yang dibuang berarti thinking yang dipertahankan tetap valid.
   Console.WriteLine($"Dropped thinking blocks: {third.InputTransformations?.Count ?? 0}");
   ```
 
@@ -375,7 +375,7 @@ Program berikut menjalankan keempat langkah tersebut. Program ini mencetak berap
   	anthropic.AnthropicBetaThinkingBindingControls2026_08_01,
   }
   system := []anthropic.BetaTextBlockParam{{Text: "You help plan a recipe app's release. Keep answers short."}}
-  // Dengan "error", blok pemikiran yang gagal dalam pemeriksaan prefiks membuat permintaan gagal dengan 400.
+  // Dengan "error", blok thinking yang gagal dalam pemeriksaan prefiks membuat permintaan gagal dengan 400.
   thinking := anthropic.BetaThinkingConfigParamUnion{
   	OfAdaptive: &anthropic.BetaThinkingConfigAdaptiveParam{
   		BlockBinding: anthropic.BetaThinkingBlockBindingParam{
@@ -460,7 +460,7 @@ Program berikut menjalankan keempat langkah tersebut. Program ini mencetak berap
   	log.Fatal(err)
   }
 
-  // 4. Respons 200 tanpa blok yang tidak disertakan berarti thinking yang dipertahankan tetap valid.
+  // 4. Respons 200 tanpa blok yang dibuang berarti thinking yang dipertahankan tetap valid.
   fmt.Printf("Dropped thinking blocks: %d\n", len(third.InputTransformations))
   ```
 
@@ -482,7 +482,7 @@ Program berikut menjalankan keempat langkah tersebut. Program ini mencetak berap
       AnthropicBeta.THINKING_BINDING_CONTROLS_2026_08_01
   );
   static final String SYSTEM = "You help plan a recipe app's release. Keep answers short.";
-  // Dengan "error", blok pemikiran yang gagal dalam pemeriksaan prefiks membuat permintaan gagal dengan kode 400.
+  // Dengan "error", blok thinking yang gagal dalam pemeriksaan prefiks membuat permintaan gagal dengan kode 400.
   static final BetaThinkingConfigAdaptive THINKING = BetaThinkingConfigAdaptive.builder()
       .blockBinding(BetaThinkingBlockBinding.builder()
           .prefixMismatchBehavior(BetaThinkingPrefixMismatchBehavior.ERROR)
@@ -550,7 +550,7 @@ Program berikut menjalankan keempat langkah tersebut. Program ini mencetak berap
           .build();
       var third = client.beta().messages().create(thirdParams);
 
-      // 4. Respons 200 tanpa blok yang tidak disertakan berarti thinking yang dipertahankan tetap valid.
+      // 4. Respons 200 tanpa blok yang dibuang berarti thinking yang dipertahankan tetap valid.
       IO.println("Dropped thinking blocks: " + third.inputTransformations().map(List::size).orElse(0));
   }
   ```
@@ -572,7 +572,7 @@ Program berikut menjalankan keempat langkah tersebut. Program ini mencetak berap
   const MODEL = Model::CLAUDE_FABLE_5_1;
   const BETAS = [AnthropicBeta::COMPACT_2026_09_04, AnthropicBeta::THINKING_BINDING_CONTROLS_2026_08_01];
   const SYSTEM = "You help plan a recipe app's release. Keep answers short.";
-  // Dengan "error", blok pemikiran yang gagal dalam pemeriksaan prefiks membuat permintaan gagal dengan 400.
+  // Dengan "error", blok thinking yang gagal dalam pemeriksaan prefiks membuat permintaan gagal dengan 400.
   $thinking = BetaThinkingConfigAdaptive::with(
       blockBinding: BetaThinkingBlockBinding::with(
           prefixMismatchBehavior: BetaThinkingPrefixMismatchBehavior::ERROR,
@@ -637,7 +637,7 @@ Program berikut menjalankan keempat langkah tersebut. Program ini mencetak berap
       messages: $history,
   );
 
-  // 4. Respons 200 tanpa ada blok yang tidak disertakan berarti thinking yang dipertahankan tetap valid.
+  // 4. Respons 200 tanpa ada blok yang dibuang berarti thinking yang dipertahankan tetap valid.
   printf("Dropped thinking blocks: %d\n", count($third->inputTransformations ?? []));
   ```
 
@@ -651,7 +651,7 @@ Program berikut menjalankan keempat langkah tersebut. Program ini mencetak berap
     Anthropic::AnthropicBeta::THINKING_BINDING_CONTROLS_2026_08_01
   ]
   SYSTEM = "You help plan a recipe app's release. Keep answers short."
-  # Dengan "error", blok pemikiran yang gagal dalam pemeriksaan prefiks membuat permintaan gagal dengan 400.
+  # Dengan "error", blok thinking yang gagal dalam pemeriksaan prefiks membuat permintaan gagal dengan 400.
   THINKING = Anthropic::Beta::BetaThinkingConfigAdaptive.new(
     block_binding: Anthropic::Beta::BetaThinkingBlockBinding.new(
       prefix_mismatch_behavior: Anthropic::Beta::BetaThinkingPrefixMismatchBehavior::ERROR
@@ -714,8 +714,77 @@ Program berikut menjalankan keempat langkah tersebut. Program ini mencetak berap
     messages: history
   )
 
-  # 4. Respons 200 tanpa blok yang tidak disertakan berarti thinking yang dipertahankan tetap valid.
+  # 4. Respons 200 tanpa blok yang dibuang berarti thinking yang dipertahankan tetap valid.
   puts "Dropped thinking blocks: #{(third.input_transformations || []).length}"
+  ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaCompactionConfig, BetaContentBlock, BetaMessageParam, BetaStopReason,
+                  BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
+                  BetaThinkingPrefixMismatchBehavior, MessageCreateParams,
+              },
+          },
+          messages::Model,
+      };
+
+      let client = anthropic::Client::from_env()?;
+
+      // Dengan Error, blok thinking yang gagal dalam pemeriksaan prefiks membuat permintaan gagal dengan 400.
+      let binding = BetaThinkingBlockBinding::new()
+          .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::Error);
+      // Claude Fable 5.1 adalah model pertama yang memeriksa thinking yang dikirim kembali terhadap percakapan.
+      let mut params = MessageCreateParams::new(Model::ClaudeFable5_1, [], 8192)
+          .system("You help plan a recipe app's release. Keep answers short.")
+          .add_beta(AnthropicBeta::Compact2026_09_04)
+          .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01)
+          .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding));
+
+      // 1. Lakukan percakapan singkat dengan thinking aktif.
+      let question = BetaMessageParam::user("What are the main entities in the app's data model?");
+      params = params.add_message(question);
+      let first = client.beta().messages().create(&params).await?;
+      let question = BetaMessageParam::user(
+          "Testing starts on Tuesday, March 3, 2026, takes 10 weekdays, and pauses on March 9 and \
+           March 16. On which date does it end?",
+      );
+      params = params.add_message(first).add_message(question);
+      let second = client.beta().messages().create(&params).await?;
+      let thinking_blocks = second
+          .content
+          .iter()
+          .filter(|block| matches!(block, BetaContentBlock::Thinking(_)))
+          .count();
+      println!("Thinking blocks in the kept turn: {thinking_blocks}");
+      params = params.add_message(second);
+
+      // 2. Ringkas giliran pertama. Giliran kedua tidak disertakan dalam permintaan.
+      let summary_params = params
+          .clone()
+          .max_tokens(4096)
+          .messages(params.messages[..2].to_vec())
+          .compaction(BetaCompactionConfig::summarize());
+      let summary = client.beta().messages().create(summary_params).await?;
+      if summary.stop_reason != Some(BetaStopReason::Compaction) {
+          anyhow::bail!("No summary: {:?}", summary.stop_reason);
+      }
+
+      // 3. Letakkan blok di depan giliran yang dipertahankan dan ajukan pertanyaan berikutnya.
+      params.messages.splice(..2, [summary.into()]);
+      let question = BetaMessageParam::user("Which day should the release go out?");
+      params = params.add_message(question);
+      let third = client.beta().messages().create(params).await?;
+
+      // 4. Respons 200 tanpa blok yang dibuang berarti thinking yang dipertahankan tetap valid.
+      let dropped = third.input_transformations.unwrap_or_default();
+      println!("Dropped thinking blocks: {}", dropped.len());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

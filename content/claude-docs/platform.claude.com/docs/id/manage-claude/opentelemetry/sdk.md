@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 91470b2f837a3307d58a17cc8747db6699e013f7798b9b642a8ea9c0ae31d088
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: daa58a2fe2624e0be1882e15ba0b3e6e0c190ab2c50bd189d5d5ed8982813860
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   topic:
     title: OpenTelemetry
     url: https://platform.claude.com/docs/en/manage-claude/opentelemetry
-  status: beta
+  status: stable
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -34,22 +34,18 @@ featureMetadata:
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
   supportedPlatforms:
-    Claude API: beta
-    Amazon Bedrock: beta
-    Amazon Bedrock (bedrock-runtime): beta
-    Claude Platform on AWS: beta
-    Claude Models on Google Cloud (Anthropic managed): beta
-    Claude Models on Google Cloud (Google managed): beta
-    Microsoft Foundry: beta
+    Claude API: stable
+    Amazon Bedrock: stable
+    Amazon Bedrock (bedrock-runtime): stable
+    Claude Platform on AWS: stable
+    Claude Models on Google Cloud (Anthropic managed): stable
+    Claude Models on Google Cloud (Google managed): stable
+    Microsoft Foundry: stable
 ---
 
 Dengan OpenTelemetry, Anthropic SDK dapat memancarkan “span” (rentang) untuk setiap permintaan yang dikirimnya dan setiap penggunaan alat yang dijalankan oleh [tool runner](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner). Anda dapat melihat span ini di platform observabilitas Anda, bersarang di dalam trace Anda sendiri.
 
 SDK memancarkan span di aplikasi Anda. “Exporter” (pengekspor) OpenTelemetry aplikasi Anda mengirimkannya ke platform observabilitas Anda.
-
-<Note>
-  Selama masa beta, opsi SDK dan skema span dapat berubah dengan cara yang merusak kode, kueri, atau dasbor Anda. Misalnya, versi baru SDK dapat mengganti nama span, atribut, opsi, atau variabel lingkungan. Sematkan versi SDK di dependensi Anda untuk memilih kapan Anda mengadopsi perubahan tersebut.
-</Note>
 
 ## 1. Instal SDK
 
@@ -110,7 +106,7 @@ Instal atau tingkatkan ke versi terbaru Anthropic SDK:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.22.0")
+        implementation("com.anthropic:anthropic-java:3.24.0")
         ```
       </Tab>
 
@@ -119,7 +115,7 @@ Instal atau tingkatkan ke versi terbaru Anthropic SDK:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.22.0</version>
+            <version>3.24.0</version>
         </dependency>
         ```
       </Tab>
@@ -157,6 +153,18 @@ Instal atau tingkatkan ke versi terbaru Anthropic SDK:
 
     ```bash
     bundle add opentelemetry-sdk
+    ```
+  </Tab>
+
+  <Tab title="Rust">
+    ```bash
+    cargo add anthropic --features opentelemetry-0_33
+    ```
+
+    Jika aplikasi Anda belum menggunakan OpenTelemetry SDK, instal bersama console exporter, yang Anda gunakan pada langkah berikutnya untuk mencetak span. Versinya harus sesuai dengan versi yang ada pada nama fitur:
+
+    ```bash
+    cargo add opentelemetry@0.33 opentelemetry_sdk@0.33 opentelemetry-stdout@0.33
     ```
   </Tab>
 </Tabs>
@@ -393,30 +401,50 @@ Contoh berikut mendaftarkan tracer provider yang mencetak setiap span ke konsol 
   )
   puts(message.content)
   ```
+
+  ```rust Rust
+  use anthropic::types::messages::{MessageCreateParams, MessageParam, Model};
+  use opentelemetry::global;
+  use opentelemetry_sdk::{propagation::TraceContextPropagator, trace::SdkTracerProvider};
+
+  // Daftarkan tracer provider yang mencetak setiap span ke konsol.
+  let provider = SdkTracerProvider::builder()
+      .with_simple_exporter(opentelemetry_stdout::SpanExporter::default())
+      .build();
+  global::set_tracer_provider(provider);
+  global::set_text_map_propagator(TraceContextPropagator::new());
+
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{}", message.text());
+  ```
 </CodeGroup>
 
 Konsol menampilkan satu span [`anthropic.messages.create`](https://platform.claude.com/docs/id/api/opentelemetry/spans#anthropic-messages-create).
 
 ## 3. Kirim span ke platform observabilitas Anda
 
-Ganti console exporter dengan OTLP exporter yang mengarah ke platform observabilitas Anda. Untuk penyiapan dalam bahasa Anda, lihat dokumentasi OpenTelemetry tentang [exporter Python](https://opentelemetry.io/docs/languages/python/exporters/), [exporter TypeScript](https://opentelemetry.io/docs/languages/js/exporters/), [exporter .NET](https://opentelemetry.io/docs/languages/dotnet/exporters/), [exporter Go](https://opentelemetry.io/docs/languages/go/exporters/), [konfigurasi Java SDK](https://opentelemetry.io/docs/languages/java/configuration/), [exporter PHP](https://opentelemetry.io/docs/languages/php/exporters/), atau [exporter Ruby](https://opentelemetry.io/docs/languages/ruby/exporters/).
+Ganti console exporter dengan OTLP exporter yang mengarah ke platform observabilitas Anda. Untuk penyiapan dalam bahasa Anda, lihat dokumentasi OpenTelemetry tentang [exporter Python](https://opentelemetry.io/docs/languages/python/exporters/), [exporter TypeScript](https://opentelemetry.io/docs/languages/js/exporters/), [exporter .NET](https://opentelemetry.io/docs/languages/dotnet/exporters/), [exporter Go](https://opentelemetry.io/docs/languages/go/exporters/), [konfigurasi Java SDK](https://opentelemetry.io/docs/languages/java/configuration/), [exporter PHP](https://opentelemetry.io/docs/languages/php/exporters/), [exporter Ruby](https://opentelemetry.io/docs/languages/ruby/exporters/), atau [exporter Rust](https://opentelemetry.io/docs/languages/rust/exporters/).
 
 ## 4. Konfigurasikan SDK
 
 Gunakan opsi berikut untuk menentukan apa yang masuk ke span Anda dan ke mana span tersebut dikirim. Anda dapat mengatur opsi di kode Anda atau, jika tersedia, dengan variabel lingkungan di bawah namanya.
 
 <Note>
-  Jika Anda meneruskan `open_telemetry` (typescript, java, php: `openTelemetry`; csharp: `OpenTelemetry`; go: `option.With…()`) ke klien, opsi tersebut menimpa variabel lingkungan opsi itu secara keseluruhan, termasuk kunci bersarang. Setiap kunci bersarang yang Anda hilangkan menggunakan nilai default-nya dari tabel, meskipun variabel lingkungannya diatur.
+  Jika Anda meneruskan `open_telemetry` (typescript, java, php: `openTelemetry`; csharp: `OpenTelemetry`; go: `option.With…()`; rust: `.open_telemetry()`) ke klien, opsi tersebut menimpa variabel lingkungan opsi itu secara keseluruhan, termasuk kunci bersarang. Setiap kunci bersarang yang Anda hilangkan menggunakan nilai default-nya dari tabel, meskipun variabel lingkungannya diatur.
 </Note>
 
 | Opsi | Gunakan untuk | Default |
 | ----- | ----- | ----- |
-| `traces.content_mode` (typescript, java, php: `traces.contentMode`; csharp: `Traces.ContentMode`; go: `option.WithOpenTelemetryTracesContentMode()`)<br />`ANTHROPIC_OPEN_TELEMETRY_TRACES_CONTENT_MODE=content` | Menyertakan prompt dan respons dalam span. Lihat [Mode konten](https://platform.claude.com/docs/id/manage-claude/opentelemetry#choose-a-content-mode). | `metadata_only` |
-| `traces.max_content_bytes` (typescript, java, php: `traces.maxContentBytes`; csharp: `Traces.MaxContentBytes`; go: `option.WithOpenTelemetryTracesMaxContentBytes()`)<br />`ANTHROPIC_OPEN_TELEMETRY_TRACES_MAX_CONTENT_BYTES` | Mengubah batas konten setiap span. Lihat [Batas konten](https://platform.claude.com/docs/id/manage-claude/opentelemetry#content-limits). | 0,75 MB |
-| `conversation_id` (typescript, java, php: `conversationId`; csharp: `ConversationId`; go: `option.WithOpenTelemetryConversationID()`) | Menautkan beberapa panggilan menjadi satu percakapan. SDK menulis ID tersebut ke `gen_ai.conversation.id`. ID diekspor di kedua mode konten, jadi jangan masukkan data pribadi atau rahasia ke dalamnya. | Tidak ada |
-| `tracer_provider` (typescript, java, php: `tracerProvider`; csharp: `AddSource("com.anthropic.sdk.csharp*")`; go: `option.WithTracerProvider()`) | Memilih tracer provider yang menerima span dari SDK. | Tracer provider yang Anda siapkan di [Daftarkan tracer provider](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk#register-a-tracer-provider) |
-| `propagation` (go: `option.WithOpenTelemetryPropagation()`)<br />`ANTHROPIC_OPEN_TELEMETRY_PROPAGATION=false` | Berhenti mengirim header konteks trace dan baggage bersama permintaan, misalnya ketika instrumentasi klien HTTP Anda sudah mengirimkannya. SDK tetap memancarkan span. Tersedia di setiap SDK kecuali C#. | Aktif |
-| `open_telemetry` (typescript, java, php: `openTelemetry`; csharp: `OpenTelemetry`; go: `option.WithoutOpenTelemetry()`)<br />`ANTHROPIC_OPEN_TELEMETRY=false` | Menonaktifkan span untuk satu klien, misalnya ketika pustaka lain sudah melacak SDK. | Aktif |
+| `traces.content_mode` (typescript, java, php: `traces.contentMode`; csharp: `Traces.ContentMode`; go: `option.WithOpenTelemetryTracesContentMode()`; rust: `Traces::content_mode()`)<br />`ANTHROPIC_OPEN_TELEMETRY_TRACES_CONTENT_MODE=content` | Menyertakan prompt dan respons dalam span. Lihat [Mode konten](https://platform.claude.com/docs/id/manage-claude/opentelemetry#choose-a-content-mode). | `metadata_only` |
+| `traces.max_content_bytes` (typescript, java, php: `traces.maxContentBytes`; csharp: `Traces.MaxContentBytes`; go: `option.WithOpenTelemetryTracesMaxContentBytes()`; rust: `Traces::max_content_bytes()`)<br />`ANTHROPIC_OPEN_TELEMETRY_TRACES_MAX_CONTENT_BYTES` | Mengubah batas konten setiap span. Lihat [Batas konten](https://platform.claude.com/docs/id/manage-claude/opentelemetry#content-limits). | 0,75 MB |
+| `conversation_id` (typescript, java, php: `conversationId`; csharp: `ConversationId`; go: `option.WithOpenTelemetryConversationID()`; rust: `.conversation_id()`) | Menautkan beberapa panggilan menjadi satu percakapan. SDK menulis ID tersebut ke `gen_ai.conversation.id`. ID diekspor di kedua mode konten, jadi jangan masukkan data pribadi atau rahasia ke dalamnya. | Tidak ada |
+| `tracer_provider` (typescript, java, php: `tracerProvider`; csharp: `AddSource("com.anthropic.sdk.csharp*")`; go: `option.WithTracerProvider()`; rust: `OpenTelemetry::tracer_provider()`) | Memilih tracer provider yang menerima span dari SDK. | Tracer provider yang Anda siapkan di [Daftarkan tracer provider](https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk#register-a-tracer-provider) |
+| `propagation` (go: `option.WithOpenTelemetryPropagation()`; rust: `OpenTelemetry::propagation()`)<br />`ANTHROPIC_OPEN_TELEMETRY_PROPAGATION=false` | Berhenti mengirim header konteks trace dan baggage bersama permintaan, misalnya ketika instrumentasi klien HTTP Anda sudah mengirimkannya. SDK tetap memancarkan span. Tersedia di setiap SDK kecuali C#. | Aktif |
+| `open_telemetry` (typescript, java, php: `openTelemetry`; csharp: `OpenTelemetry`; go: `option.WithoutOpenTelemetry()`; rust: `.open_telemetry(false)`)<br />`ANTHROPIC_OPEN_TELEMETRY=false` | Menonaktifkan span untuk satu klien, misalnya ketika pustaka lain sudah melacak SDK. | Aktif |
 
 Contoh berikut menunjukkan cara menggunakan setiap opsi:
 
@@ -591,6 +619,27 @@ Contoh berikut menunjukkan cara menggunakan setiap opsi:
     request_options: {open_telemetry: {conversation_id: "conv_42"}}
   )
   ```
+
+  ```rust Rust
+  // Gunakan tracer provider tertentu dan rekam konten.
+  // Mengatur open_telemetry akan menimpa semua variabel lingkungan ANTHROPIC_OPEN_TELEMETRY*.
+  let options = OpenTelemetry::new()
+      .tracer_provider(provider)
+      .traces(Traces::new().content_mode(ContentMode::Content));
+  let client = ClientBuilder::from_env().open_telemetry(options).build()?;
+
+  // Nonaktifkan span untuk satu klien.
+  let quiet_client = ClientBuilder::from_env().open_telemetry(false).build()?;
+
+  // Tetapkan ID percakapan untuk satu permintaan.
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let message = client
+      .messages()
+      .create(params)
+      .conversation_id("conv_42")
+      .await?;
+  ```
 </CodeGroup>
 
 ## Langkah selanjutnya
@@ -607,7 +656,7 @@ Contoh berikut menunjukkan cara menggunakan setiap opsi:
 
 ## Penelusuran stream
 
-Span `anthropic.messages.create` dari sebuah stream berakhir ketika kode Anda telah membaca seluruh stream atau menutupnya, jadi tutuplah stream yang berhenti Anda baca lebih awal. Dalam mode konten, span berisi respons model hanya ketika Anda membaca stream dengan `messages.stream()` (go: `Messages.NewStreaming()`; java: `messages().createStreaming()`; csharp: `Messages.CreateStreaming()`; php: `messages->createStream()`).
+Span `anthropic.messages.create` dari sebuah stream berakhir ketika kode Anda telah membaca seluruh stream atau menutupnya, jadi tutuplah stream yang berhenti Anda baca lebih awal. Dalam mode konten, span berisi respons model hanya ketika Anda membaca stream dengan `messages.stream()` (go: `Messages.NewStreaming()`; java: `messages().createStreaming()`; csharp: `Messages.CreateStreaming()`; php: `messages->createStream()`; rust: `create_stream(params).accumulate()`).
 
 Span yang Anda mulai saat membaca stream adalah saudara (sibling) dari span SDK, bukan turunannya. Untuk mengelompokkannya dengan permintaan, mulailah span Anda sendiri yang mencakup panggilan dan loop pembacaan.
 
@@ -672,6 +721,13 @@ Agar SDK tidak mengirim header ini, misalnya ketika instrumentasi klien HTTP And
 
   ```ruby Ruby
   client = Anthropic::Client.new(open_telemetry: {propagation: false})
+  ```
+
+  ```rust Rust
+  use anthropic::{ClientBuilder, telemetry::OpenTelemetry};
+
+  let options = OpenTelemetry::new().propagation(false);
+  let client = ClientBuilder::from_env().open_telemetry(options).build()?;
   ```
 </CodeGroup>
 
@@ -814,6 +870,30 @@ Saat SDK memanggil [alat MCP](https://platform.claude.com/docs/id/agents-and-too
     )
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::messages::{MessageCreateParams, MessageParam, Model};
+  use opentelemetry::{
+      Context, KeyValue, baggage::BaggageExt, global, propagation::TextMapCompositePropagator,
+      trace::FutureExt,
+  };
+  use opentelemetry_sdk::propagation::{BaggagePropagator, TraceContextPropagator};
+
+  // Daftarkan propagator yang juga menulis baggage.
+  global::set_text_map_propagator(TextMapCompositePropagator::new(vec![
+      Box::new(TraceContextPropagator::new()),
+      Box::new(BaggagePropagator::new()),
+  ]));
+
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+
+  let context = Context::current_with_baggage([KeyValue::new("user.id", "4f2a")]);
+  let create = async { client.messages().create(params).await };
+  let message = create.with_context(context).await?;
+  ```
 </CodeGroup>
 
 ## Pemecahan masalah
@@ -831,7 +911,7 @@ Saat SDK memanggil [alat MCP](https://platform.claude.com/docs/id/agents-and-too
 
 ## Ketersediaan
 
-Tracing SDK dalam versi beta di semua model.
+Tracing SDK tersedia di semua model.
 
 ### Dukungan API
 
@@ -841,7 +921,7 @@ Tracing SDK dalam versi beta di semua model.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Beta | Semua platform yang didukung |
+| Tersedia | Semua platform yang didukung |
 
 #### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
 
@@ -850,4 +930,4 @@ Tracing SDK dalam versi beta di semua model.
 
 | Status | Platform cloud |
 | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |

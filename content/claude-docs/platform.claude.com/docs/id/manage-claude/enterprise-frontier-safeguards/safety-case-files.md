@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-case-files
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 98ee2175e7a639f344c4fe72c6c8deb587e9fc25b9aaa2e13143701c0b01960c
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 6a43a639e16c5f2854c0ebdc1eb5426b7cf0a82505712b7ea36648ff800e5977
 ---
 
 ---
@@ -12,7 +12,7 @@ description: File yang ditulis Anthropic ke bucket kasus Anda, serta file respon
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan khusus penggunaan internal, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms) dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms). Pengaturan dan perilaku dapat berubah selama beta.
+  Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan Internal use only, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms), dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 Halaman ini menjelaskan file Safety Case dan transkrip di [bucket kasus](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary) Anda beserta format masing-masing. Anda memilih bucket tersebut di bawah **Safety Case and Transcript storage**. Untuk menyiapkan bucket tersebut, lihat [Menyiapkan penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage). Untuk mempelajari cara tim Anda meninjau dan menanggapi Safety Case, lihat [Tinjau Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases).

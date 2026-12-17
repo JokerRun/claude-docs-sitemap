@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-admin-api
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 175eb881c2a1c4362e48dedfe9f8135707400e074d65797be5abc4d0c4be4b6f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 30683b6e5645ef56844f2bb74c4bcbfd2d10804917fb2ab0c1c279a6154db983
 ---
 
 ---
@@ -18,6 +18,7 @@ Membuat kunci eksternal adalah apa yang dilakukan **Tambahkan kunci** di Claude 
 ## Sebelum Anda memulai
 
 * CMEK telah [diaktifkan untuk organisasi Anda](https://platform.claude.com/docs/id/manage-claude/cmek#availability).
+* Compliance API telah diaktifkan, dan Anthropic telah [menyetujui organisasi Anda untuk Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys).
 * Anda memiliki [kunci API Admin](https://platform.claude.com/docs/id/manage-claude/admin-api-keys). Contoh-contoh membacanya dari `ANTHROPIC_API_KEY`.
 * Anda telah membuat kunci Anda di [AWS KMS](https://platform.claude.com/docs/id/manage-claude/cmek-aws-kms#encryption-key-setup), [Google Cloud KMS](https://platform.claude.com/docs/id/manage-claude/cmek-google-cloud-kms#encryption-key-setup), atau [Azure Key Vault](https://platform.claude.com/docs/id/manage-claude/cmek-azure-key-vault#encryption-key-setup), dan menyimpan nilai-nilai yang diminta untuk disalin oleh langkah-langkah penyiapan.
 * Anda memiliki workspace yang [menyimpan data](https://platform.claude.com/docs/id/manage-claude/cmek-data-retention#data-retention), idealnya workspace baru, karena [data yang sudah ada tetap berada di bawah kunci milik Anthropic](https://platform.claude.com/docs/id/manage-claude/cmek-how-it-works#when-your-key-takes-effect).
@@ -179,6 +180,24 @@ Membuat kunci eksternal adalah apa yang dilakukan **Tambahkan kunci** di Claude 
           puts "id: #{external_key.id}"
           puts "display_name: #{external_key.display_name}"
           ```
+
+          ```rust Rust
+          // cargo add anthropic --features admin
+          use anthropic::types::organization::external_keys::{
+              AwsExternalKeyConfig, ExternalKeyCreateParams,
+          };
+
+          let client = anthropic::Client::from_env()?;
+
+          let config = AwsExternalKeyConfig::new("<key-arn-from-create-key-step>");
+          let params = ExternalKeyCreateParams::new(config)
+              .display_name("<friendly-name>")
+              .geo("us");
+          let external_key = client.organization().external_keys().create(params).await?;
+
+          println!("id: {}", external_key.id);
+          println!("display_name: {:?}", external_key.display_name);
+          ```
         </CodeGroup>
       </Tab>
 
@@ -334,6 +353,27 @@ Membuat kunci eksternal adalah apa yang dilakukan **Tambahkan kunci** di Claude 
 
           puts "id: #{external_key.id}"
           puts "display_name: #{external_key.display_name}"
+          ```
+
+          ```rust Rust
+          // cargo add anthropic --features admin
+          use anthropic::types::organization::external_keys::{
+              ExternalKeyCreateParams, GcpExternalKeyConfig,
+          };
+
+          let client = anthropic::Client::from_env()?;
+
+          let config = GcpExternalKeyConfig::new(
+              "projects/<your-project-id>/locations/<region>\
+               /keyRings/<your-keyring-name>/cryptoKeys/<your-key-name>",
+          );
+          let params = ExternalKeyCreateParams::new(config)
+              .display_name("<friendly-name>")
+              .geo("us");
+          let external_key = client.organization().external_keys().create(params).await?;
+
+          println!("id: {}", external_key.id);
+          println!("display_name: {:?}", external_key.display_name);
           ```
         </CodeGroup>
       </Tab>
@@ -516,6 +556,28 @@ Membuat kunci eksternal adalah apa yang dilakukan **Tambahkan kunci** di Claude 
           puts "id: #{external_key.id}"
           puts "display_name: #{external_key.display_name}"
           ```
+
+          ```rust Rust
+          // cargo add anthropic --features admin
+          use anthropic::types::organization::external_keys::{
+              AzureExternalKeyConfigParam, ExternalKeyCreateParams,
+          };
+
+          let client = anthropic::Client::from_env()?;
+
+          let config = AzureExternalKeyConfigParam::builder()
+              .vault_uri("https://<your-vault-name>.vault.azure.net/")
+              .key_name("<your-key-name>")
+              .tenant_id("<your-tenant-id>")
+              .build();
+          let params = ExternalKeyCreateParams::new(config)
+              .display_name("<friendly-name>")
+              .geo("us");
+          let external_key = client.organization().external_keys().create(params).await?;
+
+          println!("id: {}", external_key.id);
+          println!("display_name: {:?}", external_key.display_name);
+          ```
         </CodeGroup>
       </Tab>
     </Tabs>
@@ -612,6 +674,16 @@ Membuat kunci eksternal adalah apa yang dilakukan **Tambahkan kunci** di Claude 
 
       puts "status: #{validation.status}"
       puts "error: #{validation.error}"
+      ```
+
+      ```rust Rust
+      let client = anthropic::Client::from_env()?;
+
+      let external_keys = client.organization().external_keys();
+      let validation = external_keys.validate("ekey_<id>").await?;
+
+      println!("status: {}", validation.status);
+      println!("error: {:?}", validation.error);
       ```
     </CodeGroup>
 
@@ -739,6 +811,16 @@ Membuat kunci eksternal adalah apa yang dilakukan **Tambahkan kunci** di Claude 
 
       puts "id: #{workspace.id}"
       puts "external_key_id: #{workspace.external_key_id}"
+      ```
+
+      ```rust Rust
+      let client = anthropic::Client::from_env()?;
+
+      let params = WorkspaceUpdateParams::new("<workspace-id>").external_key_id("ekey_<id>");
+      let workspace = client.organization().workspaces().update(params).await?;
+
+      println!("id: {}", workspace.id);
+      println!("external_key_id: {:?}", workspace.external_key_id);
       ```
     </CodeGroup>
 

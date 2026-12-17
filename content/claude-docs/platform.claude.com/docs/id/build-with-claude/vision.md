@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/vision
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 1c5525a029c2ad9e2c349243d5cd25270bf3220ee619c8f194cc4128337bfe96
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 0c543fe72f9b5887c2c4c6fbf7b52fb1def8a1924d2717c892a8317ccfbdfc32
 ---
 
 ---
@@ -335,6 +335,20 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
 
   puts message
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let image1_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC";
+
+  let question = MessageParam::user([
+      ImageBlockParam::from_base64(image1_data, Base64ImageSourceMediaType::Png).into(),
+      ContentBlockParam::text("Describe this image."),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
+  ```
 </CodeGroup>
 
 ### Contoh gambar berbasis URL
@@ -567,6 +581,19 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
   )
 
   puts message
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let image_url = "https://platform.claude.com/docs/images/vision-example.jpg";
+  let question = MessageParam::user([
+      ImageBlockParam::from_url(image_url).into(),
+      ContentBlockParam::text("Describe this image."),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
   ```
 </CodeGroup>
 
@@ -904,6 +931,32 @@ Untuk mengikuti contoh-contoh ini dengan gambar yang digunakannya, unduh terlebi
   )
 
   puts message.content
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Upload,
+      types::messages::{
+          ContentBlockParam, ImageBlockParam, MessageCreateParams, MessageParam, Model,
+      },
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  // Unggah file gambar
+  let upload = Upload::from_path("vision-example.jpg")
+      .await?
+      .content_type("image/jpeg");
+  let file = client.files().upload(upload).await?;
+
+  // Gunakan file yang telah diunggah dalam pesan
+  let question = MessageParam::user([
+      ImageBlockParam::from_file_id(&file.id).into(),
+      ContentBlockParam::text("Describe this image."),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{:#?}", message.content);
   ```
 </CodeGroup>
 
@@ -1274,6 +1327,24 @@ Anda dapat menyertakan beberapa gambar dalam satu permintaan, dan Claude mengana
 
   puts message
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let image1_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC";
+  let image2_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNgYPgPAAEDAQAIicLsAAAAAElFTkSuQmCC";
+
+  let question = MessageParam::user([
+      ContentBlockParam::text("Image 1:"),
+      ImageBlockParam::from_base64(image1_data, Base64ImageSourceMediaType::Png).into(),
+      ContentBlockParam::text("Image 2:"),
+      ImageBlockParam::from_base64(image2_data, Base64ImageSourceMediaType::Png).into(),
+      ContentBlockParam::text("How are these images different?"),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
+  ```
 </CodeGroup>
 
 Dalam percakapan multi-giliran, tambahkan gambar baru pada giliran `user` berikutnya dengan cara yang sama. Claude memiliki akses ke setiap gambar dari giliran sebelumnya, sehingga pertanyaan lanjutan seperti “Apakah ini mirip dengan dua gambar pertama?” berfungsi tanpa perlu menyertakan kembali gambar sebelumnya dalam konten giliran baru.
@@ -1373,6 +1444,22 @@ Selalu tinjau dan verifikasi interpretasi gambar Claude dengan cermat, terutama 
 
 ***
 
+## Menonaktifkan gambar dan PDF melalui URL
+
+Admin organisasi dapat menonaktifkan **Allow images and PDFs by URL** di halaman [**Kemampuan**](https://platform.claude.com/settings/capabilities) pada Claude Console. Pengaturan ini aktif secara default, dan perubahan dapat memerlukan waktu hingga satu jam untuk diterapkan. Ketika pengaturan dinonaktifkan:
+
+* Permintaan Messages API yang menyertakan gambar atau PDF dengan sumber `url` akan gagal dengan kode error `organization_media_urls_disabled`.
+* Dalam [batch pesan](https://platform.claude.com/docs/id/build-with-claude/batch-processing), setiap permintaan tersebut mendapatkan hasil `errored`.
+* Dalam sesi [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview), agen melanjutkan tanpa gambar atau PDF apa pun yang memiliki sumber `url`, termasuk yang dikirim sebelum pengaturan dinonaktifkan. Agen tidak mendapatkan kembali file yang dihapus ketika pengaturan diaktifkan kembali, jadi kirim ulang file tersebut dalam pesan baru.
+
+Sumber berenkode base64 dan `file_id` tetap berfungsi.
+
+Pengaturan ini hanya tersedia di Claude API, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed).
+
+Halaman **Kemampuan** memiliki pengaturan terpisah untuk [pencarian web](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool), [pengambilan web](https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool), dan [konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#turn-off-the-mcp-connector-for-your-organization).
+
+***
+
 ## FAQ
 
 <AccordionGroup>
@@ -1381,7 +1468,7 @@ Selalu tinjau dan verifikasi interpretasi gambar Claude dengan cermat, terutama 
   </Accordion>
 
   <Accordion title="Apakah Claude dapat membaca URL gambar?">
-    Ya. Gunakan jenis sumber `url` alih-alih `base64` dalam blok konten `image`. Lihat [contoh gambar berbasis URL](https://platform.claude.com/docs/id/build-with-claude/vision#url-based-image-example).
+    Ya. Gunakan jenis sumber `url` alih-alih `base64` dalam blok konten `image`. Lihat [contoh gambar berbasis URL](https://platform.claude.com/docs/id/build-with-claude/vision#url-based-image-example). Admin organisasi dapat [menonaktifkan gambar melalui URL](https://platform.claude.com/docs/id/build-with-claude/vision#turn-off-images-and-pdfs-by-url).
   </Accordion>
 
   <Accordion title="Apakah ada batas ukuran file gambar yang dapat saya unggah?">

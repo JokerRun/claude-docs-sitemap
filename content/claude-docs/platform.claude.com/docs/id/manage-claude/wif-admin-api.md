@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-admin-api
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 0df4462677ca6e73d31b4de2533443069e6503705820d4e1f812b5996e49a49f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 3e2e42dd8d47f832b666f32b7769fbab9e765e56bacdaca1642a073ad2268783
 ---
 
 ---
@@ -82,7 +82,7 @@ Untuk operasi yang dapat dan tidak dapat dilakukan oleh token terfederasi, lihat
 
 Semua endpoint berada di bawah `https://api.anthropic.com/v1/organizations/`. Setiap permintaan ke endpoint federasi dan akun layanan memerlukan header versi API dan bearer token.
 
-Di SDK, endpoint ini adalah `client.organization.service_accounts` (typescript: `client.organization.serviceAccounts`; csharp, go: `client.Organization.ServiceAccounts`; java: `client.organization().serviceAccounts()`; php: `$client->organization->serviceAccounts`), `client.organization.federation.issuers` (csharp, go: `client.Organization.Federation.Issuers`; java: `client.organization().federation().issuers()`; php: `$client->organization->federation->issuers`), dan `client.organization.federation.rules` (csharp, go: `client.Organization.Federation.Rules`; java: `client.organization().federation().rules()`; php: `$client->organization->federation->rules`) (`ant organization:service-accounts`, `ant organization:federation:issuers`, dan `ant organization:federation:rules` di CLI). SDK dan CLI `ant` mengirimkan bearer token dari `ANTHROPIC_AUTH_TOKEN`. Dalam workload otomatis, keduanya melakukan pertukaran federasi sendiri seperti yang dijelaskan di [Bootstrap workload untuk mengelola WIF](https://platform.claude.com/docs/id/manage-claude/wif-admin-api#bootstrap-a-workload-to-manage-wif).
+Di SDK, endpoint ini adalah `client.organization.service_accounts` (typescript: `client.organization.serviceAccounts`; csharp, go: `client.Organization.ServiceAccounts`; java: `client.organization().serviceAccounts()`; php: `$client->organization->serviceAccounts`; rust: `client.organization().service_accounts()`), `client.organization.federation.issuers` (csharp, go: `client.Organization.Federation.Issuers`; java, rust: `client.organization().federation().issuers()`; php: `$client->organization->federation->issuers`), dan `client.organization.federation.rules` (csharp, go: `client.Organization.Federation.Rules`; java, rust: `client.organization().federation().rules()`; php: `$client->organization->federation->rules`) (`ant organization:service-accounts`, `ant organization:federation:issuers`, dan `ant organization:federation:rules` di CLI). SDK dan CLI `ant` mengirimkan bearer token dari `ANTHROPIC_AUTH_TOKEN`. Dalam workload otomatis, keduanya melakukan pertukaran federasi sendiri seperti yang dijelaskan di [Bootstrap workload untuk mengelola WIF](https://platform.claude.com/docs/id/manage-claude/wif-admin-api#bootstrap-a-workload-to-manage-wif).
 
 <CodeGroup>
   ```bash cURL
@@ -165,6 +165,22 @@ Di SDK, endpoint ini adalah `client.organization.service_accounts` (typescript: 
   service_accounts.data.each do |service_account|
     puts "#{service_account.id}: #{service_account.name}"
   end
+  ```
+
+  ```rust Rust
+  // cargo add anthropic --features admin
+  let client = anthropic::Client::from_env()?;
+
+  let params = ServiceAccountListParams::new();
+  let mut service_accounts = client
+      .organization()
+      .service_accounts()
+      .list(params)
+      .auto_pager();
+
+  while let Some(service_account) = service_accounts.try_next().await? {
+      println!("{}: {}", service_account.id, service_account.name);
+  }
   ```
 </CodeGroup>
 
@@ -290,6 +306,25 @@ Buat akun layanan:
   puts "id: #{service_account.id}"
   puts "name: #{service_account.name}"
   ```
+
+  ```rust Rust
+  use anthropic::types::organization::service_accounts::{
+      ServiceAccountCreateOrganizationRole, ServiceAccountCreateParams,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = ServiceAccountCreateParams::new("inference-worker")
+      .organization_role(ServiceAccountCreateOrganizationRole::Developer);
+  let service_account = client
+      .organization()
+      .service_accounts()
+      .create(params)
+      .await?;
+
+  println!("id: {}", service_account.id);
+  println!("name: {}", service_account.name);
+  ```
 </CodeGroup>
 
 Tampilkan daftar akun layanan:
@@ -387,6 +422,21 @@ Tampilkan daftar akun layanan:
     puts "#{service_account.id}: #{service_account.name}"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = ServiceAccountListParams::new().limit(20);
+  let mut service_accounts = client
+      .organization()
+      .service_accounts()
+      .list(params)
+      .auto_pager();
+
+  while let Some(service_account) = service_accounts.try_next().await? {
+      println!("{}: {}", service_account.id, service_account.name);
+  }
+  ```
 </CodeGroup>
 
 Arsipkan akun layanan:
@@ -479,6 +529,19 @@ Arsipkan akun layanan:
 
   puts "id: #{service_account.id}"
   puts "archived_at: #{service_account.archived_at}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let service_account = client
+      .organization()
+      .service_accounts()
+      .archive("svac_01ABCDEFabcdef0123456789XY")
+      .await?;
+
+  println!("id: {}", service_account.id);
+  println!("archived_at: {:?}", service_account.archived_at);
   ```
 </CodeGroup>
 
@@ -642,6 +705,28 @@ Daftarkan penerbit. Contoh ini mendaftarkan GitHub Actions dengan penemuan JWKS:
   puts "name: #{issuer.name}"
   puts "issuer_url: #{issuer.issuer_url}"
   ```
+
+  ```rust Rust
+  use anthropic::types::organization::federation::issuers::{IssuerCreateParams, Jwks};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = IssuerCreateParams::builder()
+      .name("github-actions")
+      .issuer_url("https://token.actions.githubusercontent.com")
+      .jwks(Jwks::discovery())
+      .build();
+  let issuer = client
+      .organization()
+      .federation()
+      .issuers()
+      .create(params)
+      .await?;
+
+  println!("id: {}", issuer.id);
+  println!("name: {}", issuer.name);
+  println!("issuer_url: {}", issuer.issuer_url);
+  ```
 </CodeGroup>
 
 Tampilkan daftar penerbit:
@@ -737,6 +822,22 @@ Tampilkan daftar penerbit:
     puts "#{issuer.id}: #{issuer.name}"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = IssuerListParams::new().limit(20);
+  let mut issuers = client
+      .organization()
+      .federation()
+      .issuers()
+      .list(params)
+      .auto_pager();
+
+  while let Some(issuer) = issuers.try_next().await? {
+      println!("{}: {}", issuer.id, issuer.name);
+  }
+  ```
 </CodeGroup>
 
 Arsipkan penerbit:
@@ -830,6 +931,20 @@ Arsipkan penerbit:
 
   puts "id: #{issuer.id}"
   puts "archived_at: #{issuer.archived_at}"
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let issuer = client
+      .organization()
+      .federation()
+      .issuers()
+      .archive("fdis_01ABCDEFabcdef0123456789XY")
+      .await?;
+
+  println!("id: {}", issuer.id);
+  println!("archived_at: {:?}", issuer.archived_at);
   ```
 </CodeGroup>
 
@@ -1052,6 +1167,33 @@ Buat aturan. Contoh ini memungkinkan deploy GitHub Actions dari branch main bert
   puts "id: #{rule.id}"
   puts "name: #{rule.name}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let rule_match = FederationRuleMatch::new()
+      .subject_prefix("repo:my-org/my-repo:ref:refs/heads/main")
+      .claims([("repository_owner", "my-org")]);
+  let target = FederationRuleTarget::service_account("svac_01ABCDEFabcdef0123456789XY");
+  let params = RuleCreateParams::builder()
+      .name("gha-deploy")
+      .issuer_id("fdis_01ABCDEFabcdef0123456789XY")
+      .rule_match(rule_match)
+      .target(target)
+      .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+      .oauth_scope("workspace:developer")
+      .token_lifetime_seconds(600)
+      .build();
+  let rule = client
+      .organization()
+      .federation()
+      .rules()
+      .create(params)
+      .await?;
+
+  println!("id: {}", rule.id);
+  println!("name: {}", rule.name);
+  ```
 </CodeGroup>
 
 Tampilkan daftar aturan, secara opsional difilter berdasarkan penerbit:
@@ -1159,6 +1301,22 @@ Tampilkan daftar aturan, secara opsional difilter berdasarkan penerbit:
     puts "#{rule.id}: #{rule.name}"
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = RuleListParams::new().issuer_id("fdis_01ABCDEFabcdef0123456789XY");
+  let mut rules = client
+      .organization()
+      .federation()
+      .rules()
+      .list(params)
+      .auto_pager();
+
+  while let Some(rule) = rules.try_next().await? {
+      println!("{}: {}", rule.id, rule.name);
+  }
+  ```
 </CodeGroup>
 
 Arsipkan aturan:
@@ -1251,6 +1409,20 @@ Arsipkan aturan:
   puts "id: #{rule.id}"
   puts "archived_at: #{rule.archived_at}"
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let rule = client
+      .organization()
+      .federation()
+      .rules()
+      .archive("fdrl_01ABCDEFabcdef0123456789XY")
+      .await?;
+
+  println!("id: {}", rule.id);
+  println!("archived_at: {:?}", rule.archived_at);
+  ```
 </CodeGroup>
 
 Endpoint list mengembalikan satu halaman aturan dan kursor untuk halaman berikutnya:
@@ -1279,7 +1451,7 @@ Aturan dengan `oauth_scope: org:admin` harus menargetkan akun layanan yang `orga
 
 ## Paginasi dan pengarsipan
 
-Endpoint list akun layanan, penerbit federasi, dan aturan federasi menerima `limit` (ukuran halaman, 1 hingga 100, default 20) dan kursor `page` yang diambil dari respons sebelumnya. Teruskan nilai `next_page` dari respons sebagai parameter query `page` pada permintaan berikutnya. SDK mengambil halaman berikutnya sesuai permintaan saat Anda melakukan iterasi dengan `for` (typescript: `for await`; csharp: `Paginate()`; go: `ListAutoPaging()`; java: `autoPager()`; php: `pagingEachItem()`; ruby: `auto_paging_each`), dan CLI `ant` melakukannya secara default. Daftar sub-sumber daya rule-workspaces mengembalikan set lengkap tanpa paginasi. Daftar menyembunyikan sumber daya yang diarsipkan secara default. Teruskan `include_archived=true` untuk menyertakannya.
+Endpoint list akun layanan, penerbit federasi, dan aturan federasi menerima `limit` (ukuran halaman, 1 hingga 100, default 20) dan kursor `page` yang diambil dari respons sebelumnya. Teruskan nilai `next_page` dari respons sebagai parameter query `page` pada permintaan berikutnya. SDK mengambil halaman berikutnya sesuai permintaan saat Anda melakukan iterasi dengan `for` (typescript: `for await`; csharp: `Paginate()`; go: `ListAutoPaging()`; java: `autoPager()`; php: `pagingEachItem()`; ruby: `auto_paging_each`; rust: `auto_pager()`), dan begitu pula CLI `ant`. Daftar sub-sumber daya rule-workspaces mengembalikan set lengkap tanpa paginasi. Daftar menyembunyikan sumber daya yang diarsipkan secara default. Teruskan `include_archived=true` untuk menyertakannya.
 
 Pengarsipan adalah “soft delete” (penghapusan lunak). Operasi ini bersifat idempoten, sehingga mengarsipkan sumber daya yang sudah diarsipkan akan berhasil. Mengarsipkan penerbit atau akun layanan mengembalikan `400` selama aturan federasi yang aktif mereferensikannya. Arsipkan aturan tersebut terlebih dahulu.
 

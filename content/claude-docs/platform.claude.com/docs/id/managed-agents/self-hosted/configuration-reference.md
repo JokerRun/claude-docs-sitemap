@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 52f0a73b4fad0dfa6f7ee267252a00d9a03558615e7a6d0671e5bf29f116526a
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 4316052ac44426b09c23525a31f4f75f2311d428ad3a59b55afd5882c463614f
 ---
 
 ---
@@ -137,7 +137,7 @@ Pengaturan ini hanya berlaku dengan `inference.provider: gateway`. Lihat [Gatewa
 | `inference.gateway.url`<br />`CMA_INFERENCE__GATEWAY__URL` | Tidak ada | Wajib. URL yang menerima panggilan model. Dengan `bedrock-invoke` dan `vertex-raw-predict`, `{model}` menandai tempat ID model ditempatkan. Dengan `vertex-raw-predict`, URL harus diakhiri dengan `/{model}:rawPredict`. |
 | `inference.gateway.format`<br />`CMA_INFERENCE__GATEWAY__FORMAT` | Tidak ada | Wajib. Format permintaan yang diterima gateway: `bedrock-invoke`, `anthropic-messages`, atau `vertex-raw-predict`. |
 | `inference.gateway.model_map`<br />Hanya file | Tidak ada | Wajib. Map dari setiap ID model yang dapat disebutkan agen ke ID yang diharapkan gateway. Beri tanda kutip pada setiap nilai, seperti untuk `inference.headers`. |
-| `inference.gateway.streaming`<br />`CMA_INFERENCE__GATEWAY__STREAMING` | `false` | Apakah server mengirim panggilan streaming dari format tersebut, sehingga balasan tiba saat model menghasilkannya. Dengan `bedrock-invoke`, panggilan tersebut dikirim ke URL yang sama dengan tambahan `-with-response-stream` di akhirnya. Dengan `vertex-raw-predict`, panggilan tersebut dikirim ke URL yang sama dengan `:streamRawPredict` sebagai pengganti `:rawPredict`. Biarkan `:rawPredict` tetap di `inference.gateway.url`. |
+| `inference.gateway.streaming`<br />`CMA_INFERENCE__GATEWAY__STREAMING` | `true` dengan `anthropic-messages` dan `false` dengan format lain | Apakah server mengirim panggilan streaming dari format tersebut, sehingga balasan tiba saat model menghasilkannya. Dengan `bedrock-invoke`, panggilan tersebut dikirim ke URL yang sama dengan tambahan `-with-response-stream` di akhirnya. Dengan `vertex-raw-predict`, panggilan tersebut dikirim ke URL yang sama dengan `:streamRawPredict` sebagai pengganti `:rawPredict`. Biarkan `:rawPredict` tetap di `inference.gateway.url`. |
 | `inference.credentials.supplier`<br />`CMA_INFERENCE__CREDENTIALS__SUPPLIER` | Tidak ada | Wajib. Asal kredensial gateway. `env` berarti satu kunci berumur panjang, `oauth_exchange` berarti token berumur pendek, dan `azure` berarti token Microsoft Entra ID yang diterbitkan untuk identitas Azure milik server sendiri. |
 | `inference.credentials.env.var`<br />`CMA_INFERENCE__CREDENTIALS__ENV__VAR` | Tidak ada | Wajib dengan `env`. Nama variabel lingkungan yang menyimpan kunci. |
 | `inference.credentials.azure.scope`<br />`CMA_INFERENCE__CREDENTIALS__AZURE__SCOPE` | Tidak ada | Wajib dengan `azure`. Cakupan yang digunakan server untuk meminta token: URI ID aplikasi atau ID aplikasi dari pendaftaran aplikasi gateway Anda, diikuti dengan `/.default`. |
@@ -255,13 +255,13 @@ Untuk menyiapkan gateway, lihat [Kredensial variabel lingkungan](https://platfor
 
 ## Server MCP
 
-Lihat [Server MCP memerlukan entri allowlist](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences#mcp-servers-need-an-allowlist-entry).
+Untuk mengizinkan server MCP, lihat [Server MCP untuk Claude Managed Agents yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted/mcp-servers).
 
 | Pengaturan<br />Variabel lingkungan | Default | Deskripsi |
 | ----- | ----- | ----- |
 | `mcp.allowed_hostnames`<br />`CMA_MCP__ALLOWED_HOSTNAMES` | Tidak ada | Hostname persis server MCP yang dapat dihubungi server. Tanpanya, server tidak terhubung ke mana pun. |
 | `mcp.private_hostnames`<br />Hanya file | Tidak ada | Hostname dari `mcp.allowed_hostnames` yang dapat di-resolve ke alamat privat. |
-| `mcp.max_result_bytes`<br />`CMA_MCP__MAX_RESULT_BYTES` | `102400` (100 KiB) | Jumlah byte terbanyak dari satu hasil alat MCP yang dilihat model. Minimumnya adalah `1024`. |
+| `mcp.max_result_bytes`<br />`CMA_MCP__MAX_RESULT_BYTES` | `8388608` (8 MiB) | Jumlah byte terbanyak dari satu hasil alat MCP yang disimpan sesi. Server membuang sisanya. Minimumnya adalah `1024`. Bahkan dengan nilai yang lebih tinggi, server menolak respons yang lebih dari 8 MiB. |
 
 ## Pengaturan workload authorization grant
 
@@ -278,7 +278,7 @@ Pengaturan hanya-file `agent_identity.wag.authorization_servers` mencantumkan se
 
 ## Repositori Git
 
-Lihat [Repositori Git memerlukan entri allowlist](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences#git-repositories-need-an-allowlist-entry).
+Untuk mengizinkan host Git, lihat [Repositori Git untuk Claude Managed Agents yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted/git-repositories).
 
 | Pengaturan<br />Variabel lingkungan | Default | Deskripsi |
 | ----- | ----- | ----- |
@@ -299,9 +299,17 @@ Batasan berikut berlaku untuk repositori Git:
 * **Host:** Untuk URL di host yang tidak dicantumkan oleh `git.allowed_hostnames`, server mengembalikan `400`. Pesan kesalahannya menyatakan bahwa URL harus berada di `github.com`, bahkan jika Anda mencantumkan host lain.
 * **Push:** Server selalu menolak push yang menghapus branch, atau yang mengubah apa pun selain branch, seperti tag.
 
+### Skill di repositori
+
+Agen dapat mengikuti skill di direktori `.claude/skills` pada repositori sesinya, sehingga siapa pun yang dapat melakukan commit di sana dapat memberi instruksi kepada agen.
+
+| Pengaturan<br />Variabel lingkungan | Default | Deskripsi |
+| ----- | ----- | ----- |
+| `git.repository_skills`<br />`CMA_GIT__REPOSITORY_SKILLS` | `true` | Apakah server memberi tahu agen sesi untuk mencari skill di direktori tersebut. Dengan `false`, agen yang mencantumkan file-file repositori tetap dapat menemukan skill dan mengikutinya. |
+
 ## Alat web dan skill
 
-Lihat [Alat web memerlukan pengaturan server](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences#web-tools-need-a-server-setting).
+Untuk mengaktifkan alat web, lihat [Alat web untuk Claude Managed Agents yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted/web-tools).
 
 | Pengaturan<br />Variabel lingkungan | Default | Deskripsi |
 | ----- | ----- | ----- |
@@ -312,13 +320,39 @@ Lihat [Alat web memerlukan pengaturan server](https://platform.claude.com/docs/i
 | `skills.max_name_chars`<br />`CMA_SKILLS__MAX_NAME_CHARS` | `64` | `name` terpanjang yang dapat dimiliki file `SKILL.md`. Maksimumnya adalah `255`. |
 | `skills.max_description_chars`<br />`CMA_SKILLS__MAX_DESCRIPTION_CHARS` | `1024` | `description` terpanjang yang dapat dimiliki file `SKILL.md`. |
 
+## Alur kerja dinamis
+
+Untuk membatasi, mengakhiri, atau menonaktifkan run alur kerja, lihat [Alur kerja dinamis untuk Claude Managed Agents yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted/dynamic-workflows).
+
+| Pengaturan<br />Variabel lingkungan | Default | Deskripsi |
+| ----- | ----- | ----- |
+| `workflows.enabled`<br />`CMA_WORKFLOWS__ENABLED` | `true` | Apakah agen dapat memulai run alur kerja. Sebelum Anda menetapkan `false`, baca [Menonaktifkan alur kerja dinamis](https://platform.claude.com/docs/id/managed-agents/self-hosted/dynamic-workflows#turn-off), karena agen yang memiliki alur kerja kemudian tidak dapat memulai sesi. |
+| `workflows.max_agents_per_run`<br />`CMA_WORKFLOWS__MAX_AGENTS_PER_RUN` | `1000` | Jumlah agen terbanyak yang dapat dimulai satu run secara total. Run yang meminta lebih banyak akan berakhir dengan kesalahan. Minimumnya adalah `1`. Maksimumnya adalah `10000` dengan `store.backend: postgres` dan `2000` dengan `memory`. |
+| `workflows.max_live_threads_per_run`<br />`CMA_WORKFLOWS__MAX_LIVE_THREADS_PER_RUN` | `64` | Jumlah agen terbanyak yang dapat dimiliki satu run sekaligus. Agen lainnya menunggu. Minimumnya adalah `1`. Maksimumnya adalah `2000` dengan `store.backend: postgres` dan `128` dengan `memory`. |
+| `workflows.max_live_threads`<br />`CMA_WORKFLOWS__MAX_LIVE_THREADS` | `128` | Jumlah agen terbanyak yang dapat dimiliki semua run dari satu sesi sekaligus. Agen tersebut tidak dihitung terhadap `limits.max_live_subagent_threads`. Rentangnya sama seperti untuk `workflows.max_live_threads_per_run`. |
+| `workflows.max_open_runs`<br />`CMA_WORKFLOWS__MAX_OPEN_RUNS` | `10` | Jumlah run terbanyak yang dapat terbuka dalam satu sesi. Saat mencapai batas, server menolak untuk memulai run lain. Minimumnya adalah `1`, dan maksimumnya adalah `10`. |
+
+## Penyimpanan file
+
+Untuk menyiapkan penyimpanan file, lihat [Files API untuk Claude Managed Agents yang di-host sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted/files).
+
+| Pengaturan<br />Variabel lingkungan | Default | Deskripsi |
+| ----- | ----- | ----- |
+| `files.store.backend`<br />`CMA_FILES__STORE__BACKEND` | Tidak ada | Tempat server menyimpan isi file. Tanpanya, Files API nonaktif. Nilainya adalah `azure`, `gcs`, `s3`, dan `directory`. Tiga yang pertama memerlukan `store.backend: postgres`, dan `directory` ditujukan untuk server di satu host. |
+| `files.store.azure.account`<br />`CMA_FILES__STORE__AZURE__ACCOUNT` | Tidak ada | Hanya `azure`. Akun penyimpanan. |
+| `files.store.azure.container`<br />`CMA_FILES__STORE__AZURE__CONTAINER` | Tidak ada | Hanya `azure`. Container di akun penyimpanan tersebut. |
+| `files.store.gcs.bucket`<br />`CMA_FILES__STORE__GCS__BUCKET` | Tidak ada | Hanya `gcs`. Nama bucket. |
+| `files.store.s3.bucket`<br />`CMA_FILES__STORE__S3__BUCKET` | Tidak ada | Hanya `s3`. Nama bucket. |
+| `files.store.s3.region`<br />`CMA_FILES__STORE__S3__REGION` | Nilai dari `AWS_REGION` | Hanya `s3`. AWS Region bucket. Wajib kecuali `AWS_REGION` ditetapkan. |
+| `files.store.directory.path`<br />`CMA_FILES__STORE__DIRECTORY__PATH` | Tidak ada | Hanya `directory`. Path direktori yang sudah ada. |
+
 ## Batas, timeout, dan penjadwalan
 
 | Pengaturan<br />Variabel lingkungan | Default | Deskripsi |
 | ----- | ----- | ----- |
 | `limits.max_active_sessions`<br />`CMA_LIMITS__MAX_ACTIVE_SESSIONS` | `64` | Hanya `store.backend: memory`. Jumlah sesi terbanyak yang menjalankan giliran sekaligus. `0` berarti tanpa batas. |
 | `limits.max_live_subagent_threads`<br />`CMA_LIMITS__MAX_LIVE_SUBAGENT_THREADS` | `25` | Jumlah thread subagen terbanyak yang dapat dimiliki satu sesi sekaligus. Sebuah thread dihitung hingga diarsipkan atau dihentikan, sehingga thread yang menganggur tetap dihitung. Saat mencapai batas, agen tidak dapat memulai subagen lain. Minimumnya adalah `1`, dan maksimumnya adalah `4000`. |
-| `scheduler.max_concurrent_turns`<br />`CMA_SCHEDULER__MAX_CONCURRENT_TURNS` | `64` | Hanya `store.backend: postgres`. Jumlah giliran terbanyak yang dijalankan satu server sekaligus. Minimumnya adalah `1`. Server menyediakan slot tambahan khusus untuk giliran subagen. Jumlahnya seperempat dari nilai ini, dan setidaknya `4`. Dengan default, satu server dapat menjalankan 64 giliran ditambah 16 giliran subagen. |
+| `scheduler.max_concurrent_turns`<br />`CMA_SCHEDULER__MAX_CONCURRENT_TURNS` | `128` | Hanya `store.backend: postgres`. Jumlah giliran terbanyak yang dijalankan satu server sekaligus. Minimumnya adalah `1`. Server menyediakan slot tambahan khusus untuk giliran subagen. Jumlahnya seperempat dari nilai ini, dan setidaknya `4`. Dengan default, satu server dapat menjalankan 128 giliran ditambah 32 giliran subagen. Agen alur kerja memiliki batas terpisah dengan ukuran yang sama seperti pengaturan ini. |
 | `scheduler.claim_poll_interval`<br />`CMA_SCHEDULER__CLAIM_POLL_INTERVAL` | `1s` | Hanya `store.backend: postgres`. Seberapa sering server dengan slot giliran kosong mencari pekerjaan yang menunggu di database. Minimumnya adalah `50ms`. |
 | `scheduler.sandbox_claim`<br />`CMA_SCHEDULER__SANDBOX_CLAIM` | `immediate` | Kapan worker dapat memulai sandbox sesi. `immediate` berarti segera setelah sesi dibuat, sehingga panggilan alat pertama menunggu paling singkat. `tool_call` berarti pada panggilan alat pertama sesi yang memerlukan sandbox, sehingga sesi yang tidak melakukan panggilan semacam itu tidak menggunakan sandbox. |
 | `limits.model_call_timeout`<br />`CMA_LIMITS__MODEL_CALL_TIMEOUT` | `20m` | Berapa lama satu panggilan model dapat berjalan, termasuk percobaan ulang, sebelum server membatalkannya. |
@@ -338,9 +372,10 @@ Setiap entri `models.settings` mengubah model di katalog atau menambahkan model 
 
 | Field | Deskripsi |
 | ----- | ----- |
-| `fast_supported` | Apakah model menerima `speed: "fast"`. Wajib untuk model yang Anda tambahkan. |
+| `fast_supported` | Apakah model menerima `speed: "fast"`. Wajib untuk model yang Anda tambahkan, kecuali ID-nya adalah ID model yang dikenal diikuti tanda hubung dan teks lain. |
 | `inference_geo_supported` | Apakah model menerima `inference_geo`. |
-| `forced_tool_choice_supported` | Apakah model menerima permintaan yang memaksanya memanggil satu alat. Server mengirim permintaan semacam itu hanya untuk menjalankan panggilan `web_search` atau `web_fetch` yang telah disetujui. Dengan `false`, server tidak pernah memaksakan alat pada model ini. |
+| `forced_tool_choice_supported` | Apakah model menerima permintaan yang memaksanya memanggil satu alat. Server mengirim permintaan semacam itu hanya untuk menjalankan panggilan `web_search` atau `web_fetch`. Dengan `false`, server tidak pernah memaksakan alat pada model ini. |
+| `system_message_supported` | Apakah sesi pada model ini menerima event `system.message`. Tetapkan `true` hanya setelah Anda memastikan bahwa penyedia inferensi Anda menerima pesan dengan peran `system` pada model ini. Jika penyedia menolaknya, setiap giliran berikutnya dari sesi yang menerima event tersebut akan gagal, bahkan setelah Anda menetapkan `false`. |
 | `effort_supported` | Apakah model menerima tingkat effort. |
 | `effort_levels` | Tingkat effort yang diterima model, dari `low`, `medium`, `high`, `xhigh`, dan `max`. Wajib dengan `effort_supported: true` pada model tanpa tingkat bawaan. |
 | `effort_default` | Tingkat effort sesi yang agennya tidak menyebutkan tingkat apa pun. Harus salah satu dari `effort_levels`. Wajib dengan `effort_supported: true` pada model tanpa default bawaan. |

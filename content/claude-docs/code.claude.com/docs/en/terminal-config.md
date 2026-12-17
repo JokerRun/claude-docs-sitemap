@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/terminal-config
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 611988f80f4e1e313ff87033ed4eed7a7886daf626b5b4184fd338d4e19864bc
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: c7478740b58ece742baece853612bc7098d08183e1b07f6fcc05599df782182e
 ---
 
 ---
@@ -91,7 +91,7 @@ When Claude finishes a task or pauses for a permission prompt, and you appear to
 By default, Claude Code sends a desktop notification in some terminals, and a bell character or nothing in others:
 
 * **Ghostty, Kitty, and iTerm2, when Claude Code detects them**: a desktop notification, which iTerm2 shows only after you turn on its alert settings.
-* **Apple Terminal**: no sound; a silent bell character when Claude Code finds "Audible bell" off in the front Terminal window's profile, otherwise nothing. That bell character shows as a window flash, or a Dock bounce while Terminal is in the background, if that profile's "Visual bell" or Dock bounce option is on.
+* **Apple Terminal**: no sound. When Claude Code finds "Audible bell" off in your Terminal profile, it sends a bell character, and otherwise nothing. That bell character shows as a window flash, or a Dock bounce while Terminal is in the background, if that profile's "Visual bell" or Dock bounce option is on.
 * **Other terminals**: nothing.
 
 To make Claude Code send the bell character whatever the terminal or profile, set [`preferredNotifChannel`](https://code.claude.com/docs/en/settings-reference#preferrednotifchannel) to `"terminal_bell"`. In Apple Terminal, also turn on **Audible bell** under **Settings > Profiles > Advanced** to hear it. The following settings entry sets the channel:

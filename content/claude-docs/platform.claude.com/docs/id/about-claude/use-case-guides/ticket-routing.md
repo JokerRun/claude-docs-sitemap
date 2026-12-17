@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/use-case-guides/ticket-routing
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 61dd220129261667df2fdea76b01f3064a756378b3c28827f306e38df4d760a6
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: e08f8075c40d142486a832d63c460ee03c5dd26862671752bb10fad42803f217
 ---
 
 ---
@@ -679,6 +679,64 @@ Berikut adalah contoh prompt klasifikasi perutean tiket:
     PROMPT
   end
   ```
+
+  ```rust Rust
+  fn classify_support_request(ticket_contents: &str) {
+      // Definisikan prompt untuk tugas klasifikasi
+      let classification_prompt = indoc::formatdoc! {"
+          You will be acting as a customer support ticket classification system. Your task is to analyze customer support requests and output the appropriate classification intent for each request, along with a one-sentence summary of the request.
+
+          Here is the customer support request you need to classify:
+
+          <request>{ticket_contents}</request>
+
+          Please carefully analyze the above request to determine the customer's core intent and needs. Consider what the customer is asking for or has concerns about.
+
+          First, write a one-sentence summary of the request inside <summary> tags.
+
+          Then, output the appropriate classification label for the request inside an <intent> tag. The valid intents are:
+          <intents>
+          <intent>Support, Feedback, Complaint</intent>
+          <intent>Order Tracking</intent>
+          <intent>Refund/Exchange</intent>
+          </intents>
+
+          A request may have ONLY ONE applicable intent. Only include the intent that is most applicable to the request.
+
+          As an example, consider the following request:
+          <request>Hello! I had high-speed fiber internet installed on Saturday and my installer, Kevin, was absolutely fantastic! Where can I send my positive review? Thanks for your help!</request>
+
+          Here is an example of how your output should be formatted (for the above example request):
+          <summary>The user seeks information in order to leave positive feedback.</summary>
+          <intent>Support, Feedback, Complaint</intent>
+
+          Here are a few more examples:
+          <examples>
+          <example 2>
+          Example 2 Input:
+          <request>I wanted to write and personally thank you for the compassion you showed towards my family during my father's funeral this past weekend. Your staff was so considerate and helpful throughout this whole process; it really took a load off our shoulders. The visitation brochures were beautiful. We'll never forget the kindness you showed us and we are so appreciative of how smoothly the proceedings went. Thank you, again, Amarantha Hill on behalf of the Hill Family.</request>
+
+          Example 2 Output:
+          <summary>User leaves a positive review of their experience.</summary>
+          <intent>Support, Feedback, Complaint</intent>
+          </example 2>
+          <example 3>
+
+          […]
+
+          </example 8>
+          <example 9>
+          Example 9 Input:
+          <request>Your website keeps sending ad-popups that block the entire screen. It took me twenty minutes just to finally find the phone number to call and complain. How can I possibly access my account information with all of these popups? Can you access my account for me, since your website is broken? I need to know what the address is on file.</request>
+
+          Example 9 Output:
+          <summary>The user requests help accessing their web account information.</summary>
+          <intent>Support, Feedback, Complaint</intent>
+          </example 9>
+
+          Remember to always include your one-sentence summary before your intent output. The summary should be enclosed in <summary> tags and the intent in <intent> tags. Return only the summary and the intent."};
+  }
+  ```
 </CodeGroup>
 
 Berikut adalah komponen utama dari prompt ini:
@@ -1036,6 +1094,66 @@ Bangun struktur penerapan. Mulailah dengan mendefinisikan signature fungsi untuk
 
     [summary, intent]
   end
+  ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::{
+          Client,
+          types::messages::{
+              EffortLevel, MessageCreateParams, MessageParam, Model, OutputConfig, StopReason,
+          },
+      };
+
+      // Buat instans klien Claude API
+      let client = Client::from_env()?;
+
+      // Tetapkan model default
+      const DEFAULT_MODEL: Model = Model::ClaudeHaiku5_5;
+
+      fn extract_tag(text: &str, tag: &str) -> anyhow::Result<String> {
+          let pattern = regex::Regex::new(&format!("(?s)<{tag}>(.*?)</{tag}>"))?;
+          Ok(match pattern.captures(text) {
+              Some(captures) => captures[1].trim().to_owned(),
+              None => String::new(),
+          })
+      }
+
+      async fn classify_support_request(
+          client: &Client,
+          ticket_contents: &str,
+      ) -> anyhow::Result<(String, String)> {
+          // Definisikan prompt untuk tugas klasifikasi
+          let classification_prompt = format!(
+              "You will be acting as a customer support ticket classification system.
+  […]
+  <request>{ticket_contents}</request>
+  […]
+  ... The summary should be enclosed in <summary> tags and the intent in <intent> tags. \
+  Return only the summary and the intent."
+          );
+
+          // Kirim prompt ke API untuk mengklasifikasikan permintaan dukungan.
+          let question = MessageParam::user(classification_prompt);
+          let params = MessageCreateParams::new(DEFAULT_MODEL, [question], 2048)
+              .output_config(OutputConfig::new().effort(EffortLevel::Low));
+          let message = client.messages().create(params).await?;
+          if message.stop_reason == Some(StopReason::Refusal) {
+              anyhow::bail!("Claude declined to classify this ticket.");
+          }
+          let summary_and_intent = message.text();
+
+          // Gunakan ekspresi reguler untuk mengekstrak `summary`.
+          let summary = extract_tag(&summary_and_intent, "summary")?;
+
+          // Dengan cara yang sama, ekstrak juga `intent`.
+          let intent = extract_tag(&summary_and_intent, "intent")?;
+
+          Ok((summary, intent))
+      }
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1445,6 +1563,70 @@ Untuk menilai hal ini, pertama-tama modifikasi skrip agar membandingkan maksud y
     [summary, intent, correct, usage]
   end
   ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::{
+          Client,
+          types::messages::{
+              EffortLevel, MessageCreateParams, MessageParam, Model, OutputConfig, StopReason, Usage,
+          },
+      };
+
+      // Buat instans klien Claude API
+      let client = Client::from_env()?;
+
+      // Tetapkan model default
+      const DEFAULT_MODEL: Model = Model::ClaudeHaiku5_5;
+
+      fn extract_tag(text: &str, tag: &str) -> anyhow::Result<String> {
+          let pattern = regex::Regex::new(&format!("(?s)<{tag}>(.*?)</{tag}>"))?;
+          Ok(match pattern.captures(text) {
+              Some(captures) => captures[1].trim().to_owned(),
+              None => String::new(),
+          })
+      }
+
+      async fn classify_support_request(
+          client: &Client,
+          ticket_contents: &str,
+          actual_intent: &str,
+      ) -> anyhow::Result<(String, String, bool, Usage)> {
+          // Definisikan prompt untuk tugas klasifikasi
+          let classification_prompt = format!(
+              "You will be acting as a customer support ticket classification system.
+  […]
+  <request>{ticket_contents}</request>
+  […]
+  ... The summary should be enclosed in <summary> tags and the intent in <intent> tags. \
+  Return only the summary and the intent."
+          );
+
+          let question = MessageParam::user(classification_prompt);
+          let params = MessageCreateParams::new(DEFAULT_MODEL, [question], 2048)
+              .output_config(OutputConfig::new().effort(EffortLevel::Low));
+          let message = client.messages().create(params).await?;
+          if message.stop_reason == Some(StopReason::Refusal) {
+              return Ok((String::new(), String::new(), false, message.usage));
+          }
+          let summary_and_intent = message.text();
+
+          // Gunakan ekspresi reguler untuk mengekstrak `summary`.
+          let summary = extract_tag(&summary_and_intent, "summary")?;
+
+          // Demikian pula, ekstrak juga `intent`.
+          let intent = extract_tag(&summary_and_intent, "intent")?;
+
+          // Periksa apakah prediksi model sudah benar.
+          let correct = actual_intent.trim() == intent;
+
+          // Kembalikan ringkasan, intent, status kebenaran, dan penggunaan.
+          Ok((summary, intent, correct, message.usage))
+      }
+      Ok(())
+  }
+  ```
 </CodeGroup>
 
 Berikut adalah rincian perubahannya:
@@ -1473,7 +1655,7 @@ Dalam skenario yang kompleks, mungkin bermanfaat untuk mempertimbangkan strategi
 Seiring bertambahnya jumlah kelas, jumlah contoh yang diperlukan juga bertambah, yang berpotensi membuat prompt menjadi sulit dikelola. Sebagai alternatif, Anda dapat mempertimbangkan untuk menerapkan sistem klasifikasi hierarkis menggunakan campuran pengklasifikasi.
 
 1. Atur maksud Anda dalam struktur pohon taksonomi.
-2. Buat serangkaian classifier di setiap tingkat pohon untuk memungkinkan pendekatan perutean bertingkat.
+2. Buat serangkaian pengklasifikasi di setiap tingkat pohon untuk memungkinkan pendekatan perutean bertingkat.
 
 Misalnya, Anda mungkin memiliki pengklasifikasi tingkat atas yang secara luas mengkategorikan tiket ke dalam “Technical Issues”, “Billing Questions”, dan “General Inquiries”. Masing-masing kategori ini kemudian dapat memiliki sub-pengklasifikasi sendiri untuk lebih menyempurnakan klasifikasi.
 
@@ -1507,7 +1689,7 @@ flowchart LR
 
 * **Kelebihan - nuansa dan akurasi yang lebih besar:** Anda dapat membuat prompt yang berbeda untuk setiap jalur induk, memungkinkan klasifikasi yang lebih terarah dan spesifik konteks. Hal ini dapat menghasilkan akurasi yang lebih baik dan penanganan permintaan pelanggan yang lebih bernuansa.
 
-* **Kekurangan - “latency” (latensi) yang meningkat:** Beberapa classifier dapat menyebabkan latency yang meningkat, dan Anthropic merekomendasikan penerapan pendekatan ini dengan model tercepat, Haiku.
+* **Kekurangan - “latency” (latensi) yang meningkat:** Beberapa pengklasifikasi dapat menyebabkan latency yang meningkat, dan Anthropic merekomendasikan penerapan pendekatan ini dengan model tercepat, Haiku.
 
 ### Gunakan database vektor dan pengambilan pencarian kemiripan untuk menangani tiket yang sangat bervariasi
 

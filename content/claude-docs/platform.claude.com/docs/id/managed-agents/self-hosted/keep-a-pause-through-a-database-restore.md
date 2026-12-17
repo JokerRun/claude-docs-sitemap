@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/keep-a-pause-through-a-database-restore
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 9a4d5229cae29a5cc7b0abacb82c595080b6d07464c3f7d5c3e6d3e7308f8755
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 0b06362edbaea28c45642bc9e1a93435aca65b06060e007319f76f4322b53070
 ---
 
 ---
@@ -17,8 +17,6 @@ description: Pelajari cara menjaga agen tetap dijeda saat Anda memulihkan databa
 
 Pemulihan membatalkan setiap jeda, penghentian paksa, pengarsipan, dan penghapusan yang terjadi setelah cadangan dibuat. Cegah sandbox dimulai hingga Anda mengulanginya.
 
-Halaman ini mencakup rilis yang sama dengan [Menjeda agen di server Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/pause-an-agent#pause-the-agent).
-
 ## Sebelum Anda memulai
 
 Anda memerlukan kredensial administrator dan terminal, yang disiapkan seperti untuk [menjeda agen](https://platform.claude.com/docs/id/managed-agents/self-hosted/pause-an-agent#before-you-begin).
@@ -29,9 +27,11 @@ Langkah-langkah ini memulihkan cadangan Anda dan menjeda kembali agen sebelum sa
 
 <Steps>
   <Step title="Hentikan apa yang memulai pekerjaan, dan cantumkan agen yang dijeda">
+    Jika alat seperti Argo CD mengelola deployment Anda, nonaktifkan sinkronisasi otomatisnya, atau alat tersebut dapat membatalkan perubahan Anda dan memulai ulang apa yang Anda hentikan. Biarkan tetap nonaktif hingga semuanya berjalan kembali dan sumber alat tersebut sesuai dengan apa yang Anda deploy.
+
     Sebelum pemulihan, hentikan worker Anda sendiri, aplikasi yang memanggil server, dan apa pun yang memulai sandbox. Di Docker Compose, hentikan layanan `sandbox`. Di Kubernetes, skalakan setiap Deployment `cma-dispatcher` ke 0. Pod tetap berjalan, jadi [hentikan setiap sandbox](https://platform.claude.com/docs/id/managed-agents/self-hosted/stop-a-sandbox) yang Anda curigai.
 
-    Terakhir, baca setiap halaman [`GET /v1/agents?include_archived=true`](https://platform.claude.com/docs/id/api/beta/agents/list) di server Anda sebagai administrator, dan catat setiap agen yang memiliki `status`. Jika tidak ada server yang berjalan, jalankan terlebih dahulu server rilis baru seperti pada langkah 4. Jika server tidak dapat dimulai, tunggu hingga langkah 5 untuk membaca daftar tersebut.
+    Terakhir, baca setiap halaman [`GET /v1/agents?include_archived=true`](https://platform.claude.com/docs/id/api/beta/agents/list) di server Anda sebagai administrator, dan catat setiap agen yang `status.type`-nya adalah `pausing` atau `paused`. Jika tidak ada server yang berjalan, jalankan terlebih dahulu server rilis baru seperti pada langkah 4. Jika server tidak dapat dimulai, tunggu hingga langkah 5 untuk membaca daftar tersebut.
   </Step>
 
   <Step title="Cabut kredensial yang tidak dapat menunggu">
@@ -39,29 +39,32 @@ Langkah-langkah ini memulihkan cadangan Anda dan menjeda kembali agen sebelum sa
   </Step>
 
   <Step title="Pulihkan cadangan">
-    Ikuti [Memulihkan cadangan di Kubernetes](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#restore-the-backup-on-kubernetes) atau [Memulihkan cadangan di Docker Compose](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#restore-the-backup-on-docker-compose) hingga Anda mencapai langkah yang memulai rilis lama. Di Kubernetes, baca daftar agen itu lagi tepat sebelum Anda menghentikan server.
-
-    Baca langkah yang memulai rilis lama, tetapi jangan jalankan perintahnya dulu, karena perintah tersebut juga memulai sandbox. Langkah 4 dan 8 di sini menjelaskan apa yang harus dimulai.
+    Ikuti [Memulihkan cadangan database](https://platform.claude.com/docs/id/managed-agents/self-hosted/restore-a-backup) tetapi berhentilah sebelum langkah “Menjalankan server lama”. Di Kubernetes, baca daftar agen itu lagi tepat sebelum Anda menghentikan server.
   </Step>
 
   <Step title="Jalankan hanya server">
-    Setelah pemulihan, jalankan hanya server:
+    Jika Anda telah merotasi kunci enkripsi sejak cadangan dibuat, [berikan kedua kunci kepada server Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/troubleshooting#encryption-key). Kemudian, jalankan hanya server:
 
     * **Docker Compose:** Jika Anda telah mengganti kunci API server, terlebih dahulu atur `CMA_SERVER__API_KEY` ke kunci baru di file `.env` rilis yang sedang Anda mulai. Jika tidak, kunci lama akan berfungsi lagi. Kemudian, jalankan layanan `cma-server`, bukan seluruh stack. Compose meneruskan `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, dan `ANTHROPIC_BASE_URL` ke layanan tersebut, jadi gunakan terminal tempat variabel-variabel tersebut tidak diatur. Jika Anda meng-export `COMPOSE_FILE` untuk stack tersebut, export juga di sana. Jika Anda menggunakan `docker-compose.scale.yml`, jalankan juga load balancer-nya, `lb`.
-    * **Kubernetes:** Jalankan `helm upgrade` hanya pada chart server. Lewati perintah kedua, untuk chart sandbox, bahkan jika langkah di halaman Peningkatan atau [Jika pemeriksaan kunci gagal](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#if-the-key-check-fails) mengatakan untuk menjalankannya.
+
+    * **Kubernetes:** Jangan tingkatkan chart sandbox hingga langkah 8, karena hal itu memulai sandbox.
+
+      Jika Anda menggunakan autoscaling, `helm upgrade` yang biasa tidak akan memulai server yang dihentikan. Untuk memulainya, ikuti dua langkah di [Server dengan autoscaling](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade/special-cases#autoscaling).
+
+      Jalankan `helm upgrade` pada chart server. Jika [`helm upgrade` gagal meskipun server sudah siap](https://platform.claude.com/docs/id/managed-agents/self-hosted/troubleshooting#if-the-key-check-fails), perbaiki hal itu sebelum Anda melanjutkan.
   </Step>
 
   <Step title="Jeda kembali agen">
     Sebagai administrator, [jeda agen lagi](https://platform.claude.com/docs/id/managed-agents/self-hosted/pause-an-agent#pause-the-agent).
 
     * **Anda membaca daftar pada langkah 1:** Jeda setiap agen yang Anda catat.
-    * **Anda tidak dapat membacanya:** Baca sekarang, dan catat setiap agen yang memiliki `status`. Daftar tersebut tidak memuat jeda yang terjadi setelah cadangan dibuat, jadi jeda setiap agen, termasuk agen yang diarsipkan. Nantinya, [lanjutkan agen](https://platform.claude.com/docs/id/managed-agents/self-hosted/pause-an-agent#unpause-the-agent) yang tidak Anda catat hanya jika Anda yakin bahwa agen tersebut tidak dijeda sebelum pemulihan.
+    * **Anda tidak dapat membacanya:** Baca sekarang, dan catat setiap agen yang `status.type`-nya adalah `pausing` atau `paused`. Daftar tersebut tidak memuat jeda yang terjadi setelah cadangan dibuat, jadi jeda setiap agen, termasuk agen yang diarsipkan. Nantinya, [lanjutkan agen](https://platform.claude.com/docs/id/managed-agents/self-hosted/pause-an-agent#unpause-the-agent) yang tidak Anda catat hanya jika Anda yakin bahwa agen tersebut tidak dijeda sebelum pemulihan.
 
-    Kemudian, dalam kedua kasus, [ulangi setiap penghentian paksa](https://platform.claude.com/docs/id/managed-agents/self-hosted/stop-a-sandbox#stop-a-sandbox), dan [cabut kunci lagi](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#after-a-restore). Arsipkan setiap sesi yang berakhir setelah cadangan dibuat, dan hapus lagi setiap sesi yang telah Anda hapus.
+    Kemudian, dalam kedua kasus, [ulangi setiap penghentian paksa](https://platform.claude.com/docs/id/managed-agents/self-hosted/stop-a-sandbox#stop-a-sandbox) dan [ulangi perubahan Anda yang lain setelahnya](https://platform.claude.com/docs/id/managed-agents/self-hosted/restore-a-backup#after-a-restore), seperti mencabut kunci. Arsipkan setiap sesi yang berakhir setelah cadangan dibuat dan hapus lagi setiap sesi yang telah Anda hapus.
 
     Sesi `running` menolak keduanya, dan sesi `idle` dengan pesan yang mengantre dapat menolak pengarsipan. Jeda agennya, lalu coba lagi saat agen sudah `paused`. Jika Anda menginterupsi sesi tersebut sebagai gantinya, agen dapat kembali menjawab pesan yang mengantre. Jika Anda membaca daftar pada langkah 1 dan tidak mencatat dan tidak mengarsipkan agen tersebut, [lanjutkan agen tersebut](https://platform.claude.com/docs/id/managed-agents/self-hosted/pause-an-agent#unpause-the-agent) setelah pengarsipan dan penghapusan terakhir.
 
-    Jangan jalankan aplikasi atau worker sebelum langkah 8.
+    Biarkan worker Anda tetap berhenti hingga langkah 8 dan aplikasi Anda tetap berhenti hingga langkah 9.
   </Step>
 
   <Step title="Salin file">
@@ -80,19 +83,21 @@ Langkah-langkah ini memulihkan cadangan Anda dan menjeda kembali agen sebelum sa
     Jika Anda meng-export variabel tersebut di terminal, variabel itu menimpa `.env`, jadi catat nilai tersebut sebagai gantinya, dan hapus pengaturannya di terminal langkah 4.
   </Step>
 
-  <Step title="Jalankan semua yang lain">
-    Jalankan kembali aplikasi dan worker Anda, dan mulai sandbox dengan cara yang menerapkan nilai tersebut:
+  <Step title="Jalankan worker dan sandbox">
+    Jalankan kembali worker Anda. Kemudian, mulai sandbox dengan cara yang menerapkan nilai tersebut:
 
     * **Docker Compose:** Jalankan `docker compose up --build -d` dari terminal langkah 4. `docker compose start` mempertahankan nilai lama.
     * **Kubernetes:** Jalankan `helm upgrade` pada setiap rilis chart sandbox, yang memulai dispatcher-nya. Jika perintah berhenti karena konflik hanya atas `.spec.replicas`, jalankan lagi dengan `--force-conflicts`. Jangan menskalakan dispatcher ke atas terlebih dahulu, dan jangan gunakan `helm rollback`, yang dapat menaikkan nilai tersebut lagi.
   </Step>
 
   <Step title="Selesaikan pemulihan">
-    Kembali ke langkah-langkah pemulihan, dan lanjutkan dengan “Hapus database yang Anda sisihkan”.
+    Mulai sesi dengan agen yang tidak dijeda. Jika sesi tersebut dapat menjalankan perintah, jalankan kembali aplikasi Anda. Minta pembuat deployment terjadwal yang Anda jeda untuk melanjutkan deployment yang masih mereka inginkan. Jika Anda menggunakan Files API, cantumkan file yang isinya sudah hilang. Jalankan `cma-server files audit` seperti yang ditunjukkan [dokumentasi di arsip baru](https://platform.claude.com/docs/id/managed-agents/self-hosted#where-to-start).
+
+    Database yang namanya berakhiran `_upgraded` masih menyimpan apa yang ditulis klien setelah cadangan dibuat. Hapus database tersebut setelah Anda tidak lagi membutuhkannya.
   </Step>
 
   <Step title="Kembalikan nilai nanti">
-    Kembalikan nilainya hanya setelah [batas biasa Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/pause-an-agent#files-in-workspace) telah berlalu sejak pemulihan. Di 0.17.x atau sebelumnya, tunggu juga hingga Anda melakukan peningkatan. Sesi yang telah idle lebih lama dari itu kemudian kehilangan `/workspace`, jadi terlebih dahulu [reset waktu idle](https://platform.claude.com/docs/id/managed-agents/self-hosted/pause-an-agent#files-in-workspace) dari sesi-sesi yang Anda lanjutkan.
+    Kembalikan nilainya hanya setelah [batas biasa Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/pause-an-agent#files-in-workspace) telah berlalu sejak pemulihan. Di [beberapa rilis lama](https://platform.claude.com/docs/id/managed-agents/self-hosted/roll-back#turn-idle-cleanup-back-on), tunggu juga hingga Anda melakukan peningkatan lagi. Sesi yang telah idle lebih lama dari itu kemudian kehilangan `/workspace`, jadi terlebih dahulu [reset waktu idle](https://platform.claude.com/docs/id/managed-agents/self-hosted/pause-an-agent#files-in-workspace) dari sesi-sesi yang Anda lanjutkan.
 
     Kemudian, di file rilis yang berjalan pada saat itu, atur setiap nilai yang Anda catat pada langkah 7. Jika Anda tidak mencatat apa pun, hapus pengaturan tersebut dari `.env`, sehingga default berlaku. Di Kubernetes, `0` adalah default, jadi biarkan saja.
 

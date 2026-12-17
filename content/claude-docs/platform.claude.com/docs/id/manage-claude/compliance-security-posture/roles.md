@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/roles
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: d1f69f7385595291dbcefdde353c4ad5bdaf5cbc7ad45c770a1b4e53ca44c957
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 68dfa69a6e2d66d331c51ff4b49f831d7cdeef2216fd43109f204eecdde3441a
 ---
 
 ---
@@ -73,7 +73,7 @@ Anggota dengan **Dapat melihat** atau **Can manage** melihat setiap komentar yan
 
 Saat Anda memberikan **Dapat melihat** atau **Can manage** kepada seorang anggota, Anda memberikan akses kepada anggota tersebut ke semua komentar ini.
 
-Anggota dengan **Can manage** juga dapat mengganti dan menghapus komentar, termasuk komentar yang disimpan oleh anggota lain. Lihat [Apa yang disimpan Anthropic saat seseorang melakukan atestasi](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/overview#what-anthropic-stores-when-someone-attests).
+Anggota dengan **Can manage** juga dapat mengganti dan menghapus komentar, termasuk komentar yang disimpan oleh anggota lain. Lihat [Retensi dan enkripsi atestasi](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/attestation-retention).
 
 <Warning>
   Mencabut atestasi akan menghapus komentarnya, siapa pun yang mencabutnya. Penghapusan ini tidak dapat dibatalkan. Untuk konsekuensi lain dari pencabutan atestasi, lihat [Sebelum Anda mencabut atestasi](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/refused-saves#before-you-clear-an-attestation).

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 14fb650ba72aadc3983e28cf917a81922e21e4a4e2a53be556f4fa22d542c03a
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 5f16c6a650adbe747b913231f103c14857613c33276a32cdc995941f16ce0617
 ---
 
 ---
@@ -12,6 +12,8 @@ description: Temukan panduan penyiapan dari AWS untuk Enterprise Frontier Safegu
 ---
 
 Untuk menggunakan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (EFS) di Amazon Bedrock, Anda mendapatkan akses dan menyiapkannya melalui AWS, bukan di Claude Console. EFS di Bedrock masih dalam tahap beta.
+
+Jangan gunakan EFS untuk lalu lintas yang mencakup “protected health information” (informasi kesehatan yang dilindungi), atau PHI, meskipun Anda memiliki “Business Associate Agreement” (Perjanjian Rekanan Bisnis), atau BAA, dengan penyedia cloud Anda.
 
 <Warning>
   EFS baru aktif setelah Anda menghubungkan bucket Amazon S3 milik Anda sendiri, meskipun Bedrock sudah menampilkan EFS sebagai `enabled`. Sampai saat itu, Bedrock menyimpan salinan prompt dan respons Anda di penyimpanan yang dikelola AWS, dan penyiapan tersebut bukan EFS.

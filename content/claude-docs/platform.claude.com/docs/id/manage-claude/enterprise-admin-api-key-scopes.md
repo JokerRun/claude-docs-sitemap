@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: dc80242a7ba5890aaa52be6b0f3be165867fc5a87db21058d0b9137c8e089803
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: cefb4151b770a51da0ea3fe36cdc651db2a00cd0e3b8bcaae00e7c0313368680
 ---
 
 ---
@@ -66,7 +66,7 @@ Connectors API masih dalam tahap beta. Untuk mengetahui apa yang dikembalikan ol
 Claude Tag adalah Claude yang bekerja sebagai rekan tim di Slack. “Access bundle” (paket akses) adalah kumpulan akses bernama, seperti konektor dan repositori, yang dapat digunakan Claude di channel atau workspace Slack.
 
 * `read:claude_tag`: Membaca pengaturan Slack Claude Tag dan Paket akses.
-* `write:claude_tag`: Menyiapkan dan menghapus channel, mengubah pengaturan, mengubah instruksi Paket akses, serta melampirkan dan melepaskan Paket akses.
+* `write:claude_tag`: Menyiapkan dan menghapus channel; mengubah pengaturan; mengubah instruksi, repositori, plugin, dan kredensial Paket akses; serta melampirkan dan melepaskan Paket akses.
 
 Untuk endpoint yang dicakup oleh scope ini, lihat [Claude Tag API](https://platform.claude.com/docs/id/manage-claude/claude-tag-api).
 

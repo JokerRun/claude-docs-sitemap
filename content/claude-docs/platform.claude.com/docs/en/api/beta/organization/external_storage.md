@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: b41d465e7037c962dcc178e448b49c64b9fd1f9b8c802f93b3cd361426ac03cf
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: a1f4184f43326f0d9d70bf1fdfd02b4023cadb8174e9805467f39b7c70e18db8
 ---
 
 ---
@@ -430,7 +430,7 @@ curl https://api.anthropic.com/v1/organizations/external_storage \
           "provider_config": {
             "account_id": "111122223333",
             "bucket_name": "acme-safety-retention",
-            "region": "us-east-2",
+            "region": "us-east-1",
             "type": "aws"
           },
           "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
@@ -447,7 +447,7 @@ curl https://api.anthropic.com/v1/organizations/external_storage \
   "provider_config": {
     "account_id": "111122223333",
     "bucket_name": "acme-safety-retention",
-    "region": "us-east-2",
+    "region": "us-east-1",
     "type": "aws"
   },
   "setup_template_version": "2",
@@ -817,7 +817,7 @@ curl https://api.anthropic.com/v1/organizations/external_storage \
       "provider_config": {
         "account_id": "111122223333",
         "bucket_name": "acme-safety-retention",
-        "region": "us-east-2",
+        "region": "us-east-1",
         "type": "aws"
       },
       "setup_template_version": "2",
@@ -1185,7 +1185,7 @@ curl https://api.anthropic.com/v1/organizations/external_storage/$EXTERNAL_STORA
   "provider_config": {
     "account_id": "111122223333",
     "bucket_name": "acme-safety-retention",
-    "region": "us-east-2",
+    "region": "us-east-1",
     "type": "aws"
   },
   "setup_template_version": "2",
@@ -1566,7 +1566,7 @@ curl https://api.anthropic.com/v1/organizations/external_storage/$EXTERNAL_STORA
   "provider_config": {
     "account_id": "111122223333",
     "bucket_name": "acme-safety-retention",
-    "region": "us-east-2",
+    "region": "us-east-1",
     "type": "aws"
   },
   "setup_template_version": "2",
@@ -2201,7 +2201,7 @@ curl https://api.anthropic.com/v1/organizations/external_storage/$EXTERNAL_STORA
   "provider_config": {
     "account_id": "111122223333",
     "bucket_name": "acme-safety-retention",
-    "region": "us-east-2",
+    "region": "us-east-1",
     "type": "aws"
   },
   "setup_template_version": "2",

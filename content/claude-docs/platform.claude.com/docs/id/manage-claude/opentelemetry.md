@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 1f4fbc741d4133557b911b0580cfdb41be90c836d4657ff33ef6f30b2a4a463e
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 5078cc8195667e6199b39290089eb5550f4aa6fc96e3c34bf63d610a338e5965
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   topic:
     title: OpenTelemetry
     url: https://platform.claude.com/docs/en/manage-claude/opentelemetry
-  status: beta
+  status: stable
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -34,18 +34,14 @@ featureMetadata:
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
   supportedPlatforms:
-    Claude API: beta
-    Amazon Bedrock: beta
-    Amazon Bedrock (bedrock-runtime): beta
-    Claude Platform on AWS: beta
-    Claude Models on Google Cloud (Anthropic managed): beta
-    Claude Models on Google Cloud (Google managed): beta
-    Microsoft Foundry: beta
+    Claude API: stable
+    Amazon Bedrock: stable
+    Amazon Bedrock (bedrock-runtime): stable
+    Claude Platform on AWS: stable
+    Claude Models on Google Cloud (Anthropic managed): stable
+    Claude Models on Google Cloud (Google managed): stable
+    Microsoft Foundry: stable
 ---
-
-<Note>
-  Ekspor OpenTelemetry sedang dalam tahap beta. Fitur ini disediakan berdasarkan perjanjian Anda dengan Anthropic, termasuk bagian Beta Services dari [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms).
-</Note>
 
 <video aria-label="Menelusuri agen dengan OpenTelemetry di Claude Platform">
   <source src="https://media.platform.claude.com/docs/opentelemetry/tracing/overview-1080p.mp4" type="video/mp4" media="(min-width: 1280px)" />
@@ -287,7 +283,7 @@ Jangan mengandalkan span sebagai catatan lengkap penggunaan API Anda. Pengiriman
 
 ## Ketersediaan
 
-OpenTelemetry dalam versi beta di semua model.
+OpenTelemetry tersedia di semua model.
 
 ### Dukungan API
 
@@ -297,7 +293,7 @@ OpenTelemetry dalam versi beta di semua model.
 
 | Status | Platform cloud | Model |
 | ----- | ----- | ----- |
-| Beta | Semua platform yang didukung | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| Tersedia | Semua platform yang didukung | [Semua model](https://platform.claude.com/docs/id/models/overview) |
 
 #### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
 
@@ -305,4 +301,4 @@ OpenTelemetry dalam versi beta di semua model.
 
 | Status | Platform cloud | Model |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [Semua model](https://platform.claude.com/docs/id/models/overview) |

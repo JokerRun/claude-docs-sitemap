@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/message-threads
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: e3f93a34d4e0beefcbb79c4ca85895e6b32b45a8cc72a6e599cd3b305eb5f660
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 095a2038abbaa631b318b68f1dec2680ce1a62cbdfeafe16ed3a8312da649101
 ---
 
 ---
@@ -273,6 +273,10 @@ This example has two turns. The helper creates a thread on the first turn and co
     puts block.text if block.type == :text
   end
   ```
+
+  <CodeGroupItem language="Rust">
+    The Rust SDK doesn’t have a thread helper. [Send the `thread` field yourself](https://platform.claude.com/docs/en/build-with-claude/message-threads#send-the-thread-field-yourself) instead.
+  </CodeGroupItem>
 </CodeGroup>
 
 ## Send the `thread` field yourself
@@ -601,6 +605,29 @@ This example creates a thread on the first turn and continues it on the second. 
   second.content.each do |block|
     puts block.text if block.type == :text
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Turn 1: send the full conversation and create a thread
+  let greeting = BetaMessageParam::user("Hi! I have a question about an order.");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [greeting], 1024)
+      .cache_control(BetaCacheControl::ephemeral())
+      .system("You are a support agent for Acme. Keep replies short.")
+      .thread(BetaMessageThreadParam::create())
+      .add_beta(AnthropicBeta::MessageThreads2026_08_12);
+  let first = client.beta().messages().create(params).await?;
+
+  // Turn 2: send only the new message and the id of the turn 1 response.
+  // Leave out system and tools: the thread keeps them.
+  let question = BetaMessageParam::user("How long does standard shipping usually take?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .cache_control(BetaCacheControl::ephemeral())
+      .thread(BetaMessageThreadParam::continue_from(first.id))
+      .add_beta(AnthropicBeta::MessageThreads2026_08_12);
+  let second = client.beta().messages().create(params).await?;
+  println!("{}", second.text());
   ```
 </CodeGroup>
 

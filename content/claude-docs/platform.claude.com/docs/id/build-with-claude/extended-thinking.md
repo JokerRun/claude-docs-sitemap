@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/extended-thinking
-fetched_at: 2026-12-01T02:18:06.133953Z
-sha256: 8575eaa17a4e405ec1999a53ca3925da1be464c366da4edbf97cc02a1585410f
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 790cb5699a252d7929ada0b7789a2c32bcbe79b0092c14c0a576841fbeb64ff7
 ---
 
 ---
@@ -275,6 +275,25 @@ Berikut adalah contoh penggunaan pemikiran diperpanjang di Messages API:
       puts "\nResponse: #{block.text}"
     end
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question =
+      MessageParam::user("Are there an infinite number of prime numbers such that n mod 4 == 3?");
+  let params = MessageCreateParams::new(Model::ClaudeSonnet4_6, [question], 16_000)
+      .thinking(ThinkingConfigParam::enabled(10_000)); // budget_tokens
+  let response = client.messages().create(params).await?;
+
+  // Respons berisi blok thinking yang diringkas dan blok teks
+  for block in &response.content {
+      match block {
+          ContentBlock::Thinking(block) => println!("\nThinking summary: {}", block.thinking),
+          ContentBlock::Text(block) => println!("\nResponse: {}", block.text),
+          _ => {}
+      }
+  }
   ```
 </CodeGroup>
 

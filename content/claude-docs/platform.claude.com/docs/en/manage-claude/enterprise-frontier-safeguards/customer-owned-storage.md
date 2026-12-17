@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-owned-storage
-fetched_at: 2026-12-02T02:18:14.112616Z
-sha256: f1949a369c0ab133bcb3d3def148a6dd14642ec72acecd53f81811d9beaea5b8
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: b86bd1447c1b39010c0c886340cb194e9492bd5ea866fb9e457dd8ecb1e280e7
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Keep data in a bucket in your own cloud account.
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+  Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 <Where cloud="aws" label="Claude Platform on AWS">

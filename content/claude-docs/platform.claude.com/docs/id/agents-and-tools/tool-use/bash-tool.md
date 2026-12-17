@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/bash-tool
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 25e6f457fe877fe56208018e7ba254f9fed4b4339d8fd6673ce6ba7975b665a1
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: bff37de98a1c2e7aa900fdf6d41e28cbe7bb419a083ab2f1b4b05fca96fe4baa
 ---
 
 ---
@@ -211,6 +211,16 @@ Versi alat saat ini adalah `bash_20250124`. Untuk dukungan model, beta header, d
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("List all Python files in the current directory.");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .add_tool(ToolBash20250124::new());
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 
@@ -738,6 +748,89 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
       puts session.execute_command("cd /tmp && pwd")
       puts session.execute_command("pwd") # still /tmp: the session kept its state
       ```
+
+      ```rust Rust
+      use std::{io, process::Stdio};
+
+      use nix::{
+          sys::signal::{Signal, killpg},
+          unistd::Pid,
+      };
+      use tokio::{
+          io::{AsyncBufReadExt, AsyncWriteExt, BufReader},
+          process::{Child, ChildStdin, ChildStdout, Command},
+      };
+      use uuid::Uuid;
+
+      /// Proses bash yang tetap hidup di antara perintah sehingga state tetap tersimpan.
+      struct BashSession {
+          process: Child,
+          stdin: ChildStdin,
+          stdout: BufReader<ChildStdout>,
+      }
+
+      impl BashSession {
+          fn new() -> io::Result<Self> {
+              let mut process = Command::new("/bin/bash")
+                  .args(["-c", "exec /bin/bash 2>&1"]) // interleave errors with output, in order
+                  // Hapus kunci API dan token agar perintah Claude tidak mewarisinya
+                  .env_remove("ANTHROPIC_API_KEY")
+                  .env_remove("ANTHROPIC_AUTH_TOKEN")
+                  .env_remove("ANTHROPIC_IDENTITY_TOKEN")
+                  .process_group(0) // own process group: a timeout can kill every child
+                  .stdin(Stdio::piped())
+                  .stdout(Stdio::piped())
+                  .spawn()?;
+              let stdin = process.stdin.take().ok_or(io::ErrorKind::BrokenPipe)?;
+              let stdout = process.stdout.take().ok_or(io::ErrorKind::BrokenPipe)?;
+              Ok(Self {
+                  process,
+                  stdin,
+                  stdout: BufReader::new(stdout),
+              })
+          }
+
+          /// Menjalankan perintah dalam sesi dan mengembalikan output-nya.
+          async fn execute_command(&mut self, command: &str) -> io::Result<String> {
+              let sentinel = format!("__CLAUDE_BASH_DONE_{}__", Uuid::new_v4()); // unique for each call
+              let script = format!("{command}\necho {sentinel}\n");
+              self.stdin.write_all(script.as_bytes()).await?;
+
+              let mut output = String::new();
+              let mut lines = (&mut self.stdout).split(b'\n');
+              while let Some(line) = lines.next_segment().await? {
+                  let line = String::from_utf8_lossy(&line);
+                  if let Some((rest, _)) = line.split_once(&sentinel) {
+                      output.push_str(rest);
+                      break; // this command's output is complete
+                  }
+                  output.push_str(&line);
+                  output.push('\n');
+              }
+              Ok(output)
+          }
+
+          /// Mematikan shell beserta semua proses yang dimulainya, lalu memulai yang baru.
+          async fn restart(&mut self) -> io::Result<()> {
+              if let Some(pid) = self.process.id() {
+                  // Seluruh grup mungkin sudah keluar
+                  let _ = killpg(Pid::from_raw(pid.cast_signed()), Signal::SIGKILL);
+              }
+              self.process.wait().await?;
+              *self = Self::new()?;
+              Ok(())
+          }
+      }
+
+      #[tokio::main]
+      async fn main() -> io::Result<()> {
+          let mut bash_session = BashSession::new()?;
+          print!("{}", bash_session.execute_command("cd /tmp && pwd").await?);
+          // Masih /tmp: sesi mempertahankan state-nya
+          print!("{}", bash_session.execute_command("pwd").await?);
+          Ok(())
+      }
+      ```
     </CodeGroup>
 
     Sesi menggabungkan stderr dengan stdout, sehingga pesan kesalahan muncul di tempat terjadinya. Contoh ini tidak menyertakan hal yang juga dibutuhkan implementasi lengkap: timeout yang menghentikan shell dan setiap proses yang dimulainya ketika suatu perintah macet, lalu memulai ulang sesi. Praktik terbaik [Menggunakan timeout perintah](https://platform.claude.com/docs/id/agents-and-tools/tool-use/bash-tool#follow-implementation-best-practices) menunjukkan salah satu cara untuk menambahkannya.
@@ -776,7 +869,7 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
             result = await bashSession.executeCommand(block.input.command ?? "");
           }
 
-          // Satu tool_result untuk setiap blok tool_use, semuanya dikembalikan dalam pesan user berikutnya
+          // Satu tool_result untuk setiap blok tool_use, semuanya dikembalikan dalam pesan pengguna berikutnya
           toolResults.push({ type: "tool_result", tool_use_id: block.id, content: result });
         }
       }
@@ -881,9 +974,25 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
             bash_session.execute_command(block.input[:command])
           end
 
-        # Satu tool_result untuk setiap blok tool_use, semuanya dikembalikan dalam pesan user berikutnya
+        # Satu tool_result untuk setiap blok tool_use, semuanya dikembalikan dalam pesan pengguna berikutnya
         tool_results << {type: "tool_result", tool_use_id: block.id, content: result}
       end
+      ```
+
+      ```rust Rust
+      let mut tool_results = Vec::new();
+      for call in response.tool_uses().filter(|call| call.name == "bash") {
+          let result = if call.input["restart"] == true {
+              bash_session.restart().await?;
+              "Bash session restarted".to_string()
+          } else {
+              let command = call.input["command"].as_str().unwrap_or_default();
+              bash_session.execute_command(command).await?
+          };
+
+          // Satu tool_result untuk setiap blok tool_use, semuanya dikembalikan dalam pesan pengguna berikutnya
+          tool_results.push(call.result(result));
+      }
       ```
     </CodeGroup>
   </Step>
@@ -1240,6 +1349,27 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
 
       puts response.content
       ```
+
+      ```rust Rust
+      let client = anthropic::Client::from_env()?;
+
+      let call = ToolUseBlockParam::builder()
+          .id("toolu_01A09q90qw90lq917835lq9")
+          .name("bash")
+          .input(json!({ "command": "ls *.py" }))
+          .build();
+      let result = ContentBlockParam::tool_result(&call.id, "analysis.py\nprocess_data.py\n");
+      let messages = [
+          MessageParam::user("List all Python files in the current directory."),
+          MessageParam::assistant([call]),
+          MessageParam::user([result]),
+      ];
+
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
+          .add_tool(ToolBash20250124::new());
+      let response = client.messages().create(params).await?;
+      println!("{:#?}", response.content);
+      ```
     </CodeGroup>
 
     Ulangi siklus jalankan-dan-kembalikan selama `stop_reason` bernilai `tool_use`. Untuk loop lengkapnya, lihat [Menangani hasil dari alat klien](https://platform.claude.com/docs/id/agents-and-tools/tool-use/handle-tool-calls#handling-results-from-client-tools).
@@ -1486,6 +1616,35 @@ Claude menentukan perintah mana yang akan dijalankan. Aplikasi Anda memiliki seg
         [true, nil]
       end
       ```
+
+      ```rust Rust
+      const ALLOWED_COMMANDS: &[&str] = &[
+          "ls", "cat", "echo", "pwd", "grep", "find", "wc", "head", "tail",
+      ];
+      const SHELL_OPERATORS: &[&str] = &["&&", "||", "|", ";", "&", ">", "<", ">>"];
+
+      fn validate_command(command: &str) -> Result<(), String> {
+          // Pisahkan berdasarkan spasi: cukup untuk pemeriksaan tripwire
+          let mut tokens = command.split_whitespace();
+
+          // Hanya izinkan perintah dari allowlist eksplisit
+          let executable = tokens.next().ok_or("Empty command")?;
+          if !ALLOWED_COMMANDS.contains(&executable) {
+              return Err(format!("Command '{executable}' is not in the allowlist"));
+          }
+
+          // Tolak operator shell yang ditulis sebagai kata terpisah
+          for token in tokens {
+              // Token yang dikutip masih bisa menyelundupkan ekspansi
+              let bare = token.trim_start_matches(['"', '\'']);
+              if SHELL_OPERATORS.contains(&token) || bare.starts_with(['$', '`']) {
+                  return Err(format!("Shell operator '{token}' is not allowed"));
+              }
+          }
+
+          Ok(())
+      }
+      ```
     </CodeGroup>
 
     Pemeriksaan ini adalah penanda peringatan untuk kesalahan yang jelas, bukan batas penegakan. Pemeriksaan ini menolak perangkaian berspasi (`&&`), pipe, dan pengalihan yang digunakan oleh contoh lain di halaman ini. Pemeriksaan ini tidak menangkap operator yang menempel pada sebuah kata, seperti `cat data.txt|grep x`, karena tokenizer menyimpan `data.txt|grep` di dalam satu token. Tentukan perintah dan operator mana yang diizinkan aplikasi Anda. Kontrol yang sebenarnya adalah isolasi: jalankan seluruh sesi di dalam container atau mesin virtual (lihat [Keamanan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/bash-tool#security)).
@@ -1706,6 +1865,28 @@ Ketika suatu perintah gagal atau sesi rusak, beri tahu Claude apa yang terjadi. 
         "Error: command did not finish within #{timeout} seconds"
       end
       ```
+
+      ```rust Rust
+      use std::{io, time::Duration};
+
+      /// Menjalankan perintah dalam sesi, dan mengganti sesi jika perintah macet.
+      async fn execute_with_timeout(
+          session: &mut BashSession,
+          command: &str,
+          timeout: Duration,
+      ) -> io::Result<String> {
+          if let Ok(output) = tokio::time::timeout(timeout, session.execute_command(command)).await {
+              return output;
+          }
+
+          // Menghentikan shell dan setiap proses yang dimulai oleh perintah, lalu memulai shell baru
+          session.restart().await?;
+          Ok(format!(
+              "Error: command did not finish within {} seconds",
+              timeout.as_secs()
+          ))
+      }
+      ```
     </CodeGroup>
 
     Penghentian ini menghentikan perintah yang macet dan semua yang dimulainya. Kembalikan pesan sebagai `tool_result` kesalahan (lihat [Menangani kesalahan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/bash-tool#handle-errors)), yang menandai pemanggilan alat sebagai gagal.
@@ -1777,6 +1958,15 @@ Ketika suatu perintah gagal atau sesi rusak, beri tahu Claude apa yang terjadi. 
         "echo 'Hello' > test.txt",
         "cat test.txt" # The session is still in /tmp
       ]
+      ```
+
+      ```rust Rust
+      // Perintah yang dijalankan dalam sesi yang sama mempertahankan state
+      let commands = [
+          "cd /tmp",
+          "echo 'Hello' > test.txt",
+          "cat test.txt", // The session is still in /tmp
+      ];
       ```
     </CodeGroup>
   </Accordion>
@@ -1860,6 +2050,19 @@ Ketika suatu perintah gagal atau sesi rusak, beri tahu Claude apa yang terjadi. 
         truncated = lines.first(max_lines).join("\n")
         "#{truncated}\n\n... Output truncated (#{lines.length} total lines) ..."
       end
+      ```
+
+      ```rust Rust
+      fn truncate_output(output: &str, max_lines: usize) -> String {
+          let lines: Vec<_> = output.lines().collect();
+          let total = lines.len();
+          if total > max_lines {
+              let truncated = lines[..max_lines].join("\n");
+              format!("{truncated}\n\n... Output truncated ({total} total lines) ...")
+          } else {
+              output.to_string()
+          }
+      }
       ```
     </CodeGroup>
   </Accordion>
@@ -1948,6 +2151,17 @@ Ketika suatu perintah gagal atau sesi rusak, beri tahu Claude apa yang terjadi. 
         AUDIT.info("output=#{output[0, 200].inspect}") # first 200 characters
         output
       end
+      ```
+
+      ```rust Rust
+      /// Menjalankan perintah dalam sesi dan menyimpan catatan audit perintah tersebut.
+      async fn execute_and_log(session: &mut BashSession, command: &str) -> std::io::Result<String> {
+          eprintln!("command={command:?}");
+          let output = session.execute_command(command).await?;
+          let start = format!("{output:.200}"); // first 200 characters
+          eprintln!("output={start:?}");
+          Ok(output)
+      }
       ```
     </CodeGroup>
 

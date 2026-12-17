@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/get-started
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 1060ff165a363bb6b774eb00a72506b2b8d1b9687e138492968581ef9de9a972
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 0fb537ece2ca73715f6d50fdab5892c00ece9ce1e2a38f9be94e08980077035b
 ---
 
 ---
@@ -11,7 +11,7 @@ url: https://platform.claude.com/docs/id/get-started
 description: Lakukan panggilan pertama Anda ke Claude API dari terminal atau kode Anda sendiri.
 ---
 
-Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claude dan mendapatkan jawabannya. Anda membuat akun Claude Console dan masuk dengan CLI `ant` atau membuat kunci API. Kemudian, Anda membuat satu permintaan dengan cURL, CLI `ant`, atau program singkat dalam Python, TypeScript, C#, Go, Java, PHP, atau Ruby.
+Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claude dan mendapatkan jawabannya. Anda membuat akun Claude Console dan masuk dengan CLI `ant` atau membuat kunci API. Kemudian, Anda membuat satu permintaan dengan cURL, CLI `ant`, atau program singkat yang menggunakan Anthropic SDK.
 
 ## Sebelum Anda memulai
 
@@ -44,7 +44,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
         Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
         ```bash
-        VERSION=2.20.0
+        VERSION=2.21.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -197,7 +197,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
             Untuk lingkungan Linux, unduh biner rilis secara langsung.
 
             ```bash
-            VERSION=2.20.0
+            VERSION=2.21.0
             OS=$(uname -s | tr '[:upper:]' '[:lower:]')
             case $(uname -m) in
               x86_64) ARCH=amd64 ;;
@@ -524,7 +524,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
             }
 
             dependencies {
-                implementation("com.anthropic:anthropic-java:3.22.0")
+                implementation("com.anthropic:anthropic-java:3.24.0")
             }
 
             application {
@@ -550,7 +550,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
                 <dependency>
                   <groupId>com.anthropic</groupId>
                   <artifactId>anthropic-java</artifactId>
-                  <version>3.22.0</version>
+                  <version>3.24.0</version>
                 </dependency>
               </dependencies>
             </project>
@@ -708,6 +708,61 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
       <Step title="Jalankan kode Anda" stepNumber={7}>
         ```bash
         bundle exec ruby quickstart.rb
+        ```
+
+        ```text Output wrap
+        Here are some effective search strategies to find the latest developments in renewable energy:
+
+        ## General Search Terms
+        - "Renewable energy news 2025"
+        - ...
+        ```
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="Rust">
+    <Steps>
+      <Step title="Buat proyek dan instal SDK" stepNumber={5}>
+        ```bash
+        cargo new claude-quickstart && cd claude-quickstart
+        cargo add anthropic
+        cargo add tokio --features macros,rt-multi-thread
+        ```
+      </Step>
+
+      <Step title="Buat kode Anda" stepNumber={6}>
+        Ganti isi `src/main.rs`:
+
+        ```rust Rust
+        use anthropic::{
+            Client,
+            types::messages::{MessageCreateParams, MessageParam, Model},
+        };
+
+        #[tokio::main]
+        async fn main() -> anthropic::Result<()> {
+            let client = Client::from_env()?;
+
+            let question = MessageParam::user(
+                "What should I search for to find the latest developments in renewable energy?",
+            );
+            let params = MessageCreateParams::new(
+                Model::ClaudeOpus5_5,
+                [question],
+                1000, // max_tokens
+            );
+            let message = client.messages().create(params).await?;
+
+            println!("{}", message.text());
+            Ok(())
+        }
+        ```
+      </Step>
+
+      <Step title="Jalankan kode Anda" stepNumber={7}>
+        ```bash
+        cargo run
         ```
 
         ```text Output wrap

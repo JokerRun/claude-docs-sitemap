@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 081dca48ec9095ffddf102818c9daa96fc1a53d6c7393a8d034f59ca7912d2b6
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: bfd7fcfa44154eb3e70ce53246423e1356b01a1a97c02c6b7f3398a7946c901b
 ---
 
 ---
@@ -60,7 +60,7 @@ Mengulangi langkah 2 dan 3 dapat menimpa kunci Anda dan mempublikasikan kunci la
      </Tab>
    </Tabs>
 
-5. **Ubah [file pengaturan](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#where-settings-go).** Cantumkan hostname penerima di [`mcp.allowed_hostnames`](https://platform.claude.com/docs/id/managed-agents/self-hosted/differences#mcp-servers-need-an-allowlist-entry), dan tambahkan bagian ini:
+5. **Ubah [file pengaturan](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#where-settings-go).** Cantumkan hostname penerima di [`mcp.allowed_hostnames`](https://platform.claude.com/docs/id/managed-agents/self-hosted/mcp-servers#allow-an-mcp-server), dan tambahkan bagian ini:
 
    ```yaml
    agent_identity:
@@ -84,11 +84,11 @@ Untuk mengganti kunci di kemudian hari, patuhi aturan-aturan berikut:
 * **Perubahan terencana:** Publikasikan kunci baru, dan tunggu hingga setiap penerima memilikinya sebelum server Anda menandatangani dengannya. Biarkan kunci lama tetap dipublikasikan hingga token-tokennya kedaluwarsa (lihat [`published_key_files`](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#agent-identity)).
 * **Kebocoran:** Segera publikasikan set kunci yang hanya berisi kunci baru, kosongkan cache host web Anda, dan [mulai ulang setiap server](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file) dengan kunci baru tersebut. Jauhkan kunci yang bocor dari `published_key_files`, dan periksa bahwa setiap server mencatat ID kunci baru sebagai `signing_key_id`.
 * **Penerima setelah kebocoran:** Penerima tetap menerima kunci yang bocor hingga mendapatkan set yang baru, jadi minta setiap pemiliknya mengambil atau menempelkan set tersebut sekarang. Minta pemilik memastikan bahwa setiap instance telah membuang kunci yang bocor, lalu mencabut setiap sesi atau kredensial yang diterbitkan untuk token Anda.
-* **Kembali ke rilis lama setelah perubahan atau kebocoran:** Saat Anda [kembali ke rilis lama](https://platform.claude.com/docs/id/managed-agents/self-hosted/upgrade#roll-back), rilis lama dimulai dari file values atau direktori Compose lamanya. Jika file atau direktori tersebut memuat atau menyebutkan kunci yang lebih lama, terlebih dahulu ganti dengan kunci yang sedang digunakan beserta file-filenya. Dalam hal tersebut, sesuaikan juga `published_key_files` dengan pengaturan yang sedang digunakan, karena daftar lama dapat mengembalikan kunci yang bocor ke set kunci Anda.
+* **Rollback setelah perubahan atau kebocoran:** Saat Anda [melakukan rollback upgrade](https://platform.claude.com/docs/id/managed-agents/self-hosted/roll-back), rilis lama dimulai dari file values atau direktori Compose lamanya. Jika file atau direktori tersebut memuat atau menyebutkan kunci yang lebih lama, terlebih dahulu ganti dengan kunci yang sedang digunakan beserta file-filenya. Dalam hal tersebut, sesuaikan juga `published_key_files` dengan pengaturan yang sedang digunakan, karena daftar lama dapat mengembalikan kunci yang bocor ke set kunci Anda.
 
 Dengan [workload authorization grant](https://platform.claude.com/docs/id/managed-agents/self-hosted/workload-authorization-grants), setiap server otorisasi dihitung sebagai penerima dalam perubahan kunci terencana atau kebocoran. Demikian pula registrasi klien untuk setiap [pengaturan `client_id`](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#workload-authorization-grant-settings). Kirimkan kepada administrator setiap server otorisasi setiap set kunci yang Anda publikasikan. Untuk kebocoran, lihat [Jika kunci penandatanganan bocor](https://platform.claude.com/docs/id/managed-agents/self-hosted/workload-authorization-grants#if-the-signing-key-leaks).
 
-Agar kunci privat tidak disimpan dalam file, gunakan `key_secret` ([secret manager](https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity#secret-manager) Anda) atau `kms_key` (AWS KMS atau Google Cloud KMS). [Referensi konfigurasi](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#agent-identity) menjelaskan kedua pengaturan tersebut.
+Agar kunci privat tidak disimpan dalam file, gunakan `key_secret` ([pengelola rahasia](https://platform.claude.com/docs/id/managed-agents/self-hosted/agent-identity#secret-manager) Anda) atau `kms_key` (AWS KMS atau Google Cloud KMS). [Referensi konfigurasi](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#agent-identity) menjelaskan kedua pengaturan tersebut.
 
 ### Kirim token ke server MCP
 
@@ -324,6 +324,8 @@ Upgrade chart server dalam langkah-langkah ini juga menambahkan network policy a
 
 * **Port 9464, port metrik:** Policy ini menutupnya. Jika Prometheus melakukan scraping pada port tersebut, atur `server.telemetry.prometheus.scraper.namespace` di `cma-server-values.yaml` ke namespace tempat Prometheus berjalan.
 * **Port 8400, port API:** Policy ini mengizinkan semua sumber. Jika policy Anda sendiri membatasi siapa yang dapat menjangkau port 8400, batasan tersebut berhenti berfungsi. Network policy bersifat akumulatif, sehingga koneksi dapat lolos jika salah satu policy mengizinkannya.
+
+Jika alat seperti Argo CD mengelola deployment Anda, nonaktifkan sinkronisasi otomatisnya, atau alat tersebut dapat membatalkan perubahan Anda dan memulai ulang apa yang Anda hentikan. Biarkan tetap nonaktif hingga semuanya berjalan kembali dan sumber alat tersebut sesuai dengan apa yang Anda deploy.
 
 <Steps>
   <Step title="Build dan push image gateway">

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-sessions
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 7b9bddb50d783e772b02ac86f0cd7bacbc764c68b2697aeb022f9494bd382606
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 044098d1f4d823aa09951d2946e6aa5c19e7dc7dc7b819254c373ee3d39cd9ff
 ---
 
 ---
@@ -53,7 +53,7 @@ Cakupan bersifat stabil untuk sesi Cowork (lokal dan jarak jauh), sesi Claude Co
 Perekaman sesi lokal terkait dengan diaktifkannya Compliance API untuk organisasi Anda dan berlaku selama pengguna masuk dengan akun Claude Enterprise mereka. Endpoint sesi tidak mengembalikan hal-hal berikut:
 
 * Sesi Claude Code yang diautentikasi dengan kunci API pengembang Claude Console, atau dijalankan melalui platform cloud pihak ketiga seperti Amazon Bedrock, Claude Models on Google Cloud (Google managed), atau Microsoft Foundry.
-* [Sesi cloud Claude Code](https://code.claude.com/docs/id/claude-code-on-the-web) (termasuk [tugas terjadwal cloud Claude Code](https://code.claude.com/docs/id/routines)), yang berjalan di infrastruktur cloud alih-alih di mesin pengguna. Sesi cloud ini bukan sesi jarak jauh, meskipun keduanya berjalan di cloud, kecuali jika sesi tersebut termasuk dalam proyek di [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience). Endpoint sesi jarak jauh hanya mengembalikan sesi dari Cowork, Claude Tag, dan pengalaman Projects baru.
+* [Sesi cloud Claude Code](https://code.claude.com/docs/id/claude-code-on-the-web) (termasuk [tugas terjadwal cloud Claude Code](https://code.claude.com/docs/id/routines)), yang berjalan di infrastruktur cloud alih-alih di mesin pengguna. Sesi cloud ini bukan sesi jarak jauh, meskipun keduanya berjalan di cloud, kecuali jika sesi tersebut termasuk dalam proyek di [pengalaman Projects baru](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#the-new-projects-experience). Endpoint sesi jarak jauh hanya mengembalikan sesi dari Cowork, Claude Tag, [Claude Duet](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#claude-duet-sessions), dan pengalaman Projects baru.
 * Sesi lokal dari produk selain Cowork dan Claude Code di organisasi yang mengaktifkan [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness). Di organisasi tersebut, endpoint sesi lokal hanya mengembalikan sesi Cowork dan Claude Code, dan konten sesi yang direkam disimpan selama 30 hari.
 * Sesi lokal yang dikenai [“zero data retention” (retensi data nol), atau ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope). Sesi ini dikecualikan dari hasil daftar, dan endpoint pengambilan serta messages mengembalikan 404 untuk sesi tersebut.
 
@@ -116,7 +116,10 @@ curl --fail-with-body -sS -G \
       },
       "product_surface": "cowork",
       "created_at": "2026-07-09T14:02:11Z",
-      "updated_at": "2026-07-09T14:02:38Z"
+      "updated_at": "2026-07-09T14:02:38Z",
+      "tags": {
+        "cost_code": "CC-4410"
+      }
     },
     {
       "type": "compliance_local_session",
@@ -129,7 +132,8 @@ curl --fail-with-body -sS -G \
       },
       "product_surface": "claude_code",
       "created_at": "2026-07-08T09:15:43Z",
-      "updated_at": "2026-07-08T09:52:10Z"
+      "updated_at": "2026-07-08T09:52:10Z",
+      "tags": {}
     }
   ],
   "next_page": "page_AAEfQx7mPdLkq9Rt2VwHbZk"
@@ -173,6 +177,20 @@ Nilai ini berasal dari aktivitas terbaru sesi, sehingga dapat berubah seiring wa
   **Bangun handler yang kompatibel ke depan.** Teruskan nilai `product_surface` yang tidak dikenali, dan abaikan field yang tidak diharapkan oleh handler Anda, agar integrasi Anda tetap berfungsi saat permukaan produk baru dirilis.
 </Note>
 
+### Tag pada sesi lokal
+
+Pengguna dapat menetapkan tag, seperti kode biaya, pada sesi Claude Code atau Cowork lokal yang tidak berada dalam proyek claude.ai. Tag tersedia dalam tahap beta untuk [organisasi Claude Enterprise yang memenuhi syarat](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags).
+
+Ketiga endpoint sesi lokal mengembalikan tag sesi dalam objek `tags`. Objek ini memiliki format yang sama dengan [objek `tags` pada chat](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#tags-on-a-chat). Jika API tidak dapat membaca tag dari satu sesi, seluruh permintaan mengembalikan error 503. Coba ulang permintaan dengan backoff, seperti yang dijelaskan di [Sesi lokal untuk sementara tidak tersedia](https://platform.claude.com/docs/id/manage-claude/compliance-errors#local-sessions-temporarily-unavailable).
+
+`tags` memuat tag yang dikirim bersama panggilan Claude API terbaru yang dipertahankan dalam sesi, sehingga perubahan tag baru muncul setelah panggilan berikutnya dalam sesi tersebut. `tags` bernilai `{}` dalam kasus seperti berikut:
+
+* Panggilan terbaru tidak memiliki tag atau dilakukan dalam proyek claude.ai.
+* Organisasi sesi tidak memenuhi syarat untuk tag.
+* Organisasi sesi menggunakan [“customer-managed encryption key” (kunci enkripsi yang dikelola pelanggan)](https://platform.claude.com/docs/id/manage-claude/cmek).
+
+[Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) tidak mencatat perubahan tag pada sesi lokal. Agar tag tetap mutakhir, lakukan polling dengan jendela `updated_at.gte` yang saling tumpang tindih, seperti yang dijelaskan di [Sesi di mesin pengguna (sesi lokal)](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-local-sessions).
+
 ### Mengambil transkrip sesi lokal
 
 Endpoint messages mengembalikan transkrip sesi, yang direkonstruksi dari panggilan Claude API yang direkam: prompt pengguna, teks asisten, panggilan alat, dan bagian teks dari hasil alat, semuanya dikembalikan sebagaimana dikirim kecuali pemotongan ukuran. Tidak ada yang menyamarkan URL, kredensial, atau data pribadi dalam konten tersebut, jadi perlakukan transkrip sebagai data sensitif. Transkrip menghilangkan atau mengganti hal-hal berikut:
@@ -206,7 +224,10 @@ curl --fail-with-body -sS \
     },
     "product_surface": "cowork",
     "created_at": "2026-07-09T14:02:11Z",
-    "updated_at": "2026-07-09T14:02:38Z"
+    "updated_at": "2026-07-09T14:02:38Z",
+    "tags": {
+      "cost_code": "CC-4410"
+    }
   },
   "data": [
     {
@@ -362,7 +383,8 @@ curl --fail-with-body -sS -G \
       "updated_at": "2026-07-01T18:00:41Z",
       "product_surface": "cowork_remote",
       "claude_project_id": "claude_proj_01KGp4eZNug9ri4kE35RSppq",
-      "scheduled_task_id": null
+      "scheduled_task_id": null,
+      "tags": {}
     },
     {
       "id": "cse_01TkNpRsUvWxYzAbCdEfGhJ4",
@@ -378,7 +400,10 @@ curl --fail-with-body -sS -G \
       "updated_at": "2026-06-28T09:47:10Z",
       "product_surface": "cowork_remote",
       "claude_project_id": null,
-      "scheduled_task_id": "trig_01HnRsTuVwXyZaBcDeFgHjK7"
+      "scheduled_task_id": "trig_01HnRsTuVwXyZaBcDeFgHjK7",
+      "tags": {
+        "cost_code": "CC-4410"
+      }
     }
   ],
   "next_page": "page_AAEfMk93cXpYdGxrZXk"
@@ -404,6 +429,26 @@ Untuk mengambil chat dalam pengalaman Claude terpadu, termasuk bagian yang berja
 <Note>
   **Bangun handler yang kompatibel ke depan.** Teruskan nilai `status` dan `product_surface` yang tidak dikenali, dan abaikan field yang tidak diharapkan oleh handler Anda, sehingga integrasi Anda tetap berfungsi saat status dan permukaan produk baru dirilis.
 </Note>
+
+### Tag pada sesi jarak jauh
+
+Pengguna dapat menetapkan tag, seperti kode biaya, pada sesi yang mereka miliki dan yang tidak berada dalam proyek. Tag tersedia dalam tahap beta untuk [organisasi Claude Enterprise yang memenuhi syarat](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags).
+
+Kedua endpoint sesi jarak jauh mengembalikan tag sesi dalam objek `tags`. Objek ini memiliki format yang sama dengan [objek `tags` pada chat](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#tags-on-a-chat). Jika API tidak dapat membaca tag dari satu sesi, seluruh permintaan mengembalikan error 503. Coba ulang permintaan dengan backoff, seperti yang dijelaskan di [500 Internal Server Error](https://platform.claude.com/docs/id/manage-claude/compliance-errors#500-internal-server-error).
+
+Sesi tanpa tag memiliki `{}`. Sesi juga dapat memiliki `{}` dalam kasus seperti berikut:
+
+* Sesi berada dalam proyek.
+* Sesi disimpan dengan [kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek).
+* Organisasi sesi tidak memenuhi syarat untuk tag.
+
+Untuk mendapatkan tag terkini dari satu sesi, baca `session.tags` dalam [respons transkrip](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-a-remote-session-transcript)-nya. Dalam respons tersebut, `claude_project_id` selalu bernilai `null`. Jika `tags` bernilai `{}`, gunakan endpoint list untuk melihat apakah sesi tersebut berada dalam proyek.
+
+Polling berdasarkan `updated_at` dapat melewatkan perubahan tag. Untuk mengikuti perubahan tag, baca aktivitas `ccr_session_tags_updated` di [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed). Aktivitas ini memiliki batasan berikut:
+
+* Aktivitas mencantumkan ID kunci tag yang berubah, tidak pernah teks kunci tag atau nilainya. Untuk membaca teks kunci tag, lihat [Tag pada chat](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#tags-on-a-chat).
+* Memindahkan sesi ke dalam atau ke luar proyek tidak mencatat aktivitas tersebut.
+* Ketika chat berlanjut dalam sebuah sesi, perubahan tag pada sesi tersebut mencatat `claude_chat_tags_updated` sebagai gantinya.
 
 ### Mencantumkan sesi proyek
 
@@ -443,7 +488,8 @@ curl --fail-with-body -sS -G \
       "updated_at": "2026-12-01T16:42:57Z",
       "product_surface": "claude_projects",
       "claude_project_id": "chan_01Hq7ZkXw3Tn5vB8mRc2LdPy",
-      "scheduled_task_id": null
+      "scheduled_task_id": null,
+      "tags": {}
     }
   ],
   "next_page": null
@@ -511,7 +557,8 @@ curl --fail-with-body -sS \
     "updated_at": "2026-07-01T18:00:41Z",
     "product_surface": "cowork_remote",
     "claude_project_id": null,
-    "scheduled_task_id": null
+    "scheduled_task_id": null,
+    "tags": {}
   },
   "data": [
     {
@@ -590,6 +637,17 @@ Dalam sesi jarak jauh mana pun, server Anthropic dapat menambahkan teks untuk Cl
 Transkrip dapat menghilangkan sebagian atau seluruh teks di antara tag yang ditambahkan Anthropic, dan tidak ada field yang menandai penghilangan tersebut. Tag-nya tetap ada, sehingga transkrip dapat menampilkan pasangan kosong, seperti `<system-note></system-note>`.
 
 Seseorang juga dapat mengetikkan tag ini ke dalam pesan, sehingga tag saja tidak membuktikan siapa yang menulis teks tersebut. Pasangan kosong juga tidak membuktikan bahwa teks telah dihilangkan. Saat Anda memindai atau meninjau transkrip, sertakan teks di antara tag tersebut.
+
+## Sesi Claude Duet
+
+[Endpoint sesi jarak jauh](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-remote-sessions) mengembalikan sesi Claude Duet, dalam tahap beta, dengan `product_surface` diatur ke `claude_duet`. Transkripnya menghilangkan sebagian konten, termasuk hal-hal berikut:
+
+* Sisi Claude dalam panggilan suara
+* Memori, alat internal, serta input dan hasil dari banyak alat lainnya
+* Banner informasi saluran bantuan dan pemilu
+* Giliran Claude sebelumnya dalam sesi yang dipindahkan dari produk lain
+
+Sesi Claude Duet dapat memperoleh pesan baru tanpa `updated_at`-nya berubah, jadi ambil ulang transkripnya secara berkala.
 
 ## Retensi dan penghapusan
 

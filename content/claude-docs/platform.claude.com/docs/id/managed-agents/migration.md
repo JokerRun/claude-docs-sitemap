@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/migration
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 8534818aa32e7f5949e71ef5e1cbd5b963d5ade0cbc132ced5a1e1f8480b9e6d
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: 33c96ddca9c4912ff6ceb39c2cc9513fe7258cedbde78890f44ecdca39225389
 ---
 
 ---
@@ -46,9 +46,11 @@ featureMetadata:
 
 Claude Managed Agents menggantikan loop agen yang Anda tulis sendiri dengan infrastruktur terkelola. Halaman ini membahas apa yang berubah ketika Anda bermigrasi dari loop kustom yang dibangun di atas [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) atau dari [Claude Agent SDK](https://code.claude.com/docs/id/agent-sdk/overview).
 
+Di Amazon Bedrock, sebagian halaman ini tidak berlaku sebagaimana tertulis, jadi baca [Claude Managed Agents untuk Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock#what-differs-from-the-other-guides) terlebih dahulu.
+
 ## Dari loop agen Messages API
 
-Jika Anda membangun agen dengan memanggil `client.messages.create()` (csharp: `client.Messages.Create()`; go: `client.Messages.New()`; java: `client.messages().create()`; php: `$client->messages->create()`; cli: `ant messages create`; curl: `POST /v1/messages`) dalam sebuah loop, menjalankan pemanggilan alat sendiri, dan menambahkan hasilnya ke riwayat percakapan, Claude Managed Agents menggantikan sebagian besar kode loop tersebut.
+Jika Anda membangun agen dengan memanggil `client.messages.create()` (csharp: `client.Messages.Create()`; go: `client.Messages.New()`; java, rust: `client.messages().create()`; php: `$client->messages->create()`; cli: `ant messages create`; curl: `POST /v1/messages`) dalam sebuah loop, menjalankan pemanggilan alat sendiri, dan menambahkan hasilnya ke riwayat percakapan, Claude Managed Agents menggantikan sebagian besar kode loop tersebut.
 
 ### Apa yang tidak perlu Anda kelola lagi
 
@@ -278,6 +280,25 @@ Jika Anda membangun agen dengan memanggil `client.messages.create()` (csharp: `c
       }
     end
   end
+  ```
+
+  ```rust Rust
+  let mut params =
+      MessageCreateParams::new(Model::ClaudeOpus5_5, [MessageParam::user(task)], 1024)
+          .tools(tools);
+  loop {
+      let response = client.messages().create(&params).await?;
+      if response.stop_reason != Some(StopReason::ToolUse) {
+          break;
+      }
+      let results: Vec<_> = response
+          .tool_uses()
+          .map(|call| call.result(execute_tool(&call.name, &call.input)))
+          .collect();
+      params = params
+          .add_message(response)
+          .add_message(MessageParam::user(results));
+  }
   ```
 </CodeGroup>
 
@@ -535,6 +556,34 @@ Jika Anda membangun agen dengan memanggil `client.messages.create()` (csharp: `c
     break if it.type == :"session.status_idle"
   end
   ```
+
+  ```rust Rust
+  let params = AgentCreateParams::builder()
+      .name("Task Runner")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+
+  let params = SessionCreateParams::builder()
+      .agent(BetaManagedAgentsAgentParams::new(&agent.id).version(agent.version))
+      .environment_id(&environment.id)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+
+  let events = client.beta().sessions().events();
+  let mut stream = events.stream(&session.id).await?;
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([BetaManagedAgentsEventParams::user_message(task)])
+      .build();
+  events.send(params).await?;
+  while let Some(event) = stream.try_next().await? {
+      if let Event::SessionStatusIdle(_) = event {
+          break;
+      }
+  }
+  ```
 </CodeGroup>
 
 ### Apa yang Anda kendalikan
@@ -552,8 +601,8 @@ Jika Anda membangun dengan [Claude Agent SDK](https://code.claude.com/docs/id/ag
 
 | Agent SDK | Managed Agents |
 | ----- | ----- |
-| `ClaudeAgentOptions(...)` (typescript: `options`) dibuat untuk setiap eksekusi | `client.beta.agents.create(...)` (csharp: `client.Beta.Agents.Create(...)`; go: `client.Beta.Agents.New(...)`; java: `client.beta().agents().create(...)`; php: `$client->beta->agents->create(...)`; cli: `ant beta:agents create`; curl: `POST /v1/agents`) sekali saja. Server menyimpan dan memberi versi pada agen. Lihat [Definisikan agen Anda](https://platform.claude.com/docs/id/managed-agents/agent-setup). |
-| `async with ClaudeSDKClient(...)` atau `query(...)` | `client.beta.sessions.create(...)` (csharp: `client.Beta.Sessions.Create(...)`; go: `client.Beta.Sessions.New(...)`; java: `client.beta().sessions().create(...)`; php: `$client->beta->sessions->create(...)`; cli: `ant beta:sessions create`; curl: `POST /v1/sessions`) lalu kirim dan terima [event](https://platform.claude.com/docs/id/managed-agents/events-and-streaming). |
+| `ClaudeAgentOptions(...)` (typescript: `options`) dibuat untuk setiap eksekusi | `client.beta.agents.create(...)` (csharp: `client.Beta.Agents.Create(...)`; go: `client.Beta.Agents.New(...)`; java, rust: `client.beta().agents().create(...)`; php: `$client->beta->agents->create(...)`; cli: `ant beta:agents create`; curl: `POST /v1/agents`) sekali saja. Server menyimpan dan memberi versi pada agen. Lihat [Definisikan agen Anda](https://platform.claude.com/docs/id/managed-agents/agent-setup). |
+| `async with ClaudeSDKClient(...)` atau `query(...)` | `client.beta.sessions.create(...)` (csharp: `client.Beta.Sessions.Create(...)`; go: `client.Beta.Sessions.New(...)`; java, rust: `client.beta().sessions().create(...)`; php: `$client->beta->sessions->create(...)`; cli: `ant beta:sessions create`; curl: `POST /v1/sessions`) lalu kirim dan terima [event](https://platform.claude.com/docs/id/managed-agents/events-and-streaming). |
 | Fungsi yang didefinisikan dengan `@tool` (typescript: `tool()`), yang dijalankan secara otomatis oleh SDK | Deklarasikan sebagai `{"type": "custom", ...}` pada agen; klien Anda menangani event `agent.custom_tool_use` dan membalas dengan `user.custom_tool_result`. Lihat [Alat](https://platform.claude.com/docs/id/managed-agents/tools). |
 | Alat bawaan berjalan di proses Anda terhadap sistem file Anda | `{"type": "agent_toolset_20260401"}` menjalankan alat yang sama di dalam sandbox sesi terhadap `/workspace`. |
 | `cwd`, `add_dirs` (typescript: `additionalDirectories`) menunjuk ke path lokal | Unggah atau mount [file](https://platform.claude.com/docs/id/managed-agents/files) sebagai sumber daya sesi. |
@@ -1253,6 +1302,97 @@ Jika Anda membangun dengan [Claude Agent SDK](https://code.claude.com/docs/id/ag
     end
   end
   ```
+
+  ```rust Rust
+  use anthropic::types::beta::{
+      agents::{
+          AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
+          BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
+      },
+      environments::{BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams},
+      sessions::{
+          BetaManagedAgentsAgentParams, SessionCreateParams,
+          events::{
+              BetaManagedAgentsAgentMessageContentBlock as Block, BetaManagedAgentsEventParams,
+              BetaManagedAgentsSessionStatusIdleEventStopReason as StopReason,
+              BetaManagedAgentsStreamSessionEvents as Event, EventSendParams,
+          },
+      },
+  };
+  use serde_json::json;
+
+  let client = anthropic::Client::from_env()?;
+
+  let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
+      "type": "object",
+      "properties": { "city": { "type": "string" } },
+      "required": ["city"],
+  }))?;
+  let tool = BetaManagedAgentsCustomToolParams::builder()
+      .name("get_weather")
+      .description("Get the current weather for a city.")
+      .input_schema(schema)
+      .build();
+  let params = AgentCreateParams::builder()
+      .name("weather-agent")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .system("You are a concise weather assistant.")
+      .add_tool(tool)
+      .build();
+  let agent = client.beta().agents().create(params).await?;
+
+  let networking = BetaLimitedNetworkParams::new().allow_package_managers(true);
+  let params = EnvironmentCreateParams::new("weather-env")
+      .config(BetaCloudConfigParams::new().networking(networking));
+  let environment = client.beta().environments().create(params).await?;
+
+  let params = SessionCreateParams::builder()
+      .agent(BetaManagedAgentsAgentParams::new(&agent.id).version(agent.version))
+      .environment_id(&environment.id)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
+
+  fn get_weather(city: &str) -> String {
+      format!("{city}: 18°C, clear")
+  }
+
+  let events = client.beta().sessions().events();
+  let mut stream = events.stream(&session.id).await?;
+  let message = BetaManagedAgentsEventParams::user_message("What's the weather in Tokyo?");
+  let params = EventSendParams::builder()
+      .session_id(&session.id)
+      .events([message])
+      .build();
+  events.send(params).await?;
+
+  while let Some(event) = stream.try_next().await? {
+      match event {
+          Event::AgentMessage(event) => {
+              for block in event.content {
+                  if let Block::Text(block) = block {
+                      print!("{}", block.text);
+                  }
+              }
+              println!();
+          }
+          Event::AgentCustomToolUse(call) => {
+              let output = get_weather(call.input["city"].as_str().unwrap_or_default());
+              let result = BetaManagedAgentsEventParams::user_custom_tool_result(call.id, output);
+              let params = EventSendParams::builder()
+                  .session_id(&session.id)
+                  .events([result])
+                  .build();
+              events.send(params).await?;
+          }
+          Event::SessionStatusIdle(idle) => {
+              if let StopReason::EndTurn(_) = idle.stop_reason {
+                  break;
+              }
+          }
+          _ => {}
+      }
+  }
+  ```
 </CodeGroup>
 
 Anda membuat agen dan environment sekali dan menggunakannya kembali di berbagai sesi. Fungsi alat masih berjalan dalam proses Anda. Perbedaannya adalah Anda membaca event `agent.custom_tool_use` dan mengirim hasilnya secara eksplisit, bukan Agent SDK yang mendispatchnya untuk Anda.
@@ -1272,7 +1412,7 @@ Konsekuensi dari Anthropic menjalankan loop agen adalah beberapa hal yang sebelu
 
 1. [Buat environment](https://platform.claude.com/docs/id/managed-agents/environments) dengan jaringan dan runtime yang dibutuhkan agen Anda.
 2. Pindahkan prompt sistem dan pilihan alat Anda ke [definisi agen](https://platform.claude.com/docs/id/managed-agents/agent-setup).
-3. Ganti loop Anda: [buat sesi](https://platform.claude.com/docs/id/managed-agents/sessions) dengan `client.beta.sessions.create()` (go: `client.Beta.Sessions.New()`; csharp: `client.Beta.Sessions.Create()`; java: `client.beta().sessions().create()`; php: `$client->beta->sessions->create()`; cli: `ant beta:sessions create`; curl: `POST /v1/sessions`) dan [stream event-nya](https://platform.claude.com/docs/id/managed-agents/events-and-streaming) dengan `client.beta.sessions.events.stream()` (ruby: `client.beta.sessions.events.stream_events()`; go: `client.Beta.Sessions.Events.StreamEvents()`; csharp: `client.Beta.Sessions.Events.StreamStreaming()`; java: `client.beta().sessions().events().streamStreaming()`; php: `$client->beta->sessions->events->streamStream()`; cli: `ant beta:sessions:events stream`; curl: `GET /v1/sessions/{session_id}/events/stream`).
+3. Ganti loop Anda: [buat sesi](https://platform.claude.com/docs/id/managed-agents/sessions) dengan `client.beta.sessions.create()` (go: `client.Beta.Sessions.New()`; csharp: `client.Beta.Sessions.Create()`; java, rust: `client.beta().sessions().create()`; php: `$client->beta->sessions->create()`; cli: `ant beta:sessions create`; curl: `POST /v1/sessions`) dan [stream event-nya](https://platform.claude.com/docs/id/managed-agents/events-and-streaming) dengan `client.beta.sessions.events.stream()` (ruby: `client.beta.sessions.events.stream_events()`; go: `client.Beta.Sessions.Events.StreamEvents()`; csharp: `client.Beta.Sessions.Events.StreamStreaming()`; java: `client.beta().sessions().events().streamStreaming()`; php: `$client->beta->sessions->events->streamStream()`; cli: `ant beta:sessions:events stream`; curl: `GET /v1/sessions/{session_id}/events/stream`; rust: `client.beta().sessions().events().stream()`).
 4. Untuk file lokal apa pun yang dibaca agen, unggah melalui [Files API](https://platform.claude.com/docs/id/managed-agents/files) dan mount sebagai `resources` (csharp, go: `Resources`).
 5. Untuk handler alat kustom apa pun, jalankan di dalam loop event Anda sebagai respons terhadap event `agent.custom_tool_use`.
 6. Jalankan sesi uji sebelum Anda mengarahkan lalu lintas produksi ke alur yang telah dimigrasikan.
@@ -1372,6 +1512,13 @@ Ketika model Claude baru dirilis, migrasi integrasi Claude Managed Agents biasan
     version: agent.version,
     model: "claude-opus-5-5"
   )
+  ```
+
+  ```rust Rust
+  let params = AgentUpdateParams::new(&agent.id)
+      .version(agent.version)
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5);
+  client.beta().agents().update(params).await?;
   ```
 
   ```hcl Terraform

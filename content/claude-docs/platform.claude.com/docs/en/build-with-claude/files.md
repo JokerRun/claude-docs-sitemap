@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/files
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 5076e31cbb42b896672caae863ec3c91e0104fa74b6d46e67fa59f5ba82e1325
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: a7f18e24b740e9d07aa12052ac1d48b30cb60f0efde2a31f4ba0583b12f0bd88
 ---
 
 ---
@@ -180,6 +180,15 @@ Upload a file to reference in future API calls:
 
   file_id = file.id
   puts file_id
+  ```
+
+  ```rust Rust
+  let upload = Upload::from_path("/path/to/document.pdf")
+      .await?
+      .content_type("application/pdf");
+  let uploaded = client.files().upload(upload).await?;
+  let file_id = uploaded.id;
+  println!("{file_id}");
   ```
 </CodeGroup>
 
@@ -414,6 +423,16 @@ Once uploaded, reference the file by passing the `id` from the upload response a
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  let question = MessageParam::user([
+      ContentBlockParam::text("Please summarize this document for me."),
+      DocumentBlockParam::from_file_id(&file_id).into(),
+  ]);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 
@@ -736,6 +755,23 @@ The following examples read a text file and send its contents as plain text:
     puts block.text if block.is_a?(Anthropic::Models::TextBlock)
   end
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Read the text file
+  let text_content = tokio::fs::read_to_string("document.txt").await?;
+
+  let question = MessageParam::user(indoc::formatdoc! {"
+      Here's the document content:
+
+      {text_content}
+
+      Please summarize this document."});
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let response = client.messages().create(params).await?;
+  println!("{}", response.text());
+  ```
 </CodeGroup>
 
 <Note>
@@ -813,6 +849,13 @@ Retrieve a list of your uploaded files. The endpoint is paginated: each request 
   files = client.files.list
   puts files
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let files = client.files().list(FileListParams::new()).await?;
+  println!("{files:#?}");
+  ```
 </CodeGroup>
 
 To check a known set of files in one request instead of paging, pass up to 100 file IDs as `ids[]` query parameters. An `ids[]` request differs from a paged list in three ways:
@@ -875,6 +918,11 @@ Retrieve information about a specific file:
   file = client.files.retrieve_metadata(file_id)
   puts file
   ```
+
+  ```rust Rust
+  let file = client.files().retrieve_metadata(&file_id).await?;
+  println!("{file:#?}");
+  ```
 </CodeGroup>
 
 #### Delete a file
@@ -921,6 +969,10 @@ Delete a file from your workspace:
 
   ```ruby Ruby
   client.files.delete(file_id)
+  ```
+
+  ```rust Rust
+  client.files().delete(&file_id).await?;
   ```
 </CodeGroup>
 
@@ -998,6 +1050,12 @@ Download files that [skills](https://platform.claude.com/docs/en/build-with-clau
 
   IO.copy_stream(file_content, "downloaded_file.txt")
   ```
+
+  ```rust Rust
+  let file_content = client.files().download(&file_id).await?;
+
+  file_content.save_to("downloaded_file.txt").await?;
+  ```
 </CodeGroup>
 
 <Note>
@@ -1071,7 +1129,7 @@ The Files API is out of beta and needs no beta header. Migrating off `files-api-
 
 To migrate:
 
-1. **Remove the beta header.** Drop `anthropic-beta: files-api-2025-04-14` from your requests. With the SDK, call `client.files` (csharp, go: `client.Files`; java: `client.files()`; php: `$client->files`) instead of `client.beta.files` (csharp, go: `client.Beta.Files`; java: `client.beta().files()`; php: `$client->beta->files`); keeping `client.beta.files` (csharp, go: `client.Beta.Files`; java: `client.beta().files()`; php: `$client->beta->files`) works only on the [SDK releases that no longer send the header](https://platform.claude.com/docs/en/build-with-claude/files#sdk-beta-namespace). Earlier releases send it from `client.beta.files` (csharp, go: `client.Beta.Files`; java: `client.beta().files()`; php: `$client->beta->files`) even when you pass no beta names.
+1. **Remove the beta header.** Drop `anthropic-beta: files-api-2025-04-14` from your requests. With the SDK, call `client.files` (csharp, go: `client.Files`; java, rust: `client.files()`; php: `$client->files`) instead of `client.beta.files` (csharp, go: `client.Beta.Files`; java, rust: `client.beta().files()`; php: `$client->beta->files`); keeping `client.beta.files` (csharp, go: `client.Beta.Files`; java, rust: `client.beta().files()`; php: `$client->beta->files`) works only on the [SDK releases that no longer send the header](https://platform.claude.com/docs/en/build-with-claude/files#sdk-beta-namespace). Earlier releases send it from `client.beta.files` (csharp, go: `client.Beta.Files`; java, rust: `client.beta().files()`; php: `$client->beta->files`) even when you pass no beta names.
 2. **Update pagination.** Replace `after_id`/`before_id` loops with the `page`/`next_page` cursor, or use the SDK auto-pagination helpers shown in [Managing files](https://platform.claude.com/docs/en/build-with-claude/files#managing-files).
 3. **Read `expires_at`.** The field appears only without the header; `null` means the file has no expiration (see [File expiration](https://platform.claude.com/docs/en/build-with-claude/files#file-expiration)).
 
@@ -1095,6 +1153,7 @@ The table also gives each SDK’s namespace names and where the beta namespace t
 | Java | `client.files()` | `client.beta().files()` | 2.59.0 | `.addBeta()` |
 | PHP | `$client->files` | `$client->beta->files` (classes in `Anthropic\Beta`) | 0.45.0 | `betas` |
 | Ruby | `client.files` | `client.beta.files` | 1.67.0 | `betas` |
+| Rust | `client.files()` | `client.beta().files()` | 0.1.0, the first release | `.add_beta()` |
 
 For a Files feature that’s in beta, use the beta namespace and pass the feature’s beta as the table shows. For example, under a Managed Agents beta header, `scope_id` limits a file list to the files of one session. To use `scope_id`, see [Listing and downloading session files](https://platform.claude.com/docs/en/managed-agents/files#listing-and-downloading-session-files).
 

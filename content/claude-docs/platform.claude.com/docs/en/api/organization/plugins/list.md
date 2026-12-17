@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/plugins/list
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: effa10981446f0cc5f03958dfece06dd4162a6171e0592d3c8aa9147a7ea7c59
+fetched_at: 2026-12-17T02:12:45.298633Z
+sha256: fa958463c9594ff9dbfd404ad038a3c38a217400995c61d0ef9e051064fefd09
 ---
 
 ---
@@ -23,7 +23,7 @@ organization's own, and their files can be downloaded through the version archiv
 endpoint. Those downloads can be recorded on the Compliance API activity feed; the
 version archive endpoint says when.
 
-**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope.
+**Accepted credentials:** an Admin API key with the `read:plugins` or `read:org_audit` scope, or a Compliance Access Key with the `read:compliance_org_data` scope. That scope is accepted only while the Compliance API is enabled.
 
 **Rate limit:** 300 requests per minute for the organization the key was created in (the parent organization, if the key has no organization of its own), shared by all Plugins API `GET` and validation requests.
 
