@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: fa74d7272e73c7fb9251478d3b36e28ea8b362ffd99514bdd999dec1302bf0b4
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 87350794fde1c04cb9669e201a673eebdf15791c9d39350c2558144c75d36dcd
 ---
 
 ---
@@ -274,13 +274,17 @@ Untuk mengaktifkan pemfilteran dinamis, gunakan `web_fetch_20260209` atau versi 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user(
       "Fetch the content at https://example.com/research-paper and extract the key findings.",
   );
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .add_tool(WebFetchTool20260318::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(WebFetchTool20260318::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -461,11 +465,15 @@ Sediakan alat web fetch dalam permintaan API Anda:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Please analyze the content at https://example.com/article");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .add_tool(WebFetchTool20250910::new().max_uses(5));
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(WebFetchTool20250910::new().max_uses(5))
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -1004,7 +1012,7 @@ Ketika alat pencarian web dan web fetch sama-sama diaktifkan, dan pengguna menye
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let web_search = WebSearchTool20250305::new().max_uses(3);
   let web_fetch = WebFetchTool20250910::new()
@@ -1014,9 +1022,13 @@ Ketika alat pencarian web dan web fetch sama-sama diaktifkan, dan pengguna menye
   let question = MessageParam::user(
       "Find recent articles about quantum computing and analyze the most relevant one in detail",
   );
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
       .add_tool(web_search)
-      .add_tool(web_fetch);
+      .add_tool(web_fetch)
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```

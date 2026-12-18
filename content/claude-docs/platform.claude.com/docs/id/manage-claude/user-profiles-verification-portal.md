@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 817c358b08f04cf22b5e57ce2d99796f702f6bb07fbe9ebfc93a85638293ecc9
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 085cd9ae9cac30cfc2335d02bedf7eb3a521d419be2ad4caab94f9a55c968dc1
 ---
 
 ---
@@ -16,6 +16,8 @@ Anthropic menjalankan program yang memberikan akses lebih luas kepada organisasi
 [Profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles) memungkinkan Anthropic membedakan lalu lintas setiap pelanggan akhir dari lalu lintas Anda sendiri dan dari lalu lintas pelanggan akhir Anda yang lain. Dengan demikian, pembatasan atau pemblokiran dapat diterapkan pada satu profil pengguna. Anda mengirimkan ID profil pengguna pada setiap permintaan yang Anda buat untuk pelanggan akhirnya. Profil pengguna harus sudah ada sebelum Anda dapat membuat tautan untuknya. Untuk membuatnya, lihat [Membuat profil pengguna dan mengatribusikan permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests).
 
 Anda dapat melewati pembuatan tautan pendaftaran jika tidak ada pelanggan akhir Anda yang memerlukan program Anthropic melalui platform Anda. Anda juga dapat melewatinya jika pembuatan tautan pendaftaran tidak diaktifkan untuk organisasi Anda.
+
+Jika Anthropic memberi tahu Anda bahwa pelanggan akhir Anda mengajukan permohonan zero data retention (ZDR) dari tautan ini, mulailah di [Memungkinkan pelanggan akhir mengajukan permohonan zero data retention](https://platform.claude.com/docs/id/manage-claude/user-profiles/end-customer-applications). ZDR memiliki syarat dan field status tersendiri.
 
 ## Membuat tautan
 
@@ -130,17 +132,24 @@ Untuk membuat tautan pendaftaran untuk sebuah profil pengguna, panggil [`POST /v
   ```
 
   ```rust Rust
-  use anthropic::types::user_profiles::action_urls::{ActionUrlCreateParams, UserProfileAction};
+  use anthropic::{
+      Client,
+      types::user_profiles::action_urls::{ActionUrlCreateParams, UserProfileAction},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = ActionUrlCreateParams::builder()
-      .user_profile_id("uprof_011CZkZCu8hGbp5mYRQgUmz9")
-      .action(UserProfileAction::enroll_end_user())
-      .build();
-  let action_url = client.user_profiles().action_urls().create(params).await?;
+      let params = ActionUrlCreateParams::builder()
+          .user_profile_id("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+          .action(UserProfileAction::enroll_end_user())
+          .build();
+      let action_url = client.user_profiles().action_urls().create(params).await?;
 
-  println!("{}", action_url.url);
+      println!("{}", action_url.url);
+      Ok(())
+  }
   ```
 </CodeGroup>
 

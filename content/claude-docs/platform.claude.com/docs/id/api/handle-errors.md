@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/handle-errors
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 1469fd668a912b86563018600392952f6a6d0a1c3c6e42b3030c168159997b44
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 0fdbf575ae1ef816e510329a5df47811da414911431ff87b02708f6f68d38799
 ---
 
 ---
@@ -270,43 +270,53 @@ Contoh ini menangani satu [kode error](https://platform.claude.com/docs/id/api/e
 
   ```rust Rust
   use anthropic::{
-      ApiErrorKind, CallError,
+      ApiErrorKind, CallError, Client,
       error::ErrorCode,
       types::messages::{MessageCreateParams, MessageParam, Model},
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-  match client.messages().create(params).await {
-      Ok(_) => {}
-      Err(CallError::Api(error))
-          if error.error_code() == Some(&ErrorCode::EnforcedSpendLimitReached) =>
-      {
-          // Satu kode error: enforced_spend_limit_reached
-          let message = error.message().unwrap_or_default();
-          println!("Monthly spend cap reached: {message}");
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      match client.messages().create(params).await {
+          Ok(_) => {}
+          Err(CallError::Api(error))
+              if error.error_code() == Some(&ErrorCode::EnforcedSpendLimitReached) =>
+          {
+              // Satu kode error: enforced_spend_limit_reached
+              let message = error.message().unwrap_or_default();
+              println!("Monthly spend cap reached: {message}");
+          }
+          Err(CallError::Api(error)) if error.kind() == ApiErrorKind::RateLimit => {
+              // Satu status HTTP: 429 lainnya
+              let request_id = error.request_id().unwrap_or_default();
+              println!("Rate limited. Request ID: {request_id}");
+          }
+          Err(CallError::Connection(_) | CallError::Timeout(_)) => {
+              // Error tanpa respons, seperti kegagalan jaringan atau timeout
+              println!("Connection failed");
+          }
+          Err(CallError::Api(error)) => {
+              // Semua respons error lainnya
+              println!("{}", error.status()); // HTTP status
+              let error_type = error.error_type().map_or("none", |kind| kind.as_str());
+              println!("{error_type}"); // error.type
+              println!("{}", error.message().unwrap_or("none")); // error.message
+              let error_code = error.error_code().map_or("none", |code| code.as_str());
+              println!("{error_code}"); // error.details.error_code if any
+              println!("{:?}", error.details()); // error.details if any
+              println!("{}", error.request_id().unwrap_or("none")); // request_id
+          }
+          Err(error) => return Err(error.into()),
       }
-      Err(CallError::Api(error)) if error.kind() == ApiErrorKind::RateLimit => {
-          // Satu status HTTP: 429 lainnya
-          let request_id = error.request_id().unwrap_or_default();
-          println!("Rate limited. Request ID: {request_id}");
-      }
-      Err(CallError::Connection(_) | CallError::Timeout(_)) => {
-          // Error tanpa respons, seperti kegagalan jaringan atau timeout
-          println!("Connection failed");
-      }
-      Err(CallError::Api(error)) => {
-          // Semua respons error lainnya
-          println!("{}", error.status()); // HTTP status
-          println!("{:?}", error.error_type().map(|kind| kind.as_str())); // error.type
-          println!("{:?}", error.message()); // error.message
-          println!("{:?}", error.error_code().map(|code| code.as_str())); // error.details.error_code if any
-          println!("{:?}", error.details()); // error.details if any
-          println!("{:?}", error.request_id()); // request_id
-      }
-      Err(error) => return Err(error.into()),
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -537,32 +547,40 @@ Setiap event error sampai kepada Anda sebagai `APIStatusError` (typescript: `API
   use std::io::{Write, stdout};
 
   use anthropic::{
-      ErrorType, StreamError,
+      Client, ErrorType, StreamError,
       types::messages::{MessageCreateParams, MessageParam, Model},
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-  let mut stream = client.messages().create_stream(params).await?;
-  while let Some(event) = stream.try_next().await.transpose() {
-      match event {
-          Ok(event) => {
-              if let Some(text) = event.text_delta() {
-                  print!("{text}");
-                  stdout().flush()?;
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      let mut stream = client.messages().create_stream(params).await?;
+      while let Some(event) = stream.try_next().await.transpose() {
+          match event {
+              Ok(event) => {
+                  if let Some(text) = event.text_delta() {
+                      print!("{text}");
+                      stdout().flush()?;
+                  }
               }
+              Err(StreamError::Event(error))
+                  if error.error_type() == Some(&ErrorType::Overloaded) =>
+              {
+                  // Satu error.type: overloaded_error
+                  println!("\nOverloaded: {}", error.message().unwrap_or_default());
+                  break;
+              }
+              Err(error) => return Err(error.into()),
           }
-          Err(StreamError::Event(error))
-              if error.error_type() == Some(&ErrorType::Overloaded) =>
-          {
-              // Satu error.type: overloaded_error
-              println!("\nOverloaded: {}", error.message().unwrap_or_default());
-              break;
-          }
-          Err(error) => return Err(error.into()),
       }
+      Ok(())
   }
   ```
 </CodeGroup>

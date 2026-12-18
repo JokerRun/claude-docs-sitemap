@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/files
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 037e12af557e57acb777d836c5d9d0b588992fefbaad1fbee122755a81a7a13f
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: d95d7c1bf43df4c8b7cf10f89c9a6277e07da5decb67687398e7ef6d497e38fd
 ---
 
 ---
@@ -197,7 +197,7 @@ Sebuah sesi dapat menjadi idle sebelum server Anda menyimpan output-nya, dan men
       ```
 
       ```bash CLI
-      # Ulangi hingga tipe event adalah session.files_synced, maksimal selama 5 menit
+      # Ulangi hingga type event adalah session.files_synced, hingga maksimal 5 menit
       ant beta:sessions:events list --session-id sesn_local_011CZkZAtmR3yMPDzynEDxu7 \
         --type user.tool_result --type session.files_synced \
         --order desc --max-items 1 \
@@ -373,12 +373,7 @@ Sebuah sesi dapat menjadi idle sebelum server Anda menyimpan output-nya, dan men
       ```
 
       ```rust Rust
-      use anthropic::types::beta::sessions::{
-          BetaManagedAgentsListOrder,
-          events::{BetaManagedAgentsSessionEventType, EventListParams},
-      };
-
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
       let session_id = std::env::var("SESSION_ID")?;
       let betas = ["managed-agents-2026-04-01", "self-hosted-files-2026-12-09"];
 
@@ -434,7 +429,7 @@ Sebuah sesi dapat menjadi idle sebelum server Anda menyimpan output-nya, dan men
         --beta managed-agents-2026-04-01 \
         --beta self-hosted-files-2026-12-09
 
-      # Ulangi untuk setiap file yang dapat diunduh, beserta ID-nya
+      # Ulangi untuk setiap file yang dapat diunduh, dengan ID-nya
       ant beta:files download --file-id file_local_011CfRCGw1uK5pYh3mVb8TqD \
         --output file_local_011CfRCGw1uK5pYh3mVb8TqD \
         --beta managed-agents-2026-04-01 \
@@ -584,9 +579,7 @@ Sebuah sesi dapat menjadi idle sebelum server Anda menyimpan output-nya, dan men
       ```
 
       ```rust Rust
-      use anthropic::types::beta::files::{FileDownloadParams, FileListParams};
-
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
       let session_id = std::env::var("SESSION_ID")?;
       let betas = ["managed-agents-2026-04-01", "self-hosted-files-2026-12-09"];
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 76e051576ed6065141d62d1b03b3840daa817b4a1033bca63d5a2259513906c4
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: d87fdba0a78e3010a8bedf9f4bebffe0f8d835000c3c7f86c090bba0833f39f4
 ---
 
 ---
@@ -153,46 +153,6 @@ matched as the JWT's `iss` claim and is not fetched.
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
 
 #### Body parameters
 
@@ -610,46 +570,6 @@ Archived issuers are excluded unless `include_archived=true`.
 
   - `"user-profiles-billing-2026-10-01"`
 
-  - `"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
 #### Returns
 
 - `data: array of BetaFederationIssuer`
@@ -966,46 +886,6 @@ Retrieve a federation issuer by its ID (`fdis_...`).
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
 
 #### Returns
 
@@ -1326,46 +1206,6 @@ session.
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
 
 #### Body parameters
 
@@ -1775,46 +1615,6 @@ issuer cannot be changed), or recreate them against another issuer.
 
   - `"user-profiles-billing-2026-10-01"`
 
-  - `"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
 #### Returns
 
 - `BetaFederationIssuer object`
@@ -2149,46 +1949,6 @@ manage rules whose `oauth_scope` is `workspace:developer` or
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
 
 #### Body parameters
 
@@ -2639,46 +2399,6 @@ unless `include_archived=true`.
 
   - `"user-profiles-billing-2026-10-01"`
 
-  - `"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
 #### Returns
 
 - `data: array of BetaFederationRule`
@@ -2995,46 +2715,6 @@ Retrieve a federation rule by its ID (`fdrl_...`).
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
 
 #### Returns
 
@@ -3370,46 +3050,6 @@ Console session.
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
 
 #### Body parameters
 
@@ -3828,46 +3468,6 @@ other scopes require a Console session.
 
   - `"user-profiles-billing-2026-10-01"`
 
-  - `"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
 #### Returns
 
 - `BetaFederationRule object`
@@ -4210,46 +3810,6 @@ other scopes require a Console session.
 
   - `"user-profiles-billing-2026-10-01"`
 
-  - `"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
 #### Body parameters
 
 - `workspace_id: string`
@@ -4475,46 +4035,6 @@ rules with `applies_to_all_workspaces` or a legacy single
 
   - `"user-profiles-billing-2026-10-01"`
 
-  - `"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
 #### Returns
 
 - `data: array of BetaFederationRuleWorkspace`
@@ -4719,46 +4239,6 @@ Console session.
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"message-batches-2024-09-24"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"prompt-caching-2024-07-31"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"pdfs-2024-09-25"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-counting-2024-11-01"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"token-efficient-tools-2025-02-19"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"files-api-2025-04-14"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14
-
-  - `"extended-cache-ttl-2025-04-11"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"skills-2025-10-02"`
-
-    **Deprecated**: Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02
-
-  - `"cache-diagnosis-2026-04-07"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
-
-  - `"ce-user-management-2026-07-13"`
-
-    **Deprecated**: This value is no longer needed. Remove it from your requests.
 
 #### Returns
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/errors
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 4af201bbda5d304cb44569ef00bee58fd6bbbf2735479203fc4a757789a63d08
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: a645b596ee4721401904b02561e424bd5f8e1728a343a457b5d40d6845d667fb
 ---
 
 ---
@@ -232,7 +232,6 @@ The following table lists error messages and the section or step for each.
 | `N sessions ended while this machine was offline — the environment was cleaned up on the server and can't be resumed.` | [Network](#sessions-ended-while-this-machine-was-offline) |
 | `Couldn't share the transcript.` | [Network](#couldnt-share-the-transcript) |
 | `Couldn't send feedback` | [Network](#couldnt-send-feedback) |
-| `Feedback payload too large. Try again without the transcript, or shorten the details.` | [Network](#feedback-payload-too-large) |
 | `MCP server "<name>" connection timed out. Your computer went to sleep or its clock changed while connecting.` | [Network](#mcp-server-connection-timed-out-during-a-sleep-or-clock-change) |
 | `Prompt is too long` / `Input is too long for requested model` | [Request errors](#prompt-is-too-long) |
 | `Prompt is too long · automatic compaction failed:` | [Request errors](#prompt-is-too-long) |
@@ -264,6 +263,7 @@ The following table lists error messages and the section or step for each.
 | `tools.N.custom.name: String should have at most 128 characters` | [Request errors](#mcp-tool-name-over-128-characters) |
 | `tool_use.name: String should have at most 200 characters` | [Request errors](#tool-use-name-over-200-characters) |
 | `There's an issue with the selected model` | [Request errors](#theres-an-issue-with-the-selected-model) |
+| `Switched to <fallback> because <model> is not available` | [When a model is not available to your account](https://code.claude.com/docs/en/model-config.md#when-a-model-is-not-available-to-your-account) |
 | `Model ... is not a recognized model id` | [Request errors](#model-is-not-a-recognized-model-id) |
 | `Model ... not found` | [Request errors](#model-not-found) |
 | `Couldn't confirm model ... with the API` | [Request errors](#couldnt-confirm-model-with-the-api) |
@@ -2643,7 +2643,7 @@ The upload must fit an 8 MiB limit. On a long session, Claude Code progressively
 
 ### Couldn't send feedback
 
-A message starting `Couldn't send feedback` means the feedback service didn't confirm the report you submitted from the [`/feedback`, `/bug`, or `/share` dialog](https://code.claude.com/docs/en/commands#all-commands), or a queued [feedback draft](https://code.claude.com/docs/en/tools-reference.md#sendfeedback-tool-behavior). Treat it as not received. When a sentence about your organization follows the colon, your organization refuses feedback.
+A message starting `Couldn't send feedback` means the feedback service didn't confirm the report you submitted from the [`/feedback`, `/bug`, or `/share` dialog](https://code.claude.com/docs/en/commands#all-commands). Treat it as not received. When a sentence about your organization follows the colon, your organization refuses feedback.
 
 The second example is an organization's refusal:
 
@@ -2656,26 +2656,14 @@ Couldn't send feedback: Feedback has not been enabled for your organization. To 
 **What to do:**
 
 * **Not signed in**: the message continues `: not signed in. Run /login, then retry.` Run `/login`, then send again
-* **Your organization's refusal**: for example `: Feedback has not been enabled for your organization.` or `: Feedback collection is not available for organizations with custom data retention policies.` `/feedback` can then answer that it's [disabled by your organization's policy](#feedback-is-disabled-by-your-organizations-policy) for seven days. A queued draft stays queued and still [expires on schedule](https://code.claude.com/docs/en/tools-reference.md#discard-or-keep-a-draft)
+* **Your organization's refusal**: for example `: Feedback has not been enabled for your organization.` or `: Feedback collection is not available for organizations with custom data retention policies.` `/feedback` can then answer that it's [disabled by your organization's policy](#feedback-is-disabled-by-your-organizations-policy) for seven days
 * **Refused credentials**: the message continues `: the sign-in this session uses is not allowed to send feedback` or `: the server did not accept the credentials this session uses`. Run `/status` at the Claude Code prompt to see which login, token, or API key this session sends
-* **`(request timed out)` or `(couldn't reach the service)` straight after `Couldn't send feedback`**: send the report or the queued draft again. The dialog keeps your text, and a queued draft's message says `The draft is still queued.` If other requests are failing too, check your network connection and see [Unable to connect to API](#unable-to-connect-to-api). If it keeps failing, file the report at [github.com/anthropics/claude-code/issues](https://github.com/anthropics/claude-code/issues)
+* **`(request timed out)` or `(couldn't reach the service)` straight after `Couldn't send feedback`**: send the report again. The dialog keeps your text. If other requests are failing too, check your network connection and see [Unable to connect to API](#unable-to-connect-to-api). If it keeps failing, file the report at [github.com/anthropics/claude-code/issues](https://github.com/anthropics/claude-code/issues)
 * **`(server returned <status>)`, or no reason, straight after `Couldn't send feedback`**: the status is the service's response code. The service's own message follows it when one was sent, as in `(server returned 403: Access Forbidden)`. If it keeps failing, file the report at [github.com/anthropics/claude-code/issues](https://github.com/anthropics/claude-code/issues)
 
 Issues at github.com/anthropics/claude-code are public, so leave out code, transcripts, and anything else confidential when you open one.
 
 Before v2.1.281, every send failed with this message once a Remote Control **Stop** or an urgent cross-session message had arrived while the dialog was open. On those versions, close the dialog, reopen it, and send again.
-
-### Feedback payload too large
-
-This message in the [review screen](https://code.claude.com/docs/en/tools-reference.md#review-and-edit-a-draft) for a [feedback draft](https://code.claude.com/docs/en/tools-reference.md#sendfeedback-tool-behavior) means Claude Code has no confirmation that the service accepted the draft. Treat it as not received. The draft stays in your `/feedback` queue, so you can send it again.
-
-```text wrap theme={null}
-Feedback payload too large. Try again without the transcript, or shorten the details.
-```
-
-**What to do:**
-
-* In the review screen, set **Send transcript** to `no`, then send the draft again. Shortening the details removes at most 10 KB of text, which is all a draft's details can hold.
 
 ### MCP server connection timed out during a sleep or clock change
 
@@ -4744,16 +4732,16 @@ Claude Code refuses the marketplace name "anthropic-plugins-v2"
 
 For an imitating name, the marketplace's own error reads `Claude Code refuses this marketplace's name: it looks like one of Anthropic's own` instead. `claude plugin marketplace add` refuses any impersonating name with `Marketplace name impersonates an official Anthropic/Claude marketplace`.
 
-Before v2.1.282, `claude plugin list` and `/plugin` reported the plugins of an imitating name as failed to load too, without naming the marketplace's name as the cause.
+Before v2.1.282, `claude plugin list` and `/plugin` reported the plugins of an imitating name as failed to load, without naming the marketplace's name as the cause.
 
 **What to do:**
 
 * To keep a marketplace that a settings file declares inline with `"source": "settings"`, rename it before you remove the old name, because removing the marketplace also deletes its entry from your settings files. Claude Code v2.1.292 or later lists these steps in the message:
   1. In each settings file that lists the marketplace under `extraKnownMarketplaces`, give the entry's key and its `source.name` one new plain-ASCII name that doesn't look like an official one. If an administrator adds the marketplace through your organization's managed settings, the administrator does this step
-  2. Run `claude plugin marketplace remove <old-name>`, or remove the old name in the **Marketplaces** tab in `/plugin`. This also uninstalls its plugins and deletes their data, options, and secrets
+  2. Run `claude plugin marketplace remove <old-name>`, or remove the old name in the **Marketplaces** tab in `/plugin`. This also uninstalls its plugins and deletes their data, options, and secrets [where it can](https://code.claude.com/docs/en/plugins/cli-reference.md#plugin-marketplace-remove)
   3. Start Claude Code again, in the project's folder if the file is a project's settings file. Then install the plugins from the renamed marketplace
 * To keep any other marketplace, wait until its maintainer renames it, then run `claude plugin marketplace update <name>`
-* To remove the marketplace, run `claude plugin marketplace remove <name>`. This also uninstalls the plugins installed from the marketplace and deletes their data, options, and secrets
+* To remove the marketplace, run `claude plugin marketplace remove <name>`. This also uninstalls its plugins and deletes their data, options, and secrets [where it can](https://code.claude.com/docs/en/plugins/cli-reference.md#plugin-marketplace-remove)
 * If you publish the marketplace, rename it in your `marketplace.json`; users then update the marketplace instead of removing it
 
 ### Marketplace is already added from a different source
@@ -5149,14 +5137,16 @@ When Claude Code refuses the Write tool, the message ends `and cannot be written
 When Claude tries to write a file and the tool call fails with this message, the path is outside the session's [working directories](https://code.claude.com/docs/en/permissions.md#working-directories) and [`permissions.blockWritesOutsideWorkingDirectories`](https://code.claude.com/docs/en/settings-reference#permissions-blockwritesoutsideworkingdirectories) is on:
 
 ```text wrap theme={null}
-<path> is outside <dirs>; the permissions.blockWritesOutsideWorkingDirectories setting blocks writes outside the working directories. Ask the user to add the directory with /add-dir, or to remove that setting.
+<path> is outside <dirs>; the permissions.blockWritesOutsideWorkingDirectories setting blocks writes outside the working directories. Ask the user to add the directory with /add-dir, or to remove that setting and restart Claude Code.
 ```
 
 Claude Code refuses that write in every permission mode. The refusal can also read:
 
 ```text wrap theme={null}
-<path>: Writes outside the working directories are blocked (permissions.blockWritesOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting.
+<path>: Writes outside the working directories are blocked (permissions.blockWritesOutsideWorkingDirectories). Add the directory with /add-dir, or remove that setting and restart Claude Code.
 ```
+
+Before v2.1.347, both messages ended with `remove that setting`.
 
 **What to do:**
 
@@ -6688,8 +6678,12 @@ A read that the operating system denied, such as on a root-only file, doesn't pr
 
 **What to do:**
 
-* If you administer the machine, fix the problem the `Detail:` line names so the deployed source can be read, or remove the source
-* If you don't, send the message to your administrator. Nothing in your own settings files causes or clears this error
+* If your message says `Reading them timed out` or `The read did not finish`, try again, and contact your administrator if it keeps happening. On macOS, you can see a timeout such as `plutil timed out after 5 seconds` with a valid [managed preferences profile](https://code.claude.com/docs/en/managed-settings.md#choose-a-delivery-mechanism)
+* Otherwise:
+  * If you administer the machine, fix the problem that the `Detail:` line names so the deployed source can be read, or remove the source
+  * If you don't, send the message to your administrator
+
+Before v2.1.321, `plutil did not finish converting it` on the `Detail:` line can mean that Claude Code timed out reading a valid profile. Update to v2.1.321 or later, which names the cause and reads the profile a second time after a timeout.
 
 Before v2.1.285, only sessions signed in with claude.ai or Claude Console credentials exited with this message, and a read that the operating system denied produced it too.
 
@@ -6920,7 +6914,7 @@ Before v2.1.305, an interactive session printed the warning on stderr at startup
 
 ### Unrecognized model ID on a request
 
-Claude Code sent a request for a model ID that your Claude Code version doesn't recognize, and found no [`modelOverrides`](https://code.claude.com/docs/en/model-config#override-model-ids-per-version) entry that maps that ID to a model it does recognize. Claude Code still sends the request with the ID as you configured it, and doesn't exit or switch models.
+Claude Code sent a request for a model ID that your Claude Code version doesn't recognize, and found no [`modelOverrides`](https://code.claude.com/docs/en/model-config#override-model-ids-per-version) entry that maps that ID to a model it does recognize. Claude Code still sends the request with the ID as you configured it.
 
 ```text theme={null}
 [claude-code:unrecognized_model] {"model":"my-proxy-model","query_source":"sdk"}

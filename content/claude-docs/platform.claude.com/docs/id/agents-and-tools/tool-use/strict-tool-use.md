@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 65334c64ad4673542877f64f2e2f8e33f2a72e1670ef99830b5f1040b512a4df
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 794c60a905c199b6edf1b15f95a4d3aae60d3d3200a3630e1d3444a45730d1d8
 ---
 
 ---
@@ -386,8 +386,11 @@ Sebagai contoh, misalkan sistem pemesanan memerlukan `passengers: int`. Tanpa mo
   ```
 
   ```rust Rust
-  // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
-  use anthropic::types::messages::{MessageCreateParams, MessageParam, Model, Tool};
+  // cargo add anthropic schemars --features anthropic/schemars
+  use anthropic::{
+      Client,
+      types::messages::{MessageCreateParams, MessageParam, Model, Tool},
+  };
   use schemars::JsonSchema;
 
   #[derive(JsonSchema)]
@@ -405,17 +408,25 @@ Sebagai contoh, misalkan sistem pemesanan memerlukan `passengers: int`. Tanpa mo
       Fahrenheit,
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  // strict_for_type() mengaktifkan mode ketat
-  let get_weather = Tool::strict_for_type::<GetWeather>("get_weather")
-      .description("Get the current weather in a given location");
+      // strict_for_type() mengaktifkan mode ketat
+      let get_weather = Tool::strict_for_type::<GetWeather>("get_weather")
+          .description("Get the current weather in a given location");
 
-  let question = MessageParam::user("What's the weather like in San Francisco?");
-  let params =
-      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).add_tool(get_weather);
-  let response = client.messages().create(params).await?;
-  println!("{:#?}", response.content);
+      let question = MessageParam::user("What's the weather like in San Francisco?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .add_tool(get_weather)
+          .build();
+      let response = client.messages().create(params).await?;
+      println!("{:#?}", response.content);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -758,7 +769,10 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
 
       ```rust Rust
       // cargo add anthropic schemars --features anthropic/schemars
-      use anthropic::types::messages::{MessageCreateParams, MessageParam, Model, Tool};
+      use anthropic::{
+          Client,
+          types::messages::{MessageCreateParams, MessageParam, Model, Tool},
+      };
       use schemars::JsonSchema;
 
       #[derive(JsonSchema)]
@@ -770,15 +784,23 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
           passengers: Option<i32>,
       }
 
-      let client = anthropic::Client::from_env()?;
+      #[tokio::main]
+      async fn main() -> anthropic::Result<()> {
+          let client = Client::from_env()?;
 
-      let search_flights = Tool::strict_for_type::<SearchFlights>("search_flights");
+          let search_flights = Tool::strict_for_type::<SearchFlights>("search_flights");
 
-      let question = MessageParam::user("Search for flights to Tokyo departing June 1, 2026");
-      let params =
-          MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).add_tool(search_flights);
-      let response = client.messages().create(params).await?;
-      println!("{response:#?}");
+          let question = MessageParam::user("Search for flights to Tokyo departing June 1, 2026");
+          let params = MessageCreateParams::builder()
+              .model(Model::ClaudeOpus5_5)
+              .max_tokens(1024)
+              .messages([question])
+              .add_tool(search_flights)
+              .build();
+          let response = client.messages().create(params).await?;
+          println!("{response:#?}");
+          Ok(())
+      }
       ```
     </CodeGroup>
   </Accordion>
@@ -1211,7 +1233,10 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
 
       ```rust Rust
       // cargo add anthropic schemars --features anthropic/schemars
-      use anthropic::types::messages::{MessageCreateParams, MessageParam, Model, Tool};
+      use anthropic::{
+          Client,
+          types::messages::{MessageCreateParams, MessageParam, Model, Tool},
+      };
       use schemars::JsonSchema;
 
       #[derive(JsonSchema)]
@@ -1233,19 +1258,27 @@ Entri toolset [penggunaan komputer](https://platform.claude.com/docs/id/agents-a
           guests: Option<i32>,
       }
 
-      let client = anthropic::Client::from_env()?;
+      #[tokio::main]
+      async fn main() -> anthropic::Result<()> {
+          let client = Client::from_env()?;
 
-      let search_flights = Tool::strict_for_type::<SearchFlights>("search_flights");
+          let search_flights = Tool::strict_for_type::<SearchFlights>("search_flights");
 
-      let search_hotels = Tool::strict_for_type::<SearchHotels>("search_hotels");
+          let search_hotels = Tool::strict_for_type::<SearchHotels>("search_hotels");
 
-      let question = MessageParam::user(
-          "Help me plan a trip from New York to Paris for 2 people, departing June 1, 2026",
-      );
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-          .tools([search_flights, search_hotels]);
-      let response = client.messages().create(params).await?;
-      println!("{response:#?}");
+          let question = MessageParam::user(
+              "Help me plan a trip from New York to Paris for 2 people, departing June 1, 2026",
+          );
+          let params = MessageCreateParams::builder()
+              .model(Model::ClaudeOpus5_5)
+              .max_tokens(1024)
+              .messages([question])
+              .tools([search_flights, search_hotels])
+              .build();
+          let response = client.messages().create(params).await?;
+          println!("{response:#?}");
+          Ok(())
+      }
       ```
     </CodeGroup>
   </Accordion>

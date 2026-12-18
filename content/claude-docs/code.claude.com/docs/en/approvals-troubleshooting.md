@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/approvals-troubleshooting
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 1a84fd69b684d43d197d8cecba50ddfb6e7bd9a0b524dcb674f5faf2c07e667f
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 529032c5be831d7796903e8b8c8c71a602cc0e83e8bb7bab3255cd661fff05b7
 ---
 
 ---
@@ -68,9 +68,9 @@ Ask an owner of the repository's GitHub organization or enterprise whether it re
 
 ## Approvals doesn't pass after you resolve a review thread
 
-Check whether your policy's [`findings`](https://code.claude.com/docs/en/approvals-policy#findings) list names you.
+If the **Claude Approvals** check doesn't pass after you resolve a review thread, check whether your policy's [`findings`](https://code.claude.com/docs/en/approvals-policy#findings) list names you. To close the finding, push a fix, or ask someone on the list to resolve the thread.
 
-If your resolve doesn't count, push a fix, or ask someone on the list to resolve the thread.
+To add or change the list, edit the [`findings` key](https://code.claude.com/docs/en/approvals-policy#findings) and merge the change. Five minutes after the merge, reopen the thread if it's still resolved, and have someone on the list resolve it. If the check still doesn't pass, push a fix.
 
 ## Approvals passed and GitHub still blocks merging
 

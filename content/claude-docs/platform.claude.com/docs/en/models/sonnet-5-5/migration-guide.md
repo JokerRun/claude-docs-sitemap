@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 1021364c8e0cfd81eec4ceec5453653670fc5a91e6c9ff438d9c2b282c0b158f
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 7e4c20f1ce4ad0b08b7f9f6385b9bfe6e65a2e5f0fa3421eb993222186efd11b
 ---
 
 ---
@@ -227,13 +227,17 @@ This request works on Claude Sonnet 5.5 as written. It sets an effort level and 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user(
       "Analyze the trade-offs between microservices and monolithic architectures",
   );
-  let params = MessageCreateParams::new(Model::ClaudeSonnet5_5, [question], 4096)
-      .output_config(OutputConfig::new().effort(EffortLevel::Medium));
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .output_config(OutputConfig::new().effort(EffortLevel::Medium))
+      .build();
   let response = client.messages().create(params).await?;
 
   if let Some(stop_reason) = &response.stop_reason {
@@ -1112,6 +1116,8 @@ Before (Claude Sonnet 4.6):
   ```
 
   ```rust Rust
+  let client = Client::from_env()?;
+
   let params = MessageCreateParams::builder()
       .model(Model::ClaudeSonnet4_6)
       .max_tokens(16_000)
@@ -1263,6 +1269,8 @@ After (Claude Sonnet 5.5):
   ```
 
   ```rust Rust
+  let client = Client::from_env()?;
+
   let params = MessageCreateParams::builder()
       .model(Model::ClaudeSonnet5_5)
       .max_tokens(16_000)

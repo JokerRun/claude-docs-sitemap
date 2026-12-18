@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-operations
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: f2a3e1c2f46a38521db860d2d0495dea917541f8eaf77768dca78de8defa10c5
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 8a3de0369c0ab5521c99a35b0202f18a706b4d3b38a3ba943bf88bb0da531e75
 ---
 
 ---
@@ -177,9 +177,11 @@ For the credentials that replace the organization API key and the environment ke
   ```
 
   ```rust Rust
+  use anthropic::Client;
+
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let environment_id = std::env::var("ANTHROPIC_ENVIRONMENT_ID")?;
       let work = client.beta().environments().work();
@@ -348,11 +350,11 @@ Because these calls run from your operations tooling rather than the worker host
   ```
 
   ```rust Rust
+  use anthropic::{Client, types::beta::environments::work::WorkStopParams};
+
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      use anthropic::types::beta::environments::work::WorkStopParams;
-
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let params = WorkStopParams::builder()
           .environment_id(std::env::var("ANTHROPIC_ENVIRONMENT_ID")?)

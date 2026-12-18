@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/api-keys
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: d607d65ca151ddb8a8ffbb2c70f7ada7423d9d224a5e631c20256af2e396e533
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 41093906bb964dcabe6049b611ec983a23dd1d3c97877cbaab14438ad31803eb
 ---
 
 ---
@@ -73,7 +73,7 @@ Admin organisasi dapat menonaktifkan pembuatan kunci di halaman [Keamanan](https
 
 Jika Anda tidak dapat membuat kunci yang Anda perlukan, apa yang harus dilakukan bergantung pada penyebabnya:
 
-* **Anda memiliki peran user organisasi:** Gunakan workspace tempat Anda menjadi Workspace Developer, Workspace Limited Developer, atau Workspace Admin. Di halaman [Kunci API](https://platform.claude.com/keys/api-keys), klik **Buat kunci**. Jika dialog terlebih dahulu menawarkan cara lain untuk terhubung, klik **Di tempat lain** atau **Lanjutkan dengan kunci API**. Kemudian, atur **Cakupan** ke workspace tersebut.
+* **Anda memiliki peran user organisasi:** Gunakan workspace tempat Anda menjadi Workspace Developer, Workspace Limited Developer, atau Workspace Admin. Di halaman [Kunci API](https://platform.claude.com/keys/api-keys), klik **Buat kunci**. Jika dialog terlebih dahulu menawarkan cara lain untuk terhubung, klik **Di tempat lain**. Kemudian, atur **Cakupan** ke workspace tersebut.
 * **Buat kunci tidak ada atau dinonaktifkan, atau Console menyatakan Anda tidak memiliki izin:** Minta bantuan admin organisasi. Mereka dapat mengubah peran Anda, mengubah pengaturan pembuatan kunci, atau membuat kunci akun layanan untuk beban kerja Anda.
 
 ## Membuat dan menggunakan kunci
@@ -156,10 +156,10 @@ Contoh berikut menunjukkan cara setiap alat menerima kunci:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?; // reads ANTHROPIC_API_KEY
+  let client = Client::from_env()?; // reads ANTHROPIC_API_KEY
 
   // Atau teruskan kunci yang Anda muat dari pengelola rahasia:
-  // let client = anthropic::Client::new(key_from_your_secrets_manager)?;
+  // let client = Client::new(key_from_your_secrets_manager)?;
   ```
 </CodeGroup>
 
@@ -382,10 +382,14 @@ Contoh berikut mengatur header pada satu permintaan. Dengan SDK, Anda juga dapat
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?; // reads ANTHROPIC_API_KEY
+  let client = Client::from_env()?; // reads ANTHROPIC_API_KEY
 
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
 
   // Wajib pada setiap permintaan Claude API untuk kunci yang cakupannya organisasi.
   // Hilangkan header ini untuk kunci yang cakupannya satu workspace.
@@ -394,10 +398,10 @@ Contoh berikut mengatur header pada satu permintaan. Dengan SDK, Anda juga dapat
       .create(params)
       .header("anthropic-workspace-id", "wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
       .await?;
-  println!("{:?}", message.content);
+  println!("{:#?}", message.content);
 
   // Atau atur sekali untuk setiap permintaan dari klien ini:
-  let workspace_client = anthropic::ClientBuilder::from_env()
+  let workspace_client = ClientBuilder::from_env()
       .default_header("anthropic-workspace-id", "wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
       .build()?;
   ```

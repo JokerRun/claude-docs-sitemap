@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/organization/analytics
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 6c9dbfde5f9f9d69eb40d60e101c8a24e90ae1f3fb495532bea8bfc3b9a06c59
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 7df2028be57aa06c86ce71dc08ce1fefbbe3c602d142d34e8d0753e7e7302358
 ---
 
 ---
@@ -1721,6 +1721,10 @@ url: https://platform.claude.com/docs/en/api/organization/analytics
 
       Number of messages that used extended thinking
 
+  - `claude_apps_tagged_request_count: number or null`
+
+    Number of the user's requests to Claude models that ran under a tag, across all products. A request in a project counts if the project has a tag. Any other request counts if its chat or session has one. A recent day's count can still grow. Null if tags aren't available to the organization, the date range is over 31 days, rows are grouped, the request filters by `rbac_group_id` or `project_id`, or the counts can't be read.
+
   - `claude_code_metrics: AnalyticsClaudeCodeMetrics`
 
     Claude Code activity metrics for a single user on a given day.
@@ -1784,6 +1788,14 @@ url: https://platform.claude.com/docs/en/api/organization/analytics
       - `write_tool: AnalyticsToolActionCounts`
 
         Accepted/rejected counts for a single Claude Code tool type.
+
+  - `connector_file_download_count: number or null`
+
+    Number of completed connector file downloads by the user, into any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since.
+
+  - `connector_file_upload_count: number or null`
+
+    Number of completed connector file uploads by the user, from any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since.
 
   - `cowork_metrics: AnalyticsCoworkMetrics`
 
@@ -2538,6 +2550,10 @@ the `read:analytics` scope.
 
       Number of messages that used extended thinking
 
+  - `claude_apps_tagged_request_count: number or null`
+
+    Number of the user's requests to Claude models that ran under a tag, across all products. A request in a project counts if the project has a tag. Any other request counts if its chat or session has one. A recent day's count can still grow. Null if tags aren't available to the organization, the date range is over 31 days, rows are grouped, the request filters by `rbac_group_id` or `project_id`, or the counts can't be read.
+
   - `claude_code_metrics: AnalyticsClaudeCodeMetrics`
 
     Claude Code activity metrics for a single user on a given day.
@@ -2601,6 +2617,14 @@ the `read:analytics` scope.
       - `write_tool: AnalyticsToolActionCounts`
 
         Accepted/rejected counts for a single Claude Code tool type.
+
+  - `connector_file_download_count: number or null`
+
+    Number of completed connector file downloads by the user, into any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since.
+
+  - `connector_file_upload_count: number or null`
+
+    Number of completed connector file uploads by the user, from any product. File content that a connector takes or returns inside a tool call does not count, which leaves out the Google Drive, Gmail and Microsoft 365 connectors. A transfer on a day when the user had no other activity is not reported. Null if the organization has a customer-managed encryption key, on a row filtered by project, when no covered day was measured, and when the value cannot be read for the request. Counted from 2026-12-14; a date range that starts earlier covers only the days since.
 
   - `cowork_metrics: AnalyticsCoworkMetrics`
 
@@ -2982,6 +3006,7 @@ curl https://api.anthropic.com/v1/organizations/analytics/users \
         "shared_conversations_viewed_count": 0,
         "thinking_message_count": 0
       },
+      "claude_apps_tagged_request_count": 0,
       "claude_code_metrics": {
         "core_metrics": {
           "artifacts_created_count": 0,
@@ -3012,6 +3037,8 @@ curl https://api.anthropic.com/v1/organizations/analytics/users \
           }
         }
       },
+      "connector_file_download_count": 0,
+      "connector_file_upload_count": 0,
       "cowork_metrics": {
         "action_count": 0,
         "artifacts_created_count": 0,

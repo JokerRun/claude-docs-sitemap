@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 8faaee13e4946aa5f168ab20bb182d13092a619b9facd1477f38fa1d38d2d399
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: fa3aad46d1afe32b0513ee7928b03a5729d098ead603556d82d4f3a469919189
 ---
 
 ---
@@ -403,23 +403,34 @@ The following example registers a tracer provider that prints each span to the c
   ```
 
   ```rust Rust
-  use anthropic::types::messages::{MessageCreateParams, MessageParam, Model};
+  use anthropic::{
+      Client,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
   use opentelemetry::global;
   use opentelemetry_sdk::{propagation::TraceContextPropagator, trace::SdkTracerProvider};
 
-  // Register a tracer provider that prints each span to the console.
-  let provider = SdkTracerProvider::builder()
-      .with_simple_exporter(opentelemetry_stdout::SpanExporter::default())
-      .build();
-  global::set_tracer_provider(provider);
-  global::set_text_map_propagator(TraceContextPropagator::new());
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      // Register a tracer provider that prints each span to the console.
+      let provider = SdkTracerProvider::builder()
+          .with_simple_exporter(opentelemetry_stdout::SpanExporter::default())
+          .build();
+      global::set_tracer_provider(provider);
+      global::set_text_map_propagator(TraceContextPropagator::new());
 
-  let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
-  let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-  let message = client.messages().create(params).await?;
-  println!("{}", message.text());
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -633,7 +644,11 @@ The following example shows how to use each option:
 
   // Set a conversation ID for one request.
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let message = client
       .messages()
       .create(params)
@@ -726,8 +741,12 @@ To stop the SDK from sending these headers, for example when your HTTP client in
   ```rust Rust
   use anthropic::{ClientBuilder, telemetry::OpenTelemetry};
 
-  let options = OpenTelemetry::new().propagation(false);
-  let client = ClientBuilder::from_env().open_telemetry(options).build()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let options = OpenTelemetry::new().propagation(false);
+      let client = ClientBuilder::from_env().open_telemetry(options).build()?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -872,27 +891,38 @@ While the SDK calls an [MCP tool](https://platform.claude.com/docs/en/agents-and
   ```
 
   ```rust Rust
-  use anthropic::types::messages::{MessageCreateParams, MessageParam, Model};
+  use anthropic::{
+      Client,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
   use opentelemetry::{
       Context, KeyValue, baggage::BaggageExt, global, propagation::TextMapCompositePropagator,
       trace::FutureExt,
   };
   use opentelemetry_sdk::propagation::{BaggagePropagator, TraceContextPropagator};
 
-  // Register a propagator that also writes baggage.
-  global::set_text_map_propagator(TextMapCompositePropagator::new(vec![
-      Box::new(TraceContextPropagator::new()),
-      Box::new(BaggagePropagator::new()),
-  ]));
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      // Register a propagator that also writes baggage.
+      global::set_text_map_propagator(TextMapCompositePropagator::new(vec![
+          Box::new(TraceContextPropagator::new()),
+          Box::new(BaggagePropagator::new()),
+      ]));
 
-  let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
-  let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
 
-  let context = Context::current_with_baggage([KeyValue::new("user.id", "4f2a")]);
-  let create = async { client.messages().create(params).await };
-  let message = create.with_context(context).await?;
+      let context = Context::current_with_baggage([KeyValue::new("user.id", "4f2a")]);
+      let create = async { client.messages().create(params).await };
+      let message = create.with_context(context).await?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -926,7 +956,7 @@ SDK tracing is available on every model.
 #### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
 
 * Availability: Available
-* Usage: The SDK traces the requests that your code sends, such as the events you send to a session; spans for the agent’s model requests and tool calls come from API tracing. In a self-hosted sandbox, the SDK’s environment worker also traces each tool it runs.
+* Usage: The SDK traces the requests your code sends, such as the events you send to a session. The Python, TypeScript, and Go SDKs also trace each tool that their session tool runner runs. API tracing covers the session and the agent’s work in it, such as model requests and the tools that the API runs. In a self-hosted sandbox, the environment worker in those SDKs traces the tools that it runs.
 
 | Status | Cloud platforms |
 | ----- | ----- |

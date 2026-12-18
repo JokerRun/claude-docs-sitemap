@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 44acc5449d331d7402b34fe38a9ef793bd21aef4c3239893398b0c92e4063c99
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 2d6ece068b05bf81e6d7bc4f06ba25532b9cbc8d01471d1e987d066f20a59d36
 ---
 
 ---
@@ -579,7 +579,7 @@ Add an optional `input_examples` field to your tool definition with an array of 
   ```
 
   ```rust Rust
-  // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
+  // cargo add anthropic schemars --features anthropic/schemars
   #[derive(JsonSchema)]
   struct GetWeather {
       /// The city and state, e.g. San Francisco, CA
@@ -595,20 +595,29 @@ Add an optional `input_examples` field to your tool definition with an array of 
       Fahrenheit,
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let tool = Tool::for_type::<GetWeather>("get_weather")
-      .description("Get the current weather in a given location")
-      .input_examples([
-          json!({ "location": "San Francisco, CA", "unit": "fahrenheit" }),
-          json!({ "location": "Tokyo, Japan", "unit": "celsius" }),
-          json!({ "location": "New York, NY" }), // 'unit' is optional
-      ]);
+      let tool = Tool::for_type::<GetWeather>("get_weather")
+          .description("Get the current weather in a given location")
+          .input_examples([
+              json!({ "location": "San Francisco, CA", "unit": "fahrenheit" }),
+              json!({ "location": "Tokyo, Japan", "unit": "celsius" }),
+              json!({ "location": "New York, NY" }), // 'unit' is optional
+          ]);
 
-  let question = MessageParam::user("What's the weather like in San Francisco?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).add_tool(tool);
-  let response = client.messages().create(params).await?;
-  println!("{response:#?}");
+      let question = MessageParam::user("What's the weather like in San Francisco?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .add_tool(tool)
+          .build();
+      let response = client.messages().create(params).await?;
+      println!("{response:#?}");
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -915,17 +924,25 @@ On models that support it, the highlighted lines are the only difference from a 
       location: String,
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let tool = Tool::for_type::<GetWeather>("get_weather")
-      .description("Get the current weather in a given location");
+      let tool = Tool::for_type::<GetWeather>("get_weather")
+          .description("Get the current weather in a given location");
 
-  let question = MessageParam::user("What's the weather like in San Francisco?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5, [question], 1024)
-      .add_tool(tool)
-      .tool_choice(ToolChoice::tool("get_weather"));
-  let response = client.messages().create(params).await?;
-  println!("{response:#?}");
+      let question = MessageParam::user("What's the weather like in San Francisco?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5)
+          .max_tokens(1024)
+          .messages([question])
+          .add_tool(tool)
+          .tool_choice(ToolChoice::tool("get_weather"))
+          .build();
+      let response = client.messages().create(params).await?;
+      println!("{response:#?}");
+      Ok(())
+  }
   ```
 </CodeGroup>
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/cache-diagnostics
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: c7bbb291eea075028320cb2f033d5f4905c43d6ae1cfbc70b571e1ec4290d5e3
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 7ed12cdc350850d274ca352de71e07a772a415379674ecad6057f632b30f275e
 ---
 
 ---
@@ -429,7 +429,7 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
 
   ```rust Rust
   use anthropic::{
-      Nullable,
+      Client, Nullable,
       types::{
           beta::messages::{
               BetaCacheControl, BetaDiagnosticsParam, BetaMessageParam, MessageCreateParams,
@@ -438,31 +438,39 @@ Sertakan objek `diagnostics` pada setiap giliran. Objek inilah yang menjadi tand
       },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let system = "You are an AI assistant analyzing a large document. <document>...</document>";
+      let system = "You are an AI assistant analyzing a large document. <document>...</document>";
 
-  // Giliran 1: ikut serta dengan previous_message_id bernilai null
-  let question = BetaMessageParam::user("Summarize section 1.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .cache_control(BetaCacheControl::ephemeral())
-      .system(system)
-      .diagnostics(BetaDiagnosticsParam::new().previous_message_id(Nullable::Null));
-  let first = client.beta().messages().create(&params).await?;
+      // Giliran 1: ikut serta dengan previous_message_id bernilai null
+      let question = BetaMessageParam::user("Summarize section 1.");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .cache_control(BetaCacheControl::ephemeral())
+          .system(system)
+          .diagnostics(BetaDiagnosticsParam::new().previous_message_id(Nullable::Null))
+          .build();
+      let first = client.beta().messages().create(&params).await?;
 
-  // Giliran 2: rujuk id respons sebelumnya
-  let params = params
-      .diagnostics(BetaDiagnosticsParam::new().previous_message_id(&first.id))
-      .add_message(first)
-      .add_message(BetaMessageParam::user("Now summarize section 2."));
-  let second = client.beta().messages().create(params).await?;
+      // Giliran 2: rujuk id respons sebelumnya
+      let params = params
+          .diagnostics(BetaDiagnosticsParam::new().previous_message_id(&first.id))
+          .add_message(first)
+          .add_message(BetaMessageParam::user("Now summarize section 2."));
+      let second = client.beta().messages().create(params).await?;
 
-  match second.diagnostics {
-      None => println!("No divergence detected."),
-      Some(diagnostics) => match diagnostics.cache_miss_reason {
-          None => println!("Comparison still pending."),
-          Some(reason) => println!("cache_miss_reason: {}", reason.kind()),
-      },
+      match second.diagnostics {
+          None => println!("No divergence detected."),
+          Some(diagnostics) => match diagnostics.cache_miss_reason {
+              None => println!("Comparison still pending."),
+              Some(reason) => println!("cache_miss_reason: {}", reason.kind()),
+          },
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -1067,7 +1075,7 @@ Dalam percakapan multi-giliran, bawa `id` respons terbaru ke depan sebagai `prev
 
   ```rust Rust
   use anthropic::{
-      Nullable,
+      Client, Nullable,
       types::{
           beta::messages::{
               BetaCacheControl, BetaDiagnosticsParam, BetaMessageParam, MessageCreateParams,
@@ -1076,30 +1084,38 @@ Dalam percakapan multi-giliran, bawa `id` respons terbaru ke depan sebagai `prev
       },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let system = "You are an AI assistant analyzing a large document. <document>...</document>";
-  let questions = ["Summarize section 1.", "Now section 2.", "Now section 3."];
+      let system = "You are an AI assistant analyzing a large document. <document>...</document>";
+      let questions = ["Summarize section 1.", "Now section 2.", "Now section 3."];
 
-  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [], 1024)
-      .cache_control(BetaCacheControl::ephemeral())
-      .system(system);
-  let mut previous_id = Nullable::Null;
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([])
+          .cache_control(BetaCacheControl::ephemeral())
+          .system(system)
+          .build();
+      let mut previous_id = Nullable::Null;
 
-  for (turn, question) in (1..).zip(questions) {
-      params = params
-          .add_message(BetaMessageParam::user(question))
-          .diagnostics(BetaDiagnosticsParam::new().previous_message_id(previous_id));
-      let response = client.beta().messages().create(&params).await?;
+      for (turn, question) in (1..).zip(questions) {
+          params = params
+              .add_message(BetaMessageParam::user(question))
+              .diagnostics(BetaDiagnosticsParam::new().previous_message_id(previous_id));
+          let response = client.beta().messages().create(&params).await?;
 
-      if let Some(diagnostics) = &response.diagnostics
-          && let Some(reason) = &diagnostics.cache_miss_reason
-      {
-          println!("Turn {turn} cache_miss_reason: {}", reason.kind());
+          if let Some(diagnostics) = &response.diagnostics
+              && let Some(reason) = &diagnostics.cache_miss_reason
+          {
+              println!("Turn {turn} cache_miss_reason: {}", reason.kind());
+          }
+
+          previous_id = Nullable::Some(response.id.clone());
+          params = params.add_message(response);
       }
-
-      previous_id = Nullable::Some(response.id.clone());
-      params = params.add_message(response);
+      Ok(())
   }
   ```
 </CodeGroup>

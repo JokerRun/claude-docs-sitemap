@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/mcp
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 2d21be156fa5ed35badcae2cb8e5e725a57d9fae0d299b12de713ddf048b3a49
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: b6d0c3a1f541d7aeb473b3507a6a7a427e72d80804d8640feaa5ce0c9c7cc0a7
 ---
 
 ---
@@ -656,7 +656,7 @@ In cloud sessions and chats that have tasks, a [subagent](https://code.claude.co
 
 #### Answer an MCP task's question in the cloud
 
-When a task asks you a question in a cloud session or chat, select **Allow** on the permission prompt, then answer in the form that opens. If the prompt is denied, or if the form closes before you answer, the task keeps waiting, so ask Claude to show the question again.
+When a task asks you a question in a cloud session or claude.ai chat, select **Allow** if a permission prompt appears, then answer in the form that opens. If the prompt is denied or the form closes before you answer, the task keeps waiting, so ask Claude to show the question again.
 
 You can't answer in the **Cowork** option, in Claude Code's [cloud scheduled tasks](https://code.claude.com/docs/en/routines.md), or in recurring work that you schedule from a chat or from Cowork. If Claude reports there, or in any other session or chat, that the question cancelled the MCP task, start the MCP task again from an interactive terminal session.
 
@@ -2014,7 +2014,7 @@ For example, if you added a server named `docs` that has a `pdf` skill, the skil
 /docs:pdf report.pdf
 ```
 
-Connector and plugin servers add a prefix, such as `claude_ai_Docs:pdf` for a connector named Docs, or `plugin_my-plugin_docs:pdf` for a `docs` server from `my-plugin`. In `<server>`, spaces and punctuation other than `-` become `_`.
+Connector and plugin servers add a prefix, such as `claude_ai_Docs:pdf` in the terminal for a connector named Docs, or `plugin_my-plugin_docs:pdf` for a `docs` server from `my-plugin`. In `<server>`, spaces and punctuation other than `-` become `_`.
 
 ### Approvals for MCP skills
 

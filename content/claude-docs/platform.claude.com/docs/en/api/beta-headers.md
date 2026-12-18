@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta-headers
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: ea747cead47d4665252476e5d9bc04b04256ab91c3a8f7b623d1501037e2a26e
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: cb32ffcf8798d8f917e510f837c76ad9762f5a185525c41c093bb8b993c9afa6
 ---
 
 ---
@@ -158,11 +158,15 @@ The following example sends a request with the [context editing](https://platfor
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = BetaMessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .add_beta(AnthropicBeta::ContextManagement2025_06_27);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .add_beta(AnthropicBeta::ContextManagement2025_06_27)
+      .build();
   let response = client.beta().messages().create(params).await?;
 
   println!("{:#?}", response.content);

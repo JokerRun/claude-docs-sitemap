@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/opus-5-5/whats-new-opus-5-5
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: b5eac9b24c7fb2ee8f2e17f00278304e39cef4dc219c7ffb5a729fe5356f261b
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 3e17e5125975670bc787232eae378ed14cca87f0213dd6805841cdef0d8df5b1
 ---
 
 ---
@@ -187,7 +187,7 @@ Perbarui ID model Anda:
   ```
 </CodeGroup>
 
-Kemudian hapus pengaturan `thinking: {"type": "disabled"}` atau `thinking: {"type": "enabled", ...}` apa pun dan pilih level [effort](https://platform.claude.com/docs/id/build-with-claude/effort) sebagai gantinya. Ganti tipe `tool_choice` `any` dan `tool` dengan `auto` ditambah [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use). Jika Anda menggunakan alat penggunaan komputer melalui `computer_20251124`, [pindahlah ke toolset](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124). Di Amazon Bedrock, `computer_20251124` juga berfungsi. Jika antarmuka Anda menampilkan teks di antara panggilan alat, tetapkan juga `thinking.display`; lihat [Teks di antara pemanggilan alat dikembalikan dalam blok pemikiran](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#text-between-tool-calls). Lihat [Panduan migrasi Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide) untuk petunjuk langkah demi langkah dari Claude Opus 5 dan model sebelumnya, serta daftar periksa lengkapnya.
+Kemudian hapus pengaturan `thinking: {"type": "disabled"}` atau `thinking: {"type": "enabled", ...}` apa pun dan pilih level [effort](https://platform.claude.com/docs/id/build-with-claude/effort) sebagai gantinya. Ganti tipe `tool_choice` `any` dan `tool` dengan `auto` ditambah [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use). Jika Anda menggunakan alat penggunaan komputer melalui `computer_20251124`, [pindahlah ke toolset](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124). Di Amazon Bedrock, `computer_20251124` juga berfungsi. Jika antarmuka Anda menampilkan teks di antara panggilan alat, tetapkan juga `thinking.display`; lihat [Teks di antara panggilan alat dikembalikan dalam blok pemikiran](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#text-between-tool-calls). Lihat [Panduan migrasi Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide) untuk petunjuk langkah demi langkah dari Claude Opus 5 dan model sebelumnya, serta daftar periksa lengkapnya.
 
 ## Langkah selanjutnya
 

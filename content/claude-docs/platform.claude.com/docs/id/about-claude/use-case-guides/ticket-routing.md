@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/use-case-guides/ticket-routing
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: e08f8075c40d142486a832d63c460ee03c5dd26862671752bb10fad42803f217
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: aba574a3f091f417f1d554334043d862f3cae2c42b703ac85c53a9557b9d682c
 ---
 
 ---
@@ -683,58 +683,58 @@ Berikut adalah contoh prompt klasifikasi perutean tiket:
   ```rust Rust
   fn classify_support_request(ticket_contents: &str) {
       // Definisikan prompt untuk tugas klasifikasi
-      let classification_prompt = indoc::formatdoc! {"
-          You will be acting as a customer support ticket classification system. Your task is to analyze customer support requests and output the appropriate classification intent for each request, along with a one-sentence summary of the request.
+      let classification_prompt = format!("\
+  You will be acting as a customer support ticket classification system. Your task is to analyze customer support requests and output the appropriate classification intent for each request, along with a one-sentence summary of the request.
 
-          Here is the customer support request you need to classify:
+  Here is the customer support request you need to classify:
 
-          <request>{ticket_contents}</request>
+  <request>{ticket_contents}</request>
 
-          Please carefully analyze the above request to determine the customer's core intent and needs. Consider what the customer is asking for or has concerns about.
+  Please carefully analyze the above request to determine the customer's core intent and needs. Consider what the customer is asking for or has concerns about.
 
-          First, write a one-sentence summary of the request inside <summary> tags.
+  First, write a one-sentence summary of the request inside <summary> tags.
 
-          Then, output the appropriate classification label for the request inside an <intent> tag. The valid intents are:
-          <intents>
-          <intent>Support, Feedback, Complaint</intent>
-          <intent>Order Tracking</intent>
-          <intent>Refund/Exchange</intent>
-          </intents>
+  Then, output the appropriate classification label for the request inside an <intent> tag. The valid intents are:
+  <intents>
+  <intent>Support, Feedback, Complaint</intent>
+  <intent>Order Tracking</intent>
+  <intent>Refund/Exchange</intent>
+  </intents>
 
-          A request may have ONLY ONE applicable intent. Only include the intent that is most applicable to the request.
+  A request may have ONLY ONE applicable intent. Only include the intent that is most applicable to the request.
 
-          As an example, consider the following request:
-          <request>Hello! I had high-speed fiber internet installed on Saturday and my installer, Kevin, was absolutely fantastic! Where can I send my positive review? Thanks for your help!</request>
+  As an example, consider the following request:
+  <request>Hello! I had high-speed fiber internet installed on Saturday and my installer, Kevin, was absolutely fantastic! Where can I send my positive review? Thanks for your help!</request>
 
-          Here is an example of how your output should be formatted (for the above example request):
-          <summary>The user seeks information in order to leave positive feedback.</summary>
-          <intent>Support, Feedback, Complaint</intent>
+  Here is an example of how your output should be formatted (for the above example request):
+  <summary>The user seeks information in order to leave positive feedback.</summary>
+  <intent>Support, Feedback, Complaint</intent>
 
-          Here are a few more examples:
-          <examples>
-          <example 2>
-          Example 2 Input:
-          <request>I wanted to write and personally thank you for the compassion you showed towards my family during my father's funeral this past weekend. Your staff was so considerate and helpful throughout this whole process; it really took a load off our shoulders. The visitation brochures were beautiful. We'll never forget the kindness you showed us and we are so appreciative of how smoothly the proceedings went. Thank you, again, Amarantha Hill on behalf of the Hill Family.</request>
+  Here are a few more examples:
+  <examples>
+  <example 2>
+  Example 2 Input:
+  <request>I wanted to write and personally thank you for the compassion you showed towards my family during my father's funeral this past weekend. Your staff was so considerate and helpful throughout this whole process; it really took a load off our shoulders. The visitation brochures were beautiful. We'll never forget the kindness you showed us and we are so appreciative of how smoothly the proceedings went. Thank you, again, Amarantha Hill on behalf of the Hill Family.</request>
 
-          Example 2 Output:
-          <summary>User leaves a positive review of their experience.</summary>
-          <intent>Support, Feedback, Complaint</intent>
-          </example 2>
-          <example 3>
+  Example 2 Output:
+  <summary>User leaves a positive review of their experience.</summary>
+  <intent>Support, Feedback, Complaint</intent>
+  </example 2>
+  <example 3>
 
-          […]
+  […]
 
-          </example 8>
-          <example 9>
-          Example 9 Input:
-          <request>Your website keeps sending ad-popups that block the entire screen. It took me twenty minutes just to finally find the phone number to call and complain. How can I possibly access my account information with all of these popups? Can you access my account for me, since your website is broken? I need to know what the address is on file.</request>
+  </example 8>
+  <example 9>
+  Example 9 Input:
+  <request>Your website keeps sending ad-popups that block the entire screen. It took me twenty minutes just to finally find the phone number to call and complain. How can I possibly access my account information with all of these popups? Can you access my account for me, since your website is broken? I need to know what the address is on file.</request>
 
-          Example 9 Output:
-          <summary>The user requests help accessing their web account information.</summary>
-          <intent>Support, Feedback, Complaint</intent>
-          </example 9>
+  Example 9 Output:
+  <summary>The user requests help accessing their web account information.</summary>
+  <intent>Support, Feedback, Complaint</intent>
+  </example 9>
 
-          Remember to always include your one-sentence summary before your intent output. The summary should be enclosed in <summary> tags and the intent in <intent> tags. Return only the summary and the intent."};
+  Remember to always include your one-sentence summary before your intent output. The summary should be enclosed in <summary> tags and the intent in <intent> tags. Return only the summary and the intent.");
   }
   ```
 </CodeGroup>
@@ -777,7 +777,7 @@ Bangun struktur penerapan. Mulailah dengan mendefinisikan signature fungsi untuk
 
 
   def classify_support_request(ticket_contents):
-      # Tentukan prompt untuk tugas klasifikasi
+      # Definisikan prompt untuk tugas klasifikasi
       classification_prompt = f"""You will be acting as a customer support ticket classification system.
           […]
           ... The summary should be enclosed in <summary> tags and the intent in <intent> tags. Return only the summary and the intent.
@@ -917,7 +917,7 @@ Bangun struktur penerapan. Mulailah dengan mendefinisikan signature fungsi untuk
   const defaultModel = anthropic.ModelClaudeHaiku5_5
 
   func classifySupportRequest(ctx context.Context, ticketContents string) (summary, intent string, err error) {
-  	// Definisikan prompt untuk tugas klasifikasi
+  	// Tentukan prompt untuk tugas klasifikasi
   	classificationPrompt := `You will be acting as a customer support ticket classification system.
   		[…]
   		... The summary should be enclosed in <summary> tags and the intent in <intent> tags. Return only the summary and the intent.
@@ -974,7 +974,7 @@ Bangun struktur penerapan. Mulailah dengan mendefinisikan signature fungsi untuk
   record Classification(String summary, String intent) {}
 
   Classification classifySupportRequest(String ticketContents) {
-      // Definisikan prompt untuk tugas klasifikasi
+      // Tentukan prompt untuk tugas klasifikasi
       String classificationPrompt = """
           You will be acting as a customer support ticket classification system.
           […]
@@ -1070,7 +1070,7 @@ Bangun struktur penerapan. Mulailah dengan mendefinisikan signature fungsi untuk
   DEFAULT_MODEL = Anthropic::Model::CLAUDE_HAIKU_5_5
 
   def classify_support_request(client, ticket_contents)
-    # Definisikan prompt untuk tugas klasifikasi
+    # Tentukan prompt untuk tugas klasifikasi
     classification_prompt = <<~PROMPT
       You will be acting as a customer support ticket classification system.
       […]
@@ -1097,61 +1097,66 @@ Bangun struktur penerapan. Mulailah dengan mendefinisikan signature fungsi untuk
   ```
 
   ```rust Rust
-  #[tokio::main]
-  async fn main() -> anyhow::Result<()> {
-      use anthropic::{
-          Client,
-          types::messages::{
-              EffortLevel, MessageCreateParams, MessageParam, Model, OutputConfig, StopReason,
-          },
-      };
+  use anthropic::{
+      Client,
+      types::messages::{
+          EffortLevel, MessageCreateParams, MessageParam, Model, OutputConfig, StopReason,
+      },
+  };
 
-      // Buat instans klien Claude API
-      let client = Client::from_env()?;
+  // Tetapkan model default
+  const DEFAULT_MODEL: Model = Model::ClaudeHaiku5_5;
 
-      // Tetapkan model default
-      const DEFAULT_MODEL: Model = Model::ClaudeHaiku5_5;
+  fn extract_tag(text: &str, tag: &str) -> anyhow::Result<String> {
+      let pattern = regex::Regex::new(&format!("(?s)<{tag}>(.*?)</{tag}>"))?;
+      Ok(pattern
+          .captures(text)
+          .map_or_default(|captures| captures[1].trim().to_owned()))
+  }
 
-      fn extract_tag(text: &str, tag: &str) -> anyhow::Result<String> {
-          let pattern = regex::Regex::new(&format!("(?s)<{tag}>(.*?)</{tag}>"))?;
-          Ok(match pattern.captures(text) {
-              Some(captures) => captures[1].trim().to_owned(),
-              None => String::new(),
-          })
-      }
-
-      async fn classify_support_request(
-          client: &Client,
-          ticket_contents: &str,
-      ) -> anyhow::Result<(String, String)> {
-          // Definisikan prompt untuk tugas klasifikasi
-          let classification_prompt = format!(
-              "You will be acting as a customer support ticket classification system.
+  async fn classify_support_request(
+      client: &Client,
+      ticket_contents: &str,
+  ) -> anyhow::Result<(String, String)> {
+      // Definisikan prompt untuk tugas klasifikasi
+      let classification_prompt = format!(
+          "\
+  You will be acting as a customer support ticket classification system.
   […]
   <request>{ticket_contents}</request>
   […]
   ... The summary should be enclosed in <summary> tags and the intent in <intent> tags. \
   Return only the summary and the intent."
-          );
+      );
 
-          // Kirim prompt ke API untuk mengklasifikasikan permintaan dukungan.
-          let question = MessageParam::user(classification_prompt);
-          let params = MessageCreateParams::new(DEFAULT_MODEL, [question], 2048)
-              .output_config(OutputConfig::new().effort(EffortLevel::Low));
-          let message = client.messages().create(params).await?;
-          if message.stop_reason == Some(StopReason::Refusal) {
-              anyhow::bail!("Claude declined to classify this ticket.");
-          }
-          let summary_and_intent = message.text();
+      // Kirim prompt ke API untuk mengklasifikasikan permintaan dukungan.
+      let question = MessageParam::user(classification_prompt);
+      let params = MessageCreateParams::builder()
+          .model(DEFAULT_MODEL)
+          .max_tokens(2048)
+          .messages([question])
+          .output_config(OutputConfig::new().effort(EffortLevel::Low))
+          .build();
+      let message = client.messages().create(params).await?;
+      anyhow::ensure!(
+          message.stop_reason != Some(StopReason::Refusal),
+          "Claude declined to classify this ticket."
+      );
+      let summary_and_intent = message.text();
 
-          // Gunakan ekspresi reguler untuk mengekstrak `summary`.
-          let summary = extract_tag(&summary_and_intent, "summary")?;
+      // Gunakan ekspresi reguler untuk mengekstrak `summary`.
+      let summary = extract_tag(&summary_and_intent, "summary")?;
 
-          // Dengan cara yang sama, ekstrak juga `intent`.
-          let intent = extract_tag(&summary_and_intent, "intent")?;
+      // Dengan cara yang sama, ekstrak juga `intent`.
+      let intent = extract_tag(&summary_and_intent, "intent")?;
 
-          Ok((summary, intent))
-      }
+      Ok((summary, intent))
+  }
+
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      // Buat instans klien Claude API
+      let client = Client::from_env()?;
       Ok(())
   }
   ```
@@ -1231,7 +1236,7 @@ Untuk menilai hal ini, pertama-tama modifikasi skrip agar membandingkan maksud y
       )
       summary = summary_match.group(1).strip() if summary_match else ""
 
-      # Demikian pula, ekstrak juga `intent`.
+      # Dengan cara yang sama, ekstrak juga `intent`.
       intent_match = re.search(r"<intent>(.*?)</intent>", summary_and_intent, re.DOTALL)
       intent = intent_match.group(1).strip() if intent_match else ""
 
@@ -1243,17 +1248,17 @@ Untuk menilai hal ini, pertama-tama modifikasi skrip agar membandingkan maksud y
   ```
 
   ```typescript TypeScript
-  // Buat instans klien Claude API
+  // Buat instance klien Claude API
   const client = new Anthropic();
 
-  // Atur model default
+  // Tetapkan model default
   const DEFAULT_MODEL = "claude-haiku-5-5";
 
   async function classifySupportRequest(
     ticketContents: string,
     actualIntent: string
   ): Promise<{ summary: string; intent: string; correct: boolean; usage: Anthropic.Usage }> {
-    // Tentukan prompt untuk tugas klasifikasi
+    // Definisikan prompt untuk tugas klasifikasi
     const classificationPrompt = `You will be acting as a customer support ticket classification system.
       […]
       ... The summary should be enclosed in <summary> tags and the intent in <intent> tags. Return only the summary and the intent.
@@ -1273,7 +1278,7 @@ Untuk menilai hal ini, pertama-tama modifikasi skrip agar membandingkan maksud y
     const textBlock = message.content.find((block) => block.type === "text");
     const summaryAndIntent = textBlock?.text ?? "";
 
-    // Gunakan regular expression untuk mengekstrak `summary`.
+    // Gunakan ekspresi reguler untuk mengekstrak `summary`.
     const summaryMatch = /<summary>(.*?)<\/summary>/s.exec(summaryAndIntent);
     const summary = summaryMatch?.[1].trim() ?? "";
 
@@ -1293,7 +1298,7 @@ Untuk menilai hal ini, pertama-tama modifikasi skrip agar membandingkan maksud y
   using System.Text.RegularExpressions;
   // ...
 
-  // Buat instance klien Claude API
+  // Buat instans klien Claude API
   AnthropicClient client = new();
 
   // Tetapkan model default
@@ -1358,7 +1363,7 @@ Untuk menilai hal ini, pertama-tama modifikasi skrip agar membandingkan maksud y
   // Buat instance klien Claude API
   var client = anthropic.NewClient()
 
-  // Atur model default
+  // Tetapkan model default
   const defaultModel = anthropic.ModelClaudeHaiku5_5
 
   func classifySupportRequest(ctx context.Context, ticketContents, actualIntent string) (summary, intent string, correct bool, usage anthropic.Usage, err error) {
@@ -1415,7 +1420,7 @@ Untuk menilai hal ini, pertama-tama modifikasi skrip agar membandingkan maksud y
   import java.util.regex.Matcher;
   import java.util.regex.Pattern;
 
-  // Buat instans klien API Claude
+  // Buat instance klien Claude API
   final AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   // Tetapkan model default
@@ -1424,7 +1429,7 @@ Untuk menilai hal ini, pertama-tama modifikasi skrip agar membandingkan maksud y
   record Classification(String summary, String intent, boolean correct, Usage usage) {}
 
   Classification classifySupportRequest(String ticketContents, String actualIntent) {
-      // Definisikan prompt untuk tugas klasifikasi
+      // Tentukan prompt untuk tugas klasifikasi
       String classificationPrompt = """
           You will be acting as a customer support ticket classification system.
           […]
@@ -1455,7 +1460,7 @@ Untuk menilai hal ini, pertama-tama modifikasi skrip agar membandingkan maksud y
           .matcher(summaryAndIntent);
       String summary = summaryMatch.find() ? summaryMatch.group(1).strip() : "";
 
-      // Dengan cara serupa, ekstrak juga `intent`.
+      // Dengan cara yang sama, ekstrak juga `intent`.
       Matcher intentMatch = Pattern.compile("<intent>(.*?)</intent>", Pattern.DOTALL)
           .matcher(summaryAndIntent);
       String intent = intentMatch.find() ? intentMatch.group(1).strip() : "";
@@ -1469,7 +1474,7 @@ Untuk menilai hal ini, pertama-tama modifikasi skrip agar membandingkan maksud y
   ```
 
   ```php PHP
-  // Buat instance klien Claude API
+  // Buat instance klien API Claude
   $client = new Client();
 
   // Tetapkan model default
@@ -1511,7 +1516,7 @@ Untuk menilai hal ini, pertama-tama modifikasi skrip agar membandingkan maksud y
           ? trim($summaryMatch[1])
           : '';
 
-      // Dengan cara serupa, ekstrak juga `intent`.
+      // Dengan cara yang sama, ekstrak juga `intent`.
       $intent = preg_match('/<intent>(.*?)<\/intent>/s', $summaryAndIntent, $intentMatch)
           ? trim($intentMatch[1])
           : '';
@@ -1525,14 +1530,14 @@ Untuk menilai hal ini, pertama-tama modifikasi skrip agar membandingkan maksud y
   ```
 
   ```ruby Ruby
-  # Buat instance klien Claude API
+  # Buat instance klien API Claude
   client = Anthropic::Client.new
 
   # Tetapkan model default
   DEFAULT_MODEL = Anthropic::Model::CLAUDE_HAIKU_5_5
 
   def classify_support_request(client, ticket_contents, actual_intent)
-    # Definisikan prompt untuk tugas klasifikasi
+    # Tentukan prompt untuk tugas klasifikasi
     classification_prompt = <<~PROMPT
       You will be acting as a customer support ticket classification system.
       […]
@@ -1553,7 +1558,7 @@ Untuk menilai hal ini, pertama-tama modifikasi skrip agar membandingkan maksud y
     # Gunakan ekspresi reguler untuk mengekstrak `summary`.
     summary = summary_and_intent[%r{<summary>(.*?)</summary>}m, 1]&.strip || ""
 
-    # Dengan cara yang sama, ekstrak juga `intent`.
+    # Dengan cara serupa, ekstrak juga `intent`.
     intent = summary_and_intent[%r{<intent>(.*?)</intent>}m, 1]&.strip || ""
 
     # Periksa apakah prediksi model sudah benar.
@@ -1565,65 +1570,69 @@ Untuk menilai hal ini, pertama-tama modifikasi skrip agar membandingkan maksud y
   ```
 
   ```rust Rust
-  #[tokio::main]
-  async fn main() -> anyhow::Result<()> {
-      use anthropic::{
-          Client,
-          types::messages::{
-              EffortLevel, MessageCreateParams, MessageParam, Model, OutputConfig, StopReason, Usage,
-          },
-      };
+  use anthropic::{
+      Client,
+      types::messages::{
+          EffortLevel, MessageCreateParams, MessageParam, Model, OutputConfig, StopReason, Usage,
+      },
+  };
 
-      // Buat instans klien Claude API
-      let client = Client::from_env()?;
+  // Tetapkan model default
+  const DEFAULT_MODEL: Model = Model::ClaudeHaiku5_5;
 
-      // Tetapkan model default
-      const DEFAULT_MODEL: Model = Model::ClaudeHaiku5_5;
+  fn extract_tag(text: &str, tag: &str) -> anyhow::Result<String> {
+      let pattern = regex::Regex::new(&format!("(?s)<{tag}>(.*?)</{tag}>"))?;
+      Ok(pattern
+          .captures(text)
+          .map_or_default(|captures| captures[1].trim().to_owned()))
+  }
 
-      fn extract_tag(text: &str, tag: &str) -> anyhow::Result<String> {
-          let pattern = regex::Regex::new(&format!("(?s)<{tag}>(.*?)</{tag}>"))?;
-          Ok(match pattern.captures(text) {
-              Some(captures) => captures[1].trim().to_owned(),
-              None => String::new(),
-          })
-      }
-
-      async fn classify_support_request(
-          client: &Client,
-          ticket_contents: &str,
-          actual_intent: &str,
-      ) -> anyhow::Result<(String, String, bool, Usage)> {
-          // Definisikan prompt untuk tugas klasifikasi
-          let classification_prompt = format!(
-              "You will be acting as a customer support ticket classification system.
+  async fn classify_support_request(
+      client: &Client,
+      ticket_contents: &str,
+      actual_intent: &str,
+  ) -> anyhow::Result<(String, String, bool, Usage)> {
+      // Definisikan prompt untuk tugas klasifikasi
+      let classification_prompt = format!(
+          "\
+  You will be acting as a customer support ticket classification system.
   […]
   <request>{ticket_contents}</request>
   […]
   ... The summary should be enclosed in <summary> tags and the intent in <intent> tags. \
   Return only the summary and the intent."
-          );
+      );
 
-          let question = MessageParam::user(classification_prompt);
-          let params = MessageCreateParams::new(DEFAULT_MODEL, [question], 2048)
-              .output_config(OutputConfig::new().effort(EffortLevel::Low));
-          let message = client.messages().create(params).await?;
-          if message.stop_reason == Some(StopReason::Refusal) {
-              return Ok((String::new(), String::new(), false, message.usage));
-          }
-          let summary_and_intent = message.text();
-
-          // Gunakan ekspresi reguler untuk mengekstrak `summary`.
-          let summary = extract_tag(&summary_and_intent, "summary")?;
-
-          // Demikian pula, ekstrak juga `intent`.
-          let intent = extract_tag(&summary_and_intent, "intent")?;
-
-          // Periksa apakah prediksi model sudah benar.
-          let correct = actual_intent.trim() == intent;
-
-          // Kembalikan ringkasan, intent, status kebenaran, dan penggunaan.
-          Ok((summary, intent, correct, message.usage))
+      let question = MessageParam::user(classification_prompt);
+      let params = MessageCreateParams::builder()
+          .model(DEFAULT_MODEL)
+          .max_tokens(2048)
+          .messages([question])
+          .output_config(OutputConfig::new().effort(EffortLevel::Low))
+          .build();
+      let message = client.messages().create(params).await?;
+      if message.stop_reason == Some(StopReason::Refusal) {
+          return Ok((String::new(), String::new(), false, message.usage));
       }
+      let summary_and_intent = message.text();
+
+      // Gunakan ekspresi reguler untuk mengekstrak `summary`.
+      let summary = extract_tag(&summary_and_intent, "summary")?;
+
+      // Dengan cara yang sama, ekstrak juga `intent`.
+      let intent = extract_tag(&summary_and_intent, "intent")?;
+
+      // Periksa apakah prediksi model sudah benar.
+      let correct = actual_intent.trim() == intent;
+
+      // Kembalikan ringkasan, intent, status kebenaran, dan penggunaan.
+      Ok((summary, intent, correct, message.usage))
+  }
+
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      // Buat instans klien Claude API
+      let client = Client::from_env()?;
       Ok(())
   }
   ```

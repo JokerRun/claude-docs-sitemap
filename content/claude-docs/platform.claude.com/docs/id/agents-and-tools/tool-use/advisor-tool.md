@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 5c6edb08a021ecf14f817fa202d6d20afe712847af427205799145d6b700b9e5
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: a769a9b39ba5afbd6a4cdd7565c8a12daf56e4902391db92e0b33929628ab0ba
 ---
 
 ---
@@ -300,24 +300,35 @@ Advisor kurang cocok untuk tanya-jawab satu giliran (tidak ada yang perlu direnc
   ```
 
   ```rust Rust
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{BetaAdvisorTool20260301, BetaMessageParam, MessageCreateParams},
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{BetaAdvisorTool20260301, BetaMessageParam, MessageCreateParams},
+          },
+          messages::Model,
       },
-      messages::Model,
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let question = BetaMessageParam::user(
-      "Build a concurrent worker pool in Go with graceful shutdown. Keep it brief.",
-  );
-  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 16000)
-      .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
-      .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5));
-  let response = client.beta().messages().create(params).await?;
-  println!("{response:#?}");
+      let question = BetaMessageParam::user(
+          "Build a concurrent worker pool in Go with graceful shutdown. Keep it brief.",
+      );
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeSonnet5)
+          .max_tokens(16000)
+          .messages([question])
+          .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
+          .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5))
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      println!("{response:#?}");
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -780,32 +791,43 @@ Kirimkan kembali konten asisten lengkap, termasuk blok `advisor_tool_result`, ke
   ```
 
   ```rust Rust
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{BetaAdvisorTool20260301, BetaMessageParam, MessageCreateParams},
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{BetaAdvisorTool20260301, BetaMessageParam, MessageCreateParams},
+          },
+          messages::Model,
       },
-      messages::Model,
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let question = BetaMessageParam::user(
-      "Build a concurrent worker pool in Go with graceful shutdown. Keep it brief.",
-  );
-  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 16000)
-      .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
-      .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5));
-  let response = client.beta().messages().create(&params).await?;
+      let question = BetaMessageParam::user(
+          "Build a concurrent worker pool in Go with graceful shutdown. Keep it brief.",
+      );
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeSonnet5)
+          .max_tokens(16000)
+          .messages([question])
+          .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
+          .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5))
+          .build();
+      let response = client.beta().messages().create(&params).await?;
 
-  let params = params
-      // Tambahkan seluruh konten respons, termasuk blok advisor_tool_result apa pun
-      .add_message(response)
-      // Lanjutkan percakapan
-      .add_message(BetaMessageParam::user(
-          "Now add a max-in-flight limit of 10.",
-      ));
-  let response = client.beta().messages().create(params).await?;
+      let params = params
+          // Tambahkan seluruh konten respons, termasuk blok advisor_tool_result apa pun
+          .add_message(response)
+          // Lanjutkan percakapan
+          .add_message(BetaMessageParam::user(
+              "Now add a max-in-flight limit of 10.",
+          ));
+      let response = client.beta().messages().create(params).await?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1336,23 +1358,20 @@ Dengan `NUDGE_TURN` default bernilai 2, pengingat biasanya tiba setelah model me
   ```
 
   ```rust Rust
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{
-              BetaAdvisorTool20260301, BetaContentBlock, BetaMessage, BetaMessageParam,
-              BetaServerToolUseBlockName, BetaStopReason, BetaToolResultBlockParam,
-              MessageCreateParams,
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaAdvisorTool20260301, BetaContentBlock, BetaMessage, BetaMessageParam,
+                  BetaServerToolUseBlockName, BetaStopReason, BetaToolResultBlockParam,
+                  MessageCreateParams,
+              },
           },
+          messages::Model,
       },
-      messages::Model,
   };
-
-  const NUDGE_TURN: u32 = 2; // inject before this assistant turn if no advisor call yet
-  const NUDGE_TEXT: &str = "You have not consulted the advisor yet. If the task has a \
-      non-obvious design decision or a failure mode you haven't ruled out, call advisor \
-      now before committing to an approach.";
-  const MAX_TURNS: u32 = 10; // agent loop cap
 
   // Ganti dengan dispatch alat Anda. Mengembalikan satu blok tool_result untuk setiap blok tool_use.
   fn run_your_tools(response: &BetaMessage) -> Vec<BetaToolResultBlockParam> {
@@ -1362,44 +1381,58 @@ Dengan `NUDGE_TURN` default bernilai 2, pengingat biasanya tiba setelah model me
           .collect()
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      const NUDGE_TURN: u32 = 2; // inject before this assistant turn if no advisor call yet
+      const NUDGE_TEXT: &str = "You have not consulted the advisor yet. If the task has a \
+          non-obvious design decision or a failure mode you haven't ruled out, call advisor \
+          now before committing to an approach.";
+      const MAX_TURNS: u32 = 10; // agent loop cap
 
-  let task =
-      BetaMessageParam::user("Build a concurrent worker pool in Go with graceful shutdown.");
-  let mut params = MessageCreateParams::new(Model::ClaudeHaiku5_5, [task], 4096)
-      .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5))
-      // ... alat Anda yang lain
-      .add_beta(AnthropicBeta::AdvisorTool2026_03_01);
-  let mut advisor_called = false;
+      let client = Client::from_env()?;
 
-  for turn in 1..=MAX_TURNS {
-      let response = client.beta().messages().create(&params).await?;
-      params = params.add_message(response.clone());
-      for block in &response.content {
-          if let BetaContentBlock::ServerToolUse(call) = block
-              && call.name == BetaServerToolUseBlockName::Advisor
-          {
-              advisor_called = true;
+      let task =
+          BetaMessageParam::user("Build a concurrent worker pool in Go with graceful shutdown.");
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeHaiku5_5)
+          .max_tokens(4096)
+          .messages([task])
+          .add_tool(BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5))
+          // ... alat Anda yang lain
+          .add_beta(AnthropicBeta::AdvisorTool2026_03_01)
+          .build();
+      let mut advisor_called = false;
+
+      for turn in 1..=MAX_TURNS {
+          let response = client.beta().messages().create(&params).await?;
+          params = params.add_message(response.clone());
+          advisor_called |= response.content.iter().any(|block| {
+              matches!(
+                  block,
+                  BetaContentBlock::ServerToolUse(call)
+                      if call.name == BetaServerToolUseBlockName::Advisor
+              )
+          });
+
+          match response.stop_reason {
+              Some(BetaStopReason::ToolUse) => {}
+              // Alat server tertunda; kirim ulang agar API dapat menyelesaikannya
+              Some(BetaStopReason::PauseTurn) => continue,
+              // end_turn, atau penghentian seperti max_tokens yang perlu ditangani
+              // (dijelaskan setelah contoh ini)
+              _ => break,
+          }
+
+          let results = run_your_tools(&response);
+          if !results.is_empty() {
+              params = params.add_message(BetaMessageParam::user(results));
+          }
+          // Lewati ini jika prompt sistem Anda sudah meminta model untuk jarang memanggil alat.
+          if turn == NUDGE_TURN - 1 && !advisor_called {
+              params = params.add_message(BetaMessageParam::user(NUDGE_TEXT));
           }
       }
-
-      match response.stop_reason {
-          Some(BetaStopReason::ToolUse) => {}
-          // Alat server tertunda; kirim ulang agar API dapat menyelesaikannya
-          Some(BetaStopReason::PauseTurn) => continue,
-          // end_turn, atau penghentian seperti max_tokens yang perlu ditangani
-          // (dijelaskan setelah contoh ini)
-          _ => break,
-      }
-
-      let results = run_your_tools(&response);
-      if !results.is_empty() {
-          params = params.add_message(BetaMessageParam::user(results));
-      }
-      // Lewati ini jika prompt sistem Anda sudah meminta model untuk jarang memanggil alat.
-      if turn == NUDGE_TURN - 1 && !advisor_called {
-          params = params.add_message(BetaMessageParam::user(NUDGE_TEXT));
-      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -1576,9 +1609,13 @@ Tetapkan `caching` pada definisi alat untuk mengaktifkan caching prompt untuk tr
       messages::Model,
   };
 
-  let advisor = BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5)
-      .caching(BetaCacheControlEphemeral::new().ttl(BetaCacheControlEphemeralTtl::FiveMinutes));
-  let tools = [advisor];
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let advisor = BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5)
+          .caching(BetaCacheControlEphemeral::new().ttl(BetaCacheControlEphemeralTtl::FiveMinutes));
+      let tools = [advisor];
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1761,9 +1798,7 @@ Alat advisor dapat dikomposisikan dengan alat sisi server dan sisi klien lainnya
   ```rust Rust
   // cargo add anthropic schemars --features anthropic/schemars
   use anthropic::types::{
-      beta::messages::{
-          BetaAdvisorTool20260301, BetaTool, BetaToolUnion, BetaWebSearchTool20250305,
-      },
+      beta::messages::{BetaAdvisorTool20260301, BetaTool, BetaToolUnion, BetaWebSearchTool20250305},
       messages::Model,
   };
   use schemars::JsonSchema;
@@ -1773,13 +1808,17 @@ Alat advisor dapat dikomposisikan dengan alat sisi server dan sisi klien lainnya
       command: Option<String>,
   }
 
-  let run_bash = BetaTool::for_type::<RunBash>("run_bash").description("Run a bash command");
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let run_bash = BetaTool::for_type::<RunBash>("run_bash").description("Run a bash command");
 
-  let tools: Vec<BetaToolUnion> = vec![
-      BetaWebSearchTool20250305::new().max_uses(5).into(),
-      BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5).into(),
-      run_bash.into(),
-  ];
+      let tools: Vec<BetaToolUnion> = vec![
+          BetaWebSearchTool20250305::new().max_uses(5).into(),
+          BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5).into(),
+          run_bash.into(),
+      ];
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1978,7 +2017,11 @@ Atur `max_tokens` pada definisi alat untuk membatasi total output advisor (pemik
   ```rust Rust
   use anthropic::types::{beta::messages::BetaAdvisorTool20260301, messages::Model};
 
-  let tools = [BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5).max_tokens(2048)];
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let tools = [BetaAdvisorTool20260301::new(Model::ClaudeOpus5_5).max_tokens(2048)];
+      Ok(())
+  }
   ```
 </CodeGroup>
 

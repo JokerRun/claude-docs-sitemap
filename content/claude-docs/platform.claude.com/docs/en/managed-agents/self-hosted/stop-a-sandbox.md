@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/stop-a-sandbox
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 40067d3452d1b56d28303f251e233059dba2b71669c0e80a26922188cb802fb1
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 9ae74f165dcf33d35c7267e8b6815c78bc956bb63fc7476f4b95f475075a9445
 ---
 
 ---
@@ -190,7 +190,7 @@ First, [pause the session’s own agent](https://platform.claude.com/docs/en/man
       ```
 
       ```rust Rust
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let params = WorkStopParams::builder()
           .environment_id("env_local_01595EKxaaTTGwwY3kyXdtbs")

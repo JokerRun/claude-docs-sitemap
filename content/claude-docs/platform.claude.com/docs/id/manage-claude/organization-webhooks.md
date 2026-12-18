@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/organization-webhooks
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 0a7da652a8cfec06f3cd86310675f6004c3ddeaa35c62d6205df476760836a8c
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 57a1c1a0a439c0663014f44bfea93d9e4d5f5874d16d82ad0c3d63f965f68a3f
 ---
 
 ---
@@ -437,10 +437,11 @@ Kirim header `anthropic-beta: webhooks-2026-10-07` dengan setiap permintaan. SDK
 
   ```rust Rust
   // cargo add anthropic --features admin
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let webhooks = client.beta().organization().webhooks();
-  let mut endpoints = webhooks.list(WebhookListParams::new()).auto_pager();
+  let params = WebhookListParams::new();
+  let mut endpoints = webhooks.list(params).auto_pager();
 
   while let Some(endpoint) = endpoints.try_next().await? {
       println!("{}: {} ({})", endpoint.id, endpoint.url, endpoint.state);
@@ -603,24 +604,29 @@ Contoh ini membuat endpoint untuk dua event profil pengguna, yang tidak dikirimk
   ```
 
   ```rust Rust
-  use anthropic::types::beta::organization::webhooks::{
-      WebhookCreateEnabledEvent, WebhookCreateParams,
+  use anthropic::{
+      Client,
+      types::beta::organization::webhooks::{WebhookCreateEnabledEvent, WebhookCreateParams},
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = WebhookCreateParams::builder()
-      .url("https://example.com/anthropic-webhooks")
-      .name("Enforcement actions")
-      .enabled_events([
-          WebhookCreateEnabledEvent::UserProfileEnforcementActionOpened,
-          WebhookCreateEnabledEvent::UserProfileEnforcementActionResolved,
-      ])
-      .build();
-  let webhooks = client.beta().organization().webhooks();
-  let endpoint = webhooks.create(params).await?;
+      let params = WebhookCreateParams::builder()
+          .url("https://example.com/anthropic-webhooks")
+          .name("Enforcement actions")
+          .enabled_events([
+              WebhookCreateEnabledEvent::UserProfileEnforcementActionOpened,
+              WebhookCreateEnabledEvent::UserProfileEnforcementActionResolved,
+          ])
+          .build();
+      let webhooks = client.beta().organization().webhooks();
+      let endpoint = webhooks.create(params).await?;
 
-  println!("{}", endpoint.id);
+      println!("{}", endpoint.id);
+      Ok(())
+  }
   ```
 </CodeGroup>
 

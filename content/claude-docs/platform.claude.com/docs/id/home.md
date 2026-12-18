@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/home
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: b9d76a535ce8bd5886a8285204b894a17fbf76d3f0249dd9e557ecaaf1e7979e
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: fca4ebc4ba29cda3d95bbf1489e4d37296c5ecec96dd26d86f7c8de1188a5be7
 ---
 
 ---
@@ -253,11 +253,11 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
   #[tokio::main]
   async fn main() -> anthropic::Result<()> {
       let client = Client::from_env()?;
-      let params = MessageCreateParams::new(
-          Model::ClaudeOpus5_5,
-          [MessageParam::user("Hello, Claude")],
-          1024, // max_tokens
-      );
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([MessageParam::user("Hello, Claude")])
+          .build();
       let message = client.messages().create(params).await?;
       println!("{}", message.text());
       Ok(())
@@ -349,11 +349,11 @@ description: Bangun dengan model Claude melalui Messages API atau Claude Managed
 
   ## Yang baru
 
+  * December 17, 2026: [Enterprise Frontier Safeguards untuk pelanggan Anda](https://platform.claude.com/docs/id/release-notes/overview#enterprise-frontier-safeguards-for-your-customers) — Perusahaan yang disetujui kini dapat menawarkan Enterprise Frontier Safeguards (EFS) kepada pelanggan mereka sendiri yang memenuhi syarat.
   * December 16, 2026: [Ekspor OpenTelemetry kini tidak lagi dalam tahap beta](https://platform.claude.com/docs/id/release-notes/overview#opentelemetry-out-of-beta) — Ekspor OpenTelemetry kini tidak lagi dalam tahap beta, dan API tujuan telemetri tidak lagi memerlukan header beta telemetry-destinations-2026-08-11.
   * December 16, 2026: [Activity Feed kini hanya mencatat origin dari URL tujuan telemetri](https://platform.claude.com/docs/id/release-notes/overview#activity-feed-telemetry-destination-urls) — Dalam Activity Feed Compliance API, aktivitas platform\_telemetry\_destination\_created dan platform\_telemetry\_destination\_updated kini hanya mencatat skema, host, dan port (jika ada) dari setiap URL tujuan, seperti https\://collector.example.com.
   * December 16, 2026: [Masuk dengan Claude](https://platform.claude.com/docs/id/release-notes/overview#sign-in-with-claude) — Kami telah meluncurkan dukungan untuk masuk dengan Claude dalam versi beta.
   * December 16, 2026: [Aplikasi swalayan untuk masuk dengan Claude](https://platform.claude.com/docs/id/release-notes/overview#sign-in-with-claude-self-serve) — Anda kini dapat membuat aplikasi untuk masuk dengan Claude di Claude Console tanpa meminta akses.
-  * December 16, 2026: [Span OpenTelemetry untuk panggilan advisor](https://platform.claude.com/docs/id/release-notes/overview#opentelemetry-advisor-call-spans) — Penelusuran API kini mencakup panggilan alat advisor ke modelnya.
 
   [Catatan rilis](https://platform.claude.com/docs/id/release-notes/overview)
 

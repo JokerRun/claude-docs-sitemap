@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: c20c72b2145a2e70f488fb9f36b6878784d706f7bf349e427582fddd1dc38da8
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 36cd762c19d9dc631a9b830fa0998602d15d10c0f8a77ead724ad6ecc0a71ba6
 ---
 
 ---
@@ -24,6 +24,8 @@ On these three platforms, if you also serve end customers on the Claude API, cre
 On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, either [access type](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#decide-who-gets-a-profile) works: `application` or `passthrough`.
 
 Pick the organization carefully before you link anything to it, because you can’t unlink an account or project yourself. For the limits on links, see [If you need to move or add a link](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#if-you-need-to-move-or-add-a-link).
+
+If you offer end customers zero data retention (ZDR), [plan how to separate traffic](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic) with your Anthropic account team before you link anything.
 
 ## If you use Amazon Bedrock
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/quickstart
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: e3d77fd4e3ced60f3980c11799dff2bec27624f63dec0c37761147b7f32dba17
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: c76aa0e2a52c9e80941c7a70cf99cc45c83d38e3b3ef217ae71fb264331c97ba
 ---
 
 ---
@@ -587,24 +587,27 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
 
       <CodeGroupItem>
         ```rust Rust
-        use anthropic::types::beta::{
-            agents::{
-                AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params, BetaManagedAgentsModel,
-                BetaManagedAgentsWebFetchToolConfigParams, BetaManagedAgentsWebSearchToolConfigParams,
-            },
-            environments::{BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams},
-            sessions::{
-                SessionCreateParams,
-                events::{
-                    BetaManagedAgentsAgentMessageContentBlock as Block, BetaManagedAgentsEventParams,
-                    BetaManagedAgentsStreamSessionEvents as Event, EventSendParams,
+        use anthropic::{
+            Client,
+            types::beta::{
+                agents::{
+                    AgentCreateParams, BetaManagedAgentsAgentToolset20260401Params, BetaManagedAgentsModel,
+                    BetaManagedAgentsWebFetchToolConfigParams, BetaManagedAgentsWebSearchToolConfigParams,
+                },
+                environments::{BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams},
+                sessions::{
+                    SessionCreateParams,
+                    events::{
+                        BetaManagedAgentsAgentMessageContentBlock as Block, BetaManagedAgentsEventParams,
+                        BetaManagedAgentsStreamSessionEvents as Event, EventSendParams,
+                    },
                 },
             },
         };
 
         #[tokio::main]
         async fn main() -> anthropic::Result<()> {
-            let client = anthropic::Client::from_env()?;
+            let client = Client::from_env()?;
 
             let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
                 .add_config(BetaManagedAgentsWebSearchToolConfigParams::new().enabled(false))

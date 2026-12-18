@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: db5096f2eaa9fd2cc99c143d54e024f0d98d8251a83471d9986711a35e2fe1c7
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: cf5b9ffe741949342f42fca1624742e3bddc7bdf5e319681f681a87d446365ad
 ---
 
 ---
@@ -225,7 +225,7 @@ Contoh berikut menandai akun sebagai ditangguhkan dan menghapus kunci metadata `
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let details = UserProfileExternalUserDetailsParams::new()
       .account_status(UserProfileExternalUserAccountStatus::Suspended);
@@ -336,7 +336,7 @@ Contoh berikut menghapus sebuah profil pengguna:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let deleted = client.user_profiles().delete(profile_id).await?;
 

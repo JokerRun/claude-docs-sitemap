@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/environments
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 82da176b04659d47e77ebcffc31ba64a76cd150793194101c74f494ba330b0e1
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: f5458a268121046b0bb58610a326f76c72cc50b0bc28c8de04ff061d4ab17fb0
 ---
 
 ---
@@ -461,20 +461,29 @@ The `packages` (csharp, go: `Packages`) field installs packages into the sandbox
   ```
 
   ```rust Rust
-  use anthropic::types::beta::environments::{
-      BetaCloudConfigParams, BetaLimitedNetworkParams, BetaPackagesParams,
-      EnvironmentCreateParams,
+  use anthropic::{
+      Client,
+      types::beta::environments::{
+          BetaCloudConfigParams, BetaLimitedNetworkParams, BetaPackagesParams,
+          EnvironmentCreateParams,
+      },
   };
 
-  let packages = BetaPackagesParams::new()
-      .pip(["pandas", "numpy", "scikit-learn"])
-      .npm(["express"]);
-  let networking = BetaLimitedNetworkParams::new().allow_package_managers(true);
-  let config = BetaCloudConfigParams::new()
-      .packages(packages)
-      .networking(networking);
-  let params = EnvironmentCreateParams::new("data-analysis").config(config);
-  let environment = client.beta().environments().create(params).await?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let packages = BetaPackagesParams::new()
+          .pip(["pandas", "numpy", "scikit-learn"])
+          .npm(["express"]);
+      let networking = BetaLimitedNetworkParams::new().allow_package_managers(true);
+      let config = BetaCloudConfigParams::new()
+          .packages(packages)
+          .networking(networking);
+      let params = EnvironmentCreateParams::new("data-analysis").config(config);
+      let environment = client.beta().environments().create(params).await?;
+      Ok(())
+  }
   ```
 
   ```hcl Terraform
@@ -682,17 +691,26 @@ The following example creates an environment with `limited` networking:
   ```
 
   ```rust Rust
-  use anthropic::types::beta::environments::{
-      BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams,
+  use anthropic::{
+      Client,
+      types::beta::environments::{
+          BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams,
+      },
   };
 
-  let networking = BetaLimitedNetworkParams::new()
-      .allowed_hosts(["api.example.com"])
-      .allow_mcp_servers(true)
-      .allow_package_managers(true);
-  let config = BetaCloudConfigParams::new().networking(networking);
-  let params = EnvironmentCreateParams::new("api-access").config(config);
-  let environment = client.beta().environments().create(params).await?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let networking = BetaLimitedNetworkParams::new()
+          .allowed_hosts(["api.example.com"])
+          .allow_mcp_servers(true)
+          .allow_package_managers(true);
+      let config = BetaCloudConfigParams::new().networking(networking);
+      let params = EnvironmentCreateParams::new("api-access").config(config);
+      let environment = client.beta().environments().create(params).await?;
+      Ok(())
+  }
   ```
 
   ```hcl Terraform

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/wif-providers/gcp
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: bcadaed09684ab0cfc628aa2478bc0cf63598dca5e5436c016cd807c3e8ea2b3
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: d791265e27d6e7f71d7546b01aa50660b8be968fc692d66ba811d1c98ce224de
 ---
 
 ---
@@ -464,27 +464,27 @@ Inside your Google Cloud workload, fetch the identity token from the metadata se
   ```
 
   ```rust Rust
+  // cargo add google-cloud-auth --features idtoken
+  use std::env;
+
+  use anthropic::{
+      ClientBuilder,
+      credentials::{IdentityToken, WorkloadIdentity},
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+  use google_cloud_auth::credentials::idtoken;
+
+  const AUDIENCE: &str = "https://api.anthropic.com";
+
+  async fn fetch_google_identity_token() -> anyhow::Result<String> {
+      let credentials = idtoken::Builder::new(AUDIENCE)
+          .with_include_email()
+          .build()?;
+      Ok(credentials.id_token().await?)
+  }
+
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      // cargo add google-cloud-auth --features idtoken
-      use std::env;
-
-      use anthropic::{
-          ClientBuilder,
-          credentials::{IdentityToken, WorkloadIdentity},
-          types::messages::{MessageCreateParams, MessageParam, Model},
-      };
-      use google_cloud_auth::credentials::idtoken;
-
-      const AUDIENCE: &str = "https://api.anthropic.com";
-
-      async fn fetch_google_identity_token() -> anyhow::Result<String> {
-          let credentials = idtoken::Builder::new(AUDIENCE)
-              .with_include_email()
-              .build()?;
-          Ok(credentials.id_token().await?)
-      }
-
       let workload = WorkloadIdentity::builder()
           .identity_token(IdentityToken::from_fn(fetch_google_identity_token))
           .federation_rule_id(env::var("ANTHROPIC_FEDERATION_RULE_ID")?)
@@ -495,7 +495,11 @@ Inside your Google Cloud workload, fetch the identity token from the metadata se
       let client = ClientBuilder::from_env().credentials(workload).build()?;
 
       let question = MessageParam::user("Hello from Cloud Run");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let message = client.messages().create(params).await?;
       println!("{}", message.text());
       Ok(())

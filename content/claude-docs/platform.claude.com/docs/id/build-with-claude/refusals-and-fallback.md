@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: c9512665e1c766ec056a2246741825c4e87aa826fd35c105bc72640d5cf61144
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 690a35cd82b9fe1151fdfe3600087bcd6378821f53ef3d168d59568ed97fad5d
 ---
 
 ---
@@ -173,12 +173,16 @@ Pengaturan paling sederhana tersedia dalam beta di Claude API dan di [Claude Mod
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = BetaMessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeFable5, [question], 1024)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeFable5)
+      .max_tokens(1024)
+      .messages([question])
       .fallbacks(BetaFallbacksParam::Default)
-      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01);
+      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01)
+      .build();
   let response = client.beta().messages().create(params).await?;
   println!("{}", response.model);
   ```
@@ -517,12 +521,16 @@ Perutean default tidak pernah memunculkan [penolakan gambar berukuran berlebih](
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = BetaMessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeFable5, [question], 1024)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeFable5)
+      .max_tokens(1024)
+      .messages([question])
       .fallbacks(BetaFallbacksParam::Default)
-      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01);
+      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01)
+      .build();
   let response = client.beta().messages().create(params).await?;
 
   // Entri fallback_message di usage.iterations berarti model fallback telah dijalankan;
@@ -533,7 +541,9 @@ Perutean default tidak pernah memunculkan [penolakan gambar berukuran berlebih](
       .any(|iteration| matches!(iteration, BetaIterationsUsageItem::FallbackMessage(_)));
   let served_by_fallback = fallback_ran && response.stop_reason != Some(BetaStopReason::Refusal);
 
-  println!("stop_reason: {:?}", response.stop_reason);
+  if let Some(stop_reason) = &response.stop_reason {
+      println!("stop_reason: {stop_reason}");
+  }
   println!("model: {}", response.model);
   println!("served_by_fallback: {served_by_fallback}");
   ```
@@ -690,12 +700,16 @@ Baris yang disorot adalah satu-satunya perbedaan dari permintaan perutean defaul
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = BetaMessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeFable5, [question], 1024)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeFable5)
+      .max_tokens(1024)
+      .messages([question])
       .fallbacks([BetaFallbackParam::new(Model::ClaudeOpus4_8)])
-      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01);
+      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01)
+      .build();
   let response = client.beta().messages().create(params).await?;
   println!("{}", response.model);
   ```

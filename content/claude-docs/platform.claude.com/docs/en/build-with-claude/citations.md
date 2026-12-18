@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/citations
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 1f42efddea261055118149b490f654fcae2418430ba4d7743c449cce0938952d
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 357e64dd2c4155035bc87b4be4d09c0abd7b1d71e014726afa256cb4d32400be
 ---
 
 ---
@@ -336,7 +336,7 @@ The following example shows how to enable citations on a plain text document wit
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let document = DocumentBlockParam::from_text("The grass is green. The sky is blue.")
       .title("My Document")
@@ -346,7 +346,11 @@ The following example shows how to enable citations on a plain text document wit
       document.into(),
       ContentBlockParam::text("What color is the grass and sky?"),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -802,7 +806,7 @@ The citation blocks generated in responses cannot be cached directly, but the so
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // Long document content (for example, technical documentation)
   let padding = " ... ".repeat(1000); // Minimum cacheable length
@@ -815,7 +819,11 @@ The citation blocks generated in responses cannot be cached directly, but the so
       document.into(),
       ContentBlockParam::text("What does this document say about API features?"),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -1107,7 +1115,11 @@ Plain text documents are automatically chunked into sentences. You can provide t
           document.into(),
           ContentBlockParam::text("Summarize this document."),
       ]);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let cited_response = client.messages().create(params).await?;
       println!("{cited_response:#?}");
       ```
@@ -1439,7 +1451,7 @@ Claude can’t cite images, so it can’t cite a PDF that is a scan of a documen
       ```
 
       ```rust Rust
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let pdf = tokio::fs::read("/path/to/document.pdf").await?;
 
@@ -1451,7 +1463,11 @@ Claude can’t cite images, so it can’t cite a PDF that is a scan of a documen
           document.into(),
           ContentBlockParam::text("Summarize this document."),
       ]);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let response = client.messages().create(params).await?;
       println!("{response:#?}");
       ```
@@ -1732,7 +1748,7 @@ Claude can’t cite images, so it can’t cite a PDF that is a scan of a documen
       ```
 
       ```rust Rust
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
       let document = DocumentBlockParam::from_pdf_url(url)
@@ -1743,7 +1759,11 @@ Claude can’t cite images, so it can’t cite a PDF that is a scan of a documen
           document.into(),
           ContentBlockParam::text("Summarize this document."),
       ]);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let response = client.messages().create(params).await?;
       println!("{response:#?}");
       ```
@@ -1990,7 +2010,11 @@ Claude can’t cite images, so it can’t cite a PDF that is a scan of a documen
           document.into(),
           ContentBlockParam::text("Summarize this document."),
       ]);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let cited_response = client.messages().create(params).await?;
       println!("{cited_response:#?}");
       ```
@@ -2325,7 +2349,7 @@ Custom content documents give you control over citation granularity. In the docu
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let source = ContentBlockSource::new(["First chunk", "Second chunk"]);
   let document = DocumentBlockParam::new(source)
@@ -2336,7 +2360,11 @@ Custom content documents give you control over citation granularity. In the docu
       document.into(),
       ContentBlockParam::text("Summarize this document."),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```

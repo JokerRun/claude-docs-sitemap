@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: d96f7c124ce8ca9f110181fb1febe722372ee0ee8c5176a62237f992a207462e
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 0aa12e311a10edb6e01222816aa712f6133c665dfef115ff4fa2671e1a38ed76
 ---
 
 ---
@@ -203,16 +203,21 @@ Langkah-langkah ini menggunakan Claude API dan worker `ant`. Untuk mengetahui ap
       ```
 
       ```rust Rust
-      use anthropic::types::beta::environments::{
-          BetaSelfHostedConfigParams, EnvironmentCreateParams,
+      use anthropic::{
+          Client,
+          types::beta::environments::{BetaSelfHostedConfigParams, EnvironmentCreateParams},
       };
 
-      let client = anthropic::Client::from_env()?;
+      #[tokio::main]
+      async fn main() -> anthropic::Result<()> {
+          let client = Client::from_env()?;
 
-      let config = BetaSelfHostedConfigParams::new();
-      let params = EnvironmentCreateParams::new("self-hosted").config(config);
-      let environment = client.beta().environments().create(params).await?;
-      println!("{}", environment.id);
+          let config = BetaSelfHostedConfigParams::new();
+          let params = EnvironmentCreateParams::new("self-hosted").config(config);
+          let environment = client.beta().environments().create(params).await?;
+          println!("{}", environment.id);
+          Ok(())
+      }
       ```
 
       ```hcl Terraform
@@ -447,7 +452,7 @@ Langkah-langkah ini menggunakan Claude API dan worker `ant`. Untuk mengetahui ap
         --agent "$AGENT_ID" \
         --environment-id "$ANTHROPIC_ENVIRONMENT_ID"
 
-      # Kirimkan tugas ke sesi: SESSION_ID adalah ID dari respons pembuatan
+      # Kirim tugas ke sesi: SESSION_ID adalah ID dari respons pembuatan
       ant beta:sessions:events send --session-id "$SESSION_ID" <<'YAML'
       events:
         - type: user.message

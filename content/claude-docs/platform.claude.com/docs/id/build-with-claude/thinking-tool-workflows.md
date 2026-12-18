@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/thinking-tool-workflows
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: b19093757f623d4d5b40d36e872424563fcafe970b53f4c7cf6f7f4b9ef51282
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 51b83e293a01ab06bba2bcb629a62f3a7cea1bf2b1dc2a94ee141f03fceedc75
 ---
 
 ---
@@ -301,18 +301,26 @@ Contoh ini mendefinisikan alat `get_weather`, membiarkan Claude berpikir dan mem
           location: String,
       }
 
-      let client = anthropic::Client::from_env()?;
+      #[tokio::main]
+      async fn main() -> anthropic::Result<()> {
+          let client = Client::from_env()?;
 
-      let weather_tool = Tool::for_type::<GetWeather>("get_weather")
-          .description("Get current weather for a location");
+          let weather_tool = Tool::for_type::<GetWeather>("get_weather")
+              .description("Get current weather for a location");
 
-      // Permintaan pertama: Claude merespons dengan pemikiran dan permintaan alat
-      let question = MessageParam::user("What's the weather in Paris?");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
-          .thinking(ThinkingConfigAdaptive::new())
-          .add_tool(weather_tool);
-      let response = client.messages().create(params).await?;
-      println!("{response:#?}");
+          // Permintaan pertama: Claude merespons dengan pemikiran dan permintaan alat
+          let question = MessageParam::user("What's the weather in Paris?");
+          let params = MessageCreateParams::builder()
+              .model(Model::ClaudeOpus5_5)
+              .max_tokens(16_000)
+              .messages([question])
+              .thinking(ThinkingConfigAdaptive::new())
+              .add_tool(weather_tool)
+              .build();
+          let response = client.messages().create(params).await?;
+          println!("{response:#?}");
+          Ok(())
+      }
       ```
     </CodeGroup>
   </Step>
@@ -793,33 +801,41 @@ Contoh ini mendefinisikan alat `get_weather`, membiarkan Claude berpikir dan mem
           location: String,
       }
 
-      let client = anthropic::Client::from_env()?;
+      #[tokio::main]
+      async fn main() -> anthropic::Result<()> {
+          let client = Client::from_env()?;
 
-      let weather_tool = Tool::for_type::<GetWeather>("get_weather")
-          .description("Get current weather for a location");
+          let weather_tool = Tool::for_type::<GetWeather>("get_weather")
+              .description("Get current weather for a location");
 
-      let question = MessageParam::user("What's the weather in Paris?");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
-          .thinking(ThinkingConfigAdaptive::new())
-          .add_tool(weather_tool);
-      let response = client.messages().create(&params).await?;
+          let question = MessageParam::user("What's the weather in Paris?");
+          let params = MessageCreateParams::builder()
+              .model(Model::ClaudeOpus5_5)
+              .max_tokens(16_000)
+              .messages([question])
+              .thinking(ThinkingConfigAdaptive::new())
+              .add_tool(weather_tool)
+              .build();
+          let response = client.messages().create(&params).await?;
 
-      // Di sinilah panggilan API cuaca Anda yang sebenarnya ditempatkan
-      // Anggap saja ini yang dikembalikan oleh API cuaca
-      let temperature = 88;
-      let results: Vec<_> = response
-          .tool_uses()
-          .map(|tool_use| tool_use.result(format!("Current temperature: {temperature}°F")))
-          .collect();
+          // Di sinilah panggilan API cuaca Anda yang sebenarnya ditempatkan
+          // Anggap saja ini yang dikembalikan oleh API cuaca
+          let temperature = 88;
+          let results: Vec<_> = response
+              .tool_uses()
+              .map(|tool_use| tool_use.result(format!("Current temperature: {temperature}°F")))
+              .collect();
 
-      // Permintaan kedua: sertakan giliran asisten dan hasil alat
-      let params = params
-          // Kembalikan konten asisten persis seperti yang diterima. Jika blok
-          // thinking ada, blok tersebut harus menyertai blok tool_use.
-          .add_message(response)
-          .add_message(MessageParam::user(results));
-      let continuation = client.messages().create(params).await?;
-      println!("{continuation:#?}");
+          // Permintaan kedua: sertakan giliran asisten dan hasil alat
+          let params = params
+              // Kembalikan konten asisten persis seperti yang diterima. Jika blok
+              // thinking ada, blok tersebut harus menyertai blok tool_use.
+              .add_message(response)
+              .add_message(MessageParam::user(results));
+          let continuation = client.messages().create(params).await?;
+          println!("{continuation:#?}");
+          Ok(())
+      }
       ```
     </CodeGroup>
   </Step>

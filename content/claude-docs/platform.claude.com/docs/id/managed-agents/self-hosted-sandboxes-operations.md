@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-operations
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: f237d9f5b60048dac3cd151b69081ee1f9720073527b05719485de695a23ae0d
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: d3dbe7959c3c0e05cbdb907c58f77cd4cb42bc282708fe926a44a43a8e6fd8f6
 ---
 
 ---
@@ -177,9 +177,11 @@ Untuk kredensial yang menggantikan kunci API organisasi dan kunci lingkungan di 
   ```
 
   ```rust Rust
+  use anthropic::Client;
+
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let environment_id = std::env::var("ANTHROPIC_ENVIRONMENT_ID")?;
       let work = client.beta().environments().work();
@@ -348,11 +350,11 @@ Karena panggilan ini dijalankan dari alat operasional Anda, bukan dari host work
   ```
 
   ```rust Rust
+  use anthropic::{Client, types::beta::environments::work::WorkStopParams};
+
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      use anthropic::types::beta::environments::work::WorkStopParams;
-
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let params = WorkStopParams::builder()
           .environment_id(std::env::var("ANTHROPIC_ENVIRONMENT_ID")?)

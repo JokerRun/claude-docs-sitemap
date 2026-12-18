@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: a798845f20c0687b77fed02dbbad20fc902dfa676d72ad62c2f78f80c65181a7
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 25ebd9c8fa5f6620f298bfe936fb0839dffecdf7965e99b06e23b001551b6dc8
 ---
 
 ---
@@ -477,12 +477,15 @@ Here is a demonstration of this process on a sample PDF:
       Ok(text.into_owned())
   }
 
-  // Download the PDF file into memory
-  let url = "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/summarization/data/Sample%20Sublease%20Agreement.pdf";
-  let pdf_data = reqwest::get(url).await?.bytes().await?;
+  async fn download_document() -> anyhow::Result<String> {
+      // Download the PDF file into memory
+      let url = "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/summarization/data/Sample%20Sublease%20Agreement.pdf";
+      let pdf_data = reqwest::get(url).await?.bytes().await?;
 
-  let document_text = get_llm_text(&pdf_data)?;
-  println!("{document_text:.50000}");
+      let document_text = get_llm_text(&pdf_data)?;
+      println!("{document_text:.50000}");
+      Ok(document_text)
+  }
   ```
 </CodeGroup>
 
@@ -852,9 +855,6 @@ Here’s an example of how to create a prompt that ensures the generated summari
   ```
 
   ```rust Rust
-  // Initialize the Anthropic client
-  let client = Client::from_env()?;
-
   async fn summarize_document(
       client: &Client,
       text: &str,
@@ -864,33 +864,44 @@ Here’s an example of how to create a prompt that ensures the generated summari
       let details_to_extract_str = details_to_extract.join("\n");
 
       // Prompt the model to summarize the sublease agreement
-      let prompt = indoc::formatdoc! {r#"
-          Summarize the following sublease agreement. Focus on these key aspects:
+      let prompt = format!(
+          r#"Summarize the following sublease agreement. Focus on these key aspects:
 
-          {details_to_extract_str}
+  {details_to_extract_str}
 
-          Provide the summary in bullet points nested within the XML header for each section. For example:
+  Provide the summary in bullet points nested within the XML header for each section. For example:
 
-          <parties involved>
-          - Sublessor: [Name]
-          // Add more details as needed
-          </parties involved>
+  <parties involved>
+  - Sublessor: [Name]
+  // Add more details as needed
+  </parties involved>
 
-          If any information is not explicitly stated in the document, note it as "Not specified". Do not preamble.
+  If any information is not explicitly stated in the document, note it as "Not specified". Do not preamble.
 
-          Sublease agreement text:
-          {text}"#};
+  Sublease agreement text:
+  {text}"#
+      );
 
       let system = "You are a legal analyst specializing in real estate law, known for highly \
                     accurate and detailed summaries of sublease agreements.";
       let question = MessageParam::user(prompt);
-      let params =
-          MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000).system(system);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(16_000)
+          .messages([question])
+          .system(system)
+          .build();
       Ok(client.messages().create(params).await?.text())
   }
 
-  let sublease_summary = summarize_document(&client, &document_text, &details_to_extract).await?;
-  println!("{sublease_summary}");
+  async fn print_summary(document_text: &str, details_to_extract: &[&str]) -> anthropic::Result<()> {
+      // Initialize the Anthropic client
+      let client = Client::from_env()?;
+
+      let sublease_summary = summarize_document(&client, document_text, details_to_extract).await?;
+      println!("{sublease_summary}");
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1401,35 +1412,48 @@ Here’s an example of how to perform meta-summarization:
           chunk_summaries += &summarize_document(client, &chunk, details_to_extract).await?;
       }
 
-      let final_summary_prompt = indoc::formatdoc! {r#"
-          You are looking at the chunked summaries of multiple documents that are all related.
-          Combine the following summaries of the document from different truthful sources into a coherent overall summary:
+      let final_summary_prompt = format!(
+          r#"You are looking at the chunked summaries of multiple documents that are all related.
+  Combine the following summaries of the document from different truthful sources into a coherent overall summary:
 
-          <chunked_summaries>
-          {chunk_summaries}
-          </chunked_summaries>
+  <chunked_summaries>
+  {chunk_summaries}
+  </chunked_summaries>
 
-          Focus on these key aspects:
-          {details_to_extract_str}
+  Focus on these key aspects:
+  {details_to_extract_str}
 
-          Provide the summary in bullet points nested within the XML header for each section. For example:
+  Provide the summary in bullet points nested within the XML header for each section. For example:
 
-          <parties involved>
-          - Sublessor: [Name]
-          // Add more details as needed
-          </parties involved>
+  <parties involved>
+  - Sublessor: [Name]
+  // Add more details as needed
+  </parties involved>
 
-          If any information is not explicitly stated in the document, note it as "Not specified". Do not preamble."#};
+  If any information is not explicitly stated in the document, note it as "Not specified". Do not preamble."#
+      );
 
       let question = MessageParam::user(final_summary_prompt);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
-          .system("You are a legal expert that summarizes notes on one document.");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(16_000)
+          .messages([question])
+          .system("You are a legal expert that summarizes notes on one document.")
+          .build();
       Ok(client.messages().create(params).await?.text())
   }
 
-  let long_summary =
-      summarize_long_document(&client, &document_text, &details_to_extract).await?;
-  println!("{long_summary}");
+  async fn print_long_summary(
+      document_text: &str,
+      details_to_extract: &[&str],
+  ) -> anthropic::Result<()> {
+      // Initialize the Anthropic client
+      let client = Client::from_env()?;
+
+      let long_summary = summarize_long_document(&client, document_text, details_to_extract).await?;
+      println!("{long_summary}");
+      Ok(())
+  }
   ```
 </CodeGroup>
 

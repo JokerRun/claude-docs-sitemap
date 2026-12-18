@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: d982515987489bd3d17e464bfee37f660b50cd728e9e966e34b673501da65d80
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 2ca87f4012bbb509a3b878260c5994ecf7f42ad2bd3d3e765c41f10138f164e7
 ---
 
 ---
@@ -344,23 +344,30 @@ Beri tahu Anthropic bucket mana yang akan Anda gunakan:
   ```
 
   ```rust Rust
-  use anthropic::types::beta::organization::external_storage::{
-      BetaAwsExternalStorageConfigParam, ExternalStorageCreateParams,
+  use anthropic::{
+      Client,
+      types::beta::organization::external_storage::{
+          BetaAwsExternalStorageConfigParam, ExternalStorageCreateParams,
+      },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let config = BetaAwsExternalStorageConfigParam::builder()
-      .account_id("111122223333")
-      .bucket_name("acme-claude-retention")
-      .region("us-east-1")
-      .build();
-  let params = ExternalStorageCreateParams::new(config).display_name("Claude retention");
-  let external_storage = client.beta().organization().external_storage();
-  let storage = external_storage.create(params).await?;
+      let config = BetaAwsExternalStorageConfigParam::builder()
+          .account_id("111122223333")
+          .bucket_name("acme-claude-retention")
+          .region("us-east-1")
+          .build();
+      let params = ExternalStorageCreateParams::new(config).display_name("Claude retention");
+      let external_storage = client.beta().organization().external_storage();
+      let storage = external_storage.create(params).await?;
 
-  println!("id: {}", storage.id);
-  println!("status: {}", storage.status.kind());
+      println!("id: {}", storage.id);
+      println!("status: {}", storage.status.kind());
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -730,7 +737,7 @@ Minta Anthropic untuk memeriksa penyiapan Anda. Permintaan ini tidak memiliki bo
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let external_storage = client.beta().organization().external_storage();
   let storage = external_storage
@@ -777,13 +784,7 @@ Tindakan menyimpan akan menonaktifkan Anthropic Human Review, yang [dapat memaka
 
 Lampirkan bucket Anda ke setiap workspace yang seharusnya menggunakannya. Melampirkan memberi tahu Anthropic untuk menyimpan data keselamatan tersegel workspace tersebut di bucket Anda.
 
-Jika workspace menggunakan [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary), lakukan langkah ini di Claude Console sebagai gantinya, seperti yang dijelaskan di [Aktifkan EFS untuk workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace).
-
-<Where cloud="claude" label="Claude Platform">
-
-Beberapa organisasi yang sudah memiliki akses ke EFS harus mengaktifkannya di Claude Console. Hal ini berlaku jika organisasi Anda memiliki pengaturan Legacy ZDR sekaligus “Business Associate Agreement” (Perjanjian Rekanan Bisnis), atau BAA. Setiap kali mengaktifkannya, Anda [mencentang kotak centang tentang informasi kesehatan yang dilindungi](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). Untuk workspace pada kartu **Anthropic managed**, permintaan pemasangan mengembalikan kode kesalahan `baa_confirmation_required` dan tidak mengubah apa pun.
-
-</Where>
+Jika workspace menggunakan [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary), melampirkan bucket Anda akan memindahkan workspace tersebut ke EFS. Jika permintaan gagal dan `message`-nya menyatakan bahwa workspace tidak dapat dipindahkan ke penyimpanan Anda sendiri, [buat workspace dengan bucket Anda yang sudah terlampir](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#api-create-workspace-attached) sebagai gantinya.
 
 <Warning>
   Sebelum Anda mengirim permintaan ini, pastikan kunci atau token Anda milik organisasi yang workspace-nya akan menggunakan bucket ini. Permintaan attach pertama yang berhasil [mengikat bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#before-you-begin), namanya, kunci KMS-nya, dan peran IAM-nya ke organisasi tersebut. Anggap hal ini permanen.
@@ -979,47 +980,55 @@ Untuk melampirkan bucket Anda, perbarui workspace dengan `POST /v1/organizations
   ```
 
   ```rust Rust
-  use anthropic::types::beta::{
-      AnthropicBeta,
-      organization::workspaces::{
-          BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
-          BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+  use anthropic::{
+      Client,
+      types::beta::{
+          AnthropicBeta,
+          organization::workspaces::{
+              BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
+              BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+          },
       },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let storage = BetaStorageMemberParam::external("estrg_01SDCCSbTxrXDpWc1phhtcfK");
-  let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Disabled);
-  let privacy = BetaInferenceDataPrivacyUpdateParam::new()
-      .safeguards_storage(storage)
-      .human_review(review);
-  let params = WorkspaceUpdateParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
-      .inference_data_privacy(privacy)
-      .add_beta(AnthropicBeta::Efs2026_10_01);
-  let workspaces = client.beta().organization().workspaces();
-  let workspace = workspaces.update(params).await?;
+      let storage = BetaStorageMemberParam::external("estrg_01SDCCSbTxrXDpWc1phhtcfK");
+      let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Disabled);
+      let privacy = BetaInferenceDataPrivacyUpdateParam::new()
+          .safeguards_storage(storage)
+          .human_review(review);
+      let params = WorkspaceUpdateParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+          .inference_data_privacy(privacy)
+          .add_beta(AnthropicBeta::Efs2026_10_01);
+      let workspaces = client.beta().organization().workspaces();
+      let workspace = workspaces.update(params).await?;
 
-  if let Some(privacy) = workspace.inference_data_privacy
-      && let Some(storage) = privacy.safeguards_storage
-  {
-      println!("safeguards_storage: {}", storage.kind());
+      if let Some(privacy) = workspace.inference_data_privacy
+          && let Some(storage) = privacy.safeguards_storage
+      {
+          println!("safeguards_storage: {}", storage.kind());
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
 
-Jika permintaan berhasil, status bucket Anda menjadi `active`. Contoh permintaan juga mengatur `inference_data_privacy.human_review` ke tipe `disabled`, karena di Admin API pelampiran saja tidak menonaktifkan [Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review). Dengan Enterprise Frontier Safeguards (EFS), Anthropic Human Review selalu nonaktif dan tim Anda sendiri yang meninjau [Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases) workspace tersebut.
+Jika permintaan berhasil, status bucket Anda menjadi `active`. Contoh permintaan juga mengatur `inference_data_privacy.human_review` ke tipe `disabled`. EFS memerlukan [Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) dalam keadaan nonaktif, dan di Admin API pelampiran saja tidak menonaktifkannya. Tim Anda sendiri kemudian yang meninjau [Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases) workspace tersebut.
 
-Pelampiran [tidak langsung berlaku](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take). Sampai pelampiran berlaku, data keselamatan tersegel dari workspace yang tidak memiliki [bucket data keselamatan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary) mungkin masuk ke penyimpanan yang dikelola Anthropic. Sampai 10 menit setelah objek baru pertama masuk, kirim hanya permintaan uji tanpa data sensitif, karena server Anthropic tidak menerapkan perubahan tersebut secara bersamaan. Untuk memastikan bahwa pelampiran telah berlaku, perhatikan objek baru yang masuk di bawah `slab/` atau `safeguards-data/slab/` di bucket Anda. Baik status `active` maupun membaca kembali workspace tidak menunjukkan bahwa pelampiran telah berlaku. Jika workspace lain sudah mengirim data ke bucket ini, objek baru juga tidak menunjukkannya, jadi tanyakan kepada tim akun Anthropic Anda sebelum Anda mengirim lalu lintas sungguhan.
+Pelampiran [tidak langsung berlaku](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take). Sampai pelampiran berlaku, data keselamatan tersegel dari workspace yang tidak memiliki [bucket data keselamatan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary) mungkin masuk ke penyimpanan yang dikelola Anthropic. Sampai 10 menit setelah objek baru pertama masuk, kirim hanya permintaan uji tanpa data sensitif, karena server Anthropic tidak menerapkan perubahan tersebut secara bersamaan. Untuk memastikan bahwa pelampiran telah berlaku, perhatikan objek baru yang masuk di bawah `slab/` atau `safeguards-data/slab/` di bucket Anda. Baik status `active` maupun membaca kembali workspace tidak menunjukkan bahwa pelampiran telah berlaku. Jika workspace lain sudah mengirim data ke bucket ini, objek baru tidak menunjukkan bahwa pelampiran ini telah berlaku, jadi tanyakan kepada tim akun Anthropic Anda sebelum Anda mengirim lalu lintas sungguhan.
 
-Untuk memindahkan workspace ke bucket lain, ikuti [Ubah bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#change-your-bucket). Pada langkah 1, [daftarkan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#api-register) dan [aktifkan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#api-activate) bucket baru Anda. Pada langkah 2, kirim permintaan attach dengan ID bucket baru sebagai gantinya. Jika `transcripts_storage` menyebut bucket lama Anda, atur field tersebut ke ID bucket baru dalam permintaan yang sama. Jangan [lepaskan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#api-stop) terlebih dahulu, atau data keselamatan tersegel yang baru dapat masuk ke penyimpanan yang dikelola Anthropic.
+Untuk memindahkan workspace ke bucket lain, ikuti [Ubah bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#change-your-bucket). Pada langkah 1, [daftarkan bucket baru Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#api-register) dan [aktifkan bucket tersebut](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#api-activate). Pada langkah 2, kirim permintaan attach dengan ID bucket baru. Jika `transcripts_storage` menyebut bucket lama Anda, atur field tersebut ke ID bucket baru dalam permintaan yang sama. Jangan [lepaskan bucket lama](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#api-stop) terlebih dahulu, atau data keselamatan tersegel yang baru dapat masuk ke penyimpanan yang dikelola Anthropic.
 
-Permintaan attach dapat mengembalikan error seperti berikut:
+Jika permintaan gagal, periksa `error.details.error_code`. Kecuali `message` mencantumkan perubahan yang telah disimpan, permintaan yang gagal dengan salah satu kode berikut tidak mengubah apa pun:
 
-* `human_review_on_with_external_storage`: Anthropic dapat mengembalikan ini jika Anda tidak menyertakan `human_review` saat Anthropic Human Review aktif.
-* `approval_required`: Organisasi Anda tidak memiliki persetujuan Anthropic untuk menonaktifkan Anthropic Human Review. Permintaan tidak mengubah apa pun.
+* `human_review_on_with_external_storage`: Anthropic Human Review aktif. Atur `human_review` ke tipe `disabled` dalam permintaan yang sama.
+* `approval_required`: Organisasi Anda tidak memiliki persetujuan Anthropic untuk menonaktifkan Anthropic Human Review.
+* `baa_confirmation_required`: Organisasi Anda memiliki Business Associate Agreement (BAA). [Aktifkan EFS di Claude Console](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace) dan pilih kotak centang tentang informasi kesehatan yang dilindungi.
 * `workspace_policy_violation`: Kebijakan organisasi Anda menolak permintaan, misalnya karena kebijakan tersebut mewajibkan Anthropic Human Review.
-* `transcripts_storage_required`: Tidak ada yang berubah. [Atur juga `transcripts_storage`](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach-transcripts) dalam permintaan yang sama.
+* `transcripts_storage_required`: [Atur juga `transcripts_storage`](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach-transcripts) dalam permintaan yang sama.
 * `storage_not_attachable`: Bucket Anda belum diaktifkan, atau `external_storage_id` tidak menyebut External Storage di organisasi Anda. [Aktifkan bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#api-activate) atau perbaiki ID tersebut, lalu kirim permintaan lagi. Jika `message` menyebutkan alasan lain, hubungi tim akun Anthropic Anda.
 * `storage_profile_mismatch`: Bucket Anda dan workspace harus memiliki profil pengguna yang sama, atau keduanya tidak memiliki profil. Lakukan apa yang dinyatakan `message`.
 
@@ -1031,11 +1040,15 @@ Untuk mengirim transkrip dan Safety Cases ke bucket Anda, atur `inference_data_p
 
 #### Buat workspace dengan bucket Anda yang sudah terlampir
 
-Untuk membuat workspace dengan bucket Anda yang sudah terlampir, kirim pengaturan `inference_data_privacy` yang sama ke `POST /v1/organizations/workspaces`. Pelampiran tetap [tidak langsung berlaku](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take). Di organisasi yang memiliki pengaturan Legacy ZDR, buat workspace di Claude Console sebagai gantinya, seperti yang dijelaskan di [Aktifkan EFS untuk workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace).
+Untuk membuat workspace dengan bucket Anda yang sudah terlampir, kirim pengaturan `inference_data_privacy` (java, php: `inferenceDataPrivacy`; csharp, go: `InferenceDataPrivacy`) yang sama dalam permintaan [Buat Workspace](https://platform.claude.com/docs/id/api/beta/organization/workspaces/create). Workspace baru tersebut menggunakan EFS, meskipun organisasi Anda memiliki Legacy ZDR. Pelampiran tetap [tidak langsung berlaku](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#how-long-changes-take).
 
-Jika permintaan pembuatan mengembalikan `approval_required`, `grant_required`, `authorization_check_unavailable`, `human_review_on_with_external_storage`, atau `transcripts_storage_required`, workspace tidak dibuat.
+Jika permintaan mengembalikan salah satu kode error berikut, workspace tidak dibuat:
 
-Persetujuan untuk workspace yang dipilih tidak dapat mencakup workspace yang belum ada. Jika permintaan pembuatan mengembalikan `grant_required`, buat workspace tanpa `inference_data_privacy`, minta tim akun Anthropic Anda agar workspace tersebut disetujui, lalu lampirkan bucket Anda seperti yang dijelaskan di [Lampirkan bucket Anda ke workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach).
+* `approval_required`, `baa_confirmation_required`, `human_review_on_with_external_storage`, atau `transcripts_storage_required`: Lihat kode yang sama pada error untuk [permintaan attach](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach).
+* `authorization_check_unavailable`: Tunggu selama jumlah detik di header `Retry-After`. Lalu, kirim permintaan lagi.
+* `grant_required`: Jika Anthropic hanya menyetujui workspace tertentu, persetujuan tersebut tidak mencakup workspace baru. Jika organisasi Anda memiliki Legacy ZDR, hubungi tim akun Anthropic Anda. Jika tidak, buat workspace tanpa bucket dan minta tim akun Anda agar workspace tersebut disetujui. Lalu, [lampirkan bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#api-attach).
+
+Jika permintaan mengembalikan `workspace_created_incomplete`, workspace sudah ada, jadi jangan kirim permintaan lagi. Lihat [Pemecahan masalah di Mengelola penyimpanan milik pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#api-troubleshooting).
 
 </Where>
 
@@ -1626,23 +1639,30 @@ Beri tahu Anthropic bucket mana yang akan Anda gunakan, agar Claude Console dapa
   ```
 
   ```rust Rust
-  use anthropic::types::beta::organization::external_storage::{
-      BetaGcpExternalStorageConfigParam, ExternalStorageCreateParams,
+  use anthropic::{
+      Client,
+      types::beta::organization::external_storage::{
+          BetaGcpExternalStorageConfigParam, ExternalStorageCreateParams,
+      },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let config = BetaGcpExternalStorageConfigParam::builder()
-      .project_number("123456789012")
-      .bucket_name("acme-claude-retention")
-      .region("us-east5")
-      .build();
-  let params = ExternalStorageCreateParams::new(config).display_name("Claude retention");
-  let external_storage = client.beta().organization().external_storage();
-  let storage = external_storage.create(params).await?;
+      let config = BetaGcpExternalStorageConfigParam::builder()
+          .project_number("123456789012")
+          .bucket_name("acme-claude-retention")
+          .region("us-east5")
+          .build();
+      let params = ExternalStorageCreateParams::new(config).display_name("Claude retention");
+      let external_storage = client.beta().organization().external_storage();
+      let storage = external_storage.create(params).await?;
 
-  println!("id: {}", storage.id);
-  println!("status: {}", storage.status.kind());
+      println!("id: {}", storage.id);
+      println!("status: {}", storage.status.kind());
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1837,7 +1857,7 @@ Minta Anthropic untuk memeriksa penyiapan Anda. Permintaan ini tidak memiliki bo
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let external_storage = client.beta().organization().external_storage();
   let storage = external_storage
@@ -1983,7 +2003,7 @@ Anda dapat menghapus External Storage hanya jika belum pernah ada workspace yang
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let external_storage = client.beta().organization().external_storage();
   let deleted = external_storage
@@ -2013,19 +2033,7 @@ Setelah bucket Anda lulus pengujian, pilih bucket tersebut untuk setiap workspac
 
 <Where method="api" label="Admin API">
 
-Setelah bucket Anda diaktifkan, lampirkan bucket tersebut ke setiap workspace yang seharusnya menggunakannya. Jika sebuah workspace menggunakan [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary), lakukan langkah ini di Claude Console sebagai gantinya, seperti yang dijelaskan di [Aktifkan EFS untuk workspace](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace).
-
-<Where cloud="claude" label="Claude Platform">
-
-Beberapa organisasi yang sudah memiliki akses ke EFS harus mengaktifkannya di Claude Console. Hal ini berlaku jika organisasi Anda memiliki pengaturan Legacy ZDR sekaligus “Business Associate Agreement” (Perjanjian Rekanan Bisnis), atau BAA. Setiap kali mengaktifkannya, Anda [mencentang kotak centang tentang informasi kesehatan yang dilindungi](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). Untuk workspace pada kartu **Anthropic managed**, permintaan pemasangan mengembalikan kode kesalahan `baa_confirmation_required` dan tidak mengubah apa pun.
-
-</Where>
-
-<Where cloud="gcp" label="Claude Models on Google Cloud (Anthropic managed)">
-
-Beberapa organisasi yang sudah memiliki akses ke EFS harus mengaktifkannya di Claude Console. Hal ini berlaku jika organisasi Anda memiliki pengaturan Legacy ZDR sekaligus “Business Associate Agreement” (Perjanjian Rekanan Bisnis), atau BAA. Setiap kali mengaktifkannya, Anda [mencentang kotak centang tentang informasi kesehatan yang dilindungi](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace). Untuk workspace pada kartu **Anthropic managed**, permintaan pemasangan mengembalikan kode kesalahan `baa_confirmation_required` dan tidak mengubah apa pun.
-
-</Where>
+Setelah bucket Anda diaktifkan, lampirkan bucket tersebut ke setiap workspace yang seharusnya menggunakannya. Jika sebuah workspace menggunakan [Legacy Zero Data Retention (ZDR)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary), melampirkan bucket Anda akan memindahkan workspace tersebut ke EFS. Jika permintaan gagal dan `message`-nya menyatakan bahwa workspace tidak dapat dipindahkan ke penyimpanan Anda sendiri, [buat workspace dengan bucket Anda yang sudah terlampir](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-api-create-workspace-attached) sebagai gantinya.
 
 </Where>
 
@@ -2257,31 +2265,38 @@ Untuk melampirkan bucket Anda, perbarui workspace dengan `POST /v1/organizations
   ```
 
   ```rust Rust
-  use anthropic::types::beta::{
-      AnthropicBeta,
-      organization::workspaces::{
-          BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
-          BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+  use anthropic::{
+      Client,
+      types::beta::{
+          AnthropicBeta,
+          organization::workspaces::{
+              BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
+              BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+          },
       },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let storage = BetaStorageMemberParam::external("estrg_01SDCCSbTxrXDpWc1phhtcfK");
-  let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Disabled);
-  let privacy = BetaInferenceDataPrivacyUpdateParam::new()
-      .safeguards_storage(storage)
-      .human_review(review);
-  let params = WorkspaceUpdateParams::new("wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
-      .inference_data_privacy(privacy)
-      .add_beta(AnthropicBeta::Efs2026_10_01);
-  let workspaces = client.beta().organization().workspaces();
-  let workspace = workspaces.update(params).await?;
+      let storage = BetaStorageMemberParam::external("estrg_01SDCCSbTxrXDpWc1phhtcfK");
+      let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Disabled);
+      let privacy = BetaInferenceDataPrivacyUpdateParam::new()
+          .safeguards_storage(storage)
+          .human_review(review);
+      let params = WorkspaceUpdateParams::new("wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
+          .inference_data_privacy(privacy)
+          .add_beta(AnthropicBeta::Efs2026_10_01);
+      let workspaces = client.beta().organization().workspaces();
+      let workspace = workspaces.update(params).await?;
 
-  if let Some(privacy) = workspace.inference_data_privacy
-      && let Some(storage) = privacy.safeguards_storage
-  {
-      println!("safeguards_storage: {}", storage.kind());
+      if let Some(privacy) = workspace.inference_data_privacy
+          && let Some(storage) = privacy.safeguards_storage
+      {
+          println!("safeguards_storage: {}", storage.kind());
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -2289,6 +2304,8 @@ Untuk melampirkan bucket Anda, perbarui workspace dengan `POST /v1/organizations
 Status bucket Anda menjadi `active`. Contoh ini juga mengatur `inference_data_privacy.human_review` ke tipe `disabled`, karena pelampiran saja tidak menonaktifkan [Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review).
 
 Untuk mengirim transkrip dan Safety Cases ke bucket Anda, atur juga `inference_data_privacy.transcripts_storage` ke tipe `external` dengan `id` yang sama dalam permintaan yang sama. Field ini adalah **Safety Case and Transcript storage** di Claude Console.
+
+Untuk membuat workspace dengan bucket Anda yang sudah terlampir, kirim pengaturan `inference_data_privacy` (java, php: `inferenceDataPrivacy`; csharp, go: `InferenceDataPrivacy`) yang sama dalam permintaan [Buat Workspace](https://platform.claude.com/docs/id/api/beta/organization/workspaces/create). Workspace baru menggunakan EFS, meskipun organisasi Anda memiliki Legacy ZDR. Jika permintaan mengembalikan `workspace_created_incomplete`, workspace sudah ada, jadi jangan kirim permintaan lagi.
 
 Pelampiran tidak langsung berlaku, jadi [pastikan objek tiba](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#confirm-that-objects-arrive) sebelum Anda mengirim lalu lintas yang perlu disimpan di bucket Anda.
 
@@ -2299,11 +2316,12 @@ Jika permintaan gagal, periksa `error.details.error_code`. Kecuali `message` men
 | `storage_verification_failed` | Lakukan apa yang dinyatakan `error.details.failed_checks`. Hubungi tim akun Anthropic Anda sebelum Anda mendaftarkan bucket lain. |
 | `human_review_on_with_external_storage` | Atur `human_review` ke tipe `disabled` dalam permintaan yang sama. |
 | `approval_required` | Dapatkan persetujuan Anthropic untuk menonaktifkan Anthropic Human Review. Lihat [Menyiapkan Enterprise Frontier Safeguards di Claude Platform](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#get-access). |
+| `baa_confirmation_required` | Organisasi Anda memiliki Business Associate Agreement (BAA). [Aktifkan EFS di Claude Console](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace) dan pilih kotak centang tentang informasi kesehatan yang dilindungi (protected health information). |
 | `workspace_policy_violation` | Kebijakan organisasi Anda menolak permintaan, misalnya karena kebijakan tersebut mewajibkan Anthropic Human Review. [Ubah kebijakan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#set-organization-defaults) terlebih dahulu. |
 | `storage_not_attachable` | Bucket Anda belum diaktifkan, atau `external_storage_id` tidak menyebut External Storage di organisasi Anda. [Aktifkan bucket Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage#gcs-api-activate) atau perbaiki ID, lalu kirim permintaan lagi. Jika `message` memberikan alasan lain, hubungi tim akun Anthropic Anda. |
 | `storage_profile_mismatch` | Bucket Anda dan workspace harus memiliki profil pengguna yang sama, atau keduanya tidak memilikinya. Lakukan apa yang dinyatakan `message`. |
 
-[Pemecahan masalah untuk Admin API](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#api-troubleshooting) membahas `grant_required` dan error pada `transcripts_storage`.
+[Pemecahan masalah untuk Admin API](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage#api-troubleshooting) membahas `grant_required`, `workspace_created_incomplete`, dan error pada `transcripts_storage`.
 
 </Where>
 
@@ -2427,7 +2445,7 @@ Ambil External Storage bucket Anda untuk melihat statusnya:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let external_storage = client.beta().organization().external_storage();
   let storage = external_storage
@@ -2670,31 +2688,38 @@ Sebelum Anda mengubah atau menghapus bucket workspace, [tanggapi Safety Cases ya
      ```
 
      ```rust Rust
-     use anthropic::types::beta::{
-         AnthropicBeta,
-         organization::workspaces::{
-             BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
-             BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+     use anthropic::{
+         Client,
+         types::beta::{
+             AnthropicBeta,
+             organization::workspaces::{
+                 BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
+                 BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+             },
          },
      };
 
-     let client = anthropic::Client::from_env()?;
+     #[tokio::main]
+     async fn main() -> anthropic::Result<()> {
+         let client = Client::from_env()?;
 
-     let storage = BetaStorageMemberParam::internal();
-     let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Enabled);
-     let privacy = BetaInferenceDataPrivacyUpdateParam::new()
-         .safeguards_storage(storage)
-         .human_review(review);
-     let params = WorkspaceUpdateParams::new("wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
-         .inference_data_privacy(privacy)
-         .add_beta(AnthropicBeta::Efs2026_10_01);
-     let workspaces = client.beta().organization().workspaces();
-     let workspace = workspaces.update(params).await?;
+         let storage = BetaStorageMemberParam::internal();
+         let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Enabled);
+         let privacy = BetaInferenceDataPrivacyUpdateParam::new()
+             .safeguards_storage(storage)
+             .human_review(review);
+         let params = WorkspaceUpdateParams::new("wrkspc_01AbCdEfGhJkLmNpQrStUvWx")
+             .inference_data_privacy(privacy)
+             .add_beta(AnthropicBeta::Efs2026_10_01);
+         let workspaces = client.beta().organization().workspaces();
+         let workspace = workspaces.update(params).await?;
 
-     if let Some(privacy) = workspace.inference_data_privacy
-         && let Some(storage) = privacy.safeguards_storage
-     {
-         println!("safeguards_storage: {}", storage.kind());
+         if let Some(privacy) = workspace.inference_data_privacy
+             && let Some(storage) = privacy.safeguards_storage
+         {
+             println!("safeguards_storage: {}", storage.kind());
+         }
+         Ok(())
      }
      ```
    </CodeGroup>

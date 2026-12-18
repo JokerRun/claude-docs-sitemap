@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-repositories
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 36dcbbdf47a4454483178eb3979b452ad6f450c1caa031f253bcb575f4392066
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: a2527544361ca6713c1cb9a1f85b65ce17b2c870d9cf295817473c6ceb4bd0f4
 ---
 
 ---
@@ -128,7 +128,7 @@ To call these endpoints, you need the following:
 
   ```rust Rust
   // cargo add anthropic --features admin
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let result = client
       .beta()
@@ -305,7 +305,7 @@ To add one repository, read the current list and send it back with the new entry
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = RepositoryUpdateParams::new("capp_011CZkZjLP1cWxj5EtMmdgbq").repositories([
       "acme-labs/*",
@@ -506,7 +506,7 @@ To move a repository from one list to the other, send both lists in one request.
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = RepositoryUpdateParams::new("capp_011CZkZjLP1cWxj5EtMmdgbq")
       .repositories(["acme-labs/*", "acme/web"])

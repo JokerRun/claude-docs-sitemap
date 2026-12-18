@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/messages/create
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 83cda58f8d43a46f2029b1a4992cdf82052d88a48a8c5d5cd6b81e8c405109dd
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: cd6813f447bd898d80820cd5449010853d289f445d196c1dcf50af880a5274b4
 ---
 
 ---
@@ -4611,6 +4611,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `linked_billing_required` (HTTP status 403)
 
   The organization can only send requests that are billed to a customer through Linked billing. This request doesn't bill a user profile, or it bills one that's linked to the organization itself. Set `billing_policy.bill_to` to `"user_profile"` and name the customer's user profile in the `anthropic-user-profile-id` header.
+
+- `organization_media_urls_disabled` (HTTP status 403)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
 
 - `user_profile_billing_not_authorized` (HTTP status 403)
 

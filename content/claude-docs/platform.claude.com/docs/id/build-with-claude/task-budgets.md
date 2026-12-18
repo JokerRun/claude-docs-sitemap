@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/task-budgets
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: fbe8bc829bb7b4ac39a7aa72333a41d6cadb3acc434046db94153691b4b037ad
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 7159704d34f29d5d3d7f78eb74132cfc3fb73aa3ad5f1017651d9ee12d8d4076
 ---
 
 ---
@@ -257,15 +257,19 @@ Tambahkan `task_budget` ke `output_config` dan sertakan header beta:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let output_config = BetaOutputConfig::new()
       .effort(BetaEffortLevel::High)
       .task_budget(BetaTokenTaskBudget::new(64_000));
   let question = BetaMessageParam::user("Review the codebase and propose a refactor plan.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 128_000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(128_000)
+      .messages([question])
       .output_config(output_config)
-      .add_beta(AnthropicBeta::TaskBudgets2026_03_13);
+      .add_beta(AnthropicBeta::TaskBudgets2026_03_13)
+      .build();
 
   let call = client.beta().messages().create_stream(params);
   let response = call.accumulate().await?.final_message().await?;
@@ -687,10 +691,14 @@ Jalankan sampel tugas yang representatif **tanpa** menetapkan `task_budget` dan 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Review the codebase and propose a refactor plan.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .build();
   let response = client.messages().create(params).await?;
 
   // Jumlahkan output_tokens (teks + thinking + panggilan alat) di seluruh permintaan dalam loop Anda.

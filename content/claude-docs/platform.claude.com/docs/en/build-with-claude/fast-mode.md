@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/fast-mode
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: c4ae22f22d434b87cb21a13924298c781190088fc4602fffe4296169181f77f8
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 07dc8658fd6cf9c444f0f5e8e42937b4bcbc4f41ad49049119274c07b7ff378a
 ---
 
 ---
@@ -207,11 +207,15 @@ Fast mode works only on supported models. See [Availability](https://platform.cl
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Refactor this module to use dependency injection");
-  let params =
-      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096).speed(Speed::Fast);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .speed(Speed::Fast)
+      .build();
   let response = client.messages().create(params).await?;
   println!("{}", response.text());
   ```
@@ -375,11 +379,15 @@ The response `usage` object includes a `speed` field that shows whether the requ
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Hello");
-  let params =
-      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).speed(Speed::Fast);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .speed(Speed::Fast)
+      .build();
   let response = client.messages().create(params).await?;
 
   if let Some(speed) = response.usage.speed {
@@ -726,14 +734,10 @@ Because setting `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries
           let call = client.messages().create(&params).max_retries(max_retries);
           match call.await {
               Ok(message) => return Ok(message),
-              Err(CallError::Api(error))
-                  if error.kind() == ApiErrorKind::RateLimit && is_fast =>
-              {
+              Err(CallError::Api(error)) if error.kind() == ApiErrorKind::RateLimit && is_fast => {
                   params.speed = Nullable::Unset;
               }
-              Err(CallError::Api(error))
-                  if error.status().is_server_error() && max_attempts > 1 =>
-              {
+              Err(CallError::Api(error)) if error.status().is_server_error() && max_attempts > 1 => {
                   max_attempts -= 1;
               }
               Err(CallError::Connection(_) | CallError::Timeout(_)) if max_attempts > 1 => {
@@ -744,12 +748,20 @@ Because setting `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries
       }
   }
 
-  let client = Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let question = MessageParam::user("Hello");
-  let params =
-      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).speed(Speed::Fast);
-  let message = create_message_with_fast_fallback(&client, params, 3).await?;
+      let question = MessageParam::user("Hello");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .speed(Speed::Fast)
+          .build();
+      let message = create_message_with_fast_fallback(&client, params, 3).await?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 

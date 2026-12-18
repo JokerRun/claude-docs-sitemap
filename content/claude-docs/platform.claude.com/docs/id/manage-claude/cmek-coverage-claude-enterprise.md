@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 8dc8fc2d569d471f2bd5b8ad68b6c01ea8d1d41ccbd0ac702ca7c0302e1084b7
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: a60407c1f2b4b0c5ddada59cdfb236533c62046ac658144a950f3e7d957068e7
 ---
 
 ---
@@ -16,18 +16,40 @@ Untuk Claude Platform, lihat [Cakupan CMEK di Claude Platform](https://platform.
 ## Dienkripsi dengan kunci Anda
 
 * Konten chat, termasuk skill dan plugin.
+
 * Lampiran chat dan lampiran proyek.
-* Konten artifact dalam percakapan dan tab **Artefak**. Ini mencakup Claude Design, Claude Slides, Claude Docs, dan Claude Data. Ini juga mencakup empat jenis yang masih dalam versi beta: sistem desain, Claude Motion, Claude Sheets, dan Claude Whiteboards. Untuk aplikasi Claude Design mandiri, lihat [Dienkripsi dengan kunci Anthropic](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-anthropics-key).
+
+* Konten artifact dalam percakapan dan tab **Artefak**. Untuk aplikasi Claude Design mandiri, lihat [Dienkripsi dengan kunci Anthropic](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-anthropics-key). Konten artifact mencakup jenis-jenis berikut:
+
+  * Claude Design
+  * Claude Slides
+  * Claude Docs
+  * Claude Data
+  * Claude Motion
+  * Claude Sheets
+  * Claude Whiteboards
+  * Sistem desain, yang masih dalam versi beta
+
 * Claude Code di CLI, termasuk konten pesan.
+
 * Cowork di Claude Desktop.
+
 * Chat dalam pengalaman Claude terpadu di web, di Claude Desktop, dan di aplikasi seluler. Pengalaman Claude terpadu menyatukan chat dan Cowork.
+
 * Office agents, termasuk Claude for Outlook.
+
 * Tugas terjadwal dalam pengalaman Claude terpadu: nama dan instruksi setiap tugas, serta konten eksekusinya.
+
 * Claude in Chrome.
+
 * Claude Science, yang masih dalam versi beta.
+
 * Versi plugin di [Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api#customer-managed-encryption-keys): nama tampilan, deskripsi, nomor versi, catatan rilis, file, dan daftar komponen setiap versi, seperti skill dan perintahnya.
+
 * [Transkrip sesi lokal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-local-sessions) Compliance API dari sesi di mesin pengguna. Jika kunci Anda tidak dapat digunakan, endpoint messages mengembalikan [503 Service Unavailable](https://platform.claude.com/docs/id/manage-claude/compliance-errors#local-sessions-temporarily-unavailable) alih-alih konten transkrip. Metadata sesi tetap dicantumkan.
+
 * [Komentar pada atestasi Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/attestation-retention#data-handling-settings), tetapi tidak termasuk bagian lain dari setiap atestasi.
+
 * Backup dan snapshot, yang mewarisi kunci tersebut.
 
 ## Dinonaktifkan atau berubah

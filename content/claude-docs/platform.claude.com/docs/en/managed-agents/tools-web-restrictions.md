@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: aa663028fb5ecec798983e9cc4159d8c7df3ac9471887dc328d45362871036e6
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 02118d69640c1d4131d6932fa18afce73cb74e417c70899156143d89e0b5f73b
 ---
 
 ---
@@ -404,38 +404,45 @@ The following example creates an agent that limits `web_search` to two sites and
   ```
 
   ```rust Rust
-  use anthropic::types::beta::agents::{
-      AgentCreateParams, BetaManagedAgentsAgentTool, BetaManagedAgentsAgentToolset20260401Params,
-      BetaManagedAgentsModel, BetaManagedAgentsUserLocation,
-      BetaManagedAgentsWebFetchToolConfigParams, BetaManagedAgentsWebSearchToolConfigParams,
+  use anthropic::{
+      Client,
+      types::beta::agents::{
+          AgentCreateParams, BetaManagedAgentsAgentTool, BetaManagedAgentsAgentToolset20260401Params,
+          BetaManagedAgentsModel, BetaManagedAgentsUserLocation,
+          BetaManagedAgentsWebFetchToolConfigParams, BetaManagedAgentsWebSearchToolConfigParams,
+      },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let location = BetaManagedAgentsUserLocation::new()
-      .country("US")
-      .timezone("America/Los_Angeles");
-  let web_search = BetaManagedAgentsWebSearchToolConfigParams::new()
-      .allowed_domains(["docs.example.com", "arxiv.org"])
-      .user_location(location);
-  let web_fetch = BetaManagedAgentsWebFetchToolConfigParams::new()
-      .blocked_domains(["ads.example.com"])
-      .max_content_tokens(50_000);
-  let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
-      .add_config(web_search)
-      .add_config(web_fetch);
+      let location = BetaManagedAgentsUserLocation::new()
+          .country("US")
+          .timezone("America/Los_Angeles");
+      let web_search = BetaManagedAgentsWebSearchToolConfigParams::new()
+          .allowed_domains(["docs.example.com", "arxiv.org"])
+          .user_location(location);
+      let web_fetch = BetaManagedAgentsWebFetchToolConfigParams::new()
+          .blocked_domains(["ads.example.com"])
+          .max_content_tokens(50_000);
+      let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+          .add_config(web_search)
+          .add_config(web_fetch);
 
-  let params = AgentCreateParams::builder()
-      .name("Research Agent")
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
-      .add_tool(toolset)
-      .build();
-  let agent = client.beta().agents().create(params).await?;
+      let params = AgentCreateParams::builder()
+          .name("Research Agent")
+          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .add_tool(toolset)
+          .build();
+      let agent = client.beta().agents().create(params).await?;
 
-  for tool in &agent.tools {
-      if let BetaManagedAgentsAgentTool::AgentToolset20260401(toolset) = tool {
-          println!("{}", serde_json::to_string_pretty(&toolset.configs)?);
+      for tool in &agent.tools {
+          if let BetaManagedAgentsAgentTool::AgentToolset20260401(toolset) = tool {
+              println!("{}", serde_json::to_string_pretty(&toolset.configs)?);
+          }
       }
+      Ok(())
   }
   ```
 

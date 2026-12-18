@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/rust
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: b371a3a6e981a33b43e22b625c92c08ff91079b6f8e8c03d0770688d52735cec
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 644a6bb1a3ef8e94b3b101b04908f8c33c188d41f87a58312283d870fa59b440
 ---
 
 ---
@@ -140,6 +140,8 @@ let message = stream.final_message().await?;
 println!("\n{} output tokens", message.usage.output_tokens);
 ```
 
+Untuk membatalkan stream, atau permintaan lain yang belum selesai, lakukan drop pada permintaan tersebut.
+
 Gunakan streaming untuk balasan dengan nilai `max_tokens` yang besar, karena SDK mengembalikan error jika balasan tersebut tidak di-stream. Untuk mendapatkan hanya pesan yang sudah selesai, lewati loop-nya:
 
 ```rust
@@ -156,7 +158,7 @@ use anthropic::types::messages::{StopReason, Tool, ToolInputSchema};
 
 #[derive(serde::Deserialize, schemars::JsonSchema)]
 struct GetWeather {
-    /// Kota yang akan dicari
+    /// The city to look up
     city: String,
 }
 
@@ -193,7 +195,7 @@ Dengan [fitur Cargo](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks
 #[derive(serde::Deserialize, schemars::JsonSchema)]
 struct Order {
     product: String,
-    /// Harga satuan dalam dolar
+    /// Unit price in dollars
     price: f64,
 }
 
@@ -270,7 +272,7 @@ Secara default, permintaan akan timeout setelah 10 menit. Gunakan `timeout()` un
 use anthropic::ClientBuilder;
 use std::time::Duration;
 
-// Konfigurasikan default untuk semua permintaan:
+// Konfigurasikan nilai default untuk semua permintaan:
 let client = ClientBuilder::from_env()
     .timeout(Duration::from_secs(60))
     .build()?;
@@ -379,16 +381,15 @@ let message = client.beta().messages().create(params).await?;
 
 ## Kompatibilitas ke depan
 
-Anda dapat menggunakan fitur API yang belum memiliki tipe di SDK. Kirim parameter dengan `extra_field()`, dan baca field respons dengan `field()`:
+Anda dapat menggunakan fitur API yang belum memiliki tipe di SDK. Kirim parameter dengan `extra_field()`. Untuk membaca field respons, ubah respons menjadi JSON dengan crate `serde_json` (`cargo add serde_json`):
 
 ```rust
 let message = client
     .messages()
     .create(params.extra_field("new_parameter", true))
     .await?;
-if let Some(value) = message.field("new_field") {
-    println!("{value}");
-}
+let fields = serde_json::to_value(&message)?;
+println!("{}", fields["new_field"]); // null if the response has no such field
 ```
 
 Untuk memanggil endpoint yang belum memiliki metode di SDK, gunakan `get()`, `post()`, dan metode HTTP lainnya dari klien:

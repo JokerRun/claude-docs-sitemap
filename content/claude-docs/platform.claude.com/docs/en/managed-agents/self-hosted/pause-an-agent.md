@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 5cc4e4eb04753d805397b6a267258ebf6aae23d45fe4ce8272dcea565d60a8c1
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: ec052bbb8c0f750229fa52be57ff174fbeb102050fa2c34032579d94f756d628
 ---
 
 ---
@@ -212,13 +212,13 @@ Run this example until the agent’s `status.type` is `paused`, usually within 3
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let agents = client.beta().agents();
   let agent = agents
       .retrieve("agent_local_011CYm1BLqPXpQRk5khsSXrs")
       .await?;
-  println!("{}", agent.field("status").unwrap_or_default());
+  println!("{}", serde_json::to_value(&agent)?["status"]);
 
   let params = SessionListParams::new()
       .agent_id(&agent.id)
@@ -227,7 +227,7 @@ Run this example until the agent’s `status.type` is `paused`, usually within 3
   // unvalidated() accepts a session whose status isn't a string.
   let mut sessions = call.unvalidated().auto_pager();
   while let Some(session) = sessions.try_next().await? {
-      let status = session.field("status").unwrap_or_default();
+      let status = serde_json::to_value(&session)?["status"].take();
       println!("{} {} {status}", session.id()?, session.environment_id()?);
   }
   ```
@@ -456,17 +456,26 @@ To reset the idle time, as an administrator, send an [update session request](ht
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  use anthropic::{
+      Client,
+      types::beta::sessions::{BetaManagedAgentsSessionStatus, SessionListParams},
+  };
 
-  let sessions = client.beta().sessions();
-  let params = SessionListParams::new()
-      .agent_id("agent_local_011CYm1BLqPXpQRk5khsSXrs")
-      .add_status(BetaManagedAgentsSessionStatus::Idle);
-  // unvalidated() accepts a session whose status isn't a string.
-  let mut idle = sessions.list(params).unvalidated().auto_pager();
-  while let Some(session) = idle.try_next().await? {
-      let updated = sessions.update(session.id()?).unvalidated().await?;
-      println!("{} {}", updated.id()?, updated.updated_at()?);
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let sessions = client.beta().sessions();
+      let params = SessionListParams::new()
+          .agent_id("agent_local_011CYm1BLqPXpQRk5khsSXrs")
+          .add_status(BetaManagedAgentsSessionStatus::Idle);
+      // unvalidated() accepts a session whose status isn't a string.
+      let mut idle = sessions.list(params).unvalidated().auto_pager();
+      while let Some(session) = idle.try_next().await? {
+          let updated = sessions.update(session.id()?).unvalidated().await?;
+          println!("{} {}", updated.id()?, updated.updated_at()?);
+      }
+      Ok(())
   }
   ```
 </CodeGroup>

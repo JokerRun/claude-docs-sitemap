@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/vision-coordinates
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: da0f7903ee483c807190be83e001c48821a61bdbda6033093d02f597e70a978a
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 4e00ed6cc0f0d0fab6ff631352728085f2d1e1cb44898bc985c6ccf03e05b5c8
 ---
 
 ---
@@ -722,7 +722,8 @@ Tangkapan layar dan gambar zoom yang Anda kembalikan ke toolset [penggunaan komp
       // Sudut tabel yang dikembalikan Claude di (462, 653.5) pada halaman A4 yang diubah ukurannya dipetakan
       // kembali ke gambar asli 1075x1520 seperti ini:
       let (rel_x, rel_y) = to_relative_coordinates(462.0, 653.5, 1075, 1520, 1568, 1568);
-      println!("{:?}", (rel_x * 1075.0, rel_y * 1520.0)); // (537.5, 760.0)
+      let original_point = (rel_x * 1075.0, rel_y * 1520.0);
+      println!("{original_point:?}"); // (537.5, 760.0)
   }
   ```
 </CodeGroup>

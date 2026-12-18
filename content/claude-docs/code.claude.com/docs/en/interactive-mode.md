@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/interactive-mode
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 208c1775800d973e58c72bc201d9c975a1c67c3c222e23579e9361491472543a
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: fe2304b0e30580532c74b182d061f8e316e8d9786757c983aea73c62b6b8a79a
 ---
 
 ---
@@ -818,7 +818,7 @@ In those cases, and whenever automatic continue is off, Claude Code opens the us
 Claude Code doesn't offer the wait at all in these cases:
 
 * **Background sessions and `-p` runs**: the menu row isn't available.
-* **API keys, cloud providers, and usage-based billing**: usage there is metered per request, so there is no reset to wait for.
+* **API keys, cloud providers, and usage-based billing**: usage there is metered per request.
 * **An [LLM gateway](https://code.claude.com/docs/en/llm-gateway#subscriptions-and-gateways) without a saved claude.ai login**: Claude Code offers the wait only while a saved claude.ai login is the active credential.
 
 ### Turn automatic continue off

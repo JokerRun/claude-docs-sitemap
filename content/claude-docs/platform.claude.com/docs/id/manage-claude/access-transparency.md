@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/access-transparency
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 984c3941112aaaa35cb3bd116ed90afd1e6a8c958fd4779bd110c455ea899316
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: f3d77b4adbc7a5bd2f6e52896ec6bd1ea97f62c409f47b77a8e133b28382b522
 ---
 
 ---
@@ -80,6 +80,7 @@ Sebelum Anda melampirkan [kunci enkripsi yang dikelola pelanggan](https://platfo
 
 Melampirkan kunci dapat mengaktifkan Access Transparency. Kasus pertama yang sesuai dengan organisasi Anda menentukan di mana fitur ini aktif:
 
+* **Menawarkan Enterprise Frontier Safeguards kepada pelanggan Anda:** Setelah [penyiapan oleh Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup), kasus ini mencakup organisasi yang membawa lalu lintas pelanggan Anda. Melampirkan kunci tidak mengaktifkan Access Transparency untuk seluruh organisasi tersebut. Fitur ini menjadi aktif per workspace. Lihat [Kapan dan di mana Access Transparency aktif](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on).
 * **Claude Platform on AWS:** Access Transparency hanya aktif untuk workspace tempat Anda melampirkan kunci.
 * **Claude Platform atau Claude Models on Google Cloud (Anthropic managed):** Access Transparency aktif untuk seluruh organisasi Anda.
 * **Claude Enterprise:** Access Transparency aktif untuk seluruh organisasi Anda, tetapi tidak mencakup konten di claude.ai. Lihat [Apa yang tidak dicakup Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-does-not-cover).
@@ -252,7 +253,7 @@ Untuk organisasi yang juga mengaktifkan CMEK, log audit KMS cloud Anda (CloudTra
   </Accordion>
 
   <Accordion title="Dapatkah platform yang menyajikan Claude kepada pengguna akhirnya sendiri mengaktifkan Access Transparency?">
-    Access Transparency tidak tersedia berdasarkan permintaan untuk deployment platform. [Melampirkan kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys) dapat mengaktifkan Access Transparency. Hubungi perwakilan akun Anthropic Anda untuk mendiskusikan kasus penggunaan Anda.
+    Access Transparency tidak tersedia berdasarkan permintaan untuk deployment platform. [Melampirkan kunci yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys) dapat mengaktifkan Access Transparency. Jika Anda menawarkan Enterprise Frontier Safeguards kepada pelanggan Anda, lihat [Kapan dan di mana Access Transparency aktif](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on) sebagai gantinya. Hubungi perwakilan akun Anthropic Anda untuk mendiskusikan kasus penggunaan Anda.
   </Accordion>
 
   <Accordion title="Apakah saya akan melihat event untuk akses yang terjadi sebelum organisasi saya mendaftar, atau untuk data lamanya?">

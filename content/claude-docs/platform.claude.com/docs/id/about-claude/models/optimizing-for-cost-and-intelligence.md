@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/models/optimizing-for-cost-and-intelligence
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 2a89d7caf0f51c60fbc7553d9ece68fb5416e8945ec481f8d649496cb253eb09
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 91680459c6c8d872c4af74576572d4eef8d5c57458e4ebff18fa250e1bab823a
 ---
 
 ---
@@ -831,14 +831,18 @@ Contoh berikut menghitung biaya satu permintaan dengan harga daftar Claude Opus 
   const CACHE_READ_PER_MTOK: f64 = 0.20;
   const OUTPUT_PER_MTOK: f64 = 20.00;
 
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let usage = client.messages().create(params).await?.usage;
 
   let cache_writes = usage.cache_creation.as_ref();
-  let writes_1h = cache_writes.map_or(0, |writes| writes.ephemeral_1h_input_tokens);
-  let writes_5m = cache_writes.map_or(0, |writes| writes.ephemeral_5m_input_tokens);
+  let writes_1h = cache_writes.map_or_default(|writes| writes.ephemeral_1h_input_tokens);
+  let writes_5m = cache_writes.map_or_default(|writes| writes.ephemeral_5m_input_tokens);
   // Penulisan cache 1 jam ditagih 2x harga input, 5 menit 1,25x;
   // pembacaan ditagih dengan harga baca cache.
   let cost = (usage.input_tokens as f64 * INPUT_PER_MTOK

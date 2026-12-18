@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/sessions/remote
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: f267e742871b3534668e9fec581007f39cc786ee5fbeb2582a09c3b9ff840761
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 140d9ac451d63bbd0f3d4ef96429faf300dd6dba451b5fae062816455d026beb
 ---
 
 ---
@@ -210,6 +210,10 @@ returned, and the error does not say which organization it is.
 
     Session lifecycle state. One of `active`, `paused`, `archived`, or `failed` — the lifecycle states the owning product surface exposes — plus `pending`, a brief transient state that resolves before any transcript content exists. The list endpoint includes `pending`; the messages endpoint returns 404 for it. Deleted sessions are not returned on either endpoint. Treat unrecognized values as an unknown state rather than an error.
 
+  - `tags: map[string]`
+
+    The tags set on the session itself, as each tag key's text mapped to its value's text. Empty when the session has no tags, while it is in a project, or when its tags aren't served. It can also be empty for a session stored under a customer-managed key, or if the organization's data is kept for a limited time, so empty doesn't always mean that the session has no tags.
+
   - `updated_at: string`
 
     When the session was last modified (RFC 3339, UTC)
@@ -349,6 +353,10 @@ curl https://api.anthropic.com/v1/compliance/apps/sessions/remote \
   - `status: string`
 
     Session lifecycle state. One of `active`, `paused`, `archived`, or `failed` — the lifecycle states the owning product surface exposes — plus `pending`, a brief transient state that resolves before any transcript content exists. The list endpoint includes `pending`; the messages endpoint returns 404 for it. Deleted sessions are not returned on either endpoint. Treat unrecognized values as an unknown state rather than an error.
+
+  - `tags: map[string]`
+
+    The tags set on the session itself, as each tag key's text mapped to its value's text. Empty when the session has no tags, while it is in a project, or when its tags aren't served. It can also be empty for a session stored under a customer-managed key, or if the organization's data is kept for a limited time, so empty doesn't always mean that the session has no tags.
 
   - `updated_at: string`
 
@@ -899,6 +907,10 @@ until those settings change.
 
     Session lifecycle state. One of `active`, `paused`, `archived`, or `failed` — the lifecycle states the owning product surface exposes — plus `pending`, a brief transient state that resolves before any transcript content exists. The list endpoint includes `pending`; the messages endpoint returns 404 for it. Deleted sessions are not returned on either endpoint. Treat unrecognized values as an unknown state rather than an error.
 
+  - `tags: map[string]`
+
+    The tags set on the session itself, as each tag key's text mapped to its value's text. Empty when the session has no tags, while it is in a project, or when its tags aren't served. It can also be empty for a session stored under a customer-managed key, or if the organization's data is kept for a limited time, so empty doesn't always mean that the session has no tags.
+
   - `updated_at: string`
 
     When the session was last modified (RFC 3339, UTC)
@@ -976,6 +988,9 @@ curl https://api.anthropic.com/v1/compliance/apps/sessions/remote/$CLAUDE_REMOTE
       "email_address": "email_address"
     },
     "status": "status",
+    "tags": {
+      "foo": "string"
+    },
     "updated_at": "2019-12-27T18:11:19.117Z",
     "user": {
       "id": "id",

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/middleware
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 943b32fa3b8bbfd2de6d4c30dd37323e6f13fb582d5266556b598b22db1aae82
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 6bf29682ef962ef241102d4305c77734632aad824f43644b41e91a1a662e1fb3
 ---
 
 ---
@@ -243,20 +243,24 @@ Call `call_next(request)` (typescript: `next(request)`; csharp: `next(request, c
   ```rust Rust
   use anthropic::{ClientBuilder, middleware};
 
-  let logging = middleware::from_fn(|request, next| async move {
-      // Before the request
-      println!("-> {} {}", request.method(), request.uri());
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let logging = middleware::from_fn(async |request, next| {
+          // Before the request
+          println!("-> {} {}", request.method(), request.uri());
 
-      // Forward the request to the next handler
-      let response = next.run(request).await?;
+          // Forward the request to the next handler
+          let response = next.run(request).await?;
 
-      // After the request
-      println!("<- {}", response.status());
+          // After the request
+          println!("<- {}", response.status());
 
-      Ok(response)
-  });
+          Ok(response)
+      });
 
-  let client = ClientBuilder::from_env().middleware(logging).build()?;
+      let client = ClientBuilder::from_env().middleware(logging).build()?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -405,7 +409,11 @@ You can add middleware to one request without changing the client. In this examp
   let client = ClientBuilder::from_env().middleware(logging).build()?;
 
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
 
   // For this request, the SDK adds `timing` to the end of the client's middleware
   // list. The SDK doesn't replace the client's middleware.

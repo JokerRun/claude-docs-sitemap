@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/vision
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 0c543fe72f9b5887c2c4c6fbf7b52fb1def8a1924d2717c892a8317ccfbdfc32
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 4e634614388d293ef7ff0815c2ead27622e98dbdca0ebbbcf5b825a801d69e66
 ---
 
 ---
@@ -337,7 +337,7 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let image1_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC";
 
@@ -345,7 +345,11 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
       ImageBlockParam::from_base64(image1_data, Base64ImageSourceMediaType::Png).into(),
       ContentBlockParam::text("Describe this image."),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let message = client.messages().create(params).await?;
   println!("{message:#?}");
   ```
@@ -584,14 +588,18 @@ Di API, berikan gambar ke Claude sebagai blok konten `image` menggunakan salah s
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let image_url = "https://platform.claude.com/docs/images/vision-example.jpg";
   let question = MessageParam::user([
       ImageBlockParam::from_url(image_url).into(),
       ContentBlockParam::text("Describe this image."),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let message = client.messages().create(params).await?;
   println!("{message:#?}");
   ```
@@ -935,28 +943,36 @@ Untuk mengikuti contoh-contoh ini dengan gambar yang digunakannya, unduh terlebi
 
   ```rust Rust
   use anthropic::{
-      Upload,
+      Client, Upload,
       types::messages::{
           ContentBlockParam, ImageBlockParam, MessageCreateParams, MessageParam, Model,
       },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  // Unggah file gambar
-  let upload = Upload::from_path("vision-example.jpg")
-      .await?
-      .content_type("image/jpeg");
-  let file = client.files().upload(upload).await?;
+      // Unggah file gambar
+      let upload = Upload::from_path("vision-example.jpg")
+          .await?
+          .content_type("image/jpeg");
+      let file = client.files().upload(upload).await?;
 
-  // Gunakan file yang telah diunggah dalam pesan
-  let question = MessageParam::user([
-      ImageBlockParam::from_file_id(&file.id).into(),
-      ContentBlockParam::text("Describe this image."),
-  ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-  let message = client.messages().create(params).await?;
-  println!("{:#?}", message.content);
+      // Gunakan file yang telah diunggah dalam pesan
+      let question = MessageParam::user([
+          ImageBlockParam::from_file_id(&file.id).into(),
+          ContentBlockParam::text("Describe this image."),
+      ]);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      let message = client.messages().create(params).await?;
+      println!("{:#?}", message.content);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1329,7 +1345,7 @@ Anda dapat menyertakan beberapa gambar dalam satu permintaan, dan Claude mengana
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let image1_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC";
   let image2_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNgYPgPAAEDAQAIicLsAAAAAElFTkSuQmCC";
@@ -1341,7 +1357,11 @@ Anda dapat menyertakan beberapa gambar dalam satu permintaan, dan Claude mengana
       ImageBlockParam::from_base64(image2_data, Base64ImageSourceMediaType::Png).into(),
       ContentBlockParam::text("How are these images different?"),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let message = client.messages().create(params).await?;
   println!("{message:#?}");
   ```

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/sessions/local/retrieve
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: 35b71f5234239fcf502bb000110e1019a2cc1b36837d5d607ccb8b4d6793bb89
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 25a2b51ac854977ce2a87fa6b97ae09a88875242dd993b798b11fdf4891033cd
 ---
 
 ---
@@ -58,6 +58,10 @@ inference call has aged out returns 404.
 - `product_surface: string or null`
 
   The product the session ran in: `cowork` (Cowork in Claude Desktop on the user's machine); `claude_code` (Claude Code); `claude_science` (Claude Science); `claude_in_chrome` (the Claude in Chrome browser extension's built-in chat); `office_agents/excel`, `office_agents/powerpoint`, `office_agents/word` or `office_agents/outlook` (Claude for Microsoft 365, by app); `office_agents/google_docs`, `office_agents/google_sheets` or `office_agents/google_slides` (the Claude add-ins for Google Docs, Google Sheets, and Google Slides, by app); or `office_agents` alone (Claude for Microsoft 365 or one of the Google add-ins, app not identified). New values appear as coverage expands; treat unrecognized values as opaque. `null` when the surface was not recorded.
+
+- `tags: map[string]`
+
+  The tags that the session's latest retained inference call was sent with, as each tag key's text mapped to its value's text. A tag change shows after the session's next call. Empty when that call had no tags, such as one made in a project, or when the organization's tags aren't served.
 
 - `truncated: boolean`
 

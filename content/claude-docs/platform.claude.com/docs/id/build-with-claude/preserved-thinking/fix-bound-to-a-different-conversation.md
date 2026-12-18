@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 4b5ec6141e60e90d312455b2cfc97df04a01ca598aaae5b254e632fac0750ab8
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 6f3f71fe34992398d7a01a7c2a0ef5c05c5dc829d9b31f063deb22793f1b311c
 ---
 
 ---
@@ -524,59 +524,70 @@ Program ini melakukan langkah 1, 2, 4, dan 5. Program ini mencetak berapa banyak
   ```
 
   ```rust Rust
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{
-              BetaContentBlock, BetaInputTransformation, BetaMessageParam,
-              BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
-              BetaThinkingPrefixMismatchBehavior, MessageCreateParams,
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaContentBlock, BetaInputTransformation, BetaMessageParam,
+                  BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
+                  BetaThinkingPrefixMismatchBehavior, MessageCreateParams,
+              },
           },
+          messages::Model,
       },
-      messages::Model,
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let user_turns = [
-      "How many positive integers below 500 have exactly 6 positive divisors?",
-      "How many have exactly 8?",
-      "How many have exactly 10?",
-  ];
+      let user_turns = [
+          "How many positive integers below 500 have exactly 6 positive divisors?",
+          "How many have exactly 8?",
+          "How many have exactly 10?",
+      ];
 
-  let binding = BetaThinkingBlockBinding::new()
-      .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::DropBlock);
-  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [], 16_000)
-      .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))
-      .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01);
+      let binding = BetaThinkingBlockBinding::new()
+          .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::DropBlock);
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(16_000)
+          .messages([])
+          .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))
+          .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01)
+          .build();
 
-  for (turn, user_turn) in (1..).zip(user_turns) {
-      params = params.add_message(BetaMessageParam::user(user_turn));
-      // Hanya permintaan terakhir yang menambahkan prompt sistem, yang sengaja mengubah prefiks
-      if turn == user_turns.len() {
-          params = params.system("Answer briefly.");
-      }
-      let response = client.beta().messages().create(&params).await?;
-
-      let thinking_blocks = response
-          .content
-          .iter()
-          .filter(|block| matches!(block, BetaContentBlock::Thinking(_)))
-          .count();
-      let entries = response
-          .input_transformations
-          .as_deref()
-          .unwrap_or_default();
-      println!(
-          "thinking blocks: {thinking_blocks}, entries: {}",
-          entries.len()
-      );
-      for entry in entries {
-          if let BetaInputTransformation::ThinkingDropped(dropped) = entry {
-              println!("{} {} {}", entry.kind(), dropped.path, dropped.reason);
+      for (turn, user_turn) in (1..).zip(user_turns) {
+          params = params.add_message(BetaMessageParam::user(user_turn));
+          // Hanya permintaan terakhir yang menambahkan prompt sistem, yang sengaja mengubah prefiks
+          if turn == user_turns.len() {
+              params = params.system("Answer briefly.");
           }
+          let response = client.beta().messages().create(&params).await?;
+
+          let thinking_blocks = response
+              .content
+              .iter()
+              .filter(|block| matches!(block, BetaContentBlock::Thinking(_)))
+              .count();
+          let entries = response
+              .input_transformations
+              .as_deref()
+              .unwrap_or_default();
+          println!(
+              "thinking blocks: {thinking_blocks}, entries: {}",
+              entries.len()
+          );
+          for entry in entries {
+              if let BetaInputTransformation::ThinkingDropped(dropped) = entry {
+                  println!("{} {} {}", entry.kind(), dropped.path, dropped.reason);
+              }
+          }
+          params = params.add_message(response);
       }
-      params = params.add_message(response);
+      Ok(())
   }
   ```
 </CodeGroup>

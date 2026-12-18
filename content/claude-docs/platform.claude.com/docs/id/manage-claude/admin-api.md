@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/admin-api
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 257519996497aea1c29be1d01a82a9bf9b875bd0b1a46eba2d8703bcf9aeb56c
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 80cc2fa7674b368a9436d85a2157ae739a2e7aa46ccf26389b5bee5a1685cf8e
 ---
 
 ---
@@ -155,7 +155,7 @@ Panggil Admin API dengan token yang telah diekspor:
 
   ```rust Rust
   // cargo add anthropic --features admin
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = OrganizationRetrieveParams::new();
   let organization = client.organization().retrieve(params).await?;
@@ -266,7 +266,7 @@ Untuk membuat kunci Admin API sesuai jenis organisasi Anda, lihat [Kunci dan tok
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = OrganizationRetrieveParams::new();
   let organization = client.organization().retrieve(params).await?;
@@ -414,7 +414,7 @@ Tampilkan daftar anggota organisasi Anda:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = UserListParams::new().limit(10);
   let mut users = client.organization().users().list(params).auto_pager();
@@ -541,18 +541,25 @@ Perbarui peran anggota:
   ```
 
   ```rust Rust
-  use anthropic::types::organization::users::{UserUpdateParams, UserUpdateRole};
+  use anthropic::{
+      Client,
+      types::organization::users::{UserUpdateParams, UserUpdateRole},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = UserUpdateParams::builder()
-      .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
-      .role(UserUpdateRole::Developer)
-      .build();
-  let user = client.organization().users().update(params).await?;
+      let params = UserUpdateParams::builder()
+          .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+          .role(UserUpdateRole::Developer)
+          .build();
+      let user = client.organization().users().update(params).await?;
 
-  println!("id: {}", user.id);
-  println!("role: {}", user.role);
+      println!("id: {}", user.id);
+      println!("role: {}", user.role);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -633,7 +640,7 @@ Hapus anggota dari organisasi:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let removed_user = client
       .organization()
@@ -775,20 +782,27 @@ Undang pengguna ke organisasi Anda:
   ```
 
   ```rust Rust
-  use anthropic::types::organization::invites::{InviteCreateParams, InviteCreateRole};
+  use anthropic::{
+      Client,
+      types::organization::invites::{InviteCreateParams, InviteCreateRole},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = InviteCreateParams::builder()
-      .email("user@example.com")
-      .role(InviteCreateRole::Developer)
-      .build();
-  let invite = client.organization().invites().create(params).await?;
+      let params = InviteCreateParams::builder()
+          .email("user@example.com")
+          .role(InviteCreateRole::Developer)
+          .build();
+      let invite = client.organization().invites().create(params).await?;
 
-  println!("id: {}", invite.id);
-  println!("email: {}", invite.email);
-  println!("status: {}", invite.status);
-  println!("expires_at: {}", invite.expires_at);
+      println!("id: {}", invite.id);
+      println!("email: {}", invite.email);
+      println!("status: {}", invite.status);
+      println!("expires_at: {}", invite.expires_at);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -822,7 +836,7 @@ Tampilkan daftar undangan yang tertunda, diterima, dan kedaluwarsa:
 
   const invites = await client.organization.invites.list({ limit: 10 });
 
-  // Otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menetapkan ukuran halaman, bukan total.
+  // Otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan total.
   for await (const invite of invites) {
     console.log(`${invite.id}: ${invite.email} (${invite.status})`);
   }
@@ -833,7 +847,7 @@ Tampilkan daftar undangan yang tertunda, diterima, dan kedaluwarsa:
 
   var page = await client.Organization.Invites.List(new() { Limit = 10 });
 
-  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menetapkan ukuran halaman, bukan jumlah total.
+  // Otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan jumlah total.
   await foreach (var invite in page.Paginate())
   {
       Console.WriteLine($"{invite.ID}: {invite.Email} ({invite.Status.Raw()})");
@@ -868,7 +882,7 @@ Tampilkan daftar undangan yang tertunda, diterima, dan kedaluwarsa:
           .build();
       var invites = client.organization().invites().list(params);
 
-      // Otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan total.
+      // Otomatis mengambil halaman tambahan sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan total.
       for (var invite : invites.autoPager()) {
           IO.println(invite.id() + ": " + invite.email() + " (" + invite.status().asString() + ")");
       }
@@ -898,12 +912,12 @@ Tampilkan daftar undangan yang tertunda, diterima, dan kedaluwarsa:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = InviteListParams::new().limit(10);
   let mut invites = client.organization().invites().list(params).auto_pager();
 
-  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menetapkan ukuran halaman, bukan jumlah total.
+  // Secara otomatis mengambil halaman tambahan sesuai kebutuhan, jadi `limit` menetapkan ukuran halaman, bukan jumlah total.
   while let Some(invite) = invites.try_next().await? {
       println!("{}: {} ({})", invite.id, invite.email, invite.status);
   }
@@ -991,7 +1005,7 @@ Hapus undangan:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let deleted_invite = client
       .organization()
@@ -1147,26 +1161,31 @@ Tambahkan anggota ke workspace:
   ```
 
   ```rust Rust
-  use anthropic::types::organization::workspaces::{
-      NoBillingWorkspaceRole, members::MemberAddParams,
+  use anthropic::{
+      Client,
+      types::organization::workspaces::{NoBillingWorkspaceRole, members::MemberAddParams},
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = MemberAddParams::builder()
-      .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
-      .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
-      .workspace_role(NoBillingWorkspaceRole::WorkspaceDeveloper)
-      .build();
-  let member = client
-      .organization()
-      .workspaces()
-      .members()
-      .add(params)
-      .await?;
+      let params = MemberAddParams::builder()
+          .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+          .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+          .workspace_role(NoBillingWorkspaceRole::WorkspaceDeveloper)
+          .build();
+      let member = client
+          .organization()
+          .workspaces()
+          .members()
+          .add(params)
+          .await?;
 
-  println!("user_id: {}", member.user_id);
-  println!("workspace_role: {}", member.workspace_role);
+      println!("user_id: {}", member.user_id);
+      println!("workspace_role: {}", member.workspace_role);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1207,7 +1226,7 @@ Tampilkan daftar anggota workspace:
     { limit: 10 }
   );
 
-  // Otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menetapkan ukuran halaman, bukan total.
+  // Otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan total.
   for await (const member of members) {
     console.log(`${member.user_id}: ${member.workspace_role}`);
   }
@@ -1221,7 +1240,7 @@ Tampilkan daftar anggota workspace:
       new() { Limit = 10 }
   );
 
-  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menetapkan ukuran halaman, bukan jumlah total.
+  // Otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan jumlah total.
   await foreach (var member in page.Paginate())
   {
       Console.WriteLine($"{member.UserID}: {member.WorkspaceRole.Raw()}");
@@ -1261,7 +1280,7 @@ Tampilkan daftar anggota workspace:
       var members = client.organization().workspaces().members()
           .list("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ", params);
 
-      // Otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menetapkan ukuran halaman, bukan total.
+      // Otomatis mengambil halaman tambahan sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan total.
       for (var member : members.autoPager()) {
           IO.println(member.userId() + ": " + member.workspaceRole().asString());
       }
@@ -1295,7 +1314,7 @@ Tampilkan daftar anggota workspace:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = MemberListParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ").limit(10);
   let mut members = client
@@ -1305,7 +1324,7 @@ Tampilkan daftar anggota workspace:
       .list(params)
       .auto_pager();
 
-  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menetapkan ukuran halaman, bukan jumlah total.
+  // Secara otomatis mengambil halaman tambahan sesuai kebutuhan, jadi `limit` menetapkan ukuran halaman, bukan jumlah total.
   while let Some(member) = members.try_next().await? {
       println!("{}: {}", member.user_id, member.workspace_role);
   }
@@ -1445,24 +1464,31 @@ Perbarui peran anggota workspace:
   ```
 
   ```rust Rust
-  use anthropic::types::organization::workspaces::{WorkspaceRole, members::MemberUpdateParams};
+  use anthropic::{
+      Client,
+      types::organization::workspaces::{WorkspaceRole, members::MemberUpdateParams},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = MemberUpdateParams::builder()
-      .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
-      .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
-      .workspace_role(WorkspaceRole::WorkspaceAdmin)
-      .build();
-  let member = client
-      .organization()
-      .workspaces()
-      .members()
-      .update(params)
-      .await?;
+      let params = MemberUpdateParams::builder()
+          .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+          .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+          .workspace_role(WorkspaceRole::WorkspaceAdmin)
+          .build();
+      let member = client
+          .organization()
+          .workspaces()
+          .members()
+          .update(params)
+          .await?;
 
-  println!("user_id: {}", member.user_id);
-  println!("workspace_role: {}", member.workspace_role);
+      println!("user_id: {}", member.user_id);
+      println!("workspace_role: {}", member.workspace_role);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1570,7 +1596,7 @@ Hapus anggota dari workspace:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = MemberRemoveParams::builder()
       .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
@@ -1608,7 +1634,7 @@ Tampilkan daftar kunci API aktif di sebuah workspace:
   ```
 
   ```bash CLI
-  # Di terminal, tampilan memuat halaman berikutnya saat Anda menggulir. Saat di-pipe atau dengan `--format json`, `--limit` membatasi jumlah hasil.
+  # Di terminal, tampilan memuat lebih banyak halaman saat Anda menggulir. Saat di-pipe atau dengan `--format json`, `--limit` membatasi jumlah hasil.
   ant organization:api-keys list \
     --limit 10 \
     --status active \
@@ -1622,7 +1648,7 @@ Tampilkan daftar kunci API aktif di sebuah workspace:
       limit=10, status="active", workspace_id="wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
   )
 
-  # Secara otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menetapkan ukuran halaman, bukan jumlah total.
+  # Secara otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan jumlah total.
   for api_key in api_keys:
       print(f"{api_key.id}: {api_key.name} ({api_key.status})")
   ```
@@ -1654,7 +1680,7 @@ Tampilkan daftar kunci API aktif di sebuah workspace:
       WorkspaceID = "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
   });
 
-  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan jumlah total.
+  // Otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan jumlah total.
   await foreach (var apiKey in page.Paginate())
   {
       Console.WriteLine($"{apiKey.ID}: {apiKey.Name} ({apiKey.Status.Raw()})");
@@ -1693,7 +1719,7 @@ Tampilkan daftar kunci API aktif di sebuah workspace:
           .build();
       var apiKeys = client.organization().apiKeys().list(params);
 
-      // Otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` mengatur ukuran halaman, bukan total.
+      // Otomatis mengambil halaman tambahan sesuai kebutuhan, jadi `limit` menentukan ukuran halaman, bukan total.
       for (var apiKey : apiKeys.autoPager()) {
           IO.println(apiKey.id() + ": " + apiKey.name() + " (" + apiKey.status().asString() + ")");
       }
@@ -1734,19 +1760,26 @@ Tampilkan daftar kunci API aktif di sebuah workspace:
   ```
 
   ```rust Rust
-  use anthropic::types::organization::api_keys::{ApiKeyListParams, ApiKeyListStatus};
+  use anthropic::{
+      Client,
+      types::organization::api_keys::{ApiKeyListParams, ApiKeyListStatus},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = ApiKeyListParams::new()
-      .limit(10)
-      .status(ApiKeyListStatus::Active)
-      .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ");
-  let mut api_keys = client.organization().api_keys().list(params).auto_pager();
+      let params = ApiKeyListParams::new()
+          .limit(10)
+          .status(ApiKeyListStatus::Active)
+          .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ");
+      let mut api_keys = client.organization().api_keys().list(params).auto_pager();
 
-  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan, jadi `limit` menetapkan ukuran halaman, bukan total.
-  while let Some(api_key) = api_keys.try_next().await? {
-      println!("{}: {} ({})", api_key.id, api_key.name, api_key.status);
+      // Secara otomatis mengambil halaman tambahan sesuai kebutuhan, jadi `limit` menetapkan ukuran halaman, bukan jumlah total.
+      while let Some(api_key) = api_keys.try_next().await? {
+          println!("{}: {} ({})", api_key.id, api_key.name, api_key.status);
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -1888,18 +1921,25 @@ Ganti nama atau nonaktifkan kunci API:
   ```
 
   ```rust Rust
-  use anthropic::types::organization::api_keys::{ApiKeyUpdateParams, ApiKeyUpdateStatus};
+  use anthropic::{
+      Client,
+      types::organization::api_keys::{ApiKeyUpdateParams, ApiKeyUpdateStatus},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = ApiKeyUpdateParams::new("apikey_01Rj2N8SVvo6BePZj99NhmiT")
-      .status(ApiKeyUpdateStatus::Inactive)
-      .name("New Key Name");
-  let api_key = client.organization().api_keys().update(params).await?;
+      let params = ApiKeyUpdateParams::new("apikey_01Rj2N8SVvo6BePZj99NhmiT")
+          .status(ApiKeyUpdateStatus::Inactive)
+          .name("New Key Name");
+      let api_key = client.organization().api_keys().update(params).await?;
 
-  println!("id: {}", api_key.id);
-  println!("name: {}", api_key.name);
-  println!("status: {}", api_key.status);
+      println!("id: {}", api_key.id);
+      println!("name: {}", api_key.name);
+      println!("status: {}", api_key.status);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1997,7 +2037,7 @@ Endpoint `/v1/organizations/me` mengembalikan organisasi tempat kredensial Anda 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = OrganizationRetrieveParams::new();
   let organization = client.organization().retrieve(params).await?;

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/files
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: a7f18e24b740e9d07aa12052ac1d48b30cb60f0efde2a31f4ba0583b12f0bd88
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 9acebde128fc90fa601fc740600d52b556a422b25513889a43b3dd244e127d1a
 ---
 
 ---
@@ -430,7 +430,11 @@ Once uploaded, reference the file by passing the `id` from the upload response a
       ContentBlockParam::text("Please summarize this document for me."),
       DocumentBlockParam::from_file_id(&file_id).into(),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -757,20 +761,31 @@ The following examples read a text file and send its contents as plain text:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      // ...
+      let client = Client::from_env()?;
 
-  // Read the text file
-  let text_content = tokio::fs::read_to_string("document.txt").await?;
+      // Read the text file
+      let text_content = tokio::fs::read_to_string("document.txt").await?;
 
-  let question = MessageParam::user(indoc::formatdoc! {"
-      Here's the document content:
+      let question = MessageParam::user(format!(
+          "\
+  Here's the document content:
 
-      {text_content}
+  {text_content}
 
-      Please summarize this document."});
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-  let response = client.messages().create(params).await?;
-  println!("{}", response.text());
+  Please summarize this document."
+      ));
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      let response = client.messages().create(params).await?;
+      println!("{}", response.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -851,7 +866,7 @@ Retrieve a list of your uploaded files. The endpoint is paginated: each request 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let files = client.files().list(FileListParams::new()).await?;
   println!("{files:#?}");

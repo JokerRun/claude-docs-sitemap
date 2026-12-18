@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/wif-providers/kubernetes
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: c3daf137d8b097a5517487a55f1468281b0682593dd80c21f35f525e9e5b7b3a
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: d582a24a9a291545c11d6d56d59924f0d03db07d34b2b6f6688d95844dd506b2
 ---
 
 ---
@@ -301,10 +301,14 @@ The pod spec in [Configure Kubernetes](https://platform.claude.com/docs/en/manag
   // Reads ANTHROPIC_IDENTITY_TOKEN_FILE, ANTHROPIC_FEDERATION_RULE_ID,
   // ANTHROPIC_ORGANIZATION_ID, ANTHROPIC_SERVICE_ACCOUNT_ID, and ANTHROPIC_WORKSPACE_ID
   // from the pod's environment.
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let message = client.messages().create(params).await?;
   println!("{}", message.text());
   ```

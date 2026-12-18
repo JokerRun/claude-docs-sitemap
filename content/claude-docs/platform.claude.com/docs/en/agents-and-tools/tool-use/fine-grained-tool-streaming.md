@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: b30b979227042c1b2ecbcfd0aafbf114518ff25594d79c5a41d4a2443dc0a786
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 972d11db3ae222f343c1cf0806790da0531658279a5993a5d2d0043e806943d9
 ---
 
 ---
@@ -511,30 +511,38 @@ The following example turns on fine-grained streaming for a `make_file` tool and
       lines_of_text: Vec<String>,
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let make_file = Tool::for_type::<MakeFile>("make_file")
-      .description("Write text to a file")
-      .eager_input_streaming(true);
+      let make_file = Tool::for_type::<MakeFile>("make_file")
+          .description("Write text to a file")
+          .eager_input_streaming(true);
 
-  let question = MessageParam::user("Can you write a long poem and make a file called poem.txt?");
-  let params =
-      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 65536).add_tool(make_file);
+      let question = MessageParam::user("Can you write a long poem and make a file called poem.txt?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(65536)
+          .messages([question])
+          .add_tool(make_file)
+          .build();
 
-  let mut stream = client.messages().create_stream(params).accumulate().await?;
-  while let Some(event) = stream.try_next().await? {
-      if let MessageStreamEvent::ContentBlockDelta(event) = event
-          && let ContentBlockDelta::InputJson(delta) = event.delta
-      {
-          print!("{}", delta.partial_json);
-          std::io::stdout().flush()?;
+      let mut stream = client.messages().create_stream(params).accumulate().await?;
+      while let Some(event) = stream.try_next().await? {
+          if let MessageStreamEvent::ContentBlockDelta(event) = event
+              && let ContentBlockDelta::InputJson(delta) = event.delta
+          {
+              print!("{}", delta.partial_json);
+              std::io::stdout().flush()?;
+          }
       }
-  }
-  let final_message = stream.final_message().await?;
+      let final_message = stream.final_message().await?;
 
-  println!();
-  for call in final_message.tool_uses() {
-      println!("Complete tool input: {}", call.input);
+      println!();
+      for call in final_message.tool_uses() {
+          println!("Complete tool input: {}", call.input);
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -966,35 +974,41 @@ The type mismatch between the initial `input: {}` (object) and `partial_json` (s
       city: String,
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let get_weather = Tool::for_type::<GetWeather>("get_weather")
-      .description("Get current weather for a city")
-      .eager_input_streaming(true);
+      let get_weather = Tool::for_type::<GetWeather>("get_weather")
+          .description("Get current weather for a city")
+          .eager_input_streaming(true);
 
-  let question = MessageParam::user("Weather in Paris?");
-  let params =
-      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).add_tool(get_weather);
+      let question = MessageParam::user("Weather in Paris?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .add_tool(get_weather)
+          .build();
 
-  let mut tool_inputs = HashMap::new(); // index -> accumulated JSON string
+      let mut tool_inputs = HashMap::new(); // index -> accumulated JSON string
 
-  let mut stream = client.messages().create_stream(params).await?;
-  while let Some(event) = stream.try_next().await? {
-      match event {
-          MessageStreamEvent::ContentBlockStart(event) => {
-              if let ContentBlockStartEventContentBlock::ToolUse(_) = event.content_block {
+      let mut stream = client.messages().create_stream(params).await?;
+      while let Some(event) = stream.try_next().await? {
+          match &event {
+              MessageStreamEvent::ContentBlockStart(event)
+                  if let ContentBlockStartEventContentBlock::ToolUse(_) = &event.content_block =>
+              {
                   tool_inputs.insert(event.index, String::new());
               }
-          }
-          MessageStreamEvent::ContentBlockDelta(event) => {
-              if let ContentBlockDelta::InputJson(delta) = event.delta
-                  && let Some(raw_input) = tool_inputs.get_mut(&event.index)
+              MessageStreamEvent::ContentBlockDelta(event)
+                  if let ContentBlockDelta::InputJson(delta) = &event.delta
+                      && let Some(raw_input) = tool_inputs.get_mut(&event.index) =>
               {
                   raw_input.push_str(&delta.partial_json);
               }
-          }
-          MessageStreamEvent::ContentBlockStop(event) => {
-              if let Some(raw_input) = tool_inputs.get(&event.index) {
+              MessageStreamEvent::ContentBlockStop(event)
+                  if let Some(raw_input) = tool_inputs.get(&event.index) =>
+              {
                   match serde_json::from_str::<Value>(raw_input) {
                       Ok(parsed) => println!("Tool input: {parsed}"),
                       // The accumulated string is not guaranteed to be valid JSON.
@@ -1002,9 +1016,10 @@ The type mismatch between the initial `input: {}` (object) and `partial_json` (s
                       Err(_) => println!("Invalid tool input: {raw_input}"),
                   }
               }
+              _ => {}
           }
-          _ => {}
       }
+      Ok(())
   }
   ```
 </CodeGroup>

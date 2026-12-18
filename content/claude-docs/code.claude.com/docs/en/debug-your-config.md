@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/debug-your-config
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 81d54af36f0d9a3895652ec1fa4ebc863fb4006e79774d43f70442ab090a67ea
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 6109afc369c287e278984e82e02754fd2b733df9317d848df8cbf000ff5aa4b0
 ---
 
 ---
@@ -35,7 +35,7 @@ For detail on a specific category, follow up with the dedicated command:
 
 | Command | Shows |
 | :- | :- |
-| `/memory` | Memory file locations across user and project scopes with the option to open each in your editor, plus access to the auto memory folder and the auto memory toggle |
+| `/memory` | Memory file locations across user and project scopes with the option to open each in your editor, plus access to saved memories and the auto memory toggle |
 | `/skills` | Available skills from project, user, and plugin sources |
 | `/hooks` | Active hook configurations |
 | `/mcp` | Connected MCP servers and their status |

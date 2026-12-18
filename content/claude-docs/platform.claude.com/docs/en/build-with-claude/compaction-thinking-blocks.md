@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/compaction-thinking-blocks
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: e030075c8eed70180bc6781fb3860d10dce2f0073c96fc7c23fe986eb25cee01
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: ac422e4b3251c459da78385e41af329ec3c9ba5e72587c02ad2a8f16935c4155
 ---
 
 ---
@@ -719,9 +719,9 @@ The following program runs the four steps. It prints how many thinking blocks th
   ```
 
   ```rust Rust
-  #[tokio::main]
-  async fn main() -> anyhow::Result<()> {
-      use anthropic::types::{
+  use anthropic::{
+      Client,
+      types::{
           beta::{
               AnthropicBeta,
               messages::{
@@ -731,19 +731,27 @@ The following program runs the four steps. It prints how many thinking blocks th
               },
           },
           messages::Model,
-      };
+      },
+  };
+  use anyhow::{Context, ensure};
 
-      let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = Client::from_env()?;
 
       // With Error, a thinking block that fails the prefix check makes the request fail with a 400.
       let binding = BetaThinkingBlockBinding::new()
           .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::Error);
       // Claude Fable 5.1 is the first model that checks sent-back thinking against the conversation.
-      let mut params = MessageCreateParams::new(Model::ClaudeFable5_1, [], 8192)
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeFable5_1)
+          .max_tokens(8192)
+          .messages([])
           .system("You help plan a recipe app's release. Keep answers short.")
           .add_beta(AnthropicBeta::Compact2026_09_04)
           .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01)
-          .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding));
+          .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))
+          .build();
 
       // 1. Have a short conversation with thinking on.
       let question = BetaMessageParam::user("What are the main entities in the app's data model?");
@@ -770,9 +778,11 @@ The following program runs the four steps. It prints how many thinking blocks th
           .messages(params.messages[..2].to_vec())
           .compaction(BetaCompactionConfig::summarize());
       let summary = client.beta().messages().create(summary_params).await?;
-      if summary.stop_reason != Some(BetaStopReason::Compaction) {
-          anyhow::bail!("No summary: {:?}", summary.stop_reason);
-      }
+      let reason = summary.stop_reason.as_ref().context("No stop reason")?;
+      ensure!(
+          *reason == BetaStopReason::Compaction,
+          "No summary: {reason}"
+      );
 
       // 3. Put the block in front of the kept turn and ask the next question.
       params.messages.splice(..2, [summary.into()]);

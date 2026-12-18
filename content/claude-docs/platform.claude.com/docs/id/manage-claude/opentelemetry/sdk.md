@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: daa58a2fe2624e0be1882e15ba0b3e6e0c190ab2c50bd189d5d5ed8982813860
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: eef4c882a46bf88249c2424bef17085b7ab9cb00a405a28a44cbded0f684a9a6
 ---
 
 ---
@@ -403,23 +403,34 @@ Contoh berikut mendaftarkan tracer provider yang mencetak setiap span ke konsol 
   ```
 
   ```rust Rust
-  use anthropic::types::messages::{MessageCreateParams, MessageParam, Model};
+  use anthropic::{
+      Client,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
   use opentelemetry::global;
   use opentelemetry_sdk::{propagation::TraceContextPropagator, trace::SdkTracerProvider};
 
-  // Daftarkan tracer provider yang mencetak setiap span ke konsol.
-  let provider = SdkTracerProvider::builder()
-      .with_simple_exporter(opentelemetry_stdout::SpanExporter::default())
-      .build();
-  global::set_tracer_provider(provider);
-  global::set_text_map_propagator(TraceContextPropagator::new());
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      // Daftarkan tracer provider yang mencetak setiap span ke konsol.
+      let provider = SdkTracerProvider::builder()
+          .with_simple_exporter(opentelemetry_stdout::SpanExporter::default())
+          .build();
+      global::set_tracer_provider(provider);
+      global::set_text_map_propagator(TraceContextPropagator::new());
 
-  let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
-  let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-  let message = client.messages().create(params).await?;
-  println!("{}", message.text());
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -633,7 +644,11 @@ Contoh berikut menunjukkan cara menggunakan setiap opsi:
 
   // Tetapkan ID percakapan untuk satu permintaan.
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let message = client
       .messages()
       .create(params)
@@ -726,8 +741,12 @@ Agar SDK tidak mengirim header ini, misalnya ketika instrumentasi klien HTTP And
   ```rust Rust
   use anthropic::{ClientBuilder, telemetry::OpenTelemetry};
 
-  let options = OpenTelemetry::new().propagation(false);
-  let client = ClientBuilder::from_env().open_telemetry(options).build()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let options = OpenTelemetry::new().propagation(false);
+      let client = ClientBuilder::from_env().open_telemetry(options).build()?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -872,27 +891,38 @@ Saat SDK memanggil [alat MCP](https://platform.claude.com/docs/id/agents-and-too
   ```
 
   ```rust Rust
-  use anthropic::types::messages::{MessageCreateParams, MessageParam, Model};
+  use anthropic::{
+      Client,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
   use opentelemetry::{
       Context, KeyValue, baggage::BaggageExt, global, propagation::TextMapCompositePropagator,
       trace::FutureExt,
   };
   use opentelemetry_sdk::propagation::{BaggagePropagator, TraceContextPropagator};
 
-  // Daftarkan propagator yang juga menulis baggage.
-  global::set_text_map_propagator(TextMapCompositePropagator::new(vec![
-      Box::new(TraceContextPropagator::new()),
-      Box::new(BaggagePropagator::new()),
-  ]));
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      // Daftarkan propagator yang juga menulis baggage.
+      global::set_text_map_propagator(TextMapCompositePropagator::new(vec![
+          Box::new(TraceContextPropagator::new()),
+          Box::new(BaggagePropagator::new()),
+      ]));
 
-  let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
-  let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
 
-  let context = Context::current_with_baggage([KeyValue::new("user.id", "4f2a")]);
-  let create = async { client.messages().create(params).await };
-  let message = create.with_context(context).await?;
+      let context = Context::current_with_baggage([KeyValue::new("user.id", "4f2a")]);
+      let create = async { client.messages().create(params).await };
+      let message = create.with_context(context).await?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -926,7 +956,7 @@ Tracing SDK tersedia di semua model.
 #### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
 
 * Ketersediaan: Tersedia
-* Penggunaan: SDK melacak permintaan yang dikirim kode Anda, seperti event yang Anda kirim ke sesi; span untuk permintaan model dan panggilan alat agen berasal dari tracing API. Dalam sandbox yang di-host sendiri, worker environment SDK juga melacak setiap alat yang dijalankannya.
+* Penggunaan: SDK melacak permintaan yang dikirim kode Anda, seperti event yang Anda kirim ke sesi. SDK Python, TypeScript, dan Go juga melacak setiap alat yang dijalankan oleh tool runner sesinya. Tracing API mencakup sesi dan pekerjaan agen di dalamnya, seperti permintaan model dan alat yang dijalankan oleh API. Di sandbox yang di-host sendiri, worker environment di SDK tersebut melacak alat yang dijalankannya.
 
 | Status | Platform cloud |
 | ----- | ----- |

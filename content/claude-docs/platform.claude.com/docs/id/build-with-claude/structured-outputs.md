@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 852fb4f0fcb8db39333bb9092caf1eedf20bb068dccacc03e77e08190049f8dc
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: fc97c60bfe6c76948c28ffc5d1faf86468c4804dbfb0a4ff690698a406ee4e1a
 ---
 
 ---
@@ -752,7 +752,10 @@ Output terstruktur menjamin respons yang sesuai skema:
   <Tab title="Rust">
     ```rust
     // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
-    use anthropic::types::messages::{MessageCreateParams, MessageParam, Model};
+    use anthropic::{
+        Client,
+        types::messages::{MessageCreateParams, MessageParam, Model},
+    };
     use schemars::JsonSchema;
     use serde::Deserialize;
 
@@ -764,15 +767,23 @@ Output terstruktur menjamin respons yang sesuai skema:
         demo_requested: bool,
     }
 
-    let client = anthropic::Client::from_env()?;
+    #[tokio::main]
+    async fn main() -> anthropic::Result<()> {
+        let client = Client::from_env()?;
 
-    let prompt = "Extract the key information from this email: \
-        John Smith (john@example.com) is interested in our Enterprise plan \
-        and wants to schedule a demo for next Tuesday at 2pm.";
-    let question = MessageParam::user(prompt);
-    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-    let response = client.messages().parse::<ContactInfo>(params).await?;
-    println!("{:?}", response.parsed_output?);
+        let prompt = "Extract the key information from this email: \
+            John Smith (john@example.com) is interested in our Enterprise plan \
+            and wants to schedule a demo for next Tuesday at 2pm.";
+        let question = MessageParam::user(prompt);
+        let params = MessageCreateParams::builder()
+            .model(Model::ClaudeOpus5_5)
+            .max_tokens(1024)
+            .messages([question])
+            .build();
+        let response = client.messages().parse::<ContactInfo>(params).await?;
+        println!("{:?}", response.parsed_output?);
+        Ok(())
+    }
     ```
 
     Turunkan `Deserialize` dan `JsonSchema` (dari [crate `schemars`](https://docs.rs/schemars)) untuk tipe Anda, lalu sebutkan tipe tersebut dalam `parse()`. SDK mentransformasi skema tipe tersebut, mengirimkannya sebagai `output_config.format`, dan mengembalikan nilai yang telah dideserialisasi dalam `parsed_output`.
@@ -1269,35 +1280,44 @@ Untuk menggunakan skema JSON dari file, spesifikasi OpenAPI, atau kode yang memb
 
   <Tab title="Rust">
     ```rust
-    use anthropic::types::messages::{
-        JsonOutputFormat, MessageCreateParams, MessageParam, Model, OutputConfig,
+    use anthropic::{
+        Client,
+        types::messages::{JsonOutputFormat, MessageCreateParams, MessageParam, Model, OutputConfig},
     };
     use serde_json::{Value, json};
 
-    let client = anthropic::Client::from_env()?;
+    #[tokio::main]
+    async fn main() -> anthropic::Result<()> {
+        let client = Client::from_env()?;
 
-    let format = JsonOutputFormat::new(json!({
-        "type": "object",
-        "properties": {
-            "name": { "type": "string" },
-            "email": { "type": "string" },
-            "plan_interest": { "type": "string" },
-            "demo_requested": { "type": "boolean" },
-        },
-        "required": ["name", "email", "plan_interest", "demo_requested"],
-        "additionalProperties": false,
-    }));
+        let format = JsonOutputFormat::new(json!({
+            "type": "object",
+            "properties": {
+                "name": { "type": "string" },
+                "email": { "type": "string" },
+                "plan_interest": { "type": "string" },
+                "demo_requested": { "type": "boolean" },
+            },
+            "required": ["name", "email", "plan_interest", "demo_requested"],
+            "additionalProperties": false,
+        }));
 
-    let prompt = "Extract the key information from this email: \
-        John Smith (john@example.com) is interested in our Enterprise plan \
-        and wants to schedule a demo for next Tuesday at 2pm.";
-    let question = MessageParam::user(prompt);
-    let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-        .output_config(OutputConfig::new().format(format));
-    let response = client.messages().create(params).await?;
+        let prompt = "Extract the key information from this email: \
+            John Smith (john@example.com) is interested in our Enterprise plan \
+            and wants to schedule a demo for next Tuesday at 2pm.";
+        let question = MessageParam::user(prompt);
+        let params = MessageCreateParams::builder()
+            .model(Model::ClaudeOpus5_5)
+            .max_tokens(1024)
+            .messages([question])
+            .output_config(OutputConfig::new().format(format))
+            .build();
+        let response = client.messages().create(params).await?;
 
-    let contact: Value = response.parse_output()?;
-    println!("{contact:#}");
+        let contact: Value = response.parse_output()?;
+        println!("{contact:#}");
+        Ok(())
+    }
     ```
 
     Contoh sebelumnya menghasilkan output:
@@ -1777,7 +1797,7 @@ Untuk menggunakan skema JSON dari file, spesifikasi OpenAPI, atau kode yang memb
           customer_name: String,
       }
 
-      const INVOICE_TEXT: &str = "
+      const INVOICE_TEXT: &str = "\
       Invoice #12345
       Date: 2024-01-15
       Customer: Acme Corp
@@ -1791,9 +1811,13 @@ Untuk menggunakan skema JSON dari file, spesifikasi OpenAPI, atau kode yang memb
           let client = Client::from_env()?;
 
           let question = MessageParam::user(format!("Extract invoice data from: {INVOICE_TEXT}"));
-          let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096);
+          let params = MessageCreateParams::builder()
+              .model(Model::ClaudeOpus5_5)
+              .max_tokens(4096)
+              .messages([question])
+              .build();
           let response = client.messages().parse::<Invoice>(params).await?;
-          println!("{:?}", response.parsed_output?);
+          println!("{:#?}", response.parsed_output?);
           Ok(())
       }
       ```
@@ -2097,13 +2121,21 @@ Untuk menggunakan skema JSON dari file, spesifikasi OpenAPI, atau kode yang memb
           sentiment: String,
       }
 
-      let client = anthropic::Client::from_env()?;
+      #[tokio::main]
+      async fn main() -> anthropic::Result<()> {
+          let client = Client::from_env()?;
 
-      let feedback_text = "Great product, but the delivery was slow.";
-      let question = MessageParam::user(format!("Classify this feedback: {feedback_text}"));
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-      let response = client.messages().parse::<Classification>(params).await?;
-      println!("{:?}", response.parsed_output?);
+          let feedback_text = "Great product, but the delivery was slow.";
+          let question = MessageParam::user(format!("Classify this feedback: {feedback_text}"));
+          let params = MessageCreateParams::builder()
+              .model(Model::ClaudeOpus5_5)
+              .max_tokens(1024)
+              .messages([question])
+              .build();
+          let response = client.messages().parse::<Classification>(params).await?;
+          println!("{:#?}", response.parsed_output?);
+          Ok(())
+      }
       ```
     </CodeGroup>
   </Accordion>
@@ -2588,13 +2620,21 @@ Untuk menggunakan skema JSON dari file, spesifikasi OpenAPI, atau kode yang memb
           metadata: Metadata,
       }
 
-      let client = anthropic::Client::from_env()?;
+      #[tokio::main]
+      async fn main() -> anthropic::Result<()> {
+          let client = Client::from_env()?;
 
-      let question =
-          MessageParam::user("Write an API response: request req_2abc3def has an invalid email.");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-      let response = client.messages().parse::<ApiResponse>(params).await?;
-      println!("{:?}", response.parsed_output?);
+          let question =
+              MessageParam::user("Write an API response: request req_2abc3def has an invalid email.");
+          let params = MessageCreateParams::builder()
+              .model(Model::ClaudeOpus5_5)
+              .max_tokens(1024)
+              .messages([question])
+              .build();
+          let response = client.messages().parse::<ApiResponse>(params).await?;
+          println!("{:#?}", response.parsed_output?);
+          Ok(())
+      }
       ```
     </CodeGroup>
   </Accordion>
@@ -3060,21 +3100,29 @@ Jika digabungkan, Claude dapat memanggil alat dengan parameter yang dijamin vali
       date: String,
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  // Output JSON: format respons terstruktur
-  let format = JsonOutputFormat::for_type::<TripPlan>();
+      // Output JSON: format respons terstruktur
+      let format = JsonOutputFormat::for_type::<TripPlan>();
 
-  // Penggunaan alat ketat: parameter alat yang dijamin
-  let tool = Tool::strict_for_type::<SearchFlights>("search_flights")
-      .description("Search for available flights to a destination on a specific date");
+      // Penggunaan alat ketat: parameter alat yang dijamin
+      let tool = Tool::strict_for_type::<SearchFlights>("search_flights")
+          .description("Search for available flights to a destination on a specific date");
 
-  let question = MessageParam::user("Help me plan a trip to Paris departing May 15, 2026");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .output_config(OutputConfig::new().format(format))
-      .add_tool(tool);
-  let response = client.messages().create(params).await?;
-  println!("{response:#?}");
+      let question = MessageParam::user("Help me plan a trip to Paris departing May 15, 2026");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .output_config(OutputConfig::new().format(format))
+          .add_tool(tool)
+          .build();
+      let response = client.messages().create(params).await?;
+      println!("{response:#?}");
+      Ok(())
+  }
   ```
 </CodeGroup>
 

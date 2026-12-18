@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/rust
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: d2fccb10c705f1c4b7bc718067b7ef286f45d9c1acd2f70cb8497c998e381a09
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 6c16c334dee2601c20d614c153c2a2a9d02f39a25e3d083cbdcf14dfba8a585b
 ---
 
 ---
@@ -139,6 +139,8 @@ while let Some(event) = stream.try_next().await? {
 let message = stream.final_message().await?;
 println!("\n{} output tokens", message.usage.output_tokens);
 ```
+
+To cancel a stream, or any other request that hasn’t finished, drop it.
 
 Use streaming for replies with a large `max_tokens` value, because the SDK returns an error if they aren’t streamed. To get only the finished message, skip the loop:
 
@@ -379,16 +381,15 @@ let message = client.beta().messages().create(params).await?;
 
 ## Forward compatibility
 
-You can use API features that the SDK has no types for. Send a parameter with `extra_field()`, and read a response field with `field()`:
+You can use API features that the SDK has no types for. Send a parameter with `extra_field()`. To read a response field, turn the response into JSON with the `serde_json` crate (`cargo add serde_json`):
 
 ```rust
 let message = client
     .messages()
     .create(params.extra_field("new_parameter", true))
     .await?;
-if let Some(value) = message.field("new_field") {
-    println!("{value}");
-}
+let fields = serde_json::to_value(&message)?;
+println!("{}", fields["new_field"]); // null if the response has no such field
 ```
 
 To call an endpoint that the SDK has no method for, use `get()`, `post()`, and the other HTTP methods of the client:

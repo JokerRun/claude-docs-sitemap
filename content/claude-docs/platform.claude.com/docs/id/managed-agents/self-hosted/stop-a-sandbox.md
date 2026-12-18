@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/stop-a-sandbox
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 9f26528c2af519e4897c974a42900238f0dcfa14bad41a191e5d0c63416c4dc0
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: ae9773dfad19c6a5daaadd546e27c8ec960abe26c9e8d05b3a3c437e76f5413c
 ---
 
 ---
@@ -190,7 +190,7 @@ Pertama, [jeda agen milik sesi tersebut](https://platform.claude.com/docs/id/man
       ```
 
       ```rust Rust
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let params = WorkStopParams::builder()
           .environment_id("env_local_01595EKxaaTTGwwY3kyXdtbs")

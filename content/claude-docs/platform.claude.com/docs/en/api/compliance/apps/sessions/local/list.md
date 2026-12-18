@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/sessions/local/list
-fetched_at: 2026-11-13T02:11:44.788783Z
-sha256: c08c44508ebabadaea17999cdd3e8244c4672091a8a1b4a1247c4f092c015075
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 1506f4fe6081de9b806727dcd267e17081625c6a48e2d9f3226697c3726bbfad
 ---
 
 ---
@@ -102,6 +102,10 @@ forward-only via `next_page`; there is no reverse cursor.
   - `product_surface: string or null`
 
     The product the session ran in: `cowork` (Cowork in Claude Desktop on the user's machine); `claude_code` (Claude Code); `claude_science` (Claude Science); `claude_in_chrome` (the Claude in Chrome browser extension's built-in chat); `office_agents/excel`, `office_agents/powerpoint`, `office_agents/word` or `office_agents/outlook` (Claude for Microsoft 365, by app); `office_agents/google_docs`, `office_agents/google_sheets` or `office_agents/google_slides` (the Claude add-ins for Google Docs, Google Sheets, and Google Slides, by app); or `office_agents` alone (Claude for Microsoft 365 or one of the Google add-ins, app not identified). New values appear as coverage expands; treat unrecognized values as opaque. `null` when the surface was not recorded.
+
+  - `tags: map[string]`
+
+    The tags that the session's latest retained inference call was sent with, as each tag key's text mapped to its value's text. A tag change shows after the session's next call. Empty when that call had no tags, such as one made in a project, or when the organization's tags aren't served.
 
   - `truncated: boolean`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/api-and-data-retention
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 275fe083fe34a620ce1829a4d55b7579647c157853cb956d820fbfaed489456f
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 09fdbb15076f738cdc79bfaedf510ebac388782f1c4fa544d7f35bd501d10158
 ---
 
 ---
@@ -189,6 +189,8 @@ Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude
 
 Persyaratan retensi data 30 hari berlaku di mana pun Covered Models ditawarkan. Di Claude API (termasuk Claude Platform on AWS), Anthropic menangani data yang disimpan. Di Amazon Bedrock dan Google Cloud’s Agent Platform, data yang disimpan tetap berada di dalam lingkungan penyedia cloud Anda; tinjau dokumentasi setiap platform untuk langkah-langkah pengaktifan.
 
+Organisasi yang sudah memiliki Legacy ZDR dapat [mengajukan permohonan pengecualian retensi data](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/apply) untuk menggunakan Covered Models yang didukung di bawah pengaturan tersebut untuk penggunaan internal. Permohonan ini mencakup Claude API, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed).
+
 ### Aktifkan retensi 30 hari untuk workspace
 
 Organisasi dengan pengaturan Legacy ZDR dapat menggunakan [Covered Models](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) di workspace dengan mengaktifkan retensi 30 hari untuk workspace tersebut. Pengaturan ini mencakup permintaan workspace tersebut ke setiap model, bukan hanya ke Covered Models. Workspace lain dalam organisasi tetap menggunakan Legacy ZDR.
@@ -253,7 +255,7 @@ Bagian ini mencantumkan fitur yang terkait dengan [Messages API](https://platfor
 | [Mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode) | `/v1/messages` dengan `speed: "fast"` | Ya | Ya | Endpoint Messages API yang sama dengan inferensi lebih cepat. ZDR berlaku terlepas dari pengaturan kecepatan. |
 | [Files API](https://platform.claude.com/docs/id/build-with-claude/files) | `/v1/files` | Tidak | Tidak | File disimpan hingga dihapus secara eksplisit atau mencapai masa kedaluwarsa yang dikonfigurasi. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/build-with-claude/files#data-retention) |
 | [Konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector) | `/v1/messages` dengan `mcp_servers` | Tidak | Tidak | Data disimpan sesuai kebijakan standar. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#data-retention) |
-| [Tunnel MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-platform/overview) | `/v1/tunnels` | Tidak | Tidak | Research preview. The Security model section of the MCP tunnels on Claude Platform page describes the data-flow boundary and subprocessor details. |
+| [Tunnel MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-platform/overview) | `/v1/tunnels` | Tidak | Tidak | Pratinjau riset. Bagian Model keamanan di halaman Tunnel MCP di Claude Platform menjelaskan batas aliran data dan detail subprosesor. |
 | [Pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages) | `/v1/messages` dengan pesan `role: "system"` | Ya | Ya | Kapabilitas bentuk permintaan dari Messages API; pesan sistem di tengah percakapan mengalir melalui jalur inferensi standar dan tidak ada yang disimpan di sisi server setelah respons. |
 | [Dukungan PDF](https://platform.claude.com/docs/id/build-with-claude/pdf-support) | `/v1/messages` | Ya | Ya | Kelayakan HIPAA berlaku untuk PDF yang dikirim secara inline melalui Messages API, bukan melalui Files API. |
 | [Pemanggilan alat secara programatik](https://platform.claude.com/docs/id/agents-and-tools/tool-use/programmatic-tool-calling) | `/v1/messages` dengan alat `code_execution` | Tidak | Tidak | Dibangun di atas kontainer eksekusi kode; data disimpan hingga 30 hari. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/agents-and-tools/tool-use/programmatic-tool-calling#data-retention) |
@@ -296,7 +298,7 @@ Bagian ini mencantumkan fitur yang terkait dengan [Messages API](https://platfor
 | Fitur | Endpoint | Layak ZDR (Legacy dan EFS) | Layak HIPAA | Detail |
 | ----- | ----- | ----- | ----- | ----- |
 | [“Context window” (jendela konteks) 1M token](https://platform.claude.com/docs/id/build-with-claude/context-windows) | `/v1/messages` | Ya | Ya |  |
-| [Ekspor OpenTelemetry](https://platform.claude.com/docs/id/manage-claude/opentelemetry) | `/v1/organizations/telemetry_destinations` | Ya | Tidak | Span memiliki kelayakan ZDR yang sama dengan fitur yang menghasilkannya. Organisasi HIPAA dapat mengekspor metadata. Span SDK dikirim langsung dari lingkungan Anda ke exporter Anda. Setelah dikirim, data disimpan oleh layanan yang Anda pilih, di luar Anthropic, di bawah kontrol retensi dan akses layanan tersebut. |
+| [Ekspor OpenTelemetry](https://platform.claude.com/docs/id/manage-claude/opentelemetry) | `/v1/messages` | Ya | Tidak | Span memiliki kelayakan ZDR yang sama dengan fitur yang menghasilkannya. Organisasi HIPAA dapat mengekspor metadata. Span SDK dikirim langsung dari lingkungan Anda ke exporter Anda. Setelah dikirim, data disimpan oleh layanan yang Anda pilih, di luar Anthropic, di bawah kontrol retensi dan akses layanan tersebut. |
 | [Profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles) | `/v1/user_profiles` | Tidak | Tidak | Profil adalah metadata tentang pelanggan akhir Anda dan tidak berisi prompt atau output. Data profil yang Anda kirim disimpan sesuai kebijakan standar hingga Anda menghapus profil tersebut. Organisasi yang mengaktifkan HIPAA dapat menggunakan profil pengguna, tetapi API profil pengguna bukan layanan yang memenuhi syarat HIPAA dan PHI tidak boleh disertakan dalam data profil yang Anda kirim. Lihat [Apa isi profil dan bagaimana Anthropic menggunakannya](https://platform.claude.com/docs/id/manage-claude/user-profiles#what-a-profile-contains-and-how-anthropic-uses-it). |
 
 ## Retensi terlepas dari pengaturan

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 8af73209184e1b4db75bc2b5895a2e5122a95d5f81e2cdaa1bb153920915b289
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: b3288fbf310ab0c2f7688f6298bb0dc76b33e8013c30dce275693667d7dd8265
 ---
 
 ---
@@ -47,20 +47,20 @@ Instruksi sistem biasanya berada di field `system` tingkat atas, sebelum setiap 
 
 Pesan sistem di tengah percakapan menutup celah tersebut. Anda menambahkan pesan `{"role": "system"}` pada titik dalam percakapan ketika instruksi baru menjadi relevan, alih-alih mengedit field `system` tingkat atas. Prefiks yang di-cache tetap sama, sehingga permintaan berikutnya tetap membacanya dari cache, dan instruksi baru tetap diterapkan sebagai instruksi sistem, bukan sebagai teks pengguna biasa.
 
-<Note>
-  “Mid-conversation system messages” (pesan sistem di tengah percakapan) tersedia di Claude Fable 5.2, [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), Claude Fable 5.1, [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), Claude Fable 5, [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, dan Claude Haiku 5.5. Fitur ini tidak tersedia di Claude Sonnet 5. Gunakan field `system` tingkat atas di sana sebagai gantinya.
-
-  [Perubahan alat di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#mid-conversation-tool-changes) berstatus beta pada model yang sama. Dua “beta header” (header beta) mengaktifkan perubahan ini. Jika keduanya berfungsi di platform Anda, kirimkan `inline-tools-2026-09-15`:
-
-  * `inline-tools-2026-09-15` berfungsi di Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), dan Microsoft Foundry. Header ini juga mencakup [mendefinisikan alat di dalam blok `tool_addition`](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#define-tools-in-a-message-beta). [Menambahkan server MCP dengan cara tersebut](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#add-an-mcp-server-mid-conversation-beta) juga memerlukan header beta `mcp-client-2026-09-15`. Untuk memeriksa apakah platform Anda menerima header tersebut, lihat [Ketersediaan konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#feature-availability).
-  * `mid-conversation-tool-changes-2026-07-01` berfungsi di Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, serta di empat platform yang tercantum untuk `inline-tools-2026-09-15`. Header ini tidak mencakup pendefinisian alat di dalam blok `tool_addition`.
-
-  [Pesan sistem berlingkup giliran](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#turn-scoped-system-messages) (`clear_at`) berstatus beta dan memerlukan header beta `mid-conversation-system-clear-at-2026-08-21`, pada [model dan platform yang sama](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#feature-availability) dengan pesan sistem di tengah percakapan.
-</Note>
+Jika model Anda tidak mendukung pesan sistem di tengah percakapan (lihat [Ketersediaan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#feature-availability)), gunakan field `system` tingkat atas sebagai gantinya.
 
 ## Perubahan alat di tengah percakapan
 
-Array `tools` berada bahkan lebih awal dalam prefiks permintaan yang di-hash dibandingkan field `system` tingkat atas, sehingga mengeditnya akan membatalkan [cache prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) untuk seluruh percakapan. Perubahan alat di tengah percakapan adalah padanan untuk alat dari pesan sistem di tengah percakapan. Alih-alih menetapkan daftar alat selama masa hidup percakapan, Anda mengubah alat mana yang ditawarkan kepada model di antara giliran. Deklarasikan seluruh set alat di `tools` sejak awal, lalu gunakan blok `tool_addition` dan `tool_removal` untuk menawarkan alat kepada model, atau menariknya kembali, mulai dari titik tertentu dalam percakapan dan seterusnya. Array `tools` itu sendiri tidak pernah berubah, sehingga prefiks yang di-cache tetap utuh. Perubahan alat di tengah percakapan berstatus beta dan menggunakan header beta yang disebutkan sebelumnya di halaman ini.
+Mengedit array `tools` akan membatalkan [cache prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) untuk seluruh percakapan, karena `tools` berada paling awal dalam prefiks yang di-cache. Dengan perubahan alat di tengah percakapan, Anda mengubah alat mana yang dapat digunakan model di antara giliran dan menjaga prefiks tersebut tetap utuh.
+
+Perubahan alat berstatus beta pada [model yang sama](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#feature-availability) dengan pesan sistem di tengah percakapan. Untuk mengaktifkan perubahan alat, kirim salah satu [header beta](https://platform.claude.com/docs/id/api/beta-headers) berikut. Jika platform Anda menerima keduanya, kirim `inline-tools-2026-09-15`.
+
+| Header beta | Platform yang didukung |
+| ----- | ----- |
+| `inline-tools-2026-09-15` | Claude API<br />Claude Platform on AWS<br />Claude Models on Google Cloud (Anthropic managed)<br />Microsoft Foundry |
+| `mid-conversation-tool-changes-2026-07-01` | Claude API<br />Amazon Bedrock<br />Claude Platform on AWS<br />Claude Models on Google Cloud (Anthropic managed)<br />Claude Models on Google Cloud (Google managed)<br />Microsoft Foundry |
+
+Deklarasikan seluruh set alat di `tools` sejak awal dan biarkan array tersebut tidak berubah. Kemudian, tawarkan alat dengan blok `tool_addition`, atau tarik kembali dengan blok `tool_removal`.
 
 `tool_addition` dan `tool_removal` adalah blok konten dalam array `content` dari pesan `role: "system"`, dan keduanya dapat dicampur dengan blok `text` dalam pesan yang sama. Pesan tersebut mengikuti aturan penempatan untuk pesan sistem di tengah percakapan mana pun, dengan satu batasan tambahan setelah giliran yang dijeda (lihat [Keterbatasan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#limitations)), dan perubahan berlaku mulai dari titik tersebut dalam percakapan dan seterusnya. Field `tool` pada setiap blok mereferensikan alat alih-alih mendefinisikannya: `{"type": "tool_reference", "name": "..."}` menyebut alat yang dideklarasikan dalam array `tools` permintaan, dan alat [konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector) dapat direferensikan secara individual dengan `mcp_tool_reference` (`server_name` dan `name`) atau sebagai satu toolset utuh dengan `mcp_toolset_reference` (`server_name`). Mereferensikan nama yang tidak dideklarasikan di `tools` mengembalikan error 400 (di Claude API, dengan `error.details.error_code` diatur ke `tool_reference_unresolved`). Sebagai alternatif, blok `tool_addition` dapat [membawa definisi lengkap alat](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#define-tools-in-a-message-beta), yang tidak didukung oleh header `mid-conversation-tool-changes-2026-07-01`.
 
@@ -488,19 +488,20 @@ Permintaan berikut mendeklarasikan `get_weather` di `tools`, lalu menariknya set
 
   ```rust Rust
   // cargo add anthropic schemars --features anthropic/schemars
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{
-              BetaMessageParam, BetaRequestToolRemovalBlock, BetaTool,
-              BetaToolChangeToolReference, MessageCreateParams,
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaMessageParam, BetaRequestToolRemovalBlock, BetaTool,
+                  BetaToolChangeToolReference, MessageCreateParams,
+              },
           },
+          messages::Model,
       },
-      messages::Model,
   };
   use schemars::JsonSchema;
-
-  let client = anthropic::Client::from_env()?;
 
   #[derive(JsonSchema)]
   struct GetWeather {
@@ -508,24 +509,34 @@ Permintaan berikut mendeklarasikan `get_weather` di `tools`, lalu menariknya set
       location: String,
   }
 
-  let get_weather = BetaTool::for_type::<GetWeather>("get_weather")
-      .description("Get the current weather for a location.");
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let removal = BetaRequestToolRemovalBlock::new(BetaToolChangeToolReference::new("get_weather"));
-  let messages = [
-      BetaMessageParam::user("Say OK."),
-      // Tarik get_weather mulai dari titik ini. Blok ini merujuk
-      // alat berdasarkan nama alih-alih mengedit `tools`, sehingga giliran sebelumnya tetap
-      // identik per byte dan cache tetap terkena (hit).
-      BetaMessageParam::system([removal]),
-  ];
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
-      .add_beta(AnthropicBeta::InlineTools2026_09_15)
-      // Seluruh set alat dideklarasikan di awal dan tidak pernah berubah, sehingga
-      // prefiks yang di-cache tetap utuh.
-      .add_tool(get_weather);
-  let response = client.beta().messages().create(params).await?;
-  println!("{}", response.text());
+      let get_weather = BetaTool::for_type::<GetWeather>("get_weather")
+          .description("Get the current weather for a location.");
+
+      let removal = BetaRequestToolRemovalBlock::new(BetaToolChangeToolReference::new("get_weather"));
+      let messages = [
+          BetaMessageParam::user("Say OK."),
+          // Tarik get_weather mulai dari titik ini. Blok ini merujuk
+          // alat berdasarkan nama alih-alih mengedit `tools`, sehingga giliran sebelumnya tetap
+          // identik per byte dan cache tetap terkena (hit).
+          BetaMessageParam::system([removal]),
+      ];
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages(messages)
+          .add_beta(AnthropicBeta::InlineTools2026_09_15)
+          // Seluruh set alat dideklarasikan di awal dan tidak pernah berubah, sehingga
+          // prefiks yang di-cache tetap utuh.
+          .add_tool(get_weather)
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      println!("{}", response.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1073,19 +1084,20 @@ Permintaan berikut mempertahankan `get_weather` di `tools` dan mendefinisikan `d
 
   ```rust Rust
   // cargo add anthropic schemars --features anthropic/schemars
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{
-              BetaMessageParam, BetaRequestToolAdditionBlock, BetaTool,
-              BetaToolChangeToolDefinitionParam, MessageCreateParams,
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaMessageParam, BetaRequestToolAdditionBlock, BetaTool,
+                  BetaToolChangeToolDefinitionParam, MessageCreateParams,
+              },
           },
+          messages::Model,
       },
-      messages::Model,
   };
   use schemars::JsonSchema;
-
-  let client = anthropic::Client::from_env()?;
 
   #[derive(JsonSchema)]
   struct GetWeather {
@@ -1093,33 +1105,43 @@ Permintaan berikut mempertahankan `get_weather` di `tools` dan mendefinisikan `d
       location: String,
   }
 
-  let get_weather = BetaTool::for_type::<GetWeather>("get_weather")
-      .description("Get the current weather for a location.");
-
   #[derive(JsonSchema)]
   struct DbQuery {
       sql: String,
   }
 
-  let db_query = BetaTool::for_type::<DbQuery>("db_query")
-      .description("Run a read-only SQL query against the analytics database.");
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let definition = BetaToolChangeToolDefinitionParam::new(db_query);
-  let messages = [
-      BetaMessageParam::user("How many orders shipped yesterday?"),
-      // Definisikan db_query berdasarkan nilai mulai titik ini. `tools` dan
-      // pesan sebelumnya tetap persis seperti yang dikirim, sehingga cache tetap hit.
-      BetaMessageParam::system([BetaRequestToolAdditionBlock::new(definition)]),
-  ];
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
-      .add_beta(AnthropicBeta::InlineTools2026_09_15)
-      // Pertahankan setidaknya satu alat non-deferred di `tools`, agar alat yang didefinisikan
-      // kemudian tidak mengubah awal prompt yang dirender.
-      .add_tool(get_weather);
-  let response = client.beta().messages().create(params).await?;
+      let get_weather = BetaTool::for_type::<GetWeather>("get_weather")
+          .description("Get the current weather for a location.");
 
-  for call in response.tool_uses() {
-      println!("{} {}", call.name, call.input);
+      let db_query = BetaTool::for_type::<DbQuery>("db_query")
+          .description("Run a read-only SQL query against the analytics database.");
+
+      let definition = BetaToolChangeToolDefinitionParam::new(db_query);
+      let messages = [
+          BetaMessageParam::user("How many orders shipped yesterday?"),
+          // Definisikan db_query berdasarkan nilai mulai titik ini. `tools` dan
+          // pesan sebelumnya tetap persis seperti yang dikirim, sehingga cache tetap hit.
+          BetaMessageParam::system([BetaRequestToolAdditionBlock::new(definition)]),
+      ];
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages(messages)
+          .add_beta(AnthropicBeta::InlineTools2026_09_15)
+          // Pertahankan setidaknya satu alat non-deferred di `tools`, agar alat yang didefinisikan
+          // kemudian tidak mengubah awal prompt yang dirender.
+          .add_tool(get_weather)
+          .build();
+      let response = client.beta().messages().create(params).await?;
+
+      for call in response.tool_uses() {
+          println!("{} {}", call.name, call.input);
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -1155,7 +1177,14 @@ Permintaan menghasilkan error 400 dengan `error.details.error_code` diatur ke `a
 
 ### Menambahkan server MCP di tengah percakapan (beta)
 
-Untuk menambahkan server [konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector) di tengah percakapan, kirim header beta `mcp-client-2026-09-15` bersama `inline-tools-2026-09-15`. Dengan begitu, `definition` dalam blok `tool_addition` dapat berupa `mcp_toolset`, sehingga alat-alat server menjadi tersedia tanpa mengedit `tools`. Cantumkan detail koneksi server di `mcp_servers` seperti biasa, lalu tambahkan toolset pada titik ketika server menjadi tersedia:
+Untuk menambahkan server [konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector) di tengah percakapan, kirim dua header beta:
+
+* `inline-tools-2026-09-15`
+* `mcp-client-2026-09-15`
+
+Kirim hanya satu header `mcp-client` dan periksa apakah [platform Anda menerimanya](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#feature-availability).
+
+Cantumkan detail koneksi server di `mcp_servers` seperti biasa. Kemudian, tambahkan pesan sistem dengan blok `tool_addition` yang `definition`-nya berupa `mcp_toolset`. Alat-alat server menjadi tersedia tanpa perlu mengedit `tools`:
 
 ```json
 {
@@ -1742,20 +1771,21 @@ Permintaan berikut mempertahankan `get_weather` di `tools`, mencantumkan server 
 
   ```rust Rust
   // cargo add anthropic schemars --features anthropic/schemars
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{
-              BetaContentBlock, BetaMcpToolset, BetaMessageParam,
-              BetaRequestMcpServerUrlDefinition, BetaRequestToolAdditionBlock, BetaTool,
-              BetaToolChangeToolDefinitionParam, MessageCreateParams,
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaContentBlock, BetaMcpToolset, BetaMessageParam,
+                  BetaRequestMcpServerUrlDefinition, BetaRequestToolAdditionBlock, BetaTool,
+                  BetaToolChangeToolDefinitionParam, MessageCreateParams,
+              },
           },
+          messages::Model,
       },
-      messages::Model,
   };
   use schemars::JsonSchema;
-
-  let client = anthropic::Client::from_env()?;
 
   #[derive(JsonSchema)]
   struct GetWeather {
@@ -1763,47 +1793,57 @@ Permintaan berikut mempertahankan `get_weather` di `tools`, mencantumkan server 
       location: String,
   }
 
-  let get_weather = BetaTool::for_type::<GetWeather>("get_weather")
-      .description("Get the current weather for a location.");
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let calendar = BetaRequestMcpServerUrlDefinition::builder()
-      .url("https://mcp.example.com/calendar")
-      .name("calendar")
-      .authorization_token("YOUR_TOKEN")
-      .build();
+      let get_weather = BetaTool::for_type::<GetWeather>("get_weather")
+          .description("Get the current weather for a location.");
 
-  let definition = BetaToolChangeToolDefinitionParam::new(BetaMcpToolset::new("calendar"));
-  let messages = [
-      BetaMessageParam::user("What is on my calendar tomorrow?"),
-      // Sediakan alat server kalender mulai dari titik ini dan seterusnya.
-      // Blok ini menyebutkan nama server; blok ini tidak pernah memuat URL atau token.
-      BetaMessageParam::system([BetaRequestToolAdditionBlock::new(definition)]),
-  ];
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
-      .add_beta(AnthropicBeta::InlineTools2026_09_15)
-      .add_beta(AnthropicBeta::McpClient2026_09_15)
-      .add_mcp_server(calendar)
-      .add_tool(get_weather);
-  let response = client.beta().messages().create(params).await?;
+      let calendar = BetaRequestMcpServerUrlDefinition::builder()
+          .url("https://mcp.example.com/calendar")
+          .name("calendar")
+          .authorization_token("YOUR_TOKEN")
+          .build();
 
-  // Respons diawali dengan blok mcp_tool_listing untuk server kalender,
-  // jadi periksa tipe setiap blok alih-alih membaca content[0].
-  for block in &response.content {
-      match block {
-          BetaContentBlock::McpToolListing(listing) => {
-              let names: Vec<_> = listing.tools.iter().map(|tool| &tool.name).collect();
-              println!("{} {names:?}", listing.mcp_server_name);
+      let definition = BetaToolChangeToolDefinitionParam::new(BetaMcpToolset::new("calendar"));
+      let messages = [
+          BetaMessageParam::user("What is on my calendar tomorrow?"),
+          // Sediakan alat server kalender mulai dari titik ini dan seterusnya.
+          // Blok ini menyebutkan nama server; blok ini tidak pernah memuat URL atau token.
+          BetaMessageParam::system([BetaRequestToolAdditionBlock::new(definition)]),
+      ];
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages(messages)
+          .add_beta(AnthropicBeta::InlineTools2026_09_15)
+          .add_beta(AnthropicBeta::McpClient2026_09_15)
+          .add_mcp_server(calendar)
+          .add_tool(get_weather)
+          .build();
+      let response = client.beta().messages().create(params).await?;
+
+      // Respons diawali dengan blok mcp_tool_listing untuk server kalender,
+      // jadi periksa tipe setiap blok alih-alih membaca content[0].
+      for block in &response.content {
+          match block {
+              BetaContentBlock::McpToolListing(listing) => {
+                  let names: Vec<_> = listing.tools.iter().map(|tool| &tool.name).collect();
+                  println!("{} {names:?}", listing.mcp_server_name);
+              }
+              BetaContentBlock::Text(block) => println!("{}", block.text),
+              _ => {}
           }
-          BetaContentBlock::Text(block) => println!("{}", block.text),
-          _ => {}
       }
+      Ok(())
   }
   ```
 </CodeGroup>
 
-Dengan `mcp-client-2026-09-15`, respons yang memerlukan API mengambil daftar alat server diawali dengan blok `mcp_tool_listing`, satu untuk setiap server yang diambil. Jika kode Anda membaca `content[0]`, lewati blok-blok ini. Kirim kembali pesan asisten tanpa perubahan, termasuk blok ini, dan terus kirim `mcp-client-2026-09-15` pada setiap permintaan yang membawanya. Permintaan berikutnya kemudian menggunakan daftar yang tercatat alih-alih menanyakan server lagi. Untuk menyematkan toolset sendiri, salin daftar tersebut ke field `tools` milik `mcp_toolset`, seperti yang dijelaskan dalam [Menyematkan daftar alat server MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#pin-mcp-tool-list).
+Respons diawali dengan blok `mcp_tool_listing` untuk setiap server yang daftar alatnya diambil oleh API, jadi periksa `type` setiap blok alih-alih membaca `content[0]`.
 
-`mcp-client-2026-09-15` juga mengaktifkan konektor MCP itu sendiri, sehingga header ini adalah satu-satunya header beta MCP yang Anda kirim. Untuk memeriksa apakah platform Anda menerimanya, lihat [Ketersediaan konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#feature-availability).
+Untuk melanjutkan percakapan, kirim kembali pesan asisten tanpa perubahan dan terus kirim kedua header beta. API kemudian menggunakan daftar dalam blok `mcp_tool_listing` alih-alih menanyakan server lagi. Untuk menetapkan daftar tersebut sendiri, lihat [Menyematkan daftar alat server MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#pin-mcp-tool-list).
 
 Permintaan yang menggunakan konektor MCP tetap tunduk pada ketentuan [retensi data](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#data-retention) konektor tersebut.
 
@@ -2132,7 +2172,7 @@ Pesan `role: "system"` juga dapat membawa `output_config.effort` untuk mengubah 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let messages = [
       MessageParam::user("Review process() in utils.py for performance issues."),
@@ -2149,11 +2189,15 @@ Pesan `role: "system"` juga dapat membawa `output_config.effort` untuk mengubah 
           "From now on, every suggestion must include explicit type annotations.",
       ),
   ];
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages(messages)
       // Caching prompt otomatis: setiap permintaan meng-cache percakapan sejauh ini,
       // dan permintaan berikutnya membaca prefiks yang tidak berubah dari cache.
       .cache_control(CacheControl::ephemeral())
-      .system("You are a code review assistant. Be concise.");
+      .system("You are a code review assistant. Be concise.")
+      .build();
   let response = client.messages().create(params).await?;
   println!("{}", response.text());
   ```
@@ -2221,7 +2265,7 @@ Untuk membatasi lingkup pesan `role: "system"` pada giliran saat ini, atur field
 * `"never"` (default): pesan dirender pada posisinya di setiap permintaan yang menyertakannya. Menghilangkan field ini memberikan efek yang sama.
 * `"next_user_message"`: pesan bersifat **berlingkup giliran**. Teksnya hanya dirender selama tidak ada pesan `role: "user"` yang muncul setelahnya di `messages`. Pesan pengguna yang hanya membawa blok `tool_result` dihitung sebagai pesan pengguna di sini. Begitu ada pesan pengguna yang lebih baru, pesan tersebut **dibersihkan**: pesan tetap berada di array tetapi tidak merender apa pun dan tidak memakan token input, pada permintaan tersebut dan setiap permintaan berikutnya.
 
-Pesan sistem berlingkup giliran berstatus beta. Sertakan [header beta](https://platform.claude.com/docs/id/api/beta-headers) `mid-conversation-system-clear-at-2026-08-21`. Tanpanya, `clear_at` ditolak sebagai field yang tidak dikenal.
+Pesan sistem berlingkup giliran berstatus beta pada [model dan platform yang sama](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#feature-availability) dengan pesan sistem di tengah percakapan. Sertakan [header beta](https://platform.claude.com/docs/id/api/beta-headers) `mid-conversation-system-clear-at-2026-08-21`. Tanpanya, `clear_at` ditolak sebagai field yang tidak dikenal.
 
 ```json
 {
@@ -2571,33 +2615,44 @@ Atur `clear_at` pada entri `role: "system"` di `messages` dan kirim header beta.
   ```
 
   ```rust Rust
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{
-              BetaMessageParam, BetaSystemMessageParam, BetaSystemMessageParamClearAt,
-              MessageCreateParams,
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaMessageParam, BetaSystemMessageParam, BetaSystemMessageParamClearAt,
+                  MessageCreateParams,
+              },
           },
+          messages::Model,
       },
-      messages::Model,
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let question = BetaMessageParam::user(
-      "Draft a short status update on the database migration for the team channel.",
-  );
-  // Pengingat lingkup giliran: dirender untuk giliran ini, lalu berhenti dirender setelah ada
-  // pesan pengguna berikutnya.
-  let reminder =
-      BetaSystemMessageParam::new("The reader is on call: keep this reply under 50 words.")
-          .clear_at(BetaSystemMessageParamClearAt::NextUserMessage);
+      let question = BetaMessageParam::user(
+          "Draft a short status update on the database migration for the team channel.",
+      );
+      // Pengingat lingkup giliran: dirender untuk giliran ini, lalu berhenti dirender setelah ada
+      // pesan pengguna berikutnya.
+      let reminder =
+          BetaSystemMessageParam::new("The reader is on call: keep this reply under 50 words.")
+              .clear_at(BetaSystemMessageParamClearAt::NextUserMessage);
 
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .add_message(reminder)
-      .add_beta(AnthropicBeta::MidConversationSystemClearAt2026_08_21);
-  let response = client.beta().messages().create(params).await?;
-  println!("{}", response.text());
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages([question])
+          .add_message(reminder)
+          .add_beta(AnthropicBeta::MidConversationSystemClearAt2026_08_21)
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      println!("{}", response.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

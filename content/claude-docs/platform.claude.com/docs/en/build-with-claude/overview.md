@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/overview
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 7eb2b7ce87e2d571f048f8583fa2d125c4ec455a604d8f8cd9df7dc63f8f6b8a
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 1b9134f28440f272cf0cc4d29a15cf23eece95aabbaa752e8f9f608bc8fa5a1e
 ---
 
 ---
@@ -95,6 +95,7 @@ Features of the Claude Platform that work across its APIs. Each feature’s page
 | [Code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool) | Lets Claude run Python and Bash code in a sandboxed container. |
 | [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) | Clears selected content, such as old tool results or old thinking blocks, from the conversation history as it grows. |
 | [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) | Zero Data Retention (ZDR) for eligible organizations that use Claude’s most capable models. Sealed Safety Data, the encrypted copies of your prompts and responses, is written to storage that you own. Anthropic Human Review is always off, so your own team reviews flagged cases that automated safety monitoring finds. |
+| ↳ [Enterprise Frontier Safeguards for customer traffic](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms) | Lets an approved company offer Enterprise Frontier Safeguards to its own eligible customers. |
 | ↳ [Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api) | Lets your own tools list Safety Cases, read their flagged messages, and send your team’s response. |
 | [Forced tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use) | Makes Claude call a tool, or one specific tool, instead of answering directly. |
 | [Linked billing](https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing) | Lets your customers pay for the Claude usage in your product through their own Claude organization. |

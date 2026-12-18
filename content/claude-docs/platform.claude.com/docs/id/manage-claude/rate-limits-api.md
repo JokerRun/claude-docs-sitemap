@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/rate-limits-api
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 2691665a5aa143921e5317c7a84831bbca85b46c8e84a870bea5c354a451e533
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 9d410c93b7ca3944f0452994b056c1e7d292eccfc2ff6189af5d54edb5eacdca
 ---
 
 ---
@@ -167,7 +167,7 @@ Tampilkan daftar batas laju yang dikonfigurasi untuk organisasi Anda:
 
   ```rust Rust
   // cargo add anthropic --features admin
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = RateLimitListParams::new();
   let mut rate_limits = client
@@ -338,7 +338,7 @@ Untuk detail parameter lengkap dan skema respons, lihat [referensi API batas laj
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = RateLimitListParams::new();
   let mut rate_limits = client
@@ -418,7 +418,7 @@ Berikan ID model atau alias apa pun sebagai parameter kueri `model` untuk hanya 
 
 <CodeGroup>
   ```bash cURL
-  # Mengembalikan satu halaman, yang memuat semua entri jika `limit` tidak diberikan.
+  # Mengembalikan satu halaman, yang berisi semua entri jika `limit` tidak disertakan.
   curl "https://api.anthropic.com/v1/organizations/rate_limits?model=claude-opus-5-5" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21"
@@ -537,7 +537,7 @@ Berikan ID model atau alias apa pun sebagai parameter kueri `model` untuk hanya 
       model: Model::CLAUDE_OPUS_5_5->value,
   );
 
-  // Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak diberikan.
+  // Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak disertakan.
   foreach ($rateLimits->data as $entry) {
       $models = $entry->models ? ' (' . implode(', ', $entry->models) . ')' : '';
       echo "{$entry->group->type}{$models}\n";
@@ -552,7 +552,7 @@ Berikan ID model atau alias apa pun sebagai parameter kueri `model` untuk hanya 
 
   rate_limits = client.organization.rate_limits.list(model: Anthropic::Model::CLAUDE_OPUS_5_5)
 
-  # Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak disertakan.
+  # Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak diberikan.
   rate_limits.data.each do |entry|
     models = entry.models ? " (#{entry.models.join(", ")})" : ""
     puts "#{entry.group.type}#{models}"
@@ -563,7 +563,7 @@ Berikan ID model atau alias apa pun sebagai parameter kueri `model` untuk hanya 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = RateLimitListParams::new().model(Model::ClaudeOpus5_5.as_str());
   let mut rate_limits = client
@@ -606,7 +606,7 @@ Untuk detail parameter lengkap dan skema respons, lihat [referensi API batas laj
 
 <CodeGroup>
   ```bash cURL
-  # Mengembalikan satu halaman, yang memuat semua entri jika `limit` tidak disertakan.
+  # Mengembalikan satu halaman, yang berisi semua entri jika `limit` tidak disertakan.
   curl "https://api.anthropic.com/v1/organizations/workspaces/wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ/rate_limits" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21"
@@ -720,7 +720,7 @@ Untuk detail parameter lengkap dan skema respons, lihat [referensi API batas laj
       workspaceID: 'wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ',
   );
 
-  // Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak diisi.
+  // Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak disertakan.
   foreach ($rateLimits->data as $entry) {
       $models = $entry->models ? ' (' . implode(', ', $entry->models) . ')' : '';
       echo "{$entry->group->type}{$models}\n";
@@ -736,7 +736,7 @@ Untuk detail parameter lengkap dan skema respons, lihat [referensi API batas laj
   workspace_id = "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
   rate_limits = client.organization.workspaces.rate_limits.list(workspace_id)
 
-  # Hanya membaca halaman pertama, yang memuat semua entri jika `limit` dihilangkan.
+  # Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak diberikan.
   rate_limits.data.each do |entry|
     models = entry.models ? " (#{entry.models.join(", ")})" : ""
     puts "#{entry.group.type}#{models}"
@@ -747,7 +747,7 @@ Untuk detail parameter lengkap dan skema respons, lihat [referensi API batas laj
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let mut rate_limits = client
       .organization()
@@ -989,7 +989,7 @@ Untuk membaca batas yang berlaku pada sebuah workspace dalam satu permintaan, ta
   workspace_id = "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
   rate_limits = client.organization.workspaces.rate_limits.list(workspace_id, include_inherited: true)
 
-  # Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak disertakan.
+  # Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak diberikan.
   rate_limits.data.each do |entry|
     models = entry.models ? " (#{entry.models.join(", ")})" : ""
     puts "#{entry.group.type}#{models}"
@@ -1000,7 +1000,7 @@ Untuk membaca batas yang berlaku pada sebuah workspace dalam satu permintaan, ta
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params =
       RateLimitListParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ").include_inherited(true);
@@ -1331,7 +1331,7 @@ Naikkan request per menit workspace untuk grup Claude Opus 5.5 menjadi 2.000 dan
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let requests = WorkspaceRateLimitUpdateValue::builder()
       .limit_type(WorkspaceRateLimitType::RequestsPerMinute)
@@ -1391,7 +1391,7 @@ Kedua endpoint daftar menerima parameter kueri opsional `group_type` yang membat
 
 <CodeGroup>
   ```bash cURL
-  # Mengembalikan satu halaman, yang memuat semua entri jika `limit` tidak disertakan.
+  # Mengembalikan satu halaman, yang berisi semua entri jika `limit` tidak disertakan.
   curl "https://api.anthropic.com/v1/organizations/rate_limits?group_type=batch" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21"
@@ -1510,7 +1510,7 @@ Kedua endpoint daftar menerima parameter kueri opsional `group_type` yang membat
       groupType: GroupType::BATCH,
   );
 
-  // Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak diisi.
+  // Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak disertakan.
   foreach ($rateLimits->data as $entry) {
       $models = $entry->models ? ' (' . implode(', ', $entry->models) . ')' : '';
       echo "{$entry->group->type}{$models}\n";
@@ -1525,7 +1525,7 @@ Kedua endpoint daftar menerima parameter kueri opsional `group_type` yang membat
 
   rate_limits = client.organization.rate_limits.list(group_type: :batch)
 
-  # Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak disertakan.
+  # Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak diberikan.
   rate_limits.data.each do |entry|
     models = entry.models ? " (#{entry.models.join(", ")})" : ""
     puts "#{entry.group.type}#{models}"
@@ -1536,29 +1536,34 @@ Kedua endpoint daftar menerima parameter kueri opsional `group_type` yang membat
   ```
 
   ```rust Rust
-  use anthropic::types::organization::rate_limits::{
-      RateLimitListGroupType, RateLimitListParams,
+  use anthropic::{
+      Client,
+      types::organization::rate_limits::{RateLimitListGroupType, RateLimitListParams},
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = RateLimitListParams::new().group_type(RateLimitListGroupType::Batch);
-  let mut rate_limits = client
-      .organization()
-      .rate_limits()
-      .list(params)
-      .auto_pager();
+      let params = RateLimitListParams::new().group_type(RateLimitListGroupType::Batch);
+      let mut rate_limits = client
+          .organization()
+          .rate_limits()
+          .list(params)
+          .auto_pager();
 
-  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
-  while let Some(entry) = rate_limits.try_next().await? {
-      let group = entry.group.kind();
-      match entry.models {
-          Some(models) => println!("{group} ({})", models.join(", ")),
-          None => println!("{group}"),
+      // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
+      while let Some(entry) = rate_limits.try_next().await? {
+          let group = entry.group.kind();
+          match entry.models {
+              Some(models) => println!("{group} ({})", models.join(", ")),
+              None => println!("{group}"),
+          }
+          for limit in entry.limits {
+              println!("  {}: {}", limit.limit_type, limit.value);
+          }
       }
-      for limit in entry.limits {
-          println!("  {}: {}", limit.limit_type, limit.value);
-      }
+      Ok(())
   }
   ```
 </CodeGroup>

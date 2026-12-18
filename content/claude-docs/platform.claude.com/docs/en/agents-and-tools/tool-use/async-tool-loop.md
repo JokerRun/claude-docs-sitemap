@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 4d19a548ca4b63a772533f6ef242f783a19986a725ab544b90e50b098cf83b3f
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: c5aff815d14a0b6b06afba228123525edd981dd9ebe9a04f973ccdf0b502dbd7
 ---
 
 ---
@@ -345,6 +345,11 @@ The wait tool is the last entry:
 
   #[derive(JsonSchema)]
   struct ListPackages {}
+
+  #[derive(Deserialize)]
+  struct Wait {
+      timeout_seconds: Option<u64>,
+  }
 
   fn tools() -> [ToolUnion; 3] {
       let run_tests = Tool::for_type::<RunTests>("run_tests")
@@ -1829,7 +1834,12 @@ These rules also apply:
   ) -> anyhow::Result<()> {
       loop {
           let messages = conversation.messages.clone();
-          let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024).tools(tools());
+          let params = MessageCreateParams::builder()
+              .model(Model::ClaudeOpus5_5)
+              .max_tokens(1024)
+              .messages(messages)
+              .tools(tools())
+              .build();
           let response = client.messages().create(params).await?;
           for block in &response.content {
               if let ContentBlock::Text(block) = block {
@@ -1854,15 +1864,14 @@ These rules also apply:
               continue;
           }
 
-          let mut limit = 0;
-          if calls.iter().all(|call| call.name == "wait") {
-              limit = MAX_WAIT_SECONDS;
-              for call in &calls {
-                  if let Some(timeout) = call.input["timeout_seconds"].as_u64() {
-                      limit = limit.min(timeout);
-                  }
-              }
-          }
+          let limit = if calls.iter().all(|call| call.name == "wait") {
+              calls
+                  .iter()
+                  .filter_map(|call| call.parse_input::<Wait>().ok()?.timeout_seconds)
+                  .fold(MAX_WAIT_SECONDS, u64::min)
+          } else {
+              0
+          };
 
           let hold_start = Instant::now();
           let late_results = running.take_finished(limit).await;
@@ -1887,9 +1896,12 @@ These rules also apply:
           } else {
               "No call is running.".to_owned()
           };
-          for call in calls.iter().filter(|call| call.name == "wait") {
-              results.push(call.result(wait_answer.as_str()));
-          }
+          results.extend(
+              calls
+                  .iter()
+                  .filter(|call| call.name == "wait")
+                  .map(|call| call.result(wait_answer.as_str())),
+          );
 
           results.extend(late_results);
           conversation.add_response(response);
@@ -2120,13 +2132,14 @@ It sends no request. This program then exits and discards `messages`. The result
   async fn end_running_calls(conversation: &mut Conversation, running: &mut RunningCalls) {
       let mut unsent = running.take_finished(0).await;
       running.tasks.shutdown().await;
-      for (tool_use_id, package) in running.calls.drain().map(|(_, call)| call) {
+      unsent.extend(running.calls.drain().map(|(_, (tool_use_id, package))| {
           let text = format!(
               "{package}: This tool call was stopped before it finished. Its outcome is unknown."
           );
-          let result = ToolResultBlockParam::new(tool_use_id).content(text);
-          unsent.push(result.status(Status::Failed));
-      }
+          ToolResultBlockParam::new(tool_use_id)
+              .content(text)
+              .status(Status::Failed)
+      }));
       if !unsent.is_empty() {
           conversation.add_results(unsent);
       }

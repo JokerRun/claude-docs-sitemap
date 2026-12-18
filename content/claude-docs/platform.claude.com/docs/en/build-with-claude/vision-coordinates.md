@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/vision-coordinates
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: a31e656e777ed92d2a7677d5620678d764247544bbeba468365525ac6bfc6aed
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 859cae39e961bb99c954d86f25794558c07f0e8de3b9dd9e2f9683848cca67b4
 ---
 
 ---
@@ -722,7 +722,8 @@ Screenshots and zoom images that you return to the [computer use](https://platfo
       // A table corner Claude returns at (462, 653.5) on the resized A4 page maps
       // back onto the 1075x1520 original like this:
       let (rel_x, rel_y) = to_relative_coordinates(462.0, 653.5, 1075, 1520, 1568, 1568);
-      println!("{:?}", (rel_x * 1075.0, rel_y * 1520.0)); // (537.5, 760.0)
+      let original_point = (rel_x * 1075.0, rel_y * 1520.0);
+      println!("{original_point:?}"); // (537.5, 760.0)
   }
   ```
 </CodeGroup>

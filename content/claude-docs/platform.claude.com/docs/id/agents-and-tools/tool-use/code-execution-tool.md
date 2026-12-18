@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 2553984906d66d10707fab2fca3a8eec96f25a96b9c78ba57bd47f319ab033a6
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 47e478b643151238d7e1077a015c379fc20689614696939afb248d70599ad52b
 ---
 
 ---
@@ -235,13 +235,17 @@ Berikut contoh yang meminta Claude melakukan perhitungan:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let prompt = "Use the code execution tool to calculate the mean and standard deviation of \
       [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]";
   let question = MessageParam::user(prompt);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .add_tool(CodeExecutionTool20250825::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(CodeExecutionTool20250825::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{}", serde_json::to_string_pretty(&response)?);
   ```
@@ -576,7 +580,7 @@ Lingkungan Python dapat memproses berbagai tipe file yang diunggah melalui Files
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // Unggah file
   let upload = Upload::from_path("data.csv").await?;
@@ -587,8 +591,12 @@ Lingkungan Python dapat memproses berbagai tipe file yang diunggah melalui Files
       ContentBlockParam::text("Analyze this CSV data"),
       ContentBlockParam::container_upload(file.id),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .add_tool(CodeExecutionTool20250825::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(CodeExecutionTool20250825::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{}", serde_json::to_string_pretty(&response)?);
   ```
@@ -932,24 +940,34 @@ Ketika Claude menyimpan file ke direktori output-nya selama eksekusi kode (lihat
 
   ```rust Rust
   // Inisialisasi klien
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // Minta eksekusi kode yang membuat file
   let question =
       MessageParam::user("Create a matplotlib visualization and save it as output.png");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .add_tool(CodeExecutionTool20250825::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(CodeExecutionTool20250825::new())
+      .build();
   let response = client.messages().create(params).await?;
 
   // Ekstrak ID file dari respons
-  let mut file_ids = Vec::new();
-  for block in &response.content {
-      if let ContentBlock::BashCodeExecutionToolResult(block) = block
-          && let BashCodeExecutionToolResultBlockContent::Result(result) = &block.content
-      {
-          file_ids.extend(result.content.iter().map(|output| &output.file_id));
-      }
-  }
+  let file_ids: Vec<_> = response
+      .content
+      .iter()
+      .filter_map(|block| match block {
+          ContentBlock::BashCodeExecutionToolResult(block)
+              if let BashCodeExecutionToolResultBlockContent::Result(result) = &block.content =>
+          {
+              Some(&result.content)
+          }
+          _ => None,
+      })
+      .flatten()
+      .map(|output| &output.file_id)
+      .collect();
 
   // Unduh file yang telah dibuat
   for file_id in file_ids {
@@ -1256,7 +1274,7 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
     --message '{role: user, content: Write a file with a random number and save it to "/tmp/number.txt"}' \
     --tool '{type: code_execution_20250825, name: code_execution}'
 
-  # Permintaan kedua: Gunakan kembali container untuk membaca file
+  # Permintaan kedua: Gunakan ulang container untuk membaca file
   # CONTAINER_ID adalah container.id dari respons pertama
   ant messages create \
     --container "$CONTAINER_ID" \
@@ -1494,13 +1512,17 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
   ```rust Rust
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       // Permintaan pertama: buat file berisi angka acak di dalam container baru
       let question =
           MessageParam::user("Write a file with a random number and save it to '/tmp/number.txt'");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-          .add_tool(CodeExecutionTool20250825::new());
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages([question])
+          .add_tool(CodeExecutionTool20250825::new())
+          .build();
       let response = client.messages().create(params).await?;
       let container = response
           .container
@@ -1509,9 +1531,13 @@ Container kedaluwarsa 30 hari setelah pembuatan. Setelah sekitar 5 menit tidak a
       // Permintaan kedua: kirim kembali ID container agar Claude menggunakan ulang container yang sama
       let question =
           MessageParam::user("Read the number from '/tmp/number.txt' and calculate its square");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages([question])
           .container(container.id)
-          .add_tool(CodeExecutionTool20250825::new());
+          .add_tool(CodeExecutionTool20250825::new())
+          .build();
       let response = client.messages().create(params).await?;
       println!("{}", serde_json::to_string_pretty(&response)?);
       Ok(())

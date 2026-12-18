@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: de6842488d9c2195de3a15f4332de1a709cb933eee5365b100f7c586c713f26c
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 1a426e97a3374b6cd976f08a4dfd631efc52a87c2456b9200bf8d306f3872df4
 ---
 
 ---
@@ -204,9 +204,7 @@ Group by `tags.claude_apps[cost_code]` to get December’s cost for each `cost_c
 
   ```rust Rust
   // cargo add anthropic --features admin
-  use anthropic::{Timestamp, types::beta::organization::analytics::cost::CostListParams};
-
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = CostListParams::builder()
       .starting_at(Timestamp::try_from("2026-12-01T00:00:00Z")?)

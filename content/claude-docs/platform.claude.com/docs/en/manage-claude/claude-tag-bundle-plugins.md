@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 6d404da35c74d11cf575e9365da5c7cee31019d233c3d3324b83024a731ae6d5
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 540e9c300e5e46e8cd4588e7834177bfb8619fe3c0bb0cc30be2c39b68f77c1e
 ---
 
 ---
@@ -133,7 +133,7 @@ Not every plugin that you find can be added. See [Which plugins you can add](htt
 
   ```rust Rust
   // cargo add anthropic --features admin
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let result = client
       .beta()
@@ -293,7 +293,7 @@ To add one plugin, read the list and send it back with the new ID. This request 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = PluginUpdateParams::new("capp_011CZkZjLP1cWxj5EtMmdgbq").plugin_ids([
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",

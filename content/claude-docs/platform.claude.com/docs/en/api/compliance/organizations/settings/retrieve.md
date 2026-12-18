@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/organizations/settings/retrieve
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 1170d25b8906aa7a5c2f6a4d665e64b33698c29424fd9587ded391bf19405675
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 1a4c9269c67add2ca9d1032530d24206cc87541300d816c025ea44ccb5536029
 ---
 
 ---
@@ -117,7 +117,7 @@ on for this organization, and is omitted on plans without the Compliance API.
 
       default: boolean
 
-    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 115 more`
+    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 116 more`
 
       - `"access_transparency_enabled"`
 
@@ -156,6 +156,8 @@ on for this organization, and is omitted on plans without the Compliance API.
       - `"artifact_type_slides_enabled"`
 
       - `"ask_your_org_enabled"`
+
+      - `"browser_sign_in_code_lookup_enabled"`
 
       - `"built_in_browser_data_import_enabled"`
 

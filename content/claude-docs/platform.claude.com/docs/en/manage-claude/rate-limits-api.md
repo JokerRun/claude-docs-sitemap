@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/rate-limits-api
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: b72a2f99e48f779a6e1c6c67e6a8ed77ce9d160d2e25c0e073caea4e89c35a4d
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: f5b6739d209443ac9fa30e13755d7df1a658cee70804f732b9c94f92cfe3e0f9
 ---
 
 ---
@@ -167,7 +167,7 @@ List the rate limits configured for your organization:
 
   ```rust Rust
   // cargo add anthropic --features admin
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = RateLimitListParams::new();
   let mut rate_limits = client
@@ -338,7 +338,7 @@ For complete parameter details and response schemas, see the [Organization Rate 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = RateLimitListParams::new();
   let mut rate_limits = client
@@ -563,7 +563,7 @@ Pass any model ID or alias as the `model` query parameter to return only the ent
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = RateLimitListParams::new().model(Model::ClaudeOpus5_5.as_str());
   let mut rate_limits = client
@@ -747,7 +747,7 @@ For complete parameter details and response schemas, see the [Workspace Rate Lim
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let mut rate_limits = client
       .organization()
@@ -1000,7 +1000,7 @@ To read a workspace’s applicable limits in one request, add the optional `incl
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params =
       RateLimitListParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ").include_inherited(true);
@@ -1331,7 +1331,7 @@ Raise the workspace’s requests per minute for the Claude Opus 5.5 group to 2,0
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let requests = WorkspaceRateLimitUpdateValue::builder()
       .limit_type(WorkspaceRateLimitType::RequestsPerMinute)
@@ -1536,29 +1536,34 @@ Both list endpoints accept an optional `group_type` query parameter that restric
   ```
 
   ```rust Rust
-  use anthropic::types::organization::rate_limits::{
-      RateLimitListGroupType, RateLimitListParams,
+  use anthropic::{
+      Client,
+      types::organization::rate_limits::{RateLimitListGroupType, RateLimitListParams},
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = RateLimitListParams::new().group_type(RateLimitListGroupType::Batch);
-  let mut rate_limits = client
-      .organization()
-      .rate_limits()
-      .list(params)
-      .auto_pager();
+      let params = RateLimitListParams::new().group_type(RateLimitListGroupType::Batch);
+      let mut rate_limits = client
+          .organization()
+          .rate_limits()
+          .list(params)
+          .auto_pager();
 
-  // Automatically fetches more pages as needed.
-  while let Some(entry) = rate_limits.try_next().await? {
-      let group = entry.group.kind();
-      match entry.models {
-          Some(models) => println!("{group} ({})", models.join(", ")),
-          None => println!("{group}"),
+      // Automatically fetches more pages as needed.
+      while let Some(entry) = rate_limits.try_next().await? {
+          let group = entry.group.kind();
+          match entry.models {
+              Some(models) => println!("{group} ({})", models.join(", ")),
+              None => println!("{group}"),
+          }
+          for limit in entry.limits {
+              println!("  {}: {}", limit.limit_type, limit.value);
+          }
       }
-      for limit in entry.limits {
-          println!("  {}: {}", limit.limit_type, limit.value);
-      }
+      Ok(())
   }
   ```
 </CodeGroup>

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-platform/overview
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 43707cb57be7a0b91a83e33d2aa6cc383918f82d5afadcb4139ce68e737ee78d
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 19046bea8cd1ee209d02bec2496e2f3e08e9e0ab7fb8ff7f3a653451a6ade621
 ---
 
 ---
@@ -422,17 +422,21 @@ The URL’s host is `<subdomain>.<your-tunnel-domain>`. The path depends on your
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let server = BetaRequestMcpServerUrlDefinition::builder()
       .name("echo")
       .url("https://echo.YOUR_TUNNEL_DOMAIN_HERE/mcp")
       .build();
   let question = BetaMessageParam::user("Use the hello tool to greet tunnel.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1000)
+      .messages([question])
       .add_mcp_server(server)
       .add_tool(BetaMcpToolset::new("echo"))
-      .add_beta(AnthropicBeta::McpClient2025_11_20);
+      .add_beta(AnthropicBeta::McpClient2025_11_20)
+      .build();
   let response = client.beta().messages().create(params).await?;
   println!("{response:#?}");
   ```

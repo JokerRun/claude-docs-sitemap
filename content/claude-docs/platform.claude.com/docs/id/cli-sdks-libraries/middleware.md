@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/middleware
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: eca566e13342b061536a88e7aa42e07326a7c17a1e509a4c17d8da41195e8ea8
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 9980331cbe5e25e72f9550d3f69eac00ef6757dbc509c960075c36921e29e151
 ---
 
 ---
@@ -243,20 +243,24 @@ Panggil `call_next(request)` (typescript: `next(request)`; csharp: `next(request
   ```rust Rust
   use anthropic::{ClientBuilder, middleware};
 
-  let logging = middleware::from_fn(|request, next| async move {
-      // Sebelum permintaan
-      println!("-> {} {}", request.method(), request.uri());
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let logging = middleware::from_fn(async |request, next| {
+          // Sebelum permintaan
+          println!("-> {} {}", request.method(), request.uri());
 
-      // Teruskan permintaan ke handler berikutnya
-      let response = next.run(request).await?;
+          // Teruskan permintaan ke handler berikutnya
+          let response = next.run(request).await?;
 
-      // Setelah permintaan
-      println!("<- {}", response.status());
+          // Setelah permintaan
+          println!("<- {}", response.status());
 
-      Ok(response)
-  });
+          Ok(response)
+      });
 
-  let client = ClientBuilder::from_env().middleware(logging).build()?;
+      let client = ClientBuilder::from_env().middleware(logging).build()?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -405,7 +409,11 @@ Anda dapat menambahkan middleware ke satu permintaan tanpa mengubah klien. Dalam
   let client = ClientBuilder::from_env().middleware(logging).build()?;
 
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
 
   // Untuk permintaan ini, SDK menambahkan `timing` ke akhir daftar middleware milik klien.
   // SDK tidak menggantikan middleware milik klien.

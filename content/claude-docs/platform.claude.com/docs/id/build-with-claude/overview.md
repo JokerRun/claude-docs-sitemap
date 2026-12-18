@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/overview
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 44116d15cda0ae05a71e94b64c7c8fa251ffe733a222f7b87400a0b83c7e6797
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 28329dab3e3bc64e2e05938399a75969cfaa8cbe851a70c772d4a3776d409492
 ---
 
 ---
@@ -95,6 +95,7 @@ Fitur-fitur Claude Platform yang berfungsi di seluruh API-nya. Halaman setiap fi
 | [Alat eksekusi kode](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool) | Memungkinkan Claude menjalankan kode Python dan Bash dalam kontainer sandbox. |
 | [Pengeditan konteks](https://platform.claude.com/docs/id/build-with-claude/context-editing) | Menghapus konten tertentu, seperti hasil alat lama atau blok pemikiran lama, dari riwayat percakapan seiring bertambahnya riwayat. |
 | [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) | Zero Data Retention (ZDR) untuk organisasi yang memiliki kelayakan dan menggunakan model Claude yang paling mumpuni. Data keselamatan tersegel, yaitu salinan terenkripsi dari prompt dan respons Anda, ditulis ke penyimpanan milik Anda. Anthropic Human Review selalu nonaktif, sehingga tim Anda sendiri yang meninjau kasus yang ditandai oleh pemantauan keselamatan otomatis. |
+| ↳ [Enterprise Frontier Safeguards untuk lalu lintas pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms) | Memungkinkan perusahaan yang disetujui menawarkan Enterprise Frontier Safeguards kepada pelanggannya sendiri yang memenuhi syarat. |
 | ↳ [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api) | Memungkinkan alat Anda sendiri mencantumkan Safety Cases, membaca pesan yang ditandai di dalamnya, dan mengirimkan respons tim Anda. |
 | [Penggunaan alat paksa](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use) | Membuat Claude memanggil alat, atau satu alat tertentu, alih-alih menjawab langsung. |
 | [Linked billing](https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing) | Memungkinkan pelanggan Anda membayar penggunaan Claude di produk Anda melalui organisasi Claude mereka sendiri. |

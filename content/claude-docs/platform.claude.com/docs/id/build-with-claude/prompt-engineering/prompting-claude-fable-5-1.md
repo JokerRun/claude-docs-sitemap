@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-1
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: aace3fc3bcd21af8ed9607fadcf7b500dd7b39ac3b3418ee4e1d57bb08c51ef3
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 637b2d95cb1f3bda6113d4060398ea023258f4dda1c76bdc57b31bc37cd2d891
 ---
 
 ---
@@ -788,7 +788,8 @@ Loop berikut menunjukkan penempatan ini. Setiap giliran asisten dikirim kembali 
   version = "0.1.0"
   description = "Demo project for the batching example"
   "#;
-  const README: &str = "# demo
+  const README: &str = "\
+  # demo
 
   A small demo project. Run `demo --help` for usage.
   ";
@@ -799,11 +800,11 @@ Loop berikut menunjukkan penempatan ini. Setiap giliran asisten dikirim kembali 
   }
 
   fn read_file(call: &BetaToolUseBlock) -> BetaToolResultBlockParam {
-      let input = match call.parse_input::<ReadFile>() {
+      let ReadFile { path } = match call.parse_input::<ReadFile>() {
           Ok(input) => input,
           Err(error) => return call.error_result(error.to_string()),
       };
-      match input.path.as_str() {
+      match path.as_str() {
           "pyproject.toml" => call.result(PYPROJECT),
           "README.md" => call.result(README),
           path => call.error_result(format!("File not found: {path}")),
@@ -817,9 +818,13 @@ Loop berikut menunjukkan penempatan ini. Setiap giliran asisten dikirim kembali 
       let tool = BetaTool::for_type::<ReadFile>("read_file")
           .description("Read a UTF-8 text file from the working directory.");
       let question = BetaMessageParam::user("Summarize pyproject.toml and README.md.");
-      let mut params = MessageCreateParams::new(Model::ClaudeFable5_1, [question], 16_000)
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeFable5_1)
+          .max_tokens(16_000)
+          .messages([question])
           .add_beta(AnthropicBeta::MidConversationSystemClearAt2026_08_21)
-          .add_tool(tool);
+          .add_tool(tool)
+          .build();
 
       let mut response = client.beta().messages().create(&params).await?;
       while response.stop_reason == Some(BetaStopReason::ToolUse) {

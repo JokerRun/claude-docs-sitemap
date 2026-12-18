@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/effort-per-message
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 4f267250d7fc88150fd0e4bc806b7951d211ca8d0b0167d266337daad1cb7f30
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 0350f2d7e692687acd948f0fd4592d9dd652e5cc553e4f7084ccd1da93901726
 ---
 
 ---
@@ -315,37 +315,48 @@ Contoh berikut mempertahankan nilai tingkat atas pada `high` dan beralih ke `low
   ```
 
   ```rust Rust
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{
-              BetaEffortLevel, BetaMessageParam, BetaOutputConfig, BetaSystemMessageOutputConfig,
-              BetaSystemMessageParam, BetaSystemMessageParamContent, MessageCreateParams,
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaEffortLevel, BetaMessageParam, BetaOutputConfig, BetaSystemMessageOutputConfig,
+                  BetaSystemMessageParam, BetaSystemMessageParamContent, MessageCreateParams,
+              },
           },
+          messages::Model,
       },
-      messages::Model,
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let low_effort = BetaSystemMessageOutputConfig::new().effort(BetaEffortLevel::Low);
-  let messages = [
-      BetaMessageParam::user("Plan a migration from SQLite to PostgreSQL in three short steps."),
-      BetaMessageParam::assistant(
-          "1. Export the SQLite data. 2. Create the PostgreSQL schema. \
-           3. Import the data and verify row counts.",
-      ),
-      // Pesan sistem khusus effort: level baru berlaku mulai giliran pengguna berikutnya.
-      BetaSystemMessageParam::new(BetaSystemMessageParamContent::Blocks(vec![]))
-          .output_config(low_effort)
-          .into(),
-      BetaMessageParam::user("Summarize the plan in one sentence."),
-  ];
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 4096)
-      .output_config(BetaOutputConfig::new().effort(BetaEffortLevel::High))
-      .add_beta(AnthropicBeta::MidConversationOutputConfig2026_07_01);
-  let response = client.beta().messages().create(params).await?;
-  println!("{}", response.text());
+      let low_effort = BetaSystemMessageOutputConfig::new().effort(BetaEffortLevel::Low);
+      let messages = [
+          BetaMessageParam::user("Plan a migration from SQLite to PostgreSQL in three short steps."),
+          BetaMessageParam::assistant(
+              "1. Export the SQLite data. 2. Create the PostgreSQL schema. \
+               3. Import the data and verify row counts.",
+          ),
+          // Pesan sistem khusus effort: level baru berlaku mulai giliran pengguna berikutnya.
+          BetaSystemMessageParam::new(BetaSystemMessageParamContent::Blocks(vec![]))
+              .output_config(low_effort)
+              .into(),
+          BetaMessageParam::user("Summarize the plan in one sentence."),
+      ];
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages(messages)
+          .output_config(BetaOutputConfig::new().effort(BetaEffortLevel::High))
+          .add_beta(AnthropicBeta::MidConversationOutputConfig2026_07_01)
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      println!("{}", response.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

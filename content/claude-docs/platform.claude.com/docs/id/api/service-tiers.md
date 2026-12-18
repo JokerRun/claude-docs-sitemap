@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/service-tiers
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: fb9821dc3d1cc8baafe99fcffd8aab5c1dd25b2c8da8baf4e1519794d9433ed7
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 624e2e7f29730058dabc8dc3680ef7d7191eaf50482d533ea2861251ef821fdf
 ---
 
 ---
@@ -203,12 +203,16 @@ Anda dapat mengontrol tingkat layanan mana yang dapat digunakan untuk suatu perm
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Hello, Claude!");
-  let params = MessageCreateParams::new(Model::ClaudeOpus4_8, [question], 1024)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus4_8)
+      .max_tokens(1024)
+      .messages([question])
       // Otomatis gunakan Priority Tier jika tersedia, kembali ke standar jika tidak
-      .service_tier(MessageCreateServiceTier::Auto);
+      .service_tier(MessageCreateServiceTier::Auto)
+      .build();
   let message = client.messages().create(params).await?;
   if let Some(service_tier) = message.usage.service_tier {
       println!("{service_tier}");

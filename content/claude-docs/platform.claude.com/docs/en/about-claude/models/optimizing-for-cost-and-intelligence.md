@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 572d8d07db8ec8c0730608f6646b4f5883c44a102abb04de72b7c2ac10fc4e9b
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 5f171b36df6e27171363a140a1d21f28456190fb6fc5f3828a71c86e6a544012
 ---
 
 ---
@@ -831,14 +831,18 @@ The following example computes one request’s cost at Claude Opus 5.5’s list 
   const CACHE_READ_PER_MTOK: f64 = 0.20;
   const OUTPUT_PER_MTOK: f64 = 20.00;
 
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let usage = client.messages().create(params).await?.usage;
 
   let cache_writes = usage.cache_creation.as_ref();
-  let writes_1h = cache_writes.map_or(0, |writes| writes.ephemeral_1h_input_tokens);
-  let writes_5m = cache_writes.map_or(0, |writes| writes.ephemeral_5m_input_tokens);
+  let writes_1h = cache_writes.map_or_default(|writes| writes.ephemeral_1h_input_tokens);
+  let writes_5m = cache_writes.map_or_default(|writes| writes.ephemeral_5m_input_tokens);
   // 1-hour cache writes bill at 2x the input price, 5-minute at 1.25x;
   // reads at the cache-read price.
   let cost = (usage.input_tokens as f64 * INPUT_PER_MTOK

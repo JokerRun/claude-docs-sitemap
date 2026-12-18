@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/pdf-support
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 5d55959e19aac9fe2669b1ed257c59c5c2baf6915804e28885d64ae57b66ee78
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 050176b7a06fd198f3d4e6986f3b5517c4d2c68b0e234d948aa81bbaffdcde6a
 ---
 
 ---
@@ -341,14 +341,18 @@ Referensikan PDF melalui URL-nya:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
   let question = MessageParam::user([
       DocumentBlockParam::from_pdf_url(pdf_url).into(),
       ContentBlockParam::text("What are the key findings in this document?"),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let message = client.messages().create(params).await?;
   println!("{:#?}", message.content);
   ```
@@ -729,7 +733,7 @@ Kirimkan PDF sebagai data yang dienkode base64 dalam permintaan itu sendiri. Seb
   ```rust Rust
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       // Pertama, muat PDF
       let pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
@@ -743,7 +747,11 @@ Kirimkan PDF sebagai data yang dienkode base64 dalam permintaan itu sendiri. Seb
           DocumentBlockParam::from_pdf_bytes(pdf_data).into(),
           ContentBlockParam::text("What are the key findings in this document?"),
       ]);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let message = client.messages().create(params).await?;
       println!("{:#?}", message.content);
       Ok(())
@@ -1057,7 +1065,7 @@ Untuk PDF yang akan Anda gunakan berulang kali, atau ketika Anda ingin menghinda
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // Unggah file PDF
   let upload = Upload::from_path("/path/to/document.pdf")
@@ -1070,7 +1078,11 @@ Untuk PDF yang akan Anda gunakan berulang kali, atau ketika Anda ingin menghinda
       DocumentBlockParam::from_file_id(&file.id).into(),
       ContentBlockParam::text("What are the key findings in this document?"),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let message = client.messages().create(params).await?;
   println!("{:#?}", message.content);
   ```
@@ -1460,7 +1472,7 @@ Cache PDF dengan [caching prompt](https://platform.claude.com/docs/id/build-with
   ```rust Rust
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       // Pertama, muat PDF
       let pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
@@ -1471,7 +1483,11 @@ Cache PDF dengan [caching prompt](https://platform.claude.com/docs/id/build-with
           DocumentBlockParam::from_pdf_bytes(pdf_data).cache_control(CacheControl::ephemeral());
       let prompt = "Which model has the highest human preference win rates across each use-case?";
       let question = MessageParam::user([document.into(), ContentBlockParam::text(prompt)]);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let message = client.messages().create(params).await?;
       println!("{:#?}", message.content);
       Ok(())
@@ -2001,7 +2017,7 @@ Gunakan [Message Batches API](https://platform.claude.com/docs/id/build-with-cla
   ```ruby Ruby
   require "open-uri"
 
-  # Muat dan encode PDF
+  # Muat dan enkode PDF
   pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf"
   pdf_bytes = URI.parse(pdf_url).open("rb", &:read)
   pdf_data = [pdf_bytes].pack("m0") # Encode as base64 without newlines
@@ -2071,7 +2087,7 @@ Gunakan [Message Batches API](https://platform.claude.com/docs/id/build-with-cla
   ```rust Rust
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       // Pertama, muat PDF
       let pdf_url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
@@ -2093,7 +2109,11 @@ Gunakan [Message Batches API](https://platform.claude.com/docs/id/build-with-cla
               DocumentBlockParam::from_pdf_bytes(&pdf_data).into(),
               ContentBlockParam::text(prompt),
           ]);
-          let params = BatchCreateRequestParams::new(Model::ClaudeOpus5_5, [question], 1024);
+          let params = BatchCreateRequestParams::builder()
+              .model(Model::ClaudeOpus5_5)
+              .max_tokens(1024)
+              .messages([question])
+              .build();
           BatchCreateRequest::builder()
               .custom_id(custom_id)
               .params(params)

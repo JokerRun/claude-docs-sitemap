@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 1ad358157be0fea36ba86f1667cddd098159c0158c3f3b9f682903a26503f996
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: a3bded1ec26adc400985b59d6907ed0a5dfd978f2111d260959336cd6a0d7274
 ---
 
 ---
@@ -394,14 +394,18 @@ Berikut cara menangani alasan berhenti `pause_turn`:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // Permintaan awal dengan pencarian web
   let question = MessageParam::user(
       "Search for comprehensive information about quantum computing breakthroughs in 2025",
   );
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .add_tool(WebSearchTool20250305::new().max_uses(10));
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(WebSearchTool20250305::new().max_uses(10))
+      .build();
   let response = client.messages().create(&params).await?;
 
   // Periksa apakah respons memiliki stop reason pause_turn
@@ -1048,38 +1052,46 @@ Contoh berikut mengaktifkan web fetch bersama dengan alat `run_command` yang did
       command: String,
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let run_command = Tool::for_type::<RunCommand>("run_command")
-      .description("Run a shell command on this computer and return its output.");
+      let run_command = Tool::for_type::<RunCommand>("run_command")
+          .description("Run a shell command on this computer and return its output.");
 
-  let prompt = "Summarize https://example.com/article and run uname -a to tell me what system \
-      this is on.";
-  let question = MessageParam::user(prompt);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .add_tool(WebFetchTool20250910::new().max_uses(5))
-      .add_tool(run_command);
-  let response = client.messages().create(&params).await?;
+      let prompt = "Summarize https://example.com/article and run uname -a to tell me what system \
+          this is on.";
+      let question = MessageParam::user(prompt);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages([question])
+          .add_tool(WebFetchTool20250910::new().max_uses(5))
+          .add_tool(run_command)
+          .build();
+      let response = client.messages().create(&params).await?;
 
-  let tool_results: Vec<_> = response
-      .tool_uses()
-      // Jalankan alat Anda di sini. Contoh ini mengembalikan string tetap.
-      .map(|call| call.result("Linux demo-host 6.8.0-52-generic x86_64 GNU/Linux"))
-      .collect();
+      let tool_results: Vec<_> = response
+          .tool_uses()
+          // Jalankan alat Anda di sini. Contoh ini mengembalikan string tetap.
+          .map(|call| call.result("Linux demo-host 6.8.0-52-generic x86_64 GNU/Linux"))
+          .collect();
 
-  if response.stop_reason == Some(StopReason::ToolUse) && !tool_results.is_empty() {
-      // Blok server_tool_use tanpa blok hasil dalam respons ini belum selesai;
-      // hasilnya akan tiba di respons berikutnya.
-      // Kirim kembali hanya blok tool_result klien, dengan alat yang sama.
-      let params = params
-          .add_message(response)
-          .add_message(MessageParam::user(tool_results));
-      let continuation = client.messages().create(params).await?;
-      // Jika web_fetch ditunda, ia dijalankan pada permintaan ini dan
-      // web_fetch_tool_result-nya adalah blok pertama dari continuation.content.
-      println!("{continuation:#?}");
-  } else {
-      println!("{response:#?}");
+      if response.stop_reason == Some(StopReason::ToolUse) && !tool_results.is_empty() {
+          // Blok server_tool_use tanpa blok hasil dalam respons ini belum selesai;
+          // hasilnya akan tiba di respons berikutnya.
+          // Kirim kembali hanya blok tool_result klien, dengan alat yang sama.
+          let params = params
+              .add_message(response)
+              .add_message(MessageParam::user(tool_results));
+          let continuation = client.messages().create(params).await?;
+          // Jika web_fetch ditunda, ia dijalankan pada permintaan ini dan
+          // web_fetch_tool_result-nya adalah blok pertama dari continuation.content.
+          println!("{continuation:#?}");
+      } else {
+          println!("{response:#?}");
+      }
+      Ok(())
   }
   ```
 </CodeGroup>

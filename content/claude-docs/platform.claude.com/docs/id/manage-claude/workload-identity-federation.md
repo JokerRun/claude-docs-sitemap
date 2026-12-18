@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/workload-identity-federation
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 9b21ec3d2819a338757f7c3c9d9cab7ca82ffaa7f71cfeaaa3588651a6bbfce9
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 3ffe1527332f9f82c1d52692bd632706b38278d09bf3179bd15c79e52a642c3f
 ---
 
 ---
@@ -357,19 +357,27 @@ Anda dapat membangun klien dengan kredensial eksplisit atau tanpa argumen. Tanpa
       types::messages::{MessageCreateParams, MessageParam, Model},
   };
 
-  let workload = WorkloadIdentity::builder()
-      .identity_token(IdentityToken::file("/var/run/secrets/anthropic.com/token"))
-      .federation_rule_id("fdrl_...")
-      .organization_id("00000000-0000-0000-0000-000000000000")
-      .service_account_id("svac_...")
-      .workspace_id("wrkspc_...")
-      .build();
-  let client = ClientBuilder::from_env().credentials(workload).build()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let workload = WorkloadIdentity::builder()
+          .identity_token(IdentityToken::file("/var/run/secrets/anthropic.com/token"))
+          .federation_rule_id("fdrl_...")
+          .organization_id("00000000-0000-0000-0000-000000000000")
+          .service_account_id("svac_...")
+          .workspace_id("wrkspc_...")
+          .build();
+      let client = ClientBuilder::from_env().credentials(workload).build()?;
 
-  let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-  let message = client.messages().create(params).await?;
-  println!("{}", message.text());
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

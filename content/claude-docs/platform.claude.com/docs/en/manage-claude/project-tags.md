@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/project-tags
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 7c2d04f53e2a75c7f39ac26d0b4212e5d17ecdec7a6f0589df4c58121cf06e8b
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: caff6bbeb70477726cd9bab7ea8967de286682f6ce48ebb83181505b842e8716
 ---
 
 ---
@@ -163,7 +163,7 @@ This request lists your organization’s active tag keys, newest first:
 
   ```rust Rust
   // cargo add anthropic --features admin
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = ProjectTagKeyListParams::new();
   let mut tag_keys = client
@@ -327,7 +327,7 @@ Add a value when a tag key takes only the values on its list and yours isn’t t
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = ValueCreateParams::builder()
       .project_tag_key_id("tkey_011CApj74oBi3YEPAowfXi4W")
@@ -510,7 +510,7 @@ Send the tag key name and the value of each tag that you want to set or change:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = TagUpdateParams::builder()
       .claude_project_id("claude_proj_01KGp4eZNug9ri4kE35RSppq")
@@ -652,7 +652,7 @@ To check a change or to see what a project has before you change it, read its ta
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let project_tags = client
       .beta()
@@ -815,7 +815,7 @@ To remove a tag, set its tag key to `null`:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = TagUpdateParams::builder()
       .claude_project_id("claude_proj_01KGp4eZNug9ri4kE35RSppq")

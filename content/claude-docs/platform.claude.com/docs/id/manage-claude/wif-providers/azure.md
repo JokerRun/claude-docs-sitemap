@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-providers/azure
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 512e0940459bc74c24fcc82d80511ba51e23a0ad7a71ce7cf5154cba932db306
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 88cbb927954b1d5b50b1211cf96f4bf0eab03b47056d4bac2262a57a1369e55e
 ---
 
 ---
@@ -622,45 +622,45 @@ Sampel mengambil token managed identity dari endpoint token platform. Endpoint t
 
   ```rust Rust
   // cargo add reqwest --features json,query
+  use std::{env, time::Duration};
+
+  use anthropic::{
+      ClientBuilder,
+      credentials::{IdentityToken, WorkloadIdentity},
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  // URI pengenal dari pendaftaran aplikasi audiens (lihat Daftarkan audience token).
+  const AUDIENCE: &str = "api://<APP_ID>";
+
+  #[derive(serde::Deserialize)]
+  struct TokenResponse {
+      access_token: String,
+  }
+
+  /// Mengambil token managed identity dari endpoint token platform.
+  async fn fetch_entra_token() -> anyhow::Result<String> {
+      let http = reqwest::Client::new();
+      // Dengan beberapa identitas user-assigned, tambahkan client_id=<IDENTITY_CLIENT_ID>
+      // ke query untuk memilih salah satunya.
+      let request = if let Ok(endpoint) = env::var("IDENTITY_ENDPOINT") {
+          // App Service, Functions, Container Apps
+          http.get(endpoint)
+              .header("X-IDENTITY-HEADER", env::var("IDENTITY_HEADER")?)
+              .query(&[("api-version", "2019-08-01"), ("resource", AUDIENCE)])
+      } else {
+          // VM atau VM Scale Set: Azure Instance Metadata Service (IMDS)
+          http.get("http://169.254.169.254/metadata/identity/oauth2/token")
+              .header("Metadata", "true")
+              .query(&[("api-version", "2018-02-01"), ("resource", AUDIENCE)])
+      };
+      let response = request.timeout(Duration::from_secs(5)).send().await?;
+      let token: TokenResponse = response.error_for_status()?.json().await?;
+      Ok(token.access_token)
+  }
+
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      use std::{env, time::Duration};
-
-      use anthropic::{
-          ClientBuilder,
-          credentials::{IdentityToken, WorkloadIdentity},
-          types::messages::{MessageCreateParams, MessageParam, Model},
-      };
-
-      // URI pengenal dari pendaftaran aplikasi audiens (lihat Register the token audience).
-      const AUDIENCE: &str = "api://<APP_ID>";
-
-      #[derive(serde::Deserialize)]
-      struct TokenResponse {
-          access_token: String,
-      }
-
-      /// Mengambil token managed identity dari endpoint token platform.
-      async fn fetch_entra_token() -> anyhow::Result<String> {
-          let http = reqwest::Client::new();
-          // Dengan beberapa identitas user-assigned, tambahkan client_id=<IDENTITY_CLIENT_ID>
-          // ke query untuk memilih salah satunya.
-          let request = if let Ok(endpoint) = env::var("IDENTITY_ENDPOINT") {
-              // App Service, Functions, Container Apps
-              http.get(endpoint)
-                  .header("X-IDENTITY-HEADER", env::var("IDENTITY_HEADER")?)
-                  .query(&[("api-version", "2019-08-01"), ("resource", AUDIENCE)])
-          } else {
-              // VM atau VM Scale Set: Azure Instance Metadata Service (IMDS)
-              http.get("http://169.254.169.254/metadata/identity/oauth2/token")
-                  .header("Metadata", "true")
-                  .query(&[("api-version", "2018-02-01"), ("resource", AUDIENCE)])
-          };
-          let response = request.timeout(Duration::from_secs(5)).send().await?;
-          let token: TokenResponse = response.error_for_status()?.json().await?;
-          Ok(token.access_token)
-      }
-
       let workload = WorkloadIdentity::builder()
           .identity_token(IdentityToken::from_fn(fetch_entra_token))
           .federation_rule_id(env::var("ANTHROPIC_FEDERATION_RULE_ID")?)
@@ -671,7 +671,11 @@ Sampel mengambil token managed identity dari endpoint token platform. Endpoint t
       let client = ClientBuilder::from_env().credentials(workload).build()?;
 
       let question = MessageParam::user("Hello from Azure");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let message = client.messages().create(params).await?;
       println!("{}", message.text());
       Ok(())
@@ -1186,11 +1190,11 @@ Dua client ID berbeda muncul dalam sampel. `<APP_ID>` adalah client ID app regis
           .POST(HttpRequest.BodyPublishers.ofString(form))
           .build();
 
-      // SDK Java menerima token itu sendiri atau path file, bukan fungsi; dengan
+      // Java SDK menerima token itu sendiri atau path file, bukan fungsi; dengan
       // source("value"), path(...) berisi token. SDK mengirim token yang sama itu
       // pada setiap refresh token akses Anthropic, yang gagal setelah token
-      // kedaluwarsa atau, jika memiliki klaim jti, telah digunakan. Untuk proses
-      // yang berjalan lebih lama, berikan source("file") dan tulis token baru ke file sebelum
+      // kedaluwarsa atau, jika memiliki klaim jti, sudah dipakai. Untuk proses yang
+      // berjalan lebih lama, berikan source("file") dan tulis token baru ke file sebelum
       // setiap refresh.
       var response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
       String entraToken = new ObjectMapper().readTree(response.body()).get("access_token").asText();
@@ -1309,44 +1313,44 @@ Dua client ID berbeda muncul dalam sampel. `<APP_ID>` adalah client ID app regis
 
   ```rust Rust
   // cargo add reqwest --features form,json
+  use std::{env, time::Duration};
+
+  use anthropic::{
+      ClientBuilder,
+      credentials::{IdentityToken, WorkloadIdentity},
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+  use tokio::fs;
+
+  const JWT_BEARER: &str = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer";
+
+  #[derive(serde::Deserialize)]
+  struct TokenResponse {
+      access_token: String,
+  }
+
+  async fn fetch_entra_token_via_federation() -> anyhow::Result<String> {
+      let federated_token = fs::read_to_string(env::var("AZURE_FEDERATED_TOKEN_FILE")?).await?;
+      let tenant_id = env::var("AZURE_TENANT_ID")?;
+      let url = format!("https://login.microsoftonline.com/{tenant_id}/oauth2/v2.0/token");
+      let response = reqwest::Client::new()
+          .post(url)
+          .form(&[
+              ("client_id", env::var("AZURE_CLIENT_ID")?.as_str()),
+              ("grant_type", "client_credentials"),
+              ("scope", "api://<APP_ID>/.default"),
+              ("client_assertion_type", JWT_BEARER),
+              ("client_assertion", &federated_token),
+          ])
+          .timeout(Duration::from_secs(5))
+          .send()
+          .await?;
+      let token: TokenResponse = response.error_for_status()?.json().await?;
+      Ok(token.access_token)
+  }
+
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      use std::{env, time::Duration};
-
-      use anthropic::{
-          ClientBuilder,
-          credentials::{IdentityToken, WorkloadIdentity},
-          types::messages::{MessageCreateParams, MessageParam, Model},
-      };
-      use tokio::fs;
-
-      const JWT_BEARER: &str = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer";
-
-      #[derive(serde::Deserialize)]
-      struct TokenResponse {
-          access_token: String,
-      }
-
-      async fn fetch_entra_token_via_federation() -> anyhow::Result<String> {
-          let federated_token = fs::read_to_string(env::var("AZURE_FEDERATED_TOKEN_FILE")?).await?;
-          let tenant_id = env::var("AZURE_TENANT_ID")?;
-          let url = format!("https://login.microsoftonline.com/{tenant_id}/oauth2/v2.0/token");
-          let response = reqwest::Client::new()
-              .post(url)
-              .form(&[
-                  ("client_id", env::var("AZURE_CLIENT_ID")?.as_str()),
-                  ("grant_type", "client_credentials"),
-                  ("scope", "api://<APP_ID>/.default"),
-                  ("client_assertion_type", JWT_BEARER),
-                  ("client_assertion", &federated_token),
-              ])
-              .timeout(Duration::from_secs(5))
-              .send()
-              .await?;
-          let token: TokenResponse = response.error_for_status()?.json().await?;
-          Ok(token.access_token)
-      }
-
       let workload = WorkloadIdentity::builder()
           .identity_token(IdentityToken::from_fn(fetch_entra_token_via_federation))
           .federation_rule_id(env::var("ANTHROPIC_FEDERATION_RULE_ID")?)
@@ -1357,7 +1361,11 @@ Dua client ID berbeda muncul dalam sampel. `<APP_ID>` adalah client ID app regis
       let client = ClientBuilder::from_env().credentials(workload).build()?;
 
       let question = MessageParam::user("Hello from Azure");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let message = client.messages().create(params).await?;
       println!("{}", message.text());
       Ok(())

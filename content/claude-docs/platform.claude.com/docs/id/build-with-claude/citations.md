@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/citations
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 528821eb805e2a8217e9bddeff7088a5e883c538675094a0b04d27cd82de2634
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 90ca69855cf34e575cf4830fbb38fc562899fc2f7da817cec3621aef07269eb5
 ---
 
 ---
@@ -336,7 +336,7 @@ Contoh berikut menunjukkan cara mengaktifkan kutipan pada dokumen teks biasa den
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let document = DocumentBlockParam::from_text("The grass is green. The sky is blue.")
       .title("My Document")
@@ -346,7 +346,11 @@ Contoh berikut menunjukkan cara mengaktifkan kutipan pada dokumen teks biasa den
       document.into(),
       ContentBlockParam::text("What color is the grass and sky?"),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -802,7 +806,7 @@ Blok kutipan yang dihasilkan dalam respons tidak dapat di-cache secara langsung,
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // Konten dokumen panjang (misalnya, dokumentasi teknis)
   let padding = " ... ".repeat(1000); // Minimum cacheable length
@@ -815,7 +819,11 @@ Blok kutipan yang dihasilkan dalam respons tidak dapat di-cache secara langsung,
       document.into(),
       ContentBlockParam::text("What does this document say about API features?"),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -1107,7 +1115,11 @@ Dokumen teks biasa secara otomatis dipotong menjadi kalimat. Anda dapat menyedia
           document.into(),
           ContentBlockParam::text("Summarize this document."),
       ]);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let cited_response = client.messages().create(params).await?;
       println!("{cited_response:#?}");
       ```
@@ -1439,7 +1451,7 @@ Claude tidak dapat mengutip gambar, sehingga Claude tidak dapat mengutip PDF yan
       ```
 
       ```rust Rust
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let pdf = tokio::fs::read("/path/to/document.pdf").await?;
 
@@ -1451,7 +1463,11 @@ Claude tidak dapat mengutip gambar, sehingga Claude tidak dapat mengutip PDF yan
           document.into(),
           ContentBlockParam::text("Summarize this document."),
       ]);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let response = client.messages().create(params).await?;
       println!("{response:#?}");
       ```
@@ -1732,7 +1748,7 @@ Claude tidak dapat mengutip gambar, sehingga Claude tidak dapat mengutip PDF yan
       ```
 
       ```rust Rust
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
       let document = DocumentBlockParam::from_pdf_url(url)
@@ -1743,7 +1759,11 @@ Claude tidak dapat mengutip gambar, sehingga Claude tidak dapat mengutip PDF yan
           document.into(),
           ContentBlockParam::text("Summarize this document."),
       ]);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let response = client.messages().create(params).await?;
       println!("{response:#?}");
       ```
@@ -1990,7 +2010,11 @@ Claude tidak dapat mengutip gambar, sehingga Claude tidak dapat mengutip PDF yan
           document.into(),
           ContentBlockParam::text("Summarize this document."),
       ]);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let cited_response = client.messages().create(params).await?;
       println!("{cited_response:#?}");
       ```
@@ -2325,7 +2349,7 @@ Dokumen konten kustom memberi Anda kontrol atas granularitas kutipan. Dalam `sou
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let source = ContentBlockSource::new(["First chunk", "Second chunk"]);
   let document = DocumentBlockParam::new(source)
@@ -2336,7 +2360,11 @@ Dokumen konten kustom memberi Anda kontrol atas granularitas kutipan. Dalam `sou
       document.into(),
       ContentBlockParam::text("Summarize this document."),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```

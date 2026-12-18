@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/make-tool-calls-async
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 239c13040f56ff33f36fb3b3159aaa7d885ee24bcd995da53b46f4408433bb61
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: b333fe1975cab67c74422b5c4ee20a3cbf4fb8abd432f37884b8fdd85abea7ef
 ---
 
 ---
@@ -847,47 +847,56 @@ Permintaan berikut adalah request 3 dan berisi seluruh percakapan. Loop Anda mem
       package: String,
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let run_tests = Tool::for_type::<RunTests>("run_tests")
-      .description("Run the test suite of one package. A run takes minutes.");
-  let tools: [ToolUnion; 2] = [run_tests.into(), WaitTool20261101::new().into()];
+      let run_tests = Tool::for_type::<RunTests>("run_tests")
+          .description("Run the test suite of one package. A run takes minutes.");
+      let tools: [ToolUnion; 2] = [run_tests.into(), WaitTool20261101::new().into()];
 
-  let run_tests_call = ToolUseBlockParam::builder()
-      .id("toolu_01")
-      .name("run_tests")
-      .input(json!({ "package": "api" }))
-      .build();
-  // Hasil pertama, dikirim segera: panggilan sedang berjalan
-  let first_result = ToolResultBlockParam::new("toolu_01")
-      .content("Started job 12. The tests are still running.")
-      .status(ToolResultBlockParamStatus::Running);
-  let wait_call = ToolUseBlockParam::builder()
-      .id("toolu_02")
-      .name("wait")
-      .input(json!({}))
-      .build();
-  let wait_turn: [ContentBlockParam; 2] = [
-      TextBlockParam::new("The tests are running.").into(),
-      wait_call.into(),
-  ];
-  // Dikirim saat pengujian selesai: jawaban untuk wait dan hasil yang terlambat
-  let late_results = [
-      ToolResultBlockParam::new("toolu_02").content("A result arrived."),
-      ToolResultBlockParam::new("toolu_01").content("227 passed, 1 failed: test_login"),
-  ];
+      let run_tests_call = ToolUseBlockParam::builder()
+          .id("toolu_01")
+          .name("run_tests")
+          .input(json!({ "package": "api" }))
+          .build();
+      // Hasil pertama, dikirim segera: panggilan sedang berjalan
+      let first_result = ToolResultBlockParam::new("toolu_01")
+          .content("Started job 12. The tests are still running.")
+          .status(ToolResultBlockParamStatus::Running);
+      let wait_call = ToolUseBlockParam::builder()
+          .id("toolu_02")
+          .name("wait")
+          .input(json!({}))
+          .build();
+      let wait_turn: [ContentBlockParam; 2] = [
+          TextBlockParam::new("The tests are running.").into(),
+          wait_call.into(),
+      ];
+      // Dikirim saat pengujian selesai: jawaban untuk wait dan hasil yang terlambat
+      let late_results = [
+          ToolResultBlockParam::new("toolu_02").content("A result arrived."),
+          ToolResultBlockParam::new("toolu_01").content("227 passed, 1 failed: test_login"),
+      ];
 
-  let messages = [
-      MessageParam::user("Run the tests of the api package and tell me what failed."),
-      MessageParam::assistant([run_tests_call]),
-      MessageParam::user([first_result]),
-      MessageParam::assistant(wait_turn),
-      MessageParam::user(late_results),
-  ];
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024).tools(tools);
-  let response = client.messages().create(params).await?;
+      let messages = [
+          MessageParam::user("Run the tests of the api package and tell me what failed."),
+          MessageParam::assistant([run_tests_call]),
+          MessageParam::user([first_result]),
+          MessageParam::assistant(wait_turn),
+          MessageParam::user(late_results),
+      ];
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages(messages)
+          .tools(tools)
+          .build();
+      let response = client.messages().create(params).await?;
 
-  println!("{}", response.text());
+      println!("{}", response.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

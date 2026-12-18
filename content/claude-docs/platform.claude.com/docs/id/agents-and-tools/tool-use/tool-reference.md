@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-reference
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 5113efdbf5ba390a5090eb7bc152955604a1e494767ccbf892eb36cb007301b4
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 58d7e24b63a9cfc65feaff6888327a76258bc2f3ae7d01bb5199824a7728cfdb
 ---
 
 ---
@@ -24,7 +24,7 @@ Anthropic menyediakan dua jenis alat: **server tool** (alat server) yang berjala
 | [Alat eksekusi kode](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool) | `code_execution_20260521`<br />`code_execution_20260120`<br />`code_execution_20250825` | Server | Tidak ada |
 | [Alat advisor](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool) | `advisor_20260301` | Server | `advisor-tool-2026-03-01` |
 | [Alat pencarian alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-search-tool) | `tool_search_tool_regex_20251119`<br />`tool_search_tool_bm25_20251119` | Server | Tidak ada |
-| [Konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector) | `mcp_toolset` | Server | `mcp-client-2025-11-20` |
+| [Konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector) | `mcp_toolset` | Server | Salah satu yang [diterima platform Anda](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#feature-availability):<br />`mcp-client-2026-09-15`<br />`mcp-client-2025-11-20` |
 | [Alat memori](https://platform.claude.com/docs/id/agents-and-tools/tool-use/memory-tool) | `memory_20250818` | Klien | Tidak ada |
 | [Alat Bash](https://platform.claude.com/docs/id/agents-and-tools/tool-use/bash-tool) | `bash_20250124` | Klien | Tidak ada |
 | [Alat editor teks](https://platform.claude.com/docs/id/agents-and-tools/tool-use/text-editor-tool) | `text_editor_20250728`<br />`text_editor_20250124` | Klien | Tidak ada |

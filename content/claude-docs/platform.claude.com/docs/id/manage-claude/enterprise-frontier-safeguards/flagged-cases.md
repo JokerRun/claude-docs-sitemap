@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 2f94144cd8655e17e13e8aaaecde94c1317abafb9a2aba16a961b91f09753975
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: c10e8232c96fd7063a1b02b36c8779ad29074062a755ecbb43a8c3917c9a641d
 ---
 
 ---
@@ -153,7 +153,10 @@ Tanpa Anthropic Human Review, orang-orang di Anthropic yang menangani Safety Cas
 
 <AccordionGroup>
   <Accordion title="Apakah tim Anda memerlukan cakupan 24/7?">
-    Anthropic tidak meminta cakupan 24/7 untuk Safety Cases. Anthropic memperkirakan Safety Cases jarang terjadi, dan Anda memiliki waktu beberapa hari, bukan beberapa jam, untuk menanggapi. Kirim peringatan ke antrean yang diperiksa seseorang setiap hari kerja.
+    Anthropic memperkirakan Safety Cases jarang terjadi. Cakupan yang Anda perlukan bergantung pada apakah perusahaan Anda mengonfirmasi [persyaratan program](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#program-requirements) saat menerima ketentuan:
+
+    * **Jika sudah:** Tanggapi peringatan Anthropic dalam 48 jam dan laporkan kembali dalam 7 hari. Jika perusahaan Anda [mengajukan permohonan di Verification Portal](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/apply), kontak keamanannya juga harus dapat dihubungi 24/7 untuk peringatan ini.
+    * **Jika belum:** Anthropic tidak meminta cakupan 24/7, dan Anda memiliki waktu beberapa hari, bukan beberapa jam, untuk menanggapi. Kirim peringatan ke antrean yang diperiksa seseorang setiap hari kerja.
   </Accordion>
 
   <Accordion title="Dapatkah Anda menguji prosesnya sebelum Safety Case sungguhan masuk?">

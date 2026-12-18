@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-per-session
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 22ffbd92c65dc0d5f69fdc0db3edafedd63262dbef4706567f97e5d48ff785ba
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 652a2a61b5eb803dfc04da1bfd49bf0b52c77c77988bae9d2cde0037c6547c35
 ---
 
 ---
@@ -103,7 +103,7 @@ Then, install the chart:
 ```bash
 helm install cma \
   oci://us-docker.pkg.dev/anthropic-public-registry/sandboxes/charts/cma-sandboxes \
-  --version 0.1.1 \
+  --version 0.1.2 \
   --namespace cma \
   -f cma-values.yaml \
   --wait

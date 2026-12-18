@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: d63ec8ebcb618432a0048dc7501ca6eb454382128ea645b4aada01b5ed56c14c
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 4ad4c0172cbdc137603b66e13f88602d842d16969eb9235e632dd0d059457339
 ---
 
 ---
@@ -13,7 +13,11 @@ description: Ketahui pelanggan akhir mana yang memenuhi kriteria kelayakan Anthr
 
 Sebelum Anda menawarkan zero data retention (ZDR) kepada pelanggan Anda (“pelanggan akhir”), periksa mana di antara mereka yang memenuhi syarat. Pelanggan akhir memenuhi syarat jika memenuhi kriteria kelayakan Anthropic. Pemeriksaan ini berlaku untuk [model tertentu](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Pada model yang dicakupnya, Anda harus menggunakan retensi data standar untuk pelanggan akhir yang tidak memenuhi syarat.
 
+Jika Anthropic memberi tahu Anda bahwa pelanggan akhir Anda mengajukan permohonan langsung ke Anthropic, ikuti [Memungkinkan pelanggan akhir mengajukan permohonan zero data retention](https://platform.claude.com/docs/id/manage-claude/user-profiles/end-customer-applications) sebagai gantinya.
+
 Pertama, periksa pelanggan akhir Anda berdasarkan kriteria Anthropic. Salah satu cara untuk memeriksanya adalah daftar kelayakan Anthropic, yang Anda cocokkan di sistem Anda sendiri. Kemudian, [pisahkan lalu lintas yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic) dari lalu lintas lainnya. Setelah Anda membuat profil pengguna, Anda juga menandai pelanggan akhir yang memenuhi syarat.
+
+Selesaikan langkah-langkah di halaman ini sebelum Anda menawarkan ZDR kepada pelanggan akhir pada model-model ini. Jika Anthropic telah memberi Anda tanggal yang lebih lambat untuk model tertentu, selesaikan langkah-langkah tersebut untuk model itu paling lambat pada tanggal tersebut. Anda mungkin perlu menyetujui ketentuan sebelum tanggal tersebut.
 
 ## Sebelum Anda memulai
 
@@ -178,7 +182,7 @@ Pertama, [temukan versi terbaru](https://platform.claude.com/docs/id/api/beta/us
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = EligibilityListListParams::new("efs_edc_20261119").limit(1);
   let lists = client.beta().user_profiles().eligibility_lists();
@@ -212,6 +216,8 @@ Respons berisi versi terbaru:
 ```
 
 Jika permintaan ini mengembalikan error 404, periksa bahwa Anda telah menyetujui ketentuan. Periksa juga bahwa kredensial tersebut milik organisasi yang melayani pelanggan akhir Anda. Akses dapat memerlukan waktu beberapa menit. Jika error berlanjut, atau jika daftar `data` kosong, tanyakan kepada tim akun Anda.
+
+Jika pelanggan akhir Anda [mengajukan permohonan langsung ke Anthropic](https://platform.claude.com/docs/id/manage-claude/user-profiles/end-customer-applications), Anda tidak mendapatkan daftar, sehingga error 404 memang sudah diperkirakan.
 
 Kemudian, [unduh file versi tersebut](https://platform.claude.com/docs/id/api/beta/user_profiles/eligibility_lists/download) menggunakan `id` dari respons:
 
@@ -317,7 +323,7 @@ Kemudian, [unduh file versi tersebut](https://platform.claude.com/docs/id/api/be
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let lists = client.beta().user_profiles().eligibility_lists();
   let file = lists.download("elst_011CZkZEw1jJdr7oATSiWoB2").await?;
@@ -368,19 +374,21 @@ Jika pelanggan akhir yang memenuhi syarat menyediakan Claude kepada pelanggan me
 Cara Anda memisahkan kelompok-kelompok tersebut bergantung pada platform:
 
 * **Claude API, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed):** Gunakan workspace terpisah untuk setiap kelompok.
-* **Amazon Bedrock:** Gunakan akun AWS terpisah untuk setiap kelompok, dan kirimkan ID akun tersebut kepada tim akun Anda.
-* **Claude Models on Google Cloud (Google managed):** Gunakan proyek Google Cloud terpisah untuk setiap kelompok, dan kirimkan ID proyek tersebut kepada tim akun Anda.
-* **Microsoft Foundry:** Tanyakan kepada tim akun Anda cara memisahkan kedua kelompok tersebut.
+* **Amazon Bedrock:** Gunakan akun AWS terpisah untuk setiap kelompok, dan kirimkan ID akun setiap kelompok kepada tim akun Anthropic Anda.
+* **Claude Models on Google Cloud (Google managed):** Gunakan proyek Google Cloud terpisah untuk setiap kelompok, dan kirimkan nomor proyek setiap kelompok kepada tim akun Anthropic Anda.
+* **Microsoft Foundry:** Gunakan langganan Azure terpisah untuk setiap kelompok, dengan pelanggan akhir yang memenuhi syarat berada di langganan yang [memiliki Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling#legacy-zero-data-retention). Kirimkan ID langganan setiap kelompok kepada tim akun Anthropic Anda.
 
 Jika penggunaan Anda sendiri berada di organisasi yang sama dengan lalu lintas pelanggan akhir, kirimkan melalui workspace ketiga. Jika Anda berencana mengadopsi [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview), gunakan [organisasi terpisah](https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console#h_816b6c2559) untuk penggunaan Anda sendiri sebagai gantinya, sehingga Anda hanya memindahkan lalu lintas Anda satu kali. Rencanakan penyiapan organisasi tersebut bersama tim akun Anda sebelum Anda membuatnya, karena organisasi baru mungkin dimulai tanpa [Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope).
 
-Dengan [Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope), menyetujui ketentuan di Verification Portal akan mengaktifkan akses ke model-model ini dengan ZDR untuk workspace Anda. Di Amazon Bedrock, Claude Models on Google Cloud (Google managed), dan Microsoft Foundry, menyetujui ketentuan saja tidak mengaktifkan akses dengan ZDR.
+Dengan [Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope), menyetujui ketentuan di Verification Portal akan mengaktifkan akses ke model-model ini dengan ZDR untuk workspace Anda.
 
 <Warning>
   Saat akses aktif, akses tersebut mencakup setiap workspace tanpa retensi 30 hari di organisasi yang melayani pelanggan akhir Anda, termasuk Default Workspace. Jadi, siapkan workspace untuk pelanggan akhir yang tidak memenuhi syarat sebelum Anda mengirimkan permintaan mereka ke model-model ini.
 </Warning>
 
 Di platform cloud mana pun, hubungi tim akun Anthropic Anda sebelum Anda menyetujui ketentuan, karena mereka mungkin perlu menyiapkan akses terlebih dahulu. Tunggu hingga mereka mengonfirmasi bahwa akses dengan ZDR sudah aktif sebelum Anda memindahkan lalu lintas yang memenuhi syarat ke platform tersebut.
+
+Di Amazon Bedrock, Claude Models on Google Cloud (Google managed), dan Microsoft Foundry, ZDR dapat mencakup seluruh akun, proyek, atau langganan. ZDR dapat aktif kapan saja setelah Anda menyetujui ketentuan. Jika pelanggan akhir yang tidak memenuhi syarat sudah menggunakan model-model ini di sana, pindahkan lalu lintas mereka sebelum Anda menyetujui.
 
 Langkah-langkah berikut menyiapkan workspace di Claude API, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed):
 
@@ -609,20 +617,27 @@ Gunakan ID profil pengguna Anda sendiri sebagai pengganti yang ada dalam contoh.
   ```
 
   ```rust Rust
-  use anthropic::types::beta::{
-      AnthropicBeta,
-      user_profiles::{BetaUserProfilePolicyAttestationParams, UserProfileUpdateParams},
+  use anthropic::{
+      Client,
+      types::beta::{
+          AnthropicBeta,
+          user_profiles::{BetaUserProfilePolicyAttestationParams, UserProfileUpdateParams},
+      },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let attestation = BetaUserProfilePolicyAttestationParams::list("elst_011CZkZEw1jJdr7oATSiWoB2");
-  let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9")
-      .policy_attestations([("efs_edc_20261119", attestation)])
-      .add_beta(AnthropicBeta::PlatformEfsAttestation2026_11_05);
-  let profile = client.beta().user_profiles().update(params).await?;
+      let attestation = BetaUserProfilePolicyAttestationParams::list("elst_011CZkZEw1jJdr7oATSiWoB2");
+      let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+          .policy_attestations([("efs_edc_20261119", attestation)])
+          .add_beta(AnthropicBeta::PlatformEfsAttestation2026_11_05);
+      let profile = client.beta().user_profiles().update(params).await?;
 
-  println!("{:?}", profile.policy_attestations);
+      println!("{:#?}", profile.policy_attestations);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -645,6 +660,8 @@ Untuk mengetahui apakah Anda memiliki Legacy ZDR, periksa pengaturan workspace b
 ### Jika pengguna akhir Anda tidak dapat memberikan prompt ke model
 
 Pengguna akhir adalah orang-orang di luar perusahaan Anda yang menggunakan produk atau layanan Anda. Jika pengguna akhir Anda tidak dapat memberikan prompt ke model, tanyakan kepada tim akun Anda bagaimana pemeriksaan ini berlaku bagi Anda dan cara memisahkan lalu lintas tersebut.
+
+Untuk mengklasifikasikan setiap penawaran dalam produk Anda berdasarkan apa yang dapat diminta dan diperoleh kembali oleh pengguna akhir, lihat [Penawaran promptable dan non-promptable](https://platform.claude.com/docs/id/manage-claude/user-profiles/promptable-offerings#classify-an-offering).
 
 ### Saat ada versi baru
 
@@ -792,16 +809,23 @@ Pertama, hentikan pengiriman permintaan pelanggan akhir tersebut dengan ZDR. Men
   ```
 
   ```rust Rust
-  use anthropic::types::beta::{AnthropicBeta, user_profiles::UserProfileUpdateParams};
+  use anthropic::{
+      Client,
+      types::beta::{AnthropicBeta, user_profiles::UserProfileUpdateParams},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9")
-      .policy_attestations([("efs_edc_20261119", None)])
-      .add_beta(AnthropicBeta::PlatformEfsAttestation2026_11_05);
-  let profile = client.beta().user_profiles().update(params).await?;
+      let params = UserProfileUpdateParams::new("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+          .policy_attestations([("efs_edc_20261119", None)])
+          .add_beta(AnthropicBeta::PlatformEfsAttestation2026_11_05);
+      let profile = client.beta().user_profiles().update(params).await?;
 
-  println!("{:?}", profile.policy_attestations);
+      println!("{:#?}", profile.policy_attestations);
+      Ok(())
+  }
   ```
 </CodeGroup>
 

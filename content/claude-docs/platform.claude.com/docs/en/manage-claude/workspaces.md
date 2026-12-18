@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/workspaces
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: d7f6d10d01a998a31a6e5919889ef121842a390bd24f30193576fdf011a8428d
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 0e5b277dc6ba3bad0ad36720a59e02e2d2368fc6d83b128e8668e018cbc62292
 ---
 
 ---
@@ -286,7 +286,7 @@ Create a workspace:
 
   ```rust Rust
   // cargo add anthropic --features admin
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = WorkspaceCreateParams::new("Production");
   let workspace = client.organization().workspaces().create(params).await?;
@@ -413,7 +413,7 @@ List workspaces:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = WorkspaceListParams::new().limit(10).include_archived(false);
   let mut workspaces = client.organization().workspaces().list(params).auto_pager();
@@ -514,7 +514,7 @@ Archive a workspace:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let workspace = client
       .organization()
@@ -523,7 +523,9 @@ Archive a workspace:
       .await?;
 
   println!("id: {}", workspace.id);
-  println!("archived_at: {:?}", workspace.archived_at);
+  if let Some(archived_at) = &workspace.archived_at {
+      println!("archived_at: {archived_at}");
+  }
   ```
 </CodeGroup>
 
@@ -667,26 +669,31 @@ Add a member to a workspace:
   ```
 
   ```rust Rust
-  use anthropic::types::organization::workspaces::{
-      NoBillingWorkspaceRole, members::MemberAddParams,
+  use anthropic::{
+      Client,
+      types::organization::workspaces::{NoBillingWorkspaceRole, members::MemberAddParams},
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = MemberAddParams::builder()
-      .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
-      .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
-      .workspace_role(NoBillingWorkspaceRole::WorkspaceDeveloper)
-      .build();
-  let member = client
-      .organization()
-      .workspaces()
-      .members()
-      .add(params)
-      .await?;
+      let params = MemberAddParams::builder()
+          .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+          .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+          .workspace_role(NoBillingWorkspaceRole::WorkspaceDeveloper)
+          .build();
+      let member = client
+          .organization()
+          .workspaces()
+          .members()
+          .add(params)
+          .await?;
 
-  println!("user_id: {}", member.user_id);
-  println!("workspace_role: {}", member.workspace_role);
+      println!("user_id: {}", member.user_id);
+      println!("workspace_role: {}", member.workspace_role);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -823,24 +830,31 @@ Update a member’s role:
   ```
 
   ```rust Rust
-  use anthropic::types::organization::workspaces::{WorkspaceRole, members::MemberUpdateParams};
+  use anthropic::{
+      Client,
+      types::organization::workspaces::{WorkspaceRole, members::MemberUpdateParams},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = MemberUpdateParams::builder()
-      .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
-      .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
-      .workspace_role(WorkspaceRole::WorkspaceAdmin)
-      .build();
-  let member = client
-      .organization()
-      .workspaces()
-      .members()
-      .update(params)
-      .await?;
+      let params = MemberUpdateParams::builder()
+          .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+          .user_id("user_01WxYzAbCdEfGhJkMnPqRsTu")
+          .workspace_role(WorkspaceRole::WorkspaceAdmin)
+          .build();
+      let member = client
+          .organization()
+          .workspaces()
+          .members()
+          .update(params)
+          .await?;
 
-  println!("user_id: {}", member.user_id);
-  println!("workspace_role: {}", member.workspace_role);
+      println!("user_id: {}", member.user_id);
+      println!("workspace_role: {}", member.workspace_role);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -949,7 +963,7 @@ Remove a member from a workspace:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = MemberRemoveParams::builder()
       .workspace_id("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
@@ -1153,10 +1167,14 @@ The following examples send a Messages API request and read the workspace ID fro
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let message = client.messages().create(params).await?;
   if let Some(workspace_id) = message.request_workspace_id() {
       println!("Workspace ID: {workspace_id}");
@@ -1358,35 +1376,41 @@ Track usage and costs by workspace using the [Usage and Cost Analytics API](http
 
   ```rust Rust
   use anthropic::{
-      Timestamp,
+      Client, Timestamp,
       types::beta::organization::analytics::{
           BetaAnalyticsTimeBucketWidth,
           usage::{BetaAnalyticsUsageGroupBy, UsageListParams},
       },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = UsageListParams::builder()
-      .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
-      .ending_at(Timestamp::try_from("2026-09-08T00:00:00Z")?)
-      .time_bucket_width(BetaAnalyticsTimeBucketWidth::Day)
-      .workspace_ids(["wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"])
-      .group_by([BetaAnalyticsUsageGroupBy::WorkspaceId])
-      .build();
-  let mut rows = client
-      .beta()
-      .organization()
-      .analytics()
-      .usage()
-      .list(params)
-      .auto_pager();
+      let params = UsageListParams::builder()
+          .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
+          .ending_at(Timestamp::try_from("2026-09-08T00:00:00Z")?)
+          .time_bucket_width(BetaAnalyticsTimeBucketWidth::Day)
+          .workspace_ids(["wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"])
+          .group_by([BetaAnalyticsUsageGroupBy::WorkspaceId])
+          .build();
+      let mut rows = client
+          .beta()
+          .organization()
+          .analytics()
+          .usage()
+          .list(params)
+          .auto_pager();
 
-  while let Some(row) = rows.try_next().await? {
-      println!(
-          "{} {:?}: {}",
-          row.starting_at, row.group.workspace_id, row.usage.total_tokens
-      );
+      while let Some(row) = rows.try_next().await? {
+          println!(
+              "{} {}: {}",
+              row.starting_at,
+              row.group.workspace_id.as_deref().unwrap_or("none"),
+              row.usage.total_tokens
+          );
+      }
+      Ok(())
   }
   ```
 </CodeGroup>

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: ce3ea47c0fb21c8e561765d30ccbba80692d420b96902cb9433cd1f9e78a6e9d
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: d382c868ee20b27dae922b9883f91080af861d16d47e22c09c509dc442706f67
 ---
 
 ---
@@ -205,7 +205,7 @@ Contoh ini membuat profil pengguna untuk perusahaan yang membeli akses API dari 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let details = UserProfileExternalUserDetailsParams::new()
       .reference_id("cust-8f2a1c")
@@ -393,11 +393,15 @@ Ambil ID dari catatan Anda sendiri tentang pelanggan akhir yang sedang masuk, ja
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .user_profile_id(&profile_id);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .user_profile_id(&profile_id)
+      .build();
   let message = client.messages().create(params).await?;
 
   println!("{message:#?}");

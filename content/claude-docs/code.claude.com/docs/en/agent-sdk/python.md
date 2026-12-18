@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/python
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 2113a5b430a48ab55bdca852ba6b2e96512c7502d82f6877da5d2cde7dc5c861
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 1ff4139903781c8593635f7b04150020a0fd5f41780cab2b536c8310f652c410
 ---
 
 ---
@@ -3262,9 +3262,17 @@ Grep returns this dict shape in each output mode. Which optional keys are presen
 
 ```python theme={null}
 {
-    "task": {"id": str, "subject": str},  # Created task with assigned ID
+    "task": {  # Created task with assigned ID
+        "id": str,
+        "subject": str,
+        "description": str | None,  # Optional; the description Claude Code saved
+    },
 }
 ```
+
+To display a new task's description, read the `task.description` key, and fall back to the streamed [`tool_use` input](https://code.claude.com/docs/en/agent-sdk/todo-tracking#monitor-todo-changes) when the key is absent.
+
+The `task.description` key requires Python Agent SDK 0.2.177 or later. If you set the `cli_path` option, use Claude Code v2.1.317 or later.
 
 ### TaskUpdate
 

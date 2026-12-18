@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/project-tags
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: d68ae883344e0247bee11561d5be8949a41be2584e6b33ed5fca0f943bff744d
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: bb9f2759b625ecc1fa480ed134946a715d290a21857cd97d393bdd5b0e49bbed
 ---
 
 ---
@@ -163,7 +163,7 @@ Permintaan ini mencantumkan kunci tag aktif organisasi Anda, dimulai dari yang t
 
   ```rust Rust
   // cargo add anthropic --features admin
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = ProjectTagKeyListParams::new();
   let mut tag_keys = client
@@ -327,7 +327,7 @@ Tambahkan nilai saat kunci tag hanya menerima nilai di daftarnya dan nilai Anda 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = ValueCreateParams::builder()
       .project_tag_key_id("tkey_011CApj74oBi3YEPAowfXi4W")
@@ -510,7 +510,7 @@ Kirimkan nama kunci tag dan nilai dari setiap tag yang ingin Anda atur atau ubah
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = TagUpdateParams::builder()
       .claude_project_id("claude_proj_01KGp4eZNug9ri4kE35RSppq")
@@ -652,7 +652,7 @@ Untuk memeriksa perubahan atau melihat apa yang dimiliki proyek sebelum Anda men
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let project_tags = client
       .beta()
@@ -815,7 +815,7 @@ Untuk menghapus tag, atur kunci tag-nya ke `null`:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = TagUpdateParams::builder()
       .claude_project_id("claude_proj_01KGp4eZNug9ri4kE35RSppq")

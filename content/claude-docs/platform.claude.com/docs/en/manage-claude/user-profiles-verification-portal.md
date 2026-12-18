@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/user-profiles-verification-portal
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 72fedc6f276153f373c805040c18f70ddefce2c88e1dfbfb676b5b5399b57f85
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: c31fb9c93af4ec69d6438f1b31f9eff3fa7f4a378f019b24cd3ddfbb4ea57dd9
 ---
 
 ---
@@ -16,6 +16,8 @@ Anthropic runs programs that give approved organizations more access. For exampl
 [User profiles](https://platform.claude.com/docs/en/manage-claude/user-profiles) let Anthropic tell each end customer’s traffic apart from your own and from your other end customers’ traffic. A restriction or a ban can then apply to one user profile. You send a user profile’s ID on every request you make for its end customer. The user profile must exist before you can create a link for it. To create one, see [Create user profiles and attribute requests](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests).
 
 You can skip creating an enrollment link if none of your end customers needs an Anthropic program through your platform. You can also skip it if creating enrollment links isn’t enabled for your organization.
+
+If Anthropic told you that your end customers apply for zero data retention (ZDR) from this link, start at [Let end customers apply for zero data retention](https://platform.claude.com/docs/en/manage-claude/user-profiles/end-customer-applications). ZDR has its own conditions and status field.
 
 ## Create the link
 
@@ -130,17 +132,24 @@ To create an enrollment link for a user profile, call [`POST /v1/user_profiles/{
   ```
 
   ```rust Rust
-  use anthropic::types::user_profiles::action_urls::{ActionUrlCreateParams, UserProfileAction};
+  use anthropic::{
+      Client,
+      types::user_profiles::action_urls::{ActionUrlCreateParams, UserProfileAction},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = ActionUrlCreateParams::builder()
-      .user_profile_id("uprof_011CZkZCu8hGbp5mYRQgUmz9")
-      .action(UserProfileAction::enroll_end_user())
-      .build();
-  let action_url = client.user_profiles().action_urls().create(params).await?;
+      let params = ActionUrlCreateParams::builder()
+          .user_profile_id("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+          .action(UserProfileAction::enroll_end_user())
+          .build();
+      let action_url = client.user_profiles().action_urls().create(params).await?;
 
-  println!("{}", action_url.url);
+      println!("{}", action_url.url);
+      Ok(())
+  }
   ```
 </CodeGroup>
 

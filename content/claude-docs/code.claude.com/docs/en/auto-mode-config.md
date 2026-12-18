@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/auto-mode-config
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 8d5441b73ebdae4d1f021c0cabe164a9ea49909edf2c3f6c9db69ab0b95e7b15
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: f519070f9a87b0690a593a25fbc358c0239feef2a581df1b0fa9b77f80ac6d3a
 ---
 
 ---
@@ -443,7 +443,7 @@ The policy name is only a category, and `claude auto-mode defaults` doesn't list
 
 * **For this call only**: tell Claude to do it, naming the action and its target, such as "overwrite `data/seed.json`"
 * **For a destination you trust, such as a package registry**: add it to [`autoMode.environment`](#define-trusted-infrastructure)
-* **For a routine action you want allowed from now on**: describe it in an [`autoMode.allow`](#override-the-block-and-allow-rules) entry
+* **For a routine action you want allowed from now on**: describe it in an [`autoMode.allow`](#override-the-block-and-allow-rules) entry, such as "Deploying `my-app` to staging is allowed", in [settings that the classifier reads](#where-the-classifier-reads-configuration), usually `~/.claude/settings.json`. To keep the built-in rules, include `"$defaults"` in the `allow` list. If your project's `CLAUDE.md` or [auto memory](https://code.claude.com/docs/en/memory.md#auto-memory) already allows the action, add the entry anyway, because the classifier might not count those files as your approval.
 
 After you add an entry, ask Claude to retry so the classifier checks the call again.
 

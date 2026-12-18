@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: aed1f35bd12c496315ea77c370f30258039a67f2bcc550e4d8569a6031a0e363
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 8ed9d28463f6c5d82a051057aef80b0afac2279fc8f7e7cbda8b7c2845b1fdde
 ---
 
 ---
@@ -270,21 +270,19 @@ Pada eksekusi pertama Anda, jangan sertakan `updated_at[gte]`. Kemudian, simpan 
   ```
 
   ```rust Rust
+  // cargo add anthropic --features admin
+  use anthropic::{
+      ClientBuilder, Timestamp,
+      types::beta::compliance::review::{
+          BetaComplianceReviewOrder,
+          cases::{BetaComplianceReviewCaseOrderBy, CaseListParams},
+      },
+  };
+
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      // cargo add anthropic --features admin
-      use anthropic::{
-          Timestamp,
-          types::beta::compliance::review::{
-              BetaComplianceReviewOrder,
-              cases::{BetaComplianceReviewCaseOrderBy, CaseListParams},
-          },
-      };
-
       let admin_key = std::env::var("ANTHROPIC_ADMIN_KEY")?;
-      let client = anthropic::ClientBuilder::from_env()
-          .api_key(admin_key)
-          .build()?;
+      let client = ClientBuilder::from_env().api_key(admin_key).build()?;
 
       let review = client.beta().compliance().review();
       let params = CaseListParams::new()
@@ -492,9 +490,7 @@ Untuk membaca pesan, kirimkan `item_id`-nya:
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
       let admin_key = std::env::var("ANTHROPIC_ADMIN_KEY")?;
-      let client = anthropic::ClientBuilder::from_env()
-          .api_key(admin_key)
-          .build()?;
+      let client = ClientBuilder::from_env().api_key(admin_key).build()?;
 
       let items = client.beta().compliance().review().items();
       let item = items.retrieve("msg_01XFDUDYJgAACzvnptvVoYEL").await?;
@@ -760,17 +756,18 @@ Kirimkan satu permintaan dalam 7 hari kalender sejak `created_at` Safety Case:
   ```
 
   ```rust Rust
-  #[tokio::main]
-  async fn main() -> anyhow::Result<()> {
-      use anthropic::types::beta::compliance::review::cases::{
+  use anthropic::{
+      ClientBuilder,
+      types::beta::compliance::review::cases::{
           BetaComplianceReviewDetermination, BetaComplianceReviewViolatedPolicyCategory,
           CaseRespondParams,
-      };
+      },
+  };
 
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
       let admin_key = std::env::var("ANTHROPIC_ADMIN_KEY")?;
-      let client = anthropic::ClientBuilder::from_env()
-          .api_key(admin_key)
-          .build()?;
+      let client = ClientBuilder::from_env().api_key(admin_key).build()?;
 
       let review = client.beta().compliance().review();
       let params = CaseRespondParams::builder()

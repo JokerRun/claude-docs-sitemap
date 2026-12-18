@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/apps/sessions/remote/list
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 06d1cbea7b11aa6229e1f415030712e933d2c26c5c20fc50bcc2d66b4a9a064a
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 83b320ff7e670e4024068e75c3633425495fcff524d09e21a8963d3c69a0902a
 ---
 
 ---
@@ -207,6 +207,10 @@ returned, and the error does not say which organization it is.
   - `status: string`
 
     Session lifecycle state. One of `active`, `paused`, `archived`, or `failed` — the lifecycle states the owning product surface exposes — plus `pending`, a brief transient state that resolves before any transcript content exists. The list endpoint includes `pending`; the messages endpoint returns 404 for it. Deleted sessions are not returned on either endpoint. Treat unrecognized values as an unknown state rather than an error.
+
+  - `tags: map[string]`
+
+    The tags set on the session itself, as each tag key's text mapped to its value's text. Empty when the session has no tags, while it is in a project, or when its tags aren't served. It can also be empty for a session stored under a customer-managed key, or if the organization's data is kept for a limited time, so empty doesn't always mean that the session has no tags.
 
   - `updated_at: string`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-connector
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: bc0d7baa4ca95b992a40ecdb029fcf80b1fdebb6d12d3c417ad156abff7f1123
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 77536b8f63444a06e199a2eb03c475693cacf8057c0dc9cfa79940ae4ea5831d
 ---
 
 ---
@@ -337,31 +337,42 @@ Contoh ini mengaktifkan semua alat dari server MCP dengan konfigurasi default:
   ```
 
   ```rust Rust
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{
-              BetaMcpToolset, BetaMessageParam, BetaRequestMcpServerUrlDefinition,
-              MessageCreateParams,
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaMcpToolset, BetaMessageParam, BetaRequestMcpServerUrlDefinition,
+                  MessageCreateParams,
+              },
           },
+          messages::Model,
       },
-      messages::Model,
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let server = BetaRequestMcpServerUrlDefinition::builder()
-      .name("example-mcp")
-      .url("https://example-server.modelcontextprotocol.io/sse")
-      .authorization_token("YOUR_TOKEN")
-      .build();
-  let question = BetaMessageParam::user("What tools do you have available?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1000)
-      .add_mcp_server(server)
-      .add_tool(BetaMcpToolset::new("example-mcp"))
-      .add_beta(AnthropicBeta::McpClient2025_11_20);
-  let response = client.beta().messages().create(params).await?;
-  println!("{response:#?}");
+      let server = BetaRequestMcpServerUrlDefinition::builder()
+          .name("example-mcp")
+          .url("https://example-server.modelcontextprotocol.io/sse")
+          .authorization_token("YOUR_TOKEN")
+          .build();
+      let question = BetaMessageParam::user("What tools do you have available?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1000)
+          .messages([question])
+          .add_mcp_server(server)
+          .add_tool(BetaMcpToolset::new("example-mcp"))
+          .add_beta(AnthropicBeta::McpClient2025_11_20)
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      println!("{response:#?}");
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -419,8 +430,7 @@ MCPToolset berada dalam array `tools` dan mengonfigurasi alat mana dari server M
 | `default_config` | object | Tidak | Konfigurasi default yang diterapkan ke semua alat dalam set ini. Konfigurasi alat individual dalam `configs` akan menimpa default ini. |
 | `configs` | object | Tidak | Penimpaan konfigurasi per alat. Key berupa nama alat; value berupa objek konfigurasi. |
 | `cache_control` | object | Tidak | Konfigurasi breakpoint cache [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) untuk toolset ini. |
-
-Dengan header beta `mcp-client-2026-09-15`, MCPToolset juga menerima `tools`, yaitu salinan daftar alat server yang disematkan (pinned). Lihat [Menyematkan daftar alat server MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#pin-mcp-tool-list).
+| `tools` | array | Tidak | Salinan daftar alat server yang disematkan (pinned). Untuk formatnya dan header beta yang diperlukan, lihat [Menyematkan daftar alat server MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#pin-mcp-tool-list). |
 
 ### Opsi konfigurasi alat
 
@@ -467,7 +477,7 @@ Menghasilkan:
 
 ### Aktifkan semua alat dengan konfigurasi default
 
-Pola paling sederhana: aktifkan semua alat dari sebuah server:
+Toolset ini mengaktifkan semua alat dari sebuah server:
 
 ```json
 {
@@ -558,7 +568,7 @@ API menerapkan aturan validasi berikut:
 
 ## Tipe konten respons
 
-Ketika Claude menggunakan alat MCP, respons menyertakan dua tipe blok konten baru:
+Ketika Claude menggunakan alat MCP, respons menyertakan tipe blok konten berikut:
 
 ### Blok penggunaan alat MCP
 
@@ -614,7 +624,9 @@ Ketika API meminta daftar alat dari server MCP saat menghasilkan respons, respon
 }
 ```
 
-Jika kode Anda membaca `content[0]`, lewati blok-blok ini. Kirimkan kembali pesan asisten tanpa perubahan, termasuk blok `mcp_tool_listing`, dan tetap kirimkan `mcp-client-2026-09-15` pada setiap permintaan yang membawa blok tersebut. Permintaan berikutnya kemudian menggunakan daftar yang tercatat untuk server tersebut alih-alih memintanya lagi.
+Saat Anda membaca respons, periksa `type` setiap blok alih-alih membaca `content[0]`.
+
+Untuk melanjutkan percakapan, kirimkan kembali pesan asisten tanpa perubahan dan tetap kirimkan header beta yang sama. API kemudian menggunakan daftar yang tercatat alih-alih memintanya lagi dari server.
 
 Untuk menyematkan daftar sendiri, salin `tools` dari sebuah blok ke field `tools` pada MCPToolset server tersebut. API kemudian tidak meminta daftar alat dari server, dan alat dalam toolset tersebut persis berupa entri-entri itu, dengan `default_config` dan `configs` diterapkan:
 
@@ -721,7 +733,7 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
 
   ```bash CLI
   # Permintaan pertama: toolset belum disematkan, jadi API meminta daftar
-  # alatnya ke server dan respons diawali dengan blok mcp_tool_listing.
+  # alat dari server dan respons diawali dengan blok mcp_tool_listing.
   ant beta:messages create --beta mcp-client-2026-09-15 <<'YAML'
   model: claude-opus-5-5
   max_tokens: 1024
@@ -1197,9 +1209,9 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
   ```
 
   ```rust Rust
-  #[tokio::main]
-  async fn main() -> anyhow::Result<()> {
-      use anthropic::types::{
+  use anthropic::{
+      Client,
+      types::{
           beta::{
               AnthropicBeta,
               messages::{
@@ -1208,9 +1220,12 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
               },
           },
           messages::Model,
-      };
+      },
+  };
 
-      let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = Client::from_env()?;
 
       let server = BetaRequestMcpServerUrlDefinition::builder()
           .name("example-mcp")
@@ -1218,10 +1233,14 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
           .authorization_token("YOUR_TOKEN")
           .build();
       let question = BetaMessageParam::user("What tools do you have available?");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
           .add_beta(AnthropicBeta::McpClient2026_09_15)
           .add_mcp_server(server)
-          .add_tool(BetaMcpToolset::new("example-mcp"));
+          .add_tool(BetaMcpToolset::new("example-mcp"))
+          .build();
 
       // Permintaan pertama: toolset belum disematkan, jadi API meminta server untuk
       // menyediakan daftar alatnya dan respons diawali dengan blok mcp_tool_listing.
@@ -1301,7 +1320,7 @@ Dengan banyak alat yang tersedia, Claude memilih berdasarkan nama dan deskripsi 
 
 ## Autentikasi
 
-Untuk server MCP yang memerlukan autentikasi OAuth, Anda perlu mendapatkan token akses. Konektor MCP beta mendukung pengiriman parameter `authorization_token` dalam definisi server MCP. Konsumen API diharapkan menangani alur OAuth dan mendapatkan token akses sebelum melakukan panggilan API, serta memperbarui token sesuai kebutuhan.
+Untuk server MCP yang memerlukan autentikasi OAuth, Anda memerlukan token akses. Konektor MCP beta mendukung pengiriman parameter `authorization_token` dalam definisi server MCP. Selesaikan alur OAuth untuk mendapatkan token sebelum Anda memanggil API. Perbarui token sesuai kebutuhan.
 
 ### Mendapatkan token akses untuk pengujian
 
@@ -2142,7 +2161,7 @@ Konektor MCP tidak tercakup dalam pengaturan ZDR. Data yang dipertukarkan dengan
 
 ## Panduan migrasi
 
-Jika Anda menggunakan header beta `mcp-client-2025-04-04` yang sudah deprecated, ikuti panduan ini untuk bermigrasi ke versi baru.
+Jika Anda menggunakan header beta `mcp-client-2025-04-04` yang sudah deprecated, ikuti panduan ini untuk bermigrasi ke `mcp-client-2025-11-20`.
 
 ### Perubahan utama
 

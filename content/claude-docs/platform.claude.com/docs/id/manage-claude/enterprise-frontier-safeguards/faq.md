@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: ad1e5268027137b8bf1ef6e48ac32165d0ac2b531794adff77557502919db74b
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 089b72d3b6e4138f1b0e74ed464c118031a9022aeec7de61b00557008742fe24
 ---
 
 ---
@@ -25,9 +25,11 @@ Untuk menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/do
   </Accordion>
 
   <Accordion title="Bagaimana cara saya mendapatkan akses ke EFS?">
-    1. Jika halaman [Program](https://platform.claude.com/settings/programs) di Claude Console sudah menampilkan **Enterprise Frontier Safeguards**, lanjutkan ke langkah 2. Jika tidak, hubungi tim akun Anthropic Anda untuk meminta akses. Jika Anda tidak memiliki tim akun, lengkapi [formulir permintaan Enterprise Frontier Safeguards](https://claude.com/form/enterprise-frontier-safeguards).
+    1. Jika halaman [Program](https://platform.claude.com/settings/programs) di Claude Console tidak menampilkan **Enterprise Frontier Safeguards**, [ajukan permohonan Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/apply).
     2. Setelah Anthropic mengonfirmasi bahwa organisasi Anda memenuhi syarat, seorang Admin organisasi menerima ketentuan dari halaman [Program](https://platform.claude.com/settings/programs) di Claude Console.
     3. Untuk menyiapkan EFS, ikuti [panduan penyiapan EFS untuk platform Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console).
+
+    Di [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-google-cloud-agent-platform), Anda mendapatkan akses melalui tim akun Anthropic Anda.
 
     Di Amazon Bedrock, Anda mendapatkan akses melalui AWS. Lihat [Enterprise Frontier Safeguards di Amazon Bedrock](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-amazon-bedrock).
   </Accordion>

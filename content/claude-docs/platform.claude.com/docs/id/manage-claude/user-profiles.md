@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 2e28e7526f4797aa5f107afcc28913d6d4b9f1877ff3741a88f0de9281f5f486
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 02994835f08b5dc5b4d5990d4bd302b93e14101fab52feb16d3c4ba2495a2cee
 ---
 
 ---
@@ -31,6 +31,8 @@ Jika Anda menggunakan Claude melalui platform cloud, mulailah dengan [Menggunaka
 * [Cara kerja profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/how-user-profiles-work): jika Anda baru mengenal profil pengguna atau tidak yakin apakah Anda memerlukannya.
 * [Membuat profil pengguna dan mengatribusikan permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests): jika Anda menulis kode yang membuat profil pengguna dan mengirim ID profil pengguna pada setiap permintaan.
 * [Memeriksa pelanggan akhir mana yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility): jika Anda menawarkan “zero data retention” (retensi data nol), atau ZDR, kepada pelanggan akhir Anda dan perlu memeriksa mana yang memenuhi syarat.
+* [Memungkinkan pelanggan akhir mengajukan permohonan zero data retention](https://platform.claude.com/docs/id/manage-claude/user-profiles/end-customer-applications): jika Anthropic memberi tahu Anda bahwa pelanggan akhir Anda mengajukan permohonan ZDR ke Anthropic, sehingga Anda tidak perlu memeriksa mereka sendiri.
 * [Menggunakan profil pengguna di platform cloud](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms): jika Anda menggunakan Claude melalui platform cloud.
 * [Mengelola profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles): jika detail pelanggan akhir berubah atau Anthropic membatasi atau memblokir salah satu profil pengguna Anda.
 * [Kirim tautan ke Verification Portal kepada pelanggan akhir](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal): jika pelanggan akhir ingin menggunakan program Anthropic, seperti Cyber Verification Program, melalui platform Anda.
+* [Menawarkan Enterprise Frontier Safeguards kepada pelanggan Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms): jika Anda menyetujui ketentuan Enterprise Frontier Safeguards (EFS) dan menawarkan EFS kepada pelanggan akhir Anda.

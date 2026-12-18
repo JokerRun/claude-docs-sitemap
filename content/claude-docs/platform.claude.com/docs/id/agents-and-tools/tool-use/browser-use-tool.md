@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 6a6dafd550f0aee7dfa9833af0995b899d4b791fc4c2cb2a0fba406ee61d3295
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 7808a3ac9863c647e96dd80fbf6e6d6a6c1f7dd6f91d87d0c9f568e1e4162672
 ---
 
 ---
@@ -217,11 +217,15 @@ Untuk menggunakan alat penggunaan browser, tambahkan satu entri bertipe `browser
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Open example.com/docs and tell me how to get started.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 2048)
-      .add_tool(BrowserToolset20260801::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(2048)
+      .messages([question])
+      .add_tool(BrowserToolset20260801::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: f62996e1f11f718b69665b21008ce2ee17a6e966db68f6dedd3b6abbfdf01c4e
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: f2425b8a0db3237b6c1e4ddf5c58141d9b8ba33a6e9c2a7f94dc009c07040838
 ---
 
 ---
@@ -141,11 +141,15 @@ Berikut contoh minimal menggunakan alat server, yaitu [alat pencarian web](https
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("What is the latest on the Mars rover?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .add_tool(WebSearchTool20260209::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(WebSearchTool20260209::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{:#?}", response.content);
   ```
@@ -639,40 +643,48 @@ Berikut adalah siklus bolak-balik tersebut secara lengkap untuk alat klien. Perm
   ```
 
   ```rust Rust
-  // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
+  // cargo add anthropic schemars --features anthropic/schemars
   #[derive(JsonSchema)]
   struct GetWeather {
       /// City and state, e.g. San Francisco, CA
       location: String,
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let tool = Tool::for_type::<GetWeather>("get_weather")
-      .description("Get the current weather for a given location.");
-  let question = MessageParam::user("What's the weather in San Francisco?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .add_tool(tool)
-      // Minta paling banyak satu pemanggilan alat di setiap giliran.
-      .tool_choice(ToolChoiceAuto::new().disable_parallel_tool_use(true));
+      let tool = Tool::for_type::<GetWeather>("get_weather")
+          .description("Get the current weather for a given location.");
+      let question = MessageParam::user("What's the weather in San Francisco?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .add_tool(tool)
+          // Minta paling banyak satu pemanggilan alat di setiap giliran.
+          .tool_choice(ToolChoiceAuto::new().disable_parallel_tool_use(true))
+          .build();
 
-  // Claude membalas dengan blok tool_use yang menyebutkan nama alat dan argumennya.
-  let response = client.messages().create(&params).await?;
-  let mut results = Vec::new();
-  for tool_use in response.tool_uses() {
-      println!("Claude called {} with {}", tool_use.name, tool_use.input);
+      // Claude membalas dengan blok tool_use yang menyebutkan nama alat dan argumennya.
+      let response = client.messages().create(&params).await?;
+      let mut results = Vec::new();
+      for tool_use in response.tool_uses() {
+          println!("Claude called {} with {}", tool_use.name, tool_use.input);
 
-      // Jalankan alat, lalu kirim hasilnya kembali dalam blok tool_result.
-      let weather = "15 degrees Celsius, partly cloudy"; // your weather lookup goes here
-      results.push(tool_use.result(weather));
+          // Jalankan alat, lalu kirim hasilnya kembali dalam blok tool_result.
+          let weather = "15 degrees Celsius, partly cloudy"; // your weather lookup goes here
+          results.push(tool_use.result(weather));
+      }
+      let params = params
+          .add_message(response)
+          .add_message(MessageParam::user(results));
+      let followup = client.messages().create(params).await?;
+
+      // Claude menggunakan hasil tersebut untuk menjawab pertanyaan awal.
+      println!("{}", followup.text());
+      Ok(())
   }
-  let params = params
-      .add_message(response)
-      .add_message(MessageParam::user(results));
-  let followup = client.messages().create(params).await?;
-
-  // Claude menggunakan hasil tersebut untuk menjawab pertanyaan awal.
-  println!("{}", followup.text());
   ```
 </CodeGroup>
 

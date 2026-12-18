@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 71a807a9c08cc95fab4618820d9a356f6eff1d1ea4994f5fc4c1d2c9bd71abeb
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: b1285b097b4daaee806928212bf83f83b4b22bbeaeee5ae584c86d25a5d0fdbd
 ---
 
 ---
@@ -136,7 +136,7 @@ Every request must include the [`anthropic-version` header](https://platform.cla
 
       ```rust Rust
       // cargo add anthropic --features admin
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let params = IpAllowlistRetrieveParams::new();
       let allowlist = client
@@ -294,7 +294,7 @@ Every request must include the [`anthropic-version` header](https://platform.cla
       ```
 
       ```rust Rust
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let params = IpAllowlistUpdateParams::builder()
           .ip_ranges(["198.51.100.0/24", "203.0.113.0/24", "2001:db8::/48"])

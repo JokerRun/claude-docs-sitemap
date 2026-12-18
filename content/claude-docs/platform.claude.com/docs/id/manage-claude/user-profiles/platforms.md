@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 74f6554ef11ac3ba05bcc600b04e07a20ebc73c14c5f8b6ecd4748c50820f220
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 45c71c14efae83c84087260fbe67caa33cec610ae9ab1d86616df5801f60c853
 ---
 
 ---
@@ -24,6 +24,8 @@ Di ketiga platform ini, jika Anda juga melayani pelanggan akhir di Claude API, b
 Di Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, kedua [jenis akses](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#decide-who-gets-a-profile) dapat digunakan: `application` atau `passthrough`.
 
 Pilih organisasi dengan cermat sebelum Anda menautkan apa pun ke organisasi tersebut, karena Anda tidak dapat membatalkan sendiri tautan akun atau proyek. Untuk batasan penautan, lihat [Jika Anda perlu memindahkan atau menambahkan tautan](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#if-you-need-to-move-or-add-a-link).
+
+Jika Anda menawarkan zero data retention (ZDR) kepada pelanggan akhir, [rencanakan cara memisahkan lalu lintas](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic) bersama tim akun Anthropic Anda sebelum Anda menautkan apa pun.
 
 ## Jika Anda menggunakan Amazon Bedrock
 

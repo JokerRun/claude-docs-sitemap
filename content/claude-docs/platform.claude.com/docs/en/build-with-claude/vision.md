@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/vision
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 66401b95d4a7378675e7efc5c43f00d2471dbdaa17e40c9228e3aea6dc17b26c
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: b73c6cd3f68420d3256dbaeaf03c351a0f21aafd3b2405f8da621be1a7ad5050
 ---
 
 ---
@@ -337,7 +337,7 @@ On the API, provide images to Claude as `image` content blocks using one of thre
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let image1_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC";
 
@@ -345,7 +345,11 @@ On the API, provide images to Claude as `image` content blocks using one of thre
       ImageBlockParam::from_base64(image1_data, Base64ImageSourceMediaType::Png).into(),
       ContentBlockParam::text("Describe this image."),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let message = client.messages().create(params).await?;
   println!("{message:#?}");
   ```
@@ -584,14 +588,18 @@ On the API, provide images to Claude as `image` content blocks using one of thre
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let image_url = "https://platform.claude.com/docs/images/vision-example.jpg";
   let question = MessageParam::user([
       ImageBlockParam::from_url(image_url).into(),
       ContentBlockParam::text("Describe this image."),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let message = client.messages().create(params).await?;
   println!("{message:#?}");
   ```
@@ -935,28 +943,36 @@ To follow the examples with the image that they use, first download the [sample 
 
   ```rust Rust
   use anthropic::{
-      Upload,
+      Client, Upload,
       types::messages::{
           ContentBlockParam, ImageBlockParam, MessageCreateParams, MessageParam, Model,
       },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  // Upload the image file
-  let upload = Upload::from_path("vision-example.jpg")
-      .await?
-      .content_type("image/jpeg");
-  let file = client.files().upload(upload).await?;
+      // Upload the image file
+      let upload = Upload::from_path("vision-example.jpg")
+          .await?
+          .content_type("image/jpeg");
+      let file = client.files().upload(upload).await?;
 
-  // Use the uploaded file in a message
-  let question = MessageParam::user([
-      ImageBlockParam::from_file_id(&file.id).into(),
-      ContentBlockParam::text("Describe this image."),
-  ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-  let message = client.messages().create(params).await?;
-  println!("{:#?}", message.content);
+      // Use the uploaded file in a message
+      let question = MessageParam::user([
+          ImageBlockParam::from_file_id(&file.id).into(),
+          ContentBlockParam::text("Describe this image."),
+      ]);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      let message = client.messages().create(params).await?;
+      println!("{:#?}", message.content);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1329,7 +1345,7 @@ You can include multiple images in a single request, and Claude analyzes them jo
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let image1_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC";
   let image2_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNgYPgPAAEDAQAIicLsAAAAAElFTkSuQmCC";
@@ -1341,7 +1357,11 @@ You can include multiple images in a single request, and Claude analyzes them jo
       ImageBlockParam::from_base64(image2_data, Base64ImageSourceMediaType::Png).into(),
       ContentBlockParam::text("How are these images different?"),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let message = client.messages().create(params).await?;
   println!("{message:#?}");
   ```

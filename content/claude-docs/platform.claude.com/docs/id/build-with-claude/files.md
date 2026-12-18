@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/files
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 0f8637f96b4d271d307bde47567a40a6230f3aeaafd19a25e3a6ca6cc97bf7b3
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: e9e294326c763684f1a8c5bc2e807bf142842f8e00856dd1c633f19655aea033
 ---
 
 ---
@@ -430,7 +430,11 @@ Setelah diunggah, referensikan file dengan meneruskan `id` dari respons unggahan
       ContentBlockParam::text("Please summarize this document for me."),
       DocumentBlockParam::from_file_id(&file_id).into(),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -757,20 +761,31 @@ Contoh berikut membaca file teks dan mengirim kontennya sebagai teks biasa:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      // ...
+      let client = Client::from_env()?;
 
-  // Baca file teks
-  let text_content = tokio::fs::read_to_string("document.txt").await?;
+      // Baca file teks
+      let text_content = tokio::fs::read_to_string("document.txt").await?;
 
-  let question = MessageParam::user(indoc::formatdoc! {"
-      Here's the document content:
+      let question = MessageParam::user(format!(
+          "\
+  Here's the document content:
 
-      {text_content}
+  {text_content}
 
-      Please summarize this document."});
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-  let response = client.messages().create(params).await?;
-  println!("{}", response.text());
+  Please summarize this document."
+      ));
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      let response = client.messages().create(params).await?;
+      println!("{}", response.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -851,7 +866,7 @@ Ambil daftar file yang telah Anda unggah. Endpoint ini menggunakan “pagination
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let files = client.files().list(FileListParams::new()).await?;
   println!("{files:#?}");

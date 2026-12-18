@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 3b593575d5c0be1e9cb9420fe9a2308897db6dfd1e2a0ad790f38cc05a08fe98
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 8165630335381ade048b0c4e14aa6027a846172a64a6607c1b2b97c941ade6f2
 ---
 
 ---
@@ -645,6 +645,7 @@ Untuk memeriksa model mana yang mendukung suatu fitur, lihat bagian **Ketersedia
 * [Effort](https://platform.claude.com/docs/id/build-with-claude/effort)
   * [Effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) (Beta)
 * [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (Beta)
+  * [Enterprise Frontier Safeguards untuk lalu lintas pelanggan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms) (Beta)
   * [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api) (Beta)
 * [Mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode)
 * [Files API](https://platform.claude.com/docs/id/build-with-claude/files)

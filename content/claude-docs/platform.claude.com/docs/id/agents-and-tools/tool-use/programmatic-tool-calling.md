@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/programmatic-tool-calling
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 379ae9e48193d4bd6d45fbf7a42d5fb138808dc4a57101dd3efa1c5420f94440
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 51e39808423496a31463239d7e979a96a3e588ef61734563b7fab5c94e049a42
 ---
 
 ---
@@ -378,21 +378,29 @@ Berikut adalah contoh di mana Claude secara programatik melakukan kueri ke datab
       sql: String,
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let description =
-      "Execute a SQL query against the sales database. Returns a list of rows as JSON objects.";
-  let query_database = Tool::for_type::<QueryDatabase>("query_database")
-      .description(description)
-      .allowed_callers([AllowedCaller::CodeExecution20260120]);
+      let description =
+          "Execute a SQL query against the sales database. Returns a list of rows as JSON objects.";
+      let query_database = Tool::for_type::<QueryDatabase>("query_database")
+          .description(description)
+          .allowed_callers([AllowedCaller::CodeExecution20260120]);
 
-  let prompt = "Query sales data for the West, East, and Central regions, then tell me which \
-      region had the highest revenue";
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [MessageParam::user(prompt)], 4096)
-      .add_tool(CodeExecutionTool20260120::new())
-      .add_tool(query_database);
-  let response = client.messages().create(params).await?;
-  println!("{response:#?}");
+      let prompt = "Query sales data for the West, East, and Central regions, then tell me which \
+          region had the highest revenue";
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages([MessageParam::user(prompt)])
+          .add_tool(CodeExecutionTool20260120::new())
+          .add_tool(query_database)
+          .build();
+      let response = client.messages().create(params).await?;
+      println!("{response:#?}");
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1186,49 +1194,57 @@ Kirim riwayat percakapan lengkap ditambah hasil alat Anda. Tiga detail penting p
       sql: String,
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let description =
-      "Execute a SQL query against the sales database. Returns a list of rows as JSON objects.";
-  let query_database = Tool::for_type::<QueryDatabase>("query_database")
-      .description(description)
-      .allowed_callers([AllowedCaller::CodeExecution20260120]);
+      let description =
+          "Execute a SQL query against the sales database. Returns a list of rows as JSON objects.";
+      let query_database = Tool::for_type::<QueryDatabase>("query_database")
+          .description(description)
+          .allowed_callers([AllowedCaller::CodeExecution20260120]);
 
-  let prompt = "Query customer purchase history from the last quarter and identify our top 5 \
-      customers by revenue";
-  let code = ContentBlockParam::server_tool_use(
-      "srvtoolu_abc123",
-      json!({ "code": "..." }),
-      ServerToolUseBlockParamName::CodeExecution,
-  );
-  let caller = ToolUseBlockParamCaller::code_execution_20260120("srvtoolu_abc123");
-  let call = ToolUseBlockParam::builder()
-      .id("toolu_def456")
-      .name("query_database")
-      .input(json!({ "sql": "<sql>" }))
-      .caller(caller)
-      .build();
-  let rows = concat!(
-      r#"[{"customer_id": "C1", "revenue": 45000}, "#,
-      r#"{"customer_id": "C2", "revenue": 38000}, ...]"#
-  );
-  let messages = [
-      MessageParam::user(prompt),
-      MessageParam::assistant([
-          ContentBlockParam::text("I'll query the purchase history and analyze the results."),
-          code,
-          call.into(),
-      ]),
-      MessageParam::user([ContentBlockParam::tool_result("toolu_def456", rows)]),
-  ];
+      let prompt = "Query customer purchase history from the last quarter and identify our top 5 \
+          customers by revenue";
+      let code = ContentBlockParam::server_tool_use(
+          "srvtoolu_abc123",
+          json!({ "code": "..." }),
+          ServerToolUseBlockParamName::CodeExecution,
+      );
+      let caller = ToolUseBlockParamCaller::code_execution_20260120("srvtoolu_abc123");
+      let call = ToolUseBlockParam::builder()
+          .id("toolu_def456")
+          .name("query_database")
+          .input(json!({ "sql": "<sql>" }))
+          .caller(caller)
+          .build();
+      let rows = concat!(
+          r#"[{"customer_id": "C1", "revenue": 45000}, "#,
+          r#"{"customer_id": "C2", "revenue": 38000}, ...]"#
+      );
+      let messages = [
+          MessageParam::user(prompt),
+          MessageParam::assistant([
+              ContentBlockParam::text("I'll query the purchase history and analyze the results."),
+              code,
+              call.into(),
+          ]),
+          MessageParam::user([ContentBlockParam::tool_result("toolu_def456", rows)]),
+      ];
 
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 4096)
-      .container("container_xyz789") // Reuse the container
-      // Array tools yang sama dengan permintaan asli
-      .add_tool(CodeExecutionTool20260120::new())
-      .add_tool(query_database);
-  let response = client.messages().create(params).await?;
-  println!("{response:#?}");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages(messages)
+          .container("container_xyz789") // Reuse the container
+          // Array tools yang sama dengan permintaan asli
+          .add_tool(CodeExecutionTool20260120::new())
+          .add_tool(query_database)
+          .build();
+      let response = client.messages().create(params).await?;
+      println!("{response:#?}");
+      Ok(())
+  }
   ```
 </CodeGroup>
 

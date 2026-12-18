@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: b394feada480fb5913f725a228e241f63b2f650da4a1c1fa94d039b4e0ad3906
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: ce5488f6ab2b744ad7478295f3bbf64666d6e33c51ab6e7b87f18b3e13b19f41
 ---
 
 ---
@@ -225,7 +225,7 @@ The following example marks the account as suspended and deletes a `trial_cohort
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let details = UserProfileExternalUserDetailsParams::new()
       .account_status(UserProfileExternalUserAccountStatus::Suspended);
@@ -336,7 +336,7 @@ The following example deletes a user profile:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let deleted = client.user_profiles().delete(profile_id).await?;
 

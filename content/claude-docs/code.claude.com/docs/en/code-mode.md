@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-mode
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: d6090828a464829af40c22e4e3b39934cbe65f6efe105ed677d730926cc89c5d
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 7c3ca68454f38a31a9d6902a4b965cf43476d558c9a4e07ff8ea5ff8ee20f212
 ---
 
 ---
@@ -380,6 +380,7 @@ If you check code output in a [`UserPromptSubmit` hook](https://code.claude.com/
 | `couldn't read your organization's settings or policy` | Start again. If your Enterprise Admin Console sign-in ended, run `claude auth login` and select your organization. If the reason stays and your network blocks `api.anthropic.com`, ask your administrator to allow that host. If you use a cloud provider and not that sign-in, you can instead unset `ANTHROPIC_API_KEY` and run `claude auth logout`, which also removes saved MCP server logins and plugin secrets |
 | `couldn't save your answer` | Make `~/.claude.json` writable |
 | `your organization's settings don't allow it` | Ask your administrator about the [managed setting](#block-code-mode-for-your-organization) |
+| `it isn't offered yet to organizations under HIPAA` | [Turn off Code Mode](#turn-off-code-mode) to stop seeing the line |
 
 If you see no line about Code Mode, run `claude --version`. If your version is older than v2.1.323, update. Then check that `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE` is `1` in your shell or user settings, and remove any `0` from those and from any `--settings` file.
 

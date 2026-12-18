@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 33cb5142969fd7e66040baf49f3e2e69866da5d7848e7e70e29f0c8553135e06
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 80e504017e4eac8621589e577f3b80c38e27946c75030e51e71009acd7a68daa
 ---
 
 ---
@@ -839,7 +839,7 @@ Contoh berikut mendemonstrasikan pembatalan tersebut dengan skrip multi-giliran 
     ```rust Rust
     #[tokio::main]
     async fn main() -> anyhow::Result<()> {
-        let client = anthropic::Client::from_env()?;
+        let client = Client::from_env()?;
 
         // Ambil konten artikel
         let book_url = "https://www.gutenberg.org/cache/epub/1342/pg1342.txt";
@@ -860,17 +860,21 @@ Contoh berikut mendemonstrasikan pembatalan tersebut dengan skrip multi-giliran 
 
         // Permintaan pertama: buat cache
         println!("First request - establishing cache");
-        let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
-            .thinking(ThinkingConfigAdaptive::new());
+        let params = MessageCreateParams::builder()
+            .model(Model::ClaudeOpus5_5)
+            .max_tokens(16_000)
+            .messages([question])
+            .thinking(ThinkingConfigAdaptive::new())
+            .build();
         let response1 = client.messages().create(&params).await?;
-        println!("First response usage: {:?}", response1.usage);
+        println!("First response usage: {:#?}", response1.usage);
 
         // Permintaan kedua: konfigurasi sama (diharapkan cache hit)
         println!("\nSecond request - same configuration (cache hit expected)");
         let question = MessageParam::user("Analyze the characters in this passage.");
         let params = params.add_message(response1).add_message(question);
         let response2 = client.messages().create(&params).await?;
-        println!("Second response usage: {:?}", response2.usage);
+        println!("Second response usage: {:#?}", response2.usage);
 
         // Permintaan ketiga: tingkat effort berbeda (diharapkan cache miss)
         println!("\nThird request - different effort level (cache miss expected)");
@@ -880,7 +884,7 @@ Contoh berikut mendemonstrasikan pembatalan tersebut dengan skrip multi-giliran 
             .add_message(question)
             .output_config(OutputConfig::new().effort(EffortLevel::Low));
         let response3 = client.messages().create(params).await?;
-        println!("Third response usage: {:?}", response3.usage);
+        println!("Third response usage: {:#?}", response3.usage);
         Ok(())
     }
     ```

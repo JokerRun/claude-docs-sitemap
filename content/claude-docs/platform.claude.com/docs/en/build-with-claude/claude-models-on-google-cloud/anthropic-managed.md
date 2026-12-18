@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 035beaf0a7c7600dd3c47b179c62859f0f78ed8675e738fe58f207762a84ed22
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 07c6ec50b6a5a35dfdce08731df643a0dcd42409305eeb666c937ac9353ef4a3
 ---
 
 ---
@@ -645,6 +645,7 @@ The [Messages API](https://platform.claude.com/docs/en/api/messages/create), the
 * [Effort](https://platform.claude.com/docs/en/build-with-claude/effort)
   * [Per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) (Beta)
 * [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) (Beta)
+  * [Enterprise Frontier Safeguards for customer traffic](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms) (Beta)
   * [Safety Cases API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api) (Beta)
 * [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
 * [Files API](https://platform.claude.com/docs/en/build-with-claude/files)

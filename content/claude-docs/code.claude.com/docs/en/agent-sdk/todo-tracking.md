@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/agent-sdk/todo-tracking
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 1da9298de59b0a622e3f409d73e04a0bf911d8a644a8644bfa5db1e2b4c6031d
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 13a4679d1d9c8165757bbfceeda4d3c3830facd1e0d0aca82e7c77848d6955a3
 ---
 
 ---
@@ -228,7 +228,7 @@ class TaskTracker {
     if (block.is_error) return;
     // The result's user message carries the tool's structured output as
     // tool_use_result; for TaskCreate that's TaskCreateOutput,
-    // { task: { id, subject } }.
+    // { task: { id, subject, description? } }.
     const out = result as { task?: { id: string } };
     if (!out?.task?.id) return;
     this.tasks.set(out.task.id, { ...create, status: "pending" });
@@ -342,7 +342,8 @@ class TaskTracker:
         if create is None or block.is_error:
             return
         # The result's user message carries the tool's structured output as
-        # tool_use_result; for TaskCreate that's {"task": {"id": ..., "subject": ...}}.
+        # tool_use_result; for TaskCreate that's
+        # {"task": {"id": ..., "subject": ..., "description": ...}}.
         task = (tool_use_result or {}).get("task") or {}
         if not task.get("id"):
             return

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/headless
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 0953a3b8b6ce13fd5ef37f3de3dbb05e194345fbf73494bf83cb041ee438ba40
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 236b46db732d55f6c3d4757f630a6a93f708a3088cadbe50c83c9d5c8e9449d5
 ---
 
 ---
@@ -196,6 +196,8 @@ This example returns a project summary as JSON with session metadata, with the t
 ```bash theme={null}
 claude -p "Summarize this project" --output-format json
 ```
+
+To avoid treating an error as Claude's answer, check the `is_error` field before you use the `result` field. If an [API error](https://code.claude.com/docs/en/agent-sdk/agent-loop.md#handle-the-result) such as a failed sign-in or a rate limit ends the run, `is_error` is `true`. The `subtype` field is still `"success"`.
 
 To get output conforming to a specific schema, use `--output-format json` with `--json-schema` and a [JSON Schema](https://json-schema.org/) definition. The response includes metadata about the request (session ID, usage, etc.) with the structured output in the `structured_output` field.
 

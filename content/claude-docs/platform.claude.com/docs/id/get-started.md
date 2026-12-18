@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/get-started
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 0fb537ece2ca73715f6d50fdab5892c00ece9ce1e2a38f9be94e08980077035b
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: ae61a0d803ae43ef5fed3f1d6c138952cbc3f3a263e98062ddfe7e5506f88d3b
 ---
 
 ---
@@ -747,11 +747,11 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
             let question = MessageParam::user(
                 "What should I search for to find the latest developments in renewable energy?",
             );
-            let params = MessageCreateParams::new(
-                Model::ClaudeOpus5_5,
-                [question],
-                1000, // max_tokens
-            );
+            let params = MessageCreateParams::builder()
+                .model(Model::ClaudeOpus5_5)
+                .max_tokens(1000)
+                .messages([question])
+                .build();
             let message = client.messages().create(params).await?;
 
             println!("{}", message.text());

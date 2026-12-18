@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: fc71c0152936785c2e8e369d9124821381f32b43b88e82e6553652982a140510
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: f5604ae64422062a3c8830772c45effbce590b637f88b673b64b4b3abf95ccf1
 ---
 
 ---
@@ -116,7 +116,7 @@ Use the Claude API model IDs that you want from [Models overview](https://platfo
 
 With Claude Models on Google Cloud (Anthropic managed), the features you can't use include:
 
-* [Fast mode](https://code.claude.com/docs/en/fast-mode.md): you can't turn it on with `/fast` or the `fastMode` setting
+* [Fast mode](https://code.claude.com/docs/en/fast-mode.md#use-fast-mode-on-claude-models-on-google-cloud-anthropic-managed) in the Code tab of [Claude Desktop](https://code.claude.com/docs/en/desktop.md)
 * [Remote Control](https://code.claude.com/docs/en/remote-control.md) and [cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md)
 * [MCP connectors from claude.ai](https://code.claude.com/docs/en/mcp.md#use-mcp-servers-from-claude-ai)
 * [Channels](https://code.claude.com/docs/en/channels.md)

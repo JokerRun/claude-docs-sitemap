@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/web-quickstart
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 70e3d2cb39327e703f57809a5f69224b274b40f69331ebbd490c78d8963e777b
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 9b275de65a7c51e61551d8d0c90c4ba632c41b8fdf94552b3c1e5104bc3a8b23
 ---
 
 ---
@@ -270,7 +270,7 @@ The [setup script](https://code.claude.com/docs/en/cloud-environments.md#setup-s
 
 Common causes:
 
-* A package install failed because the registry isn't in your [network access level](https://code.claude.com/docs/en/cloud-environments.md#access-levels). **Limited** with **Allow package managers** checked covers most package managers; **None** blocks them all.
+* A package install failed because the registry isn't in your [network access level](https://code.claude.com/docs/en/cloud-environments.md#access-levels). **Limited** with **Allow package managers** checked covers most package managers; **None** blocks their public registries.
 * The script references a file or path that doesn't exist in a fresh clone.
 * A command that works locally needs a different invocation on Ubuntu.
 

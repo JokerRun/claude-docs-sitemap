@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: b8b1ba133f402cc40513659644c8b34731a1ee14e4f17eac0b242a83616e31f4
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: bd189208317c385116f6dad606a2ead90361b823b00783b47f56314864c2473e
 ---
 
 ---
@@ -564,19 +564,27 @@ The following examples show how to generate text from Claude on Bedrock:
         types::messages::{MessageCreateParams, MessageParam},
     };
 
-    // Uses the default AWS credential providers, such as ~/.aws/credentials or the
-    // AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY environment variables.
-    let client = bedrock::ClientBuilder::from_env()
-        .region("us-west-2")
-        // Required for models numbered 4.6 or lower
-        .default_header("anthropic-version", "bedrock-2023-05-31")
-        .build()?;
+    #[tokio::main]
+    async fn main() -> anthropic::Result<()> {
+        // Uses the default AWS credential providers, such as ~/.aws/credentials or the
+        // AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY environment variables.
+        let client = bedrock::ClientBuilder::from_env()
+            .region("us-west-2")
+            // Required for models numbered 4.6 or lower
+            .default_header("anthropic-version", "bedrock-2023-05-31")
+            .build()?;
 
-    let model = "global.anthropic.claude-opus-4-6-v1";
-    let question = MessageParam::user("Hello, world");
-    let params = MessageCreateParams::new(model, [question], 256);
-    let message = client.messages().create(params).await?;
-    println!("{}", message.text());
+        let model = "global.anthropic.claude-opus-4-6-v1";
+        let question = MessageParam::user("Hello, world");
+        let params = MessageCreateParams::builder()
+            .model(model)
+            .max_tokens(256)
+            .messages([question])
+            .build();
+        let message = client.messages().create(params).await?;
+        println!("{}", message.text());
+        Ok(())
+    }
     ```
   </Tab>
 
@@ -800,18 +808,26 @@ To provide a token programmatically:
         types::messages::{MessageCreateParams, MessageParam},
     };
 
-    let client = bedrock::ClientBuilder::from_env()
-        .auth(bedrock::Auth::ApiKey("your-bearer-token".into()))
-        .region("us-west-2")
-        // Required for models numbered 4.6 or lower
-        .default_header("anthropic-version", "bedrock-2023-05-31")
-        .build()?;
+    #[tokio::main]
+    async fn main() -> anthropic::Result<()> {
+        let client = bedrock::ClientBuilder::from_env()
+            .auth(bedrock::Auth::ApiKey("your-bearer-token".into()))
+            .region("us-west-2")
+            // Required for models numbered 4.6 or lower
+            .default_header("anthropic-version", "bedrock-2023-05-31")
+            .build()?;
 
-    let model = "us.anthropic.claude-opus-4-6-v1";
-    let question = MessageParam::user("Hello!");
-    let params = MessageCreateParams::new(model, [question], 1024);
-    let message = client.messages().create(params).await?;
-    println!("{}", message.text());
+        let model = "us.anthropic.claude-opus-4-6-v1";
+        let question = MessageParam::user("Hello!");
+        let params = MessageCreateParams::builder()
+            .model(model)
+            .max_tokens(1024)
+            .messages([question])
+            .build();
+        let message = client.messages().create(params).await?;
+        println!("{}", message.text());
+        Ok(())
+    }
     ```
   </Tab>
 </Tabs>
@@ -1063,16 +1079,24 @@ To use global endpoints, add the `global.` prefix to the base model ID:
         types::messages::{MessageCreateParams, MessageParam},
     };
 
-    let client = bedrock::ClientBuilder::from_env()
-        .region("us-west-2")
-        // Required for models numbered 4.6 or lower
-        .default_header("anthropic-version", "bedrock-2023-05-31")
-        .build()?;
+    #[tokio::main]
+    async fn main() -> anthropic::Result<()> {
+        let client = bedrock::ClientBuilder::from_env()
+            .region("us-west-2")
+            // Required for models numbered 4.6 or lower
+            .default_header("anthropic-version", "bedrock-2023-05-31")
+            .build()?;
 
-    let model = "global.anthropic.claude-opus-4-6-v1";
-    let question = MessageParam::user("Hello, world");
-    let params = MessageCreateParams::new(model, [question], 256);
-    let message = client.messages().create(params).await?;
+        let model = "global.anthropic.claude-opus-4-6-v1";
+        let question = MessageParam::user("Hello, world");
+        let params = MessageCreateParams::builder()
+            .model(model)
+            .max_tokens(256)
+            .messages([question])
+            .build();
+        let message = client.messages().create(params).await?;
+        Ok(())
+    }
     ```
   </Tab>
 </Tabs>
@@ -1242,17 +1266,25 @@ To use regional endpoints, replace the `global.` prefix with a regional prefix s
         types::messages::{MessageCreateParams, MessageParam},
     };
 
-    let client = bedrock::ClientBuilder::from_env()
-        .region("us-west-2")
-        // Required for models numbered 4.6 or lower
-        .default_header("anthropic-version", "bedrock-2023-05-31")
-        .build()?;
+    #[tokio::main]
+    async fn main() -> anthropic::Result<()> {
+        let client = bedrock::ClientBuilder::from_env()
+            .region("us-west-2")
+            // Required for models numbered 4.6 or lower
+            .default_header("anthropic-version", "bedrock-2023-05-31")
+            .build()?;
 
-    // Using US regional endpoint (CRIS)
-    let model = "us.anthropic.claude-opus-4-6-v1"; // Regional prefix
-    let question = MessageParam::user("Hello, world");
-    let params = MessageCreateParams::new(model, [question], 256);
-    let message = client.messages().create(params).await?;
+        // Using US regional endpoint (CRIS)
+        let model = "us.anthropic.claude-opus-4-6-v1"; // Regional prefix
+        let question = MessageParam::user("Hello, world");
+        let params = MessageCreateParams::builder()
+            .model(model)
+            .max_tokens(256)
+            .messages([question])
+            .build();
+        let message = client.messages().create(params).await?;
+        Ok(())
+    }
     ```
   </Tab>
 </Tabs>

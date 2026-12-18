@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/link-and-bill-a-customer
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: f2ea64019bfca2f223cc81cdc786a3a97bef767adc784e3802de075c132b9afc
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: a4979cad40dfb44f72025bafb8ddfd172b78e3d0da91105e1d4490915f4d12ab
 ---
 
 ---
@@ -205,15 +205,24 @@ Jika Anthropic telah [membatasi organisasi Anda untuk hanya menagih pelanggan](h
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  use anthropic::{
+      Client,
+      types::user_profiles::{UserProfileCreateParams, UserProfileExternalUserDetailsParams},
+  };
 
-  let details = UserProfileExternalUserDetailsParams::new().reference_id("cust_2abc3def");
-  let params = UserProfileCreateParams::new()
-      .name("Example Customer Inc.")
-      .external_user_details(details);
-  let profile = client.user_profiles().create(params).await?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  println!("{}", profile.id);
+      let details = UserProfileExternalUserDetailsParams::new().reference_id("cust_2abc3def");
+      let params = UserProfileCreateParams::new()
+          .name("Example Customer Inc.")
+          .external_user_details(details);
+      let profile = client.user_profiles().create(params).await?;
+
+      println!("{}", profile.id);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -633,7 +642,7 @@ Tidak ada SDK yang mencakup `auth.claude.com`, jadi contoh untuk langkah-langkah
   // cargo add reqwest --features json
   use std::{env, time::Duration};
 
-  use anyhow::{Context, Result, bail};
+  use anyhow::{Context, Result, ensure};
   use base64::prelude::*;
   use reqwest::Url;
   use serde_json::{Value, json};
@@ -677,9 +686,11 @@ Tidak ada SDK yang mencakup `auth.claude.com`, jadi contoh untuk langkah-langkah
           .send()
           .await?;
       let status = response.status();
-      if !status.is_success() {
-          bail!("Request failed: {status} {}", response.text().await?);
-      }
+      ensure!(
+          status.is_success(),
+          "Request failed: {status} {}",
+          response.text().await?
+      );
 
       let body: Value = response.json().await?;
       let request_uri = body["request_uri"].as_str().context("no request_uri")?;
@@ -1053,7 +1064,7 @@ Contoh-contoh ini mengirim penukaran kode ke `auth.claude.com` melalui HTTP:
   // cargo add reqwest --features json
   use std::{collections::HashMap, env, time::Duration};
 
-  use anyhow::{Context, Result, bail};
+  use anyhow::{Context, Result, bail, ensure};
   use serde_json::{Value, json};
   use subtle::ConstantTimeEq;
   use tokio::fs;
@@ -1064,12 +1075,14 @@ Contoh-contoh ini mengirim penukaran kode ke `auth.claude.com` melalui HTTP:
       code_verifier: &str,
   ) -> Result<Value> {
       let param = |name| params.get(name).with_context(|| format!("no {name}"));
-      if param("state")?.as_bytes().ct_ne(state.as_bytes()).into() {
-          bail!("state does not match");
-      }
-      if param("iss")? != "https://identity.anthropic.com/users" {
-          bail!("iss does not match");
-      }
+      ensure!(
+          bool::from(param("state")?.as_bytes().ct_eq(state.as_bytes())),
+          "state does not match"
+      );
+      ensure!(
+          param("iss")? == "https://identity.anthropic.com/users",
+          "iss does not match"
+      );
       if let Some(error) = params.get("error") {
           bail!("{error}");
       }
@@ -1095,9 +1108,11 @@ Contoh-contoh ini mengirim penukaran kode ke `auth.claude.com` melalui HTTP:
           .send()
           .await?;
       let status = response.status();
-      if !status.is_success() {
-          bail!("Exchange failed: {status} {}", response.text().await?);
-      }
+      ensure!(
+          status.is_success(),
+          "Exchange failed: {status} {}",
+          response.text().await?
+      );
       Ok(response.json().await?) // connection_id and the tokens
   }
   ```
@@ -1320,23 +1335,34 @@ Periksa ID profil setiap permintaan. Pelanggan uji Anda membayar uang sungguhan 
   ```
 
   ```rust Rust
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{BetaBillTo, BetaBillingPolicy, BetaMessageParam, MessageCreateParams},
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{BetaBillTo, BetaBillingPolicy, BetaMessageParam, MessageCreateParams},
+          },
+          messages::Model,
       },
-      messages::Model,
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let question = BetaMessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .add_beta(AnthropicBeta::UserProfilesBilling2026_10_01)
-      .user_profile_id("uprof_01HV9Z")
-      .billing_policy(BetaBillingPolicy::new().bill_to(BetaBillTo::UserProfile));
-  let message = client.beta().messages().create(params).await?;
-  println!("{}", message.text());
+      let question = BetaMessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .add_beta(AnthropicBeta::UserProfilesBilling2026_10_01)
+          .user_profile_id("uprof_01HV9Z")
+          .billing_policy(BetaBillingPolicy::new().bill_to(BetaBillTo::UserProfile))
+          .build();
+      let message = client.beta().messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1512,15 +1538,26 @@ Tanpa `billing_policy`, beta header bersifat opsional:
   ```
 
   ```rust Rust
-  use anthropic::types::messages::{MessageCreateParams, MessageParam, Model};
+  use anthropic::{
+      Client,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .user_profile_id("uprof_01HV9Z");
-  let message = client.messages().create(params).await?;
-  println!("{}", message.text());
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .user_profile_id("uprof_01HV9Z")
+          .build();
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1708,23 +1745,34 @@ Dengan `bill_to` diatur ke `"self"`, permintaan memerlukan beta header:
   ```
 
   ```rust Rust
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{BetaBillTo, BetaBillingPolicy, BetaMessageParam, MessageCreateParams},
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{BetaBillTo, BetaBillingPolicy, BetaMessageParam, MessageCreateParams},
+          },
+          messages::Model,
       },
-      messages::Model,
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let question = BetaMessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .add_beta(AnthropicBeta::UserProfilesBilling2026_10_01)
-      .user_profile_id("uprof_01HV9Z")
-      .billing_policy(BetaBillingPolicy::new().bill_to(BetaBillTo::Self_));
-  let message = client.beta().messages().create(params).await?;
-  println!("{}", message.text());
+      let question = BetaMessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .add_beta(AnthropicBeta::UserProfilesBilling2026_10_01)
+          .user_profile_id("uprof_01HV9Z")
+          .billing_policy(BetaBillingPolicy::new().bill_to(BetaBillTo::Self_))
+          .build();
+      let message = client.beta().messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

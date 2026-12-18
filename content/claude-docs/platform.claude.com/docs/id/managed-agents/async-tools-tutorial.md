@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/async-tools-tutorial
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 93949a901ce6eb3a4a061d0714c9a513eaf198a395f4dfec8c16d29910b7f766
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: d28c18e8be1361bde27be18c6fca76f687d534962e37bd521843a3550f645729
 ---
 
 ---
@@ -299,33 +299,40 @@ Buat agen dengan satu [alat kustom](https://platform.claude.com/docs/id/managed-
   ```
 
   ```rust Rust
-  use anthropic::types::beta::agents::{
-      AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
-      BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
+  use anthropic::{
+      Client,
+      types::beta::agents::{
+          AgentCreateParams, BetaManagedAgentsCustomToolInputSchema,
+          BetaManagedAgentsCustomToolParams, BetaManagedAgentsModel,
+      },
   };
   use serde_json::json;
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
-      "type": "object",
-      "properties": {
-          "branch": { "type": "string", "description": "Branch name" },
-      },
-      "required": ["branch"],
-  }))?;
-  let deploy = BetaManagedAgentsCustomToolParams::builder()
-      .name("deploy")
-      .description("Deploy a Git branch to staging")
-      .input_schema(schema)
-      .build();
-  let params = AgentCreateParams::builder()
-      .name("Release Agent")
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
-      .add_tool(deploy)
-      .build();
-  let agent = client.beta().agents().create(params).await?;
-  println!("{}", agent.id);
+      let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
+          "type": "object",
+          "properties": {
+              "branch": { "type": "string", "description": "Branch name" },
+          },
+          "required": ["branch"],
+      }))?;
+      let deploy = BetaManagedAgentsCustomToolParams::builder()
+          .name("deploy")
+          .description("Deploy a Git branch to staging")
+          .input_schema(schema)
+          .build();
+      let params = AgentCreateParams::builder()
+          .name("Release Agent")
+          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .add_tool(deploy)
+          .build();
+      let agent = client.beta().agents().create(params).await?;
+      println!("{}", agent.id);
+      Ok(())
+  }
   ```
 </CodeGroup>
 

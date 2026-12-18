@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/agent-skills/quickstart
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 0e19e7e8896c704efe190a401be789ab3c3301bdccc9d32273b3d82a843b0f3c
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: ef97ec88bf093718bffd465e9b5e341e317ef8c3266441e49bc434fad23372fb
 ---
 
 ---
@@ -525,16 +525,21 @@ Gunakan Skill PowerPoint untuk membuat presentasi tentang energi terbarukan. Ten
   let container =
       ContainerParams::new().add_skill(SkillParams::anthropic("pptx").version("latest"));
   let question = MessageParam::user("Create a presentation about renewable energy with 5 slides");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(16000)
+      .messages([question])
       .container(container)
-      .add_tool(CodeExecutionTool20260521::new());
+      .add_tool(CodeExecutionTool20260521::new())
+      .build();
   let response = client.messages().create(params).await?;
 
-  println!(
-      "stop_reason={:?}, blocks={}",
-      response.stop_reason,
-      response.content.len()
-  );
+  if let Some(stop_reason) = &response.stop_reason {
+      println!(
+          "stop_reason={stop_reason}, blocks={}",
+          response.content.len()
+      );
+  }
   ```
 </CodeGroup>
 
@@ -818,15 +823,15 @@ Presentasi dibuat di dalam container eksekusi kode dan disimpan sebagai file. `r
   // Ekstrak ID file. Alat eksekusi kode menjalankan kode Skill melalui
   // sub-alat Bash-nya, dan file yang dihasilkan muncul sebagai item bash_code_execution_output
   // di dalam blok bash_code_execution_tool_result.
-  let mut file_id = None;
-  for block in &response.content {
+  let file_id = response.content.iter().rev().find_map(|block| {
       if let ContentBlock::BashCodeExecutionToolResult(block) = block
           && let BashCodeExecutionToolResultBlockContent::Result(result) = &block.content
-          && let Some(output) = result.content.last()
       {
-          file_id = Some(&output.file_id);
+          result.content.last().map(|output| &output.file_id)
+      } else {
+          None
       }
-  }
+  });
 
   if let Some(file_id) = file_id {
       // Unduh file dan simpan
@@ -1064,9 +1069,13 @@ Coba variasi berikut:
       ContainerParams::new().add_skill(SkillParams::anthropic("xlsx").version("latest"));
   let question =
       MessageParam::user("Create a quarterly sales tracking spreadsheet with sample data");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(16000)
+      .messages([question])
       .container(container)
-      .add_tool(CodeExecutionTool20260521::new());
+      .add_tool(CodeExecutionTool20260521::new())
+      .build();
   let response = client.messages().create(params).await?;
   ```
 </CodeGroup>
@@ -1288,9 +1297,13 @@ Coba variasi berikut:
   let container =
       ContainerParams::new().add_skill(SkillParams::anthropic("docx").version("latest"));
   let question = MessageParam::user("Write a 2-page report on the benefits of renewable energy");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(16000)
+      .messages([question])
       .container(container)
-      .add_tool(CodeExecutionTool20260521::new());
+      .add_tool(CodeExecutionTool20260521::new())
+      .build();
   let response = client.messages().create(params).await?;
   ```
 </CodeGroup>
@@ -1506,9 +1519,13 @@ Coba variasi berikut:
   let container =
       ContainerParams::new().add_skill(SkillParams::anthropic("pdf").version("latest"));
   let question = MessageParam::user("Generate a PDF invoice template");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(16000)
+      .messages([question])
       .container(container)
-      .add_tool(CodeExecutionTool20260521::new());
+      .add_tool(CodeExecutionTool20260521::new())
+      .build();
   let response = client.messages().create(params).await?;
   ```
 </CodeGroup>

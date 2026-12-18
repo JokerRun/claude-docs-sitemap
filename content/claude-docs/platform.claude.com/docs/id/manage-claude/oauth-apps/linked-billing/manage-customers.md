@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing/manage-customers
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: fd50de47c334282ef5c31909ab83a75275991acc852411d4086b1672b4318f98
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 90e877bf3f477ef4eab3c100a1141d426f015faf05b35c594a413a1eb7ad1279
 ---
 
 ---
@@ -336,37 +336,44 @@ Dari back end Anda, kirim permintaan pencabutan ke `auth.claude.com` dengan aute
   // cargo add reqwest --features json
   use std::{env, time::Duration};
 
-  use anyhow::bail;
+  use anyhow::ensure;
   use serde_json::{Value, json};
   use tokio::fs;
 
-  // ID koneksi yang Anda simpan saat menautkan pelanggan
-  let connection_id = "ocon_01HV9Z";
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      // ID koneksi yang Anda simpan saat menautkan pelanggan
+      let connection_id = "ocon_01HV9Z";
 
-  let assertion = fs::read_to_string(env::var("CLIENT_ASSERTION_FILE")?).await?;
+      let assertion = fs::read_to_string(env::var("CLIENT_ASSERTION_FILE")?).await?;
 
-  let request = json!({
-      "connection_id": connection_id,
-      "client_id": "clid_01ABcDeFgHiJkLmNoPqRsTuV",
-      "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
-      "client_assertion": assertion.trim(),
-  });
-  let http = reqwest::Client::builder()
-      .redirect(reqwest::redirect::Policy::none())
-      .build()?;
-  let response = http
-      .post("https://auth.claude.com/v1/oauth/revoke")
-      .json(&request)
-      .timeout(Duration::from_secs(10))
-      .send()
-      .await?;
-  let status = response.status();
-  if !status.is_success() {
-      bail!("Revoke failed: {status} {}", response.text().await?);
+      let request = json!({
+          "connection_id": connection_id,
+          "client_id": "clid_01ABcDeFgHiJkLmNoPqRsTuV",
+          "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+          "client_assertion": assertion.trim(),
+      });
+      let http = reqwest::Client::builder()
+          .redirect(reqwest::redirect::Policy::none())
+          .build()?;
+      let response = http
+          .post("https://auth.claude.com/v1/oauth/revoke")
+          .json(&request)
+          .timeout(Duration::from_secs(10))
+          .send()
+          .await?;
+      let status = response.status();
+      ensure!(
+          status.is_success(),
+          "Revoke failed: {status} {}",
+          response.text().await?
+      );
+
+      let body: Value = response.json().await?;
+      let revoked = &body["revoked_connection_ids"];
+      println!("{revoked}");
+      Ok(())
   }
-
-  let body: Value = response.json().await?;
-  println!("{}", body["revoked_connection_ids"]);
   ```
 </CodeGroup>
 

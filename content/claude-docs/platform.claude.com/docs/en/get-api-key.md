@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/get-api-key
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: c068287a2c4522b4154d9401cbb0ae68a0c8af6819a2a31588471c9b9a9f78c0
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 61ed094d830c490de40ae775df8e61f7f1140c42adf3141d33d58889322adf8d
 ---
 
 ---
@@ -33,7 +33,7 @@ Your role must allow you to create a key. To check which roles can, see [Who can
   </Step>
 
   <Step title="Create a key">
-    Click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else** or **Continue with an API key**. Then, name the key and choose its settings:
+    Click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else**. Then, name the key and choose its settings:
 
     * **Expires:** how long the key lasts. You can’t change it later (see [Key expiration](https://platform.claude.com/docs/en/manage-claude/api-keys#key-expiration) on the Developer API keys page).
 

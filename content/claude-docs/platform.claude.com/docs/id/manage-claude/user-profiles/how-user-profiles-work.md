@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/how-user-profiles-work
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 4c3f9e92dbc193de1474a259d0b9749d8b240bbf7e78ea80758142158596ef8e
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: e0295afe95fd8863a2c048d24682f1d7bb990419d218d0391ae6ca640c57c2fc
 ---
 
 ---
@@ -66,3 +66,5 @@ Persetujuan yang diterima seorang pelanggan akhir untuk program Anthropic, seper
 Jika Anthropic belum memberi tahu Anda bahwa platform Anda memerlukan profil pengguna, atau Anda tidak yakin tentang suatu bagian dari produk Anda, tanyakan kepada tim akun Anda. Jika Anda tidak memilikinya, tanyakan kepada [dukungan Anthropic](https://support.claude.com/en/articles/9015913-how-to-get-support).
 
 Pengguna akhir adalah orang-orang di luar perusahaan Anda yang menggunakan produk atau layanan Anda. Jika pengguna akhir Anda tidak dapat mengarahkan atau memberikan prompt kepada model, tanyakan kepada tim akun Anda sebelum Anda membuat profil pengguna apa pun.
+
+Jika Anda menawarkan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) kepada pelanggan akhir atau menawarkan zero data retention kepada mereka pada [model tertentu](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), terlebih dahulu [klasifikasikan setiap penawaran](https://platform.claude.com/docs/id/manage-claude/user-profiles/promptable-offerings#classify-an-offering). Klasifikasi tersebut menentukan berapa banyak profil pengguna yang Anda perlukan.

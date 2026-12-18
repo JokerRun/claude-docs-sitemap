@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/message-threads
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 095a2038abbaa631b318b68f1dec2680ce1a62cbdfeafe16ed3a8312da649101
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: bf5a9a7f82ccf5e1541a1093d35cefe30399c8ad4b80068b93e84778ed46a0f7
 ---
 
 ---
@@ -608,24 +608,32 @@ This example creates a thread on the first turn and continues it on the second. 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // Turn 1: send the full conversation and create a thread
   let greeting = BetaMessageParam::user("Hi! I have a question about an order.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [greeting], 1024)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([greeting])
       .cache_control(BetaCacheControl::ephemeral())
       .system("You are a support agent for Acme. Keep replies short.")
       .thread(BetaMessageThreadParam::create())
-      .add_beta(AnthropicBeta::MessageThreads2026_08_12);
+      .add_beta(AnthropicBeta::MessageThreads2026_08_12)
+      .build();
   let first = client.beta().messages().create(params).await?;
 
   // Turn 2: send only the new message and the id of the turn 1 response.
   // Leave out system and tools: the thread keeps them.
   let question = BetaMessageParam::user("How long does standard shipping usually take?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
       .cache_control(BetaCacheControl::ephemeral())
       .thread(BetaMessageThreadParam::continue_from(first.id))
-      .add_beta(AnthropicBeta::MessageThreads2026_08_12);
+      .add_beta(AnthropicBeta::MessageThreads2026_08_12)
+      .build();
   let second = client.beta().messages().create(params).await?;
   println!("{}", second.text());
   ```

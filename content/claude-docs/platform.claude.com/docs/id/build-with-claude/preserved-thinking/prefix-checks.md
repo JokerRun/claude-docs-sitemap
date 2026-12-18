@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 0f88214552ff568896009744e55e4b637a08a7e98fef4716ff0afadaef312292
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: a663fa5ed0f8cb613a4078c4fdb4d5effe6bb3c7902f60822381cb0e526dda65
 ---
 
 ---
@@ -451,30 +451,41 @@ Permintaan berikut mengatur `prefix_mismatch_behavior` ke `"drop_block"`. Pada g
   ```
 
   ```rust Rust
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{
-              BetaMessageParam, BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
-              BetaThinkingPrefixMismatchBehavior, MessageCreateParams,
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaMessageParam, BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
+                  BetaThinkingPrefixMismatchBehavior, MessageCreateParams,
+              },
           },
+          messages::Model,
       },
-      messages::Model,
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let binding = BetaThinkingBlockBinding::new()
-      .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::DropBlock);
-  let question = BetaMessageParam::user("What is the greatest common divisor of 1071 and 462?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
-      .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))
-      .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01);
-  let response = client.beta().messages().create(params).await?;
-  println!("{}", response.text());
+      let binding = BetaThinkingBlockBinding::new()
+          .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::DropBlock);
+      let question = BetaMessageParam::user("What is the greatest common divisor of 1071 and 462?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(16_000)
+          .messages([question])
+          .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))
+          .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01)
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      println!("{}", response.text());
 
-  let transformations = response.input_transformations.unwrap_or_default();
-  println!("Input transformations: {}", transformations.len());
+      let transformations = response.input_transformations.unwrap_or_default();
+      println!("Input transformations: {}", transformations.len());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

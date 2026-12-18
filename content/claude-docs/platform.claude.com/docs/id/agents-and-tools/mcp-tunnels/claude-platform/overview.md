@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-platform/overview
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 5ca5548cbbed8cc3899da9d150682aef4b9f5982057f52beb54116534bb4d16a
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 07dd76e3ac989c25842e941e238fc89123aafd447a48758cd55a08ad037d5b51
 ---
 
 ---
@@ -14,7 +14,7 @@ featureMetadata:
   betaHeader: mcp-client-2026-09-15
   zdr:
     eligibility: not-eligible
-    note: Research preview. The Security model section of the MCP tunnels on Claude Platform page describes the data-flow boundary and subprocessor details.
+    note: Pratinjau riset. Bagian Model keamanan di halaman Tunnel MCP di Claude Platform menjelaskan batas aliran data dan detail subprosesor.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -499,7 +499,7 @@ Header beta memungkinkan Anda mengakses fitur eksperimental dan kemampuan model 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
 | Status | Tidak layak | Tidak layak |
-| Detail | Research preview. The Security model section of the MCP tunnels on Claude Platform page describes the data-flow boundary and subprocessor details. | — |
+| Detail | Pratinjau riset. Bagian Model keamanan di halaman Tunnel MCP di Claude Platform menjelaskan batas aliran data dan detail subprosesor. | — |
 
 Endpoint yang berlaku:
 

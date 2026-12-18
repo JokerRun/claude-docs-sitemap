@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 3d7b8c9981eee7c39b1d51bfe6583c3466f080b596be9d13479e935caa946461
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: db44deafa2a2072a631a9dadade4fb51a3b7c9e8bcce55f8f14522e4d76ed305
 ---
 
 ---
@@ -213,13 +213,17 @@ Permintaan ini berfungsi di Claude Sonnet 5.5 sebagaimana tertulis. Permintaan i
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user(
       "Analyze the trade-offs between microservices and monolithic architectures",
   );
-  let params = MessageCreateParams::new(Model::ClaudeSonnet5_5, [question], 4096)
-      .output_config(OutputConfig::new().effort(EffortLevel::Medium));
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .output_config(OutputConfig::new().effort(EffortLevel::Medium))
+      .build();
   let response = client.messages().create(params).await?;
 
   if let Some(stop_reason) = &response.stop_reason {
@@ -757,7 +761,7 @@ Sesudah (Claude Sonnet 5.5):
             description: The city and state, e.g. San Francisco, CA
         required: [location]
         additionalProperties: false
-      # strict tool use (penggunaan alat ketat): setiap panggilan cocok dengan input_schema alat
+      # penggunaan alat ketat (strict): setiap panggilan sesuai dengan input_schema milik alat
       strict: true
   tool_choice:
     type: auto
@@ -1098,6 +1102,8 @@ Sebelum (Claude Sonnet 4.6):
   ```
 
   ```rust Rust
+  let client = Client::from_env()?;
+
   let params = MessageCreateParams::builder()
       .model(Model::ClaudeSonnet4_6)
       .max_tokens(16_000)
@@ -1249,6 +1255,8 @@ Sesudah (Claude Sonnet 5.5):
   ```
 
   ```rust Rust
+  let client = Client::from_env()?;
+
   let params = MessageCreateParams::builder()
       .model(Model::ClaudeSonnet5_5)
       .max_tokens(16_000)

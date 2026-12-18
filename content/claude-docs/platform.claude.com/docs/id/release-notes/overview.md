@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/release-notes/overview
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 09ea1ccf5a8835a63b187e61c35986e67712646990d2abf1591babbb981172dd
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 798d2890767da7c219e817cc203de46bfa415731b7a5125c21c89b720d522fb2
 ---
 
 ---
@@ -18,6 +18,10 @@ Catatan rilis Claude Platform mencantumkan perubahan pada Claude API, SDK klien,
 
   Untuk pembaruan Claude Code, lihat [CHANGELOG.md lengkap](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) di repositori `claude-code`.
 </Tip>
+
+### 17 Desember 2026
+
+* Perusahaan yang disetujui kini dapat menawarkan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) (EFS) kepada pelanggan mereka sendiri yang memenuhi syarat. Kemampuan untuk menawarkan EFS tersedia dalam versi beta. Lihat [Menawarkan Enterprise Frontier Safeguards kepada pelanggan Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms) dan [platform tempat fitur ini tersedia](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms#feature-availability).
 
 ### 16 Desember 2026
 
@@ -93,6 +97,10 @@ Catatan rilis Claude Platform mencantumkan perubahan pada Claude API, SDK klien,
 * Kami telah menghapus [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode) untuk Claude Opus 4.8. Permintaan ke `claude-opus-4-8` dengan `speed: "fast"` kini mengembalikan error. Claude Opus 4.8 sendiri tetap tersedia. Untuk tetap menggunakannya, hapus `speed` dari permintaan Anda ke model tersebut. Untuk terus menggunakan mode cepat, bermigrasilah ke Claude Opus 5.5 dan pertahankan `speed: "fast"`. Lihat [Migrasi ke Claude Opus 5.5 dari Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#migrating-from-claude-opus-4-8) dan [Ketersediaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability).
 * Di Claude Managed Agents, perbarui setiap agen yang mengatur `speed: "fast"` pada Claude Opus 4.8 (lihat [Semantik pembaruan](https://platform.claude.com/docs/id/managed-agents/agent-setup#update-semantics)). Untuk tetap menggunakan model tersebut, kirim objek `model` yang tidak menyertakan `speed` dan mengulangi pengaturan yang ingin Anda pertahankan. Pembaruan ini membuat versi agen baru. Untuk menggunakan versi tersebut, lakukan perubahan yang sama seperti pada [Ketika model dipensiunkan](https://platform.claude.com/docs/id/managed-agents/migration#when-a-model-is-retired).
 * Jika permintaan mode cepat Anda dapat beralih (fallback) ke Claude Opus 4.8, periksa entri fallback untuk model tersebut. [Fallback untuk permintaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#falling-back-from-fast-mode) menjelaskan apa yang perlu diatur untuk `speed` dengan fallback sisi server dan dengan middleware SDK.
+
+### 24 November 2026
+
+* Kami telah menambahkan API kontrol data, dalam versi beta. API ini mengatur bucket Cloud Storage dan kunci Cloud KMS yang digunakan oleh Enterprise Frontier Safeguards untuk proyek Anda di Google Cloud’s Agent Platform. Mengatur kunci atau bucket memerlukan persetujuan Anthropic. Lihat [Mengatur kunci dan bucket proyek](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-google-cloud-agent-platform#set-a-projects-keys-and-buckets).
 
 ### 23 November 2026
 

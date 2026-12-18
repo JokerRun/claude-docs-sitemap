@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 5cea9eda3bc87b5ea364a606f5e7201454bfd91ea3de07c6d4bd18e0b400909e
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: cd1893b4890b62b0e9cbcc75d5df4cba0f1226256f9283cfa520c4e39fb87160
 ---
 
 ---
@@ -338,19 +338,27 @@ Berikut cara mendeteksi dan menangani penolakan streaming dalam aplikasi Anda:
       println!("Conversation reset due to refusal");
   }
 
-  let client = anthropic::Client::from_env()?;
-  let mut messages = vec![MessageParam::user("Hello")];
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+      let mut messages = vec![MessageParam::user("Hello")];
 
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages.clone(), 1024);
-  let mut stream = client.messages().create_stream(params).await?;
-  while let Some(event) = stream.try_next().await? {
-      // Periksa penolakan dalam delta pesan
-      if let MessageStreamEvent::MessageDelta(event) = event
-          && event.delta.stop_reason == Some(StopReason::Refusal)
-      {
-          reset_conversation(&mut messages);
-          break;
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages(messages.clone())
+          .build();
+      let mut stream = client.messages().create_stream(params).await?;
+      while let Some(event) = stream.try_next().await? {
+          // Periksa penolakan dalam delta pesan
+          if let MessageStreamEvent::MessageDelta(event) = event
+              && event.delta.stop_reason == Some(StopReason::Refusal)
+          {
+              reset_conversation(&mut messages);
+              break;
+          }
       }
+      Ok(())
   }
   ```
 </CodeGroup>

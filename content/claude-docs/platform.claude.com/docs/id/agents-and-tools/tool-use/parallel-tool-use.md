@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/parallel-tool-use
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 4f54649e8b8b7530990cf60d60289262ebf8fb0b1342072cc4025e0e1b321799
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: b6a038723ff3072362665e44531372f53c6cc9481a9b4c526eb0c2bd2d5da5ad
 ---
 
 ---
@@ -846,74 +846,84 @@ Skrip berikut mengirim permintaan yang seharusnya memicu panggilan alat paralel,
       timezone: String,
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  // Definisikan alat
-  let get_weather = Tool::for_type::<GetWeather>("get_weather")
-      .description("Get the current weather in a given location");
+      // Definisikan alat
+      let get_weather = Tool::for_type::<GetWeather>("get_weather")
+          .description("Get the current weather in a given location");
 
-  let get_time = Tool::for_type::<GetTime>("get_time")
-      .description("Get the current time in a given timezone");
+      let get_time = Tool::for_type::<GetTime>("get_time")
+          .description("Get the current time in a given timezone");
 
-  // Uji percakapan dengan panggilan alat paralel
-  let question =
-      MessageParam::user("What's the weather in SF and NYC, and what time is it there?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .tools([get_weather, get_time]);
+      // Uji percakapan dengan panggilan alat paralel
+      let question =
+          MessageParam::user("What's the weather in SF and NYC, and what time is it there?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .tools([get_weather, get_time])
+          .build();
 
-  // Buat permintaan awal
-  println!("Requesting parallel tool calls...");
-  let response = client.messages().create(&params).await?;
+      // Buat permintaan awal
+      println!("Requesting parallel tool calls...");
+      let response = client.messages().create(&params).await?;
 
-  // Periksa panggilan alat paralel
-  let call_count = response.tool_uses().count();
-  println!("\n✓ Claude made {call_count} tool calls");
+      // Periksa panggilan alat paralel
+      let call_count = response.tool_uses().count();
+      println!("\n✓ Claude made {call_count} tool calls");
 
-  if call_count > 1 {
-      println!("✓ Parallel tool calls detected!");
-      for call in response.tool_uses() {
-          println!("  - {}: {}", call.name, call.input);
-      }
-  } else {
-      println!("✗ No parallel tool calls detected");
-  }
-
-  // Simulasikan eksekusi alat dan format hasilnya dengan benar
-  let mut tool_results = Vec::new();
-  for call in response.tool_uses() {
-      let result = if call.name == "get_weather" {
-          let input: GetWeather = call.parse_input()?;
-          if input.location.contains("San Francisco") {
-              "San Francisco: 68°F, partly cloudy"
-          } else {
-              "New York: 45°F, clear skies"
+      if call_count > 1 {
+          println!("✓ Parallel tool calls detected!");
+          for call in response.tool_uses() {
+              println!("  - {}: {}", call.name, call.input);
           }
       } else {
-          let input: GetTime = call.parse_input()?;
-          if input.timezone.contains("Los_Angeles") {
-              "2:30 PM PST"
-          } else {
-              "5:30 PM EST"
-          }
-      };
-      tool_results.push(call.result(result));
+          println!("✗ No parallel tool calls detected");
+      }
+
+      // Simulasikan eksekusi alat dan format hasilnya dengan benar
+      let tool_results = response
+          .tool_uses()
+          .map(|call| -> anthropic::Result<_> {
+              let result = if call.name == "get_weather" {
+                  let GetWeather { location } = call.parse_input()?;
+                  if location.contains("San Francisco") {
+                      "San Francisco: 68°F, partly cloudy"
+                  } else {
+                      "New York: 45°F, clear skies"
+                  }
+              } else {
+                  let GetTime { timezone } = call.parse_input()?;
+                  if timezone.contains("Los_Angeles") {
+                      "2:30 PM PST"
+                  } else {
+                      "5:30 PM EST"
+                  }
+              };
+              Ok(call.result(result))
+          })
+          .collect::<anthropic::Result<Vec<_>>>()?;
+
+      // Lanjutkan percakapan dengan hasil alat
+      let params = params
+          .add_message(response)
+          .add_message(MessageParam::user(tool_results)); // All results in one message!
+
+      // Dapatkan respons akhir
+      println!("\nGetting final response...");
+      let final_response = client.messages().create(params).await?;
+      println!("\nClaude's response:\n{}", final_response.text());
+
+      // Verifikasi pemformatan
+      println!("\n--- Verification ---");
+      println!("✓ Tool results sent in single user message: {call_count} results");
+      println!("✓ No text before tool results in content array");
+      println!("✓ Conversation formatted correctly for future parallel tool use");
+      Ok(())
   }
-
-  // Lanjutkan percakapan dengan hasil alat
-  let params = params
-      .add_message(response)
-      .add_message(MessageParam::user(tool_results)); // All results in one message!
-
-  // Dapatkan respons akhir
-  println!("\nGetting final response...");
-  let final_response = client.messages().create(params).await?;
-  println!("\nClaude's response:\n{}", final_response.text());
-
-  // Verifikasi pemformatan
-  println!("\n--- Verification ---");
-  println!("✓ Tool results sent in single user message: {call_count} results");
-  println!("✓ No text before tool results in content array");
-  println!("✓ Conversation formatted correctly for future parallel tool use");
   ```
 </CodeGroup>
 
@@ -1256,17 +1266,25 @@ Ketika tipe `tool_choice` adalah `auto` (default), mengatur `disable_parallel_to
       location: String,
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let get_weather = Tool::for_type::<GetWeather>("get_weather")
-      .description("Get the current weather in a given location");
+      let get_weather = Tool::for_type::<GetWeather>("get_weather")
+          .description("Get the current weather in a given location");
 
-  let question = MessageParam::user("What is the weather in San Francisco and New York?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .add_tool(get_weather)
-      .tool_choice(ToolChoiceAuto::new().disable_parallel_tool_use(true));
-  let response = client.messages().create(params).await?;
-  println!("{:#?}", response.content);
+      let question = MessageParam::user("What is the weather in San Francisco and New York?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .add_tool(get_weather)
+          .tool_choice(ToolChoiceAuto::new().disable_parallel_tool_use(true))
+          .build();
+      let response = client.messages().create(params).await?;
+      println!("{:#?}", response.content);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1560,17 +1578,25 @@ Ketika tipe `tool_choice` adalah `any` atau `tool`, mengatur `disable_parallel_t
       location: String,
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let get_weather = Tool::for_type::<GetWeather>("get_weather")
-      .description("Get the current weather in a given location");
+      let get_weather = Tool::for_type::<GetWeather>("get_weather")
+          .description("Get the current weather in a given location");
 
-  let question = MessageParam::user("What is the weather in San Francisco and New York?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5, [question], 1024)
-      .add_tool(get_weather)
-      .tool_choice(ToolChoiceAny::new().disable_parallel_tool_use(true));
-  let response = client.messages().create(params).await?;
-  println!("{:#?}", response.content);
+      let question = MessageParam::user("What is the weather in San Francisco and New York?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5)
+          .max_tokens(1024)
+          .messages([question])
+          .add_tool(get_weather)
+          .tool_choice(ToolChoiceAny::new().disable_parallel_tool_use(true))
+          .build();
+      let response = client.messages().create(params).await?;
+      println!("{:#?}", response.content);
+      Ok(())
+  }
   ```
 </CodeGroup>
 

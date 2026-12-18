@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/files
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 545c8e9869de0fb1c0c65123bc74f0cd7d9f506a4377fee7aa077834cc3894e5
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: e761973656ecc80ea3acfad73917dd0acd00a9f620f700bb2ef439d3b2f77ffe
 ---
 
 ---
@@ -373,12 +373,7 @@ A session can go idle before your server has stored its outputs, and deleting a 
       ```
 
       ```rust Rust
-      use anthropic::types::beta::sessions::{
-          BetaManagedAgentsListOrder,
-          events::{BetaManagedAgentsSessionEventType, EventListParams},
-      };
-
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
       let session_id = std::env::var("SESSION_ID")?;
       let betas = ["managed-agents-2026-04-01", "self-hosted-files-2026-12-09"];
 
@@ -584,9 +579,7 @@ A session can go idle before your server has stored its outputs, and deleting a 
       ```
 
       ```rust Rust
-      use anthropic::types::beta::files::{FileDownloadParams, FileListParams};
-
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
       let session_id = std::env::var("SESSION_ID")?;
       let betas = ["managed-agents-2026-04-01", "self-hosted-files-2026-12-09"];
 

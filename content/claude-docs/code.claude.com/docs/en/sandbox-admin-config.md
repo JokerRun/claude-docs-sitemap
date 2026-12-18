@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/sandbox-admin-config
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: e459b2a35b866eab9a9c3d91e7bf2b0b400cb2b1a835423466d60747216ed17a
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 6bd3dfbf068c0c22a12bd892691b362d1ffbc2da2ebeadbf79dc6656a687b564
 ---
 
 ---
@@ -42,7 +42,10 @@ On Windows, Bash sandboxing runs only in WSL2. If your policy sets the `sandbox.
 * **Move developers to WSL2**: have them [install Claude Code in WSL2](https://code.claude.com/docs/en/setup.md#install-in-wsl), then [prepare their WSL2 setup](#prepare-linux-and-windows-machines). If you use [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md), pick this option, because those settings reach native Windows computers too.
 * **Skip Windows computers**: deliver the policy through MDM or a `managed-settings.json` file to macOS and Linux computers only
 
-If you set the `enabled` key and omit the `failIfUnavailable` key, Bash commands run unsandboxed on native Windows. If the `allowUnsandboxedCommands` key is also `false`, Claude Code refuses PowerShell commands on native Windows, other than some [excluded commands](https://code.claude.com/docs/en/sandbox-setup.md#run-commands-outside-the-sandbox-with-excludedcommands).
+If you change the `failIfUnavailable` key to `false` or remove it, Claude Code starts on native Windows but can't sandbox commands:
+
+* **Bash tool**: commands run unsandboxed
+* **PowerShell tool**: if you also set the [`sandbox.allowUnsandboxedCommands`](https://code.claude.com/docs/en/settings-reference#sandbox-allowunsandboxedcommands) key to `false`, commands don't run, except for some [excluded commands](https://code.claude.com/docs/en/sandbox-setup.md#run-commands-outside-the-sandbox-with-excludedcommands). On most computers without [Git for Windows](https://code.claude.com/docs/en/setup.md#install-on-native-windows), PowerShell is Claude's only shell.
 
 ## Deploy a Bash sandboxing policy
 
@@ -99,6 +102,10 @@ The following table shows what each key in the example policy does once you depl
 If you remove the `failIfUnavailable` key from the example, Claude Code runs Bash commands unsandboxed when sandboxing fails its startup check.
 
 Keep the `allowedDomains` list to the hosts your developers need, because sandboxed commands can send data to any allowed host. The sandbox network proxy filters by hostname, which can leave room for [domain fronting](https://code.claude.com/docs/en/agent-sdk/secure-deployment.md#sandbox-runtime).
+
+### Keep iOS Simulator tools on in the desktop app
+
+The example policy also turns off Claude's tools for the iOS Simulator pane on Claude Desktop v5.1231.0 or later. If your developers need them, set [`allowMobileSimulatorToolsOutsideSandbox`](https://code.claude.com/docs/en/desktop-ios-simulator#keep-simulator-tools-on-with-a-required-sandbox). Builds and apps that Claude starts with these tools run outside the sandbox.
 
 ### Send sandboxed traffic through a corporate proxy
 

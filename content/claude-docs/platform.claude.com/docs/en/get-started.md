@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/get-started
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 41cb30cc2eb81ab5d59a2c8c09e06f8cc56895244064d6326dcbca75548b950c
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: cbc7056bdee3037bb111de6acf30e2af0b64007be7c6ecbe31b2a0f2fc4cfc41
 ---
 
 ---
@@ -747,11 +747,11 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
             let question = MessageParam::user(
                 "What should I search for to find the latest developments in renewable energy?",
             );
-            let params = MessageCreateParams::new(
-                Model::ClaudeOpus5_5,
-                [question],
-                1000, // max_tokens
-            );
+            let params = MessageCreateParams::builder()
+                .model(Model::ClaudeOpus5_5)
+                .max_tokens(1000)
+                .messages([question])
+                .build();
             let message = client.messages().create(params).await?;
 
             println!("{}", message.text());

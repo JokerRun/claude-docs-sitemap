@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/search-results
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 069255404e986bde9df548b06ed5932761caf437f7d6b86b5660516cf361ee7a
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 6c894e37201178939dda692b34a1525eee4cb4ff2cdfa78c89358f303c30b305
 ---
 
 ---
@@ -821,18 +821,13 @@ Mengembalikan hasil pencarian dari alat kustom Anda memungkinkan Anda membangun 
   ```
 
   ```rust Rust
-  // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
-  let client = anthropic::Client::from_env()?;
-
   // Definisikan alat pencarian basis pengetahuan
+  // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
   #[derive(Deserialize, JsonSchema)]
   struct SearchKnowledgeBase {
       /// The search query
       query: String,
   }
-
-  let knowledge_base_tool = Tool::for_type::<SearchKnowledgeBase>("search_knowledge_base")
-      .description("Search the company knowledge base for information");
 
   // Fungsi untuk menangani pemanggilan alat
   fn search_knowledge_base(query: &str) -> Vec<SearchResultBlockParam> {
@@ -860,24 +855,41 @@ Mengembalikan hasil pencarian dari alat kustom Anda memungkinkan Anda membangun 
       vec![product_guide, troubleshooting]
   }
 
-  // Buat pesan dengan alat tersebut
-  let question = MessageParam::user("How do I configure the timeout settings?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5, [question.clone()], 1024)
-      .add_tool(knowledge_base_tool)
-      .tool_choice(ToolChoiceTool::new("search_knowledge_base").disable_parallel_tool_use(true));
-  let response = client.messages().create(params).await?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  // Saat Claude memanggil alat, berikan hasil pencariannya.
-  let tool_use = response.tool_uses().next();
-  if let Some(call) = tool_use {
-      let input = call.parse_input::<SearchKnowledgeBase>()?;
-      let tool_result = call.result(search_knowledge_base(&input.query));
+      let knowledge_base_tool = Tool::for_type::<SearchKnowledgeBase>("search_knowledge_base")
+          .description("Search the company knowledge base for information");
 
-      // Kirim kembali giliran Claude, lalu hasil alatnya
-      let messages = [question, response.into(), MessageParam::user([tool_result])];
-      let params = MessageCreateParams::new(Model::ClaudeOpus5, messages, 1024);
-      let final_response = client.messages().create(params).await?;
-      println!("{final_response:#?}");
+      // Buat pesan dengan alat tersebut
+      let question = MessageParam::user("How do I configure the timeout settings?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5)
+          .max_tokens(1024)
+          .messages([question.clone()])
+          .add_tool(knowledge_base_tool)
+          .tool_choice(ToolChoiceTool::new("search_knowledge_base").disable_parallel_tool_use(true))
+          .build();
+      let response = client.messages().create(params).await?;
+
+      // Saat Claude memanggil alat, berikan hasil pencariannya.
+      let tool_use = response.tool_uses().next();
+      if let Some(call) = tool_use {
+          let SearchKnowledgeBase { query } = call.parse_input()?;
+          let tool_result = call.result(search_knowledge_base(&query));
+
+          // Kirim kembali giliran Claude, lalu hasil alatnya
+          let messages = [question, response.into(), MessageParam::user([tool_result])];
+          let params = MessageCreateParams::builder()
+              .model(Model::ClaudeOpus5)
+              .max_tokens(1024)
+              .messages(messages)
+              .build();
+          let final_response = client.messages().create(params).await?;
+          println!("{final_response:#?}");
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -1296,7 +1308,7 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let text = "All API requests must include an API key in the Authorization header. Keys can \
       be generated from the dashboard. Rate limits: 1000 requests per hour for standard tier, \
@@ -1325,7 +1337,11 @@ Anda juga dapat menyediakan hasil pencarian langsung di pesan pengguna. Ini berg
       quickstart.into(),
       ContentBlockParam::text(prompt),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -2160,60 +2176,68 @@ Contoh berikut memutar ulang percakapan lengkap. Pesan pengguna pertama membawa 
 
   ```rust Rust
   // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
-  let client = anthropic::Client::from_env()?;
-
   #[derive(Serialize, JsonSchema)]
   struct SearchKnowledgeBase {
       /// The search query
       query: String,
   }
 
-  let knowledge_base_tool = Tool::for_type::<SearchKnowledgeBase>("search_knowledge_base")
-      .description("Search the company knowledge base for information");
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let text = "Acme Dashboard is a monitoring tool for distributed systems. It supports \
-      real-time alerting and custom metric dashboards.";
-  let overview = SearchResultBlockParam::builder()
-      .source("https://docs.company.com/overview")
-      .title("Product Overview")
-      .content([text])
-      .citations(CitationsConfigParam::new().enabled(true))
-      .build();
+      let knowledge_base_tool = Tool::for_type::<SearchKnowledgeBase>("search_knowledge_base")
+          .description("Search the company knowledge base for information");
 
-  let text = "Acme Dashboard is available on the Starter plan at $10 per user per month and \
-      the Enterprise plan with custom pricing.";
-  let pricing = SearchResultBlockParam::builder()
-      .source("https://docs.company.com/pricing")
-      .title("Pricing Plans")
-      .content([text])
-      .citations(CitationsConfigParam::new().enabled(true))
-      .build();
+      let text = "Acme Dashboard is a monitoring tool for distributed systems. It supports \
+          real-time alerting and custom metric dashboards.";
+      let overview = SearchResultBlockParam::builder()
+          .source("https://docs.company.com/overview")
+          .title("Product Overview")
+          .content([text])
+          .citations(CitationsConfigParam::new().enabled(true))
+          .build();
 
-  let input = SearchKnowledgeBase {
-      query: "Acme Dashboard pricing plans".into(),
-  };
-  let tool_use_id = "toolu_01A09q90qw90lq917835lq9";
-  let tool_use = ToolUseBlockParam::builder()
-      .id(tool_use_id)
-      .name("search_knowledge_base")
-      .input(serde_json::to_value(input)?)
-      .build();
+      let text = "Acme Dashboard is available on the Starter plan at $10 per user per month and \
+          the Enterprise plan with custom pricing.";
+      let pricing = SearchResultBlockParam::builder()
+          .source("https://docs.company.com/pricing")
+          .title("Pricing Plans")
+          .content([text])
+          .citations(CitationsConfigParam::new().enabled(true))
+          .build();
 
-  // Putar ulang percakapan yang menyediakan hasil pencarian dengan dua cara: pesan
-  // pengguna pertama membawa hasil yang sudah diambil, dan hasil alat mengembalikan yang lain
-  let question = "What does Acme Dashboard do, and what plans is it available on?";
-  let messages = [
-      MessageParam::user([overview.into(), ContentBlockParam::text(question)]),
-      MessageParam::assistant([
-          ContentBlockParam::text("Let me check the pricing information."),
-          tool_use.into(),
-      ]),
-      MessageParam::user([ContentBlockParam::tool_result(tool_use_id, [pricing])]),
-  ];
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
-      .add_tool(knowledge_base_tool);
-  let response = client.messages().create(params).await?;
-  println!("{response:#?}");
+      let input = SearchKnowledgeBase {
+          query: "Acme Dashboard pricing plans".into(),
+      };
+      let tool_use_id = "toolu_01A09q90qw90lq917835lq9";
+      let tool_use = ToolUseBlockParam::builder()
+          .id(tool_use_id)
+          .name("search_knowledge_base")
+          .input(serde_json::to_value(input)?)
+          .build();
+
+      // Putar ulang percakapan yang menyediakan hasil pencarian dengan dua cara: pesan
+      // pengguna pertama membawa hasil yang sudah diambil, dan hasil alat mengembalikan yang lain
+      let question = "What does Acme Dashboard do, and what plans is it available on?";
+      let messages = [
+          MessageParam::user([overview.into(), ContentBlockParam::text(question)]),
+          MessageParam::assistant([
+              ContentBlockParam::text("Let me check the pricing information."),
+              tool_use.into(),
+          ]),
+          MessageParam::user([ContentBlockParam::tool_result(tool_use_id, [pricing])]),
+      ];
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages(messages)
+          .add_tool(knowledge_base_tool)
+          .build();
+      let response = client.messages().create(params).await?;
+      println!("{response:#?}");
+      Ok(())
+  }
   ```
 </CodeGroup>
 

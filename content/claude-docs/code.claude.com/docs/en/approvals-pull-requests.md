@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/approvals-pull-requests
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: e3078d86235d9748d5fa2974841a7b5ce5355614569bc4b95e69365f6eea38cb
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 0a357c34414128b3c3b4add709391825d74905d1b6a7e0ebb8939ecaec1216b1
 ---
 
 ---
@@ -49,7 +49,7 @@ With these titles, Approvals is waiting for a person. Outside observe mode, GitH
 
 | Title | What to do |
 | :- | :- |
-| **Waiting on human review from any person (1/2)** | Ask someone with write access to approve. The numbers are the approvals counted so far and the approvals that the policy asks for, and the author usually [counts as one](https://code.claude.com/docs/en/approvals-policy.md#whether-a-pull-request’s-author-counts) already. In place of "any person", the title can name the people or the team that a rule asks for, or name nobody |
+| **Waiting on human review from any person (1/2)** | Ask someone with write access to approve. The numbers are the approvals counted so far and the approvals that the policy asks for, and the author usually [counts as one](https://code.claude.com/docs/en/approvals-policy.md#whether-a-pull-request’s-author-counts) already. The title can omit "from any person", or name the people or the team that a rule asks for. If the title names people or a team without "any person", the numbers count only their approvals |
 | **Claude's approval still stands; dismiss it** | [Dismiss Claude's review](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/dismissing-a-pull-request-review), or ask someone who may dismiss reviews on the branch. GitHub didn't let Approvals dismiss it |
 
 To see **Claude's approval still stands; dismiss it** less often, ask a repository admin to turn on [**Dismiss stale pull request approvals when new commits are pushed**](https://code.claude.com/docs/en/approvals-github-rules.md#required-reviews-and-codeowners). GitHub then dismisses everyone's earlier approvals on most pushes, so people may have to [approve again](https://code.claude.com/docs/en/approvals-policy.md#earlier-approvals-after-a-new-push).

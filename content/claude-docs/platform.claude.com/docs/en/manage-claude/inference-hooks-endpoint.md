@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 995e715db939da2d5f1070fcccd5ef000f04af31cad3c0882260093aec294a94
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 9c9dce54a878c713479a364e5505661a0f876f5e6ff465fd723c9fe8556bce76
 ---
 
 ---
@@ -940,7 +940,7 @@ The following samples are server implementations: an AI security server is a lon
           return false; // replayed, or the clocks disagree
       }
 
-      let key = match BASE64_STANDARD.decode(secret.trim_start_matches("whsec_")) {
+      let key = match BASE64_STANDARD.decode(secret.trim_prefix("whsec_")) {
           Ok(key) if !key.is_empty() => key,
           _ => return false, // misconfigured secret: reject rather than crash
       };

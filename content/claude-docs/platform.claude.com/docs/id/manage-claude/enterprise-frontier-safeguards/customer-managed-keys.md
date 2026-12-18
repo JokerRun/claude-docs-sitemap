@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: ee52a414661c1569b447cff08a1c15d7b0012aa564e95cc28941c3b016f8d3cc
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 24a7576bd178e22f545bc958f1d3197c4527c33856f15e19787d335800856d74
 ---
 
 ---
@@ -23,7 +23,7 @@ Di Claude Console, Anda melampirkan kunci Anda ke setiap [workspace](https://pla
 
 Anda harus menjadi Admin organisasi untuk melampirkan kunci.
 
-Organisasi Anda juga memerlukan akses ke kunci yang dikelola pelanggan. Untuk mendapatkan akses dengan EFS, ikuti bagian “Dapatkan akses” di [Menyiapkan Enterprise Frontier Safeguards di Claude Platform](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#get-access). Untuk mendapatkan akses tanpa EFS, hubungi tim akun Anthropic Anda, seperti yang dijelaskan di [Siapa yang dapat menggunakan CMEK](https://platform.claude.com/docs/id/manage-claude/cmek#availability).
+Organisasi Anda juga memerlukan akses ke kunci yang dikelola pelanggan. Untuk mendapatkan akses dengan EFS, ikuti bagian “Dapatkan akses” di [Menyiapkan Enterprise Frontier Safeguards di Claude Platform](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#get-access). Untuk mendapatkan akses tanpa EFS, hubungi tim akun Anthropic Anda, seperti yang dijelaskan di [Siapa yang dapat menggunakan CMEK](https://platform.claude.com/docs/id/manage-claude/cmek#availability). Anda juga dapat [mengajukan permohonan Enterprise Data Controls](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/apply).
 
 Melampirkan kunci dapat mengaktifkan Access Transparency, yang tidak dapat Anda nonaktifkan. Terlebih dahulu, periksa apakah fitur ini akan aktif untuk [seluruh organisasi Anda atau hanya satu workspace](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys).
 

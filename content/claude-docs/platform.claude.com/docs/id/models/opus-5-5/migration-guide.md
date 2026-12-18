@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/opus-5-5/migration-guide
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 7285ec70969d7ce3b70a98e66f645b73b41810c9b312f9ba2529bd651f4499bc
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: fdd056c672cc174ffcf1892c0269e86348ab308fb0a998aac49dd06b599bea08
 ---
 
 ---
@@ -217,13 +217,17 @@ Permintaan berikut memenuhi setiap item dalam daftar: effort diatur, dan tidak a
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user(
       "Analyze the trade-offs between microservices and monolithic architectures",
   );
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .output_config(OutputConfig::new().effort(EffortLevel::Medium));
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .output_config(OutputConfig::new().effort(EffortLevel::Medium))
+      .build();
   let response = client.messages().create(params).await?;
 
   println!("{}", response.text());
@@ -811,7 +815,7 @@ Sesudah:
             description: The city and state, e.g. San Francisco, CA
         required: [location]
         additionalProperties: false
-      # penggunaan alat ketat: setiap panggilan sesuai dengan input_schema milik alat
+      # penggunaan alat ketat: setiap panggilan cocok dengan input_schema alat
       strict: true
   tool_choice:
     type: auto
@@ -1454,6 +1458,8 @@ Kemudian terapkan perubahan berikut, yang mulai berlaku di Claude Opus 4.7. ID m
      ```
 
      ```rust Rust
+     let client = Client::from_env()?;
+
      let params = MessageCreateParams::builder()
          .model(Model::ClaudeOpus4_6)
          .max_tokens(16_000)
@@ -1605,6 +1611,8 @@ Kemudian terapkan perubahan berikut, yang mulai berlaku di Claude Opus 4.7. ID m
      ```
 
      ```rust Rust
+     let client = Client::from_env()?;
+
      let params = MessageCreateParams::builder()
          .model(Model::ClaudeOpus5_5)
          .max_tokens(16_000)
@@ -1667,7 +1675,7 @@ Untuk bermigrasi dari Claude Opus 4.5, Claude Opus 4.1, atau model sebelumnya la
 
 Butir pertama wajib pada Claude Opus 5.5; sisanya direkomendasikan.
 
-1. **Migrasi ke pemikiran adaptif (wajib):** `thinking: {"type": "enabled", "budget_tokens": N}` mengembalikan error 400 pada Claude Opus 4.7 dan model yang lebih baru. Contoh sebelum dan sesudahnya ada di butir 1 dari [perubahan yang merusak kompatibilitas untuk migrasi dari Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#opus-46-breaking-changes). Migrasi ini juga berpindah dari `client.beta.messages.create()` (csharp: `client.Beta.Messages.Create()`; go: `client.Beta.Messages.New()`; java, rust: `client.beta().messages().create()`; php: `$client->beta->messages->create()`; cli: `ant beta:messages create`) ke `client.messages.create()` (csharp: `client.Messages.Create()`; go: `client.Messages.New()`; java, rust: `client.messages().create()`; php: `$client->messages->create()`; cli: `ant messages create`): pemikiran adaptif dan effort tidak memerlukan namespace SDK beta atau beta header apa pun.
+1. **Migrasi ke pemikiran adaptif (wajib):** `thinking: {"type": "enabled", "budget_tokens": N}` mengembalikan error 400 pada Claude Opus 4.7 dan model yang lebih baru. Contoh sebelum dan sesudahnya ada di butir 1 dari [perubahan yang merusak kompatibilitas untuk migrasi dari Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#opus-46-breaking-changes). Migrasi ini juga berpindah dari `client.beta.messages.create()` (csharp: `client.Beta.Messages.Create()`; go: `client.Beta.Messages.New()`; java, rust: `client.beta().messages().create()`; php: `$client->beta->messages->create()`; cli: `ant beta:messages create`) ke `client.messages.create()` (csharp: `client.Messages.Create()`; go: `client.Messages.New()`; java, rust: `client.messages().create()`; php: `$client->messages->create()`; cli: `ant messages create`): pemikiran adaptif dan effort tidak memerlukan namespace SDK beta atau header beta apa pun.
 
 2. **Hapus header beta effort:** Parameter effort tidak memerlukan header beta. Hapus beta `effort-2025-11-24` dari permintaan Anda.
 

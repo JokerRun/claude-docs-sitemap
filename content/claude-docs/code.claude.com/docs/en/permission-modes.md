@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/permission-modes
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: a979571b8eda4b8d0899629f65c60bb175fc61d2fab2d3b3e48b24ef073fa020
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 6bdc536331d070b7fd4b8ddb5965d1980c0a04c444b3add8dd8c648be39ba60c
 ---
 
 ---
@@ -57,7 +57,7 @@ Claude Code doesn't auto-approve the following in any mode, including `bypassPer
 * Subscriptions to [MCP events](https://code.claude.com/docs/en/mcp.md#mcp-events)
 * Reads outside the working directories while the [`permissions.blockReadsOutsideWorkingDirectories`](https://code.claude.com/docs/en/settings-reference#permissions-blockreadsoutsideworkingdirectories) setting is on: recognized file-reading Bash commands, such as `cat`, prompt even in `bypassPermissions` mode. An [unsandboxed retry](https://code.claude.com/docs/en/sandbox-setup.md#the-unsandboxed-retry-escape-hatch) can prompt too. Requires Claude Code v2.1.257 or later.
 
-  A command the shell parser can't trace, such as one that changes directory more than once or runs a subshell, prompts the same way even when it names no outside path. This prompt doesn't apply when the command runs in the [sandbox](https://code.claude.com/docs/en/sandboxing.md) and the sandbox enforces the block.
+  A command that the shell parser can't trace, such as one that changes directory more than once or runs a subshell, triggers a permission prompt the same way. That includes commands that name only paths inside your working directories. This permission prompt doesn't apply when the command runs in the [sandbox](https://code.claude.com/docs/en/sandboxing.md) and the sandbox enforces the block.
 
   In auto mode, the [classifier](#how-the-classifier-evaluates-actions) can review file-reading and untraceable commands instead of prompting you. Which ones it reviews depends on your connection and on [server-side review](#server-side-classifier-review):
 
@@ -259,8 +259,6 @@ Each interface has its own control for switching permission modes during a sessi
 >
 > * **Auto**: if it's grayed out or missing, check the model, your Desktop version, and your organization's settings against [Auto mode availability](https://code.claude.com/docs/en/desktop.md#auto-mode-availability).
 > * **Bypass permissions**: requires the **Allow bypass permissions mode** toggle in Desktop settings on Pro, Max, and Ultra plans; on Team and Enterprise plans, organization policy controls it instead
->
-> If the prompt box's **+** menu has a **Permission mode** option, switch modes with that option.
 >
 > Cowork has its own permission modes. See the [Cowork docs](https://claude.com/docs/cowork/overview).
 >
@@ -1005,9 +1003,9 @@ For a critical-path removal the classifier doesn't decide, the outcome depends o
 | :- | :- |
 | `default`, `acceptEdits` | Asks you to approve it |
 | `plan` | Asks you to approve it. When [the classifier reviews commands during planning](#analyze-before-you-edit-with-plan-mode) and no bypass permissions are available, handles it as in `auto` mode |
-| `auto` | Asks you to approve it in the terminal, with a [time limit](#time-limits-and-denials-in-auto-and-bypasspermissions-modes). Elsewhere, denies it |
+| `auto` | Asks you to approve it in the terminal, with a [time limit](#time-limits-and-denials-in-auto-and-bypasspermissions-modes). Denies it when that permission prompt isn't available, such as outside the terminal, or for an [in-process teammate](https://code.claude.com/docs/en/agent-teams.md#choose-a-display-mode) or a subagent started in the background |
 | `dontAsk` | Denies it |
-| `bypassPermissions` | In the terminal, asks you to approve it before a time limit runs out. Elsewhere, see [what happens in each place](#time-limits-and-denials-in-auto-and-bypasspermissions-modes) |
+| `bypassPermissions` | In the terminal, asks you to approve it. See [the time limit and what happens elsewhere](#time-limits-and-denials-in-auto-and-bypasspermissions-modes) |
 
 If an explicit [ask rule](https://code.claude.com/docs/en/permissions.md#manage-permissions) matches the command, Claude Code asks you instead, even in `auto` mode and without a time limit. In modes that ask, a [`PermissionRequest` hook](https://code.claude.com/docs/en/hooks#permissionrequest) can answer the prompt. In `auto` mode with no matching ask rule, Claude Code can ignore the hook's `"allow"`, and you then answer the prompt yourself.
 
@@ -1015,11 +1013,12 @@ To run these removals with no prompt in `bypassPermissions` mode, see [Turn off 
 
 ### Time limits and denials in auto and bypassPermissions modes
 
-In `auto` and `bypassPermissions` modes, the terminal prompt for a critical-path removal shows a two-minute countdown:
+In `auto` and `bypassPermissions` modes, the terminal's permission prompt for a [critical-path](#which-paths-are-critical) removal can show a two-minute countdown:
 
 * If the countdown runs out before you answer, Claude Code denies the command and tells Claude what to do instead, so an unattended session keeps working.
 * Press any key while the prompt is open to stop the countdown and keep the prompt waiting for your answer.
 * After three of these prompts run out unanswered in a session, Claude Code stops showing them and immediately denies the removals it would have prompted for. Sending a new message starts the count over.
+* In `bypassPermissions` mode, a permission prompt from an [in-process teammate](https://code.claude.com/docs/en/agent-teams.md#choose-a-display-mode) or a [subagent started in the background](https://code.claude.com/docs/en/sub-agents.md#which-subagents-run-in-the-background) has no countdown. For the `auto` mode denial in these cases, see [Critical-path removals in each permission mode](#critical-path-removals-in-each-permission-mode).
 
 The time limit applies in Claude Code v2.1.281 and later, and so does the `auto` mode denial outside the terminal.
 

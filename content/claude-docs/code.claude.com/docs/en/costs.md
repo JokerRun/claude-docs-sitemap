@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/costs
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 6eed505ea481c0d3c64c6ea4e024116d41e1cf50d67e072e339e2c6c42648709
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 587398ea9d194b82cca97694a8ce94f1e75cf399032fbb0b01fc483f8f87a60c
 ---
 
 ---
@@ -143,7 +143,11 @@ You can run `/insights` on any plan and with any provider. The analysis runs thr
 
 ### Add usage credits to your subscription
 
-[Usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) let you keep working past your plan's usage limit. To manage them, run `/usage-credits` after signing in with your claude.ai subscription through `/login`; the command isn't available with API key authentication. In self-serve Enterprise organizations, Enterprise trials, and Enterprise organizations billed through AWS Marketplace, the command requires Claude Code v2.1.248 or later; earlier versions reject it with [`Unknown command: /usage-credits`](https://code.claude.com/docs/en/errors#unknown-command). What it opens depends on your role:
+[Usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) let you keep working past your plan's usage limit. To manage them, run `/usage-credits` after signing in with your claude.ai subscription through `/login`. The command isn't available with API key authentication, and it can be missing if your organization can't turn on usage credits.
+
+In self-serve Enterprise organizations, Enterprise trials, and Enterprise organizations billed through AWS Marketplace, the command requires Claude Code v2.1.248 or later; earlier versions reject it with [`Unknown command: /usage-credits`](https://code.claude.com/docs/en/errors#unknown-command).
+
+This table shows what the command does for each role:
 
 | Your role | What `/usage-credits` does |
 | :- | :- |
@@ -173,19 +177,24 @@ The table maps each setup to where you see spend, where you cap it, and how you 
 
 By default, Claude Code computes every cost figure it shows developers at list price, so if your organization pays contracted rates, the figures in `/usage`, the status line, and OpenTelemetry don't match your bill. To make them match, set the [`modelPricing`](https://code.claude.com/docs/en/settings-reference#modelpricing) managed setting to your rates. The setting changes what Claude Code reports, not what Anthropic charges. Requires Claude Code v2.1.242 or later.
 
-**1. Take the rates from your contract**
+**1. Write the setting**
 
-Enter the per-million-token rates from your contract. Claude Code doesn't fetch them from the Claude Console, so update the setting when the contract changes.
+Enter the terms from your contract in one or both of these fields. The [`modelPricing` entry](https://code.claude.com/docs/en/settings-reference#modelpricing) has an example.
 
-**2. Write the setting**
+* **`overrides`**: each model's per-million-token rates
+* **`multiplier`**: below 1 for a flat discount or above 1 for a markup. A markup requires Claude Code v2.1.271 or later.
 
-Set `multiplier` below 1 for a flat discount or above 1 for a markup, list each model's four per-token rates under `overrides`, or do both. A markup requires Claude Code v2.1.271 or later. The [`modelPricing` entry](https://code.claude.com/docs/en/settings-reference#modelpricing) has the shape and a paste-ready example.
+**2. Deploy it through managed settings**
 
-**3. Deploy it through managed settings**
+Deliver it as [managed settings](https://code.claude.com/docs/en/managed-settings.md): server-managed settings, an MDM policy, `managed-settings.json`, or a [policy helper](https://code.claude.com/docs/en/managed-settings.md#compute-the-policy-with-a-helper-program).
 
-Deliver it as [managed settings](https://code.claude.com/docs/en/managed-settings.md): server-managed settings, an MDM policy, `managed-settings.json`, or a [policy helper](https://code.claude.com/docs/en/managed-settings.md#compute-the-policy-with-a-helper-program). Claude Code ignores the key in user, project, and local settings and in `--settings`.
+**3. Confirm the setting loaded**
 
-To confirm the setting loaded, run `/usage` in a session that has [received the managed settings](https://code.claude.com/docs/en/managed-settings.md#read-the-source-in-%2Fstatus): the Session block's `Estimated cost` line carries the note `at your organization's configured rates`. The figures are estimates. The per-million-token prices in the `/model` picker stay at list price.
+Run `/usage` in a session that has [received the managed settings](https://code.claude.com/docs/en/managed-settings.md#read-the-source-in-%2Fstatus). The Session block's `Estimated cost` line shows `at your organization's configured rates`.
+
+Update the setting when your contract changes.
+
+The figures are estimates. The per-million-token prices in the `/model` picker stay at list price.
 
 ### Claude for Teams and Enterprise
 

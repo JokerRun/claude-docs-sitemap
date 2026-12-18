@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/messages/count_tokens
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 45fd02276030555767d0f8a37bcae0843d013224f1f033288e28ee03e9bbeaa1
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: b1e5811801fe5e377176485f21dce3c26e6ecbe825a69d5d2c6ba64732cbeb47
 ---
 
 ---
@@ -3110,6 +3110,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `tool_reference_unresolved` (HTTP status 400)
 
   A tool change or MCP tool listing references a tool or MCP server that is not defined at that position in the conversation.
+
+- `organization_media_urls_disabled` (HTTP status 403)
+
+  An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
 
 - `request_body_too_large_after_decoding` (HTTP status 413)
 

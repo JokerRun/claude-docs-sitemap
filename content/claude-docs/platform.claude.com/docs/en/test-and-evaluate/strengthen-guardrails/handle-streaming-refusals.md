@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: f93bd42ab5a26a11b984b053bbc498158b04b9c443433ee9b3152742409527de
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 5d3dbd8b427c7c46f2e0fdf6fe97a002235b67e2cd0fe2bea4407bf578286475
 ---
 
 ---
@@ -338,19 +338,27 @@ Here’s how to detect and handle streaming refusals in your application:
       println!("Conversation reset due to refusal");
   }
 
-  let client = anthropic::Client::from_env()?;
-  let mut messages = vec![MessageParam::user("Hello")];
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+      let mut messages = vec![MessageParam::user("Hello")];
 
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages.clone(), 1024);
-  let mut stream = client.messages().create_stream(params).await?;
-  while let Some(event) = stream.try_next().await? {
-      // Check for refusal in message delta
-      if let MessageStreamEvent::MessageDelta(event) = event
-          && event.delta.stop_reason == Some(StopReason::Refusal)
-      {
-          reset_conversation(&mut messages);
-          break;
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages(messages.clone())
+          .build();
+      let mut stream = client.messages().create_stream(params).await?;
+      while let Some(event) = stream.try_next().await? {
+          // Check for refusal in message delta
+          if let MessageStreamEvent::MessageDelta(event) = event
+              && event.delta.stop_reason == Some(StopReason::Refusal)
+          {
+              reset_conversation(&mut messages);
+              break;
+          }
       }
+      Ok(())
   }
   ```
 </CodeGroup>

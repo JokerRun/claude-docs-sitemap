@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 516784069c43f3b89953ce39dc42c8d98f52edcb79ff332267cd90bcd5bd30b3
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 9d6959c5f2dc584e2ffffbe2e58c3331dab0f1df51ec30b1b7c1155900e35b45
 ---
 
 ---
@@ -204,35 +204,41 @@ Dapatkan penggunaan token harian untuk minggu pertama bulan September, satu bari
   ```rust Rust
   // cargo add anthropic --features admin
   use anthropic::{
-      Timestamp,
+      Client, Timestamp,
       types::beta::organization::analytics::{
           BetaAnalyticsTimeBucketWidth,
           usage::{BetaAnalyticsUsageGroupBy, UsageListParams},
       },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = UsageListParams::builder()
-      .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
-      .ending_at(Timestamp::try_from("2026-09-08T00:00:00Z")?)
-      .time_bucket_width(BetaAnalyticsTimeBucketWidth::Day)
-      .group_by([BetaAnalyticsUsageGroupBy::Model])
-      .limit(10)
-      .build();
-  let mut rows = client
-      .beta()
-      .organization()
-      .analytics()
-      .usage()
-      .list(params)
-      .auto_pager();
+      let params = UsageListParams::builder()
+          .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
+          .ending_at(Timestamp::try_from("2026-09-08T00:00:00Z")?)
+          .time_bucket_width(BetaAnalyticsTimeBucketWidth::Day)
+          .group_by([BetaAnalyticsUsageGroupBy::Model])
+          .limit(10)
+          .build();
+      let mut rows = client
+          .beta()
+          .organization()
+          .analytics()
+          .usage()
+          .list(params)
+          .auto_pager();
 
-  while let Some(row) = rows.try_next().await? {
-      println!(
-          "{} {:?}: {}",
-          row.starting_at, row.group.model, row.usage.total_tokens
-      );
+      while let Some(row) = rows.try_next().await? {
+          println!(
+              "{} {}: {}",
+              row.starting_at,
+              row.group.model.as_deref().unwrap_or("none"),
+              row.usage.total_tokens
+          );
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -490,29 +496,35 @@ Misalnya, untuk melihat penggunaan selama seminggu untuk satu workspace dan satu
 
   ```rust Rust
   use anthropic::{
-      Timestamp,
+      Client, Timestamp,
       types::beta::organization::analytics::usage::{BetaAnalyticsUsageGroupBy, UsageListParams},
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = UsageListParams::builder()
-      .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
-      .ending_at(Timestamp::try_from("2026-09-08T00:00:00Z")?)
-      .workspace_ids(["wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"])
-      .api_key_ids(["apikey_01Rj2N8SVvo6BePZj99NhmiT"])
-      .group_by([BetaAnalyticsUsageGroupBy::ServiceTier])
-      .build();
-  let mut rows = client
-      .beta()
-      .organization()
-      .analytics()
-      .usage()
-      .list(params)
-      .auto_pager();
+      let params = UsageListParams::builder()
+          .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
+          .ending_at(Timestamp::try_from("2026-09-08T00:00:00Z")?)
+          .workspace_ids(["wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"])
+          .api_key_ids(["apikey_01Rj2N8SVvo6BePZj99NhmiT"])
+          .group_by([BetaAnalyticsUsageGroupBy::ServiceTier])
+          .build();
+      let mut rows = client
+          .beta()
+          .organization()
+          .analytics()
+          .usage()
+          .list(params)
+          .auto_pager();
 
-  while let Some(row) = rows.try_next().await? {
-      println!("{:?}: {}", row.group.service_tier, row.usage.total_tokens);
+      while let Some(row) = rows.try_next().await? {
+          let tier = row.group.service_tier.as_ref();
+          let tier = tier.map_or("none", |tier| tier.as_str());
+          println!("{tier}: {}", row.usage.total_tokens);
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -675,31 +687,35 @@ Untuk menemukan pengguna, akun layanan, dan kunci API mana yang membuat perminta
 
   ```rust Rust
   use anthropic::{
-      Timestamp,
+      Client, Timestamp,
       types::beta::organization::analytics::usage::{
           BetaAnalyticsUsageGroupBy, BetaAnalyticsUsageOrderBy, UsageListParams,
       },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = UsageListParams::builder()
-      .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
-      .ending_at(Timestamp::try_from("2026-10-01T00:00:00Z")?)
-      .group_by([BetaAnalyticsUsageGroupBy::Actor])
-      .order_by(BetaAnalyticsUsageOrderBy::Requests)
-      .limit(25)
-      .build();
-  let mut rows = client
-      .beta()
-      .organization()
-      .analytics()
-      .usage()
-      .list(params)
-      .auto_pager();
+      let params = UsageListParams::builder()
+          .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
+          .ending_at(Timestamp::try_from("2026-10-01T00:00:00Z")?)
+          .group_by([BetaAnalyticsUsageGroupBy::Actor])
+          .order_by(BetaAnalyticsUsageOrderBy::Requests)
+          .limit(25)
+          .build();
+      let mut rows = client
+          .beta()
+          .organization()
+          .analytics()
+          .usage()
+          .list(params)
+          .auto_pager();
 
-  while let Some(row) = rows.try_next().await? {
-      println!("{:?}: {:?}", row.group.actor, row.usage.requests);
+      while let Some(row) = rows.try_next().await? {
+          println!("{:?}: {:?}", row.group.actor, row.usage.requests);
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -862,34 +878,38 @@ Dua dimensi tambahan hanya ada pada endpoint ini dan tidak dihitung dalam batas 
 
   ```rust Rust
   use anthropic::{
-      Timestamp,
+      Client, Timestamp,
       types::beta::organization::analytics::cost::{BetaAnalyticsCostGroupBy, CostListParams},
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = CostListParams::builder()
-      .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
-      .ending_at(Timestamp::try_from("2026-10-01T00:00:00Z")?)
-      .group_by([
-          BetaAnalyticsCostGroupBy::Model,
-          BetaAnalyticsCostGroupBy::CostType,
-          BetaAnalyticsCostGroupBy::TokenType,
-      ])
-      .build();
-  let mut rows = client
-      .beta()
-      .organization()
-      .analytics()
-      .cost()
-      .list(params)
-      .auto_pager();
+      let params = CostListParams::builder()
+          .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
+          .ending_at(Timestamp::try_from("2026-10-01T00:00:00Z")?)
+          .group_by([
+              BetaAnalyticsCostGroupBy::Model,
+              BetaAnalyticsCostGroupBy::CostType,
+              BetaAnalyticsCostGroupBy::TokenType,
+          ])
+          .build();
+      let mut rows = client
+          .beta()
+          .organization()
+          .analytics()
+          .cost()
+          .list(params)
+          .auto_pager();
 
-  while let Some(row) = rows.try_next().await? {
-      println!(
-          "{:?} {:?} {:?}: {}",
-          row.group.model, row.group.cost_type, row.group.token_type, row.cost.amount
-      );
+      while let Some(row) = rows.try_next().await? {
+          println!(
+              "{:?} {:?} {:?}: {}",
+              row.group.model, row.group.cost_type, row.group.token_type, row.cost.amount
+          );
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -1098,28 +1118,36 @@ Permintaan ini mendapatkan biaya bulan Oktober untuk setiap organisasi anak:
 
   ```rust Rust
   use anthropic::{
-      Timestamp,
+      Client, Timestamp,
       types::beta::organization::analytics::cost::{BetaAnalyticsCostGroupBy, CostListParams},
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = CostListParams::builder()
-      .starting_at(Timestamp::try_from("2026-10-01T00:00:00Z")?)
-      .ending_at(Timestamp::try_from("2026-11-01T00:00:00Z")?)
-      .group_by([BetaAnalyticsCostGroupBy::OrganizationId])
-      .limit(100)
-      .build();
-  let mut rows = client
-      .beta()
-      .organization()
-      .analytics()
-      .cost()
-      .list(params)
-      .auto_pager();
+      let params = CostListParams::builder()
+          .starting_at(Timestamp::try_from("2026-10-01T00:00:00Z")?)
+          .ending_at(Timestamp::try_from("2026-11-01T00:00:00Z")?)
+          .group_by([BetaAnalyticsCostGroupBy::OrganizationId])
+          .limit(100)
+          .build();
+      let mut rows = client
+          .beta()
+          .organization()
+          .analytics()
+          .cost()
+          .list(params)
+          .auto_pager();
 
-  while let Some(row) = rows.try_next().await? {
-      println!("{:?}: {} cents", row.group.organization_id, row.cost.amount);
+      while let Some(row) = rows.try_next().await? {
+          println!(
+              "{}: {} cents",
+              row.group.organization_id.as_deref().unwrap_or("none"),
+              row.cost.amount
+          );
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -1321,35 +1349,41 @@ dan sesudahnya:
 
   ```rust Rust
   use anthropic::{
-      Timestamp,
+      Client, Timestamp,
       types::beta::organization::analytics::{
           BetaAnalyticsTimeBucketWidth,
           usage::{BetaAnalyticsUsageGroupBy, UsageListParams},
       },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = UsageListParams::builder()
-      .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
-      .ending_at(Timestamp::try_from("2026-09-08T00:00:00Z")?)
-      .time_bucket_width(BetaAnalyticsTimeBucketWidth::Day)
-      .group_by([BetaAnalyticsUsageGroupBy::Model])
-      .limit(1000)
-      .build();
-  let mut rows = client
-      .beta()
-      .organization()
-      .analytics()
-      .usage()
-      .list(params)
-      .auto_pager();
+      let params = UsageListParams::builder()
+          .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
+          .ending_at(Timestamp::try_from("2026-09-08T00:00:00Z")?)
+          .time_bucket_width(BetaAnalyticsTimeBucketWidth::Day)
+          .group_by([BetaAnalyticsUsageGroupBy::Model])
+          .limit(1000)
+          .build();
+      let mut rows = client
+          .beta()
+          .organization()
+          .analytics()
+          .usage()
+          .list(params)
+          .auto_pager();
 
-  while let Some(row) = rows.try_next().await? {
-      println!(
-          "{} {:?}: {}",
-          row.starting_at, row.group.model, row.usage.total_tokens
-      );
+      while let Some(row) = rows.try_next().await? {
+          println!(
+              "{} {}: {}",
+              row.starting_at,
+              row.group.model.as_deref().unwrap_or("none"),
+              row.usage.total_tokens
+          );
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -1608,52 +1642,56 @@ Biaya harian berdasarkan workspace, model, tingkat layanan, jendela konteks, dan
 
   ```rust Rust
   use anthropic::{
-      Timestamp,
+      Client, Timestamp,
       types::beta::organization::analytics::{
           BetaAnalyticsTimeBucketWidth,
           cost::{BetaAnalyticsCostGroupBy, CostListParams},
       },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = CostListParams::builder()
-      .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
-      .ending_at(Timestamp::try_from("2026-09-08T00:00:00Z")?)
-      .time_bucket_width(BetaAnalyticsTimeBucketWidth::Day)
-      .group_by([
-          BetaAnalyticsCostGroupBy::WorkspaceId,
-          BetaAnalyticsCostGroupBy::Model,
-          BetaAnalyticsCostGroupBy::ServiceTier,
-          BetaAnalyticsCostGroupBy::ContextWindow,
-          BetaAnalyticsCostGroupBy::InferenceGeo,
-          BetaAnalyticsCostGroupBy::CostType,
-          BetaAnalyticsCostGroupBy::TokenType,
-      ])
-      .limit(1000)
-      .build();
-  let mut rows = client
-      .beta()
-      .organization()
-      .analytics()
-      .cost()
-      .list(params)
-      .auto_pager();
+      let params = CostListParams::builder()
+          .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
+          .ending_at(Timestamp::try_from("2026-09-08T00:00:00Z")?)
+          .time_bucket_width(BetaAnalyticsTimeBucketWidth::Day)
+          .group_by([
+              BetaAnalyticsCostGroupBy::WorkspaceId,
+              BetaAnalyticsCostGroupBy::Model,
+              BetaAnalyticsCostGroupBy::ServiceTier,
+              BetaAnalyticsCostGroupBy::ContextWindow,
+              BetaAnalyticsCostGroupBy::InferenceGeo,
+              BetaAnalyticsCostGroupBy::CostType,
+              BetaAnalyticsCostGroupBy::TokenType,
+          ])
+          .limit(1000)
+          .build();
+      let mut rows = client
+          .beta()
+          .organization()
+          .analytics()
+          .cost()
+          .list(params)
+          .auto_pager();
 
-  while let Some(row) = rows.try_next().await? {
-      let group = row.group;
-      println!(
-          "{} {:?} {:?} {:?} {:?} {:?} {:?} {:?}: {}",
-          row.starting_at,
-          group.workspace_id,
-          group.model,
-          group.service_tier,
-          group.context_window,
-          group.inference_geo,
-          group.cost_type,
-          group.token_type,
-          row.cost.amount
-      );
+      while let Some(row) = rows.try_next().await? {
+          let group = row.group;
+          println!(
+              "{} {:?} {:?} {:?} {:?} {:?} {:?} {:?}: {}",
+              row.starting_at,
+              group.workspace_id,
+              group.model,
+              group.service_tier,
+              group.context_window,
+              group.inference_geo,
+              group.cost_type,
+              group.token_type,
+              row.cost.amount
+          );
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -1824,7 +1862,7 @@ Biaya per pengguna selama sebulan, sebelumnya:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = UserCostReportListParams::builder()
       .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
@@ -2027,40 +2065,42 @@ dan sesudahnya, dengan tambahan rincian berdasarkan produk:
 
   ```rust Rust
   use anthropic::{
-      Timestamp,
+      Client, Timestamp,
       types::beta::organization::analytics::{
           BetaAnalyticsActor, BetaAnalyticsActorType,
           cost::{BetaAnalyticsCostGroupBy, CostListParams},
       },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = CostListParams::builder()
-      .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
-      .ending_at(Timestamp::try_from("2026-10-01T00:00:00Z")?)
-      .actor_types([BetaAnalyticsActorType::UserActor])
-      .group_by([
-          BetaAnalyticsCostGroupBy::Actor,
-          BetaAnalyticsCostGroupBy::Product,
-      ])
-      .limit(100)
-      .build();
-  let mut rows = client
-      .beta()
-      .organization()
-      .analytics()
-      .cost()
-      .list(params)
-      .auto_pager();
+      let params = CostListParams::builder()
+          .starting_at(Timestamp::try_from("2026-09-01T00:00:00Z")?)
+          .ending_at(Timestamp::try_from("2026-10-01T00:00:00Z")?)
+          .actor_types([BetaAnalyticsActorType::UserActor])
+          .group_by([
+              BetaAnalyticsCostGroupBy::Actor,
+              BetaAnalyticsCostGroupBy::Product,
+          ])
+          .limit(100)
+          .build();
+      let mut rows = client
+          .beta()
+          .organization()
+          .analytics()
+          .cost()
+          .list(params)
+          .auto_pager();
 
-  while let Some(row) = rows.try_next().await? {
-      if let Some(BetaAnalyticsActor::User(actor)) = row.group.actor {
-          println!(
-              "{} {:?}: {}",
-              actor.user_id, row.group.product, row.cost.amount
-          );
+      while let Some(row) = rows.try_next().await? {
+          if let Some(BetaAnalyticsActor::User(actor)) = row.group.actor {
+              let product = row.group.product.as_deref().unwrap_or("none");
+              println!("{} {product}: {}", actor.user_id, row.cost.amount);
+          }
       }
+      Ok(())
   }
   ```
 </CodeGroup>

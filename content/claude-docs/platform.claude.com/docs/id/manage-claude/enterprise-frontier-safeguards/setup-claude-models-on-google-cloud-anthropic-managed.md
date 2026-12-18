@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: eeec2451ec26b07865ffaf7680d88f6754c6d85f137d0093a26b6dbd9201974a
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 91da52caccba4b59b6b4fc59adeacbfe303783b94f9e77d75cd6a0e704c99b03
 ---
 
 ---
@@ -37,7 +37,7 @@ Jika organisasi Anda memiliki perjanjian Legacy Zero Data Retention (ZDR), gunak
 
 Untuk beban kerja yang melibatkan PHI, gunakan organisasi terpisah dengan kesiapan HIPAA diaktifkan.
 
-Kesiapan HIPAA memerlukan BAA dengan Anthropic, dan EFS saat ini tidak tersedia bagi perusahaan yang memiliki BAA. Tanyakan kepada tim akun Anthropic Anda sebelum Anda mengaktifkan kesiapan HIPAA.
+Kesiapan HIPAA memerlukan BAA dengan Anthropic, yang [membuat EFS tidak dapat digunakan pada dua platform lainnya](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#baa).
 
 Terakhir, jawab pertanyaan-pertanyaan berikut:
 
@@ -73,7 +73,7 @@ Untuk membuka Claude Console, buka [Claude Platform](https://console.cloud.googl
 
 ## Apa yang berubah saat Anda mendapatkan akses
 
-Jika perusahaan Anda memiliki “Business Associate Agreement” (Perjanjian Rekanan Bisnis), atau BAA, dengan Anthropic, EFS saat ini tidak tersedia untuk organisasi Anda.
+BAA saja tidak menghalangi Anda untuk menggunakan EFS di platform ini.
 
 <Warning>
   Menerima ketentuan akan mengaktifkan Compliance API untuk organisasi Anda, dan untuk organisasi lain mana pun yang memenuhi syarat yang terhubung ke profil [Verification Portal](https://portal.anthropic.com) Anda.
@@ -81,9 +81,11 @@ Jika perusahaan Anda memiliki “Business Associate Agreement” (Perjanjian Rek
 
 Menerima ketentuan juga memungkinkan Admin Organisasi untuk menonaktifkan Anthropic Human Review. Jika tim akun Anthropic Anda telah memberikan akses kepada organisasi Anda, lewati bagian ini.
 
-Hanya organisasi yang memenuhi syarat yang dapat memperoleh Enterprise Frontier Safeguards. Untuk meminta akses ke EFS, hubungi tim akun Anthropic Anda. Jika Anda tidak memiliki tim akun, lengkapi [formulir permintaan Enterprise Frontier Safeguards](https://claude.com/form/enterprise-frontier-safeguards). EFS saat ini hanya tersedia untuk penggunaan internal organisasi Anda. Jika organisasi Anda mengaktifkan [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness), organisasi tersebut tidak dapat memperoleh EFS. Anda tidak dapat menggabungkan EFS dengan beberapa program akses Anthropic, jadi beri tahu tim akun Anthropic Anda program mana yang digunakan oleh organisasi-organisasi Anda.
+Hanya organisasi yang memenuhi syarat yang dapat memperoleh Enterprise Frontier Safeguards. Jika Anthropic belum menyetujui organisasi Anda, [ajukan permohonan Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/apply) terlebih dahulu. Batasan berikut berlaku:
 
-Anda dapat menggabungkan EFS dengan [Cyber Verification Program](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/cyber-verification-program).
+* EFS hanya untuk penggunaan internal organisasi Anda, kecuali Anthropic menyetujui perusahaan Anda untuk [menawarkan EFS kepada pelanggan Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms).
+* Organisasi dengan [kesiapan HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness) yang diaktifkan tidak dapat memperoleh EFS.
+* Anda tidak dapat menggabungkan EFS dengan beberapa program akses Anthropic, jadi beri tahu tim akun Anthropic Anda atau [dukungan Anthropic](https://support.claude.com/en/articles/9015913-how-to-get-support) program mana yang digunakan oleh organisasi Anda. Anda dapat menggabungkannya dengan [Cyber Verification Program](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/cyber-verification-program).
 
 Menerima ketentuan mengubah lebih dari sekadar workspace yang Anda rencanakan untuk digunakan. Bacalah perubahan utama berikut sebelum Anda menerima:
 
@@ -93,6 +95,7 @@ Menerima ketentuan mengubah lebih dari sekadar workspace yang Anda rencanakan un
 
     * **Claude Platform atau Claude Models on Google Cloud (Anthropic managed):** Fitur ini menjadi aktif untuk seluruh organisasi Anda saat pertama kali Anda mulai menghubungkan bucket, melampirkan kunci yang dikelola pelanggan, atau menonaktifkan Anthropic Human Review.
     * **Claude Platform on AWS:** Fitur ini menjadi aktif satu per satu untuk setiap workspace, saat Anda mengaktifkan EFS untuk workspace tersebut atau melampirkan kunci yang dikelola pelanggan ke workspace tersebut.
+    * **Salah satu dari platform ini, jika Anda menawarkan EFS kepada pelanggan Anda:** [Aturan Access Transparency yang berbeda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on) hanya berlaku di organisasi yang membawa lalu lintas pelanggan Anda, dan hanya setelah Anthropic menyiapkan organisasi tersebut.
 
     Untuk mengetahui organisasi dan workspace mana saja yang memiliki Access Transparency, tanyakan kepada tim akun Anthropic Anda.
   </Accordion>
@@ -112,11 +115,19 @@ Menerima ketentuan mengubah lebih dari sekadar workspace yang Anda rencanakan un
 
 Anda mendapatkan akses ke EFS hanya setelah Anda menerima ketentuan dan Anthropic memiliki catatan bahwa organisasi Anda tidak memproses PHI. Catatan tersebut [membuat kesiapan HIPAA tidak dapat diaktifkan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#phi) untuk organisasi Anda.
 
+Jika perusahaan Anda memiliki “Business Associate Agreement” (Perjanjian Rekanan Bisnis), atau BAA, dengan Anthropic sekaligus Legacy Zero Data Retention (ZDR), [gunakan EFS di organisasi baru](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#baa). Jangan mengonfirmasi bahwa organisasi Anda saat ini bebas dari PHI, baik di Verification Portal maupun melalui tim akun Anda.
+
+Sebelum Anda menerima ketentuan, Verification Portal dapat meminta Anda untuk mengonfirmasi [persyaratan program](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#program-requirements).
+
 Untuk menerima ketentuan, buka halaman [Program](https://platform.claude.com/settings/programs) di Claude Console dan klik **Terima ketentuan** pada kartu **Enterprise Frontier Safeguards**. Jika Anda tidak melihat **Terima ketentuan** di sana, klik **Buka Portal Verifikasi** di halaman yang sama, lalu klik **Setujui ketentuan** di Verification Portal.
 
 Jika portal menanyakan tentang PHI, ikuti petunjuknya. Jika tidak, mintalah tim akun Anthropic Anda untuk menambahkan catatan tersebut.
 
-Mintalah akses kepada tim akun Anthropic Anda jika Anda tidak dapat membuka Verification Portal atau juga tidak melihat **Setujui ketentuan** di sana. Jika Anda tidak memiliki tim akun, lengkapi [formulir permintaan Enterprise Frontier Safeguards](https://claude.com/form/enterprise-frontier-safeguards).
+Beberapa kasus memerlukan langkah tambahan:
+
+* Jika kartu **Enterprise Frontier Safeguards** di portal menampilkan **Terapkan**, buka [Mengajukan permohonan Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/apply).
+* Jika kartu tersebut menampilkan **View**, perusahaan Anda sudah mengajukan permohonan. Jika halaman permohonan menampilkan **Finish setup**, klik tombol tersebut untuk membuka ketentuan. Jika tidak, lihat [Tunggu keputusan](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/apply#wait-for-the-decision).
+* Jika Anda tidak dapat membuka portal atau tidak ada satu pun dari kasus ini yang menjelaskan mengapa Anda tidak memiliki akses, tanyakan kepada tim akun Anthropic Anda atau [hubungi dukungan](https://support.claude.com/en/articles/9015913-how-to-get-support).
 
 ## 1. Tambahkan sumber daya cloud
 

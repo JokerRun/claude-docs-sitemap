@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 5d41ffe24c449babedc15525cfe46d02d0540b943d8a5faf3178b4ac963e8b32
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 2e6d3c1339408f146cbbf354b685a70fb085b14494c9e4bf6fa1d474147c4952
 ---
 
 ---
@@ -244,11 +244,15 @@ Menetapkan peran dalam “system prompt” (prompt sistem) memfokuskan perilaku 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("How do I sort a list of dictionaries by key?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .system("You are a helpful coding assistant specializing in Python.");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .system("You are a helpful coding assistant specializing in Python.")
+      .build();
   let message = client.messages().create(params).await?;
 
   println!("{:#?}", message.content);
@@ -733,12 +737,16 @@ Permintaan berikut menggunakan anggaran manual, yaitu bentuk yang perlu ditingga
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // Sebelumnya: extended thinking (pemikiran diperpanjang) dengan anggaran manual
   let question = MessageParam::user("...");
-  let params = MessageCreateParams::new(Model::ClaudeOpus4_6, [question], 16_000)
-      .thinking(ThinkingConfigEnabled::new(10_000)); // budget_tokens
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus4_6)
+      .max_tokens(16_000)
+      .messages([question])
+      .thinking(ThinkingConfigEnabled::new(10_000)) // budget_tokens
+      .build();
   client.messages().create(params).await?;
   ```
 </CodeGroup>
@@ -888,13 +896,17 @@ Kedua permintaan menetapkan `max_tokens` ke `16000`.
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // Sesudah: pemikiran adaptif dengan effort
   let question = MessageParam::user("...");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(16_000)
+      .messages([question])
       .thinking(ThinkingConfigAdaptive::new())
-      .output_config(OutputConfig::new().effort(EffortLevel::High));
+      .output_config(OutputConfig::new().effort(EffortLevel::High))
+      .build();
   client.messages().create(params).await?;
   ```
 </CodeGroup>

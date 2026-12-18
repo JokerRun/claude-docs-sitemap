@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/plugins/host-marketplace
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 4c9f28637af5157d97a3a9c2af63fd848320aa9cbd28d962c53376c6061bcb80
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: c603b8153c331a9a0780c54b69ba01e7cc7a3de943bf39a08c825fef6faa22bb
 ---
 
 ---
@@ -305,7 +305,7 @@ In your shell, run `claude plugin validate .` after editing the map. It rejects 
 To uninstall a removed plugin from users' machines rather than leave a copy behind, set `"forceRemoveDeletedPlugins": true` at the top level of `marketplace.json`. After a user's copy of your marketplace [picks up your changes](#turn-on-auto-update), Claude Code does the following when it starts a session on that user's machine:
 
 1. Compares what users installed from your marketplace against the entries and the `renames` map, and treats any plugin that is neither listed nor renamed as removed.
-2. Uninstalls each removed plugin from the user, project, and local scopes. Plugins that only managed settings installed stay in place.
+2. Uninstalls newly removed plugins at user scope, and at project and local scope for the folder that the session started in. Plugins installed only through managed settings stay in place.
 3. Lists each uninstalled plugin under **Needs attention** on the **Installed** tab in `/plugin`.
 
 On v2.1.348 or later, removed plugins stay installed for users whose `github` or `git` marketplace source has a [`path` field](https://code.claude.com/docs/en/plugins/marketplace-reference#fields-by-type) other than `.claude-plugin/marketplace.json`.

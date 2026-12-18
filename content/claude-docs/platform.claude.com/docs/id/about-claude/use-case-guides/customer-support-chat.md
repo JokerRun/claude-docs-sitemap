@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/use-case-guides/customer-support-chat
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: e56ea8eb901c63d50b51224f5cf35a202bd3774520bea08e389548a4794a88b0
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: c2e08a2a3251436e1efe5734ea5d734b47c80d3d13f66eb2ffb1a909034b25b7
 ---
 
 ---
@@ -1071,7 +1071,8 @@ Kelas ini harus memiliki dua metode utama: satu yang memanggil API untuk menghas
   use anthropic::{
       Client,
       types::messages::{
-          Message, MessageCreateParams, MessageParam, StopReason, ToolResultBlockParam, ToolUseBlock,
+          Message, MessageCreateParams, MessageParam, Model, StopReason, Tool, ToolResultBlockParam,
+          ToolUseBlock,
       },
   };
 
@@ -1092,9 +1093,13 @@ Kelas ini harus memiliki dua metode utama: satu yang memanggil API untuk menghas
       }
 
       async fn generate_message(&self, max_tokens: i64) -> anyhow::Result<Message> {
-          let params = MessageCreateParams::new(MODEL, self.messages.clone(), max_tokens)
+          let params = MessageCreateParams::builder()
+              .model(MODEL)
+              .max_tokens(max_tokens)
+              .messages(self.messages.clone())
               .system(IDENTITY)
-              .tools(tools());
+              .tools(tools())
+              .build();
           Ok(self.client.messages().create(params).await?)
       }
 
@@ -1113,17 +1118,16 @@ Kelas ini harus memiliki dua metode utama: satu yang memanggil API untuk menghas
           }
 
           let response_text = response.text();
-          if response_text.is_empty() {
-              anyhow::bail!("An error occurred: Unexpected response type");
-          }
+          anyhow::ensure!(
+              !response_text.is_empty(),
+              "An error occurred: Unexpected response type"
+          );
           self.messages.push(MessageParam::assistant(&response_text));
           Ok(response_text)
       }
 
       fn handle_tool_use(call: &ToolUseBlock) -> anyhow::Result<ToolResultBlockParam> {
-          if call.name != "get_quote" {
-              anyhow::bail!("An unexpected tool was used");
-          }
+          anyhow::ensure!(call.name == "get_quote", "An unexpected tool was used");
 
           let premium = get_quote(call.parse_input()?);
           Ok(call.result(format!("Quote generated: ${premium:.2} per month")))

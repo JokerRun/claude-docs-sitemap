@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: d570f23a68ea4d8cb56cf6bd0a4224a949e4ca4f92a7adeaaaca8113756a68b3
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 52ab14ccb073776bd98e44d569a84cf6af844cf8febd3320bd17e509613407d5
 ---
 
 ---
@@ -1071,7 +1071,8 @@ The class should have two main methods: one that calls the API to generate a mes
   use anthropic::{
       Client,
       types::messages::{
-          Message, MessageCreateParams, MessageParam, StopReason, ToolResultBlockParam, ToolUseBlock,
+          Message, MessageCreateParams, MessageParam, Model, StopReason, Tool, ToolResultBlockParam,
+          ToolUseBlock,
       },
   };
 
@@ -1092,9 +1093,13 @@ The class should have two main methods: one that calls the API to generate a mes
       }
 
       async fn generate_message(&self, max_tokens: i64) -> anyhow::Result<Message> {
-          let params = MessageCreateParams::new(MODEL, self.messages.clone(), max_tokens)
+          let params = MessageCreateParams::builder()
+              .model(MODEL)
+              .max_tokens(max_tokens)
+              .messages(self.messages.clone())
               .system(IDENTITY)
-              .tools(tools());
+              .tools(tools())
+              .build();
           Ok(self.client.messages().create(params).await?)
       }
 
@@ -1113,17 +1118,16 @@ The class should have two main methods: one that calls the API to generate a mes
           }
 
           let response_text = response.text();
-          if response_text.is_empty() {
-              anyhow::bail!("An error occurred: Unexpected response type");
-          }
+          anyhow::ensure!(
+              !response_text.is_empty(),
+              "An error occurred: Unexpected response type"
+          );
           self.messages.push(MessageParam::assistant(&response_text));
           Ok(response_text)
       }
 
       fn handle_tool_use(call: &ToolUseBlock) -> anyhow::Result<ToolResultBlockParam> {
-          if call.name != "get_quote" {
-              anyhow::bail!("An unexpected tool was used");
-          }
+          anyhow::ensure!(call.name == "get_quote", "An unexpected tool was used");
 
           let premium = get_quote(call.parse_input()?);
           Ok(call.result(format!("Quote generated: ${premium:.2} per month")))

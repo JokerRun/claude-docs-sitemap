@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 808fa8ae05c7ae430d231a73dfb0121bdba948fe8872e07f3b828f5f5010e4e5
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: e3ec115ffb2e8dbb321004cdb37d520cf101f75c9603d272996a65a2699cbe2c
 ---
 
 ---
@@ -285,13 +285,17 @@ Tambahkan toolset penggunaan komputer ke array `tools` dari permintaan [Messages
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Save a picture of a cat to my desktop.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
       .add_tool(ComputerToolset20260801::new())
       .add_tool(ToolTextEditor20250728::new())
-      .add_tool(ToolBash20250124::new());
+      .add_tool(ToolBash20250124::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -726,13 +730,17 @@ Inti dari penggunaan komputer adalah “loop agen”: sebuah siklus di mana Clau
   /// Menjalankan loop agen computer-use hingga Claude berhenti meminta alat
   /// atau batas iterasi tercapai.
   async fn sampling_loop(
-      client: &anthropic::Client,
+      client: &Client,
       model: Model,
       messages: Vec<MessageParam>,
       max_iterations: usize,
   ) -> anthropic::Result<Vec<MessageParam>> {
-      let mut params =
-          MessageCreateParams::new(model, messages, 4096).add_tool(ComputerToolset20260801::new());
+      let mut params = MessageCreateParams::builder()
+          .model(model)
+          .max_tokens(4096)
+          .messages(messages)
+          .add_tool(ComputerToolset20260801::new())
+          .build();
 
       for _ in 0..max_iterations {
           let response = client.messages().create(&params).await?;
@@ -1922,8 +1930,6 @@ Jika layar Anda lebih besar dari batas tersebut, ubah ukuran setiap screenshot s
   ```
 
   ```rust Rust
-  let (screen_width, screen_height) = (1512.0, 982.0);
-
   /// Menghitung faktor skala agar memenuhi batasan API.
   fn scale_factor(width: f64, height: f64) -> f64 {
       let long_edge_scale = 1568.0 / width.max(height);
@@ -1932,16 +1938,22 @@ Jika layar Anda lebih besar dari batas tersebut, ubah ukuran setiap screenshot s
       long_edge_scale.min(total_pixels_scale).min(1.0)
   }
 
-  // Saat mengambil tangkapan layar
-  let scale = scale_factor(screen_width, screen_height);
-  let scaled_width = (screen_width * scale) as u32;
-  let scaled_height = (screen_height * scale) as u32;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let (screen_width, screen_height) = (1512.0, 982.0);
 
-  // Ubah ukuran gambar ke dimensi yang diskalakan sebelum dikirim ke Claude
-  let screenshot = capture_and_resize(scaled_width, scaled_height);
+      // Saat mengambil tangkapan layar
+      let scale = scale_factor(screen_width, screen_height);
+      let scaled_width = (screen_width * scale) as u32;
+      let scaled_height = (screen_height * scale) as u32;
 
-  // Saat menangani koordinat dari Claude, skalakan kembali ke ukuran semula
-  let execute_click = |x: f64, y: f64| perform_click(x / scale, y / scale);
+      // Ubah ukuran gambar ke dimensi yang diskalakan sebelum dikirim ke Claude
+      let screenshot = capture_and_resize(scaled_width, scaled_height);
+
+      // Saat menangani koordinat dari Claude, skalakan kembali ke ukuran semula
+      let execute_click = |x: f64, y: f64| perform_click(x / scale, y / scale);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -2196,12 +2208,12 @@ Jika klik meleset dari targetnya, penyebabnya biasanya salah satu dari berikut:
       const DISPLAY_HEIGHT: i64 = 768;
 
       fn validate_action(call: &ToolUseBlock) -> anyhow::Result<()> {
-          if call.name == "left_click" {
-              let input: ComputerLeftClickInput = call.parse_input()?;
-              if let Some([x, y]) = input.coordinate.as_deref() {
-                  let in_bounds = (0..DISPLAY_WIDTH).contains(x) && (0..DISPLAY_HEIGHT).contains(y);
-                  anyhow::ensure!(in_bounds, "Coordinates out of bounds");
-              }
+          if call.name == "left_click"
+              && let ComputerLeftClickInput { coordinate, .. } = call.parse_input()?
+              && let Some([x, y]) = coordinate.as_deref()
+          {
+              let in_bounds = (0..DISPLAY_WIDTH).contains(x) && (0..DISPLAY_HEIGHT).contains(y);
+              anyhow::ensure!(in_bounds, "Coordinates out of bounds");
           }
           Ok(())
       }

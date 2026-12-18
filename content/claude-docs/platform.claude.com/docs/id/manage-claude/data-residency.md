@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/data-residency
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 765d78912739f971f85156789a36f9288429b6fc1e0eca72d023829bda310753
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 3ef77bedacef9e046a9aa39677c800c6eef708c559604b7bfbafb46da765c416
 ---
 
 ---
@@ -242,11 +242,15 @@ Parameter `inference_geo` mengontrol lokasi inferensi model dijalankan untuk per
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Summarize the key points of this document.");
-  let params =
-      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).inference_geo("us");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .inference_geo("us")
+      .build();
   let response = client.messages().create(params).await?;
 
   println!("{}", response.text());

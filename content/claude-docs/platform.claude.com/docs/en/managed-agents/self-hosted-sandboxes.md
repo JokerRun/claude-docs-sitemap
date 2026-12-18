@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 26c702505730f47bbb17e65d16c9c11e862b0139968667c644b5b6f275915482
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 858e4a1a4c824be51f6f739bb7c4696cb45d5b6a4fdcad7807cf01e127c4f4e0
 ---
 
 ---
@@ -203,16 +203,21 @@ These steps use the Claude API and the `ant` worker. For what changes on a cloud
       ```
 
       ```rust Rust
-      use anthropic::types::beta::environments::{
-          BetaSelfHostedConfigParams, EnvironmentCreateParams,
+      use anthropic::{
+          Client,
+          types::beta::environments::{BetaSelfHostedConfigParams, EnvironmentCreateParams},
       };
 
-      let client = anthropic::Client::from_env()?;
+      #[tokio::main]
+      async fn main() -> anthropic::Result<()> {
+          let client = Client::from_env()?;
 
-      let config = BetaSelfHostedConfigParams::new();
-      let params = EnvironmentCreateParams::new("self-hosted").config(config);
-      let environment = client.beta().environments().create(params).await?;
-      println!("{}", environment.id);
+          let config = BetaSelfHostedConfigParams::new();
+          let params = EnvironmentCreateParams::new("self-hosted").config(config);
+          let environment = client.beta().environments().create(params).await?;
+          println!("{}", environment.id);
+          Ok(())
+      }
       ```
 
       ```hcl Terraform

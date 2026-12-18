@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/wif-providers/okta
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 924556ae24cae636a5d0fade224b2ece8781c4d741fe509680bc9cf2a3746f78
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 75bfc8b5960e02d42df0c5c1427df819dc710690c65ffda970dabc772377efc6
 ---
 
 ---
@@ -501,7 +501,7 @@ Platform-native providers (AWS, Google Cloud, Kubernetes) make a token available
   ```
 
   ```rust Rust
-  // cargo add reqwest --features form,json
+  // cargo add reqwest serde --features reqwest/form,reqwest/json,serde/derive
   use std::env;
 
   use anthropic::{
@@ -511,6 +511,8 @@ Platform-native providers (AWS, Google Cloud, Kubernetes) make a token available
   };
 
   const JWT_BEARER: &str = "urn:ietf:params:oauth:client-assertion-type:jwt-bearer";
+
+  // ...
 
   #[derive(serde::Deserialize)]
   struct TokenResponse {
@@ -534,19 +536,27 @@ Platform-native providers (AWS, Google Cloud, Kubernetes) make a token available
       Ok(token.access_token)
   }
 
-  let workload = WorkloadIdentity::builder()
-      .identity_token(IdentityToken::from_fn(fetch_okta_token))
-      .federation_rule_id(env::var("ANTHROPIC_FEDERATION_RULE_ID")?)
-      .organization_id(env::var("ANTHROPIC_ORGANIZATION_ID")?)
-      .service_account_id(env::var("ANTHROPIC_SERVICE_ACCOUNT_ID")?)
-      .workspace_id(env::var("ANTHROPIC_WORKSPACE_ID").unwrap_or_default())
-      .build();
-  let client = ClientBuilder::from_env().credentials(workload).build()?;
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let workload = WorkloadIdentity::builder()
+          .identity_token(IdentityToken::from_fn(fetch_okta_token))
+          .federation_rule_id(env::var("ANTHROPIC_FEDERATION_RULE_ID")?)
+          .organization_id(env::var("ANTHROPIC_ORGANIZATION_ID")?)
+          .service_account_id(env::var("ANTHROPIC_SERVICE_ACCOUNT_ID")?)
+          .workspace_id(env::var("ANTHROPIC_WORKSPACE_ID").unwrap_or_default())
+          .build();
+      let client = ClientBuilder::from_env().credentials(workload).build()?;
 
-  let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
-  let message = client.messages().create(params).await?;
-  println!("{}", message.text());
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
+      let message = client.messages().create(params).await?;
+      println!("{}", message.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

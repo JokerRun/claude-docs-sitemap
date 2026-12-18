@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions
-fetched_at: 2026-11-24T02:13:59.956186Z
-sha256: 3a367070a2799368110cf90a7274bea7d7e516e0b89300a6e88211fcbcccdf02
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 15a72db9c03d9570318aecd8706493604c801f1f4843e51851502999e078d887
 ---
 
 ---
@@ -224,7 +224,7 @@ Untuk platform yang menerima setiap header, lihat [Pesan sistem dan perubahan al
 * **Jika Anda mengetahui semua alat sejak awal:** Deklarasikan semuanya pada permintaan pertama, dengan `defer_loading: true` pada alat yang Anda tawarkan nanti. Lalu sebutkan nama alat tersebut dalam blok `tool_addition` atau `tool_removal` dari pesan sistem. Beta header: `inline-tools-2026-09-15` atau `mid-conversation-tool-changes-2026-07-01`.
 * **Jika Anda baru mengetahui sebuah alat nanti, atau memiliki alat yang skemanya berubah:** Definisikan alat tersebut dalam blok `tool_addition` dari pesan sistem. Beta header: `inline-tools-2026-09-15`.
 * **Jika Anda baru mengetahui sebuah alat nanti, pada platform tanpa header `inline-tools-2026-09-15`:** Tambahkan alat tersebut ke akhir `tools` dengan `defer_loading: true`, yang tidak terhitung sebagai perubahan, lalu tawarkan berdasarkan namanya. Beta header: `mid-conversation-tool-changes-2026-07-01`.
-* **Jika Anda menghubungkan server MCP melalui konektor MCP belakangan:** Definisikan `mcp_toolset`-nya dalam blok `tool_addition`. Beta header: keduanya, `inline-tools-2026-09-15` dan `mcp-client-2026-09-15`. Untuk memeriksa apakah platform Anda menerima header kedua, lihat [Ketersediaan konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#feature-availability).
+* **Jika Anda menghubungkan server MCP melalui konektor MCP belakangan:** Definisikan `mcp_toolset`-nya dalam blok `tool_addition`. Beta header: `inline-tools-2026-09-15`, ditambah `mcp-client-2026-09-15`. Untuk dukungan platform dan permintaan lengkap, lihat [Menambahkan server MCP di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#add-an-mcp-server-mid-conversation-beta).
 
 Jika daftar alat server MCP dapat berubah, lihat [Sematkan daftar alat server MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#pin-mcp-tool-list).
 

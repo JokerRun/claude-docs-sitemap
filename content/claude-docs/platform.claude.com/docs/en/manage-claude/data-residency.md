@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/data-residency
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 700ded4f1c6fed05d7f032cdb24f218901a95f121285f63444c7f3fd289a2cc7
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 73e53eed63c46bc73df120bc65130fe627f43dd49e9683241c8cc0da03bb50e0
 ---
 
 ---
@@ -242,11 +242,15 @@ The `inference_geo` parameter controls where model inference runs for a specific
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Summarize the key points of this document.");
-  let params =
-      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).inference_geo("us");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .inference_geo("us")
+      .build();
   let response = client.messages().create(params).await?;
 
   println!("{}", response.text());

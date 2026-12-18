@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/text-editor-tool
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 0ec852bb6e3b679b4daf46500961d573573760f887e93eae098bd8c312f815a3
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 99ebbbd066493de804a5b89e70c9d66d12fe170968c53eeb774ab8f07cf45466
 ---
 
 ---
@@ -256,12 +256,16 @@ Secara opsional, Anda dapat menentukan parameter `max_characters` untuk mengontr
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question =
       MessageParam::user("There's a syntax error in my primes.py file. Can you help me fix it?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .add_tool(ToolTextEditor20250728::new().max_characters(10000));
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .add_tool(ToolTextEditor20250728::new().max_characters(10000))
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -604,12 +608,16 @@ Pertama, aplikasi Anda memberikan Claude alat editor teks dan prompt untuk mempe
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question =
       MessageParam::user("There's a syntax error in my primes.py file. Can you help me fix it?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .add_tool(ToolTextEditor20250728::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .add_tool(ToolTextEditor20250728::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -1108,7 +1116,7 @@ Aplikasi Anda kemudian harus membaca file dan mengembalikan isinya kepada Claude
 
   #[tokio::main]
   async fn main() -> anthropic::Result<()> {
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let reply = "I'll help you fix the syntax error in your primes.py file. First, let me take \
           a look at the file to identify the issue.";
@@ -1124,8 +1132,12 @@ Aplikasi Anda kemudian harus membaca file dan mengembalikan isinya kepada Claude
           MessageParam::user([result]),
       ];
 
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
-          .add_tool(ToolTextEditor20250728::new());
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages(messages)
+          .add_tool(ToolTextEditor20250728::new())
+          .build();
       let response = client.messages().create(params).await?;
       println!("{response:#?}");
       Ok(())
@@ -1583,7 +1595,7 @@ Aplikasi Anda kemudian harus melakukan pengeditan dan mengembalikan hasilnya:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let reply = "I found the syntax error in your primes.py file. In the `get_primes` function, \
       there is a missing colon (:) at the end of the for loop line. Let me fix that for you.";
@@ -1608,8 +1620,12 @@ Aplikasi Anda kemudian harus melakukan pengeditan dan mengembalikan hasilnya:
       MessageParam::user([result]),
   ];
 
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
-      .add_tool(ToolTextEditor20250728::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages(messages)
+      .add_tool(ToolTextEditor20250728::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -1794,11 +1810,20 @@ Tipe alatnya adalah `type: "text_editor_20250728"` untuk model Claude 4 dan yang
       ```
 
       ```rust Rust
-      fn handle_editor_tool(call: &ToolUseBlock) -> Result<String, String> {
-          let command = call.input["command"].as_str().unwrap_or_default();
-          let file_path = call.input["path"].as_str().unwrap_or_default();
+      // cargo add serde --features derive
+      #[derive(Deserialize)]
+      struct EditorInput {
+          command: String,
+          path: String,
+      }
 
-          match command {
+      fn handle_editor_tool(call: &ToolUseBlock) -> Result<String, String> {
+          let EditorInput {
+              command,
+              path: file_path,
+          } = call.parse_input().map_err(|error| error.to_string())?;
+
+          match command.as_str() {
               "view" => todo!("Read and return file contents"),
               "str_replace" => todo!("Replace text in file"),
               "create" => todo!("Create new file"),
@@ -1932,17 +1957,19 @@ Tipe alatnya adalah `type: "text_editor_20250728"` untuk model Claude 4 dan yang
 
       ```rust Rust
       // Memproses penggunaan alat dalam respons Claude
-      let mut tool_results = Vec::new();
-      for call in response.tool_uses() {
-          // Jalankan alat berdasarkan perintah
-          let result = handle_editor_tool(call);
+      let tool_results: Vec<_> = response
+          .tool_uses()
+          .map(|call| {
+              // Jalankan alat berdasarkan perintah
+              let result = handle_editor_tool(call);
 
-          // Satu tool_result untuk setiap blok tool_use, semuanya dikembalikan dalam pesan pengguna berikutnya
-          tool_results.push(match result {
-              Ok(output) => call.result(output),
-              Err(error) => call.error_result(error),
-          });
-      }
+              // Satu tool_result untuk setiap blok tool_use, semuanya dikembalikan dalam pesan pengguna berikutnya
+              match result {
+                  Ok(output) => call.result(output),
+                  Err(error) => call.error_result(error),
+              }
+          })
+          .collect();
       ```
     </CodeGroup>
   </Step>
@@ -2150,6 +2177,8 @@ Saat menggunakan alat editor teks, berbagai kesalahan dapat terjadi. Berikut pan
       ```
 
       ```rust Rust
+      // cargo add uuid --features v4
+
       /// Membuat cadangan file sebelum diedit.
       fn backup_file(file_path: &Path, backup_dir: &Path) -> io::Result<Option<PathBuf>> {
           if !file_path.exists() {

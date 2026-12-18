@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/user-profiles
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: adc1f387bbba3eb1bac4431198f552d742adce5212b23f2fb9bf75c11cb82491
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: a424d67db2ad95a91c7ac81a7926a0b9fc0e2219f4b4d927f5af8505057ca60c
 ---
 
 ---
@@ -31,6 +31,8 @@ If you use Claude through a cloud platform, start with [Use user profiles on a c
 * [How user profiles work](https://platform.claude.com/docs/en/manage-claude/user-profiles/how-user-profiles-work): if you’re new to user profiles or aren’t sure you need them.
 * [Create user profiles and attribute requests](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests): if you write the code that creates user profiles and sends a user profile’s ID on each request.
 * [Check which end customers are eligible](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility): if you offer zero data retention (ZDR) to your end customers and have to check which ones are eligible.
+* [Let end customers apply for zero data retention](https://platform.claude.com/docs/en/manage-claude/user-profiles/end-customer-applications): if Anthropic told you that your end customers apply to Anthropic for ZDR, so you don’t check them yourself.
 * [Use user profiles on a cloud platform](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms): if you use Claude through a cloud platform.
 * [Manage user profiles](https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles): if an end customer’s details change or Anthropic restricts or bans one of your user profiles.
 * [Send an end customer a link to the Verification Portal](https://platform.claude.com/docs/en/manage-claude/user-profiles-verification-portal): if an end customer wants to use an Anthropic program, such as the Cyber Verification Program, through your platform.
+* [Offer Enterprise Frontier Safeguards to your customers](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms): if you accept the Enterprise Frontier Safeguards (EFS) terms and offer EFS to your end customers.

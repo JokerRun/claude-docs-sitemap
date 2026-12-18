@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/errors
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 46db1e45e0e72fba40cbb9af13118ea4cffa42d65a3b064227031eb47362ba25
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: a2e61c022d64b502374c9f21ed38fd740b3ac594c37e6491c4b9db8dd15fefd2
 ---
 
 ---
@@ -525,10 +525,14 @@ The Python, TypeScript, and Rust SDKs expose the request ID on top-level respons
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let message = client.messages().create(params).await?;
   println!("Request ID: {}", message.request_id().unwrap_or_default());
   ```
@@ -706,10 +710,14 @@ If you don’t need to process events incrementally, the SDK can consume the str
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Write a detailed analysis...");
-  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 128_000);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet5)
+      .max_tokens(128_000)
+      .messages([question])
+      .build();
   let stream = client.messages().create_stream(params).accumulate().await?;
   let message = stream.final_message().await?;
 

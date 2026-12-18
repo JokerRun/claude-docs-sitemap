@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/wif-admin-api
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 3e2e42dd8d47f832b666f32b7769fbab9e765e56bacdaca1642a073ad2268783
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 852ce4539adb231e9d16168311c5f517f1544533737ae9efa9a53c3dcfe78323
 ---
 
 ---
@@ -169,7 +169,7 @@ Di SDK, endpoint ini adalah `client.organization.service_accounts` (typescript: 
 
   ```rust Rust
   // cargo add anthropic --features admin
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = ServiceAccountListParams::new();
   let mut service_accounts = client
@@ -308,22 +308,29 @@ Buat akun layanan:
   ```
 
   ```rust Rust
-  use anthropic::types::organization::service_accounts::{
-      ServiceAccountCreateOrganizationRole, ServiceAccountCreateParams,
+  use anthropic::{
+      Client,
+      types::organization::service_accounts::{
+          ServiceAccountCreateOrganizationRole, ServiceAccountCreateParams,
+      },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = ServiceAccountCreateParams::new("inference-worker")
-      .organization_role(ServiceAccountCreateOrganizationRole::Developer);
-  let service_account = client
-      .organization()
-      .service_accounts()
-      .create(params)
-      .await?;
+      let params = ServiceAccountCreateParams::new("inference-worker")
+          .organization_role(ServiceAccountCreateOrganizationRole::Developer);
+      let service_account = client
+          .organization()
+          .service_accounts()
+          .create(params)
+          .await?;
 
-  println!("id: {}", service_account.id);
-  println!("name: {}", service_account.name);
+      println!("id: {}", service_account.id);
+      println!("name: {}", service_account.name);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -424,7 +431,7 @@ Tampilkan daftar akun layanan:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = ServiceAccountListParams::new().limit(20);
   let mut service_accounts = client
@@ -532,7 +539,7 @@ Arsipkan akun layanan:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let service_account = client
       .organization()
@@ -541,7 +548,9 @@ Arsipkan akun layanan:
       .await?;
 
   println!("id: {}", service_account.id);
-  println!("archived_at: {:?}", service_account.archived_at);
+  if let Some(archived_at) = &service_account.archived_at {
+      println!("archived_at: {archived_at}");
+  }
   ```
 </CodeGroup>
 
@@ -707,25 +716,32 @@ Daftarkan penerbit. Contoh ini mendaftarkan GitHub Actions dengan penemuan JWKS:
   ```
 
   ```rust Rust
-  use anthropic::types::organization::federation::issuers::{IssuerCreateParams, Jwks};
+  use anthropic::{
+      Client,
+      types::organization::federation::issuers::{IssuerCreateParams, Jwks},
+  };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let params = IssuerCreateParams::builder()
-      .name("github-actions")
-      .issuer_url("https://token.actions.githubusercontent.com")
-      .jwks(Jwks::discovery())
-      .build();
-  let issuer = client
-      .organization()
-      .federation()
-      .issuers()
-      .create(params)
-      .await?;
+      let params = IssuerCreateParams::builder()
+          .name("github-actions")
+          .issuer_url("https://token.actions.githubusercontent.com")
+          .jwks(Jwks::discovery())
+          .build();
+      let issuer = client
+          .organization()
+          .federation()
+          .issuers()
+          .create(params)
+          .await?;
 
-  println!("id: {}", issuer.id);
-  println!("name: {}", issuer.name);
-  println!("issuer_url: {}", issuer.issuer_url);
+      println!("id: {}", issuer.id);
+      println!("name: {}", issuer.name);
+      println!("issuer_url: {}", issuer.issuer_url);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -824,7 +840,7 @@ Tampilkan daftar penerbit:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = IssuerListParams::new().limit(20);
   let mut issuers = client
@@ -934,7 +950,7 @@ Arsipkan penerbit:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let issuer = client
       .organization()
@@ -944,7 +960,9 @@ Arsipkan penerbit:
       .await?;
 
   println!("id: {}", issuer.id);
-  println!("archived_at: {:?}", issuer.archived_at);
+  if let Some(archived_at) = &issuer.archived_at {
+      println!("archived_at: {archived_at}");
+  }
   ```
 </CodeGroup>
 
@@ -1169,7 +1187,7 @@ Buat aturan. Contoh ini memungkinkan deploy GitHub Actions dari branch main bert
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let rule_match = FederationRuleMatch::new()
       .subject_prefix("repo:my-org/my-repo:ref:refs/heads/main")
@@ -1303,7 +1321,7 @@ Tampilkan daftar aturan, secara opsional difilter berdasarkan penerbit:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = RuleListParams::new().issuer_id("fdis_01ABCDEFabcdef0123456789XY");
   let mut rules = client
@@ -1411,7 +1429,7 @@ Arsipkan aturan:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let rule = client
       .organization()
@@ -1421,7 +1439,9 @@ Arsipkan aturan:
       .await?;
 
   println!("id: {}", rule.id);
-  println!("archived_at: {:?}", rule.archived_at);
+  if let Some(archived_at) = &rule.archived_at {
+      println!("archived_at: {archived_at}");
+  }
   ```
 </CodeGroup>
 

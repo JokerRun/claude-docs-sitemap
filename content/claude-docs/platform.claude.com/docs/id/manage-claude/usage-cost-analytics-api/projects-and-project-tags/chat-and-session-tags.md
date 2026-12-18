@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api/projects-and-project-tags/chat-and-session-tags
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: d1d80ac922c80c6e263eed47c0adefb6f36be2cdebe24843e7f6d61513633487
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: a6ff65fd4a325329c082aaf58c2eb26ff3cd78a59d00224bb540d6d9c03882d1
 ---
 
 ---
@@ -204,9 +204,7 @@ Kelompokkan berdasarkan `tags.claude_apps[cost_code]` untuk mendapatkan biaya De
 
   ```rust Rust
   // cargo add anthropic --features admin
-  use anthropic::{Timestamp, types::beta::organization::analytics::cost::CostListParams};
-
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let params = CostListParams::builder()
       .starting_at(Timestamp::try_from("2026-12-01T00:00:00Z")?)

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/user-profiles/how-user-profiles-work
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 610c73e9896a11a368700a27c84815f316297ec2e6870ca4f8d7e6d9a93d331e
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: aedfeb1e4c5fddfb39e98406ecf9cf9ea16eec71220ecb7ca94b5754b6e5c5ff
 ---
 
 ---
@@ -66,3 +66,5 @@ An end customer’s approval for an Anthropic program, such as the [Cyber Verifi
 If Anthropic hasn’t told you that your platform needs user profiles, or you aren’t sure about part of your product, ask your account team. If you don’t have one, ask [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
 
 End users are the people outside your company who use your product or service. If your end users cannot direct or prompt the model, ask your account team before you create any user profiles.
+
+If you offer end customers [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) or offer them zero data retention on [certain models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), first [classify each offering](https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings#classify-an-offering). The classification sets how many user profiles you need.

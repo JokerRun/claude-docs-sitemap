@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/reduce-latency
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: d1a76fd097cfc449ab3149777d76e94e50e205d90320f497ae83d87738887c7a
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 5a4f4ae50a2330663aa25a67013e0496e53da81716125a5a7f670da80b3976c7
 ---
 
 ---
@@ -203,7 +203,7 @@ Untuk aplikasi yang mengutamakan kecepatan, **Claude Haiku 5.5** menawarkan wakt
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // Untuk aplikasi yang sensitif terhadap waktu, gunakan Claude Haiku 5.5 dengan effort rendah
   let prompt = "Summarize this customer feedback in 2 sentences: [feedback text]";

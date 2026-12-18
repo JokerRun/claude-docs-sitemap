@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/secure-deployment
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 0baa049c7340cfb579277a0a0ddf65cc3343bf19db0b26e766be25bb3d9e5236
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 44f5df5fbad173576d03808eae0b049a145b50b5de9d4979953b662eafb4c62b
 ---
 
 ---
@@ -237,14 +237,23 @@ Contoh di halaman ini menggunakan agen dukungan. Agen ini membaca tiket pelangga
   ```
 
   ```rust Rust
-  use anthropic::types::beta::environments::{
-      BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams,
+  use anthropic::{
+      Client,
+      types::beta::environments::{
+          BetaCloudConfigParams, BetaLimitedNetworkParams, EnvironmentCreateParams,
+      },
   };
 
-  let networking = BetaLimitedNetworkParams::new().allowed_hosts(["help.example.com"]);
-  let config = BetaCloudConfigParams::new().networking(networking);
-  let params = EnvironmentCreateParams::new("support-agent").config(config);
-  let environment = client.beta().environments().create(params).await?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let networking = BetaLimitedNetworkParams::new().allowed_hosts(["help.example.com"]);
+      let config = BetaCloudConfigParams::new().networking(networking);
+      let params = EnvironmentCreateParams::new("support-agent").config(config);
+      let environment = client.beta().environments().create(params).await?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -824,41 +833,45 @@ Contoh berikut membatasi `web_fetch` ke `help.example.com` dengan `allowed_domai
   };
   use serde_json::json;
 
-  let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
-      .enabled(false)
-      .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
-  let read = BetaManagedAgentsReadToolConfigParams::new()
-      .enabled(true)
-      .permission_policy(BetaManagedAgentsPermissionPolicy::always_allow());
-  let write = BetaManagedAgentsWriteToolConfigParams::new()
-      .enabled(true)
-      .permission_policy(BetaManagedAgentsPermissionPolicy::auto());
-  let web_fetch = BetaManagedAgentsWebFetchToolConfigParams::new()
-      .enabled(true)
-      .allowed_domains(["help.example.com"])
-      .permission_policy(BetaManagedAgentsPermissionPolicy::auto());
-  let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
-      .default_config(defaults)
-      .add_config(read)
-      .add_config(write)
-      .add_config(web_fetch);
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let defaults = BetaManagedAgentsAgentToolsetDefaultConfigParams::new()
+          .enabled(false)
+          .permission_policy(BetaManagedAgentsPermissionPolicy::always_ask());
+      let read = BetaManagedAgentsReadToolConfigParams::new()
+          .enabled(true)
+          .permission_policy(BetaManagedAgentsPermissionPolicy::always_allow());
+      let write = BetaManagedAgentsWriteToolConfigParams::new()
+          .enabled(true)
+          .permission_policy(BetaManagedAgentsPermissionPolicy::auto());
+      let web_fetch = BetaManagedAgentsWebFetchToolConfigParams::new()
+          .enabled(true)
+          .allowed_domains(["help.example.com"])
+          .permission_policy(BetaManagedAgentsPermissionPolicy::auto());
+      let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+          .default_config(defaults)
+          .add_config(read)
+          .add_config(write)
+          .add_config(web_fetch);
 
-  let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
-      "type": "object",
-      "properties": {
-          "order_id": { "type": "string", "description": "The order ID from the ticket" },
-      },
-      "required": ["order_id"],
-  }))?;
-  let lookup_order = BetaManagedAgentsCustomToolParams::builder()
-      .name("lookup_order")
-      .description(
-          "Look up one order by its ID. Returns the status, the items, and the delivery date.",
-      )
-      .input_schema(schema)
-      .build();
+      let schema = BetaManagedAgentsCustomToolInputSchema::try_from(json!({
+          "type": "object",
+          "properties": {
+              "order_id": { "type": "string", "description": "The order ID from the ticket" },
+          },
+          "required": ["order_id"],
+      }))?;
+      let lookup_order = BetaManagedAgentsCustomToolParams::builder()
+          .name("lookup_order")
+          .description(
+              "Look up one order by its ID. Returns the status, the items, and the delivery date.",
+          )
+          .input_schema(schema)
+          .build();
 
-  let tools: Vec<BetaManagedAgentsAgentToolParams> = vec![toolset.into(), lookup_order.into()];
+      let tools: Vec<BetaManagedAgentsAgentToolParams> = vec![toolset.into(), lookup_order.into()];
+      Ok(())
+  }
   ```
 </CodeGroup>
 

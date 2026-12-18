@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/context-window
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: f671e36ef391dd7eb267d1c173758e1143ee228d8131bb7b696c6b28b4617c50
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 32cd748c661533acf877afdb81da5dac8d4ed99fd359a3de1e9932b36334d161
 ---
 
 ---
@@ -67,7 +67,7 @@ Claude Code's context window holds everything Claude knows about your session: y
 >
 > Before `/compact`, 22,225 tokens are in use. The subagent uses another 9,890 tokens in its own context window.
 >
-> After `/compact`, 17,095 tokens are in use: the "Before you type" rows, a 1,725-token conversation summary, the four files read under "As Claude works", and the `/commit-push` skill body.
+> After `/compact`, 10,195 tokens are in use: the "Before you type" rows, a 1,725-token conversation summary, and the `/commit-push` skill body.
 
 ## What survives compaction
 
@@ -83,7 +83,7 @@ When a long session compacts, Claude Code summarizes the conversation history to
 | The plan Claude wrote in [plan mode](https://code.claude.com/docs/en/permission-modes.md#analyze-before-you-edit-with-plan-mode) | Reloaded from disk |
 | Rules with `paths:` frontmatter | Claude Code reloads them [on demand](https://code.claude.com/docs/en/memory.md#path-specific-rules) |
 | Nested CLAUDE.md in subdirectories | Claude Code reloads them [on demand](https://code.claude.com/docs/en/memory.md#how-claude-md-files-load) |
-| Files Claude read or edited | Claude gets back up to five of the most recently modified files. It gets either the file's text, or the file's path so it can read the file again |
+| Files Claude read or edited | On v2.1.345 or later, Claude gets the paths of up to five of the most recently modified files, so it can read them again |
 | Invoked skill bodies | Added back up to a per-skill and a total [token limit](https://code.claude.com/docs/en/skills.md#skill-content-lifecycle); oldest dropped first |
 | [Background commands](https://code.claude.com/docs/en/interactive-mode.md#background-bash-commands) and background [subagents](https://code.claude.com/docs/en/sub-agents.md#run-subagents-in-foreground-or-background) | Keep running. Claude Code reminds Claude which ones are still running so it doesn't start a duplicate |
 | Context that hooks added earlier | Summarized with the rest of the conversation |

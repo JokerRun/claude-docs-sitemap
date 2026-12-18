@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/get-api-key
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 963aed9d16801ff466d1c2df1b1b84c1e6cb1a9185a1e865a0f903db97d6b3c4
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 57cf17eda551066096f636530809c86cdc77750315e1952b044d5b0bb27f051c
 ---
 
 ---
@@ -33,7 +33,7 @@ Peran Anda harus mengizinkan Anda membuat kunci. Untuk memeriksa peran mana yang
   </Step>
 
   <Step title="Buat kunci">
-    Klik **Buat kunci**. Jika dialog terlebih dahulu menawarkan cara lain untuk terhubung, klik **Di tempat lain** atau **Lanjutkan dengan kunci API**. Kemudian, beri nama kunci dan pilih pengaturannya:
+    Klik **Buat kunci**. Jika dialog terlebih dahulu menawarkan cara lain untuk terhubung, klik **Di tempat lain**. Kemudian, beri nama kunci dan pilih pengaturannya:
 
     * **Kedaluwarsa:** berapa lama kunci berlaku. Anda tidak dapat mengubahnya nanti (lihat [Kedaluwarsa kunci](https://platform.claude.com/docs/id/manage-claude/api-keys#key-expiration) di halaman kunci API pengembang).
 

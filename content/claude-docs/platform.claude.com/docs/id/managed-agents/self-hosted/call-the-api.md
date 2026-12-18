@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/call-the-api
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 5bb890e92ff9837d7f4e97fe7ef923fa232b1b21ee7bfe22c90a8d606e0f5ebc
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: c6b5ea72b1ac6e28486dfa7dd9485fce2c53335d8c43ec359a0cecc1f4245dea
 ---
 
 ---
@@ -245,13 +245,14 @@ Contoh berikut membuat sesi dan mengirim pesan pertamanya dalam permintaan yang 
   ```
 
   ```rust Rust
+  use anthropic::{
+      Client,
+      types::beta::sessions::{BetaManagedAgentsSessionInitialEventParams, SessionCreateParams},
+  };
+
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      use anthropic::types::beta::sessions::{
-          BetaManagedAgentsSessionInitialEventParams, SessionCreateParams,
-      };
-
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let task = "List the files in the working directory.";
       let event = BetaManagedAgentsSessionInitialEventParams::user_message(task);
@@ -618,15 +619,18 @@ Contoh berikut mengirim pesan dan mencetak balasan agen. Contoh ini membuka alir
   ```
 
   ```rust Rust
+  use anthropic::{
+      Client,
+      types::beta::sessions::events::{
+          BetaManagedAgentsAgentMessageContentBlock as Block, BetaManagedAgentsEventParams,
+          BetaManagedAgentsSessionStatusIdleEventStopReason as StopReason,
+          BetaManagedAgentsStreamSessionEvents as Event, EventSendParams,
+      },
+  };
+
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      use anthropic::types::beta::sessions::events::{
-          BetaManagedAgentsAgentMessageContentBlock, BetaManagedAgentsEventParams,
-          BetaManagedAgentsSessionStatusIdleEventStopReason, BetaManagedAgentsStreamSessionEvents,
-          EventSendParams,
-      };
-
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
       let session_id = std::env::var("SESSION_ID")?;
 
       let events = client.beta().sessions().events();
@@ -641,24 +645,20 @@ Contoh berikut mengirim pesan dan mencetak balasan agen. Contoh ini membuka alir
 
       while let Some(event) = stream.try_next().await? {
           match event {
-              BetaManagedAgentsStreamSessionEvents::AgentMessage(event) => {
+              Event::AgentMessage(event) => {
                   for block in event.content {
-                      if let BetaManagedAgentsAgentMessageContentBlock::Text(block) = block {
+                      if let Block::Text(block) = block {
                           print!("{}", block.text);
                       }
                   }
               }
-              BetaManagedAgentsStreamSessionEvents::SessionError(event) => {
+              Event::SessionError(event) => {
                   let message = event.error.message().unwrap_or("unknown");
                   println!("\n[Error: {message}]");
               }
-              BetaManagedAgentsStreamSessionEvents::SessionStatusIdle(event) => {
-                  match event.stop_reason {
-                      BetaManagedAgentsSessionStatusIdleEventStopReason::RequiresAction(_) => {}
-                      _ => break,
-                  }
-              }
-              BetaManagedAgentsStreamSessionEvents::SessionStatusTerminated(_) => break,
+              Event::SessionStatusIdle(idle)
+                  if let StopReason::RequiresAction(_) = idle.stop_reason => {}
+              Event::SessionStatusIdle(_) | Event::SessionStatusTerminated(_) => break,
               _ => {}
           }
       }

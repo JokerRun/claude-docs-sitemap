@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/service-tiers
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: d11e629af343e410b2118f2d22b313fcb5cf70fbdadeab4ab7418f355d2e818c
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: 92798631384701b8edbc0a32cd7e989f159000e509f39ea514a6f838c1168270
 ---
 
 ---
@@ -203,12 +203,16 @@ You can control which service tiers can be used for a request by setting the `se
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Hello, Claude!");
-  let params = MessageCreateParams::new(Model::ClaudeOpus4_8, [question], 1024)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus4_8)
+      .max_tokens(1024)
+      .messages([question])
       // Automatically use Priority Tier when available, fall back to standard
-      .service_tier(MessageCreateServiceTier::Auto);
+      .service_tier(MessageCreateServiceTier::Auto)
+      .build();
   let message = client.messages().create(params).await?;
   if let Some(service_tier) = message.usage.service_tier {
       println!("{service_tier}");

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/external-storage-manage
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: f4c24173ccd0ffa89c09eb9bab07df4643ff850bc75327b6fbcda9e42df4f9b6
+fetched_at: 2026-12-18T02:11:50.851957Z
+sha256: d62c63ab1b7e94800111b04c0aedbdf914bb8197331ad3e8d124c1e6c7f52316
 ---
 
 ---
@@ -133,7 +133,7 @@ Ambil satu bucket untuk melihat statusnya:
 
   ```rust Rust
   // cargo add anthropic --features admin
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let external_storage = client.beta().organization().external_storage();
   let storage = external_storage
@@ -473,31 +473,38 @@ Untuk melepas bucket Anda dari workspace, atur setiap field penyimpanan yang men
   ```
 
   ```rust Rust
-  use anthropic::types::beta::{
-      AnthropicBeta,
-      organization::workspaces::{
-          BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
-          BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+  use anthropic::{
+      Client,
+      types::beta::{
+          AnthropicBeta,
+          organization::workspaces::{
+              BetaAnthropicHumanReviewParam, BetaAnthropicHumanReviewParamType,
+              BetaInferenceDataPrivacyUpdateParam, BetaStorageMemberParam, WorkspaceUpdateParams,
+          },
       },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let storage = BetaStorageMemberParam::internal();
-  let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Enabled);
-  let privacy = BetaInferenceDataPrivacyUpdateParam::new()
-      .safeguards_storage(storage)
-      .human_review(review);
-  let params = WorkspaceUpdateParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
-      .inference_data_privacy(privacy)
-      .add_beta(AnthropicBeta::Efs2026_10_01);
-  let workspaces = client.beta().organization().workspaces();
-  let workspace = workspaces.update(params).await?;
+      let storage = BetaStorageMemberParam::internal();
+      let review = BetaAnthropicHumanReviewParam::new(BetaAnthropicHumanReviewParamType::Enabled);
+      let privacy = BetaInferenceDataPrivacyUpdateParam::new()
+          .safeguards_storage(storage)
+          .human_review(review);
+      let params = WorkspaceUpdateParams::new("wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ")
+          .inference_data_privacy(privacy)
+          .add_beta(AnthropicBeta::Efs2026_10_01);
+      let workspaces = client.beta().organization().workspaces();
+      let workspace = workspaces.update(params).await?;
 
-  if let Some(privacy) = workspace.inference_data_privacy
-      && let Some(storage) = privacy.safeguards_storage
-  {
-      println!("safeguards_storage: {}", storage.kind());
+      if let Some(privacy) = workspace.inference_data_privacy
+          && let Some(storage) = privacy.safeguards_storage
+      {
+          println!("safeguards_storage: {}", storage.kind());
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -602,7 +609,7 @@ Jika [kebijakan organisasi Anda](https://platform.claude.com/docs/id/manage-clau
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let external_storage = client.beta().organization().external_storage();
   let deleted = external_storage
@@ -835,9 +842,9 @@ Setiap kali Anthropic mengambil alih salah satu peran Anda, AWS CloudTrail menca
   </Accordion>
 
   <Accordion title="Hanya sebagian perubahan permintaan workspace yang tersimpan">
-    Jika respons menyatakan bahwa sebagian perubahan dalam permintaan mungkin telah disimpan dan sebagian lainnya tidak, kirim permintaan yang sama lagi. Perubahan yang sudah disimpan tidak diulang.
+    Jika respons menyatakan bahwa sebagian perubahan dalam permintaan mungkin telah disimpan dan sebagian lainnya tidak, baca pesannya. Jika pesan tersebut meminta Anda mengatur `safeguards_storage` (java, php: `safeguardsStorage`; csharp, go: `SafeguardsStorage`) ke `none` terlebih dahulu, lakukan hal itu. Lalu, kirim permintaan yang sama lagi. Perubahan yang sudah disimpan tidak diulang.
 
-    Jangan mengirim ulang permintaan pembuatan yang mengembalikan `workspace_created_incomplete`, karena workspace tersebut sudah ada dan permintaan pembuatan kedua akan membuat workspace kedua. Sebagai gantinya, ikuti pesan dalam respons, yang biasanya meminta Anda memperbarui workspace yang disebutkan oleh `error.details.workspace_id`. Di organisasi yang memiliki pengaturan Legacy Zero Data Retention (ZDR), jika pesan tersebut meminta Anda memperbarui `inference_data_privacy`, arsipkan workspace tersebut dan buat ulang di Claude Console.
+    Jika permintaan pembuatan mengembalikan `workspace_created_incomplete`, jangan mengirimnya lagi. Workspace tersebut sudah ada, dan permintaan pembuatan kedua akan membuat workspace kedua. Sebagai gantinya, ikuti pesan dalam respons. Pesan tersebut biasanya meminta Anda memperbarui workspace yang disebutkan oleh `error.details.workspace_id`. Jika organisasi Anda memiliki Legacy Zero Data Retention (ZDR) dan pesan tersebut meminta Anda memperbarui workspace, arsipkan workspace tersebut dan buat workspace baru sebagai gantinya.
   </Accordion>
 </AccordionGroup>
 
