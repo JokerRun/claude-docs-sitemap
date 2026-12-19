@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/resources
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: ae9173c7c1e5ff95552eab86e55955b5a2f7f830c1dc94933919c99f26ccb1b9
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 6a14360c2c70640e4a2af9e02e19058f43bca75613f8ad64c18c018847fb66da
 ---
 
 ---
@@ -139,6 +139,8 @@ Add Session Resource
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -357,6 +359,8 @@ List Session Resources
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -651,6 +655,8 @@ Get Session Resource
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -922,6 +928,8 @@ Update Session Resource
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -1206,6 +1214,8 @@ Delete Session Resource
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

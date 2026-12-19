@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-sessions
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 044098d1f4d823aa09951d2946e6aa5c19e7dc7dc7b819254c373ee3d39cd9ff
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a05b316349f60c443052e64282663117b947c3ec037d882f31579252f6ec8953
 ---
 
 ---
@@ -179,7 +179,7 @@ Nilai ini berasal dari aktivitas terbaru sesi, sehingga dapat berubah seiring wa
 
 ### Tag pada sesi lokal
 
-Pengguna dapat menetapkan tag, seperti kode biaya, pada sesi Claude Code atau Cowork lokal yang tidak berada dalam proyek claude.ai. Tag tersedia dalam tahap beta untuk [organisasi Claude Enterprise yang memenuhi syarat](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags).
+Pengguna dapat menetapkan tag, seperti kode biaya, pada sesi Claude Code atau Cowork lokal yang tidak berada dalam proyek claude.ai. Tag tersedia untuk [organisasi Claude Enterprise yang memenuhi syarat](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags).
 
 Ketiga endpoint sesi lokal mengembalikan tag sesi dalam objek `tags`. Objek ini memiliki format yang sama dengan [objek `tags` pada chat](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#tags-on-a-chat). Jika API tidak dapat membaca tag dari satu sesi, seluruh permintaan mengembalikan error 503. Coba ulang permintaan dengan backoff, seperti yang dijelaskan di [Sesi lokal untuk sementara tidak tersedia](https://platform.claude.com/docs/id/manage-claude/compliance-errors#local-sessions-temporarily-unavailable).
 
@@ -432,7 +432,7 @@ Untuk mengambil chat dalam pengalaman Claude terpadu, termasuk bagian yang berja
 
 ### Tag pada sesi jarak jauh
 
-Pengguna dapat menetapkan tag, seperti kode biaya, pada sesi yang mereka miliki dan yang tidak berada dalam proyek. Tag tersedia dalam tahap beta untuk [organisasi Claude Enterprise yang memenuhi syarat](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags).
+Pengguna dapat menetapkan tag, seperti kode biaya, pada sesi yang mereka miliki dan yang tidak berada dalam proyek. Tag tersedia untuk [organisasi Claude Enterprise yang memenuhi syarat](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags).
 
 Kedua endpoint sesi jarak jauh mengembalikan tag sesi dalam objek `tags`. Objek ini memiliki format yang sama dengan [objek `tags` pada chat](https://platform.claude.com/docs/id/manage-claude/compliance-content-data#tags-on-a-chat). Jika API tidak dapat membaca tag dari satu sesi, seluruh permintaan mengembalikan error 503. Coba ulang permintaan dengan backoff, seperti yang dijelaskan di [500 Internal Server Error](https://platform.claude.com/docs/id/manage-claude/compliance-errors#500-internal-server-error).
 

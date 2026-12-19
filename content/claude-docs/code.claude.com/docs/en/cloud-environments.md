@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/cloud-environments
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 57ff38addd968d4da93db18f07b1681bcacaaa58b26a56b397d08d0afb997e72
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 388aa05dbb643a6fff0089e62d076db87e2c0b3443e9e0fb49372eeedc675246
 ---
 
 ---
@@ -36,7 +36,7 @@ The same environments apply wherever you start a cloud session:
 * [Cloud scheduled tasks](https://code.claude.com/docs/en/routines.md)
 * [Claude Tag](https://claude.com/docs/claude-tag/overview)
 
-Each of these surfaces can also route to a [self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments). [Availability and limitations](https://code.claude.com/docs/en/self-hosted-environments#availability-and-limitations) covers what Claude can't use yet when a Claude Tag session runs in one.
+Each of these surfaces can also route to a [self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments). [Availability and limitations](https://code.claude.com/docs/en/self-hosted-environments#availability-and-limitations) covers what a Claude Tag session there needs before it can use [Claude Tag bundles](https://claude.com/docs/claude-tag/concepts/glossary#bundle).
 
 > [!NOTE]
 >
@@ -240,7 +240,9 @@ While they're off, new sessions, runs of [cloud scheduled tasks](https://code.cl
 
 **1. Set up an environment for members**
 
-At [**Organization settings > Cloud environments**](https://claude.ai/admin-settings/cloud-environments), add or edit a shared environment. To limit its domains, [select **Limited** and list the domains you allow](#allow-specific-domains). You can use a [self-hosted environment](https://code.claude.com/docs/en/self-hosted-environments) instead.
+At [**Organization settings > Cloud environments**](https://claude.ai/admin-settings/cloud-environments), add or edit a shared environment. To limit its domains, [select **Limited** and list the domains you allow](#allow-specific-domains). If [self-hosted environments](https://code.claude.com/docs/en/self-hosted-environments) are available to your organization, you can use one instead.
+
+With the unified HIPAA configuration applied, follow [Allow a domain in a shared environment](#allow-a-domain-in-a-shared-environment), because shared environments don't get the domains you allowed under **Allow network egress**.
 
 **2. Make it your organization's default**
 

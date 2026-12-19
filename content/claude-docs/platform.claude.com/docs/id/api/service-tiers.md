@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/service-tiers
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 624e2e7f29730058dabc8dc3680ef7d7191eaf50482d533ea2861251ef821fdf
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 10580b5082875000d61f878f2393191d5875b4a6d4afe15c6d9a7da879a6b52b
 ---
 
 ---
@@ -210,7 +210,7 @@ Anda dapat mengontrol tingkat layanan mana yang dapat digunakan untuk suatu perm
       .model(Model::ClaudeOpus4_8)
       .max_tokens(1024)
       .messages([question])
-      // Otomatis gunakan Priority Tier jika tersedia, kembali ke standar jika tidak
+      // Otomatis gunakan Priority Tier jika tersedia, jika tidak kembali ke standar
       .service_tier(MessageCreateServiceTier::Auto)
       .build();
   let message = client.messages().create(params).await?;
@@ -267,9 +267,7 @@ Priority Tier menargetkan uptime 99,5 persen dengan sumber daya komputasi yang d
 
 ### Model yang didukung
 
-Priority Tier didukung pada semua model Claude yang tersedia kecuali Claude Fable 5.2, Claude Fable 5.1, Claude Haiku 5.5, Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5, [Claude Mythos Preview](https://anthropic.com/glasswing), Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, dan Claude Sonnet 5.
-
-Lihat [Ikhtisar model](https://platform.claude.com/docs/id/models/overview) untuk detail lebih lanjut tentang model yang tersedia.
+Untuk model yang mendukung Priority Tier, lihat [Ketersediaan](https://platform.claude.com/docs/id/api/service-tiers#feature-availability).
 
 ## Ketersediaan
 

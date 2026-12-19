@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-org-data
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 5545c4352c0363f2e93ad09ceb04d3e9d13af6f7e618527c26a5ac9a99d5d00d
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: f537ad40259ced4b00de2286407af6f45b800ec05960c8655a4afb8193326998
 ---
 
 ---
@@ -319,7 +319,7 @@ Respons mencerminkan status pada saat pembacaan; tidak ada yang di-snapshot. Per
 
 ## Membaca plugin dan marketplace plugin
 
-Plugin dan marketplace plugin organisasi Anda merupakan bagian dari [Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api) milik Admin API, bukan Compliance API, tetapi Compliance Access Key dengan `read:compliance_org_data` dapat memanggil endpoint baca Plugins API secara langsung:
+Plugin dan marketplace plugin organisasi Anda merupakan bagian dari [Plugins API](https://platform.claude.com/docs/id/manage-claude/plugins-api) milik Admin API, bukan Compliance API. Selama Compliance API aktif, Compliance Access Key dengan `read:compliance_org_data` dapat memanggil endpoint baca Plugins API secara langsung:
 
 * Mencantumkan plugin dan mengambil sebuah plugin
 * Mencantumkan versi plugin, mengambil sebuah versi, dan mengunduh file suatu versi
@@ -332,7 +332,7 @@ Untuk membuat, mengubah, atau menghapus plugin, atau untuk mengubah pengaturan i
 
 ## Membaca konektor dan permintaan konektor
 
-Konektor organisasi Anda dan permintaan anggotanya atas konektor merupakan bagian dari Connectors API milik Admin API, bukan Compliance API. Compliance Access Key dengan `read:compliance_org_data` dapat memanggil endpoint baca Connectors API secara langsung. Connectors API masih dalam tahap beta untuk organisasi Claude Enterprise, dan tidak tersedia untuk organisasi yang mengaktifkan kesiapan HIPAA.
+Konektor organisasi Anda dan permintaan anggotanya atas konektor merupakan bagian dari Connectors API milik Admin API, bukan Compliance API. Selama Compliance API aktif, Compliance Access Key dengan `read:compliance_org_data` dapat memanggil endpoint baca Connectors API secara langsung. Connectors API masih dalam tahap beta untuk organisasi Claude Enterprise, dan tidak tersedia untuk organisasi yang mengaktifkan kesiapan HIPAA.
 
 Setiap path dalam tabel ini diawali dengan `/v1/organizations`:
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/quickstart
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 8cc9d51fae2032dafb961039149f4f2389f5a8ccad540962f972c4b1ec61281e
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 2b8980a87f2abc055235198b655e36741c9af2ffc4261eda44a98a5d365cdc9b
 ---
 
 ---
@@ -87,27 +87,16 @@ Contoh-contoh ini menggunakan Claude API. Jika Anda menggunakan salah satu platf
 <Steps continued>
   <Step title="Instal CLI" stepNumber={3}>
     <Tabs noDeepLinks>
+      <Tab title="curl (macOS, Linux, WSL)">
+        ```bash
+        curl -fsSL https://platform.claude.com/install/ant.sh | sh
+        ```
+      </Tab>
+
       <Tab title="Homebrew (macOS)">
         ```bash
         brew install anthropics/tap/ant
         ```
-      </Tab>
-
-      <Tab title="curl (Linux/WSL)">
-        Untuk lingkungan Linux, unduh biner rilis secara langsung.
-
-        ```bash
-        VERSION=2.21.0
-        OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-        case $(uname -m) in
-          x86_64) ARCH=amd64 ;;
-          aarch64) ARCH=arm64 ;;
-        esac
-        curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-          | sudo tar -xz -C /usr/local/bin ant
-        ```
-
-        Anda dapat menemukan semua rilis di [halaman rilis GitHub](https://github.com/anthropics/anthropic-cli/releases).
       </Tab>
 
       <Tab title="go install">
@@ -125,7 +114,7 @@ Contoh-contoh ini menggunakan Claude API. Jika Anda menggunakan salah satu platf
       </Tab>
     </Tabs>
 
-    Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan langkah-langkah Linux. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
+    Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan perintah curl. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
   </Step>
 
   <Step title="Masuk" stepNumber={4}>
@@ -162,27 +151,16 @@ Contoh-contoh ini menggunakan Claude API. Jika Anda menggunakan salah satu platf
 Untuk menjalankan contoh CLI, instal CLI:
 
 <Tabs noDeepLinks>
+  <Tab title="curl (macOS, Linux, WSL)">
+    ```bash
+    curl -fsSL https://platform.claude.com/install/ant.sh | sh
+    ```
+  </Tab>
+
   <Tab title="Homebrew (macOS)">
     ```bash
     brew install anthropics/tap/ant
     ```
-  </Tab>
-
-  <Tab title="curl (Linux/WSL)">
-    Untuk lingkungan Linux, unduh biner rilis secara langsung.
-
-    ```bash
-    VERSION=2.21.0
-    OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-    case $(uname -m) in
-      x86_64) ARCH=amd64 ;;
-      aarch64) ARCH=arm64 ;;
-    esac
-    curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-      | sudo tar -xz -C /usr/local/bin ant
-    ```
-
-    Anda dapat menemukan semua rilis di [halaman rilis GitHub](https://github.com/anthropics/anthropic-cli/releases).
   </Tab>
 
   <Tab title="go install">
@@ -200,7 +178,7 @@ Untuk menjalankan contoh CLI, instal CLI:
   </Tab>
 </Tabs>
 
-Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan langkah-langkah Linux. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
+Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan perintah curl. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
 
 ## Instal SDK
 
@@ -221,7 +199,7 @@ Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.24.0")
+        implementation("com.anthropic:anthropic-java:3.25.0")
         ```
       </Tab>
 
@@ -230,7 +208,7 @@ Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.24.0</version>
+            <version>3.25.0</version>
         </dependency>
         ```
       </Tab>

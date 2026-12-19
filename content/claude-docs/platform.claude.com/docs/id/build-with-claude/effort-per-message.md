@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/effort-per-message
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 0350f2d7e692687acd948f0fd4592d9dd652e5cc553e4f7084ccd1da93901726
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 9ac0db8dbc47286c33f9bf658ab3a25b64f832575e680d5d0992b1ccb2d686ba
 ---
 
 ---
@@ -360,26 +360,35 @@ Contoh berikut mempertahankan nilai tingkat atas pada `high` dan beralih ke `low
   ```
 </CodeGroup>
 
-Posisi pesan menentukan kapan tingkat baru mulai berlaku:
+Dengan InvokeModel API Amazon Bedrock, kirim beta di array `anthropic_beta` pada body permintaan, bukan di header. [Ketersediaan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability) mencantumkan model yang didukung API tersebut di bawah Amazon Bedrock (`bedrock-runtime`).
 
-* Tepat setelah giliran `user` dengan input baru: balasan Claude untuk giliran tersebut menggunakan tingkat yang baru.
-* Di posisi lain mana pun, seperti di antara giliran `assistant` dan giliran `user` berikutnya seperti pada contoh sebelumnya: tingkat yang baru mulai berlaku pada giliran `user` berikutnya dengan input baru.
+### Di mana meletakkan pesan
 
-Giliran `user` yang hanya berisi blok `tool_result` tidak dianggap sebagai input baru.
+Letakkan pesan `system` setelah semua yang telah Anda kirim, dan pertahankan di tempatnya pada permintaan-permintaan berikutnya. Pada model dengan [pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking), menyisipkannya lebih awal, memindahkannya, atau menghapusnya membuat blok thinking setelahnya menjadi tidak valid. Untuk mengetahui bagaimana API menangani blok-blok tersebut, lihat [Atur `prefix_mismatch_behavior`](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#mismatch-behavior).
 
-Tingkat yang baru tetap berlaku sampai pesan selanjutnya mengubahnya.
+Jika pesan ini berada di samping pesan `system` yang memiliki konten, keduanya harus mengikuti [aturan penempatan untuk pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#limitations).
 
-Letakkan pesan tersebut setelah semua yang telah Anda kirim, dan pertahankan di tempatnya pada permintaan-permintaan berikutnya. Jangan menyisipkannya sebelum giliran yang telah Anda kirim, dan jangan memindahkan atau menghapusnya di kemudian hari. Pada model dengan [pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking), perubahan apa pun tersebut membuat blok thinking di giliran `assistant` setelah pesan tersebut menjadi tidak valid. Untuk mengetahui apa yang terjadi selanjutnya, lihat [Atur `prefix_mismatch_behavior`](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#mismatch-behavior).
+### Kapan tingkat baru mulai berlaku
 
-Jika pesan ini berada di samping pesan `system` yang memiliki konten, kedua pesan harus mengikuti [aturan penempatan untuk pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#limitations).
+Tingkat yang baru mulai berlaku pada giliran `user` dengan input baru dan tetap berlaku sampai pesan selanjutnya mengubahnya. Giliran yang hanya berisi blok `tool_result` tidak dianggap sebagai input baru.
 
-Dengan InvokeModel API Amazon Bedrock, kirim beta di array `anthropic_beta` pada body permintaan, bukan di header. Untuk model yang mendukung effort per pesan di sana, lihat [Pesan sistem di tengah percakapan di Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#mid-conversation-system-messages-on-bedrock).
+Posisi pesan `system` menentukan giliran awal:
+
+* **Tepat setelah giliran `user` dengan input baru:** Balasan Claude untuk giliran tersebut menggunakan tingkat yang baru.
+* **Di posisi lain mana pun, seperti setelah giliran `assistant`:** Tingkat yang baru mulai berlaku pada giliran `user` berikutnya dengan input baru.
 
 ## Error
 
-* Tanpa header beta, `output_config` per pesan mengembalikan error 400: `messages.N.output_config: Extra inputs are not permitted`, dengan `N` adalah indeks pesan `system` di `messages`.
-* Dengan header beta, model yang tidak mendukung effort per pesan, seperti Claude Fable 5, mengembalikan error 400: `output_config.effort requires a model that supports per-turn effort; this model does not`. Di Amazon Bedrock, model-model tersebut dan Claude Opus 5 mengembalikan `Extra inputs are not permitted` sebagai gantinya.
-* Pada Claude Sonnet 5.5 dengan `thinking: {"type": "between_tools"}`, dan pada Claude Haiku 5.5 dengan `thinking: {"type": "disabled"}`, Anda tidak dapat mengubah tingkat effort di tengah percakapan. Di sana, `output_config.effort` per pesan dengan tingkat baru mengembalikan error 400. Untuk memvariasikan effort pada setiap giliran, gunakan adaptive thinking.
+Perubahan effort per pesan dapat mengembalikan error 400 karena alasan-alasan berikut:
+
+* **Header beta tidak ada.** Error-nya adalah `messages.N.output_config: Extra inputs are not permitted`, dengan `N` adalah indeks pesan `system` di `messages`.
+
+* **Model tidak [mendukung effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability).** Model yang tidak mendukungnya, seperti Claude Fable 5, mengembalikan `output_config.effort requires a model that supports per-turn effort; this model does not`. Di Amazon Bedrock, model-model tersebut dan Claude Opus 5 mengembalikan `Extra inputs are not permitted` sebagai gantinya.
+
+* **[Thinking dinonaktifkan](https://platform.claude.com/docs/id/build-with-claude/thinking#turning-thinking-off).** Error menyatakan bahwa [effort tidak dapat berubah ketika thinking dinonaktifkan](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#error-effort-cannot-change). Untuk memvariasikan effort, hilangkan field `thinking` (csharp, go: `Thinking`) atau kirim `thinking: {"type": "adaptive"}`. Error ini berlaku untuk model-model berikut:
+
+  * Claude Opus 5 dan Claude Haiku 5.5, dengan `thinking: {"type": "disabled"}`
+  * Claude Sonnet 5.5, dengan `thinking: {"type": "between_tools"}`
 
 ## Effort per pesan atau tingkat atas
 

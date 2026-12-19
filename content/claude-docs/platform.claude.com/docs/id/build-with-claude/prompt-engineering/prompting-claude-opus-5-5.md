@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 1b44356b6af4811a0edaf6922c1f190376b129eda2cca6913029f7ec24f1f3ce
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 6e51baf8d59b5a58d7f2d3a9354f9c3c19bb93e0cd59f0e5f90df78f6141e8e0
 ---
 
 ---
@@ -83,11 +83,11 @@ A standing instruction from the user, the person you are working for. It is abou
 
 ## Penolakan safeguard
 
-Claude Opus 5.5 menjalankan classifier keamanan, termasuk untuk biologi, keamanan siber, dan ekstraksi penalaran.
+Claude Opus 5.5 menjalankan classifier keamanan, termasuk untuk biologi, keamanan siber, kriptografi, dan ekstraksi penalaran.
 
-* **Biologi:** Safeguard biologi sama dengan milik Claude Fable 5.1, dan Claude Opus 5 tidak memilikinya. Pertanyaan kesehatan sehari-hari dan edukasi tidak terpengaruh. Jika classifier biologi memblokir pekerjaan ilmu hayati organisasi Anda, ajukan ke [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
-* **Keamanan siber:** Menemukan kerentanan dalam kode sumber diizinkan. Aktivitas keamanan siber dual-use berisiko tinggi tidak diizinkan. Jika classifier keamanan siber memblokir pekerjaan keamanan yang sah dari organisasi Anda, ajukan ke [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
-* **Kriptografi:** Safeguard yang sempit dapat mengembalikan penolakan `cryptanalysis` atau `cyber` untuk riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang tidak lagi direkomendasikan. Sebagian riset matematika yang tidak berbahaya juga dapat mendapatkannya. Safeguard ini tidak dimaksudkan untuk menolak penggunaan kriptografi dalam perangkat lunak, meskipun safeguard lain mungkin tetap berlaku. Cyber Verification Program tidak mencabutnya.
+* **Biologi:** Safeguard biologi dapat menolak permintaan yang dijawab oleh Claude Opus 5. Pertanyaan kesehatan sehari-hari dan edukasi tidak terpengaruh. Jika classifier biologi memblokir pekerjaan ilmu hayati organisasi Anda, ajukan permohonan ke [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
+* **Keamanan siber:** Menemukan kerentanan dalam kode sumber diizinkan. Aktivitas keamanan siber dual-use berisiko tinggi tidak diizinkan. Jika classifier keamanan siber memblokir pekerjaan keamanan yang sah dari organisasi Anda, ajukan permohonan ke [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
+* **Kriptografi:** Safeguard yang sempit dapat mengembalikan penolakan `cryptanalysis` untuk riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang tidak lagi direkomendasikan. Sebagian riset matematika yang tidak berbahaya juga dapat terkena penolakan ini. Safeguard ini tidak dimaksudkan untuk menolak penggunaan kriptografi dalam perangkat lunak, meskipun safeguard lain mungkin tetap berlaku. Cyber Verification Program tidak mencabutnya.
 * **Ekstraksi penalaran:** Permintaan yang mendorong model untuk mereproduksi penalaran internalnya dalam teks respons mungkin ditolak dengan kategori `reasoning_extraction`. Jika prompt Anda meminta model menulis penalarannya dalam respons, hapus instruksi tersebut, atur `display: "summarized"`, dan baca penalaran yang diringkas dari blok thinking sebagai gantinya; lihat [Prompt yang ditulis untuk thinking yang dinonaktifkan](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#prompts-written-for-thinking-disabled). Anda masih dapat meminta penjelasan singkat tentang jawaban atau ringkasan tindakan yang diambil; lihat [Simpan penalaran dalam blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks).
 
 Penolakan oleh classifier tiba sebagai respons normal dengan `stop_reason: "refusal"` dan objek `stop_details` yang menyebutkan kategorinya. Fallback sisi server dapat mencoba ulang permintaan pada model lain untuk Anda. Fitur ini masih dalam beta di Claude API dan Claude Models on Google Cloud (Anthropic managed). Dengan `fallbacks: "default"`, fitur ini tidak mencoba ulang penolakan `reasoning_extraction` dan mengembalikannya kepada Anda. Lihat [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback).
@@ -96,7 +96,7 @@ Penolakan oleh classifier tiba sebagai respons normal dengan `stop_reason: "refu
 
 Di antara pemanggilan alat, Claude Opus 5.5 menulis pembaruan progres singkat untuk pengguna: apa yang baru saja ditemukannya dan apa yang akan dilakukannya selanjutnya. Empat pengungkit mengontrol apa yang dilihat pengguna Anda.
 
-Pertama, periksa apakah klien Anda menerimanya. Pada Claude Opus 5.5, catatan ini kembali sebagai [blok `thinking` pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates) alih-alih blok `text`, dan teksnya kosong pada `thinking.display` default. Akibatnya, klien yang hanya merender blok `text` dapat tampak senyap selama giliran agentik yang panjang. Atur `display: "updates"` (beta, header `thinking-display-updates-2026-08-18`) untuk menerima ringkasan singkat setiap catatan; lihat [Pembaruan progres di antara pemanggilan alat](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates) untuk cara merendernya.
+Pertama, periksa apakah klien Anda menerimanya. Pada Claude Opus 5.5, catatan ini dapat kembali sebagai [blok `thinking` pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates) alih-alih blok `text`, dan teksnya kosong pada `thinking.display` default. Akibatnya, klien yang hanya merender blok `text` dapat tampak senyap selama giliran agentik yang panjang. Atur `display: "updates"` untuk menerima ringkasan singkat setiap catatan. Nilai ini masih dalam beta dan memerlukan header `thinking-display-updates-2026-08-18`. Lihat [Pembaruan progres di antara pemanggilan alat](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates) untuk cara merendernya.
 
 Kedua, jika model mungkin perlu menyerahkan sesuatu secara verbatim kepada pengguna di tengah giliran panjang, seperti cuplikan kode, berikan alat untuk mengirim pesan kepada pengguna dan suruh model menyisihkan alat tersebut untuk konten itu. Deklarasikan alat tersebut dalam `tools` sejak permintaan pertama sesi: menambahkannya ke `tools` nanti mengedit prefiks percakapan dan membatalkan blok thinking sebelumnya (lihat [Tambah, hapus, atau nonaktifkan alat](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions#tool-changes)).
 

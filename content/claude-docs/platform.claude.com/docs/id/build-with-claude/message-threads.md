@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/message-threads
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 293a24adce761835dbe8d746ed0d6f9abae6e0ca44781284cce5276751ce7d54
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: e6e19d159d34aa1eab9cc8c4db8bf93c3ed1dc89059c994d884675fcc6b07677
 ---
 
 ---
@@ -608,24 +608,32 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // Giliran 1: kirim seluruh percakapan dan buat thread
   let greeting = BetaMessageParam::user("Hi! I have a question about an order.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [greeting], 1024)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([greeting])
       .cache_control(BetaCacheControl::ephemeral())
       .system("You are a support agent for Acme. Keep replies short.")
       .thread(BetaMessageThreadParam::create())
-      .add_beta(AnthropicBeta::MessageThreads2026_08_12);
+      .add_beta(AnthropicBeta::MessageThreads2026_08_12)
+      .build();
   let first = client.beta().messages().create(params).await?;
 
   // Giliran 2: kirim hanya pesan baru dan id respons giliran 1.
-  // Hilangkan system dan tools: thread sudah menyimpannya.
+  // Jangan sertakan system dan tools: thread sudah menyimpannya.
   let question = BetaMessageParam::user("How long does standard shipping usually take?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
       .cache_control(BetaCacheControl::ephemeral())
       .thread(BetaMessageThreadParam::continue_from(first.id))
-      .add_beta(AnthropicBeta::MessageThreads2026_08_12);
+      .add_beta(AnthropicBeta::MessageThreads2026_08_12)
+      .build();
   let second = client.beta().messages().create(params).await?;
   println!("{}", second.text());
   ```
@@ -633,30 +641,35 @@ Contoh ini membuat thread pada giliran pertama dan melanjutkannya pada giliran k
 
 ## Apa yang dikirim pada setiap permintaan
 
+Grup suatu field menentukan kapan Anda mengirimkannya dan apakah field tersebut dapat berubah:
+
 | Grup | Field | Aturan |
 | ----- | ----- | ----- |
 | Khusus create | `system`, `tools` | Kirim hanya pada permintaan create, beserta breakpoint `cache_control` apa pun pada field tersebut. Mengirim salah satunya pada permintaan continue, bahkan sebagai `null`, mengembalikan error 400. |
 | Tetap | `model`, `tool_choice`, `thinking`, `mcp_servers` (selain token otorisasi setiap server), `context_management`, `output_config`, `skills` di dalam `container`, `cache_control` tingkat atas, dan kumpulan beta dalam header `anthropic-beta` | Kirim pada setiap permintaan dalam thread, dengan nilai yang sama seperti pada permintaan create. Nilai yang berbeda mengembalikan error 400 dengan kode `thread_fingerprint_mismatch`, dan pesan error menyebutkan field yang berbeda. |
 | Bebas | `max_tokens`, `stop_sequences`, `stream`, `metadata`, `service_tier`, dan field lain yang tidak disebutkan di halaman ini | Field ini dapat berubah dari giliran ke giliran. |
 
-API tidak menyimpan URL server MCP, token otorisasi MCP, atau `id` container. Kirim `mcp_servers` dan `container` pada setiap permintaan yang menggunakannya. Token otorisasi MCP dapat berubah antar permintaan.
+API tidak menyimpan URL server MCP, token otorisasi MCP, atau `id` container. Kirim `mcp_servers` dan `container` pada setiap permintaan yang menggunakannya. Token otorisasi MCP dapat berubah antarpermintaan.
 
 Helper thread SDK secara otomatis mengecualikan `system` dan `tools` dari permintaan continue dan mengirim ulang field-field tetap pada setiap giliran.
 
 Jika Anda menggunakan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback), kirim field `fallbacks` pada setiap permintaan dalam thread atau tidak sama sekali. Lihat [Menggunakan fallback dengan thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#fallbacks).
 
-Untuk mengubah field khusus create atau field tetap, mulai thread baru: kirim seluruh percakapan dalam permintaan create dengan nilai-nilai baru.
+### Kirim hanya pesan-pesan baru
 
-**Jika Anda mengubah `system` atau `tools`:** Pada model-model berikut, keluarkan semua blok `thinking` dan `redacted_thinking` dari percakapan yang Anda kirim dalam permintaan create baru: Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, dan Claude Haiku 5.5. Model kemudian menjawab tanpa penalaran sebelumnya tersebut.
+Pada permintaan continue, kirim hanya pesan-pesan baru. Pesan-pesan tersebut biasanya dimulai dengan pesan `user`, yang berisi giliran pengguna Anda berikutnya atau blok `tool_result` yang menjawab `tool_use` dalam respons sebelumnya.
 
-* **Alasannya:** Mengubah `system` atau `tools` membuat blok `thinking` dan `redacted_thinking` yang sudah ada dalam percakapan menjadi tidak valid. Lihat [Apa yang dihitung sebagai perubahan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#what-counts-as-an-edit).
-* **Jika Anda tetap mengirim blok tersebut:** Permintaan create dapat menerima error 400 (lihat [Blok thinking yang terikat ke percakapan yang berbeda](https://platform.claude.com/docs/id/api/errors#thinking-block-conversation-mismatch)). Lihat [Model mana yang menjalankan pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#enforcement).
-
-Kirim hanya pesan-pesan baru pada permintaan continue. API tidak mencocokkannya dengan pesan-pesan yang sudah dimilikinya. Pesan yang Anda kirim ulang dapat muncul dua kali dalam percakapan, atau permintaan dapat mengembalikan error. Misalnya, permintaan continue yang dimulai dengan respons sebelumnya akan mengembalikan error.
-
-Pesan-pesan baru biasanya dimulai dengan pesan `user`: giliran pengguna Anda berikutnya, atau blok `tool_result` yang menjawab `tool_use` dalam respons sebelumnya. Jika respons berhenti dengan [`stop_reason: "pause_turn"`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#pause-turn), lanjutkan dengan permintaan continue dari `id` respons tersebut dan daftar `messages` kosong (`"messages": []`). Jika permintaan tersebut mengembalikan error 404, putar ulang seluruh percakapan, termasuk respons yang dijeda, dalam permintaan create baru. Jangan mengirim pesan `user` baru saat giliran sedang dijeda: API akan menolaknya. Dengan helper thread SDK, panggil `send()` (go, csharp: `Send()`; ruby: `send_message()`) tanpa pesan: helper mengirim permintaan ini dan melakukan pemutaran ulang jika terjadi error 404.
+API tidak mencocokkan pesan-pesan Anda dengan pesan-pesan yang sudah dimilikinya. Pesan yang Anda kirim ulang dapat muncul dua kali dalam percakapan, atau permintaan dapat mengembalikan error. Misalnya, permintaan continue yang dimulai dengan respons sebelumnya akan mengembalikan error.
 
 Thread bersifat “append-only” (hanya dapat ditambahkan), dan setiap `id` respons hanya dapat dilanjutkan satu kali. Selalu lanjutkan dari `id` respons terbaru dalam thread. Untuk mengedit atau membuat cabang dari pesan sebelumnya, mulai thread baru dengan permintaan create. Untuk mengganti giliran-giliran sebelumnya dengan ringkasan, lihat [Memadatkan percakapan](https://platform.claude.com/docs/id/build-with-claude/message-threads#compaction).
+
+Jika respons berhenti dengan [`stop_reason: "pause_turn"`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#pause-turn), lanjutkan dengan permintaan continue dari `id` respons tersebut dan daftar `messages` kosong (`"messages": []`). Jika permintaan tersebut mengembalikan error 404, putar ulang seluruh percakapan, termasuk respons yang dijeda, dalam permintaan create baru. Jangan mengirim pesan `user` baru saat giliran sedang dijeda: API akan menolaknya. Dengan helper thread SDK, panggil `send()` (go, csharp: `Send()`; ruby: `send_message()`) tanpa pesan: helper mengirim permintaan ini dan melakukan pemutaran ulang jika terjadi error 404.
+
+### Mengubah field khusus create atau field tetap
+
+Untuk mengubah field khusus create atau field tetap, mulai thread baru: kirim seluruh percakapan dalam permintaan create dengan nilai-nilai baru.
+
+Jika Anda [mengubah `system` atau `tools`](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#what-counts-as-an-edit) pada [model dengan “preserved thinking” (pemikiran yang dipertahankan)](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), blok `thinking` dan `redacted_thinking` yang sudah ada dalam percakapan menjadi tidak valid. Mengirimkannya dapat mengembalikan [error 400 “bound to a different conversation”](https://platform.claude.com/docs/id/api/errors#thinking-block-conversation-mismatch), jadi keluarkan blok tersebut dari permintaan create dan dari pemutaran ulang apa pun setelahnya. Model kemudian menjawab tanpa penalaran sebelumnya tersebut.
 
 ## Caching prompt pada thread
 
@@ -720,7 +733,7 @@ Jika respons berisi blok `compaction`, ringkasan tersebut ditolak dan API tidak 
 
 ### Menggunakan fallback dengan thread
 
-[Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) tersedia dengan thread di Claude API. Tentukan saat Anda membuat thread: kirim `fallbacks` pada setiap permintaan dalam thread, atau tidak sama sekali. Nilai `fallbacks` dapat berubah antar permintaan. Permintaan continue yang menambahkan `fallbacks` atau tidak lagi menyertakannya mengembalikan error 400 dengan kode `thread_fingerprint_mismatch`.
+[Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) tersedia dengan thread di Claude API. Tentukan saat Anda membuat thread: kirim `fallbacks` pada setiap permintaan dalam thread, atau tidak sama sekali. Nilai `fallbacks` dapat berubah antarpermintaan. Permintaan continue yang menambahkan `fallbacks` atau tidak lagi menyertakannya mengembalikan error 400 dengan kode `thread_fingerprint_mismatch`.
 
 Thread mempertahankan satu model, sehingga API tidak menyimpan giliran yang ditulis oleh model fallback. Anda menerima respons seperti biasa, tetapi Anda tidak dapat melanjutkan dari `id`-nya. Setelah setiap respons, ikuti langkah-langkah berikut:
 
@@ -730,7 +743,7 @@ Thread mempertahankan satu model, sehingga API tidak menyimpan giliran yang ditu
 
 3. Jika ada, model fallback yang menulis respons tersebut. Kirim seluruh percakapan, termasuk respons tersebut dan pesan Anda berikutnya, dalam permintaan create baru. Pertahankan header beta `server-side-fallback-2026-07-01` pada permintaan tersebut. Pilih salah satu dari dua permintaan berikut:
 
-   * **Permintaan yang sama lagi.** Pertahankan `model`, `fallbacks`, dan parameter Anda lainnya seperti semula. Jika model yang Anda minta menjawab, API menyimpan thread baru tersebut. Jika model fallback menjawab, respons kembali memiliki entri `fallback_message` dan API tidak menyimpannya, jadi ulangi langkah ini pada giliran berikutnya. [Perutean persisten](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#sticky-routing) mungkin mengirim permintaan ini langsung ke model fallback, sehingga setiap giliran mungkin mengirim seluruh percakapan. Helper thread SDK bekerja dengan cara ini.
+   * **Permintaan yang sama lagi.** Pertahankan `model`, `fallbacks`, dan parameter Anda lainnya tanpa perubahan, seperti yang dilakukan helper thread SDK. Jika model yang Anda minta menjawab, API menyimpan thread baru tersebut. Jika model fallback menjawab, ulangi langkah ini pada giliran berikutnya. Dengan [perutean persisten](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#sticky-routing), Anda mungkin mengirim seluruh percakapan pada setiap giliran.
    * **Thread baru pada model fallback.** Atur `model` ke `model` dalam entri `fallback_message` tersebut, jangan sertakan `fallbacks`, dan gunakan parameter yang diterima oleh model ini. API langsung menyimpan thread ini, dan thread tetap berada pada model fallback. Percobaan fallback mungkin berjalan dengan pengaturan yang berbeda dari yang Anda kirimkan, sehingga API mungkin menolak nilai yang disalin dari permintaan pertama Anda.
 
 4. Kembali ke langkah 1 dengan respons dari permintaan tersebut. Ketika respons tidak memiliki entri `fallback_message`, lanjutkan thread baru dari `id`-nya.
@@ -796,11 +809,11 @@ Di C#, permintaan dikirim ketika Anda mulai membaca stream.
 
 Di C#, Go, Java, dan PHP, setelah penolakan, `thread.LastMessage` (go: `thread.LastMessage()`; java: `thread.lastMessage()`; php: `$thread->lastMessage()`) tetap mengembalikan respons giliran sebelumnya, atau tidak mengembalikan apa pun pada giliran pertama. Baca penolakan dari event stream.
 
-**Mengubah field.** Pembaruan tidak mengirimkan apa pun dan berlaku untuk setiap giliran berikutnya. Setelah thread memiliki respons, helper menolak giliran yang mengubah `system` atau `tools`, dan API menolak perubahan pada field tetap lainnya (lihat [Apa yang dikirim pada setiap permintaan](https://platform.claude.com/docs/id/build-with-claude/message-threads#what-to-send)). Untuk mengubah salah satu field ini, mulai thread baru dari params, atau lakukan fork pada thread dan perbarui fork tersebut sebelum giliran pertamanya.
+**Mengubah field.** Pembaruan tidak mengirimkan apa pun dan berlaku untuk setiap giliran berikutnya. Setelah thread memiliki respons, helper menolak giliran yang mengubah `system` atau `tools`, dan API menolak perubahan pada field tetap mana pun (lihat [Apa yang dikirim pada setiap permintaan](https://platform.claude.com/docs/id/build-with-claude/message-threads#what-to-send)). Untuk mengubah salah satu field ini, mulai thread baru dari params, atau lakukan fork pada thread dan perbarui fork tersebut sebelum giliran pertamanya. Fork mempertahankan blok thinking. Jika Anda mengubah `system` atau `tools` pada model dengan pemikiran yang dipertahankan, gunakan params dan [jangan sertakan blok thinking](https://platform.claude.com/docs/id/build-with-claude/message-threads#change-a-field).
 
 **Melakukan fork.** Fork menyalin percakapan, field, dan opsi permintaan, dan fork tidak mengirimkan apa pun. Giliran pertamanya mengirimkan seluruh percakapan dalam permintaan create baru, dan kedua thread tersebut independen setelahnya. Fork selalu dimulai dari seluruh percakapan, bukan dari respons sebelumnya.
 
-**Params.** Params menyimpan field milik helper dan seluruh percakapan. Teruskan params tersebut ke metode yang membuat helper untuk memulai thread baru. Misalnya, mulai thread dengan `system` yang berbeda (lihat [Apa yang dikirim pada setiap permintaan](https://platform.claude.com/docs/id/build-with-claude/message-threads#what-to-send)) atau dengan `messages` yang dipangkas agar tidak menyertakan giliran-giliran berikutnya. Thread yang Anda mulai dari params mengirim setiap pesan persis seperti yang Anda berikan, termasuk breakpoint `cache_control`, jadi tetaplah dalam batas 4 (lihat [Caching prompt pada thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#prompt-caching)). Kecuali di Ruby, params tidak menyertakan opsi permintaan, jadi teruskan opsi tersebut lagi.
+**Params.** Params menyimpan field milik helper dan seluruh percakapan. Teruskan params tersebut ke metode yang membuat helper untuk memulai thread baru. Misalnya, mulai thread dengan `system` yang berbeda (lihat [Mengubah field khusus create atau field tetap](https://platform.claude.com/docs/id/build-with-claude/message-threads#change-a-field)) atau dengan `messages` yang dipangkas agar tidak menyertakan giliran-giliran berikutnya. Thread yang Anda mulai dari params mengirim setiap pesan persis seperti yang Anda berikan, termasuk breakpoint `cache_control`, jadi tetaplah dalam batas 4 (lihat [Caching prompt pada thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#prompt-caching)). Kecuali di Ruby, params tidak menyertakan opsi permintaan, jadi teruskan opsi tersebut lagi.
 
 **Output terstruktur.** Berikan format output saat Anda membuat helper. Giliran berikutnya tidak dapat mengubahnya. Cara Anda mendapatkan hasil yang telah di-parse bergantung pada SDK:
 

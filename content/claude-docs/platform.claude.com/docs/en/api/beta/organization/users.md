@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/users
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: d9fa545abb7c9e7d419a961e1abfc01cc159f771f4b712b3d9ba6accb79a2f11
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: b1afd23cb431f2ae3d50aefdba62ca5aa81e63237c62f0f823e41b57f6c4ffc7
 ---
 
 ---
@@ -582,6 +582,8 @@ Every request must include the beta header `anthropic-beta: admin-user-sign-out-
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

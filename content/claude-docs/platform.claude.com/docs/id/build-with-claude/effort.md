@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/effort
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 6a5bbed56f0d45a80d21da533d4ec94c5dfaf31e28d22feb392743395e2413d2
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: d5f791264cd6e0e1ba4091b0158840811d6436aeb9342fa924324277d5abbcce
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -45,7 +45,7 @@ featureMetadata:
 **Dukungan API**: Penggunaan berbeda menurut produk.
 
 * **Messages API**: Atur `output_config.effort` pada permintaan. Tanpa nilai, level default model yang berlaku.
-* **Managed Agents**: Atur `effort` pada objek model agen, atau dalam override model sesi. Tanpa nilai, Managed Agents mengisi default model.
+* **Managed Agents**: Atur `effort` pada objek model agen, atau dalam override model sesi. Tanpa nilai, level default yang berlaku, yang untuk beberapa model berbeda dari default Messages API.
 
 Parameter effort memungkinkan Anda mengendalikan berapa banyak token yang dihabiskan Claude saat merespons permintaan. Anda dapat menyeimbangkan antara ketelitian respons dan efisiensi token dengan satu model.
 
@@ -263,11 +263,7 @@ Atur `output_config.effort` pada permintaan. Contoh berikut menjalankan satu per
 
 ## Cara kerja effort
 
-Sebagian besar model Claude secara default menggunakan effort tinggi, menghabiskan token sebanyak yang diperlukan untuk hasil yang sangat baik; Claude Opus 5.5 dan Claude Haiku 5.5 secara default menggunakan medium. Anda dapat menaikkan tingkat effort ke `max` untuk kemampuan tertinggi mutlak, atau menurunkannya agar lebih hemat dalam penggunaan token, mengoptimalkan kecepatan dan biaya sambil menerima sedikit penurunan kemampuan.
-
-<Tip>
-  Mengatur `effort` ke nilai default model (`"medium"` pada Claude Opus 5.5 dan Claude Haiku 5.5, `"high"` pada model lain) menghasilkan perilaku yang persis sama dengan menghilangkan parameter `effort` sepenuhnya.
-</Tip>
+Tingkat effort yang lebih tinggi menghabiskan lebih banyak token untuk kemampuan yang lebih besar. Tingkat yang lebih rendah mengorbankan sebagian kemampuan demi respons yang lebih cepat dan lebih murah.
 
 Parameter effort memengaruhi **semua token** dalam respons, termasuk:
 
@@ -279,21 +275,30 @@ Karena effort berlaku untuk setiap token output, effort berfungsi dengan atau ta
 
 ### Tingkat effort
 
+Gunakan tabel berikut sebagai panduan umum. Jika [tingkat effort yang direkomendasikan](https://platform.claude.com/docs/id/build-with-claude/effort#recommended-effort-levels) untuk model Anda berbeda, ikuti rekomendasi tersebut.
+
 | Tingkat | Deskripsi | Kasus penggunaan umum |
 | ----- | ----- | ----- |
-| `max` | Kemampuan maksimum mutlak tanpa batasan pada pengeluaran token. Tersedia di Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Mythos Preview, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, dan Claude Haiku 5.5. | Tugas yang memerlukan penalaran sedalam mungkin dan analisis paling menyeluruh |
-| `xhigh` | Kemampuan yang diperluas untuk pekerjaan jangka panjang. Tersedia di Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5.5, Claude Sonnet 5, dan Claude Haiku 5.5. | Tugas agentik dan coding yang berjalan lama (lebih dari 30 menit) dengan anggaran token dalam jutaan |
-| `high` | Menghabiskan token sebanyak yang dibutuhkan tugas untuk hasil yang sangat baik. Default pada setiap model yang mendukung effort kecuali Claude Opus 5.5 dan Claude Haiku 5.5. | Penalaran kompleks, masalah coding yang sulit, tugas agentik |
-| `medium` | Pendekatan seimbang dengan penghematan token moderat. Default pada Claude Opus 5.5 dan Claude Haiku 5.5. | Tugas agentik yang memerlukan keseimbangan kecepatan, biaya, dan performa |
+| `max` | Kemampuan maksimum mutlak tanpa batasan pada pengeluaran token selain batas token output. Tersedia di [sebagian besar model](https://platform.claude.com/docs/id/build-with-claude/effort#models-that-support-max-and-xhigh). | Tugas yang memerlukan penalaran sedalam mungkin dan analisis paling menyeluruh |
+| `xhigh` | Kemampuan yang diperluas untuk pekerjaan jangka panjang. Tersedia di [sebagian besar model](https://platform.claude.com/docs/id/build-with-claude/effort#models-that-support-max-and-xhigh). | Tugas agentik dan coding yang berjalan lama (lebih dari 30 menit) dengan anggaran token dalam jutaan |
+| `high` | Menghabiskan token sebanyak yang dibutuhkan tugas untuk hasil yang sangat baik. | Penalaran kompleks, masalah coding yang sulit, tugas agentik |
+| `medium` | Pendekatan seimbang dengan penghematan token moderat. | Tugas agentik yang memerlukan keseimbangan kecepatan, biaya, dan performa |
 | `low` | Paling efisien. Penghematan token signifikan dengan sedikit penurunan kemampuan. | Tugas yang lebih sederhana yang membutuhkan kecepatan terbaik dan biaya terendah, seperti subagen |
 
-Tidak setiap model yang mendukung `max` mendukung `xhigh`.
+Effort adalah sinyal perilaku, bukan anggaran token yang ketat. Pada tingkat yang lebih rendah, Claude tetap berpikir pada masalah yang cukup sulit, tetapi lebih sedikit dibandingkan pada tingkat yang lebih tinggi.
 
-<Note>
-  Effort adalah sinyal perilaku, bukan anggaran token yang ketat. Pada tingkat effort yang lebih rendah, Claude tetap berpikir pada masalah yang cukup sulit, tetapi berpikir lebih sedikit dibandingkan pada tingkat effort yang lebih tinggi untuk masalah yang sama.
-</Note>
+#### Tingkat effort default
 
-Rekomendasi per model berikut menggantikan tabel ini jika terdapat perbedaan.
+Model-model berikut secara default menggunakan `medium`:
+
+* Claude Opus 5.5
+* Claude Haiku 5.5
+
+Setiap [model lain yang mendukung effort](https://platform.claude.com/docs/id/build-with-claude/effort#feature-availability) secara default menggunakan `high`. Mengatur parameter effort ke nilai default model menghasilkan perilaku yang persis sama dengan menghilangkannya.
+
+#### Model yang mendukung `max` dan `xhigh`
+
+Model Claude 4.7 dan yang lebih baru mendukung kedua tingkat tersebut. Model lain yang mendukung `max` hanyalah Claude Mythos Preview, Claude Opus 4.6, dan Claude Sonnet 4.6. Model-model tersebut tidak mendukung `xhigh`.
 
 ## Tingkat effort yang direkomendasikan
 
@@ -313,11 +318,11 @@ See also: [Menulis prompt untuk Claude Fable 5.2](https://platform.claude.com/do
 
 **[Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview)** — *For long-running agentic coding and knowledge work*
 
-Claude Opus 5.5 mendukung kelima tingkat effort, dan `medium` adalah default-nya. Claude Opus 5 dan model Opus sebelumnya menggunakan default `high`, sehingga permintaan yang tidak menyertakan `effort` berjalan satu tingkat lebih rendah pada Claude Opus 5.5.
+Claude Opus 5.5 mendukung kelima tingkat effort. **Mulailah dengan `medium`, yang merupakan default.** Uji beberapa tingkat pada tugas Anda sendiri alih-alih membawa pengaturan dari model sebelumnya. Claude Opus 5 dan model Opus sebelumnya menggunakan default `high`, sehingga permintaan yang tidak menyertakan `effort` (csharp, go: `Effort`) berjalan satu tingkat lebih rendah pada Claude Opus 5.5.
 
 Pemikiran adaptif selalu aktif dan tidak dapat dimatikan, sehingga effort adalah kontrol utama untuk seberapa banyak model bernalar dan berapa biaya suatu permintaan. Permintaan yang mengatur `thinking: {"type": "disabled"}` mengembalikan error 400 di setiap tingkat effort.
 
-Jalankan sweep effort pada eval Anda sendiri alih-alih membawa pengaturan dari model sebelumnya. Pada `xhigh` atau `max`, atur `max_tokens` yang besar. Ini adalah batas keras pada total output (pemikiran ditambah teks respons).
+Pada `xhigh` atau `max`, atur `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) yang besar. Ini adalah batas keras pada total output (pemikiran ditambah teks respons).
 
 Claude Opus 5.5 juga mendukung [mengubah effort di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) dengan `output_config` per pesan, yang mempertahankan cache prompt.
 
@@ -329,7 +334,7 @@ Claude Sonnet 5.5 mendukung kelima tingkat effort, dan `high` adalah default pad
 
 Mulailah dengan `high` kecuali beban kerja Anda bersifat agentik atau sensitif terhadap latensi. Untuk coding agentik dan penggunaan alat multilangkah, mulailah dengan `medium` untuk tugas yang terdefinisi dengan baik dan beralih ke `high` untuk tugas yang lebih sulit atau lebih panjang. Untuk chat dan pekerjaan lain yang sensitif terhadap latensi, mulailah dengan `medium` atau `low`. Gunakan `xhigh` atau `max` hanya jika eval Anda menunjukkan peningkatan kualitas.
 
-Atur `max_tokens` dengan ruang untuk thinking dan balasan. Thinking dihitung terhadap `max_tokens` bahkan ketika konten thinking tidak dikembalikan. Untuk coding agentik, atur `max_tokens` ke 128.000, yaitu maksimum model, dan lakukan streaming pada respons (lihat [Streaming pesan](https://platform.claude.com/docs/id/build-with-claude/streaming)).
+Atur `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) dengan ruang untuk thinking dan balasan. Thinking dihitung terhadap batas tersebut bahkan ketika konten thinking tidak dikembalikan. Untuk coding agentik, atur ke 128.000, yaitu maksimum model, dan lakukan streaming pada respons (lihat [Streaming pesan](https://platform.claude.com/docs/id/build-with-claude/streaming)).
 
 Agar model merespons tanpa berpikir terlebih dahulu, kirim `thinking: {"type": "between_tools"}`, bukan `"disabled"`. Ini berfungsi pada effort `low`, `medium`, dan `high`. Pada `xhigh` atau `max`, ini mengembalikan error 400, jadi gunakan pemikiran adaptif, yang merupakan default, pada tingkat tersebut. Lihat [Berjalan tanpa thinking di awal](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#running-without-up-front-thinking).
 
@@ -339,9 +344,13 @@ See also: [Prompting untuk Claude Sonnet 5.5](https://platform.claude.com/docs/i
 
 **[Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview)** — *For high-volume, latency-sensitive tasks such as classification, extraction, and routing*
 
-Claude Haiku 5.5 mendukung kelima tingkat effort, dan `medium` adalah default-nya. Effort adalah kontrol utama untuk seberapa banyak model berpikir, dan bersamaan dengan itu kualitas, latensi, dan biaya. **Mulailah dengan `medium`** untuk sebagian besar pekerjaan, termasuk coding agentik. Gunakan `low`, tingkat termurah dan tercepat, untuk chat, tugas alat singkat, dan permintaan sederhana bervolume tinggi. Dalam prompt agen yang panjang, model lebih cenderung melewatkan pencarian, berhenti lebih awal, atau melewatkan pemeriksaan pada `low`. Gunakan `high` untuk pekerjaan berbasis pengetahuan, tugas agen yang lebih panjang, dan kepatuhan instruksi yang ketat. Gunakan `xhigh` atau `max` hanya jika eval Anda menunjukkan peningkatan kualitas, dan bandingkan dengan Claude Sonnet 5.5 dalam hal kinerja, biaya, dan kecepatan. Thinking aktif secara default dan dihitung terhadap `max_tokens`, jadi sisakan ruang untuknya.
+Claude Haiku 5.5 mendukung kelima tingkat effort, dan `medium` adalah default-nya. Effort adalah kontrol utama untuk seberapa banyak model berpikir, dan bersamaan dengan itu kualitas, latensi, dan biaya. **Mulailah dengan `medium`** untuk sebagian besar pekerjaan, termasuk coding agentik. Untuk pekerjaan lain:
 
-Untuk mendapatkan lebih sedikit thinking, turunkan tingkat effort. Anda juga dapat mengirim `thinking: {"type": "disabled"}` pada effort `high` atau di bawahnya. Pada `xhigh` atau `max`, ini mengembalikan error 400, jadi gunakan pemikiran adaptif di sana: hilangkan field `thinking` atau kirim `thinking: {"type": "adaptive"}`.
+* Gunakan `low`, tingkat termurah dan tercepat, untuk chat, tugas alat singkat, dan permintaan sederhana bervolume tinggi. Dalam prompt agen yang panjang, model lebih cenderung melewatkan pencarian, berhenti lebih awal, atau melewatkan pemeriksaan pada `low`.
+* Gunakan `high` untuk pekerjaan berbasis pengetahuan, tugas agen yang lebih panjang, dan kepatuhan instruksi yang ketat.
+* Gunakan `xhigh` atau `max` hanya jika eval Anda menunjukkan peningkatan kualitas. Pada tingkat tersebut, bandingkan juga kinerja, biaya, dan kecepatan dengan Claude Sonnet 5.5.
+
+Thinking aktif secara default dan dihitung terhadap `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`), jadi sisakan ruang untuknya. Untuk mendapatkan lebih sedikit thinking, turunkan tingkat effort. Anda juga dapat mengirim `thinking: {"type": "disabled"}` pada effort `high` atau di bawahnya. Pada `xhigh` atau `max`, ini mengembalikan error 400, jadi gunakan pemikiran adaptif di sana: hilangkan field `thinking` (csharp, go: `Thinking`) atau kirim `thinking: {"type": "adaptive"}`.
 
 Pada [platform yang didukung](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability), Claude Haiku 5.5 juga memungkinkan Anda [mengubah effort di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) dengan `output_config` per pesan, yang mempertahankan cache prompt. Dengan `thinking: {"type": "disabled"}`, effort tidak dapat diubah di tengah percakapan: `output_config.effort` per pesan pada tingkat yang berbeda mengembalikan error 400. Untuk memvariasikan effort di setiap giliran, gunakan pemikiran adaptif.
 
@@ -369,13 +378,11 @@ Claude Opus 5 mendukung kelima tingkat effort. **Mulailah dengan `high`, yang me
 
 Effort mengontrol volume thinking, bukan panjang respons yang terlihat: pada Claude Opus 5, mengubah effort tidak secara andal memperpendek respons, jadi sebagai gantinya [gunakan prompt untuk mengatur panjang](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5#response-length-and-verbosity).
 
-Default API adalah `high`. Atur `effort` secara eksplisit untuk menggunakan tingkat yang berbeda. Nilai yang Anda berikan akan menggantikan default.
-
-Pada Claude Opus 5, thinking tidak dapat dinonaktifkan pada effort `xhigh` atau `max`: permintaan yang mengatur `thinking: {"type": "disabled"}` pada tingkat tersebut mengembalikan error 400. Lihat [Effort dengan thinking](https://platform.claude.com/docs/id/build-with-claude/effort#effort-with-thinking).
-
 Saat menjalankan Claude Opus 5 pada effort `xhigh` atau `max`, atur `max_tokens` yang besar agar model memiliki ruang untuk berpikir dan bertindak di seluruh subagen dan pemanggilan alat. Memulai dari 64k token dan menyesuaikan dari sana adalah default yang wajar.
 
 Pada [platform yang didukung](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability), Claude Opus 5 juga mendukung [mengubah effort di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) dengan `output_config` per pesan, yang mempertahankan cache prompt.
+
+Pada Claude Opus 5, `thinking: {"type": "disabled"}` mengembalikan error 400 pada effort `xhigh` atau `max`, atau dengan perubahan effort per pesan. Untuk menghindari error tersebut, hilangkan field `thinking` (csharp, go: `Thinking`) atau kirim `thinking: {"type": "adaptive"}`.
 
 See also: [Menulis prompt untuk Claude Opus 5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5)
 
@@ -472,11 +479,10 @@ Anda dapat menjalankan giliran selanjutnya dari suatu percakapan pada tingkat ef
 
 ## Praktik terbaik
 
-1. **Atur effort secara eksplisit:** API secara default menggunakan `high` (`medium` pada Claude Opus 5.5 dan Claude Haiku 5.5), tetapi titik awal yang tepat bergantung pada model dan beban kerja Anda.
-2. **Gunakan low untuk tugas yang sensitif terhadap kecepatan atau sederhana:** Ketika latensi penting atau tugas bersifat langsung, effort rendah dapat secara signifikan mengurangi waktu respons dan biaya.
+1. **Atur effort secara eksplisit:** [Default berbeda menurut model](https://platform.claude.com/docs/id/build-with-claude/effort#models-that-default-to-medium), dan [titik awal yang tepat](https://platform.claude.com/docs/id/build-with-claude/effort#recommended-effort-levels) bergantung pada model dan beban kerja Anda.
+2. **Sesuaikan tingkat dengan tugas:** Gunakan `low` untuk tugas sederhana atau yang sensitif terhadap kecepatan, di mana effort rendah dapat secara signifikan mengurangi waktu respons dan biaya. Coding agentik dan penalaran kompleks mendapat manfaat dari tingkat yang lebih tinggi.
 3. **Uji kasus penggunaan Anda:** Dampak tingkat effort bervariasi menurut jenis tugas. Evaluasi performa pada kasus penggunaan spesifik Anda sebelum melakukan deployment.
-4. **Pertimbangkan effort dinamis:** Sesuaikan effort berdasarkan kompleksitas tugas. Kueri sederhana mungkin memerlukan effort rendah, sedangkan coding agentik dan penalaran kompleks mendapat manfaat dari effort tinggi. Lihat poin berikutnya sebelum memvariasikannya dalam satu percakapan.
-5. **Pertahankan effort tingkat atas tetap konstan dalam percakapan yang di-cache:** Mengubah nilai effort tingkat atas di antara permintaan dapat membuat seluruh atau sebagian [cache prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) menjadi tidak valid, jadi variasikan di seluruh beban kerja alih-alih dalam percakapan yang mengandalkan cache hit. Pada model yang mendukungnya, gunakan perubahan [effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) sebagai gantinya, yang mempertahankan cache. Lihat [Pemikiran dan caching prompt](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-prompt-caching).
+4. **Pertahankan effort tingkat atas tetap konstan dalam percakapan yang di-cache:** Mengubahnya di antara permintaan dapat [membuat seluruh atau sebagian cache prompt menjadi tidak valid](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-prompt-caching). Untuk memvariasikan tingkat dan mempertahankan cache, gunakan [effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) pada [model yang mendukungnya](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability).
 
 ## Langkah selanjutnya
 
@@ -512,7 +518,7 @@ Effort tersedia di model tertentu dan layak untuk retensi data nol dan kesiapan 
 #### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
 
 * Ketersediaan: Selalu aktif
-* Penggunaan: Atur `effort` pada objek model agen, atau dalam override model sesi. Tanpa nilai, Managed Agents mengisi default model.
+* Penggunaan: Atur `effort` pada objek model agen, atau dalam override model sesi. Tanpa nilai, level default yang berlaku, yang untuk beberapa model berbeda dari default Messages API.
 
 | Status | Platform cloud | Model |
 | ----- | ----- | ----- |
@@ -527,7 +533,7 @@ Effort tersedia di model tertentu dan layak untuk retensi data nol dan kesiapan 
 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
-| Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
+| Status | Layak (pembatasan berlaku untuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
 
 Endpoint yang berlaku:
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-use-with-prompt-caching
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 0e06f30387d5ea7114b8ce14fde072fdc4e2f91c4e94d4fa63967eba38cdc2f5
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 5308844b6280f2195657c171e85ac68b723cebd126242e9dcfe6244550c3a368
 ---
 
 ---
@@ -76,6 +76,12 @@ Cache mengikuti hierarki prefiks (`tools` → `system` → `messages`), sehingga
 <Note>
   Jika Anda perlu memvariasikan `tool_choice` di tengah percakapan, pertimbangkan untuk menempatkan breakpoint cache sebelum titik variasi tersebut.
 </Note>
+
+### Perubahan yang juga dapat menyebabkan error 400
+
+Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), mengedit alat, prompt sistem, atau pesan sebelumnya juga membatalkan blok thinking setelah bagian yang diedit. Misalnya, jika Anda memodifikasi definisi alat atau menambahkan alat pencarian web, permintaan yang mengirimkan kembali blok-blok tersebut dapat menerima error 400. Untuk menghindari error tersebut, [ubah alat atau instruksi dengan menambahkan pesan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions).
+
+Mengubah `tool_choice` (java, php: `toolChoice`; csharp, go: `ToolChoice`) atau tingkat effort [membuat blok thinking tetap valid](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#what-doesnt-count), bahkan ketika perubahan tersebut membatalkan cache.
 
 ## Hasil alat server di-cache secara otomatis
 

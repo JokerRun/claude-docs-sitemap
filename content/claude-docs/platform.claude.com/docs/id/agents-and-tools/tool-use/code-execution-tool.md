@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 47e478b643151238d7e1077a015c379fc20689614696939afb248d70599ad52b
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 02bc504fb0749a1faf1a46559f507b93f7cd26e75dfb0c7bc76103eb02898aad
 ---
 
 ---
@@ -1173,7 +1173,7 @@ Container yang sudah kedaluwarsa tidak dapat digunakan kembali: permintaan yang 
 
 ### Alasan berhenti `pause_turn`
 
-Respons mungkin menyertakan alasan berhenti `pause_turn`, yang menunjukkan bahwa API menjeda giliran yang berjalan lama. Anda dapat memberikan respons kembali apa adanya dalam permintaan berikutnya agar Claude melanjutkan gilirannya, atau memodifikasi konten jika Anda ingin menginterupsi percakapan.
+Respons mungkin menyertakan alasan berhenti `pause_turn`, yang menunjukkan bahwa API menjeda giliran yang berjalan lama. Berikan respons kembali apa adanya dalam permintaan berikutnya agar [Claude melanjutkan gilirannya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools#the-server-side-loop-and-pause-turn).
 
 Kirimkan kembali ID container dari respons bersama permintaan tersebut (lihat [Penggunaan ulang container](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool#container-reuse)). Tanpa ID tersebut, permintaan akan berjalan di container baru, dan file dari bagian sebelumnya dalam giliran tersebut akan hilang.
 

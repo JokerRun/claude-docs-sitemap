@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/resources/list
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: ca60479db9e40534cfb24222deb141097e0e9fc10d947d6b06f13a7741d98149
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: f1bffc84fa3b279b21ca03f9cb9341ac146539256b4e0986ac92f428d8dc9900
 ---
 
 ---
@@ -149,6 +149,8 @@ List Session Resources
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

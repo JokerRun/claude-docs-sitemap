@@ -1,14 +1,14 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 690a35cd82b9fe1151fdfe3600087bcd6378821f53ef3d168d59568ed97fad5d
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: b0683e0c924822b467ff7140449acd4a6fdefc90f6b46b6d076ae8a95dfb5766
 ---
 
 ---
 title: Penolakan dan fallback
 url: https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback
-description: Bagaimana model Claude Fable, model Claude Opus, Claude Sonnet 5.5, dan Claude Haiku 5.5 mengembalikan penolakan classifier dan cara mencoba ulang permintaan yang ditolak pada model fallback.
+description: Kenali penolakan dari pengklasifikasi keamanan Claude dan coba ulang permintaan tersebut pada model fallback.
 featureMetadata:
   supportedModels:
     - claude-fable-5-2
@@ -31,18 +31,9 @@ featureMetadata:
     Microsoft Foundry: stable
 ---
 
-Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, dan Claude Haiku 5.5 menyertakan “safety classifier” (pengklasifikasi keamanan) yang dapat menolak sebuah permintaan. Ketika hal itu terjadi, Anda menerima respons normal, bukan error, dengan `stop_reason: "refusal"`. `stop_details.category` pada respons tersebut menyebutkan area kebijakannya (lihat [Seperti apa penolakan itu](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response)). Anda biasanya masih bisa mendapatkan jawaban dengan mengirimkan permintaan yang sama ke model Claude lain. Halaman ini menunjukkan cara mengenali “refusal” (penolakan) dan cara menyiapkan percobaan ulang tersebut.
+[Beberapa model Claude](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#feature-availability) menyertakan “safety classifier” (pengklasifikasi keamanan) yang dapat menolak sebuah permintaan. Ketika hal itu terjadi, Anda menerima respons normal, bukan error, dengan `stop_reason: "refusal"`. `stop_details.category` (java, php: `stopDetails.category`; csharp, go: `StopDetails.Category`) pada respons tersebut menyebutkan area kebijakannya (lihat [Seperti apa penolakan itu](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response)). Anda biasanya masih bisa mendapatkan jawaban dengan mengirimkan permintaan yang sama ke model Claude lain.
 
-Baca halaman ini ketika Anda membangun di atas salah satu model ini dan ingin permintaan yang ditolak diteruskan ke model lain secara otomatis. Halaman ini juga berlaku ketika Anda telah melihat `"refusal"` dalam sebuah respons dan ingin tahu apa yang harus dilakukan selanjutnya.
-
-Halaman terkait:
-
-* [Alasan berhenti dan fallback](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons): daftar lengkap nilai `stop_reason`
-* [Kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit): cara menghindari membayar biaya cache prompt dua kali ketika Anda membangun percobaan ulang sendiri
-* [Middleware SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/middleware): helper SDK yang membungkus semua ini
-* [Resep fallback dan penagihan](https://platform.claude.com/cookbook/fable-5-fallback-billing-guide): contoh lengkap dari awal hingga akhir
-
-Pengaturan paling sederhana tersedia dalam beta di Claude API dan di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed). Atur `fallbacks` ke `"default"`, dan API akan mencoba ulang permintaan yang ditolak pada model fallback yang direkomendasikan Anthropic untuk kategori penolakannya. Untuk kategori tanpa fallback yang direkomendasikan, penolakan tetap berlaku. Penolakan juga tetap berlaku jika Anda tidak memiliki akses ke model yang direkomendasikan. Claude Haiku 5.5 tidak memiliki fallback sisi server, jadi untuk model tersebut gunakan [fallback sisi klien dengan middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback) atau [tulis percobaan ulang sendiri](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#manual-retry).
+Untuk mencoba ulang di dalam satu permintaan, gunakan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback), yang tersedia dalam beta di Claude API dan di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed). Atur `fallbacks` (csharp, go: `Fallbacks`) ke `"default"`, dan API akan mencoba ulang permintaan yang ditolak pada model yang direkomendasikan Anthropic untuk kategori penolakannya:
 
 <CodeGroup>
   ```bash cURL
@@ -188,7 +179,9 @@ Pengaturan paling sederhana tersedia dalam beta di Claude API dan di [Claude Mod
   ```
 </CodeGroup>
 
-Bagian-bagian berikut membahas apa yang terkandung dalam respons penolakan, kapan menggunakan fallback sisi server atau sisi klien, dan bagaimana masing-masing ditagih.
+Jika kategori tersebut tidak memiliki model yang direkomendasikan, penolakan tetap berlaku. Penolakan juga tetap berlaku jika Anda tidak memiliki akses ke model yang direkomendasikan. Untuk Claude Mythos 5 dan Claude Haiku 5.5, yang tidak memiliki fallback sisi server, gunakan [fallback sisi klien dengan middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback) atau [tulis percobaan ulang sendiri](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#manual-retry).
+
+Untuk contoh lengkap dari awal hingga akhir, lihat [Resep fallback dan penagihan](https://platform.claude.com/cookbook/fable-5-fallback-billing-guide).
 
 ## Seperti apa penolakan itu
 
@@ -214,28 +207,30 @@ Penolakan adalah respons HTTP 200 yang berhasil dengan `stop_reason: "refusal"`:
 }
 ```
 
+Penolakan dapat tiba sebelum output apa pun atau di tengah stream. Perlakukan output parsial apa pun sebagai tidak lengkap, dan buang kecuali percobaan ulang melanjutkannya.
+
 Objek `stop_details` menjelaskan penolakan tersebut:
 
 * **`category`:** menyebutkan area kebijakan yang memicu classifier.
-* **`explanation`:** deskripsi yang dapat dibaca manusia. Teksnya tidak stabil, jadi tampilkan saja alih-alih mem-parse-nya.
-* **`recommended_model`:** hanya ada pada permintaan yang mengatur `fallbacks` ([fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback), beta). Field ini menyebutkan model untuk dicoba ulang secara langsung ketika API melewatkan percobaan fallback (misalnya, model fallback terkena batas laju), dan bernilai `null` jika tidak. Ini adalah petunjuk, bukan jaminan.
-* `category` dan `explanation` keduanya `null` ketika penolakan tidak terpetakan ke kategori bernama. Nilai `null` itu adalah nilai normal dan permanen, bukan placeholder.
-* `stop_details` sendiri bernilai `null` untuk setiap alasan berhenti selain `refusal`.
+* **`explanation`:** deskripsi yang dapat dibaca manusia, atau `null`. Teksnya tidak stabil, jadi tampilkan saja alih-alih mem-parse-nya.
+* **`recommended_model`:** hanya ada pada permintaan yang menggunakan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback), yang masih dalam beta. Jika model fallback terkena batas laju atau kelebihan beban, field ini dapat menyebutkan model untuk dicoba ulang secara langsung. Jika tidak, nilainya `null`. Ini adalah petunjuk, bukan jaminan.
+
+`stop_details` sendiri bernilai `null` untuk setiap alasan berhenti selain `refusal`.
+
+Tabel berikut mencantumkan kategori-kategori bernama. Ketika penolakan tidak terpetakan ke salah satunya, `category` bernilai `null`. Nilai `null` itu adalah nilai normal dan permanen, bukan placeholder.
 
 | `category` | Artinya | Ditagih sebelum ada output |
 | ----- | ----- | ----- |
-| `"cyber"` | Permintaan dapat memungkinkan bahaya siber, seperti pengembangan malware atau exploit. Pekerjaan keamanan siber yang tidak berbahaya juga dapat memicu kategori ini.<br /><br />Untuk Claude Fable 5.2, Claude Mythos 5.2, dan Claude Opus 5.5, kategori ini juga dapat mencakup riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang tidak lagi direkomendasikan. Pekerjaan matematika yang tidak berbahaya juga dapat memicunya. [Cyber Verification Program](https://support.claude.com/en/articles/14604842) tidak mencabut penolakan kriptografi ini. | Tidak |
-| `"cryptanalysis"` | Permintaan dapat membantu riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang tidak lagi direkomendasikan. Kategori ini juga mencakup riset yang bertujuan memecahkan masalah matematika yang menjadi dasar kriptografi tersebut. Pekerjaan matematika dan keamanan siber yang tidak berbahaya juga dapat memicu kategori ini. Penolakan ini dapat memiliki kategori `"cyber"` sebagai gantinya, jadi tangani kedua nilai tersebut. Cyber Verification Program tidak mencabutnya. | Tidak |
+| `"cyber"` | Permintaan dapat memungkinkan bahaya siber, seperti pengembangan malware atau exploit. Pekerjaan keamanan siber yang tidak berbahaya juga dapat memicu kategori ini. | Tidak |
+| `"cryptanalysis"` | Permintaan dapat membantu riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang tidak lagi direkomendasikan. Kategori ini juga mencakup riset yang bertujuan memecahkan masalah matematika yang menjadi dasar kriptografi tersebut. Pekerjaan matematika dan keamanan siber yang tidak berbahaya juga dapat memicu kategori ini. [Cyber Verification Program](https://support.claude.com/en/articles/14604842) tidak mencabut penolakan ini.<br /><br />Kategori ini berlaku untuk Claude Fable 5.2, Claude Mythos 5.2, dan Claude Opus 5.5. | Tidak |
 | `"bio"` | Permintaan dapat memungkinkan bahaya biologis, seperti metode laboratorium yang berbahaya. Pekerjaan ilmu hayati yang bermanfaat juga dapat memicu kategori ini. | Ya |
 | `"frontier_llm"` | Permintaan dapat membantu pengembangan model AI pesaing, yang dibatasi berdasarkan [ketentuan komersial Anthropic](https://www.anthropic.com/legal/commercial-terms). Pekerjaan machine learning yang tidak berbahaya juga dapat memicu kategori ini. | Ya |
 | `"reasoning_extraction"` | Permintaan meminta model untuk mereproduksi penalaran internalnya dalam teks respons. Untuk mendapatkan penalaran dalam bentuk terstruktur, gunakan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking). Lihat [Simpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks). | Ya |
 | `"general_harms"` | Permintaan termasuk dalam area kebijakan penggunaan di luar kategori bernama lainnya. Pekerjaan yang tidak berbahaya juga dapat memicu kategori ini. | Tidak |
 
-Penolakan dapat tiba sebelum output apa pun, atau di tengah stream setelah output parsial. Dalam kedua kasus, perlakukan output parsial apa pun sebagai tidak lengkap dan buang.
-
 ### Simpan penalaran di blok thinking
 
-Penolakan `reasoning_extraction` biasanya berasal dari prompt yang meminta model untuk menaruh pemikiran atau penalarannya di output, baik secara verbatim maupun dalam format tetap. Contoh umum:
+Setiap [model dengan pengklasifikasi keamanan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#feature-availability) mungkin mengembalikan penolakan `reasoning_extraction`. Penyebab umumnya adalah prompt yang meminta model untuk menaruh pemikiran atau penalarannya di output, baik secara verbatim maupun dalam format tetap. Berikut contoh-contoh umum:
 
 * Bagian `<thinking>`, `<reasoning>`, atau scratchpad yang diisi model sebelum menjawab
 * Field `reasoning`, `thinking`, atau `trace` dalam output JSON atau dalam input alat
@@ -244,15 +239,12 @@ Penolakan `reasoning_extraction` biasanya berasal dari prompt yang meminta model
 
 Kata-kata tersebut dapat berada di prompt sistem, skill, atau deskripsi alat, jadi periksa juga bagian-bagian itu. Giliran asisten sebelumnya dan contoh dalam prompt yang menampilkan penalaran dalam tag, seperti `<thinking>`, juga dapat memicu penolakan ini.
 
-Model-model berikut mungkin mengembalikan kategori ini:
+Kategori ini tidak memiliki model fallback yang direkomendasikan, jadi ubah prompt alih-alih mencoba ulang permintaan. Anda tetap dapat memperoleh penjelasan atau ringkasan:
 
-* Claude Fable 5.2, Claude Fable 5.1, dan Claude Fable 5
-* Claude Mythos 5.2, Claude Mythos 5.1, dan Claude Mythos 5
-* Claude Opus 5.5 dan Claude Opus 5
-* Claude Sonnet 5.5
-* Claude Haiku 5.5
+* **Agar Claude menjelaskan jawabannya:** Mintalah penjelasan singkat, bukti di balik suatu hasil, atau ringkasan tindakan yang diambilnya.
+* **Untuk melihat ringkasan penalaran Claude:** Atur `thinking: {"type": "adaptive", "display": "summarized"}` dan baca [blok `thinking`](https://platform.claude.com/docs/id/build-with-claude/thinking#summarized-thinking).
 
-Anda tetap dapat meminta Claude untuk menjelaskan jawabannya. Mintalah penjelasan singkat, bukti di balik suatu hasil, atau ringkasan tindakan yang diambilnya. Untuk melihat ringkasan penalaran model, atur `thinking: {"type": "adaptive", "display": "summarized"}` dan baca [blok `thinking`](https://platform.claude.com/docs/id/build-with-claude/thinking#summarized-thinking). Kategori ini tidak memiliki model fallback yang direkomendasikan, jadi ubah prompt alih-alih mencoba ulang permintaan. Jika permintaan yang sudah diubah kata-katanya masih ditolak, [hubungi dukungan](https://support.claude.com/en/articles/9015913-how-to-get-support) dan sertakan [ID permintaan](https://platform.claude.com/docs/id/api/errors#request-id).
+Jika permintaan yang sudah diubah kata-katanya masih ditolak, [hubungi dukungan](https://support.claude.com/en/articles/9015913-how-to-get-support) dan sertakan [ID permintaan](https://platform.claude.com/docs/id/api/errors#request-id).
 
 ## Cara penolakan ditagih
 
@@ -262,7 +254,7 @@ Aturan penagihan ini berlaku di setiap platform.
 
 **Penolakan di tengah stream:** Penolakan di tengah stream menagih token input dan output yang sudah di-stream dengan tarif normal.
 
-**Fallback:** Saat Anda menggunakan fallback, penolakan yang memicunya ditagih, selain permintaan fallback itu sendiri, jika penolakan tersebut terjadi di tengah stream atau termasuk dalam salah satu kategori yang ditagih. [Kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) mengompensasi cache miss prompt pada permintaan fallback, sehingga Anda tidak membayar untuk meng-cache percakapan dua kali. Penolakan Claude Haiku 5.5 tidak membawa kredit fallback, sehingga fallback setelahnya membayar biaya penuh untuk menulis cache prompt model fallback. Untuk cara fallback sisi server melaporkan setiap percobaan, lihat [Penagihan dan batas laju](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#billing-and-rate-limits).
+**Fallback:** Saat Anda menggunakan fallback, penolakan yang memicunya ditagih, selain permintaan fallback itu sendiri, jika penolakan tersebut terjadi di tengah stream atau termasuk dalam salah satu kategori yang ditagih. [Kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) mengompensasi cache miss prompt pada permintaan fallback, sehingga Anda tidak membayar untuk meng-cache percakapan dua kali. Penolakan Claude Mythos 5 atau Claude Haiku 5.5 tidak membawa kredit fallback, sehingga fallback setelahnya membayar biaya penuh untuk menulis cache prompt model fallback. Untuk cara fallback sisi server melaporkan setiap percobaan, lihat [Penagihan dan batas laju](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#billing-and-rate-limits).
 
 Kategori yang ditagih dapat berubah seiring Anthropic terus mengukur dan menyempurnakan tingkat positif palsu pengamanannya. Kolom **Ditagih sebelum ada output** dalam [tabel kategori penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response) mencantumkan kategori yang ditagih.
 
@@ -276,21 +268,21 @@ Ada tiga cara untuk mencoba ulang permintaan yang ditolak pada model lain. Cara 
 | Platform apa pun, menggunakan SDK Anthropic | [Fallback sisi klien dengan middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback) | Konfigurasikan sekali pada klien. Percobaan ulang terjadi secara otomatis. |
 | HTTP mentah atau logika percobaan ulang kustom | [Percobaan ulang manual](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#manual-retry) dengan [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) | Kontrol penuh. Kredit fallback menekan biaya. |
 
-Fallback sisi server dan middleware SDK menerapkan kredit fallback untuk Anda. Anda hanya memerlukan halaman [Kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) ketika Anda membangun percobaan ulang sendiri. Claude Haiku 5.5 tidak memiliki fallback sisi server maupun kredit fallback, jadi gunakan middleware SDK atau percobaan ulang manual.
+Fallback sisi server dan middleware SDK menerapkan kredit fallback untuk Anda. Anda hanya memerlukan halaman [Kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) ketika Anda membangun percobaan ulang sendiri. Claude Mythos 5 dan Claude Haiku 5.5 tidak memiliki fallback sisi server maupun kredit fallback, jadi gunakan middleware SDK atau percobaan ulang manual.
 
 ## Fallback sisi server
 
 Fallback sisi server mencoba ulang permintaan yang ditolak di dalam satu panggilan API. Dalam mode default, ketika model utama menolak dan kategori penolakan memiliki fallback yang direkomendasikan yang dapat Anda akses, API menjalankan permintaan yang sama pada model yang direkomendasikan Anthropic untuk kategori tersebut. Sebagai gantinya, Anda dapat [menyebutkan hingga tiga model fallback Anda sendiri](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#naming-your-own-fallback-models). Dengan cara mana pun, Anda mendapatkan kembali satu respons yang menyebutkan model yang menjawab, sehingga pengguna Anda mendapatkan jawaban dalam satu perjalanan bolak-balik.
 
 <Note>
-  Fallback sisi server dalam beta di Claude API dan di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed). Pada platform tanpa fallback sisi server, gunakan [fallback sisi klien dengan middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback) sebagai gantinya. Parameter `fallbacks` tidak didukung di [Message Batches API](https://platform.claude.com/docs/id/build-with-claude/batch-processing) (item batch yang menyertakannya kembali sebagai hasil error). Claude Haiku 5.5 tidak memiliki fallback sisi server: dengan `fallbacks: "default"`, permintaan yang ditolak tetap ditolak, dan daftar model fallback mengembalikan error 400.
+  Fallback sisi server tersedia dalam beta di Claude API dan di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed). Pada platform tanpa fallback sisi server, gunakan [fallback sisi klien dengan middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback) sebagai gantinya.
 </Note>
+
+Parameter `fallbacks` tidak didukung di [Message Batches API](https://platform.claude.com/docs/id/build-with-claude/batch-processing). Claude Mythos 5 dan Claude Haiku 5.5 tidak memiliki fallback sisi server: dengan `fallbacks: "default"`, permintaan yang ditolak tetap ditolak, dan daftar model fallback mengembalikan error 400.
 
 ### Membuat permintaan
 
-Atur parameter `fallbacks` ke string `"default"` dan kirim header beta `server-side-fallback-2026-07-01`. API kemudian menerapkan perutean default yang ditentukan server untuk model yang diminta, yang memilih model fallback yang direkomendasikan berdasarkan kategori penolakan yang dilaporkan classifier, sehingga permintaan yang ditolak dilayani tanpa Anda harus memelihara daftar model saat rekomendasi berubah.
-
-Perutean default tidak pernah memunculkan [penolakan gambar berukuran berlebih](https://platform.claude.com/docs/id/build-with-claude/vision-coordinates#oversized-image-error) di awal untuk model yang tidak Anda pilih: model hasil perutean yang akan mengubah ukuran gambar bertanda `"oversized_image": "error"` dikeluarkan dari perutean, sehingga gambar yang ditandai tidak pernah disajikan dalam ukuran yang diubah.
+Atur parameter `fallbacks` (csharp, go: `Fallbacks`) ke string `"default"` dan kirim header beta `server-side-fallback-2026-07-01`. Perutean default ini memilih fallback yang direkomendasikan untuk model Anda dan kategori penolakannya. Anda tidak perlu memelihara daftar model saat rekomendasi berubah.
 
 <CodeGroup>
   ```bash cURL
@@ -534,7 +526,7 @@ Perutean default tidak pernah memunculkan [penolakan gambar berukuran berlebih](
   let response = client.beta().messages().create(params).await?;
 
   // Entri fallback_message di usage.iterations berarti model fallback telah dijalankan;
-  // pasangkan dengan stop_reason untuk memastikan fallback yang melayani respons.
+  // padukan dengan stop_reason untuk memastikan fallback yang melayani respons.
   let iterations = response.usage.iterations.unwrap_or_default();
   let fallback_ran = iterations
       .iter()
@@ -553,7 +545,10 @@ Anthropic menetapkan perlindungan untuk setiap model secara individual dan untuk
 
 Perutean diterapkan di sisi server dan tidak dipublikasikan untuk setiap model di [Models API](https://platform.claude.com/docs/id/api/models/list). Untuk melihat model mana yang melayani permintaan yang ditolak, periksa field `model` tingkat atas respons dan cari entri `fallback_message` di `usage.iterations`, seperti yang dilakukan contoh-contoh di halaman ini.
 
-Hanya penolakan pengklasifikasi keamanan yang memicu fallback. Batas laju, overload, atau error server pada model yang diminta dikembalikan kepada Anda apa adanya.
+Perhatikan batasan-batasan berikut:
+
+* **Error:** Hanya penolakan pengklasifikasi keamanan yang memicu fallback. API mengembalikan error batas laju, error kelebihan beban, atau error server pada model yang diminta apa adanya.
+* **Gambar berukuran berlebih:** Perutean default melewati model fallback yang akan mengubah ukuran gambar bertanda `"oversized_image": "error"`. Anda tidak mendapatkan [penolakan gambar berukuran berlebih](https://platform.claude.com/docs/id/build-with-claude/vision-coordinates#oversized-image-error) di awal untuk model yang tidak Anda pilih.
 
 <Note>
   Header beta harus membawa tepat tanggal `2026-07-01`, yang mendukung baik `"default"` maupun bentuk daftar eksplisit, atau `2026-06-01`, yang hanya menerima bentuk daftar eksplisit. Dengan nilai `server-side-fallback-*` lainnya, parameter `fallbacks` ditolak dengan error 400. Jika Anda membangun berdasarkan pratinjau fitur ini yang lebih awal, perbarui header beta serta bentuk permintaan dan respons secara bersamaan ke yang ada di halaman ini.
@@ -561,7 +556,7 @@ Hanya penolakan pengklasifikasi keamanan yang memicu fallback. Batas laju, overl
 
 ### Menyebutkan model fallback Anda sendiri
 
-Alih-alih perutean default, Anda dapat mengatur `fallbacks` ke daftar hingga tiga model. Ketika model yang diminta menolak, API menjalankan model berikutnya dalam rantai pada permintaan yang sama. Gunakan bentuk ini ketika Anda ingin mengontrol dengan tepat model mana yang melayani permintaan yang ditolak, seperti mengunci model yang telah dikualifikasi oleh aplikasi Anda.
+Alih-alih perutean default, Anda dapat mengatur `fallbacks` (csharp, go: `Fallbacks`) ke daftar hingga tiga model. Ketika model yang diminta menolak, API menjalankan model berikutnya dalam rantai pada permintaan yang sama. Gunakan bentuk ini ketika Anda ingin mengontrol dengan tepat model mana yang melayani permintaan yang ditolak, seperti mengunci model yang telah dikualifikasi oleh aplikasi Anda.
 
 Model fallback yang disebutkan dihitung dalam [pemeriksaan gambar berukuran terlalu besar](https://platform.claude.com/docs/id/build-with-claude/vision-coordinates#oversized-image-error). Permintaan yang blok gambarnya mengatur `"oversized_image": "error"` diperiksa di awal terhadap model yang diminta dan setiap fallback yang disebutkan. Permintaan ditolak jika salah satu dari mereka akan mengubah ukuran gambar tersebut, dan target penskalaan ulang yang dilaporkan dalam penolakan itu sesuai untuk semuanya.
 
@@ -826,9 +821,16 @@ Pada permintaan streaming, percobaan ulang terjadi pada stream yang sama, dan ti
 
 Pada permintaan non-streaming, penolakan di tengah output berperilaku berbeda: respons menghilangkan output parsial model yang menolak, dan model fallback menjawab tanpa output tersebut sebagai konteks. Hasilnya terlihat seperti penolakan sebelum ada output, dengan blok `fallback` di urutan pertama. Percobaan yang ditolak dan token output-nya tetap muncul di `usage.iterations`.
 
-<Note>
-  **Penolakan selama penggunaan alat:** pekerjaan alat yang telah selesai tidak menghalangi fallback. Ketika penolakan terjadi setelah alat server (misalnya, pencarian web atau eksekusi kode) selesai dieksekusi dalam sebuah permintaan, percobaan fallback berlanjut: hasil alat yang telah selesai terbawa, dan model fallback dapat terus memanggil alat server. Satu kasus yang tidak dicoba ulang adalah penolakan streaming yang terjadi saat blok tool-use tipe apa pun (alat klien, alat server, atau panggilan alat MCP) masih terbuka pada stream: penolakan itu dikembalikan secara langsung, dan jika header `fallback-credit-2026-07-01` diatur, penolakan tersebut tetap membawa token kredit yang dapat ditukarkan dengan melanjutkan respons parsial. Permintaan non-streaming tidak terpengaruh; API membersihkan pekerjaan parsial dan mencoba ulang sebelum merespons.
-</Note>
+### Penolakan selama penggunaan alat
+
+Anda menerima penolakan, tanpa percobaan fallback lebih lanjut, dalam kasus-kasus berikut:
+
+* Model memanggil alat server (misalnya, pencarian web atau eksekusi kode) atau alat MCP dan menolak setelah alat tersebut berjalan dalam permintaan yang sama. Ini berlaku dengan atau tanpa streaming.
+* Pada stream, model menolak saat blok tool-use klien, server, atau MCP masih terbuka.
+
+Penolakan tersebut biasanya membawa token [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) untuk percobaan ulang yang Anda kirim sendiri.
+
+Panggilan alat dari permintaan sebelumnya tidak menghalangi fallback. Dalam kasus lain, permintaan non-streaming tetap melakukan fallback bahkan ketika penolakan memotong panggilan alat. API membersihkan pekerjaan parsial dan mencoba ulang sebelum merespons.
 
 ### Penagihan dan batas laju
 
@@ -850,7 +852,7 @@ Perutean persisten berlaku untuk permintaan streaming maupun non-streaming. Pada
 
 ## Fallback sisi klien dengan middleware SDK
 
-SDK menyertakan middleware refusal-fallback. Anda mengonfigurasinya sekali pada klien dengan daftar model fallback Anda. Panggilan melalui `client.beta.messages` (csharp, go: `client.Beta.Messages`; java: `client.beta().messages()`; php: `$client->beta->messages`) kemudian mencoba ulang permintaan yang ditolak secara otomatis, di platform apa pun. Middleware juga mengirim header beta `fallback-credit-2026-07-01` pada setiap permintaan yang ditanganinya, sehingga percobaan ulang dihitung ulang harganya tanpa penyiapan per permintaan. Penolakan Claude Haiku 5.5 tidak membawa kredit fallback, sehingga percobaan ulang setelahnya membayar biaya penuh untuk menulis cache prompt model fallback.
+SDK Python, TypeScript, C#, Go, Java, PHP, dan Ruby menyertakan middleware refusal-fallback. Anda mengonfigurasinya sekali pada klien dengan daftar model fallback Anda. Panggilan melalui `client.beta.messages` (csharp, go: `client.Beta.Messages`; java: `client.beta().messages()`; php: `$client->beta->messages`) kemudian mencoba ulang permintaan yang ditolak secara otomatis, di platform apa pun. Middleware juga mengirim header beta `fallback-credit-2026-07-01` pada setiap permintaan yang ditanganinya, sehingga percobaan ulang dihitung ulang harganya tanpa penyiapan per permintaan. Penolakan Claude Mythos 5 atau Claude Haiku 5.5 tidak membawa kredit fallback, sehingga percobaan ulang setelahnya membayar biaya penuh untuk menulis cache prompt model fallback.
 
 ### Menyiapkannya
 
@@ -1167,7 +1169,7 @@ Berikan `BetaRefusalFallbackMiddleware` (typescript: `betaRefusalFallbackMiddlew
   ```
 
   ```ruby Ruby
-  # Saat terjadi penolakan, middleware mencoba ulang permintaan ke bawah rantai fallback.
+  # Saat terjadi penolakan, middleware mencoba ulang permintaan dengan menyusuri rantai fallback.
   # Middleware mengirim header beta fallback-credit pada setiap permintaan yang ditanganinya.
   client = Anthropic::Client.new(
     middleware: [Anthropic::BetaRefusalFallbackMiddleware.new([{model: "claude-opus-4-8"}])]
@@ -1208,9 +1210,9 @@ Untuk permintaan mode cepat, gunakan `null` (python: `None`; go: `ExtraFields: m
 ### Bagaimana perilakunya
 
 * Percobaan ulang menelusuri daftar fallback Anda secara berurutan. Model fallback yang juga menolak akan meneruskan permintaan ke entri berikutnya.
-* Ketika setiap model dalam daftar telah menolak, middleware mengembalikan penolakan terakhir (respons penolakan dari model terakhir) alih-alih memunculkan error.
-* Blok thinking dari Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, atau Claude Fable 5 diteruskan tanpa perubahan. Setiap percobaan ulang mengirim ulang body permintaan asli Anda, dan satu-satunya blok yang dihapus middleware dari riwayat percakapan pada permintaan berikutnya adalah blok batas `fallback` yang ditambahkannya sendiri. Selain Claude Mythos 5.2, tidak ada model lain yang membaca blok Claude Fable 5.2. Claude Fable 5.1 dan Claude Mythos 5.1 [membaca blok Claude Fable 5.1](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models), begitu pula Claude Fable 5.2 dan Claude Mythos 5.2 di Claude API dan Claude Models on Google Cloud (Google managed). Tidak ada model lain yang membacanya. API membuang blok Claude Fable 5.2 atau Claude Fable 5.1 apa pun yang tidak dapat dibaca oleh model fallback. API juga membuang blok Claude Opus 5.5 atau Claude Sonnet 5.5 apa pun yang tidak dapat dibaca oleh model fallback (lihat [Berganti model di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models)). Di Claude API dan Claude Models on Google Cloud (Google managed), Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.2, dan Claude Mythos 5.2 membaca blok Claude Haiku 5.5. API membuangnya untuk model fallback yang tidak dapat membacanya.
-* Respons yang dilayani melalui middleware menyertakan blok konten `fallback` di setiap batas model, sama seperti respons fallback sisi server. Middleware mengelola blok-blok tersebut untuk Anda pada permintaan berikutnya.
+* Ketika setiap model dalam daftar telah menolak, middleware mengembalikan penolakan model terakhir alih-alih memunculkan error.
+* Setiap percobaan ulang mengirim blok thinking pada permintaan Anda tanpa perubahan. API membuang [blok apa pun yang tidak dapat dibaca oleh model fallback](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models).
+* Respons menyertakan blok konten `fallback` di setiap batas model, sama seperti pada fallback sisi server. Pada permintaan berikutnya, middleware menghapus blok-blok tersebut dari riwayat percakapan untuk Anda.
 * Model yang menerima dicatat di `BetaFallbackState` (go: `betafallback.BetaFallbackState`), sehingga permintaan lanjutan yang berbagi state tersebut tetap tersemat padanya alih-alih bertanya lagi ke model yang menolak.
 
 <Note>
@@ -1219,7 +1221,9 @@ Untuk permintaan mode cepat, gunakan `null` (python: `None`; go: `ExtraFields: m
 
 ## Menulis percobaan ulang sendiri
 
-Melalui HTTP mentah atau dengan logika percobaan ulang kustom, implementasikan pola yang dibungkus middleware:
+Percobaan ulang manual menulis cache prompt model fallback secara penuh, yang biayanya lebih mahal daripada membaca cache yang sudah ada. [Kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) mengembalikan biaya tersebut, jadi aktifkan fitur ini (opt in) pada permintaan asli Anda dan tukarkan kredit tersebut pada percobaan ulang.
+
+Untuk mencoba ulang permintaan yang ditolak melalui HTTP mentah atau dengan logika kustom, ikuti langkah-langkah berikut:
 
 <Steps>
   <Step title="Deteksi penolakan">
@@ -1227,12 +1231,9 @@ Melalui HTTP mentah atau dengan logika percobaan ulang kustom, implementasikan p
   </Step>
 
   <Step title="Kirim ulang pada model fallback">
-    Kirim permintaan yang sama dengan `model` diatur ke model fallback, seperti Claude Opus 4.8. Jika permintaan yang ditolak mengirim `thinking: {"type": "between_tools"}`, ubah `thinking` terlebih dahulu: hanya Claude Sonnet 5.5 yang menerima nilai tersebut, jadi hilangkan `thinking` atau atur nilai yang diterima model fallback. [Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) dengan header `2026-07-01` melakukan perubahan ini untuk Anda ketika beralih ke Claude Sonnet 5. Model lain biasanya dapat melayani permintaan yang ditolak oleh Claude Fable 5.2, Claude Fable 5.1, atau Claude Fable 5. Cara Anda menangani riwayat percakapan bergantung pada apakah Anda menukarkan [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit):
+    Kirim permintaan yang sama dengan `model` diatur ke model fallback. Untuk menukarkan kredit, [tambahkan token kredit dari penolakan tersebut](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#the-basic-flow) dan gunakan salah satu [target fallback yang diizinkan](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#permitted-fallback-targets) untuk model yang menolak. Ubah hanya apa yang diizinkan oleh [aturan penukaran](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#reference).
 
-    * **Tidak menukarkan kredit:** Anda dapat membiarkan blok `thinking` dan `redacted_thinking` sebelumnya di tempatnya atau menghapusnya untuk menghemat token input. Model fallback biasanya tidak dapat menggunakannya dalam kedua kasus. Selain Claude Mythos 5.2, tidak ada model lain yang membaca blok Claude Fable 5.2. Claude Fable 5.1 dan Claude Mythos 5.1 [membaca blok Claude Fable 5.1](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models), begitu pula Claude Fable 5.2 dan Claude Mythos 5.2 di Claude API dan Claude Models on Google Cloud (Google managed). Tidak ada model lain yang membacanya. Hanya keempat model tersebut, Claude Fable 5, dan Claude Mythos 5 yang membaca blok Claude Fable 5. API membuang blok-blok ini yang tidak dapat dibaca oleh model fallback. API juga membuang blok Claude Opus 5.5 atau Claude Sonnet 5.5 apa pun yang tidak dapat dibaca oleh model fallback (lihat [Berganti model di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models)). Percobaan ulang setelah penolakan Claude Haiku 5.5 selalu termasuk dalam kasus ini. Di Claude API dan Claude Models on Google Cloud (Google managed), Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.2, dan Claude Mythos 5.2 membaca blok Claude Haiku 5.5, jadi biarkan blok tersebut di tempatnya ketika Anda beralih ke salah satu dari model-model tersebut di sana. Untuk model fallback yang tidak dapat membacanya, API membuangnya tanpa menagihnya.
-    * **Menukarkan kredit:** ubah hanya apa yang diizinkan oleh [Field yang harus cocok dengan permintaan yang ditolak](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#reference), karena penukaran membandingkan kedua permintaan. Menghapus `speed` tetap mempertahankan kredit. Server menangani blok thinking dari model sebelumnya saat penukaran, jadi jangan menghapusnya.
-
-    Hapus `speed` jika nilainya `"fast"`, seperti yang dijelaskan di [Dengan percobaan ulang manual](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#with-a-manual-retry).
+    Biarkan blok `thinking` dan `redacted_thinking` sebelumnya di tempatnya. API membuang [blok apa pun yang tidak dapat dibaca oleh model fallback](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models) dan tidak menagihnya.
   </Step>
 
   <Step title="Tetap gunakan model fallback">
@@ -1240,7 +1241,11 @@ Melalui HTTP mentah atau dengan logika percobaan ulang kustom, implementasikan p
   </Step>
 </Steps>
 
-Percobaan ulang manual menulis cache prompt model fallback secara penuh, yang biayanya lebih mahal daripada membaca cache yang sudah ada. [Kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) mengembalikan biaya tersebut; tukarkan kredit itu pada setiap percobaan ulang yang Anda bangun sendiri. Penolakan Claude Haiku 5.5 tidak membawa kredit fallback, sehingga percobaan ulang setelahnya membayar biaya penuh untuk menulis cache prompt model fallback.
+Percobaan ulang berbeda jika permintaan yang ditolak menggunakan salah satu dari berikut ini:
+
+* **Mode cepat:** [Hapus `speed` untuk mencoba ulang dengan kecepatan standar](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#with-a-manual-retry). Anda tetap mempertahankan kredit.
+* **Tipe thinking `between_tools`:** Hanya Claude Sonnet 5.5 yang menerima tipe ini, jadi hilangkan `thinking` atau atur nilai yang diterima model fallback. Perubahan tersebut dapat menyebabkan error 400 kecuali Anda [membuang token kredit](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#when-a-retry-is-rejected).
+* **Claude Mythos 5 atau Claude Haiku 5.5:** Penolakan mereka tidak membawa kredit, sehingga Anda membayar biaya penuh penulisan cache.
 
 ## Fallback untuk permintaan mode cepat
 
@@ -1345,7 +1350,7 @@ Dengan klien ini, permintaan mode cepat pada Claude Opus 5.5 yang ditolak akan d
           .addInterceptor(BetaRefusalFallbackInterceptor.builder()
               .addFallback(BetaFallbackParam.builder()
                   .model(Model.CLAUDE_OPUS_4_8)
-                  // speed yang kosong menghapusnya dari percobaan ulang, yang kemudian berjalan pada kecepatan standar.
+                  // Nilai speed yang kosong menghapusnya dari percobaan ulang, yang kemudian berjalan dengan kecepatan standar.
                   .speed(Optional.empty())
                   .build())
               .build())
@@ -1402,10 +1407,10 @@ Baca `usage.speed`. Pada stream, field ini mempertahankan nilai dari event perta
 
 Permintaan yang ditolak dalam [Message Batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing) kembali sebagai `result.type: "succeeded"` dengan `stop_reason: "refusal"`. Hasil batch membawa objek `stop_details` yang sama dengan respons sinkron, sehingga Anda dapat mendeteksi penolakan melalui `stop_reason` atau `stop_details.type`. Satu perbedaan: penolakan batch tidak menerbitkan kredit fallback, sehingga `stop_details` pada hasil batch tidak pernah menyertakan `fallback_credit_token`.
 
-Fallback sisi server tidak tersedia untuk batch (permintaan batch yang menyertakan `fallbacks` menghasilkan hasil error per-item). Untuk mencoba ulang item batch yang ditolak:
+Fallback sisi server tidak tersedia untuk batch. Untuk mencoba ulang item batch yang ditolak:
 
 1. Kumpulkan item yang ditolak dari hasil.
-2. Biarkan blok thinking dalam riwayat multi-giliran tetap di tempatnya, atau hapus untuk menghemat token input. Untuk model fallback yang tidak dapat membacanya, API membuangnya tanpa menagihnya, seperti pada [percobaan ulang manual](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#manual-retry).
+2. Biarkan blok thinking dalam riwayat multi-giliran tetap di tempatnya, seperti pada [percobaan ulang manual](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#manual-retry).
 3. Jika item yang ditolak mengirim `thinking: {"type": "between_tools"}`, hilangkan `thinking` atau atur nilai yang diterima model fallback. Hanya Claude Sonnet 5.5 yang menerima `between_tools`.
 4. Kirim ulang item tersebut pada model fallback sebagai batch baru atau sebagai permintaan langsung.
 

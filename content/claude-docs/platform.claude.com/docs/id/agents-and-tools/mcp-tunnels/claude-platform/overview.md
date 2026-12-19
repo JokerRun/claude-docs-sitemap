@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-platform/overview
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 07dd76e3ac989c25842e941e238fc89123aafd447a48758cd55a08ad037d5b51
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: fd6f7c053a1226a8ca7391aff04c810ffc1d02a0563f65607464a8305c7a1302
 ---
 
 ---
@@ -11,7 +11,7 @@ url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-pla
 description: Panggil server MCP privat Anda dari Claude Managed Agents atau Messages API.
 featureMetadata:
   status: research-preview
-  betaHeader: mcp-client-2026-09-15
+  betaHeader: mcp-client-2026-11-21
   zdr:
     eligibility: not-eligible
     note: Pratinjau riset. Bagian Model keamanan di halaman Tunnel MCP di Claude Platform menjelaskan batas aliran data dan detail subprosesor.
@@ -490,7 +490,7 @@ Header beta memungkinkan Anda mengakses fitur eksperimental dan kemampuan model 
 
 | Header | API |
 | ----- | ----- |
-| `mcp-client-2026-09-15` atau `mcp-client-2025-11-20` | [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) |
+| `mcp-client-2026-11-21` atau `mcp-client-2026-09-15` atau `mcp-client-2025-11-20` | [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) |
 
 ### Penanganan data
 

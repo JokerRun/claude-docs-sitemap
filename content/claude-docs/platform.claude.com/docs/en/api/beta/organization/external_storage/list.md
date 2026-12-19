@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/list
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: a0131388dc8d2079aec2148340e70e4289bd5bd05c493cdd32ddabea9c8a2094
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: c77b753b41bf371d5f16346f6da40896e43de4c2608d2243630aa5f8fce2be20
 ---
 
 ---
@@ -151,6 +151,8 @@ List the organization's External Storage, newest first.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

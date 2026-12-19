@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/threads/archive
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 6bfe670d61de9257e6e6dd39de9611445f87b87925c31ef267861cd1f4d7a259
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 83312d0c6eaa25ea6f70a76c3da034acce7fb558081bfa8142cddcbbaa3dc709
 ---
 
 ---
@@ -143,6 +143,8 @@ Archive Session Thread
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

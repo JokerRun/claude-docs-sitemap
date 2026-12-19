@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/fallback-credit
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 5bc58d5fdee7091fb486828d9c7105fcb1631c3894739f1a02a108a019435b3f
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 740ea2fb78c3a6f906ebc6200000fb6fb1fb8b766f9d5c5c5fc099906a10e9d2
 ---
 
 ---
@@ -170,7 +170,7 @@ Contoh berikut membuat permintaan yang mungkin ditolak dan menukarkan token kred
     };
 
     // Bentuk terkaya lebih dulu, menurun pada setiap penolakan: bentuk
-    // continuation (kecuali klaimnya salah), body tak berubah yang masih membawa
+    // continuation (kecuali klaimnya bernilai false), body tak berubah yang masih membawa
     // token, dan terakhir melepaskan token.
     let attempt = exactRetry;
     if (fallback_has_prefill_claim !== false) {
@@ -239,7 +239,7 @@ Contoh berikut membuat permintaan yang mungkin ditolak dan menukarkan token kred
   {
       var exactBody = Request(Model.ClaudeOpus4_8) with { FallbackCreditToken = token };
       var attempt = exactBody;
-      // Utamakan bentuk kelanjutan kecuali klaimnya salah
+      // Utamakan bentuk kelanjutan kecuali klaimnya bernilai false
       if (details.FallbackHasPrefillClaim is not false)
       {
           var echoed = JsonArray.Create(response.RawData["content"])!;
@@ -334,7 +334,7 @@ Contoh berikut membuat permintaan yang mungkin ditolak dan menukarkan token kred
   			OfString: anthropic.String(token),
   		}
   		attempt := exactBody
-  		// Utamakan bentuk lanjutan kecuali klaimnya salah
+  		// Utamakan bentuk lanjutan kecuali klaimnya bernilai false
   		if details.FallbackHasPrefillClaim || !details.JSON.FallbackHasPrefillClaim.Valid() {
   			echoed := response.ToParam()
   			if blocks := echoed.OfAssistant.Content; len(blocks) > 0 {
@@ -390,7 +390,7 @@ Contoh berikut membuat permintaan yang mungkin ditolak dan menukarkan token kred
               && response.stopDetails().orElse(null) instanceof BetaRefusalStopDetails details
               && details.fallbackCreditToken().orElse(null) instanceof String creditToken) {
           MessageCreateParams.Builder attempt = request().fallbackCreditToken(creditToken);
-          // Utamakan bentuk lanjutan kecuali klaimnya salah
+          // Utamakan bentuk lanjutan kecuali klaimnya bernilai false
           if (details.fallbackHasPrefillClaim().orElse(true)) {
               List<BetaContentBlockParam> echoed = new ArrayList<>(
                   response.content().stream().map(BetaContentBlock::toParam).toList());
@@ -449,7 +449,7 @@ Contoh berikut membuat permintaan yang mungkin ditolak dan menukarkan token kred
 
   if ($token !== null) {
       $attemptMessages = $messages;
-      // Utamakan bentuk lanjutan kecuali klaimnya salah
+      // Utamakan bentuk lanjutan kecuali klaimnya bernilai false
       if ($response->stopDetails->fallbackHasPrefillClaim !== false) {
           $echoed = $response->content
               |> json_encode(...)
@@ -503,7 +503,7 @@ Contoh berikut membuat permintaan yang mungkin ditolak dan menukarkan token kred
                   stop_details: {fallback_credit_token: String => credit_token} => details}
     exact_body = request.merge(fallback_credit_token: credit_token)
 
-    # Utamakan bentuk lanjutan kecuali klaimnya salah
+    # Utamakan bentuk lanjutan kecuali klaimnya bernilai false
     attempt = if details.fallback_has_prefill_claim != false
       echoed = response.content.map(&:to_h)
       if echoed.last in {type: :text, text: String => final_text}
@@ -538,7 +538,7 @@ Contoh berikut membuat permintaan yang mungkin ditolak dan menukarkan token kred
 
   ```rust Rust
   fn is_rejection(error: &ApiError) -> bool {
-      // Sementara: coba lagi dengan token dalam jendela lima menitnya
+      // Sementara: coba lagi dengan token tersebut dalam jendela lima menitnya
       let transient = "redemption temporarily unavailable";
       error.status() == 400 && !error.message().is_some_and(|text| text.contains(transient))
   }
@@ -564,7 +564,7 @@ Contoh berikut membuat permintaan yang mungkin ditolak dan menukarkan token kred
           let request = request.model(Model::ClaudeOpus4_8);
           let exact_body = request.clone().fallback_credit_token(token);
           let mut attempt = exact_body.clone();
-          // Utamakan bentuk lanjutan kecuali klaimnya salah
+          // Utamakan bentuk lanjutan kecuali klaimnya bernilai false
           if details.fallback_has_prefill_claim != Some(false) {
               let mut echoed = response.clone();
               if let Some(BetaContentBlock::Text(block)) = echoed.content.last_mut() {
@@ -575,7 +575,7 @@ Contoh berikut membuat permintaan yang mungkin ditolak dan menukarkan token kred
 
           let mut result = messages.create(attempt).await;
           if matches!(&result, Err(CallError::Api(error)) if is_rejection(error)) {
-              // Kembali ke body yang tidak diubah, tetap dengan token
+              // Kembali ke body yang tidak diubah, tetap dengan token tersebut
               result = messages.create(exact_body).await;
           }
           if matches!(&result, Err(CallError::Api(error)) if is_rejection(error)) {
@@ -598,11 +598,23 @@ Contoh berikut membuat permintaan yang mungkin ditolak dan menukarkan token kred
 
 Kredit fallback tersedia dalam versi beta di Claude API dan di beberapa platform cloud. Untuk model di setiap platform, lihat [Ketersediaan](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#feature-availability).
 
-Penolakan Claude Haiku 5.5 tidak membawa kredit fallback, sehingga percobaan ulang setelahnya membayar biaya penuh untuk menulis cache prompt model fallback.
+Penolakan Claude Mythos 5 atau Claude Haiku 5.5 tidak membawa kredit fallback. Percobaan ulang setelahnya membayar biaya penuh untuk menulis cache prompt model fallback.
 
 Penolakan dalam [pemrosesan batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing) tidak membawa token kredit. Permintaan batch juga tidak dapat menukarkan token: hanya permintaan Messages API langsung yang dapat melakukannya. API menerima token pada permintaan batch tetapi mengabaikannya.
 
-Model percobaan ulang harus merupakan salah satu target fallback yang diizinkan dari model yang menolak. Untuk Claude Fable 5.1, Claude Fable 5, dan Claude Opus 5.5, targetnya adalah Claude Opus 4.8 (`claude-opus-4-8`) dan Claude Opus 5 (`claude-opus-5`). Untuk Claude Fable 5.2, targetnya adalah Claude Fable 5.1 (`claude-fable-5-1`), Claude Opus 5, dan Claude Opus 4.8. Untuk Claude Opus 5, targetnya adalah Claude Opus 4.8. Untuk Claude Sonnet 5.5, targetnya adalah Claude Sonnet 5 (`claude-sonnet-5`). Di Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, Claude Fable 5.1 hanya menerima kredit dari penolakan `"cryptanalysis"`.
+### Target fallback yang diizinkan
+
+Untuk menukarkan kredit, coba ulang pada salah satu target fallback yang diizinkan dari model yang menolak:
+
+| Model yang menolak | Target fallback yang diizinkan |
+| ----- | ----- |
+| Claude Fable 5.2 | Claude Fable 5.1 (`claude-fable-5-1`)<br />Claude Opus 5 (`claude-opus-5`)<br />Claude Opus 4.8 (`claude-opus-4-8`) |
+| Claude Fable 5.1, Claude Fable 5 | Claude Opus 5 (`claude-opus-5`)<br />Claude Opus 4.8 (`claude-opus-4-8`) |
+| Claude Opus 5.5 | Claude Opus 5 (`claude-opus-5`)<br />Claude Opus 4.8 (`claude-opus-4-8`) |
+| Claude Opus 5 | Claude Opus 4.8 (`claude-opus-4-8`) |
+| Claude Sonnet 5.5 | Claude Sonnet 5 (`claude-sonnet-5`) |
+
+Di Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, percobaan ulang pada Claude Fable 5.1 hanya dapat menukarkan kredit dari [penolakan `"cryptanalysis"`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response).
 
 <Accordion title="Mencari target fallback yang diizinkan secara terprogram">
   Di Claude API, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed), [Models API](https://platform.claude.com/docs/id/api/beta/models/list) mencantumkan target yang diizinkan untuk setiap model di field `allowed_fallback_models`. Untuk mendapatkan field ini, kirim header beta `server-side-fallback-2026-07-01` pada permintaan Models API. Dengan hanya header `fallback-credit-*`, respons tidak menyertakan field tersebut.
@@ -649,7 +661,7 @@ Bagian-bagian berikut membahas kasus tepi dan aturan penukaran lengkap. Sebagian
 
   Bentuk kelanjutan (`fallback_has_prefill_claim: true`) adalah satu-satunya pengecualian terhadap kecocokan `messages`: bentuk ini menambahkan tepat satu pesan asisten di akhir `messages`.
 
-  Jangan menghapus blok `thinking` atau `redacted_thinking` dari giliran sebelumnya pada percobaan ulang, meskipun percobaan ulang biasa tanpa token umumnya menghapusnya. Body harus cocok dengan permintaan yang ditolak, dan server menangani blok-blok tersebut sendiri.
+  Jangan menghapus blok `thinking` atau `redacted_thinking` dari giliran sebelumnya pada percobaan ulang. Body harus cocok dengan permintaan yang ditolak, dan server menangani blok-blok tersebut sendiri.
 </Accordion>
 
 <Accordion title="Header beta juga harus cocok">
@@ -662,7 +674,7 @@ Bagian-bagian berikut membahas kasus tepi dan aturan penukaran lengkap. Sebagian
   * **`fast-mode-2026-02-01`:** di Claude API, percobaan ulang dapat menambahkan atau menghapus header ini. Di Claude Models on Google Cloud (Google managed), percobaan ulang harus menghilangkannya.
 
   <Note>
-    Pada model yang menyertakan “context window” (jendela konteks) 1M token secara default, seperti Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, dan Claude Sonnet 5, header beta `context-1m-2025-08-07` tidak berpengaruh. Agar kedua permintaan tetap identik, hilangkan header tersebut pada keduanya alih-alih mengirimkannya pada satu permintaan dan tidak pada yang lain.
+    Pada model dengan [context window](https://platform.claude.com/docs/id/build-with-claude/context-windows#context-window-sizes-by-model) (jendela konteks) standar sebesar 1M token, header beta `context-1m-2025-08-07` tidak berpengaruh. Agar kedua permintaan tetap identik, hilangkan header tersebut pada keduanya alih-alih mengirimkannya pada satu permintaan dan tidak pada yang lain.
   </Note>
 </Accordion>
 

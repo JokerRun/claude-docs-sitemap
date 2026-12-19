@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 4085f60add54e9a1e7f189f90c127608405701c0468377da084563a65d2b3d36
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 0f9a1346a5283e4e343a35cb3f467beb5bcccc2c754ce225b73d347b20d87616
 ---
 
 ---
@@ -143,6 +143,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -428,6 +430,8 @@ Long poll for work items in the queue.
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -683,6 +687,8 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -948,6 +954,8 @@ Record a heartbeat for a work item to maintain the lease.
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -1152,6 +1160,8 @@ Stop a work item, initiating graceful or forced shutdown.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -1445,6 +1455,8 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -1705,6 +1717,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -1989,6 +2003,8 @@ Get statistics about the work queue for an environment.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

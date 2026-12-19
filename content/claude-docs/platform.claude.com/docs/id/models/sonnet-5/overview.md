@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/sonnet-5/overview
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 87becd0c3754ba19b95a02c7a045d7efe23f049895ecbcee175eda85b6524e27
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 9bf0adc8c93078ba8797abf70e96616d62e51b3b9ad83fca1c87cc4dda3daa0c
 ---
 
 ---
@@ -105,7 +105,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $2 / MTok
   </Card>
 
   <Card title="Menulis prompt untuk Claude Sonnet 5" icon="lightbulb" href="https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5">
-    Panduan prompting khusus model.
+    Perbedaan perilaku dan pola prompting yang khusus untuk Claude Sonnet 5.
   </Card>
 
   <Card title="Pemikiran adaptif" icon="brain" href="https://platform.claude.com/docs/id/build-with-claude/thinking">
@@ -117,7 +117,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $2 / MTok
   </Card>
 
   <Card title="Jendela konteks" icon="stack" href="https://platform.claude.com/docs/id/build-with-claude/context-windows">
-    Menampung 1M token secara default. Cara jendela dihitung dan dikelola.
+    Apa saja yang dihitung dalam jendela konteks 1M token dan cara mengelolanya.
   </Card>
 </CardGroup>
 

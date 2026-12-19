@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/heartbeat
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: e7ed7dee19e0e56462adb13506162208f560bd6b36416ba39ed12ebe65a1da25
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a19b301edeb718534ad93e4bbf1e2772698ba830a66034db24d06768e52659e8
 ---
 
 ---
@@ -151,6 +151,8 @@ Record a heartbeat for a work item to maintain the lease.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

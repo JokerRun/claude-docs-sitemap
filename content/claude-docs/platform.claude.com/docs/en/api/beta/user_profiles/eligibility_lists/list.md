@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists/list
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 145cbd819ac39779abbd05ee239b57c52b780bdb3516057d7f349816587af371
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 29e4443197b08ef46bd3cb36f2b8e85b62d7bb25ab08976768fde0b6b479118d
 ---
 
 ---
@@ -151,6 +151,8 @@ List the versions of the eligibility list that `policy` names, newest first. To 
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

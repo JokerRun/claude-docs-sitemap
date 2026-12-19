@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/token-counting
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: bae6542f452d4134f4d803f143175da3b16f894aad5c72e902fcf9f34793bb52
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: abc6d30b1551406a94fef9c8872d872bcb80567a2f8f7dfd330df3fd14d723cf
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Hitung token sebelum mengirim permintaan.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Hitung token sebelum mengirim permintaan.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -1663,7 +1663,7 @@ Penghitungan token tersedia di model tertentu dan layak untuk retensi data nol d
 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
-| Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
+| Status | Layak (pembatasan berlaku untuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
 | Detail | Hitung token sebelum mengirim permintaan. | — |
 
 Endpoint yang berlaku:

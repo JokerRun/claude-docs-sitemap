@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/list
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: d0a0233d6e286fea244e42741171e627d3dfb286d6b20004f4f28e7d0db4d3bc
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 2335b610c359f29270cc7473e67afb744283f88d6d04870305b6d436accf1215
 ---
 
 ---
@@ -165,6 +165,8 @@ List Memory Stores
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

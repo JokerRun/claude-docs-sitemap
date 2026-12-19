@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/apps/project_tag_keys/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 6051f2130005bee31c67d220395e7b4da15ac1ee2622ce9ce28a03f18d2340bc
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a8d34f2250946ca0a96b338a962953a2c26d5b759bdadb20b6706ad9a3fb961b
 ---
 
 ---
@@ -143,6 +143,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/authentication
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 65b05ea72a9945ad2dd3f5c9c05d60dfaf2dd7bb360ef01945fa652b1e80cd76
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 55d6003d9e76c80f17e4c2ed253966ca42a9864a63c585526085db04530ca576
 ---
 
 ---
@@ -66,27 +66,16 @@ On your own computer, you can sign in with the `ant` CLI instead of creating a k
 <Steps>
   <Step title="Install the CLI">
     <Tabs noDeepLinks>
+      <Tab title="curl (macOS, Linux, WSL)">
+        ```bash
+        curl -fsSL https://platform.claude.com/install/ant.sh | sh
+        ```
+      </Tab>
+
       <Tab title="Homebrew (macOS)">
         ```bash
         brew install anthropics/tap/ant
         ```
-      </Tab>
-
-      <Tab title="curl (Linux/WSL)">
-        For Linux environments, download the release binary directly.
-
-        ```bash
-        VERSION=2.21.0
-        OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-        case $(uname -m) in
-          x86_64) ARCH=amd64 ;;
-          aarch64) ARCH=arm64 ;;
-        esac
-        curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-          | sudo tar -xz -C /usr/local/bin ant
-        ```
-
-        You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
       </Tab>
 
       <Tab title="go install">
@@ -104,7 +93,7 @@ On your own computer, you can sign in with the `ant` CLI instead of creating a k
       </Tab>
     </Tabs>
 
-    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
   </Step>
 
   <Step title="Sign in">

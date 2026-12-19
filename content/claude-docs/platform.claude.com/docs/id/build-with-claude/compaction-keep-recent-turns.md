@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/compaction-keep-recent-turns
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: f35eb524dde6715fff946414da6343ea5c429c63266757778802882aa2a2ce6a
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: aed27cde89c92d569db297482a1c3f4a55e3d0e662a83fd20bd5d8f5e63ffa33
 ---
 
 ---
@@ -58,7 +58,7 @@ Dalam contoh berikut, riwayat berisi dua giliran, dan titik potong mempertahanka
 ```json
 {
   "model": "claude-opus-5-5",
-  "max_tokens": 4096,
+  "max_tokens": 16000,
   "messages": [
     {
       "role": "user",
@@ -77,14 +77,22 @@ Permintaan berikutnya mengirim blok yang dikembalikan terlebih dahulu, lalu gili
 
 Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#compact-in-a-loop), yang diubah untuk mempertahankan dua giliran terakhir. Baris yang disorot menunjukkan bagian yang berbeda dari loop tersebut.
 
-<CodeGroup exclude="shell">
+<CodeGroup exclude="shell:cURL, shell:CLI">
+  <CodeGroupItem language="cURL">
+    Alur kerja ini memerlukan logika yang lebih banyak daripada satu perintah shell. Gunakan Anthropic SDK untuk menjalankannya.
+  </CodeGroupItem>
+
+  <CodeGroupItem language="CLI">
+    Alur kerja ini memerlukan logika yang lebih banyak daripada satu perintah shell. Gunakan Anthropic SDK untuk menjalankannya.
+  </CodeGroupItem>
+
   ```python Python
   from anthropic.types.beta import BetaMessageParam
 
   client = anthropic.Anthropic()
 
-  # Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini dibuat rendah agar percakapan singkat pun dipadatkan.
-  COMPACT_AT_TOKENS = 2500
+  # Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
+  COMPACT_AT_TOKENS = 2000
   SYSTEM = "You help design a recipe app's data model. Keep answers short."
   KEEP_TURNS = 2
 
@@ -111,16 +119,16 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
       )
       history.append({"role": "assistant", "content": response.content})
 
-      # Permintaan berikutnya juga mengirim balasan ini, jadi ikut hitung.
+      # Permintaan berikutnya juga mengirim balasan ini, jadi hitung juga.
       conversation_tokens = response.usage.input_tokens + response.usage.output_tokens
       if conversation_tokens > COMPACT_AT_TOKENS and KEEP_TURNS < turn < len(QUESTIONS):
           # Satu giliran terdiri dari satu pesan pengguna dan satu balasan asisten,
-          # sehingga giliran yang dipertahankan diawali dengan pesan pengguna.
+          # sehingga giliran yang dipertahankan dimulai dengan pesan pengguna.
           split = -2 * KEEP_TURNS
           older, recent = history[:split], history[split:]
           summary = client.beta.messages.create(
               model="claude-opus-5-5",
-              max_tokens=4096,
+              max_tokens=16000,
               system=SYSTEM,
               betas=["compact-2026-09-04"],
               messages=older,
@@ -135,7 +143,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
   const client = new Anthropic();
 
   // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
-  const compactAtTokens = 2500;
+  const compactAtTokens = 2000;
   const systemPrompt = "You help design a recipe app's data model. Keep answers short.";
   const keepTurns = 2;
 
@@ -163,15 +171,15 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
     });
     history.push({ role: "assistant", content: response.content });
 
-    // Permintaan berikutnya juga mengirim balasan ini, jadi sertakan dalam hitungan.
+    // Permintaan berikutnya juga mengirim balasan ini, jadi hitung juga balasan ini.
     const conversationTokens = response.usage.input_tokens + response.usage.output_tokens;
     if (conversationTokens > compactAtTokens && turn > keepTurns && turn < questions.length) {
-      // Satu giliran terdiri dari satu pesan pengguna dan satu balasan asisten, jadi giliran yang disimpan diawali pesan pengguna.
+      // Satu giliran terdiri dari satu pesan pengguna dan satu balasan asisten, jadi giliran yang dipertahankan diawali pesan pengguna.
       const older = history.slice(0, -2 * keepTurns);
       const recent = history.slice(-2 * keepTurns);
       const summary = await client.beta.messages.create({
         model: "claude-opus-5-5",
-        max_tokens: 4096,
+        max_tokens: 16000,
         system: systemPrompt,
         betas: ["compact-2026-09-04"],
         messages: older,
@@ -192,8 +200,8 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
 
   AnthropicClient client = new();
 
-  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
-  const int CompactAtTokens = 2500;
+  // Atur ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
+  const int CompactAtTokens = 2000;
   const string SystemPrompt = "You help design a recipe app's data model. Keep answers short.";
   const int KeepTurns = 2;
 
@@ -231,13 +239,13 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
       var conversationTokens = response.Usage.InputTokens + response.Usage.OutputTokens;
       if (conversationTokens > CompactAtTokens && turn > KeepTurns && turn < questions.Length)
       {
-          // Satu giliran terdiri dari satu pesan pengguna dan satu balasan asisten, jadi giliran yang disimpan diawali pesan pengguna.
+          // Satu giliran terdiri dari satu pesan pengguna dan satu balasan asisten, jadi giliran yang disimpan dimulai dengan pesan pengguna.
           var older = history[..^(2 * KeepTurns)];
           var recent = history[^(2 * KeepTurns)..];
           var summary = await client.Beta.Messages.Create(new MessageCreateParams
           {
               Model = Model.ClaudeOpus5_5,
-              MaxTokens = 4096,
+              MaxTokens = 16000,
               System = SystemPrompt,
               Betas = [AnthropicBeta.Compact2026_09_04],
               Messages = older,
@@ -264,7 +272,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
   client := anthropic.NewClient()
 
   // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
-  const compactAtTokens = 2500
+  const compactAtTokens = 2000
   system := []anthropic.BetaTextBlockParam{{Text: "You help design a recipe app's data model. Keep answers short."}}
   const keepTurns = 2
 
@@ -295,15 +303,15 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
   	}
   	history = append(history, response.ToParam())
 
-  	// Permintaan berikutnya juga mengirim balasan ini, jadi ikut hitung.
+  	// Permintaan berikutnya juga mengirimkan balasan ini, jadi hitung juga.
   	conversationTokens := response.Usage.InputTokens + response.Usage.OutputTokens
   	if conversationTokens > compactAtTokens && turn > keepTurns && turn < len(questions) {
-  		// Satu giliran terdiri dari satu pesan pengguna dan satu balasan asisten, jadi giliran yang disimpan diawali pesan pengguna.
+  		// Satu giliran terdiri dari satu pesan pengguna dan satu balasan asisten, jadi giliran yang disimpan diawali dengan pesan pengguna.
   		split := len(history) - 2*keepTurns
   		older, recent := history[:split], history[split:]
   		summary, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
   			Model:     anthropic.ModelClaudeOpus5_5,
-  			MaxTokens: 4096,
+  			MaxTokens: 16000,
   			System:    system,
   			Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaCompact2026_09_04},
   			Messages:  older,
@@ -329,8 +337,8 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
   import com.anthropic.models.beta.messages.BetaStopReason;
   import com.anthropic.models.beta.messages.MessageCreateParams;
 
-  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
-  static final long COMPACT_AT_TOKENS = 2500;
+  // Atur ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
+  static final long COMPACT_AT_TOKENS = 2000;
   static final String SYSTEM = "You help design a recipe app's data model. Keep answers short.";
   static final int KEEP_TURNS = 2;
 
@@ -361,14 +369,14 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
           var response = client.beta().messages().create(params);
           history.add(response.toParam());
 
-          // Permintaan berikutnya juga mengirim balasan ini, jadi ikut hitung.
+          // Permintaan berikutnya juga mengirim balasan ini, jadi hitunglah.
           long conversationTokens = response.usage().inputTokens() + response.usage().outputTokens();
           if (conversationTokens > COMPACT_AT_TOKENS && turn > KEEP_TURNS && turn < questions.size()) {
-              // Satu giliran terdiri dari satu pesan pengguna dan satu balasan asisten, jadi giliran yang disimpan diawali pesan pengguna.
+              // Satu giliran adalah satu pesan pengguna dan satu balasan asisten, jadi giliran yang disimpan diawali pesan pengguna.
               var older = history.subList(0, history.size() - 2 * KEEP_TURNS);
               var summaryParams = MessageCreateParams.builder()
                   .model(Model.CLAUDE_OPUS_5_5)
-                  .maxTokens(4096)
+                  .maxTokens(16000)
                   .system(SYSTEM)
                   .addBeta(AnthropicBeta.COMPACT_2026_09_04)
                   .messages(older)
@@ -395,7 +403,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
   $client = new Client();
 
   // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
-  const COMPACT_AT_TOKENS = 2500;
+  const COMPACT_AT_TOKENS = 2000;
   const SYSTEM = "You help design a recipe app's data model. Keep answers short.";
   const KEEP_TURNS = 2;
 
@@ -423,15 +431,15 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
       );
       $history[] = BetaMessageParam::with(role: Role::ASSISTANT, content: $response->content);
 
-      // Permintaan berikutnya juga mengirim balasan ini, jadi ikut hitung balasan ini.
+      // Permintaan berikutnya juga mengirim balasan ini, jadi hitung juga.
       $conversationTokens = $response->usage->inputTokens + $response->usage->outputTokens;
       if ($conversationTokens > COMPACT_AT_TOKENS && $turn > KEEP_TURNS && $turn < count($questions)) {
-          // Satu giliran terdiri dari satu pesan pengguna dan satu balasan asisten, jadi giliran yang disimpan diawali pesan pengguna.
+          // Satu giliran adalah satu pesan pengguna dan satu balasan asisten, jadi giliran yang dipertahankan dimulai dengan pesan pengguna.
           $older = array_slice($history, 0, -2 * KEEP_TURNS);
           $recent = array_slice($history, -2 * KEEP_TURNS);
           $summary = $client->beta->messages->create(
               model: Model::CLAUDE_OPUS_5_5,
-              maxTokens: 4096,
+              maxTokens: 16000,
               system: SYSTEM,
               betas: [AnthropicBeta::COMPACT_2026_09_04],
               messages: $older,
@@ -448,8 +456,8 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  # Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini dibuat rendah agar percakapan singkat pun dipadatkan.
-  COMPACT_AT_TOKENS = 2500
+  # Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini sengaja rendah agar percakapan singkat pun dipadatkan.
+  COMPACT_AT_TOKENS = 2000
   SYSTEM = "You help design a recipe app's data model. Keep answers short."
   KEEP_TURNS = 2
 
@@ -479,11 +487,11 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
     # Permintaan berikutnya juga mengirim balasan ini, jadi ikut hitung.
     conversation_tokens = response.usage.input_tokens + response.usage.output_tokens
     if conversation_tokens > COMPACT_AT_TOKENS && turn > KEEP_TURNS && turn < questions.length
-      # Satu giliran terdiri dari satu pesan pengguna dan satu balasan asisten, jadi giliran yang disimpan diawali pesan pengguna.
+      # Satu giliran adalah satu pesan pengguna dan satu balasan asisten, jadi giliran yang disimpan dimulai dengan pesan pengguna.
       older, recent = history[...-2 * KEEP_TURNS], history.last(2 * KEEP_TURNS)
       summary = client.beta.messages.create(
         model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        max_tokens: 4096,
+        max_tokens: 16000,
         system_: SYSTEM,
         betas: [Anthropic::AnthropicBeta::COMPACT_2026_09_04],
         messages: older,
@@ -498,60 +506,71 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
   ```
 
   ```rust Rust
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{
-              BetaCompactionConfig, BetaMessageParam, BetaStopReason, MessageCreateParams,
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaCompactionConfig, BetaMessageParam, BetaStopReason, MessageCreateParams,
+              },
           },
+          messages::Model,
       },
-      messages::Model,
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
-  const COMPACT_AT_TOKENS: i64 = 2500;
-  const SYSTEM: &str = "You help design a recipe app's data model. Keep answers short.";
-  const KEEP_TURNS: usize = 2;
+      // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
+      const COMPACT_AT_TOKENS: i64 = 2000;
+      const SYSTEM: &str = "You help design a recipe app's data model. Keep answers short.";
+      const KEEP_TURNS: usize = 2;
 
-  let questions = [
-      "What are the main entities in the data model?",
-      "Which fields should Recipe have?",
-      "Which fields should Ingredient have?",
-      "Which fields should RecipeIngredient have?",
-      "Which fields should Step have?",
-      "Which indexes should these tables have?",
-      "Which fields should be required?",
-      "Which fields should have default values?",
-  ];
+      let questions = [
+          "What are the main entities in the data model?",
+          "Which fields should Recipe have?",
+          "Which fields should Ingredient have?",
+          "Which fields should RecipeIngredient have?",
+          "Which fields should Step have?",
+          "Which indexes should these tables have?",
+          "Which fields should be required?",
+          "Which fields should have default values?",
+      ];
 
-  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [], 8192)
-      .system(SYSTEM)
-      .add_beta(AnthropicBeta::Compact2026_09_04);
-  for (turn, question) in (1..).zip(questions) {
-      params = params.add_message(BetaMessageParam::user(question));
-      let response = client.beta().messages().create(&params).await?;
-      // Permintaan berikutnya juga mengirim balasan ini, jadi hitung juga.
-      let conversation_tokens = response.usage.input_tokens + response.usage.output_tokens;
-      params = params.add_message(response);
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(8192)
+          .messages([])
+          .system(SYSTEM)
+          .add_beta(AnthropicBeta::Compact2026_09_04)
+          .build();
+      for (turn, question) in (1..).zip(questions) {
+          params = params.add_message(BetaMessageParam::user(question));
+          let response = client.beta().messages().create(&params).await?;
+          // Permintaan berikutnya juga mengirim balasan ini, jadi hitunglah.
+          let conversation_tokens = response.usage.input_tokens + response.usage.output_tokens;
+          params = params.add_message(response);
 
-      if conversation_tokens > COMPACT_AT_TOKENS && KEEP_TURNS < turn && turn < questions.len() {
-          // Satu giliran terdiri dari satu pesan pengguna dan satu balasan asisten,
-          // sehingga giliran yang dipertahankan dimulai dengan pesan pengguna.
-          let split = params.messages.len() - 2 * KEEP_TURNS;
-          let older = params.messages[..split].to_vec();
-          let summary_params = params
-              .clone()
-              .max_tokens(4096)
-              .messages(older)
-              .compaction(BetaCompactionConfig::summarize());
-          let summary = client.beta().messages().create(summary_params).await?;
-          if summary.stop_reason == Some(BetaStopReason::Compaction) {
-              params.messages.splice(..split, [summary.into()]);
-              println!("Kept {KEEP_TURNS} turns after the block");
+          if conversation_tokens > COMPACT_AT_TOKENS && KEEP_TURNS < turn && turn < questions.len() {
+              // Satu giliran terdiri dari satu pesan pengguna dan satu balasan asisten,
+              // sehingga giliran yang dipertahankan diawali dengan pesan pengguna.
+              let split = params.messages.len() - 2 * KEEP_TURNS;
+              let older = params.messages[..split].to_vec();
+              let summary_params = params
+                  .clone()
+                  .max_tokens(16_000)
+                  .messages(older)
+                  .compaction(BetaCompactionConfig::summarize());
+              let summary = client.beta().messages().create(summary_params).await?;
+              if summary.stop_reason == Some(BetaStopReason::Compaction) {
+                  params.messages.splice(..split, [summary.into()]);
+                  println!("Kept {KEEP_TURNS} turns after the block");
+              }
           }
       }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -565,7 +584,7 @@ Pemeriksaan `stop_reason` dan setiap permintaan setelah penukaran tidak berubah 
 
 ## Menjaga validitas thinking dalam giliran yang dipertahankan
 
-Jika Anda mengirim kembali blok thinking pada model dengan [“preserved thinking” (pemikiran yang dipertahankan)](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking), thinking dalam giliran yang dipertahankan hanya tetap valid selama [syarat agar thinking yang dipertahankan tetap valid](https://platform.claude.com/docs/id/build-with-claude/compaction-thinking-blocks#conditions-for-kept-thinking-to-stay-valid) terpenuhi, dan salah satu syarat tersebut membatasi di mana titik potong dapat diletakkan.
+Bagian ini berlaku jika Anda mengirim kembali blok thinking pada model dengan [“preserved thinking” (pemikiran yang dipertahankan)](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking). Thinking dalam giliran yang dipertahankan hanya tetap valid selama [syarat agar thinking yang dipertahankan tetap valid](https://platform.claude.com/docs/id/build-with-claude/compaction-thinking-blocks#conditions-for-kept-thinking-to-stay-valid) terpenuhi. Salah satu syarat tersebut membatasi di mana titik potong dapat diletakkan.
 
 Titik potong program, yaitu di antara sebuah balasan dan pesan `user` berikutnya, memenuhi syarat tersebut. Begitu pula titik potong di akhir permintaan yang sudah Anda buat: lakukan compaction tepat pada `messages` dari permintaan tersebut, dan pertahankan semua yang telah ditambahkan ke riwayat Anda sejak saat itu.
 

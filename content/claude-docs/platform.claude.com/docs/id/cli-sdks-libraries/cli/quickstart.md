@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: a49a0fa59390056bf00f586ddb0a223ce7121b2d53bb0a65fb490c8e566a61d4
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: cb47821cce3fbb509f779bf69ae4e9f51af18e9deb0963c96a83a7e162ed11f9
 ---
 
 ---
@@ -29,27 +29,16 @@ Dibandingkan dengan `curl`, `ant` membangun body permintaan dari flag bertipe at
 ## Instalasi
 
 <Tabs noDeepLinks>
+  <Tab title="curl (macOS, Linux, WSL)">
+    ```bash
+    curl -fsSL https://platform.claude.com/install/ant.sh | sh
+    ```
+  </Tab>
+
   <Tab title="Homebrew (macOS)">
     ```bash
     brew install anthropics/tap/ant
     ```
-  </Tab>
-
-  <Tab title="curl (Linux/WSL)">
-    Untuk lingkungan Linux, unduh biner rilis secara langsung.
-
-    ```bash
-    VERSION=2.21.0
-    OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-    case $(uname -m) in
-      x86_64) ARCH=amd64 ;;
-      aarch64) ARCH=arm64 ;;
-    esac
-    curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-      | sudo tar -xz -C /usr/local/bin ant
-    ```
-
-    Anda dapat menemukan semua rilis di [halaman rilis GitHub](https://github.com/anthropics/anthropic-cli/releases).
   </Tab>
 
   <Tab title="go install">
@@ -67,12 +56,18 @@ Dibandingkan dengan `curl`, `ant` membangun body permintaan dari flag bertipe at
   </Tab>
 </Tabs>
 
-Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan langkah-langkah Linux. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
+Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan perintah curl. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
 
 Periksa instalasi:
 
 ```bash
 ant --version
+```
+
+Untuk memperbarui instalasi curl, jalankan kembali perintah instalasi. Untuk menginstal versi tertentu dari [halaman rilis GitHub](https://github.com/anthropics/anthropic-cli/releases), tambahkan versi tersebut ke perintah:
+
+```bash
+curl -fsSL https://platform.claude.com/install/ant.sh | sh -s 2.22.0
 ```
 
 ## Autentikasi
@@ -96,7 +91,7 @@ ant messages create \
   --message '{role: user, content: "Hello, Claude"}'
 ```
 
-```text Output wrap
+```json Output
 {
   "model": "claude-opus-5-5",
   "id": "msg_01YMmR5XodC5nTqMxLZMKaq6",

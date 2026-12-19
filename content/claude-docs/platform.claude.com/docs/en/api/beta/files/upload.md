@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/files/upload
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: c21cddb6b9ab7778ce8a74573bc4b4ac30a7b222ef9fbb41b08b519aa38499df
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 79eb50f26ded548eaa91dbd1442b0458049e1a734972384af1a441000b647a23
 ---
 
 ---
@@ -133,6 +133,8 @@ Upload File
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

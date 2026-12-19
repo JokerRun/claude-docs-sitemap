@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/issuers
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 8cb5ad83cae006aaa323e55636c9e6683ab915ba5789bf08056b96e1592a9cc7
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a506d8e4af6724d723fcba6997ef497fcafd4418001b04f25e430ef4acb0e9ad
 ---
 
 ---
@@ -147,6 +147,8 @@ matched as the JWT's `iss` claim and is not fetched.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -564,6 +566,8 @@ Archived issuers are excluded unless `include_archived=true`.
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -880,6 +884,8 @@ Retrieve a federation issuer by its ID (`fdis_...`).
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -1200,6 +1206,8 @@ session.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -1608,6 +1616,8 @@ issuer cannot be changed), or recreate them against another issuer.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

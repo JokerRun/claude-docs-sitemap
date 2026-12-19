@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/spend_limits/set
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 9aeafbfa6e8a2af563aa9013b208b34d1cb83571c7495cb7e1a9618e87088a2b
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 2df017a41619941caaf568b65faed4b61a6ed83b75043d236e42ed623552a0d7
 ---
 
 ---
@@ -141,6 +141,8 @@ Anthropic account team.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/agent-skills/claude-api-skill
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 290e478d4894d1889706f21469248eb9e3c183088c7237fd268356a32e3e6e68
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 6bc9c38f44cd9773e3d8b071dc88caa341be8a431dfc1ec3a50b8e8112b3b428
 ---
 
 ---
@@ -33,7 +33,7 @@ Saat dipicu, skill ini membekali Claude dengan:
 * **Pola streaming:** Detail implementasi untuk membangun UI chat dan menangani tampilan inkremental
 * **Pemrosesan batch:** Pemrosesan batch offline dengan biaya 50 persen
 * **Caching prompt:** Desain stabilitas prefiks, penempatan breakpoint, dan audit terhadap penyebab invalidasi diam-diam
-* **Migrasi model:** Panduan langkah demi langkah untuk bermigrasi ke model Claude yang lebih baru (termasuk perubahan yang merusak kompatibilitas dan pergeseran perilaku pada [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#migrating-from-claude-opus-5), [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#migrating-from-claude-sonnet-5), [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide), dan [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide))
+* **Migrasi model:** Panduan langkah demi langkah untuk [bermigrasi ke model Claude yang lebih baru](https://platform.claude.com/docs/id/agents-and-tools/agent-skills/claude-api-skill#migrating-to-a-newer-claude-model), termasuk perubahan yang merusak kompatibilitas dan pergeseran perilaku, tersedia melalui subperintah `/claude-api migrate`
 * **Migrasi pemikiran yang dipertahankan:** Menemukan, mengukur, dan memperbaiki pengeditan riwayat yang membuat blok `thinking` tidak valid, tersedia melalui subperintah `/claude-api preserved-thinking-migration`
 * **Penyiapan profil pengguna:** Mengubah kode Anda untuk [membuat profil pengguna dan mengatribusikan permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests) bagi pelanggan akhir yang menggunakan Claude melalui produk Anda, tersedia melalui subperintah `/claude-api user-profiles` dari skill yang disertakan bersama versi terbaru Claude Code
 * **Kelayakan ZDR pelanggan:** Menulis kode untuk [memeriksa pelanggan akhir mana yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility) untuk “zero data retention” (retensi data nol), atau ZDR, tersedia melalui subperintah `/claude-api customer-zdr-eligibility`
@@ -122,7 +122,7 @@ Instal plugin claude-api dari marketplace plugin anthropics/skills
 
 ## Bermigrasi ke model Claude yang lebih baru
 
-Skill Claude API dapat melakukan migrasi model Claude di seluruh basis kode. Panggil secara langsung dengan subperintah `migrate`:
+Untuk memigrasikan basis kode ke model Claude yang lebih baru, jalankan subperintah `migrate` dari skill ini:
 
 Biarkan Claude Code memigrasikan kode Anda
 
@@ -130,23 +130,25 @@ Biarkan Claude Code memigrasikan kode Anda
 /claude-api migrate proyek ini ke model Claude Opus terbaru
 ```
 
-Anda juga dapat memberikan cakupan spesifik di awal untuk melewati pertanyaan konfirmasi cakupan:
+Untuk memigrasikan sebagian proyek, sebutkan cakupannya dalam prompt Anda:
 
-Biarkan Claude Code memigrasikan kode Anda
+Migrasikan satu direktori
 
 ```text
 /claude-api migrate semua yang ada di bawah src/ ke model Claude Opus terbaru
 ```
 
-Biarkan Claude Code memigrasikan kode Anda
+Migrasikan file tertentu
 
 ```text
 /claude-api migrate apps/api.py dan apps/worker.py ke model Claude Opus terbaru
 ```
 
-Ketika cakupannya ambigu (misalnya, `/claude-api migrate to claude-opus-5-5` tanpa keterangan lain), skill ini meminta Anda memilih antara seluruh direktori kerja, subdirektori tertentu, atau daftar file eksplisit sebelum mengedit file apa pun. Ini berlaku untuk pemanggil Messages API maupun Managed Agents.
+Jika cakupannya tidak jelas, seperti ketika Anda hanya menyebutkan model target, skill ini bertanya sebelum mengedit. Pilih seluruh direktori kerja, sebuah subdirektori, atau daftar file. Pertanyaannya sama untuk kode Messages API maupun Managed Agents.
 
-Skill ini menangani:
+Saat mengedit, skill ini menjelaskan apa yang diubahnya dan alasannya. Skill ini diakhiri dengan daftar periksa hal-hal yang perlu Anda verifikasi sendiri, biasanya tes integrasi, prompt yang mengontrol panjang, serta baseline biaya dan “rate limit” (batas laju) yang baru.
+
+Migrasi mencakup:
 
 * **Penggantian ID model**, termasuk konstanta SDK bertipe (`Model.CLAUDE_OPUS_4_8` → `Model.CLAUDE_OPUS_5_5`) di semua bahasa yang didukung, serta mengklasifikasikan setiap file sebagai pemanggil, pendefinisi model, atau referensi string buram sebelum mengedit
 
@@ -164,21 +166,15 @@ Skill ini menangani:
 
 * **Penanganan default yang berubah diam-diam**, mengaktifkan kembali ringkasan pemikiran (`thinking.display: "summarized"`) ketika penalaran ditampilkan kepada pengguna pada Claude Opus 4.8 dan Claude Opus 4.7
 
-* **Konfigurasi fallback penolakan**, dalam tiga bagian:
+* **Penanganan penolakan**, menambahkan pemeriksaan `stop_reason: "refusal"` sebelum membaca konten respons, serta memperbarui kode fallback yang ditulis berdasarkan bentuk pratinjau sebelumnya
 
-  * Menambahkan penanganan `stop_reason: "refusal"` sebelum membaca konten respons.
+* **Penyiapan fallback**, menambahkan kode yang mencoba ulang permintaan yang ditolak dengan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) (biasanya `fallbacks: "default"`), [middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback), atau [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit), untuk model target berikut:
 
-  * Memperbarui kode fallback yang ditulis berdasarkan bentuk pratinjau sebelumnya.
+  * Claude Fable 5.2, Claude Fable 5.1, dan Claude Fable 5
+  * Claude Opus 5.5 dan Claude Opus 5
+  * Claude Sonnet 5.5
 
-  * Menyiapkan [jalur percobaan ulang fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) untuk enam model target. Model-model tersebut adalah Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, dan Claude Sonnet 5.5. Jalur tersebut menggunakan salah satu dari berikut ini:
-
-    * [Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback): parameter `fallbacks`, biasanya dalam mode `"default"`.
-    * [Fallback sisi klien dengan middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback).
-    * Percobaan ulang yang menukarkan [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit).
-
-Saat mengedit, skill ini menjelaskan setiap perubahan dan motivasinya secara inline. Setelah selesai, skill ini menghasilkan daftar periksa item yang memerlukan verifikasi manual (biasanya tes integrasi, penyetelan prompt kontrol panjang, dan penetapan ulang baseline biaya/“rate limit” (batas laju)).
-
-Untuk daftar lengkap perubahan khusus model yang diterapkan skill ini, lihat [Migrasi ke Claude Opus 5.5 dari Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#migrating-from-claude-opus-5), [Migrasi ke Claude Opus 5.5 dari Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#migrating-from-claude-opus-4-8), [Migrasi ke Claude Sonnet 5.5 dari Claude Sonnet 5](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#migrating-from-claude-sonnet-5), [panduan migrasi Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide), dan [panduan migrasi Claude Fable 5.2 dan Claude Mythos 5.2](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide).
+Untuk daftar lengkap perubahan yang dibutuhkan oleh setiap model terbaru, lihat [Panduan migrasi](https://platform.claude.com/docs/id/about-claude/models/migration-guide).
 
 ## Memeriksa integrasi untuk pemikiran yang dipertahankan
 

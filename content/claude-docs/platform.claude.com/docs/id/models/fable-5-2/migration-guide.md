@@ -1,33 +1,55 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/fable-5-2/migration-guide
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 1956304fb37c241954e73782c16ef018213adf9c82559e8b01f3ba005306f245
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: c3a37ad821c41fea37c38a0d1755e70f71f7e689bac1c3fdfaa1cac95b0b6fe6
 ---
 
 ---
 title: Panduan migrasi Claude Fable 5.2 dan Claude Mythos 5.2
 url: https://platform.claude.com/docs/id/models/fable-5-2/migration-guide
-description: Beralih ke Claude Fable 5.2 dan Claude Mythos 5.2 dari Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, atau model Claude Fable, Claude Mythos, atau Claude Opus yang lebih lama dengan panduan migrasi ini. Panduan untuk mengaktifkan Claude Fable 5.2 dan Claude Mythos 5.2 mencakup ID model, perubahan yang merusak kompatibilitas, dan daftar periksa migrasi.
+description: Beralih ke Claude Fable 5.2 dan Claude Mythos 5.2 dari Claude Fable 5.1, Claude Mythos 5.1, atau model Claude Fable, Claude Mythos, atau Claude Opus lainnya dengan panduan migrasi ini. Panduan untuk mengaktifkan Claude Fable 5.2 dan Claude Mythos 5.2 mencakup ID model, perubahan yang merusak kompatibilitas, dan daftar periksa migrasi.
 ---
 
-<Note>
-  Panduan ini membahas migrasi kode [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). Jika Anda menggunakan [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview), Anda biasanya hanya perlu mengubah field `model` agen Anda. Bagian [Migrasi antar versi model](https://platform.claude.com/docs/id/managed-agents/migration#migrating-between-model-versions) di halaman Migrasi pada dokumentasi Managed Agents berisi detailnya.
-</Note>
+Biarkan Claude membantu Anda memigrasikan kode Anda
 
-Biarkan Claude Code memigrasikan kode Anda
+Migrasikan proyek yang sudah ada:
 
 ```text
 /claude-api migrate proyek ini ke claude-fable-5-2
 ```
 
+Periksa apa yang akan rusak:
+
+```text
+/claude-api sebutkan apa saja yang rusak saat beralih ke claude-fable-5-2. Jangan edit kode.
+```
+
+Explain it:
+
+```text
+Baca https://platform.claude.com/docs/id/models/fable-5-2/migration-guide dan jelaskan apa saja yang berubah saat beralih ke Claude Fable 5.2
+```
+
+<Note>
+  Panduan ini membahas migrasi kode [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). Jika Anda menggunakan [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview), ikuti [langkah-langkah untuk memindahkan agen ke model baru](https://platform.claude.com/docs/id/managed-agents/migration#prepare-for-the-new-model).
+</Note>
+
 Jika agen Claude Managed Agents Anda memiliki advisor, `model` milik advisor adalah nama model kedua yang perlu diperbarui: atur ke `claude-fable-5-2` atau `claude-mythos-5-2` saat Anda mengubah model agen. Lihat [Executor Claude Fable 5.2 memerlukan advisor Claude Fable 5.2 atau Claude Mythos 5.2](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#fable-5-2-advisor-pairs). Jika objek `model` agen mengatur `speed: "fast"`, hapus juga pengaturan tersebut.
 
-Bagian-bagian berikut membahas perpindahan ke Claude Fable 5.2, atau ke Claude Mythos 5.2, dari Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, atau model Claude Fable, Claude Mythos, atau Claude Opus yang lebih lama. Untuk perubahannya sendiri, lihat [Yang baru di Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2). Untuk perbedaan perilaku dan pola prompting khusus model, lihat [Prompting Claude Fable 5.2](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-2).
+Tinjau [pengaturan dasar](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#baseline-settings), lalu buka bagian untuk model yang Anda gunakan saat ini:
+
+* **Fable:** Migrasi [dari Claude Fable 5.1](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-fable-5-1-to-claude-fable-5-2) atau [dari Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-fable-5-to-claude-fable-5-2).
+* **Mythos:** Migrasi [dari Claude Mythos 5.1](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-mythos-5-1-to-claude-mythos-5-2) atau [dari Claude Mythos 5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-mythos-5-to-claude-mythos-5-2).
+* **Opus:** Migrasi [dari Claude Opus 5.5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-5-to-claude-fable-5-2), [dari Claude Opus 5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-to-claude-fable-5-2), atau [dari Claude Opus 4.8 atau sebelumnya](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migrating-from-claude-opus-4-8-to-claude-fable-5-2).
+
+Untuk ikhtisar rilis ini, lihat [Yang baru di Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2). Untuk perbedaan perilaku dan pola prompting khusus model, lihat [Prompting Claude Fable 5.2](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-2).
+
+## Ketersediaan dan pengaturan dasar
 
 Claude Fable 5.2 tersedia di Claude API, [Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), dan [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry). [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview) memiliki kemampuan yang sama dan hanya tersedia bagi organisasi yang telah diverifikasi melalui program verifikasi Anthropic, seperti [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
 
-Pengaturan dasar yang sama untuk `claude-fable-5-2` dan `claude-mythos-5-2`:
+Permintaan ke `claude-fable-5-2` dan `claude-mythos-5-2` mengikuti aturan yang sama:
 
 * **Thinking:** [Adaptive thinking](https://platform.claude.com/docs/id/build-with-claude/thinking) (pemikiran adaptif) selalu aktif, tidak berubah dari Claude Fable 5.1. Model menentukan kapan dan seberapa banyak berpikir, dan parameter [effort](https://platform.claude.com/docs/id/build-with-claude/effort) mengontrol seberapa dalam. Baik `thinking: {type: "disabled"}` maupun pemikiran diperpanjang manual (`thinking: {type: "enabled", budget_tokens: N}`) mengembalikan error 400.
 * **Effort:** Kelima level [effort](https://platform.claude.com/docs/id/build-with-claude/effort) didukung, dan defaultnya adalah `high`, tidak berubah dari Claude Fable 5.1. Lihat [Level effort yang direkomendasikan untuk Claude Fable 5.2](https://platform.claude.com/docs/id/build-with-claude/effort#recommended-effort-levels-for-claude-fable-5-2).
@@ -35,17 +57,23 @@ Pengaturan dasar yang sama untuk `claude-fable-5-2` dan `claude-mythos-5-2`:
 * **Parameter sampling:** Hilangkan `temperature`, `top_p`, dan `top_k`, seperti pada Claude Fable 5.1. Lihat [Parameter sampling](https://platform.claude.com/docs/id/build-with-claude/thinking#sampling-parameters) untuk nilai-nilai yang mengembalikan error 400.
 * **Tool choice:** `{type: "auto"}` (default) dan `{type: "none"}` didukung. Memaksa pemanggilan alat dengan `{type: "any"}` atau `{type: "tool", name: "..."}` mengembalikan error 400, tidak berubah dari Claude Fable 5.1.
 * **Output terstruktur:** Dalam organisasi dengan [“customer-managed encryption keys” (kunci enkripsi yang dikelola pelanggan)](https://platform.claude.com/docs/id/manage-claude/cmek), atau CMEK, [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) tidak tersedia untuk kedua model, sama seperti Claude Fable 5.1. Hal ini mencakup penggunaan alat ketat maupun output JSON. Jika permintaan Anda mengatur `strict: true` atau `output_config.format` di sana, hapus keduanya dan validasi output di kode Anda.
-* **Pemikiran yang dipertahankan lintas model:** Di Claude API dan Claude Models on Google Cloud (Google managed), Claude Fable 5.2 dan Claude Mythos 5.2 membaca blok thinking satu sama lain serta blok dari model lain, termasuk Claude Opus 5.5, Claude Sonnet 5.5, dan Claude Haiku 5.5. Tidak ada model lain yang membaca blok mereka. Lihat [Peralihan model mana yang mempertahankan penalaran di Claude API](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#which-model-switches-keep-reasoning) untuk daftarnya.
+
+Kedua model menangani blok thinking dengan cara yang sama:
+
+* **Pemikiran yang dipertahankan lintas model:** Beberapa peralihan model, seperti peralihan kembali ke Claude Fable 5.1, membuat penalaran percakapan tidak disertakan, tanpa memunculkan error. Sebelum Anda memindahkan percakapan ke atau dari salah satu model, periksa [peralihan mana yang mempertahankan penalaran](https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2#thinking-blocks-are-tied-to-the-model-that-produced-them).
 * **Thinking yang terikat akun:** Blok thinking dari Claude Fable 5.2 dan Claude Mythos 5.2 hanya berfungsi di akun yang menghasilkannya, atau di akun yang tertaut dengannya. Ketika akun lain mengirim salah satu blok ini, API tidak menyertakan blok tersebut sebelum permintaan sampai ke model, dan permintaan berhasil. Di Claude API dan Claude Models on Google Cloud (Google managed), dengan header beta `thinking-binding-controls-2026-08-01`, respons mencantumkan setiap blok yang tidak disertakan di `input_transformations` dengan `reason: "organization_binding_mismatch"`. Lihat [Akun dan platform cloud](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#account-bound-thinking).
+
+Keduanya juga memiliki kesamaan berikut:
+
 * **Jendela konteks dan output:** [“Context window” (jendela konteks) sebesar 1M token](https://platform.claude.com/docs/id/build-with-claude/context-windows) secara default, dan hingga 128k token output untuk setiap permintaan.
 * **Harga:** $8 USD per juta token input dan $40 USD per juta token output, dibandingkan dengan $10 USD dan $50 USD pada Claude Fable 5.1 dan Claude Mythos 5.1. Pembacaan cache prompt seharga $0,20 USD per juta token, dibandingkan dengan $0,25 USD pada model-model tersebut. Lihat [Harga](https://platform.claude.com/docs/id/about-claude/pricing).
-* **Retensi data:** Kedua model memerlukan retensi data 30 hari, tidak tersedia di bawah pengaturan “legacy zero data retention” (retensi data nol lama), atau Legacy ZDR, kecuali diizinkan secara tegas oleh Anthropic, dan ditetapkan sebagai Covered Models, sama seperti Claude Fable 5.1 dan Claude Mythos 5.1. Di Claude API, permintaan dari organisasi atau workspace tanpa retensi 30 hari mengembalikan `invalid_request_error` 400. Organisasi dengan pengaturan Legacy ZDR harus menghubungi tim akun Anthropic mereka, atau mengonfigurasi retensi untuk workspace individual. Lihat [Persyaratan retensi data khusus model](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) untuk detail per platform.
+* **Retensi data:** Kedua model ditetapkan sebagai [Covered Models](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) dan memerlukan retensi data 30 hari, sama seperti Claude Fable 5.1 dan Claude Mythos 5.1. Keduanya tidak tersedia di bawah pengaturan “legacy zero data retention” (retensi data nol lama), atau Legacy ZDR, kecuali diizinkan secara tegas oleh Anthropic. Di Claude API, permintaan dari organisasi atau workspace tanpa retensi 30 hari akan gagal. Organisasi dengan pengaturan Legacy ZDR harus menghubungi tim akun Anthropic mereka atau mengonfigurasi retensi untuk workspace individual. Lihat [Persyaratan retensi data khusus model](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) untuk detail di setiap platform.
 * **Priority Tier:** Kedua model tidak didukung di [Priority Tier](https://platform.claude.com/docs/id/api/service-tiers#supported-models).
 * **Mode cepat:** Kedua model mendukung [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode) dalam permintaan Messages API. Untuk platform setiap model, lihat [Ketersediaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability).
 
-Di mana kedua model berbeda:
+Kedua model berbeda dalam ketersediaan dan batas laju:
 
-* **Ketersediaan:** Di Claude API, Claude Fable 5.2 tidak memerlukan persetujuan akses. Claude Mythos 5.2 hanya tersedia bagi organisasi yang telah diverifikasi melalui program verifikasi Anthropic, seperti [Cyber Verification Program](https://support.claude.com/en/articles/14604842). Untuk meminta akses, daftarlah ke program yang mencakup kasus penggunaan Anda, atau hubungi tim akun Anthropic Anda.
+* **Ketersediaan:** Di Claude API, Claude Fable 5.2 tidak memerlukan persetujuan akses. Untuk meminta akses ke Claude Mythos 5.2, daftarlah ke program verifikasi yang mencakup kasus penggunaan Anda, atau hubungi tim akun Anthropic Anda.
 * **Batas laju:** Claude Fable 5.2 memiliki “rate limit” (batas laju) sendiri, terpisah dari batas gabungan yang digunakan bersama oleh Claude Fable 5.1 dan Claude Fable 5. Claude Mythos 5.2 berbagi satu batas gabungan dengan Claude Mythos 5.1 dan Claude Mythos 5. Lihat [Batas laju](https://platform.claude.com/docs/id/api/rate-limits#rate-limits).
 
 ## Migrasi ke Claude Fable 5.2 dari Claude Fable 5.1
@@ -77,7 +105,7 @@ ID model adalah `claude-fable-5-2` di setiap platform kecuali Amazon Bedrock. Di
 
    Anda dapat melanjutkan percakapan Claude Fable 5.1 atau Claude Opus 5.5 di Claude Fable 5.2. Jika Anda mengubah `system`, `tools`, atau pesan sebelumnya di dalamnya, percakapan tersebut dapat mendapatkan error 400: lihat [Blok pemikiran yang terikat ke percakapan lain](https://platform.claude.com/docs/id/api/errors#thinking-block-conversation-mismatch).
 
-2. **Claude Fable 5.1 tidak dapat membaca blok thinking Claude Fable 5.2:** Di Claude API dan Claude Models on Google Cloud (Google managed), Claude Fable 5.2 membaca blok Claude Fable 5.1, sehingga percakapan yang berpindah dari `claude-fable-5-1` ke `claude-fable-5-2` mempertahankan penalaran sebelumnya. Ke arah sebaliknya, Claude Fable 5.1 tidak dapat membaca blok Claude Fable 5.2.
+2. **Claude Fable 5.1 tidak dapat membaca blok thinking Claude Fable 5.2:** Claude Fable 5.2 membaca blok Claude Fable 5.1, sehingga percakapan yang berpindah dari `claude-fable-5-1` ke `claude-fable-5-2` mempertahankan penalaran sebelumnya.
 
    Jika peralihan router, percobaan ulang sisi klien, atau [fallback penolakan classifier](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) memindahkan percakapan dari Claude Fable 5.2 ke model lain, termasuk Claude Fable 5.1, API tidak menyertakan blok yang tidak dapat dibaca model tersebut. Permintaan berhasil, dan Anda tidak ditagih untuk token input yang tidak disertakan. Model kemudian bekerja tanpa penalaran tersebut, yang dapat menaikkan biaya dan latensi pada giliran pertama setelah peralihan.
 
@@ -122,7 +150,7 @@ Untuk perilaku lain yang perlu diperiksa saat Anda membawa prompt, lihat [Perbed
 
 Pada Claude Mythos 5.2, permintaan yang gagal dalam [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) mendapatkan error 400. Di Amazon Bedrock, error ini merupakan perubahan yang merusak kompatibilitas dari Claude Mythos 5.1. Jika kode Anda mengubah `system`, `tools`, atau pesan sebelumnya di antara permintaan, lihat [Mengedit giliran sebelumnya membatalkan validitas blok thinking](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#fable-5-2-edited-history) untuk mengetahui apa yang perlu diubah dan cara mengujinya, lalu jalankan pengujian terhadap `claude-mythos-5-2`.
 
-Di Claude API dan Claude Models on Google Cloud (Google managed), Claude Mythos 5.2 membaca blok thinking Claude Mythos 5.1, sehingga percakapan yang berpindah dari `claude-mythos-5-1` ke `claude-mythos-5-2` mempertahankan penalaran sebelumnya. Ke arah sebaliknya, Claude Mythos 5.1 tidak dapat membaca blok Claude Mythos 5.2: API tidak menyertakannya, dan permintaan berhasil. Lihat [Beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models).
+Claude Mythos 5.2 membaca blok thinking Claude Mythos 5.1, sehingga percakapan yang berpindah dari `claude-mythos-5-1` ke `claude-mythos-5-2` mempertahankan penalaran sebelumnya. Ke arah sebaliknya, Claude Mythos 5.1 tidak dapat membaca blok Claude Mythos 5.2: API tidak menyertakannya, dan permintaan berhasil. Lihat [Beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models).
 
 Dengan [alat advisor](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool), yang masih dalam tahap beta, executor Claude Mythos 5.2 hanya menerima Claude Mythos 5.2 atau Claude Fable 5.2 sebagai advisor-nya. Advisor Claude Mythos 5.1 atau Claude Fable 5.1 mengembalikan error 400. Lihat [Executor Claude Fable 5.2 memerlukan advisor Claude Fable 5.2 atau Claude Mythos 5.2](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#fable-5-2-advisor-pairs).
 
@@ -166,7 +194,7 @@ model = "claude-fable-5-2"  # After
 
 2. **Pemeriksaan prefiks yang gagal mengembalikan error 400:** Pada Claude Fable 5.2, setiap permintaan menjalani [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check). Pemeriksaan prefiks gagal jika Anda mengubah `system`, `tools`, atau pesan sebelumnya di tengah percakapan lalu mengirim kembali blok thinking. Jika pemeriksaan prefiks gagal, permintaan menerima error 400. Untuk menguji kode Anda sebelum beralih, lihat [cara menemukan permintaan yang gagal](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#fable-5-2-preserved-thinking).
 
-3. **Claude Opus 5.5 tidak dapat membaca blok thinking Claude Fable 5.2:** Percakapan yang berpindah dari Claude Fable 5.2 ke Claude Opus 5.5 mempertahankan teks dan pemanggilan alatnya, tetapi giliran setelah peralihan berjalan tanpa penalaran Claude Fable 5.2. API tidak menyertakan blok-blok tersebut sebelum permintaan sampai ke model, permintaan berhasil, dan blok yang tidak disertakan tidak ditagih. Perkirakan biaya dan latensi yang lebih tinggi pada giliran pertama setelah peralihan. Ke arah sebaliknya, di Claude API dan Claude Models on Google Cloud (Google managed), Claude Fable 5.2 membaca blok thinking Claude Opus 5.5, sehingga percakapan yang berpindah dari `claude-opus-5-5` ke `claude-fable-5-2` mempertahankan penalaran sebelumnya.
+3. **Claude Opus 5.5 tidak dapat membaca blok thinking Claude Fable 5.2:** Percakapan yang berpindah dari Claude Fable 5.2 ke Claude Opus 5.5 mempertahankan teks dan pemanggilan alatnya, tetapi giliran setelah peralihan berjalan tanpa penalaran Claude Fable 5.2. API tidak menyertakan blok-blok tersebut sebelum permintaan sampai ke model, permintaan berhasil, dan blok yang tidak disertakan tidak ditagih. Antisipasi biaya dan latensi yang lebih tinggi pada giliran pertama setelah peralihan. Ke arah sebaliknya, Claude Fable 5.2 membaca blok thinking Claude Opus 5.5, sehingga percakapan yang berpindah dari `claude-opus-5-5` ke `claude-fable-5-2` mempertahankan penalaran sebelumnya.
 
 4. **Classifier keamanan dan fallback:** Claude Fable 5.2 menjalankan classifier keamanan yang mencakup semua kategori `stop_details` milik Claude Fable 5.1. Model ini juga dapat mengembalikan `"cryptanalysis"`. Tangani setiap kategori dalam [tabel kategori penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response), bukan hanya yang pernah Anda lihat dari Claude Opus 5.5. Untuk menjalankan ulang permintaan yang ditolak pada model lain, atur `fallbacks: "default"`, yang mencoba ulang pada model yang direkomendasikan Anthropic untuk kategori tersebut, atau bangun mekanisme percobaan ulang Anda sendiri. Parameter tersebut masih dalam tahap beta di Claude API dan Claude Models on Google Cloud (Anthropic managed), serta memerlukan header beta `server-side-fallback-2026-07-01`. Untuk target fallback yang diizinkan bagi Claude Fable 5.2, lihat [Kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#where-it-works). Dengan `fallbacks: "default"`, API tidak mencoba ulang penolakan `"reasoning_extraction"` dan mengembalikannya kepada Anda. Model fallback tidak menerima blok thinking Claude Fable 5.2. Lihat [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback).
 
@@ -230,7 +258,7 @@ model = "claude-fable-5-2"  # After
 
    Untuk menemukan pengeditan ini sebelum Anda mengalihkan lalu lintas produksi, jalankan pengujian di [Uji kode Anda terhadap kegagalan pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#how-to-tell-whether-your-integration-is-impacted) terhadap `claude-fable-5-2`. Di produksi, biarkan `prefix_mismatch_behavior` pada nilai default-nya, `"error"`, jika ketidakcocokan hanya bisa berarti ada bug di kode Anda. Untuk tidak menyertakan blok yang terdampak dan melanjutkan tanpa penalaran tersebut selagi Anda memperbaiki pengeditannya, atur nilainya ke `"drop_block"` dengan beta header `thinking-binding-controls-2026-08-01`. Perlakukan itu sebagai solusi sementara, bukan pengaturan jangka panjang: [tidak menyertakan blok dapat menaikkan token output](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#drop-block-cost).
 
-3. **Claude Fable 5 tidak dapat membaca blok thinking Claude Fable 5.2:** Di Claude API dan Claude Models on Google Cloud (Google managed), Claude Fable 5.2 membaca blok Claude Fable 5, sehingga percakapan yang berpindah dari `claude-fable-5` ke `claude-fable-5-2` tetap mempertahankan penalaran sebelumnya. Ke arah sebaliknya, Claude Fable 5 tidak dapat membaca blok Claude Fable 5.2.
+3. **Claude Fable 5 tidak dapat membaca blok thinking Claude Fable 5.2:** Claude Fable 5.2 membaca blok Claude Fable 5, sehingga percakapan yang berpindah dari `claude-fable-5` ke `claude-fable-5-2` tetap mempertahankan penalaran sebelumnya.
 
    Jika peralihan router, percobaan ulang di sisi klien, atau [fallback penolakan classifier](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) memindahkan percakapan dari Claude Fable 5.2 ke model lain, termasuk Claude Fable 5, API tidak menyertakan blok yang tidak dapat dibaca oleh model tersebut. Permintaan berhasil, dan Anda tidak ditagih untuk token input yang tidak disertakan. Dengan beta header `thinking-binding-controls-2026-08-01`, `input_transformations` mencantumkan setiap blok yang tidak disertakan dengan `reason: "model_binding_mismatch"`. Lihat [Beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models).
 
@@ -273,7 +301,7 @@ Empat perubahan di [Migrasi ke Claude Fable 5.2 dari Claude Fable 5](https://pla
 * [Gunakan toolset computer use sebagai pengganti `computer_20251124`](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#fable-5-2-computer-use).
 * Executor Claude Fable 5.2 atau Claude Mythos 5.2 [memerlukan salah satu dari kedua model tersebut sebagai advisor-nya](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#fable-5-2-advisor-pairs).
 
-Di Claude API dan Claude Models on Google Cloud (Google managed), Claude Mythos 5.2 membaca blok thinking Claude Mythos 5, sehingga percakapan yang berpindah dari `claude-mythos-5` ke `claude-mythos-5-2` tetap mempertahankan penalaran sebelumnya. Ke arah sebaliknya, Claude Mythos 5 tidak dapat membaca blok Claude Mythos 5.2: API tidak menyertakannya, dan permintaan berhasil. Lihat [Beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models).
+Claude Mythos 5.2 membaca blok thinking Claude Mythos 5, sehingga percakapan yang berpindah dari `claude-mythos-5` ke `claude-mythos-5-2` tetap mempertahankan penalaran sebelumnya. Ke arah sebaliknya, Claude Mythos 5 tidak dapat membaca blok Claude Mythos 5.2: API tidak menyertakannya, dan permintaan berhasil. Lihat [Beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models).
 
 Claude Mythos 5.2 dikenakan biaya $8 USD per juta token input dan $40 USD per juta token output, dibandingkan dengan $10 USD dan $50 USD pada Claude Mythos 5. Pembacaan cache prompt dikenakan $0,20 USD per juta token, dibandingkan dengan $1 USD.
 
@@ -316,7 +344,7 @@ model = "claude-fable-5-2"  # After
 
 3. **Mengedit giliran sebelumnya membatalkan validitas blok thinking:** Jika kode Anda mengedit pesan sebelumnya, membangun ulang `system` atau `tools`, atau melakukan compaction di sisi klien di antara permintaan, blok thinking setelah konten yang diubah menjadi tidak valid. Permintaan berikutnya yang mengirim salah satunya kembali ke Claude Fable 5.2 mendapatkan error 400, atau, dengan `prefix_mismatch_behavior` diatur ke `"drop_block"`, API tidak menyertakannya. Lihat [Mengedit giliran sebelumnya membatalkan validitas blok thinking](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#fable-5-2-edited-history) untuk apa yang perlu diubah dan cara mengujinya.
 
-4. **Claude Opus 5 tidak dapat membaca blok thinking Claude Fable 5.2:** Di Claude API dan Claude Models on Google Cloud (Google managed), Claude Fable 5.2 membaca blok Claude Opus 5, sehingga percakapan yang berpindah dari `claude-opus-5` ke `claude-fable-5-2` tetap mempertahankan penalaran sebelumnya.
+4. **Claude Opus 5 tidak dapat membaca blok thinking Claude Fable 5.2:** Claude Fable 5.2 membaca blok Claude Opus 5, sehingga percakapan yang berpindah dari `claude-opus-5` ke `claude-fable-5-2` tetap mempertahankan penalaran sebelumnya.
 
    Ke arah sebaliknya, Claude Opus 5 tidak dapat membaca blok Claude Fable 5.2. Percakapan yang berpindah dari Claude Fable 5.2 ke Claude Opus 5 menjalankan giliran setelah peralihan tanpa penalaran Claude Fable 5.2. API tidak menyertakan blok tersebut sebelum model menerimanya, permintaan berhasil, dan blok yang tidak disertakan tidak ditagih. Lihat [Beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models).
 
@@ -381,7 +409,7 @@ Sisa bagian ini membahas apa lagi yang berubah saat Anda berpindah dari Claude O
 
 ### Apa yang berubah
 
-1. **Thinking berjalan pada permintaan yang tidak menyertakannya:** Pada Claude Opus 4.8, thinking nonaktif kecuali Anda memintanya. Pada Claude Fable 5.2, permintaan tanpa field `thinking` berjalan dengan adaptive thinking. Respons dapat berisi blok `thinking` sebelum blok `text`, jadi pilih blok konten berdasarkan `type` alih-alih membaca `content[0].text`. Dalam loop penggunaan alat, kirimkan kembali blok `thinking` tanpa perubahan bersama hasil alat, termasuk yang kosong. Token thinking ditagih sebagai token output, dan `max_tokens` mencakup thinking ditambah teks respons. Tinjau kembali `max_tokens`, dan turunkan `effort` di mana Anda menginginkan lebih sedikit thinking. Di Claude API dan Claude Models on Google Cloud (Google managed), Claude Fable 5.2 membaca blok thinking dari giliran Claude Opus 4.8 sebelumnya, sehingga percakapan yang berpindah ke `claude-fable-5-2` tetap mempertahankan penalaran tersebut.
+1. **Thinking berjalan pada permintaan yang tidak menyertakannya:** Pada Claude Opus 4.8, thinking nonaktif kecuali Anda memintanya. Pada Claude Fable 5.2, permintaan tanpa field `thinking` berjalan dengan adaptive thinking. Respons dapat berisi blok `thinking` sebelum blok `text`, jadi pilih blok konten berdasarkan `type` alih-alih membaca `content[0].text`. Dalam loop penggunaan alat, kirimkan kembali blok `thinking` tanpa perubahan bersama hasil alat, termasuk yang kosong. Token thinking ditagih sebagai token output, dan `max_tokens` mencakup thinking ditambah teks respons. Tinjau kembali `max_tokens`, dan turunkan `effort` jika Anda menginginkan lebih sedikit thinking. Claude Fable 5.2 membaca blok thinking dari giliran Claude Opus 4.8 sebelumnya, sehingga percakapan yang berpindah ke `claude-fable-5-2` tetap mempertahankan penalaran tersebut.
 
 2. **Batas minimum caching prompt lebih rendah:** Panjang prompt minimum yang dapat di-cache pada Claude Fable 5.2 adalah 512 token, turun dari 1.024 token pada Claude Opus 4.8. Prompt yang sebelumnya terlalu pendek untuk di-cache kini dapat membuat entri cache, tanpa memerlukan perubahan kode. Lihat [Caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#cache-limitations).
 
@@ -401,7 +429,7 @@ Jika kode Anda menggunakan Claude Opus 4.7 atau sebelumnya, terapkan juga sebagi
 ### Daftar periksa migrasi
 
 * Kerjakan [daftar periksa Claude Opus 5](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#migration-checklist-fable-5-2-from-opus-5) dengan `claude-opus-4-8` sebagai ID model yang Anda ganti.
-* Tinjau beban kerja yang berjalan tanpa field `thinking`. Pada Claude Fable 5.2, beban kerja tersebut berjalan dengan thinking, jadi tinjau kembali `max_tokens`, turunkan `effort` di mana Anda menginginkan lebih sedikit thinking, dan pilih blok konten berdasarkan `type`.
+* Tinjau beban kerja yang berjalan tanpa field `thinking`. Pada Claude Fable 5.2, beban kerja tersebut berjalan dengan thinking, jadi tinjau kembali `max_tokens`, turunkan `effort` jika Anda menginginkan lebih sedikit thinking, dan pilih blok konten berdasarkan `type`.
 * Periksa bahwa kode apa pun yang mengurai field `thinking` memperlakukannya hanya sebagai teks tampilan. Atur `thinking.display` ke `"summarized"` untuk menerima ringkasan yang dapat dibaca.
 * Tinjau prompt yang mendekati batas minimum caching: prompt dengan 512 token atau lebih dapat membuat entri cache.
 * Jika organisasi Anda memiliki komitmen Priority Tier, rencanakan kapasitas secara terpisah.

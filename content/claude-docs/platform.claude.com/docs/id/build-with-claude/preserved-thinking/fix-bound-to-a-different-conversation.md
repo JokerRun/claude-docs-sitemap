@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 6f3f71fe34992398d7a01a7c2a0ef5c05c5dc829d9b31f063deb22793f1b311c
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 885669265b69d1d04f963e41efdcf598b7e46f2b26654f5d6c0cef8634ea3393
 ---
 
 ---
@@ -600,7 +600,7 @@ thinking_dropped messages.1.content.0 prefix_binding_mismatch
 thinking_dropped messages.3.content.0 prefix_binding_mismatch
 ```
 
-Dengan `"error"` sebagai pengganti `"drop_block"`, permintaan ketiga mendapatkan [error 400](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#prefix-mismatch-error).
+Claude dapat melewatkan pemikiran pada suatu giliran, sehingga hitungan Anda mungkin lebih rendah. Dengan `"error"` sebagai pengganti `"drop_block"`, permintaan ketiga mendapatkan [error 400](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#prefix-mismatch-error).
 
 ### Arti setiap entri `input_transformations`, dan mana yang perlu Anda perbaiki
 

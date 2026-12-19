@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/troubleshooting-tool-use
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 5c570a1251ea25ba3f7076b47e52541f7349d439f53fbeb8fece7037e25250d7
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: bcca51d8b99634ec4067edfd28ac71421f34d5f8d2a9937c82bcd9942c8879e4
 ---
 
 ---
@@ -39,7 +39,7 @@ Temukan gejala atau kesalahan yang Anda lihat, lalu terapkan perbaikan yang terc
 
 | Gejala | Kemungkinan penyebab | Perbaikan |
 | ----- | ----- | ----- |
-| Setiap permintaan adalah cache miss | `tool_choice`, konfigurasi thinking, atau `output_config.effort` bervariasi antar permintaan | Jaga `tool_choice` tetap stabil atau tempatkan breakpoint `cache_control` sebelum titik variasi; pertahankan konfigurasi thinking dan tingkat effort konstan selama masa hidup percakapan yang di-cache. Lihat [Penggunaan alat dengan caching prompt](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-use-with-prompt-caching) dan [Thinking dan caching prompt](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-prompt-caching). |
+| Setiap permintaan adalah cache miss | `tool_choice`, konfigurasi thinking, atau `output_config.effort` bervariasi antarpermintaan | Jaga `tool_choice` tetap stabil atau tempatkan breakpoint `cache_control` sebelum titik variasi; pertahankan konfigurasi thinking dan tingkat effort konstan selama masa hidup percakapan yang di-cache. Lihat [Penggunaan alat dengan caching prompt](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-use-with-prompt-caching) dan [Thinking dan caching prompt](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-prompt-caching). |
 | Menambahkan alat di tengah percakapan merusak cache | Alat ditambahkan di awal array tools | Deklarasikan alat dengan `defer_loading: true` sejak permintaan pertama dan biarkan pencarian alat memuatnya secara inline, alih-alih menambahkannya ke array di kemudian waktu. |
 
 ## Kesalahan pada saat permintaan
@@ -50,9 +50,10 @@ Kolom Kesalahan menampilkan sebagian dari setiap pesan, dan `...` mewakili teks 
 | ----- | ----- | ----- |
 | `tool_use ids were found without tool_result blocks immediately after` | `tool_result` tidak ada untuk beberapa ID `tool_use`, atau `tool_result` bukan blok konten pertama dalam pesan pengguna | Kembalikan satu `tool_result` untuk setiap blok `tool_use` dalam respons asisten. Letakkan blok `tool_result` sebelum teks apa pun. Lihat [Menangani pemanggilan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/handle-tool-calls) dan [Penggunaan alat paralel](https://platform.claude.com/docs/id/agents-and-tools/tool-use/parallel-tool-use). |
 | `was found without a corresponding ... block` | Permintaan lanjutan mencegah alat server yang sedang menunggu untuk dijalankan | Lihat [Pemanggilan alat server tidak memiliki blok hasil](https://platform.claude.com/docs/id/agents-and-tools/tool-use/troubleshooting-tool-use#a-server-tool-call-has-no-result-block). |
-| `Unsupported regex feature in pattern field: ...` | Sebuah `pattern` alat strict menggunakan fitur regex yang tidak dapat dikompilasi oleh mode strict, seperti backreference, batas kata, atau rentang `{n,m}` yang besar | Sederhanakan pola tersebut. Lihat [Batasan JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#json-schema-limitations). |
-| `Invalid regex in pattern field: ...` | Sebuah `pattern` alat strict memiliki lookahead, lookbehind, atau kesalahan sintaksis | Hapus lookahead atau lookbehind apa pun dan perbaiki kesalahan sintaksis apa pun. Lihat [Batasan JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#json-schema-limitations). |
-| `All tools have defer_loading: true` | Tidak ada alat yang terlihat oleh model | Setidaknya satu alat harus dimuat segera. Alat pencarian alat itu sendiri tidak boleh memiliki `defer_loading: true`. |
+| `The block is bound to a different conversation` | Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), Anda mengirimkan kembali blok thinking setelah mengubah prompt sistem, alat, atau pesan sebelum blok tersebut | Untuk melanjutkan percakapan, [hapus blok thinking yang tidak valid](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation). Untuk mencegah kesalahan ini, [tambahkan pembaruan alih-alih mengedit apa yang sudah Anda kirim](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions). |
+| `Unsupported regex feature in pattern field: ...` | Sebuah `pattern` alat ketat menggunakan fitur regex yang tidak dapat dikompilasi oleh mode ketat, seperti backreference, batas kata, atau rentang `{n,m}` yang besar | Sederhanakan pola tersebut. Lihat [Batasan JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#json-schema-limitations). |
+| `Invalid regex in pattern field: ...` | Sebuah `pattern` alat ketat memiliki lookahead, lookbehind, atau kesalahan sintaksis | Hapus lookahead atau lookbehind apa pun dan perbaiki kesalahan sintaksis apa pun. Lihat [Batasan JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#json-schema-limitations). |
+| `At least one tool must have defer_loading=false` | Setiap alat memiliki `defer_loading: true` | Hapus `defer_loading` dari setidaknya satu alat. Jangan pernah menunda alat pencarian alat itu sendiri. |
 
 ### Pemanggilan alat server tidak memiliki blok hasil
 
@@ -76,11 +77,11 @@ Lihat [Blok thinking tidak dapat dimodifikasi](https://platform.claude.com/docs/
 | ----- | ----- | ----- |
 | Claude menolak bertindak berdasarkan hasil alat, atau meminta pengguna mengonfirmasi instruksi yang berasal darinya | Instruksi Anda sendiri dikirimkan di dalam konten `tool_result` | Claude dilatih untuk memperlakukan instruksi di dalam hasil alat sebagai konten pihak ketiga yang berpotensi tidak tepercaya. Pindahkan instruksi Anda keluar dari hasil alat: kirimkan dalam giliran `user` setelah blok `tool_result`, atau, pada model yang didukung, dalam [pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages). Jaga agar hasil alat hanya berisi data. Lihat [Memitigasi jailbreak dan prompt injection](https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#indirect-prompt-injection). |
 
-## Perbedaan escaping JSON antar versi model
+## Perbedaan escaping JSON antarversi model
 
 | Gejala | Penyebab | Perbaikan |
 | ----- | ----- | ----- |
-| Perbandingan string pada input alat gagal dengan model yang lebih baru | Escaping Unicode dan garis miring berbeda antar versi model | Parse dengan `json.loads()` atau `JSON.parse()`. Jangan pernah melakukan pencocokan string mentah pada input yang diserialisasi. |
+| Perbandingan string pada input alat gagal dengan model yang lebih baru | Escaping Unicode dan garis miring berbeda antarversi model | Parse dengan `json.loads()` atau `JSON.parse()`. Jangan pernah melakukan pencocokan string mentah pada input yang diserialisasi. |
 
 ## Langkah selanjutnya
 

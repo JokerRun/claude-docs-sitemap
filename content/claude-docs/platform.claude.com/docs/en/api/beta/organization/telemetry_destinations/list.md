@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/list
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 9c42b4e1f9efefaedbe0055715e4c6a7cd4d42384d73427a4f0e69ee29f9991e
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: d289a6f7db8e3e5a7de5e7903461cad7404f1156ae24e621985bbc8673f62d26
 ---
 
 ---
@@ -153,6 +153,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/archive
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 7b0724358e42ece5f39ca5a0067fc0a27654369ea83737721bdcd94f45787b78
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 713d7c1be0a1046c1294623997af2b850c9f382679666c9c3a40ccf1f71ed23b
 ---
 
 ---
@@ -139,6 +139,8 @@ Archive a Memory Store
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

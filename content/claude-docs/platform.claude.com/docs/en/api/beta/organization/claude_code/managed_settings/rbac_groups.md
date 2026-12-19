@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/rbac_groups
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 9cf344ad2c046f2dcf3f76de787049d5965e2b78cc4ad82fd69ed620fed378ec
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 03f3782faf4e800c7c13f43f1f722d4e2de527794ffbe0d547cf547a9d6febd7
 ---
 
 ---
@@ -155,6 +155,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -381,6 +383,8 @@ Every request must include the beta header `anthropic-beta: ce-claude-code-manag
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -627,6 +631,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -903,6 +909,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

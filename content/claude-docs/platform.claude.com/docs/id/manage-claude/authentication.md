@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/authentication
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 0b6e6c7f4ec6d43bcdadb2860e7e89d242048cbf4d2c5fcfa4a8a81958fb1b7a
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a026e8e916ecb14b9c4b1801ae960bdb95722a42c1a414520cbca6ca5d981250
 ---
 
 ---
@@ -66,27 +66,16 @@ Di komputer Anda sendiri, Anda dapat masuk dengan CLI `ant` alih-alih membuat ku
 <Steps>
   <Step title="Instal CLI">
     <Tabs noDeepLinks>
+      <Tab title="curl (macOS, Linux, WSL)">
+        ```bash
+        curl -fsSL https://platform.claude.com/install/ant.sh | sh
+        ```
+      </Tab>
+
       <Tab title="Homebrew (macOS)">
         ```bash
         brew install anthropics/tap/ant
         ```
-      </Tab>
-
-      <Tab title="curl (Linux/WSL)">
-        Untuk lingkungan Linux, unduh biner rilis secara langsung.
-
-        ```bash
-        VERSION=2.21.0
-        OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-        case $(uname -m) in
-          x86_64) ARCH=amd64 ;;
-          aarch64) ARCH=arm64 ;;
-        esac
-        curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-          | sudo tar -xz -C /usr/local/bin ant
-        ```
-
-        Anda dapat menemukan semua rilis di [halaman rilis GitHub](https://github.com/anthropics/anthropic-cli/releases).
       </Tab>
 
       <Tab title="go install">
@@ -104,7 +93,7 @@ Di komputer Anda sendiri, Anda dapat masuk dengan CLI `ant` alih-alih membuat ku
       </Tab>
     </Tabs>
 
-    Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan langkah-langkah Linux. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
+    Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan perintah curl. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
   </Step>
 
   <Step title="Masuk">

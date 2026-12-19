@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 085cd9ae9cac30cfc2335d02bedf7eb3a521d419be2ad4caab94f9a55c968dc1
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 569baa9c6c4d44472ee5abfb12f031e44e7d34010cb1acbbd9c293b6e31ca098
 ---
 
 ---
@@ -224,20 +224,21 @@ Pelanggan akhir dapat melihat profil pengguna yang ditautkan di bawah **Linked a
 
 ## Menautkan akun AWS atau proyek Google Cloud
 
-Jika Anda mengirimkan ID profil pengguna ke Claude Models on Google Cloud (Google managed) atau Amazon Bedrock, Anda juga harus menautkan akun cloud Anda. Jika sebuah akun atau proyek tidak ditautkan, Anthropic tidak dapat mengaitkan ID profil pengguna pada permintaan dari akun atau proyek tersebut dengan profil pengguna Anda. [Program yang berlaku untuk sebuah profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal#after-the-end-customer-links-the-profile) tidak berlaku pada permintaan tersebut. Apa yang Anda tautkan bergantung pada platform:
+Jika Anda mengirimkan ID profil pengguna ke Claude Models on Google Cloud (Google managed) atau Amazon Bedrock, Anda juga harus menautkan akun cloud Anda. Jika sebuah akun atau proyek tidak ditautkan, Anthropic tidak dapat mengaitkan ID profil pengguna pada permintaan dari akun atau proyek tersebut dengan profil pengguna Anda. [Program yang berlaku untuk sebuah profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal#after-the-end-customer-links-the-profile) tidak berlaku pada permintaan tersebut.
 
-* **Claude Models on Google Cloud (Google managed):** Tautkan setiap proyek Google Cloud yang mengirimkan permintaan dengan ID profil pengguna ke platform ini. Anda tidak perlu menautkan proyek yang hanya Anda gunakan untuk penggunaan Anda sendiri.
-* **Amazon Bedrock:** Tautkan setiap akun AWS yang mengirimkan permintaan dengan ID profil pengguna ke platform ini. Anda tidak perlu menautkan akun yang hanya Anda gunakan untuk penggunaan Anda sendiri.
+Tautkan setiap akun atau proyek yang mengirimkan permintaan dengan ID profil pengguna. Pisahkan penggunaan Anda sendiri di akun atau proyek terpisah, yang tidak perlu Anda tautkan.
 
 <Warning>
-  Anda tidak dapat membatalkan sendiri penautan akun atau proyek, jadi pilih organisasi dengan cermat sebelum Anda menautkan apa pun ke organisasi tersebut.
+  Anda tidak dapat membatalkan sendiri penautan akun atau proyek. Penautan juga dapat mengakhiri akses yang telah diberikan Anthropic kepadanya, seperti pengecualian retensi data.
 </Warning>
+
+Tautkan hanya ke organisasi yang membuat profil pengguna Anda. Jika akun atau proyek tersebut sudah memiliki aksesnya sendiri, tanyakan kepada tim akun Anthropic Anda sebelum Anda menautkannya. Jika Anda menginginkan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) atau ZDR untuk akun AWS, selalu mulai penautannya dari AWS, dan tanyakan caranya kepada tim akun Anda.
 
 Menautkan akun atau proyek terdiri dari langkah-langkah berikut:
 
 <Steps>
   <Step title="Mulai penautan">
-    Minta admin atau pemilik organisasi tempat Anda membuat profil pengguna untuk membuka **Linked accounts** di Verification Portal milik Anthropic di `portal.anthropic.com`. Di sana, mereka mulai menautkan akun atau proyek tersebut.
+    Minta admin atau pemilik organisasi tempat Anda membuat profil pengguna untuk membuka **Linked accounts** di Verification Portal milik Anthropic di `portal.anthropic.com`. Jika organisasi tersebut menggunakan Claude Platform on AWS, mereka membuka portal dari halaman [Program](https://platform.claude.com/settings/programs) di Claude Console. Kemudian, mereka mulai menautkan akun atau proyek tersebut.
   </Step>
 
   <Step title="Ikuti instruksi portal">
@@ -245,9 +246,7 @@ Menautkan akun atau proyek terdiri dari langkah-langkah berikut:
   </Step>
 
   <Step title="Selesaikan verifikasi">
-    Minta admin atau pemilik organisasi yang sama untuk menyelesaikan verifikasi di portal.
-
-    Portal dapat menanyakan untuk apa akun atau proyek tersebut digunakan, dan Anda mungkin memerlukan [dukungan Anthropic](https://support.claude.com/en/articles/9015913-how-to-get-support) untuk mengubah jawabannya nanti. Pisahkan penggunaan Anda sendiri di akun atau proyek terpisah, dan pilih **Customer use** untuk setiap akun atau proyek yang melayani pelanggan akhir.
+    Minta orang yang memulai penautan untuk kembali ke portal. Portal mungkin menanyakan untuk apa akun atau proyek tersebut digunakan. Mengubah jawabannya nanti mungkin memerlukan [dukungan Anthropic](https://support.claude.com/en/articles/9015913-how-to-get-support). Jika akun atau proyek tersebut melayani pelanggan akhir, mereka memilih **Customer use**.
   </Step>
 
   <Step title="Periksa penautan">

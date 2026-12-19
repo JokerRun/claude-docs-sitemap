@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/model-deprecations
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 542b77c0562e8d2bd44d4fd7f80aac55077f7e3e4f282ef47e354c058a808f48
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: c8233c602fa570c9bcc4a057c06ad1f13b1064963420dc66cd7e14d2b7994ead
 ---
 
 ---
@@ -117,7 +117,7 @@ Pensiun ini mencakup `claude-opus-4-5`, yaitu ID model yang sama tanpa tanggal.
 
 Untuk bermigrasi, lihat [Migrasi dari Claude Opus 4.5 atau sebelumnya](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#migrating-from-claude-opus-45) dalam panduan migrasi Claude Opus 5.5.
 
-Jika Anda menggunakan platform selain Claude API, lihat [Ikhtisar](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview) untuk mengetahui tanggal mana yang berlaku. Untuk mengetahui apa yang perlu diubah, lihat [Bermigrasi ke pengganti](https://platform.claude.com/docs/id/about-claude/model-deprecations#migrating-to-replacements).
+Jika Anda menggunakan platform selain Claude API, lihat [tanggal pensiun mana yang berlaku](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview).
 
 ### 2026-09-30: Model Claude Sonnet 4.5
 
@@ -135,7 +135,7 @@ Pensiun ini mencakup `claude-sonnet-4-5`, yaitu ID model yang sama tanpa tanggal
 
 Untuk bermigrasi, lihat [Migrasi dari Claude Sonnet 4.5 atau sebelumnya](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#migrating-from-sonnet-45) dalam panduan migrasi Claude Sonnet 5.5.
 
-Jika Anda menggunakan platform selain Claude API, lihat [Ikhtisar](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview) untuk mengetahui tanggal mana yang berlaku.
+Jika Anda menggunakan platform selain Claude API, lihat [tanggal pensiun mana yang berlaku](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview).
 
 ### 2026-06-05: Model Claude Opus 4.1
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/fine-grained-tool-streaming
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 8b504c2f3e031e5f3494d06963b1d3f328b3694b80b0633e692dce419f463b12
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 0118f9bd5fec085924a73150abfc03dca1611ac230869bcab67141c16eb752b8
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -1093,7 +1093,7 @@ Streaming alat fine-grained tersedia di semua model dan layak untuk retensi data
 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
-| Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
+| Status | Layak (pembatasan berlaku untuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
 
 Endpoint yang berlaku:
 

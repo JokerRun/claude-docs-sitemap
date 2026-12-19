@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 43e3b28d60614019ff64e96d6f33d1ea124a44890fc3ffc920cc092cec37750e
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 806463afc9baa2c785310a00e32cca2f05d885efcbe2a5e6237d83086ae59d32
 ---
 
 ---
@@ -124,9 +124,9 @@ Menerima ketentuan mengubah lebih dari sekadar workspace yang Anda rencanakan un
 
 <AccordionGroup>
   <Accordion title="Anda tidak dapat menonaktifkan Access Transparency setelah aktif">
-    [Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) mencatat akses personel Anthropic ke [data yang dicakupnya](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-covers). Kapan fitur ini menjadi aktif, dan untuk workspace mana, bergantung pada tempat Anda menggunakan Claude:
+    [Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) mencatat akses personel Anthropic ke [data yang dicakup oleh Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-covers). Kapan fitur ini menjadi aktif bergantung pada tempat Anda menggunakan Claude:
 
-    * **Claude Platform atau Claude Models on Google Cloud (Anthropic managed):** Fitur ini menjadi aktif untuk seluruh organisasi Anda saat pertama kali Anda mulai menghubungkan bucket, melampirkan kunci yang dikelola pelanggan, atau menonaktifkan Anthropic Human Review.
+    * **Claude Platform atau Claude Models on Google Cloud (Anthropic managed):** Fitur ini menjadi aktif satu per satu untuk setiap workspace, saat Anda mengaktifkan EFS, melampirkan kunci yang dikelola pelanggan, atau menonaktifkan Anthropic Human Review untuk workspace tersebut.
     * **Claude Platform on AWS:** Fitur ini menjadi aktif satu per satu untuk setiap workspace, saat Anda mengaktifkan EFS untuk workspace tersebut atau melampirkan kunci yang dikelola pelanggan ke workspace tersebut.
     * **Salah satu dari platform ini, jika Anda menawarkan EFS kepada pelanggan Anda:** [Aturan Access Transparency yang berbeda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on) hanya berlaku di organisasi yang membawa lalu lintas pelanggan Anda, dan hanya setelah Anthropic menyiapkan organisasi tersebut.
 

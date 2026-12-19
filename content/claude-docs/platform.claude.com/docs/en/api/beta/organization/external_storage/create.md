@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/create
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: d36f8d8f26c337ba30ab4b36b33dbf4ba7707b25f1db00a0bf77c7075c94a324
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 2309c22f74d2bfa0199cd4691d4c2c2ca41d3126d2719875dcc41b4caa1d4b9d
 ---
 
 ---
@@ -134,6 +134,8 @@ as `pending_configuration` and verified when activated.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

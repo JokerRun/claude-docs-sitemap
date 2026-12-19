@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 089b72d3b6e4138f1b0e74ed464c118031a9022aeec7de61b00557008742fe24
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 0640b844806523201a131a26c42d60b8fbc345978dfd22721a62be348a8e4924
 ---
 
 ---
@@ -43,11 +43,15 @@ Untuk menyiapkan [Enterprise Frontier Safeguards](https://platform.claude.com/do
   </Accordion>
 
   <Accordion title="Apakah saya harus mengaktifkan EFS untuk seluruh organisasi saya?">
-    Tidak. Di Claude Platform, Anda [mengaktifkan EFS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace) per workspace. Workspace Anda yang lain, termasuk yang menggunakan **Legacy ZDR**, tidak berubah. Access Transparency merupakan pengecualian. Fitur ini dapat menjadi aktif untuk seluruh organisasi Anda, dan Anda tidak dapat menonaktifkannya. Lihat [Periksa Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency).
+    Tidak. Di Claude Platform, Anda [mengaktifkan EFS](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#turn-on-efs-for-a-workspace) per workspace. Workspace Anda yang lain, termasuk yang menggunakan **Legacy ZDR**, tidak berubah.
 
     Jika Anda menggunakan Legacy ZDR di Claude Models on Google Cloud (Anthropic managed) atau Claude Platform on AWS, buat workspace baru. Pilih **Enterprise Frontier Safeguards** saat Anda membuatnya.
+  </Accordion>
 
-    Permintaan dari workspace yang menggunakan **Legacy ZDR** ke model yang [memerlukan retensi data 30 hari](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) akan gagal dengan error 400, kecuali Anthropic telah mengizinkan organisasi Anda untuk menggunakannya di bawah Legacy ZDR. Kirim permintaan tersebut dari workspace yang menggunakan EFS atau penyimpanan yang dikelola Anthropic sebagai gantinya.
+  <Accordion title="Dapatkah workspace yang menggunakan Legacy ZDR memakai model yang memerlukan retensi data?">
+    Hanya jika Anthropic telah mengizinkan organisasi Anda untuk menggunakan model tersebut di bawah Legacy ZDR. Lihat [Persyaratan retensi data khusus model](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
+
+    Tanpa izin tersebut, permintaan ke model tersebut akan gagal. Kirim permintaan tersebut dari workspace yang menggunakan EFS sebagai gantinya. Anda juga dapat menggunakan workspace dengan [penyimpanan yang dikelola Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary), tempat Anthropic menyimpan salinan terenkripsi dari prompt dan respons Anda.
   </Accordion>
 
   <Accordion title="Data apa saja yang dicakup oleh EFS?">

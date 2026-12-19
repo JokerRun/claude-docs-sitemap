@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/task-budgets
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 7159704d34f29d5d3d7f78eb74132cfc3fb73aa3ad5f1017651d9ee12d8d4076
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: ac20eb83eaea43fcbd94a050b8a76bf6de054a4700f2f646b3c36cacf7066d58
 ---
 
 ---
@@ -224,7 +224,7 @@ Tambahkan `task_budget` ke `output_config` dan sertakan header beta:
       betas: ['task-budgets-2026-03-13'],
   );
 
-  // Event message_delta terakhir membawa total penggunaan token kumulatif untuk permintaan tersebut.
+  // Event message_delta terakhir membawa penggunaan token kumulatif untuk permintaan tersebut.
   $usage = null;
   foreach ($stream as $event) {
       if ($event instanceof BetaRawMessageDeltaEvent) {
@@ -518,7 +518,7 @@ Jika kode Anda sendiri memadatkan atau menulis ulang riwayat pesan di antara per
   ```
 
   ```rust Rust
-  // Token yang terpakai sebelum pemadatan, dilacak di sisi klien
+  // Token yang digunakan sebelum compaction (pemadatan), dilacak di sisi klien
   let tokens_spent_so_far = 45_000;
 
   let task_budget = BetaTokenTaskBudget::new(128_000).remaining(128_000 - tokens_spent_so_far);
@@ -534,7 +534,7 @@ Untuk loop yang mengirim ulang seluruh riwayat yang tidak dipadatkan pada setiap
 
 ## Mengubah anggaran di tengah percakapan
 
-`task_budget` adalah pengaturan tingkat permintaan. Untuk mengubah anggaran di tengah tugas, misalnya untuk memperpanjangnya ketika pengguna memperluas permintaan, tetapkan `task_budget` baru di `output_config` pada permintaan berikutnya. Perhatikan konsekuensi caching-nya: nilai anggaran ikut serta dalam prompt yang dirender, sehingga nilai yang berubah tidak cocok dengan entri cache yang dibuat dengan nilai lama (lihat [Dukungan fitur](https://platform.claude.com/docs/id/build-with-claude/task-budgets#feature-support)).
+Anda dapat mengubah anggaran di tengah tugas, misalnya ketika pengguna meminta lebih banyak pekerjaan. Pada permintaan berikutnya, tetapkan `task_budget` (java, php: `taskBudget`; csharp, go: `TaskBudget`) baru di `output_config` (java, php: `outputConfig`; csharp, go: `OutputConfig`) tingkat atas. Anggaran merupakan bagian dari prompt yang dirender, sehingga nilai yang berubah tidak cocok dengan entri cache yang dibuat dengan nilai lama (lihat [Caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching)).
 
 ## Anggaran tugas bersifat saran, bukan ditegakkan
 
@@ -706,9 +706,9 @@ Jalankan sampel tugas yang representatif **tanpa** menetapkan `task_budget` dan 
   ```
 </CodeGroup>
 
-Jalankan ini pada sekumpulan tugas yang representatif dan catat distribusinya. Mulailah dengan p99 dari pengeluaran token per tugas Anda untuk memahami bagaimana pemberian anggaran tugas kepada model dapat mengubah perilaku model, lalu uji naik atau turun sesuai kebutuhan.
+Mulailah dengan anggaran pada persentil ke-99 dari pengeluaran token per tugas Anda. Periksa bagaimana perilaku Claude berubah, lalu sesuaikan anggaran naik atau turun.
 
-Nilai minimum `task_budget.total` yang diterima adalah **20.000 token** pada setiap model yang mendukung anggaran tugas (lihat [Dukungan fitur](https://platform.claude.com/docs/id/build-with-claude/task-budgets#feature-support)). Nilai yang lebih kecil akan menghasilkan error 400.
+Nilai minimum `task_budget.total` (java, php: `taskBudget.total`; csharp, go: `TaskBudget.Total`) yang diterima adalah **20.000 token** pada setiap [model yang didukung](https://platform.claude.com/docs/id/build-with-claude/task-budgets#feature-availability). Nilai yang lebih kecil akan menghasilkan error 400.
 
 ## Interaksi dengan parameter lain
 
@@ -719,26 +719,9 @@ Nilai minimum `task_budget.total` yang diterima adalah **20.000 token** pada set
 
 ## Dukungan fitur
 
-| Model | Dukungan |
-| ----- | ----- |
-| Claude Fable 5.2 | Beta (tetapkan header `task-budgets-2026-03-13`) |
-| Claude Mythos 5.2 | Beta (tetapkan header `task-budgets-2026-03-13`) |
-| Claude Fable 5.1 | Beta (tetapkan header `task-budgets-2026-03-13`) |
-| Claude Mythos 5.1 | Beta (tetapkan header `task-budgets-2026-03-13`) |
-| Claude Opus 5.5 | Beta (tetapkan header `task-budgets-2026-03-13`) |
-| Claude Opus 5 | Beta (tetapkan header `task-budgets-2026-03-13`) |
-| Claude Fable 5 | Beta (tetapkan header `task-budgets-2026-03-13`) |
-| Claude Mythos 5 | Beta (tetapkan header `task-budgets-2026-03-13`) |
-| Claude Sonnet 5.5 | Beta (tetapkan header `task-budgets-2026-03-13`) |
-| Claude Sonnet 5 | Tidak didukung |
-| Claude Haiku 5.5 | Beta (tetapkan header `task-budgets-2026-03-13`) |
-| Claude Opus 4.8 | Beta (tetapkan header `task-budgets-2026-03-13`) |
-| Claude Opus 4.7 | Beta (tetapkan header `task-budgets-2026-03-13`) |
-| Claude Opus 4.6 | Tidak didukung |
-| Claude Sonnet 4.6 | Tidak didukung |
-| Claude Haiku 4.5 | Tidak didukung |
+Gunakan anggaran tugas melalui Messages API dengan [model yang didukung](https://platform.claude.com/docs/id/build-with-claude/task-budgets#feature-availability) dan [header beta](https://platform.claude.com/docs/id/api/beta-headers) `task-budgets-2026-03-13`.
 
-Anggaran tugas tidak didukung di [Claude Code](https://code.claude.com/docs/id/overview) atau permukaan Cowork. Gunakan anggaran tugas secara langsung melalui Messages API pada [model yang didukung](https://platform.claude.com/docs/id/build-with-claude/task-budgets#feature-support).
+Anggaran tugas tidak tersedia di [Claude Code](https://code.claude.com/docs/id/overview), [Cowork](https://claude.com/docs/cowork/overview), atau [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview). Untuk membatasi pengeluaran di Managed Agents, gunakan [anggaran sesi](https://platform.claude.com/docs/id/managed-agents/budgets).
 
 ## Langkah selanjutnya
 

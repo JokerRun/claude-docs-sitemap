@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 0012de0ee2ee49eb057d90a1bdec23f1d10e444e3ffd7cb94d65d3c717c05d38
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: c9ffe7a5ede030c99d84bbf3ea175e7c4c1687f8157a55cc2a1ad2c43f8f2503
 ---
 
 ---
@@ -633,16 +633,18 @@ Contoh disertakan dalam prompt bersama skema alat Anda, menunjukkan kepada Claud
 
 ### Memaksa penggunaan alat
 
-Dalam beberapa kasus, Anda mungkin ingin Claude menggunakan alat tertentu untuk menjawab pertanyaan pengguna, meskipun Claude sebenarnya akan menjawab langsung tanpa memanggil alat. Anda dapat melakukan ini dengan menentukan alat di bidang `tool_choice` pada permintaan.
+Penggunaan alat paksa membuat Claude memanggil alat bahkan ketika ia dapat menjawab langsung. Untuk memaksa panggilan, tetapkan tipe `tool_choice` (java, php: `toolChoice`; csharp, go: `ToolChoice`) ke `tool` (alat yang Anda sebutkan namanya) atau `any` (alat yang dipilih Claude).
 
-Tidak semua model dan pengaturan mendukung penggunaan alat yang dipaksakan. Jika tidak didukung, `tool_choice: {"type": "any"}` dan `tool_choice: {"type": "tool", "name": "..."}` akan gagal, sedangkan `tool_choice: {"type": "auto"}` (default) dan `tool_choice: {"type": "none"}` tetap berfungsi:
+Gunakan [alternatif untuk penggunaan alat paksa](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#alternatives-to-forced-tool-use) pada model-model berikut, yang [mengembalikan error 400](https://platform.claude.com/docs/id/api/errors#forced-tool-use-not-supported) untuk kedua tipe tersebut terlepas dari pengaturan thinking:
 
-| Model atau pengaturan | Batasan | Alternatif yang dapat digunakan |
-| ----- | ----- | ----- |
-| [Pemikiran diperpanjang](https://platform.claude.com/docs/id/build-with-claude/extended-thinking) manual (`thinking: {type: "enabled"}`) | `any` dan `tool` tidak didukung dan menghasilkan error | `auto` atau `none`. [Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking) sendiri tidak memblokir penggunaan alat paksa (model dengan thinking aktif secara default, seperti Claude Opus 5 dan Claude Haiku 5.5, menerimanya, tetapi panggilan yang dipaksakan melewati thinking: respons dimulai dengan panggilan alat dan tidak memiliki blok `thinking`); model di baris berikutnya menolak penggunaan alat paksa terlepas dari pengaturan thinking |
-| Claude Fable 5.2, [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, dan [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview) | `any` dan `tool` mengembalikan error 400. Lihat [Penggunaan alat paksa tidak didukung](https://platform.claude.com/docs/id/api/errors#forced-tool-use-not-supported) | `auto` dengan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) untuk menjamin input alat yang valid sesuai skema, atau [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) ketika Anda membutuhkan respons dalam bentuk JSON yang tetap. Prompting tetap memengaruhi alat mana yang dipilih oleh `auto`. `none` juga didukung |
+* Claude Fable 5.2 dan Claude Fable 5.1
+* [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview) dan [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview)
+* Claude Opus 5.5
+* Claude Sonnet 5.5
 
-Pada model yang mendukungnya, baris yang disorot adalah satu-satunya perbedaan dari permintaan penggunaan alat standar:
+Model lain menerima penggunaan alat paksa. Fitur ini berfungsi dengan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking) tetapi mengembalikan error dengan [pemikiran diperpanjang](https://platform.claude.com/docs/id/build-with-claude/extended-thinking) manual (`thinking: {type: "enabled"}`).
+
+Permintaan berikut memaksa panggilan ke `get_weather` pada Claude Opus 5:
 
 <CodeGroup>
   ```bash cURL
@@ -946,16 +948,18 @@ Pada model yang mendukungnya, baris yang disorot adalah satu-satunya perbedaan d
   ```
 </CodeGroup>
 
-Saat bekerja dengan parameter `tool_choice`, ada empat opsi yang mungkin:
+Respons yang dipaksakan dimulai dengan blok `tool_use`. Claude tidak menulis penjelasan terlebih dahulu, meskipun Anda memintanya. Pengujian Anthropic menunjukkan bahwa hal ini tidak mengurangi kinerja. Claude juga melewati thinking, sehingga respons tidak memiliki blok `thinking`.
 
-* `auto` memungkinkan Claude menentukan apakah akan memanggil alat yang disediakan. Ini adalah nilai default ketika `tools` disediakan.
-* `any` memberi tahu Claude bahwa ia harus menggunakan salah satu alat yang disediakan, tetapi tidak memaksa alat tertentu.
-* `tool` memaksa Claude untuk selalu menggunakan alat tertentu.
-* `none` mencegah Claude menggunakan alat apa pun. Ini adalah nilai default ketika tidak ada `tools` yang disediakan.
+Untuk menjamin adanya panggilan alat sekaligus input yang sesuai dengan skema Anda, gabungkan `any` dengan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) (`strict: true` pada definisi alat Anda).
 
-<Note>
-  Saat menggunakan [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#what-invalidates-the-cache), perubahan pada parameter `tool_choice` akan membatalkan blok pesan yang di-cache. Definisi alat dan prompt sistem tetap di-cache, tetapi konten pesan harus diproses ulang.
-</Note>
+#### Opsi pilihan alat
+
+Parameter `tool_choice` (java, php: `toolChoice`; csharp, go: `ToolChoice`) memiliki empat opsi:
+
+* **`auto`:** Claude menentukan apakah akan memanggil alat. Ini adalah default ketika Anda menyediakan alat.
+* **`any`:** Claude harus memanggil salah satu alat, dan ia memilih alat mana.
+* **`tool`:** Claude harus memanggil alat yang Anda sebutkan namanya.
+* **`none`:** Claude tidak dapat memanggil alat. Ini adalah default ketika Anda tidak menyediakan alat.
 
 Diagram ini menunjukkan cara kerja opsi `auto`, `any`, dan `tool`:
 
@@ -986,17 +990,15 @@ Diagram ini menunjukkan cara kerja opsi `auto`, `any`, dan `tool`:
         * menjawab tanpa memanggil alat
 </Frame>
 
-Ketika `tool_choice` adalah `any` atau `tool`, API membuat respons Claude dimulai dengan panggilan alat. Akibatnya, Claude tidak mengeluarkan respons atau penjelasan bahasa alami sebelum blok konten `tool_use`, meskipun Anda memintanya.
+Dengan [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#what-invalidates-the-cache), mengubah `tool_choice` (java, php: `toolChoice`; csharp, go: `ToolChoice`) di antara permintaan akan membatalkan pesan yang di-cache. Definisi alat dan prompt sistem tetap di-cache.
 
-Pengujian menunjukkan bahwa hal ini seharusnya tidak mengurangi kinerja. Jika Anda ingin model memberikan konteks atau penjelasan bahasa alami sambil tetap meminta model menggunakan alat tertentu, Anda dapat menggunakan `{"type": "auto"}` untuk `tool_choice` (default) dan menambahkan instruksi eksplisit dalam pesan `user`. Misalnya: `What's the weather like in London? Use the get_weather tool in your response.`
+### Alternatif untuk penggunaan alat paksa
 
-Memaksa alat juga melewati thinking pada setiap model yang menerima penggunaan alat paksa: respons dimulai dengan blok `tool_use` dan tidak memiliki blok `thinking`. Agar model dapat berpikir sebelum memanggil alat, gunakan `auto` dengan instruksi prompt dengan cara yang sama.
+Biarkan `tool_choice` (java, php: `toolChoice`; csharp, go: `ToolChoice`) disetel ke `auto`, yang berfungsi pada setiap model dan memungkinkan Claude berpikir atau memberi penjelasan sebelum memanggil alat. Kemudian, gunakan pendekatan yang sesuai dengan tujuan Anda:
 
-<Tip>
-  **Panggilan alat terjamin dengan alat ketat**
-
-  Pada model yang mendukung penggunaan alat paksa, gabungkan `tool_choice: {"type": "any"}` dengan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) untuk menjamin bahwa salah satu alat Anda dipanggil dan bahwa input alat secara ketat mengikuti skema Anda. Tetapkan `strict: true` pada definisi alat Anda untuk mengaktifkan validasi skema.
-</Tip>
+* **Panggilan ke alat tertentu:** Minta alat tersebut dalam pesan `user`, seperti `What's the weather like in London? Use the get_weather tool in your response.` Claude mungkin tetap menjawab tanpa memanggilnya, jadi periksa respons untuk blok `tool_use`.
+* **Input alat yang sesuai dengan skema Anda:** Gunakan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use).
+* **Respons dalam bentuk JSON yang tetap:** Gunakan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs).
 
 ### Respons model dengan alat
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/agent-setup
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 635f7c0877c618c4106c0594c182da8fe70f28f03118ae6714a485ce69f5accd
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: d3042e82f40ccc13973384e132289e7721d7698bcd9e094f030d8c86fa3629bc
 ---
 
 ---
@@ -207,7 +207,7 @@ The examples use curl, the `ant` CLI, or the SDK. If you haven’t set one up, [
   ```
 </CodeGroup>
 
-The response echoes your configuration and adds `id`, `type`, `version`, `created_at`, `updated_at`, and `archived_at` fields, and fills in `model` fields you omit, such as `effort`, with their defaults. The `version` starts at 1 and increments each time an update changes the agent.
+The response echoes your configuration and fills in defaults for the `model` fields you omit, such as `effort`. It also adds the agent’s `id`, `type`, `version`, and timestamps. The `version` starts at 1 and increments each time an update changes the agent.
 
 ```json
 {
@@ -242,13 +242,11 @@ The response echoes your configuration and adds `id`, `type`, `version`, `create
 
 The `default_config` on the toolset shows its default [permission policy](https://platform.claude.com/docs/en/managed-agents/permission-policies), `always_allow`, which applies unless you configure one.
 
-<Tip>
-  To use [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode), pass `model` (csharp, go: `Model`) as an object, such as `{"id": "claude-opus-5-5", "speed": "fast"}`. See [Availability of fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) for the models that support it on Claude Managed Agents.
-</Tip>
+### Set effort and speed
 
-<Tip>
-  To set the model’s effort level, pass `model` (csharp, go: `Model`) as an object, for example: `{"id": "claude-opus-5-5", "effort": "high"}`. The `effort` (csharp, go: `Effort`) field accepts a level string (`low`, `medium`, `high`, `xhigh`, or `max`) or an object such as `{"type": "high"}`. See [Effort levels](https://platform.claude.com/docs/en/build-with-claude/effort#effort-levels) for what each level does.
-</Tip>
+To set the [effort level](https://platform.claude.com/docs/en/build-with-claude/effort#effort-levels), pass `model` (csharp, go: `Model`) as an object, such as `{"id": "claude-opus-5-5", "effort": "high"}`. The `effort` (csharp, go: `Effort`) field accepts a level string (`low`, `medium`, `high`, `xhigh`, or `max`) or an object such as `{"type": "high"}`.
+
+To use [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode), choose a [model that supports it](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) on Claude Managed Agents. Then, set `speed` (csharp, go: `Speed`) in the model object, as in `{"id": "claude-opus-5-5", "speed": "fast"}`.
 
 ### Pin the inference geo
 

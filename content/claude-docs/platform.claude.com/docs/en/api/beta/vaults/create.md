@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/create
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: c7d939ace938eaa9bde771e7691c19877bb651c7af2e4c53122c9fcbff64d63c
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: d1bbfbded730320443020b856fcc0e60f4ba515cf292e27c7ef8d3b3343e7838
 ---
 
 ---
@@ -133,6 +133,8 @@ Create a Vault
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

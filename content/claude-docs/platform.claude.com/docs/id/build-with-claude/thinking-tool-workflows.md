@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/thinking-tool-workflows
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 51b83e293a01ab06bba2bcb629a62f3a7cea1bf2b1dc2a94ee141f03fceedc75
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 21cb7f7a1620c9e4cbd5d099dcad6651d941ea083e19ab2c01f4e3cb29a05a38
 ---
 
 ---
@@ -15,26 +15,17 @@ description: Telusuri perjalanan bolak-balik penggunaan alat dua giliran yang le
   Untuk mempelajari bagaimana “zero data retention” (retensi data nol), atau ZDR, berlaku untuk fitur ini, lihat [API dan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention).
 </Note>
 
-Halaman ini menelusuri perjalanan bolak-balik “tool use” (penggunaan alat) dua giliran yang lengkap dengan thinking diaktifkan. Claude berpikir, meminta pemanggilan alat, menerima hasilnya, dan menyelesaikan jawabannya. Di setiap langkah, kode Anda menangani blok thinking dengan benar. Aturan lengkapnya ada di halaman Pemikiran, di [Thinking dengan penggunaan alat](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-with-tool-use) dan [Mempertahankan blok thinking](https://platform.claude.com/docs/id/build-with-claude/thinking#preserving-thinking-blocks).
+Halaman ini menelusuri perjalanan bolak-balik “tool use” (penggunaan alat) dua giliran yang lengkap dengan thinking diaktifkan. Claude berpikir, meminta pemanggilan alat, menerima hasilnya, dan menyelesaikan jawabannya. Di setiap langkah, kode Anda menangani blok thinking dengan benar. Aturan lengkapnya ada di halaman Pemikiran, di [Pemikiran dengan penggunaan alat](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-with-tool-use) dan [Mempertahankan blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#preserving-thinking-blocks).
 
 ## Aturan yang diterapkan dalam panduan ini
 
 Setiap aturan tertaut ke pernyataan lengkapnya:
 
-* [Batasi pilihan alat ke `auto` atau `none` dalam mode manual](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-with-tool-use): dengan “extended thinking” (pemikiran diperpanjang) manual (`thinking: {type: "enabled"}`), opsi `tool_choice` yang memaksa penggunaan alat akan mengembalikan error.
-
-* [Periksa penggunaan alat yang dipaksakan pada model Anda dalam mode adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-with-tool-use): dengan pemikiran adaptif, hasilnya bergantung pada model:
-
-  * **Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, dan Claude Mythos 5.1:** Penggunaan alat yang dipaksakan mengembalikan error 400.
-  * **Model lainnya:** Penggunaan alat yang dipaksakan diterima, dan thinking akan dilewati. Respons dimulai dengan pemanggilan alat.
-
+* [Kirim kembali blok thinking secara lengkap dan tanpa modifikasi](https://platform.claude.com/docs/id/build-with-claude/thinking#preserving-thinking-blocks): saat Anda mengembalikan hasil alat, gemakan pesan asisten persis seperti yang diterima. Tidak menyertakan blok thinking-nya akan menghilangkan penalaran di dalamnya, bahkan tanpa error.
 * [Pertahankan satu konfigurasi thinking per giliran asisten](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-with-tool-use): loop penggunaan alat adalah satu giliran asisten, jadi ubah konfigurasi hanya di antara giliran.
+* [Batasi pilihan alat ke `auto` atau `none`](https://platform.claude.com/docs/id/build-with-claude/thinking#response-prefill-and-forced-tool-use): memaksakan pemanggilan alat akan mengembalikan error dengan [“extended thinking” (pemikiran diperpanjang)](https://platform.claude.com/docs/id/build-with-claude/extended-thinking) manual (`thinking: {type: "enabled"}`). Saat [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking) aktif, [beberapa model mengembalikan error 400](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use), dan sisanya melewati thinking serta memulai dengan pemanggilan alat.
 
-* [Kirim kembali blok thinking secara lengkap dan tanpa modifikasi](https://platform.claude.com/docs/id/build-with-claude/thinking#preserving-thinking-blocks): saat Anda mengembalikan hasil alat, blok thinking dari pesan asisten harus ikut dikembalikan bersamanya.
-
-* [Gemakan pesan asisten persis seperti yang diterima](https://platform.claude.com/docs/id/build-with-claude/thinking#preserving-thinking-blocks): tidak menyertakan blok thinking akan menghilangkan penalaran di dalamnya, bahkan tanpa error.
-
-Contoh-contoh ini menggunakan pemikiran adaptif. Pada Claude Opus 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, dan model Claude 4 sebelumnya, ganti dengan `thinking: {type: "enabled", budget_tokens: N}`. Gemakan giliran asisten dengan cara yang sama.
+Contoh-contoh ini menggunakan pemikiran adaptif. Pada Claude Opus 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, dan Claude Opus 4.1, ganti dengan `thinking: {type: "enabled", budget_tokens: N}`. Gemakan giliran asisten dengan cara yang sama.
 
 ## Menelusuri perjalanan bolak-balik penggunaan alat dua giliran
 
@@ -42,7 +33,7 @@ Contoh ini mendefinisikan alat `get_weather`, membiarkan Claude berpikir dan mem
 
 <Steps>
   <Step title="Buat permintaan pertama dengan alat yang tersedia">
-    Kirim permintaan dengan pemikiran adaptif diaktifkan dan alat didefinisikan. Selain parameter `thinking`, ini adalah permintaan [penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview) standar:
+    Kirim permintaan yang mendefinisikan alat dan menetapkan `thinking: {"type": "adaptive"}`. Selain pengaturan tersebut, ini adalah permintaan [penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview) standar:
 
     <CodeGroup>
       ```bash cURL
@@ -308,7 +299,7 @@ Contoh ini mendefinisikan alat `get_weather`, membiarkan Claude berpikir dan mem
           let weather_tool = Tool::for_type::<GetWeather>("get_weather")
               .description("Get current weather for a location");
 
-          // Permintaan pertama: Claude merespons dengan pemikiran dan permintaan alat
+          // Permintaan pertama: Claude merespons dengan thinking dan permintaan alat
           let question = MessageParam::user("What's the weather in Paris?");
           let params = MessageCreateParams::builder()
               .model(Model::ClaudeOpus5_5)
@@ -326,11 +317,7 @@ Contoh ini mendefinisikan alat `get_weather`, membiarkan Claude berpikir dan mem
   </Step>
 
   <Step title="Tangkap array content untuk digemakan kembali">
-    Anda akan melihat blok `thinking` dan `tool_use` dalam konten respons pada eksekusi yang menyertakan pemikiran (pada permintaan yang lebih sederhana, mode adaptif mungkin melewati blok pemikiran). Catatan yang ditulis Claude sebelum panggilan alat dikembalikan sebagai blok `text` atau, pada model yang menulis [pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates), sebagai blok `thinking` lainnya. Jaga agar array konten ini tetap utuh: langkah berikutnya mengirimkannya kembali apa adanya.
-
-    <Note>
-      Untuk melihat teks thinking seperti output ini, tambahkan `display: "summarized"` ke permintaan. Pada model di mana display secara default dihilangkan, termasuk Claude Opus 5.5, tanpa pengaturan tersebut field `thinking` akan dikembalikan sebagai string kosong dengan hanya `signature` yang terisi. Bagaimanapun juga, gemakan kembali array content tanpa perubahan; lihat [Mengontrol tampilan thinking](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display).
-    </Note>
+    Jaga agar array konten respons tetap utuh, karena langkah berikutnya mengirimkannya kembali apa adanya. Saat Claude berpikir, array tersebut berisi blok `thinking` lalu blok `tool_use`:
 
     ```json Output
     {
@@ -351,6 +338,12 @@ Contoh ini mendefinisikan alat `get_weather`, membiarkan Claude berpikir dan mem
       ]
     }
     ```
+
+    Respons Anda dapat berbeda dalam hal-hal berikut. Dalam setiap kasus, gemakan kembali array tersebut tanpa perubahan.
+
+    * **Tanpa blok thinking:** Claude dapat melewati thinking pada permintaan sesederhana ini.
+    * **Tanpa teks thinking:** Pada [model yang menghilangkan teks secara default](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display), blok tersebut memiliki `signature` (csharp, go: `Signature`) dan field `thinking` (csharp, go: `Thinking`) yang kosong. Untuk melihat teksnya, atur `display` (ruby: `display_`; csharp, go: `Display`) ke `"summarized"` dalam konfigurasi thinking Anda.
+    * **Catatan sebelum pemanggilan alat:** Catatan tersebut dikembalikan sebagai blok `text` atau, pada model yang menulis [pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates), sebagai blok `thinking` tersendiri.
   </Step>
 
   <Step title="Kembalikan hasil alat, dengan menggemakan giliran asisten kata demi kata">

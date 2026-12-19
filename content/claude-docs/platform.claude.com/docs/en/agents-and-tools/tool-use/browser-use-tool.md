@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 70de782503bdb475fe8891b91f37544d1d0a3480dbb1e0762941633532fd995a
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 1274bb04169cee1d3b475ee88a1279dcffa8f41c3b70e74c6cf1a79ec17cb8e8
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Client-side tool. Anthropic does not run browser actions or retain page content beyond standard API handling.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Client-side tool. Anthropic does not run browser actions or retain page content beyond standard API handling.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -1364,9 +1364,9 @@ A disabled member disappears from the definition Claude receives; that doesn’t
 
 ### Combine with other tools
 
-Declare the browser use tool alongside your own tools and other Anthropic-provided tools in the same `tools` array. A custom tool may share a member’s name (your own `navigate`, for example), because `toolset_name` distinguishes Claude’s calls, but no other entry may be named `browser`, and a request may contain only one browser toolset entry.
+Declare the browser use tool alongside your own tools and other Anthropic-provided tools in the same `tools` array. That includes any version of the [computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) that your model accepts. The two work independently: browser coordinates are viewport pixels, and computer coordinates are desktop screenshot pixels.
 
-You can also declare it alongside the [computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool), either the toolset or an earlier computer use tool version. The two work independently, each in its own coordinate frame (viewport pixels here, desktop screenshot pixels there), and Claude’s calls to members that share a name, such as `screenshot` or `key`, are told apart by `toolset_name`.
+A custom tool or a computer toolset member can share a browser member’s name, such as `screenshot`, because `toolset_name` distinguishes Claude’s calls. A request can contain only one browser toolset entry, and no other entry can be named `browser`.
 
 ## Enable optional members
 
@@ -1745,7 +1745,7 @@ Browser use tool is available on select models and eligible for zero data retent
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Not eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Not eligible |
 | Details | Client-side tool. Anthropic does not run browser actions or retain page content beyond standard API handling. [Learn more](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool#data-retention) | Not covered under HIPAA readiness; requests that include the browser use tool are not blocked. |
 
 Applicable endpoints:

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: ef061d339bac516e3f50ea788e8a2d0880df2916f9ef223fa80edfa2591e602e
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: e5bac022714b57e2b1e1873684cebc8d069ab6c0bb840b9fb26888e4324bebb7
 ---
 
 ---
@@ -224,10 +224,9 @@ Beberapa aktivitas dimiliki oleh akun anggota alih-alih oleh satu organisasi, se
 * Penghapusan akun: `account_deleted`
 * Perangkat tepercaya: `trusted_device_enrolled`, `trusted_device_credential_rotated`, `trusted_device_revoked`
 * “Step-up verification” (verifikasi step-up): `step_up_authentication_succeeded`, `step_up_authentication_failed`, `step_up_credential_enrolled`
-* Persetujuan: `user_consent_recorded`, `user_consent_revoked`
 * Perubahan pada pengaturan pribadi: `claude_user_settings_updated`
 
-Beberapa aktivitas `user_consent_recorded` dan `claude_user_settings_updated` memiliki `organization_id`. Aktivitas tersebut dimiliki oleh organisasi itu, dan bagian ini tidak berlaku untuk aktivitas tersebut. Aktivitas masuk SSO (`sso_login_*`) tidak termasuk dalam daftar ini.
+Beberapa aktivitas `claude_user_settings_updated` memiliki `organization_id`. Aktivitas tersebut dimiliki oleh organisasi itu, dan bagian ini tidak berlaku untuk aktivitas tersebut. Aktivitas masuk SSO (`sso_login_*`) tidak termasuk dalam daftar ini.
 
 Hingga sekitar pukul 17:00 UTC pada 13 November 2026, feed juga dapat mencatat aktivitas ini untuk anggota pada domain lain. Aktivitas tersebut tetap berada di feed.
 
@@ -235,11 +234,17 @@ Hanya [kunci untuk organisasi induk](https://platform.claude.com/docs/id/manage-
 
 Untuk mencatat aktivitas ini bagi anggota pada domain lain, verifikasi domain tersebut.
 
+Feed mengembalikan placeholder untuk beberapa detail aktivitas ini jika aktivitas tersebut dicatat untuk anggota pada domain yang belum Anda verifikasi. `ip_address` bernilai `0.0.0.0` dan `user_agent` bernilai `UNKNOWN`. Dalam `claude_user_settings_updated`, setiap `previous_value` dan `current_value` bernilai `null`. Memverifikasi domain tersebut memulihkan sebagian besar detail ini.
+
 <Warning>
   Jika organisasi induk Anda mewajibkan SSO, domain yang baru diverifikasi juga mewajibkannya, untuk produk yang sama. Setiap orang dengan alamat email pada domain tersebut, baik anggota maupun bukan, kemudian harus masuk dengan SSO. Dalam hal ini, siapa pun yang tidak disiapkan di penyedia identitas Anda tidak dapat masuk.
 </Warning>
 
 Untuk memverifikasi domain, ikuti langkah **Verify your domain(s)** di [Menyiapkan single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso). Setiap subdomain dihitung secara terpisah: memverifikasi `example.com` tidak mencakup `eu.example.com`. Pencatatan dimulai saat Anda memverifikasi domain, dan feed tidak melakukan backfill aktivitas sebelumnya. Feed tidak mencatat aktivitas ini untuk anggota yang domainnya tidak dapat Anda verifikasi, seperti `gmail.com`.
+
+## Aktivitas persetujuan
+
+Feed mengembalikan aktivitas persetujuan (`user_consent_recorded`, `user_consent_revoked`) hanya ketika aktivitas tersebut memiliki `organization_id`, terlepas dari kapan aktivitas tersebut dicatat.
 
 ## Label sensitivitas Microsoft Purview (label MIP)
 

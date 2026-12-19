@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/files/download
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 583f785f4c1183bc0c3aa40a5750f39228282f808e30492fe6067e22f24e81b8
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: dd605418f03749035e7ef7da0902c6f4b014c5c2a511af7c86a63d331b0b4e9b
 ---
 
 ---
@@ -139,6 +139,8 @@ Download File
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

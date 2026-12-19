@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/test
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 3659649d7ae4fe885339fd197c03740cd0a42b060e1699dedd2193dc3f908449
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 6ebac84fd12bd6cafecf7bef4cf88af6bebd46d15dd5d9499d46383c258066a9
 ---
 
 ---
@@ -139,6 +139,8 @@ Send one test span, named `anthropic.test`, to the destination with its register
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

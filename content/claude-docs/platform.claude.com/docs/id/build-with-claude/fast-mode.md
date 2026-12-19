@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/fast-mode
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 7511cec45bb9fa297245018e3ecbc14849cf8870d4e21b3a271cadc7f3f207d4
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 9424e582146de6bf163ab83ee0f671e913c891d83162b9e7d390bd636e5bfeb3
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   betaHeader: fast-mode-2026-02-01
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Endpoint Messages API yang sama dengan inferensi lebih cepat. ZDR berlaku terlepas dari pengaturan kecepatan.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Endpoint Messages API yang sama dengan inferensi lebih cepat. ZDR berlaku terlepas dari pengaturan kecepatan.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -35,19 +35,21 @@ featureMetadata:
 * **Messages API**: Atur `speed: "fast"` pada permintaan.
 * **Managed Agents**: Atur `speed` pada objek model agen, misalnya `{"id": "claude-opus-5-5", "speed": "fast"}`.
 
-“Fast mode” (mode cepat) menghasilkan token output per detik hingga 2,5x lebih tinggi dengan harga premium. Atur `speed: "fast"` pada permintaan Anda untuk ikut serta. Mode cepat tersedia di Claude Fable 5.2, Claude Mythos 5.2, dan Claude Opus 5.5. Mode cepat berada dalam pratinjau riset pada Claude Opus 5.
+“Fast mode” (mode cepat) menghasilkan token output per detik hingga 2,5x lebih tinggi dengan harga premium. Atur `speed: "fast"` pada permintaan Anda untuk ikut serta.
+
+Mode cepat tersedia untuk Claude Fable 5.2, Claude Mythos 5.2, dan Claude Opus 5.5. Mode cepat berada dalam pratinjau riset untuk Claude Opus 5. [Ketersediaan](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) mencantumkan platform untuk setiap model.
 
 ## Cara kerja mode cepat
 
 Mode cepat menjalankan model yang sama dengan konfigurasi inferensi yang lebih cepat. Tidak ada perubahan pada kecerdasan atau kemampuan.
 
 * Token output per detik hingga 2,5x lebih tinggi dibandingkan dengan kecepatan standar
-* Manfaat kecepatan berfokus pada “output tokens per second” (token output per detik), atau OTPS, bukan “time to first token” (waktu hingga token pertama), atau TTFT
+* Manfaat kecepatan berlaku untuk “output tokens per second” (token output per detik), atau OTPS, bukan “time to first token” (waktu hingga token pertama), atau TTFT
 * Kompatibel dengan [streaming](https://platform.claude.com/docs/id/build-with-claude/streaming), di mana peningkatan OTPS paling terlihat
 
 ## Penggunaan dasar
 
-Mode cepat hanya berfungsi pada model yang didukung. Lihat [Ketersediaan](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) untuk detailnya, termasuk model mana yang memerlukan header beta.
+Pilih model yang tercantum di [Ketersediaan](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) untuk platform Anda, dan periksa di sana apakah model tersebut memerlukan header beta. Lalu, atur kecepatan pada permintaan Anda:
 
 <CodeGroup>
   ```bash cURL
@@ -207,15 +209,21 @@ Mode cepat hanya berfungsi pada model yang didukung. Lihat [Ketersediaan](https:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Refactor this module to use dependency injection");
-  let params =
-      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096).speed(Speed::Fast);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .speed(Speed::Fast)
+      .build();
   let response = client.messages().create(params).await?;
   println!("{}", response.text());
   ```
 </CodeGroup>
+
+### Mode cepat di Microsoft Foundry
 
 Di [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry), mode cepat memiliki ID model tersendiri, dan deployment yang menentukan kecepatan. Kirim permintaan mode cepat ke deployment model mode cepat, dan jangan sertakan `speed`:
 
@@ -375,11 +383,15 @@ Objek `usage` pada respons menyertakan field `speed` yang menunjukkan apakah per
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Hello");
-  let params =
-      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).speed(Speed::Fast);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .speed(Speed::Fast)
+      .build();
   let response = client.messages().create(params).await?;
 
   if let Some(speed) = response.usage.speed {
@@ -726,14 +738,10 @@ Karena mengatur `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries
           let call = client.messages().create(&params).max_retries(max_retries);
           match call.await {
               Ok(message) => return Ok(message),
-              Err(CallError::Api(error))
-                  if error.kind() == ApiErrorKind::RateLimit && is_fast =>
-              {
+              Err(CallError::Api(error)) if error.kind() == ApiErrorKind::RateLimit && is_fast => {
                   params.speed = Nullable::Unset;
               }
-              Err(CallError::Api(error))
-                  if error.status().is_server_error() && max_attempts > 1 =>
-              {
+              Err(CallError::Api(error)) if error.status().is_server_error() && max_attempts > 1 => {
                   max_attempts -= 1;
               }
               Err(CallError::Connection(_) | CallError::Timeout(_)) if max_attempts > 1 => {
@@ -744,12 +752,20 @@ Karena mengatur `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries
       }
   }
 
-  let client = Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let question = MessageParam::user("Hello");
-  let params =
-      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).speed(Speed::Fast);
-  let message = create_message_with_fast_fallback(&client, params, 3).await?;
+      let question = MessageParam::user("Hello");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .speed(Speed::Fast)
+          .build();
+      let message = create_message_with_fast_fallback(&client, params, 3).await?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -760,7 +776,7 @@ Karena mengatur `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries
 
 ## Harga
 
-Harga mode cepat dihitung sebagai pengali dari tarif standar di seluruh “context window” (jendela konteks), termasuk permintaan dengan lebih dari 200k token input. Di Claude Models on Google Cloud (Google managed), Google Cloud menetapkan harga mode cepat. Lihat [Harga platform cloud](https://platform.claude.com/docs/id/about-claude/pricing#cloud-platform-pricing).
+Harga mode cepat dihitung sebagai pengali dari tarif standar di seluruh “context window” (jendela konteks), termasuk permintaan dengan lebih dari 200k token input:
 
 | Model | Input | Output |
 | ----- | ----- | ----- |
@@ -769,12 +785,9 @@ Harga mode cepat dihitung sebagai pengali dari tarif standar di seluruh “conte
 | Claude Opus 5.5 | $8 USD / MTok | $40 USD / MTok |
 | Claude Opus 5 | $10 USD / MTok | $50 USD / MTok |
 
-Harga mode cepat digabungkan dengan pengubah harga lainnya:
+[Pengali caching prompt](https://platform.claude.com/docs/id/about-claude/pricing#prompt-caching) dan [pengali residensi data](https://platform.claude.com/docs/id/about-claude/pricing#data-residency-pricing) berlaku di atas harga mode cepat. Untuk detail harga lengkap, lihat halaman [Harga](https://platform.claude.com/docs/id/about-claude/pricing#fast-mode-pricing).
 
-* [Pengali caching prompt](https://platform.claude.com/docs/id/about-claude/pricing#prompt-caching) berlaku di atas harga mode cepat.
-* Pengali [residensi data](https://platform.claude.com/docs/id/manage-claude/data-residency) berlaku di atas harga mode cepat.
-
-Untuk detail harga lengkap, lihat halaman [Harga](https://platform.claude.com/docs/id/about-claude/pricing#fast-mode-pricing).
+Di Claude Models on Google Cloud (Google managed), Google Cloud menetapkan harga mode cepat. Untuk harga tersebut, lihat [Harga platform cloud](https://platform.claude.com/docs/id/about-claude/pricing#cloud-platform-pricing).
 
 ## Ketersediaan
 
@@ -782,9 +795,7 @@ Mode cepat tersedia atau dalam pratinjau riset di model tertentu dan layak untuk
 
 ### Dukungan API
 
-Mode cepat hanya tersedia pada model-model berikut. Jika model Anda tidak mendukung mode cepat, Anda dapat bermigrasi ke model yang mendukungnya, seperti Claude Opus 5.5. Lihat [panduan migrasi Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide).
-
-Untuk mengakses mode cepat pada Claude Opus 5, hubungi manajer akun Anda atau [bergabunglah dengan daftar tunggu](https://claude.com/fast-mode).
+Untuk mengakses mode cepat pada Claude Opus 5, hubungi manajer akun Anda.
 
 #### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
 
@@ -827,7 +838,7 @@ Header beta memungkinkan Anda mengakses fitur eksperimental dan kemampuan model 
 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
-| Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
+| Status | Layak (pembatasan berlaku untuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
 | Detail | Endpoint Messages API yang sama dengan inferensi lebih cepat. ZDR berlaku terlepas dari pengaturan kecepatan. | — |
 
 Endpoint yang berlaku:

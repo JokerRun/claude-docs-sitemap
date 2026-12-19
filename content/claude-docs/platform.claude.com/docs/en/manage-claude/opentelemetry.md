@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/opentelemetry
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: f55c423e7126c15155f72ef3ea13061a95fc98cc440df03ac58a42a2e4d605c9
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 8bc942b6d2bf1a892c7f14366921173777824c386911133ead778552f0f9491a
 ---
 
 ---
@@ -102,8 +102,8 @@ For Claude Code, the Agent SDK, or Cowork, see [Claude Code monitoring](https://
 Send traces to any platform that accepts the OpenTelemetry Protocol (OTLP), including these partners:
 
 <CardGroup cols={3}>
-  <Card title="Amazon CloudWatch" image="https://platform.claude.com/docs/images/partner-logos/aws.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/aws-dark.svg" imageHeight={28} href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLP-ClaudePlatformTraces.html">
-    Monitoring and observability service.
+  <Card title="Amazon CloudWatch Omni" image="https://platform.claude.com/docs/images/partner-logos/aws.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/aws-dark.svg" imageHeight={28} href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLP-ClaudePlatformTraces.html">
+    Build, observe, evaluate, and optimize your agents.
   </Card>
 
   <Card title="Arize AI" image="https://platform.claude.com/docs/images/partner-logos/arize.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/arize-dark.svg" imageOffsetLeft={2} href="https://arize.com/docs/ax/integrations/platforms/claude-managed-agents/claude-managed-agents-tracing">

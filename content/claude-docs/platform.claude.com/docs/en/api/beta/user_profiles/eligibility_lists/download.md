@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists/download
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 11db83f09d8c2bc20ed985079432f153b207e08b3558a62e8795aa37aad97261
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a6e5979bf391d1a4ca304b9eadab314a9ab8026b66d3e7613c01defe82eb110e
 ---
 
 ---
@@ -139,6 +139,8 @@ Download the file of one version of an eligibility list. Compare the copy's leng
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

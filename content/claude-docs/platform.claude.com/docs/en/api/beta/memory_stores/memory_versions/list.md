@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/memory_versions/list
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 424667b51a1abd3699dd745caab182fc9c9dab77ae29691f2533c29ff90a1519
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 405248b23884e39cdad12ef59c0accc81a95b54c15cbd46231cc5beff6127fba
 ---
 
 ---
@@ -215,6 +215,8 @@ List Memory Versions
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

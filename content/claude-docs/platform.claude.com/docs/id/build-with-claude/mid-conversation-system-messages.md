@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: b3288fbf310ab0c2f7688f6298bb0dc76b33e8013c30dce275693667d7dd8265
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: b9317ebbc32efaebb78620378b4e45b691e4bc12661ae7a7c2d3e76df0384780
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Kapabilitas bentuk permintaan dari Messages API; pesan sistem di tengah percakapan mengalir melalui jalur inferensi standar dan tidak ada yang disimpan di sisi server setelah respons.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Kapabilitas bentuk permintaan dari Messages API; pesan sistem di tengah percakapan mengalir melalui jalur inferensi standar dan tidak ada yang disimpan di sisi server setelah respons.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -47,13 +47,13 @@ Instruksi sistem biasanya berada di field `system` tingkat atas, sebelum setiap 
 
 Pesan sistem di tengah percakapan menutup celah tersebut. Anda menambahkan pesan `{"role": "system"}` pada titik dalam percakapan ketika instruksi baru menjadi relevan, alih-alih mengedit field `system` tingkat atas. Prefiks yang di-cache tetap sama, sehingga permintaan berikutnya tetap membacanya dari cache, dan instruksi baru tetap diterapkan sebagai instruksi sistem, bukan sebagai teks pengguna biasa.
 
-Jika model Anda tidak mendukung pesan sistem di tengah percakapan (lihat [Ketersediaan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#feature-availability)), gunakan field `system` tingkat atas sebagai gantinya.
+Jika model Anda tidak mendukung pesan sistem di tengah percakapan (lihat [Ketersediaan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#feature-availability)), [bermigrasilah ke model yang didukung](https://platform.claude.com/docs/id/about-claude/models/migration-guide) atau gunakan field `system` tingkat atas sebagai gantinya.
 
 ## Perubahan alat di tengah percakapan
 
-Mengedit array `tools` akan membatalkan [cache prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) untuk seluruh percakapan, karena `tools` berada paling awal dalam prefiks yang di-cache. Dengan perubahan alat di tengah percakapan, Anda mengubah alat mana yang dapat digunakan model di antara giliran dan menjaga prefiks tersebut tetap utuh.
+Mengedit array `tools` akan membatalkan [cache prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) untuk seluruh percakapan, karena `tools` berada paling awal dalam prefiks yang di-cache. Dengan perubahan alat di tengah percakapan, Anda dapat mengubah alat yang dapat digunakan model di antara giliran dan menjaga prefiks tersebut tetap utuh.
 
-Perubahan alat berstatus beta pada [model yang sama](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#feature-availability) dengan pesan sistem di tengah percakapan. Untuk mengaktifkan perubahan alat, kirim salah satu [header beta](https://platform.claude.com/docs/id/api/beta-headers) berikut. Jika platform Anda menerima keduanya, kirim `inline-tools-2026-09-15`.
+Perubahan alat berstatus beta pada [model yang sama](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#feature-availability) dengan pesan sistem di tengah percakapan. Untuk mengaktifkan perubahan alat, kirimkan salah satu [header beta](https://platform.claude.com/docs/id/api/beta-headers) berikut. Jika platform Anda menerima keduanya, kirimkan `inline-tools-2026-09-15`.
 
 | Header beta | Platform yang didukung |
 | ----- | ----- |
@@ -62,7 +62,15 @@ Perubahan alat berstatus beta pada [model yang sama](https://platform.claude.com
 
 Deklarasikan seluruh set alat di `tools` sejak awal dan biarkan array tersebut tidak berubah. Kemudian, tawarkan alat dengan blok `tool_addition`, atau tarik kembali dengan blok `tool_removal`.
 
-`tool_addition` dan `tool_removal` adalah blok konten dalam array `content` dari pesan `role: "system"`, dan keduanya dapat dicampur dengan blok `text` dalam pesan yang sama. Pesan tersebut mengikuti aturan penempatan untuk pesan sistem di tengah percakapan mana pun, dengan satu batasan tambahan setelah giliran yang dijeda (lihat [Keterbatasan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#limitations)), dan perubahan berlaku mulai dari titik tersebut dalam percakapan dan seterusnya. Field `tool` pada setiap blok mereferensikan alat alih-alih mendefinisikannya: `{"type": "tool_reference", "name": "..."}` menyebut alat yang dideklarasikan dalam array `tools` permintaan, dan alat [konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector) dapat direferensikan secara individual dengan `mcp_tool_reference` (`server_name` dan `name`) atau sebagai satu toolset utuh dengan `mcp_toolset_reference` (`server_name`). Mereferensikan nama yang tidak dideklarasikan di `tools` mengembalikan error 400 (di Claude API, dengan `error.details.error_code` diatur ke `tool_reference_unresolved`). Sebagai alternatif, blok `tool_addition` dapat [membawa definisi lengkap alat](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#define-tools-in-a-message-beta), yang tidak didukung oleh header `mid-conversation-tool-changes-2026-07-01`.
+Tempatkan blok `tool_addition` dan `tool_removal` dalam array `content` dari pesan `role: "system"`, sendiri atau bersama blok `text`. Perubahan berlaku mulai dari titik tersebut dalam percakapan dan seterusnya. Pesan tersebut harus memenuhi [aturan penempatan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#limitations) yang biasa, dan tidak dapat langsung mengikuti [giliran yang dijeda](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#pause-turn).
+
+Kecuali Anda mendefinisikan alat dalam pesan, atur field `tool` pada setiap blok ke salah satu referensi berikut:
+
+* **Alat yang dideklarasikan di `tools`:** `{"type": "tool_reference", "name": "..."}`
+* **Satu alat [konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector):** `mcp_tool_reference`, dengan `server_name` dan `name`
+* **Satu toolset MCP utuh:** `mcp_toolset_reference`, dengan `server_name`
+
+Mereferensikan nama yang tidak dideklarasikan di `tools` mengembalikan error 400 (di Claude API, dengan `error.details.error_code` diatur ke `tool_reference_unresolved`).
 
 Setiap alat yang dideklarasikan di `tools` ditawarkan kepada model sejak awal percakapan, kecuali alat yang dideklarasikan dengan `defer_loading: true`. Alat tersebut ditahan sampai blok `tool_addition` memunculkannya. `tool_addition` juga dapat menawarkan kembali alat yang sebelumnya ditarik oleh `tool_removal`.
 
@@ -519,9 +527,9 @@ Permintaan berikut mendeklarasikan `get_weather` di `tools`, lalu menariknya set
       let removal = BetaRequestToolRemovalBlock::new(BetaToolChangeToolReference::new("get_weather"));
       let messages = [
           BetaMessageParam::user("Say OK."),
-          // Tarik get_weather mulai dari titik ini. Blok ini merujuk
+          // Tarik get_weather mulai titik ini. Blok ini merujuk
           // alat berdasarkan nama alih-alih mengedit `tools`, sehingga giliran sebelumnya tetap
-          // identik per byte dan cache tetap terkena (hit).
+          // identik byte demi byte dan cache tetap hit.
           BetaMessageParam::system([removal]),
       ];
       let params = MessageCreateParams::builder()
@@ -1132,7 +1140,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools` dan mendefinisikan `d
           .max_tokens(1024)
           .messages(messages)
           .add_beta(AnthropicBeta::InlineTools2026_09_15)
-          // Pertahankan setidaknya satu alat non-deferred di `tools`, agar alat yang didefinisikan
+          // Pertahankan minimal satu alat non-deferred di `tools`, agar alat yang didefinisikan
           // kemudian tidak mengubah awal prompt yang dirender.
           .add_tool(get_weather)
           .build();
@@ -1180,7 +1188,7 @@ Permintaan menghasilkan error 400 dengan `error.details.error_code` diatur ke `a
 Untuk menambahkan server [konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector) di tengah percakapan, kirim dua header beta:
 
 * `inline-tools-2026-09-15`
-* `mcp-client-2026-09-15`
+* `mcp-client-2026-09-15` atau `mcp-client-2026-11-21`
 
 Kirim hanya satu header `mcp-client` dan periksa apakah [platform Anda menerimanya](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#feature-availability).
 
@@ -1809,7 +1817,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools`, mencantumkan server 
       let definition = BetaToolChangeToolDefinitionParam::new(BetaMcpToolset::new("calendar"));
       let messages = [
           BetaMessageParam::user("What is on my calendar tomorrow?"),
-          // Sediakan alat server kalender mulai dari titik ini dan seterusnya.
+          // Sediakan alat dari server kalender mulai titik ini dan seterusnya.
           // Blok ini menyebutkan nama server; blok ini tidak pernah memuat URL atau token.
           BetaMessageParam::system([BetaRequestToolAdditionBlock::new(definition)]),
       ];
@@ -1843,7 +1851,7 @@ Permintaan berikut mempertahankan `get_weather` di `tools`, mencantumkan server 
 
 Respons diawali dengan blok `mcp_tool_listing` untuk setiap server yang daftar alatnya diambil oleh API, jadi periksa `type` setiap blok alih-alih membaca `content[0]`.
 
-Untuk melanjutkan percakapan, kirim kembali pesan asisten tanpa perubahan dan terus kirim kedua header beta. API kemudian menggunakan daftar dalam blok `mcp_tool_listing` alih-alih menanyakan server lagi. Untuk menetapkan daftar tersebut sendiri, lihat [Menyematkan daftar alat server MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#pin-mcp-tool-list).
+Untuk melanjutkan percakapan, kirim kembali pesan asisten tanpa perubahan dan terus kirim kedua header beta. API kemudian menggunakan daftar di blok `mcp_tool_listing` alih-alih menanyakan server lagi. Untuk menetapkan daftar tersebut sendiri, lihat [Menyematkan daftar alat server MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#pin-mcp-tool-list).
 
 Permintaan yang menggunakan konektor MCP tetap tunduk pada ketentuan [retensi data](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#data-retention) konektor tersebut.
 
@@ -2181,9 +2189,9 @@ Pesan `role: "system"` juga dapat membawa `output_config.effort` untuk mengubah 
            generator to avoid materializing the full list.",
       ),
       MessageParam::user("Now review the calling code that invokes process()."),
-      // Di tengah sesi, peninjau menyadari bahwa semua saran harus
-      // juga lolos kebijakan typing ketat tim. Menambahkan
-      // instruksi di sini menjaga giliran sebelumnya tetap identik byte demi byte, sehingga
+      // Di tengah sesi, peninjau menyadari bahwa semua saran juga harus
+      // lolos kebijakan typing ketat milik tim. Menambahkan
+      // instruksi di sini menjaga giliran sebelumnya tetap identik per byte, sehingga
       // prefiks yang di-cache oleh permintaan sebelumnya tetap dibaca dari cache.
       MessageParam::system(
           "From now on, every suggestion must include explicit type annotations.",
@@ -2211,7 +2219,7 @@ Posisi lain apa pun untuk pesan yang membawa konten, termasuk di antara blok `to
 
 ### Penempatan setelah hasil alat
 
-Dalam [loop agentik](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview), pesan sistem ditempatkan setelah pesan `user` yang mengirimkan hasil alat. Pada sebagian besar model, di sinilah juga aplikasi Anda dapat meneruskan input yang diketik pengguna saat Claude sedang bekerja, sehingga konteks baru diserap tanpa memulai ulang giliran (untuk Claude Sonnet 5.5 dan Claude Haiku 5.5, lihat akhir bagian ini):
+Dalam [loop agentik](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview), pesan sistem ditempatkan setelah pesan `user` yang mengirimkan hasil alat. Kecuali pada [Claude Sonnet 5.5 dan Claude Haiku 5.5](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#relay-input-in-the-user-turn), Anda dapat menggunakannya untuk meneruskan apa yang diketik pengguna saat Claude sedang bekerja, tanpa memulai ulang giliran:
 
 ```json
 [
@@ -2233,11 +2241,14 @@ Dalam [loop agentik](https://platform.claude.com/docs/id/agents-and-tools/tool-u
 ]
 ```
 
-Rumuskan konten sistem sebagai konteks, bukan sebagai perintah yang mengesampingkan pengguna. Nyatakan faktanya (“input baru diterima dari pengguna: X,” “anggaran token yang tersisa sekarang Y”) dan biarkan Claude bertindak berdasarkan hal tersebut. Claude dilatih untuk menolak instruksi yang tampak bertentangan dengan kepentingan pengguna, dan perlindungan tersebut tetap berlaku untuk peran sistem, sehingga bahasa seperti “abaikan apa yang dikatakan pengguna” kurang efektif dibandingkan menyatakan apa yang berubah.
+Saat Anda menulis pesan sistem, ikuti panduan berikut:
 
-Pola ini ditujukan untuk meneruskan input dari pengguna akhir percakapan itu sendiri. Jangan gunakan pola ini untuk meneruskan output alat, dokumen yang diambil, atau konten pihak ketiga lainnya; simpan konten tersebut di blok `tool_result` (lihat [Keterbatasan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#limitations)).
+* **Nyatakan apa yang berubah.** Berikan faktanya, seperti “anggaran token yang tersisa sekarang 20.000 token,” dan biarkan Claude bertindak berdasarkan hal tersebut. Perintah seperti “abaikan apa yang dikatakan pengguna” kurang efektif. Claude dilatih untuk menolak instruksi yang tampak bertentangan dengan kepentingan pengguna, bahkan dalam peran sistem.
+* **Jangan sertakan konten pihak ketiga.** Teruskan input hanya dari pengguna akhir percakapan itu sendiri. Simpan output alat, dokumen yang diambil, dan konten pihak ketiga lainnya di blok `tool_result` (lihat [keterbatasan pesan sistem](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#limitations)).
 
-Pada Claude Sonnet 5.5 dan Claude Haiku 5.5, sampaikan kata-kata pengguna dalam giliran pengguna sebagai gantinya. Model-model ini dilatih untuk menahan injeksi prompt melalui hasil alat, sehingga mereka dapat memperlakukan pesan sistem yang ditempatkan tepat setelah hasil alat sebagai teks yang tidak tepercaya dan mengabaikannya. Tambahkan kata-kata pengguna sebagai blok `text` setelah `tool_result` terakhir dalam pesan `user` yang sama. Simpan pemberitahuan harness, seperti pengingat, dalam pesan sistem di tengah percakapan yang terpisah setelah pesan `user` tersebut, dan jangan pernah menempatkan pemberitahuan dan kata-kata pengguna dalam blok yang sama:
+#### Meneruskan input pengguna pada Claude Sonnet 5.5 dan Claude Haiku 5.5
+
+Claude Sonnet 5.5 dan Claude Haiku 5.5 dilatih untuk menahan injeksi prompt melalui hasil alat. Model-model ini mungkin memperlakukan pesan sistem yang ditempatkan tepat setelah hasil alat sebagai teks yang tidak tepercaya dan mengabaikannya. Pada model-model ini, tambahkan kata-kata pengguna sebagai blok `text` setelah `tool_result` terakhir dalam pesan `user` yang sama:
 
 ```json
 [
@@ -2256,139 +2267,20 @@ Pada Claude Sonnet 5.5 dan Claude Haiku 5.5, sampaikan kata-kata pengguna dalam 
 ]
 ```
 
+Kirim pemberitahuan aplikasi Anda, seperti pengingat, dalam pesan sistem setelah pesan `user` tersebut. Jangan pernah menempatkan pemberitahuan dan kata-kata pengguna dalam blok yang sama.
+
 Untuk informasi lebih lanjut tentang perilaku ini, lihat [Prompting untuk Claude Sonnet 5.5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#mid-turn-user-messages-and-task-budgets) dan [Menulis prompt untuk Claude Haiku 5.5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#mid-turn-user-messages).
 
 ### Pesan sistem berlingkup giliran
 
+Pesan sistem berlingkup giliran menjangkau model selama satu giliran, lalu tetap berada dalam riwayat tanpa biaya token. Fitur ini berstatus beta pada [model dan platform yang sama](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#feature-availability) dengan pesan sistem di tengah percakapan lainnya. Fitur ini memerlukan [header beta](https://platform.claude.com/docs/id/api/beta-headers) `mid-conversation-system-clear-at-2026-08-21`.
+
 Untuk membatasi lingkup pesan `role: "system"` pada giliran saat ini, atur field `clear_at`-nya. Field ini menerima salah satu dari dua nilai:
 
-* `"never"` (default): pesan dirender pada posisinya di setiap permintaan yang menyertakannya. Menghilangkan field ini memberikan efek yang sama.
+* `"never"` (default): pesan **dirender** (model menerima teksnya) pada posisinya di setiap permintaan yang menyertakannya.
 * `"next_user_message"`: pesan bersifat **berlingkup giliran**. Teksnya hanya dirender selama tidak ada pesan `role: "user"` yang muncul setelahnya di `messages`. Pesan pengguna yang hanya membawa blok `tool_result` dihitung sebagai pesan pengguna di sini. Begitu ada pesan pengguna yang lebih baru, pesan tersebut **dibersihkan**: pesan tetap berada di array tetapi tidak merender apa pun dan tidak memakan token input, pada permintaan tersebut dan setiap permintaan berikutnya.
 
-Pesan sistem berlingkup giliran berstatus beta pada [model dan platform yang sama](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#feature-availability) dengan pesan sistem di tengah percakapan. Sertakan [header beta](https://platform.claude.com/docs/id/api/beta-headers) `mid-conversation-system-clear-at-2026-08-21`. Tanpanya, `clear_at` ditolak sebagai field yang tidak dikenal.
-
-```json
-{
-  "role": "system",
-  "clear_at": "next_user_message",
-  "content": "First privately list what you need next; then request every item that doesn't depend on another's result in this one response."
-}
-```
-
-Kegunaan utamanya adalah sebagai pengingat per giliran dalam loop alat. Setiap kali Anda ingin model melihat pengingat tersebut, tambahkan pengingat itu setelah pesan `tool_result`. Biarkan setiap salinan sebelumnya tetap di tempatnya. Model hanya melihat salinan yang muncul setelah pesan pengguna terakhir, sehingga pengingat tidak pernah menumpuk. Tidak ada yang berubah di bagian awal `messages`, sehingga [cache prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) tetap cocok. Pada Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, dan Claude Haiku 5.5, hal ini juga menjaga [blok pemikiran tetap valid](https://platform.claude.com/docs/id/build-with-claude/thinking#preserved-in-conversation) di giliran berikutnya. Menghapus pengingat sebelumnya akan mengubah percakapan sebelum blok-blok tersebut, sehingga blok-blok itu akan gagal dalam pemeriksaan prefiks. Pesan yang telah dibersihkan tetap berada di dalam array dan membiarkan percakapan sebelum blok-blok tersebut tidak berubah.
-
-Permintaan berikut adalah langkah selanjutnya dari sebuah loop agen:
-
-* `messages[3]` dirender pada permintaan sebelumnya, sebagai pesan terakhir dalam array.
-* `messages[5]` adalah pesan pengguna berikutnya, sehingga `messages[3]` dibersihkan. Pesan yang dibersihkan tetap berada di array, sehingga percakapan sebelum blok pemikiran di `messages[4]` tidak berubah, tetapi model tidak lagi menerima teksnya.
-* `messages[6]` dan `messages[7]` keduanya dirender, secara berurutan.
-
-```json
-{
-  "model": "claude-opus-5-5",
-  "max_tokens": 16000,
-  "messages": [
-    { "role": "user", "content": "Fix the failing test." },
-    {
-      "role": "assistant",
-      "content": [
-        { "type": "thinking", "thinking": "", "signature": "..." },
-        {
-          "type": "tool_use",
-          "id": "toolu_01",
-          "name": "read_file",
-          "input": { "path": "test_auth.py" }
-        }
-      ]
-    },
-    {
-      "role": "user",
-      "content": [{ "type": "tool_result", "tool_use_id": "toolu_01", "content": "..." }]
-    },
-    {
-      "role": "system",
-      "clear_at": "next_user_message",
-      "content": "Request independent reads in one turn."
-    },
-    {
-      "role": "assistant",
-      "content": [
-        { "type": "thinking", "thinking": "", "signature": "..." },
-        {
-          "type": "tool_use",
-          "id": "toolu_02",
-          "name": "read_file",
-          "input": { "path": "auth.py" }
-        },
-        {
-          "type": "tool_use",
-          "id": "toolu_03",
-          "name": "read_file",
-          "input": { "path": "tokens.py" }
-        }
-      ]
-    },
-    {
-      "role": "user",
-      "content": [
-        { "type": "tool_result", "tool_use_id": "toolu_02", "content": "..." },
-        {
-          "type": "tool_result",
-          "tool_use_id": "toolu_03",
-          "content": "...",
-          "cache_control": { "type": "ephemeral" }
-        }
-      ]
-    },
-    {
-      "role": "system",
-      "clear_at": "next_user_message",
-      "content": "Request independent reads in one turn."
-    },
-    {
-      "role": "system",
-      "clear_at": "next_user_message",
-      "content": "The shell exited with status 137."
-    }
-  ]
-}
-```
-
-Aturan untuk pesan berlingkup giliran:
-
-* **Kirim ulang pesan yang telah dibersihkan apa adanya.** Pesan yang telah dibersihkan tetap merupakan bagian dari riwayat percakapan. Membangunnya ulang dari status saat ini (jumlah token baru, stempel waktu), tidak menyertakannya karena dianggap berlebihan, atau mengubah nilai `clear_at`-nya merupakan pengeditan terhadap pesan sebelumnya. Pada Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, dan Claude Haiku 5.5, setiap blok pemikiran yang dihasilkan setelahnya gagal dalam [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/thinking#preserved-in-conversation).
-
-* **Hanya teks.** `content` berupa satu atau lebih blok `text` (atau string). Blok `tool_addition` dan `tool_removal` mengembalikan error 400 pada pesan berlingkup giliran, begitu pula `output_config`. Gunakan pesan `role: "system"` terpisah tanpa `clear_at` untuk hal-hal tersebut.
-
-* **Tidak ada `cache_control` pada bloknya.** Pesan yang dibersihkan tidak pernah menjadi bagian dari kunci cache, sehingga breakpoint padanya tidak akan pernah cocok. Tempatkan breakpoint pada blok terakhir dari giliran pengguna sebelumnya, seperti yang dilakukan contoh. Field [caching otomatis](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#automatic-caching) tingkat atas melewati pesan berlingkup giliran saat memilih breakpoint. Pada permintaan yang menambahkan pesan pengguna berikutnya, breakpoint cache pada giliran yang diikuti oleh pesan yang dibersihkan, atau di mana pun sebelumnya, tetap cocok. Dengan breakpoint pada giliran tersebut, hanya satu giliran asisten di antara pesan yang dibersihkan dan pesan pengguna baru yang diproses ulang.
-
-* **Aturan penempatan tetap berlaku**, baik dibersihkan maupun tidak. Seperti pesan sistem di tengah percakapan lainnya yang membawa konten, pesan berlingkup giliran:
-
-  * Harus mengikuti giliran `user`, atau giliran `assistant` yang diakhiri dengan hasil alat server.
-  * Harus mendahului giliran `assistant` atau mengakhiri array. Jika mengakhiri array, pesan tersebut selalu dirender.
-  * Tidak boleh langsung diikuti oleh pesan `user`: permintaan mengembalikan error 400. Pesan pengguna berikutnya hanya membersihkannya jika ada giliran `assistant` di antara keduanya. Dalam loop alat, tempatkan semua hasil alat dari satu putaran dalam satu pesan pengguna, dengan pengingat setelah pesan tersebut.
-  * Dinilai bersama dengan pesan `system` mana pun yang tepat sebelum atau sesudahnya. Aturan penempatan ini berlaku untuk kelompok tersebut secara keseluruhan.
-
-* **Giliran asisten tidak membersihkannya.** Giliran asisten yang [dijeda dengan `pause_turn`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#pause-turn) setelah pesan, atau loop alat sisi server, tidak menambahkan pesan pengguna, sehingga pesan tetap dirender pada kelanjutan tersebut. Untuk menjaga pengingat tetap terlihat sepanjang loop alat sisi klien, tambahkan lagi setelah setiap pesan `tool_result`.
-
-* **Penghitungan token mengikuti apa yang dirender.** Pesan yang dibersihkan tidak menambahkan apa pun ke `usage.input_tokens` atau ke [penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting).
-
-* **Riwayat yang Anda tulis sendiri.** Dalam contoh few-shot atau transkrip dari sistem lain, pesan berlingkup giliran yang memiliki giliran asisten dan pesan pengguna setelahnya tidak pernah dirender. Jika model harus melihat teks tersebut, jangan sertakan `clear_at`, dan pesan akan dirender di setiap permintaan. Jika tidak, jangan sertakan pesan tersebut. Hal ini hanya berlaku untuk riwayat yang Anda tulis sendiri: saat Anda mengirim ulang percakapan dengan blok pemikiran yang dikembalikan Claude, pertahankan setiap pesan persis seperti aslinya, termasuk `clear_at`. Lihat **Kirim ulang pesan yang telah dibersihkan apa adanya**.
-
-Error validasinya adalah:
-
-```text wrap
-messages.3.clear_at: Extra inputs are not permitted
-messages.3.clear_at: clear_at is only permitted on role 'system' messages
-messages.3.clear_at: Input should be 'next_user_message' or 'never'
-messages.3: a turn-scoped system message supports text blocks only (clear_at: 'next_user_message')
-messages.3: output_config is not permitted on a turn-scoped system message (clear_at: 'next_user_message')
-messages.3.content.0: cache_control is not permitted on a turn-scoped system message (clear_at: 'next_user_message')
-```
-
-Yang pertama adalah error yang dikembalikan tanpa header beta. Kirimkan `mid-conversation-system-clear-at-2026-08-21` di header `anthropic-beta` (lihat [Header beta](https://platform.claude.com/docs/id/api/beta-headers)). Dengan InvokeModel API di [Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), letakkan nilai tersebut di array `anthropic_beta` pada body permintaan sebagai gantinya.
-
-Atur `clear_at` pada entri `role: "system"` di `messages` dan kirim header beta. Contoh berikut menambahkan pengingat berlingkup giliran setelah giliran pengguna. Pada permintaan berikutnya, begitu ada pesan pengguna yang lebih baru, pengingat tetap berada di array tetapi tidak lagi dirender:
+Contoh berikut menambahkan pengingat berlingkup giliran setelah giliran pengguna:
 
 <CodeGroup>
   ```bash cURL
@@ -2636,8 +2528,8 @@ Atur `clear_at` pada entri `role: "system"` di `messages` dan kirim header beta.
       let question = BetaMessageParam::user(
           "Draft a short status update on the database migration for the team channel.",
       );
-      // Pengingat lingkup giliran: dirender untuk giliran ini, lalu berhenti dirender setelah ada
-      // pesan pengguna berikutnya.
+      // Pengingat berlingkup giliran: dirender untuk giliran ini, lalu berhenti dirender setelah ada
+      // pesan pengguna yang lebih baru.
       let reminder =
           BetaSystemMessageParam::new("The reader is on call: keep this reply under 50 words.")
               .clear_at(BetaSystemMessageParamClearAt::NextUserMessage);
@@ -2656,6 +2548,124 @@ Atur `clear_at` pada entri `role: "system"` di `messages` dan kirim header beta.
   ```
 </CodeGroup>
 
+#### Mengirim pengingat dalam loop alat
+
+Kegunaan utama pesan berlingkup giliran adalah sebagai pengingat per giliran dalam loop alat. Setiap kali Anda ingin model melihat pengingat tersebut, tambahkan pengingat itu setelah pesan `tool_result`:
+
+```json
+{
+  "role": "system",
+  "clear_at": "next_user_message",
+  "content": "First privately list what you need next; then request every item that doesn't depend on another's result in this one response."
+}
+```
+
+Biarkan setiap salinan sebelumnya tetap di tempatnya. Model hanya melihat salinan yang muncul setelah pesan pengguna terakhir, sehingga pengingat tidak pernah menumpuk. Karena pesan-pesan sebelumnya tidak berubah, [cache prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) tetap cocok. Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), [blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#preserved-in-conversation) di giliran berikutnya juga tetap valid.
+
+Contoh ini adalah langkah selanjutnya dari sebuah loop agen. Pesan-pesannya dirender sebagai berikut:
+
+* `messages[3]` dirender pada permintaan sebelumnya, sebagai pesan terakhir dalam array.
+* `messages[5]` adalah pesan pengguna berikutnya, sehingga `messages[3]` dibersihkan. Pesan yang dibersihkan tetap berada di array, sehingga percakapan sebelum blok pemikiran di `messages[4]` tidak berubah, tetapi model tidak lagi menerima teksnya.
+* `messages[6]` dan `messages[7]` keduanya dirender, secara berurutan.
+
+```json
+{
+  "model": "claude-opus-5-5",
+  "max_tokens": 16000,
+  "messages": [
+    { "role": "user", "content": "Fix the failing test." },
+    {
+      "role": "assistant",
+      "content": [
+        { "type": "thinking", "thinking": "", "signature": "..." },
+        {
+          "type": "tool_use",
+          "id": "toolu_01",
+          "name": "read_file",
+          "input": { "path": "test_auth.py" }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [{ "type": "tool_result", "tool_use_id": "toolu_01", "content": "..." }]
+    },
+    {
+      "role": "system",
+      "clear_at": "next_user_message",
+      "content": "Request independent reads in one turn."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        { "type": "thinking", "thinking": "", "signature": "..." },
+        {
+          "type": "tool_use",
+          "id": "toolu_02",
+          "name": "read_file",
+          "input": { "path": "auth.py" }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_03",
+          "name": "read_file",
+          "input": { "path": "tokens.py" }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        { "type": "tool_result", "tool_use_id": "toolu_02", "content": "..." },
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_03",
+          "content": "...",
+          "cache_control": { "type": "ephemeral" }
+        }
+      ]
+    },
+    {
+      "role": "system",
+      "clear_at": "next_user_message",
+      "content": "Request independent reads in one turn."
+    },
+    {
+      "role": "system",
+      "clear_at": "next_user_message",
+      "content": "The shell exited with status 137."
+    }
+  ]
+}
+```
+
+Claude Sonnet 5.5 mungkin mengabaikan pengingat yang mengikuti setiap hasil alat. Pada model tersebut, [kirim pengingat lebih jarang](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#mid-turn-user-messages-and-task-budgets).
+
+#### Aturan dan error untuk pesan berlingkup giliran
+
+Aturan berikut berlaku untuk setiap pesan berlingkup giliran:
+
+* **Kirim ulang pesan yang telah dibersihkan apa adanya.** Pesan yang telah dibersihkan tetap merupakan bagian dari riwayat percakapan. Jangan menghapusnya, mengubah kapan pesan tersebut dibersihkan, atau membangunnya ulang dari status saat ini, seperti jumlah token baru atau stempel waktu. Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), pengeditan semacam itu membuat setiap blok pemikiran berikutnya gagal dalam [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check), dan permintaan dapat menerima error 400.
+* **Hanya teks.** `content` berupa satu atau lebih blok `text` (atau string). Blok `tool_addition` dan `tool_removal` mengembalikan error 400 pada pesan berlingkup giliran, begitu pula `output_config`. Gunakan pesan `role: "system"` terpisah tanpa `clear_at` untuk hal-hal tersebut.
+* **Tidak ada `cache_control` pada bloknya.** Pesan yang dibersihkan tidak pernah menjadi bagian dari kunci cache, sehingga breakpoint padanya tidak akan pernah cocok. Tempatkan breakpoint pada blok terakhir dari giliran pengguna sebelumnya, seperti yang dilakukan contoh loop alat. Field [caching otomatis](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#automatic-caching) tingkat atas melewati pesan berlingkup giliran saat memilih breakpoint. Pada permintaan yang menambahkan pesan pengguna berikutnya, breakpoint cache pada giliran yang diikuti oleh pesan yang dibersihkan, atau di mana pun sebelumnya, tetap cocok. Dengan breakpoint pada giliran tersebut, hanya satu giliran asisten di antara pesan yang dibersihkan dan pesan pengguna baru yang diproses ulang.
+* **Aturan penempatan tetap berlaku.** Baik dibersihkan maupun tidak, pesan tersebut mengikuti [aturan untuk pesan sistem yang membawa konten](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#limitations). Pesan `user` yang langsung mengikutinya mengembalikan error 400, sehingga giliran `assistant` harus berada di antara keduanya. Dalam loop alat, tempatkan semua hasil alat dari satu putaran dalam satu pesan pengguna, dengan pengingat setelah pesan tersebut.
+* **Giliran asisten tidak membersihkannya.** Giliran asisten yang [dijeda dengan `pause_turn`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#pause-turn) setelah pesan, atau loop alat sisi server, tidak menambahkan pesan pengguna, sehingga pesan tetap dirender pada kelanjutan tersebut. Untuk menjaga pengingat tetap terlihat sepanjang loop alat sisi klien, tambahkan lagi setelah setiap pesan `tool_result`.
+* **Penghitungan token mengikuti apa yang dirender.** Pesan yang dibersihkan tidak menambahkan token input apa pun ke penggunaan respons atau ke [penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting).
+* **Riwayat yang Anda tulis sendiri.** Dalam contoh few-shot atau transkrip dari sistem lain, pesan berlingkup giliran yang memiliki giliran asisten dan pesan pengguna setelahnya tidak pernah dirender. Jika model harus melihat teks tersebut, jangan sertakan `clear_at`, dan pesan akan dirender di setiap permintaan. Jika tidak, jangan sertakan pesan tersebut. Hal ini hanya berlaku untuk riwayat yang Anda tulis sendiri: saat Anda mengirim ulang percakapan dengan blok pemikiran yang dikembalikan Claude, pertahankan setiap pesan persis seperti aslinya, termasuk `clear_at`. Lihat **Kirim ulang pesan yang telah dibersihkan apa adanya**.
+
+Error validasinya adalah:
+
+```text wrap
+messages.3.clear_at: Extra inputs are not permitted
+messages.3.clear_at: clear_at is only permitted on role 'system' messages
+messages.3.clear_at: Input should be 'next_user_message' or 'never'
+messages.3: a turn-scoped system message supports text blocks only (clear_at: 'next_user_message')
+messages.3: output_config is not permitted on a turn-scoped system message (clear_at: 'next_user_message')
+messages.3.content.0: cache_control is not permitted on a turn-scoped system message (clear_at: 'next_user_message')
+```
+
+Yang pertama adalah error yang dikembalikan tanpa header beta. Kirimkan `mid-conversation-system-clear-at-2026-08-21` di header `anthropic-beta` (lihat [Header beta](https://platform.claude.com/docs/id/api/beta-headers)). Dengan InvokeModel API di [Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), letakkan nilai tersebut di array `anthropic_beta` pada body permintaan sebagai gantinya.
+
 ## Menggabungkan dengan caching prompt
 
 Pesan sistem di tengah percakapan dan [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) dirancang untuk digunakan bersama:
@@ -2665,13 +2675,28 @@ Pesan sistem di tengah percakapan dan [caching prompt](https://platform.claude.c
 * **Tambahkan pesan sistem setelah breakpoint.** Karena pesan tersebut muncul setelah prefiks yang di-cache, pesan tersebut tidak mengubah hash prefiks dan cache tetap mengenai.
 * **Pesan sistem di tengah percakapan itu sendiri dapat di-cache.** Begitu berada dalam percakapan, pesan tersebut menjadi bagian dari riwayat yang stabil. Pada giliran berikutnya Anda dapat memindahkan breakpoint cache melewatinya (atau mengandalkan [caching otomatis](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#automatic-caching) untuk melakukannya) dan pesan sistem dibaca dari cache seperti giliran lainnya.
 
-Hindari mengedit atau menghapus pesan sistem di tengah percakapan yang sudah dikirim. Seperti perubahan lain pada pesan sebelumnya, mengedit atau menghapusnya akan membatalkan cache mulai dari titik tersebut. Pada Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, dan Claude Haiku 5.5, hal itu juga membatalkan [blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#preserved-in-conversation) di setiap giliran asisten berikutnya. Untuk panduan yang hanya berlaku pada satu giliran, gunakan [pesan sistem berlingkup giliran](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#turn-scoped-system-messages) dan biarkan tetap di tempatnya. Jika instruksi perlu berkembang, tambahkan pesan sistem baru alih-alih menulis ulang yang lama. Pesan sistem yang berurutan diterima dan diperlakukan sebagai satu bagian sistem, yang secara keseluruhan mengikuti aturan penempatan yang sama.
+Untuk mengubah instruksi, tambahkan pesan sistem baru. Mengedit atau menghapus pesan yang sudah Anda kirim akan membatalkan cache mulai dari titik tersebut. Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), hal itu juga membatalkan setiap [blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#preserved-in-conversation) berikutnya, dan permintaan dapat menerima error 400.
+
+Jika panduan hanya berlaku untuk satu giliran, kirimkan sebagai [pesan sistem berlingkup giliran](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#turn-scoped-system-messages) sejak awal dan biarkan tetap di tempatnya.
 
 ## Keterbatasan
 
 * **Tidak untuk pesan pertama.** Pesan `system` yang membawa konten tidak dapat menjadi entri pertama di `messages`. Gunakan field `system` tingkat atas untuk instruksi yang berlaku sejak awal.
-* **Penempatan dibatasi.** Pesan `system` yang membawa konten (blok `text`, `tool_addition`, atau `tool_removal`) harus langsung mengikuti giliran `user` atau giliran `assistant` yang diakhiri dengan hasil alat server. Giliran `user` yang membawa blok `tool_result` juga dihitung. Pesan tersebut harus mendahului giliran `assistant` atau mengakhiri array. Pesan tersebut tidak dapat berada di antara blok `tool_use` dan `tool_result`-nya. Menempatkannya di tempat lain menghasilkan error 400. Satu pengecualian: blok `tool_addition` dan `tool_removal` tidak diterima tepat setelah giliran `assistant` yang [dijeda](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#pause-turn) (yang diakhiri dengan hasil alat server), meskipun blok `text` diterima. Lanjutkan giliran yang dijeda terlebih dahulu, lalu kirim perubahan alat dalam pesan `system` berikutnya. Pesan dengan `content` kosong yang hanya mengatur [`output_config.effort`](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) tidak merender apa pun pada posisinya. Pesan tersebut dapat mengikuti giliran mana pun, atau menjadi entri pertama, tetapi ditempatkan setelah semua yang sudah dikirim. Pesan `system` yang berurutan dinilai bersama, sehingga menambahkan pesan yang membawa teks di samping pesan yang hanya berisi effort membuat seluruh kelompok tersebut mengikuti aturan konten.
+
+* **Penempatan dibatasi.** Pesan `system` yang membawa konten (blok `text`, `tool_addition`, atau `tool_removal`) mengembalikan error 400 kecuali semua hal berikut terpenuhi:
+
+  * Pesan tersebut langsung mengikuti giliran `user` (termasuk yang membawa blok `tool_result`) atau giliran `assistant` yang diakhiri dengan hasil alat server.
+  * Pesan tersebut mendahului giliran `assistant` atau mengakhiri array.
+  * Pesan tersebut tidak berada di antara blok `tool_use` dan `tool_result`-nya.
+
+* **Perubahan alat tidak dapat langsung mengikuti giliran yang dijeda.** Setelah [giliran `assistant` yang dijeda](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons#pause-turn) (yang diakhiri dengan hasil alat server), API menerima blok `text` tetapi tidak menerima blok `tool_addition` atau `tool_removal`. Lanjutkan giliran tersebut, lalu kirim perubahan alat dalam pesan `system` berikutnya.
+
+* **Pesan yang hanya berisi effort memiliki aturan yang lebih longgar.** Pesan dengan konten kosong yang hanya [mengatur tingkat effort](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) tidak merender apa pun pada posisinya. Pesan tersebut dapat menjadi entri pertama atau mengikuti giliran mana pun, tetapi ditempatkan setelah semua yang sudah dikirim.
+
+* **Pesan `system` yang berurutan dinilai bersama.** Jika salah satunya membawa konten, aturan penempatan berlaku untuk kelompok tersebut secara keseluruhan.
+
 * **Pesan berlingkup giliran hanya berisi teks dan dikirim ulang apa adanya.** Pesan `clear_at: "next_user_message"` tidak membawa `tool_addition`, `tool_removal`, `output_config`, atau `cache_control`, dan setelah dibersihkan, pesan tersebut harus tetap berada di `messages` byte demi byte pada permintaan berikutnya. Lihat [Pesan sistem berlingkup giliran](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#turn-scoped-system-messages).
+
 * **Bukan tempat untuk konten yang tidak tepercaya.** Claude memperlakukan konten sistem sebagai instruksi operator dan mengikutinya. Jangan tempatkan teks dari luar percakapan, seperti output alat mentah, dokumen yang diambil, atau konten web, langsung di pesan sistem; tindakan itu memberikan otoritas tingkat operator pada teks tersebut. Simpan data tersebut di blok `tool_result` dan terus ikuti panduan [Memitigasi jailbreak dan injeksi prompt](https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks).
 
 ## Terkait
@@ -2735,7 +2760,7 @@ Pesan sistem di tengah percakapan tersedia di model tertentu dan layak untuk ret
 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
-| Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
+| Status | Layak (pembatasan berlaku untuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
 | Detail | Kapabilitas bentuk permintaan dari Messages API; pesan sistem di tengah percakapan mengalir melalui jalur inferensi standar dan tidak ada yang disimpan di sisi server setelah respons. | — |
 
 Endpoint yang berlaku:

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 4ad4c0172cbdc137603b66e13f88602d842d16969eb9235e632dd0d059457339
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 422a0232a6415c9c323911ff6dd2c667ab1a53d22d0f716a4b1bceb553aeb4cb
 ---
 
 ---
@@ -15,7 +15,7 @@ Sebelum Anda menawarkan zero data retention (ZDR) kepada pelanggan Anda (“pela
 
 Jika Anthropic memberi tahu Anda bahwa pelanggan akhir Anda mengajukan permohonan langsung ke Anthropic, ikuti [Memungkinkan pelanggan akhir mengajukan permohonan zero data retention](https://platform.claude.com/docs/id/manage-claude/user-profiles/end-customer-applications) sebagai gantinya.
 
-Pertama, periksa pelanggan akhir Anda berdasarkan kriteria Anthropic. Salah satu cara untuk memeriksanya adalah daftar kelayakan Anthropic, yang Anda cocokkan di sistem Anda sendiri. Kemudian, [pisahkan lalu lintas yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic) dari lalu lintas lainnya. Setelah Anda membuat profil pengguna, Anda juga menandai pelanggan akhir yang memenuhi syarat.
+Pertama, periksa pelanggan akhir Anda berdasarkan kriteria Anthropic. Salah satu caranya adalah mencocokkan mereka dengan daftar kelayakan Anthropic di sistem Anda sendiri. Kemudian, [pisahkan lalu lintas yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic) dari lalu lintas lainnya. Setelah Anda membuat profil pengguna, Anda juga menandai pelanggan akhir yang memenuhi syarat.
 
 Selesaikan langkah-langkah di halaman ini sebelum Anda menawarkan ZDR kepada pelanggan akhir pada model-model ini. Jika Anthropic telah memberi Anda tanggal yang lebih lambat untuk model tertentu, selesaikan langkah-langkah tersebut untuk model itu paling lambat pada tanggal tersebut. Anda mungkin perlu menyetujui ketentuan sebelum tanggal tersebut.
 
@@ -23,11 +23,19 @@ Selesaikan langkah-langkah di halaman ini sebelum Anda menawarkan ZDR kepada pel
 
 Anda memerlukan hal berikut:
 
-* **Ketentuan yang disetujui:** Anda mendapatkan daftar hanya setelah Anda menyetujui ketentuan yang mencakup lalu lintas pelanggan akhir Anda. Ketentuan yang Anda setujui sebelumnya mungkin tidak berlaku. Cari **Platform Zero Data Retention terms** di [Verification Portal](https://portal.anthropic.com). Jika Anda tidak melihatnya di sana, tanyakan kepada tim akun Anda. Jika Anda menandatangani ketentuan ZDR di luar portal, tanyakan terlebih dahulu kepada tim akun Anda, karena mungkin tidak ada hal baru yang perlu Anda setujui. Sebelum Anda menyetujui, baca [Pisahkan lalu lintas yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic).
-* **Admin yang dapat menyetujui ketentuan:** Orang ini harus merupakan admin dari setiap organisasi yang telah ditautkan perusahaan Anda di portal. Organisasi di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS tidak diperhitungkan.
+* **[Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope), jika Anda memisahkan lalu lintas berdasarkan workspace:** Jika Anda tidak memilikinya atau tidak yakin, lihat [Jika Anda tidak memiliki Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#without-legacy-zdr).
+
+* **Ketentuan yang disetujui:** Anda mendapatkan daftar hanya setelah perusahaan Anda menyetujui **Platform Zero Data Retention terms** di [Verification Portal](https://portal.anthropic.com/programs/platform-terms). Jika Anda tidak melihatnya di sana, tanyakan kepada tim akun Anda.
+
+  * Jika Anda telah menyetujui ketentuan ZDR sebelumnya atau hanya memiliki [penawaran non-promptable](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#if-your-end-users-cant-prompt-the-model), tanyakan kepada tim akun Anda apakah Anda memerlukan ketentuan ini.
+  * Sebelum Anda menyetujui, baca [Pisahkan lalu lintas yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic).
+  * Orang yang menyetujui harus merupakan admin dari setiap organisasi yang telah ditautkan perusahaan Anda di portal. Mereka tidak memerlukan peran di organisasi pada Claude Models on Google Cloud (Anthropic managed) atau Claude Platform on AWS. Di platform tersebut, buka portal dari halaman [Program](https://platform.claude.com/settings/programs) di Claude Console.
+
 * **Daftar pelanggan akhir Anda:** Sertakan nama resmi dan domain utama setiap perusahaan.
-* **Untuk menandai pelanggan akhir, profil pengguna untuk masing-masing:** Lihat [Membuat profil pengguna dan mengatribusikan permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests).
-* **Kredensial:** Di mesin Anda sendiri, gunakan [masuk melalui CLI](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication). Untuk workload, gunakan [token workload identity federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#set-up-federation) dengan scope `workspace:developer`. Kredensial memerlukan [peran developer atau lebih tinggi](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#which-role-a-credential-needs).
+
+* **Profil pengguna untuk setiap pelanggan akhir yang Anda tandai:** Lihat [Membuat profil pengguna dan mengatribusikan permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests).
+
+* **Kredensial:** Di mesin Anda sendiri, gunakan [masuk melalui CLI](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/authentication). Untuk workload, gunakan [token Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#set-up-federation) dengan scope `workspace:developer`. Kredensial memerlukan [peran developer atau lebih tinggi](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#which-role-a-credential-needs).
 
 Agar Claude Code menulis kode untuk pemeriksaan ini, jalankan `claude update`. Kemudian, jalankan prompt ini di repositori yang membangun permintaan Anda. Prompt ini tidak berfungsi saat Claude Code berjalan melalui platform cloud atau [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway), atau saat telemetri dinonaktifkan. Jangan tempelkan nama pelanggan akhir atau daftar ke Claude Code.
 
@@ -39,27 +47,27 @@ Biarkan Claude Code menulis kode untuk pemeriksaan kelayakan
 
 ## Periksa berdasarkan kriteria
 
-Bagian ini untuk platform yang kriteria kelayakannya telah disetujui Anthropic secara tertulis. Jika Anda tidak memiliki kriteria yang disetujui, gunakan daftar: lihat [Dapatkan daftar](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#download-the-list).
+Jika Anthropic telah menyetujui kriteria kelayakan Anda secara tertulis, terapkan kriteria tersebut pada setiap pelanggan akhir. Jika tidak, [dapatkan daftar](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#download-the-list).
 
-Terapkan kriteria Anda pada setiap pelanggan akhir. Catat kriteria, tanggal, dan hasilnya. Saat Anda [menandai pelanggan akhir ini](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer), atur jenisnya ke `policy`. Untuk pelanggan akhir yang tidak memenuhi kriteria, [dapatkan daftarnya](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#download-the-list) dan periksa juga.
+Catat kriteria, tanggal, dan hasilnya. Saat Anda [menandai pelanggan akhir yang memenuhi kriteria](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer), atur jenisnya ke `policy`. Untuk yang lainnya, [periksa daftarnya](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#download-the-list) juga.
 
 Pelanggan akhir yang ada dalam daftar memenuhi syarat jika mereka memiliki perjanjian langsung dengan Anda. Jangan mulai melayani pelanggan akhir lainnya dengan ZDR kecuali mereka memenuhi kriteria yang disetujui Anthropic secara tertulis.
 
 ## Dapatkan daftar
 
-Setelah Anda menyetujui ketentuan, [unduh setiap versi dengan API](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#download-with-the-api). Jika Anda tidak dapat menggunakan API, tim akun Anda dapat mengirimkan daftar kepada Anda sebagai file. Mintalah juga ID versinya kepada mereka.
-
 Anthropic menerbitkan daftar sebagai serangkaian versi. Setiap versi adalah satu file CSV lengkap dengan ID sendiri, yang diawali dengan `elst_`. Daftar ini bersifat rahasia berdasarkan Perjanjian Anda dengan Anthropic: gunakan hanya untuk memeriksa kelayakan, dan bagikan hanya kepada orang-orang di organisasi Anda yang perlu melihatnya untuk melakukan pekerjaan tersebut.
+
+[Unduh setiap versi dengan API](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#download-with-the-api). Jika Anda tidak dapat menggunakan API, tim akun Anda dapat mengirimkan daftar kepada Anda sebagai file. Mintalah juga ID versi tersebut kepada mereka.
 
 ### Unduh daftar dengan API
 
-Permintaan daftar hanya berfungsi di Claude API. Di platform cloud, kirimkan permintaan tersebut dari organisasi Anda di Claude API. Jika Anda tidak memilikinya, mintalah file tersebut kepada tim akun Anda.
+Permintaan daftar hanya berfungsi di Claude API. Di platform cloud, kirimkan permintaan tersebut dari organisasi Anda di Claude API.
 
 Unduh daftar sekali untuk setiap versi, bukan sekali untuk setiap pelanggan akhir.
 
-Kedua permintaan memerlukan beta `platform-efs-attestation-2026-11-05`, yang juga Anda kirimkan saat menandai pelanggan akhir. Untuk kedua permintaan ini, SDK dan CLI mengirimkannya untuk Anda.
+Mendapatkan daftar memerlukan dua permintaan. Keduanya memerlukan beta `platform-efs-attestation-2026-11-05`, yang dikirimkan oleh SDK dan CLI untuk Anda.
 
-Pertama, [temukan versi terbaru](https://platform.claude.com/docs/id/api/beta/user_profiles/eligibility_lists/list). Di `policy`, kirimkan `efs_edc_20261119`, yaitu nama kebijakan Anthropic tempat daftar tersebut berada. Anda menggunakan nama yang sama saat menandai pelanggan akhir:
+Pertama, [temukan versi terbaru](https://platform.claude.com/docs/id/api/beta/user_profiles/eligibility_lists/list) dari daftar untuk kebijakan `efs_edc_20261119`:
 
 <CodeGroup>
   <CodeGroupItem>
@@ -334,9 +342,7 @@ Kemudian, [unduh file versi tersebut](https://platform.claude.com/docs/id/api/be
 
 Sebelum Anda menggunakan file, periksa bahwa ukuran dan hash SHA-256-nya cocok dengan `size_bytes` dan `sha256`. Jika salah satu nilai berbeda, unduh seluruh file lagi.
 
-Simpan ID versi bersama hasil Anda. Anda menyebutkannya saat Anda [menandai pelanggan akhir](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer).
-
-Jika unduhan mengembalikan error 404, cari versi terbaru lagi dan gunakan ID-nya. Organisasi Anda dapat mengunduh hingga 5 kali per menit. Di luar batas itu, permintaan mengembalikan error 429, jadi tunggu 60 detik.
+Jika unduhan mengembalikan error 404, cari versi terbaru lagi dan gunakan ID-nya. Organisasi Anda dapat mengunduh hingga lima kali per menit. Di luar batas itu, permintaan mengembalikan error 429, jadi tunggu 60 detik.
 
 Pada kedua permintaan, error 403 berarti kredensial tidak memiliki [peran yang diperlukan oleh permintaan ini](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#before-you-begin). Setelah error 503, coba lagi.
 
@@ -352,15 +358,15 @@ Bandingkan domain dan nama resmi setiap pelanggan akhir dengan daftar di sistem 
 | Hanya nama resmi yang cocok. | Memenuhi syarat setelah Anda memverifikasi bahwa itu adalah perusahaan yang memiliki perjanjian dengan Anda. |
 | Tidak ada yang cocok. | Tidak memenuhi syarat melalui daftar. |
 
-Ikuti aturan berikut saat Anda mencocokkan pelanggan akhir:
+Saat Anda mencocokkan pelanggan akhir dengan daftar, ikuti aturan berikut:
 
 * Gunakan domain utama perusahaan. Abaikan domain email pribadi, seperti `gmail.com`.
 * Periksa setiap badan hukum secara terpisah, termasuk anak perusahaan dan lembaga pemerintah. Kecocokan pada induk perusahaan tidak mencakup entitas terkait kecuali Anthropic mengonfirmasinya secara tertulis.
-* Catat versi daftar, tanggal, dan hasil untuk setiap pelanggan akhir.
+* Catat ID versi daftar, tanggal, dan hasil untuk setiap pelanggan akhir. Anda memerlukan ID tersebut untuk [menandai setiap pelanggan akhir yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer).
 
 Kecocokan saja tidak mengaktifkan ZDR. Untuk menawarkan ZDR kepada pelanggan akhir, Anda juga [menandai mereka sebagai memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer) dan [memisahkan lalu lintas mereka](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic). Pelanggan akhir tidak perlu melakukan apa pun.
 
-Untuk pelanggan akhir yang tidak cocok, [terapkan kriteria apa pun yang disetujui Anthropic secara tertulis](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#if-you-check-without-the-list). Anthropic dapat menambahkan perusahaan ke daftar, jadi lihat juga [Saat ada versi baru](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#when-theres-a-new-version).
+Untuk pelanggan akhir yang tidak cocok, [terapkan kriteria apa pun yang disetujui Anthropic secara tertulis](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#if-you-check-without-the-list). Daftar ini berubah, jadi periksa mereka lagi [saat ada versi baru](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#when-theres-a-new-version).
 
 ## Pisahkan lalu lintas yang memenuhi syarat
 
@@ -378,19 +384,21 @@ Cara Anda memisahkan kelompok-kelompok tersebut bergantung pada platform:
 * **Claude Models on Google Cloud (Google managed):** Gunakan proyek Google Cloud terpisah untuk setiap kelompok, dan kirimkan nomor proyek setiap kelompok kepada tim akun Anthropic Anda.
 * **Microsoft Foundry:** Gunakan langganan Azure terpisah untuk setiap kelompok, dengan pelanggan akhir yang memenuhi syarat berada di langganan yang [memiliki Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/microsoft-foundry-data-handling#legacy-zero-data-retention). Kirimkan ID langganan setiap kelompok kepada tim akun Anthropic Anda.
 
-Jika penggunaan Anda sendiri berada di organisasi yang sama dengan lalu lintas pelanggan akhir, kirimkan melalui workspace ketiga. Jika Anda berencana mengadopsi [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview), gunakan [organisasi terpisah](https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console#h_816b6c2559) untuk penggunaan Anda sendiri sebagai gantinya, sehingga Anda hanya memindahkan lalu lintas Anda satu kali. Rencanakan penyiapan organisasi tersebut bersama tim akun Anda sebelum Anda membuatnya, karena organisasi baru mungkin dimulai tanpa [Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope).
+Tempatkan penggunaan Anda sendiri di workspace, akun, proyek, atau langganan ketiga. Jika Anda berencana mengadopsi [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview), gunakan [organisasi terpisah](https://support.claude.com/en/articles/9796807-create-and-manage-workspaces-in-the-claude-console#h_816b6c2559) untuk penggunaan Anda sendiri sebagai gantinya, sehingga Anda hanya memindahkan lalu lintas Anda satu kali. Rencanakan penyiapan organisasi tersebut bersama tim akun Anda sebelum Anda membuatnya, karena organisasi baru mungkin dimulai tanpa Legacy ZDR.
 
-Dengan [Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope), menyetujui ketentuan di Verification Portal akan mengaktifkan akses ke model-model ini dengan ZDR untuk workspace Anda.
+Dengan [Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#zero-data-retention-zdr-scope), menyetujui ketentuan di Verification Portal akan memberikan workspace Anda akses dengan ZDR ke model-model yang dicakup oleh ketentuan Anda.
 
 <Warning>
   Saat akses aktif, akses tersebut mencakup setiap workspace tanpa retensi 30 hari di organisasi yang melayani pelanggan akhir Anda, termasuk Default Workspace. Jadi, siapkan workspace untuk pelanggan akhir yang tidak memenuhi syarat sebelum Anda mengirimkan permintaan mereka ke model-model ini.
 </Warning>
 
-Di platform cloud mana pun, hubungi tim akun Anthropic Anda sebelum Anda menyetujui ketentuan, karena mereka mungkin perlu menyiapkan akses terlebih dahulu. Tunggu hingga mereka mengonfirmasi bahwa akses dengan ZDR sudah aktif sebelum Anda memindahkan lalu lintas yang memenuhi syarat ke platform tersebut.
+Di platform cloud mana pun, hubungi tim akun Anthropic Anda sebelum Anda menyetujui ketentuan, karena mereka mungkin perlu menyiapkan akses terlebih dahulu. Sampai mereka mengonfirmasi bahwa ZDR sudah aktif di sana, jangan mengandalkannya atau memindahkan lalu lintas yang memenuhi syarat ke platform tersebut.
 
-Di Amazon Bedrock, Claude Models on Google Cloud (Google managed), dan Microsoft Foundry, ZDR dapat mencakup seluruh akun, proyek, atau langganan. ZDR dapat aktif kapan saja setelah Anda menyetujui ketentuan. Jika pelanggan akhir yang tidak memenuhi syarat sudah menggunakan model-model ini di sana, pindahkan lalu lintas mereka sebelum Anda menyetujui.
+Di Amazon Bedrock, Claude Models on Google Cloud (Google managed), dan Microsoft Foundry, ZDR dapat mencakup seluruh akun, proyek, atau langganan. Jika pelanggan akhir yang tidak memenuhi syarat sudah menggunakan model-model ini di sana, pindahkan lalu lintas mereka sebelum Anda menyetujui ketentuan. Di Amazon Bedrock, Anda juga harus melakukan opt-in di AWS setelah Anda menyetujui, dan tim akun Anthropic Anda dapat memberi tahu Anda caranya. Di dua platform lainnya, ZDR dapat aktif kapan saja setelah Anda menyetujui.
 
-Langkah-langkah berikut menyiapkan workspace di Claude API, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed):
+### Siapkan workspace
+
+Untuk menyiapkan workspace di Claude API, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed), ikuti langkah-langkah berikut:
 
 <Steps>
   <Step title="Buat workspace">
@@ -404,15 +412,13 @@ Langkah-langkah berikut menyiapkan workspace di Claude API, Claude Platform on A
       Jika [Business Associate Agreement (BAA)](https://support.claude.com/en/articles/15455031) Anda mencakup “protected health information” (informasi kesehatan yang dilindungi), atau PHI, hanya saat Anda menggunakan ZDR, jangan kirim PHI melalui workspace dengan retensi 30 hari.
     </Warning>
 
-    Langkah ini hanya untuk organisasi dengan Legacy ZDR. Jika Anda tidak memilikinya atau tidak yakin, lihat [Jika Anda tidak memiliki Legacy ZDR](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#without-legacy-zdr).
-
     Minta admin organisasi untuk [mengaktifkan retensi 30 hari](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#enable-30-day-retention-for-a-workspace) untuk workspace bagi pelanggan akhir yang tidak memenuhi syarat.
 
     Untuk menggunakan PHI dengan model yang [mewajibkan retensi 30 hari](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), tanyakan kepada tim akun Anda tentang [organisasi yang siap HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness) yang terpisah. Jangan kirimkan PHI sampai mereka mengonfirmasi bahwa organisasi tersebut sudah siap.
   </Step>
 
   <Step title="Siapkan workload">
-    Di Claude API, berikan workload Anda kredensial untuk setiap workspace yang digunakannya: [token federasi akun layanan](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#service-accounts) atau [kunci API pengembang](https://platform.claude.com/docs/id/manage-claude/api-keys#scope). Di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS, [setiap permintaan menyebutkan workspace-nya](https://platform.claude.com/docs/id/manage-claude/workspaces#access-on-cloud-platforms) sebagai gantinya.
+    Di Claude API, berikan workload Anda kredensial untuk setiap workspace yang digunakannya, seperti [token federasi akun layanan](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#service-accounts). Di Claude Models on Google Cloud (Anthropic managed) dan Claude Platform on AWS, [setiap permintaan menyebutkan workspace-nya](https://platform.claude.com/docs/id/manage-claude/workspaces#access-on-cloud-platforms) sebagai gantinya.
 
     Jika sebuah workload melayani lebih dari satu kelompok, minta workload tersebut memilih workspace untuk setiap permintaan berdasarkan hasil kelayakan Anda. Workload yang berganti workspace tidak dapat menjangkau beberapa sumber daya dari workspace lamanya, jadi periksa [sumber daya mana yang dicakup dalam workspace](https://platform.claude.com/docs/id/manage-claude/workspaces#api-keys-and-resource-scoping).
   </Step>
@@ -424,11 +430,11 @@ Langkah-langkah berikut menyiapkan workspace di Claude API, Claude Platform on A
 
 ### Periksa bahwa akses sudah aktif
 
-Sebelum Anda memindahkan lalu lintas yang memenuhi syarat, periksa penyiapan Anda. Di Amazon Bedrock, Claude Models on Google Cloud (Google managed), dan Microsoft Foundry, tanyakan kepada tim akun Anda cara memeriksanya. Di platform lainnya, pastikan pengaturan retensi dan kirimkan permintaan uji:
+Sebelum Anda memindahkan lalu lintas yang memenuhi syarat, periksa penyiapan Anda. Di Amazon Bedrock, Claude Models on Google Cloud (Google managed), dan Microsoft Foundry, tim akun Anthropic Anda yang mengonfirmasi bahwa akses sudah aktif. Di platform lainnya, pastikan pengaturan retensi dan kirimkan permintaan uji:
 
 <Steps>
   <Step title="Pastikan pengaturan retensi">
-    Minta admin organisasi untuk membuka halaman [Data retention](https://platform.claude.com/data-controls/retention) di Claude Console. Jika halaman tersebut memiliki menu dropdown di bagian atas, pilih setiap workspace di sana.
+    Minta admin organisasi untuk membuka halaman [Retensi data](https://platform.claude.com/data-controls/retention) di Claude Console. Jika halaman tersebut memiliki menu dropdown di bagian atas, pilih setiap workspace di sana.
 
     Pastikan bahwa workspace untuk pelanggan akhir yang tidak memenuhi syarat memiliki retensi data standar (30 hari) dan workspace untuk pelanggan akhir yang memenuhi syarat tidak. Pengaturan yang salah tidak mengembalikan error.
   </Step>
@@ -440,19 +446,19 @@ Sebelum Anda memindahkan lalu lintas yang memenuhi syarat, periksa penyiapan And
 
 Jika error berlanjut atau workspace tersebut memiliki retensi data standar, hubungi tim akun Anda.
 
-Saat akses aktif, pindahkan lalu lintas yang memenuhi syarat ke workspace untuk pelanggan akhir yang memenuhi syarat. Jangan memberi tahu pelanggan akhir bahwa ZDR berlaku sampai akses aktif dan Anda telah mencatat bahwa mereka memenuhi syarat, menandai mereka, dan memindahkan lalu lintas mereka.
+Saat akses aktif, [tandai pelanggan akhir yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer), lalu pindahkan lalu lintas mereka ke workspace dengan ZDR. Jangan memberi tahu pelanggan akhir bahwa ZDR berlaku sampai akses aktif dan Anda telah mencatat bahwa mereka memenuhi syarat, menandai mereka, dan memindahkan lalu lintas mereka.
 
 ## Tandai setiap pelanggan akhir yang memenuhi syarat
 
-Untuk menawarkan ZDR kepada pelanggan akhir, tandai mereka sebagai memenuhi syarat pada profil pengguna mereka. Tanda hanya mencakup pelanggan akhir yang Anda periksa, jadi jangan gunakan ulang profil pengguna. Tanda tidak memindahkan lalu lintas, jadi Anda tetap memerlukan [workspace terpisah](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic).
+Untuk menawarkan ZDR kepada pelanggan akhir, tandai mereka sebagai memenuhi syarat pada profil pengguna mereka. Tanda hanya mencakup pelanggan akhir yang Anda periksa, jadi jangan gunakan ulang profil pengguna mereka untuk siapa pun lainnya.
 
-Dengan menandai pelanggan akhir, Anda memberi tahu Anthropic bahwa Anda telah menetapkan kelayakan mereka sebagaimana diwajibkan oleh ketentuan Anda. Jika ketentuan Anda mewajibkan catatan, Anda juga memberi tahu Anthropic bahwa Anda menyimpannya, dan Anthropic mungkin mengaudit catatan tersebut. Sebelum Anda [menghapus tanda](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#remove-a-mark), hentikan pengiriman permintaan pelanggan akhir tersebut dengan ZDR.
+Dengan menandai pelanggan akhir, Anda memberi tahu Anthropic bahwa Anda telah menetapkan kelayakan mereka sebagaimana diwajibkan oleh ketentuan Anda. Jika ketentuan Anda mewajibkan catatan, Anda juga memberi tahu Anthropic bahwa Anda menyimpannya, dan Anthropic mungkin mengaudit catatan tersebut.
 
 [Perbarui profil pengguna](https://platform.claude.com/docs/id/api/beta/user_profiles/update) dengan `POST /v1/user_profiles/{id}`. Di `policy_attestations`, atur `efs_edc_20261119` ke `{"type": "list", "eligibility_list_id": "elst_..."}`, dengan ID versi yang Anda gunakan untuk pencocokan. Kunci lain di `policy_attestations` tetap seperti semula.
 
 Untuk pelanggan akhir yang memenuhi kriteria yang disetujui Anthropic secara tertulis, atur `efs_edc_20261119` ke `{"type": "policy"}` sebagai gantinya.
 
-Gunakan ID profil pengguna Anda sendiri sebagai pengganti yang ada dalam contoh. Jika Anda mengirimkan nilai `list`, gunakan juga ID versi Anda sendiri. Di header `anthropic-beta`, kirimkan beta `platform-efs-attestation-2026-11-05` dan jangan kirimkan beta apa pun yang namanya diawali dengan `user-profiles-`. Di SDK dan CLI, panggil metode beta dan teruskan sendiri beta tersebut:
+Dalam contoh, ganti kedua ID dengan ID Anda sendiri. Di header `anthropic-beta`, kirimkan beta `platform-efs-attestation-2026-11-05` dan jangan kirimkan beta apa pun yang namanya diawali dengan `user-profiles-`. Di SDK dan CLI, panggil metode beta dan teruskan sendiri beta tersebut:
 
 <CodeGroup>
   ```bash cURL
@@ -641,27 +647,31 @@ Gunakan ID profil pengguna Anda sendiri sebagai pengganti yang ada dalam contoh.
   ```
 </CodeGroup>
 
-Respons menampilkan tanda di `policy_attestations`. Untuk membacanya nanti, ambil profil pengguna dengan header beta yang sama. Jika pembaruan gagal, periksa statusnya:
+Respons menampilkan tanda di `policy_attestations`. Untuk membacanya nanti, ambil profil pengguna dengan header beta yang sama.
+
+Kemudian, [kirimkan ID profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#attribute-each-request) pada setiap permintaan untuk pelanggan akhir ini.
+
+Jika pembaruan gagal, periksa statusnya:
 
 | Status | Artinya |
 | ----- | ----- |
-| `400` | Header beta tidak ada, ID bukan versi yang diterbitkan atau merupakan [versi yang sudah dihentikan](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#when-theres-a-new-version), atau organisasi Anda tidak memiliki akses ke daftar. Atau, Anda mengirimkan nilai `policy`, tetapi organisasi Anda harus menyebutkan versi daftar. Organisasi uji juga mendapatkan `400`. |
-| `403` | Kredensial tidak memiliki peran yang diperlukan, atau organisasi Anda tidak dapat menandai pelanggan akhir. Untuk kasus kedua, periksa hal yang sama seperti untuk [error 404 pada daftar](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#download-with-the-api). |
+| `400` | Header beta tidak ada. |
+| `400` | ID `elst_` bukan versi yang diterbitkan, atau merupakan [versi yang sudah dihentikan](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#when-theres-a-new-version). |
+| `400` | Organisasi Anda tidak memiliki akses ke daftar. |
+| `400` | Anda mengirimkan nilai `policy`, tetapi organisasi Anda harus menyebutkan versi daftar. |
+| `403` | Kredensial tidak memiliki [peran yang diperlukannya](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#which-role-a-credential-needs). |
+| `403` | Organisasi Anda tidak dapat menandai pelanggan akhir. Periksa hal yang sama seperti untuk [error 404 pada daftar](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#download-with-the-api). |
 | `503` | Anthropic tidak dapat memeriksa akses Anda. Coba lagi. |
-
-Kemudian, [kirimkan ID profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#attribute-each-request) pada setiap permintaan untuk pelanggan akhir ini.
 
 ## Aturan dan kasus khusus
 
 ### Jika Anda tidak memiliki Legacy ZDR
 
-Untuk mengetahui apakah Anda memiliki Legacy ZDR, periksa pengaturan workspace baru di halaman [Data retention](https://platform.claude.com/data-controls/retention). Tanpa Legacy ZDR, workspace Anda memiliki retensi data standar, dan menyetujui ketentuan tidak mengubah hal tersebut. Hubungi tim akun Anda untuk mendapatkan ZDR, lalu kembali ke langkah **Aktifkan retensi 30 hari** di [Pisahkan lalu lintas yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic).
+Untuk mengetahui apakah Anda memiliki Legacy ZDR, periksa pengaturan workspace baru di halaman [Retensi data](https://platform.claude.com/data-controls/retention). Tanpa Legacy ZDR, workspace Anda memiliki retensi data standar, dan menyetujui ketentuan saja tidak mengubah hal tersebut. Tanyakan kepada tim akun Anda tentang cara mendapatkan Legacy ZDR sebelum Anda memisahkan lalu lintas.
 
-### Jika pengguna akhir Anda tidak dapat memberikan prompt ke model
+### Jika pengguna akhir Anda tidak dapat mengarahkan atau memberikan prompt ke model
 
-Pengguna akhir adalah orang-orang di luar perusahaan Anda yang menggunakan produk atau layanan Anda. Jika pengguna akhir Anda tidak dapat memberikan prompt ke model, tanyakan kepada tim akun Anda bagaimana pemeriksaan ini berlaku bagi Anda dan cara memisahkan lalu lintas tersebut.
-
-Untuk mengklasifikasikan setiap penawaran dalam produk Anda berdasarkan apa yang dapat diminta dan diperoleh kembali oleh pengguna akhir, lihat [Penawaran promptable dan non-promptable](https://platform.claude.com/docs/id/manage-claude/user-profiles/promptable-offerings#classify-an-offering).
+Pengguna akhir adalah orang-orang di luar perusahaan Anda yang menggunakan produk atau layanan Anda. Jika mereka tidak dapat mengarahkan atau memberikan prompt ke model, [klasifikasikan setiap penawaran](https://platform.claude.com/docs/id/manage-claude/user-profiles/promptable-offerings#classify-an-offering) dalam produk Anda. Jika tim akun Anda mengonfirmasi bahwa Anda hanya memiliki penawaran non-promptable, Anda tidak memerlukan Platform Zero Data Retention terms untuk penawaran tersebut. Selain itu, tanyakan kepada tim akun Anda bagaimana pemeriksaan ini berlaku, cara memisahkan lalu lintas, dan berapa banyak profil pengguna yang Anda perlukan.
 
 ### Saat ada versi baru
 
@@ -669,7 +679,13 @@ Anthropic dapat menambahkan perusahaan ke daftar dan menghapus perusahaan dari d
 
 Anthropic juga dapat menghentikan suatu versi. Jika Anda mengirimkan ID versi yang sudah dihentikan untuk menandai pelanggan akhir, permintaan mengembalikan error `400`. Cocokkan pelanggan akhir dengan versi terbaru dan tandai mereka dengan ID versi tersebut.
 
-Versi baru atau versi yang sudah dihentikan tidak mengubah tanda yang telah Anda buat, jadi Anda tidak perlu mengirimkannya lagi. Pelanggan akhir yang memenuhi syarat saat Anda pertama kali melayani mereka dengan ZDR tetap memenuhi syarat kecuali Anthropic memberi tahu Anda sebaliknya. Hal ini berlaku meskipun mereka dihapus dari daftar. Jika pelanggan akhir tidak lagi boleh mendapatkan ZDR, [hapus tandanya](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#remove-a-mark).
+Versi baru atau versi yang sudah dihentikan tidak mengubah tanda yang telah Anda buat, jadi Anda tidak perlu mengirimkannya lagi. Pelanggan akhir yang memenuhi syarat saat Anda pertama kali melayani mereka dengan ZDR tetap memenuhi syarat, meskipun mereka dihapus dari daftar, kecuali Anthropic memberi tahu Anda sebaliknya.
+
+Untuk mengakhiri ZDR bagi pelanggan akhir, hentikan pengiriman permintaan mereka dengan ZDR. [Hapus tanda mereka](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#remove-a-mark) hanya jika mereka tidak juga [memiliki Enterprise Frontier Safeguards melalui Anda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-eligibility-rules#customers-with-zdr).
+
+### Jika Anda mengganti profil pengguna
+
+Profil pengguna pelanggan akhir seharusnya tidak berubah. Jika Anda perlu mengubahnya, jangan mengubahnya lebih dari sekali dalam periode 30 hari mana pun. [Tandai profil pengguna baru](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#mark-each-eligible-end-customer) sebelum Anda mengirimkan ID-nya.
 
 ### Jika Anda perlu menghapus tanda
 

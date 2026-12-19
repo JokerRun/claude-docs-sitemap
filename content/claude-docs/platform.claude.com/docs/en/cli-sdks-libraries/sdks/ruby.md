@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/ruby
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 9b67f8e08e9044219d8e1708d85e4a7f5eb1c12f7b99cb071846718874fdc3ad
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 4dc7909beebe051f77dd900c85501cfee2438ac6d754cd9a22badeeb51bfc3ee
 ---
 
 ---
@@ -126,7 +126,7 @@ anthropic.beta.messages.tool_runner(
 
 ## Structured outputs
 
-For complete structured outputs documentation including Ruby examples, see [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
+For a first example, see [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs). For more options, see [Ruby SDK helpers](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/sdk-helpers#ruby).
 
 ## Handling errors
 

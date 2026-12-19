@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces/update
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: f019b94135a0a29f605c0d60b1d4cb615b7a2b1a170cd4246bbe67d2512f45be
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a1f3d525b0c358b72102186f1cdc0640f5557d8dab54066dca001f8608bc3c2b
 ---
 
 ---
@@ -139,6 +139,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

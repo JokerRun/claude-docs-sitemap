@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 42686b66a81b4408c54535367ea226aec4d87ddeea36968d7dc5b9c94020cbab
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a9eeb9efa911bf90bac7efd8bde3bcbcc48e397b306d10860634b207662400c5
 ---
 
 ---
@@ -139,6 +139,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -780,6 +782,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -1254,6 +1258,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -1732,6 +1738,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -2323,6 +2331,8 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -2494,6 +2504,8 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -3607,6 +3619,8 @@ See [Send an end customer a link to the Verification Portal](https://platform.cl
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -3816,6 +3830,8 @@ List the versions of the eligibility list that `policy` names, newest first. To 
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -4039,6 +4055,8 @@ Read one version of an eligibility list. Only platforms that Anthropic has appro
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -4255,6 +4273,8 @@ Download the file of one version of an eligibility list. Compare the copy's leng
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -4423,6 +4443,8 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -4987,6 +5009,8 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

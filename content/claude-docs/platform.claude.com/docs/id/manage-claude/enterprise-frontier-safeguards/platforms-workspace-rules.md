@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 63e0e3e65dce76d7d4d59047974899c5d23693c7ac7b02502a0ac76a4bb1f057
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 5b68bf94e8b8d1863925d42a370d732a17ff4ab6d56d4d81426a90c2f3e44009
 ---
 
 ---
@@ -33,7 +33,7 @@ Permintaan Messages API melewati workspace tempat kredensialnya bertindak. Permi
 
 ## Kapan dan di mana Access Transparency aktif
 
-Access Transparency adalah catatan Compliance API tentang akses ke data Anda oleh personel Anthropic, untuk [semua yang dicakup Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-covers). Hal yang mengaktifkannya, dan di mana, berbeda dari aturan di halaman [Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency) dan di bagian [Periksa Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) dalam panduan EFS.
+Access Transparency adalah catatan Compliance API tentang akses ke data Anda oleh personel Anthropic, untuk [semua yang dicakup Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-covers). Jika terdapat perbedaan, aturan di bagian ini menggantikan aturan di halaman [Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency) dan di bagian [Periksa Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) dalam panduan EFS.
 
 Aturan ini berlaku di Claude Platform, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed). Setelah [penyiapan oleh Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup), Access Transparency aktif secara permanen untuk satu workspace dalam satu waktu di organisasi yang membawa lalu lintas pelanggan Anda:
 

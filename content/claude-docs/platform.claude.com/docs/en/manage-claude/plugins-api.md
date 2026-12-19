@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/plugins-api
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 843c954dce2ca555ee32014b9dee50f0d1c727b41828fd16e37f88bb2554ce2e
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 17275775dc098aedd00eb30c470023d73ec7765d41ae2bf5afb16e5454ec3048
 ---
 
 ---
@@ -52,7 +52,7 @@ Members and administrators can add plugins in claude.ai, so the inventory might 
 * Your primary owner creates an Enterprise Admin API key on the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**API** under **Organization settings**). See [Create a key for a Claude Enterprise organization](https://platform.claude.com/docs/en/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization). The key needs the `read:plugins` scope, the `write:plugins` scope, or both. Two other scopes also allow reads: see [Scopes](https://platform.claude.com/docs/en/manage-claude/plugins-api#scopes).
 * Without the SDK or the CLI, a request carries the `x-api-key` and `anthropic-version: 2026-10-21` headers. A request with a JSON body also carries `content-type: application/json`. For the `anthropic-version` header’s values, see [API versions](https://platform.claude.com/docs/en/api/versioning).
 
-The SDK exposes these endpoints under `client.beta.organization` (csharp, go: `client.Beta.Organization`; java, rust: `client.beta().organization()`; php: `$client->beta->organization`), and the [`ant` CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) under `ant beta:organization`; they send the `anthropic-version` header for you. The examples on this page read the Admin API key from the `ANTHROPIC_API_KEY` environment variable. Where the SDK or the CLI fetches more pages for you, `limit` sets the page size, not the total (see [Pagination](https://platform.claude.com/docs/en/manage-claude/plugins-api#pagination)).
+The SDK exposes these endpoints under `client.organization` (csharp, go: `client.Organization`; java, rust: `client.organization()`; php: `$client->organization`), and the [`ant` CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) under `ant organization`; they send the `anthropic-version` header for you. The examples on this page read the Enterprise Admin API key from the `ANTHROPIC_API_KEY` environment variable. Where the SDK or the CLI fetches more pages for you, `limit` (csharp, go: `Limit`; java, rust: `.limit()`) sets the page size, not the total (see [Pagination](https://platform.claude.com/docs/en/manage-claude/plugins-api#pagination)).
 
 A request that sends the [beta header](https://platform.claude.com/docs/en/api/beta-headers) `anthropic-beta: ce-plugins-2026-09-01` gets `content_scan.reason` values with hyphens in place of underscores, such as `credential-exposure` for `credential_exposure`. Some releases of the SDK and the `ant` CLI send this header for you. An upgrade to a release that does not send it changes the values you get.
 
@@ -66,18 +66,17 @@ List the plugins in your organization’s own marketplaces, newest first:
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins?owner_type=organization&limit=20" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins list --owner-type organization --limit 20
+  ant organization:plugins list --owner-type organization --limit 20
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  plugins = client.beta.organization.plugins.list(owner_type="organization", limit=20)
+  plugins = client.organization.plugins.list(owner_type="organization", limit=20)
 
   # Automatically fetches more pages as needed.
   for plugin in plugins:
@@ -87,7 +86,7 @@ List the plugins in your organization’s own marketplaces, newest first:
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const plugins = await client.beta.organization.plugins.list({
+  const plugins = await client.organization.plugins.list({
     owner_type: "organization",
     limit: 20
   });
@@ -98,12 +97,12 @@ List the plugins in your organization’s own marketplaces, newest first:
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.Plugins;
+  using Anthropic.Models.Organization.Plugins;
 
   AnthropicClient client = new();
 
-  var page = await client.Beta.Organization.Plugins.List(
-      new() { OwnerType = BetaPluginOwnerType.Organization, Limit = 20 }
+  var page = await client.Organization.Plugins.List(
+      new() { OwnerType = PluginOwnerType.Organization, Limit = 20 }
   );
 
   await foreach (var plugin in page.Paginate())
@@ -115,8 +114,8 @@ List the plugins in your organization’s own marketplaces, newest first:
   ```go Go
   client := anthropic.NewClient()
 
-  plugins := client.Beta.Organization.Plugins.ListAutoPaging(context.Background(), anthropic.BetaOrganizationPluginListParams{
-  	OwnerType: anthropic.BetaPluginOwnerTypeOrganization,
+  plugins := client.Organization.Plugins.ListAutoPaging(context.Background(), anthropic.OrganizationPluginListParams{
+  	OwnerType: anthropic.PluginOwnerTypeOrganization,
   	Limit:     anthropic.Int(20),
   })
 
@@ -130,17 +129,17 @@ List the plugins in your organization’s own marketplaces, newest first:
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.BetaPluginOwnerType;
-  import com.anthropic.models.beta.organization.plugins.PluginListParams;
+  import com.anthropic.models.organization.plugins.PluginOwnerType;
+  import com.anthropic.models.organization.plugins.PluginListParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginListParams.builder()
-          .ownerType(BetaPluginOwnerType.ORGANIZATION)
+          .ownerType(PluginOwnerType.ORGANIZATION)
           .limit(20)
           .build();
-      var plugins = client.beta().organization().plugins().list(params);
+      var plugins = client.organization().plugins().list(params);
 
       for (var plugin : plugins.autoPager()) {
           IO.println(plugin.id() + ": " + plugin.name());
@@ -149,12 +148,12 @@ List the plugins in your organization’s own marketplaces, newest first:
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\PluginOwnerType;
+  use Anthropic\Organization\Plugins\PluginOwnerType;
   // ...
 
   $client = new Client();
 
-  $plugins = $client->beta->organization->plugins->list(
+  $plugins = $client->organization->plugins->list(
       limit: 20,
       ownerType: PluginOwnerType::ORGANIZATION,
   );
@@ -168,7 +167,7 @@ List the plugins in your organization’s own marketplaces, newest first:
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  page = client.beta.organization.plugins.list(owner_type: :organization, limit: 20)
+  page = client.organization.plugins.list(owner_type: :organization, limit: 20)
 
   page.auto_paging_each do |plugin|
     puts "#{plugin.id}: #{plugin.name}"
@@ -177,19 +176,14 @@ List the plugins in your organization’s own marketplaces, newest first:
 
   ```rust Rust
   // cargo add anthropic --features admin
-  use anthropic::types::beta::organization::plugins::{BetaPluginOwnerType, PluginListParams};
+  use anthropic::types::organization::plugins::{PluginListParams, PluginOwnerType};
 
   let client = anthropic::Client::from_env()?;
 
   let params = PluginListParams::new()
-      .owner_type(BetaPluginOwnerType::Organization)
+      .owner_type(PluginOwnerType::Organization)
       .limit(20);
-  let mut plugins = client
-      .beta()
-      .organization()
-      .plugins()
-      .list(params)
-      .auto_pager();
+  let mut plugins = client.organization().plugins().list(params).auto_pager();
 
   // Automatically fetches more pages as needed.
   while let Some(plugin) = plugins.try_next().await? {
@@ -243,9 +237,11 @@ In this example the plugin is pinned to an earlier version: a newer version (`la
 | `read:plugins` | Every `GET` endpoint on this page, including archive downloads, plus marketplace validation. |
 | `write:plugins` | Every `POST` and `DELETE` endpoint on this page: create a plugin, create a version, change the served version, delete a plugin, set and remove installation settings, and set a marketplace’s default, plus marketplace validation. It does not grant reads. |
 | `read:org_audit` | A read-only scope for security-audit integrations: every `GET` endpoint on this page, including archive downloads, plus the [User management](https://platform.claude.com/docs/en/manage-claude/user-management) and [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) read endpoints. It does not grant marketplace validation or any write. |
-| `read:compliance_org_data` | The Compliance API’s scope for organization metadata (names, types, roles, and groups) and effective settings. Grants every `GET` endpoint on this page, exactly as `read:org_audit` does, so a Compliance Access Key can read plugins without a second key. It does not grant marketplace validation or any write. |
+| `read:compliance_org_data` | The Compliance API’s scope for organization metadata (names, types, roles, and groups) and effective settings. Grants every `GET` endpoint on this page while the Compliance API is on, so a Compliance Access Key can read plugins without a second key. It does not grant marketplace validation or any write. |
 
 A key can carry several scopes. An integration that uploads a plugin and then reads it back needs both `read:plugins` and `write:plugins`. Wherever this page says an endpoint requires the `read:plugins` scope, a key with `read:org_audit` or `read:compliance_org_data` works too.
+
+While the Compliance API is off, a `GET` request returns `400` if the key has `read:compliance_org_data` but neither `read:plugins` nor `read:org_audit`. A key with no organization of its own gets `404` instead (see [Reading another organization under the same parent](https://platform.claude.com/docs/en/manage-claude/plugins-api#reading-another-organization-under-the-same-parent)).
 
 ### Access to members’ plugin files
 
@@ -257,7 +253,7 @@ Each of these read scopes can download the files of plugins in members’ person
 
 To read a linked organization, pass its ID in the `organization_id` query parameter on any `GET` endpoint on this page. The ID is the organization UUID shown in claude.ai’s settings (its `org_`-prefixed form is accepted too). Without the parameter, the key reads the organization it was created in. A key with no organization of its own must always pass `organization_id`. Writes do not accept `organization_id`.
 
-A `404` means the named organization is not under the key’s parent or the API is not available to it. A key that can’t read linked organizations also gets `404` if it names an organization other than its own. A value that is not a UUID or `org_` ID returns `400`.
+A `404` means the named organization is not under the key’s parent or the API is not available to it. A key that can’t read linked organizations also gets `404` if it names an organization other than its own. A key with no organization of its own gets `404` on every request while the Compliance API is off. A value that is not a UUID or `org_` ID returns `400`.
 
 ## Key concepts
 
@@ -301,7 +297,19 @@ Every upload creates a new, immutable **version**, whether it comes from this AP
 * `latest_version_id`: the newest version
 * `served_version_id`: the version members are served
 
-By default `served_version_pinned` is `false`: the served version normally follows the newest one. When content scanning is on, a version saved in claude.ai might **wait** for its content scan: it is stored but not served at once. This page uses “wait” only for a version saved in claude.ai, not for one that a member or an administrator publishes into a plugin. While scanning is on, a waiting version is served only when its `content_scan` reads `completed` with `pass` or `warn`. While a version waits, `served_version_id` names an earlier version than `latest_version_id`. Do not poll until the two IDs match: they might stay different, for example when the scan fails.
+By default, `served_version_pinned` (java, php: `servedVersionPinned`; csharp, go: `ServedVersionPinned`) is `false`: the served version normally follows the newest one. When content scanning is on, an unpinned plugin serves a new version according to its source:
+
+* **Uploaded through this API:** It is normally served at once.
+* **Saved in claude.ai or stored by a Git synchronization:** It might **wait** for its content scan: it is stored, and the served version does not change. Otherwise, it is served at once.
+* **Published into the plugin by a member or an administrator:** It is served and pinned when the publish goes through (see [Plugin pins](https://platform.claude.com/docs/en/manage-claude/plugins-api#pins)).
+
+A version that is served at once can leave members without the plugin during its scan and after a failed one (see [Content scanning](https://platform.claude.com/docs/en/manage-claude/plugins-api#content-scanning)).
+
+On a pinned plugin, a version saved in claude.ai can wait too. While a version waits, the two pointers differ, and these rules apply:
+
+* While scanning is on, it is served only when its `content_scan` (java, php: `contentScan`; csharp, go: `ContentScan`) reads `completed` with `pass` or `warn`. It is then normally served without anyone choosing it.
+* It might never be served, for example when the scan fails or an upload cancels the wait. Do not poll for the pointers to match.
+* The plugin’s `content_scan` (java, php: `contentScan`; csharp, go: `ContentScan`) does not describe it, and storing it might not change the plugin’s `updated_at` (java, php: `updatedAt`; csharp, go: `UpdatedAt`). Read the version itself, which is normally the newest one (see [Get a version](https://platform.claude.com/docs/en/manage-claude/plugins-api#get-a-version)).
 
 The rules in this section describe organization-owned plugins. A member-owned plugin’s served version is controlled by its owner in claude.ai.
 
@@ -379,7 +387,9 @@ When the scan withholds a plugin, an earlier version is not served instead. Memb
 
 A version you upload through this API never waits for its content scan. The scan runs in the background, and you read the version to see its result. When the upload becomes the served version, members lose the plugin until its `content_scan` reads `completed` with `pass` or `warn`. To keep members on the current version while a new one is scanned, pin the plugin first. A pin cannot be undone (see [Pins](https://platform.claude.com/docs/en/manage-claude/plugins-api#pins)).
 
-While a version saved in claude.ai waits for its scan, the served version does not change. When your API upload becomes the served version, any wait ends: the waiting version is served only if someone chooses it. The plugin object shows only its served version’s scan. To see a waiting version’s scan, read the version (see [List a plugin’s versions](https://platform.claude.com/docs/en/manage-claude/plugins-api#list-a-plugins-versions)).
+When your upload becomes the served version, it also cancels any wait (see [Versions and the served version](https://platform.claude.com/docs/en/manage-claude/plugins-api#versions-and-the-served-version)). The version that was waiting is then served only if someone chooses it.
+
+The plugin object shows only its served version’s scan. To see a waiting version’s scan, read the version (see [Get a version](https://platform.claude.com/docs/en/manage-claude/plugins-api#get-a-version)).
 
 #### Failed scans allowed in claude.ai
 
@@ -495,12 +505,11 @@ Serving a version does not make the plugin available to members. A plugin create
        -H "content-type: application/json" \
        -H "x-api-key: $ANTHROPIC_API_KEY" \
        -H "anthropic-version: 2026-10-21" \
-       -H "anthropic-beta: ce-plugins-2026-09-01" \
        -d '{"installation_preference": "required"}'
      ```
 
      ```bash CLI
-     ant beta:organization:plugins:installation-settings update \
+     ant organization:plugins:installation-settings update \
        --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
        --target organization \
        --installation-preference required
@@ -509,7 +518,7 @@ Serving a version does not make the plugin available to members. A plugin create
      ```python Python
      client = anthropic.Anthropic()
 
-     setting = client.beta.organization.plugins.installation_settings.update(
+     setting = client.organization.plugins.installation_settings.update(
          "organization",
          plugin_id="plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
          installation_preference="required",
@@ -522,29 +531,26 @@ Serving a version does not make the plugin available to members. A plugin create
      ```typescript TypeScript
      const client = new Anthropic();
 
-     const setting = await client.beta.organization.plugins.installationSettings.update(
-       "organization",
-       {
-         plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-         installation_preference: "required"
-       }
-     );
+     const setting = await client.organization.plugins.installationSettings.update("organization", {
+       plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
+       installation_preference: "required"
+     });
 
      console.log(`plugin_id: ${setting.plugin_id}`);
      console.log(`installation_preference: ${setting.installation_preference}`);
      ```
 
      ```csharp C#
-     using Anthropic.Models.Beta.Organization.Plugins;
+     using Anthropic.Models.Organization.Plugins;
 
      AnthropicClient client = new();
 
-     var setting = await client.Beta.Organization.Plugins.InstallationSettings.Update(
+     var setting = await client.Organization.Plugins.InstallationSettings.Update(
          "organization",
          new()
          {
              PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-             InstallationPreference = BetaPluginInstallationPreference.Required,
+             InstallationPreference = PluginInstallationPreference.Required,
          }
      );
 
@@ -555,12 +561,12 @@ Serving a version does not make the plugin available to members. A plugin create
      ```go Go
      client := anthropic.NewClient()
 
-     setting, err := client.Beta.Organization.Plugins.InstallationSettings.Update(
+     setting, err := client.Organization.Plugins.InstallationSettings.Update(
      	context.Background(),
      	"organization",
-     	anthropic.BetaOrganizationPluginInstallationSettingUpdateParams{
+     	anthropic.OrganizationPluginInstallationSettingUpdateParams{
      		PluginID:               "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-     		InstallationPreference: anthropic.BetaPluginInstallationPreferenceRequired,
+     		InstallationPreference: anthropic.PluginInstallationPreferenceRequired,
      	},
      )
      if err != nil {
@@ -572,17 +578,17 @@ Serving a version does not make the plugin available to members. A plugin create
      ```
 
      ```java Java
-     import com.anthropic.models.beta.organization.plugins.BetaPluginInstallationPreference;
-     import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingUpdateParams;
+     import com.anthropic.models.organization.plugins.PluginInstallationPreference;
+     import com.anthropic.models.organization.plugins.installationsettings.InstallationSettingUpdateParams;
 
      void main() {
          AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
          var params = InstallationSettingUpdateParams.builder()
              .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
-             .installationPreference(BetaPluginInstallationPreference.REQUIRED)
+             .installationPreference(PluginInstallationPreference.REQUIRED)
              .build();
-         var setting = client.beta().organization().plugins().installationSettings()
+         var setting = client.organization().plugins().installationSettings()
              .update("organization", params);
 
          IO.println("plugin_id: " + setting.pluginId());
@@ -591,12 +597,12 @@ Serving a version does not make the plugin available to members. A plugin create
      ```
 
      ```php PHP
-     use Anthropic\Beta\Organization\Plugins\PluginInstallationPreference;
+     use Anthropic\Organization\Plugins\PluginInstallationPreference;
      // ...
 
      $client = new Client();
 
-     $setting = $client->beta->organization->plugins->installationSettings->update(
+     $setting = $client->organization->plugins->installationSettings->update(
          target: 'organization',
          pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
          installationPreference: PluginInstallationPreference::REQUIRED,
@@ -610,7 +616,7 @@ Serving a version does not make the plugin available to members. A plugin create
      client = Anthropic::Client.new
 
      plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-     setting = client.beta.organization.plugins.installation_settings.update(
+     setting = client.organization.plugins.installation_settings.update(
        "organization",
        plugin_id: plugin_id,
        installation_preference: :required
@@ -621,8 +627,8 @@ Serving a version does not make the plugin available to members. A plugin create
      ```
 
      ```rust Rust
-     use anthropic::types::beta::organization::plugins::{
-         BetaPluginInstallationPreference, installation_settings::InstallationSettingUpdateParams,
+     use anthropic::types::organization::plugins::{
+         PluginInstallationPreference, installation_settings::InstallationSettingUpdateParams,
      };
 
      let client = anthropic::Client::from_env()?;
@@ -630,10 +636,9 @@ Serving a version does not make the plugin available to members. A plugin create
      let params = InstallationSettingUpdateParams::builder()
          .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
          .target("organization")
-         .installation_preference(BetaPluginInstallationPreference::Required)
+         .installation_preference(PluginInstallationPreference::Required)
          .build();
      let setting = client
-         .beta()
          .organization()
          .plugins()
          .installation_settings()
@@ -652,7 +657,7 @@ Serving a version does not make the plugin available to members. A plugin create
 
 ### Keep a security inventory in sync
 
-Run these steps as a nightly job:
+To find and download the plugins that need a security review, run these steps as a nightly job:
 
 <Steps>
   <Step title="List every plugin">
@@ -762,18 +767,17 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins?owner_type=organization&limit=20" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins list --owner-type organization --limit 20
+  ant organization:plugins list --owner-type organization --limit 20
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  plugins = client.beta.organization.plugins.list(owner_type="organization", limit=20)
+  plugins = client.organization.plugins.list(owner_type="organization", limit=20)
 
   # Automatically fetches more pages as needed.
   for plugin in plugins:
@@ -783,7 +787,7 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const plugins = await client.beta.organization.plugins.list({
+  const plugins = await client.organization.plugins.list({
     owner_type: "organization",
     limit: 20
   });
@@ -794,12 +798,12 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.Plugins;
+  using Anthropic.Models.Organization.Plugins;
 
   AnthropicClient client = new();
 
-  var page = await client.Beta.Organization.Plugins.List(
-      new() { OwnerType = BetaPluginOwnerType.Organization, Limit = 20 }
+  var page = await client.Organization.Plugins.List(
+      new() { OwnerType = PluginOwnerType.Organization, Limit = 20 }
   );
 
   await foreach (var plugin in page.Paginate())
@@ -811,8 +815,8 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```go Go
   client := anthropic.NewClient()
 
-  plugins := client.Beta.Organization.Plugins.ListAutoPaging(context.Background(), anthropic.BetaOrganizationPluginListParams{
-  	OwnerType: anthropic.BetaPluginOwnerTypeOrganization,
+  plugins := client.Organization.Plugins.ListAutoPaging(context.Background(), anthropic.OrganizationPluginListParams{
+  	OwnerType: anthropic.PluginOwnerTypeOrganization,
   	Limit:     anthropic.Int(20),
   })
 
@@ -826,17 +830,17 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.BetaPluginOwnerType;
-  import com.anthropic.models.beta.organization.plugins.PluginListParams;
+  import com.anthropic.models.organization.plugins.PluginOwnerType;
+  import com.anthropic.models.organization.plugins.PluginListParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginListParams.builder()
-          .ownerType(BetaPluginOwnerType.ORGANIZATION)
+          .ownerType(PluginOwnerType.ORGANIZATION)
           .limit(20)
           .build();
-      var plugins = client.beta().organization().plugins().list(params);
+      var plugins = client.organization().plugins().list(params);
 
       for (var plugin : plugins.autoPager()) {
           IO.println(plugin.id() + ": " + plugin.name());
@@ -845,12 +849,12 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\PluginOwnerType;
+  use Anthropic\Organization\Plugins\PluginOwnerType;
   // ...
 
   $client = new Client();
 
-  $plugins = $client->beta->organization->plugins->list(
+  $plugins = $client->organization->plugins->list(
       limit: 20,
       ownerType: PluginOwnerType::ORGANIZATION,
   );
@@ -864,7 +868,7 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  page = client.beta.organization.plugins.list(owner_type: :organization, limit: 20)
+  page = client.organization.plugins.list(owner_type: :organization, limit: 20)
 
   page.auto_paging_each do |plugin|
     puts "#{plugin.id}: #{plugin.name}"
@@ -872,19 +876,14 @@ To find plugins that are new since you last listed them, compare the `id` values
   ```
 
   ```rust Rust
-  use anthropic::types::beta::organization::plugins::{BetaPluginOwnerType, PluginListParams};
+  use anthropic::types::organization::plugins::{PluginListParams, PluginOwnerType};
 
   let client = anthropic::Client::from_env()?;
 
   let params = PluginListParams::new()
-      .owner_type(BetaPluginOwnerType::Organization)
+      .owner_type(PluginOwnerType::Organization)
       .limit(20);
-  let mut plugins = client
-      .beta()
-      .organization()
-      .plugins()
-      .list(params)
-      .auto_pager();
+  let mut plugins = client.organization().plugins().list(params).auto_pager();
 
   // Automatically fetches more pages as needed.
   while let Some(plugin) = plugins.try_next().await? {
@@ -914,13 +913,12 @@ Upload an archive:
   curl -X POST "https://api.anthropic.com/v1/organizations/plugins" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -F "files[]=@dist/sales-toolkit.zip" \
     -F "release_notes=First release"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins create \
+  ant organization:plugins create \
     --file dist/sales-toolkit.zip \
     --release-notes "First release"
   ```
@@ -929,7 +927,7 @@ Upload an archive:
   client = anthropic.Anthropic()
 
   with open("dist/sales-toolkit.zip", "rb") as archive:
-      plugin = client.beta.organization.plugins.create(
+      plugin = client.organization.plugins.create(
           files=[archive],
           release_notes="First release",
       )
@@ -943,7 +941,7 @@ Upload an archive:
 
   const client = new Anthropic();
 
-  const plugin = await client.beta.organization.plugins.create({
+  const plugin = await client.organization.plugins.create({
     files: [fs.createReadStream("dist/sales-toolkit.zip")],
     release_notes: "First release"
   });
@@ -955,7 +953,7 @@ Upload an archive:
   ```csharp C#
   AnthropicClient client = new();
 
-  var plugin = await client.Beta.Organization.Plugins.Create(
+  var plugin = await client.Organization.Plugins.Create(
       new()
       {
           Files = [File.OpenRead("dist/sales-toolkit.zip")],
@@ -976,7 +974,7 @@ Upload an archive:
   }
   defer archive.Close()
 
-  plugin, err := client.Beta.Organization.Plugins.New(context.Background(), anthropic.BetaOrganizationPluginNewParams{
+  plugin, err := client.Organization.Plugins.New(context.Background(), anthropic.OrganizationPluginNewParams{
   	Files:        []io.Reader{archive},
   	ReleaseNotes: anthropic.String("First release"),
   })
@@ -990,23 +988,23 @@ Upload an archive:
 
   ```java Java
   import com.anthropic.core.MultipartField;
-  import com.anthropic.models.beta.organization.plugins.PluginCreateParams;
+  import com.anthropic.models.organization.plugins.PluginCreateParams;
 
   void main() throws Exception {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       // Build the `files[]` part by hand so the archive is sent with its file name,
       // which the upload requires.
-      var archive = MultipartField.<List<InputStream>>builder()
-          .value(List.of(Files.newInputStream(Path.of("dist/sales-toolkit.zip"))))
+      var archive = MultipartField.<InputStream>builder()
+          .value(Files.newInputStream(Path.of("dist/sales-toolkit.zip")))
           .filename("sales-toolkit.zip")
           .contentType("application/octet-stream")
           .build();
       var params = PluginCreateParams.builder()
-          .files(archive)
+          .addFile(archive)
           .releaseNotes("First release")
           .build();
-      var plugin = client.beta().organization().plugins().create(params);
+      var plugin = client.organization().plugins().create(params);
 
       IO.println("id: " + plugin.id());
       IO.println("served_version_id: " + plugin.servedVersionId());
@@ -1018,9 +1016,12 @@ Upload an archive:
 
   $client = new Client();
 
-  $plugin = $client->beta->organization->plugins->create(
+  $archive = fopen('dist/sales-toolkit.zip', 'r')
+      ?: throw new \RuntimeException('Could not open dist/sales-toolkit.zip');
+
+  $plugin = $client->organization->plugins->create(
       files: [
-          FileParam::fromResource(fopen('dist/sales-toolkit.zip', 'r')),
+          FileParam::fromResource($archive),
       ],
       releaseNotes: 'First release',
   );
@@ -1032,7 +1033,7 @@ Upload an archive:
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  plugin = client.beta.organization.plugins.create(
+  plugin = client.organization.plugins.create(
     files: [Pathname("dist/sales-toolkit.zip")],
     release_notes: "First release"
   )
@@ -1042,16 +1043,13 @@ Upload an archive:
   ```
 
   ```rust Rust
+  use anthropic::{Upload, types::organization::plugins::PluginCreateParams};
+
   let client = anthropic::Client::from_env()?;
 
   let archive = Upload::from_path("dist/sales-toolkit.zip").await?;
   let params = PluginCreateParams::new([archive]).release_notes("First release");
-  let plugin = client
-      .beta()
-      .organization()
-      .plugins()
-      .create(params)
-      .await?;
+  let plugin = client.organization().plugins().create(params).await?;
 
   println!("id: {}", plugin.id);
   println!("served_version_id: {}", plugin.served_version_id);
@@ -1096,7 +1094,6 @@ To upload individual files, attach each file under its path within the plugin. E
   curl -X POST "https://api.anthropic.com/v1/organizations/plugins" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -F "files[]=@.claude-plugin/plugin.json;filename=.claude-plugin/plugin.json" \
     -F "files[]=@skills/account-research/SKILL.md;filename=skills/account-research/SKILL.md" \
     -F "marketplace_id=marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
@@ -1105,7 +1102,7 @@ To upload individual files, attach each file under its path within the plugin. E
   ```bash CLI
   # The CLI sends each file under its base name only,
   # so upload the plugin as one archive instead.
-  ant beta:organization:plugins create \
+  ant organization:plugins create \
     --file dist/sales-toolkit.zip \
     --marketplace-id marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r
   ```
@@ -1119,7 +1116,7 @@ To upload individual files, attach each file under its path within the plugin. E
       open(".claude-plugin/plugin.json", "rb") as manifest,
       open("skills/account-research/SKILL.md", "rb") as skill_md,
   ):
-      plugin = client.beta.organization.plugins.create(
+      plugin = client.organization.plugins.create(
           files=[
               (".claude-plugin/plugin.json", manifest),
               ("skills/account-research/SKILL.md", skill_md),
@@ -1132,14 +1129,16 @@ To upload individual files, attach each file under its path within the plugin. E
   ```
 
   ```typescript TypeScript
+  import { toFile } from "@anthropic-ai/sdk";
   import fs from "node:fs";
 
   const client = new Anthropic();
 
-  // The TypeScript SDK sends each file under its base name,
-  // so upload the plugin as one archive.
-  const plugin = await client.beta.organization.plugins.create({
-    files: [fs.createReadStream("dist/sales-toolkit.zip")],
+  // The name passed to toFile keeps each file's path within the plugin;
+  // a bare stream would be sent under its base name only.
+  const paths = [".claude-plugin/plugin.json", "skills/account-research/SKILL.md"];
+  const plugin = await client.organization.plugins.create({
+    files: await Promise.all(paths.map((path) => toFile(fs.createReadStream(path), path))),
     marketplace_id: "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
   });
 
@@ -1154,7 +1153,7 @@ To upload individual files, attach each file under its path within the plugin. E
 
   // FileName keeps each file's path within the plugin; without it, a FileStream
   // is sent under its base name only.
-  var plugin = await client.Beta.Organization.Plugins.Create(
+  var plugin = await client.Organization.Plugins.Create(
       new()
       {
           Files =
@@ -1195,7 +1194,7 @@ To upload individual files, attach each file under its path within the plugin. E
 
   // anthropic.File keeps each file's path within the plugin as the part's file name;
   // a bare *os.File would be sent under its base name and the manifest would not be found.
-  plugin, err := client.Beta.Organization.Plugins.New(context.Background(), anthropic.BetaOrganizationPluginNewParams{
+  plugin, err := client.Organization.Plugins.New(context.Background(), anthropic.OrganizationPluginNewParams{
   	Files: []io.Reader{
   		anthropic.File(manifest, ".claude-plugin/plugin.json", "application/json"),
   		anthropic.File(skillMd, "skills/account-research/SKILL.md", "text/markdown"),
@@ -1212,24 +1211,26 @@ To upload individual files, attach each file under its path within the plugin. E
 
   ```java Java
   import com.anthropic.core.MultipartField;
-  import com.anthropic.models.beta.organization.plugins.PluginCreateParams;
+  import com.anthropic.models.organization.plugins.PluginCreateParams;
 
   void main() throws Exception {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-      // The `files` setters on PluginCreateParams take one file name for the whole
-      // list, so upload the plugin as one archive instead: a single hand-built
-      // part that carries the archive's file name, which the upload requires.
-      var archive = MultipartField.<List<InputStream>>builder()
-          .value(List.of(Files.newInputStream(Path.of("dist/sales-toolkit.zip"))))
-          .filename("sales-toolkit.zip")
-          .contentType("application/octet-stream")
+      // The file name of each part keeps the file's path within the plugin.
+      var manifest = MultipartField.<InputStream>builder()
+          .value(Files.newInputStream(Path.of(".claude-plugin/plugin.json")))
+          .filename(".claude-plugin/plugin.json")
+          .build();
+      var skillMd = MultipartField.<InputStream>builder()
+          .value(Files.newInputStream(Path.of("skills/account-research/SKILL.md")))
+          .filename("skills/account-research/SKILL.md")
           .build();
       var params = PluginCreateParams.builder()
-          .files(archive)
+          .addFile(manifest)
+          .addFile(skillMd)
           .marketplaceId("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r")
           .build();
-      var plugin = client.beta().organization().plugins().create(params);
+      var plugin = client.organization().plugins().create(params);
 
       IO.println("id: " + plugin.id());
       IO.println("served_version_id: " + plugin.servedVersionId());
@@ -1241,14 +1242,19 @@ To upload individual files, attach each file under its path within the plugin. E
 
   $client = new Client();
 
-  $plugin = $client->beta->organization->plugins->create(
+  $manifest = fopen('.claude-plugin/plugin.json', 'r')
+      ?: throw new \RuntimeException('Could not open .claude-plugin/plugin.json');
+  $skillMd = fopen('skills/account-research/SKILL.md', 'r')
+      ?: throw new \RuntimeException('Could not open skills/account-research/SKILL.md');
+
+  $plugin = $client->organization->plugins->create(
       files: [
           FileParam::fromResource(
-              fopen('.claude-plugin/plugin.json', 'r'),
+              $manifest,
               filename: '.claude-plugin/plugin.json',
           ),
           FileParam::fromResource(
-              fopen('skills/account-research/SKILL.md', 'r'),
+              $skillMd,
               filename: 'skills/account-research/SKILL.md',
           ),
       ],
@@ -1264,7 +1270,7 @@ To upload individual files, attach each file under its path within the plugin. E
 
   # A FilePart with filename: keeps each file's path within the plugin;
   # a bare Pathname would be sent under its base name only.
-  plugin = client.beta.organization.plugins.create(
+  plugin = client.organization.plugins.create(
     files: [
       Anthropic::FilePart.new(
         Pathname(".claude-plugin/plugin.json"),
@@ -1283,7 +1289,7 @@ To upload individual files, attach each file under its path within the plugin. E
   ```
 
   ```rust Rust
-  use anthropic::{Upload, types::beta::organization::plugins::PluginCreateParams};
+  use anthropic::{Upload, types::organization::plugins::PluginCreateParams};
 
   let client = anthropic::Client::from_env()?;
 
@@ -1298,12 +1304,7 @@ To upload individual files, attach each file under its path within the plugin. E
   }
   let params =
       PluginCreateParams::new(files).marketplace_id("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r");
-  let plugin = client
-      .beta()
-      .organization()
-      .plugins()
-      .create(params)
-      .await?;
+  let plugin = client.organization().plugins().create(params).await?;
 
   println!("id: {}", plugin.id);
   println!("served_version_id: {}", plugin.served_version_id);
@@ -1330,19 +1331,17 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins retrieve \
-    --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL
+  ant organization:plugins retrieve --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  plugin = client.beta.organization.plugins.retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+  plugin = client.organization.plugins.retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
 
   print(f"id: {plugin.id}")
   print(f"name: {plugin.name}")
@@ -1351,9 +1350,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const plugin = await client.beta.organization.plugins.retrieve(
-    "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  );
+  const plugin = await client.organization.plugins.retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL");
 
   console.log(`id: ${plugin.id}`);
   console.log(`name: ${plugin.name}`);
@@ -1362,7 +1359,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```csharp C#
   AnthropicClient client = new();
 
-  var plugin = await client.Beta.Organization.Plugins.Retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL");
+  var plugin = await client.Organization.Plugins.Retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL");
 
   Console.WriteLine($"id: {plugin.ID}");
   Console.WriteLine($"name: {plugin.Name}");
@@ -1371,10 +1368,10 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```go Go
   client := anthropic.NewClient()
 
-  plugin, err := client.Beta.Organization.Plugins.Get(
+  plugin, err := client.Organization.Plugins.Get(
   	context.Background(),
   	"plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  	anthropic.BetaOrganizationPluginGetParams{},
+  	anthropic.OrganizationPluginGetParams{},
   )
   if err != nil {
   	log.Fatal(err)
@@ -1387,7 +1384,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```java Java
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  var plugin = client.beta().organization().plugins()
+  var plugin = client.organization().plugins()
       .retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL");
 
   IO.println("id: " + plugin.id());
@@ -1397,7 +1394,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```php PHP
   $client = new Client();
 
-  $plugin = $client->beta->organization->plugins->retrieve(
+  $plugin = $client->organization->plugins->retrieve(
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
   );
 
@@ -1409,7 +1406,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  plugin = client.beta.organization.plugins.retrieve(plugin_id)
+  plugin = client.organization.plugins.retrieve(plugin_id)
 
   puts "id: #{plugin.id}"
   puts "name: #{plugin.name}"
@@ -1419,7 +1416,6 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   let client = anthropic::Client::from_env()?;
 
   let plugin = client
-      .beta()
       .organization()
       .plugins()
       .retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
@@ -1448,12 +1444,11 @@ If the plugin is already pinned and no version is waiting, passing the version a
     -H "content-type: application/json" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -d '{"served_version_id": "pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p"}'
   ```
 
   ```bash CLI
-  ant beta:organization:plugins update \
+  ant organization:plugins update \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --served-version-id pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p
   ```
@@ -1461,7 +1456,7 @@ If the plugin is already pinned and no version is waiting, passing the version a
   ```python Python
   client = anthropic.Anthropic()
 
-  plugin = client.beta.organization.plugins.update(
+  plugin = client.organization.plugins.update(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
       served_version_id="pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p",
   )
@@ -1473,10 +1468,9 @@ If the plugin is already pinned and no version is waiting, passing the version a
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const plugin = await client.beta.organization.plugins.update(
-    "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-    { served_version_id: "pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p" }
-  );
+  const plugin = await client.organization.plugins.update("plugin_01Hq3vX8kZcN2mB7pR4tY9wL", {
+    served_version_id: "pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p"
+  });
 
   console.log(`id: ${plugin.id}`);
   console.log(`served_version_id: ${plugin.served_version_id}`);
@@ -1485,7 +1479,7 @@ If the plugin is already pinned and no version is waiting, passing the version a
   ```csharp C#
   AnthropicClient client = new();
 
-  var plugin = await client.Beta.Organization.Plugins.Update(
+  var plugin = await client.Organization.Plugins.Update(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
       new() { ServedVersionID = "pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p" }
   );
@@ -1497,10 +1491,10 @@ If the plugin is already pinned and no version is waiting, passing the version a
   ```go Go
   client := anthropic.NewClient()
 
-  plugin, err := client.Beta.Organization.Plugins.Update(
+  plugin, err := client.Organization.Plugins.Update(
   	context.Background(),
   	"plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  	anthropic.BetaOrganizationPluginUpdateParams{
+  	anthropic.OrganizationPluginUpdateParams{
   		ServedVersionID: "pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p",
   	},
   )
@@ -1513,7 +1507,7 @@ If the plugin is already pinned and no version is waiting, passing the version a
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.PluginUpdateParams;
+  import com.anthropic.models.organization.plugins.PluginUpdateParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -1521,7 +1515,7 @@ If the plugin is already pinned and no version is waiting, passing the version a
       var params = PluginUpdateParams.builder()
           .servedVersionId("pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p")
           .build();
-      var plugin = client.beta().organization().plugins()
+      var plugin = client.organization().plugins()
           .update("plugin_01Hq3vX8kZcN2mB7pR4tY9wL", params);
 
       IO.println("id: " + plugin.id());
@@ -1532,7 +1526,7 @@ If the plugin is already pinned and no version is waiting, passing the version a
   ```php PHP
   $client = new Client();
 
-  $plugin = $client->beta->organization->plugins->update(
+  $plugin = $client->organization->plugins->update(
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
       servedVersionID: 'pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p',
   );
@@ -1545,7 +1539,7 @@ If the plugin is already pinned and no version is waiting, passing the version a
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  plugin = client.beta.organization.plugins.update(
+  plugin = client.organization.plugins.update(
     plugin_id,
     served_version_id: "pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p"
   )
@@ -1555,18 +1549,15 @@ If the plugin is already pinned and no version is waiting, passing the version a
   ```
 
   ```rust Rust
+  use anthropic::types::organization::plugins::PluginUpdateParams;
+
   let client = anthropic::Client::from_env()?;
 
   let params = PluginUpdateParams::builder()
       .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
       .served_version_id("pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p")
       .build();
-  let plugin = client
-      .beta()
-      .organization()
-      .plugins()
-      .update(params)
-      .await?;
+  let plugin = client.organization().plugins().update(params).await?;
 
   println!("id: {}", plugin.id);
   println!("served_version_id: {}", plugin.served_version_id);
@@ -1640,103 +1631,102 @@ The inventory includes what members create in claude.ai, and a delete removes it
   ```bash cURL
   curl -X DELETE "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins delete --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL
+  ant organization:plugins delete --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  deleted_plugin = client.beta.organization.plugins.delete(
-      "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  )
+  deleted_plugin = client.organization.plugins.delete("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
 
-  print(f"id: {deleted_plugin.id}")
+  print(f"plugin_id: {deleted_plugin.plugin_id}")
   ```
 
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const deletedPlugin = await client.beta.organization.plugins.delete(
+  const deletedPlugin = await client.organization.plugins.delete(
     "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   );
 
-  console.log(`id: ${deletedPlugin.id}`);
+  console.log(`plugin_id: ${deletedPlugin.plugin_id}`);
   ```
 
   ```csharp C#
   AnthropicClient client = new();
 
-  var deletedPlugin = await client.Beta.Organization.Plugins.Delete(
+  var deletedPlugin = await client.Organization.Plugins.Delete(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   );
 
-  Console.WriteLine($"id: {deletedPlugin.ID}");
+  Console.WriteLine($"plugin_id: {deletedPlugin.PluginID}");
   ```
 
   ```go Go
   client := anthropic.NewClient()
 
-  deletedPlugin, err := client.Beta.Organization.Plugins.Delete(
+  deletedPlugin, err := client.Organization.Plugins.Delete(
   	context.Background(),
   	"plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  	anthropic.BetaOrganizationPluginDeleteParams{},
   )
   if err != nil {
   	log.Fatal(err)
   }
 
-  fmt.Printf("id: %s\n", deletedPlugin.ID)
+  fmt.Printf("plugin_id: %s\n", deletedPlugin.PluginID)
   ```
 
   ```java Java
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  var deletedPlugin = client.beta().organization().plugins()
+  var deletedPlugin = client.organization().plugins()
       .delete("plugin_01Hq3vX8kZcN2mB7pR4tY9wL");
 
-  IO.println("id: " + deletedPlugin.id());
+  IO.println("plugin_id: " + deletedPlugin.pluginId());
   ```
 
   ```php PHP
   $client = new Client();
 
-  $deletedPlugin = $client->beta->organization->plugins->delete(
+  $deletedPlugin = $client->organization->plugins->delete(
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
   );
 
-  echo "id: {$deletedPlugin->id}\n";
+  echo "plugin_id: {$deletedPlugin->pluginID}\n";
   ```
 
   ```ruby Ruby
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  deleted_plugin = client.beta.organization.plugins.delete(plugin_id)
+  deleted_plugin = client.organization.plugins.delete(plugin_id)
 
-  puts "id: #{deleted_plugin.id}"
+  puts "plugin_id: #{deleted_plugin.plugin_id}"
   ```
 
   ```rust Rust
   let client = anthropic::Client::from_env()?;
 
   let deleted_plugin = client
-      .beta()
       .organization()
       .plugins()
       .delete("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
       .await?;
 
-  println!("id: {}", deleted_plugin.plugin_id);
+  println!("plugin_id: {}", deleted_plugin.plugin_id);
   ```
 </CodeGroup>
 
 ```json
-{ "type": "plugin_deleted", "id": "plugin_01Hq3vX8kZcN2mB7pR4tY9wL" }
+{
+  "type": "plugin_deleted",
+  "plugin_id": "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
+  "id": "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
+}
 ```
 
 ## Plugin versions
@@ -1753,12 +1743,11 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/versions?limit=50" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:versions list \
+  ant organization:plugins:versions list \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --limit 50
   ```
@@ -1766,7 +1755,7 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   ```python Python
   client = anthropic.Anthropic()
 
-  versions = client.beta.organization.plugins.versions.list(
+  versions = client.organization.plugins.versions.list(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL", limit=50
   )
 
@@ -1778,7 +1767,7 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const versions = await client.beta.organization.plugins.versions.list(
+  const versions = await client.organization.plugins.versions.list(
     "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
     { limit: 50 }
   );
@@ -1791,7 +1780,7 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   ```csharp C#
   AnthropicClient client = new();
 
-  var page = await client.Beta.Organization.Plugins.Versions.List(
+  var page = await client.Organization.Plugins.Versions.List(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
       new() { Limit = 50 }
   );
@@ -1805,10 +1794,10 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   ```go Go
   client := anthropic.NewClient()
 
-  versions := client.Beta.Organization.Plugins.Versions.ListAutoPaging(
+  versions := client.Organization.Plugins.Versions.ListAutoPaging(
   	context.Background(),
   	"plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  	anthropic.BetaOrganizationPluginVersionListParams{
+  	anthropic.OrganizationPluginVersionListParams{
   		Limit: anthropic.Int(50),
   	},
   )
@@ -1823,7 +1812,7 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.versions.VersionListParams;
+  import com.anthropic.models.organization.plugins.versions.VersionListParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -1831,7 +1820,7 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
       var params = VersionListParams.builder()
           .limit(50)
           .build();
-      var versions = client.beta().organization().plugins().versions()
+      var versions = client.organization().plugins().versions()
           .list("plugin_01Hq3vX8kZcN2mB7pR4tY9wL", params);
 
       for (var version : versions.autoPager()) {
@@ -1843,7 +1832,7 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   ```php PHP
   $client = new Client();
 
-  $versions = $client->beta->organization->plugins->versions->list(
+  $versions = $client->organization->plugins->versions->list(
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
       limit: 50,
   );
@@ -1858,7 +1847,7 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  page = client.beta.organization.plugins.versions.list(plugin_id, limit: 50)
+  page = client.organization.plugins.versions.list(plugin_id, limit: 50)
 
   page.auto_paging_each do |version|
     puts "#{version.id}: #{version.manifest_version}"
@@ -1866,11 +1855,12 @@ A `{version}` that lacks the `pluginver_` prefix returns `400` (except the liter
   ```
 
   ```rust Rust
+  use anthropic::types::organization::plugins::versions::VersionListParams;
+
   let client = anthropic::Client::from_env()?;
 
   let params = VersionListParams::new("plugin_01Hq3vX8kZcN2mB7pR4tY9wL").limit(50);
   let mut versions = client
-      .beta()
       .organization()
       .plugins()
       .versions()
@@ -1904,13 +1894,12 @@ Upload an archive as a new version:
   curl -X POST "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/versions" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -F "files[]=@dist/sales-toolkit.zip" \
     -F "release_notes=Adds the call-prep command."
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:versions create \
+  ant organization:plugins:versions create \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --file dist/sales-toolkit.zip \
     --release-notes "Adds the call-prep command."
@@ -1920,7 +1909,7 @@ Upload an archive as a new version:
   client = anthropic.Anthropic()
 
   with open("dist/sales-toolkit.zip", "rb") as archive:
-      version = client.beta.organization.plugins.versions.create(
+      version = client.organization.plugins.versions.create(
           "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
           files=[archive],
           release_notes="Adds the call-prep command.",
@@ -1935,7 +1924,7 @@ Upload an archive as a new version:
 
   const client = new Anthropic();
 
-  const version = await client.beta.organization.plugins.versions.create(
+  const version = await client.organization.plugins.versions.create(
     "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
     {
       files: [fs.createReadStream("dist/sales-toolkit.zip")],
@@ -1950,7 +1939,7 @@ Upload an archive as a new version:
   ```csharp C#
   AnthropicClient client = new();
 
-  var version = await client.Beta.Organization.Plugins.Versions.Create(
+  var version = await client.Organization.Plugins.Versions.Create(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
       new()
       {
@@ -1972,10 +1961,10 @@ Upload an archive as a new version:
   }
   defer archive.Close()
 
-  version, err := client.Beta.Organization.Plugins.Versions.New(
+  version, err := client.Organization.Plugins.Versions.New(
   	context.Background(),
   	"plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  	anthropic.BetaOrganizationPluginVersionNewParams{
+  	anthropic.OrganizationPluginVersionNewParams{
   		Files:        []io.Reader{archive},
   		ReleaseNotes: anthropic.String("Adds the call-prep command."),
   	},
@@ -1990,23 +1979,23 @@ Upload an archive as a new version:
 
   ```java Java
   import com.anthropic.core.MultipartField;
-  import com.anthropic.models.beta.organization.plugins.versions.VersionCreateParams;
+  import com.anthropic.models.organization.plugins.versions.VersionCreateParams;
 
   void main() throws Exception {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       // Build the `files[]` part by hand so the archive is sent with its file name,
       // which the upload requires.
-      var archive = MultipartField.<List<InputStream>>builder()
-          .value(List.of(Files.newInputStream(Path.of("dist/sales-toolkit.zip"))))
+      var archive = MultipartField.<InputStream>builder()
+          .value(Files.newInputStream(Path.of("dist/sales-toolkit.zip")))
           .filename("sales-toolkit.zip")
           .contentType("application/octet-stream")
           .build();
       var params = VersionCreateParams.builder()
-          .files(archive)
+          .addFile(archive)
           .releaseNotes("Adds the call-prep command.")
           .build();
-      var version = client.beta().organization().plugins().versions()
+      var version = client.organization().plugins().versions()
           .create("plugin_01Hq3vX8kZcN2mB7pR4tY9wL", params);
 
       IO.println("id: " + version.id());
@@ -2019,10 +2008,13 @@ Upload an archive as a new version:
 
   $client = new Client();
 
-  $version = $client->beta->organization->plugins->versions->create(
+  $archive = fopen('dist/sales-toolkit.zip', 'r')
+      ?: throw new \RuntimeException('Could not open dist/sales-toolkit.zip');
+
+  $version = $client->organization->plugins->versions->create(
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
       files: [
-          FileParam::fromResource(fopen('dist/sales-toolkit.zip', 'r')),
+          FileParam::fromResource($archive),
       ],
       releaseNotes: 'Adds the call-prep command.',
   );
@@ -2035,7 +2027,7 @@ Upload an archive as a new version:
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  version = client.beta.organization.plugins.versions.create(
+  version = client.organization.plugins.versions.create(
     plugin_id,
     files: [Pathname("dist/sales-toolkit.zip")],
     release_notes: "Adds the call-prep command."
@@ -2046,6 +2038,8 @@ Upload an archive as a new version:
   ```
 
   ```rust Rust
+  use anthropic::{Upload, types::organization::plugins::versions::VersionCreateParams};
+
   let client = anthropic::Client::from_env()?;
 
   let archive = Upload::from_path("dist/sales-toolkit.zip").await?;
@@ -2055,7 +2049,6 @@ Upload an archive as a new version:
       .release_notes("Adds the call-prep command.")
       .build();
   let version = client
-      .beta()
       .organization()
       .plugins()
       .versions()
@@ -2116,12 +2109,11 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/versions/latest" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:versions retrieve \
+  ant organization:plugins:versions retrieve \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --version latest
   ```
@@ -2129,7 +2121,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```python Python
   client = anthropic.Anthropic()
 
-  version = client.beta.organization.plugins.versions.retrieve(
+  version = client.organization.plugins.versions.retrieve(
       "latest",
       plugin_id="plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
   )
@@ -2141,7 +2133,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const version = await client.beta.organization.plugins.versions.retrieve("latest", {
+  const version = await client.organization.plugins.versions.retrieve("latest", {
     plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   });
 
@@ -2152,7 +2144,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```csharp C#
   AnthropicClient client = new();
 
-  var version = await client.Beta.Organization.Plugins.Versions.Retrieve(
+  var version = await client.Organization.Plugins.Versions.Retrieve(
       "latest",
       new() { PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL" }
   );
@@ -2164,10 +2156,10 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```go Go
   client := anthropic.NewClient()
 
-  version, err := client.Beta.Organization.Plugins.Versions.Get(
+  version, err := client.Organization.Plugins.Versions.Get(
   	context.Background(),
   	"latest",
-  	anthropic.BetaOrganizationPluginVersionGetParams{
+  	anthropic.OrganizationPluginVersionGetParams{
   		PluginID: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
   	},
   )
@@ -2180,7 +2172,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.versions.VersionRetrieveParams;
+  import com.anthropic.models.organization.plugins.versions.VersionRetrieveParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -2188,7 +2180,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
       var params = VersionRetrieveParams.builder()
           .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
           .build();
-      var version = client.beta().organization().plugins().versions()
+      var version = client.organization().plugins().versions()
           .retrieve("latest", params);
 
       IO.println("id: " + version.id());
@@ -2199,7 +2191,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```php PHP
   $client = new Client();
 
-  $version = $client->beta->organization->plugins->versions->retrieve(
+  $version = $client->organization->plugins->versions->retrieve(
       version: 'latest',
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
   );
@@ -2212,13 +2204,15 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  version = client.beta.organization.plugins.versions.retrieve("latest", plugin_id: plugin_id)
+  version = client.organization.plugins.versions.retrieve("latest", plugin_id: plugin_id)
 
   puts "id: #{version.id}"
   puts "manifest_version: #{version.manifest_version}"
   ```
 
   ```rust Rust
+  use anthropic::types::organization::plugins::versions::VersionRetrieveParams;
+
   let client = anthropic::Client::from_env()?;
 
   let params = VersionRetrieveParams::builder()
@@ -2226,7 +2220,6 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
       .version("latest")
       .build();
   let version = client
-      .beta()
       .organization()
       .plugins()
       .versions()
@@ -2249,12 +2242,11 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/versions/pluginver_01Km7tL4pR9xF5sU2zV3jP6q/content" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -o plugin_01Hq3vX8kZcN2mB7pR4tY9wL_pluginver_01Km7tL4pR9xF5sU2zV3jP6q.zip
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:versions download \
+  ant organization:plugins:versions download \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --version pluginver_01Km7tL4pR9xF5sU2zV3jP6q \
     --output plugin_01Hq3vX8kZcN2mB7pR4tY9wL_pluginver_01Km7tL4pR9xF5sU2zV3jP6q.zip
@@ -2266,7 +2258,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   version_id = "pluginver_01Km7tL4pR9xF5sU2zV3jP6q"
 
-  with client.beta.organization.plugins.versions.with_streaming_response.download(
+  with client.organization.plugins.versions.with_streaming_response.download(
       version_id,
       plugin_id=plugin_id,
   ) as response:
@@ -2281,7 +2273,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   const pluginId = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL";
   const versionId = "pluginver_01Km7tL4pR9xF5sU2zV3jP6q";
 
-  const response = await client.beta.organization.plugins.versions.download(versionId, {
+  const response = await client.organization.plugins.versions.download(versionId, {
     plugin_id: pluginId
   });
   if (!response.body) {
@@ -2294,7 +2286,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```csharp C#
   AnthropicClient client = new();
 
-  using var response = await client.Beta.Organization.Plugins.Versions.Download(
+  using var response = await client.Organization.Plugins.Versions.Download(
       "pluginver_01Km7tL4pR9xF5sU2zV3jP6q",
       new() { PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL" }
   );
@@ -2309,10 +2301,10 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
   ```go Go
   client := anthropic.NewClient()
 
-  response, err := client.Beta.Organization.Plugins.Versions.Download(
+  response, err := client.Organization.Plugins.Versions.Download(
   	context.Background(),
   	"pluginver_01Km7tL4pR9xF5sU2zV3jP6q",
-  	anthropic.BetaOrganizationPluginVersionDownloadParams{
+  	anthropic.OrganizationPluginVersionDownloadParams{
   		PluginID: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
   	},
   )
@@ -2334,7 +2326,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
 
   ```java Java
   import com.anthropic.core.http.HttpResponse;
-  import com.anthropic.models.beta.organization.plugins.versions.VersionDownloadParams;
+  import com.anthropic.models.organization.plugins.versions.VersionDownloadParams;
 
   void main() throws Exception {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -2342,7 +2334,7 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
       var params = VersionDownloadParams.builder()
           .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
           .build();
-      try (HttpResponse response = client.beta().organization().plugins().versions()
+      try (HttpResponse response = client.organization().plugins().versions()
               .download("pluginver_01Km7tL4pR9xF5sU2zV3jP6q", params)) {
           Files.copy(
               response.body(),
@@ -2357,13 +2349,14 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
 
   // download() would return the whole archive as one string, so take the raw
   // response and copy its body to disk in chunks.
-  $response = $client->beta->organization->plugins->versions->raw->download(
+  $response = $client->organization->plugins->versions->raw->download(
       version: 'pluginver_01Km7tL4pR9xF5sU2zV3jP6q',
       params: ['pluginID' => 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL'],
   );
 
   $archive = $response->getBody();
-  $file = fopen('plugin_01Hq3vX8kZcN2mB7pR4tY9wL_pluginver_01Km7tL4pR9xF5sU2zV3jP6q.zip', 'wb');
+  $file = fopen('plugin_01Hq3vX8kZcN2mB7pR4tY9wL_pluginver_01Km7tL4pR9xF5sU2zV3jP6q.zip', 'wb')
+      ?: throw new \RuntimeException('Could not open the output file');
   while (!$archive->eof()) {
       fwrite($file, $archive->read(1024 * 1024));
   }
@@ -2375,13 +2368,15 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   version_id = "pluginver_01Km7tL4pR9xF5sU2zV3jP6q"
-  archive = client.beta.organization.plugins.versions.download(version_id, plugin_id: plugin_id)
+  archive = client.organization.plugins.versions.download(version_id, plugin_id: plugin_id)
 
   # The SDK returns the archive already read into memory, as a StringIO.
   File.binwrite("#{plugin_id}_#{version_id}.zip", archive.string)
   ```
 
   ```rust Rust
+  use anthropic::types::organization::plugins::versions::VersionDownloadParams;
+
   let client = anthropic::Client::from_env()?;
 
   let plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL";
@@ -2391,7 +2386,6 @@ Besides a `400` for an upload that breaks the [upload requirements](https://plat
       .version(version_id)
       .build();
   let archive = client
-      .beta()
       .organization()
       .plugins()
       .versions()
@@ -2425,19 +2419,18 @@ These endpoints apply to organization-owned plugins. They return `404` for a mem
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/installation_settings" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:installation-settings list \
+  ant organization:plugins:installation-settings list \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  settings = client.beta.organization.plugins.installation_settings.list(
+  settings = client.organization.plugins.installation_settings.list(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   )
 
@@ -2449,7 +2442,7 @@ These endpoints apply to organization-owned plugins. They return `404` for a mem
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const settings = await client.beta.organization.plugins.installationSettings.list(
+  const settings = await client.organization.plugins.installationSettings.list(
     "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   );
 
@@ -2461,7 +2454,7 @@ These endpoints apply to organization-owned plugins. They return `404` for a mem
   ```csharp C#
   AnthropicClient client = new();
 
-  var page = await client.Beta.Organization.Plugins.InstallationSettings.List(
+  var page = await client.Organization.Plugins.InstallationSettings.List(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   );
 
@@ -2474,10 +2467,10 @@ These endpoints apply to organization-owned plugins. They return `404` for a mem
   ```go Go
   client := anthropic.NewClient()
 
-  settings := client.Beta.Organization.Plugins.InstallationSettings.ListAutoPaging(
+  settings := client.Organization.Plugins.InstallationSettings.ListAutoPaging(
   	context.Background(),
   	"plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  	anthropic.BetaOrganizationPluginInstallationSettingListParams{},
+  	anthropic.OrganizationPluginInstallationSettingListParams{},
   )
 
   for settings.Next() {
@@ -2492,7 +2485,7 @@ These endpoints apply to organization-owned plugins. They return `404` for a mem
   ```java Java
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  var settings = client.beta().organization().plugins().installationSettings()
+  var settings = client.organization().plugins().installationSettings()
       .list("plugin_01Hq3vX8kZcN2mB7pR4tY9wL");
 
   for (var setting : settings.autoPager()) {
@@ -2503,7 +2496,7 @@ These endpoints apply to organization-owned plugins. They return `404` for a mem
   ```php PHP
   $client = new Client();
 
-  $settings = $client->beta->organization->plugins->installationSettings->list(
+  $settings = $client->organization->plugins->installationSettings->list(
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
   );
 
@@ -2517,7 +2510,7 @@ These endpoints apply to organization-owned plugins. They return `404` for a mem
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  page = client.beta.organization.plugins.installation_settings.list(plugin_id)
+  page = client.organization.plugins.installation_settings.list(plugin_id)
 
   page.auto_paging_each do |setting|
     puts "#{setting.plugin_id}: #{setting.installation_preference}"
@@ -2528,7 +2521,6 @@ These endpoints apply to organization-owned plugins. They return `404` for a mem
   let client = anthropic::Client::from_env()?;
 
   let mut settings = client
-      .beta()
       .organization()
       .plugins()
       .installation_settings()
@@ -2554,12 +2546,11 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
     -H "content-type: application/json" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -d '{"installation_preference": "available"}'
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:installation-settings update \
+  ant organization:plugins:installation-settings update \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --target rbac_group_01F3xQqQzXyWvUtSrQpOnMlK \
     --installation-preference available
@@ -2568,7 +2559,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```python Python
   client = anthropic.Anthropic()
 
-  setting = client.beta.organization.plugins.installation_settings.update(
+  setting = client.organization.plugins.installation_settings.update(
       "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
       plugin_id="plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
       installation_preference="available",
@@ -2581,7 +2572,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const setting = await client.beta.organization.plugins.installationSettings.update(
+  const setting = await client.organization.plugins.installationSettings.update(
     "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
     {
       plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
@@ -2594,16 +2585,16 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.Plugins;
+  using Anthropic.Models.Organization.Plugins;
 
   AnthropicClient client = new();
 
-  var setting = await client.Beta.Organization.Plugins.InstallationSettings.Update(
+  var setting = await client.Organization.Plugins.InstallationSettings.Update(
       "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
       new()
       {
           PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-          InstallationPreference = BetaPluginInstallationPreference.Available,
+          InstallationPreference = PluginInstallationPreference.Available,
       }
   );
 
@@ -2614,12 +2605,12 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```go Go
   client := anthropic.NewClient()
 
-  setting, err := client.Beta.Organization.Plugins.InstallationSettings.Update(
+  setting, err := client.Organization.Plugins.InstallationSettings.Update(
   	context.Background(),
   	"rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
-  	anthropic.BetaOrganizationPluginInstallationSettingUpdateParams{
+  	anthropic.OrganizationPluginInstallationSettingUpdateParams{
   		PluginID:               "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  		InstallationPreference: anthropic.BetaPluginInstallationPreferenceAvailable,
+  		InstallationPreference: anthropic.PluginInstallationPreferenceAvailable,
   	},
   )
   if err != nil {
@@ -2631,17 +2622,17 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.BetaPluginInstallationPreference;
-  import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingUpdateParams;
+  import com.anthropic.models.organization.plugins.PluginInstallationPreference;
+  import com.anthropic.models.organization.plugins.installationsettings.InstallationSettingUpdateParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = InstallationSettingUpdateParams.builder()
           .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
-          .installationPreference(BetaPluginInstallationPreference.AVAILABLE)
+          .installationPreference(PluginInstallationPreference.AVAILABLE)
           .build();
-      var setting = client.beta().organization().plugins().installationSettings()
+      var setting = client.organization().plugins().installationSettings()
           .update("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK", params);
 
       IO.println("plugin_id: " + setting.pluginId());
@@ -2650,12 +2641,12 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\PluginInstallationPreference;
+  use Anthropic\Organization\Plugins\PluginInstallationPreference;
   // ...
 
   $client = new Client();
 
-  $setting = $client->beta->organization->plugins->installationSettings->update(
+  $setting = $client->organization->plugins->installationSettings->update(
       target: 'rbac_group_01F3xQqQzXyWvUtSrQpOnMlK',
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
       installationPreference: PluginInstallationPreference::AVAILABLE,
@@ -2670,7 +2661,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   group_id = "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK"
-  setting = client.beta.organization.plugins.installation_settings.update(
+  setting = client.organization.plugins.installation_settings.update(
     group_id,
     plugin_id: plugin_id,
     installation_preference: :available
@@ -2681,8 +2672,8 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```
 
   ```rust Rust
-  use anthropic::types::beta::organization::plugins::{
-      BetaPluginInstallationPreference, installation_settings::InstallationSettingUpdateParams,
+  use anthropic::types::organization::plugins::{
+      PluginInstallationPreference, installation_settings::InstallationSettingUpdateParams,
   };
 
   let client = anthropic::Client::from_env()?;
@@ -2690,10 +2681,9 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   let params = InstallationSettingUpdateParams::builder()
       .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
       .target("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK")
-      .installation_preference(BetaPluginInstallationPreference::Available)
+      .installation_preference(PluginInstallationPreference::Available)
       .build();
   let setting = client
-      .beta()
       .organization()
       .plugins()
       .installation_settings()
@@ -2727,12 +2717,11 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```bash cURL
   curl -X DELETE "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/installation_settings/rbac_group_01F3xQqQzXyWvUtSrQpOnMlK" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:installation-settings remove \
+  ant organization:plugins:installation-settings remove \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --target rbac_group_01F3xQqQzXyWvUtSrQpOnMlK
   ```
@@ -2740,7 +2729,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```python Python
   client = anthropic.Anthropic()
 
-  removed_setting = client.beta.organization.plugins.installation_settings.remove(
+  removed_setting = client.organization.plugins.installation_settings.remove(
       "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
       plugin_id="plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
   )
@@ -2751,7 +2740,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const removedSetting = await client.beta.organization.plugins.installationSettings.remove(
+  const removedSetting = await client.organization.plugins.installationSettings.remove(
     "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
     { plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL" }
   );
@@ -2762,7 +2751,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```csharp C#
   AnthropicClient client = new();
 
-  var removedSetting = await client.Beta.Organization.Plugins.InstallationSettings.Remove(
+  var removedSetting = await client.Organization.Plugins.InstallationSettings.Remove(
       "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
       new() { PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL" }
   );
@@ -2773,10 +2762,10 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```go Go
   client := anthropic.NewClient()
 
-  removedSetting, err := client.Beta.Organization.Plugins.InstallationSettings.Remove(
+  removedSetting, err := client.Organization.Plugins.InstallationSettings.Remove(
   	context.Background(),
   	"rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
-  	anthropic.BetaOrganizationPluginInstallationSettingRemoveParams{
+  	anthropic.OrganizationPluginInstallationSettingRemoveParams{
   		PluginID: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
   	},
   )
@@ -2788,7 +2777,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingRemoveParams;
+  import com.anthropic.models.organization.plugins.installationsettings.InstallationSettingRemoveParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -2796,7 +2785,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
       var params = InstallationSettingRemoveParams.builder()
           .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
           .build();
-      var removedSetting = client.beta().organization().plugins().installationSettings()
+      var removedSetting = client.organization().plugins().installationSettings()
           .remove("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK", params);
 
       IO.println("plugin_id: " + removedSetting.pluginId());
@@ -2806,7 +2795,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```php PHP
   $client = new Client();
 
-  $removedSetting = $client->beta->organization->plugins->installationSettings->remove(
+  $removedSetting = $client->organization->plugins->installationSettings->remove(
       target: 'rbac_group_01F3xQqQzXyWvUtSrQpOnMlK',
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
   );
@@ -2819,7 +2808,7 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   group_id = "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK"
-  removed_setting = client.beta.organization.plugins.installation_settings.remove(
+  removed_setting = client.organization.plugins.installation_settings.remove(
     group_id,
     plugin_id: plugin_id
   )
@@ -2828,6 +2817,8 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
   ```
 
   ```rust Rust
+  use anthropic::types::organization::plugins::installation_settings::InstallationSettingRemoveParams;
+
   let client = anthropic::Client::from_env()?;
 
   let params = InstallationSettingRemoveParams::builder()
@@ -2835,7 +2826,6 @@ Send a plugin’s installation-setting writes one at a time. If several writes f
       .target("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK")
       .build();
   let removed_setting = client
-      .beta()
       .organization()
       .plugins()
       .installation_settings()
@@ -2868,19 +2858,17 @@ An empty page is the whole list only if its `next_page` is `null` (see [Paginati
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Mr2wP7sU3aJ8vX5cY6nS9t/shares" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:shares list \
-    --plugin-id plugin_01Mr2wP7sU3aJ8vX5cY6nS9t
+  ant organization:plugins:shares list --plugin-id plugin_01Mr2wP7sU3aJ8vX5cY6nS9t
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  shares = client.beta.organization.plugins.shares.list("plugin_01Mr2wP7sU3aJ8vX5cY6nS9t")
+  shares = client.organization.plugins.shares.list("plugin_01Mr2wP7sU3aJ8vX5cY6nS9t")
 
   # Automatically fetches more pages as needed.
   for share in shares:
@@ -2890,7 +2878,7 @@ An empty page is the whole list only if its `next_page` is `null` (see [Paginati
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const shares = await client.beta.organization.plugins.shares.list(
+  const shares = await client.organization.plugins.shares.list(
     "plugin_01Mr2wP7sU3aJ8vX5cY6nS9t"
   );
 
@@ -2902,7 +2890,7 @@ An empty page is the whole list only if its `next_page` is `null` (see [Paginati
   ```csharp C#
   AnthropicClient client = new();
 
-  var page = await client.Beta.Organization.Plugins.Shares.List("plugin_01Mr2wP7sU3aJ8vX5cY6nS9t");
+  var page = await client.Organization.Plugins.Shares.List("plugin_01Mr2wP7sU3aJ8vX5cY6nS9t");
 
   await foreach (var share in page.Paginate())
   {
@@ -2913,10 +2901,10 @@ An empty page is the whole list only if its `next_page` is `null` (see [Paginati
   ```go Go
   client := anthropic.NewClient()
 
-  shares := client.Beta.Organization.Plugins.Shares.ListAutoPaging(
+  shares := client.Organization.Plugins.Shares.ListAutoPaging(
   	context.Background(),
   	"plugin_01Mr2wP7sU3aJ8vX5cY6nS9t",
-  	anthropic.BetaOrganizationPluginShareListParams{},
+  	anthropic.OrganizationPluginShareListParams{},
   )
 
   for shares.Next() {
@@ -2931,7 +2919,7 @@ An empty page is the whole list only if its `next_page` is `null` (see [Paginati
   ```java Java
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  var shares = client.beta().organization().plugins().shares()
+  var shares = client.organization().plugins().shares()
       .list("plugin_01Mr2wP7sU3aJ8vX5cY6nS9t");
 
   for (var share : shares.autoPager()) {
@@ -2942,7 +2930,7 @@ An empty page is the whole list only if its `next_page` is `null` (see [Paginati
   ```php PHP
   $client = new Client();
 
-  $shares = $client->beta->organization->plugins->shares->list(
+  $shares = $client->organization->plugins->shares->list(
       pluginID: 'plugin_01Mr2wP7sU3aJ8vX5cY6nS9t',
   );
 
@@ -2956,7 +2944,7 @@ An empty page is the whole list only if its `next_page` is `null` (see [Paginati
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Mr2wP7sU3aJ8vX5cY6nS9t"
-  page = client.beta.organization.plugins.shares.list(plugin_id)
+  page = client.organization.plugins.shares.list(plugin_id)
 
   page.auto_paging_each do |share|
     puts "plugin_id: #{share.plugin_id}"
@@ -2967,7 +2955,6 @@ An empty page is the whole list only if its `next_page` is `null` (see [Paginati
   let client = anthropic::Client::from_env()?;
 
   let mut shares = client
-      .beta()
       .organization()
       .plugins()
       .shares()
@@ -3034,20 +3021,17 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugin_marketplaces?owner_type=organization" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugin-marketplaces list --owner-type organization
+  ant organization:plugin-marketplaces list --owner-type organization
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  marketplaces = client.beta.organization.plugin_marketplaces.list(
-      owner_type="organization"
-  )
+  marketplaces = client.organization.plugin_marketplaces.list(owner_type="organization")
 
   # Automatically fetches more pages as needed.
   for marketplace in marketplaces:
@@ -3057,7 +3041,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const marketplaces = await client.beta.organization.pluginMarketplaces.list({
+  const marketplaces = await client.organization.pluginMarketplaces.list({
     owner_type: "organization"
   });
 
@@ -3067,12 +3051,12 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.Plugins;
+  using Anthropic.Models.Organization.Plugins;
 
   AnthropicClient client = new();
 
-  var page = await client.Beta.Organization.PluginMarketplaces.List(
-      new() { OwnerType = BetaPluginOwnerType.Organization }
+  var page = await client.Organization.PluginMarketplaces.List(
+      new() { OwnerType = PluginOwnerType.Organization }
   );
 
   await foreach (var marketplace in page.Paginate())
@@ -3084,10 +3068,10 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```go Go
   client := anthropic.NewClient()
 
-  marketplaces := client.Beta.Organization.PluginMarketplaces.ListAutoPaging(
+  marketplaces := client.Organization.PluginMarketplaces.ListAutoPaging(
   	context.Background(),
-  	anthropic.BetaOrganizationPluginMarketplaceListParams{
-  		OwnerType: anthropic.BetaPluginOwnerTypeOrganization,
+  	anthropic.OrganizationPluginMarketplaceListParams{
+  		OwnerType: anthropic.PluginOwnerTypeOrganization,
   	},
   )
 
@@ -3101,16 +3085,16 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.pluginmarketplaces.PluginMarketplaceListParams;
-  import com.anthropic.models.beta.organization.plugins.BetaPluginOwnerType;
+  import com.anthropic.models.organization.pluginmarketplaces.PluginMarketplaceListParams;
+  import com.anthropic.models.organization.plugins.PluginOwnerType;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginMarketplaceListParams.builder()
-          .ownerType(BetaPluginOwnerType.ORGANIZATION)
+          .ownerType(PluginOwnerType.ORGANIZATION)
           .build();
-      var marketplaces = client.beta().organization().pluginMarketplaces().list(params);
+      var marketplaces = client.organization().pluginMarketplaces().list(params);
 
       for (var marketplace : marketplaces.autoPager()) {
           IO.println(marketplace.id() + ": " + marketplace.name());
@@ -3119,12 +3103,12 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\PluginOwnerType;
+  use Anthropic\Organization\Plugins\PluginOwnerType;
   // ...
 
   $client = new Client();
 
-  $marketplaces = $client->beta->organization->pluginMarketplaces->list(
+  $marketplaces = $client->organization->pluginMarketplaces->list(
       ownerType: PluginOwnerType::ORGANIZATION,
   );
 
@@ -3137,7 +3121,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  page = client.beta.organization.plugin_marketplaces.list(owner_type: :organization)
+  page = client.organization.plugin_marketplaces.list(owner_type: :organization)
 
   page.auto_paging_each do |marketplace|
     puts "#{marketplace.id}: #{marketplace.name}"
@@ -3145,15 +3129,14 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```rust Rust
-  use anthropic::types::beta::organization::{
-      plugin_marketplaces::PluginMarketplaceListParams, plugins::BetaPluginOwnerType,
+  use anthropic::types::organization::{
+      plugin_marketplaces::PluginMarketplaceListParams, plugins::PluginOwnerType,
   };
 
   let client = anthropic::Client::from_env()?;
 
-  let params = PluginMarketplaceListParams::new().owner_type(BetaPluginOwnerType::Organization);
+  let params = PluginMarketplaceListParams::new().owner_type(PluginOwnerType::Organization);
   let mut marketplaces = client
-      .beta()
       .organization()
       .plugin_marketplaces()
       .list(params)
@@ -3174,19 +3157,18 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugin_marketplaces/marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugin-marketplaces retrieve \
+  ant organization:plugin-marketplaces retrieve \
     --marketplace-id marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  marketplace = client.beta.organization.plugin_marketplaces.retrieve(
+  marketplace = client.organization.plugin_marketplaces.retrieve(
       "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
   )
 
@@ -3197,7 +3179,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const marketplace = await client.beta.organization.pluginMarketplaces.retrieve(
+  const marketplace = await client.organization.pluginMarketplaces.retrieve(
     "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
   );
 
@@ -3208,7 +3190,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```csharp C#
   AnthropicClient client = new();
 
-  var marketplace = await client.Beta.Organization.PluginMarketplaces.Retrieve(
+  var marketplace = await client.Organization.PluginMarketplaces.Retrieve(
       "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
   );
 
@@ -3219,10 +3201,10 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```go Go
   client := anthropic.NewClient()
 
-  marketplace, err := client.Beta.Organization.PluginMarketplaces.Get(
+  marketplace, err := client.Organization.PluginMarketplaces.Get(
   	context.Background(),
   	"marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
-  	anthropic.BetaOrganizationPluginMarketplaceGetParams{},
+  	anthropic.OrganizationPluginMarketplaceGetParams{},
   )
   if err != nil {
   	log.Fatal(err)
@@ -3235,7 +3217,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```java Java
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  var marketplace = client.beta().organization().pluginMarketplaces()
+  var marketplace = client.organization().pluginMarketplaces()
       .retrieve("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r");
 
   IO.println("id: " + marketplace.id());
@@ -3245,7 +3227,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```php PHP
   $client = new Client();
 
-  $marketplace = $client->beta->organization->pluginMarketplaces->retrieve(
+  $marketplace = $client->organization->pluginMarketplaces->retrieve(
       marketplaceID: 'marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r',
   );
 
@@ -3257,7 +3239,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   client = Anthropic::Client.new
 
   marketplace_id = "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
-  marketplace = client.beta.organization.plugin_marketplaces.retrieve(marketplace_id)
+  marketplace = client.organization.plugin_marketplaces.retrieve(marketplace_id)
 
   puts "id: #{marketplace.id}"
   puts "name: #{marketplace.name}"
@@ -3267,7 +3249,6 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   let client = anthropic::Client::from_env()?;
 
   let marketplace = client
-      .beta()
       .organization()
       .plugin_marketplaces()
       .retrieve("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r")
@@ -3288,12 +3269,11 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
     -H "content-type: application/json" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -d '{"default_installation_preference": "available"}'
   ```
 
   ```bash CLI
-  ant beta:organization:plugin-marketplaces update \
+  ant organization:plugin-marketplaces update \
     --marketplace-id marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r \
     --default-installation-preference available
   ```
@@ -3301,7 +3281,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```python Python
   client = anthropic.Anthropic()
 
-  marketplace = client.beta.organization.plugin_marketplaces.update(
+  marketplace = client.organization.plugin_marketplaces.update(
       "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
       default_installation_preference="available",
   )
@@ -3313,7 +3293,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const marketplace = await client.beta.organization.pluginMarketplaces.update(
+  const marketplace = await client.organization.pluginMarketplaces.update(
     "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
     { default_installation_preference: "available" }
   );
@@ -3323,13 +3303,13 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.Plugins;
+  using Anthropic.Models.Organization.Plugins;
 
   AnthropicClient client = new();
 
-  var marketplace = await client.Beta.Organization.PluginMarketplaces.Update(
+  var marketplace = await client.Organization.PluginMarketplaces.Update(
       "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
-      new() { DefaultInstallationPreference = BetaPluginInstallationPreference.Available }
+      new() { DefaultInstallationPreference = PluginInstallationPreference.Available }
   );
 
   Console.WriteLine($"id: {marketplace.ID}");
@@ -3341,11 +3321,11 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```go Go
   client := anthropic.NewClient()
 
-  marketplace, err := client.Beta.Organization.PluginMarketplaces.Update(
+  marketplace, err := client.Organization.PluginMarketplaces.Update(
   	context.Background(),
   	"marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
-  	anthropic.BetaOrganizationPluginMarketplaceUpdateParams{
-  		DefaultInstallationPreference: anthropic.BetaPluginInstallationPreferenceAvailable,
+  	anthropic.OrganizationPluginMarketplaceUpdateParams{
+  		DefaultInstallationPreference: anthropic.PluginInstallationPreferenceAvailable,
   	},
   )
   if err != nil {
@@ -3357,16 +3337,16 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.pluginmarketplaces.PluginMarketplaceUpdateParams;
-  import com.anthropic.models.beta.organization.plugins.BetaPluginInstallationPreference;
+  import com.anthropic.models.organization.pluginmarketplaces.PluginMarketplaceUpdateParams;
+  import com.anthropic.models.organization.plugins.PluginInstallationPreference;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginMarketplaceUpdateParams.builder()
-          .defaultInstallationPreference(BetaPluginInstallationPreference.AVAILABLE)
+          .defaultInstallationPreference(PluginInstallationPreference.AVAILABLE)
           .build();
-      var marketplace = client.beta().organization().pluginMarketplaces()
+      var marketplace = client.organization().pluginMarketplaces()
           .update("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r", params);
 
       IO.println("id: " + marketplace.id());
@@ -3376,12 +3356,12 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\PluginInstallationPreference;
+  use Anthropic\Organization\Plugins\PluginInstallationPreference;
   // ...
 
   $client = new Client();
 
-  $marketplace = $client->beta->organization->pluginMarketplaces->update(
+  $marketplace = $client->organization->pluginMarketplaces->update(
       marketplaceID: 'marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r',
       defaultInstallationPreference: PluginInstallationPreference::AVAILABLE,
   );
@@ -3394,7 +3374,7 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   client = Anthropic::Client.new
 
   marketplace_id = "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
-  marketplace = client.beta.organization.plugin_marketplaces.update(
+  marketplace = client.organization.plugin_marketplaces.update(
     marketplace_id,
     default_installation_preference: :available
   )
@@ -3404,20 +3384,18 @@ A `marketplace_id` that lacks the `marketplace_` prefix returns `400`. One that 
   ```
 
   ```rust Rust
-  use anthropic::types::beta::organization::{
-      plugin_marketplaces::PluginMarketplaceUpdateParams,
-      plugins::BetaPluginInstallationPreference,
+  use anthropic::types::organization::{
+      plugin_marketplaces::PluginMarketplaceUpdateParams, plugins::PluginInstallationPreference,
   };
 
   let client = anthropic::Client::from_env()?;
 
-  let preference = BetaPluginInstallationPreference::Available;
+  let preference = PluginInstallationPreference::Available;
   let params = PluginMarketplaceUpdateParams::builder()
       .marketplace_id("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r")
       .default_installation_preference(preference)
       .build();
   let marketplace = client
-      .beta()
       .organization()
       .plugin_marketplaces()
       .update(params)
@@ -3463,12 +3441,11 @@ Validate a public repository at a branch:
     -H "content-type: application/json" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -d '{"repository_url": "https://github.com/example-org/claude-plugins", "ref": "release-candidate"}'
   ```
 
   ```bash CLI
-  ant beta:organization:plugin-marketplaces validate-repository \
+  ant organization:plugin-marketplaces validate-repository \
     --repository-url https://github.com/example-org/claude-plugins \
     --ref release-candidate
   ```
@@ -3476,7 +3453,7 @@ Validate a public repository at a branch:
   ```python Python
   client = anthropic.Anthropic()
 
-  report = client.beta.organization.plugin_marketplaces.validate_repository(
+  report = client.organization.plugin_marketplaces.validate_repository(
       repository_url="https://github.com/example-org/claude-plugins",
       ref="release-candidate",
   )
@@ -3488,7 +3465,7 @@ Validate a public repository at a branch:
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const report = await client.beta.organization.pluginMarketplaces.validateRepository({
+  const report = await client.organization.pluginMarketplaces.validateRepository({
     repository_url: "https://github.com/example-org/claude-plugins",
     ref: "release-candidate"
   });
@@ -3500,7 +3477,7 @@ Validate a public repository at a branch:
   ```csharp C#
   AnthropicClient client = new();
 
-  var report = await client.Beta.Organization.PluginMarketplaces.ValidateRepository(
+  var report = await client.Organization.PluginMarketplaces.ValidateRepository(
       new()
       {
           RepositoryUrl = "https://github.com/example-org/claude-plugins",
@@ -3515,9 +3492,9 @@ Validate a public repository at a branch:
   ```go Go
   client := anthropic.NewClient()
 
-  report, err := client.Beta.Organization.PluginMarketplaces.ValidateRepository(
+  report, err := client.Organization.PluginMarketplaces.ValidateRepository(
   	context.Background(),
-  	anthropic.BetaOrganizationPluginMarketplaceValidateRepositoryParams{
+  	anthropic.OrganizationPluginMarketplaceValidateRepositoryParams{
   		RepositoryURL: "https://github.com/example-org/claude-plugins",
   		Ref:           anthropic.String("release-candidate"),
   	},
@@ -3531,7 +3508,7 @@ Validate a public repository at a branch:
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.pluginmarketplaces.PluginMarketplaceValidateRepositoryParams;
+  import com.anthropic.models.organization.pluginmarketplaces.PluginMarketplaceValidateRepositoryParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -3540,7 +3517,7 @@ Validate a public repository at a branch:
           .repositoryUrl("https://github.com/example-org/claude-plugins")
           .ref("release-candidate")
           .build();
-      var report = client.beta().organization().pluginMarketplaces().validateRepository(params);
+      var report = client.organization().pluginMarketplaces().validateRepository(params);
 
       IO.println("valid: " + report.valid());
       IO.println("total_plugin_count: " + report.totalPluginCount());
@@ -3550,7 +3527,7 @@ Validate a public repository at a branch:
   ```php PHP
   $client = new Client();
 
-  $report = $client->beta->organization->pluginMarketplaces->validateRepository(
+  $report = $client->organization->pluginMarketplaces->validateRepository(
       repositoryURL: 'https://github.com/example-org/claude-plugins',
       ref: 'release-candidate',
   );
@@ -3562,7 +3539,7 @@ Validate a public repository at a branch:
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  report = client.beta.organization.plugin_marketplaces.validate_repository(
+  report = client.organization.plugin_marketplaces.validate_repository(
     repository_url: "https://github.com/example-org/claude-plugins",
     ref: "release-candidate"
   )
@@ -3572,12 +3549,13 @@ Validate a public repository at a branch:
   ```
 
   ```rust Rust
+  use anthropic::types::organization::plugin_marketplaces::PluginMarketplaceValidateRepositoryParams;
+
   let client = anthropic::Client::from_env()?;
 
   let url = "https://github.com/example-org/claude-plugins";
   let params = PluginMarketplaceValidateRepositoryParams::new(url).git_ref("release-candidate");
   let report = client
-      .beta()
       .organization()
       .plugin_marketplaces()
       .validate_repository(params)
@@ -3635,22 +3613,18 @@ Validate a local copy of the marketplace directory instead, as a `.zip`; the res
   curl -X POST "https://api.anthropic.com/v1/organizations/plugin_marketplaces/validate_archive" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -F "archive=@marketplace.zip"
   ```
 
   ```bash CLI
-  ant beta:organization:plugin-marketplaces validate-archive \
-    --archive marketplace.zip
+  ant organization:plugin-marketplaces validate-archive --archive marketplace.zip
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
   with open("marketplace.zip", "rb") as archive:
-      report = client.beta.organization.plugin_marketplaces.validate_archive(
-          archive=archive
-      )
+      report = client.organization.plugin_marketplaces.validate_archive(archive=archive)
 
   print(f"valid: {str(report.valid).lower()}")
   print(f"total_plugin_count: {report.total_plugin_count}")
@@ -3661,7 +3635,7 @@ Validate a local copy of the marketplace directory instead, as a `.zip`; the res
 
   const client = new Anthropic();
 
-  const report = await client.beta.organization.pluginMarketplaces.validateArchive({
+  const report = await client.organization.pluginMarketplaces.validateArchive({
     archive: fs.createReadStream("marketplace.zip")
   });
 
@@ -3672,7 +3646,7 @@ Validate a local copy of the marketplace directory instead, as a `.zip`; the res
   ```csharp C#
   AnthropicClient client = new();
 
-  var report = await client.Beta.Organization.PluginMarketplaces.ValidateArchive(
+  var report = await client.Organization.PluginMarketplaces.ValidateArchive(
       new() { Archive = File.OpenRead("marketplace.zip") }
   );
 
@@ -3689,9 +3663,9 @@ Validate a local copy of the marketplace directory instead, as a `.zip`; the res
   }
   defer archive.Close()
 
-  report, err := client.Beta.Organization.PluginMarketplaces.ValidateArchive(
+  report, err := client.Organization.PluginMarketplaces.ValidateArchive(
   	context.Background(),
-  	anthropic.BetaOrganizationPluginMarketplaceValidateArchiveParams{
+  	anthropic.OrganizationPluginMarketplaceValidateArchiveParams{
   		Archive: archive,
   	},
   )
@@ -3704,7 +3678,7 @@ Validate a local copy of the marketplace directory instead, as a `.zip`; the res
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.pluginmarketplaces.PluginMarketplaceValidateArchiveParams;
+  import com.anthropic.models.organization.pluginmarketplaces.PluginMarketplaceValidateArchiveParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -3713,7 +3687,7 @@ Validate a local copy of the marketplace directory instead, as a `.zip`; the res
       var params = PluginMarketplaceValidateArchiveParams.builder()
           .archive(Path.of("marketplace.zip"))
           .build();
-      var report = client.beta().organization().pluginMarketplaces().validateArchive(params);
+      var report = client.organization().pluginMarketplaces().validateArchive(params);
 
       IO.println("valid: " + report.valid());
       IO.println("total_plugin_count: " + report.totalPluginCount());
@@ -3725,8 +3699,11 @@ Validate a local copy of the marketplace directory instead, as a `.zip`; the res
 
   $client = new Client();
 
-  $report = $client->beta->organization->pluginMarketplaces->validateArchive(
-      archive: FileParam::fromResource(fopen('marketplace.zip', 'r')),
+  $archive = fopen('marketplace.zip', 'r')
+      ?: throw new \RuntimeException('Could not open marketplace.zip');
+
+  $report = $client->organization->pluginMarketplaces->validateArchive(
+      archive: FileParam::fromResource($archive),
   );
 
   echo 'valid: ' . ($report->valid ? 'true' : 'false') . "\n";
@@ -3736,7 +3713,7 @@ Validate a local copy of the marketplace directory instead, as a `.zip`; the res
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  report = client.beta.organization.plugin_marketplaces.validate_archive(
+  report = client.organization.plugin_marketplaces.validate_archive(
     archive: Pathname("marketplace.zip")
   )
 
@@ -3745,12 +3722,15 @@ Validate a local copy of the marketplace directory instead, as a `.zip`; the res
   ```
 
   ```rust Rust
+  use anthropic::{
+      Upload, types::organization::plugin_marketplaces::PluginMarketplaceValidateArchiveParams,
+  };
+
   let client = anthropic::Client::from_env()?;
 
   let archive = Upload::from_path("marketplace.zip").await?;
   let params = PluginMarketplaceValidateArchiveParams::new(archive);
   let report = client
-      .beta()
       .organization()
       .plugin_marketplaces()
       .validate_archive(params)

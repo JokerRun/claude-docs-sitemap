@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/files/delete
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 513b21d520bd4f54fe7b1bc89a0d8a55aa6d417e7c1dac145a6cbc67c30778e9
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: cf3efb96fa96cabb05fe5506b5ac5b910839af772970d63e8147eed66a6248ea
 ---
 
 ---
@@ -139,6 +139,8 @@ Delete File
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/organizations/settings
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: a07f19432a121a61d5609d64cc3f3a2bb41aedba9001c9b4de6878b2a945448d
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 681f6675c87231d4c6a56d29881b13b893ff9ade9b150ef6f9a922c3b95c3406
 ---
 
 ---
@@ -115,11 +115,14 @@ on for this organization, and is omitted on plans without the Compliance API.
 
     A setting whose enforced value is a single true/false flag.
 
+    `claude_science_enabled` is the setting for the standalone Claude Science
+    desktop app. It can be false while members use Claude Science in Claude.
+
     - `type: optional "boolean"`
 
       default: boolean
 
-    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 116 more`
+    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 117 more`
 
       - `"access_transparency_enabled"`
 
@@ -158,6 +161,8 @@ on for this organization, and is omitted on plans without the Compliance API.
       - `"artifact_type_slides_enabled"`
 
       - `"ask_your_org_enabled"`
+
+      - `"browser_captcha_attempts_enabled"`
 
       - `"browser_sign_in_code_lookup_enabled"`
 
@@ -856,11 +861,14 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/sett
 
       A setting whose enforced value is a single true/false flag.
 
+      `claude_science_enabled` is the setting for the standalone Claude Science
+      desktop app. It can be false while members use Claude Science in Claude.
+
       - `type: optional "boolean"`
 
         default: boolean
 
-      - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 116 more`
+      - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 117 more`
 
         - `"access_transparency_enabled"`
 
@@ -899,6 +907,8 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/sett
         - `"artifact_type_slides_enabled"`
 
         - `"ask_your_org_enabled"`
+
+        - `"browser_captcha_attempts_enabled"`
 
         - `"browser_sign_in_code_lookup_enabled"`
 

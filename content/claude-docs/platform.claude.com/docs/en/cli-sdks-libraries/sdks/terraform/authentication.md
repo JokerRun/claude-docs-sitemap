@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/authentication
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 4aa062abbc99415cba8c3bd40a76053f8ab0fa5fcc287922e2dcff60eade4dd0
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 4ace108bd837c2528a47a02f20e8149b5045457ab3c32ddf774eb3bc919eef2c
 ---
 
 ---
@@ -220,7 +220,7 @@ The provider signs requests with AWS credentials from the [default AWS credentia
 
 ### Claude Models on Google Cloud (Anthropic managed)
 
-Use the Default Workspace, or [create another workspace](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#workspaces) in the Claude Console. To find a workspace’s ID, see [Find your workspace ID](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#find-your-workspace-id).
+Use the Default Workspace, or [create another workspace](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#workspaces) in the Claude Console or with `anthropic_workspace` in a separate configuration. To find a workspace’s ID, see [Find your workspace ID](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#find-your-workspace-id).
 
 All of these arguments are required:
 
@@ -232,7 +232,7 @@ provider "anthropic" {
 }
 ```
 
-The provider authenticates with [Application Default Credentials](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication). The account behind them needs an [IAM role](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) on the project. `anthropic_external_key` needs `roles/claude.admin`.
+The provider authenticates with [Application Default Credentials](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication). The account behind them needs an [IAM role](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) on the project. Resources that act on your whole organization, such as `anthropic_external_key` and `anthropic_workspace`, need `roles/claude.admin`.
 
 ### Claude Managed Agents on Amazon Bedrock
 

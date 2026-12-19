@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: afaa1e25b6e7332d604c381c1b463d7e58d5c3d06076c2378ff0db2642578456
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 851c993a1c6b00100bca6478560ac470d517977047ad51db7315768960ebaa79
 ---
 
 ---
@@ -139,6 +139,8 @@ Retrieve a Memory Store
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

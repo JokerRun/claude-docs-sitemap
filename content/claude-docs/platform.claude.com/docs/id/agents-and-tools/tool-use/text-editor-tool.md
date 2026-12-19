@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/text-editor-tool
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 99ebbbd066493de804a5b89e70c9d66d12fe170968c53eeb774ab8f07cf45466
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: e5bb5852f7b03cd566da7c2908d411b3db77c7c2b92e1f5bf0fc18543fca34cc
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Alat sisi klien yang dijalankan di environment Anda.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Alat sisi klien yang dijalankan di environment Anda.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -2594,7 +2594,7 @@ Alat editor teks tersedia di semua model dan layak untuk retensi data nol dan ke
 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
-| Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
+| Status | Layak (pembatasan berlaku untuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
 | Detail | Alat sisi klien yang dijalankan di environment Anda. | — |
 
 Endpoint yang berlaku:

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/service-tiers
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 92798631384701b8edbc0a32cd7e989f159000e509f39ea514a6f838c1168270
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: ba69f94289180537f1582fe1afb2c6469190374d99883fe49c44611f4da2d068
 ---
 
 ---
@@ -267,9 +267,7 @@ Priority Tier targets 99.5 percent uptime with prioritized computational resourc
 
 ### Supported models
 
-Priority Tier is supported on all available Claude models except Claude Fable 5.2, Claude Fable 5.1, Claude Haiku 5.5, Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5, [Claude Mythos Preview](https://anthropic.com/glasswing), Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, and Claude Sonnet 5.
-
-Check the [Models overview](https://platform.claude.com/docs/en/models/overview) for more details on available models.
+For the models that support Priority Tier, see [Availability](https://platform.claude.com/docs/en/api/service-tiers#feature-availability).
 
 ## Availability
 

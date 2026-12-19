@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: c15c3a6ab4fe73258fe7cb0e53f93efa6c50e986b5d8eb0b12c526c1fa790785
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 29d2f098f0859b495a7e80ba49e4b519b4c9f6b702c5ed87900374f712bf43e3
 ---
 
 ---
@@ -49,7 +49,7 @@ Menerima ketentuan terkini di kartu tersebut mencakup penggunaan EFS oleh Anda s
 Selama masa beta, tunggu Anthropic menyiapkan organisasi Anda. Anthropic Human Review adalah peninjauan oleh tim Anthropic atas temuan pemantauan keselamatan. Access Transparency mencatat kapan personel Anthropic mengakses data yang dicakup.
 
 <Warning>
-  Hingga Anthropic mengonfirmasi penyiapan, tidak boleh ada Admin Organisasi yang mendaftarkan bucket, melampirkan kunci, mengaktifkan EFS, atau menonaktifkan [Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review). Masing-masing tindakan tersebut dapat mengaktifkan [Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency) secara permanen untuk seluruh organisasi Anda.
+  Hingga Anthropic mengonfirmasi penyiapan, tidak boleh ada Admin Organisasi yang mendaftarkan bucket, melampirkan kunci, mengaktifkan EFS, atau menonaktifkan [Anthropic Human Review](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review). Anthropic dapat menolak perubahan-perubahan tersebut, dan beberapa di antaranya dapat mengaktifkan [Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency) untuk sebuah workspace. Anda tidak dapat menonaktifkan Access Transparency.
 </Warning>
 
 Minta tim akun Anthropic Anda untuk mengonfirmasi setiap penyiapan yang Anda perlukan:

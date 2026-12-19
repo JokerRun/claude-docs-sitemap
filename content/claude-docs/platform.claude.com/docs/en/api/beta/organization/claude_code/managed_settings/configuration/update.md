@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_code/managed_settings/configuration/update
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 1e8444ade44eff892f8041cf0307e665313a901f2d69f0aebe5654f14ceb84a1
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 0c4aad31cdb3168d683342578d79d5af906dd558b28a486649557d4a516c6445
 ---
 
 ---
@@ -145,6 +145,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

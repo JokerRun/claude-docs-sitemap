@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/session-operations
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 4877f702d6d77224d0807a8980f41aa68d29e3b51051cadfa5d14ce415f9d68b
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 1892c4a93c83c92cb5e9b2df00ae1dd74d082f0f2a56547da709a9934e4a9dc5
 ---
 
 ---
@@ -320,47 +320,47 @@ Kursor `page` bersifat opaque dan mengodekan `order` dari permintaan yang mengha
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
     -H "anthropic-beta: managed-agents-2026-04-01"
-  # Teruskan next_page kembali sebagai parameter query page untuk mengambil halaman berikutnya,
+  # Berikan next_page kembali sebagai parameter query page untuk mengambil halaman berikutnya,
   # atau prev_page untuk kembali.
   ```
 
   ```bash CLI
-  # --format raw mengembalikan satu envelope halaman beserta kursor prev_page dan next_page.
+  # --format raw mengembalikan satu envelope halaman beserta cursor prev_page dan next_page.
   # Output default melakukan paginasi otomatis dan hanya menampilkan sesi.
   ant beta:sessions list --agent-id "$AGENT_ID" --limit 1 --format raw
-  # Teruskan next_page kembali sebagai --page untuk mengambil halaman berikutnya, atau prev_page untuk kembali.
+  # Berikan next_page kembali sebagai --page untuk mengambil halaman berikutnya, atau prev_page untuk kembali.
   ```
 
   ```python Python
-  # Setel `limit` rendah agar hasil mencakup lebih dari satu halaman.
+  # Atur `limit` rendah agar hasil mencakup lebih dari satu halaman.
   first_page = client.beta.sessions.list(limit=1, agent_id=agent.id)
-  # `prev_page` bernilai None di halaman pertama; `next_page` bernilai None di halaman terakhir.
+  # `prev_page` bernilai None di halaman pertama; `next_page` None di halaman terakhir.
   print(f"prev_page: {first_page.prev_page}")
   print(f"next_page: {first_page.next_page}")
 
-  # Teruskan kembali `next_page` sebagai `page` untuk mengambil halaman berikutnya.
+  # Teruskan `next_page` kembali sebagai `page` untuk mengambil halaman berikutnya.
   second_page = client.beta.sessions.list(
       limit=1, agent_id=agent.id, page=first_page.next_page
   )
   for listed_session in second_page.data:
       print(f"{listed_session.id}: {listed_session.status}")
 
-  # Teruskan kembali `prev_page` sebagai `page` untuk kembali ke halaman sebelumnya.
+  # Teruskan `prev_page` kembali sebagai `page` untuk kembali ke halaman sebelumnya.
   previous_page = client.beta.sessions.list(
       limit=1, agent_id=agent.id, page=second_page.prev_page
   )
   for listed_session in previous_page.data:
       print(f"{listed_session.id}: {listed_session.status}")
-  # Untuk iterasi maju saja, objek halaman juga dapat diiterasi secara langsung.
+  # Untuk iterasi maju saja, objek halaman juga dapat diiterasi langsung.
   ```
 
   ```typescript TypeScript
   const firstPage = await client.beta.sessions.list({ limit: 1, agent_id: agent.id });
-  // prev_page bernilai null pada halaman pertama; next_page terisi saat masih ada sesi lain.
+  // prev_page bernilai null di halaman pertama; next_page diisi jika masih ada sesi lain.
   console.log(`prev_page: ${firstPage.prev_page}`);
   console.log(`next_page: ${firstPage.next_page}`);
 
-  // Teruskan next_page sebagai kursor `page` untuk mengambil halaman kedua.
+  // Kirim next_page sebagai kursor `page` untuk mengambil halaman kedua.
   const secondPage = await client.beta.sessions.list({
     limit: 1,
     agent_id: agent.id,
@@ -370,7 +370,7 @@ Kursor `page` bersifat opaque dan mengodekan `order` dari permintaan yang mengha
     console.log(`Page 2 has ${listedSession.id}: ${listedSession.status}`);
   }
 
-  // Teruskan kursor prev_page dari halaman kedua untuk kembali ke halaman pertama.
+  // Kirim kursor prev_page halaman kedua untuk kembali ke halaman pertama.
   const previousPage = await client.beta.sessions.list({
     limit: 1,
     agent_id: agent.id,
@@ -379,13 +379,13 @@ Kursor `page` bersifat opaque dan mengodekan `order` dari permintaan yang mengha
   for (const listedSession of previousPage.data) {
     console.log(`Back on page 1: ${listedSession.id} is ${listedSession.status}`);
   }
-  // Untuk iterasi maju saja, objek page juga dapat diiterasi langsung.
+  // Untuk iterasi maju saja, objek halaman juga dapat diiterasi langsung.
   ```
 
   ```csharp C#
-  // SessionListPage yang dikembalikan `List` mengekspos item-itemnya tetapi tidak
-  // kursor paginasinya. Untuk membaca `prev_page` / `next_page`, deserialisasi respons
-  // mentahnya ke SessionListPageResponse sebagai gantinya.
+  // SessionListPage yang dikembalikan `List` mengekspos item tetapi tidak
+  // kursor paginasi. Untuk membaca `prev_page` / `next_page`, deserialisasi respons
+  // mentah ke SessionListPageResponse sebagai gantinya.
   using var page1Response = await client.Beta.Sessions.WithRawResponse.List(
       new SessionListParams { Limit = 1, AgentID = agent.ID }
   );
@@ -393,7 +393,7 @@ Kursor `page` bersifat opaque dan mengodekan `order` dari permintaan yang mengha
   Console.WriteLine($"prev_page: {page1.PrevPage ?? "null"}");
   Console.WriteLine($"next_page: {page1.NextPage ?? "null"}");
 
-  // Maju: berikan `next_page` dari halaman 1 sebagai kursor `page`.
+  // Maju: teruskan `next_page` dari halaman 1 sebagai kursor `page`.
   using var page2Response = await client.Beta.Sessions.WithRawResponse.List(
       new SessionListParams { Limit = 1, AgentID = agent.ID, Page = page1.NextPage }
   );
@@ -403,7 +403,7 @@ Kursor `page` bersifat opaque dan mengodekan `order` dari permintaan yang mengha
       Console.WriteLine($"Page 2: {listedSession.ID}: {listedSession.Status.Raw()}");
   }
 
-  // Mundur: berikan `prev_page` dari halaman 2 sebagai kursor `page` yang sama.
+  // Kembali: teruskan `prev_page` dari halaman 2 sebagai kursor `page` yang sama.
   using var previousPageResponse = await client.Beta.Sessions.WithRawResponse.List(
       new SessionListParams { Limit = 1, AgentID = agent.ID, Page = page2.PrevPage }
   );
@@ -452,7 +452,7 @@ Kursor `page` bersifat opaque dan mengodekan `order` dari permintaan yang mengha
   for _, listedSession := range previousPage.Data {
   	fmt.Printf("Back to page 1: %s: %s\n", listedSession.ID, listedSession.Status)
   }
-  // Untuk iterasi maju saja, gunakan ListAutoPaging agar next_page diikuti otomatis.
+  // Untuk iterasi maju saja, gunakan ListAutoPaging untuk mengikuti next_page otomatis.
   ```
 
   ```java Java
@@ -464,7 +464,7 @@ Kursor `page` bersifat opaque dan mengodekan `order` dari permintaan yang mengha
   for (var listedSession : firstPage.data()) {
       IO.println(listedSession.id() + ": " + listedSession.status());
   }
-  // prev_page adalah Optional kosong pada halaman pertama; next_page menunjuk ke halaman 2.
+  // prev_page adalah Optional kosong di halaman pertama; next_page menunjuk ke halaman 2.
   IO.println("prev_page: " + firstPage.response().prevPage());
   IO.println("next_page: " + firstPage.response().nextPage());
 
@@ -474,12 +474,12 @@ Kursor `page` bersifat opaque dan mengodekan `order` dari permintaan yang mengha
       .page(nextCursor)
       .build());
 
-  // Kembali dengan meneruskan prev_page sebagai kursor halaman yang sama.
+  // Mundur dengan meneruskan prev_page sebagai kursor halaman yang sama.
   var prevCursor = secondPage.response().prevPage().orElseThrow();
   var previousPage = client.beta().sessions().list(params.toBuilder()
       .page(prevCursor)
       .build());
-  // Kembali ke halaman pertama, jadi prev_page kosong lagi.
+  // Kembali di halaman pertama, jadi prev_page kosong lagi.
   IO.println("prev_page: " + previousPage.response().prevPage());
   // Untuk iterasi maju saja, page.autoPager() mengembalikan Iterable yang otomatis mengikuti next_page.
   ```
@@ -490,7 +490,7 @@ Kursor `page` bersifat opaque dan mengodekan `order` dari permintaan yang mengha
   echo 'Page 1 prev_page: ' . ($firstPage->prevPage ?? 'null') . "\n";
   echo 'Page 1 next_page: ' . ($firstPage->nextPage ?? 'null') . "\n";
 
-  // Maju: kirim kembali nextPage sebagai kursor `page` untuk mengambil halaman 2.
+  // Maju: berikan nextPage kembali sebagai kursor `page` untuk mengambil halaman 2.
   $secondPage = $client->beta->sessions->list(
       agentID: $agent->id,
       limit: 1,
@@ -518,13 +518,13 @@ Kursor `page` bersifat opaque dan mengodekan `order` dari permintaan yang mengha
     puts "#{listed_session.id}: #{listed_session.status}"
   end
 
-  # `prev_page` bernilai nil pada halaman pertama. Kursor halaman berikutnya diekspos sebagai
+  # `prev_page` bernilai nil di halaman pertama. Kursor halaman berikutnya diekspos sebagai
   # `next_page_` (garis bawah di akhir) karena `next_page` biasa adalah metode helper
   # yang mengambil objek halaman berikutnya untuk Anda.
   puts "prev_page: #{first_page.prev_page.inspect}"
   puts "next_page: #{first_page.next_page_.inspect}"
 
-  # Kirimkan salah satu kursor kembali sebagai `page` untuk menelusuri daftar di kedua arah.
+  # Berikan salah satu kursor kembali sebagai `page` untuk menelusuri daftar ke dua arah.
   second_page = client.beta.sessions.list(
     agent_id: agent.id,
     limit: 1,
@@ -547,18 +547,18 @@ Kursor `page` bersifat opaque dan mengodekan `order` dari permintaan yang mengha
   // Atur `limit` rendah agar hasilnya mencakup lebih dari satu halaman.
   let params = SessionListParams::new().limit(1).agent_id(&agent.id);
   let first_page = sessions.list(&params).await?;
-  // `prev_cursor()` bernilai None di halaman pertama; `next_cursor()` bernilai None di halaman terakhir.
+  // `prev_cursor()` bernilai None di halaman pertama; `next_cursor()` None di halaman terakhir.
   println!("prev_page: {:?}", first_page.prev_cursor());
   println!("next_page: {:?}", first_page.next_cursor());
 
-  // Teruskan `next_cursor()` sebagai `page` untuk mengambil halaman berikutnya.
+  // Kirim `next_cursor()` kembali sebagai `page` untuk mengambil halaman berikutnya.
   if let Some(cursor) = first_page.next_cursor() {
       let second_page = sessions.list(params.clone().page(cursor)).await?;
       for listed_session in &second_page.data {
           println!("{}: {}", listed_session.id, listed_session.status);
       }
 
-      // Teruskan `prev_cursor()` sebagai `page` untuk kembali ke halaman sebelumnya.
+      // Kirim `prev_cursor()` kembali sebagai `page` untuk kembali ke halaman sebelumnya.
       if let Some(cursor) = second_page.prev_cursor() {
           let previous_page = sessions.list(params.page(cursor)).await?;
           for listed_session in &previous_page.data {

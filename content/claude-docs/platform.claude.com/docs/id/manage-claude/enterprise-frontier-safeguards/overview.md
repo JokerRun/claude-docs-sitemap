@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 59220361214bd3f380e248f66a2d62d2e6e28aad964ceaf9a2ae04e48bd50f2b
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: bf2d7c565546cdf7ab19a8a2b28b86bf9567d05387e143271b3d2f512acb2acb
 ---
 
 ---
@@ -15,7 +15,7 @@ description: Zero Data Retention (ZDR) bagi organisasi yang memenuhi syarat yang
   Enterprise Frontier Safeguards berada dalam tahap beta. Fitur ini tersedia berdasarkan perjanjian Anda dengan Anthropic, seperti ketentuan Internal use only, [Ketentuan Layanan Komersial](https://www.anthropic.com/legal/commercial-terms), dan [Ketentuan Khusus Layanan](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
-Enterprise Frontier Safeguards (EFS) adalah [Zero Data Retention (ZDR)](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention) bagi organisasi yang memenuhi syarat yang menggunakan [model Claude yang paling mumpuni](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), seperti Claude Fable 5.1. Anthropic tidak menyimpan prompt dan respons Anda. Data keselamatan tersegel ditulis ke penyimpanan milik Anda. EFS memerlukan bucket Anda sendiri. Workspace yang menggunakan [penyimpanan yang dikelola Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary) tidak menggunakan EFS, karena Anthropic menyimpan salinan terenkripsi dari prompt dan respons workspace tersebut.
+Enterprise Frontier Safeguards (EFS) adalah [Zero Data Retention (ZDR)](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention) bagi organisasi yang memenuhi syarat yang menggunakan [model Claude yang paling mumpuni](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), seperti Claude Fable 5.2. Anthropic tidak menyimpan prompt dan respons Anda. [Data keselamatan tersegel](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary) ditulis ke penyimpanan milik Anda. EFS memerlukan bucket Anda sendiri. Workspace yang menggunakan [penyimpanan yang dikelola Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#glossary) tidak menggunakan EFS, karena Anthropic menyimpan salinan terenkripsi dari prompt dan respons workspace tersebut.
 
 Gunakan EFS saat Anda menginginkan model Claude yang paling mumpuni, tetapi perlu menyimpan data keselamatan tersegel Anda di akun cloud Anda sendiri. Dengan EFS, orang-orang di organisasi Anda, bukan peninjau di Anthropic, yang meninjau [Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/flagged-cases). EFS mencakup keduanya:
 
@@ -53,7 +53,7 @@ Gunakan EFS saat Anda menginginkan model Claude yang paling mumpuni, tetapi perl
       * Kunci yang dikelola Anthropic atau kunci Anda
 </Frame>
 
-Anthropic tidak mengenakan biaya untuk EFS, dan EFS tidak mengubah perilaku model, harga API, atau batas laju. Penyedia cloud Anda menagih Anda untuk penyimpanan tersebut seperti biasa, termasuk operasi baca, operasi tulis, dan data egress.
+Anthropic tidak mengenakan biaya untuk EFS, dan EFS tidak mengubah perilaku model, harga API, atau batas laju. Penyedia cloud Anda menagih Anda untuk penyimpanan Anda seperti biasa, termasuk operasi baca, operasi tulis, dan data egress.
 
 EFS mencakup permintaan ke Messages API dalam workspace yang dikonfigurasi untuk EFS, apa pun modelnya. EFS tidak mencakup data yang disimpan oleh fitur Claude Platform untuk penggunaannya sendiri, bahkan dalam permintaan Messages API. Contohnya adalah container eksekusi kode, unggahan Files API, hasil Batch API, dan sesi Claude Managed Agents. Lihat [Data dan retensi](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#data-and-retention) di FAQ.
 

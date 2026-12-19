@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/dreams/archive
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 903e2119d60afd16e11c572d824ecfde4469a0025fc6c7c2ae3b7af95effab04
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 6ee664e16a9b43263a483d035bfcfa3c4762ca7715312ca4b79cf0a251d7f432
 ---
 
 ---
@@ -143,6 +143,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: cd1893b4890b62b0e9cbcc75d5df4cba0f1226256f9283cfa520c4e39fb87160
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a5e2e2de7da041ba6e6fa3d35993a4355314d668ec288b242e0a0524b32bde54
 ---
 
 ---
@@ -82,7 +82,7 @@ Dalam aliran event, `stop_details` tiba pada event `message_delta` bersama denga
 
 ## Reset konteks setelah penolakan
 
-Ketika Anda menerima **`stop_reason`: `refusal`**, Anda harus mereset konteks percakapan sebelum melanjutkan. Anda dapat menghapus atau menyusun ulang giliran yang memicu penolakan, atau menghapus riwayat percakapan sepenuhnya. Mencoba melanjutkan tanpa mereset akan mengakibatkan penolakan yang berlanjut.
+Anda dapat melanjutkan percakapan setelah Anda menerima **`stop_reason`: `refusal`**. API memeriksa setiap permintaan secara terpisah, sehingga permintaan yang masih berisi giliran yang ditolak dapat ditolak lagi. Untuk menghindari hal itu, reset konteks: hapus atau susun ulang giliran yang memicu penolakan, atau hapus riwayat percakapan sepenuhnya.
 
 <Note>
   Metrik penggunaan tetap disediakan dalam respons, bahkan ketika respons ditolak. Apakah permintaan yang ditolak ditagih bergantung pada kapan penolakan tiba dan kategorinya; lihat [Cara penolakan ditagih](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#how-refusals-are-billed).
@@ -377,8 +377,8 @@ API saat ini menangani penolakan dengan tiga cara berbeda:
 
 * **Pantau penolakan:** Sertakan pemeriksaan **`stop_reason`: `refusal`** dalam penanganan error Anda.
 * **Reset secara otomatis:** Implementasikan reset konteks otomatis ketika penolakan terdeteksi.
-* **Fallback ke model lain:** Konfigurasikan [fallback sisi server atau middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) agar permintaan yang ditolak dicoba ulang pada model Claude lain alih-alih menampilkan penolakan kepada pengguna. Claude Haiku 5.5 tidak memiliki fallback sisi server, jadi siapkan percobaan ulangnya di klien Anda.
-* **Tukarkan kredit fallback pada percobaan ulang manual:** Jika Anda membangun percobaan ulang sendiri, teruskan token [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) dari penolakan agar percobaan ulang tidak membayar biaya cache prompt dua kali. Penolakan Claude Haiku 5.5 tidak membawa kredit fallback.
+* **Fallback ke model lain:** Konfigurasikan [fallback sisi server atau middleware SDK](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) agar permintaan yang ditolak dicoba ulang pada model Claude lain alih-alih menampilkan penolakan kepada pengguna. Claude Mythos 5 dan Claude Haiku 5.5 tidak memiliki fallback sisi server, jadi siapkan percobaan ulangnya di klien Anda.
+* **Tukarkan kredit fallback pada percobaan ulang manual:** Jika Anda membangun percobaan ulang sendiri, teruskan token [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) dari penolakan agar percobaan ulang tidak membayar biaya cache prompt dua kali. Penolakan Claude Mythos 5 dan Claude Haiku 5.5 tidak membawa kredit fallback.
 * **Sediakan pesan khusus:** Buat pesan yang ramah pengguna untuk UX yang lebih baik ketika penolakan terjadi.
 * **Lacak pola penolakan:** Pantau frekuensi penolakan untuk mengidentifikasi potensi masalah pada prompt Anda.
 
@@ -388,7 +388,7 @@ Jika Anda menambahkan penanganan penolakan ke integrasi yang sudah ada, periksa 
 
 * **Penolakan adalah respons, bukan error.** Penolakan tiba sebagai respons HTTP 200 yang berhasil dengan `stop_reason`: `"refusal"`, sehingga pemantauan yang hanya dibangun berdasarkan tingkat error tidak akan menampilkannya. Lacak penolakan sebagai sinyal tersendiri.
 * **Penolakan menyertakan detail terstruktur.** Pada setiap model, penolakan juga menyertakan objek `stop_details` yang mengidentifikasi kategori kebijakan di balik penolakan tersebut. Lihat [Seperti apa bentuk penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response) untuk bentuk respons lengkap.
-* **Coba ulang pada model yang berbeda.** Mengirim ulang permintaan yang ditolak ke model yang sama biasanya menghasilkan penolakan lagi. Alih-alih hanya mereset konteks, coba ulang pada model fallback dengan [fallback sisi server, middleware SDK, atau percobaan ulang manual](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback), dan tukarkan [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) ketika Anda membangun percobaan ulang sendiri. Claude Haiku 5.5 tidak memiliki fallback sisi server, dan penolakannya tidak membawa kredit fallback, jadi siapkan percobaan ulangnya di klien Anda.
+* **Coba ulang pada model yang berbeda.** Mengirim ulang permintaan yang ditolak ke model yang sama biasanya menghasilkan penolakan lagi. Alih-alih hanya mereset konteks, coba ulang pada model fallback dengan [fallback sisi server, middleware SDK, atau percobaan ulang manual](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback). Ketika Anda membangun percobaan ulang sendiri, tukarkan [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit). Claude Mythos 5 dan Claude Haiku 5.5 tidak memiliki fallback sisi server maupun kredit fallback, jadi siapkan percobaan ulangnya di klien Anda.
 * **Periksa hasil batch untuk penolakan.** Permintaan yang ditolak dalam [Message Batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing) dikembalikan sebagai hasil yang berhasil dengan `stop_reason`: `"refusal"`, bukan sebagai hasil yang error.
 * **Pusatkan penanganan pada `stop_reason`.** Lakukan percabangan berdasarkan `stop_reason`: `"refusal"` alih-alih perilaku spesifik model.
 

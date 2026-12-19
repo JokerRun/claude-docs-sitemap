@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/delete
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 046d6f2b00af0ced963a5c60d3b1d46c02782b19d8d126bbca253043cb157689
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 7186e629cbb7a7765d7624054722dc348a878ce203b46a65e8d97639feac1d2b
 ---
 
 ---
@@ -140,6 +140,8 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -152,7 +154,13 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
 
   - `type: "slack_channel_deleted"`
 
+  - `slack_channel_id: string`
+
+    The removed channel's identifier, starting with `slch_`.
+
   - `id: string`
+
+    **Deprecated**: Use `slack_channel_id` instead. It always has the same value as `id`.
 
     The removed channel's identifier.
 
@@ -197,6 +205,7 @@ curl https://api.anthropic.com/v1/organizations/claude_tag/slack_channels/$ID \
 ```json
 {
   "id": "id",
+  "slack_channel_id": "slack_channel_id",
   "type": "slack_channel_deleted"
 }
 ```

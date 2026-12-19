@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/migration
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 77549cf1a9652849ecb5f0f047141c7745ecf7146b731ed28bc283824218880e
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: b9d8f1fa591a29f76352665d533f8be5c8d7dd29e5358f9fd94e7f610121b04b
 ---
 
 ---
@@ -44,7 +44,7 @@ featureMetadata:
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
 
-Claude Managed Agents menggantikan loop agen yang Anda tulis sendiri dengan infrastruktur terkelola. Halaman ini membahas apa yang berubah ketika Anda bermigrasi dari loop kustom yang dibangun di atas [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) atau dari [Claude Agent SDK](https://code.claude.com/docs/id/agent-sdk/overview).
+Claude Managed Agents menggantikan loop agen yang Anda tulis sendiri dengan infrastruktur terkelola. Halaman ini membahas apa yang berubah ketika Anda bermigrasi dari loop kustom yang dibangun di atas [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) atau dari [Claude Agent SDK](https://code.claude.com/docs/id/agent-sdk/overview). Halaman ini juga membahas [pemindahan agen ke model baru](https://platform.claude.com/docs/id/managed-agents/migration#migrating-between-model-versions).
 
 Di Amazon Bedrock, sebagian halaman ini tidak berlaku sebagaimana tertulis, jadi baca [Claude Managed Agents untuk Amazon Bedrock](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock#what-differs-from-the-other-guides) terlebih dahulu.
 
@@ -1434,18 +1434,65 @@ Konsekuensi dari Anthropic menjalankan loop agen adalah beberapa hal yang sebelu
 
 ## Migrasi antar versi model
 
-Ketika model Claude baru dirilis, migrasi integrasi Claude Managed Agents biasanya hanya berupa perubahan satu field: perbarui `model` (csharp, go: `Model`) pada [definisi agen](https://platform.claude.com/docs/id/managed-agents/agent-setup) Anda, dan perubahan tersebut berlaku pada sesi berikutnya yang Anda buat.
+Ketika model Claude baru dirilis, perbarui `model` (csharp, go: `Model`) pada [definisi agen](https://platform.claude.com/docs/id/managed-agents/agent-setup) Anda. Perubahan tersebut berlaku pada sesi berikutnya yang Anda buat, kecuali dalam [kasus yang mempertahankan model lama](https://platform.claude.com/docs/id/managed-agents/migration#what-keeps-the-old-model).
+
+### Bersiap untuk model baru
+
+Selesaikan langkah-langkah berikut sebelum Anda memperbarui agen:
+
+1. **Periksa akses Anda.** Pastikan workspace Anda dapat menggunakan model baru, memiliki “rate limit” (batas laju) yang cukup tinggi untuknya, dan memenuhi [persyaratan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) apa pun. Tanpa retensi yang diperlukan, pembaruan dapat berhasil, tetapi sesi melaporkan event `session.error` ketika memanggil model.
+2. **Tinjau prompt Anda.** Gunakan [panduan prompting model baru](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices#model-specific-guidance) untuk menyusun draf perubahan pada prompt sistem agen Anda, skill-nya, dan pesan yang Anda kirim.
+3. **Tangani penolakan.** Pada event `session.status_idle`, anggap giliran tersebut ditolak jika `stop_details` (java, php: `stopDetails`; csharp, go: `StopDetails`) atau `stop_reason` (java, php: `stopReason`; csharp, go: `StopReason`) memiliki tipe `refusal`. Penolakan yang tidak memberikan detail dapat terlihat seperti akhir giliran biasa.
+4. **Periksa pembaruan progres Anda.** Pada [beberapa model](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates), seperti Claude Opus 5.5, teks yang lebih panjang yang ditulis agen di antara pemanggilan alat mungkin tidak sampai ke klien Anda. Anda menerima event `agent.thinking`, yang tidak memiliki teks, alih-alih event `agent.message`. Jika Anda menampilkan pembaruan ini kepada pengguna, berikan prompt kepada agen agar setiap pembaruan cukup berupa satu kalimat singkat.
+5. **Uji pada salinan agen.** Berikan salinan tersebut model baru, draf prompt Anda, serta pengaturan dan advisor yang Anda pilih di dua bagian berikutnya. Jalankan tugas-tugas umum Anda pada kedua agen, lalu bandingkan hasil, biaya, dan latensinya.
+
+Claude Managed Agents mengelola `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`), `thinking` (csharp, go: `Thinking`), dan riwayat percakapan, sehingga Anda tidak perlu mengubahnya untuk model baru. Untuk latar belakang tentang bagaimana model baru berperilaku secara berbeda, lihat [panduan migrasi](https://platform.claude.com/docs/id/about-claude/models/migration-guide)-nya.
+
+### Pertahankan pengaturan model lainnya
+
+Selain ID model, field `model` (csharp, go: `Model`) dapat menyimpan pengaturan, seperti “inference geo pin” (sematan geo inferensi). Pembaruan ke model baru menggantikan seluruh nilai `model` (csharp, go: `Model`), sehingga pembaruan tersebut mengatur ulang setiap pengaturan yang tidak disertakan:
+
+| Pengaturan | Fungsinya | Jika tidak disertakan |
+| ----- | ----- | ----- |
+| `effort` (csharp, go: `Effort`) | Mengatur tingkat effort model. | Tingkat default untuk model baru berlaku jika model tersebut menerima tingkat effort. Tingkat tersebut mungkin berbeda dari default Messages API untuk model tersebut. |
+| `speed` (csharp, go: `Speed`) | `"fast"` menjalankan model dalam [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode), dengan harga premium. | Nilainya `"standard"`. |
+| `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) | Menyematkan [lokasi inferensi berjalan](https://platform.claude.com/docs/id/managed-agents/agent-setup#pin-the-inference-geo). | Agen kehilangan sematannya. Jika agen tersebut [mencantumkan agen lain](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#list-the-subagents) yang memiliki sematan yang sama, API justru mengembalikan error 400, jadi kirimkan sematan tersebut dalam pembaruan. |
+
+[Ambil agen](https://platform.claude.com/docs/id/api/beta/agents/retrieve) untuk melihat pengaturannya saat ini, dan kirim pengaturan yang ingin Anda pertahankan. Pilih kembali tingkat effort, dimulai dari [tingkat yang direkomendasikan untuk model baru](https://platform.claude.com/docs/id/build-with-claude/effort#recommended-effort-levels). Jika model baru tidak mendukung suatu pengaturan, API mengembalikan error 400 dan membiarkan agen apa adanya.
+
+### Jika agen Anda memiliki advisor
+
+[Advisor agen](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#give-the-session-an-advisor) adalah model kedua yang dikonsultasikan oleh agen. Kedua model harus membentuk [pasangan yang valid](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#model-compatibility) setelah pembaruan, atau API mengembalikan error 400.
+
+Jika advisor saat ini tidak berpasangan dengan model baru, ubah model advisor dalam pembaruan yang sama. Apa yang Anda kirim bergantung pada tipe blok `multiagent` (csharp, go: `Multiagent`) milik agen yang diambil:
+
+* **Tipe `multiagent_20261001`:** Kirim hanya `type` blok tersebut dan pengaturan `advisor` (csharp, go: `Advisor`)-nya. Agen mempertahankan pengaturan blok lainnya.
+* **[Tipe `coordinator`](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#move-from-the-coordinator-type):** Kirim seluruh blok sebagaimana diambil, dengan model baru untuk advisor. Setiap pengaturan yang tidak Anda sertakan akan menggunakan nilai default-nya.
+
+Dengan beberapa model advisor, agen membaca saran lengkapnya tetapi klien Anda hanya melihat placeholder (lihat [Varian hasil](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#result-variants)). Model baru mungkin hanya berpasangan dengan advisor semacam itu. Jika kode Anda membaca saran tersebut, periksa [cara kerja konsultasi](https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration#how-consultations-work) sebelum Anda mengubah salah satu model.
+
+### Kirim pembaruan
+
+Kirim `model` (csharp, go: `Model`) sebagai objek yang menyimpan ID model baru dan setiap pengaturan yang Anda pilih. Sertakan perubahan prompt atau advisor apa pun dalam pembaruan yang sama.
+
+Jika Anda mengelola agen dengan [`ant apply`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/apply#edit-and-reapply), letakkan objek tersebut di file agen. Jika Anda memperbarui agen dengan cara lain, `ant apply` berikutnya akan menolak untuk berjalan. Dengan [provider Terraform](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform), letakkan objek tersebut di resource agen, atau `terraform apply` berikutnya akan mengembalikan model ke semula.
+
+Contoh berikut memperbarui agen yang Anda ambil, dengan tingkat effort dan sematan geo inferensi. Ubah atau hapus pengaturan tersebut sesuai pilihan Anda. Untuk mempertahankan mode cepat pada model yang mendukungnya, atur juga `speed` (csharp, go: `Speed`) ke `"fast"`.
 
 <CodeGroup defaultLanguage="CLI">
   ```bash cURL
-  curl -sS --fail-with-body "https://api.anthropic.com/v1/agents/$AGENT_ID?beta=true" \
+  curl -sS --fail-with-body "https://api.anthropic.com/v1/agents/$AGENT_ID" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
     -H "anthropic-beta: managed-agents-2026-04-01" \
     -H "content-type: application/json" \
     -d '{
       "version": '"$AGENT_VERSION"',
-      "model": "claude-opus-5-5"
+      "model": {
+        "id": "claude-opus-5-5",
+        "effort": "medium",
+        "inference_geo": "us"
+      }
     }'
   ```
 
@@ -1458,7 +1505,10 @@ Ketika model Claude baru dirilis, migrasi integrasi Claude Managed Agents biasan
       ```markdown
       ---
       name: Task Runner
-      model: claude-opus-5-5
+      model:
+        id: claude-opus-5-5
+        effort: medium
+        inference_geo: us
       tools:
         - type: agent_toolset_20260401
       ---
@@ -1466,95 +1516,144 @@ Ketika model Claude baru dirilis, migrasi integrasi Claude Managed Agents biasan
       You are a task automation agent. Complete the task you are given end to end.
       ```
     </File>
+
+    Lakukan perubahan ini di file tempat Anda membuat agen. Menerapkan file baru akan membuat agen kedua.
   </CodeGroupItem>
 
   ```python Python
-  client.beta.agents.update(
+  updated_agent = client.beta.agents.update(
       agent.id,
       version=agent.version,
-      model="claude-opus-5-5",
+      model={
+          "id": "claude-opus-5-5",
+          "effort": "medium",
+          "inference_geo": "us",
+      },
   )
+
+  print(updated_agent.model)
   ```
 
   ```typescript TypeScript
-  await client.beta.agents.update(agent.id, {
+  const updatedAgent = await client.beta.agents.update(agent.id, {
     version: agent.version,
-    model: "claude-opus-5-5"
+    model: {
+      id: "claude-opus-5-5",
+      effort: "medium",
+      inference_geo: "us"
+    }
   });
+
+  console.log(updatedAgent.model);
   ```
 
   ```csharp C#
-  await client.Beta.Agents.Update(agent.ID, new()
+  var updatedAgent = await client.Beta.Agents.Update(agent.ID, new()
   {
       Version = agent.Version,
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = new BetaManagedAgentsModelConfigParams
+      {
+          ID = BetaManagedAgentsModel.ClaudeOpus5_5,
+          Effort = BetaManagedAgentsEffortLevel.Medium,
+          InferenceGeo = "us",
+      },
   });
+
+  Console.WriteLine(updatedAgent.Model);
   ```
 
   ```go Go
-  _, err = client.Beta.Agents.Update(ctx, agent.ID, anthropic.BetaAgentUpdateParams{
+  updatedAgent, err := client.Beta.Agents.Update(ctx, agent.ID, anthropic.BetaAgentUpdateParams{
   	Version: anthropic.Int(agent.Version),
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
   		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		Effort: anthropic.BetaManagedAgentsModelConfigParamsEffortUnion{
+  			OfBetaManagedAgentsEffortMedium: &anthropic.BetaManagedAgentsEffortMediumParam{},
+  		},
+  		InferenceGeo: anthropic.String("us"),
   	},
   })
   if err != nil {
   	panic(err)
   }
+
+  fmt.Println(updatedAgent.Model.RawJSON())
   ```
 
   ```java Java
-  client.beta().agents().update(
+  var updatedAgent = client.beta().agents().update(
       agent.id(),
       AgentUpdateParams.builder()
           .version(agent.version())
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(
+              BetaManagedAgentsModelConfigParams.builder()
+                  .id(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+                  .effort(
+                      BetaManagedAgentsModelConfigParams.Effort.BetaManagedAgentsEffortLevel.MEDIUM
+                  )
+                  .inferenceGeo("us")
+                  .build()
+          )
           .build()
   );
+
+  IO.println(updatedAgent.model());
   ```
 
   ```php PHP
-  $client->beta->agents->update(
+  $updatedAgent = $client->beta->agents->update(
       $agent->id,
       version: $agent->version,
-      model: 'claude-opus-5-5',
+      model: BetaManagedAgentsModelConfigParams::with(
+          id: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+          effort: 'medium',
+          inferenceGeo: 'us',
+      ),
   );
+
+  echo json_encode($updatedAgent->model), PHP_EOL;
   ```
 
   ```ruby Ruby
-  client.beta.agents.update(
+  updated_agent = client.beta.agents.update(
     agent.id,
     version: agent.version,
-    model: "claude-opus-5-5"
+    model: {
+      id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+      effort: "medium",
+      inference_geo: "us"
+    }
   )
+
+  puts updated_agent.model
   ```
 
   ```rust Rust
+  let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .effort(BetaManagedAgentsEffortLevel::Medium)
+      .inference_geo("us");
   let params = AgentUpdateParams::new(&agent.id)
       .version(agent.version)
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5);
-  client.beta().agents().update(params).await?;
+      .model(model);
+  let updated_agent = client.beta().agents().update(params).await?;
+
+  println!("{:#?}", updated_agent.model);
   ```
 
   ```hcl Terraform
-  resource "anthropic_beta_agent" "task_runner" {
-    name  = "Task Runner"
-    model = { id = "claude-opus-5-5" } # change this, then terraform apply
-    tools = [
-      { agent_toolset_20260401 = {} },
-    ]
-    system = "You are a task automation agent. Complete the task you are given end to end."
+  model = {
+    id            = "claude-opus-5-5"
+    effort        = { medium = {} }
+    inference_geo = "us"
   }
   ```
 </CodeGroup>
 
-Sebagian besar perubahan perilaku tingkat model yang didokumentasikan dalam [panduan migrasi](https://platform.claude.com/docs/id/about-claude/models/migration-guide) tidak memerlukan tindakan dari pihak Anda:
+### Apa yang mempertahankan model lama
 
-* **Perubahan parameter permintaan** (default `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`), konfigurasi `thinking` (csharp, go: `Thinking`)) tidak memerlukan tindakan: runtime Claude Managed Agents menanganinya. Definisi agen tidak mengekspos field-field ini.
-* **Prefilling pesan asisten** tidak ada dalam model sesi berbasis event, sehingga beralih ke model yang menolak prefill tidak memerlukan perubahan apa pun dari Anda.
-* **Escaping JSON argumen alat** tidak memerlukan tindakan: runtime mengurai argumen sebelum Anda menerima event `agent.custom_tool_use`. Anda melihat data terstruktur, bukan string mentah.
+Sematan versi, deployment terjadwal, dan agen yang mencantumkan agen ini mempertahankan versi agen lama. Pindahkan masing-masing ke versi baru, seperti yang dijelaskan di [Ketika model dipensiunkan](https://platform.claude.com/docs/id/managed-agents/migration#when-a-model-is-retired). Ulangi ini untuk setiap agen yang Anda perbarui dalam prosesnya, karena agen tersebut juga mendapatkan versi baru.
 
-Deskripsi perilaku dalam panduan-panduan tersebut (apa yang dilakukan model secara berbeda) tetap berlaku. Langkah-langkah migrasinya (cara mengubah kode permintaan Anda) tidak berlaku.
+Jika kode Anda [meng-override model](https://platform.claude.com/docs/id/managed-agents/sessions#override-agent-configuration-for-a-session) saat membuat sesi, atur juga model baru beserta pengaturannya di sana.
 
 ### Ketika model dipensiunkan
 

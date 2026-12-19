@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-connector
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 77536b8f63444a06e199a2eb03c475693cacf8057c0dc9cfa79940ae4ea5831d
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 4562c8cc5a2f900934bd9077056443bf9058bc618ed7863e732c21005e44bbf9
 ---
 
 ---
@@ -11,7 +11,7 @@ url: https://platform.claude.com/docs/id/agents-and-tools/mcp-connector
 description: Hubungkan ke server MCP jarak jauh langsung dari Messages API tanpa klien MCP, dan buat allowlist, denylist, atau konfigurasikan alat satu per satu.
 featureMetadata:
   status: beta
-  betaHeader: mcp-client-2025-11-20
+  betaHeader: mcp-client-2026-11-21
   zdr:
     eligibility: not-eligible
     note: Data disimpan sesuai kebijakan standar.
@@ -60,6 +60,7 @@ Fitur konektor “Model Context Protocol”, atau MCP, milik Claude memungkinkan
 * **Konfigurasi per alat:** Konfigurasikan alat satu per satu dengan pengaturan kustom
 * **Autentikasi OAuth:** Dukungan untuk token OAuth Bearer untuk server yang memerlukan autentikasi
 * **Beberapa server:** Terhubung ke beberapa server MCP dalam satu permintaan
+* **Gambar:** [Dapatkan gambar dari alat MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#mcp-tool-images), seperti grafik dan tangkapan layar
 
 ## Kapan Claude menggunakan alat MCP
 
@@ -395,7 +396,7 @@ Setiap server MCP dalam array `mcp_servers` mendefinisikan detail koneksi:
 | ----- | ----- | ----- | ----- |
 | `type` | string | Ya | Saat ini hanya `url` yang didukung. |
 | `url` | string | Ya | URL server MCP. Harus diawali dengan `https://`. |
-| `name` | string | Ya | Pengenal unik untuk server MCP ini. Harus direferensikan oleh tepat satu MCPToolset dalam array `tools`. |
+| `name` | string | Ya | Pengenal unik untuk server MCP ini. Harus direferensikan oleh tepat satu [toolset MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#mcp-toolset-configuration) dalam array `tools`. Lihat [Aturan validasi](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#validation-rules). |
 | `authorization_token` | string | Tidak | Token otorisasi OAuth jika diperlukan oleh server MCP. Lihat [Autentikasi](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#authentication) untuk cara mendapatkannya. |
 
 ## Konfigurasi toolset MCP
@@ -562,9 +563,8 @@ Dalam contoh ini:
 API menerapkan aturan validasi berikut:
 
 * **Server harus ada:** `mcp_server_name` dalam MCPToolset harus cocok dengan server yang didefinisikan dalam array `mcp_servers`.
-* **Server harus digunakan:** Setiap server MCP yang didefinisikan dalam `mcp_servers` harus direferensikan oleh tepat satu MCPToolset.
-* **Toolset unik untuk setiap server:** Setiap server MCP hanya dapat direferensikan oleh satu MCPToolset.
-* **Nama alat yang tidak dikenal:** Jika nama alat dalam `configs` tidak ada di server MCP, peringatan backend dicatat tetapi tidak ada error yang dikembalikan (server MCP mungkin memiliki ketersediaan alat yang dinamis).
+* **Server harus memiliki satu toolset:** Setiap server MCP yang didefinisikan dalam `mcp_servers` harus direferensikan oleh tepat satu MCPToolset.
+* **Nama alat yang tidak dikenal diperbolehkan:** API menerima nama alat dalam `configs` yang tidak ada di server MCP, karena alat suatu server dapat berubah.
 
 ## Tipe konten respons
 
@@ -598,11 +598,27 @@ Ketika Claude menggunakan alat MCP, respons menyertakan tipe blok konten berikut
 }
 ```
 
+`content` pada blok ini berisi blok `text` dan, ketika Anda [mendapatkan gambar dari alat MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#mcp-tool-images), blok `image`.
+
+## Memilih header beta MCP
+
+Anda mengaktifkan fitur beta dengan [header beta](https://platform.claude.com/docs/id/api/beta-headers): kirimkan nama beta tersebut di header HTTP `anthropic-beta` pada permintaan. Untuk menggunakan beberapa fitur beta dalam satu permintaan, pisahkan namanya dengan koma.
+
+Header beta konektor MCP diawali dengan `mcp-client`, dan masing-masing mengaktifkan versi konektor yang berbeda. Pilih satu header beta MCP yang [diterima platform Anda](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#feature-availability), dan kirimkan bersama header beta lain yang Anda perlukan untuk fitur lainnya:
+
+| Header beta | [Daftar alat yang disematkan](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#pin-mcp-tool-list) | [Gambar dari alat](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#mcp-tool-images) |
+| ----- | ----- | ----- |
+| `mcp-client-2026-11-21` | Ya | Ya, kecuali [gambar yang dihilangkan API](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#handle-images-that-the-api-leaves-out) |
+| `mcp-client-2026-09-15` | Ya | Tidak |
+| `mcp-client-2025-11-20` | Tidak | Tidak |
+
+Permintaan yang menggabungkan `mcp-client-2026-11-21` dengan header `mcp-client` lain akan mengembalikan error 400.
+
 ## Menyematkan daftar alat server MCP (beta)
 
-Server MCP dapat mengubah alatnya kapan saja. Dengan header beta `mcp-client-2026-09-15`, API mencatat daftar alat yang dikembalikan setiap server, dan Anda dapat menyematkan daftar tersebut. Dengan begitu, perubahan pada alat suatu server tidak mengubah apa yang diterima Claude di tengah percakapan.
+Server MCP dapat mengubah alatnya kapan saja. Dengan header beta `mcp-client-2026-09-15` atau `mcp-client-2026-11-21`, API mencatat daftar alat yang dikembalikan setiap server, dan Anda dapat menyematkan daftar tersebut. Dengan begitu, perubahan pada alat suatu server tidak mengubah apa yang diterima Claude di tengah percakapan. Jika daftar yang tidak disematkan berubah, permintaan berikutnya dapat gagal dalam [pemeriksaan prefiks pada blok thinking](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks) dan mendapatkan error 400.
 
-Header ini mencakup semua yang dilakukan `mcp-client-2025-11-20`. Pada [platform yang menerimanya](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#feature-availability), kirimkan header ini sebagai pengganti header tersebut.
+Kirimkan hanya [satu header beta MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#mcp-beta-headers) yang diterima platform Anda.
 
 Ketika API meminta daftar alat dari server MCP saat menghasilkan respons, respons diawali dengan blok `mcp_tool_listing` untuk server tersebut, satu blok untuk setiap server yang dimintai:
 
@@ -1272,6 +1288,356 @@ Contoh berikut mengirimkan satu permintaan dengan toolset yang tidak disematkan,
 
 Dengan tambahan header beta `inline-tools-2026-09-15`, Anda dapat menambahkan server MCP di tengah percakapan. Lihat [Menambahkan server MCP di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#add-an-mcp-server-mid-conversation-beta).
 
+## Mendapatkan gambar dari alat MCP (beta)
+
+Beberapa alat MCP mengembalikan gambar, seperti grafik atau tangkapan layar. Untuk mendapatkannya, kirimkan `mcp-client-2026-11-21` sebagai satu-satunya [header beta MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#mcp-beta-headers) Anda. Claude menerima setiap gambar dan respons menyertakannya, kecuali [API menghilangkannya](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#handle-images-that-the-api-leaves-out).
+
+<Warning>
+  Gambar dari server MCP sampai ke Claude sebelum kode Anda dapat memeriksanya, dan gambar tersebut dapat berisi teks yang dimaksudkan untuk mengarahkan Claude. Hubungkan hanya server yang Anda percayai, dan lihat [Injeksi prompt tidak langsung](https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#indirect-prompt-injection).
+</Warning>
+
+Permintaan ini meminta sebuah grafik. Ganti URL dan token dengan milik server MCP yang dapat menggambarnya:
+
+<CodeGroup>
+  ```bash cURL
+  curl https://api.anthropic.com/v1/messages \
+    -H "Content-Type: application/json" \
+    -H "X-API-Key: $ANTHROPIC_API_KEY" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "anthropic-beta: mcp-client-2026-11-21" \
+    -d @- <<'JSON'
+  {
+    "model": "claude-opus-5-5",
+    "max_tokens": 4096,
+    "messages": [{"role": "user", "content": "Chart our revenue by quarter."}],
+    "mcp_servers": [
+      {
+        "type": "url",
+        "url": "https://example-server.modelcontextprotocol.io/sse",
+        "name": "example-mcp",
+        "authorization_token": "YOUR_TOKEN"
+      }
+    ],
+    "tools": [
+      {
+        "type": "mcp_toolset",
+        "mcp_server_name": "example-mcp"
+      }
+    ]
+  }
+  JSON
+  ```
+
+  ```bash CLI
+  ant beta:messages create --beta mcp-client-2026-11-21 <<'YAML'
+  model: claude-opus-5-5
+  max_tokens: 4096
+  messages:
+    - role: user
+      content: Chart our revenue by quarter.
+  mcp_servers:
+    - type: url
+      url: https://example-server.modelcontextprotocol.io/sse
+      name: example-mcp
+      authorization_token: YOUR_TOKEN
+  tools:
+    - type: mcp_toolset
+      mcp_server_name: example-mcp
+  YAML
+  ```
+
+  ```python Python
+  client = anthropic.Anthropic()
+
+  response = client.beta.messages.create(
+      model="claude-opus-5-5",
+      max_tokens=4096,
+      messages=[{"role": "user", "content": "Chart our revenue by quarter."}],
+      mcp_servers=[
+          {
+              "type": "url",
+              "url": "https://example-server.modelcontextprotocol.io/sse",
+              "name": "example-mcp",
+              "authorization_token": "YOUR_TOKEN",
+          }
+      ],
+      tools=[{"type": "mcp_toolset", "mcp_server_name": "example-mcp"}],
+      betas=["mcp-client-2026-11-21"],
+  )
+
+  print(response)
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic();
+
+  const response = await client.beta.messages.create({
+    model: "claude-opus-5-5",
+    max_tokens: 4096,
+    messages: [
+      {
+        role: "user",
+        content: "Chart our revenue by quarter."
+      }
+    ],
+    mcp_servers: [
+      {
+        type: "url",
+        url: "https://example-server.modelcontextprotocol.io/sse",
+        name: "example-mcp",
+        authorization_token: "YOUR_TOKEN"
+      }
+    ],
+    tools: [
+      {
+        type: "mcp_toolset",
+        mcp_server_name: "example-mcp"
+      }
+    ],
+    betas: ["mcp-client-2026-11-21"]
+  });
+
+  console.log(JSON.stringify(response, null, 2));
+  ```
+
+  ```csharp C#
+  using Anthropic.Models.Beta;
+  using Anthropic.Models.Beta.Messages;
+  using Messages = Anthropic.Models.Messages;
+
+  AnthropicClient client = new();
+
+  var response = await client.Beta.Messages.Create(new MessageCreateParams
+  {
+      Model = Messages::Model.ClaudeOpus5_5,
+      MaxTokens = 4096,
+      Messages = [new BetaUserMessageParam { Content = "Chart our revenue by quarter." }],
+      McpServers =
+      [
+          new()
+          {
+              Url = "https://example-server.modelcontextprotocol.io/sse",
+              Name = "example-mcp",
+              AuthorizationToken = "YOUR_TOKEN",
+          },
+      ],
+      Tools = [new BetaMcpToolset("example-mcp")],
+      Betas = [AnthropicBeta.McpClient2026_11_21],
+  });
+
+  Console.WriteLine(response);
+  ```
+
+  ```go Go
+  client := anthropic.NewClient()
+
+  response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
+  	Model:     anthropic.ModelClaudeOpus5_5,
+  	MaxTokens: 4096,
+  	Messages: []anthropic.BetaMessageParam{
+  		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Chart our revenue by quarter.")),
+  	},
+  	MCPServers: []anthropic.BetaRequestMCPServerURLDefinitionParam{
+  		{
+  			URL:                "https://example-server.modelcontextprotocol.io/sse",
+  			Name:               "example-mcp",
+  			AuthorizationToken: anthropic.String("YOUR_TOKEN"),
+  		},
+  	},
+  	Tools: []anthropic.BetaToolUnionParam{
+  		{OfMCPToolset: &anthropic.BetaMCPToolsetParam{
+  			MCPServerName: "example-mcp",
+  		}},
+  	},
+  	Betas: []anthropic.AnthropicBeta{anthropic.AnthropicBetaMCPClient2026_11_21},
+  })
+  if err != nil {
+  	log.Fatal(err)
+  }
+  fmt.Println(response.RawJSON())
+  ```
+
+  ```java Java
+  import com.anthropic.models.beta.AnthropicBeta;
+  import com.anthropic.models.beta.messages.BetaMcpToolset;
+  // ...
+  import com.anthropic.models.beta.messages.BetaRequestMcpServerUrlDefinition;
+  // ...
+
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+      MessageCreateParams params = MessageCreateParams.builder()
+          .model(Model.CLAUDE_OPUS_5_5)
+          .maxTokens(4096)
+          .addUserMessage("Chart our revenue by quarter.")
+          .addMcpServer(BetaRequestMcpServerUrlDefinition.builder()
+              .url("https://example-server.modelcontextprotocol.io/sse")
+              .name("example-mcp")
+              .authorizationToken("YOUR_TOKEN")
+              .build())
+          .addTool(BetaMcpToolset.builder()
+              .mcpServerName("example-mcp")
+              .build())
+          .addBeta(AnthropicBeta.MCP_CLIENT_2026_11_21)
+          .build();
+
+      BetaMessage response = client.beta().messages().create(params);
+      IO.println(response);
+  }
+  ```
+
+  ```php PHP
+  use Anthropic\Beta\AnthropicBeta;
+  // ...
+
+  $client = new Client();
+
+  $response = $client->beta->messages->create(
+      maxTokens: 4096,
+      messages: [
+          ['role' => 'user', 'content' => 'Chart our revenue by quarter.']
+      ],
+      model: Model::CLAUDE_OPUS_5_5,
+      mcpServers: [
+          [
+              'type' => 'url',
+              'url' => 'https://example-server.modelcontextprotocol.io/sse',
+              'name' => 'example-mcp',
+              'authorization_token' => 'YOUR_TOKEN',
+          ],
+      ],
+      tools: [
+          [
+              'type' => 'mcp_toolset',
+              'mcp_server_name' => 'example-mcp',
+          ],
+      ],
+      betas: [AnthropicBeta::MCP_CLIENT_2026_11_21],
+  );
+
+  echo $response;
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new
+
+  response = client.beta.messages.create(
+    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    max_tokens: 4096,
+    messages: [
+      { role: "user", content: "Chart our revenue by quarter." }
+    ],
+    mcp_servers: [
+      {
+        type: "url",
+        url: "https://example-server.modelcontextprotocol.io/sse",
+        name: "example-mcp",
+        authorization_token: "YOUR_TOKEN"
+      }
+    ],
+    tools: [
+      {
+        type: "mcp_toolset",
+        mcp_server_name: "example-mcp"
+      }
+    ],
+    betas: [Anthropic::AnthropicBeta::MCP_CLIENT_2026_11_21]
+  )
+
+  puts response
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaMcpToolset, BetaMessageParam, BetaRequestMcpServerUrlDefinition,
+                  MessageCreateParams,
+              },
+          },
+          messages::Model,
+      },
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let server = BetaRequestMcpServerUrlDefinition::builder()
+          .name("example-mcp")
+          .url("https://example-server.modelcontextprotocol.io/sse")
+          .authorization_token("YOUR_TOKEN")
+          .build();
+      let question = BetaMessageParam::user("Chart our revenue by quarter.");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages([question])
+          .add_mcp_server(server)
+          .add_tool(BetaMcpToolset::new("example-mcp"))
+          .add_beta(AnthropicBeta::McpClient2026_11_21)
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      println!("{response:#?}");
+      Ok(())
+  }
+  ```
+</CodeGroup>
+
+Respons dapat diawali dengan [blok `mcp_tool_listing`](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#pin-mcp-tool-list), jadi temukan blok `mcp_tool_result` berdasarkan `type`-nya. Setiap gambar dalam `content`-nya adalah blok `image` base64:
+
+```json
+{
+  "type": "mcp_tool_result",
+  "tool_use_id": "mcptoolu_014Q35RayjACSWkSj4X2yov1",
+  "is_error": false,
+  "content": [
+    {
+      "type": "text",
+      "text": "Revenue by quarter"
+    },
+    {
+      "type": "image",
+      "source": {
+        "type": "base64",
+        "media_type": "image/png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAA..."
+      }
+    }
+  ]
+}
+```
+
+### Melanjutkan percakapan yang memiliki gambar
+
+Kirimkan kembali pesan asisten tanpa perubahan dan tetap kirimkan `mcp-client-2026-11-21`. Dengan header `mcp-client` lainnya, permintaan yang memiliki gambar dalam blok `mcp_tool_result` akan mengembalikan error 400.
+
+Gambar yang Anda kirimkan kembali dihitung terhadap [batas gambar](https://platform.claude.com/docs/id/build-with-claude/vision#image-limits-and-costs) permintaan.
+
+### Menangani gambar yang dihilangkan API
+
+Ketika API menghilangkan sebuah gambar, Anda dan Claude mendapatkan blok `text` sebagai penggantinya, dan respons tetap berlanjut. Blok tersebut menyatakan bahwa sebuah gambar dihilangkan, tetapi kata-katanya dapat berubah. Periksa `type` setiap blok sebelum Anda membacanya sebagai gambar.
+
+API selalu menghilangkan gambar dalam kasus berikut:
+
+* Permintaan tidak mengirimkan `mcp-client-2026-11-21`.
+* Alat melaporkan error.
+* Anda menggunakan Claude Mythos Preview atau model Claude 4.7 atau yang lebih lama.
+* Anda menggunakan deployment Microsoft Foundry yang [di-hosting di Azure](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#hosting-options).
+
+API juga dapat menghilangkannya dalam kasus seperti berikut:
+
+* Gambar bersifat animasi, sangat kecil, atau dalam format selain JPEG, PNG, GIF, atau WebP.
+* Gambar terlalu besar, atau jumlahnya terlalu banyak.
+* Alat mengembalikan gambar setelah [model fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) mengambil alih.
+* Permintaan mengaktifkan [pembersihan hasil alat](https://platform.claude.com/docs/id/build-with-claude/context-editing#tool-result-clearing).
+* Permintaan menyertakan alat atau server MCP yang dikenali API sebagai layanan kesehatan atau keuangan.
+* Organisasi atau workspace Anda menggunakan [kunci enkripsi yang dikelola pelanggan](https://platform.claude.com/docs/id/manage-claude/cmek), [Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency), atau [“zero data retention” (retensi data nol)](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention).
+
 ## Beberapa server MCP
 
 Anda dapat terhubung ke beberapa server MCP dengan menyertakan beberapa definisi server dalam `mcp_servers` dan MCPToolset yang sesuai untuk masing-masing dalam array `tools`:
@@ -1415,8 +1781,8 @@ Instal Anthropic SDK dan MCP SDK:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.24.0")
-        implementation("com.anthropic:anthropic-java-mcp:3.24.0")
+        implementation("com.anthropic:anthropic-java:3.25.0")
+        implementation("com.anthropic:anthropic-java-mcp:3.25.0")
         ```
       </Tab>
 
@@ -1425,12 +1791,12 @@ Instal Anthropic SDK dan MCP SDK:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.24.0</version>
+            <version>3.25.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-mcp</artifactId>
-            <version>3.24.0</version>
+            <version>3.25.0</version>
         </dependency>
         ```
       </Tab>
@@ -2305,8 +2671,8 @@ Header beta memungkinkan Anda mengakses fitur eksperimental dan kemampuan model 
 
 | Header | API | Platform cloud |
 | ----- | ----- | ----- |
-| `mcp-client-2026-09-15` atau `mcp-client-2025-11-20` | [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-| `mcp-client-2025-11-20` | [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
+| `mcp-client-2026-11-21` atau `mcp-client-2026-09-15` atau `mcp-client-2025-11-20` | [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| `mcp-client-2026-11-21` atau `mcp-client-2025-11-20` | [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
 
 ### Penanganan data
 

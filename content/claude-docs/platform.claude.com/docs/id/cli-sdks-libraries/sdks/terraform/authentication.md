@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 067805f90c51f090640281915021ba69f480b54fa61fd98c3a0ff36f2dc00b49
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 1edea81198b54847d7c0c3918c4ade8b28871892008435fac4849009fa4167db
 ---
 
 ---
@@ -220,7 +220,7 @@ Provider menandatangani permintaan dengan kredensial AWS dari [rantai penyedia k
 
 ### Claude Models on Google Cloud (Anthropic managed)
 
-Gunakan Default Workspace, atau [buat workspace lain](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#workspaces) di Claude Console. Untuk menemukan ID sebuah workspace, lihat [Menemukan ID workspace Anda](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#find-your-workspace-id).
+Gunakan Default Workspace, atau [buat workspace lain](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#workspaces) di Claude Console atau dengan `anthropic_workspace` dalam konfigurasi terpisah. Untuk menemukan ID sebuah workspace, lihat [Menemukan ID workspace Anda](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#find-your-workspace-id).
 
 Semua argumen berikut wajib diisi:
 
@@ -232,7 +232,7 @@ provider "anthropic" {
 }
 ```
 
-Provider mengautentikasi dengan [Application Default Credentials](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication). Akun di baliknya memerlukan [peran IAM](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) pada proyek. `anthropic_external_key` memerlukan `roles/claude.admin`.
+Provider mengautentikasi dengan [Application Default Credentials](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#authentication). Akun di baliknya memerlukan [peran IAM](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#iam-roles) pada proyek. Sumber daya yang bertindak pada seluruh organisasi Anda, seperti `anthropic_external_key` dan `anthropic_workspace`, memerlukan `roles/claude.admin`.
 
 ### Claude Managed Agents on Amazon Bedrock
 

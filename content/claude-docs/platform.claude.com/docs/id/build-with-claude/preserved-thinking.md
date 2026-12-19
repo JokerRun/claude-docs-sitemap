@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 67528e8400247c8ebc0e6514c28f26a1792fb14ec9f3d5a7134b12457ebf51b7
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 6684033c1ff75a5f0203848afc292d2aa7eea795ed6ae6bc7be11001f5461f51
 ---
 
 ---
@@ -37,17 +37,17 @@ Jika sebuah permintaan sudah gagal dengan `The block is bound to a different con
 
 Pada model-model ini, sebuah blok pemikiran terikat pada hal-hal berikut:
 
-* **Apa yang ada sebelumnya:** `system`, `tools`, dan setiap pesan sebelumnya. Jika salah satunya berubah, blok tersebut gagal dalam [“prefix check” (pemeriksaan prefiks)](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check), dan permintaan dapat mendapatkan error 400. Jadi, hanya tambahkan ke percakapan (lihat [Ubah alat atau instruksi tanpa gagal dalam pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions)).
-* **Model:** sebuah model hanya membaca blok pemikiran dari sebagian model lain (lihat [Peralihan model mana yang mempertahankan penalaran di Claude API](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#which-model-switches-keep-reasoning)).
+* **Apa yang ada sebelumnya:** `system`, `tools`, dan setiap pesan sebelumnya. Jika salah satunya berubah, blok tersebut gagal dalam [“prefix check” (pemeriksaan prefiks)](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check), dan permintaan dapat menerima error 400. Jadi, hanya tambahkan ke percakapan (lihat [Ubah alat atau instruksi tanpa gagal dalam pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions)).
+* **Model:** sebuah model hanya membaca blok pemikiran dari sebagian model lain (lihat [Peralihan model mana yang mempertahankan penalaran](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#which-model-switches-keep-reasoning)).
 * **Akun:** blok dari beberapa model terikat pada sebuah akun (lihat [Akun dan platform cloud](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#account-bound-thinking)).
 
 [`prefix_mismatch_behavior`](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls) memilih apakah permintaan yang gagal dalam pemeriksaan prefiks mendapatkan error 400 atau API tidak menyertakan blok yang gagal dalam pemeriksaan prefiks. [`input_transformations`](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#input-transformations) pada respons mencantumkan blok pemikiran yang tidak disertakan atau diloloskan oleh API. Tidak menyertakan pemikiran memiliki biaya (lihat [Biaya tidak menyertakan pemikiran](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#drop-block-cost)).
 
 ## Beralih model dan kembali lagi
 
-Ubah `model` dan tetap kirim seluruh percakapan. Blok pemikiran yang tidak dapat digunakan oleh model atau akun baru tidak pernah menyebabkan error. API tidak menyertakannya dalam permintaan tersebut dan tidak menagihnya, dan Claude menjawab tanpa penalaran tersebut.
+Ubah ID model dan tetap kirim seluruh percakapan. Jangan hapus pemikiran, dan jangan simpan riwayat terpisah untuk setiap model.
 
-Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), [`thinking: {"type": "enabled"}`](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#thinking-type-on-switch) menghasilkan error 400, dan permintaan yang gagal dalam [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) dapat mendapatkan error tersebut.
+Blok pemikiran yang tidak dapat digunakan oleh model atau akun baru tidak pernah menyebabkan error. API tidak menyertakannya dalam permintaan tersebut dan tidak menagihnya, dan Claude menjawab tanpa penalaran tersebut. Misalnya, Claude Opus 5.5 tidak dapat membaca blok Claude Fable 5.1:
 
 <Frame>
   ![Satu riwayat dikirim ke Claude Fable 5.1, Claude Opus 5.5, lalu Claude Fable 5.1: bloknya tidak disertakan sekali, lalu dibaca lagi](https://platform.claude.com/docs/id/images/preserved-thinking-switch-and-back.svg)
@@ -86,9 +86,13 @@ Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/doc
     * pemikiran, tidak dibaca
 </Frame>
 
-Claude Opus 5.5 tidak dapat membaca blok Claude Fable 5.1, sehingga API tidak menyertakannya dalam permintaan Claude Opus 5.5. Kembali ke Claude Fable 5.1, blok-blok tersebut dibaca lagi, karena API tidak pernah mengubah `messages` Anda. Saat beralih, penalaran hilang secara permanen hanya jika kode Anda menghapusnya. Jadi, jangan hapus pemikiran, dan jangan simpan riwayat terpisah untuk setiap model.
+Saat Anda beralih kembali, Claude Fable 5.1 membaca bloknya lagi, karena API tidak pernah mengubah pesan Anda. Blok yang tidak disertakan tidak dihitung sebagai perubahan pada percakapan, sehingga blok dari kedua model tetap valid. Peralihan menghilangkan penalaran secara permanen hanya jika kode Anda menghapusnya.
 
-Blok yang tidak disertakan tidak dihitung sebagai perubahan pada percakapan, sehingga blok dari kedua model tetap valid.
+Saat Anda merencanakan peralihan, lakukan hal berikut:
+
+* **Cari kedua model tersebut.** Bahkan peralihan ke model yang lebih mampu dapat membuat penalaran tidak disertakan, jadi periksa [tabel peralihan model](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#which-model-switches-keep-reasoning).
+* **Periksa pengaturan pemikiran Anda.** [Jenis pemikiran yang tidak diterima oleh model baru](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#thinking-type-on-switch) menyebabkan error 400.
+* **Pertahankan prompt sistem, alat, dan pesan sebelumnya tetap sama.** Pengecualiannya adalah [model yang tidak menerima pesan sistem](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#unchosen-switches-details). Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), permintaan yang gagal dalam [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) dapat menerima error 400.
 
 ## Peralihan yang tidak dilakukan oleh kode Anda
 
@@ -98,11 +102,18 @@ Peralihan apa pun dapat memilih model yang tidak menerima pesan sistem. Lihat [K
 
 ## Akun dan platform cloud
 
-Perpindahan ke akun atau platform cloud lain bekerja dengan cara yang sama: tetap kirim riwayat lengkap.
+Perpindahan ke akun atau platform cloud lain bekerja seperti peralihan model: tetap kirim riwayat lengkap.
 
-Blok pemikiran dari Claude Fable 5.2, Claude Mythos 5.2, Claude Sonnet 5.5, dan Claude Haiku 5.5 hanya berfungsi di akun yang menghasilkannya atau di akun yang tertaut dengannya. Di akun lain mana pun, API tidak menyertakannya, tanpa error.
+Blok pemikiran dari model berikut hanya berfungsi di akun yang menghasilkannya atau di akun yang tertaut dengannya:
 
-[Apa yang dihitung sebagai akun Anda](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#accounts-by-platform) bergantung pada platform.
+* Claude Fable 5.2
+* Claude Mythos 5.2
+* Claude Sonnet 5.5
+* Claude Haiku 5.5
+
+Di akun lain mana pun, API tidak menyertakan blok tersebut, tanpa error. [Apa yang dihitung sebagai akun Anda](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#accounts-by-platform) bergantung pada platform.
+
+API juga dapat tidak menyertakan [blok dari akun yang tidak dalam status baik](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#good-standing).
 
 ## Rahasia dan teks yang tidak tepercaya
 
@@ -122,39 +133,51 @@ Dengan agen lain, berikan [Ubah alat atau instruksi tanpa gagal dalam pemeriksaa
 
 ## Detail teknis
 
-### Peralihan model mana yang mempertahankan penalaran di Claude API
+### Peralihan model mana yang mempertahankan penalaran
 
-Tanda pisah berarti model tujuan tidak dapat membaca blok tersebut. Setelah beberapa kali peralihan, baca satu baris untuk setiap model dalam riwayat Anda.
+Peralihan model bekerja dengan cara yang sama di setiap platform. Dalam tabel berikut, tanda centang berarti model tujuan membaca blok tersebut, dan tanda pisah berarti model tujuan tidak dapat membacanya. Setelah beberapa kali peralihan, baca satu baris untuk setiap model dalam riwayat Anda.
 
-| Model asal | Ke Claude Fable 5.2 atau Claude Mythos 5.2 | Ke Claude Fable 5.1 atau Claude Mythos 5.1 | Ke Claude Opus 5.5 | Ke Claude Sonnet 5.5 | Ke Claude Haiku 5.5 |
+| Dari model Claude | Ke model Claude | Ke model Claude | Ke model Claude | Ke model Claude | Ke model Claude |
 | ----- | ----- | ----- | ----- | ----- | ----- |
-| Claude Haiku 5.5 | ✅ | — | ✅ | ✅ | ✅ |
-| Claude Sonnet 5.5 | ✅ | — | ✅ | ✅ | — |
-| Claude Opus 5 | ✅ | ✅ | ✅ | — | — |
-| Claude Opus 5.5 | ✅ | ✅ | ✅ | — | — |
-| Claude Fable 5 atau Claude Mythos 5 | ✅ | ✅ | — | — | — |
-| Claude Fable 5.1 atau Claude Mythos 5.1 | ✅ | ✅ | — | — | — |
-| Claude Fable 5.2 atau Claude Mythos 5.2 | ✅ | — | — | — | — |
+| Dari model Claude | Fable 5.2,<br />Mythos 5.2 | Fable 5.1,<br />Mythos 5.1 | Opus<br />5.5 | Sonnet<br />5.5 | Haiku<br />5.5 |
+| Fable 5.2, Mythos 5.2 | ✅ | — | — | — | — |
+| Fable 5.1, Mythos 5.1 | ✅ | ✅ | — | — | — |
+| Fable 5, Mythos 5 | ✅ | ✅ | — | — | — |
+| Opus 5.5 | ✅ | ✅ | ✅ | — | — |
+| Opus 5 | ✅ | ✅ | ✅ | — | — |
+| Sonnet 5.5 | ✅ | — | ✅ | ✅ | — |
+| Haiku 5.5 | ✅ | — | ✅ | ✅ | ✅ |
 
-Jika sebuah model tidak memiliki baris atau kolom, gunakan [Model sebelumnya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#earlier-models).
+Jika sebuah model tidak memiliki baris atau kolom, gunakan [Model sebelumnya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#earlier-models). Untuk memindahkan percakapan antarplatform, lihat [Akun dan platform cloud](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#account-bound-thinking).
 
 ### Model sebelumnya, seperti Claude Opus 5 dan Claude Sonnet 5
 
 Setiap model Claude membaca blok dari Claude Opus 4.8, Claude Sonnet 5, Claude Haiku 4.5, serta model Claude Opus, Claude Sonnet, dan Claude Haiku sebelumnya.
 
-| Model tujuan | Hanya membaca blok dari |
+Untuk peralihan ke model sebelumnya, gunakan tabel berikut:
+
+| Ke model Claude | Hanya membaca blok dari |
 | ----- | ----- |
-| Claude Opus 4.8, Claude Sonnet 5, Claude Haiku 4.5, serta model Claude Opus, Claude Sonnet, dan Claude Haiku sebelumnya | Satu sama lain |
-| Claude Opus 5 | Dirinya sendiri, dan model-model di baris pertama |
-| Claude Fable 5 dan Claude Mythos 5 | Satu sama lain, Claude Mythos Preview, Claude Opus 5, dan model-model di baris pertama |
+| Opus 4.8, Sonnet 5, Haiku 4.5, serta model Opus, Sonnet, dan Haiku sebelumnya | Satu sama lain |
+| Opus 5 | Dirinya sendiri, dan model-model di baris pertama |
+| Fable 5 dan Mythos 5 | Satu sama lain, Mythos Preview, Opus 5, dan model-model di baris pertama |
+
+Peralihan dari Claude Mythos Preview mempertahankan penalaran hanya jika Anda beralih ke Claude Fable 5 atau Claude Mythos 5.
 
 ### Pengaturan pemikiran pada model baru
 
 [Model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes) menolak `thinking: {"type": "enabled"}` dengan error 400. Ketika Anda memindahkan percakapan ke salah satu model tersebut dari model yang permintaannya menetapkan `"enabled"`, kirim `"adaptive"` sebagai gantinya. Tidak menyertakan `thinking` juga memberikan pemikiran adaptif pada model-model ini.
 
+Jika permintaan Anda menetapkan `"disabled"` atau `"between_tools"`, periksa [jenis pemikiran mana yang diterima oleh model baru](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking).
+
 ### Ketika model tidak menerima pesan sistem
 
-Jika sebuah model tidak ada dalam [daftar model yang menerima pesan sistem](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages), jangan sertakan pesan sistem hanya dalam permintaan ke model tersebut. Tetap simpan pesan-pesan itu dalam riwayat tersimpan Anda. Kembali ke model yang menerimanya, kirim lagi riwayat tersimpan lengkap. Kembali tanpa pesan-pesan tersebut merupakan perubahan, dan permintaan dapat mendapatkan error 400 tersebut.
+Hanya [model tertentu](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#feature-availability) yang menerima pesan `role: "system"`. Claude Opus 4.7, misalnya, menolaknya dengan error 400. Tetap simpan pesan-pesan tersebut dalam riwayat tersimpan Anda, dan bangun setiap permintaan di kode yang memilih model, seperti router Anda:
+
+* **Pada model yang tidak menerimanya:** Jangan sertakan pesan-pesan tersebut. Pindahkan instruksi atau perubahan alat apa pun yang dibutuhkan model ke prompt sistem dan alat tingkat atas dari permintaan tersebut.
+* **Kembali ke model yang menerimanya:** Kirim lagi riwayat tersimpan lengkap, dengan prompt sistem dan alat yang asli. Jika tidak, permintaan dapat gagal dalam [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) dan mendapatkan error 400.
+
+Di Claude API, perubahan sementara ini aman pada model tanpa pemikiran yang dipertahankan, karena pemeriksaan [melewati model-model tersebut dan bloknya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#enforcement).
 
 ### Setelah penolakan
 
@@ -172,7 +195,17 @@ Giliran dari model penyedia lain ditempatkan di akhir, sebagai konten `text` dan
 | Amazon Bedrock | Akun AWS Anda |
 | Claude Models on Google Cloud (Google managed) | Proyek Google Cloud Anda |
 
-API juga dapat tidak menyertakan blok pemikiran yang dihasilkan oleh akun lain, jika akun tersebut tidak lagi dalam status baik. Hal ini berlaku untuk permintaan ke model Claude Fable dan Claude Mythos, Claude Opus 5, Claude Opus 5.5, Claude Sonnet 5.5, dan Claude Haiku 5.5. Permintaan tetap berhasil, dan model menjawab tanpa penalaran dari blok tersebut.
+### Blok dari akun yang tidak dalam status baik
+
+API dapat tidak menyertakan blok pemikiran yang dihasilkan oleh akun lain jika akun tersebut tidak lagi dalam status baik. Permintaan tetap berhasil, dan model menjawab tanpa penalaran dari blok tersebut.
+
+Aturan ini berlaku untuk permintaan ke model berikut:
+
+* Model Claude Fable dan Claude Mythos
+* Claude Opus 5.5
+* Claude Opus 5
+* Claude Sonnet 5.5
+* Claude Haiku 5.5
 
 ## Ketersediaan
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/skills/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: afb7c9abbe0b1a9f15036bb9df6fd30468916bf42cd0b85c0d27cb51f70ab2f8
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a2faadb1613479eacca5fd1034094337edebaaa796b1052d8c46739020a26571
 ---
 
 ---
@@ -141,6 +141,8 @@ Get Skill
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

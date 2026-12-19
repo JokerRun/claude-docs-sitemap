@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-review
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 4fe7298368f1a7669386eb17545ed0274aa207654dcb0ceb7a5323b3ec48ea33
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: d77cd58878208bc8b9070f173f2c35e957b8998a399388e6ada7757350784b29
 ---
 
 ---
@@ -31,7 +31,7 @@ Findings appear as inline comments on the affected lines, ranked by [severity](h
 >
 > Code Review uses AI to review code and may miss bugs, security vulnerabilities, or other issues. A review with no findings doesn't mean your code is error-free or secure.
 
-To turn on Code Review, an Owner of your Claude organization follows [Set up Code Review](https://code.claude.com/docs/en/code-review-setup.md). To get a review another way, run [`/code-review`](https://code.claude.com/docs/en/code-review-local) in your Claude Code session on any plan, or [compare all the options](#compare-ways-to-get-a-review).
+To turn on Code Review, an Owner or [Claude Ship admin](https://code.claude.com/docs/en/claude-ship.md#delegate-claude-ship-administration) of your Claude organization follows [Set up Code Review](https://code.claude.com/docs/en/code-review-setup.md). To get a review another way, run [`/code-review`](https://code.claude.com/docs/en/code-review-local) in your Claude Code session on any plan, or [compare all the options](#compare-ways-to-get-a-review).
 
 ## Availability
 
@@ -96,11 +96,11 @@ The review level sets how thorough each review is, and a more thorough review co
 * **Standard**: balanced depth, speed, and cost. The default level.
 * **Deep**: the most thorough pass. Takes the longest and costs the most.
 
-An Owner [chooses one level for the organization](https://code.claude.com/docs/en/code-review-setup.md#set-the-default-review-level) and can override it for individual repositories, for example with Quick for a routine codebase and Deep for a critical one. For what else drives the cost of each review, see [Code Review costs and usage](https://code.claude.com/docs/en/code-review-costs.md).
+An Owner or Claude Ship admin [chooses one level for the organization](https://code.claude.com/docs/en/code-review-setup.md#set-the-default-review-level). They can override it for individual repositories, for example with Quick for a routine codebase and Deep for a critical one. For what else drives the cost of each review, see [Code Review costs and usage](https://code.claude.com/docs/en/code-review-costs.md).
 
 ### What a review can access
 
-A review reaches your repository through the Claude GitHub App that an Owner [installs during setup](https://code.claude.com/docs/en/code-review-setup.md#turn-on-code-review):
+A review reaches your repository through the Claude GitHub App that an Owner or Claude Ship admin [installs during setup](https://code.claude.com/docs/en/code-review-setup.md#turn-on-code-review):
 
 * **Where it runs**: on Anthropic infrastructure, in a managed environment. Reviews don't run in [self-hosted environments](https://code.claude.com/docs/en/self-hosted-environments).
 * **What it reads and writes**: inside a review, access to your repository is read-only, and a review doesn't push commits. On the pull request, it posts comments and the [check run](https://code.claude.com/docs/en/code-review-pull-requests.md#check-run-output), resolves its own earlier comment threads, and can react to a comment command with 👀. The app itself holds a [broader permission set](https://code.claude.com/docs/en/github-actions.md#github-app-permissions) that other Claude features share.
@@ -117,7 +117,7 @@ The following table compares the ways to get a review by what starts one, where 
 
 | Option | What starts a review | Where it runs | Who can use it |
 | :- | :- | :- | :- |
-| [Code Review](#how-reviews-work) | Pull request activity, depending on the repository's setting, or an `@claude review` comment | Anthropic infrastructure | Organizations on a Team or Enterprise plan with GitHub repositories, once an Owner turns it on |
+| [Code Review](#how-reviews-work) | Pull request activity, depending on the repository's setting, or an `@claude review` comment | Anthropic infrastructure | Organizations on a Team or Enterprise plan with GitHub repositories, once an Owner or Claude Ship admin turns it on |
 | [`/code-review`](https://code.claude.com/docs/en/code-review-local) | You run the command on your branch | Your Claude Code session | Anyone, on any plan |
 | [Ultrareview](https://code.claude.com/docs/en/ultrareview.md) | You start it from Claude Code | A cloud sandbox | Requires signing in with a claude.ai account. See [Ultrareview](https://code.claude.com/docs/en/ultrareview.md) for availability |
 | Claude in your own CI, with [GitHub Actions](https://code.claude.com/docs/en/github-actions.md) or [GitLab CI/CD](https://code.claude.com/docs/en/gitlab-ci-cd.md) | Your pipeline's events, such as every pull request or merge request | Your own CI runners | Anyone with a Claude API key or cloud provider credentials, on GitHub or GitLab |

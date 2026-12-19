@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/working-with-messages
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: bed2f9f7b76e764b90a652179e0ae5ef2fcbbec91d4cca03b0cfa191bd48a093
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 1c4ba37ec53c57a7fe06d082b174417411d8afbee1c5dbde8a23459173ac90ef
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Panggilan API standar untuk menghasilkan respons Claude.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Panggilan API standar untuk menghasilkan respons Claude.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -386,11 +386,12 @@ Dengan [thread pesan](https://platform.claude.com/docs/id/build-with-claude/mess
 
 ### Peran sistem dalam pesan
 
-Untuk menambahkan instruksi sistem baru di tengah percakapan, sertakan pesan dengan `"role": "system"` tepat setelah giliran pengguna. Pesan tersebut tidak dapat menjadi entri pertama dalam `messages`. Ini berfungsi pada Claude Fable 5.2, [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), Claude Fable 5.1, [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), Claude Fable 5, [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, dan Claude Haiku 5.5. Lihat [aturan penempatan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#limitations) lengkap.
+Letak instruksi sistem bergantung pada kapan instruksi tersebut harus mulai berlaku:
 
-Pesan sistem di tengah percakapan memiliki otoritas yang sama dengan field `system` tingkat atas, tetapi karena pesan tersebut ditambahkan ke akhir riwayat pesan, pesan tersebut tidak membatalkan prefiks yang di-cache sebelumnya. Gunakan field `system` tingkat atas untuk instruksi yang harus berlaku sejak giliran pertama, dan pesan sistem di tengah percakapan untuk instruksi yang baru menjadi relevan kemudian.
+* **Sejak giliran pertama:** Gunakan field `system` (ruby: `system_`; csharp, go: `System`) tingkat atas.
+* **Di tengah percakapan:** Pada [model yang didukung](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#feature-availability), tambahkan pesan dengan `"role": "system"` tepat setelah giliran pengguna (lihat [aturan penempatan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#limitations)). Biarkan pesan tersebut di sana pada permintaan berikutnya.
 
-Lihat [Pesan sistem dan perubahan alat di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages) untuk panduan lengkap, termasuk cara menggabungkannya dengan [“prompt caching” (caching prompt)](https://platform.claude.com/docs/id/build-with-claude/prompt-caching).
+[Pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages) memiliki otoritas yang sama dengan field tingkat atas. Menambahkannya tidak membatalkan [cache prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) untuk konten yang ada sebelumnya.
 
 ## Prefill respons Claude
 
@@ -597,16 +598,14 @@ Pada model Claude 4.5 dan sebelumnya, batasan berikut berlaku untuk prefill:
 
 Sebagai pengganti prefill, akhiri `messages` dengan pesan `user`. Kemudian, pilih pendekatan berdasarkan apa yang Anda inginkan dari respons:
 
-* **JSON yang mengikuti skema:** Gunakan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs), yang membuat respons mengikuti skema. Dengan `enum` dalam skema, output terstruktur juga membatasi nilai pada opsi-opsi tetap, kecuali kapitalisasinya (lihat bagian [Output tidak valid](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#invalid-outputs) pada halaman tersebut).
+* **JSON yang mengikuti skema:** Gunakan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs), yang membuat respons mengikuti skema. Dengan `enum` dalam skema, output terstruktur juga membatasi nilai pada opsi-opsi tetap, kecuali [kapitalisasi nilai enum](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/troubleshooting#enum-value-casing).
 * **Format output lain:** Jelaskan format tersebut dalam prompt sistem, yaitu [field `system`](https://platform.claude.com/docs/id/api/messages/create#create.system) pada permintaan.
 * **Tanpa pembukaan:** Minta jawaban langsung dalam prompt sistem.
 * **Lanjutan, penolakan yang lebih sedikit, atau peran yang konsisten:** Lihat bagian [Bermigrasi dari respons prefill](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices#migrating-away-from-prefilled-responses) pada halaman Praktik terbaik prompting.
 
 Tidak seperti prefill, instruksi prompt sistem tidak menjamin bagaimana respons dimulai, jadi periksa teks respons di kode Anda.
 
-Contoh berikut menetapkan format output dalam prompt sistem untuk pertanyaan pilihan ganda dari contoh prefill. Contoh ini tidak memiliki pesan `assistant`, dan prompt sistemnya hanya meminta huruf jawaban.
-
-Thinking aktif untuk model dalam contoh ini meskipun permintaan tidak memiliki field `thinking`. Karena token thinking dihitung dalam `max_tokens`, contoh ini menetapkan `max_tokens` ke `1024`, bukan `1`.
+Contoh berikut mengajukan pertanyaan pilihan ganda dari contoh prefill tanpa pesan `assistant`. Agar balasan tidak berisi penjelasan apa pun, prompt sistem meminta Claude untuk menentukan jawaban dalam [pemikirannya](https://platform.claude.com/docs/id/build-with-claude/thinking) dan hanya memberikan hurufnya. Token thinking dihitung dalam `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`), sehingga contoh ini menetapkan batas tersebut ke `1024`, bukan `1`.
 
 <CodeGroup>
   ```bash cURL
@@ -617,7 +616,7 @@ Thinking aktif untuk model dalam contoh ini meskipun permintaan tidak memiliki f
     -d '{
       "model": "claude-opus-5-5",
       "max_tokens": 1024,
-      "system": "Answer with only the letter of the correct option.",
+      "system": "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
       "messages": [
         {"role": "user", "content": "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae"}
       ]
@@ -628,7 +627,7 @@ Thinking aktif untuk model dalam contoh ini meskipun permintaan tidak memiliki f
   ant messages create \
     --model claude-opus-5-5 \
     --max-tokens 1024 \
-    --system "Answer with only the letter of the correct option." \
+    --system "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer." \
     --message '{role: user, content: "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae"}'
   ```
 
@@ -636,7 +635,7 @@ Thinking aktif untuk model dalam contoh ini meskipun permintaan tidak memiliki f
   message = anthropic.Anthropic().messages.create(
       model="claude-opus-5-5",
       max_tokens=1024,
-      system="Answer with only the letter of the correct option.",
+      system="Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
       messages=[
           {
               "role": "user",
@@ -658,7 +657,8 @@ Thinking aktif untuk model dalam contoh ini meskipun permintaan tidak memiliki f
   const message = await anthropic.messages.create({
     model: "claude-opus-5-5",
     max_tokens: 1024,
-    system: "Answer with only the letter of the correct option.",
+    system:
+      "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
     messages: [
       {
         role: "user",
@@ -680,7 +680,7 @@ Thinking aktif untuk model dalam contoh ini meskipun permintaan tidak memiliki f
   {
       Model = Model.ClaudeOpus5_5,
       MaxTokens = 1024,
-      System = "Answer with only the letter of the correct option.",
+      System = "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
       Messages = [
           new UserMessageParam { Content = "What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae" }
       ]
@@ -710,7 +710,7 @@ Thinking aktif untuk model dalam contoh ini meskipun permintaan tidak memiliki f
   	Model:     anthropic.ModelClaudeOpus5_5,
   	MaxTokens: 1024,
   	System: []anthropic.TextBlockParam{
-  		{Text: "Answer with only the letter of the correct option."},
+  		{Text: "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer."},
   	},
   	Messages: []anthropic.MessageParam{
   		anthropic.NewUserMessage(anthropic.NewTextBlock("What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae")),
@@ -738,7 +738,7 @@ Thinking aktif untuk model dalam contoh ini meskipun permintaan tidak memiliki f
   MessageCreateParams params = MessageCreateParams.builder()
       .model(Model.CLAUDE_OPUS_5_5)
       .maxTokens(1024L)
-      .system("Answer with only the letter of the correct option.")
+      .system("Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.")
       .addUserMessage("What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae")
       .build();
 
@@ -763,7 +763,7 @@ Thinking aktif untuk model dalam contoh ini meskipun permintaan tidak memiliki f
           ['role' => 'user', 'content' => 'What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae'],
       ],
       model: Model::CLAUDE_OPUS_5_5,
-      system: 'Answer with only the letter of the correct option.',
+      system: 'Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.',
   );
   $answer = null;
   foreach ($message->content as $block) {
@@ -784,7 +784,7 @@ Thinking aktif untuk model dalam contoh ini meskipun permintaan tidak memiliki f
   message = client.messages.create(
     model: Anthropic::Model::CLAUDE_OPUS_5_5,
     max_tokens: 1024,
-    system: "Answer with only the letter of the correct option.",
+    system_: "Answer with only the letter of the correct option. Work it out in your thinking first. The reply is plain text with no Markdown and holds nothing but the answer.",
     messages: [
       {
         role: "user",
@@ -805,8 +805,14 @@ Thinking aktif untuk model dalam contoh ini meskipun permintaan tidak memiliki f
 
       let question =
           MessageParam::user("What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-          .system("Answer with only the letter of the correct option.");
+      let system = "Answer with only the letter of the correct option. Work it out in your thinking \
+          first. The reply is plain text with no Markdown and holds nothing but the answer.";
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .system(system)
+          .build();
       let message = client.messages().create(params).await?;
 
       match message.text().trim() {
@@ -818,7 +824,7 @@ Thinking aktif untuk model dalam contoh ini meskipun permintaan tidak memiliki f
   ```
 </CodeGroup>
 
-API mengembalikan respons berikut. Dengan SDK, contoh ini hanya mencetak jawabannya, `C`.
+API mengembalikan respons seperti berikut. Dengan SDK, contoh ini hanya mencetak jawabannya, `C`.
 
 ```json Output
 {
@@ -840,23 +846,23 @@ API mengembalikan respons berikut. Dengan SDK, contoh ini hanya mencetak jawaban
   "stop_reason": "end_turn",
   "stop_sequence": null,
   "usage": {
-    "input_tokens": 60,
-    "output_tokens": 32
+    "input_tokens": 95,
+    "output_tokens": 31
   }
 }
 ```
 
-Dalam respons ini, blok `thinking` muncul sebelum blok `text`, yang dapat terjadi [ketika thinking aktif](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking). Field `thinking`-nya kosong kecuali permintaan meminta ringkasan (lihat bagian [Mengontrol tampilan pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display) pada halaman Pemikiran).
+Field `thinking` kosong karena permintaan tidak [meminta ringkasan thinking](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display). Thinking tetap ditagih sebagai output, sehingga respons ini menghitung 31 token output untuk jawaban satu huruf. Untuk menggunakan lebih sedikit token, tetapkan [tingkat effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang lebih rendah.
 
-Token thinking ditagih sebagai token output, sehingga `output_tokens` bernilai `32` untuk jawaban satu huruf. Untuk menggunakan lebih sedikit token, tetapkan [tingkat effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang lebih rendah.
-
-Untuk membaca jawaban, temukan blok `text` berdasarkan `type`-nya, bukan berdasarkan posisinya. Kemudian, pangkas whitespace pada teks tersebut dan periksa bahwa teksnya adalah `A`, `B`, atau `C`. Dengan SDK, contoh ini melakukan keduanya.
+Pada pertanyaan sesederhana ini, Claude mungkin melewati thinking dan hanya mengembalikan blok `text`. Temukan blok tersebut berdasarkan `type`-nya, bukan berdasarkan posisinya. Kemudian, pangkas whitespace pada teks tersebut dan periksa bahwa teksnya adalah `A`, `B`, atau `C`.
 
 Jika pemeriksaan gagal, tindakan yang harus dilakukan bergantung pada `stop_reason` respons:
 
 * **`max_tokens`:** Respons mungkin tidak memiliki blok `text`. Naikkan `max_tokens` dan kirim permintaan lagi.
 * **`refusal`:** Claude menolak untuk merespons. Untuk mencoba lagi pada model lain, lihat [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback).
 * **Nilai lainnya:** Kirim permintaan lagi atau laporkan kegagalan tersebut.
+
+Model dalam contoh ini mengaktifkan thinking secara default. Untuk menggunakan thinking pada model Claude 4.6 atau yang lebih baru yang [menonaktifkannya secara default](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking), kirim `thinking: {"type": "adaptive"}`.
 
 ## Vision
 
@@ -1462,7 +1468,7 @@ Tersedia
 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
-| Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
+| Status | Layak (pembatasan berlaku untuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
 | Detail | Panggilan API standar untuk menghasilkan respons Claude. | — |
 
 Endpoint yang berlaku:

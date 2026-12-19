@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/batches/results
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: eb7be42244147136f08495b3360da895332a184b6b82273228b2f62c9a26bfd9
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 7945c7979df685156e0c76078f944b4dd44909f54560a22343da36f2376c50fa
 ---
 
 ---
@@ -143,6 +143,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -1023,23 +1025,43 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
               default: mcp_tool_result
 
-            - `content: string or array of BetaTextBlock`
+            - `content: string or array of BetaMCPToolResultContent`
 
               - `string`
 
-              - `BetaMCPToolResultBlockContent = array of BetaTextBlock`
+              - `BetaMCPToolResultBlockContent = array of BetaMCPToolResultContent`
 
-                - `type: "text"`
+                - `BetaTextBlock object`
 
-                  default: text
+                - `BetaMCPToolResultImageBlock object`
 
-                - `citations: array of BetaTextCitation or null`
+                  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                  Citations supporting the text block.
+                  - `type: "image"`
 
-                  The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                    default: image
 
-                - `text: string`
+                  - `source: BetaBase64ImageSource`
+
+                    The image's media type and base64 data.
+
+                    - `BetaBase64ImageSource object`
+
+                      - `type: "base64"`
+
+                      - `data: string`
+
+                        format: byte
+
+                      - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+                        - `"image/jpeg"`
+
+                        - `"image/png"`
+
+                        - `"image/gif"`
+
+                        - `"image/webp"`
 
             - `is_error: boolean`
 

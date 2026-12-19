@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 3f8c482bf6b556074a3cb92cbcaf9bd706917ea57fca2b672db3e6999f3ca655
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: ad6d572909e3a972ff9d13b63daf2a1cc236ea9c6fc634c7143735a3d8b47fa5
 ---
 
 ---
@@ -152,6 +152,8 @@ account returns 404.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

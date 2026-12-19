@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/events/stream
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 3989bf6bf05f730917da9abaacf793ffb72ef5eab6be401242dc87c2b981ca90
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: cf735d3a03173e0030345fab34f556960c3c114bcf2963cf9af838553d60e9c4
 ---
 
 ---
@@ -149,6 +149,8 @@ Streams the session's events. The result of a built-in tool call can be a `user.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/compliance-org-data
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 0ce844d0e891523f7f0e246ba0d844c023d91be62bf98c004c388952ff3d9421
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: ac07702d0ca45bd1db49cba825de921edf67058f05f3c6b76dde751431907531
 ---
 
 ---
@@ -319,7 +319,7 @@ The response reflects the state at read time; nothing is snapshotted. Changes to
 
 ## Read plugins and plugin marketplaces
 
-Your organization’s plugins and plugin marketplaces are part of the Admin API’s [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api) rather than the Compliance API, but a Compliance Access Key with `read:compliance_org_data` can call the Plugins API’s read endpoints directly:
+Your organization’s plugins and plugin marketplaces are part of the Admin API’s [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api) rather than the Compliance API. While the Compliance API is on, a Compliance Access Key with `read:compliance_org_data` can call the Plugins API’s read endpoints directly:
 
 * List plugins and retrieve a plugin
 * List a plugin’s versions, retrieve a version, and download a version’s files
@@ -332,7 +332,7 @@ To create, change, or delete plugins, or to change their installation settings o
 
 ## Read connectors and connector requests
 
-Your organization’s connectors and its members’ requests for connectors are part of the Admin API’s Connectors API rather than the Compliance API. A Compliance Access Key with `read:compliance_org_data` can call the Connectors API’s read endpoints directly. The Connectors API is in beta for Claude Enterprise organizations, and it isn’t available to organizations with HIPAA readiness enabled.
+Your organization’s connectors and its members’ requests for connectors are part of the Admin API’s Connectors API rather than the Compliance API. While the Compliance API is on, a Compliance Access Key with `read:compliance_org_data` can call the Connectors API’s read endpoints directly. The Connectors API is in beta for Claude Enterprise organizations, and it isn’t available to organizations with HIPAA readiness enabled.
 
 Each path in this table starts with `/v1/organizations`:
 

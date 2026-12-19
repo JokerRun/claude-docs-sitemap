@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: e3ec115ffb2e8dbb321004cdb37d520cf101f75c9603d272996a65a2699cbe2c
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: d5d7d5b3d47dfe76cdfea20f0fc3bb34bece9dafe5128491e7e6b171b0e7b4b7
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   betaHeader: computer-use-2025-11-24, computer-use-2025-01-24
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Alat sisi klien tempat screenshot dan file diambil dan disimpan di environment Anda, bukan oleh Anthropic.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Alat sisi klien tempat screenshot dan file diambil dan disimpan di environment Anda, bukan oleh Anthropic.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -41,8 +41,9 @@ featureMetadata:
     Claude Models on Google Cloud (Google managed): stable
     Microsoft Foundry: stable
   details:
-    - Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, dan Claude Haiku 5.5 mendukung penggunaan komputer melalui toolset `computer_toolset_20260801`. Model-model ini mengembalikan error 400 untuk versi alat penggunaan komputer apa pun yang tidak diterimanya, seperti `computer_20251124` di Claude API. Untuk memindahkan integrasi `computer_20251124` ke toolset, lihat [Migrasi dari `computer_20251124`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124). Untuk berpindah dari `computer_20250124`, lihat [Pindahkan penggunaan komputer ke toolset](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide#computer-use-toolset) dalam panduan migrasi Claude Haiku 5.5.
+    - Beberapa model, seperti Claude Opus 5.5 di Claude API, hanya menerima toolset `computer_toolset_20260801` dan mengembalikan error 400 untuk versi sebelumnya. [Versi alat sebelumnya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#earlier-tool-versions) mencantumkan model yang dapat menggunakan versi sebelumnya.
     - Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 4.6, dan Claude Opus 4.5 mendukung penggunaan komputer hanya melalui versi alat `computer_20251124`, yang memerlukan header beta; lihat [Versi alat sebelumnya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#earlier-tool-versions).
+    - Untuk memindahkan integrasi `computer_20251124` atau `computer_20250124` ke toolset, lihat [Migrasi dari `computer_20251124`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124).
 ---
 
 <Note>
@@ -1930,7 +1931,7 @@ Jika layar Anda lebih besar dari batas tersebut, ubah ukuran setiap screenshot s
   ```
 
   ```rust Rust
-  /// Menghitung faktor skala agar memenuhi batasan API.
+  /// Menghitung faktor skala untuk memenuhi batasan API.
   fn scale_factor(width: f64, height: f64) -> f64 {
       let long_edge_scale = 1568.0 / width.max(height);
       let total_pixels_scale = (1_150_000.0 / (width * height)).sqrt();
@@ -1971,21 +1972,34 @@ Saat Anda memilih resolusi layar dan mengembalikan screenshot:
 
 ### Kelola riwayat screenshot
 
-“Agent loop” (loop agen) yang panjang mengakumulasi screenshot dengan cepat (kira-kira 1.000–1.800 token input masing-masing). [Batas permintaan](https://platform.claude.com/docs/id/build-with-claude/vision#request-limits) API juga berlaku.
+Setiap screenshot menambahkan kira-kira 1.000–1.800 token input. Dalam loop agen yang panjang, persingkat riwayat sebelum mencapai [batas jumlah gambar dan ukuran permintaan](https://platform.claude.com/docs/id/build-with-claude/vision#request-limits) API:
 
-Setelah satu permintaan membawa lebih dari 20 gambar, setiap gambar di dalamnya dikenai batas per sisi yang lebih ketat. Loop yang menyimpan riwayat screenshot-nya dapat mencapai jumlah tersebut. Ubah ukuran setiap screenshot agar tetap di bawah batas tersebut, atau pangkas screenshot lama agar permintaan berisi 20 gambar atau kurang.
+* **Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes):** Gunakan [compaction sesuai permintaan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand), yang masih dalam beta. Hindari pemangkasan (menghapus screenshot lama), yang [membatalkan pemikiran berikutnya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#pruning-with-preserved-thinking).
+* **Pada model lain:** [Pangkas screenshot lama](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#pruning-without-preserved-thinking).
 
-Untuk menjaga [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) tetap efektif sambil membatasi konteks:
+[Pembersihan hasil alat](https://platform.claude.com/docs/id/build-with-claude/context-editing#tool-result-clearing) menghemat token tanpa membatalkan pemikiran, tetapi screenshot yang dibersihkan tetap dihitung terhadap batas tersebut.
 
-* Tempatkan satu breakpoint `cache_control` setelah prompt sistem dan definisi alat, dan hingga tiga lagi pada blok `tool_result` terakhir dari masing-masing giliran terbaru, dan geser setiap giliran. Dalam sebuah [tindakan batch](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#batch-actions), penanda pada beberapa blok bertindak sebagai satu breakpoint, tetapi masing-masing tetap dihitung terhadap batas empat, jadi gunakan paling banyak satu di setiap giliran.
+Permintaan dengan lebih dari 20 gambar juga memiliki [batas yang lebih ketat pada lebar dan tinggi setiap gambar](https://platform.claude.com/docs/id/build-with-claude/vision#request-limits). Screenshot berukuran 1920x1080 atau lebih kecil memenuhi batas tersebut. Jika screenshot Anda melebihi batas, ubah ukurannya sebelum Anda mengirimkannya pertama kali.
 
-* Pangkas screenshot lama secara *batch*, bukan satu per giliran. Menghapus satu screenshot pada setiap giliran mengubah prefiks setiap giliran dan membatalkan cache. Default yang wajar adalah menyimpan tiga screenshot terakhir dan memangkas setiap 25 giliran, sehingga prefiks tetap identik secara byte di antara peristiwa pemangkasan; jika screenshot Anda melebihi batas yang lebih ketat, pilih interval yang menjaga setiap permintaan berisi 20 gambar atau kurang.
+Untuk menjaga [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) tetap efektif, tempatkan satu breakpoint `cache_control` setelah prompt sistem dan definisi alat. Tempatkan hingga tiga lagi pada giliran terbaru, satu pada blok `tool_result` terakhir dari setiap giliran, dan geser setiap giliran. Beberapa breakpoint dalam sebuah [tindakan batch](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#batch-actions) bertindak sebagai satu, tetapi masing-masing tetap dihitung terhadap batas empat.
 
-* Hindari pemangkasan di sisi klien pada Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, dan Claude Mythos 5.1. Hal yang sama berlaku untuk Claude Opus 5.5, Claude Sonnet 5.5, dan Claude Haiku 5.5. Pada model-model ini, menghapus screenshot sebelumnya dari sebuah permintaan [membatalkan setiap blok pemikiran berikutnya yang sudah ada dalam riwayat](https://platform.claude.com/docs/id/build-with-claude/thinking#preserved-in-conversation) dari permintaan tersebut dan setiap permintaan berikutnya.
+#### Pangkas screenshot lama
 
-  * **Sebagai gantinya:** Ubah ukuran screenshot agar tetap di bawah batas yang lebih ketat. [Pembersihan hasil alat](https://platform.claude.com/docs/id/build-with-claude/context-editing#tool-result-clearing) menghemat token, tetapi screenshot yang dibersihkan tetap dihitung terhadap [batas permintaan](https://platform.claude.com/docs/id/build-with-claude/vision#request-limits), jadi gunakan [compaction sesuai permintaan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand) sebelum loop mencapai batas tersebut.
-  * **Jika Anda harus memangkas:** Tetap atur [`prefix_mismatch_behavior: "drop_block"`](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls) sejak saat itu. Setelah setiap pemangkasan, API tidak menyertakan blok pemikiran yang dibatalkan, pada permintaan tersebut dan setiap permintaan berikutnya. Jadi Claude melanjutkan tanpa pemikiran yang dihasilkannya setelah screenshot yang dipangkas.
-  * **Jika Anda harus memangkas pada Claude Sonnet 5.5 atau Claude Haiku 5.5:** `prefix_mismatch_behavior` hanya berfungsi dengan `thinking: {"type": "adaptive"}`. Dengan pengaturan pemikiran lainnya pada model-model tersebut, pertahankan riwayat tetap append-only (hanya ditambah di akhir) atau hapus setiap blok `thinking` dan `redacted_thinking` setelah screenshot yang dipangkas.
+Hapus beberapa screenshot sekaligus, karena menghapus satu screenshot pada setiap giliran membatalkan cache setiap giliran. Default yang wajar adalah menyimpan tiga screenshot terakhir dan memangkas setiap 25 giliran. Jika screenshot Anda melebihi batas lebar dan tinggi yang lebih ketat, pangkas cukup sering agar permintaan tetap berisi 20 gambar atau kurang.
+
+Jika Anda harus memangkas pada model dengan pemikiran yang dipertahankan, [buang juga pemikiran yang dibatalkan oleh pemangkasan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#pruning-with-preserved-thinking).
+
+#### Buang pemikiran yang dibatalkan oleh pemangkasan
+
+Pada model dengan pemikiran yang dipertahankan, menghapus screenshot [membatalkan setiap blok pemikiran berikutnya yang sudah ada dalam riwayat](https://platform.claude.com/docs/id/build-with-claude/thinking#preserved-in-conversation). Permintaan yang menyertakan blok-blok tersebut dapat menerima error 400. Jika Anda tidak dapat menggunakan compaction, [pangkas beberapa screenshot sekaligus](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#pruning-without-preserved-thinking) dan buang blok yang tidak valid. Claude melanjutkan tanpa penalaran tersebut, yang [dapat menghabiskan lebih banyak token output](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#drop-block-cost).
+
+Agar API membuang blok-blok tersebut, lakukan hal berikut pada permintaan pertama yang dipangkas dan setiap permintaan berikutnya:
+
+1. Kirim header beta `thinking-binding-controls-2026-08-01`.
+2. Atur `thinking.type` ke `"adaptive"`.
+3. Atur [`thinking.block_binding.prefix_mismatch_behavior`](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls) ke `"drop_block"`.
+
+Pengaturan `"drop_block"` tidak berfungsi dengan `thinking.type` bernilai `"disabled"` atau `"between_tools"`. Jika Anda menggunakan salah satunya pada [model yang menerimanya](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking), hapus setiap blok `thinking` dan `redacted_thinking` setelah screenshot paling awal yang dipangkas sebagai gantinya.
 
 ### Diagnosis masalah klik
 
@@ -2301,11 +2315,11 @@ Jika klik meleset dari targetnya, penyebabnya biasanya salah satu dari berikut:
 
 ## Migrasi dari `computer_20251124`
 
-Integrasi `computer_20251124` berfungsi tanpa perubahan pada model yang tercantum untuk versi tersebut di bawah [Versi alat sebelumnya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#earlier-tool-versions). Tingkatkan integrasi tersebut sebelum Anda memindahkannya ke model yang tidak menerima `computer_20251124`, seperti Claude Opus 5.5 di Claude API.
+Integrasi `computer_20251124` atau `computer_20250124` berfungsi tanpa perubahan pada model yang tercantum untuk versinya di bawah [Versi alat sebelumnya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#earlier-tool-versions). Tingkatkan integrasi tersebut sebelum Anda berpindah ke model, seperti Claude Opus 5.5 di Claude API, yang menerima toolset `computer_toolset_20260801` tetapi tidak menerima versi Anda.
 
-Untuk melakukan peningkatan, terapkan perubahan berikut secara bersamaan:
+Untuk melakukan peningkatan dari salah satu versi, terapkan perubahan berikut secara bersamaan:
 
-1. **Hapus header beta.** Jangan sertakan lagi `anthropic-beta: computer-use-2025-11-24` dalam permintaan Anda. Dengan SDK, hapus `betas` (csharp, go: `Betas`; java: `.addBeta()`; rust: `.add_beta()`) dan panggil Messages API melalui klien standar, bukan namespace beta.
+1. **Hapus header beta.** Jangan sertakan lagi `anthropic-beta: computer-use-2025-11-24` atau `anthropic-beta: computer-use-2025-01-24` dalam permintaan Anda. Dengan SDK, hapus `betas` (csharp, go: `Betas`; java: `.addBeta()`; rust: `.add_beta()`) dan panggil Messages API melalui klien standar, bukan namespace beta.
 2. **Ubah entri `tools`.** Atur `type` ke `computer_toolset_20260801` dan hapus `name`, `display_width_px`, `display_height_px`, `display_number`, dan `enable_zoom`. Toolset menolak setiap field tersebut.
 3. **Pilih apakah zoom tetap diaktifkan.** Zoom diaktifkan secara default pada toolset, sedangkan `enable_zoom` default-nya `false`. Jika lingkungan Anda tidak mengimplementasikan zoom, tambahkan `"configs": {"zoom": {"enabled": false}}` untuk mempertahankan perilaku sebelumnya; jika tidak, implementasikan zoom (lihat [Tindakan yang tersedia](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#available-actions)).
 4. **Tangani setiap blok dalam satu giliran.** Perbarui loop agen Anda untuk melakukan iterasi atas setiap blok `tool_use` dalam respons alih-alih hanya membaca yang pertama, dan untuk melakukan dispatch berdasarkan `name` blok bersama dengan `toolset_name`, bukan berdasarkan `input.action`. Input anggota tidak lagi berisi field `action`; field lainnya tidak berubah.
@@ -2486,7 +2500,7 @@ Header beta memungkinkan Anda mengakses fitur eksperimental dan kemampuan model 
 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
-| Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
+| Status | Layak (pembatasan berlaku untuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
 | Detail | Alat sisi klien tempat screenshot dan file diambil dan disimpan di environment Anda, bukan oleh Anthropic. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#data-retention) | — |
 
 Endpoint yang berlaku:

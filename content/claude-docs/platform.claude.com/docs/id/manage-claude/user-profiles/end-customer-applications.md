@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/end-customer-applications
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: e4eee8555f6ba0b317378a160df5457895cd163a920140e80d889d7253fffe93
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 7c634165b92dfd1d0a1baae4e251dad091dea90e73718a33ddc8e15fec8e8899
 ---
 
 ---
@@ -20,7 +20,7 @@ Anda melakukan langkah 1 dan 2 sekali, serta langkah 3–6 untuk setiap pelangga
 Beberapa kasus menempuh jalur yang berbeda:
 
 * **Anda memeriksa dan menandai pelanggan akhir sendiri:** Ikuti [Memeriksa pelanggan akhir mana yang memenuhi syarat](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility) sebagai gantinya.
-* **Pengguna akhir Anda tidak dapat memberikan prompt ke model:** Baca [Jika pengguna akhir Anda tidak dapat memberikan prompt ke model](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#if-your-end-users-cant-prompt-the-model) terlebih dahulu.
+* **Pengguna akhir Anda tidak dapat mengarahkan atau memberikan prompt ke model:** Baca [Jika pengguna akhir Anda tidak dapat mengarahkan atau memberikan prompt ke model](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#if-your-end-users-cant-prompt-the-model) terlebih dahulu.
 * **Anda menggunakan platform cloud:** Baca [Jika Anda menggunakan platform cloud](https://platform.claude.com/docs/id/manage-claude/user-profiles/end-customer-applications#cloud-platforms) terlebih dahulu.
 * **Pelanggan akhir juga menginginkan Enterprise Frontier Safeguards:** Ikuti halaman ini untuk ZDR. Untuk Enterprise Frontier Safeguards, ikuti [Lakukan onboarding pelanggan yang mengajukan permohonan ke Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-onboard#customers-who-apply).
 
@@ -206,4 +206,4 @@ Beri tahu pelanggan akhir terlebih dahulu. Kemudian, pindahkan permintaan mereka
 
 Hubungi tim akun Anda sebelum langkah 2, karena mereka mungkin perlu menyiapkan akses terlebih dahulu. Anda tetap membuat profil pengguna dan tautan dari organisasi di Claude API. Admin yang menerima ketentuan tidak memerlukan peran di Claude Models on Google Cloud (Anthropic managed) atau Claude Platform on AWS.
 
-Di Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, Anda juga memerlukan proyek Google Cloud atau akun AWS yang ditautkan, yang tautannya tidak dapat Anda lepaskan sendiri. Tautkan proyek atau akun yang disebutkan di [Menggunakan profil pengguna di platform cloud](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms). Di Microsoft Foundry, minta tim akun Anda untuk [menautkan organisasi Foundry Anda](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#microsoft-foundry). Di ketiga platform tersebut, tanyakan kepada tim akun Anda cara mengirimkan lalu lintas yang disetujui.
+Di Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, Anda juga memerlukan proyek Google Cloud atau akun AWS yang ditautkan, yang tautannya tidak dapat Anda lepaskan sendiri. Tautkan proyek atau akun yang disebutkan di [Menggunakan profil pengguna di platform cloud](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms). Di Microsoft Foundry, minta tim akun Anda untuk [menautkan organisasi Foundry Anda](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#microsoft-foundry). Di ketiga platform tersebut, ZDR dapat mencakup seluruh akun, proyek, atau langganan, jadi tanyakan kepada tim akun Anda cara mengirimkan lalu lintas yang disetujui.

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 380ab769875f0b5263eff1e79510e8a723b56680bc8d6d73139dbbdea3564bd3
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 73e4346a56bb2d7a169a972b503e733d25a172504d7c129d4974e6d89ae068f7
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Client-side tool run in your environment.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Client-side tool run in your environment.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -2290,7 +2290,7 @@ Bash tool is available on every model and eligible for zero data retention and H
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 | Details | Client-side tool run in your environment. | — |
 
 Applicable endpoints:

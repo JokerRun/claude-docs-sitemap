@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 8165630335381ade048b0c4e14aa6027a846172a64a6607c1b2b97c941ade6f2
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 93023453b0bfecfbd5c097506106a568076c1435d182ea5ca5f4ff9ec5b2c3de
 ---
 
 ---
@@ -236,8 +236,8 @@ Instal paket yang menyediakan klien tersebut:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.24.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.24.0")
+        implementation("com.anthropic:anthropic-java:3.25.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.25.0")
         ```
       </Tab>
 
@@ -246,12 +246,12 @@ Instal paket yang menyediakan klien tersebut:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.24.0</version>
+            <version>3.25.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.24.0</version>
+            <version>3.25.0</version>
         </dependency>
         ```
       </Tab>
@@ -569,7 +569,7 @@ Claude Models on Google Cloud (Anthropic managed) tidak menggunakan kunci API. D
 
 Klien SDK untuk Claude Models on Google Cloud (Anthropic managed) memeriksa kredensial dalam urutan berikut. Klien menggunakan yang pertama kali ditemukannya:
 
-1. Penyedia token yang Anda berikan sebagai `token_provider` (typescript: `bearerTokenProvider`; csharp: `GoogleCloudClientOptions.TokenProvider`; go: `TokenSource`; java: `.bearerTokenSupplier()`; php: `tokenProvider`; rust: `Auth::token_provider()`) saat Anda membuat klien. Ini adalah fungsi atau sumber token yang mengembalikan token akses. Klien memintanya untuk token pada setiap permintaan. Caching dan penyegaran token menjadi tanggung jawab Anda.
+1. Penyedia token yang Anda berikan sebagai `token_provider` (typescript: `bearerTokenProvider`; csharp: `GoogleCloudClientOptions.TokenProvider`; go: `TokenSource`; java: `.bearerTokenSupplier()`; php: `tokenProvider`; rust: `Auth::token_provider()`) saat Anda membuat klien. Ini adalah fungsi atau sumber token yang mengembalikan token akses. Klien meminta token darinya pada setiap permintaan. Caching dan penyegaran token menjadi tanggung jawab Anda.
 2. Objek kredensial Google yang Anda berikan sebagai `credentials` (typescript: `googleAuth`; csharp: `GoogleCloudClientOptions.GoogleCredential`; java: `.googleCredentials()`; php: `googleCredentials`; ruby: `google_credentials`; rust: `.auth(credentials)`) saat Anda membuat klien. Go SDK tidak memiliki opsi ini.
 3. Application Default Credentials.
 
@@ -750,6 +750,7 @@ Hal-hal berikut juga tersedia di Claude Models on Google Cloud (Anthropic manage
 * [Usage and Cost Analytics API](https://platform.claude.com/docs/id/manage-claude/usage-cost-analytics-api) (beta)
 * [API Penggunaan dan Biaya](https://platform.claude.com/docs/id/manage-claude/usage-cost-api) (lama), hanya endpoint penggunaan
 * [Rate Limits API](https://platform.claude.com/docs/id/manage-claude/rate-limits-api), untuk membaca batas
+* [Batas pengeluaran organisasi dan workspace](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#spend-limits) di Claude Console
 * [Pengaturan Compliance API](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#compliance-api) di Claude Console
 * [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) melalui API (lihat [Menyiapkan Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access))
 * [API Safety Cases](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/safety-cases-api?cloud=gcp#get-access) (beta)
@@ -868,13 +869,25 @@ Lihat data penggunaan dan biaya di halaman **Penggunaan** dan **Biaya** di [Clau
 
 Jika Anda memiliki komitmen pembelanjaan Google Cloud, penggunaan dihitung terhadap komitmen tersebut seperti pembelian Marketplace lainnya.
 
+### Batas pengeluaran
+
+Tingkat penggunaan Start, Build, dan Scale masing-masing memiliki [“monthly spend cap” (batas atas pengeluaran bulanan)](https://platform.claude.com/docs/id/api/rate-limits#spend-limits). Saat batas atas tercapai, penggunaan API dijeda hingga bulan berikutnya, seperti yang dijelaskan di [Mencapai batas pengeluaran Anda](https://platform.claude.com/docs/id/api/rate-limits#reaching-your-spend-cap). Untuk menaikkan batas atas atau memulihkan akses lebih cepat, [minta batas yang lebih tinggi](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#rate-limits).
+
+Untuk melihat batas atas tingkat Anda atau menetapkan batas yang lebih rendah, [buka Claude Console](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#using-the-claude-console) dan buka [Batas pengeluaran di Claude Console](https://platform.claude.com/spending/spend-limits) (`platform.claude.com/spending/spend-limits`). Sebuah batas memerlukan setidaknya satu penerima email batas pengeluaran, yang akan diminta oleh Claude Console jika Anda belum menambahkannya. Batas yang perlu ditetapkan bergantung pada pengeluaran siapa yang ingin Anda batasi:
+
+* **Organisasi Anda:** Tetapkan **Batas pengeluaran bulanan**, seperti yang dijelaskan di [Menetapkan batas pengeluaran Anda sendiri](https://platform.claude.com/docs/id/api/rate-limits#setting-your-own-spend-limit). Sebelum Anda menetapkannya, pengaturan ini menampilkan batas atas tingkat Anda, atau **Tidak ada batas yang ditetapkan** jika tingkat Anda tidak memilikinya.
+* **Satu workspace:** Tetapkan batas untuk workspace mana pun kecuali Default Workspace, seperti yang dijelaskan di [Menetapkan batas workspace](https://platform.claude.com/docs/id/manage-claude/workspaces#setting-workspace-limits).
+* **Satu tim:** Berikan tim tersebut [proyek Google Cloud sendiri](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#workspaces) dan tetapkan batas untuk organisasi Anthropic milik proyek tersebut. Batas workspace saja tidak cukup, karena peran IAM yang diberikan pada proyek memungkinkan tim menggunakan setiap workspace di dalamnya.
+
+Saat batas yang Anda tetapkan tercapai, permintaan mengembalikan [error batas pengeluaran](https://platform.claude.com/docs/id/api/rate-limits#setting-your-own-spend-limit). Pengeluaran dihitung berdasarkan harga daftar, sebelum diskon. Penggunaan terbaru dapat memerlukan waktu beberapa jam untuk dihitung, sehingga permintaan dapat tetap berhasil untuk sementara waktu setelah Anda melewati batas atas atau sebuah batas. Anda juga membayar untuk penggunaan tersebut.
+
 ### Retensi data
 
 Anthropic adalah pemroses data untuk Claude Models on Google Cloud (Anthropic managed). Beberapa layanan pendukung, seperti sistem kepercayaan dan keamanan Anthropic, memproses data di luar Google Cloud.
 
-Claude Models on Google Cloud (Anthropic managed) mengikuti kebijakan retensi data yang sama dengan Claude API. Lihat [API dan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention). “Zero data retention” (retensi data nol), atau ZDR, tersedia berdasarkan permintaan. Hubungi perwakilan akun Anthropic Anda.
+Claude Models on Google Cloud (Anthropic managed) mengikuti [kebijakan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention) yang sama dengan Claude API, termasuk persyaratan khusus modelnya.
 
-Pengaturan ZDR pada organisasi Anthropic lain tidak berlaku untuk organisasi Anda untuk Claude Models on Google Cloud (Anthropic managed).
+Untuk meminta “zero data retention” (retensi data nol), atau ZDR, hubungi perwakilan akun Anthropic Anda. Pengaturan ZDR pada organisasi Anthropic lain tidak berlaku untuk organisasi Anda untuk Claude Models on Google Cloud (Anthropic managed).
 
 ### Pemantauan dan logging
 
@@ -933,7 +946,7 @@ Untuk beralih ke Claude Models on Google Cloud (Anthropic managed), selesaikan l
         -d '{
           "anthropic_version": "2026-10-21",
           "messages": [{"role": "user", "content": "Hey Claude!"}],
-          "max_tokens": 100
+          "max_tokens": 1024
         }'
       ```
 

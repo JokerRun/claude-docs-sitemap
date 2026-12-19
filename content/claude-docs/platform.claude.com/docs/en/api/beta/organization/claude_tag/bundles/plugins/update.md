@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/plugins/update
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: d8268b2e1134d80a618ab70366f0cd42516ca7a439392fdf0db944a3e421491b
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 505134e57a952bac09a32971e745b933aa3d5169af1b7985b36c284da88777e0
 ---
 
 ---
@@ -139,6 +139,8 @@ Replace the Plugins a Bundle holds. `plugin_ids` replaces the whole list, null o
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

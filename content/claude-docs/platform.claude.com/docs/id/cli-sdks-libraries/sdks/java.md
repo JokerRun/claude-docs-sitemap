@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/java
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: e604d67e4d46b75cc9322639f975492666a3136a8334d6c22febe90cb89a6760
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 2e45dc7200532c967a3594c646d5bcfb9aa9dcbc79de772d152682d625ae4317
 ---
 
 ---
@@ -22,7 +22,7 @@ Anthropic Java SDK menyediakan akses yang mudah ke Claude API dari aplikasi yang
 <Tabs>
   <Tab title="Gradle">
     ```kotlin
-    implementation("com.anthropic:anthropic-java:3.24.0")
+    implementation("com.anthropic:anthropic-java:3.25.0")
     ```
   </Tab>
 
@@ -31,7 +31,7 @@ Anthropic Java SDK menyediakan akses yang mudah ke Claude API dari aplikasi yang
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java</artifactId>
-        <version>3.24.0</version>
+        <version>3.25.0</version>
     </dependency>
     ```
   </Tab>
@@ -44,8 +44,8 @@ Integrasi platform cloud dan helper MCP sisi klien tersedia sebagai artefak add-
 <Tabs>
   <Tab title="Gradle">
     ```kotlin
-    implementation("com.anthropic:anthropic-java:3.24.0")
-    implementation("com.anthropic:anthropic-java-mcp:3.24.0")
+    implementation("com.anthropic:anthropic-java:3.25.0")
+    implementation("com.anthropic:anthropic-java-mcp:3.25.0")
     ```
   </Tab>
 
@@ -54,12 +54,12 @@ Integrasi platform cloud dan helper MCP sisi klien tersedia sebagai artefak add-
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java</artifactId>
-        <version>3.24.0</version>
+        <version>3.25.0</version>
     </dependency>
     <dependency>
         <groupId>com.anthropic</groupId>
         <artifactId>anthropic-java-mcp</artifactId>
-        <version>3.24.0</version>
+        <version>3.25.0</version>
     </dependency>
     ```
   </Tab>
@@ -395,13 +395,13 @@ Message message = messageAccumulator.message();
 
 ## Output terstruktur
 
-Untuk dokumentasi lengkap “structured outputs” (output terstruktur) termasuk contoh Java, lihat [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs).
+Untuk contoh pertama, lihat [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs). Untuk opsi lainnya, lihat [Helper SDK Java](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/sdk-helpers#java).
 
 ## Penggunaan alat
 
 [“Tool use” (penggunaan alat) dengan Claude](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview) memungkinkan Anda mengintegrasikan alat dan fungsi eksternal langsung ke dalam respons model AI. Alih-alih menghasilkan teks biasa, model dapat mengeluarkan instruksi (beserta parameter) untuk memanggil alat atau fungsi bila sesuai. Anda mendefinisikan skema JSON untuk alat, dan model menggunakan skema tersebut untuk menentukan kapan dan bagaimana menggunakan alat-alat ini.
 
-Fitur penggunaan alat mendukung mode “strict” yang menjamin bahwa output JSON dari model AI sesuai dengan skema JSON yang Anda berikan dalam parameter input.
+Fitur penggunaan alat mendukung mode ketat yang menjamin bahwa output JSON dari model AI sesuai dengan skema JSON yang Anda berikan dalam parameter input.
 
 SDK dapat menurunkan alat dan parameternya secara otomatis dari struktur kelas Java apa pun: nama kelas (dikonversi ke snake case) menjadi nama alat, dan field kelas mendefinisikan parameter alat.
 
@@ -534,7 +534,7 @@ Untuk menggunakan nama yang berbeda, beri anotasi pada kelas dengan `@JsonTypeNa
 
 ### Validasi skema JSON alat secara lokal
 
-Builder dari kelas beta `MessageCreateParams` memiliki metode `addTool()` yang menerima kelas alat. Secara default, metode ini memeriksa skema JSON yang diturunkan SDK dari kelas tersebut. Metode ini melempar `IllegalArgumentException` untuk apa pun yang tidak diizinkan oleh pemeriksaan, seperti `minimum` atau field `Map`. Pemeriksaan ini mendekati [subset JSON Schema yang didukung](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#json-schema-limitations) oleh API, tetapi tidak sama. Misalnya, pemeriksaan ini menolak `pattern` dan `default`. Untuk menyerahkan pemeriksaan kepada API untuk satu alat, teruskan juga `JsonSchemaLocalValidation.NO`:
+Builder dari kelas beta `MessageCreateParams` memiliki metode `addTool()` yang menerima kelas alat. Secara default, metode ini memeriksa skema JSON yang diturunkan SDK dari kelas tersebut. Metode ini melempar `IllegalArgumentException` untuk apa pun yang tidak diizinkan oleh pemeriksaan, seperti `minimum` atau field `Map`. Pemeriksaan ini mendekati [subset JSON Schema yang didukung](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#json-schema-limitations) oleh API, tetapi tidak sama. Misalnya, pemeriksaan ini menolak `pattern` dan `default`. Untuk menyerahkan pemeriksaan kepada API untuk satu alat, teruskan juga `JsonSchemaLocalValidation.NO`:
 
 ```java
 import com.anthropic.core.JsonSchemaLocalValidation;

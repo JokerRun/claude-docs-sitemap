@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 77c0d120d56b758d94555061cb77ea00681b56454e6085ab3e9ffa700ad03da2
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 39a6941e0513fc59bff127879d2e344c259cb5554a8cd081239318008aa234e5
 ---
 
 ---
@@ -1173,7 +1173,7 @@ An expired container can’t be reused: requests that reference it return an err
 
 ### `pause_turn` stop reason
 
-The response might include a `pause_turn` stop reason, which indicates that the API paused a long-running turn. You may provide the response back as-is in a subsequent request to let Claude continue its turn, or modify the content if you want to interrupt the conversation.
+The response might include a `pause_turn` stop reason, which indicates that the API paused a long-running turn. Pass the response back as-is in a subsequent request to [let Claude continue its turn](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools#the-server-side-loop-and-pause-turn).
 
 Send the response’s container ID back with that request (see [Container reuse](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool#container-reuse)). Without it, the request runs in a new container, and files from earlier in the turn are lost.
 

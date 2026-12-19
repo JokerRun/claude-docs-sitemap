@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/batch-processing
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 143d89beb8928b5b731f44fe88206a967b73601c5e00c1fa1e1a824ec3b9a055
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 02b04d5abf59cb4d73fb23000e838cc0992d2aca8054acd473c7a519d0141d58
 ---
 
 ---
@@ -1705,13 +1705,11 @@ Worker batch juga membatasi `web_search` untuk setiap organisasi sehingga pemros
 
 ### Output diperpanjang (beta)
 
-Header beta `output-300k-2026-03-24` menaikkan batas `max_tokens` menjadi 300.000 untuk permintaan batch yang menggunakan Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, atau Claude Haiku 5.5. Sertakan header tersebut untuk menghasilkan output yang jauh lebih panjang daripada batas `max_tokens` standar sebesar 128k dalam satu giliran.
+Gunakan output diperpanjang untuk respons panjang dalam satu giliran, seperti draf sepanjang buku, dokumentasi teknis, ekstraksi data yang menyeluruh, scaffold kode berukuran besar, dan rantai penalaran yang panjang. Kirimkan header beta `output-300k-2026-03-24` untuk menaikkan batas `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) permintaan batch dari 128.000 menjadi 300.000.
 
-Output diperpanjang hanya tersedia di Message Batches API, bukan di Messages API sinkron.
+Output diperpanjang hanya berfungsi di Message Batches API. Gunakan model yang memiliki batas atas batch dalam [tabel batas output](https://platform.claude.com/docs/id/build-with-claude/thinking#output-limits).
 
-Gunakan output diperpanjang untuk pembuatan konten panjang seperti draf sepanjang buku dan dokumentasi teknis, ekstraksi data terstruktur yang menyeluruh, scaffold pembuatan kode berukuran besar, dan rantai penalaran yang panjang.
-
-Satu pembuatan 300k token dapat memerlukan waktu lebih dari satu jam untuk selesai, jadi rencanakan pengiriman batch Anda dengan mempertimbangkan jendela pemrosesan 24 jam. Harga batch standar (50 persen dari harga API standar) berlaku.
+Contoh berikut meminta output diperpanjang dari Claude Opus 5.5:
 
 <CodeGroup>
   ```bash cURL
@@ -1903,7 +1901,7 @@ Satu pembuatan 300k token dapat memerlukan waktu lebih dari satu jam untuk seles
           [
               'custom_id' => 'long-form-request',
               'params' => [
-                  'model' => 'claude-opus-5-5',
+                  'model' => Model::CLAUDE_OPUS_5_5,
                   'max_tokens' => 300_000,
                   'messages' => [
                       ['role' => 'user', 'content' => 'Write a comprehensive technical guide to building distributed systems, covering architecture patterns, consistency models, fault tolerance, and operational best practices.']
@@ -1968,6 +1966,8 @@ Satu pembuatan 300k token dapat memerlukan waktu lebih dari satu jam untuk seles
   ```
 </CodeGroup>
 
+Satu respons 300.000 token dapat memerlukan waktu lebih dari satu jam, jadi rencanakan batch Anda dengan mempertimbangkan jendela pemrosesan 24 jam. [Harga batch](https://platform.claude.com/docs/id/build-with-claude/batch-processing#pricing) standar berlaku.
+
 ### Praktik terbaik untuk batching yang efektif
 
 Untuk menggunakan Batches API secara efektif:
@@ -2030,7 +2030,7 @@ Perhatikan bahwa kegagalan satu permintaan dalam batch tidak memengaruhi pemrose
     Message Batches API dirancang dengan langkah-langkah privasi dan pemisahan data yang kuat:
 
     1. Batch dan hasilnya diisolasi di dalam Workspace tempat batch tersebut dibuat. Ini berarti batch hanya dapat diakses oleh permintaan API di Workspace yang sama.
-    2. Setiap permintaan dalam batch diproses secara independen, tanpa kebocoran data antar permintaan.
+    2. Setiap permintaan dalam batch diproses secara independen, tanpa kebocoran data antarpermintaan.
     3. Hasil hanya tersedia untuk waktu terbatas (29 hari), dan mengikuti [kebijakan retensi data](https://support.claude.com/en/articles/7996866-how-long-do-you-store-personal-data) Anthropic.
     4. Pengunduhan hasil batch di Console dapat dinonaktifkan di tingkat organisasi atau per workspace.
   </Accordion>

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/add
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 2f6620335a6fd7185701364b647caa2f38311b03a6b197dafd4bef503bca21d4
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 1298be939a485e5ab2495298e9df9f264e71877d68e7ea8b9fab4806abf7036a
 ---
 
 ---
@@ -150,6 +150,8 @@ accounts cannot be added and are rejected.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

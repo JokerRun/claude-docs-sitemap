@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 8f8b7945c5fc3e6c5450ce62179b8914f69413effbb7e1d340621c9ac4fb28e3
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 0351c542126e60d2260f7be3e52a28a532d29d2d32593e23efe3e86a3cff452f
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Client-side memory storage where you control data retention.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Client-side memory storage where you control data retention.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -1230,7 +1230,7 @@ Memory tool is available on every model and eligible for zero data retention and
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 | Details | Client-side memory storage where you control data retention. | — |
 
 Applicable endpoints:

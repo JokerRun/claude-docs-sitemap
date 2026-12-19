@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 466397e72290798bea36a39373095b3512f20110f8a36ded383b2957a2b7f2d3
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: fb252c517c8de3285a5243c59b9c1bf5813e83ead570e35e5a26ad27ed6ad35a
 ---
 
 ---
@@ -18,9 +18,15 @@ description: Siapkan Claude Models on Google Cloud (Google managed), yang dioper
 Untuk menggunakan Claude Models on Google Cloud (Google managed), Anda memerlukan:
 
 1. Proyek Google Cloud yang dapat menggunakan Agent Platform. Untuk langkah-langkah penyiapan, lihat halaman [Model Anthropic Claude di Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude) dari Google Cloud.
+
 2. [gcloud CLI](https://cloud.google.com/sdk/docs/install) yang terinstal, untuk pengembangan lokal.
-3. Untuk identitas yang melakukan panggilan, peran IAM yang mencakup izin `aiplatform.endpoints.predict`, seperti Agent Platform User (`roles/aiplatform.user`). Untuk detailnya, lihat halaman [Model mitra Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/use-partner-models) dari Google Cloud.
-4. Kredensial Google Cloud untuk identitas tersebut. Untuk mengautentikasi SDK dengan Google Cloud, Anda mungkin perlu menjalankan `gcloud auth application-default login`. Permintaan cURL ke Claude Models on Google Cloud (Google managed) dapat memperoleh token-nya dari `gcloud auth print-access-token`. Perintah tersebut menggunakan login milik gcloud CLI sendiri, bukan Application Default Credentials, jadi jalankan `gcloud auth login` atau `gcloud init` sebelum Anda menggunakannya.
+
+3. Untuk identitas yang melakukan panggilan, peran IAM yang mencakup izin `aiplatform.endpoints.predict`, seperti Agent Platform User (`roles/aiplatform.user`). Untuk detailnya, lihat [Mengaktifkan model mitra](https://docs.cloud.google.com/gemini/platform/models/partner-models/enable-partner-models) dalam dokumentasi Google Cloud.
+
+4. Kredensial Google Cloud untuk identitas tersebut:
+
+   * **SDK:** Klien menggunakan Application Default Credentials. Untuk menyiapkannya, Anda mungkin perlu menjalankan `gcloud auth application-default login`.
+   * **cURL:** Anda dapat memperoleh token dari `gcloud auth print-access-token`. Perintah tersebut menggunakan login milik gcloud CLI sendiri, jadi jalankan `gcloud auth login` atau `gcloud init` terlebih dahulu.
 
 ### Menginstal SDK
 
@@ -56,8 +62,8 @@ Untuk menggunakan Claude Models on Google Cloud (Google managed), Anda memerluka
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.24.0")
-        implementation("com.anthropic:anthropic-java-vertex:3.24.0")
+        implementation("com.anthropic:anthropic-java:3.25.0")
+        implementation("com.anthropic:anthropic-java-vertex:3.25.0")
         ```
       </Tab>
 
@@ -66,12 +72,12 @@ Untuk menggunakan Claude Models on Google Cloud (Google managed), Anda memerluka
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.24.0</version>
+            <version>3.25.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-vertex</artifactId>
-            <version>3.24.0</version>
+            <version>3.25.0</version>
         </dependency>
         ```
       </Tab>
@@ -112,9 +118,7 @@ Sebuah permintaan hampir identik dengan permintaan [Messages API](https://platfo
 
 SDK menangani kedua perbedaan tersebut untuk Anda. SDK memindahkan nilai `model` Anda ke dalam URL dan mengatur `anthropic_version` ke versi API yang digunakannya dengan Claude API. Untuk ID model yang perlu diteruskan, lihat [ID model API](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed#api-model-ids).
 
-Dalam contoh-contoh berikut, klien SDK mengautentikasi dengan Application Default Credentials. Untuk menyiapkan Application Default Credentials, lihat [Sebelum melakukan panggilan API](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed#before-making-api-calls).
-
-Contoh-contoh berikut menggunakan endpoint global. Untuk jenis endpoint lainnya, lihat [Endpoint global, multi-region, dan regional](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed#global-multi-region-and-regional-endpoints).
+Contoh-contoh berikut menggunakan [endpoint global](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed#global-multi-region-and-regional-endpoints), dan klien SDK mengautentikasi dengan [Application Default Credentials](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed#before-making-api-calls):
 
 <CodeGroup exclude="shell:CLI">
   ```bash cURL
@@ -124,7 +128,7 @@ Contoh-contoh berikut menggunakan endpoint global. Untuk jenis endpoint lainnya,
     -d '{
       "anthropic_version": "2026-10-21",
       "messages": [{"role": "user", "content": "Hey Claude!"}],
-      "max_tokens": 100
+      "max_tokens": 1024
     }'
   ```
 
@@ -142,7 +146,7 @@ Contoh-contoh berikut menggunakan endpoint global. Untuk jenis endpoint lainnya,
 
   message = client.messages.create(
       model="claude-opus-5-5",
-      max_tokens=100,
+      max_tokens=1024,
       messages=[
           {
               "role": "user",
@@ -159,7 +163,7 @@ Contoh-contoh berikut menggunakan endpoint global. Untuk jenis endpoint lainnya,
   const projectId = "MY_PROJECT_ID";
   const region = "global";
 
-  // Melalui alur standar `google-auth-library`.
+  // Menggunakan alur standar `google-auth-library`.
   const client = new AnthropicVertex({
     projectId,
     region
@@ -167,7 +171,7 @@ Contoh-contoh berikut menggunakan endpoint global. Untuk jenis endpoint lainnya,
 
   const result = await client.messages.create({
     model: "claude-opus-5-5",
-    max_tokens: 100,
+    max_tokens: 1024,
     messages: [
       {
         role: "user",
@@ -190,7 +194,7 @@ Contoh-contoh berikut menggunakan endpoint global. Untuk jenis endpoint lainnya,
   var parameters = new MessageCreateParams
   {
       Model = Model.ClaudeOpus5_5,
-      MaxTokens = 100,
+      MaxTokens = 1024,
       Messages = [new UserMessageParam { Content = "Hey Claude!" }]
   };
 
@@ -215,7 +219,7 @@ Contoh-contoh berikut menggunakan endpoint global. Untuk jenis endpoint lainnya,
 
   	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
   		Model:     anthropic.ModelClaudeOpus5_5,
-  		MaxTokens: 100,
+  		MaxTokens: 1024,
   		Messages: []anthropic.MessageParam{
   			anthropic.NewUserMessage(anthropic.NewTextBlock("Hey Claude!")),
   		},
@@ -252,7 +256,7 @@ Contoh-contoh berikut menggunakan endpoint global. Untuk jenis endpoint lainnya,
           .create(
               MessageCreateParams.builder()
                   .model(Model.CLAUDE_OPUS_5_5)
-                  .maxTokens(100)
+                  .maxTokens(1024)
                   .addUserMessage("Hey Claude!")
                   .build()
           );
@@ -272,7 +276,7 @@ Contoh-contoh berikut menggunakan endpoint global. Untuk jenis endpoint lainnya,
   );
 
   $message = $client->messages->create(
-      maxTokens: 100,
+      maxTokens: 1024,
       messages: [
           ['role' => 'user', 'content' => 'Hey Claude!']
       ],
@@ -296,7 +300,7 @@ Contoh-contoh berikut menggunakan endpoint global. Untuk jenis endpoint lainnya,
 
   message = client.messages.create(
     model: Anthropic::Model::CLAUDE_OPUS_5_5,
-    max_tokens: 100,
+    max_tokens: 1024,
     messages: [{ role: "user", content: "Hey Claude!" }]
   )
 
@@ -315,7 +319,11 @@ Contoh-contoh berikut menggunakan endpoint global. Untuk jenis endpoint lainnya,
       .build()?;
 
   let question = MessageParam::user("Hey Claude!");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 100);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let message = client.messages().create(params).await?;
   println!("{message:#?}");
   ```
@@ -376,13 +384,11 @@ Jenis-jenis endpoint berbeda dalam hal ke mana permintaan dikirim:
 * **Multi-region:** Permintaan dikirim ke region mana pun di Amerika Serikat (`"us"`) atau Uni Eropa (`"eu"`). Gunakan ini ketika Anda memerlukan residensi data dalam wilayah geografis yang luas dan ketersediaan yang lebih tinggi daripada satu region.
 * **Regional:** Permintaan hanya dikirim ke region yang Anda sebutkan, seperti `"us-east5"` atau `"europe-west1"`. Gunakan ini ketika Anda memerlukan residensi data dalam satu region atau harus memenuhi mandat kepatuhan yang ketat.
 
-Endpoint multi-region dan regional berbiaya 10 persen lebih mahal daripada endpoint global. Ketiga jenis endpoint menerima lalu lintas pay-as-you-go, dan “provisioned throughput” (throughput yang disediakan) memerlukan endpoint regional.
-
 Endpoint regional hanya melayani Claude Sonnet 4.6 dan model-model sebelumnya. Untuk model yang lebih baru, gunakan endpoint global atau multi-region.
 
-<Note>
-  Biaya tambahan untuk endpoint multi-region dan regional hanya berlaku untuk Claude 4.5 dan model-model setelahnya (lihat [Harga platform cloud](https://platform.claude.com/docs/id/about-claude/pricing#cloud-platform-pricing)). Untuk endpoint regional, biaya tambahan tersebut mencerminkan biaya infrastruktur untuk kapasitas regional khusus.
-</Note>
+Pada Claude 4.5 dan model-model setelahnya, endpoint multi-region dan regional [berbiaya 10 persen lebih mahal](https://platform.claude.com/docs/id/about-claude/pricing#cloud-platform-pricing) daripada endpoint global. Untuk endpoint regional, biaya tambahan tersebut mencerminkan biaya infrastruktur untuk kapasitas regional khusus.
+
+Ketiga jenis endpoint menerima lalu lintas “pay-as-you-go” (bayar sesuai pemakaian). Untuk melihat jenis mana yang menawarkan “provisioned throughput” (throughput yang disediakan) untuk suatu model, buka halaman model tersebut dari [Model Claude Anthropic di Google Cloud](https://docs.cloud.google.com/gemini/platform/models/partner-models/claude).
 
 Contoh-contoh berikut menggunakan endpoint multi-region `us`. Baris yang disorot mengatur region. Untuk permintaan lengkap pada endpoint global, lihat [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed#accessing-vertex-ai).
 
@@ -395,7 +401,7 @@ Contoh-contoh berikut menggunakan endpoint multi-region `us`. Baris yang disorot
     -d '{
       "anthropic_version": "2026-10-21",
       "messages": [{"role": "user", "content": "Hey Claude!"}],
-      "max_tokens": 100
+      "max_tokens": 1024
     }'
   ```
 
@@ -540,25 +546,7 @@ Sebagai pengganti fallback sisi server, gunakan [pola fallback sisi klien](https
 
 ### Jendela konteks
 
-Claude Models on Google Cloud (Google managed) menawarkan [“context window” (jendela konteks) 1M token](https://platform.claude.com/docs/id/build-with-claude/context-windows) untuk model-model berikut:
-
-* Claude Fable 5.2
-* Claude Mythos 5.2
-* Claude Fable 5.1
-* Claude Mythos 5.1
-* Claude Fable 5
-* Claude Mythos 5
-* Claude Opus 5.5
-* Claude Opus 5
-* Claude Opus 4.8
-* Claude Opus 4.7
-* Claude Opus 4.6
-* Claude Sonnet 5.5
-* Claude Sonnet 5
-* Claude Sonnet 4.6
-* Claude Haiku 5.5
-
-Model Claude lainnya memiliki jendela konteks 200k token.
+Di Claude Models on Google Cloud (Google managed), model Claude 4.6 dan setelahnya serta Claude Mythos Preview memiliki [“context window” (jendela konteks) 1M token](https://platform.claude.com/docs/id/build-with-claude/context-windows). Model Claude lainnya memiliki jendela konteks 200k token.
 
 Agent Platform membatasi payload permintaan hingga 30 MB. Saat Anda mengirim dokumen besar atau banyak gambar, Anda mungkin mencapai batas ini sebelum batas token.
 
@@ -699,7 +687,7 @@ Untuk mengetahui apa yang berubah saat Anda berpindah, lihat [Perbedaan kedua pe
         -d '{
           "anthropic_version": "2026-10-21",
           "messages": [{"role": "user", "content": "Hey Claude!"}],
-          "max_tokens": 100
+          "max_tokens": 1024
         }'
       ```
 

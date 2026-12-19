@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/extended-thinking
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 790cb5699a252d7929ada0b7789a2c32bcbe79b0092c14c0a576841fbeb64ff7
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 0a2d9cc7dd9b653e2f34fdc394d823d654dea5df91a2d85762001c6b245edb14
 ---
 
 ---
@@ -384,13 +384,15 @@ Sebagian besar perilaku pemikiran berlaku untuk semua mode dan didokumentasikan 
 Anda perlu bermigrasi dari `type: "enabled"` jika:
 
 * Anda menggunakan Claude Opus 4.6 atau Claude Sonnet 4.6, di mana `budget_tokens` sudah deprecated.
-* Anda menggunakan model bernomor 4.7 atau lebih tinggi, di mana `type: "enabled"` mengembalikan error 400. Contohnya termasuk Claude Opus 5.5, Claude Sonnet 5, Claude Sonnet 5.5, Claude Fable 5.2, Claude Fable 5.1, dan Claude Haiku 5.5.
+* Anda menggunakan model Claude 4.7 atau yang lebih baru, di mana `type: "enabled"` mengembalikan error 400.
 
-Claude Opus 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, Claude Opus 4.1, Claude Sonnet 4, dan Claude Opus 4 hanya mendukung pemikiran diperpanjang. Pada model-model ini, `type: "adaptive"` [mengembalikan error 400](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#error-thinking-type-adaptive). Pertahankan `budget_tokens` hingga Anda beralih ke model yang mendukung pemikiran adaptif.
+Untuk memigrasikan permintaan:
 
-Claude Opus 4.5 dihentikan (deprecated) di [platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview). Claude Sonnet 4.5 telah dipensiunkan di platform yang sama. Untuk tanggal pensiun dan pengganti yang direkomendasikan, lihat [Riwayat penghentian](https://platform.claude.com/docs/id/about-claude/model-deprecations#deprecation-history) di halaman Penghentian model. [Platform yang dioperasikan mitra](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview) menetapkan jadwal pensiun mereka sendiri.
+1. Atur `thinking: {type: "adaptive"}` dan hapus `budget_tokens`.
+2. Atur `output_config.effort` untuk mengontrol kedalaman penalaran. [Default-nya berbeda per model](https://platform.claude.com/docs/id/build-with-claude/effort#models-that-default-to-medium), jadi [pilih tingkat](https://platform.claude.com/docs/id/build-with-claude/effort#effort-levels) secara eksplisit.
+3. Opsional: Hapus header beta `interleaved-thinking-2025-05-14`. Pemikiran adaptif berselang-seling secara otomatis.
 
-Untuk bermigrasi, hapus `budget_tokens`, atur `thinking: {type: "adaptive"}`, dan kendalikan kedalaman penalaran dengan `output_config: {effort: ...}` alih-alih anggaran token.
+Sebagai contoh, permintaan ini menggunakan anggaran token:
 
 ```json
 {
@@ -403,7 +405,7 @@ Untuk bermigrasi, hapus `budget_tokens`, atur `thinking: {type: "adaptive"}`, da
 }
 ```
 
-menjadi:
+Permintaan yang telah dimigrasikan menggunakan effort `high`, yang merupakan default pada Claude Sonnet 4.6:
 
 ```json
 {
@@ -418,15 +420,15 @@ menjadi:
 }
 ```
 
-`effort: "high"` adalah default pada Claude Sonnet 4.6, sehingga menghilangkannya di sini menghasilkan perilaku yang identik; ini hanya ditampilkan untuk menunjukkan di mana kontrol kedalaman berada dalam mode adaptif. Claude Opus 5.5 dan Claude Haiku 5.5 memiliki default `"medium"`, dan model lain yang mendukung effort memiliki default `"high"` (lihat [Tingkat effort](https://platform.claude.com/docs/id/build-with-claude/effort#effort-levels)).
+Setelah bermigrasi, antisipasi perubahan berikut:
 
-Harapkan perbedaan perilaku, bukan sekadar perubahan sintaks. Dengan anggaran tetap, Claude berpikir di awal setiap giliran asisten yang tidak Anda prefill. Dengan pemikiran adaptif, Claude menentukan apakah dan seberapa banyak berpikir pada setiap permintaan. Pada pengaturan [effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang lebih rendah, Claude mungkin melewatkan pemikiran sepenuhnya pada input yang mudah.
+* **Claude mungkin melewatkan pemikiran.** Dengan anggaran tetap, Claude berpikir di awal setiap giliran asisten yang tidak Anda prefill. Dengan pemikiran adaptif, Claude menentukan apakah dan seberapa banyak berpikir pada setiap permintaan. Pada tingkat effort yang lebih rendah, Claude mungkin melewatkan pemikiran pada input yang mudah.
+* **Permintaan pertama dapat mengalami cache miss pada cache prompt.** Beralih mode pemikiran [membatalkan breakpoint cache](https://platform.claude.com/docs/id/build-with-claude/extended-thinking#extended-thinking-with-prompt-caching).
+* **Model yang lebih baru dapat mempertahankan lebih banyak pemikiran dalam konteks.** Claude Opus 4.5 serta model Claude 4.6 dan yang lebih baru [mempertahankan blok pemikiran giliran sebelumnya](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-block-preservation-by-model) dan menagihnya sebagai input. Claude Sonnet 4.5, Claude Haiku 4.5, dan model sebelumnya menghapusnya.
 
-Anda juga dapat menghapus header beta `interleaved-thinking-2025-05-14` setelah bermigrasi karena pemikiran adaptif berselang-seling secara otomatis.
+Jika model Anda hanya mendukung pemikiran diperpanjang, `type: "adaptive"` [mengembalikan error 400](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#error-thinking-type-adaptive). Hal ini berlaku untuk Claude Opus 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, dan Claude Opus 4.1. Untuk mendapatkan pemikiran adaptif, [bermigrasilah ke model yang lebih baru](https://platform.claude.com/docs/id/about-claude/models/migration-guide). Sampai Anda melakukannya, pertahankan `budget_tokens`.
 
-Jika Anda juga mengganti model, preservasi blok pemikiran dapat berubah. Claude Opus 4.5 serta model Claude 4.6 dan yang lebih baru mempertahankan blok pemikiran giliran sebelumnya dalam konteks dan menagihnya sebagai input. Claude Sonnet 4.5, Claude Haiku 4.5, dan model sebelumnya menghapusnya. Lihat [Preservasi blok pemikiran berdasarkan model](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-block-preservation-by-model).
-
-Beralih mode merupakan perubahan konfigurasi pemikiran, sehingga permintaan pertama setelah peralihan membatalkan breakpoint cache, seperti yang dijelaskan dalam [Caching prompt dalam mode manual](https://platform.claude.com/docs/id/build-with-claude/extended-thinking#extended-thinking-with-prompt-caching).
+Claude Opus 4.5 dihentikan (deprecated) di [platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview). Claude Sonnet 4.5 telah dipensiunkan di platform yang sama. Untuk tanggal pensiun dan pengganti yang direkomendasikan, lihat [Riwayat penghentian](https://platform.claude.com/docs/id/about-claude/model-deprecations#deprecation-history) di halaman Penghentian model. [Platform yang dioperasikan mitra](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview) menetapkan jadwal pensiun mereka sendiri.
 
 Untuk panduan lengkap, lihat [Pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking), [Effort](https://platform.claude.com/docs/id/build-with-claude/effort), dan [Panduan migrasi](https://platform.claude.com/docs/id/about-claude/models/migration-guide).
 

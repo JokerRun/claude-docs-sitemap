@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-admin-api-key-scopes
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 889c10ec5759eb60bc854dc4a4601e327a2b8090a029fe28bc74f275bb1fd8e9
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: ccee16caefe937bd0a86cb26cd608acddf4ecb1720a148ff272fb7ba0ad3536c
 ---
 
 ---
@@ -122,7 +122,7 @@ For the endpoints these scopes cover, see [Spend Limits API](https://platform.cl
   * Every Plugins API `GET` endpoint
   * Every [Connectors API](https://platform.claude.com/docs/en/manage-claude/compliance-org-data#read-connectors-and-connector-requests) `GET` endpoint (in beta)
 
-For the endpoints these scopes cover, see [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api).
+For the endpoints these scopes cover, see [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api). These scopes work only while the Compliance API is on.
 
 ### Across several APIs
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/workspaces
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 50702bd7b02681534f0522e49743f5d98c7c3e0081215b3cccc9c2f8a65d803a
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: f680a45f529a7f0b2d2e1637b21234fa4b4b1edce1f816155a20517c95cc4879
 ---
 
 ---
@@ -1110,8 +1110,6 @@ Contoh berikut mengirim permintaan Messages API dan membaca ID workspace dari he
   ```
 
   ```java Java
-  import com.anthropic.client.AnthropicClient;
-  import com.anthropic.client.okhttp.AnthropicOkHttpClient;
   import com.anthropic.core.http.HttpResponseFor;
   import com.anthropic.models.messages.Message;
   import com.anthropic.models.messages.MessageCreateParams;
@@ -1207,11 +1205,11 @@ Batas workspace dapat menjaga workspace tetap di bawah batas organisasi Anda, te
 * **Batas pengeluaran:** Batasi pengeluaran bulanan untuk sebuah workspace. Untuk menetapkannya, buka [Batas pengeluaran di Claude Console](https://platform.claude.com/spending/spend-limits) (`platform.claude.com/spending/spend-limits`). Di bawah **Batas ruang kerja**, pilih workspace dari menu dropdown. Lalu klik **Tetapkan batas** atau **Sesuaikan batas** di samping **Batas pengeluaran bulanan**. Jika Anthropic menagih organisasi Anda secara langsung, Anda juga dapat menyiapkan peringatan email untuk saat pengeluaran mencapai jumlah yang Anda pilih: klik **Tambahkan notifikasi** atau **Edit** di samping **Notifikasi email**.
 * **Batas laju:** Membatasi permintaan per menit, token input per menit, atau token output per menit. Untuk menetapkannya, buka [Batas laju di Claude Console](https://platform.claude.com/spending/rate-limits), pilih workspace dari menu dropdown **Ruang kerja**, dan klik **Edit** di samping model.
 
-<Note>
-  - Batas pengeluaran pada workspace default tidak tersedia di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) maupun [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws).
-  - Jika tidak ditetapkan, batas workspace sama dengan batas organisasi.
-  - Batas tingkat organisasi selalu berlaku, meskipun total batas workspace melebihinya.
-</Note>
+Batas workspace mengikuti aturan berikut:
+
+* Jika tidak ditetapkan, batas workspace sama dengan batas organisasi.
+* Batas tingkat organisasi selalu berlaku, meskipun total batas workspace melebihinya.
+* Batas pengeluaran tidak tersedia untuk workspace default di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#spend-limits) maupun [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#spend-limits).
 
 Batas pengeluaran pada workspace default mungkin tidak menghitung atau menghentikan sebagian penggunaan di workspace tersebut. Ini mencakup penggunaan dari Claude Console (seperti playground) dan dari sesi Claude Managed Agents. Ini juga mencakup penggunaan Claude Code atau Claude Desktop ketika anggota masuk dengan akun Claude Console dan menggunakan workspace default. [Batas pengeluaran](https://platform.claude.com/docs/id/api/rate-limits#setting-your-own-spend-limit) organisasi Anda berlaku untuk semua penggunaan ini.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/archive
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 86979e50861cbfbe219ce2443d9ab7205051827d7cc886773a51222b3e482cbf
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: d0ff64218ddbc678b2b4e90aa7407bedeaa4b2553fd5abb05b5338cf7bccbe27
 ---
 
 ---
@@ -141,6 +141,8 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

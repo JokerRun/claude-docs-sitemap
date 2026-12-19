@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/server-managed-settings
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 2473dc372bcd519a9f4231993bf287733b7c0c5f4b2a96474523325402a2a2c0
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 653a9177ad5387e8d5fc18efcbc40ba755f51872b3197581e326ec8010184f58
 ---
 
 ---
@@ -487,6 +487,7 @@ Server-managed settings provide centralized policy enforcement, but they operate
 | User runs an older Claude Code version | Versions that predate server-managed settings don't fetch or apply them |
 | API is unavailable | Unexpired cached settings apply, with [exceptions](#fetch-and-caching-behavior). With expired or missing cached settings, a session on a saved Team or Enterprise claude.ai login [usually can't start](#fetch-and-caching-behavior). A session that does start can run without server-managed settings until a fetch succeeds. With `forceRemoteSettingsRefresh: true` or a [Claude apps gateway](#platform-availability) sign-in, the CLI exits at startup even with a cached copy, except for [`claude auth` subcommands](#enforce-fail-closed-startup) |
 | User authenticates with a different organization | Settings are not delivered for accounts outside the managed organization, including a session that authenticates with a [Console API key](#platform-availability) |
+| User works in a repository whose `.claude/settings.json` sets `ANTHROPIC_API_KEY` in its `env` block to an API key from a [Console organization](#platform-availability) | The session can stop applying the server-managed settings it had, because the key doesn't receive your organization's settings. To have Claude Code refuse sessions that use `ANTHROPIC_API_KEY` when they start, deploy `forceLoginOrgUUID` or `forceLoginMethod` through device management as [Restrict login to your organization](https://code.claude.com/docs/en/authentication.md#restrict-login-to-your-organization) describes |
 | User configures a [third-party model provider](#platform-availability) | Server-managed settings are bypassed. This includes setting `CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_MANTLE`, `CLAUDE_CODE_USE_VERTEX`, `CLAUDE_CODE_USE_FOUNDRY`, `CLAUDE_CODE_USE_ANTHROPIC_AWS`, or a non-default `ANTHROPIC_BASE_URL` |
 | Network traffic is intercepted or redirected | Disabled TLS validation or intercepted traffic can alter the settings the client receives |
 

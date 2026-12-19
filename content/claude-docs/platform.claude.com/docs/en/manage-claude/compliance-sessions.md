@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/compliance-sessions
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 8c39604bd9395a45df251cac902ae562d8bf3b8084a476308d1fdd6348583011
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a87b9707f244971033b0d0743fd059b041961c8134d4f16da7d4d07936a34db2
 ---
 
 ---
@@ -179,7 +179,7 @@ The value comes from the session’s most recent activity, so it can change over
 
 ### Tags on a local session
 
-Users can set tags, such as a cost code, on a local Claude Code or Cowork session that isn’t in a claude.ai project. Tags are available in beta to [eligible Claude Enterprise organizations](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags).
+Users can set tags, such as a cost code, on a local Claude Code or Cowork session that isn’t in a claude.ai project. Tags are available to [eligible Claude Enterprise organizations](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags).
 
 All three local session endpoints return the session’s tags in a `tags` object. The object has the same format as a [chat’s `tags` object](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#tags-on-a-chat). If the API can’t read one session’s tags, the whole request returns a 503 error. Retry it with backoff, as [Local sessions temporarily unavailable](https://platform.claude.com/docs/en/manage-claude/compliance-errors#local-sessions-temporarily-unavailable) describes.
 
@@ -432,7 +432,7 @@ To retrieve a chat in the unified Claude experience, including the part that ran
 
 ### Tags on a remote session
 
-Users can set tags, such as a cost code, on a session that they own and that isn’t in a project. Tags are available in beta to [eligible Claude Enterprise organizations](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags).
+Users can set tags, such as a cost code, on a session that they own and that isn’t in a project. Tags are available to [eligible Claude Enterprise organizations](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags).
 
 Both remote session endpoints return the session’s tags in a `tags` object. The object has the same format as a [chat’s `tags` object](https://platform.claude.com/docs/en/manage-claude/compliance-content-data#tags-on-a-chat). If the API can’t read one session’s tags, the whole request returns a 503 error. Retry it with backoff, as [500 Internal Server Error](https://platform.claude.com/docs/en/manage-claude/compliance-errors#500-internal-server-error) describes.
 

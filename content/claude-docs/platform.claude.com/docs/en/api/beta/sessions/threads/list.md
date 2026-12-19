@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/threads/list
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 7359634f63c1b7714f39ed6fc5c734455c673ba01b1348f5046abf911fca051d
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 5a76dadc9dbb5ed6e4b02d295dcb5b302c138e90e52cb021ac20affefdf8ae17
 ---
 
 ---
@@ -165,6 +165,8 @@ List Session Threads
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

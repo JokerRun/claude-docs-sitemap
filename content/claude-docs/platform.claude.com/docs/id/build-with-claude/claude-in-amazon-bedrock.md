@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 60301aecab342ef306759087ea21b67f619e9d3b987991b5569a861fd3ec8133
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 1224efc20218d0ab5d78b81cd57163d46e1e05fa2e03b826d118bc8eb66c4838
 ---
 
 ---
@@ -142,8 +142,8 @@ Kebijakan ini memblokir penggunaan token jangka panjang, bukan pembuatannya. Unt
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.24.0")
-        implementation("com.anthropic:anthropic-java-bedrock:3.24.0")
+        implementation("com.anthropic:anthropic-java:3.25.0")
+        implementation("com.anthropic:anthropic-java-bedrock:3.25.0")
         ```
       </Tab>
 
@@ -152,12 +152,12 @@ Kebijakan ini memblokir penggunaan token jangka panjang, bukan pembuatannya. Unt
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.24.0</version>
+            <version>3.25.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-bedrock</artifactId>
-            <version>3.24.0</version>
+            <version>3.25.0</version>
         </dependency>
         ```
       </Tab>
@@ -408,7 +408,7 @@ Untuk kredensial, klien menggunakan apa yang Anda teruskan saat membuatnya. Jika
 
 ## Model yang didukung
 
-ID model di Claude di Amazon Bedrock memiliki prefiks penyedia `anthropic.`. Untuk kemampuan dan perilaku model, lihat [Ikhtisar model](https://platform.claude.com/docs/id/models/overview). Claude Fable 5.2 dan Claude Mythos 5.2 tidak tersedia di Claude di Amazon Bedrock. Amazon Bedrock menyajikannya hanya pada endpoint `bedrock-runtime`. Untuk ID model keduanya, lihat [ID model API](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids). Untuk melihat endpoint mana yang menyajikan setiap model, lihat [Endpoint availability by models](https://docs.aws.amazon.com/bedrock/latest/userguide/models-endpoint-availability.html) di dokumentasi AWS.
+ID model di Claude di Amazon Bedrock memiliki prefiks penyedia `anthropic.`. Untuk kemampuan dan perilaku model, lihat [Ikhtisar model](https://platform.claude.com/docs/id/models/overview).
 
 | Model | Model ID | Access |
 | :---- | :---- | :---- |
@@ -424,6 +424,8 @@ ID model di Claude di Amazon Bedrock memiliki prefiks penyedia `anthropic.`. Unt
 | Claude Sonnet 5 | `anthropic.claude-sonnet-5` | Open |
 | Claude Haiku 5.5 | `anthropic.claude-haiku-5-5` | [See Access](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#access) |
 | Claude Haiku 4.5 | `anthropic.claude-haiku-4-5` | Open |
+
+Jika tabel tidak mencantumkan model Anda, periksa [model pada endpoint `bedrock-runtime`](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids). Misalnya, Amazon Bedrock menyajikan Claude Fable 5.2 dan Claude Mythos 5.2 hanya pada endpoint tersebut. Untuk melihat endpoint mana yang menyajikan setiap model, lihat [Endpoint availability by models](https://docs.aws.amazon.com/bedrock/latest/userguide/models-endpoint-availability.html) di dokumentasi AWS.
 
 Gunakan versi terbaru Claude Code dengan Claude di Amazon Bedrock; jalankan `claude update` untuk memperbarui.
 

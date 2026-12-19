@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/update
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 2b0ed8924df8719915adda8d15283de6e7aaf41c23027bc53d39354857354b44
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 85f1bda9a6763fa2c3e6a94e2ac39917638eb9f0da7093e0570c5b2007fac95d
 ---
 
 ---
@@ -143,6 +143,8 @@ Update a Memory Store
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

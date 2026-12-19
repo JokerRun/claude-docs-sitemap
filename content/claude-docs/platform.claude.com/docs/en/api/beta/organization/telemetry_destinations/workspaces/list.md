@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/telemetry_destinations/workspaces/list
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 379176d3aced3ae494741c25ae26c2df7f8e7f84c7538f492543cdbb690a0be9
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 8375aa54205373b88558a7fede9841918b342dda49594de9e1a658ec37ad07c3
 ---
 
 ---
@@ -155,6 +155,8 @@ See the [OpenTelemetry export guide](https://platform.claude.com/docs/en/manage-
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/work/update
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: b91af372baba34314734c1717cff8403d34fb5c071d5ef2188519a1bbad5f943
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 1397b94bd88fc5db96f74cb025683c5d9dd39a276fad033d813ffaa67b61d693
 ---
 
 ---
@@ -141,6 +141,8 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

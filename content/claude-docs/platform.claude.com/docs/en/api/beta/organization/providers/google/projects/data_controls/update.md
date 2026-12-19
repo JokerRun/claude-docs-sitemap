@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/providers/google/projects/data_controls/update
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 8001f04a5b8a3d2877854f1662289e3823c35b9ac96e05a33de2a46922d5640f
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 316c8e63b2908078336d9d55547e19b55ece0a2b939063b35434bd57de1b90af
 ---
 
 ---
@@ -143,6 +143,8 @@ Your organization must have proved that it owns the project. Only one organizati
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/providers/google/data_controls/update
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 25ea13d465db98c22fd911e264b6cde9acd2d717a0f2ee9bef6178716e5b16be
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: b69db16771fb7a238799493545187bc62b70dec6a896fc8a5a8c57bb1047dcf9
 ---
 
 ---
@@ -139,6 +139,8 @@ Turn a control on or off, or change the key or bucket set for a region. Controls
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/streaming
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 8a223eef59e9ca2cc5b966327dd372984e7646c0535948f6feb6787bcc3e7783
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: b49fefc00ea51ca554805907f7f0d77a40dfc624b0dd031e4a262a45c295c837
 ---
 
 ---
@@ -411,29 +411,31 @@ event: content_block_delta
 data: {"type": "content_block_delta","index": 1,"delta": {"type": "input_json_delta","partial_json": "{\"location\": \"San Fra"}}}
 ```
 
-Secara default, API melakukan buffering pada setiap kunci dan nilai dalam `input` hingga lengkap. Dengan alat, mungkin ada jeda antar event streaming selama model menghasilkan sebuah nilai. Setelah API memiliki kunci dan nilai `input` yang lengkap, API mengirimkannya sebagai beberapa event `content_block_delta` dengan JSON parsial yang dipecah-pecah.
+Secara default, API melakukan buffering pada setiap kunci dan nilai dalam `input` hingga lengkap. Dengan alat, mungkin ada jeda antar-event streaming selama model menghasilkan sebuah nilai. Setelah API memiliki kunci dan nilai `input` yang lengkap, API mengirimkannya sebagai beberapa event `content_block_delta` dengan JSON parsial yang dipecah-pecah.
 
 ### Delta thinking
 
-Saat menggunakan [pemikiran dengan streaming diaktifkan](https://platform.claude.com/docs/id/build-with-claude/thinking#streaming-thinking), Anda akan menerima konten pemikiran melalui event `thinking_delta`. Delta ini sesuai dengan field `thinking` dari blok konten `thinking`.
-
-Untuk konten thinking, event `signature_delta` khusus dikirim tepat sebelum event `content_block_stop`. Signature ini digunakan untuk memverifikasi integritas blok thinking.
-
-Ketika `display: "omitted"` diatur pada konfigurasi thinking, tidak ada teks thinking yang di-stream. Blok thinking terbuka, menerima `thinking_delta` dengan string `thinking` kosong lalu satu `signature_delta`, kemudian tertutup. Dengan `display: "updates"` (beta), blok penalaran di-stream dengan cara yang sama, dan hanya [pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates) yang ditulis oleh beberapa model di antara pemanggilan alat yang men-stream event `thinking_delta` yang membawa teks. Lihat [Mengontrol tampilan thinking](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display).
-
-Delta thinking yang umum terlihat seperti:
+Saat Anda [melakukan streaming respons dengan thinking](https://platform.claude.com/docs/id/build-with-claude/thinking#streaming-thinking), event `thinking_delta` membawa teks dari field `thinking` setiap blok thinking:
 
 ```sse Thinking delta
 event: content_block_delta
 data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "I need to find the GCD of 1071 and 462 using the Euclidean algorithm.\n\n1071 = 2 × 462 + 147"}}
 ```
 
-Delta signature terlihat seperti:
+Tepat sebelum `content_block_stop`, event `signature_delta` membawa signature yang digunakan API untuk memverifikasi integritas blok:
 
 ```sse Signature delta
 event: content_block_delta
 data: {"type": "content_block_delta", "index": 0, "delta": {"type": "signature_delta", "signature": "EqQBCgIYAhIM1gbcDa9GJwZA2b3hGgxBdjrkzLoky3dl1pkiMOYds..."}}
 ```
+
+[Pengaturan tampilan thinking](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display) menentukan teks apa yang dibawa oleh delta thinking:
+
+* `"omitted"`: Tanpa teks. Ini adalah default pada model Claude 4.7 dan setelahnya serta Claude Mythos Preview.
+* `"summarized"`: Ringkasan penalaran Claude.
+* `"updates"` (beta): Hanya [pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates) yang ditulis oleh beberapa model di antara pemanggilan alat.
+
+Dengan `"omitted"` atau `"updates"`, blok thinking yang berisi penalaran tetap men-stream setidaknya satu `thinking_delta` dengan string `thinking` kosong, lalu signature-nya.
 
 ## Respons stream HTTP lengkap
 
@@ -1066,7 +1068,7 @@ data: {"type":"message_stop"}
 
 ### Permintaan streaming dengan thinking
 
-Permintaan ini mengaktifkan thinking dengan streaming. Pengaturan `display: "summarized"` men-stream ringkasan padat dari penalaran Claude alih-alih rantai pemikiran lengkap.
+Permintaan ini men-stream respons dengan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking). Permintaan ini mengatur `display: "summarized"` untuk mendapatkan ringkasan penalaran Claude, yang [dihilangkan secara default oleh banyak model](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display).
 
 <CodeGroup>
   ```bash cURL
@@ -1085,7 +1087,7 @@ Permintaan ini mengaktifkan thinking dengan streaming. Pengaturan `display: "sum
       "messages": [
         {
           "role": "user",
-          "content": "What is the greatest common divisor of 1071 and 462?"
+          "content": "Plan a no-downtime move of a 2 TB orders table."
         }
       ]
     }'
@@ -1096,7 +1098,7 @@ Permintaan ini mengaktifkan thinking dengan streaming. Pengaturan `display: "sum
     --model claude-opus-5-5 \
     --max-tokens 20000 \
     --thinking '{type: adaptive, display: summarized}' \
-    --message '{role: user, content: What is the greatest common divisor of 1071 and 462?}'
+    --message '{role: user, content: Plan a no-downtime move of a 2 TB orders table.}'
   ```
 
   ```python Python
@@ -1109,7 +1111,7 @@ Permintaan ini mengaktifkan thinking dengan streaming. Pengaturan `display: "sum
       messages=[
           {
               "role": "user",
-              "content": "What is the greatest common divisor of 1071 and 462?",
+              "content": "Plan a no-downtime move of a 2 TB orders table.",
           }
       ],
   ) as stream:
@@ -1133,7 +1135,7 @@ Permintaan ini mengaktifkan thinking dengan streaming. Pengaturan `display: "sum
     messages: [
       {
         role: "user",
-        content: "What is the greatest common divisor of 1071 and 462?"
+        content: "Plan a no-downtime move of a 2 TB orders table."
       }
     ]
   });
@@ -1163,7 +1165,7 @@ Permintaan ini mengaktifkan thinking dengan streaming. Pengaturan `display: "sum
       Model = Model.ClaudeOpus5_5,
       MaxTokens = 20000,
       Thinking = new ThinkingConfigAdaptive { Display = Display.Summarized },
-      Messages = [new UserMessageParam { Content = "What is the greatest common divisor of 1071 and 462?" }]
+      Messages = [new UserMessageParam { Content = "Plan a no-downtime move of a 2 TB orders table." }]
   };
 
   await foreach (var msg in client.Messages.CreateStreaming(parameters))
@@ -1184,7 +1186,7 @@ Permintaan ini mengaktifkan thinking dengan streaming. Pengaturan `display: "sum
   		},
   	},
   	Messages: []anthropic.MessageParam{
-  		anthropic.NewUserMessage(anthropic.NewTextBlock("What is the greatest common divisor of 1071 and 462?")),
+  		anthropic.NewUserMessage(anthropic.NewTextBlock("Plan a no-downtime move of a 2 TB orders table.")),
   	},
   })
 
@@ -1214,7 +1216,7 @@ Permintaan ini mengaktifkan thinking dengan streaming. Pengaturan `display: "sum
       .thinking(ThinkingConfigAdaptive.builder()
           .display(ThinkingConfigAdaptive.Display.SUMMARIZED)
           .build())
-      .addUserMessage("What is the greatest common divisor of 1071 and 462?")
+      .addUserMessage("Plan a no-downtime move of a 2 TB orders table.")
       .build();
 
   try (var streamResponse = client.messages().createStreaming(params)) {
@@ -1237,7 +1239,7 @@ Permintaan ini mengaktifkan thinking dengan streaming. Pengaturan `display: "sum
   $stream = $client->messages->createStream(
       maxTokens: 20000,
       messages: [
-          ['role' => 'user', 'content' => 'What is the greatest common divisor of 1071 and 462?']
+          ['role' => 'user', 'content' => 'Plan a no-downtime move of a 2 TB orders table.']
       ],
       model: Model::CLAUDE_OPUS_5_5,
       thinking: ['type' => 'adaptive', 'display' => 'summarized'],
@@ -1256,7 +1258,7 @@ Permintaan ini mengaktifkan thinking dengan streaming. Pengaturan `display: "sum
     max_tokens: 20000,
     thinking: { type: "adaptive", display: "summarized" },
     messages: [
-      { role: "user", content: "What is the greatest common divisor of 1071 and 462?" }
+      { role: "user", content: "Plan a no-downtime move of a 2 TB orders table." }
     ]
   )
 
@@ -1283,7 +1285,7 @@ Permintaan ini mengaktifkan thinking dengan streaming. Pengaturan `display: "sum
 
   let client = anthropic::Client::from_env()?;
 
-  let question = MessageParam::user("What is the greatest common divisor of 1071 and 462?");
+  let question = MessageParam::user("Plan a no-downtime move of a 2 TB orders table.");
   let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 20_000)
       .thinking(ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized));
 
@@ -1301,6 +1303,8 @@ Permintaan ini mengaktifkan thinking dengan streaming. Pengaturan `display: "sum
   ```
 </CodeGroup>
 
+Claude menentukan apakah akan berpikir. Saat Claude berpikir, blok thinking di-stream sebelum teks, seperti pada respons yang dipersingkat ini:
+
 ```sse Response
 event: message_start
 data: {"type": "message_start", "message": {"id": "msg_01...", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-5", "stop_reason": null, "stop_sequence": null}}
@@ -1309,16 +1313,7 @@ event: content_block_start
 data: {"type": "content_block_start", "index": 0, "content_block": {"type": "thinking", "thinking": "", "signature": ""}}
 
 event: content_block_delta
-data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "I need to find the GCD of 1071 and 462 using the Euclidean algorithm.\n\n1071 = 2 × 462 + 147"}}
-
-event: content_block_delta
-data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "\n462 = 3 × 147 + 21"}}
-
-event: content_block_delta
-data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "\n147 = 7 × 21 + 0"}}
-
-event: content_block_delta
-data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "\nThe remainder is 0, so GCD(1071, 462) = 21."}}
+data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "I need to plan a zero-downtime move of the 2TB orders table, but the database and target aren't specified. I'll state my assumptions and lay out a plan with branches for the likely cases."}}
 
 event: content_block_delta
 data: {"type": "content_block_delta", "index": 0, "delta": {"type": "signature_delta", "signature": "EqQBCgIYAhIM1gbcDa9GJwZA2b3hGgxBdjrkzLoky3dl1pkiMOYds..."}}
@@ -1330,7 +1325,7 @@ event: content_block_start
 data: {"type": "content_block_start", "index": 1, "content_block": {"type": "text", "text": ""}}
 
 event: content_block_delta
-data: {"type": "content_block_delta", "index": 1, "delta": {"type": "text_delta", "text": "The greatest common divisor of 1071 and 462 is **21**."}}
+data: {"type": "content_block_delta", "index": 1, "delta": {"type": "text_delta", "text": "# No-downtime move of a 2 TB orders table\n\nI'm assuming Postgres or MySQL..."}}
 
 event: content_block_stop
 data: {"type": "content_block_stop", "index": 1}

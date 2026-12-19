@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/plugins-api
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 5b735429f13d3d76d55c96eb344d6f69fdb999d22fe13a1a946c00988088aee1
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a8110935ec9dc049c069fa0badf583be9d5f8e6ef03f862b38060c33b30a09e0
 ---
 
 ---
@@ -52,7 +52,7 @@ Anggota dan administrator dapat menambahkan plugin di claude.ai, sehingga invent
 * Pemilik utama Anda membuat kunci Admin API Enterprise di halaman [pengaturan API](https://claude.ai/admin-settings/api-access) di claude.ai (**API** di bawah **Pengaturan organisasi**). Lihat [Membuat kunci untuk organisasi Claude Enterprise](https://platform.claude.com/docs/id/manage-claude/admin-api-keys#create-a-key-for-a-claude-enterprise-organization). Kunci tersebut memerlukan cakupan `read:plugins`, cakupan `write:plugins`, atau keduanya. Dua cakupan lain juga mengizinkan operasi baca: lihat [Cakupan](https://platform.claude.com/docs/id/manage-claude/plugins-api#scopes).
 * Tanpa SDK atau CLI, permintaan membawa header `x-api-key` dan `anthropic-version: 2026-10-21`. Permintaan dengan body JSON juga membawa `content-type: application/json`. Untuk nilai-nilai header `anthropic-version`, lihat [Versi API](https://platform.claude.com/docs/id/api/versioning).
 
-SDK menyediakan endpoint ini di bawah `client.beta.organization` (csharp, go: `client.Beta.Organization`; java, rust: `client.beta().organization()`; php: `$client->beta->organization`), dan [CLI `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart) di bawah `ant beta:organization`; keduanya mengirimkan header `anthropic-version` untuk Anda. Contoh-contoh di halaman ini membaca kunci Admin API dari variabel lingkungan `ANTHROPIC_API_KEY`. Jika SDK atau CLI mengambil halaman tambahan untuk Anda, `limit` menentukan ukuran halaman, bukan total (lihat [Paginasi](https://platform.claude.com/docs/id/manage-claude/plugins-api#pagination)).
+SDK menyediakan endpoint ini di bawah `client.organization` (csharp, go: `client.Organization`; java, rust: `client.organization()`; php: `$client->organization`), dan [CLI `ant`](https://platform.claude.com/docs/id/cli-sdks-libraries/cli/quickstart) di bawah `ant organization`; keduanya mengirimkan header `anthropic-version` untuk Anda. Contoh-contoh di halaman ini membaca kunci Admin API Enterprise dari variabel lingkungan `ANTHROPIC_API_KEY`. Jika SDK atau CLI mengambil halaman tambahan untuk Anda, `limit` (csharp, go: `Limit`; java, rust: `.limit()`) menentukan ukuran halaman, bukan total (lihat [Paginasi](https://platform.claude.com/docs/id/manage-claude/plugins-api#pagination)).
 
 Permintaan yang mengirimkan [header beta](https://platform.claude.com/docs/id/api/beta-headers) `anthropic-beta: ce-plugins-2026-09-01` mendapatkan nilai `content_scan.reason` dengan tanda hubung sebagai pengganti garis bawah, seperti `credential-exposure` untuk `credential_exposure`. Beberapa rilis SDK dan CLI `ant` mengirimkan header ini untuk Anda. Meningkatkan ke rilis yang tidak mengirimkannya akan mengubah nilai yang Anda dapatkan.
 
@@ -66,18 +66,17 @@ Cantumkan plugin di marketplace milik organisasi Anda sendiri, dimulai dari yang
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins?owner_type=organization&limit=20" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins list --owner-type organization --limit 20
+  ant organization:plugins list --owner-type organization --limit 20
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  plugins = client.beta.organization.plugins.list(owner_type="organization", limit=20)
+  plugins = client.organization.plugins.list(owner_type="organization", limit=20)
 
   # Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
   for plugin in plugins:
@@ -87,7 +86,7 @@ Cantumkan plugin di marketplace milik organisasi Anda sendiri, dimulai dari yang
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const plugins = await client.beta.organization.plugins.list({
+  const plugins = await client.organization.plugins.list({
     owner_type: "organization",
     limit: 20
   });
@@ -98,12 +97,12 @@ Cantumkan plugin di marketplace milik organisasi Anda sendiri, dimulai dari yang
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.Plugins;
+  using Anthropic.Models.Organization.Plugins;
 
   AnthropicClient client = new();
 
-  var page = await client.Beta.Organization.Plugins.List(
-      new() { OwnerType = BetaPluginOwnerType.Organization, Limit = 20 }
+  var page = await client.Organization.Plugins.List(
+      new() { OwnerType = PluginOwnerType.Organization, Limit = 20 }
   );
 
   await foreach (var plugin in page.Paginate())
@@ -115,8 +114,8 @@ Cantumkan plugin di marketplace milik organisasi Anda sendiri, dimulai dari yang
   ```go Go
   client := anthropic.NewClient()
 
-  plugins := client.Beta.Organization.Plugins.ListAutoPaging(context.Background(), anthropic.BetaOrganizationPluginListParams{
-  	OwnerType: anthropic.BetaPluginOwnerTypeOrganization,
+  plugins := client.Organization.Plugins.ListAutoPaging(context.Background(), anthropic.OrganizationPluginListParams{
+  	OwnerType: anthropic.PluginOwnerTypeOrganization,
   	Limit:     anthropic.Int(20),
   })
 
@@ -130,17 +129,17 @@ Cantumkan plugin di marketplace milik organisasi Anda sendiri, dimulai dari yang
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.BetaPluginOwnerType;
-  import com.anthropic.models.beta.organization.plugins.PluginListParams;
+  import com.anthropic.models.organization.plugins.PluginOwnerType;
+  import com.anthropic.models.organization.plugins.PluginListParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginListParams.builder()
-          .ownerType(BetaPluginOwnerType.ORGANIZATION)
+          .ownerType(PluginOwnerType.ORGANIZATION)
           .limit(20)
           .build();
-      var plugins = client.beta().organization().plugins().list(params);
+      var plugins = client.organization().plugins().list(params);
 
       for (var plugin : plugins.autoPager()) {
           IO.println(plugin.id() + ": " + plugin.name());
@@ -149,12 +148,12 @@ Cantumkan plugin di marketplace milik organisasi Anda sendiri, dimulai dari yang
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\PluginOwnerType;
+  use Anthropic\Organization\Plugins\PluginOwnerType;
   // ...
 
   $client = new Client();
 
-  $plugins = $client->beta->organization->plugins->list(
+  $plugins = $client->organization->plugins->list(
       limit: 20,
       ownerType: PluginOwnerType::ORGANIZATION,
   );
@@ -168,7 +167,7 @@ Cantumkan plugin di marketplace milik organisasi Anda sendiri, dimulai dari yang
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  page = client.beta.organization.plugins.list(owner_type: :organization, limit: 20)
+  page = client.organization.plugins.list(owner_type: :organization, limit: 20)
 
   page.auto_paging_each do |plugin|
     puts "#{plugin.id}: #{plugin.name}"
@@ -177,19 +176,14 @@ Cantumkan plugin di marketplace milik organisasi Anda sendiri, dimulai dari yang
 
   ```rust Rust
   // cargo add anthropic --features admin
-  use anthropic::types::beta::organization::plugins::{BetaPluginOwnerType, PluginListParams};
+  use anthropic::types::organization::plugins::{PluginListParams, PluginOwnerType};
 
   let client = anthropic::Client::from_env()?;
 
   let params = PluginListParams::new()
-      .owner_type(BetaPluginOwnerType::Organization)
+      .owner_type(PluginOwnerType::Organization)
       .limit(20);
-  let mut plugins = client
-      .beta()
-      .organization()
-      .plugins()
-      .list(params)
-      .auto_pager();
+  let mut plugins = client.organization().plugins().list(params).auto_pager();
 
   // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
   while let Some(plugin) = plugins.try_next().await? {
@@ -243,9 +237,11 @@ Dalam contoh ini plugin disematkan ke versi sebelumnya: versi yang lebih baru (`
 | `read:plugins` | Setiap endpoint `GET` di halaman ini, termasuk unduhan arsip, ditambah validasi marketplace. |
 | `write:plugins` | Setiap endpoint `POST` dan `DELETE` di halaman ini: membuat plugin, membuat versi, mengubah versi yang disajikan, menghapus plugin, menetapkan dan menghapus pengaturan instalasi, dan menetapkan default marketplace, ditambah validasi marketplace. Cakupan ini tidak memberikan akses baca. |
 | `read:org_audit` | Cakupan hanya-baca untuk integrasi audit keamanan: setiap endpoint `GET` di halaman ini, termasuk unduhan arsip, ditambah endpoint baca [Manajemen pengguna](https://platform.claude.com/docs/id/manage-claude/user-management) dan [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api). Cakupan ini tidak memberikan validasi marketplace atau operasi tulis apa pun. |
-| `read:compliance_org_data` | Cakupan Compliance API untuk metadata organisasi (nama, jenis, peran, dan grup) dan pengaturan efektif. Memberikan setiap endpoint `GET` di halaman ini, persis seperti `read:org_audit`, sehingga Compliance Access Key dapat membaca plugin tanpa kunci kedua. Cakupan ini tidak memberikan validasi marketplace atau operasi tulis apa pun. |
+| `read:compliance_org_data` | Cakupan Compliance API untuk metadata organisasi (nama, jenis, peran, dan grup) dan pengaturan efektif. Memberikan setiap endpoint `GET` di halaman ini selama Compliance API aktif, sehingga Compliance Access Key dapat membaca plugin tanpa kunci kedua. Cakupan ini tidak memberikan validasi marketplace atau operasi tulis apa pun. |
 
 Sebuah kunci dapat membawa beberapa cakupan. Integrasi yang mengunggah plugin lalu membacanya kembali memerlukan `read:plugins` dan `write:plugins`. Di mana pun halaman ini menyatakan bahwa suatu endpoint memerlukan cakupan `read:plugins`, kunci dengan `read:org_audit` atau `read:compliance_org_data` juga berfungsi.
+
+Selama Compliance API nonaktif, permintaan `GET` mengembalikan `400` jika kunci memiliki `read:compliance_org_data` tetapi tidak memiliki `read:plugins` maupun `read:org_audit`. Kunci yang tidak memiliki organisasi sendiri mendapatkan `404` sebagai gantinya (lihat [Membaca organisasi lain di bawah induk yang sama](https://platform.claude.com/docs/id/manage-claude/plugins-api#reading-another-organization-under-the-same-parent)).
 
 ### Akses ke file plugin anggota
 
@@ -257,7 +253,7 @@ Kunci `read:plugins` dan `write:plugins` hanya membaca dan menulis organisasi te
 
 Untuk membaca organisasi tertaut, teruskan ID-nya dalam parameter query `organization_id` pada endpoint `GET` mana pun di halaman ini. ID tersebut adalah UUID organisasi yang ditampilkan di pengaturan claude.ai (bentuk berawalan `org_` juga diterima). Tanpa parameter tersebut, kunci membaca organisasi tempat kunci itu dibuat. Kunci yang tidak memiliki organisasi sendiri harus selalu meneruskan `organization_id`. Operasi tulis tidak menerima `organization_id`.
 
-`404` berarti organisasi yang disebutkan tidak berada di bawah induk kunci atau API tidak tersedia untuk organisasi tersebut. Kunci yang tidak dapat membaca organisasi tertaut juga mendapatkan `404` jika menyebutkan organisasi selain miliknya sendiri. Nilai yang bukan UUID atau ID `org_` mengembalikan `400`.
+`404` berarti organisasi yang disebutkan tidak berada di bawah induk kunci atau API tidak tersedia untuk organisasi tersebut. Kunci yang tidak dapat membaca organisasi tertaut juga mendapatkan `404` jika menyebutkan organisasi selain miliknya sendiri. Kunci yang tidak memiliki organisasi sendiri mendapatkan `404` pada setiap permintaan selama Compliance API nonaktif. Nilai yang bukan UUID atau ID `org_` mengembalikan `400`.
 
 ## Konsep utama
 
@@ -301,7 +297,19 @@ Setiap unggahan membuat **versi** baru yang tidak dapat diubah, baik berasal dar
 * `latest_version_id`: versi terbaru
 * `served_version_id`: versi yang disajikan kepada anggota
 
-Secara default `served_version_pinned` bernilai `false`: versi yang disajikan biasanya mengikuti versi terbaru. Ketika pemindaian konten aktif, versi yang disimpan di claude.ai mungkin **menunggu** hasil pemindaian kontennya: versi tersebut disimpan tetapi tidak langsung disajikan. Halaman ini menggunakan kata “menunggu” hanya untuk versi yang disimpan di claude.ai, bukan untuk versi yang diterbitkan anggota atau administrator ke dalam plugin. Selama pemindaian aktif, versi yang menunggu hanya disajikan ketika `content_scan`-nya menunjukkan `completed` dengan `pass` atau `warn`. Selama sebuah versi menunggu, `served_version_id` menyebutkan versi yang lebih lama daripada `latest_version_id`. Jangan terus melakukan polling hingga kedua ID cocok: keduanya mungkin tetap berbeda, misalnya ketika pemindaian gagal.
+Secara default, `served_version_pinned` (java, php: `servedVersionPinned`; csharp, go: `ServedVersionPinned`) bernilai `false`: versi yang disajikan biasanya mengikuti versi terbaru. Ketika pemindaian konten aktif, plugin yang tidak tersemat menyajikan versi baru sesuai sumbernya:
+
+* **Diunggah melalui API ini:** Versi tersebut biasanya langsung disajikan.
+* **Disimpan di claude.ai atau disimpan oleh sinkronisasi Git:** Versi tersebut mungkin **menunggu** pemindaian kontennya: versi tersebut disimpan, dan versi yang disajikan tidak berubah. Jika tidak, versi tersebut langsung disajikan.
+* **Diterbitkan ke dalam plugin oleh anggota atau administrator:** Versi tersebut disajikan dan disematkan ketika penerbitan tersebut berlaku (lihat [Sematan plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#pins)).
+
+Versi yang langsung disajikan dapat membuat anggota kehilangan plugin selama pemindaiannya dan setelah pemindaian yang gagal (lihat [Pemindaian konten](https://platform.claude.com/docs/id/manage-claude/plugins-api#content-scanning)).
+
+Pada plugin yang tersemat, versi yang disimpan di claude.ai juga dapat menunggu. Selama sebuah versi menunggu, kedua penunjuk berbeda, dan aturan berikut berlaku:
+
+* Selama pemindaian aktif, versi tersebut hanya disajikan ketika `content_scan` (java, php: `contentScan`; csharp, go: `ContentScan`)-nya menunjukkan `completed` dengan `pass` atau `warn`. Versi tersebut kemudian biasanya disajikan tanpa ada yang memilihnya.
+* Versi tersebut mungkin tidak pernah disajikan, misalnya ketika pemindaian gagal atau unggahan membatalkan penantian. Jangan melakukan polling untuk menunggu kedua penunjuk cocok.
+* `content_scan` (java, php: `contentScan`; csharp, go: `ContentScan`) plugin tidak menjelaskan versi tersebut, dan menyimpannya mungkin tidak mengubah `updated_at` (java, php: `updatedAt`; csharp, go: `UpdatedAt`) plugin. Baca versi itu sendiri, yang biasanya merupakan versi terbaru (lihat [Mendapatkan versi](https://platform.claude.com/docs/id/manage-claude/plugins-api#get-a-version)).
 
 Aturan di bagian ini menjelaskan plugin milik organisasi. Versi yang disajikan dari plugin milik anggota dikendalikan oleh pemiliknya di claude.ai.
 
@@ -379,7 +387,9 @@ Ketika pemindaian menahan plugin, versi sebelumnya tidak disajikan sebagai ganti
 
 Versi yang Anda unggah melalui API ini tidak pernah menunggu pemindaian kontennya. Pemindaian berjalan di latar belakang, dan Anda membaca versi tersebut untuk melihat hasilnya. Ketika unggahan tersebut menjadi versi yang disajikan, anggota kehilangan plugin hingga `content_scan`-nya menunjukkan `completed` dengan `pass` atau `warn`. Agar anggota tetap menggunakan versi saat ini selama versi baru dipindai, sematkan plugin terlebih dahulu. Sematan tidak dapat dibatalkan (lihat [Sematan](https://platform.claude.com/docs/id/manage-claude/plugins-api#pins)).
 
-Selama versi yang disimpan di claude.ai menunggu pemindaiannya, versi yang disajikan tidak berubah. Ketika unggahan API Anda menjadi versi yang disajikan, penantian apa pun berakhir: versi yang menunggu hanya disajikan jika seseorang memilihnya. Objek plugin hanya menampilkan pemindaian versi yang disajikan. Untuk melihat pemindaian versi yang menunggu, baca versi tersebut (lihat [Mencantumkan versi plugin](https://platform.claude.com/docs/id/manage-claude/plugins-api#list-a-plugins-versions)).
+Ketika unggahan Anda menjadi versi yang disajikan, unggahan tersebut juga membatalkan penantian apa pun (lihat [Versi dan versi yang disajikan](https://platform.claude.com/docs/id/manage-claude/plugins-api#versions-and-the-served-version)). Versi yang sebelumnya menunggu kemudian hanya disajikan jika seseorang memilihnya.
+
+Objek plugin hanya menampilkan pemindaian versi yang disajikan. Untuk melihat pemindaian versi yang menunggu, baca versi tersebut (lihat [Mendapatkan versi](https://platform.claude.com/docs/id/manage-claude/plugins-api#get-a-version)).
 
 #### Pemindaian gagal yang diizinkan di claude.ai
 
@@ -495,12 +505,11 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
        -H "content-type: application/json" \
        -H "x-api-key: $ANTHROPIC_API_KEY" \
        -H "anthropic-version: 2026-10-21" \
-       -H "anthropic-beta: ce-plugins-2026-09-01" \
        -d '{"installation_preference": "required"}'
      ```
 
      ```bash CLI
-     ant beta:organization:plugins:installation-settings update \
+     ant organization:plugins:installation-settings update \
        --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
        --target organization \
        --installation-preference required
@@ -509,7 +518,7 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
      ```python Python
      client = anthropic.Anthropic()
 
-     setting = client.beta.organization.plugins.installation_settings.update(
+     setting = client.organization.plugins.installation_settings.update(
          "organization",
          plugin_id="plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
          installation_preference="required",
@@ -522,29 +531,26 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
      ```typescript TypeScript
      const client = new Anthropic();
 
-     const setting = await client.beta.organization.plugins.installationSettings.update(
-       "organization",
-       {
-         plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-         installation_preference: "required"
-       }
-     );
+     const setting = await client.organization.plugins.installationSettings.update("organization", {
+       plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
+       installation_preference: "required"
+     });
 
      console.log(`plugin_id: ${setting.plugin_id}`);
      console.log(`installation_preference: ${setting.installation_preference}`);
      ```
 
      ```csharp C#
-     using Anthropic.Models.Beta.Organization.Plugins;
+     using Anthropic.Models.Organization.Plugins;
 
      AnthropicClient client = new();
 
-     var setting = await client.Beta.Organization.Plugins.InstallationSettings.Update(
+     var setting = await client.Organization.Plugins.InstallationSettings.Update(
          "organization",
          new()
          {
              PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-             InstallationPreference = BetaPluginInstallationPreference.Required,
+             InstallationPreference = PluginInstallationPreference.Required,
          }
      );
 
@@ -555,12 +561,12 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
      ```go Go
      client := anthropic.NewClient()
 
-     setting, err := client.Beta.Organization.Plugins.InstallationSettings.Update(
+     setting, err := client.Organization.Plugins.InstallationSettings.Update(
      	context.Background(),
      	"organization",
-     	anthropic.BetaOrganizationPluginInstallationSettingUpdateParams{
+     	anthropic.OrganizationPluginInstallationSettingUpdateParams{
      		PluginID:               "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-     		InstallationPreference: anthropic.BetaPluginInstallationPreferenceRequired,
+     		InstallationPreference: anthropic.PluginInstallationPreferenceRequired,
      	},
      )
      if err != nil {
@@ -572,17 +578,17 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
      ```
 
      ```java Java
-     import com.anthropic.models.beta.organization.plugins.BetaPluginInstallationPreference;
-     import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingUpdateParams;
+     import com.anthropic.models.organization.plugins.PluginInstallationPreference;
+     import com.anthropic.models.organization.plugins.installationsettings.InstallationSettingUpdateParams;
 
      void main() {
          AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
          var params = InstallationSettingUpdateParams.builder()
              .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
-             .installationPreference(BetaPluginInstallationPreference.REQUIRED)
+             .installationPreference(PluginInstallationPreference.REQUIRED)
              .build();
-         var setting = client.beta().organization().plugins().installationSettings()
+         var setting = client.organization().plugins().installationSettings()
              .update("organization", params);
 
          IO.println("plugin_id: " + setting.pluginId());
@@ -591,12 +597,12 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
      ```
 
      ```php PHP
-     use Anthropic\Beta\Organization\Plugins\PluginInstallationPreference;
+     use Anthropic\Organization\Plugins\PluginInstallationPreference;
      // ...
 
      $client = new Client();
 
-     $setting = $client->beta->organization->plugins->installationSettings->update(
+     $setting = $client->organization->plugins->installationSettings->update(
          target: 'organization',
          pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
          installationPreference: PluginInstallationPreference::REQUIRED,
@@ -610,7 +616,7 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
      client = Anthropic::Client.new
 
      plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-     setting = client.beta.organization.plugins.installation_settings.update(
+     setting = client.organization.plugins.installation_settings.update(
        "organization",
        plugin_id: plugin_id,
        installation_preference: :required
@@ -621,8 +627,8 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
      ```
 
      ```rust Rust
-     use anthropic::types::beta::organization::plugins::{
-         BetaPluginInstallationPreference, installation_settings::InstallationSettingUpdateParams,
+     use anthropic::types::organization::plugins::{
+         PluginInstallationPreference, installation_settings::InstallationSettingUpdateParams,
      };
 
      let client = anthropic::Client::from_env()?;
@@ -630,10 +636,9 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
      let params = InstallationSettingUpdateParams::builder()
          .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
          .target("organization")
-         .installation_preference(BetaPluginInstallationPreference::Required)
+         .installation_preference(PluginInstallationPreference::Required)
          .build();
      let setting = client
-         .beta()
          .organization()
          .plugins()
          .installation_settings()
@@ -652,7 +657,7 @@ Menyajikan suatu versi tidak membuat plugin tersedia bagi anggota. Plugin yang d
 
 ### Jaga inventaris keamanan tetap sinkron
 
-Jalankan langkah-langkah berikut sebagai job malam hari:
+Untuk menemukan dan mengunduh plugin yang memerlukan tinjauan keamanan, jalankan langkah-langkah berikut sebagai job malam hari:
 
 <Steps>
   <Step title="Cantumkan setiap plugin">
@@ -762,18 +767,17 @@ Untuk menemukan plugin yang baru sejak terakhir kali Anda mencantumkannya, bandi
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins?owner_type=organization&limit=20" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins list --owner-type organization --limit 20
+  ant organization:plugins list --owner-type organization --limit 20
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  plugins = client.beta.organization.plugins.list(owner_type="organization", limit=20)
+  plugins = client.organization.plugins.list(owner_type="organization", limit=20)
 
   # Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
   for plugin in plugins:
@@ -783,7 +787,7 @@ Untuk menemukan plugin yang baru sejak terakhir kali Anda mencantumkannya, bandi
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const plugins = await client.beta.organization.plugins.list({
+  const plugins = await client.organization.plugins.list({
     owner_type: "organization",
     limit: 20
   });
@@ -794,12 +798,12 @@ Untuk menemukan plugin yang baru sejak terakhir kali Anda mencantumkannya, bandi
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.Plugins;
+  using Anthropic.Models.Organization.Plugins;
 
   AnthropicClient client = new();
 
-  var page = await client.Beta.Organization.Plugins.List(
-      new() { OwnerType = BetaPluginOwnerType.Organization, Limit = 20 }
+  var page = await client.Organization.Plugins.List(
+      new() { OwnerType = PluginOwnerType.Organization, Limit = 20 }
   );
 
   await foreach (var plugin in page.Paginate())
@@ -811,8 +815,8 @@ Untuk menemukan plugin yang baru sejak terakhir kali Anda mencantumkannya, bandi
   ```go Go
   client := anthropic.NewClient()
 
-  plugins := client.Beta.Organization.Plugins.ListAutoPaging(context.Background(), anthropic.BetaOrganizationPluginListParams{
-  	OwnerType: anthropic.BetaPluginOwnerTypeOrganization,
+  plugins := client.Organization.Plugins.ListAutoPaging(context.Background(), anthropic.OrganizationPluginListParams{
+  	OwnerType: anthropic.PluginOwnerTypeOrganization,
   	Limit:     anthropic.Int(20),
   })
 
@@ -826,17 +830,17 @@ Untuk menemukan plugin yang baru sejak terakhir kali Anda mencantumkannya, bandi
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.BetaPluginOwnerType;
-  import com.anthropic.models.beta.organization.plugins.PluginListParams;
+  import com.anthropic.models.organization.plugins.PluginOwnerType;
+  import com.anthropic.models.organization.plugins.PluginListParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginListParams.builder()
-          .ownerType(BetaPluginOwnerType.ORGANIZATION)
+          .ownerType(PluginOwnerType.ORGANIZATION)
           .limit(20)
           .build();
-      var plugins = client.beta().organization().plugins().list(params);
+      var plugins = client.organization().plugins().list(params);
 
       for (var plugin : plugins.autoPager()) {
           IO.println(plugin.id() + ": " + plugin.name());
@@ -845,12 +849,12 @@ Untuk menemukan plugin yang baru sejak terakhir kali Anda mencantumkannya, bandi
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\PluginOwnerType;
+  use Anthropic\Organization\Plugins\PluginOwnerType;
   // ...
 
   $client = new Client();
 
-  $plugins = $client->beta->organization->plugins->list(
+  $plugins = $client->organization->plugins->list(
       limit: 20,
       ownerType: PluginOwnerType::ORGANIZATION,
   );
@@ -864,7 +868,7 @@ Untuk menemukan plugin yang baru sejak terakhir kali Anda mencantumkannya, bandi
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  page = client.beta.organization.plugins.list(owner_type: :organization, limit: 20)
+  page = client.organization.plugins.list(owner_type: :organization, limit: 20)
 
   page.auto_paging_each do |plugin|
     puts "#{plugin.id}: #{plugin.name}"
@@ -872,19 +876,14 @@ Untuk menemukan plugin yang baru sejak terakhir kali Anda mencantumkannya, bandi
   ```
 
   ```rust Rust
-  use anthropic::types::beta::organization::plugins::{BetaPluginOwnerType, PluginListParams};
+  use anthropic::types::organization::plugins::{PluginListParams, PluginOwnerType};
 
   let client = anthropic::Client::from_env()?;
 
   let params = PluginListParams::new()
-      .owner_type(BetaPluginOwnerType::Organization)
+      .owner_type(PluginOwnerType::Organization)
       .limit(20);
-  let mut plugins = client
-      .beta()
-      .organization()
-      .plugins()
-      .list(params)
-      .auto_pager();
+  let mut plugins = client.organization().plugins().list(params).auto_pager();
 
   // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
   while let Some(plugin) = plugins.try_next().await? {
@@ -914,13 +913,12 @@ Mengunggah arsip:
   curl -X POST "https://api.anthropic.com/v1/organizations/plugins" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -F "files[]=@dist/sales-toolkit.zip" \
     -F "release_notes=First release"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins create \
+  ant organization:plugins create \
     --file dist/sales-toolkit.zip \
     --release-notes "First release"
   ```
@@ -929,7 +927,7 @@ Mengunggah arsip:
   client = anthropic.Anthropic()
 
   with open("dist/sales-toolkit.zip", "rb") as archive:
-      plugin = client.beta.organization.plugins.create(
+      plugin = client.organization.plugins.create(
           files=[archive],
           release_notes="First release",
       )
@@ -943,7 +941,7 @@ Mengunggah arsip:
 
   const client = new Anthropic();
 
-  const plugin = await client.beta.organization.plugins.create({
+  const plugin = await client.organization.plugins.create({
     files: [fs.createReadStream("dist/sales-toolkit.zip")],
     release_notes: "First release"
   });
@@ -955,7 +953,7 @@ Mengunggah arsip:
   ```csharp C#
   AnthropicClient client = new();
 
-  var plugin = await client.Beta.Organization.Plugins.Create(
+  var plugin = await client.Organization.Plugins.Create(
       new()
       {
           Files = [File.OpenRead("dist/sales-toolkit.zip")],
@@ -976,7 +974,7 @@ Mengunggah arsip:
   }
   defer archive.Close()
 
-  plugin, err := client.Beta.Organization.Plugins.New(context.Background(), anthropic.BetaOrganizationPluginNewParams{
+  plugin, err := client.Organization.Plugins.New(context.Background(), anthropic.OrganizationPluginNewParams{
   	Files:        []io.Reader{archive},
   	ReleaseNotes: anthropic.String("First release"),
   })
@@ -990,23 +988,23 @@ Mengunggah arsip:
 
   ```java Java
   import com.anthropic.core.MultipartField;
-  import com.anthropic.models.beta.organization.plugins.PluginCreateParams;
+  import com.anthropic.models.organization.plugins.PluginCreateParams;
 
   void main() throws Exception {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-      // Bangun bagian `files[]` secara manual agar arsip dikirim beserta nama filenya,
+      // Susun bagian `files[]` secara manual agar arsip dikirim beserta nama filenya,
       // yang diwajibkan oleh proses unggah.
-      var archive = MultipartField.<List<InputStream>>builder()
-          .value(List.of(Files.newInputStream(Path.of("dist/sales-toolkit.zip"))))
+      var archive = MultipartField.<InputStream>builder()
+          .value(Files.newInputStream(Path.of("dist/sales-toolkit.zip")))
           .filename("sales-toolkit.zip")
           .contentType("application/octet-stream")
           .build();
       var params = PluginCreateParams.builder()
-          .files(archive)
+          .addFile(archive)
           .releaseNotes("First release")
           .build();
-      var plugin = client.beta().organization().plugins().create(params);
+      var plugin = client.organization().plugins().create(params);
 
       IO.println("id: " + plugin.id());
       IO.println("served_version_id: " + plugin.servedVersionId());
@@ -1018,9 +1016,12 @@ Mengunggah arsip:
 
   $client = new Client();
 
-  $plugin = $client->beta->organization->plugins->create(
+  $archive = fopen('dist/sales-toolkit.zip', 'r')
+      ?: throw new \RuntimeException('Could not open dist/sales-toolkit.zip');
+
+  $plugin = $client->organization->plugins->create(
       files: [
-          FileParam::fromResource(fopen('dist/sales-toolkit.zip', 'r')),
+          FileParam::fromResource($archive),
       ],
       releaseNotes: 'First release',
   );
@@ -1032,7 +1033,7 @@ Mengunggah arsip:
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  plugin = client.beta.organization.plugins.create(
+  plugin = client.organization.plugins.create(
     files: [Pathname("dist/sales-toolkit.zip")],
     release_notes: "First release"
   )
@@ -1042,16 +1043,13 @@ Mengunggah arsip:
   ```
 
   ```rust Rust
+  use anthropic::{Upload, types::organization::plugins::PluginCreateParams};
+
   let client = anthropic::Client::from_env()?;
 
   let archive = Upload::from_path("dist/sales-toolkit.zip").await?;
   let params = PluginCreateParams::new([archive]).release_notes("First release");
-  let plugin = client
-      .beta()
-      .organization()
-      .plugins()
-      .create(params)
-      .await?;
+  let plugin = client.organization().plugins().create(params).await?;
 
   println!("id: {}", plugin.id);
   println!("served_version_id: {}", plugin.served_version_id);
@@ -1096,7 +1094,6 @@ Untuk mengunggah file satu per satu, lampirkan setiap file dengan path-nya di da
   curl -X POST "https://api.anthropic.com/v1/organizations/plugins" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -F "files[]=@.claude-plugin/plugin.json;filename=.claude-plugin/plugin.json" \
     -F "files[]=@skills/account-research/SKILL.md;filename=skills/account-research/SKILL.md" \
     -F "marketplace_id=marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
@@ -1105,7 +1102,7 @@ Untuk mengunggah file satu per satu, lampirkan setiap file dengan path-nya di da
   ```bash CLI
   # CLI mengirim setiap file hanya dengan nama dasarnya,
   # jadi unggah plugin sebagai satu arsip saja.
-  ant beta:organization:plugins create \
+  ant organization:plugins create \
     --file dist/sales-toolkit.zip \
     --marketplace-id marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r
   ```
@@ -1114,12 +1111,12 @@ Untuk mengunggah file satu per satu, lampirkan setiap file dengan path-nya di da
   client = anthropic.Anthropic()
 
   # Tuple (filename, file) mempertahankan path setiap file di dalam plugin;
-  # objek file biasa hanya akan dikirim dengan nama dasarnya saja.
+  # objek file biasa hanya akan dikirim dengan nama dasarnya.
   with (
       open(".claude-plugin/plugin.json", "rb") as manifest,
       open("skills/account-research/SKILL.md", "rb") as skill_md,
   ):
-      plugin = client.beta.organization.plugins.create(
+      plugin = client.organization.plugins.create(
           files=[
               (".claude-plugin/plugin.json", manifest),
               ("skills/account-research/SKILL.md", skill_md),
@@ -1132,14 +1129,16 @@ Untuk mengunggah file satu per satu, lampirkan setiap file dengan path-nya di da
   ```
 
   ```typescript TypeScript
+  import { toFile } from "@anthropic-ai/sdk";
   import fs from "node:fs";
 
   const client = new Anthropic();
 
-  // SDK TypeScript mengirim setiap file dengan nama dasarnya,
-  // jadi unggah plugin sebagai satu arsip.
-  const plugin = await client.beta.organization.plugins.create({
-    files: [fs.createReadStream("dist/sales-toolkit.zip")],
+  // Nama yang diteruskan ke toFile mempertahankan path setiap file di dalam plugin;
+  // stream biasa hanya akan dikirim dengan nama dasarnya.
+  const paths = [".claude-plugin/plugin.json", "skills/account-research/SKILL.md"];
+  const plugin = await client.organization.plugins.create({
+    files: await Promise.all(paths.map((path) => toFile(fs.createReadStream(path), path))),
     marketplace_id: "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
   });
 
@@ -1154,7 +1153,7 @@ Untuk mengunggah file satu per satu, lampirkan setiap file dengan path-nya di da
 
   // FileName mempertahankan path setiap file di dalam plugin; tanpanya, FileStream
   // hanya dikirim dengan nama dasarnya.
-  var plugin = await client.Beta.Organization.Plugins.Create(
+  var plugin = await client.Organization.Plugins.Create(
       new()
       {
           Files =
@@ -1193,9 +1192,9 @@ Untuk mengunggah file satu per satu, lampirkan setiap file dengan path-nya di da
   }
   defer skillMd.Close()
 
-  // anthropic.File mempertahankan path tiap file di dalam plugin sebagai nama file bagian;
+  // anthropic.File mempertahankan path setiap file di dalam plugin sebagai nama file bagian;
   // *os.File biasa akan dikirim dengan nama dasarnya sehingga manifest tidak akan ditemukan.
-  plugin, err := client.Beta.Organization.Plugins.New(context.Background(), anthropic.BetaOrganizationPluginNewParams{
+  plugin, err := client.Organization.Plugins.New(context.Background(), anthropic.OrganizationPluginNewParams{
   	Files: []io.Reader{
   		anthropic.File(manifest, ".claude-plugin/plugin.json", "application/json"),
   		anthropic.File(skillMd, "skills/account-research/SKILL.md", "text/markdown"),
@@ -1212,24 +1211,26 @@ Untuk mengunggah file satu per satu, lampirkan setiap file dengan path-nya di da
 
   ```java Java
   import com.anthropic.core.MultipartField;
-  import com.anthropic.models.beta.organization.plugins.PluginCreateParams;
+  import com.anthropic.models.organization.plugins.PluginCreateParams;
 
   void main() throws Exception {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-      // Setter `files` pada PluginCreateParams hanya menerima satu nama file untuk seluruh
-      // daftar, jadi unggah plugin sebagai satu arsip saja: satu bagian yang dibuat manual
-      // yang membawa nama file arsip, sebagaimana diwajibkan oleh proses unggah.
-      var archive = MultipartField.<List<InputStream>>builder()
-          .value(List.of(Files.newInputStream(Path.of("dist/sales-toolkit.zip"))))
-          .filename("sales-toolkit.zip")
-          .contentType("application/octet-stream")
+      // Nama file setiap bagian mempertahankan path file di dalam plugin.
+      var manifest = MultipartField.<InputStream>builder()
+          .value(Files.newInputStream(Path.of(".claude-plugin/plugin.json")))
+          .filename(".claude-plugin/plugin.json")
+          .build();
+      var skillMd = MultipartField.<InputStream>builder()
+          .value(Files.newInputStream(Path.of("skills/account-research/SKILL.md")))
+          .filename("skills/account-research/SKILL.md")
           .build();
       var params = PluginCreateParams.builder()
-          .files(archive)
+          .addFile(manifest)
+          .addFile(skillMd)
           .marketplaceId("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r")
           .build();
-      var plugin = client.beta().organization().plugins().create(params);
+      var plugin = client.organization().plugins().create(params);
 
       IO.println("id: " + plugin.id());
       IO.println("served_version_id: " + plugin.servedVersionId());
@@ -1241,14 +1242,19 @@ Untuk mengunggah file satu per satu, lampirkan setiap file dengan path-nya di da
 
   $client = new Client();
 
-  $plugin = $client->beta->organization->plugins->create(
+  $manifest = fopen('.claude-plugin/plugin.json', 'r')
+      ?: throw new \RuntimeException('Could not open .claude-plugin/plugin.json');
+  $skillMd = fopen('skills/account-research/SKILL.md', 'r')
+      ?: throw new \RuntimeException('Could not open skills/account-research/SKILL.md');
+
+  $plugin = $client->organization->plugins->create(
       files: [
           FileParam::fromResource(
-              fopen('.claude-plugin/plugin.json', 'r'),
+              $manifest,
               filename: '.claude-plugin/plugin.json',
           ),
           FileParam::fromResource(
-              fopen('skills/account-research/SKILL.md', 'r'),
+              $skillMd,
               filename: 'skills/account-research/SKILL.md',
           ),
       ],
@@ -1262,9 +1268,9 @@ Untuk mengunggah file satu per satu, lampirkan setiap file dengan path-nya di da
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  # FilePart dengan filename: mempertahankan path tiap file di dalam plugin;
-  # Pathname biasa hanya akan dikirim dengan nama dasarnya saja.
-  plugin = client.beta.organization.plugins.create(
+  # FilePart dengan filename: mempertahankan path setiap file di dalam plugin;
+  # Pathname biasa hanya akan dikirim dengan nama dasarnya.
+  plugin = client.organization.plugins.create(
     files: [
       Anthropic::FilePart.new(
         Pathname(".claude-plugin/plugin.json"),
@@ -1283,7 +1289,7 @@ Untuk mengunggah file satu per satu, lampirkan setiap file dengan path-nya di da
   ```
 
   ```rust Rust
-  use anthropic::{Upload, types::beta::organization::plugins::PluginCreateParams};
+  use anthropic::{Upload, types::organization::plugins::PluginCreateParams};
 
   let client = anthropic::Client::from_env()?;
 
@@ -1298,12 +1304,7 @@ Untuk mengunggah file satu per satu, lampirkan setiap file dengan path-nya di da
   }
   let params =
       PluginCreateParams::new(files).marketplace_id("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r");
-  let plugin = client
-      .beta()
-      .organization()
-      .plugins()
-      .create(params)
-      .await?;
+  let plugin = client.organization().plugins().create(params).await?;
 
   println!("id: {}", plugin.id);
   println!("served_version_id: {}", plugin.served_version_id);
@@ -1330,19 +1331,17 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins retrieve \
-    --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL
+  ant organization:plugins retrieve --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  plugin = client.beta.organization.plugins.retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
+  plugin = client.organization.plugins.retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
 
   print(f"id: {plugin.id}")
   print(f"name: {plugin.name}")
@@ -1351,9 +1350,7 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const plugin = await client.beta.organization.plugins.retrieve(
-    "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  );
+  const plugin = await client.organization.plugins.retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL");
 
   console.log(`id: ${plugin.id}`);
   console.log(`name: ${plugin.name}`);
@@ -1362,7 +1359,7 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   ```csharp C#
   AnthropicClient client = new();
 
-  var plugin = await client.Beta.Organization.Plugins.Retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL");
+  var plugin = await client.Organization.Plugins.Retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL");
 
   Console.WriteLine($"id: {plugin.ID}");
   Console.WriteLine($"name: {plugin.Name}");
@@ -1371,10 +1368,10 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   ```go Go
   client := anthropic.NewClient()
 
-  plugin, err := client.Beta.Organization.Plugins.Get(
+  plugin, err := client.Organization.Plugins.Get(
   	context.Background(),
   	"plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  	anthropic.BetaOrganizationPluginGetParams{},
+  	anthropic.OrganizationPluginGetParams{},
   )
   if err != nil {
   	log.Fatal(err)
@@ -1387,7 +1384,7 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   ```java Java
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  var plugin = client.beta().organization().plugins()
+  var plugin = client.organization().plugins()
       .retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL");
 
   IO.println("id: " + plugin.id());
@@ -1397,7 +1394,7 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   ```php PHP
   $client = new Client();
 
-  $plugin = $client->beta->organization->plugins->retrieve(
+  $plugin = $client->organization->plugins->retrieve(
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
   );
 
@@ -1409,7 +1406,7 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  plugin = client.beta.organization.plugins.retrieve(plugin_id)
+  plugin = client.organization.plugins.retrieve(plugin_id)
 
   puts "id: #{plugin.id}"
   puts "name: #{plugin.name}"
@@ -1419,7 +1416,6 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   let client = anthropic::Client::from_env()?;
 
   let plugin = client
-      .beta()
       .organization()
       .plugins()
       .retrieve("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
@@ -1448,12 +1444,11 @@ Jika plugin sudah tersemat dan tidak ada versi yang menunggu, memberikan versi y
     -H "content-type: application/json" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -d '{"served_version_id": "pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p"}'
   ```
 
   ```bash CLI
-  ant beta:organization:plugins update \
+  ant organization:plugins update \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --served-version-id pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p
   ```
@@ -1461,7 +1456,7 @@ Jika plugin sudah tersemat dan tidak ada versi yang menunggu, memberikan versi y
   ```python Python
   client = anthropic.Anthropic()
 
-  plugin = client.beta.organization.plugins.update(
+  plugin = client.organization.plugins.update(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
       served_version_id="pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p",
   )
@@ -1473,10 +1468,9 @@ Jika plugin sudah tersemat dan tidak ada versi yang menunggu, memberikan versi y
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const plugin = await client.beta.organization.plugins.update(
-    "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-    { served_version_id: "pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p" }
-  );
+  const plugin = await client.organization.plugins.update("plugin_01Hq3vX8kZcN2mB7pR4tY9wL", {
+    served_version_id: "pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p"
+  });
 
   console.log(`id: ${plugin.id}`);
   console.log(`served_version_id: ${plugin.served_version_id}`);
@@ -1485,7 +1479,7 @@ Jika plugin sudah tersemat dan tidak ada versi yang menunggu, memberikan versi y
   ```csharp C#
   AnthropicClient client = new();
 
-  var plugin = await client.Beta.Organization.Plugins.Update(
+  var plugin = await client.Organization.Plugins.Update(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
       new() { ServedVersionID = "pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p" }
   );
@@ -1497,10 +1491,10 @@ Jika plugin sudah tersemat dan tidak ada versi yang menunggu, memberikan versi y
   ```go Go
   client := anthropic.NewClient()
 
-  plugin, err := client.Beta.Organization.Plugins.Update(
+  plugin, err := client.Organization.Plugins.Update(
   	context.Background(),
   	"plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  	anthropic.BetaOrganizationPluginUpdateParams{
+  	anthropic.OrganizationPluginUpdateParams{
   		ServedVersionID: "pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p",
   	},
   )
@@ -1513,7 +1507,7 @@ Jika plugin sudah tersemat dan tidak ada versi yang menunggu, memberikan versi y
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.PluginUpdateParams;
+  import com.anthropic.models.organization.plugins.PluginUpdateParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -1521,7 +1515,7 @@ Jika plugin sudah tersemat dan tidak ada versi yang menunggu, memberikan versi y
       var params = PluginUpdateParams.builder()
           .servedVersionId("pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p")
           .build();
-      var plugin = client.beta().organization().plugins()
+      var plugin = client.organization().plugins()
           .update("plugin_01Hq3vX8kZcN2mB7pR4tY9wL", params);
 
       IO.println("id: " + plugin.id());
@@ -1532,7 +1526,7 @@ Jika plugin sudah tersemat dan tidak ada versi yang menunggu, memberikan versi y
   ```php PHP
   $client = new Client();
 
-  $plugin = $client->beta->organization->plugins->update(
+  $plugin = $client->organization->plugins->update(
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
       servedVersionID: 'pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p',
   );
@@ -1545,7 +1539,7 @@ Jika plugin sudah tersemat dan tidak ada versi yang menunggu, memberikan versi y
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  plugin = client.beta.organization.plugins.update(
+  plugin = client.organization.plugins.update(
     plugin_id,
     served_version_id: "pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p"
   )
@@ -1555,18 +1549,15 @@ Jika plugin sudah tersemat dan tidak ada versi yang menunggu, memberikan versi y
   ```
 
   ```rust Rust
+  use anthropic::types::organization::plugins::PluginUpdateParams;
+
   let client = anthropic::Client::from_env()?;
 
   let params = PluginUpdateParams::builder()
       .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
       .served_version_id("pluginver_01Jd5sK2nQ8wE4rT6yU1iO3p")
       .build();
-  let plugin = client
-      .beta()
-      .organization()
-      .plugins()
-      .update(params)
-      .await?;
+  let plugin = client.organization().plugins().update(params).await?;
 
   println!("id: {}", plugin.id);
   println!("served_version_id: {}", plugin.served_version_id);
@@ -1640,103 +1631,102 @@ Inventaris mencakup apa yang dibuat anggota di claude.ai, dan penghapusan akan m
   ```bash cURL
   curl -X DELETE "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins delete --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL
+  ant organization:plugins delete --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  deleted_plugin = client.beta.organization.plugins.delete(
-      "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  )
+  deleted_plugin = client.organization.plugins.delete("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
 
-  print(f"id: {deleted_plugin.id}")
+  print(f"plugin_id: {deleted_plugin.plugin_id}")
   ```
 
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const deletedPlugin = await client.beta.organization.plugins.delete(
+  const deletedPlugin = await client.organization.plugins.delete(
     "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   );
 
-  console.log(`id: ${deletedPlugin.id}`);
+  console.log(`plugin_id: ${deletedPlugin.plugin_id}`);
   ```
 
   ```csharp C#
   AnthropicClient client = new();
 
-  var deletedPlugin = await client.Beta.Organization.Plugins.Delete(
+  var deletedPlugin = await client.Organization.Plugins.Delete(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   );
 
-  Console.WriteLine($"id: {deletedPlugin.ID}");
+  Console.WriteLine($"plugin_id: {deletedPlugin.PluginID}");
   ```
 
   ```go Go
   client := anthropic.NewClient()
 
-  deletedPlugin, err := client.Beta.Organization.Plugins.Delete(
+  deletedPlugin, err := client.Organization.Plugins.Delete(
   	context.Background(),
   	"plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  	anthropic.BetaOrganizationPluginDeleteParams{},
   )
   if err != nil {
   	log.Fatal(err)
   }
 
-  fmt.Printf("id: %s\n", deletedPlugin.ID)
+  fmt.Printf("plugin_id: %s\n", deletedPlugin.PluginID)
   ```
 
   ```java Java
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  var deletedPlugin = client.beta().organization().plugins()
+  var deletedPlugin = client.organization().plugins()
       .delete("plugin_01Hq3vX8kZcN2mB7pR4tY9wL");
 
-  IO.println("id: " + deletedPlugin.id());
+  IO.println("plugin_id: " + deletedPlugin.pluginId());
   ```
 
   ```php PHP
   $client = new Client();
 
-  $deletedPlugin = $client->beta->organization->plugins->delete(
+  $deletedPlugin = $client->organization->plugins->delete(
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
   );
 
-  echo "id: {$deletedPlugin->id}\n";
+  echo "plugin_id: {$deletedPlugin->pluginID}\n";
   ```
 
   ```ruby Ruby
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  deleted_plugin = client.beta.organization.plugins.delete(plugin_id)
+  deleted_plugin = client.organization.plugins.delete(plugin_id)
 
-  puts "id: #{deleted_plugin.id}"
+  puts "plugin_id: #{deleted_plugin.plugin_id}"
   ```
 
   ```rust Rust
   let client = anthropic::Client::from_env()?;
 
   let deleted_plugin = client
-      .beta()
       .organization()
       .plugins()
       .delete("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
       .await?;
 
-  println!("id: {}", deleted_plugin.plugin_id);
+  println!("plugin_id: {}", deleted_plugin.plugin_id);
   ```
 </CodeGroup>
 
 ```json
-{ "type": "plugin_deleted", "id": "plugin_01Hq3vX8kZcN2mB7pR4tY9wL" }
+{
+  "type": "plugin_deleted",
+  "plugin_id": "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
+  "id": "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
+}
 ```
 
 ## Versi plugin
@@ -1753,12 +1743,11 @@ Versi plugin adalah snapshot yang tidak dapat diubah dari file-file plugin dari 
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/versions?limit=50" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:versions list \
+  ant organization:plugins:versions list \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --limit 50
   ```
@@ -1766,7 +1755,7 @@ Versi plugin adalah snapshot yang tidak dapat diubah dari file-file plugin dari 
   ```python Python
   client = anthropic.Anthropic()
 
-  versions = client.beta.organization.plugins.versions.list(
+  versions = client.organization.plugins.versions.list(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL", limit=50
   )
 
@@ -1778,7 +1767,7 @@ Versi plugin adalah snapshot yang tidak dapat diubah dari file-file plugin dari 
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const versions = await client.beta.organization.plugins.versions.list(
+  const versions = await client.organization.plugins.versions.list(
     "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
     { limit: 50 }
   );
@@ -1791,7 +1780,7 @@ Versi plugin adalah snapshot yang tidak dapat diubah dari file-file plugin dari 
   ```csharp C#
   AnthropicClient client = new();
 
-  var page = await client.Beta.Organization.Plugins.Versions.List(
+  var page = await client.Organization.Plugins.Versions.List(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
       new() { Limit = 50 }
   );
@@ -1805,10 +1794,10 @@ Versi plugin adalah snapshot yang tidak dapat diubah dari file-file plugin dari 
   ```go Go
   client := anthropic.NewClient()
 
-  versions := client.Beta.Organization.Plugins.Versions.ListAutoPaging(
+  versions := client.Organization.Plugins.Versions.ListAutoPaging(
   	context.Background(),
   	"plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  	anthropic.BetaOrganizationPluginVersionListParams{
+  	anthropic.OrganizationPluginVersionListParams{
   		Limit: anthropic.Int(50),
   	},
   )
@@ -1823,7 +1812,7 @@ Versi plugin adalah snapshot yang tidak dapat diubah dari file-file plugin dari 
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.versions.VersionListParams;
+  import com.anthropic.models.organization.plugins.versions.VersionListParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -1831,7 +1820,7 @@ Versi plugin adalah snapshot yang tidak dapat diubah dari file-file plugin dari 
       var params = VersionListParams.builder()
           .limit(50)
           .build();
-      var versions = client.beta().organization().plugins().versions()
+      var versions = client.organization().plugins().versions()
           .list("plugin_01Hq3vX8kZcN2mB7pR4tY9wL", params);
 
       for (var version : versions.autoPager()) {
@@ -1843,7 +1832,7 @@ Versi plugin adalah snapshot yang tidak dapat diubah dari file-file plugin dari 
   ```php PHP
   $client = new Client();
 
-  $versions = $client->beta->organization->plugins->versions->list(
+  $versions = $client->organization->plugins->versions->list(
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
       limit: 50,
   );
@@ -1858,7 +1847,7 @@ Versi plugin adalah snapshot yang tidak dapat diubah dari file-file plugin dari 
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  page = client.beta.organization.plugins.versions.list(plugin_id, limit: 50)
+  page = client.organization.plugins.versions.list(plugin_id, limit: 50)
 
   page.auto_paging_each do |version|
     puts "#{version.id}: #{version.manifest_version}"
@@ -1866,11 +1855,12 @@ Versi plugin adalah snapshot yang tidak dapat diubah dari file-file plugin dari 
   ```
 
   ```rust Rust
+  use anthropic::types::organization::plugins::versions::VersionListParams;
+
   let client = anthropic::Client::from_env()?;
 
   let params = VersionListParams::new("plugin_01Hq3vX8kZcN2mB7pR4tY9wL").limit(50);
   let mut versions = client
-      .beta()
       .organization()
       .plugins()
       .versions()
@@ -1904,13 +1894,12 @@ Unggah arsip sebagai versi baru:
   curl -X POST "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/versions" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -F "files[]=@dist/sales-toolkit.zip" \
     -F "release_notes=Adds the call-prep command."
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:versions create \
+  ant organization:plugins:versions create \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --file dist/sales-toolkit.zip \
     --release-notes "Adds the call-prep command."
@@ -1920,7 +1909,7 @@ Unggah arsip sebagai versi baru:
   client = anthropic.Anthropic()
 
   with open("dist/sales-toolkit.zip", "rb") as archive:
-      version = client.beta.organization.plugins.versions.create(
+      version = client.organization.plugins.versions.create(
           "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
           files=[archive],
           release_notes="Adds the call-prep command.",
@@ -1935,7 +1924,7 @@ Unggah arsip sebagai versi baru:
 
   const client = new Anthropic();
 
-  const version = await client.beta.organization.plugins.versions.create(
+  const version = await client.organization.plugins.versions.create(
     "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
     {
       files: [fs.createReadStream("dist/sales-toolkit.zip")],
@@ -1950,7 +1939,7 @@ Unggah arsip sebagai versi baru:
   ```csharp C#
   AnthropicClient client = new();
 
-  var version = await client.Beta.Organization.Plugins.Versions.Create(
+  var version = await client.Organization.Plugins.Versions.Create(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
       new()
       {
@@ -1972,10 +1961,10 @@ Unggah arsip sebagai versi baru:
   }
   defer archive.Close()
 
-  version, err := client.Beta.Organization.Plugins.Versions.New(
+  version, err := client.Organization.Plugins.Versions.New(
   	context.Background(),
   	"plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  	anthropic.BetaOrganizationPluginVersionNewParams{
+  	anthropic.OrganizationPluginVersionNewParams{
   		Files:        []io.Reader{archive},
   		ReleaseNotes: anthropic.String("Adds the call-prep command."),
   	},
@@ -1990,23 +1979,23 @@ Unggah arsip sebagai versi baru:
 
   ```java Java
   import com.anthropic.core.MultipartField;
-  import com.anthropic.models.beta.organization.plugins.versions.VersionCreateParams;
+  import com.anthropic.models.organization.plugins.versions.VersionCreateParams;
 
   void main() throws Exception {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       // Susun bagian `files[]` secara manual agar arsip dikirim beserta nama filenya,
       // yang diwajibkan oleh proses unggah.
-      var archive = MultipartField.<List<InputStream>>builder()
-          .value(List.of(Files.newInputStream(Path.of("dist/sales-toolkit.zip"))))
+      var archive = MultipartField.<InputStream>builder()
+          .value(Files.newInputStream(Path.of("dist/sales-toolkit.zip")))
           .filename("sales-toolkit.zip")
           .contentType("application/octet-stream")
           .build();
       var params = VersionCreateParams.builder()
-          .files(archive)
+          .addFile(archive)
           .releaseNotes("Adds the call-prep command.")
           .build();
-      var version = client.beta().organization().plugins().versions()
+      var version = client.organization().plugins().versions()
           .create("plugin_01Hq3vX8kZcN2mB7pR4tY9wL", params);
 
       IO.println("id: " + version.id());
@@ -2019,10 +2008,13 @@ Unggah arsip sebagai versi baru:
 
   $client = new Client();
 
-  $version = $client->beta->organization->plugins->versions->create(
+  $archive = fopen('dist/sales-toolkit.zip', 'r')
+      ?: throw new \RuntimeException('Could not open dist/sales-toolkit.zip');
+
+  $version = $client->organization->plugins->versions->create(
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
       files: [
-          FileParam::fromResource(fopen('dist/sales-toolkit.zip', 'r')),
+          FileParam::fromResource($archive),
       ],
       releaseNotes: 'Adds the call-prep command.',
   );
@@ -2035,7 +2027,7 @@ Unggah arsip sebagai versi baru:
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  version = client.beta.organization.plugins.versions.create(
+  version = client.organization.plugins.versions.create(
     plugin_id,
     files: [Pathname("dist/sales-toolkit.zip")],
     release_notes: "Adds the call-prep command."
@@ -2046,6 +2038,8 @@ Unggah arsip sebagai versi baru:
   ```
 
   ```rust Rust
+  use anthropic::{Upload, types::organization::plugins::versions::VersionCreateParams};
+
   let client = anthropic::Client::from_env()?;
 
   let archive = Upload::from_path("dist/sales-toolkit.zip").await?;
@@ -2055,7 +2049,6 @@ Unggah arsip sebagai versi baru:
       .release_notes("Adds the call-prep command.")
       .build();
   let version = client
-      .beta()
       .organization()
       .plugins()
       .versions()
@@ -2116,12 +2109,11 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/versions/latest" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:versions retrieve \
+  ant organization:plugins:versions retrieve \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --version latest
   ```
@@ -2129,7 +2121,7 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   ```python Python
   client = anthropic.Anthropic()
 
-  version = client.beta.organization.plugins.versions.retrieve(
+  version = client.organization.plugins.versions.retrieve(
       "latest",
       plugin_id="plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
   )
@@ -2141,7 +2133,7 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const version = await client.beta.organization.plugins.versions.retrieve("latest", {
+  const version = await client.organization.plugins.versions.retrieve("latest", {
     plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   });
 
@@ -2152,7 +2144,7 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   ```csharp C#
   AnthropicClient client = new();
 
-  var version = await client.Beta.Organization.Plugins.Versions.Retrieve(
+  var version = await client.Organization.Plugins.Versions.Retrieve(
       "latest",
       new() { PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL" }
   );
@@ -2164,10 +2156,10 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   ```go Go
   client := anthropic.NewClient()
 
-  version, err := client.Beta.Organization.Plugins.Versions.Get(
+  version, err := client.Organization.Plugins.Versions.Get(
   	context.Background(),
   	"latest",
-  	anthropic.BetaOrganizationPluginVersionGetParams{
+  	anthropic.OrganizationPluginVersionGetParams{
   		PluginID: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
   	},
   )
@@ -2180,7 +2172,7 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.versions.VersionRetrieveParams;
+  import com.anthropic.models.organization.plugins.versions.VersionRetrieveParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -2188,7 +2180,7 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
       var params = VersionRetrieveParams.builder()
           .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
           .build();
-      var version = client.beta().organization().plugins().versions()
+      var version = client.organization().plugins().versions()
           .retrieve("latest", params);
 
       IO.println("id: " + version.id());
@@ -2199,7 +2191,7 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   ```php PHP
   $client = new Client();
 
-  $version = $client->beta->organization->plugins->versions->retrieve(
+  $version = $client->organization->plugins->versions->retrieve(
       version: 'latest',
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
   );
@@ -2212,13 +2204,15 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  version = client.beta.organization.plugins.versions.retrieve("latest", plugin_id: plugin_id)
+  version = client.organization.plugins.versions.retrieve("latest", plugin_id: plugin_id)
 
   puts "id: #{version.id}"
   puts "manifest_version: #{version.manifest_version}"
   ```
 
   ```rust Rust
+  use anthropic::types::organization::plugins::versions::VersionRetrieveParams;
+
   let client = anthropic::Client::from_env()?;
 
   let params = VersionRetrieveParams::builder()
@@ -2226,7 +2220,6 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
       .version("latest")
       .build();
   let version = client
-      .beta()
       .organization()
       .plugins()
       .versions()
@@ -2249,12 +2242,11 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/versions/pluginver_01Km7tL4pR9xF5sU2zV3jP6q/content" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -o plugin_01Hq3vX8kZcN2mB7pR4tY9wL_pluginver_01Km7tL4pR9xF5sU2zV3jP6q.zip
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:versions download \
+  ant organization:plugins:versions download \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --version pluginver_01Km7tL4pR9xF5sU2zV3jP6q \
     --output plugin_01Hq3vX8kZcN2mB7pR4tY9wL_pluginver_01Km7tL4pR9xF5sU2zV3jP6q.zip
@@ -2266,7 +2258,7 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   version_id = "pluginver_01Km7tL4pR9xF5sU2zV3jP6q"
 
-  with client.beta.organization.plugins.versions.with_streaming_response.download(
+  with client.organization.plugins.versions.with_streaming_response.download(
       version_id,
       plugin_id=plugin_id,
   ) as response:
@@ -2281,7 +2273,7 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   const pluginId = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL";
   const versionId = "pluginver_01Km7tL4pR9xF5sU2zV3jP6q";
 
-  const response = await client.beta.organization.plugins.versions.download(versionId, {
+  const response = await client.organization.plugins.versions.download(versionId, {
     plugin_id: pluginId
   });
   if (!response.body) {
@@ -2294,7 +2286,7 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   ```csharp C#
   AnthropicClient client = new();
 
-  using var response = await client.Beta.Organization.Plugins.Versions.Download(
+  using var response = await client.Organization.Plugins.Versions.Download(
       "pluginver_01Km7tL4pR9xF5sU2zV3jP6q",
       new() { PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL" }
   );
@@ -2309,10 +2301,10 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   ```go Go
   client := anthropic.NewClient()
 
-  response, err := client.Beta.Organization.Plugins.Versions.Download(
+  response, err := client.Organization.Plugins.Versions.Download(
   	context.Background(),
   	"pluginver_01Km7tL4pR9xF5sU2zV3jP6q",
-  	anthropic.BetaOrganizationPluginVersionDownloadParams{
+  	anthropic.OrganizationPluginVersionDownloadParams{
   		PluginID: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
   	},
   )
@@ -2334,7 +2326,7 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
 
   ```java Java
   import com.anthropic.core.http.HttpResponse;
-  import com.anthropic.models.beta.organization.plugins.versions.VersionDownloadParams;
+  import com.anthropic.models.organization.plugins.versions.VersionDownloadParams;
 
   void main() throws Exception {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -2342,7 +2334,7 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
       var params = VersionDownloadParams.builder()
           .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
           .build();
-      try (HttpResponse response = client.beta().organization().plugins().versions()
+      try (HttpResponse response = client.organization().plugins().versions()
               .download("pluginver_01Km7tL4pR9xF5sU2zV3jP6q", params)) {
           Files.copy(
               response.body(),
@@ -2356,14 +2348,15 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
   $client = new Client();
 
   // download() akan mengembalikan seluruh arsip sebagai satu string, jadi ambil
-  // respons mentahnya dan salin body-nya ke disk secara bertahap (per chunk).
-  $response = $client->beta->organization->plugins->versions->raw->download(
+  // respons mentahnya dan salin body-nya ke disk secara bertahap per chunk.
+  $response = $client->organization->plugins->versions->raw->download(
       version: 'pluginver_01Km7tL4pR9xF5sU2zV3jP6q',
       params: ['pluginID' => 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL'],
   );
 
   $archive = $response->getBody();
-  $file = fopen('plugin_01Hq3vX8kZcN2mB7pR4tY9wL_pluginver_01Km7tL4pR9xF5sU2zV3jP6q.zip', 'wb');
+  $file = fopen('plugin_01Hq3vX8kZcN2mB7pR4tY9wL_pluginver_01Km7tL4pR9xF5sU2zV3jP6q.zip', 'wb')
+      ?: throw new \RuntimeException('Could not open the output file');
   while (!$archive->eof()) {
       fwrite($file, $archive->read(1024 * 1024));
   }
@@ -2375,13 +2368,15 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   version_id = "pluginver_01Km7tL4pR9xF5sU2zV3jP6q"
-  archive = client.beta.organization.plugins.versions.download(version_id, plugin_id: plugin_id)
+  archive = client.organization.plugins.versions.download(version_id, plugin_id: plugin_id)
 
   # SDK mengembalikan arsip yang sudah dibaca ke dalam memori, sebagai StringIO.
   File.binwrite("#{plugin_id}_#{version_id}.zip", archive.string)
   ```
 
   ```rust Rust
+  use anthropic::types::organization::plugins::versions::VersionDownloadParams;
+
   let client = anthropic::Client::from_env()?;
 
   let plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL";
@@ -2391,7 +2386,6 @@ Selain `400` untuk unggahan yang melanggar [persyaratan unggahan](https://platfo
       .version(version_id)
       .build();
   let archive = client
-      .beta()
       .organization()
       .plugins()
       .versions()
@@ -2425,19 +2419,18 @@ Endpoint ini berlaku untuk plugin milik organisasi. Endpoint ini mengembalikan `
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/installation_settings" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:installation-settings list \
+  ant organization:plugins:installation-settings list \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  settings = client.beta.organization.plugins.installation_settings.list(
+  settings = client.organization.plugins.installation_settings.list(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   )
 
@@ -2449,7 +2442,7 @@ Endpoint ini berlaku untuk plugin milik organisasi. Endpoint ini mengembalikan `
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const settings = await client.beta.organization.plugins.installationSettings.list(
+  const settings = await client.organization.plugins.installationSettings.list(
     "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   );
 
@@ -2461,7 +2454,7 @@ Endpoint ini berlaku untuk plugin milik organisasi. Endpoint ini mengembalikan `
   ```csharp C#
   AnthropicClient client = new();
 
-  var page = await client.Beta.Organization.Plugins.InstallationSettings.List(
+  var page = await client.Organization.Plugins.InstallationSettings.List(
       "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   );
 
@@ -2474,10 +2467,10 @@ Endpoint ini berlaku untuk plugin milik organisasi. Endpoint ini mengembalikan `
   ```go Go
   client := anthropic.NewClient()
 
-  settings := client.Beta.Organization.Plugins.InstallationSettings.ListAutoPaging(
+  settings := client.Organization.Plugins.InstallationSettings.ListAutoPaging(
   	context.Background(),
   	"plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  	anthropic.BetaOrganizationPluginInstallationSettingListParams{},
+  	anthropic.OrganizationPluginInstallationSettingListParams{},
   )
 
   for settings.Next() {
@@ -2492,7 +2485,7 @@ Endpoint ini berlaku untuk plugin milik organisasi. Endpoint ini mengembalikan `
   ```java Java
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  var settings = client.beta().organization().plugins().installationSettings()
+  var settings = client.organization().plugins().installationSettings()
       .list("plugin_01Hq3vX8kZcN2mB7pR4tY9wL");
 
   for (var setting : settings.autoPager()) {
@@ -2503,7 +2496,7 @@ Endpoint ini berlaku untuk plugin milik organisasi. Endpoint ini mengembalikan `
   ```php PHP
   $client = new Client();
 
-  $settings = $client->beta->organization->plugins->installationSettings->list(
+  $settings = $client->organization->plugins->installationSettings->list(
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
   );
 
@@ -2517,7 +2510,7 @@ Endpoint ini berlaku untuk plugin milik organisasi. Endpoint ini mengembalikan `
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
-  page = client.beta.organization.plugins.installation_settings.list(plugin_id)
+  page = client.organization.plugins.installation_settings.list(plugin_id)
 
   page.auto_paging_each do |setting|
     puts "#{setting.plugin_id}: #{setting.installation_preference}"
@@ -2528,14 +2521,13 @@ Endpoint ini berlaku untuk plugin milik organisasi. Endpoint ini mengembalikan `
   let client = anthropic::Client::from_env()?;
 
   let mut settings = client
-      .beta()
       .organization()
       .plugins()
       .installation_settings()
       .list("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
       .auto_pager();
 
-  // Secara otomatis mengambil lebih banyak halaman sesuai kebutuhan.
+  // Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
   while let Some(setting) = settings.try_next().await? {
       println!("{}: {}", setting.plugin_id, setting.installation_preference);
   }
@@ -2554,12 +2546,11 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
     -H "content-type: application/json" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -d '{"installation_preference": "available"}'
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:installation-settings update \
+  ant organization:plugins:installation-settings update \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --target rbac_group_01F3xQqQzXyWvUtSrQpOnMlK \
     --installation-preference available
@@ -2568,7 +2559,7 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```python Python
   client = anthropic.Anthropic()
 
-  setting = client.beta.organization.plugins.installation_settings.update(
+  setting = client.organization.plugins.installation_settings.update(
       "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
       plugin_id="plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
       installation_preference="available",
@@ -2581,7 +2572,7 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const setting = await client.beta.organization.plugins.installationSettings.update(
+  const setting = await client.organization.plugins.installationSettings.update(
     "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
     {
       plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
@@ -2594,16 +2585,16 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.Plugins;
+  using Anthropic.Models.Organization.Plugins;
 
   AnthropicClient client = new();
 
-  var setting = await client.Beta.Organization.Plugins.InstallationSettings.Update(
+  var setting = await client.Organization.Plugins.InstallationSettings.Update(
       "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
       new()
       {
           PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-          InstallationPreference = BetaPluginInstallationPreference.Available,
+          InstallationPreference = PluginInstallationPreference.Available,
       }
   );
 
@@ -2614,12 +2605,12 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```go Go
   client := anthropic.NewClient()
 
-  setting, err := client.Beta.Organization.Plugins.InstallationSettings.Update(
+  setting, err := client.Organization.Plugins.InstallationSettings.Update(
   	context.Background(),
   	"rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
-  	anthropic.BetaOrganizationPluginInstallationSettingUpdateParams{
+  	anthropic.OrganizationPluginInstallationSettingUpdateParams{
   		PluginID:               "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
-  		InstallationPreference: anthropic.BetaPluginInstallationPreferenceAvailable,
+  		InstallationPreference: anthropic.PluginInstallationPreferenceAvailable,
   	},
   )
   if err != nil {
@@ -2631,17 +2622,17 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.BetaPluginInstallationPreference;
-  import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingUpdateParams;
+  import com.anthropic.models.organization.plugins.PluginInstallationPreference;
+  import com.anthropic.models.organization.plugins.installationsettings.InstallationSettingUpdateParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = InstallationSettingUpdateParams.builder()
           .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
-          .installationPreference(BetaPluginInstallationPreference.AVAILABLE)
+          .installationPreference(PluginInstallationPreference.AVAILABLE)
           .build();
-      var setting = client.beta().organization().plugins().installationSettings()
+      var setting = client.organization().plugins().installationSettings()
           .update("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK", params);
 
       IO.println("plugin_id: " + setting.pluginId());
@@ -2650,12 +2641,12 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\PluginInstallationPreference;
+  use Anthropic\Organization\Plugins\PluginInstallationPreference;
   // ...
 
   $client = new Client();
 
-  $setting = $client->beta->organization->plugins->installationSettings->update(
+  $setting = $client->organization->plugins->installationSettings->update(
       target: 'rbac_group_01F3xQqQzXyWvUtSrQpOnMlK',
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
       installationPreference: PluginInstallationPreference::AVAILABLE,
@@ -2670,7 +2661,7 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   group_id = "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK"
-  setting = client.beta.organization.plugins.installation_settings.update(
+  setting = client.organization.plugins.installation_settings.update(
     group_id,
     plugin_id: plugin_id,
     installation_preference: :available
@@ -2681,8 +2672,8 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```
 
   ```rust Rust
-  use anthropic::types::beta::organization::plugins::{
-      BetaPluginInstallationPreference, installation_settings::InstallationSettingUpdateParams,
+  use anthropic::types::organization::plugins::{
+      PluginInstallationPreference, installation_settings::InstallationSettingUpdateParams,
   };
 
   let client = anthropic::Client::from_env()?;
@@ -2690,10 +2681,9 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   let params = InstallationSettingUpdateParams::builder()
       .plugin_id("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
       .target("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK")
-      .installation_preference(BetaPluginInstallationPreference::Available)
+      .installation_preference(PluginInstallationPreference::Available)
       .build();
   let setting = client
-      .beta()
       .organization()
       .plugins()
       .installation_settings()
@@ -2727,12 +2717,11 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```bash cURL
   curl -X DELETE "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/installation_settings/rbac_group_01F3xQqQzXyWvUtSrQpOnMlK" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:installation-settings remove \
+  ant organization:plugins:installation-settings remove \
     --plugin-id plugin_01Hq3vX8kZcN2mB7pR4tY9wL \
     --target rbac_group_01F3xQqQzXyWvUtSrQpOnMlK
   ```
@@ -2740,7 +2729,7 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```python Python
   client = anthropic.Anthropic()
 
-  removed_setting = client.beta.organization.plugins.installation_settings.remove(
+  removed_setting = client.organization.plugins.installation_settings.remove(
       "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
       plugin_id="plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
   )
@@ -2751,7 +2740,7 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const removedSetting = await client.beta.organization.plugins.installationSettings.remove(
+  const removedSetting = await client.organization.plugins.installationSettings.remove(
     "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
     { plugin_id: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL" }
   );
@@ -2762,7 +2751,7 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```csharp C#
   AnthropicClient client = new();
 
-  var removedSetting = await client.Beta.Organization.Plugins.InstallationSettings.Remove(
+  var removedSetting = await client.Organization.Plugins.InstallationSettings.Remove(
       "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
       new() { PluginID = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL" }
   );
@@ -2773,10 +2762,10 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```go Go
   client := anthropic.NewClient()
 
-  removedSetting, err := client.Beta.Organization.Plugins.InstallationSettings.Remove(
+  removedSetting, err := client.Organization.Plugins.InstallationSettings.Remove(
   	context.Background(),
   	"rbac_group_01F3xQqQzXyWvUtSrQpOnMlK",
-  	anthropic.BetaOrganizationPluginInstallationSettingRemoveParams{
+  	anthropic.OrganizationPluginInstallationSettingRemoveParams{
   		PluginID: "plugin_01Hq3vX8kZcN2mB7pR4tY9wL",
   	},
   )
@@ -2788,7 +2777,7 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.plugins.installationsettings.InstallationSettingRemoveParams;
+  import com.anthropic.models.organization.plugins.installationsettings.InstallationSettingRemoveParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -2796,7 +2785,7 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
       var params = InstallationSettingRemoveParams.builder()
           .pluginId("plugin_01Hq3vX8kZcN2mB7pR4tY9wL")
           .build();
-      var removedSetting = client.beta().organization().plugins().installationSettings()
+      var removedSetting = client.organization().plugins().installationSettings()
           .remove("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK", params);
 
       IO.println("plugin_id: " + removedSetting.pluginId());
@@ -2806,7 +2795,7 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```php PHP
   $client = new Client();
 
-  $removedSetting = $client->beta->organization->plugins->installationSettings->remove(
+  $removedSetting = $client->organization->plugins->installationSettings->remove(
       target: 'rbac_group_01F3xQqQzXyWvUtSrQpOnMlK',
       pluginID: 'plugin_01Hq3vX8kZcN2mB7pR4tY9wL',
   );
@@ -2819,7 +2808,7 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
 
   plugin_id = "plugin_01Hq3vX8kZcN2mB7pR4tY9wL"
   group_id = "rbac_group_01F3xQqQzXyWvUtSrQpOnMlK"
-  removed_setting = client.beta.organization.plugins.installation_settings.remove(
+  removed_setting = client.organization.plugins.installation_settings.remove(
     group_id,
     plugin_id: plugin_id
   )
@@ -2828,6 +2817,8 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
   ```
 
   ```rust Rust
+  use anthropic::types::organization::plugins::installation_settings::InstallationSettingRemoveParams;
+
   let client = anthropic::Client::from_env()?;
 
   let params = InstallationSettingRemoveParams::builder()
@@ -2835,7 +2826,6 @@ Kirim penulisan pengaturan instalasi untuk suatu plugin satu per satu. Jika bebe
       .target("rbac_group_01F3xQqQzXyWvUtSrQpOnMlK")
       .build();
   let removed_setting = client
-      .beta()
       .organization()
       .plugins()
       .installation_settings()
@@ -2868,19 +2858,17 @@ Halaman kosong merupakan seluruh daftar hanya jika `next_page`-nya bernilai `nul
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Mr2wP7sU3aJ8vX5cY6nS9t/shares" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugins:shares list \
-    --plugin-id plugin_01Mr2wP7sU3aJ8vX5cY6nS9t
+  ant organization:plugins:shares list --plugin-id plugin_01Mr2wP7sU3aJ8vX5cY6nS9t
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  shares = client.beta.organization.plugins.shares.list("plugin_01Mr2wP7sU3aJ8vX5cY6nS9t")
+  shares = client.organization.plugins.shares.list("plugin_01Mr2wP7sU3aJ8vX5cY6nS9t")
 
   # Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
   for share in shares:
@@ -2890,7 +2878,7 @@ Halaman kosong merupakan seluruh daftar hanya jika `next_page`-nya bernilai `nul
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const shares = await client.beta.organization.plugins.shares.list(
+  const shares = await client.organization.plugins.shares.list(
     "plugin_01Mr2wP7sU3aJ8vX5cY6nS9t"
   );
 
@@ -2902,7 +2890,7 @@ Halaman kosong merupakan seluruh daftar hanya jika `next_page`-nya bernilai `nul
   ```csharp C#
   AnthropicClient client = new();
 
-  var page = await client.Beta.Organization.Plugins.Shares.List("plugin_01Mr2wP7sU3aJ8vX5cY6nS9t");
+  var page = await client.Organization.Plugins.Shares.List("plugin_01Mr2wP7sU3aJ8vX5cY6nS9t");
 
   await foreach (var share in page.Paginate())
   {
@@ -2913,10 +2901,10 @@ Halaman kosong merupakan seluruh daftar hanya jika `next_page`-nya bernilai `nul
   ```go Go
   client := anthropic.NewClient()
 
-  shares := client.Beta.Organization.Plugins.Shares.ListAutoPaging(
+  shares := client.Organization.Plugins.Shares.ListAutoPaging(
   	context.Background(),
   	"plugin_01Mr2wP7sU3aJ8vX5cY6nS9t",
-  	anthropic.BetaOrganizationPluginShareListParams{},
+  	anthropic.OrganizationPluginShareListParams{},
   )
 
   for shares.Next() {
@@ -2931,7 +2919,7 @@ Halaman kosong merupakan seluruh daftar hanya jika `next_page`-nya bernilai `nul
   ```java Java
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  var shares = client.beta().organization().plugins().shares()
+  var shares = client.organization().plugins().shares()
       .list("plugin_01Mr2wP7sU3aJ8vX5cY6nS9t");
 
   for (var share : shares.autoPager()) {
@@ -2942,7 +2930,7 @@ Halaman kosong merupakan seluruh daftar hanya jika `next_page`-nya bernilai `nul
   ```php PHP
   $client = new Client();
 
-  $shares = $client->beta->organization->plugins->shares->list(
+  $shares = $client->organization->plugins->shares->list(
       pluginID: 'plugin_01Mr2wP7sU3aJ8vX5cY6nS9t',
   );
 
@@ -2956,7 +2944,7 @@ Halaman kosong merupakan seluruh daftar hanya jika `next_page`-nya bernilai `nul
   client = Anthropic::Client.new
 
   plugin_id = "plugin_01Mr2wP7sU3aJ8vX5cY6nS9t"
-  page = client.beta.organization.plugins.shares.list(plugin_id)
+  page = client.organization.plugins.shares.list(plugin_id)
 
   page.auto_paging_each do |share|
     puts "plugin_id: #{share.plugin_id}"
@@ -2967,7 +2955,6 @@ Halaman kosong merupakan seluruh daftar hanya jika `next_page`-nya bernilai `nul
   let client = anthropic::Client::from_env()?;
 
   let mut shares = client
-      .beta()
       .organization()
       .plugins()
       .shares()
@@ -3034,20 +3021,17 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugin_marketplaces?owner_type=organization" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugin-marketplaces list --owner-type organization
+  ant organization:plugin-marketplaces list --owner-type organization
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  marketplaces = client.beta.organization.plugin_marketplaces.list(
-      owner_type="organization"
-  )
+  marketplaces = client.organization.plugin_marketplaces.list(owner_type="organization")
 
   # Secara otomatis mengambil halaman berikutnya sesuai kebutuhan.
   for marketplace in marketplaces:
@@ -3057,7 +3041,7 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const marketplaces = await client.beta.organization.pluginMarketplaces.list({
+  const marketplaces = await client.organization.pluginMarketplaces.list({
     owner_type: "organization"
   });
 
@@ -3067,12 +3051,12 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.Plugins;
+  using Anthropic.Models.Organization.Plugins;
 
   AnthropicClient client = new();
 
-  var page = await client.Beta.Organization.PluginMarketplaces.List(
-      new() { OwnerType = BetaPluginOwnerType.Organization }
+  var page = await client.Organization.PluginMarketplaces.List(
+      new() { OwnerType = PluginOwnerType.Organization }
   );
 
   await foreach (var marketplace in page.Paginate())
@@ -3084,10 +3068,10 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```go Go
   client := anthropic.NewClient()
 
-  marketplaces := client.Beta.Organization.PluginMarketplaces.ListAutoPaging(
+  marketplaces := client.Organization.PluginMarketplaces.ListAutoPaging(
   	context.Background(),
-  	anthropic.BetaOrganizationPluginMarketplaceListParams{
-  		OwnerType: anthropic.BetaPluginOwnerTypeOrganization,
+  	anthropic.OrganizationPluginMarketplaceListParams{
+  		OwnerType: anthropic.PluginOwnerTypeOrganization,
   	},
   )
 
@@ -3101,16 +3085,16 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.pluginmarketplaces.PluginMarketplaceListParams;
-  import com.anthropic.models.beta.organization.plugins.BetaPluginOwnerType;
+  import com.anthropic.models.organization.pluginmarketplaces.PluginMarketplaceListParams;
+  import com.anthropic.models.organization.plugins.PluginOwnerType;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginMarketplaceListParams.builder()
-          .ownerType(BetaPluginOwnerType.ORGANIZATION)
+          .ownerType(PluginOwnerType.ORGANIZATION)
           .build();
-      var marketplaces = client.beta().organization().pluginMarketplaces().list(params);
+      var marketplaces = client.organization().pluginMarketplaces().list(params);
 
       for (var marketplace : marketplaces.autoPager()) {
           IO.println(marketplace.id() + ": " + marketplace.name());
@@ -3119,12 +3103,12 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\PluginOwnerType;
+  use Anthropic\Organization\Plugins\PluginOwnerType;
   // ...
 
   $client = new Client();
 
-  $marketplaces = $client->beta->organization->pluginMarketplaces->list(
+  $marketplaces = $client->organization->pluginMarketplaces->list(
       ownerType: PluginOwnerType::ORGANIZATION,
   );
 
@@ -3137,7 +3121,7 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  page = client.beta.organization.plugin_marketplaces.list(owner_type: :organization)
+  page = client.organization.plugin_marketplaces.list(owner_type: :organization)
 
   page.auto_paging_each do |marketplace|
     puts "#{marketplace.id}: #{marketplace.name}"
@@ -3145,15 +3129,14 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```
 
   ```rust Rust
-  use anthropic::types::beta::organization::{
-      plugin_marketplaces::PluginMarketplaceListParams, plugins::BetaPluginOwnerType,
+  use anthropic::types::organization::{
+      plugin_marketplaces::PluginMarketplaceListParams, plugins::PluginOwnerType,
   };
 
   let client = anthropic::Client::from_env()?;
 
-  let params = PluginMarketplaceListParams::new().owner_type(BetaPluginOwnerType::Organization);
+  let params = PluginMarketplaceListParams::new().owner_type(PluginOwnerType::Organization);
   let mut marketplaces = client
-      .beta()
       .organization()
       .plugin_marketplaces()
       .list(params)
@@ -3174,19 +3157,18 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```bash cURL
   curl "https://api.anthropic.com/v1/organizations/plugin_marketplaces/marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01"
+    -H "anthropic-version: 2026-10-21"
   ```
 
   ```bash CLI
-  ant beta:organization:plugin-marketplaces retrieve \
+  ant organization:plugin-marketplaces retrieve \
     --marketplace-id marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
-  marketplace = client.beta.organization.plugin_marketplaces.retrieve(
+  marketplace = client.organization.plugin_marketplaces.retrieve(
       "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
   )
 
@@ -3197,7 +3179,7 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const marketplace = await client.beta.organization.pluginMarketplaces.retrieve(
+  const marketplace = await client.organization.pluginMarketplaces.retrieve(
     "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
   );
 
@@ -3208,7 +3190,7 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```csharp C#
   AnthropicClient client = new();
 
-  var marketplace = await client.Beta.Organization.PluginMarketplaces.Retrieve(
+  var marketplace = await client.Organization.PluginMarketplaces.Retrieve(
       "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
   );
 
@@ -3219,10 +3201,10 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```go Go
   client := anthropic.NewClient()
 
-  marketplace, err := client.Beta.Organization.PluginMarketplaces.Get(
+  marketplace, err := client.Organization.PluginMarketplaces.Get(
   	context.Background(),
   	"marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
-  	anthropic.BetaOrganizationPluginMarketplaceGetParams{},
+  	anthropic.OrganizationPluginMarketplaceGetParams{},
   )
   if err != nil {
   	log.Fatal(err)
@@ -3235,7 +3217,7 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```java Java
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-  var marketplace = client.beta().organization().pluginMarketplaces()
+  var marketplace = client.organization().pluginMarketplaces()
       .retrieve("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r");
 
   IO.println("id: " + marketplace.id());
@@ -3245,7 +3227,7 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```php PHP
   $client = new Client();
 
-  $marketplace = $client->beta->organization->pluginMarketplaces->retrieve(
+  $marketplace = $client->organization->pluginMarketplaces->retrieve(
       marketplaceID: 'marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r',
   );
 
@@ -3257,7 +3239,7 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   client = Anthropic::Client.new
 
   marketplace_id = "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
-  marketplace = client.beta.organization.plugin_marketplaces.retrieve(marketplace_id)
+  marketplace = client.organization.plugin_marketplaces.retrieve(marketplace_id)
 
   puts "id: #{marketplace.id}"
   puts "name: #{marketplace.name}"
@@ -3267,7 +3249,6 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   let client = anthropic::Client::from_env()?;
 
   let marketplace = client
-      .beta()
       .organization()
       .plugin_marketplaces()
       .retrieve("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r")
@@ -3288,12 +3269,11 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
     -H "content-type: application/json" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -d '{"default_installation_preference": "available"}'
   ```
 
   ```bash CLI
-  ant beta:organization:plugin-marketplaces update \
+  ant organization:plugin-marketplaces update \
     --marketplace-id marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r \
     --default-installation-preference available
   ```
@@ -3301,7 +3281,7 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```python Python
   client = anthropic.Anthropic()
 
-  marketplace = client.beta.organization.plugin_marketplaces.update(
+  marketplace = client.organization.plugin_marketplaces.update(
       "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
       default_installation_preference="available",
   )
@@ -3313,7 +3293,7 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const marketplace = await client.beta.organization.pluginMarketplaces.update(
+  const marketplace = await client.organization.pluginMarketplaces.update(
     "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
     { default_installation_preference: "available" }
   );
@@ -3323,13 +3303,13 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```
 
   ```csharp C#
-  using Anthropic.Models.Beta.Organization.Plugins;
+  using Anthropic.Models.Organization.Plugins;
 
   AnthropicClient client = new();
 
-  var marketplace = await client.Beta.Organization.PluginMarketplaces.Update(
+  var marketplace = await client.Organization.PluginMarketplaces.Update(
       "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
-      new() { DefaultInstallationPreference = BetaPluginInstallationPreference.Available }
+      new() { DefaultInstallationPreference = PluginInstallationPreference.Available }
   );
 
   Console.WriteLine($"id: {marketplace.ID}");
@@ -3341,11 +3321,11 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```go Go
   client := anthropic.NewClient()
 
-  marketplace, err := client.Beta.Organization.PluginMarketplaces.Update(
+  marketplace, err := client.Organization.PluginMarketplaces.Update(
   	context.Background(),
   	"marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r",
-  	anthropic.BetaOrganizationPluginMarketplaceUpdateParams{
-  		DefaultInstallationPreference: anthropic.BetaPluginInstallationPreferenceAvailable,
+  	anthropic.OrganizationPluginMarketplaceUpdateParams{
+  		DefaultInstallationPreference: anthropic.PluginInstallationPreferenceAvailable,
   	},
   )
   if err != nil {
@@ -3357,16 +3337,16 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.pluginmarketplaces.PluginMarketplaceUpdateParams;
-  import com.anthropic.models.beta.organization.plugins.BetaPluginInstallationPreference;
+  import com.anthropic.models.organization.pluginmarketplaces.PluginMarketplaceUpdateParams;
+  import com.anthropic.models.organization.plugins.PluginInstallationPreference;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = PluginMarketplaceUpdateParams.builder()
-          .defaultInstallationPreference(BetaPluginInstallationPreference.AVAILABLE)
+          .defaultInstallationPreference(PluginInstallationPreference.AVAILABLE)
           .build();
-      var marketplace = client.beta().organization().pluginMarketplaces()
+      var marketplace = client.organization().pluginMarketplaces()
           .update("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r", params);
 
       IO.println("id: " + marketplace.id());
@@ -3376,12 +3356,12 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```
 
   ```php PHP
-  use Anthropic\Beta\Organization\Plugins\PluginInstallationPreference;
+  use Anthropic\Organization\Plugins\PluginInstallationPreference;
   // ...
 
   $client = new Client();
 
-  $marketplace = $client->beta->organization->pluginMarketplaces->update(
+  $marketplace = $client->organization->pluginMarketplaces->update(
       marketplaceID: 'marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r',
       defaultInstallationPreference: PluginInstallationPreference::AVAILABLE,
   );
@@ -3394,7 +3374,7 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   client = Anthropic::Client.new
 
   marketplace_id = "marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r"
-  marketplace = client.beta.organization.plugin_marketplaces.update(
+  marketplace = client.organization.plugin_marketplaces.update(
     marketplace_id,
     default_installation_preference: :available
   )
@@ -3404,20 +3384,18 @@ API ini membaca [marketplace](https://platform.claude.com/docs/id/manage-claude/
   ```
 
   ```rust Rust
-  use anthropic::types::beta::organization::{
-      plugin_marketplaces::PluginMarketplaceUpdateParams,
-      plugins::BetaPluginInstallationPreference,
+  use anthropic::types::organization::{
+      plugin_marketplaces::PluginMarketplaceUpdateParams, plugins::PluginInstallationPreference,
   };
 
   let client = anthropic::Client::from_env()?;
 
-  let preference = BetaPluginInstallationPreference::Available;
+  let preference = PluginInstallationPreference::Available;
   let params = PluginMarketplaceUpdateParams::builder()
       .marketplace_id("marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r")
       .default_installation_preference(preference)
       .build();
   let marketplace = client
-      .beta()
       .organization()
       .plugin_marketplaces()
       .update(params)
@@ -3463,12 +3441,11 @@ Memvalidasi repositori publik pada suatu branch:
     -H "content-type: application/json" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -d '{"repository_url": "https://github.com/example-org/claude-plugins", "ref": "release-candidate"}'
   ```
 
   ```bash CLI
-  ant beta:organization:plugin-marketplaces validate-repository \
+  ant organization:plugin-marketplaces validate-repository \
     --repository-url https://github.com/example-org/claude-plugins \
     --ref release-candidate
   ```
@@ -3476,7 +3453,7 @@ Memvalidasi repositori publik pada suatu branch:
   ```python Python
   client = anthropic.Anthropic()
 
-  report = client.beta.organization.plugin_marketplaces.validate_repository(
+  report = client.organization.plugin_marketplaces.validate_repository(
       repository_url="https://github.com/example-org/claude-plugins",
       ref="release-candidate",
   )
@@ -3488,7 +3465,7 @@ Memvalidasi repositori publik pada suatu branch:
   ```typescript TypeScript
   const client = new Anthropic();
 
-  const report = await client.beta.organization.pluginMarketplaces.validateRepository({
+  const report = await client.organization.pluginMarketplaces.validateRepository({
     repository_url: "https://github.com/example-org/claude-plugins",
     ref: "release-candidate"
   });
@@ -3500,7 +3477,7 @@ Memvalidasi repositori publik pada suatu branch:
   ```csharp C#
   AnthropicClient client = new();
 
-  var report = await client.Beta.Organization.PluginMarketplaces.ValidateRepository(
+  var report = await client.Organization.PluginMarketplaces.ValidateRepository(
       new()
       {
           RepositoryUrl = "https://github.com/example-org/claude-plugins",
@@ -3515,9 +3492,9 @@ Memvalidasi repositori publik pada suatu branch:
   ```go Go
   client := anthropic.NewClient()
 
-  report, err := client.Beta.Organization.PluginMarketplaces.ValidateRepository(
+  report, err := client.Organization.PluginMarketplaces.ValidateRepository(
   	context.Background(),
-  	anthropic.BetaOrganizationPluginMarketplaceValidateRepositoryParams{
+  	anthropic.OrganizationPluginMarketplaceValidateRepositoryParams{
   		RepositoryURL: "https://github.com/example-org/claude-plugins",
   		Ref:           anthropic.String("release-candidate"),
   	},
@@ -3531,7 +3508,7 @@ Memvalidasi repositori publik pada suatu branch:
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.pluginmarketplaces.PluginMarketplaceValidateRepositoryParams;
+  import com.anthropic.models.organization.pluginmarketplaces.PluginMarketplaceValidateRepositoryParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
@@ -3540,7 +3517,7 @@ Memvalidasi repositori publik pada suatu branch:
           .repositoryUrl("https://github.com/example-org/claude-plugins")
           .ref("release-candidate")
           .build();
-      var report = client.beta().organization().pluginMarketplaces().validateRepository(params);
+      var report = client.organization().pluginMarketplaces().validateRepository(params);
 
       IO.println("valid: " + report.valid());
       IO.println("total_plugin_count: " + report.totalPluginCount());
@@ -3550,7 +3527,7 @@ Memvalidasi repositori publik pada suatu branch:
   ```php PHP
   $client = new Client();
 
-  $report = $client->beta->organization->pluginMarketplaces->validateRepository(
+  $report = $client->organization->pluginMarketplaces->validateRepository(
       repositoryURL: 'https://github.com/example-org/claude-plugins',
       ref: 'release-candidate',
   );
@@ -3562,7 +3539,7 @@ Memvalidasi repositori publik pada suatu branch:
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  report = client.beta.organization.plugin_marketplaces.validate_repository(
+  report = client.organization.plugin_marketplaces.validate_repository(
     repository_url: "https://github.com/example-org/claude-plugins",
     ref: "release-candidate"
   )
@@ -3572,12 +3549,13 @@ Memvalidasi repositori publik pada suatu branch:
   ```
 
   ```rust Rust
+  use anthropic::types::organization::plugin_marketplaces::PluginMarketplaceValidateRepositoryParams;
+
   let client = anthropic::Client::from_env()?;
 
   let url = "https://github.com/example-org/claude-plugins";
   let params = PluginMarketplaceValidateRepositoryParams::new(url).git_ref("release-candidate");
   let report = client
-      .beta()
       .organization()
       .plugin_marketplaces()
       .validate_repository(params)
@@ -3635,22 +3613,18 @@ Sebagai alternatif, validasi salinan lokal direktori marketplace sebagai `.zip`;
   curl -X POST "https://api.anthropic.com/v1/organizations/plugin_marketplaces/validate_archive" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
-    -H "anthropic-beta: ce-plugins-2026-09-01" \
     -F "archive=@marketplace.zip"
   ```
 
   ```bash CLI
-  ant beta:organization:plugin-marketplaces validate-archive \
-    --archive marketplace.zip
+  ant organization:plugin-marketplaces validate-archive --archive marketplace.zip
   ```
 
   ```python Python
   client = anthropic.Anthropic()
 
   with open("marketplace.zip", "rb") as archive:
-      report = client.beta.organization.plugin_marketplaces.validate_archive(
-          archive=archive
-      )
+      report = client.organization.plugin_marketplaces.validate_archive(archive=archive)
 
   print(f"valid: {str(report.valid).lower()}")
   print(f"total_plugin_count: {report.total_plugin_count}")
@@ -3661,7 +3635,7 @@ Sebagai alternatif, validasi salinan lokal direktori marketplace sebagai `.zip`;
 
   const client = new Anthropic();
 
-  const report = await client.beta.organization.pluginMarketplaces.validateArchive({
+  const report = await client.organization.pluginMarketplaces.validateArchive({
     archive: fs.createReadStream("marketplace.zip")
   });
 
@@ -3672,7 +3646,7 @@ Sebagai alternatif, validasi salinan lokal direktori marketplace sebagai `.zip`;
   ```csharp C#
   AnthropicClient client = new();
 
-  var report = await client.Beta.Organization.PluginMarketplaces.ValidateArchive(
+  var report = await client.Organization.PluginMarketplaces.ValidateArchive(
       new() { Archive = File.OpenRead("marketplace.zip") }
   );
 
@@ -3689,9 +3663,9 @@ Sebagai alternatif, validasi salinan lokal direktori marketplace sebagai `.zip`;
   }
   defer archive.Close()
 
-  report, err := client.Beta.Organization.PluginMarketplaces.ValidateArchive(
+  report, err := client.Organization.PluginMarketplaces.ValidateArchive(
   	context.Background(),
-  	anthropic.BetaOrganizationPluginMarketplaceValidateArchiveParams{
+  	anthropic.OrganizationPluginMarketplaceValidateArchiveParams{
   		Archive: archive,
   	},
   )
@@ -3704,16 +3678,16 @@ Sebagai alternatif, validasi salinan lokal direktori marketplace sebagai `.zip`;
   ```
 
   ```java Java
-  import com.anthropic.models.beta.organization.pluginmarketplaces.PluginMarketplaceValidateArchiveParams;
+  import com.anthropic.models.organization.pluginmarketplaces.PluginMarketplaceValidateArchiveParams;
 
   void main() {
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
-      // Berikan Path agar bagian `archive` dikirim dengan nama file, yang diwajibkan oleh endpoint ini.
+      // Teruskan Path agar bagian `archive` dikirim dengan nama file, yang diwajibkan oleh endpoint ini.
       var params = PluginMarketplaceValidateArchiveParams.builder()
           .archive(Path.of("marketplace.zip"))
           .build();
-      var report = client.beta().organization().pluginMarketplaces().validateArchive(params);
+      var report = client.organization().pluginMarketplaces().validateArchive(params);
 
       IO.println("valid: " + report.valid());
       IO.println("total_plugin_count: " + report.totalPluginCount());
@@ -3725,8 +3699,11 @@ Sebagai alternatif, validasi salinan lokal direktori marketplace sebagai `.zip`;
 
   $client = new Client();
 
-  $report = $client->beta->organization->pluginMarketplaces->validateArchive(
-      archive: FileParam::fromResource(fopen('marketplace.zip', 'r')),
+  $archive = fopen('marketplace.zip', 'r')
+      ?: throw new \RuntimeException('Could not open marketplace.zip');
+
+  $report = $client->organization->pluginMarketplaces->validateArchive(
+      archive: FileParam::fromResource($archive),
   );
 
   echo 'valid: ' . ($report->valid ? 'true' : 'false') . "\n";
@@ -3736,7 +3713,7 @@ Sebagai alternatif, validasi salinan lokal direktori marketplace sebagai `.zip`;
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  report = client.beta.organization.plugin_marketplaces.validate_archive(
+  report = client.organization.plugin_marketplaces.validate_archive(
     archive: Pathname("marketplace.zip")
   )
 
@@ -3745,12 +3722,15 @@ Sebagai alternatif, validasi salinan lokal direktori marketplace sebagai `.zip`;
   ```
 
   ```rust Rust
+  use anthropic::{
+      Upload, types::organization::plugin_marketplaces::PluginMarketplaceValidateArchiveParams,
+  };
+
   let client = anthropic::Client::from_env()?;
 
   let archive = Upload::from_path("marketplace.zip").await?;
   let params = PluginMarketplaceValidateArchiveParams::new(archive);
   let report = client
-      .beta()
       .organization()
       .plugin_marketplaces()
       .validate_archive(params)

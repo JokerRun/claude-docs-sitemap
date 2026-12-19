@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/events/send
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 435fe20243e9bbf9f4b8f0801d2f2437673f5015ba0bcecb00ef7e06dc53bbcc
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 523e3905355654638ade8506079e6912ebd29baafd7c4e11a7c1cd74453cd3b3
 ---
 
 ---
@@ -139,6 +139,8 @@ Send Events
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: a769a9b39ba5afbd6a4cdd7565c8a12daf56e4902391db92e0b33929628ab0ba
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: cc1e74dde50b06b746527617007129b6b52ddc53d5b9d8588d1ee0a4f262f1d1
 ---
 
 ---
@@ -14,7 +14,7 @@ featureMetadata:
   betaHeader: advisor-tool-2026-03-01
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Output model advisor dikembalikan dalam respons API; tidak ada yang disimpan di sisi server setelah respons.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Output model advisor dikembalikan dalam respons API; tidak ada yang disimpan di sisi server setelah respons.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -44,14 +44,14 @@ featureMetadata:
 * **Messages API**: Tambahkan alat advisor (tipe `advisor_20260301`) ke `tools` permintaan.
 * **Managed Agents**: Atur `advisor` dalam blok `multiagent` agen; tidak ada opsi `max_uses` atau `max_tokens`.
 
-Alat advisor memungkinkan **model executor** yang lebih cepat dan lebih murah untuk berkonsultasi dengan **model advisor** berkecerdasan lebih tinggi di tengah proses generasi guna mendapatkan panduan strategis. Advisor membaca seluruh percakapan dan menghasilkan rencana atau koreksi arah, lalu executor melanjutkan tugasnya.
+Alat advisor memungkinkan **model executor** yang lebih cepat dan lebih murah untuk berkonsultasi dengan **model advisor** berkecerdasan lebih tinggi di tengah proses generasi guna mendapatkan panduan strategis. Advisor membaca percakapan dan menghasilkan rencana atau koreksi arah, lalu executor melanjutkan tugasnya.
 
 Pola ini cocok untuk beban kerja agentik jangka panjang (agen coding, penggunaan komputer, pipeline riset multilangkah) di mana sebagian besar giliran bersifat mekanis tetapi memiliki rencana yang sangat baik sangatlah penting. Anda mendapatkan kualitas yang mendekati advisor saat bekerja sendiri, sementara sebagian besar generasi token terjadi dengan tarif model executor. Untuk hasil terukur, termasuk bagaimana manfaatnya menyusut ketika kemampuan executor sendiri mendekati kemampuan advisor, lihat [Mengoptimalkan biaya dan kecerdasan](https://platform.claude.com/docs/id/about-claude/models/optimizing-for-cost-and-intelligence).
 
 ```mermaid
 sequenceDiagram
   accTitle: How the executor model consults the advisor model
-  accDescr: Your application sends a request with the advisor tool to the executor model, which begins the task. The executor emits a server_tool_use block, and Anthropic runs the advisor model server-side. The advisor reads the full transcript and returns strategic guidance in an advisor_tool_result. The executor continues, informed by the advice, and returns the response to your application.
+  accDescr: Your application sends a request with the advisor tool to the executor model, which begins the task. The executor emits a server_tool_use block, and Anthropic runs the advisor model server-side. The advisor reads the transcript and returns strategic guidance in an advisor_tool_result. The executor continues, informed by the advice, and returns the response to your application.
   participant U as Your application
   participant E as Executor model
   participant A as Advisor model
@@ -59,7 +59,7 @@ sequenceDiagram
   U->>E: Request with advisor tool
   note over E: Executor begins the task
   E->>A: server_tool_use (server-side)
-  note over A: Reads the full transcript,<br/>returns strategic guidance
+  note over A: Reads the transcript,<br/>returns strategic guidance
   A-->>E: advisor_tool_result
   note over E: Executor continues,<br/>informed by the advice
   E-->>U: Response
@@ -81,6 +81,8 @@ Advisor kurang cocok untuk tanya-jawab satu giliran (tidak ada yang perlu direnc
 <Note>
   Alat advisor sedang dalam tahap beta. Sertakan header beta `advisor-tool-2026-03-01` dalam permintaan Anda.
 </Note>
+
+Permintaan berikut memasangkan executor Claude Sonnet dengan advisor Claude Opus:
 
 <CodeGroup>
   ```bash cURL
@@ -332,20 +334,22 @@ Advisor kurang cocok untuk tanya-jawab satu giliran (tidak ada yang perlu direnc
   ```
 </CodeGroup>
 
-`content` respons menyertakan blok `advisor_tool_result` yang membawa panduan advisor. Dengan model Opus terbaru sebagai advisor, seperti dalam mulai cepat ini, field `content` blok tersebut adalah varian `advisor_redacted_result` (terenkripsi; executor membacanya di sisi server, tetapi klien Anda tidak). Untuk melihat teks saran secara langsung dalam respons Anda, gunakan `claude-opus-4-8` sebagai model advisor, yang mengembalikan varian plaintext `advisor_result`. Lihat [Varian hasil](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#result-variants) untuk kedua bentuk secara berdampingan dan model advisor mana yang mengembalikan yang mana, serta [Kompatibilitas model](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#model-compatibility) untuk daftar lengkap pasangan yang valid.
+Saran tiba dalam blok `advisor_tool_result` di `content` (csharp, go: `Content`) respons. Advisor ini mengembalikan [saran terenkripsi](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#result-variants), yang dapat dibaca executor tetapi tidak dapat dibaca aplikasi Anda. Untuk membaca saran sendiri, gunakan `claude-opus-4-8` sebagai advisor. Untuk setiap pasangan model yang valid, lihat [Kompatibilitas model](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#model-compatibility).
 
 ## Cara kerjanya
 
 Saat Anda menambahkan alat advisor ke array `tools` Anda, model executor menentukan kapan harus memanggilnya, seperti alat lainnya. Saat executor memanggil advisor:
 
 1. Executor mengeluarkan blok [`server_tool_use`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools) dengan `name: "advisor"` dan `input` kosong. Executor memberi sinyal waktu, dan server menyediakan konteks.
-2. Anthropic menjalankan proses inferensi terpisah pada model advisor di sisi server. Advisor berjalan di bawah prompt sistem miliknya sendiri yang disediakan Anthropic dan menerima transkrip lengkap executor sebagai konteks yang dikutip dalam inputnya. Transkrip tersebut mencakup prompt sistem Anda, definisi alat, giliran sebelumnya dan hasil alat, serta teks yang telah dihasilkan executor sejauh ini dalam giliran ini.
+2. Anthropic menjalankan model advisor di sisi server dalam proses inferensi terpisah dan memberinya transkrip executor sebagai konteks yang dikutip.
 3. Respons advisor dikembalikan ke executor sebagai blok `advisor_tool_result`.
 4. Executor melanjutkan generasi, dengan berbekal saran tersebut.
 
 Semua ini terjadi di dalam satu permintaan `/v1/messages`, tanpa round trip tambahan di sisi Anda. Pengecualiannya adalah giliran yang dijeda di tengah panggilan, yang Anda lanjutkan dengan permintaan lanjutan (lihat [Melanjutkan giliran yang dijeda](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#resuming-a-paused-turn)).
 
-Advisor sendiri berjalan tanpa alat dan tanpa manajemen konteks. Blok pemikirannya tidak disertakan sebelum hasil dikembalikan. Hanya teks saran yang mencapai executor.
+Transkrip yang dibaca advisor mencakup prompt sistem Anda, definisi alat, giliran sebelumnya dan hasil alat, serta teks executor sejauh ini dalam giliran ini.
+
+Advisor berjalan di bawah prompt sistem miliknya sendiri yang disediakan Anthropic, tanpa alat dan tanpa manajemen konteks. Executor hanya menerima teks saran, bukan pemikiran advisor.
 
 ## Parameter alat
 
@@ -353,7 +357,7 @@ Advisor sendiri berjalan tanpa alat dan tanpa manajemen konteks. Blok pemikirann
 | ----- | ----- | ----- | ----- |
 | `type` | string | *wajib* | Harus `"advisor_20260301"`. |
 | `name` | string | *wajib* | Harus `"advisor"`. |
-| `model` | string | *wajib* | ID model advisor, seperti claude-opus-5-5. Ditagih dengan tarif model ini untuk sub-inferensi. |
+| `model` | string | *wajib* | ID model advisor, seperti `claude-opus-5-5`. Harus membentuk [pasangan yang valid](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#model-compatibility) dengan executor. Panggilan advisor ditagih dengan tarif model ini. |
 | `max_uses` | integer | tidak terbatas | Jumlah maksimum panggilan advisor yang diizinkan dalam satu giliran. Setelah executor mencapai batas ini, panggilan advisor berikutnya mengembalikan `advisor_tool_result_error` dengan `error_code: "max_uses_exceeded"` dan executor melanjutkan tanpa saran lebih lanjut. Lihat [Kontrol biaya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#cost-control) untuk batas tingkat percakapan. |
 | `max_tokens` | integer | batas output model advisor | Membatasi total output advisor (pemikiran ditambah teks) per panggilan. Minimum 1024. Lihat [Membatasi output advisor](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#capping-advisor-output). |
 | `caching` | object \| null | `null` (mati) | Mengaktifkan [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) untuk transkrip advisor sendiri di seluruh panggilan dalam satu percakapan. Lihat [Caching prompt advisor](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#advisor-prompt-caching). |
@@ -368,7 +372,7 @@ Alat advisor juga menerima properti generik yang tersedia pada definisi alat apa
 
 ### Panggilan advisor yang berhasil
 
-Saat advisor dipanggil, blok `server_tool_use` diikuti oleh blok `advisor_tool_result` dalam konten asisten. Contoh berikut menunjukkan varian plaintext `advisor_result` yang dikembalikan oleh advisor Claude Opus 4.8. [Mulai cepat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#quick-start) menggunakan model Opus terbaru, yang justru mengembalikan varian terenkripsi `advisor_redacted_result`; lihat [Varian hasil](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#result-variants) untuk kedua bentuk secara berdampingan.
+Panggilan advisor menambahkan dua blok ke konten asisten: `server_tool_use`, lalu `advisor_tool_result`. Contoh ini menunjukkan [varian hasil](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#result-variants) plaintext, dari advisor Claude Opus 4.8:
 
 ```json
 {
@@ -400,24 +404,20 @@ Saat advisor dipanggil, blok `server_tool_use` diikuti oleh blok `advisor_tool_r
 }
 ```
 
-`server_tool_use.input` selalu kosong. Server menyusun pandangan advisor dari transkrip lengkap secara otomatis. Apa pun yang dimasukkan executor ke dalam `input` tidak akan mencapai advisor.
+Field `server_tool_use.input` selalu kosong, sehingga executor tidak dapat meneruskan apa pun kepada advisor melaluinya. Server menyusun pandangan advisor dari transkrip.
 
 ### Varian hasil
 
-Field `advisor_tool_result.content` adalah discriminated union. Untuk panggilan yang berhasil, variannya bergantung pada model advisor:
+Panggilan yang berhasil mengembalikan saran plaintext atau terenkripsi, bergantung pada model advisor. Field `content.type` pada blok `advisor_tool_result` menyebutkan variannya:
 
-| Varian | Field | Dikembalikan ketika |
+| Varian | Saran | Model advisor |
 | ----- | ----- | ----- |
-| `advisor_result` | `text`, `stop_reason` | Model advisor mengembalikan plaintext (misalnya, Claude Opus 4.8). |
-| `advisor_redacted_result` | `encrypted_content`, `stop_reason` | Model advisor mengembalikan output terenkripsi. |
+| `advisor_result` | Plaintext, dalam `text` | Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5, dan Claude Sonnet 4.6 |
+| `advisor_redacted_result` | Terenkripsi, dalam `encrypted_content` | Semua model advisor lainnya |
 
-<Note>
-  Advisor Claude Fable 5.2, Claude Mythos 5.2, Claude Sonnet 5.5, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Opus 5, Claude Fable 5, Claude Mythos 5, dan Claude Haiku 5.5 mengembalikan `advisor_redacted_result` yang terenkripsi. Setiap model advisor lain dalam [Kompatibilitas model](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#model-compatibility) mengembalikan `advisor_result` plaintext. Untuk membaca teks saran dalam respons Anda sendiri, gunakan advisor yang mengembalikan plaintext, seperti `claude-opus-4-8`, jika [Kompatibilitas model](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#model-compatibility) mencantumkannya untuk executor Anda. Executor Claude Fable 5.2, Claude Mythos 5.2, Claude Sonnet 5.5, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Opus 5, Claude Fable 5, dan Claude Mythos 5 hanya dapat dipasangkan dengan advisor yang mengembalikan bentuk terenkripsi, sehingga pada executor tersebut teks saran tidak dapat dibaca dalam respons.
-</Note>
+Untuk membaca saran sendiri, pilih advisor plaintext yang [diterima executor Anda](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#model-compatibility). Beberapa executor hanya menerima advisor yang mengembalikan saran terenkripsi.
 
-Berikut adalah permintaan yang sama yang dikirim dua kali, identik kecuali `model` advisor dalam definisi alat, yang menunjukkan kedua varian.
-
-Dengan `"model": "claude-opus-4-8"`, sarannya berupa plaintext:
+Dengan `claude-opus-4-8` sebagai advisor, sarannya berupa plaintext:
 
 ```json
 {
@@ -430,7 +430,7 @@ Dengan `"model": "claude-opus-4-8"`, sarannya berupa plaintext:
 }
 ```
 
-Dengan `"model": "claude-opus-5-5"`, sarannya terenkripsi:
+Dengan `claude-opus-5-5` sebagai advisor, sarannya terenkripsi:
 
 ```json
 {
@@ -443,11 +443,11 @@ Dengan `"model": "claude-opus-5-5"`, sarannya terenkripsi:
 }
 ```
 
+Kirimkan kembali varian mana pun tanpa diubah pada permintaan-permintaan berikutnya. Server mendekripsi saran terenkripsi untuk executor.
+
 Kedua varian hasil membawa field `stop_reason` ketika Anda menetapkan [`max_tokens`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#capping-advisor-output) pada definisi alat, dan menghilangkannya jika tidak. Field ini berisi alasan berhenti dari sub-panggilan advisor, biasanya `"end_turn"`, atau `"max_tokens"` ketika batas tercapai. Nilainya sama dengan [`stop_reason`](https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons) tingkat atas pada Messages API.
 
-Dengan `advisor_result`, field `text` berisi saran yang dapat dibaca manusia. Dengan `advisor_redacted_result`, field `encrypted_content` berisi blob buram yang tidak dapat Anda baca. Pada permintaan berikutnya, server mendekripsinya dan merender plaintext ke dalam prompt executor.
-
-Dalam kedua kasus, kirimkan kembali konten apa adanya pada permintaan-permintaan berikutnya. Jika Anda mengganti model advisor di tengah percakapan, lakukan percabangan berdasarkan `content.type` untuk menangani kedua bentuk. Penggantian merupakan suntingan terhadap `tools`, jadi baca [Percakapan multi-giliran](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#multi-turn-conversations) sebelum Anda melakukannya dalam percakapan yang membawa blok pemikiran.
+Jika Anda mengganti model advisor di tengah percakapan, tangani kedua varian. Penggantian merupakan suntingan terhadap `tools`, jadi jika percakapan memiliki blok pemikiran, baca [Percakapan multi-giliran](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#multi-turn-conversations) terlebih dahulu.
 
 ### Hasil error
 
@@ -851,7 +851,11 @@ Respons dapat berakhir dengan `stop_reason: "pause_turn"` sementara panggilan ad
 
 ### Dorongan di tengah percakapan untuk executor yang jarang memanggil
 
-Jika executor Haiku belum memanggil advisor pada giliran asisten pertamanya, tambahkan pengingat singkat sebagai pesan pengguna tambahan sebelum giliran asisten kedua. Dalam evaluasi perilaku internal Anthropic pada executor Claude Haiku 4.5, hal ini meningkatkan tingkat kelulusan tugas sekitar 7 poin persentase. Pada executor Sonnet, dorongan teks biasa tidak memiliki efek terukur dalam pengujian Anthropic. Pertimbangan waktu panggilan berikut sangat relevan untuk Sonnet. Jangan terapkan dorongan pada executor Opus: Pada Opus, dorongan sedikit menurunkan tingkat kelulusan.
+Jika executor Haiku belum memanggil advisor pada giliran asisten pertamanya, tambahkan pengingat singkat. Kirimkan sebagai pesan pengguna tambahan sebelum giliran asisten kedua. Dalam pengujian Anthropic, efek dorongan ini terhadap tingkat kelulusan tugas bergantung pada executor:
+
+* **Claude Haiku 4.5:** Tingkat kelulusan naik sekitar 7 poin persentase.
+* **Sonnet:** Tingkat kelulusan tidak berubah secara terukur. Jika Anda memberi dorongan pada executor Sonnet, ikuti panduan waktu yang dijelaskan nanti di bagian ini.
+* **Opus:** Tingkat kelulusan sedikit turun, jadi jangan beri dorongan pada executor Opus.
 
 Dengan `NUDGE_TURN` default bernilai 2, pengingat biasanya tiba setelah model memahami tugas tetapi sebelum berkomitmen pada suatu pendekatan.
 
@@ -924,7 +928,7 @@ Dengan `NUDGE_TURN` default bernilai 2, pengingat biasanya tiba setelah model me
       results = run_your_tools(response.content)  # list of tool_result blocks
       if results:
           messages.append({"role": "user", "content": results})
-      # Lewati ini jika prompt sistem Anda sudah meminta model untuk jarang memanggil alat.
+      # Lewati ini jika prompt sistem Anda sudah meminta model untuk memanggil alat secara hemat.
       if turn == NUDGE_TURN - 1 and not advisor_called:
           messages.append({"role": "user", "content": NUDGE_TEXT})
   ```
@@ -1416,7 +1420,7 @@ Dengan `NUDGE_TURN` default bernilai 2, pengingat biasanya tiba setelah model me
 
           match response.stop_reason {
               Some(BetaStopReason::ToolUse) => {}
-              // Alat server tertunda; kirim ulang agar API dapat menyelesaikannya
+              // Alat server masih tertunda; kirim ulang agar API dapat menyelesaikannya
               Some(BetaStopReason::PauseTurn) => continue,
               // end_turn, atau penghentian seperti max_tokens yang perlu ditangani
               // (dijelaskan setelah contoh ini)
@@ -1427,7 +1431,7 @@ Dengan `NUDGE_TURN` default bernilai 2, pengingat biasanya tiba setelah model me
           if !results.is_empty() {
               params = params.add_message(BetaMessageParam::user(results));
           }
-          // Lewati ini jika prompt sistem Anda sudah meminta model untuk jarang memanggil alat.
+          // Lewati ini jika prompt sistem Anda sudah menginstruksikan model untuk jarang memanggil alat.
           if turn == NUDGE_TURN - 1 && !advisor_called {
               params = params.add_message(BetaMessageParam::user(NUDGE_TEXT));
           }
@@ -1443,9 +1447,22 @@ Tambahkan dorongan sebagai pesan pengguna tersendiri setelah hasil alat, bukan s
 
 **Pertukaran:** Dorongan meningkatkan tingkat panggilan, yang dapat mendorong tugas yang sangat sederhana ke konsultasi yang tidak perlu. Jika beban kerja Anda mencampur tugas sederhana dan kompleks, pertimbangkan untuk menaikkan `NUDGE_TURN` menjadi 3 agar tugas dua giliran selesai sebelum dorongan dijalankan, atau batasi dorongan berdasarkan sinyal kompleksitas tugas yang sudah Anda hitung. Jika prompt sistem Anda sudah berisi bahasa pengendalian (“reserve the advisor for genuine uncertainty”), lewati dorongan sepenuhnya, karena kedua instruksi tersebut bertentangan.
 
-Dorongan teks biasa sangat menonjol pada executor Claude Haiku 4.5 dan Sonnet: 74 persen (Sonnet) hingga 98 persen (Claude Haiku 4.5) dari percobaan yang didorong dalam pengujian Anthropic langsung memanggil advisor pada giliran 2. Jika itu terjadi sebelum executor Anda membaca masalah atau mengumpulkan konteks, panggilan advisor yang dihasilkan memiliki konteks rendah dan dapat menggantikan panggilan berikutnya yang waktunya lebih tepat. Ukur giliran panggilan pertama dasar executor Anda sebelum menambahkan dorongan. Jika executor sudah memanggil advisor secara andal dan panggilan pertamanya biasanya terjadi pada giliran N, tetapkan `NUDGE_TURN` lebih besar dari N. Dalam pengujian Anthropic, dorongan giliran 2 pada beban kerja di mana panggilan pertama dasar terjadi pada giliran 7 atau lebih berkorelasi dengan penurunan kinerja tugas sebesar 3 hingga 4 poin persentase. Pada beban kerja penjelajahan web di mana tingkat panggilan dasar adalah 86 persen, dorongan yang sama meningkatkan keterlibatan tanpa biaya kinerja tugas.
+**Waktu:** Dorongan dapat memicu panggilan sebelum executor membaca masalah atau mengumpulkan konteks. Panggilan tersebut dapat menggantikan panggilan yang waktunya lebih tepat. Sebelum Anda menambahkan dorongan, ukur kapan executor Anda pertama kali memanggil advisor. Jika executor sudah memanggil secara andal, biasanya mulai pada giliran N, tetapkan `NUDGE_TURN` lebih besar dari N.
 
-Untuk memaksa konsultasi pada permintaan tertentu alih-alih memberi dorongan, tetapkan `tool_choice` ke `{"type": "tool", "name": "advisor"}`, dengan tunduk pada batasan dalam [Memaksa penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use). Memaksa penggunaan alat tidak dapat digabungkan dengan pemikiran diperpanjang manual (`thinking: {type: "enabled"}`): API mengembalikan `400 invalid_request_error` jika Anda mengaktifkan keduanya. Pemikiran adaptif mendukung penggunaan alat yang dipaksa. Executor Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, dan Claude Mythos 5.1 menolak tipe `tool_choice` `tool` dan `any`, jadi gunakan dorongan prompt pada model tersebut.
+Pengujian Anthropic terhadap dorongan pada giliran 2 memberikan hasil berikut:
+
+* Sebagian besar percobaan yang didorong langsung memanggil advisor: 74 persen pada Sonnet dan 98 persen pada Claude Haiku 4.5.
+* Pada beban kerja yang panggilan pertamanya biasanya terjadi pada giliran 7 atau lebih, dorongan berkorelasi dengan penurunan kinerja tugas sebesar 3 hingga 4 poin persentase.
+* Pada beban kerja penjelajahan web dengan tingkat panggilan dasar 86 persen, dorongan meningkatkan penggunaan advisor tanpa menurunkan kinerja tugas.
+
+### Memaksa panggilan advisor
+
+Untuk memaksa panggilan advisor pada suatu permintaan, tetapkan `tool_choice` (java, php: `toolChoice`; csharp, go: `ToolChoice`) ke `{"type": "tool", "name": "advisor"}`. API mengembalikan `400 invalid_request_error` dalam salah satu kasus berikut:
+
+* Executor adalah [model yang menolak penggunaan alat yang dipaksa](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use).
+* Permintaan menggunakan [pemikiran diperpanjang](https://platform.claude.com/docs/id/build-with-claude/extended-thinking) manual (`thinking: {type: "enabled"}`) alih-alih [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking).
+
+Jika Anda tidak dapat memaksa panggilan, gunakan prompt untuk memintanya. Untuk executor Opus, ikuti [Meningkatkan panggilan advisor pada executor Opus](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#increasing-advisor-calls-on-opus-executors). Untuk executor lain, gunakan [dorongan di tengah percakapan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#mid-conversation-nudge-for-under-calling-executors). Prompt tidak menjamin terjadinya panggilan, jadi ukur seberapa sering executor Anda melakukannya.
 
 ## Streaming
 
@@ -1880,7 +1897,7 @@ Gunakan blok ini sebagai pengganti blok waktu dan saran sebelumnya ketika execut
 ```text wrap
 Consult a stronger reviewer who sees your full conversation transcript.
 
-No parameters. When you call advisor(), your entire history -- task, every tool call and result, your reasoning -- is automatically forwarded. The advisor sees exactly what you've done.
+No parameters. When you call advisor(), your entire history (task, every tool call and result) is automatically forwarded. The advisor sees exactly what you've done.
 
 Call advisor BEFORE substantive work -- before writing, before committing to an interpretation, before building on an assumption. If the task requires orientation first (finding files, fetching a source, seeing what's there), do that, then call advisor. Orientation is not substantive work. Writing, editing, and declaring an answer are.
 
@@ -2025,7 +2042,7 @@ Atur `max_tokens` pada definisi alat untuk membatasi total output advisor (pemik
   ```
 </CodeGroup>
 
-Nilai minimumnya adalah 1024. Mengatur `max_tokens` di atas batas output milik model advisor itu sendiri akan menghasilkan error 400. Batas ini berlaku untuk setiap panggilan advisor secara independen dan tidak dibagi antar panggilan dalam permintaan yang sama.
+Nilai minimumnya adalah 1024. Mengatur `max_tokens` di atas batas output milik model advisor itu sendiri akan menghasilkan error 400. Batas ini berlaku untuk setiap panggilan advisor secara independen dan tidak dibagi antarpanggilan dalam permintaan yang sama.
 
 Ini bukan sekadar pemotongan paksa. Server juga meneruskan sisa anggaran token kepada advisor, sehingga advisor menyesuaikan responsnya agar muat.
 
@@ -2059,7 +2076,7 @@ Dibandingkan dengan [pendekatan berbasis prompt](https://platform.claude.com/doc
 
 ### Memasangkan dengan pengaturan effort
 
-Untuk tugas coding, memasangkan executor Sonnet pada [effort](https://platform.claude.com/docs/id/build-with-claude/effort) menengah dengan advisor Opus mencapai kecerdasan yang sebanding dengan Sonnet pada effort default, dengan biaya lebih rendah. Untuk kecerdasan maksimum, pertahankan executor pada effort default.
+[Effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang lebih rendah dapat membuat executor [lebih jarang memanggil advisor](https://platform.claude.com/docs/id/about-claude/models/optimizing-for-cost-and-intelligence#advisor-strategy-escalate-hard-decisions). Bandingkan tingkat effort pada model dan beban kerja Anda sendiri, dengan dan tanpa advisor.
 
 ### Kontrol biaya
 
@@ -2068,7 +2085,9 @@ Untuk tugas coding, memasangkan executor Sonnet pada [effort](https://platform.c
 
 ## Kompatibilitas model
 
-Model executor (field `model` tingkat atas) dan model advisor (field `model` di dalam definisi alat) harus membentuk pasangan yang valid. Advisor harus berupa Claude Sonnet 4.6 atau model yang lebih mampu, dan harus setidaknya sama mampunya dengan executor. Model dengan kemampuan yang setara (misalnya, Claude Opus 4.7 dan Claude Opus 4.8) dapat saling memberi saran.
+Model executor (field `model` tingkat atas) dan model advisor (field `model` di dalam definisi alat) harus membentuk pasangan yang valid. Jika tidak, API mengembalikan `400 invalid_request_error` yang menyebutkan pasangan tersebut.
+
+Secara umum, advisor harus setidaknya sama mampunya dengan executor dan dengan Claude Sonnet 4.6. Cari model executor Anda untuk melihat secara persis advisor mana yang diterimanya:
 
 **[Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview) & [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview)** — *For demanding reasoning and long-horizon agentic work*
 
@@ -2266,8 +2285,6 @@ Model executor (field `model` tingkat atas) dan model advisor (field `model` di 
 * [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview) (claude-sonnet-4-6)
 * [Claude Haiku 5.5](https://platform.claude.com/docs/id/models/haiku-5-5/overview) (claude-haiku-5-5)
 
-Jika Anda meminta pasangan yang tidak valid, API mengembalikan `400 invalid_request_error` yang menyebutkan kombinasi yang tidak didukung.
-
 ### Ketersediaan platform
 
 Alat advisor tersedia dalam versi beta di Claude API, di [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), dan di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed).
@@ -2339,7 +2356,7 @@ Header beta memungkinkan Anda mengakses fitur eksperimental dan kemampuan model 
 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
-| Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Tidak layak |
+| Status | Layak (pembatasan berlaku untuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Tidak layak |
 | Detail | Output model advisor dikembalikan dalam respons API; tidak ada yang disimpan di sisi server setelah respons. | — |
 
 Endpoint yang berlaku:

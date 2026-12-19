@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/accept-workload-authorization-grants
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 192596c910aa5d90357733d289c6803ddb113fbea8835733922a00aa1bcc94d6
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 34d7c1b5533a5450373a41f726bf423a97ffd19331e592864a0359467432f6aa
 ---
 
 ---
@@ -71,7 +71,7 @@ Jika metadata sumber daya terlindungi Anda mencantumkan beberapa server otorisas
 Selesaikan langkah-langkah berikut satu kali untuk setiap pelanggan:
 
 1. Beri tahu pelanggan scope mana yang harus diminta. Jika pelanggan dapat memiliki beberapa akun, berikan juga pengidentifikasi untuk setiap akun, seperti `acme-prod`, untuk ditetapkan sebagai `aud_tenant`.
-2. Dapatkan URL issuer dari pelanggan melalui saluran tempat Anda dapat mengonfirmasi identitas mereka. URL tersebut diawali dengan `https://identity.anthropic.com/issuers/`.
+2. Dapatkan URL issuer dari pelanggan melalui saluran tempat Anda dapat mengonfirmasi identitas mereka. Periksa bahwa URL tersebut diawali dengan `https://identity.anthropic.com/issuers/`.
 3. Simpan URL lengkap tersebut bersama akun atau akun-akun pelanggan itu.
 4. Berikan pelanggan cara untuk menentukan apa yang boleh dilakukan oleh agen mereka. Izinkan mereka menerapkan satu kebijakan untuk semua agen mereka atau mempersempit akses berdasarkan workspace atau ID agen.
 
@@ -92,7 +92,7 @@ grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer
 
 Sebelum Anda menerbitkan token, jalankan semua pemeriksaan berikut pada [header dan claim grant](https://platform.claude.com/docs/id/managed-agents/accept-workload-authorization-grants#grant-claims):
 
-1. **Issuer:** Periksa bahwa `iss` sama persis dengan issuer pelanggan yang Anda simpan.
+1. **Issuer:** Periksa bahwa `iss` sama persis dengan issuer pelanggan yang Anda simpan. Pertimbangkan juga untuk mewajibkan claim `tenant` cocok dengan pelanggan tersebut. Claude Managed Agents menggunakan URL issuer yang unik untuk setiap pelanggan, tetapi beberapa issuer lain melayani banyak pelanggan dan membedakan mereka berdasarkan `tenant`.
 2. **Tanda tangan:** Verifikasi tanda tangan dengan [kunci issuer yang diidentifikasi oleh `kid`](https://platform.claude.com/docs/id/managed-agents/accept-workload-authorization-grants#how-to-get-the-signing-keys). `alg` pada grant harus sama dengan `alg` kunci tersebut (saat ini `ES256`). Jangan pernah menerima `none` atau algoritma HMAC.
 3. **Tipe:** Periksa bahwa header `typ` adalah `oauth-wag+jwt`.
 4. **Audiens:** Periksa bahwa `aud` sama persis dengan issuer server Anda, baik sebagai string maupun sebagai satu-satunya item dalam array.

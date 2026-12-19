@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/models/sonnet-5-5/overview
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 883c289bae2fcc2c81a719930f7b48dfaa7db4e36477b0491909e1c7c1ea4063
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a8aa4c20dec208700ce0a3ab414016e030a69327a8b70e206e02d0152540464f
 ---
 
 ---
@@ -94,7 +94,7 @@ Claude Sonnet 5.5 is built for well-scoped coding, agent, and enterprise workloa
 
 ## Good to know
 
-* Adaptive thinking is on by default. The lowest thinking setting is `between_tools`, which turns off up-front thinking. It works at `high` effort or below. See [What’s new in Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5#turn-off-up-front-thinking).
+* [Adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) is on by default. To [turn off up-front thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#turning-thinking-off), send the lowest setting, `thinking: {type: "between_tools"}`, at `high` effort or below. The `"disabled"` type returns a 400 error.
 * Setting `temperature`, `top_p`, or `top_k` returns a 400 error.
 * The minimum cacheable prompt length is 512 tokens. See [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#cache-limitations).
 * On the [Message Batches API](https://platform.claude.com/docs/en/build-with-claude/batch-processing#extended-output-beta), Claude Sonnet 5.5 supports up to 300k output tokens with the `output-300k-2026-03-24` beta header.

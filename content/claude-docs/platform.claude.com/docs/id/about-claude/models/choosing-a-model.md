@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/models/choosing-a-model
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 2658ce8700ecefc83f04ec4e8236f514eded43acdbdfd2655399a9fa648d7fe1
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: f035ae6f954cdea7489ac9125eae75b6acd0f087cc3df630a89edca8355e98b9
 ---
 
 ---
@@ -13,12 +13,13 @@ description: Memilih model Claude berarti menyeimbangkan kemampuan, kecepatan, d
 
 ## Tetapkan kriteria utama
 
-Saat memilih model Claude, pertimbangkan untuk terlebih dahulu mengevaluasi faktor-faktor berikut:
+Sebelum Anda memilih model Claude, pertimbangkan faktor-faktor berikut:
 
-* **Kemampuan:** Fitur atau kemampuan spesifik apa yang Anda perlukan dari model untuk memenuhi kebutuhan Anda?
+* **Kemampuan:** Fitur dan kemampuan apa yang dibutuhkan aplikasi Anda?
 * **Kecepatan:** Seberapa cepat model perlu merespons dalam aplikasi Anda? [Fast mode](https://platform.claude.com/docs/id/build-with-claude/fast-mode) (mode cepat) memberikan kecepatan output hingga 2,5x lebih tinggi dengan harga premium pada [model yang didukung](https://platform.claude.com/docs/id/build-with-claude/fast-mode#supported-models).
 * **Biaya:** Berapa anggaran Anda untuk penggunaan pengembangan maupun produksi?
-* **Effort:** Beberapa model Claude mendukung [parameter effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang menukar kecerdasan dengan “latency” (latensi) dan biaya dalam satu model. Menyetel effort sering kali merupakan pengungkit yang lebih baik daripada berganti model. Pada Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5, dan Claude Sonnet 5.5, mulailah dengan nilai default (`high`) dan sesuaikan naik atau turun berdasarkan eval Anda. Pada Claude Opus 5.5 dan Claude Haiku 5.5, nilai default-nya adalah `medium`; mulailah dari sana dan sesuaikan dengan cara yang sama. Pada Claude Opus 4.8 dan Claude Opus 4.7, tingkat effort `xhigh`, yang berada di antara `high` dan `max`, adalah pengaturan terbaik untuk sebagian besar kasus penggunaan coding dan agentik.
+
+[Beberapa model Claude](https://platform.claude.com/docs/id/build-with-claude/effort#feature-availability) mendukung parameter [effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang menukar kecerdasan dengan kecepatan dan biaya. Menyetel effort sering kali lebih efektif daripada berganti model. Mulailah dari [tingkat effort yang direkomendasikan](https://platform.claude.com/docs/id/build-with-claude/effort#recommended-effort-levels) untuk model Anda, lalu sesuaikan berdasarkan eval Anda.
 
 ***
 
@@ -44,12 +45,12 @@ Pendekatan ini memungkinkan iterasi yang cepat dan biaya pengembangan yang lebih
 
 ### Opsi 2: Mulai dengan mengutamakan kemampuan
 
-Untuk tugas kompleks di mana kecerdasan dan kemampuan tingkat lanjut sangat penting, Anda mungkin ingin memulai dengan mengutamakan kemampuan: implementasikan dengan titik awal terkuat untuk tugas Anda, lalu optimalkan ke model yang lebih efisien di kemudian hari:
+Untuk tugas kompleks di mana kecerdasan paling penting, mulailah dengan model yang sangat mumpuni, lalu optimalkan untuk efisiensi:
 
 1. Implementasikan dengan Claude Opus 5.5.
-2. [Optimalkan prompt Anda](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) untuk model ini.
+2. Optimalkan prompt Anda dengan panduan di [Menulis prompt untuk Claude Opus 5.5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5).
 3. Evaluasi apakah kinerjanya memenuhi kebutuhan Anda.
-4. Pertimbangkan untuk meningkatkan efisiensi dengan menurunkan [effort](https://platform.claude.com/docs/id/build-with-claude/effort) atau beralih ke model yang lebih rendah seiring waktu dengan optimalisasi alur kerja yang lebih baik.
+4. Seiring Anda menyempurnakan alur kerja, cobalah tingkat [effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang lebih rendah atau model yang lebih efisien.
 5. Jika eval Anda pada effort `xhigh` atau `max` masih kurang memadai untuk penalaran yang menuntut atau pekerjaan agentik jangka panjang, beralihlah ke [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview).
 
 Pendekatan ini paling cocok untuk:
@@ -60,11 +61,15 @@ Pendekatan ini paling cocok untuk:
 * Aplikasi di mana akurasi lebih penting daripada pertimbangan biaya
 * Coding tingkat lanjut dan pekerjaan agentik dengan otonomi tinggi
 
-**Claude Opus 5.5** (`claude-opus-5-5`) dibangun untuk coding agentik dan pekerjaan pengetahuan yang berjalan lama, dengan [adaptive thinking](https://platform.claude.com/docs/id/build-with-claude/thinking) (pemikiran adaptif) yang selalu aktif. Jika integrasi Anda memaksa penggunaan alat (`tool_choice` dengan tipe `any` atau `tool`), menonaktifkan thinking, atau menggunakan alat penggunaan komputer `computer_20251124`, lihat [Perubahan yang merusak kompatibilitas](https://platform.claude.com/docs/id/models/opus-5-5/whats-new-opus-5-5#breaking-changes) sebelum beralih.
+Model-model berikut cocok untuk pendekatan ini:
 
-**Claude Fable 5.2** (`claude-fable-5-2`) adalah model Anthropic paling mumpuni yang terbuka untuk semua pelanggan. Model ini dibangun untuk penalaran yang menuntut dan pekerjaan agentik jangka panjang. **Claude Mythos 5.2** (`claude-mythos-5-2`) menawarkan kemampuan yang sama hanya kepada organisasi yang telah diverifikasi melalui program verifikasi Anthropic, seperti [Cyber Verification Program](https://support.claude.com/en/articles/14604842). Kedua model menggunakan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking) yang selalu aktif. Jika kode Anda mengubah `system`, `tools`, atau pesan sebelumnya dalam percakapan, memindahkan percakapan antarmodel, menggunakan alat penggunaan komputer `computer_20251124`, atau menggunakan alat advisor, lihat [perubahan yang merusak kompatibilitas pada Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2#breaking-changes) sebelum beralih.
+* **Claude Opus 5.5** (`claude-opus-5-5`) dibangun untuk coding agentik dan pekerjaan pengetahuan yang berjalan lama.
+* **Claude Fable 5.2** (`claude-fable-5-2`) adalah model Anthropic paling mumpuni yang terbuka untuk semua pelanggan. Model ini dibangun untuk penalaran yang menuntut dan pekerjaan agentik jangka panjang.
+* **Claude Mythos 5.2** (`claude-mythos-5-2`) memiliki kemampuan yang sama dengan Claude Fable 5.2. Model ini hanya tersedia bagi organisasi yang telah diverifikasi melalui program verifikasi Anthropic, seperti [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
 
-Untuk jendela konteks, batas output, dan harga, lihat tabel [Semua model](https://platform.claude.com/docs/id/models/overview#all-models).
+Ketiga model tersebut memiliki [adaptive thinking](https://platform.claude.com/docs/id/build-with-claude/thinking) (pemikiran adaptif) yang selalu aktif. Untuk jendela konteks, batas output, dan harganya, lihat tabel [Semua model](https://platform.claude.com/docs/id/models/overview#all-models).
+
+Sebelum Anda memindahkan kode yang sudah ada ke salah satu model ini, periksa [Panduan migrasi](https://platform.claude.com/docs/id/about-claude/models/migration-guide) untuk perubahan yang merusak kompatibilitasnya.
 
 ## Matriks pemilihan model
 

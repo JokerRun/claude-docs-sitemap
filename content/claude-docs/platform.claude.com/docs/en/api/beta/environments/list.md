@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/list
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 821fded23cfbf6edaba64efd48a6766c4d1be50778ded5a7cc402561ac160902
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: e1aa5b121c01061ccf15830749014e0ea34b69a8be3cb7e3b43195031eb3cfce
 ---
 
 ---
@@ -151,6 +151,8 @@ List environments with pagination support.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

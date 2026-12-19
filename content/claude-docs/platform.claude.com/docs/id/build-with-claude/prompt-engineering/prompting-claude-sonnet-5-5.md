@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5
-fetched_at: 2026-11-12T02:13:38.637181Z
-sha256: 0e4196a2e94386c66e5bee1391c68ef86e0ba543dd3ce1cac8874d5490796b72
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 49f538833c0ed40367219803faa12d22d8758e3d94ff0828679771dee33e2017
 ---
 
 ---
@@ -113,9 +113,22 @@ Jika Anda tidak dapat menggunakan output terstruktur, minta JSON dalam prompt se
 
 Di antara pemanggilan alat, Claude Sonnet 5.5 menulis catatan untuk pengguna tentang apa yang baru saja ditemukannya dan apa yang akan dilakukannya selanjutnya. Catatan yang lebih panjang dari satu atau dua kalimat dikembalikan sebagai [blok `thinking` pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates). Komentar yang lebih pendek tetap berupa `text`. Pada `thinking.display` default, teks blok pembaruan progres kosong, sehingga klien yang hanya merender blok `text` dapat tampak diam selama giliran agentik yang panjang. Hal ini paling penting dalam antarmuka chat dan produk lain di mana pengguna mengikuti pekerjaan model secara real-time.
 
-Untuk menampilkan catatan ini, atur `display: "updates"` (beta, header `thinking-display-updates-2026-08-18`). Dengan `between_tools`, catatan dikembalikan dengan teks ringkasannya, sehingga field `display` tidak diperlukan. `between_tools` tidak menerima field lain: `display`, `budget_tokens`, atau `block_binding` yang dikirim bersamanya mengembalikan error 400. Bagian panduan migrasi tentang [teks di antara pemanggilan alat](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#text-between-tool-calls) menunjukkan cara merender catatan tersebut. Terkadang model perlu menunjukkan teks persis kepada pengguna di tengah giliran yang panjang, seperti cuplikan kode atau pertanyaan yang perlu dijawab. Untuk kasus itu, berikan model alat sederhana untuk mengirim pesan kepada pengguna. Beri tahu model untuk menggunakan alat tersebut hanya untuk konten semacam itu. Deklarasikan alat tersebut di permintaan pertama sesi, sehingga daftar `tools` tidak berubah kemudian.
+### Tampilkan catatan model
 
-Selanjutnya, hapus instruksi lama seperti “simpan semua temuan untuk respons akhir.” Jika Anda kemudian menginginkan pembaruan pada titik-titik yang dapat diprediksi, misalnya satu baris tentang apa yang akan dilakukan model sebelum pemanggilan alat pertamanya dan rekap singkat di akhir, sebutkan dalam prompt sistem. Model mengikuti instruksi seperti ini. Pembaruan pada titik-titik yang ditetapkan paling membantu dalam pekerjaan human-in-the-loop.
+Untuk menampilkan ringkasan setiap catatan kepada pengguna, render setiap blok `thinking` yang memiliki teks. Cara Anda mendapatkan teks tersebut bergantung pada tipe pemikiran:
+
+* **Pemikiran adaptif:** Atur `display` (ruby: `display_`; csharp, go: `Display`) ke `"updates"` dan kirim beta `thinking-display-updates-2026-08-18` di [header `anthropic-beta`](https://platform.claude.com/docs/id/api/beta-headers).
+* **[Tanpa pemikiran di awal](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#running-without-up-front-thinking) (`between_tools`):** Blok-blok tersebut sudah berisi ringkasannya. Jangan kirim `display` (ruby: `display_`; csharp, go: `Display`), karena field `thinking` (csharp, go: `Thinking`) apa pun selain `type` mengembalikan error 400 dengan `between_tools`.
+
+### Kirim teks persis melalui alat
+
+Terkadang model perlu menunjukkan teks persis kepada pengguna di tengah giliran yang panjang, seperti cuplikan kode atau pertanyaan yang perlu dijawab. Untuk kasus itu, berikan model alat untuk mengirim pesan kepada pengguna. Beri tahu model untuk menggunakan alat tersebut hanya untuk konten semacam itu. Deklarasikan alat tersebut di permintaan pertama sesi, sehingga daftar `tools` (csharp, go: `Tools`) tidak berubah kemudian.
+
+### Minta pembaruan pada titik-titik yang ditetapkan
+
+Hapus instruksi apa pun yang menahan pembaruan, seperti “simpan semua temuan untuk respons akhir.” Kemudian, jika Anda menginginkan pembaruan pada titik-titik yang ditetapkan, sebutkan dalam prompt sistem. Misalnya, minta satu baris tentang apa yang akan dilakukan model sebelum pemanggilan alat pertamanya dan rekap singkat di akhir. Model mengikuti instruksi seperti ini, dan pembaruan tersebut paling membantu dalam pekerjaan human-in-the-loop.
+
+### Ingatkan model selama periode sunyi yang panjang
 
 Jika giliran pemanggilan alat yang panjang masih sunyi lebih lama dari yang Anda inginkan, harness Anda dapat memicu pembaruan. Minta harness menghitung langkah pemanggilan alat berturut-turut yang tidak mengirimkan teks atau pembaruan progres kepada pengguna. Setelah beberapa langkah berturut-turut, misalnya lima, tambahkan pengingat satu giliran setelah hasil alat terbaru. Kirimkan sebagai [pesan sistem berlingkup giliran](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#turn-scoped-system-messages) (dalam versi beta), dengan teks seperti berikut:
 
@@ -123,7 +136,10 @@ Jika giliran pemanggilan alat yang panjang masih sunyi lebih lama dari yang Anda
 The user hasn't heard from you in a while: say in a few words what you're doing, then continue.
 ```
 
-Jika giliran tetap sunyi, berhenti mengirim pengingat setelah yang kedua atau ketiga. Teks harness yang sering muncul setelah hasil alat dapat membuat model memperlakukan teks tersebut sebagai kemungkinan injeksi prompt, seperti yang dijelaskan dalam [Pesan pengguna di tengah giliran](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#mid-turn-user-messages-and-task-budgets). Biarkan setiap pengingat tetap ada di `messages` pada permintaan berikutnya. Karena pengingat ditambahkan di akhir alih-alih disisipkan lalu dihapus, cache prompt dan [pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking) tetap utuh. Pada effort `high`, dengan tersedianya alat untuk mengirim pesan kepada pengguna, pengingat membuat model lebih sering memperbarui pengguna dan memperpendek periode sunyi terpanjangnya, tanpa perubahan terukur pada kualitas tugas.
+Pada effort `high`, ketika model memiliki alat untuk mengirim pesan kepada pengguna, pengingat ini menghasilkan pembaruan yang lebih sering dan memperpendek periode sunyi terpanjang, tanpa perubahan terukur pada kualitas tugas. Saat Anda mengirim pengingat, ikuti aturan berikut:
+
+* **Berhenti setelah dua atau tiga jika giliran tetap sunyi.** Model dapat memperlakukan teks harness yang sering muncul setelah hasil alat sebagai [kemungkinan injeksi prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#mid-turn-user-messages-and-task-budgets).
+* **Biarkan setiap pengingat tetap ada di riwayat percakapan pada permintaan berikutnya.** Ini menjaga cache prompt dan [pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking) tetap utuh.
 
 ## Penggunaan alat dalam chat dan pekerjaan pengetahuan
 
@@ -181,6 +197,6 @@ Claude Sonnet 5.5 menjalankan pengklasifikasi keamanan yang dapat menolak permin
 
 Jika pengklasifikasi `cyber` memblokir pekerjaan keamanan yang sah di organisasi Anda, Anda dapat mendaftar ke [Cyber Verification Program](https://support.claude.com/en/articles/14604842). Jika pengklasifikasi `bio` memblokir pekerjaan ilmu hayati organisasi Anda, Anda dapat mendaftar ke [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 
-Jika Anda mengaktifkan [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) (dalam versi beta), fitur ini mencoba ulang penolakan `cyber` dan `frontier_llm` pada Claude Sonnet 5. Fitur ini tidak mencoba ulang penolakan `bio`, `reasoning_extraction`, atau `general_harms`. Lihat [Penolakan, fallback, dan penagihan](https://platform.claude.com/docs/id/models/sonnet-5-5/whats-new-sonnet-5-5#refusals-fallback-and-billing).
+[Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) (dalam versi beta) dapat mencoba ulang permintaan yang ditolak pada model lain. Dengan `fallbacks: "default"`, API mencoba ulang penolakan `cyber` dan `frontier_llm` pada Claude Sonnet 5. API tidak mencoba ulang penolakan `bio`, `reasoning_extraction`, atau `general_harms`. Untuk biaya permintaan yang ditolak, lihat [Cara penolakan ditagih](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#how-refusals-are-billed).
 
 Jika prompt Anda meminta model untuk menyertakan penalarannya dalam respons, hapus instruksi tersebut, karena instruksi itu mengundang penolakan `reasoning_extraction`. Dengan pemikiran adaptif, baca penalaran dari blok [pemikiran yang diringkas](https://platform.claude.com/docs/id/build-with-claude/thinking#summarized-thinking) sebagai gantinya (`display: "summarized"`). Anda tetap dapat meminta penjelasan singkat tentang jawaban atau ringkasan tindakan yang diambil; lihat [Simpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks).

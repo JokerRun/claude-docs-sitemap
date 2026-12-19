@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 52d17da1222afc503bc0bad1819cd1686e88754eeef617688b47bdad2b235439
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 116b497b221fb1e99f16e44d086789ca39df133002107508e7986f66edf34541
 ---
 
 ---
@@ -87,7 +87,7 @@ Resource organisasi mengelola [workspace](https://platform.claude.com/docs/id/ma
 | `anthropic_federation_rule` | Mengarsipkan aturan secara permanen. |
 | `anthropic_federation_rule_workspace` | Menonaktifkan aturan di workspace tersebut. Aturan dengan `applies_to_all_workspaces` yang ditetapkan ke `true` tetap aktif di sana, seperti yang dijelaskan di [Aturan federasi](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior#federation-rules). |
 | `anthropic_external_key` | Menghapus konfigurasi kunci, tetapi hanya selama tidak ada workspace, diarsipkan atau tidak, yang menggunakan kunci tersebut. Melampirkan kunci ke workspace bersifat satu arah. Untuk berhenti mengelola kunci, gunakan blok `removed` dengan `lifecycle { destroy = false }`. |
-| `anthropic_beta_telemetry_destination` | Menghapus tujuan. |
+| `anthropic_telemetry_destination` | Menghapus tujuan. |
 
 Resource `anthropic_beta_claude_tag_*` mengelola Claude Tag di Slack untuk organisasi Claude Enterprise. Resource ini menggunakan kunci Admin API Enterprise, bukan kredensial di bawah [Kredensial untuk setiap resource](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior#credentials-for-each-resource). Berikan resource ini konfigurasi atau blok provider tersendiri, yang disematkan ke organisasi Claude Enterprise. Jika blok provider lain berbagi konfigurasi tersebut, tetapkan `profile` di setiap blok, sehingga blok tersebut tidak mengambil kunci itu dari `ANTHROPIC_API_KEY` (lihat [Beberapa identitas](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/authentication#multiple-identities)). Lihat [Mengelola pengaturan dengan Terraform](https://platform.claude.com/docs/id/manage-claude/claude-tag-api#manage-settings-with-terraform).
 
@@ -146,7 +146,7 @@ Dari resource dalam tabel-tabel di bawah [Resource dan apa yang dilakukan `terra
 
 * `anthropic_workspace`
 * `anthropic_external_key`
-* `anthropic_beta_telemetry_destination`
+* `anthropic_telemetry_destination`
 * `anthropic_beta_agent`
 * `anthropic_beta_environment`
 * `anthropic_beta_vault`
@@ -158,6 +158,7 @@ Dari resource dalam tabel-tabel di bawah [Resource dan apa yang dilakukan `terra
 Anda juga dapat menggunakan yang berikut:
 
 * `anthropic_beta_skill`
+* `anthropic_beta_telemetry_destination`
 * `anthropic_beta_workspace`
 * `anthropic_compliance_settings`
 * Data source `anthropic_models`
@@ -166,7 +167,9 @@ Anda juga dapat menggunakan yang berikut:
 
 Dari resource dalam tabel-tabel di bawah [Resource dan apa yang dilakukan `terraform destroy`](https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/terraform/behavior#resources-and-what-terraform-destroy-does), Anda dapat menggunakan yang berikut di platform ini, beserta data source yang dimilikinya, jika ada:
 
+* `anthropic_workspace`
 * `anthropic_external_key`
+* `anthropic_telemetry_destination`
 * `anthropic_beta_agent`
 * `anthropic_beta_environment`
 * `anthropic_beta_vault`
@@ -179,11 +182,12 @@ Dari resource dalam tabel-tabel di bawah [Resource dan apa yang dilakukan `terra
 Anda juga dapat menggunakan yang berikut:
 
 * `anthropic_beta_skill`
+* `anthropic_beta_telemetry_destination`
+* `anthropic_beta_workspace`
 * `anthropic_compliance_settings`
 * Data source `anthropic_models`
 * Data source `anthropic_rate_limits`
 * Data source `anthropic_workspace_rate_limits`
-* Data source `anthropic_workspaces`
 
 ### Claude Managed Agents on Amazon Bedrock
 

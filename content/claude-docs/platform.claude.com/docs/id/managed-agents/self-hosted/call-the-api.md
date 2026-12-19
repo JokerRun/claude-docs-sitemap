@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/call-the-api
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: c6b5ea72b1ac6e28486dfa7dd9485fce2c53335d8c43ec359a0cecc1f4245dea
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: de288a94bb81cae8f99e93ef248326de066f684f4b457255329e2bcc457c0983
 ---
 
 ---
@@ -44,7 +44,7 @@ Di terminal tersebut, setiap perintah `ant`, seperti `ant beta:agents list`, men
 
 Sebuah sesi memerlukan ID agen dan ID lingkungan:
 
-* **Agen:** Buat satu seperti yang ditunjukkan di [Membuat agen](https://platform.claude.com/docs/id/managed-agents/agent-setup#create-an-agent), dengan klien Anda diarahkan ke server Anda. Jika Anda mengirim permintaan HTTP mentah, ganti `https://api.anthropic.com` di URL dengan `$ANTHROPIC_BASE_URL`.
+* **Agen:** Buat satu seperti yang ditunjukkan di [Membuat agen](https://platform.claude.com/docs/id/managed-agents/agent-setup#create-an-agent), dengan klien Anda diarahkan ke server Anda. Jika Anda mengirim permintaan HTTP mentah, ganti `https://api.anthropic.com` di URL dengan `$ANTHROPIC_BASE_URL`. Jika server Anda menolak model tersebut, lihat [Menggunakan model yang lebih baru](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider#use-a-newer-model).
 * **Lingkungan:** Stack quickstart membuat satu environment bernama `compose-sandbox`, dan Helm chart membuat satu environment bernama `default`. `ant beta:environments list` mencetak nama dan ID setiap environment. Untuk worker Anda sendiri, ID tersebut adalah ID yang dicetak oleh CLI admin di [Menjalankan worker Anda sendiri](https://platform.claude.com/docs/id/managed-agents/self-hosted/call-the-api#point-a-worker-at-your-server).
 
 Masukkan kedua ID Anda ke shell Anda, sebagai pengganti ID contoh berikut:

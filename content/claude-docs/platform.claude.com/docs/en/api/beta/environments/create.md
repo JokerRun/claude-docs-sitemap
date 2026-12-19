@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/create
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: a5a4c2cd0079757584e325b9f0f990cdbff889c40db2f14ceb5dd86ddc1496f3
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: c33eac61352ffaa3f151c1173673968a60b1cc608b4dc60abf5d0d08fc2908cb
 ---
 
 ---
@@ -133,6 +133,8 @@ Create a new environment with the specified configuration.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

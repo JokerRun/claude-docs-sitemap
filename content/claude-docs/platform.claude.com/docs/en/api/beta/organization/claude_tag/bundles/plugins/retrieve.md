@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/plugins/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: e9b69180080a21004decddf88e988145d5e0924ee4ff3e0e080384f603bddd9b
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: d5caa05b19f8e1384261202fc7f7d96bbfd4b48f31bc786b531ca482245e158f
 ---
 
 ---
@@ -139,6 +139,8 @@ Get the identifiers of the Plugins a Bundle holds.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

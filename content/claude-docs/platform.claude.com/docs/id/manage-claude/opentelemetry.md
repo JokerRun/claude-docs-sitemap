@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 5078cc8195667e6199b39290089eb5550f4aa6fc96e3c34bf63d610a338e5965
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 5afdcf530e299878d0a5eaac01ce4f1d74b992beeaf1628a291b33788af2461d
 ---
 
 ---
@@ -102,8 +102,8 @@ Untuk Claude Code, Agent SDK, atau Cowork, lihat [pemantauan Claude Code](https:
 Kirim trace ke platform apa pun yang menerima OpenTelemetry Protocol (OTLP), termasuk mitra berikut:
 
 <CardGroup cols={3}>
-  <Card title="Amazon CloudWatch" image="https://platform.claude.com/docs/images/partner-logos/aws.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/aws-dark.svg" imageHeight={28} href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLP-ClaudePlatformTraces.html">
-    Layanan pemantauan dan observabilitas.
+  <Card title="Amazon CloudWatch Omni" image="https://platform.claude.com/docs/images/partner-logos/aws.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/aws-dark.svg" imageHeight={28} href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLP-ClaudePlatformTraces.html">
+    Bangun, amati, evaluasi, dan optimalkan agen Anda.
   </Card>
 
   <Card title="Arize AI" image="https://platform.claude.com/docs/images/partner-logos/arize.svg" imageDark="https://platform.claude.com/docs/images/partner-logos/arize-dark.svg" imageOffsetLeft={2} href="https://arize.com/docs/ax/integrations/platforms/claude-managed-agents/claude-managed-agents-tracing">

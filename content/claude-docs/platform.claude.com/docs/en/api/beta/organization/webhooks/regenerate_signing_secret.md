@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/webhooks/regenerate_signing_secret
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 396753dec6af7af679eba470e1195bd18d155af249c7a330aaece943d3515c87
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: fb82f0ac5859fe8193da7c9076d5db0ebcb3062bc40a6befdab7fa4462581947
 ---
 
 ---
@@ -144,6 +144,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

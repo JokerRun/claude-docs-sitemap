@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-admin-api-key-scopes
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: cefb4151b770a51da0ea3fe36cdc651db2a00cd0e3b8bcaae00e7c0313368680
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 9eb81270bfe6436ebef63f13e1846acd86e470ee5e731d1ef68b33fed6cdc5ef
 ---
 
 ---
@@ -122,7 +122,7 @@ Untuk endpoint yang dicakup oleh scope ini, lihat [Spend Limits API](https://pla
   * Setiap endpoint `GET` Plugins API
   * Setiap endpoint `GET` [Connectors API](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#read-connectors-and-connector-requests) (beta)
 
-Untuk endpoint yang dicakup oleh scope ini, lihat [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api).
+Untuk endpoint yang dicakup oleh scope ini, lihat [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api). Scope ini hanya berfungsi selama Compliance API diaktifkan.
 
 ### Lintas beberapa API
 

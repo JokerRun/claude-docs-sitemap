@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 0aa12e311a10edb6e01222816aa712f6133c665dfef115ff4fa2671e1a38ed76
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 53b1d81c50d7d1f369b09f650525e82fb1ef30d76625785458c6bd706cc8573e
 ---
 
 ---
@@ -246,27 +246,16 @@ Langkah-langkah ini menggunakan Claude API dan worker `ant`. Untuk mengetahui ap
     Jalankan ini di host worker.
 
     <Tabs noDeepLinks>
+      <Tab title="curl (macOS, Linux, WSL)">
+        ```bash
+        curl -fsSL https://platform.claude.com/install/ant.sh | sh
+        ```
+      </Tab>
+
       <Tab title="Homebrew (macOS)">
         ```bash
         brew install anthropics/tap/ant
         ```
-      </Tab>
-
-      <Tab title="curl (Linux/WSL)">
-        Untuk lingkungan Linux, unduh biner rilis secara langsung.
-
-        ```bash
-        VERSION=2.21.0
-        OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-        case $(uname -m) in
-          x86_64) ARCH=amd64 ;;
-          aarch64) ARCH=arm64 ;;
-        esac
-        curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-          | sudo tar -xz -C /usr/local/bin ant
-        ```
-
-        Anda dapat menemukan semua rilis di [halaman rilis GitHub](https://github.com/anthropics/anthropic-cli/releases).
       </Tab>
 
       <Tab title="go install">
@@ -284,7 +273,7 @@ Langkah-langkah ini menggunakan Claude API dan worker `ant`. Untuk mengetahui ap
       </Tab>
     </Tabs>
 
-    Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan langkah-langkah Linux. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
+    Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan perintah curl. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
 
     Periksa instalasinya:
 

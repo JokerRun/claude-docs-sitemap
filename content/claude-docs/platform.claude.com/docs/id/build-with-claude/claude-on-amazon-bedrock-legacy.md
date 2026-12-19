@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: bc762d3f9662cc8b0c71893bb75f79bd2cf9f45f91833c2be9ff86ae072f4eba
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: d14908d631910a069dd034d764539d4f443ee2cc8c64fcc5e9be65b5e7c95c3c
 ---
 
 ---
@@ -161,6 +161,8 @@ Buka [AWS Console > Bedrock > Akses model](https://console.aws.amazon.com/bedroc
 
 Untuk memanggil model, teruskan ID “inference profile” (profil inferensi) model tersebut: prefiks, titik, dan ID model dasar. Misalnya, global.anthropic.claude-opus-5-5 memanggil Claude Opus 5.5. Prefiks menentukan ke mana AWS merutekan permintaan melalui [“cross-region inference” (inferensi lintas region)](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) (CRIS). Untuk mempelajari bagaimana prefiks memengaruhi perutean dan harga, lihat [Endpoint global versus regional](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#global-vs-regional-endpoints).
 
+Sebagai pengganti ID profil inferensi, Anda dapat meneruskan ARN lengkapnya: `arn:aws:bedrock:{region}:{account-id}:inference-profile/{inference-profile-id}`.
+
 Tabel berikut mencantumkan ID dasar setiap model dan prefiks yang dapat digunakannya:
 
 | Model | Base Bedrock model ID | `global` | `us` | `eu` | `jp` | `au` |
@@ -184,17 +186,15 @@ Tabel berikut mencantumkan ID dasar setiap model dan prefiks yang dapat digunaka
 | Claude Haiku 5.5 | `anthropic.claude-haiku-5-5` | Yes | Yes | Yes | Yes | Yes |
 | Claude Haiku 4.5 | `anthropic.claude-haiku-4-5-20251001-v1:0` | Yes | Yes | Yes | Yes | Yes |
 
-Model Claude Mythos dalam tabel hanya tersedia bagi organisasi yang telah diverifikasi melalui program verifikasi Anthropic, seperti [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
-
 Di sebagian besar region AWS, permintaan yang meneruskan ID model dasar tanpa prefiks akan gagal dengan error HTTP 400 seperti berikut:
 
 ```text wrap
 Invocation of model ID anthropic.claude-opus-5 with on-demand throughput isn’t supported. Retry your request with the ID or ARN of an inference profile that contains this model.
 ```
 
-Sebagai pengganti ID profil inferensi, Anda dapat meneruskan ARN lengkapnya: `arn:aws:bedrock:{region}:{account-id}:inference-profile/{inference-profile-id}`.
+AWS menambahkan prefiks selama masa pakai model, sehingga tabel dapat berbeda dari [kartu model Anthropic](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-anthropic.html) milik AWS. Kartu tersebut mencantumkan ID profil inferensi dan region tempat masing-masing ID berfungsi. Kartu juga dapat menunjukkan region tempat ID model dasar dapat digunakan tanpa prefiks.
 
-[Kartu model Anthropic](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-anthropic.html) dari AWS mencantumkan ID profil inferensi dan region tempat masing-masing ID tersebut berfungsi. Kartu juga dapat menampilkan region tempat ID model dasar berfungsi dengan sendirinya. AWS menambahkan prefiks selama masa hidup model, sehingga kartu dan tabel dapat berbeda.
+Model Claude Mythos dalam tabel hanya tersedia bagi organisasi yang telah diverifikasi melalui program verifikasi Anthropic, seperti [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
 
 [Penghentian model](https://platform.claude.com/docs/id/about-claude/model-deprecations) mendefinisikan istilah siklus hidup (Deprecated, Retired). Di platform yang dioperasikan mitra, mitra menetapkan tanggal siklus hidup, yang dapat berbeda dari jadwal Claude API. Untuk tanggal pensiun terkini dari model apa pun di Amazon Bedrock, lihat [halaman siklus hidup model Amazon Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html).
 
@@ -564,19 +564,27 @@ Contoh berikut menunjukkan cara menghasilkan teks dari Claude di Bedrock:
         types::messages::{MessageCreateParams, MessageParam},
     };
 
-    // Menggunakan penyedia kredensial AWS default, seperti ~/.aws/credentials atau
-    // variabel lingkungan AWS_ACCESS_KEY_ID dan AWS_SECRET_ACCESS_KEY.
-    let client = bedrock::ClientBuilder::from_env()
-        .region("us-west-2")
-        // Wajib untuk model bernomor 4.6 atau lebih rendah
-        .default_header("anthropic-version", "bedrock-2023-05-31")
-        .build()?;
+    #[tokio::main]
+    async fn main() -> anthropic::Result<()> {
+        // Menggunakan penyedia kredensial AWS default, seperti ~/.aws/credentials atau
+        // variabel lingkungan AWS_ACCESS_KEY_ID dan AWS_SECRET_ACCESS_KEY.
+        let client = bedrock::ClientBuilder::from_env()
+            .region("us-west-2")
+            // Wajib untuk model bernomor 4.6 atau lebih rendah
+            .default_header("anthropic-version", "bedrock-2023-05-31")
+            .build()?;
 
-    let model = "global.anthropic.claude-opus-4-6-v1";
-    let question = MessageParam::user("Hello, world");
-    let params = MessageCreateParams::new(model, [question], 256);
-    let message = client.messages().create(params).await?;
-    println!("{}", message.text());
+        let model = "global.anthropic.claude-opus-4-6-v1";
+        let question = MessageParam::user("Hello, world");
+        let params = MessageCreateParams::builder()
+            .model(model)
+            .max_tokens(256)
+            .messages([question])
+            .build();
+        let message = client.messages().create(params).await?;
+        println!("{}", message.text());
+        Ok(())
+    }
     ```
   </Tab>
 
@@ -594,7 +602,9 @@ Contoh berikut menunjukkan cara menghasilkan teks dari Claude di Bedrock:
         }
     )
 
-    response = bedrock.invoke_model(body=body, modelId="global.anthropic.claude-opus-5-5")
+    response = bedrock.invoke_model(
+        body=body, modelId="global.anthropic.claude-opus-5-5"
+    )
 
     response_body = json.loads(response.get("body").read())
     print(response_body.get("content"))
@@ -602,15 +612,15 @@ Contoh berikut menunjukkan cara menghasilkan teks dari Claude di Bedrock:
   </Tab>
 </Tabs>
 
-Lihat [SDK klien](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) untuk detail lebih lanjut, dan [dokumentasi resmi Bedrock](https://docs.aws.amazon.com/bedrock/).
+Untuk detailnya, lihat [SDK, CLI, dan library](https://platform.claude.com/docs/id/cli-sdks-libraries/overview) dan [dokumentasi Amazon Bedrock](https://docs.aws.amazon.com/bedrock/).
 
 ### Autentikasi bearer token
 
 Anda dapat melakukan autentikasi dengan Bedrock menggunakan “bearer token” (token pembawa) alih-alih kredensial AWS. Ini berguna di lingkungan perusahaan di mana tim memerlukan akses ke Bedrock tanpa mengelola kredensial AWS, peran IAM, atau izin tingkat akun.
 
-Pendekatan paling sederhana adalah menetapkan variabel lingkungan `AWS_BEARER_TOKEN_BEDROCK`, yang dideteksi SDK secara otomatis saat menyelesaikan kredensial dari lingkungan.
+Tetapkan variabel lingkungan `AWS_BEARER_TOKEN_BEDROCK` ke token Anda. SDK membaca variabel tersebut saat menyelesaikan kredensial dari lingkungan.
 
-Untuk memberikan token secara terprogram:
+Anda juga dapat meneruskan token ke klien SDK. Contoh berikut mengirimkan permintaan dengan bearer token:
 
 <Tabs>
   <Tab title="cURL">
@@ -800,18 +810,26 @@ Untuk memberikan token secara terprogram:
         types::messages::{MessageCreateParams, MessageParam},
     };
 
-    let client = bedrock::ClientBuilder::from_env()
-        .auth(bedrock::Auth::ApiKey("your-bearer-token".into()))
-        .region("us-west-2")
-        // Wajib untuk model bernomor 4.6 atau lebih rendah
-        .default_header("anthropic-version", "bedrock-2023-05-31")
-        .build()?;
+    #[tokio::main]
+    async fn main() -> anthropic::Result<()> {
+        let client = bedrock::ClientBuilder::from_env()
+            .auth(bedrock::Auth::ApiKey("your-bearer-token".into()))
+            .region("us-west-2")
+            // Wajib untuk model bernomor 4.6 atau lebih rendah
+            .default_header("anthropic-version", "bedrock-2023-05-31")
+            .build()?;
 
-    let model = "us.anthropic.claude-opus-4-6-v1";
-    let question = MessageParam::user("Hello!");
-    let params = MessageCreateParams::new(model, [question], 1024);
-    let message = client.messages().create(params).await?;
-    println!("{}", message.text());
+        let model = "us.anthropic.claude-opus-4-6-v1";
+        let question = MessageParam::user("Hello!");
+        let params = MessageCreateParams::builder()
+            .model(model)
+            .max_tokens(1024)
+            .messages([question])
+            .build();
+        let message = client.messages().create(params).await?;
+        println!("{}", message.text());
+        Ok(())
+    }
     ```
   </Tab>
 </Tabs>
@@ -839,7 +857,7 @@ Untuk memeriksa fitur yang tidak tercantum di sini, temukan fitur tersebut di [I
 * [Penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview), termasuk [alat Bash](https://platform.claude.com/docs/id/agents-and-tools/tool-use/bash-tool), [alat penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool), [alat memori](https://platform.claude.com/docs/id/agents-and-tools/tool-use/memory-tool), dan [alat editor teks](https://platform.claude.com/docs/id/agents-and-tools/tool-use/text-editor-tool)
 * [Kutipan](https://platform.claude.com/docs/id/build-with-claude/citations)
 * [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs)
-* [Profil pengguna untuk atribusi pelanggan akhir](https://platform.claude.com/docs/id/manage-claude/user-profiles), dengan `InvokeModel` pada [beberapa model](https://platform.claude.com/docs/id/manage-claude/user-profiles#attribute-requests-on-amazon-bedrock-and-google-cloud) ketika ID profil berada di body permintaan
+* [Profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles), pada [model yang menerima ID profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#amazon-bedrock-models) (kirim ID di [body permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#send-the-id-on-amazon-bedrock), bukan di header)
 
 ### Fitur yang tidak didukung
 
@@ -863,11 +881,18 @@ Untuk menggunakan salah satunya, tambahkan entri bertipe `computer_toolset_20260
 
 ### Pesan sistem di tengah percakapan di Bedrock
 
-[Pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages) tersedia melalui InvokeModel API pada model tertentu. Untuk daftarnya, lihat entri untuk Amazon Bedrock (`bedrock-runtime`) di [Ketersediaan pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#feature-availability). Fitur ini tidak tersedia di Claude Sonnet 5. Gunakan field `system` tingkat atas sebagai gantinya.
-
-Pesan `role: "system"` juga dapat menetapkan `output_config.effort` untuk [mengubah effort di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) di Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, dan Claude Opus 5.5. Ini masih dalam beta: tambahkan `mid-conversation-output-config-2026-07-01` ke array `anthropic_beta` di body permintaan. Tanpa beta tersebut, atau di Claude Fable 5, Claude Opus 5, atau Claude Opus 4.8, permintaan mengembalikan error 400: `messages.N.output_config: Extra inputs are not permitted`. Dalam error tersebut, `N` adalah indeks pesan `system` di `messages`.
+[Pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages) tersedia melalui InvokeModel API pada model tertentu. Untuk daftarnya, lihat entri untuk Amazon Bedrock (`bedrock-runtime`) di [Ketersediaan pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#feature-availability). Fitur ini tidak tersedia di Claude Sonnet 5. Jika model Anda tidak mendukungnya, [bermigrasilah ke model yang didukung](https://platform.claude.com/docs/id/about-claude/models/migration-guide) atau gunakan field `system` tingkat atas sebagai gantinya.
 
 **Bagi pengguna Converse API:** Converse API menerima instruksi sistem melalui [parameter `system`](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html) tingkat atasnya. Untuk menambahkan instruksi sistem di tengah percakapan, gunakan InvokeModel API.
+
+#### Effort per pesan
+
+Dalam permintaan InvokeModel, pesan `role: "system"` dapat menetapkan `output_config.effort` untuk [mengubah effort di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message). Effort per pesan masih dalam beta, dan permintaan memerlukan kedua hal berikut:
+
+* Beta `mid-conversation-output-config-2026-07-01` di array `anthropic_beta` pada body
+* Model yang tercantum untuk Amazon Bedrock (`bedrock-runtime`) di [Ketersediaan effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability)
+
+Jika salah satunya tidak ada, permintaan dapat mengembalikan error 400 `messages.N.output_config: Extra inputs are not permitted`. `N` adalah indeks pesan `system` di `messages`.
 
 ### Jendela konteks
 
@@ -1063,23 +1088,31 @@ Untuk menggunakan endpoint global, tambahkan prefiks `global.` ke ID model dasar
         types::messages::{MessageCreateParams, MessageParam},
     };
 
-    let client = bedrock::ClientBuilder::from_env()
-        .region("us-west-2")
-        // Wajib untuk model bernomor 4.6 atau lebih rendah
-        .default_header("anthropic-version", "bedrock-2023-05-31")
-        .build()?;
+    #[tokio::main]
+    async fn main() -> anthropic::Result<()> {
+        let client = bedrock::ClientBuilder::from_env()
+            .region("us-west-2")
+            // Wajib untuk model bernomor 4.6 atau lebih rendah
+            .default_header("anthropic-version", "bedrock-2023-05-31")
+            .build()?;
 
-    let model = "global.anthropic.claude-opus-4-6-v1";
-    let question = MessageParam::user("Hello, world");
-    let params = MessageCreateParams::new(model, [question], 256);
-    let message = client.messages().create(params).await?;
+        let model = "global.anthropic.claude-opus-4-6-v1";
+        let question = MessageParam::user("Hello, world");
+        let params = MessageCreateParams::builder()
+            .model(model)
+            .max_tokens(256)
+            .messages([question])
+            .build();
+        let message = client.messages().create(params).await?;
+        Ok(())
+    }
     ```
   </Tab>
 </Tabs>
 
 **Menggunakan endpoint regional (CRIS):**
 
-Untuk menggunakan endpoint regional, ganti prefiks `global.` dengan prefiks regional seperti `us.`. Kirim permintaan ke region AWS yang dicakup oleh prefiks tersebut, seperti `us-west-2` untuk `us.` atau `ap-southeast-2` untuk `au.`:
+Untuk menggunakan endpoint regional, ganti prefiks `global.` dengan [prefiks regional yang diterima model Anda](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids), seperti `us.`. Kirim permintaan ke region AWS yang dicakup oleh prefiks tersebut, seperti `us-west-2` untuk `us.` atau `ap-southeast-2` untuk `au.`:
 
 <Tabs>
   <Tab title="cURL">
@@ -1242,17 +1275,25 @@ Untuk menggunakan endpoint regional, ganti prefiks `global.` dengan prefiks regi
         types::messages::{MessageCreateParams, MessageParam},
     };
 
-    let client = bedrock::ClientBuilder::from_env()
-        .region("us-west-2")
-        // Wajib untuk model bernomor 4.6 atau lebih rendah
-        .default_header("anthropic-version", "bedrock-2023-05-31")
-        .build()?;
+    #[tokio::main]
+    async fn main() -> anthropic::Result<()> {
+        let client = bedrock::ClientBuilder::from_env()
+            .region("us-west-2")
+            // Wajib untuk model bernomor 4.6 atau lebih rendah
+            .default_header("anthropic-version", "bedrock-2023-05-31")
+            .build()?;
 
-    // Menggunakan endpoint regional AS (CRIS)
-    let model = "us.anthropic.claude-opus-4-6-v1"; // Regional prefix
-    let question = MessageParam::user("Hello, world");
-    let params = MessageCreateParams::new(model, [question], 256);
-    let message = client.messages().create(params).await?;
+        // Menggunakan endpoint regional AS (CRIS)
+        let model = "us.anthropic.claude-opus-4-6-v1"; // Regional prefix
+        let question = MessageParam::user("Hello, world");
+        let params = MessageCreateParams::builder()
+            .model(model)
+            .max_tokens(256)
+            .messages([question])
+            .build();
+        let message = client.messages().create(params).await?;
+        Ok(())
+    }
     ```
   </Tab>
 </Tabs>

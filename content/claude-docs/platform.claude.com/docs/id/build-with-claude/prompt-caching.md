@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-caching
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 82e1bd01dd63cbdc2e8b6cbb110c0902ac45e9b4aa050d51afe1c4c59f9a5bdc
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a2262f3d70e090232d2bf32b053b9852fe03d2c845555dfc85f1d1f1d156a39a
 ---
 
 ---
@@ -12,7 +12,7 @@ description: Cache prefiks prompt dengan `cache_control` untuk memangkas biaya d
 featureMetadata:
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Prompt Anda dan output Claude tidak disimpan. Representasi cache KV dan hash kriptografis disimpan di memori selama TTL cache dan segera dihapus setelah kedaluwarsa.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Prompt Anda dan output Claude tidak disimpan. Representasi cache KV dan hash kriptografis disimpan di memori selama TTL cache dan segera dihapus setelah kedaluwarsa.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -654,26 +654,30 @@ Menambahkan lebih banyak breakpoint `cache_control` tidak meningkatkan biaya And
 
 ### Batasan cache
 
-Pada Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), dan [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry), panjang prompt minimum yang dapat di-cache adalah:
+Setiap model memiliki panjang prompt minimum yang dapat di-cache. Batas minimum ini berlaku di mana pun model tersebut tersedia di Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), dan [Claude in Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry):
 
-* 512 token untuk Claude Fable 5.2, [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), Claude Fable 5.1, [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Fable 5, [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), dan Claude Haiku 5.5
-* 1.024 token untuk Claude Opus 4.8, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.1, Claude Opus 4, dan Claude Sonnet 4
-* 2.048 token untuk [Claude Mythos Preview](https://anthropic.com/glasswing) dan Claude Opus 4.7
-* 4.096 token untuk Claude Opus 4.6, Claude Opus 4.5 ([dihentikan (deprecated) di platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview)), dan Claude Haiku 4.5
+| Panjang prompt minimum | Model |
+| ----- | ----- |
+| 512 token | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5<br />[Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview)<br />Claude Opus 5.5, Claude Opus 5<br />Claude Sonnet 5.5<br />Claude Haiku 5.5 |
+| 1.024 token | Claude Opus 4.8, Claude Opus 4.1<br />Claude Sonnet 5, Claude Sonnet 4.6 |
+| 2.048 token | [Claude Mythos Preview](https://anthropic.com/glasswing)<br />Claude Opus 4.7 |
+| 4.096 token | Claude Opus 4.6, Claude Opus 4.5<br />Claude Haiku 4.5 |
 
-Batas minimum ini berlaku untuk setiap model di masing-masing platform tersebut tempat model itu tersedia. Claude Opus 4.1, Claude Sonnet 4, dan Claude Opus 4 telah dipensiunkan di [platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview).
+Claude Opus 4.5 dihentikan (deprecated) di Claude API dan [platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview) lainnya. Claude Opus 4.1 telah dipensiunkan di platform tersebut. Claude Models on Google Cloud (Google managed) dan Amazon Bedrock menetapkan jadwal pensiun mereka sendiri.
 
-Prompt yang lebih pendek tidak dapat di-cache, bahkan jika ditandai dengan `cache_control`. Setiap permintaan untuk meng-cache kurang dari jumlah token ini diproses tanpa caching, dan tidak ada error yang dikembalikan. Untuk memeriksa apakah prompt di-cache, lihat [field usage respons](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#tracking-cache-performance): jika `cache_creation_input_tokens` dan `cache_read_input_tokens` keduanya 0, prompt tidak di-cache (kemungkinan karena tidak memenuhi persyaratan panjang minimum).
+AWS mengoperasikan [Amazon Bedrock (`bedrock-mantle`)](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock). Untuk batas minimum, perilaku kegagalan, dan nama field usage di Amazon Bedrock, lihat [dokumentasi caching prompt Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html).
 
-Jika prompt Anda sedikit kurang dari batas minimum untuk model dan platform Anda, memperluas konten yang di-cache untuk mencapai ambang batas sering kali sepadan. Pembacaan cache jauh lebih murah daripada token input yang tidak di-cache, sehingga mencapai batas minimum dapat mengurangi biaya untuk prompt yang sering digunakan kembali.
+#### Prompt di bawah batas minimum
 
-<Note>
-  [Amazon Bedrock (`bedrock-mantle`)](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) adalah platform yang dioperasikan oleh AWS. Di Amazon Bedrock, lihat [dokumentasi caching prompt Bedrock](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html) untuk batas minimum per model, perilaku kegagalan, dan nama field usage yang berlaku.
-</Note>
+API memproses prompt yang berada di bawah batas minimum tanpa meng-cache-nya, bahkan jika Anda menandainya untuk caching, dan tidak mengembalikan error. Untuk memeriksanya, baca [field usage respons](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#tracking-cache-performance). Jika `cache_creation_input_tokens` (java, php: `cacheCreationInputTokens`; csharp, go: `CacheCreationInputTokens`) dan `cache_read_input_tokens` (java, php: `cacheReadInputTokens`; csharp, go: `CacheReadInputTokens`) keduanya 0, prompt tidak di-cache, kemungkinan karena terlalu pendek.
 
-Untuk permintaan bersamaan, perhatikan bahwa entri cache hanya tersedia setelah respons pertama dimulai. Jika Anda memerlukan cache hit untuk permintaan paralel, tunggu respons pertama sebelum mengirim permintaan berikutnya.
+Jika prompt yang sering Anda gunakan kembali sedikit terlalu pendek, pertimbangkan untuk memperluasnya hingga mencapai batas minimum. Pembacaan cache jauh lebih murah daripada token input yang tidak di-cache, sehingga prompt yang lebih panjang dapat lebih murah secara keseluruhan.
 
-`ephemeral` adalah satu-satunya jenis cache yang didukung, yang secara default memiliki masa hidup 5 menit.
+#### Kapan entri cache tersedia
+
+Entri cache hanya tersedia setelah respons pertama dimulai. Untuk mendapatkan cache hit pada permintaan paralel, tunggu respons pertama sebelum Anda mengirim sisanya.
+
+Entri memiliki masa hidup 5 menit kecuali Anda mengatur [durasi 1 jam](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#1-hour-cache-duration). Satu-satunya jenis cache yang didukung adalah `ephemeral`.
 
 ### Apa yang dapat di-cache
 
@@ -720,11 +724,16 @@ Tabel berikut menunjukkan bagian cache mana yang dibatalkan oleh berbagai jenis 
 | **Hasil non-alat yang diteruskan ke permintaan dengan pemikiran** | ✓ | ✓ | Spesifik model | Pada Claude Opus 4.5 dan model Opus yang lebih baru, Claude Sonnet 4.6 dan model Sonnet yang lebih baru, Claude Haiku 5.5, serta setiap model Claude Fable dan Claude Mythos, blok pemikiran dipertahankan secara default, sehingga cache tetap valid (✓). Pada model lain, semua blok pemikiran yang sebelumnya di-cache dihapus dari konteks, dan pesan apa pun yang mengikuti blok pemikiran tersebut dihapus dari cache (✘). Untuk detail lebih lanjut, lihat [Caching dengan blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#caching-with-thinking-blocks). |
 | **Blok pemikiran yang tidak disertakan** | ✓ | ✓ | ✘ | Ketika API tidak menyertakan blok pemikiran yang tidak [dipertahankan](https://platform.claude.com/docs/id/build-with-claude/thinking#preserved-thinking) pada permintaan tersebut, prefiks yang di-cache berubah mulai dari posisi blok tersebut dan seterusnya pada permintaan tersebut. Blok yang dapat dibaca oleh model penerima, yang diteruskan kembali tanpa perubahan, menjaga cache tetap utuh. |
 
-Pada model yang mendukung [perubahan alat di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#mid-conversation-tool-changes), header beta `inline-tools-2026-09-15` memungkinkan Anda menambahkan alat, atau mengubah definisi alat, di tengah percakapan tanpa mengedit `tools`. Kirim definisi dalam blok `tool_addition` di pesan sistem di tengah percakapan dan biarkan `tools` persis seperti yang pertama kali Anda kirim. Prefiks yang di-cache tetap cocok, sehingga hanya pesan yang ditambahkan yang diproses sebagai input baru. Satu-satunya pengecualian adalah array `tools` tanpa alat non-deferred, di mana alat pertama yang didefinisikan dengan cara ini menyebabkan satu cache miss penuh pada permintaan tersebut. Lihat [Mendefinisikan alat dalam pesan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#define-tools-in-a-message-beta).
+#### Mengubah instruksi atau alat dan mempertahankan cache
 
-<Note>
-  Pada Claude Fable 5.2, [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), Claude Fable 5.1, [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), Claude Fable 5, [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, dan Claude Haiku 5.5, Anda dapat menambahkan instruksi sistem baru di tengah percakapan tanpa membatalkan cache sistem atau pesan. Tambahkan pesan `{"role": "system"}` ke `messages` alih-alih mengedit field `system` tingkat teratas, sehingga prefiks yang di-cache tetap tidak berubah. Fitur ini tidak tersedia pada Claude Sonnet 5. Gunakan field `system` tingkat teratas sebagai gantinya. Lihat [Pesan sistem dan perubahan alat di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages).
-</Note>
+Selama percakapan, biarkan alat dan prompt sistem tingkat teratas seperti saat pertama kali Anda mengirimnya, sehingga prefiks yang di-cache tetap cocok. Untuk melakukan perubahan pada [model yang didukung](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#feature-availability), tambahkan [pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages) (`{"role": "system"}`):
+
+* **Untuk menambahkan instruksi:** Kirim instruksi sebagai teks pesan.
+* **Untuk menambahkan alat atau mengubah definisinya:** Kirim definisi dalam blok `tool_addition`. Ini memerlukan header beta `inline-tools-2026-09-15` dan [platform yang menerimanya](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#mid-conversation-tool-changes). [Mendefinisikan alat dalam pesan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#define-tools-in-a-message-beta) berisi aturannya, termasuk kapan hal ini menyebabkan cache miss.
+
+Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), pengeditan berisiko lebih dari sekadar cache miss. Jika Anda mengedit alat, prompt sistem, atau pesan sebelumnya, permintaan yang mengirim kembali blok pemikiran dapat menerima error 400.
+
+Pesan sistem di tengah percakapan tidak tersedia pada Claude Sonnet 5. Jika model Anda tidak termasuk dalam [model yang mendukungnya](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#feature-availability), Anda dapat [bermigrasi ke salah satu model tersebut](https://platform.claude.com/docs/id/about-claude/models/migration-guide). Jika tidak, edit prompt sistem atau alat, yang akan membatalkan cache mulai dari tingkat tersebut.
 
 ### Melacak kinerja cache
 
@@ -811,7 +820,7 @@ Caching prompt mengikuti aturan berikut:
 
 * **Isolasi organisasi:** Organisasi yang berbeda tidak pernah berbagi cache, bahkan jika mereka menggunakan prompt yang identik.
 
-* **Isolasi workspace:** Di Claude API, Claude Platform on AWS, dan Microsoft Foundry, cache juga diisolasi antar [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces). Di platform tersebut, setiap workspace membangun cache-nya sendiri. Di Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, cache hanya diisolasi per organisasi.
+* **Isolasi workspace:** Di Claude API, Claude Platform on AWS, dan Microsoft Foundry, cache juga diisolasi antar-[workspace](https://platform.claude.com/docs/id/manage-claude/workspaces). Di platform tersebut, setiap workspace membangun cache-nya sendiri. Di Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, cache hanya diisolasi per organisasi.
 
 * **Pencocokan persis:** Cache hit memerlukan segmen prompt yang 100 persen identik, termasuk semua teks dan gambar hingga dan termasuk blok yang ditandai dengan kontrol cache.
 
@@ -850,7 +859,7 @@ Jika Anda mengalami perilaku yang tidak terduga:
 
 * Pastikan bagian yang di-cache identik di seluruh panggilan. Untuk breakpoint eksplisit, verifikasi bahwa penanda `cache_control` berada di lokasi yang sama.
 * Periksa bahwa panggilan dilakukan dalam masa hidup cache (5 menit secara default).
-* Verifikasi bahwa `tool_choice`, penggunaan gambar, konfigurasi pemikiran, dan `output_config.effort` tetap konsisten antar panggilan.
+* Verifikasi bahwa `tool_choice`, penggunaan gambar, konfigurasi pemikiran, dan `output_config.effort` tetap konsisten antarpanggilan.
 * Validasi bahwa Anda meng-cache setidaknya jumlah token minimum untuk model dan platform Anda (lihat [Batasan cache](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#cache-limitations)).
 * Pastikan breakpoint Anda berada pada blok yang tetap identik di seluruh permintaan. Penulisan cache hanya terjadi di breakpoint, dan jika blok tersebut berubah (timestamp, konteks per permintaan, pesan yang masuk), hash prefiks tidak akan pernah cocok. Lookback tidak menemukan konten stabil di belakang breakpoint; lookback hanya menemukan entri yang ditulis oleh permintaan sebelumnya di breakpoint mereka sendiri.
 * Verifikasi bahwa kunci dalam blok konten `tool_use` Anda memiliki urutan yang stabil karena beberapa bahasa (misalnya, Swift, Go) mengacak urutan kunci selama konversi JSON, sehingga merusak cache.
@@ -1661,7 +1670,7 @@ Buat permintaan pemanasan saat aplikasi Anda dimulai (atau pada interval terjadw
       Ok(())
   }
 
-  /// Permintaan pengguna yang sebenarnya; mendapat manfaat dari cache yang sudah hangat.
+  /// Permintaan pengguna yang sebenarnya; diuntungkan oleh cache yang sudah hangat.
   async fn respond(client: &Client, user_message: &str) -> anthropic::Result<Message> {
       let question = MessageParam::user(user_message);
       let params = MessageCreateParams::builder()
@@ -1677,10 +1686,10 @@ Buat permintaan pemanasan saat aplikasi Anda dimulai (atau pada interval terjadw
   async fn main() -> anthropic::Result<()> {
       let client = Client::from_env()?;
 
-      // Hangatkan cache sebelum lalu lintas pengguna masuk.
+      // Hangatkan cache sebelum lalu lintas pengguna tiba.
       prewarm_cache(&client).await?;
 
-      // Nanti, saat pengguna mengirim pesan, prefiks prompt sistem sudah di-cache.
+      // Nantinya, saat pengguna mengirim pesan, prefiks prompt sistem sudah di-cache.
       let response = respond(&client, "How do I implement a binary search tree?").await?;
       println!("{}", response.text());
       Ok(())
@@ -1688,7 +1697,7 @@ Buat permintaan pemanasan saat aplikasi Anda dimulai (atau pada interval terjadw
   ```
 </CodeGroup>
 
-Perlu diingat bahwa TTL cache tetap berlaku. Untuk cache default 5 menit, kirim permintaan pemanasan baru setidaknya setiap 5 menit agar cache tetap hangat. Untuk jeda yang lebih panjang antar permintaan pengguna, gunakan [durasi cache 1 jam](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#1-hour-cache-duration) sebagai gantinya.
+Perlu diingat bahwa TTL cache tetap berlaku. Untuk cache default 5 menit, kirim permintaan pemanasan baru setidaknya setiap 5 menit agar cache tetap hangat. Untuk jeda yang lebih panjang antarpermintaan pengguna, gunakan [durasi cache 1 jam](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#1-hour-cache-duration) sebagai gantinya.
 
 ### Batasan
 
@@ -3578,17 +3587,17 @@ Cuplikan kode berikut menampilkan berbagai pola caching prompt. Contoh-contoh in
       ```
     </CodeGroup>
 
-    Contoh komprehensif ini menunjukkan cara menggunakan keempat breakpoint cache yang tersedia untuk mengoptimalkan berbagai bagian prompt Anda:
+    Contoh ini menggunakan keempat breakpoint cache:
 
     1. **Cache alat** (breakpoint cache 1): Parameter `cache_control` pada definisi alat terakhir meng-cache semua definisi alat.
 
-    2. **Cache instruksi yang dapat digunakan kembali** (breakpoint cache 2): Instruksi statis dalam prompt sistem di-cache secara terpisah. Instruksi ini jarang berubah antar permintaan.
+    2. **Cache instruksi yang dapat digunakan kembali** (breakpoint cache 2): Instruksi statis dalam prompt sistem di-cache secara terpisah. Instruksi ini jarang berubah antarpermintaan.
 
     3. **Cache konteks RAG** (breakpoint cache 3): Dokumen basis pengetahuan di-cache secara independen, memungkinkan Anda memperbarui dokumen RAG tanpa membatalkan cache alat atau instruksi.
 
     4. **Cache riwayat percakapan** (breakpoint cache 4): Pesan pengguna terakhir ditandai dengan `cache_control` untuk memungkinkan caching bertahap dari percakapan seiring berjalannya.
 
-    Pendekatan ini memberikan fleksibilitas maksimum:
+    Apa yang digunakan kembali oleh cache bergantung pada apa yang Anda ubah:
 
     * Jika Anda menambahkan giliran baru ke percakapan tanpa mengubah konten sebelumnya, keempat segmen cache digunakan kembali.
     * Jika Anda memperbarui dokumen RAG tetapi mempertahankan alat dan instruksi yang sama, dua segmen cache pertama digunakan kembali.
@@ -3607,7 +3616,9 @@ Cuplikan kode berikut menampilkan berbagai pola caching prompt. Contoh-contoh in
     * `cache_creation_input_tokens`: Token dalam pesan pengguna baru dan giliran asisten sebelumnya (segmen percakapan baru yang sedang di-cache)
     * `cache_read_input_tokens`: Semua token yang sebelumnya di-cache (alat + instruksi + dokumen RAG + percakapan sebelumnya)
 
-    Pola ini sangat efektif untuk:
+    Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), permintaan yang mengedit konten sebelumnya dapat menerima error 400 saat mengirim kembali blok pemikiran. Selama percakapan pada model tersebut, [kirim perubahan dalam pesan baru](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions) sebagai gantinya.
+
+    Pola ini bekerja dengan baik untuk:
 
     * Aplikasi RAG dengan konteks dokumen besar
     * Sistem agen yang menggunakan banyak alat
@@ -3618,11 +3629,11 @@ Cuplikan kode berikut menampilkan berbagai pola caching prompt. Contoh-contoh in
 
 ## Retensi data
 
-Caching prompt (baik otomatis maupun eksplisit) memenuhi syarat ZDR. Anthropic tidak menyimpan teks mentah dari prompt Anda atau respons Claude.
+Caching prompt (baik otomatis maupun eksplisit) memenuhi syarat ZDR. Anthropic tidak menyimpan teks mentah dari prompt Anda atau respons Claude kecuali jika [persyaratan retensi data](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) milik suatu model berlaku, atau jika diperlukan untuk mematuhi hukum atau memerangi penyalahgunaan.
 
 Representasi cache KV (key-value) dan hash kriptografis dari konten yang di-cache hanya disimpan di memori dan tidak disimpan secara permanen (at rest). Entri yang di-cache memiliki masa hidup minimum 5 menit (standar) atau 1 jam (diperpanjang), setelah itu entri tersebut dihapus dengan segera, meskipun tidak seketika.
 
-Entri cache diisolasi antar organisasi dan, pada [beberapa platform](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#cache-storage-and-sharing), antar workspace dalam satu organisasi.
+Entri cache diisolasi antarorganisasi dan, pada [beberapa platform](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#cache-storage-and-sharing), antar-workspace dalam satu organisasi.
 
 ***
 
@@ -3733,7 +3744,7 @@ Entri cache diisolasi antar organisasi dan, pada [beberapa platform](https://pla
 
     1. Kunci cache dibuat menggunakan hash kriptografis dari prompt hingga titik kontrol cache. Ini berarti hanya permintaan dengan prompt identik yang dapat mengakses cache tertentu.
 
-    2. Cache tidak pernah dibagikan antar organisasi, bahkan untuk prompt yang identik. Pada [beberapa platform](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#cache-storage-and-sharing), cache juga diisolasi per workspace dalam satu organisasi.
+    2. Cache tidak pernah dibagikan antarorganisasi, bahkan untuk prompt yang identik. Pada [beberapa platform](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#cache-storage-and-sharing), cache juga diisolasi per workspace dalam satu organisasi.
 
     3. Mekanisme caching dirancang untuk menjaga integritas dan privasi setiap percakapan atau konteks yang unik.
 
@@ -3817,7 +3828,7 @@ Caching prompt tersedia atau dalam versi beta, tergantung pada API, dan layak un
 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
-| Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
+| Status | Layak (pembatasan berlaku untuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
 | Detail | Prompt Anda dan output Claude tidak disimpan. Representasi cache KV dan hash kriptografis disimpan di memori selama TTL cache dan segera dihapus setelah kedaluwarsa. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#data-retention) | — |
 
 Endpoint yang berlaku:

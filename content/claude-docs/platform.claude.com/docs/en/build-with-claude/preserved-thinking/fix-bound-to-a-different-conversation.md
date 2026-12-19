@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 11352dcb9bf02f0ffaa1d2ba035473f9503028545aba0677a63788296e27a96f
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: fbdd62214ef8c4ccd937504320930d08c5389000291b0b0ecd07a8ecfbe5e198
 ---
 
 ---
@@ -600,7 +600,7 @@ thinking_dropped messages.1.content.0 prefix_binding_mismatch
 thinking_dropped messages.3.content.0 prefix_binding_mismatch
 ```
 
-With `"error"` in place of `"drop_block"`, the third request gets [the 400 error](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#prefix-mismatch-error).
+Claude can skip thinking on a turn, so your counts might be lower. With `"error"` in place of `"drop_block"`, the third request gets [the 400 error](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#prefix-mismatch-error).
 
 ### What each `input_transformations` entry means, and which are yours to fix
 

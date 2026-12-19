@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/agents/versions/list
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 9227ed97f1d62c267b65a0fcc1e5e4de7673e89b6b0dc6e90c26457c5cab2f00
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 94a562b5243e9a87e754609d38a43d39092971dbce623d8f0e870e621e050ceb
 ---
 
 ---
@@ -153,6 +153,8 @@ List Agent Versions
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

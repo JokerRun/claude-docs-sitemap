@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/sonnet-5-5/whats-new-sonnet-5-5
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: c69f8f9faafc1646c74ac0ce1f9e4105d877e30fdfb6db688645f83845a564d8
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: b3a2b24cb952126ae94b837e3529c14e7d8b219c7e2fd569857d66a8f046c252
 ---
 
 ---
@@ -57,15 +57,14 @@ tool_choice: type "tool" and "any" are not supported for this model.
 
 Setiap blok pemikiran mencatat model mana yang menghasilkannya. Percakapan yang berpindah model hanya mempertahankan penalaran sebelumnya jika model yang menjadi tujuan perpindahan dapat membaca blok pemikiran model sebelumnya:
 
-| Perpindahan | Mempertahankan penalarannya |
-| ----- | ----- |
-| Ke Claude Sonnet 5.5, dari Claude Sonnet 5 atau sebelumnya, Claude Opus 4.8 atau sebelumnya, atau Claude Haiku 4.5 atau sebelumnya | Ya |
-| Ke Claude Sonnet 5.5, dari Claude Haiku 5.5 | Ya, hanya di Claude API dan Claude Models on Google Cloud (Google managed) |
-| Ke Claude Sonnet 5.5, dari model lain apa pun | Tidak |
-| Dari Claude Sonnet 5.5, ke Claude Opus 5.5, Claude Fable 5.2, atau Claude Mythos 5.2 | Ya, hanya di Claude API dan Claude Models on Google Cloud (Google managed) |
-| Dari Claude Sonnet 5.5, ke model lain apa pun | Tidak |
+| Dari model Claude | Ke model Claude | Mempertahankan penalarannya |
+| ----- | ----- | ----- |
+| Sonnet 5 atau sebelumnya, Opus 4.8 atau sebelumnya, atau Haiku 5.5 atau sebelumnya | Sonnet 5.5 | Ya |
+| Model lain apa pun | Sonnet 5.5 | Tidak |
+| Sonnet 5.5 | Opus 5.5, Fable 5.2, atau Mythos 5.2 | Ya |
+| Sonnet 5.5 | Model lain apa pun | Tidak |
 
-Ketika permintaan membawa blok yang tidak dapat dibaca oleh model target, API tidak menyertakan blok tersebut sebelum model menerimanya. Permintaan berhasil, dan blok yang tidak disertakan tidak ditagih. Dengan header beta `thinking-binding-controls-2026-08-01`, API melaporkan blok yang tidak disertakan tersebut dalam array `input_transformations` tingkat atas. Lihat [Beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models). Untuk peralihan yang tidak melibatkan Claude Sonnet 5.5, lihat [Peralihan model mana yang mempertahankan penalaran di Claude API](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#which-model-switches-keep-reasoning).
+Ketika permintaan membawa blok yang tidak dapat dibaca oleh model target, API tidak menyertakan blok tersebut sebelum model menerimanya. Permintaan berhasil, dan blok yang tidak disertakan tidak ditagih. Dengan header beta `thinking-binding-controls-2026-08-01`, API melaporkan blok yang dibuang tersebut di dalam array `input_transformations` tingkat atas. Lihat [Beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models). Untuk peralihan yang tidak melibatkan Claude Sonnet 5.5, lihat [Peralihan model mana yang mempertahankan penalaran](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#which-model-switches-keep-reasoning).
 
 API juga memeriksa apakah ada sesuatu sebelum blok pemikiran Claude Sonnet 5.5 yang telah berubah sejak model menghasilkan blok tersebut. “Prefix check” (pemeriksaan prefiks) ini mencakup prompt `system`, `tools`, dan setiap pesan sebelumnya. Pertahankan percakapan tetap “append-only” (hanya ditambahkan): ubah instruksi atau alat dengan [pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages), bukan dengan pengeditan.
 

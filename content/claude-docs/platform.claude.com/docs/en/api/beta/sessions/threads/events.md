@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/threads/events
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 7f87ded75a1d5f38156295a7a3a09f3c4d8458a7eb22378f65c057dac14dda6e
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 0c26bc3719ebd73b131559389473737e3592c58886a69f528efb58c6c2b9bc53
 ---
 
 ---
@@ -151,6 +151,8 @@ List Session Thread Events
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -3530,6 +3532,8 @@ Stream Session Thread Events
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

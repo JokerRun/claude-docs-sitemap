@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/code-review-local
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 290cc403ab6f2bb5b186dbe35c1e393e27e318b9144e57ec22994e9a20d45837
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: f0b7ba84618db7aaabfa0531a1a75afef86c511e3ddf4499ed2cfe6c1311dc96
 ---
 
 ---
@@ -27,7 +27,7 @@ The command works on any plan. The review runs in your own session, so it counts
 
 > [!NOTE]
 >
-> To have every pull request in a repository reviewed automatically on GitHub, see [Code Review](https://code.claude.com/docs/en/code-review.md), a managed service that an Owner of a Claude organization turns on.
+> To have every pull request in a repository reviewed automatically on GitHub, see [Code Review](https://code.claude.com/docs/en/code-review.md), a managed service that an Owner or [Claude Ship admin](https://code.claude.com/docs/en/claude-ship.md#delegate-claude-ship-administration) turns on.
 
 `/review` is an alias of `/code-review`.
 

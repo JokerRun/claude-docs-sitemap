@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/create
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 25005a3ddc537c1fed2a22b18520c8cb5b3c49e1e1b19fa2db20628db2936ad9
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 04658f462a6a2066d6d20630c4fe7e9280983e667cb8248cb5240cbabb4c7389
 ---
 
 ---
@@ -133,6 +133,8 @@ Create Workspace
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

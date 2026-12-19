@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/create
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 4d5fd8847cff6fa0684118441f7cc223ae2391810bfe8d113e820abb5aa0b999
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 1b1fd6ad6b5e4497129a8c8170bfac2b5c02523d4f8093cd497b1121e4f9fa40
 ---
 
 ---
@@ -133,6 +133,8 @@ Create Agent
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

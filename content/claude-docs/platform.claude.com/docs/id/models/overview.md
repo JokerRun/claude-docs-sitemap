@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/overview
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: b891d7a075b1e84c0c4e2368a578f2832e564ef79efd233e2cc34706fe7e9716
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 92c6462ef810b0cb76eb2b108d68e1258ae903630c16b8263ba0e179b8a5aefa
 ---
 
 ---
@@ -125,11 +125,11 @@ Referensi API mencantumkan parameter dan respons lengkap dari endpoint Daftar Mo
 
 ## Kinerja prompt dan output
 
-Model Claude terkini unggul dalam:
+Model Claude terkini unggul dalam penalaran, pengodean, tugas multibahasa, penanganan konteks panjang, kejujuran, dan pemrosesan gambar. Untuk panduan prompting umum dan khusus model, lihat [Praktik terbaik prompting](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
-* **Kinerja:** Hasil kelas atas dalam penalaran, pengodean, tugas multibahasa, penanganan konteks panjang, kejujuran, dan pemrosesan gambar. Lihat [Praktik terbaik prompting](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices) untuk panduan prompting umum dan khusus model.
-* **Respons yang menarik:** Model Claude ideal untuk aplikasi yang membutuhkan interaksi yang kaya dan mirip manusia. Jika Anda lebih menyukai respons yang lebih ringkas, sesuaikan prompt Anda untuk mengarahkan model ke panjang output yang Anda inginkan. Lihat [panduan rekayasa prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering) untuk detailnya.
-* **Kualitas output:** Saat bermigrasi dari generasi model sebelumnya, Anda mungkin melihat peningkatan yang lebih besar dalam kinerja secara keseluruhan. Jika Anda menggunakan Claude Opus 5 atau yang lebih lama, lihat [panduan migrasi Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide).
+Respons Claude yang menarik cocok untuk aplikasi yang membutuhkan interaksi yang kaya dan mirip manusia. Jika Anda lebih menyukai respons yang lebih singkat, gunakan [rekayasa prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering) untuk mengarahkan model ke panjang yang Anda inginkan.
+
+Saat bermigrasi dari generasi model sebelumnya, Anda mungkin melihat peningkatan yang lebih besar dalam kinerja secara keseluruhan. Jika Anda menggunakan Claude Opus 5 atau yang lebih lama, lihat [panduan migrasi Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide).
 
 ## Mulai menggunakan Claude
 

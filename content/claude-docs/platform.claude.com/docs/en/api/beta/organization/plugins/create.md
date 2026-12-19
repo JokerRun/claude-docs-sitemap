@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/plugins/create
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: b4b55f10a8ce065500f1fdccd218f84a5dab3702911f1d7e2de1b4b093b9b52b
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: aeafe6667053de1d37e99c19a1190d818ad13bc950b25caeb1f39f3bd2d17b44
 ---
 
 ---
@@ -164,6 +164,8 @@ The `anthropic-beta: ce-plugins-2026-09-01` header is accepted but not required.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/update
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 677bd4469ace7af0c981dff204423e050e0430e0c41964a77e97c8aab4e1c5d2
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 3377672954a6ebf2477c1e05509a7721011c1ded3c4b122213c50a8f3945bae8
 ---
 
 ---
@@ -157,6 +157,8 @@ Console session.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

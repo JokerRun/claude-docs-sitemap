@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: a663fa5ed0f8cb613a4078c4fdb4d5effe6bb3c7902f60822381cb0e526dda65
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 576a389cf48f5121c03654dad02374171e07042c744650bfdd96f3e255c3bd4d
 ---
 
 ---
@@ -39,7 +39,7 @@ Anda tidak perlu mengubah apa pun jika salah satu dari hal berikut benar:
 
 * Claude Code, claude.ai, atau Claude Managed Agents mengelola riwayat percakapan Anda.
 * Claude Agent SDK mengelola riwayat tersebut, dan prompt sistem yang Anda berikan kepada SDK tetap sama.
-* Kode Anda mengikuti [tiga kebiasaan integrasi append-only](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check), dan tidak ada yang menulis ulang permintaannya di tengah jalan.
+* Kode Anda mengikuti [tiga kebiasaan integrasi append-only](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check), dan tidak ada yang menulis ulang permintaannya di tengah jalan. Dengan konektor MCP, kode Anda juga harus [menyematkan daftar alat setiap server](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#pin-mcp-tool-list).
 * Anda tidak memanggil [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes) mana pun.
 
 Jika permintaan Anda melewati sebuah library, proxy, atau gateway, [bandingkan apa yang dikirimkannya dengan apa yang Anda kirim](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#find-the-change-details). Jika Anda menjalankan salah satunya, lihat [Library, proxy, dan gateway](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions#libraries-proxies-gateways) untuk mengetahui apa yang harus diteruskan.
@@ -119,7 +119,7 @@ Penyebab lain, seperti melewatkan blok pemikiran yang teksnya kosong atau memban
 
 ## Apa yang dilakukan setiap model ketika pemeriksaan prefiks gagal
 
-Di Claude API dan [beberapa platform cloud](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#feature-availability), hasil dari gagal dalam pemeriksaan prefiks ketika permintaan tidak menyertakan [`prefix_mismatch_behavior`](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls) bergantung pada modelnya:
+Model-model berikut memiliki pemikiran yang dipertahankan. Model-model tersebut menjalankan pemeriksaan prefiks di Claude API dan [beberapa platform cloud](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#feature-availability). Kecuali Anda [memilih perilaku](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls) dengan `prefix_mismatch_behavior` (java, php: `prefixMismatchBehavior`; csharp, go: `PrefixMismatchBehavior`), hasil dari pemeriksaan yang gagal bergantung pada model tujuan permintaan Anda:
 
 | Model dengan pemikiran yang dipertahankan | Hasil |
 | ----- | ----- |
@@ -131,22 +131,27 @@ Di Claude API dan [beberapa platform cloud](https://platform.claude.com/docs/id/
 | Claude Sonnet 5.5 | [Kemungkinan error 400](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#possible-400-error) |
 | Claude Haiku 5.5 | [Kemungkinan error 400](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#possible-400-error) |
 
-Jika tabel menyebutkan “Kemungkinan error 400,” ada dua kasus: permintaan yang gagal dalam pemeriksaan prefiks mungkin mendapatkan error 400 atau tidak mendapatkan error. Ketika tidak ada error yang dikembalikan, blok yang gagal dalam pemeriksaan prefiks sampai ke model. Claude membacanya seperti input lainnya, Anda ditagih untuk blok-blok tersebut, dan Claude bekerja berdasarkan penalaran tentang konten yang sejak itu telah berubah.
-
-Pada model-model tersebut, Anda dapat [memeriksa kasus mana yang didapatkan sebuah permintaan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#check-which-case), tetapi [tangani kedua kasus](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#handle-either-outcome).
-
-Di dua platform, error 400 pada model-model tersebut bergantung pada kapan akun atau proyek pertama kali menggunakan model Claude mana pun di platform tersebut:
-
-* **Amazon Bedrock:** berlaku untuk akun AWS yang pertama kali menggunakan Claude di Bedrock pada atau setelah 31 Agustus 2026
-* **Claude Models on Google Cloud (Google managed):** berlaku untuk proyek Google Cloud yang pertama kali menggunakan Claude di sana pada atau setelah 31 Agustus 2026
-
-Pada model-model tersebut, akun dan proyek yang pertama kali menggunakan Claude di platform tersebut sebelum tanggal itu dapat mendapatkan salah satu dari kedua kasus.
+Message Batches API adalah pengecualian. [Item batch](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#batches) yang tidak menyertakan `prefix_mismatch_behavior` (java, php: `prefixMismatchBehavior`; csharp, go: `PrefixMismatchBehavior`) tidak mendapatkan error, dan API dapat tidak menyertakan blok yang gagal dalam pemeriksaan prefiks.
 
 <Tip>
   Kode yang mengikuti [tiga kebiasaan integrasi append-only](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) tidak menyebabkan kegagalan dalam pemeriksaan prefiks.
 </Tip>
 
-[Item Message Batches](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#batches) yang tidak menyertakan `prefix_mismatch_behavior` tidak mendapatkan error, dan API dapat tidak menyertakan blok yang gagal dalam pemeriksaan prefiks.
+### Model dengan kemungkinan error 400
+
+Pada model yang ditandai “Kemungkinan error 400,” ada dua kasus untuk permintaan yang gagal dalam pemeriksaan prefiks:
+
+* **Error 400:** API menolak permintaan tersebut.
+* **Tidak ada error:** Blok yang gagal dalam pemeriksaan prefiks sampai ke model seperti input lainnya, dan Anda ditagih untuk blok-blok tersebut. Claude bekerja berdasarkan penalaran tentang konten yang sejak itu telah berubah.
+
+Anda dapat [memeriksa kasus mana yang didapatkan sebuah permintaan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#check-which-case), tetapi tulis kode Anda untuk [menangani kedua kasus](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#handle-either-outcome).
+
+Di dua platform, error 400 pada model-model ini bergantung pada kapan akun atau proyek Anda pertama kali menggunakan model Claude mana pun di sana:
+
+* **Amazon Bedrock:** Error ini berlaku untuk akun AWS yang pertama kali menggunakan Claude di Bedrock pada atau setelah 31 Agustus 2026.
+* **Claude Models on Google Cloud (Google managed):** Error ini berlaku untuk proyek Google Cloud yang pertama kali menggunakan Claude di sana pada atau setelah 31 Agustus 2026.
+
+Akun dan proyek yang pertama kali menggunakan Claude di platform tersebut sebelum tanggal itu dapat mengalami salah satu dari kedua kasus tersebut.
 
 ## Tangani kedua kasus
 

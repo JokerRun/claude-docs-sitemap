@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/workspaces/list
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: bc1029c7eb4cfc3900714e26bbbe468ee19912d2221b55ef35990c72a3195d59
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 29be264af4f42d656c1a56ced2073c84e48c4302d164fa05d709351c5955c135
 ---
 
 ---
@@ -159,6 +159,8 @@ rules with `applies_to_all_workspaces` or a legacy single
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

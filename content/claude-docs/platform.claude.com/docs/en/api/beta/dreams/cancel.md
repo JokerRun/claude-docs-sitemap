@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/dreams/cancel
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 691c6bfe0f0b67eee42359851116b68ff2025a227f33f2329b96170cb9ec8858
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: e5bc246bbd58f9e6bb334ad422cf5091ffc91a24458c595155056a6c1cfd9228
 ---
 
 ---
@@ -143,6 +143,8 @@ See the [Dreams guide](https://platform.claude.com/docs/en/managed-agents/dreams
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

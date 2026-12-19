@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 9dc6ee24233bf8dadbf98f8ef77217faf15fa26b667ec6f583ff03a3f0d1b153
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: d21d80c5f31d1ba96189bf8ad57c06e2f3a0b24872033cc5a512126a1c54b16d
 ---
 
 ---
@@ -215,7 +215,7 @@ Berikut adalah perbedaan paling substansial dibandingkan menggunakan OpenAI:
 * Parameter `strict` untuk function calling diabaikan, yang berarti JSON penggunaan alat tidak dijamin mengikuti skema yang diberikan. Untuk kesesuaian skema yang terjamin, gunakan [Claude API native dengan output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs).
 * `response_format` hanya menerima `json_schema` dengan `strict: true`. Permintaan yang menetapkan `json_object` atau `text` mengembalikan error 400.
 * Pada model Claude 4.7 dan yang lebih baru serta Claude Mythos Preview, `temperature` di bawah 1 atau `top_p` selain `0.99` mengembalikan error 400. Hilangkan kedua field tersebut.
-* Pada [beberapa model](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk#simple-fields), `tool_choice` yang memaksa pemanggilan alat (`"required"` atau fungsi bernama) mengembalikan error 400. Gunakan `"auto"` sebagai gantinya.
+* Pada [beberapa model](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use), `tool_choice` yang memaksa pemanggilan alat (`"required"` atau fungsi bernama) mengembalikan error 400. Gunakan `"auto"` sebagai gantinya.
 * `reasoning_effort` diabaikan. Untuk cara kerja pemikiran melalui lapisan kompatibilitas, lihat [Dukungan pemikiran](https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk#thinking-support).
 * Input audio dan file tidak didukung. Permintaan yang menyertakan bagian konten `input_audio` atau `file` mengembalikan error 400.
 * Caching prompt tidak didukung. Untuk menggunakan caching prompt, gunakan [Claude API](https://platform.claude.com/docs/id/api/overview) native.
@@ -234,15 +234,12 @@ Sebagian besar input ke OpenAI SDK dipetakan secara jelas dan langsung ke parame
 
 ### Dukungan pemikiran
 
-Pada model Claude 5 dan Claude Mythos Preview, [pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking) aktif secara default, sehingga Anda dapat menghilangkan field `thinking`. Untuk menggunakan pemikiran pada model lain melalui lapisan kompatibilitas, tetapkan field `thinking` pada body permintaan ke `{"type": "enabled", "budget_tokens": N}`. `N` harus minimal 1.024 dan kurang dari `max_tokens` atau `max_completion_tokens`, mana pun yang Anda tetapkan.
+Cara Anda menggunakan [pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking) bergantung pada model:
 
-Lapisan kompatibilitas berbeda dari Claude API native dalam hal-hal berikut:
+* **Model Claude 5 dan yang lebih baru serta Claude Mythos Preview:** Hilangkan field `thinking`. Pemikiran aktif secara default.
+* **Model lain:** Tetapkan `thinking` ke `{"type": "enabled", "budget_tokens": N}`. `N` harus minimal 1.024 dan kurang dari `max_tokens` atau `max_completion_tokens`, mana pun yang Anda tetapkan.
 
-* Respons tidak menyertakan pemikiran Claude. Claude API native dapat mengembalikan [pemikiran yang diringkas](https://platform.claude.com/docs/id/build-with-claude/thinking#summarized-thinking).
-* Menetapkan `thinking` ke `{"type": "adaptive"}` mengembalikan error 400.
-* Pada [model yang menolak `enabled`](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#rejected-configurations) di Claude API native, lapisan kompatibilitas mengonversi `enabled` menjadi pemikiran adaptif. Pada model-model tersebut, `budget_tokens` wajib diisi tetapi tidak berpengaruh.
-
-OpenAI SDK tidak memiliki parameter `thinking`, sehingga contoh berikut mengirimkannya sebagai field tambahan di body permintaan.
+OpenAI SDK tidak memiliki parameter `thinking`, sehingga contoh Claude Sonnet 4.6 berikut mengirimkannya sebagai field tambahan pada body permintaan.
 
 <CodeGroup exclude="shell, php">
   ```python Python
@@ -315,6 +312,12 @@ OpenAI SDK tidak memiliki parameter `thinking`, sehingga contoh berikut mengirim
   ```
 </CodeGroup>
 
+Pemikiran bekerja secara berbeda di lapisan kompatibilitas dibandingkan di Claude API native:
+
+* Respons tidak menyertakan pemikiran Claude. Claude API native dapat mengembalikan [pemikiran yang diringkas](https://platform.claude.com/docs/id/build-with-claude/thinking#summarized-thinking).
+* Menetapkan `thinking` ke `{"type": "adaptive"}` mengembalikan error 400.
+* Pada [model yang menolak `enabled`](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#rejected-configurations) di Claude API native, lapisan kompatibilitas mengonversi `enabled` menjadi pemikiran adaptif. Pada model-model tersebut, `budget_tokens` wajib diisi tetapi tidak berpengaruh.
+
 ## Batas laju
 
 “Rate limit” (batas laju) mengikuti [batas standar](https://platform.claude.com/docs/id/api/rate-limits) Anthropic untuk endpoint `/v1/messages`.
@@ -334,11 +337,11 @@ OpenAI SDK tidak memiliki parameter `thinking`, sehingga contoh berikut mengirim
 | `stream_options` | Didukung penuh |
 | `top_p` | Diteruskan ke model. Model Claude 4.7 dan yang lebih baru serta Claude Mythos Preview mengembalikan error 400 untuk nilai apa pun selain `0.99`, yaitu nilai default, jadi hilangkan parameter ini. Permintaan yang menetapkan `temperature` dan `top_p` sekaligus juga mengembalikan error 400. Lihat [Menggunakan Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). |
 | `parallel_tool_calls` | Didukung penuh |
-| `tool_choice` | Didukung dengan batasan. `"required"` dan fungsi bernama memaksa pemanggilan alat. Beberapa model mengembalikan error 400 untuk penggunaan alat yang dipaksakan: Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, dan Claude Mythos 5.1. Gunakan `"auto"` pada model-model tersebut. Lihat [Memaksa penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use). |
+| `tool_choice` | Didukung dengan batasan. Pada [beberapa model](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use), memaksa pemanggilan alat dengan `"required"` atau fungsi bernama mengembalikan error 400. Gunakan `"auto"` pada model-model tersebut. |
 | `stop` | Semua stop sequence non-whitespace berfungsi |
 | `temperature` | Antara 0 dan 1 (inklusif). Nilai lebih besar dari 1 dibatasi menjadi 1. Pada model Claude 4.7 dan yang lebih baru serta Claude Mythos Preview, nilai apa pun di bawah 1 mengembalikan error 400, jadi hilangkan parameter ini. Lihat [Menggunakan Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). |
 | `n` | Harus tepat 1. Nilai lain apa pun mengembalikan error 400. |
-| `response_format` | Didukung dengan batasan. Hanya `json_schema` dengan `strict: true` yang diterima, dan [batasan JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#json-schema-limitations) output terstruktur berlaku. Nilai lain apa pun, termasuk `json_object` dan `text`, mengembalikan error 400. |
+| `response_format` | Didukung dengan batasan. Hanya `json_schema` dengan `strict: true` yang diterima, dan [batasan JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#json-schema-limitations) output terstruktur berlaku. Nilai lain apa pun, termasuk `json_object` dan `text`, mengembalikan error 400. |
 | `response_format.json_schema.description` | Diabaikan. Letakkan teks tersebut dalam `description` di dalam `schema` sebagai gantinya. |
 | `logprobs` | Diabaikan |
 | `metadata` | Diabaikan |

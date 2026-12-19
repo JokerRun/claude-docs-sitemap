@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/skills-guide
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: aefde35d883f6999756ddcf01a2e19cc09c4a835fc860df2fff18ce724efd0ab
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: ea8a3973df7900d75d7f8c88bef2c79fb3f0e08205181757e8560a534f7cd5a3
 ---
 
 ---
@@ -1359,7 +1359,13 @@ Objek `container` pada respons membawa `id` container dan timestamp `expires_at`
 
 ### Operasi yang berjalan lama
 
-Skills mungkin melakukan operasi yang memerlukan beberapa giliran. Tangani alasan berhenti `pause_turn`:
+Skills mungkin melakukan operasi yang memerlukan beberapa permintaan. Respons mungkin menyertakan alasan berhenti `pause_turn`, yang menunjukkan bahwa API menjeda operasi Skill yang berjalan lama. Kirimkan kembali respons tersebut apa adanya dalam permintaan berikutnya [agar Claude dapat melanjutkan gilirannya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools#the-server-side-loop-and-pause-turn).
+
+<Note>
+  Kirimkan kembali ID container dari respons tersebut bersama permintaan itu, dalam objek `container` yang sama dengan Skills Anda. Tanpa ID tersebut, permintaan akan berjalan di container baru, dan file dari bagian sebelumnya dalam giliran tersebut akan hilang.
+</Note>
+
+Tangani alasan berhenti `pause_turn`:
 
 <CodeGroup exclude="shell:cURL, shell:CLI">
   <CodeGroupItem language="cURL">
@@ -1774,10 +1780,6 @@ Skills mungkin melakukan operasi yang memerlukan beberapa giliran. Tangani alasa
   }
   ```
 </CodeGroup>
-
-<Note>
-  Respons mungkin menyertakan alasan berhenti `pause_turn`, yang menunjukkan bahwa API menjeda operasi Skill yang berjalan lama. Anda dapat mengirimkan kembali respons tersebut apa adanya dalam permintaan berikutnya agar Claude dapat melanjutkan gilirannya, atau memodifikasi kontennya jika Anda ingin menginterupsi percakapan dan memberikan panduan tambahan. Kirimkan kembali ID container dari respons tersebut bersama permintaan itu, dalam objek `container` yang sama dengan Skills Anda, seperti yang ditunjukkan dalam contoh. Tanpa ID tersebut, permintaan akan berjalan di container baru, dan file dari bagian sebelumnya dalam giliran tersebut akan hilang.
-</Note>
 
 ### Menggunakan beberapa Skills
 

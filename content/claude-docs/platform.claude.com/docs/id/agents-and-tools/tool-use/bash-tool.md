@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/bash-tool
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 99a631f7f1640280e95620605ad3f68540ecc5d400d12c01f456861e701279fc
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 14d07d2043a86f42b763802015a75b4c5b140778d4c447f2b47984b971880cb3
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Alat sisi klien yang dijalankan di environment Anda.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Alat sisi klien yang dijalankan di environment Anda.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -2290,7 +2290,7 @@ Alat bash tersedia di semua model dan layak untuk retensi data nol dan kesiapan 
 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
-| Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
+| Status | Layak (pembatasan berlaku untuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
 | Detail | Alat sisi klien yang dijalankan di environment Anda. | — |
 
 Endpoint yang berlaku:

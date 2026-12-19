@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/use-case-guides/customer-support-chat
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: c2e08a2a3251436e1efe5734ea5d734b47c80d3d13f66eb2ffb1a909034b25b7
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: e87df6b172a9d494862b4e579aa87c3c0ce0de05938810600afa9721fc422c9c
 ---
 
 ---
@@ -188,9 +188,9 @@ Berikut adalah kriteria dan tolok ukur yang dapat digunakan untuk mengevaluasi d
 
 ### Pilih model Claude yang tepat
 
-Pilihan model bergantung pada kompromi antara biaya, akurasi, dan waktu respons.
+Pilihan model bergantung pada kompromi antara biaya, akurasi, dan waktu respons. Untuk keseimbangan ketiganya, mulailah dengan Claude Opus 5.5. Model ini cocok bahkan untuk skenario dukungan paling kompleks, yang memerlukan penalaran mendalam di sepanjang percakapan panjang dengan banyak langkah.
 
-Untuk chat dukungan pelanggan, Claude Opus 5.5 sangat cocok untuk menyeimbangkan kecerdasan, “latency” (latensi), dan biaya, termasuk skenario dukungan paling kompleks yang memerlukan penalaran mendalam di sepanjang percakapan panjang dengan banyak langkah. Namun, untuk kasus di mana Anda memiliki alur percakapan dengan beberapa prompt termasuk RAG, penggunaan alat, atau prompt dengan konteks panjang, Claude Haiku 5.5 mungkin lebih cocok untuk mengoptimalkan latensi. [Effort](https://platform.claude.com/docs/id/build-with-claude/effort) adalah kontrol utamanya untuk kecepatan: `low` adalah tingkat tercepat, cocok untuk chat dan tugas alat yang singkat.
+Untuk balasan yang lebih cepat, turunkan tingkat [effort](https://platform.claude.com/docs/id/build-with-claude/effort). Jika “retrieval-augmented generation” (generasi yang diperkaya pengambilan), atau RAG, penggunaan alat, atau prompt yang panjang masih membuat balasan terlalu lambat, cobalah Claude Haiku 5.5. Model tersebut paling cepat pada effort `low`, yang cocok untuk chat dan tugas alat yang singkat.
 
 ### Bangun prompt yang kuat
 

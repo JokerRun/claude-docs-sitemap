@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-azure-key-vault
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 6ad540b02a8ad72fde08d0d387d528257eb1d8f9fcceec3c3eaa90719b2cd230
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 93b0edfaefbd94836bca6dfeaa545738e46c9b7f9c68f347992f568df3a2a1fc
 ---
 
 ---
@@ -43,7 +43,7 @@ Langkah-langkah ini memberikan akses ke kunci Anda kepada aplikasi multitenant A
 * **Nama:** `anthropic-cmek-client-us`
 * **Client ID:** `8635ae1a-3e5d-44e8-a4ed-e0f614466f87`
 
-Gunakan hanya client ID dan nama ini, jangan pernah yang dikirim melalui email atau chat. Aplikasi ini tidak meminta izin Microsoft Graph apa pun.
+Gunakan hanya client ID dan nama ini, jangan pernah yang dikirim melalui email atau chat. Aplikasi ini tidak meminta izin Microsoft Graph apa pun. Peran yang Anda tetapkan memungkinkan aplikasi ini membaca metadata kunci Anda dan menggunakan kunci tersebut untuk membungkus dan membuka bungkus kunci lain.
 
 ### Periksa vault
 
@@ -51,11 +51,12 @@ Untuk latensi terendah, gunakan vault di `northcentralus` atau `eastus2`. Jalank
 
 ```bash
 az keyvault show --name <your-vault-name> \
-  --query "{rbac:properties.enableRbacAuthorization, purge:properties.enablePurgeProtection, pub:properties.publicNetworkAccess, net:properties.networkAcls.defaultAction, ipRules:properties.networkAcls.ipRules, uri:properties.vaultUri, tenantId:properties.tenantId}"
+  --query "{sku:properties.sku.name, rbac:properties.enableRbacAuthorization, purge:properties.enablePurgeProtection, pub:properties.publicNetworkAccess, net:properties.networkAcls.defaultAction, ipRules:properties.networkAcls.ipRules, uri:properties.vaultUri, tenantId:properties.tenantId}"
 ```
 
 | Bidang | Harus bernilai |
 | ----- | ----- |
+| `sku` | `"premium"` untuk [kunci AES](https://platform.claude.com/docs/id/manage-claude/cmek-azure-key-vault#choose-a-key-type). `"standard"` hanya mendukung kunci RSA yang dilindungi perangkat lunak. |
 | `rbac` | `true` |
 | `purge` | `true`. Jika nilainya `false` atau `null`, aktifkan perlindungan purge terlebih dahulu. Anda tidak dapat menonaktifkannya lagi. |
 | `pub` | `"Enabled"`. Endpoint privat tidak didukung. |
@@ -63,9 +64,21 @@ az keyvault show --name <your-vault-name> \
 
 Salin `uri` (URI vault) dan `tenantId`.
 
+### Pilih jenis kunci
+
+Untuk setiap kunci baru, Anthropic sangat merekomendasikan AES 256-bit. Kunci AES memerlukan vault Premium. Kunci RSA juga didukung.
+
+| Jenis kunci | Nilai `--kty` | Ukuran | `sku` vault |
+| ----- | ----- | ----- | ----- |
+| AES, dilindungi perangkat keras (sangat direkomendasikan) | `oct-HSM` | 256-bit | Premium |
+| RSA, dilindungi perangkat keras | `RSA-HSM` | 3072-bit atau lebih besar | Premium |
+| RSA, dilindungi perangkat lunak | `RSA` | 3072-bit atau lebih besar | Standard atau Premium |
+
+Jika Anda sudah menggunakan kunci RSA untuk CMEK, jangan tambahkan versi AES ke kunci tersebut. Memindahkan kunci yang sudah ada ke AES saat ini tidak didukung.
+
 ### Buat kunci dan berikan akses
 
-Di halaman ini, `<ORGANIZATION_UUID>` adalah [ID organisasi Anthropic](https://platform.claude.com/docs/id/manage-claude/cmek-azure-key-vault#prerequisites) Anda dalam huruf kecil. Untuk menggunakan kunci yang sudah Anda miliki, [tambahkan tag organisasi](https://platform.claude.com/docs/id/manage-claude/cmek-azure-key-vault#organization-tag) terlebih dahulu.
+Di halaman ini, `<ORGANIZATION_UUID>` adalah [ID organisasi Anthropic](https://platform.claude.com/docs/id/manage-claude/cmek-azure-key-vault#prerequisites) Anda dalam huruf kecil. Untuk menggunakan kunci yang sudah Anda miliki, [tambahkan tag organisasi](https://platform.claude.com/docs/id/manage-claude/cmek-azure-key-vault#organization-tag) terlebih dahulu. Jika `net` vault bernilai `"Deny"`, jalankan perintah `az keyvault key` di halaman ini dari alamat yang diizinkan oleh vault.
 
 <Tabs>
   <Tab title="Portal Azure">
@@ -88,47 +101,33 @@ Di halaman ini, `<ORGANIZATION_UUID>` adalah [ID organisasi Anthropic](https://p
         </Frame>
       </Step>
 
-      <Step title="Buka halaman Create a key">
-        Buka key vault Anda dan pilih **Keys**. Klik **Generate/Import**.
-      </Step>
+      <Step title="Buat kunci di vault Anda">
+        Di Cloud Shell, beralihlah ke Bash dan jalankan perintah ini. Perintah ini membuat kunci AES, membatasinya ke operasi membungkus dan membuka bungkus, dan menambahkan tag organisasi.
 
-      <Step title="Buat kunci RSA di vault Anda">
-        Tetapkan nilai-nilai berikut:
+        ```bash
+        az keyvault key create \
+          --vault-name <your-vault-name> \
+          --name <your-key-name> \
+          --kty oct-HSM --size 256 \
+          --ops wrapKey unwrapKey \
+          --tags anthropic-org-<ORGANIZATION_UUID>=true
+        ```
 
-        * **Name:** nama untuk kunci
-        * **Key type:** RSA
-        * **RSA key size:** 3072 atau lebih besar
+        Ganti placeholder berikut:
 
-        Klik tautan di sebelah **Tags**.
-      </Step>
+        * **`<your-vault-name>`:** nama key vault Anda
+        * **`<your-key-name>`:** nama yang tidak digunakan oleh kunci lain di vault (menggunakan kembali nama yang sudah ada akan menambahkan versi baru ke kunci yang sudah ada)
+        * **`<ORGANIZATION_UUID>`:** ID organisasi Anthropic Anda dalam huruf kecil
 
-      <Step title="Tambahkan tag organisasi">
-        Masukkan nilai-nilai berikut:
-
-        * **Tag Name:** `anthropic-org-<ORGANIZATION_UUID>`
-        * **Tag Value:** `true`
-
-        Klik **OK**, lalu klik **Create**.
-
-        <Frame caption="Buat kunci RSA berukuran 3072 atau lebih besar, dengan tag anthropic-org-<ORGANIZATION_UUID> yang diatur ke true.">
-          ![Halaman Create a key di Azure Key Vault dengan RSA, ukuran kunci 3072, dan tag anthropic-org yang diatur ke true.](https://platform.claude.com/docs/images/cmek/azure-create-key-tag.png)
-        </Frame>
-      </Step>
-
-      <Step title="Batasi operasi yang diizinkan">
-        Buka kunci baru tersebut, lalu buka versinya saat ini. Di bawah **Permitted operations**, hapus centang semua kotak kecuali **Wrap Key** dan **Unwrap Key**. Klik **Save**.
-
-        <Frame caption="Batasi operasi yang diizinkan ke Wrap Key dan Unwrap Key. Versi kunci menampilkan tag organisasi.">
-          ![Versi kunci Azure Key Vault dengan 1 tag dan Permitted operations yang dibatasi ke Wrap Key dan Unwrap Key.](https://platform.claude.com/docs/images/cmek/azure-permitted-operations-tag.png)
-        </Frame>
+        Untuk membuat kunci RSA sebagai gantinya, ganti `--kty oct-HSM --size 256` dengan `--kty RSA-HSM --size 3072` di vault Premium atau `--kty RSA --size 3072` di vault mana pun.
       </Step>
 
       <Step title="Buka kontrol akses kunci">
-        Buka kunci itu sendiri, bukan vault. Pilih tab **Access control (IAM)** miliknya dan klik **Add > Add role assignment**.
+        Buka key vault Anda dan pilih **Keys**. Buka kunci itu sendiri, bukan vault. Pilih tab **Access control (IAM)** miliknya dan klik **Add > Add role assignment**.
       </Step>
 
       <Step title="Pilih peran">
-        Di tab **Role**, pilih **Key Vault Crypto User**. Klik **Next**.
+        Di tab **Role**, pilih **Key Vault Crypto Service Encryption User**. Klik **Next**.
       </Step>
 
       <Step title="Tambahkan service principal Anthropic">
@@ -157,23 +156,25 @@ Di halaman ini, `<ORGANIZATION_UUID>` adalah [ID organisasi Anthropic](https://p
         ```
       </Step>
 
-      <Step title="Buat kunci RSA di vault Anda">
+      <Step title="Buat kunci di vault Anda">
+        Perintah ini membuat kunci AES, membatasinya ke operasi membungkus dan membuka bungkus, dan menambahkan tag organisasi.
+
         ```bash
         az keyvault key create \
           --vault-name <your-vault-name> \
           --name <your-key-name> \
-          --kty RSA --size 3072 \
+          --kty oct-HSM --size 256 \
           --ops wrapKey unwrapKey \
           --tags anthropic-org-<ORGANIZATION_UUID>=true
         ```
 
-        Ganti placeholder:
+        Ganti placeholder berikut:
 
         * **`<your-vault-name>`:** nama key vault Anda
-        * **`<your-key-name>`:** nama untuk kunci
+        * **`<your-key-name>`:** nama yang tidak digunakan oleh kunci lain di vault (menggunakan kembali nama yang sudah ada akan menambahkan versi baru ke kunci yang sudah ada)
         * **`<ORGANIZATION_UUID>`:** ID organisasi Anthropic Anda dalam huruf kecil
 
-        Untuk kunci yang didukung HSM, gunakan `--kty RSA-HSM`.
+        Untuk membuat kunci RSA sebagai gantinya, ganti `--kty oct-HSM --size 256` dengan `--kty RSA-HSM --size 3072` di vault Premium atau `--kty RSA --size 3072` di vault mana pun.
       </Step>
 
       <Step title="Berikan service principal Anthropic akses ke kunci Anda">
@@ -181,7 +182,7 @@ Di halaman ini, `<ORGANIZATION_UUID>` adalah [ID organisasi Anthropic](https://p
         VAULT_ID=$(az keyvault show --name <your-vault-name> --query id -o tsv)
 
         az role assignment create \
-          --role "Key Vault Crypto User" \
+          --role "Key Vault Crypto Service Encryption User" \
           --assignee-object-id <sp-object-id> \
           --assignee-principal-type ServicePrincipal \
           --scope "${VAULT_ID}/keys/<your-key-name>"
@@ -201,7 +202,7 @@ Siapa pun yang menambahkan kunci di Claude memerlukan URI vault, nama kunci, dan
 
 ### Tambahkan tag organisasi ke kunci yang sudah Anda miliki
 
-Verifikasi gagal tanpa tag organisasi. Kunci harus berjenis RSA, 3072-bit atau lebih besar.
+Verifikasi gagal tanpa tag organisasi. Kunci harus merupakan salah satu dari [jenis yang didukung](https://platform.claude.com/docs/id/manage-claude/cmek-azure-key-vault#choose-a-key-type).
 
 Alih-alih membuat kunci, jalankan perintah ini di Azure CLI atau Cloud Shell. Perintah ini membatasi kunci ke `wrapKey` dan `unwrapKey`. Perintah ini juga mengganti tag versi saat ini, jadi cantumkan tag apa pun yang ingin Anda pertahankan di `--tags` sebagai `name=value`.
 

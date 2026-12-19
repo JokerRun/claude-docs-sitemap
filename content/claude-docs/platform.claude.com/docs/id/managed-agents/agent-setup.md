@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/agent-setup
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 7e22701ea22756e81e5a2ec819f408a5b2bd4aadfcc699964af49dce50555757
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 649a2318e94bd7d9feb31c7e1cff2e8a2a83c4ab459688f504ebb42bae5c91ce
 ---
 
 ---
@@ -207,7 +207,7 @@ Contoh-contoh ini menggunakan curl, CLI `ant`, atau SDK. Jika Anda belum menyiap
   ```
 </CodeGroup>
 
-Respons menggemakan konfigurasi Anda dan menambahkan bidang `id`, `type`, `version`, `created_at`, `updated_at`, dan `archived_at`, serta mengisi bidang `model` yang Anda hilangkan, seperti `effort`, dengan nilai default-nya. `version` dimulai dari 1 dan bertambah setiap kali pembaruan mengubah agen.
+Respons menggemakan konfigurasi Anda dan mengisi nilai default untuk bidang `model` yang Anda hilangkan, seperti `effort`. Respons juga menambahkan `id`, `type`, `version`, dan timestamp milik agen. `version` dimulai dari 1 dan bertambah setiap kali pembaruan mengubah agen.
 
 ```json
 {
@@ -242,13 +242,11 @@ Respons menggemakan konfigurasi Anda dan menambahkan bidang `id`, `type`, `versi
 
 `default_config` pada toolset menunjukkan [kebijakan izin](https://platform.claude.com/docs/id/managed-agents/permission-policies) default-nya, `always_allow`, yang berlaku kecuali Anda mengonfigurasinya.
 
-<Tip>
-  Untuk menggunakan [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode), berikan `model` (csharp, go: `Model`) sebagai objek, seperti `{"id": "claude-opus-5-5", "speed": "fast"}`. Lihat [Ketersediaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) untuk model yang mendukungnya di Claude Managed Agents.
-</Tip>
+### Atur effort dan kecepatan
 
-<Tip>
-  Untuk mengatur tingkat effort model, berikan `model` (csharp, go: `Model`) sebagai objek, misalnya: `{"id": "claude-opus-5-5", "effort": "high"}`. Bidang `effort` (csharp, go: `Effort`) menerima string tingkat (`low`, `medium`, `high`, `xhigh`, atau `max`) atau objek seperti `{"type": "high"}`. Lihat [Tingkat effort](https://platform.claude.com/docs/id/build-with-claude/effort#effort-levels) untuk mengetahui fungsi setiap tingkat.
-</Tip>
+Untuk mengatur [tingkat effort](https://platform.claude.com/docs/id/build-with-claude/effort#effort-levels), berikan `model` (csharp, go: `Model`) sebagai objek, seperti `{"id": "claude-opus-5-5", "effort": "high"}`. Bidang `effort` (csharp, go: `Effort`) menerima string tingkat (`low`, `medium`, `high`, `xhigh`, atau `max`) atau objek seperti `{"type": "high"}`.
+
+Untuk menggunakan [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode), pilih [model yang mendukungnya](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) di Claude Managed Agents. Kemudian, atur `speed` (csharp, go: `Speed`) di dalam objek model, seperti pada `{"id": "claude-opus-5-5", "speed": "fast"}`.
 
 ### Sematkan geo inferensi
 

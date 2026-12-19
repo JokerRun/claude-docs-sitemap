@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/workflows
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: e35d1450f5e3ff16c23dba9a8ea4cee759adff53cf3a9f9b3098080461dd02ee
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 86571b9d2320e8313d1d3ed7e060d54c9cd65d1b301d82af976e1b8b30584b75
 ---
 
 ---
@@ -332,6 +332,10 @@ An `agent()` call resolves to `null` if you stop it mid-run or it hits an unreco
 In [auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode), the prompt your script passes to `agent()` doesn't count as a request from you when the classifier reviews that subagent's actions, because Claude Code marks it as text the script computed.
 
 If you pass a `schema` on an `agent()` call, that subagent returns JSON matching the shape instead of prose. Claude Code checks the schema before starting the subagent: when it can prove the schema contradicts itself, the call fails with an error naming the contradiction, and the subagent never starts. One contradiction it can prove is a `required` key that `additionalProperties: false` rules out.
+
+> [!NOTE]
+>
+> For a subagent to start in auto mode from February 16, 2027, keep its schema within 4,096 characters, excluding descriptions. Over that, the call resolves to `null`.
 
 If the subagent's output still fails validation after five attempts, the call fails with an error that includes the last validation failure. To change the attempt count, set [`MAX_STRUCTURED_OUTPUT_RETRIES`](https://code.claude.com/docs/en/env-vars).
 

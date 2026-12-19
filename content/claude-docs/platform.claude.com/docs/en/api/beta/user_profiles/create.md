@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/create
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 5a043edf11a01be633f7b8293449404b9b9602265198f51d421a26daa46cb7ba
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 11422482fb8d388a832395fd3ffc29253fc7afff7b2d64126d5eced5072f6675
 ---
 
 ---
@@ -135,6 +135,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

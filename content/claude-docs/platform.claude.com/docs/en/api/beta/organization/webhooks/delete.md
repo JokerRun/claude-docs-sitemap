@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/webhooks/delete
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: fb70f7e28049b51a1620956af4399dd763b9e5050d2616a8f2d09c177521502a
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 02d9618a09902ef32a72ab2e13ac2e02f913345b6d6239d4b6ceb0d618bf6d86
 ---
 
 ---
@@ -143,6 +143,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

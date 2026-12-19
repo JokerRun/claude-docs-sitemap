@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/events-and-streaming
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 5adbd62114344195d4dd7708a37bc330b47f587b70916df453fdee41e98dbafb
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 194792237a1a61e94d62c46b5de4e7e6b1daacedc1b3a083a3860b96cea2c03f
 ---
 
 ---
@@ -2208,19 +2208,7 @@ Pada [model yang didukung](https://platform.claude.com/docs/id/managed-agents/ev
 
 ### Model yang didukung
 
-Model-model berikut mendukung `system.message`:
-
-* Claude Fable 5.2
-* Claude Mythos 5.2
-* Claude Fable 5.1
-* Claude Mythos 5.1
-* Claude Fable 5
-* Claude Mythos 5
-* Claude Opus 5.5
-* Claude Opus 5
-* Claude Opus 4.8
-* Claude Sonnet 5.5
-* Claude Haiku 5.5
+Untuk memeriksa apakah model Anda mendukung `system.message`, lihat baris Managed Agents di [Ketersediaan pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#feature-availability).
 
 Jika model utama agen tidak mendukung injeksi sistem di tengah percakapan, API menolak event tersebut dengan error validasi `model_does_not_support_mid_conversation_system`. API tidak memeriksa model subagen, karena `system.message` hanya masuk ke thread utama.
 

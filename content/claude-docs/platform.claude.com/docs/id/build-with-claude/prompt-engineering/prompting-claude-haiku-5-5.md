@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: 05eb864063fc422b7a21bd64cad7a6cb0e440afb0b48d54c0f5962b0a53ec426
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: d913f2cd0a752f4212ac4c43349974873650d518cb3c70ae2ea08b917c1522d6
 ---
 
 ---
@@ -40,12 +40,13 @@ Prompt Claude Haiku 4.5 yang sudah ada seharusnya berkinerja baik tanpa perubaha
 * `high` cocok untuk pekerjaan berbasis pengetahuan, tugas agen yang lebih panjang, dan kepatuhan instruksi yang ketat.
 * `xhigh` dan `max` ditujukan untuk pekerjaan di mana peningkatan kualitas pada eval Anda sepadan dengan biayanya. Thinking dan balasan menjadi jauh lebih panjang pada tingkat ini, jadi jalankan juga eval Anda pada Claude Sonnet 5.5 dan bandingkan kinerja, biaya, dan kecepatannya.
 
-Thinking bekerja sebagai berikut:
+Saat Anda menyetel effort, ikuti tips berikut:
 
-* Thinking aktif secara default dan dihitung terhadap `max_tokens`, yang dapat mencapai hingga 128.000. Nilai `max_tokens` yang disesuaikan untuk permintaan Claude Haiku 4.5 yang berjalan tanpa thinking dapat memotong balasan, jadi sisakan ruang untuk thinking.
-* Untuk mengurangi thinking, turunkan tingkat effort. Dalam pengujian Anthropic, menginstruksikan model di dalam prompt untuk menjawab secara langsung tidak menghentikannya dari berpikir. Anda juga dapat menonaktifkan thinking dengan `thinking: {"type": "disabled"}`. Ini hanya berfungsi pada `low`, `medium`, dan `high`. Pada `xhigh` dan `max`, permintaan akan mengembalikan error 400.
-* Pada effort `xhigh` dalam obrolan multi-giliran, model terkadang menulis seluruh jawabannya di dalam thinking-nya dan mengakhiri giliran tanpa teks yang terlihat. Jika Anda melihat perilaku ini, periksa setiap respons untuk balasan yang kosong.
-* Mengubah nilai `output_config.effort` tingkat atas di antara permintaan akan membatalkan cache prompt untuk pesan-pesan dalam percakapan. Di [platform yang didukung](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability), Anda dapat mengubah tingkat effort di tengah percakapan dengan perubahan [effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message), yang mempertahankan cache. Sebuah perubahan berlaku untuk setiap giliran berikutnya hingga digantikan oleh perubahan lain. Fitur ini memerlukan header beta `mid-conversation-output-config-2026-07-01` dan pemikiran adaptif, mode thinking default. Dengan thinking dinonaktifkan, perubahan effort per pesan akan mengembalikan error 400.
+* **Sisakan ruang untuk thinking.** Thinking aktif secara default dan dihitung terhadap `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`), yang dapat mencapai hingga 128.000. Batas yang disesuaikan untuk permintaan Claude Haiku 4.5 yang berjalan tanpa thinking dapat memotong balasan.
+* **Turunkan tingkat effort untuk mengurangi thinking.** Dalam pengujian Anthropic, menginstruksikan model di dalam prompt untuk menjawab secara langsung tidak menghentikannya dari berpikir. Pada effort `high` atau di bawahnya, Anda juga dapat menonaktifkan thinking dengan `thinking: {"type": "disabled"}`. Pada `xhigh` dan `max`, pengaturan tersebut akan mengembalikan error 400.
+* **Waspadai balasan kosong pada `xhigh`.** Dalam obrolan multi-giliran pada tingkat ini, model terkadang menulis seluruh jawabannya di dalam thinking-nya dan mengakhiri giliran tanpa teks yang terlihat. Jika Anda melihat perilaku ini, buat kode Anda memeriksa setiap respons untuk balasan yang kosong.
+
+Mengubah nilai `output_config.effort` (java, php: `outputConfig.effort`; csharp, go: `OutputConfig.Effort`) tingkat atas di antara permintaan akan membatalkan cache prompt untuk pesan-pesan dalam percakapan. Di [platform yang didukung](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability), Anda dapat mengubah tingkat effort di tengah percakapan dengan perubahan [effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message), yang mempertahankan cache. Sebuah perubahan berlaku untuk setiap giliran berikutnya hingga digantikan oleh perubahan lain. Fitur ini memerlukan pemikiran adaptif (default) dan beta `mid-conversation-output-config-2026-07-01` di [header `anthropic-beta`](https://platform.claude.com/docs/id/api/beta-headers). Dengan thinking dinonaktifkan, perubahan effort per pesan akan mengembalikan error 400.
 
 ## Hasil pencarian yang akurat
 

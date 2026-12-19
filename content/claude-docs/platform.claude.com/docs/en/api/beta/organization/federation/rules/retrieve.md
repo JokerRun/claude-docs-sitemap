@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/rules/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: dee7ad1cdfde62327ea04a64245cd9fd1266cc86d37e0ae2b0b04216da3e4cee
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: b25be736779a307ad4ba6a2654a002cc7cafc7998cad7b4463beda2f8effe8d1
 ---
 
 ---
@@ -141,6 +141,8 @@ Retrieve a federation rule by its ID (`fdrl_...`).
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

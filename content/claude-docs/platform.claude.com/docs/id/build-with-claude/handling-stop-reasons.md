@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/handling-stop-reasons
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 40f5c2b097f228ce9db84222c450ca33818ec22a50af5afb2288ebbf6f4d63dd
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 8d2460c2fde7104387ba420e74c8b084d4bb724ea99406297d5d80bc9e75fb0e
 ---
 
 ---
@@ -984,7 +984,7 @@ Claude berhenti karena mencapai batas [`max_tokens`](https://platform.claude.com
   if response.stop_reason == Some(StopReason::MaxTokens) {
       // Respons terpotong
       println!("Response was cut off at token limit");
-      // Pertimbangkan untuk membuat permintaan lain agar dapat melanjutkan
+      // Pertimbangkan untuk membuat permintaan lain guna melanjutkan
   }
   ```
 </CodeGroup>
@@ -1648,7 +1648,7 @@ Claude sedang memanggil alat yang perlu Anda jalankan.
       location: String,
   }
 
-  /// Jalankan alat dan kembalikan hasilnya.
+  /// Menjalankan alat dan mengembalikan hasilnya.
   fn execute_tool(name: &str, input: GetWeather) -> String {
       format!("Weather in {}: 72°F", input.location)
   }
@@ -2156,16 +2156,16 @@ Claude menolak untuk menghasilkan respons. Pengklasifikasi keamanan mengembalika
   if response.stop_reason == Some(StopReason::Refusal) {
       // Claude menolak untuk merespons
       println!("Claude was unable to process this request");
-      // Pertimbangkan untuk mengubah susunan kata atau memodifikasi permintaan
+      // Pertimbangkan untuk menyusun ulang atau mengubah permintaan
   }
   ```
 </CodeGroup>
 
 Pada penolakan, objek [`stop_details`](https://platform.claude.com/docs/id/api/messages/create#message.stop_details) mengidentifikasi kategori kebijakan yang memicunya. Kategori-kategori tersebut dan bentuk lengkap respons penolakan dibahas dalam [Seperti apa penolakan itu](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response). `stop_details` bernilai `null` untuk semua alasan berhenti selain `refusal`.
 
-Anda biasanya dapat memperoleh respons atas permintaan yang ditolak dengan mencoba ulang pada model Claude lain. Cara ini berlaku untuk Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, dan Claude Haiku 5.5. [Penolakan dan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) menunjukkan cara menyiapkan percobaan ulang tersebut, di sisi server atau di klien Anda. Claude Haiku 5.5 tidak memiliki fallback sisi server, jadi siapkan percobaan ulangnya dengan [fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback). Jika Anda membangun sendiri percobaan ulang dari salah satu model ini kecuali Claude Haiku 5.5, [Kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) menjelaskan cara menghindari membayar biaya cache prompt dua kali.
+Anda biasanya dapat memperoleh respons dengan mencoba ulang permintaan yang ditolak pada model Claude lain. Untuk penolakan `reasoning_extraction`, ubah prompt untuk [menyimpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks) sebagai gantinya.
 
-Penolakan `reasoning_extraction` merupakan salah satu pengecualian: ubah prompt alih-alih mencoba ulang pada model lain, seperti yang dijelaskan dalam [Simpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks).
+Untuk menyiapkan percobaan ulang, [pilih pendekatan fallback](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#picking-a-fallback-approach) yang didukung oleh platform dan model Anda. Jika Anda membangun sendiri percobaan ulang tersebut, [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) dapat menghindarkan Anda dari membayar biaya cache prompt dua kali. Lihat [di mana kredit fallback berlaku](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#where-it-works).
 
 ### model\_context\_window\_exceeded
 
@@ -3015,7 +3015,7 @@ Ketika Anda menggunakan [server tool](https://platform.claude.com/docs/id/agents
               break;
           }
 
-          // Jika alat dijalankan di dalam kontainer, kirim kembali ID-nya agar file-nya tetap disimpan
+          // Jika alat dijalankan dalam container, kirim kembali ID-nya agar file-filenya tetap disimpan
           if let Some(container) = &response.container {
               params = params.container(&container.id);
           }
@@ -3985,7 +3985,7 @@ Baik loop berikut maupun tool runner tidak mendukung alat asinkron. Loop berakhi
               break;
           }
 
-          // Lanjutkan dari titik terakhir yang ditinggalkan
+          // Lanjutkan dari titik terakhir berhenti
           messages = vec![
               MessageParam::user(prompt),
               MessageParam::assistant(&full_response),
@@ -4226,7 +4226,7 @@ Dengan alasan berhenti `model_context_window_exceeded`, Anda dapat meminta token
       },
   };
 
-  /// Dapatkan token sebanyak mungkin dalam jendela konteks model
+  /// Dapatkan token sebanyak mungkin dalam "context window" (jendela konteks) model
   /// tanpa perlu menghitung jumlah token input
   async fn get_max_possible_tokens(client: &Client, prompt: &str) -> anthropic::Result<String> {
       let question = BetaMessageParam::user(prompt);
@@ -4238,9 +4238,9 @@ Dengan alasan berhenti `model_context_window_exceeded`, Anda dapat meminta token
       let response = client.beta().messages().create(params).await?;
 
       let outcome = match response.stop_reason {
-          // Mendapatkan token maksimum yang mungkin berdasarkan ukuran input
+          // Mendapatkan token maksimum yang mungkin sesuai ukuran input
           Some(BetaStopReason::ModelContextWindowExceeded) => "context limit reached",
-          // Mendapatkan token tepat sebanyak yang diminta
+          // Mendapatkan token persis sesuai yang diminta
           Some(BetaStopReason::MaxTokens) => "max_tokens reached",
           _ => "natural completion",
       };

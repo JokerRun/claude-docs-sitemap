@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-troubleshooting
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 0f4bbde9314c57d403527108b0cce7b6fabd5b57316ef42667f20592742eb336
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: d128b19db2c26e17f03a6c658c7aee3138ee361ecb766dbaa962745694553b16
 ---
 
 ---
@@ -110,6 +110,7 @@ gcloud kms keys get-iam-policy <your-key-name> \
 | Penyebab | Perbaikan |
 | ----- | ----- |
 | Tag organisasi salah | Versi kunci saat ini memerlukan [tag organisasi](https://platform.claude.com/docs/id/manage-claude/cmek-azure-key-vault#organization-tag). |
+| Jenis kunci tidak didukung, atau kunci AES yang lebih pendek dari 256 bit | [Buat kunci](https://platform.claude.com/docs/id/manage-claude/cmek-azure-key-vault#create-the-key-and-grant-access) dengan [jenis yang didukung](https://platform.claude.com/docs/id/manage-claude/cmek-azure-key-vault#choose-a-key-type), lalu tambahkan kunci tersebut sebagai gantinya. |
 | Penetapan peran belum berlaku | Penetapan peran baru dapat memerlukan beberapa menit. Tunggu, lalu coba lagi. |
 | Aturan jaringan vault memblokir Anthropic | Periksa aturan tersebut terhadap [pengaturan vault yang dibutuhkan Anthropic](https://platform.claude.com/docs/id/manage-claude/cmek-azure-key-vault#check-your-vault-configuration). |
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-platform-on-aws
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: fddaa673b143451d369b03204acedbda885d2edb1d26249395025ebf63b1db30
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: e0c46cfe42adda5ff3bcd578c519dcd3377560ebf1dedd1fabf63d553212b93a
 ---
 
 ---
@@ -30,6 +30,10 @@ Use this guide to point Claude Code at a workspace you've already provisioned th
 > Subscribing through AWS Marketplace provisions a new Anthropic organization tied to your AWS account. This organization is separate from any organization you already have with Anthropic, and credentials don't transfer between them. Use the workspace ID and API keys from the AWS-linked organization, not from a pre-existing Claude Console account.
 
 Some Claude Code features are unavailable or work differently on Claude Platform on AWS. See the [feature availability matrix](https://code.claude.com/docs/en/feature-availability.md#summary-by-provider) and the [features that need feature-flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching).
+
+> [!NOTE]
+>
+> To use Claude Platform on AWS in the **Code** tab of the Claude Desktop app, see [Deploy Claude Desktop on 3P with Claude Platform on AWS](https://claude.com/docs/third-party/claude-desktop/claude-platform-on-aws).
 
 ## Prerequisites
 

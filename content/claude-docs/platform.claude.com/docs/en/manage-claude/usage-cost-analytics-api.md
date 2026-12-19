@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: da5d72e3567c72040d94836d3dc719726083bdc40286c9501abfaee0aa238f0b
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: e948eac865f3b3dab619bf3db5c22eba54c52f4d22f2a5a295a381fb75eb4a41
 ---
 
 ---
@@ -313,7 +313,8 @@ If you call these endpoints with an Admin API key, give the service that collect
 * **Rows are combinations:** Each row is one combination of the grouped dimensions. With no `group_by[]` and no `time_bucket_width`, the response is a single row that totals the whole range.
 * **Time buckets are optional:** Set `time_bucket_width` to `1m`, `1h`, or `1d` to split each combination by UTC bucket; each row’s `starting_at` and `ending_at` are then its bucket’s bounds. Buckets with no usage or cost produce no rows.
 * **Ranked by default:** The `order_by` metric ranks rows across the whole range, largest first by default. `order=asc` reverses the order. To build a time series, set `time_bucket_width` and `order_by=time`. Rows then come back one time bucket after another, newest bucket first by default. `order=asc` puts the oldest first. Within each bucket, the largest rows come first. A recent bucket might also have no rows because its data hasn’t arrived (see [Data freshness](https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api#data-freshness)).
-* **Filters work alongside grouping:** Most dimensions you can group by have a matching list filter in bracket notation, such as `models[]=claude-opus-5-5`. Repeat the parameter to pass several values, up to 100. Multiple values for the same filter are combined with OR, and different filters are combined with AND. Filters and `group_by[]` are independent; you can filter by any dimension with or without grouping by it, or the reverse.
+* **Filters work with or without grouping:** Most dimensions you can group by have a matching list filter. A misspelled model name matches nothing and returns no error.
+* **Filters combine:** Each filter takes up to 100 values. In a query string, use bracket notation, such as `models[]=claude-opus-5-5`, and repeat the filter for each value. The API combines one filter’s values with OR, and it combines different filters with AND.
 
 Dimensions such as `model` and `actor` apply to every organization. Some, such as `api_key_id`, apply only to Claude Console organizations, and others, such as `slack_channel_id`, apply only to Claude Enterprise organizations. A dimension that doesn’t apply to your organization is `null` on every row and its filter matches nothing. These dimensions return an error instead:
 

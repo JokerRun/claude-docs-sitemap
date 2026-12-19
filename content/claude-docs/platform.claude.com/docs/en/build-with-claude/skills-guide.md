@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/skills-guide
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 4401f4cf5293a5a2a0f606df725e82de1b2a3e36eee0192669138431252df205
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: fec428ed0164ff04b97e421632681b470bb9ea955ff2dae36b092efe0e41757d
 ---
 
 ---
@@ -1359,7 +1359,13 @@ The response’s `container` object carries the container’s `id` and `expires_
 
 ### Long-running operations
 
-Skills might perform operations that require multiple turns. Handle `pause_turn` stop reasons:
+Skills might perform operations that require multiple requests. The response might include a `pause_turn` stop reason, which indicates that the API paused a long-running Skill operation. Pass the response back as-is in a subsequent request to [let Claude continue its turn](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools#the-server-side-loop-and-pause-turn).
+
+<Note>
+  Send the response’s container ID back with that request, in the same `container` object as your Skills. Without it, the request runs in a new container, and files from earlier in the turn are lost.
+</Note>
+
+Handle `pause_turn` stop reasons:
 
 <CodeGroup exclude="shell:cURL, shell:CLI">
   <CodeGroupItem language="cURL">
@@ -1774,10 +1780,6 @@ Skills might perform operations that require multiple turns. Handle `pause_turn`
   }
   ```
 </CodeGroup>
-
-<Note>
-  The response might include a `pause_turn` stop reason, which indicates that the API paused a long-running Skill operation. You can provide the response back as-is in a subsequent request to let Claude continue its turn, or modify the content if you want to interrupt the conversation and provide additional guidance. Send the response’s container ID back with that request, in the same `container` object as your Skills, as the example does. Without it, the request runs in a new container, and files from earlier in the turn are lost.
-</Note>
 
 ### Using multiple Skills
 

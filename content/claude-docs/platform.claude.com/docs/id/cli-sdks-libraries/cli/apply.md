@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/cli/apply
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: a1b68e2685ec2b0411df14d45fb4955835136500856fb7a5101b3ac0526b294b
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a1cdedb9144043906d9200bb1ea268f049fe42bb4e987906630601e5115e9aba
 ---
 
 ---
@@ -290,11 +290,13 @@ Tanpa terminal, `ant apply` mencetak rencana lalu berhenti dengan pesan `cannot 
 
 * Jalankan `ant apply --yes .` di branch default Anda setelah merge, dengan menyebutkan direktori proyek. Perintah `ant apply --yes` tanpa argumen hanya merekonsiliasi berkas yang sudah dilacak oleh lockfile dan melewati berkas yang baru ditambahkan.
 * Pada pull request, jalankan `ant apply --dry-run .` untuk mencetak rencana bagi peninjau. Perintah ini hanya bersifat informatif dan tetap keluar dengan kode 0 meskipun rencananya terblokir.
-* Commit `claude-lock.json` yang telah diperbarui di akhir job, bahkan jika langkah apply gagal di tengah jalan, karena apply yang hanya berjalan sebagian tetap mencatat sumber daya yang telah dibuatnya.
+* Commit `claude-lock.json` yang telah diperbarui ke branch default Anda di akhir job, bahkan jika langkah apply gagal di tengah jalan, karena apply yang hanya berjalan sebagian tetap mencatat sumber daya yang telah dibuatnya.
 * Jalankan hanya satu apply dalam satu waktu. `ant apply` menghentikan eksekusi kedua hanya jika pengguna yang sama menjalankan keduanya di mesin yang sama dengan lockfile yang sama.
 * Lakukan autentikasi dengan [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation), bukan dengan kunci API yang disimpan, menggunakan identitas yang memiliki akses ke organisasi dan workspace yang tercatat di `claude-lock.json`. `ant apply` menolak kredensial yang mengarah ke organisasi atau workspace lain.
 
-Workflow GitHub Actions ini melakukan semua hal tersebut kecuali rencana untuk pull request. Workflow ini menerapkan perubahan pada setiap push ke `main`:
+Jika lockfile dari sebuah eksekusi tidak pernah sampai ke branch default Anda, eksekusi berikutnya akan membuat sumber daya baru tersebut lagi, termasuk deployment terjadwal. Jika eksekusi pertama juga memperbarui sebuah sumber daya, eksekusi berikutnya justru menolak untuk menerapkan perubahan. Hal ini terjadi di GitHub jika aturan Anda memblokir push langsung ke branch tersebut. Agar workflow dapat melakukan push, [tambahkan GitHub App ke daftar bypass ruleset Anda](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository#granting-bypass-permissions-for-your-branch-or-tag-ruleset) dan atur `token` pada langkah `actions/checkout` di workflow ke [installation token](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/making-authenticated-api-requests-with-a-github-app-in-a-github-actions-workflow) milik app tersebut.
+
+Workflow GitHub Actions ini melakukan semua hal dalam daftar tersebut kecuali rencana untuk pull request. Workflow ini menerapkan perubahan pada setiap push ke `main`:
 
 ```yaml .github/workflows/ant-apply.yml
 name: ant apply
@@ -322,7 +324,7 @@ jobs:
           ref: main # the tip of main, so a queued run has the previous run's lockfile commit
       - name: Install the ant CLI
         run: |
-          VERSION=2.21.0
+          VERSION=2.22.0
           curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_linux_amd64.tar.gz" \
             | sudo tar -xz -C /usr/local/bin ant
       - name: Fetch GitHub OIDC token

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/usage_report
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 2a76a5cdf9a6cd73b88e04886f5a0c1d032598aa270b039579c29d598c9a7603
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 55f67c89162898bb197a48c14da2493623ef24177703efe7edf78b8079b815a3
 ---
 
 ---
@@ -261,6 +261,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/delete
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: fa1d5bea83c8734698450c764335cdc886008ec61ff6d969d64324b8ca1a3cc8
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 3e11a4a998080417350c6e1d987465b210feccff8f9c61029ae2b88155a65c26
 ---
 
 ---
@@ -143,6 +143,8 @@ Delete a Credential
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

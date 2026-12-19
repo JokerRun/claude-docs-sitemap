@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/messages
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: a7fb6627949a4aedd034d0832c3bb39cee56dafdd74797b524712856129ac41c
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 1287898e45573b470cbdf09fa4debc101796cb9198c629007eb43858884f8af1
 ---
 
 ---
@@ -4649,6 +4649,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `ramp_limit_exceeded` (HTTP status 429)
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
+
+- `schema_compilation_rate_limit_exceeded` (HTTP status 429)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
 - `cmek_key_unreachable` (HTTP status 503)
 
@@ -30531,6 +30535,12 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
     This text is not guaranteed to be stable. `null` when no explanation is available for the category.
 
+### Schema Compilation Rate Limit Exceeded Error Details
+
+- `SchemaCompilationRateLimitExceededErrorDetails object`
+
+  - `error_code: "schema_compilation_rate_limit_exceeded"`
+
 ### Search Result Block Param
 
 - `SearchResultBlockParam object`
@@ -40667,6 +40677,18 @@ HTTP status 404
   - `details: ThreadNotFoundErrorDetails`
 
     - `error_code: "thread_not_found"`
+
+### schema_compilation_rate_limit_exceeded
+
+HTTP status 429
+
+- `error_code: "schema_compilation_rate_limit_exceeded"`
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
+
+  - `details: SchemaCompilationRateLimitExceededErrorDetails`
+
+    - `error_code: "schema_compilation_rate_limit_exceeded"`
 
 ### compaction_unavailable
 

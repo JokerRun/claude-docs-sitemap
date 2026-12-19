@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance/review/items/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 5094c05adc141cff494df6d825e80728f38f725f14e12b378eee4ae98e0faddd
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: d7fc7f08afa7a3b86a0d8c496247e9bcab30bf7c503454952a7d6ab1029b1fc7
 ---
 
 ---
@@ -145,6 +145,8 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -1089,23 +1091,43 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                   default: mcp_tool_result
 
-                - `content: string or array of BetaTextBlock`
+                - `content: string or array of BetaMCPToolResultContent`
 
                   - `string`
 
-                  - `BetaMCPToolResultBlockContent = array of BetaTextBlock`
+                  - `BetaMCPToolResultBlockContent = array of BetaMCPToolResultContent`
 
-                    - `type: "text"`
+                    - `BetaTextBlock object`
 
-                      default: text
+                    - `BetaMCPToolResultImageBlock object`
 
-                    - `citations: array of BetaTextCitation or null`
+                      An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                      Citations supporting the text block.
+                      - `type: "image"`
 
-                      The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                        default: image
 
-                    - `text: string`
+                      - `source: BetaBase64ImageSource`
+
+                        The image's media type and base64 data.
+
+                        - `BetaBase64ImageSource object`
+
+                          - `type: "base64"`
+
+                          - `data: string`
+
+                            format: byte
+
+                          - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+                            - `"image/jpeg"`
+
+                            - `"image/png"`
+
+                            - `"image/gif"`
+
+                            - `"image/webp"`
 
                 - `is_error: boolean`
 

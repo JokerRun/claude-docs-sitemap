@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/get-started
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: ae61a0d803ae43ef5fed3f1d6c138952cbc3f3a263e98062ddfe7e5506f88d3b
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 3389ff90353833272cab3884f9848a84e22caac9ff17ac38f9dbf7a5282fd970
 ---
 
 ---
@@ -34,27 +34,16 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
 <Steps continued>
   <Step title="Instal CLI" stepNumber={3}>
     <Tabs noDeepLinks>
+      <Tab title="curl (macOS, Linux, WSL)">
+        ```bash
+        curl -fsSL https://platform.claude.com/install/ant.sh | sh
+        ```
+      </Tab>
+
       <Tab title="Homebrew (macOS)">
         ```bash
         brew install anthropics/tap/ant
         ```
-      </Tab>
-
-      <Tab title="curl (Linux/WSL)">
-        Untuk lingkungan Linux, unduh biner rilis secara langsung.
-
-        ```bash
-        VERSION=2.21.0
-        OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-        case $(uname -m) in
-          x86_64) ARCH=amd64 ;;
-          aarch64) ARCH=arm64 ;;
-        esac
-        curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-          | sudo tar -xz -C /usr/local/bin ant
-        ```
-
-        Anda dapat menemukan semua rilis di [halaman rilis GitHub](https://github.com/anthropics/anthropic-cli/releases).
       </Tab>
 
       <Tab title="go install">
@@ -72,7 +61,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
       </Tab>
     </Tabs>
 
-    Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan langkah-langkah Linux. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
+    Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan perintah curl. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
   </Step>
 
   <Step title="Masuk" stepNumber={4}>
@@ -187,27 +176,16 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
         Jika sebelumnya Anda memilih kunci API, instal CLI terlebih dahulu:
 
         <Tabs noDeepLinks>
+          <Tab title="curl (macOS, Linux, WSL)">
+            ```bash
+            curl -fsSL https://platform.claude.com/install/ant.sh | sh
+            ```
+          </Tab>
+
           <Tab title="Homebrew (macOS)">
             ```bash
             brew install anthropics/tap/ant
             ```
-          </Tab>
-
-          <Tab title="curl (Linux/WSL)">
-            Untuk lingkungan Linux, unduh biner rilis secara langsung.
-
-            ```bash
-            VERSION=2.21.0
-            OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-            case $(uname -m) in
-              x86_64) ARCH=amd64 ;;
-              aarch64) ARCH=arm64 ;;
-            esac
-            curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-              | sudo tar -xz -C /usr/local/bin ant
-            ```
-
-            Anda dapat menemukan semua rilis di [halaman rilis GitHub](https://github.com/anthropics/anthropic-cli/releases).
           </Tab>
 
           <Tab title="go install">
@@ -225,7 +203,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
           </Tab>
         </Tabs>
 
-        Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan langkah-langkah Linux. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
+        Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan perintah curl. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
 
         Jalankan `ant messages create` dari terminal Anda:
 
@@ -524,7 +502,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
             }
 
             dependencies {
-                implementation("com.anthropic:anthropic-java:3.24.0")
+                implementation("com.anthropic:anthropic-java:3.25.0")
             }
 
             application {
@@ -550,7 +528,7 @@ Di akhir panduan mulai cepat ini, Anda sudah mengirimkan pertanyaan kepada Claud
                 <dependency>
                   <groupId>com.anthropic</groupId>
                   <artifactId>anthropic-java</artifactId>
-                  <version>3.24.0</version>
+                  <version>3.25.0</version>
                 </dependency>
               </dependencies>
             </project>

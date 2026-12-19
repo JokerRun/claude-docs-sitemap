@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/memory-tool
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 9929d9bea0aff77d55b2a6d59bf9d7aa3b7b004ff0a9cc85599d81194602f942
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: ae1eefc21beccf7fab57978aa35cc22c5cdc9fec2d8a1ed170f2f48ed7fec5d3
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Penyimpanan memori sisi klien tempat Anda mengontrol retensi data.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Penyimpanan memori sisi klien tempat Anda mengontrol retensi data.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -1230,7 +1230,7 @@ Alat memori tersedia di semua model dan layak untuk retensi data nol dan kesiapa
 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
-| Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
+| Status | Layak (pembatasan berlaku untuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
 | Detail | Penyimpanan memori sisi klien tempat Anda mengontrol retensi data. | — |
 
 Endpoint yang berlaku:

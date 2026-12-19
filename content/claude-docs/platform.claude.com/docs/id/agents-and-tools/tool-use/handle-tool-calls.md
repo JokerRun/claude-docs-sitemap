@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/handle-tool-calls
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 98c7ba42cf708718cdb5bc29aee57ced106a78a4cde21acaeccab52a87d2fb08
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 4155913e1fb350bf77e99cb36a38d821e72bd30f3c77e5c9281f00848abf0de9
 ---
 
 ---
@@ -256,7 +256,7 @@ Ketika alat klien gagal atau panggilan tidak valid, kirim blok `tool_result` den
     Claude kemudian dapat memanggil alat lagi dengan informasi yang hilang telah diisi.
 
     <Tip>
-      Untuk menghilangkan panggilan alat yang tidak valid sepenuhnya, gunakan [penggunaan alat strict](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) dengan `strict: true` pada definisi alat Anda. Ini menjamin bahwa input alat selalu sama persis dengan skema Anda, mencegah parameter yang hilang dan ketidakcocokan tipe.
+      Untuk menghilangkan panggilan alat yang tidak valid sepenuhnya, gunakan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) dengan `strict: true` pada definisi alat Anda. Ini menjamin bahwa input alat selalu sama persis dengan skema Anda, mencegah parameter yang hilang dan ketidakcocokan tipe.
     </Tip>
   </Accordion>
 

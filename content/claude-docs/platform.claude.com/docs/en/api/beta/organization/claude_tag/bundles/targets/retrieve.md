@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/targets/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: e53fb1ef44457dab363879f9819c387f377d5853de9d0dd2926ec1333201fe7f
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: d0ebdcc2989988af3ca5a5d773a2776fef1f4d63bd29f865a00a3cc1bacf7fea
 ---
 
 ---
@@ -143,6 +143,8 @@ Get one Bundle Target. Returns 404 when `target_id` is the identifier of another
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

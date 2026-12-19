@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/api-and-data-retention
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 09fdbb15076f738cdc79bfaedf510ebac388782f1c4fa544d7f35bd501d10158
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: f7b28dddcb56565029e261c747a4d024c63a7dd752bbc6a813941288ab2b6323
 ---
 
 ---
@@ -24,10 +24,17 @@ Anthropic kini menawarkan tiga pengaturan penanganan data untuk Claude API: [“
 API dan fitur yang berbeda memiliki kebutuhan penyimpanan yang berbeda. Jika suatu fitur tidak memerlukan penyimpanan prompt atau respons pelanggan, fitur tersebut mungkin memenuhi syarat untuk ZDR. Jika suatu fitur memang harus menyimpan data, Anthropic merancangnya dengan jejak retensi sekecil mungkin berdasarkan komitmen berikut:
 
 * Data yang disimpan tidak pernah digunakan untuk pelatihan model tanpa izin tegas dari Anda.
-* Hanya data yang secara teknis diperlukan agar fitur berfungsi yang disimpan. Konten percakapan (prompt Anda dan output Claude) tidak disimpan secara default; pengecualiannya adalah [Covered Models](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), yang memerlukan retensi 30 hari.
+* Hanya data yang secara teknis diperlukan agar fitur berfungsi yang disimpan. Konten percakapan (prompt Anda dan output Claude) tidak disimpan secara default. Pengecualiannya adalah [Covered Models](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements), yang memerlukan retensi 30 hari.
 * Data yang disimpan dihapus berdasarkan “time to live” (masa berlaku), atau TTL, sesingkat mungkin secara praktis, dan Anthropic berupaya memberikan kendali kepada pelanggan atas berapa lama data disimpan. Apa yang disimpan, dan durasi retensi jika TTL tertentu berlaku, didokumentasikan di halaman masing-masing fitur.
 
-Beberapa model retensi berada di luar pengaturan Legacy ZDR dan HIPAA yang dijelaskan di halaman ini. Data yang dapat diakses melalui [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) mengikuti model retensinya sendiri. [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) menyimpan data selama 6 tahun. Konten obrolan, file, dan proyek dari claude.ai mengikuti kebijakan retensi organisasi Anda, kecuali pengguna menghapusnya lebih awal. Kebijakan tersebut diatur di halaman [Data dan privasi](https://claude.ai/admin-settings/data-privacy-controls) di bawah **Pengaturan organisasi** di claude.ai. [Transkrip sesi lokal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-local-sessions) berasal dari sesi di mesin pengguna, dalam aplikasi seperti Cowork dan Claude Code. Transkrip ini disimpan selama 6 tahun secara default. Jika organisasi Anda menetapkan periode retensi percakapan kustom yang terbatas (pengaturan claude.ai yang sama), transkrip tersebut disimpan selama periode itu sebagai gantinya. [Transkrip sesi jarak jauh](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-remote-sessions) (Cowork di cloud dan Claude Tag) tidak memiliki periode retensi default. Lihat [Retensi dan penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retention-and-deletion). Compliance API tidak merekam sesi lokal yang memberlakukan ZDR. Untuk organisasi yang mengaktifkan kesiapan HIPAA, Compliance API hanya merekam sesi lokal Cowork dan Claude Code serta menyimpan transkripnya selama 30 hari.
+Beberapa model retensi berada di luar pengaturan Legacy ZDR dan HIPAA yang dijelaskan di halaman ini. Data yang dapat diakses melalui [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api) mengikuti model retensinya sendiri:
+
+* **[Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed):** Feed tersebut menyimpan data selama 6 tahun.
+* **Konten obrolan, file, dan proyek dari claude.ai:** Konten ini mengikuti kebijakan retensi organisasi Anda, kecuali pengguna menghapusnya lebih awal. Kebijakan tersebut diatur di halaman [Data dan privasi](https://claude.ai/admin-settings/data-privacy-controls) di bawah **Pengaturan organisasi** di claude.ai.
+* **[Transkrip sesi lokal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-local-sessions):** Transkrip ini berasal dari sesi di mesin pengguna, dalam aplikasi seperti Cowork dan Claude Code. Transkrip ini disimpan selama 6 tahun secara default. Jika organisasi Anda menetapkan periode retensi percakapan kustom yang terbatas (pengaturan claude.ai yang sama), transkrip tersebut disimpan selama periode itu sebagai gantinya.
+* **[Transkrip sesi jarak jauh](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-remote-sessions):** Transkrip dari Cowork di cloud dan Claude Tag tidak memiliki periode retensi default. Lihat [Retensi dan penghapusan](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retention-and-deletion).
+
+Compliance API tidak merekam sesi lokal yang memberlakukan ZDR. Untuk organisasi yang mengaktifkan kesiapan HIPAA, Compliance API hanya merekam sesi lokal Cowork dan Claude Code serta menyimpan transkripnya selama 30 hari.
 
 ## Legacy zero data retention (Legacy ZDR)
 
@@ -195,6 +202,8 @@ Organisasi yang sudah memiliki Legacy ZDR dapat [mengajukan permohonan pengecual
 
 Organisasi dengan pengaturan Legacy ZDR dapat menggunakan [Covered Models](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) di workspace dengan mengaktifkan retensi 30 hari untuk workspace tersebut. Pengaturan ini mencakup permintaan workspace tersebut ke setiap model, bukan hanya ke Covered Models. Workspace lain dalam organisasi tetap menggunakan Legacy ZDR.
 
+Di beberapa organisasi, seperti yang disetujui untuk Enterprise Frontier Safeguards, opsi **Retensi data standar** dalam langkah-langkah ini bernama **Anthropic managed**.
+
 <Steps>
   <Step title="Buka pengaturan retensi data workspace">
     Di Claude Console, buka halaman [Retensi data](https://platform.claude.com/data-controls/retention) (`platform.claude.com/data-controls/retention`) dan pilih workspace dari menu dropdown di bagian atas halaman.
@@ -207,7 +216,9 @@ Organisasi dengan pengaturan Legacy ZDR dapat menggunakan [Covered Models](https
       Jika [Business Associate Agreement (BAA)](https://support.claude.com/en/articles/15455031) Anda mencakup “protected health information” (informasi kesehatan yang dilindungi), atau PHI, hanya saat Anda menggunakan ZDR, jangan kirim PHI melalui workspace dengan retensi 30 hari.
     </Warning>
 
-    Pilih **Retensi data standar** (retensi 30 hari) dan klik **Simpan**. Kotak dialog konfirmasi kemudian meminta Anda untuk meninjau dan menerima ketentuan yang berlaku untuk retensi data bagi workspace tersebut. Retensi data baru aktif untuk workspace setelah Anda menerimanya.
+    Pilih **Retensi data standar** (retensi 30 hari) lalu klik **Simpan**. Kotak dialog konfirmasi kemudian meminta Anda untuk meninjau dan menerima ketentuan yang berlaku untuk retensi data bagi workspace tersebut. Retensi data aktif untuk workspace hanya setelah Anda menerima ketentuan tersebut.
+
+    Untuk menggunakan PHI dengan model yang memerlukan retensi 30 hari, hubungi [dukungan Anthropic](https://support.claude.com) atau tim akun Anda mengenai [organisasi terpisah yang siap HIPAA](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#hipaa-readiness). Jangan kirim PHI hingga mereka mengonfirmasi bahwa organisasi tersebut sudah siap.
   </Step>
 
   <Step title="Verifikasi">
@@ -223,7 +234,7 @@ Jika Claude Console menyatakan bahwa retensi workspace default dikelola di tingk
 
 ## Kelayakan fitur
 
-Tabel berikut mencantumkan fitur Claude API mana yang memenuhi syarat untuk pengaturan Legacy ZDR, [Enterprise Frontier Safeguards ZDR (EFS ZDR)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview), dan kesiapan HIPAA. Tabel-tabel ini membagi fitur dengan cara yang sama seperti [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview). Tabel-tabel ini mencakup EFS ZDR hanya di `api.anthropic.com`. Di bawah EFS ZDR, “tidak disimpan” berarti tidak disimpan oleh Anthropic: [Sealed Safety Data](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-owned-storage#what-is-stored) dikirim ke penyimpanan Anda sendiri. EFS ZDR berlaku setelah penyiapan Anda mulai berlaku. Lihat [Berapa lama perubahan berlaku](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#how-long-changes-take).
+Tabel berikut mencantumkan fitur Claude API mana yang memenuhi syarat untuk pengaturan Legacy ZDR, [Enterprise Frontier Safeguards ZDR (EFS ZDR)](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview), dan kesiapan HIPAA. Tabel-tabel ini membagi fitur dengan cara yang sama seperti [Ikhtisar fitur](https://platform.claude.com/docs/id/build-with-claude/overview).
 
 Setiap kolom kelayakan menggunakan tiga nilai:
 
@@ -235,6 +246,8 @@ Setiap kolom kelayakan menggunakan tiga nilai:
 
   * Dalam kesiapan HIPAA, API memblokir permintaan yang menyertakan fitur tersebut dan mengembalikan error `400`.
   * Dalam Legacy ZDR dan EFS ZDR, jangan mengandalkan API untuk memblokir fitur tersebut. Setiap data yang ditangani fitur tersebut berada di luar pengaturan Anda dan mengikuti kebijakan retensi yang didokumentasikan untuk fitur itu.
+
+Tabel-tabel ini mencakup EFS ZDR hanya di `api.anthropic.com`. Di bawah EFS ZDR, “tidak disimpan” berarti tidak disimpan oleh Anthropic: [Sealed Safety Data](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-owned-storage#what-is-stored) dikirim ke penyimpanan Anda sendiri. EFS ZDR berlaku setelah penyiapan Anda mulai berlaku. Lihat [Berapa lama perubahan berlaku](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/faq#how-long-changes-take).
 
 Kelayakan ZDR tidak sama dengan cakupan berdasarkan BAA Anda. Misalnya, alat web fetch ditandai “Ya” untuk ZDR dan “Tidak” untuk HIPAA, dan [Panduan Implementasi HIPAA](https://trust.anthropic.com/resources) menandainya sebagai tidak tercakup. Pengaturan ZDR tidak memblokir fitur semacam itu, sehingga permintaan yang berhasil bukanlah bukti cakupan. Sebelum Anda mengirim PHI melalui suatu fitur, periksa panduan tersebut, bukan hanya tabel-tabel ini, untuk mengetahui apa yang dicakup oleh BAA Anda.
 
@@ -262,7 +275,7 @@ Bagian ini mencantumkan fitur yang terkait dengan [Messages API](https://platfor
 | [Caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) | `/v1/messages` | Ya | Ya | Prompt Anda dan output Claude tidak disimpan. Representasi cache KV dan hash kriptografis disimpan di memori selama TTL cache dan segera dihapus setelah kedaluwarsa. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#data-retention) |
 | ↳ [Diagnostik cache](https://platform.claude.com/docs/id/build-with-claude/cache-diagnostics) | `/v1/messages` dengan `diagnostics` | Ya (bersyarat) | Tidak | Prompt Anda dan output Claude tidak disimpan. Fingerprint berupa hash kriptografis dan estimasi jumlah token disimpan sebentar untuk memungkinkan perbandingan dengan permintaan berikutnya. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/build-with-claude/cache-diagnostics#data-retention) |
 | [Hasil pencarian](https://platform.claude.com/docs/id/build-with-claude/search-results) | `/v1/messages` dengan sumber `search_results` | Ya | Ya |  |
-| [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) | `/v1/messages` | Ya (bersyarat) | Ya | Prompt Anda dan output Claude tidak disimpan. Hanya JSON schema yang di-cache, hingga 24 jam sejak terakhir digunakan. Ini juga mencakup penggunaan alat ketat (`strict: true` pada alat), yang menggunakan pipeline grammar yang sama. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#data-retention) Dengan EFS ZDR, kunci yang dikelola pelanggan menonaktifkan output terstruktur pada Covered Models. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-platform#turned-off-or-changed) PHI tidak boleh disertakan dalam definisi JSON schema; lihat panduan penanganan PHI. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#phi-handling-guidelines) |
+| [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) | `/v1/messages` | Ya (bersyarat) | Ya | Prompt Anda dan output Claude tidak disimpan. Hanya JSON schema yang di-cache, hingga 24 jam sejak terakhir digunakan. Ini juga mencakup penggunaan alat ketat (`strict: true` pada alat), yang menggunakan pipeline grammar yang sama. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#data-retention) Dengan EFS ZDR, kunci yang dikelola pelanggan menonaktifkan output terstruktur pada model Claude Fable dan Claude Mythos. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-platform#turned-off-or-changed) PHI tidak boleh disertakan dalam definisi JSON schema; lihat panduan penanganan PHI. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#phi-handling-guidelines) |
 | [Pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking) | `/v1/messages` dengan `thinking` | Ya | Ya |  |
 | ↳ [Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost) | `/v1/messages` | Ya | Ya |  |
 | [Compaction ambang batas](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) | `/v1/messages` dengan `context_management` | Ya | Tidak | Hasil compaction sisi server dikembalikan dan dikirim bolak-balik secara stateless melalui respons API. |

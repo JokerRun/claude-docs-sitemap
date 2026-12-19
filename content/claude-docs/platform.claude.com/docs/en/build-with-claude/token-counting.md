@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/token-counting
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 51e3e6f18670c268cc5fcae8734776eb6801531170af077c900f55d5710ce429
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 31e680a4aff0875646deb502edf9ebd888435fa927016caf17d1e2d73a75bb66
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Count tokens before sending requests.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Count tokens before sending requests.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -1663,7 +1663,7 @@ Token counting is available on select models and eligible for zero data retentio
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 | Details | Count tokens before sending requests. | — |
 
 Applicable endpoints:

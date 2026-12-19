@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/rate-limits-api
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 9d410c93b7ca3944f0452994b056c1e7d292eccfc2ff6189af5d54edb5eacdca
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 9562e7cc830f841a4581b6e1ae6269968f9c880b18943d8d3a2311e5738513dd
 ---
 
 ---
@@ -200,7 +200,7 @@ Endpoint `/v1/organizations/rate_limits` mengembalikan batas laju yang diterapka
 
 * **Grup batas laju:** Setiap entri dalam respons mewakili satu grup batas laju. Batas laju model dikelompokkan sehingga beberapa versi model berbagi satu set batas yang sama. Grup lainnya mencakup Message Batches API dan alat pencarian web.
 * **Objek `group`:** Ada di setiap entri, objek ini mengidentifikasi grup batas laju tempat entri tersebut berlaku. Objek ini selalu memiliki `type`, yang merupakan salah satu nilai `group_type`, dan `id`, sebuah pengidentifikasi opak dengan awalan `rlg_`. Pada entri `model_group`, objek ini juga memiliki `display_name`, label Anthropic saat ini untuk grup tersebut, seperti `Claude Sonnet 4.x`. Label ini hanya untuk tampilan dan dapat berubah. Tipe grup lainnya tidak memiliki `display_name`.
-* **`id` di dalam `group`:** Sebuah grup memiliki `id` yang sama di setiap organisasi dan pada setiap override workspace, dan tidak pernah berubah. Gunakan ini untuk mencocokkan entri di seluruh organisasi atau dengan katalog Anda sendiri. `id` milik entri itu sendiri berbeda untuk setiap organisasi, dan `models` berubah ketika Anthropic memindahkan model antar grup. Keduanya bukan kunci yang stabil untuk grup.
+* **`id` di dalam `group`:** Sebuah grup memiliki `id` yang sama di setiap organisasi dan pada setiap override workspace, dan tidak pernah berubah. Gunakan ini untuk mencocokkan entri di seluruh organisasi atau dengan katalog Anda sendiri. `id` milik entri itu sendiri berbeda untuk setiap organisasi, dan `models` berubah ketika Anthropic memindahkan model antargrup. Keduanya bukan kunci yang stabil untuk grup.
 * **`group_type`:** Parameter kueri yang membatasi daftar ke satu tipe grup. Lihat [Memfilter berdasarkan tipe grup](https://platform.claude.com/docs/id/manage-claude/rate-limits-api#filtering-by-group-type) untuk nilai-nilainya.
 * **Daftar `models`:** Untuk entri `model_group`, field `models` mencantumkan setiap ID model dan alias yang dihitung terhadap batas grup tersebut. Gunakan daftar ini untuk mencari grup mana yang mencakup string model apa pun. Untuk tipe grup lainnya, `models` bernilai `null`.
 * **Daftar `limits`:** Setiap grup membawa daftar pasangan `{type, value}`. Field `type` mengidentifikasi limiter (seperti `requests_per_minute`, `input_tokens_per_minute`, atau `output_tokens_per_minute`) dan `value` adalah batas yang dikonfigurasi. Lihat [Batas laju](https://platform.claude.com/docs/id/api/rate-limits) untuk cara setiap limiter diukur dan diberlakukan.
@@ -418,7 +418,7 @@ Berikan ID model atau alias apa pun sebagai parameter kueri `model` untuk hanya 
 
 <CodeGroup>
   ```bash cURL
-  # Mengembalikan satu halaman, yang berisi semua entri jika `limit` tidak disertakan.
+  # Mengembalikan satu halaman, yang memuat semua entri jika `limit` tidak diberikan.
   curl "https://api.anthropic.com/v1/organizations/rate_limits?model=claude-opus-5-5" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21"
@@ -537,7 +537,7 @@ Berikan ID model atau alias apa pun sebagai parameter kueri `model` untuk hanya 
       model: Model::CLAUDE_OPUS_5_5->value,
   );
 
-  // Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak disertakan.
+  // Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak diberikan.
   foreach ($rateLimits->data as $entry) {
       $models = $entry->models ? ' (' . implode(', ', $entry->models) . ')' : '';
       echo "{$entry->group->type}{$models}\n";
@@ -552,7 +552,7 @@ Berikan ID model atau alias apa pun sebagai parameter kueri `model` untuk hanya 
 
   rate_limits = client.organization.rate_limits.list(model: Anthropic::Model::CLAUDE_OPUS_5_5)
 
-  # Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak diberikan.
+  # Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak disertakan.
   rate_limits.data.each do |entry|
     models = entry.models ? " (#{entry.models.join(", ")})" : ""
     puts "#{entry.group.type}#{models}"
@@ -606,7 +606,7 @@ Untuk detail parameter lengkap dan skema respons, lihat [referensi API batas laj
 
 <CodeGroup>
   ```bash cURL
-  # Mengembalikan satu halaman, yang berisi semua entri jika `limit` tidak disertakan.
+  # Mengembalikan satu halaman, yang memuat semua entri jika `limit` tidak disertakan.
   curl "https://api.anthropic.com/v1/organizations/workspaces/wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ/rate_limits" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21"
@@ -720,7 +720,7 @@ Untuk detail parameter lengkap dan skema respons, lihat [referensi API batas laj
       workspaceID: 'wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ',
   );
 
-  // Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak disertakan.
+  // Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak diisi.
   foreach ($rateLimits->data as $entry) {
       $models = $entry->models ? ' (' . implode(', ', $entry->models) . ')' : '';
       echo "{$entry->group->type}{$models}\n";
@@ -736,7 +736,7 @@ Untuk detail parameter lengkap dan skema respons, lihat [referensi API batas laj
   workspace_id = "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
   rate_limits = client.organization.workspaces.rate_limits.list(workspace_id)
 
-  # Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak diberikan.
+  # Hanya membaca halaman pertama, yang memuat semua entri jika `limit` dihilangkan.
   rate_limits.data.each do |entry|
     models = entry.models ? " (#{entry.models.join(", ")})" : ""
     puts "#{entry.group.type}#{models}"
@@ -989,7 +989,7 @@ Untuk membaca batas yang berlaku pada sebuah workspace dalam satu permintaan, ta
   workspace_id = "wrkspc_01JwQvzr7rXLA5AGx3HKfFUJ"
   rate_limits = client.organization.workspaces.rate_limits.list(workspace_id, include_inherited: true)
 
-  # Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak diberikan.
+  # Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak disertakan.
   rate_limits.data.each do |entry|
     models = entry.models ? " (#{entry.models.join(", ")})" : ""
     puts "#{entry.group.type}#{models}"
@@ -1119,7 +1119,7 @@ Untuk membaca batas yang berlaku pada sebuah workspace dalam satu permintaan, ta
 
 ### Mengatur batas laju workspace
 
-Untuk menetapkan atau menghapus batas laju sebuah workspace untuk satu grup batas laju, kirim permintaan `POST` ke `/v1/organizations/workspaces/{workspace_id}/rate_limits/{rate_limit_id}`. Untuk `rate_limit_id`, berikan `id` dari entri grup tersebut dari endpoint organisasi, atau `rate_limit_id` dari entri grup tersebut dari endpoint daftar workspace. Untuk menemukan ID grup yang belum di-override oleh workspace, panggil endpoint daftar workspace dengan `include_inherited=true`, yang mengembalikan grup-grup yang dapat Anda tetapkan batasnya. ID ini berbeda antar organisasi, jadi cari ID tersebut di setiap organisasi yang Anda kelola.
+Untuk menetapkan atau menghapus batas laju sebuah workspace untuk satu grup batas laju, kirim permintaan `POST` ke `/v1/organizations/workspaces/{workspace_id}/rate_limits/{rate_limit_id}`. Untuk `rate_limit_id`, berikan `id` dari entri grup tersebut dari endpoint organisasi, atau `rate_limit_id` dari entri grup tersebut dari endpoint daftar workspace. Untuk menemukan ID grup yang belum di-override oleh workspace, panggil endpoint daftar workspace dengan `include_inherited=true`, yang mengembalikan grup-grup yang dapat Anda tetapkan batasnya. ID ini berbeda antarorganisasi, jadi cari ID tersebut di setiap organisasi yang Anda kelola.
 
 Badan permintaan memiliki array `limits` berisi satu atau lebih entri `{type, value}`, masing-masing untuk jenis limiter yang berbeda:
 
@@ -1127,25 +1127,7 @@ Badan permintaan memiliki array `limits` berisi satu atau lebih entri `{type, va
 * `value` bernilai `null` menghapus override, sehingga workspace kembali mewarisi nilai organisasi. Menghapus jenis limiter yang tidak memiliki override tidak mengubah apa pun.
 * Jenis limiter yang tidak disebutkan dalam permintaan mempertahankan nilainya saat ini.
 
-Anda dapat mengatur jenis limiter berikut: `requests_per_minute`, `input_tokens_per_minute`, `output_tokens_per_minute`, `input_tokens_per_minute_cache_aware`, `tokens_per_minute`, `tokens_per_day`, `tool_uses_per_second`, dan, jika endpoint daftar menampilkannya untuk organisasi Anda, batas [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode) `fast_itpmca` (token input per menit, cache-aware) dan `fast_otpm` (token output per menit). Jenis mana yang diterima oleh sebuah grup bergantung pada `group.type`-nya:
-
-* `model_group`: semua jenis kecuali `tool_uses_per_second`
-* `web_search`: hanya `tool_uses_per_second`
-* `batch`: hanya `requests_per_minute`
-
-Anda dapat menghapus jenis limiter mana pun yang tercantum sebelumnya pada grup mana pun dari grup-grup ini. Endpoint daftar dapat mengembalikan jenis limiter yang tidak dapat Anda atur, seperti `enqueued_batch_requests`; mengirimkan salah satunya akan mengembalikan error 400.
-
-API menyimpan nilai di atas batas organisasi untuk jenis limiter yang sama, tetapi memberlakukan nilai yang lebih rendah dari keduanya. `org_limit` pada respons menampilkan nilai organisasi.
-
-Perubahan berlaku dalam waktu sekitar satu jam. Sampai perubahan berlaku, permintaan workspace masih dibatasi oleh nilai sebelumnya.
-
-API memeriksa seluruh permintaan sebelum mengubah apa pun, sehingga entri yang tidak valid akan menggagalkan permintaan dengan error 400 dan tidak mengubah apa pun. Jika permintaan lolos validasi, API kemudian menerapkan entri satu per satu. Jika penerapan salah satu entri gagal, permintaan mengembalikan error dan entri-entri sebelumnya tetap diterapkan. Setiap entri menetapkan atau menghapus nilai absolut, sehingga Anda dapat dengan aman mengirim permintaan yang sama lagi. Pengiriman ulang akan menggantikan perubahan apa pun yang dibuat orang lain di antaranya pada jenis limiter yang disebutkannya.
-
-<Note>
-  Mengatur batas laju workspace tidak tersedia di [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws).
-</Note>
-
-Naikkan request per menit workspace untuk grup Claude Opus 5.5 menjadi 2.000 dan hapus override token input per menitnya:
+Permintaan berikut memperbarui batas sebuah workspace untuk grup Claude Opus 5.5. Permintaan ini menaikkan permintaan per menit menjadi 2.000 dan menghapus override untuk token input per menit:
 
 <CodeGroup>
   ```bash cURL
@@ -1383,7 +1365,29 @@ Respons berupa entri grup tersebut, dalam bentuk satu entri pada daftar `data` e
 }
 ```
 
+Perubahan berlaku dalam waktu sekitar satu jam. Sampai perubahan berlaku, permintaan workspace masih dibatasi oleh nilai sebelumnya.
+
+Mengatur batas laju workspace tidak tersedia di [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws).
+
+#### Jenis dan nilai limiter
+
+Jenis limiter yang dapat Anda atur untuk sebuah grup bergantung pada `group.type`-nya:
+
+* `model_group`: `requests_per_minute`, `input_tokens_per_minute`, `output_tokens_per_minute`, `input_tokens_per_minute_cache_aware`, `tokens_per_minute`, dan `tokens_per_day`
+* `web_search`: hanya `tool_uses_per_second`
+* `batch`: hanya `requests_per_minute`
+
+Sebuah `model_group` juga menerima batas [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode), jika endpoint daftar menampilkannya untuk organisasi Anda. Jenisnya adalah `fast_itpmca` (token input per menit, cache-aware) dan `fast_otpm` (token output per menit).
+
+Anda dapat menghapus jenis limiter mana pun yang tercantum sebelumnya pada grup mana pun dari grup-grup ini. Endpoint daftar dapat mengembalikan jenis limiter yang tidak dapat Anda atur, seperti `enqueued_batch_requests`; mengirimkan salah satunya akan mengembalikan error 400.
+
+API menyimpan nilai di atas batas organisasi untuk jenis limiter yang sama, tetapi memberlakukan nilai yang lebih rendah dari keduanya. `org_limit` pada respons menampilkan nilai organisasi.
+
+#### Error dan percobaan ulang
+
 Endpoint mengembalikan error 400 untuk permintaan yang tidak valid atau workspace yang diarsipkan. Endpoint mengembalikan error 404 ketika workspace tidak ditemukan, atau ketika `rate_limit_id` menunjuk grup yang tidak dapat digunakan oleh workspace.
+
+API memeriksa seluruh permintaan sebelum mengubah apa pun, sehingga entri yang tidak valid akan menggagalkan permintaan dengan error 400 dan tidak mengubah apa pun. Jika permintaan lolos validasi, API kemudian menerapkan entri satu per satu. Jika penerapan salah satu entri gagal, permintaan mengembalikan error dan entri-entri sebelumnya tetap diterapkan. Setiap entri menetapkan atau menghapus nilai absolut, sehingga Anda dapat dengan aman mengirim permintaan yang sama lagi. Pengiriman ulang akan menggantikan perubahan apa pun yang dibuat orang lain di antaranya pada jenis limiter yang disebutkannya.
 
 ## Memfilter berdasarkan tipe grup
 
@@ -1391,7 +1395,7 @@ Kedua endpoint daftar menerima parameter kueri opsional `group_type` yang membat
 
 <CodeGroup>
   ```bash cURL
-  # Mengembalikan satu halaman, yang berisi semua entri jika `limit` tidak disertakan.
+  # Mengembalikan satu halaman, yang memuat semua entri jika `limit` tidak disertakan.
   curl "https://api.anthropic.com/v1/organizations/rate_limits?group_type=batch" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21"
@@ -1510,7 +1514,7 @@ Kedua endpoint daftar menerima parameter kueri opsional `group_type` yang membat
       groupType: GroupType::BATCH,
   );
 
-  // Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak disertakan.
+  // Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak diisi.
   foreach ($rateLimits->data as $entry) {
       $models = $entry->models ? ' (' . implode(', ', $entry->models) . ')' : '';
       echo "{$entry->group->type}{$models}\n";
@@ -1525,7 +1529,7 @@ Kedua endpoint daftar menerima parameter kueri opsional `group_type` yang membat
 
   rate_limits = client.organization.rate_limits.list(group_type: :batch)
 
-  # Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak diberikan.
+  # Hanya membaca halaman pertama, yang memuat semua entri jika `limit` tidak disertakan.
   rate_limits.data.each do |entry|
     models = entry.models ? " (#{entry.models.join(", ")})" : ""
     puts "#{entry.group.type}#{models}"
@@ -1580,7 +1584,7 @@ Kedua endpoint daftar menerima parameter kueri opsional `limit` dan `page` serta
 
 Setiap ID model dan alias yang dihitung terhadap grup, termasuk ID bertanggal (seperti `claude-sonnet-4-5-20250929`) dan alias tidak bertanggal (seperti `claude-sonnet-4-5`). Cari string model apa pun yang Anda berikan ke Messages API dan Anda akan menemukannya dalam tepat satu entri `model_group`.
 
-Daftar ini mencakup model yang dapat diakses organisasi Anda, sehingga dapat berbeda antar organisasi.
+Daftar ini mencakup model yang dapat diakses organisasi Anda, sehingga dapat berbeda antarorganisasi.
 
 ### Apa artinya jika sebuah grup hilang dari respons workspace?
 

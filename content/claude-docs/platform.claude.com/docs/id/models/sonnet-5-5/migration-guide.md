@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: db44deafa2a2072a631a9dadade4fb51a3b7c9e8bcce55f8f14522e4d76ed305
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: d5434f31ecfbba7472ff3e493812f95fa7063198a9db11ca11699c755878a4dc
 ---
 
 ---
@@ -13,15 +13,29 @@ description: Beralih ke Claude Sonnet 5.5 dari model Sonnet sebelumnya atau Clau
 
 Panduan ini mencantumkan perubahan kode untuk beralih ke Claude Sonnet 5.5 dari Claude Sonnet 5, Claude Sonnet 4.6, Claude Sonnet 4.5, Claude Sonnet 4, Claude Sonnet 3.7, atau Claude Haiku 4.5. Baca dua bagian pertama, lalu baca ke bawah hingga bagian untuk model Anda saat ini. [Daftar periksa migrasi](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#migration-checklist) mencantumkan setiap perubahan berdasarkan model awal.
 
-<Note>
-  Panduan ini membahas migrasi kode [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). Jika Anda menggunakan [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview), Anda biasanya hanya perlu mengubah field `model` agen Anda. Bagian [Migrasi antar versi model](https://platform.claude.com/docs/id/managed-agents/migration#migrating-between-model-versions) di halaman Migrasi pada dokumentasi Managed Agents berisi detailnya.
-</Note>
+Biarkan Claude membantu Anda memigrasikan kode Anda
 
-Biarkan Claude Code memigrasikan kode Anda
+Migrasikan proyek yang sudah ada:
 
 ```text
 /claude-api migrate proyek ini ke claude-sonnet-5-5
 ```
+
+Periksa apa yang akan rusak:
+
+```text
+/claude-api sebutkan apa saja yang rusak saat beralih ke claude-sonnet-5-5. Jangan edit kode.
+```
+
+Explain it:
+
+```text
+Baca https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide dan jelaskan apa saja yang berubah saat beralih ke Claude Sonnet 5.5
+```
+
+<Note>
+  Panduan ini membahas migrasi kode [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). Jika Anda menggunakan [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview), ikuti [langkah-langkah untuk memindahkan agen ke model baru](https://platform.claude.com/docs/id/managed-agents/migration#prepare-for-the-new-model).
+</Note>
 
 Claude Sonnet 5.5 memiliki harga yang sama dengan Claude Sonnet 5, kecuali untuk pembacaan cache prompt, yang berbiaya $0,10 USD per juta token, setengah dari tarif Claude Sonnet 5. Lihat [Harga](https://platform.claude.com/docs/id/about-claude/pricing). Untuk “context window” (jendela konteks) dan batas outputnya, lihat halaman model [Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/overview). Untuk fitur dan prompting, lihat [Yang baru di Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/whats-new-sonnet-5-5#feature-support) dan [Prompting untuk Claude Sonnet 5.5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5).
 
@@ -566,7 +580,7 @@ Setiap model sebelumnya di halaman ini menerima `tool_choice` bertipe `any` atau
 tool_choice: type "tool" and "any" are not supported for this model.
 ```
 
-Kirim `tool_choice: {"type": "auto"}`, dan tandai alat dengan `strict: true` agar inputnya sesuai dengan skema. Model kemudian dapat menjawab tanpa memanggil alat, jadi sebutkan dalam prompt kapan alat harus digunakan. [Penggunaan alat strict](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) mendukung subset JSON Schema dan memerlukan `additionalProperties: false` pada setiap objek. Lihat [Keterbatasan JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#json-schema-limitations).
+Kirim `tool_choice: {"type": "auto"}`, dan tandai alat dengan `strict: true` agar inputnya sesuai dengan skema. Model kemudian dapat menjawab tanpa memanggil alat, jadi sebutkan dalam prompt kapan alat harus digunakan. [Penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) mendukung subset JSON Schema dan memerlukan `additionalProperties: false` pada setiap objek. Lihat [Batasan JSON Schema](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/schema-rules#json-schema-limitations).
 
 Sebelum (Claude Sonnet 5):
 
@@ -761,7 +775,7 @@ Sesudah (Claude Sonnet 5.5):
             description: The city and state, e.g. San Francisco, CA
         required: [location]
         additionalProperties: false
-      # penggunaan alat ketat (strict): setiap panggilan sesuai dengan input_schema milik alat
+      # strict tool use (penggunaan alat ketat): setiap panggilan cocok dengan input_schema alat
       strict: true
   tool_choice:
     type: auto
@@ -896,7 +910,7 @@ Sesudah (Claude Sonnet 5.5):
   let params = MessageCreateParams::builder()
       .model(Model::ClaudeSonnet5_5)
       .max_tokens(1024)
-      // strict tool use (penggunaan alat ketat): setiap panggilan cocok dengan input_schema milik alat
+      // penggunaan alat ketat: setiap panggilan sesuai dengan input_schema alat
       .tools(tools.map(|tool| tool.strict(true)))
       .tool_choice(ToolChoice::auto())
       .messages([question])
@@ -909,9 +923,9 @@ Contoh ini menandai setiap alat dalam daftar sebagai strict. Sebuah permintaan d
 
 ### Blok pemikiran terikat pada model dan percakapan
 
-Claude Sonnet 5.5 membaca blok pemikiran dari Claude Sonnet 5, Claude Opus 4.8, Claude Haiku 4.5, dan [model sebelumnya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#earlier-models). Di Claude API dan Claude Models on Google Cloud (Google managed), model ini juga membacanya dari Claude Haiku 5.5. Model ini tidak membaca blok dari Claude Opus 5, Claude Opus 5.5, atau model Claude Fable maupun Claude Mythos mana pun.
+Claude Sonnet 5.5 membaca blok pemikiran dari Claude Sonnet 5 atau sebelumnya, Claude Opus 4.8 atau sebelumnya, dan Claude Haiku 5.5 atau sebelumnya.
 
-API tidak menyertakan blok yang tidak dapat dibaca oleh model. Permintaan mengembalikan 200, dan blok yang tidak disertakan tidak ditagih. Lihat [Beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models).
+Dalam semua kasus lainnya, API tidak menyertakan blok yang berasal dari model lain. Permintaan berhasil, dan blok yang tidak disertakan tidak ditagih, jadi tetap kirimkan seluruh percakapan saat Anda [beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models).
 
 Pertahankan percakapan tetap append-only (hanya-tambah), sehingga blok pemikiran lolos [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check). Untuk mengubah instruksi atau alat, lihat [Pesan sistem dan perubahan alat di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages).
 
@@ -929,9 +943,11 @@ Integrasi yang menggunakan toolset tidak memerlukan perubahan. Untuk beralih ke 
 
 Jika Anda mengirim header beta `fine-grained-tool-streaming-2025-05-14`, hapus header tersebut saat Anda beralih ke toolset. Permintaan yang mengirimkannya bersama entri toolset mengembalikan error 400. Sebagai gantinya, tetapkan `eager_input_streaming: true` pada setiap alat yang ditentukan pengguna yang memerlukannya.
 
-### Alat advisor menerima lebih sedikit advisor
+### Alat advisor menerima lebih sedikit advisor dan mengenkripsi saran
 
-Dengan [alat advisor](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool), executor Claude Sonnet 5.5 memerlukan salah satu advisor berikut: Claude Opus 5, Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5, Claude Fable 5.1, Claude Fable 5.2, Claude Mythos 5, Claude Mythos 5.1, atau Claude Mythos 5.2. Advisor Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5, Claude Sonnet 4.6, dan Claude Haiku 5.5 mengembalikan error 400. Saran dikembalikan dalam bentuk terenkripsi sebagai blok `advisor_redacted_result`, sehingga teksnya tidak dapat dibaca dalam respons. Lihat [Kompatibilitas model](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#model-compatibility).
+Dengan [alat advisor](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool), executor Claude Sonnet 5.5 hanya menerima advisor yang tercantum untuknya di [Kompatibilitas model](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#model-compatibility). Advisor lainnya mengembalikan error 400, jadi ganti model advisor Anda jika tidak tercantum.
+
+Setiap advisor yang diterima Claude Sonnet 5.5 mengembalikan sarannya dalam blok `advisor_redacted_result` yang terenkripsi, sehingga teksnya tidak dapat dibaca dalam respons. Untuk menangani blok tersebut, lihat [varian hasil](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool#result-variants) alat advisor.
 
 ### Teks di antara pemanggilan alat dikembalikan dalam blok pemikiran
 

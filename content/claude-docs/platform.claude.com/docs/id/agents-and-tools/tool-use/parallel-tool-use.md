@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/parallel-tool-use
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: b6a038723ff3072362665e44531372f53c6cc9481a9b4c526eb0c2bd2d5da5ad
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 1392506137cb4daaeab0cf672e81f8f45196b8236aeb08e2068c31edf3b0bc23
 ---
 
 ---
@@ -1290,7 +1290,9 @@ Ketika tipe `tool_choice` adalah `auto` (default), mengatur `disable_parallel_to
 
 ### Tepat satu panggilan alat
 
-Ketika tipe `tool_choice` adalah `any` atau `tool`, mengatur `disable_parallel_tool_use: true` berarti Claude memanggil tepat satu alat. Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, dan Claude Sonnet 5.5 tidak mendukung kedua tipe `tool_choice` ini (lihat [Memaksa penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use)). Contoh berikut menggunakan `any`. Field yang sama berfungsi dengan `tool`:
+Ketika tipe `tool_choice` adalah `any` atau `tool`, mengatur `disable_parallel_tool_use` (java, php: `disableParallelToolUse`; csharp, go: `DisableParallelToolUse`) ke `true` berarti Claude memanggil tepat satu alat. [Model tanpa penggunaan alat yang dipaksakan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use) mengembalikan error 400 untuk kedua tipe ini. Pada model tersebut, izinkan [paling banyak satu panggilan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/parallel-tool-use#at-most-one-tool-call) sebagai gantinya.
+
+Contoh berikut menggunakan `any` pada Claude Opus 5, yang mendukung penggunaan alat yang dipaksakan:
 
 <CodeGroup>
   ```bash cURL

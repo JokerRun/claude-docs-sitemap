@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/compliance/review/cases/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 19021791c31eaff06e6ac268aba1be57c6caee96d2997dda1e891d734914a6a8
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 6d8eb0efea54392251f03179abd5dacbc1932ca5df8c90983d7bc521359b9e5b
 ---
 
 ---
@@ -143,6 +143,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants
-fetched_at: 2026-12-15T02:16:10.680746Z
-sha256: 1c5de89be21369b374156a6dd1f8c8c0dd10a92db46d7661ad7d5328ce942663
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: b92a9b027dcbfc6cf2ecb239a25ea95760018b080ac6235a57a53ceb56a324ec
 ---
 
 ---
@@ -71,7 +71,7 @@ If your protected resource metadata lists several authorization servers, Anthrop
 Complete the following steps once for each customer:
 
 1. Tell the customer which scopes to request. If customers can have several accounts, also give each account an identifier, such as `acme-prod`, to set as `aud_tenant`.
-2. Get the issuer URL from the customer through a channel where you can confirm their identity. It starts with `https://identity.anthropic.com/issuers/`.
+2. Get the issuer URL from the customer through a channel where you can confirm their identity. Check that it starts with `https://identity.anthropic.com/issuers/`.
 3. Store the full URL with that customer’s account or accounts.
 4. Give the customer a way to decide what their agents are allowed to do. Let them apply one policy to all of their agents or narrow access by workspace or agent ID.
 
@@ -92,7 +92,7 @@ grant_type=urn%3Aietf%3Aparams%3Aoauth%3Agrant-type%3Ajwt-bearer
 
 Before you issue a token, run all of the following checks on the [grant’s header and claims](https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants#grant-claims):
 
-1. **Issuer:** Check that `iss` exactly matches a customer issuer that you stored.
+1. **Issuer:** Check that `iss` exactly matches a customer issuer that you stored. Consider also requiring the `tenant` claim to match that customer. Claude Managed Agents uses a unique issuer URL for each customer, but some other issuers serve many customers and distinguish them by `tenant`.
 2. **Signature:** Verify the signature with the [issuer’s key identified by `kid`](https://platform.claude.com/docs/en/managed-agents/accept-workload-authorization-grants#how-to-get-the-signing-keys). The grant’s `alg` must equal that key’s `alg` (currently `ES256`). Never accept `none` or an HMAC algorithm.
 3. **Type:** Check that the `typ` header is `oauth-wag+jwt`.
 4. **Audience:** Check that `aud` is exactly your server’s issuer, either as a string or as the only item in an array.

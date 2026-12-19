@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/compliance_settings
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 18c9c134973160d35c46ac9c33686655fe5a403d9d9555399a2d08df528fe1db
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: dac7d85c48f9cb717229a3eaabd25957453b7e408ed5e2e2869f50e898d918ce
 ---
 
 ---
@@ -140,6 +140,8 @@ organization reads the state inherited from the parent's configuration.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -339,6 +341,8 @@ has a feature that requires it. The error message says which feature.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

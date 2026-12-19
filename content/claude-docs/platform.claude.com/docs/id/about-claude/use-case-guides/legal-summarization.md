@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/use-case-guides/legal-summarization
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: a68ed7138d6f23100f8574935c1ea99b7208d8ed6ec3e471b6caef225f0015f7
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 2b1e5aae6143b4bbee9a99e3fa2a87789b08804e0a38913da33e6e0427664097
 ---
 
 ---
@@ -29,7 +29,7 @@ Berikut adalah beberapa indikator utama bahwa Anda sebaiknya menggunakan “larg
   </Accordion>
 
   <Accordion title="Anda ingin menghasilkan ringkasan yang jelas, ringkas, dan terstandarisasi">
-    Claude dapat menghasilkan ringkasan terstruktur yang mengikuti format yang telah ditentukan sebelumnya, sehingga memudahkan profesional hukum untuk dengan cepat memahami poin-poin penting dari berbagai dokumen. Ringkasan terstandarisasi ini dapat meningkatkan keterbacaan, memudahkan perbandingan antar dokumen, dan meningkatkan pemahaman secara keseluruhan, terutama ketika berhadapan dengan bahasa hukum yang kompleks atau jargon teknis.
+    Claude dapat menghasilkan ringkasan terstruktur yang mengikuti format yang telah ditentukan sebelumnya, sehingga memudahkan profesional hukum untuk dengan cepat memahami poin-poin penting dari berbagai dokumen. Ringkasan terstandarisasi ini dapat meningkatkan keterbacaan, memudahkan perbandingan antardokumen, dan meningkatkan pemahaman secara keseluruhan, terutama ketika berhadapan dengan bahasa hukum yang kompleks atau jargon teknis.
   </Accordion>
 
   <Accordion title="Anda memerlukan sitasi yang tepat untuk ringkasan Anda">
@@ -175,37 +175,25 @@ Lihat panduan tentang [menetapkan kriteria keberhasilan](https://platform.claude
 
 ### Pilih model Claude yang tepat
 
-Akurasi model sangat penting saat meringkas dokumen hukum. Claude Opus 5.5 adalah pilihan yang sangat baik untuk kasus penggunaan seperti ini yang memerlukan akurasi tinggi. Jika ukuran dan jumlah dokumen Anda besar sehingga biaya mulai menjadi perhatian, Anda juga dapat mencoba menggunakan model yang lebih kecil seperti Claude Haiku 5.5.
+Ringkasan hukum harus akurat, jadi mulailah dengan Claude Opus 5.5. Jika ukuran atau jumlah dokumen Anda membuat biaya menjadi perhatian, cobalah model yang lebih kecil seperti Claude Haiku 5.5.
 
-Untuk membantu memperkirakan biaya ini, berikut adalah perbandingan biaya untuk meringkas 1.000 perjanjian sewa-ulang menggunakan model Opus dan Haiku:
+Tabel berikut memperkirakan biaya untuk meringkas 1.000 perjanjian sewa-ulang yang masing-masing berukuran 300.000 karakter.
 
-* **Ukuran konten**
+| Perkiraan | Claude Opus 5.5 | Claude Haiku 5.5 |
+| ----- | ----- | ----- |
+| Token input per perjanjian | 108.000 | 108.000 |
+| Token output per ringkasan, termasuk pemikiran | 6.200 | 3.100 |
+| Harga per juta token input | $4,00 USD | $0,50 USD |
+| Harga per juta token output | $20,00 USD | $2,50 USD |
+| Biaya input untuk 1.000 perjanjian | $432,00 USD | $54,00 USD |
+| Biaya output untuk 1.000 ringkasan | $124,00 USD | $7,75 USD |
+| **Total biaya** | **$556,00 USD** | **$61,75 USD** |
 
-  * Jumlah perjanjian: 1.000
-  * Karakter per perjanjian: 300.000
-  * Total karakter: 300 juta
+Jumlah token didasarkan pada hasil menjalankan contoh di bagian [Bangun prompt yang kuat](https://platform.claude.com/docs/id/about-claude/use-case-guides/legal-summarization#build-a-strong-prompt) pada contoh perjanjian dalam panduan ini. Pada kedua model dalam tabel, permintaan tersebut menggunakan sekitar 105.000 token input, atau sekitar 1 token per 2,8 karakter. Tabel menerapkan rasio tersebut pada 300.000 karakter.
 
-* **Perkiraan token**
+Perkiraan Claude Haiku 5.5 menggunakan [harga prompt panjang](https://platform.claude.com/docs/id/about-claude/pricing#long-context-pricing)-nya, karena setiap prompt melebihi 100.000 token. Pada atau di bawah panjang tersebut, Anda membayar $0,10 USD per juta token input dan $0,50 USD per juta token output. Untuk melihat harga mana yang berlaku untuk suatu dokumen, gunakan [penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting) dengan model `claude-haiku-5-5`.
 
-  * Token input: 108 juta, sekitar 108.000 per perjanjian (sekitar 1 token per 2,8 karakter, rasio yang ditunjukkan kedua model pada contoh perjanjian dalam panduan ini)
-  * Token output per ringkasan, termasuk token pemikiran apa pun, yang ditagih sebagai output: sekitar 6.200 pada Claude Opus 5.5 dan 3.100 pada Claude Haiku 5.5
-  * Total token output: 6,2 juta pada Claude Opus 5.5 dan 3,1 juta pada Claude Haiku 5.5
-
-* **Perkiraan biaya Claude Opus 5.5**
-
-  * Biaya token input: 108 MTok \* $4,00/MTok = $432,00 USD
-  * Biaya token output: 6,2 MTok \* $20,00/MTok = $124,00 USD
-  * Total biaya: $432,00 + $124,00 = $556,00 USD
-
-* **Perkiraan biaya Claude Haiku 5.5**, dengan harganya untuk prompt di atas 100.000 token
-
-  * Biaya token input: 108 MTok \* $0,50/MTok = $54,00 USD
-  * Biaya token output: 3,1 MTok \* $2,50/MTok = $7,75 USD
-  * Total biaya: $54,00 + $7,75 = $61,75 USD
-
-<Tip>
-  Biaya sebenarnya mungkin berbeda dari perkiraan ini. Jumlah token berasal dari menjalankan contoh di bagian [Bangun prompt yang kuat](https://platform.claude.com/docs/id/about-claude/use-case-guides/legal-summarization#build-a-strong-prompt) pada contoh perjanjian dalam panduan ini, sekitar 105.000 token input, dan panjang output bervariasi tergantung dokumen dan dari satu eksekusi ke eksekusi lainnya. Setiap perjanjian di sini adalah satu prompt berukuran sekitar 108.000 token, melebihi ambang 100.000 token untuk [harga prompt panjang](https://platform.claude.com/docs/id/about-claude/pricing#long-context-pricing) Claude Haiku 5.5. Dokumen yang prompt-nya tetap pada atau di bawah 100.000 token dikenakan biaya $0,10 / $0,50 USD per juta token input / output sebagai gantinya. Untuk melihat harga mana yang berlaku, hitung dokumen Anda dengan [penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting) dan `model` diatur ke `claude-haiku-5-5`.
-</Tip>
+Panjang output bervariasi tergantung dokumen dan dari satu eksekusi ke eksekusi lainnya, sehingga biaya Anda mungkin berbeda. Untuk memperkirakannya, ringkas beberapa dokumen Anda sendiri. Kalikan jumlah token setiap respons dengan tarif model di [Harga](https://platform.claude.com/docs/id/about-claude/pricing). Kemudian, skalakan biaya rata-rata ke jumlah dokumen Anda.
 
 ### Ubah dokumen ke dalam format yang dapat diproses Claude
 

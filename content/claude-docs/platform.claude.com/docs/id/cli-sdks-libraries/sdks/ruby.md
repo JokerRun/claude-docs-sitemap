@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/sdks/ruby
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: a67ef47d2cd737b46c898917374c2c3cb8fffee87be2e7a22adff19616994adf
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 9442d6bd93f1e153febd097182094dacd13fb3784af7e4e9997a72e81315bb56
 ---
 
 ---
@@ -126,7 +126,7 @@ anthropic.beta.messages.tool_runner(
 
 ## Output terstruktur
 
-Untuk dokumentasi lengkap tentang output terstruktur termasuk contoh Ruby, lihat [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs).
+Untuk contoh pertama, lihat [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs). Untuk opsi lainnya, lihat [Helper SDK Ruby](https://platform.claude.com/docs/id/build-with-claude/structured-outputs/sdk-helpers#ruby).
 
 ## Menangani error
 

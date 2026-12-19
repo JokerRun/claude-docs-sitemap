@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/deployments/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 86780757f9d71241335aae8ee55a816bff3a31612c7a82202202087dd4c48cb1
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: d0cda4ad33b4eb81eaaa36b98de8a259b5002a5b10ea9821a8984d3dc42afd86
 ---
 
 ---
@@ -139,6 +139,8 @@ Get Deployment
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/access-transparency
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: cb080b5259878c7b78b7e19362ad3d98cd4815647e55e0443e4f973c9f311d24
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 1548c35ebbe2db134d92274bfd0c90dbe63c046844d4abf3f602f1b981c482b3
 ---
 
 ---
@@ -54,7 +54,7 @@ Anthropic personnel access customer content only under defined conditions. Acces
 
 ## Getting started
 
-If your organization has [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) or Enterprise Data Controls, you don’t need to request Access Transparency. On Claude Platform, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed), it turns on automatically when you take certain steps. [Check Access Transparency](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) says which steps and whether it covers your organization or one workspace.
+If your organization has [Enterprise Frontier Safeguards](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview) or Enterprise Data Controls, you don’t need to request Access Transparency. On Claude Platform, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed), it turns on automatically for a workspace when you take certain steps there. [Check Access Transparency](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) says which steps.
 
 To enable Access Transparency for your whole organization:
 
@@ -81,8 +81,7 @@ Before you attach a [customer-managed encryption key](https://platform.claude.co
 Attaching a key can turn on Access Transparency. The first case that fits your organization says where:
 
 * **Offering Enterprise Frontier Safeguards to your customers:** After [Anthropic’s setup](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup), this case covers the organization that carries your customers’ traffic. Attaching a key doesn’t turn on Access Transparency for that whole organization. It turns on for one workspace at a time. See [When and where Access Transparency turns on](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on).
-* **Claude Platform on AWS:** It turns on only for the workspace that you attach the key to.
-* **Claude Platform or Claude Models on Google Cloud (Anthropic managed):** It turns on for your whole organization.
+* **Claude Platform, Claude Platform on AWS, or Claude Models on Google Cloud (Anthropic managed):** It turns on only for the workspace that you attach the key to.
 * **Claude Enterprise:** It turns on for your whole organization, but it doesn’t cover content in claude.ai. See [What Access Transparency does not cover](https://platform.claude.com/docs/en/manage-claude/access-transparency#what-access-transparency-does-not-cover).
 
 Attaching a key doesn’t turn on Access Transparency for other organizations under your [parent organization](https://platform.claude.com/docs/en/manage-claude/compliance-api-access#which-key-do-you-need).

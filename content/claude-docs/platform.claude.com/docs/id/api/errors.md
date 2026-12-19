@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/errors
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 8aa6ff795d4a3d3de633455eeeaa856968ffea6e86f0b194bfbb02aa86225552
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 8850e52a6b35c5619a2b3ba31dc714249659694cea186aee8513bffb5e3dfe77
 ---
 
 ---
@@ -11,7 +11,7 @@ url: https://platform.claude.com/docs/id/api/errors
 description: Pahami kode status HTTP, bentuk respons error, dan ID permintaan yang dikembalikan oleh Claude API, serta tangani error dengan exception bertipe dari SDK.
 ---
 
-Untuk mengetahui error SDK yang dihasilkan oleh suatu error API, lihat [Tipe error SDK](https://platform.claude.com/docs/id/api/errors#sdk-error-types). Untuk menangkapnya dalam kode Anda, lihat [Menangani error](https://platform.claude.com/docs/id/api/handle-errors).
+Untuk mengetahui error SDK yang dihasilkan oleh suatu error API, lihat [Tipe error SDK](https://platform.claude.com/docs/id/api/errors#sdk-error-types). Untuk menangkapnya dalam kode Anda, lihat [Menangani error](https://platform.claude.com/docs/id/api/handle-errors). Untuk kegagalan TLS, lihat [Error handshake TLS](https://platform.claude.com/docs/id/api/errors#tls-handshake-errors).
 
 ## Error HTTP
 
@@ -525,10 +525,14 @@ SDK Python, TypeScript, dan Rust menyediakan ID permintaan pada objek respons ti
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let message = client.messages().create(params).await?;
   println!("Request ID: {}", message.request_id().unwrap_or_default());
   ```
@@ -706,10 +710,14 @@ Jika Anda tidak perlu memproses event secara bertahap, SDK dapat mengonsumsi str
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Write a detailed analysis...");
-  let params = MessageCreateParams::new(Model::ClaudeSonnet5, [question], 128_000);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet5)
+      .max_tokens(128_000)
+      .messages([question])
+      .build();
   let stream = client.messages().create_stream(params).accumulate().await?;
   let message = stream.final_message().await?;
 
@@ -769,71 +777,85 @@ Gunakan `thinking: {"type": "enabled", "budget_tokens": N}` pada model-model ini
 
 ### Thinking tidak dapat dinonaktifkan
 
-Pada Claude Fable 5.2, [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), Claude Fable 5.1, [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview), Claude Fable 5, [Claude Mythos 5](https://platform.claude.com/docs/id/models/mythos-5/overview), Claude Opus 5.5, dan [Claude Mythos Preview](https://anthropic.com/glasswing), thinking selalu aktif. Mengirim `thinking: {"type": "disabled"}` ke salah satu model ini akan mengembalikan 400 `invalid_request_error`. Pada semua model ini kecuali Claude Mythos Preview, pesannya berbunyi:
+Mengirim `thinking: {"type": "disabled"}` ke [model dengan thinking yang selalu aktif](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#rejected-configurations) akan mengembalikan 400 `invalid_request_error`:
 
 ```text wrap
-"thinking.type.disabled" is not supported for this model. Use "thinking.type.adaptive" and "output_config.effort" to control thinking behavior.
+"thinking.type.disabled" is not supported for this model. Use "thinking.type.adaptive" and to minimize thinking, set "output_config.effort" to "low".
 ```
 
-Pada Claude Mythos Preview, satu-satunya model di antara model-model ini yang menerima pemikiran diperpanjang, pesannya berbunyi:
+Hilangkan field `thinking` (csharp, go: `Thinking`) untuk menggunakan pemikiran adaptif. Untuk mengurangi biaya atau latensi, turunkan level [effort](https://platform.claude.com/docs/id/build-with-claude/effort). Jika tujuan Anda adalah menyembunyikan teks thinking, model dengan thinking yang selalu aktif sudah [menghilangkannya secara default](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display).
+
+Pada [Claude Mythos Preview](https://anthropic.com/glasswing), satu-satunya model dengan thinking yang selalu aktif yang menerima pemikiran diperpanjang, perbaikannya sama, tetapi pesannya berbunyi:
 
 ```text wrap
 "thinking.type.disabled" is not supported for this model. Thinking defaults to adaptive mode when not specified; use "thinking.type.enabled" with "budget_tokens" for extended thinking.
 ```
 
-Pada Claude Sonnet 5.5, thinking tidak dapat diatur ke `disabled`. Gunakan `thinking: {"type": "between_tools"}` untuk pengaturan thinking terendah, yang menonaktifkan thinking di awal. Mengirim `thinking: {"type": "disabled"}` akan mengembalikan 400 `invalid_request_error` dengan pesan ini:
+Claude Sonnet 5.5 juga menolak `"disabled"`, dengan pesan ini:
 
 ```text wrap
 To turn thinking off on this model, send "thinking": {"type": "between_tools"} instead of {"type": "disabled"}. The model does not think before responding. The short updates it writes between tool calls come back as thinking blocks.
 ```
 
-Pada [effort](https://platform.claude.com/docs/id/build-with-claude/effort) `xhigh` atau `max`, permintaan dengan `between_tools` juga mengembalikan 400 `invalid_request_error`. Pesan error menyatakan bahwa thinking dinonaktifkan karena `between_tools` tidak memiliki thinking di awal:
+Untuk menonaktifkan thinking di awal pada Claude Sonnet 5.5, kirim `thinking: {"type": "between_tools"}` pada effort `high` atau lebih rendah.
+
+### Effort tidak didukung saat thinking dinonaktifkan
+
+[Beberapa model membatasi effort](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#error-effort-thinking-disabled) saat Anda menonaktifkan thinking dengan `"disabled"` atau `"between_tools"`. Mengatur [effort](https://platform.claude.com/docs/id/build-with-claude/effort) ke `xhigh` atau `max` kemudian akan mengembalikan 400 `invalid_request_error`:
 
 ```text wrap
 output_config.effort 'xhigh' is not supported when thinking is disabled on this model. Use effort 'high' or below, or enable thinking.
 ```
 
-Dengan `between_tools`, effort tidak dapat berubah di tengah percakapan: `output_config.effort` per pesan yang berbeda dari level yang sedang berlaku akan mengembalikan error 400. Error tersebut menyebutkan posisi pesan yang menetapkan level baru:
+Pada model-model ini, [mengubah effort di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#error-effort-cannot-change) saat thinking dinonaktifkan juga akan mengembalikan error 400. Error tersebut menyebutkan posisi pesan yang menetapkan level baru:
 
 ```text wrap
 messages.N: output_config.effort 'low' differs from the 'high' in effect before it; effort cannot change when thinking is disabled on this model. Use effort 'high', or enable thinking.
 ```
 
-Claude Haiku 5.5 menerima `thinking: {"type": "disabled"}` dan menerapkan dua batas effort yang sama yang berlaku untuk `between_tools`: pada effort `xhigh` atau `max`, atau dengan `output_config.effort` per pesan yang berbeda dari level yang berlaku, permintaan akan mengembalikan error 400 `invalid_request_error` dengan pesan yang sesuai seperti yang ditunjukkan sebelumnya.
+Kedua error tersebut memiliki perbaikan yang sama:
 
-Dalam kedua pesan tersebut, “enable thinking” berarti pemikiran adaptif: hilangkan field `thinking` atau kirim `thinking: {"type": "adaptive"}`. Claude Sonnet 5.5 dan Claude Haiku 5.5 juga menolak `"enabled"` dengan error 400. Untuk memvariasikan effort di setiap giliran, gunakan pemikiran adaptif.
+* **Untuk tetap menonaktifkan thinking:** Tetap pada satu level effort, `high` atau lebih rendah.
+* **Untuk menggunakan effort yang lebih tinggi atau mengubahnya antar giliran:** Hilangkan field `thinking` (csharp, go: `Thinking`) atau kirim `thinking: {"type": "adaptive"}`. Jangan kirim `"enabled"`, yang ditolak oleh model-model ini.
 
-Mengirim `thinking: {"type": "between_tools"}` ke model apa pun selain Claude Sonnet 5.5 akan mengembalikan 400 `invalid_request_error`:
+### `between_tools` tidak didukung
+
+Mengirim `thinking: {"type": "between_tools"}` ke model apa pun selain Claude Sonnet 5.5 akan mengembalikan 400 `invalid_request_error` yang pesannya diawali dengan:
 
 ```text wrap
 "thinking.type.between_tools" is not supported for this model.
 ```
 
-Untuk perbaikannya, lihat [error `between_tools` dan effort](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#error-thinking-type-between-tools) di Pemecahan masalah thinking.
-
-Hilangkan parameter `thinking` dan permintaan akan berjalan dengan pemikiran adaptif. Untuk menjaga konten thinking agar tidak muncul dalam respons tanpa menonaktifkan thinking, atur `display: "omitted"` pada konfigurasi thinking. Lihat [perbaikan untuk error thinking yang dinonaktifkan](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#error-thinking-type-disabled) di Pemecahan masalah thinking.
+Hilangkan field `thinking` (csharp, go: `Thinking`) atau kirim [nilai yang diterima oleh model Anda](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking). Untuk meminimalkan thinking pada model dengan thinking yang selalu aktif, atur [effort](https://platform.claude.com/docs/id/build-with-claude/effort) ke `low`.
 
 ### Penggunaan alat paksa tidak didukung
 
-Claude Fable 5.2, [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, dan [Claude Mythos 5.1](https://platform.claude.com/docs/id/models/mythos-5-1/overview) tidak mendukung penggunaan alat paksa. Mengirim `tool_choice: {"type": "any"}` atau `tool_choice: {"type": "tool", "name": "..."}` ke salah satu model ini, termasuk pada [endpoint penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting), akan mengembalikan 400 `invalid_request_error`:
+[Model yang tidak mendukung penggunaan alat paksa](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use) menolak `tool_choice: {"type": "any"}` dan `tool_choice: {"type": "tool", "name": "..."}`, termasuk pada [endpoint penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting). Permintaan tersebut akan mengembalikan 400 `invalid_request_error`:
 
 ```text wrap
 tool_choice: type "tool" and "any" are not supported for this model.
 ```
 
-`tool_choice: {"type": "auto"}` (default) dan `{"type": "none"}` diterima. Gunakan `auto` dengan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) untuk menjaga input alat tetap valid sesuai skema, atau [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) ketika Anda membutuhkan respons itu sendiri dalam bentuk JSON yang tetap. Lihat [Memaksa penggunaan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use).
+Model-model ini menerima `auto` (default) dan `none`. Untuk menggantikan panggilan paksa, gunakan `auto` dengan pendekatan yang sesuai dengan tujuan Anda:
+
+* **Untuk mengarahkan Claude ke suatu alat:** Minta alat tersebut dalam pesan `user`, dan periksa apakah Claude memanggilnya.
+* **Untuk menjaga input alat tetap valid sesuai skema:** Gunakan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use).
+* **Untuk mendapatkan respons itu sendiri dalam bentuk JSON yang tetap:** Gunakan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs).
 
 ### Versi alat penggunaan komputer tidak didukung
 
-Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, dan Claude Haiku 5.5 mengembalikan error 400 untuk versi alat [penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool) apa pun yang tidak mereka terima. Di Claude API, itu termasuk `computer_20251124` dengan header beta-nya. Model-model ini tidak menerima `computer_20250124` di platform mana pun. Pesan `invalid_request_error` dari Claude API menyebutkan jenis yang ditolak dan, setelah `Did you mean one of`, mencantumkan jenis alat yang diterima model. Untuk Claude Opus 5.5, pesannya dimulai dengan:
+Mengirim versi alat [penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool) yang tidak diterima model akan mengembalikan error 400, bahkan dengan header beta versi tersebut. Misalnya, dengan Claude Opus 5.5 di Claude API, pesan `invalid_request_error` diawali dengan:
 
 ```text wrap
 'claude-opus-5-5' does not support tool types: computer_20251124.
 ```
 
-Claude API mengembalikan pesan yang sama untuk jenis alat yang didefinisikan Anthropic apa pun yang tidak didukung oleh model yang diminta. Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, dan Claude Haiku 5.5 mendukung penggunaan komputer melalui toolset `computer_toolset_20260801`. Deklarasikan `{"type": "computer_toolset_20260801"}` tanpa header beta dan perbarui loop agen Anda seperti yang dijelaskan di [Migrasi dari `computer_20251124`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124). Untuk beralih dari `computer_20250124`, lihat [Pindahkan penggunaan komputer ke toolset](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide#computer-use-toolset) di panduan migrasi Claude Haiku 5.5.
+Kirim versi yang diterima oleh model Anda:
 
-Di Amazon Bedrock, Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, dan Claude Haiku 5.5 juga menerima alat `computer_20251124` dengan header beta `computer-use-2025-11-24`. Dengan InvokeModel API dari Amazon Bedrock, kirim `computer-use-2025-11-24` dalam array `anthropic_beta` pada body permintaan alih-alih di header. Untuk API tersebut, lihat [Claude di Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy). Untuk model yang digunakan dengan setiap versi sebelumnya, lihat [Versi alat sebelumnya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#earlier-tool-versions).
+* **Toolset penggunaan komputer:** Pada [model yang mendukungnya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#feature-availability), ganti `computer_20251124` atau `computer_20250124` dengan `computer_toolset_20260801`. Kemudian, lakukan perubahan lainnya di [Migrasi dari `computer_20251124`](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124).
+* **Versi sebelumnya:** Gunakan [versi alat sebelumnya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#earlier-tool-versions) yang tercantum untuk model dan platform Anda, jika ada.
+
+Claude API mengembalikan pesan yang sama untuk jenis alat yang didefinisikan Anthropic apa pun yang tidak didukung oleh model. Pesan tersebut mencantumkan jenis yang diterima setelah `Did you mean one of`.
 
 ### Blok thinking yang terikat ke percakapan yang berbeda
 
@@ -861,6 +883,14 @@ Tambahkan header tersebut, aktifkan thinking, atau hapus field-nya.
 ### Outbound web identity federation dinonaktifkan (Claude Platform on AWS)
 
 Jika setiap permintaan ke [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) mengembalikan `"Outbound web identity federation is disabled for your account"`, jalankan `aws iam enable-outbound-web-identity-federation` satu kali untuk setiap akun AWS. Lihat [Mengaktifkan outbound web identity federation](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#enable-outbound-web-identity-federation) untuk detailnya.
+
+## Error handshake TLS
+
+Sertifikat untuk `api.anthropic.com`, `platform.claude.com`, dan `claude.ai` sedang beralih ke kunci P-384. Sebagian besar klien tidak memerlukan perubahan. Periksa sekarang bahwa klien atau proxy Anda mendukung P-384, dan hapus semua pin sertifikat leaf atau intermediate.
+
+### Menguji dukungan P-384
+
+Kirim permintaan ke `https://code.claude.com/docs`, yang menggunakan P-384, dengan klien, proxy, dan pengaturan TLS yang sama dengan yang Anda gunakan untuk Claude. Jika handshake gagal dengan error seperti `wrong curve`, aktifkan TLS 1.3 (direkomendasikan) atau kurva P-384 (`secp384r1`). Claude API akan mewajibkan TLS 1.3 di masa mendatang.
 
 ## Langkah selanjutnya
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/compliance_settings/update
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 69a570bb305acf20bf8b2f0a6ff60f13e95408ddf3abe226648dec59b0b42147
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 730a944fea6e3d02ac910d25dc821fb6fb07bf0982a289b8b2cd513341b5073a
 ---
 
 ---
@@ -148,6 +148,8 @@ has a feature that requires it. The error message says which feature.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

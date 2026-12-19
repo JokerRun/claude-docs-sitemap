@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 71466173364f1476187a63f83f2042d0e89b4ef379bed38b6a920e8c0863cab2
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: df6fbc979b4f6b30e86ac8f4aef22052af5d9fb5e58a0783f52e692cdeb73fde
 ---
 
 ---
@@ -210,7 +210,7 @@ Claude Fable 5.2 menjalankan classifier keamanan yang dapat menolak permintaan. 
 
 Pekerjaan keamanan siber dan ilmu hayati yang tidak berbahaya juga dapat memicu classifier `cyber` dan `bio`. Jika hal tersebut memblokir pekerjaan sah organisasi Anda, lihat [Cyber Verification Program](https://support.claude.com/en/articles/14604842) dan [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program) dari Anthropic. [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview) menawarkan kemampuan yang sama dengan Claude Fable 5.2 hanya kepada organisasi yang terverifikasi melalui program-program ini.
 
-Pada Claude Fable 5.2 dan Claude Mythos 5.2, safeguard yang sempit dapat mengembalikan penolakan `cryptanalysis` atau `cyber` untuk riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang tidak lagi direkomendasikan. Sebagian riset matematika yang tidak berbahaya juga dapat mendapatkannya. Safeguard ini tidak dimaksudkan untuk menolak penggunaan kriptografi dalam perangkat lunak, meskipun safeguard lain mungkin tetap berlaku. Cyber Verification Program tidak mencabutnya.
+Pada Claude Fable 5.2 dan Claude Mythos 5.2, safeguard yang sempit dapat mengembalikan penolakan `cryptanalysis` untuk riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang tidak lagi direkomendasikan. Sebagian riset matematika yang tidak berbahaya juga dapat terkena penolakan ini. Safeguard ini tidak dimaksudkan untuk menolak penggunaan kriptografi dalam perangkat lunak, meskipun safeguard lain mungkin tetap berlaku. Cyber Verification Program tidak mencabutnya.
 
 Jika prompt, skill, atau deskripsi alat Anda meminta model untuk menuliskan penalarannya dalam respons, hapus instruksi tersebut. Untuk melihat bagaimana model bernalar, tetapkan `display: "summarized"` dan baca blok pemikiran. Lihat [Simpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks).
 

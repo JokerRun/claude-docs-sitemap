@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 6d2a01aa42ccf55db1e5c3418a8742503ebbc9b6b3c0c6ddee7db7624e9b39b5
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: c71e35f7c225eb875c9eaabd71ee1baa982462da9a3ff1063a9277389560ce4d
 ---
 
 ---
@@ -2163,9 +2163,9 @@ Claude declined to generate a response. Safety classifiers return this stop reas
 
 On a refusal, the [`stop_details`](https://platform.claude.com/docs/en/api/messages/create#message.stop_details) object identifies the policy category that triggered it. The categories and the full refusal response shape are covered in [What a refusal looks like](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response). `stop_details` is `null` for all stop reasons other than `refusal`.
 
-You can usually get a response to a refused request by retrying it on another Claude model. This works for Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, and Claude Haiku 5.5. [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) shows how to set up that retry, server-side or in your client. Claude Haiku 5.5 has no server-side fallback, so set up its retry with [client-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback). If you build the retry yourself from any of these models except Claude Haiku 5.5, [Fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) covers how to avoid paying the prompt-cache cost twice.
+You can usually get a response by retrying the refused request on another Claude model. For a `reasoning_extraction` refusal, change the prompt to [keep reasoning in thinking blocks](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks) instead.
 
-A `reasoning_extraction` refusal is an exception: change the prompt instead of retrying on another model, as [Keep reasoning in thinking blocks](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks) says.
+To set up the retry, [pick a fallback approach](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#picking-a-fallback-approach) that your platform and model support. If you build the retry yourself, [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) can save you from paying the prompt-cache cost twice. See [where fallback credit works](https://platform.claude.com/docs/en/build-with-claude/fallback-credit#where-it-works).
 
 ### model\_context\_window\_exceeded
 

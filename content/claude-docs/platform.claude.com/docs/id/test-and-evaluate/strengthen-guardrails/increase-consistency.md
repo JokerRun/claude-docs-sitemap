@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails/increase-consistency
-fetched_at: 2026-12-13T02:16:31.977630Z
-sha256: 6aca0b7265e73d11d6cbdcd39e479193715e58d33018b81f23a566e0fed97091
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 3df16113570133a13e4c1618725adf4b8054dcab33b8fcbd7ca81cb4ff34f8e1
 ---
 
 ---
@@ -11,15 +11,7 @@ url: https://platform.claude.com/docs/id/test-and-evaluate/strengthen-guardrails
 description: Buat output Claude lebih konsisten dengan menentukan format yang tepat, melakukan prefill respons, membatasi dengan contoh, dan mendasarkan jawaban pada retrieval.
 ---
 
-<Tip>
-  **Untuk kepatuhan skema JSON yang terjamin**
-
-  Jika Anda memerlukan Claude untuk selalu menghasilkan JSON valid yang sesuai dengan skema tertentu, gunakan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) alih-alih teknik rekayasa prompt di bawah ini. Structured outputs (output terstruktur) memberikan kepatuhan skema yang terjamin dan dirancang khusus untuk kasus penggunaan ini.
-
-  Teknik-teknik di bawah ini berguna untuk konsistensi output secara umum atau ketika Anda memerlukan fleksibilitas di luar skema JSON yang ketat.
-</Tip>
-
-Berikut cara membuat respons Claude lebih konsisten:
+Gunakan teknik prompting berikut untuk membuat respons Claude lebih konsisten. Untuk JSON yang mengikuti skema, gunakan [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) sebagai gantinya, kecuali jika Anda memerlukan fleksibilitas lebih daripada yang dimungkinkan oleh skema.
 
 ## Tentukan format output yang Anda inginkan
 

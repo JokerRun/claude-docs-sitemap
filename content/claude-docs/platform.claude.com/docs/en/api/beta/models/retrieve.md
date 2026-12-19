@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/models/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 90c6bd60eee3d646f052ca37170d11d29c41fba9527d5a918eaf35763c6d40df
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: df5644df750d6e57190837577bd3de61fb8ddd052a9bde239f71b948a42a6eda
 ---
 
 ---
@@ -141,6 +141,8 @@ The Models API response can be used to determine information about a specific mo
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

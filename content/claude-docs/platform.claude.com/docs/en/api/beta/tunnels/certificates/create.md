@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/tunnels/certificates/create
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 9be6e660e3c4c7e55cab2f91c5e77f7c11bf6e1ec34d9fc8ed753e9a3bf43fa1
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 9d83ed8f23ace8448ef1a4b0afc38eb9a74a82de72ddf33936f7a3d5e3478bdc
 ---
 
 ---
@@ -141,6 +141,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

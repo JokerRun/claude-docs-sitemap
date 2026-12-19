@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 24a7576bd178e22f545bc958f1d3197c4527c33856f15e19787d335800856d74
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 5863c0d9f763595829359118d970b1ea87828e86a907d56c3698eee8028a20d0
 ---
 
 ---
@@ -25,7 +25,7 @@ Anda harus menjadi Admin organisasi untuk melampirkan kunci.
 
 Organisasi Anda juga memerlukan akses ke kunci yang dikelola pelanggan. Untuk mendapatkan akses dengan EFS, ikuti bagian “Dapatkan akses” di [Menyiapkan Enterprise Frontier Safeguards di Claude Platform](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/setup-console#get-access). Untuk mendapatkan akses tanpa EFS, hubungi tim akun Anthropic Anda, seperti yang dijelaskan di [Siapa yang dapat menggunakan CMEK](https://platform.claude.com/docs/id/manage-claude/cmek#availability). Anda juga dapat [mengajukan permohonan Enterprise Data Controls](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/apply).
 
-Melampirkan kunci dapat mengaktifkan Access Transparency, yang tidak dapat Anda nonaktifkan. Terlebih dahulu, periksa apakah fitur ini akan aktif untuk [seluruh organisasi Anda atau hanya satu workspace](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys).
+Melampirkan kunci ke workspace dapat mengaktifkan [Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys) untuk workspace tersebut. Anda tidak dapat menonaktifkan Access Transparency.
 
 Kunci menonaktifkan beberapa fitur, dan [melampirkan kunci bersifat permanen](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/customer-managed-keys#attach-a-customer-managed-key), jadi Anthropic menyarankan untuk membaca bagian-bagian berikut dari panduan kunci enkripsi yang dikelola pelanggan terlebih dahulu:
 

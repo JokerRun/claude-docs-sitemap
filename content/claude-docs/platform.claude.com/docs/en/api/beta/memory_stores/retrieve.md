@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/memory_stores/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: ddfb6c389484820bba6dca1a8b845b16bb112e53cac2aebaec3104694150aa12
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 8fc992eadf49e9015443eb29acc108a2187dc08e2d560605bb0cd43e1d8e1e87
 ---
 
 ---
@@ -141,6 +141,8 @@ Retrieve a Memory Store
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

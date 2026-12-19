@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: dabbf5bcef2e82413fb53a68fe6ac91a7273e02f1dea5f1feea3061ef4fb8c4f
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 77d2a7c948db5accc2f3839599a84dd7ddb6ba8c4bb6df1c20126f50ea628c17
 ---
 
 ---
@@ -85,8 +85,8 @@ Sebelum memulai, pastikan Anda memiliki:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.24.0")
-        implementation("com.anthropic:anthropic-java-foundry:3.24.0")
+        implementation("com.anthropic:anthropic-java:3.25.0")
+        implementation("com.anthropic:anthropic-java-foundry:3.25.0")
         ```
       </Tab>
 
@@ -95,12 +95,12 @@ Sebelum memulai, pastikan Anda memiliki:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.24.0</version>
+            <version>3.25.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-foundry</artifactId>
-            <version>3.24.0</version>
+            <version>3.25.0</version>
         </dependency>
         ```
       </Tab>
@@ -150,11 +150,13 @@ Untuk membatasi akses jaringan, Anda dapat [menambahkan resource Anda ke jaringa
 
 ### Membuat deployment Foundry
 
-Setelah membuat resource Anda, deploy model Claude agar tersedia untuk panggilan API. Langkah-langkah ini menjelaskan portal Foundry baru (toggle **New Foundry** aktif):
+Setelah membuat resource Anda, deploy model Claude agar tersedia untuk panggilan API.
+
+Untuk men-deploy model di portal Foundry baru (toggle **New Foundry** aktif), ikuti langkah-langkah berikut:
 
 1. Masuk ke portal Foundry. Dari beranda portal, pilih **Discover** di navigasi kanan atas, lalu **Models** di panel kiri untuk membuka katalog model.
 
-2. Cari dan pilih model Claude (misalnya, claude-opus-5-5). Setiap model muncul satu kali di katalog, terlepas dari berapa banyak opsi hosting yang didukungnya.
+2. Cari dan pilih model Claude (misalnya, `claude-opus-5-5`). Setiap model muncul satu kali di katalog, terlepas dari berapa banyak opsi hosting yang didukungnya.
 
 3. Di kartu model, pilih **Deploy**, lalu **Custom settings** untuk membuka panel pengaturan deployment. Jika Anda memilih **Default settings** sebagai gantinya, deployment secara otomatis dikonfigurasi sebagai Hosted on Azure untuk model yang tersedia di kedua opsi hosting.
 
@@ -199,7 +201,7 @@ Klien Foundry pada SDK memerlukan kunci API dan salah satu dari nama resource at
   Parameter `resource` dan `base_url` saling eksklusif. Berikan nama resource (yang digunakan SDK untuk membangun URL sebagai `https://{resource}.services.ai.azure.com/anthropic/`) atau base URL lengkap secara langsung.
 </Note>
 
-**Contoh menggunakan kunci API:**
+Contoh berikut melakukan autentikasi dengan kunci API. Ganti setiap `{resource}` atau `example-resource` dengan nama resource Anda. Jika Anda memilih nama deployment kustom, gunakan nama tersebut sebagai pengganti ID model.
 
 <CodeGroup>
   ```bash cURL
@@ -411,7 +413,7 @@ Autentikasi Entra ID memungkinkan Anda mengelola akses dengan Azure RBAC, berint
 2. Dapatkan token akses dari Entra ID.
 3. Gunakan token tersebut di header `Authorization: Bearer {TOKEN}`.
 
-**Contoh menggunakan Entra ID:**
+Contoh berikut melakukan autentikasi dengan token Entra ID. Ganti setiap `{resource}` atau `example-resource` dengan nama resource Anda. Jika Anda memilih nama deployment kustom, gunakan nama tersebut sebagai pengganti ID model.
 
 <CodeGroup>
   ```bash cURL
@@ -655,7 +657,7 @@ Autentikasi Entra ID memungkinkan Anda mengelola akses dengan Azure RBAC, berint
 
       // Dapatkan token Microsoft Entra ID dari Azure CLI. Klien memanggil penyedia
       // ini untuk setiap permintaan dan percobaan ulang, jadi di produksi, gunakan kredensial
-      // yang menyimpan token dalam cache, seperti ManagedIdentityCredential.
+      // yang melakukan caching token, seperti ManagedIdentityCredential.
       let credential = DeveloperToolsCredential::new(None)?;
       let token_provider = Auth::token_provider(|| async move {
           let result = credential.get_token(&[ENTRA_ID_SCOPE], None).await;
@@ -714,6 +716,8 @@ Fitur-fitur berikut tersedia untuk deployment yang di-hosting di Anthropic tetap
 * [Files API](https://platform.claude.com/docs/id/build-with-claude/files)
 
 Permintaan yang menggunakan fitur-fitur ini terhadap deployment yang di-hosting di Azure akan mengembalikan error `400 Bad Request` sesuai desain. Claude Code mendeteksi deployment yang di-hosting di Azure dan secara otomatis menyesuaikan set fiturnya.
+
+Deployment yang di-hosting di Azure juga mengganti [gambar dari alat MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#mcp-tool-images) dengan teks, tanpa error.
 
 ## Legacy zero data retention dan kesiapan HIPAA
 
@@ -774,7 +778,7 @@ Claude di Microsoft Foundry ditagih melalui [Azure Marketplace](https://azuremar
 
 Untuk harga CCU, mekanisme konversi, dan tarif token per model, lihat [harga Claude di Microsoft Foundry](https://platform.claude.com/docs/id/about-claude/pricing#claude-in-microsoft-foundry-pricing).
 
-## Migrasi antar opsi hosting
+## Migrasi antaropsi hosting
 
 Untuk memindahkan deployment yang ada dari satu opsi hosting ke opsi lainnya:
 
@@ -828,12 +832,12 @@ Foundry tidak menyertakan header batas laju standar Anthropic (`anthropic-rateli
 
 **Error:** `Model not found` atau `Deployment not found`
 
-* **Solusi:** Verifikasi bahwa Anda menggunakan nama deployment yang benar. Jika Anda belum membuat deployment kustom, gunakan ID model default (misalnya, claude-opus-5-5).
-* **Solusi:** Pastikan model/deployment tersedia di region Azure Anda.
+* **Solusi:** Periksa bahwa Anda telah [men-deploy model](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#creating-foundry-deployments) dan bahwa `model` (csharp, go: `Model`) adalah nama deployment Anda. Nama default-nya adalah ID model (misalnya, `claude-opus-5-5`).
+* **Solusi:** Periksa bahwa model atau deployment tersedia di region Azure Anda.
 
 **Error:** `Invalid model parameter`
 
-* **Solusi:** Parameter `model` harus berisi nama deployment Anda, yang dapat disesuaikan di portal Foundry. Verifikasi bahwa deployment ada dan dikonfigurasi dengan benar.
+* **Solusi:** Atur `model` (csharp, go: `Model`) ke nama deployment Anda. Di portal Foundry, periksa bahwa deployment ada dan dikonfigurasi dengan benar.
 
 ## Langkah selanjutnya
 

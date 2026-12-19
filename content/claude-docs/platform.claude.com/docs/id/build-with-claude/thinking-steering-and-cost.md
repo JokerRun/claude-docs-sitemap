@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 80e504017e4eac8621589e577f3b80c38e27946c75030e51e71009acd7a68daa
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 1a541f67d08eea3349e027326f72538ef3140ca3bcfd66c9c9a3e826abec2d8b
 ---
 
 ---
@@ -52,21 +52,19 @@ Untuk panduan prompting yang lebih luas terkait pemikiran, lihat [memanfaatkan k
 
 ### Tingkat effort
 
-Effort adalah pengungkit pengarahan utama untuk pemikiran. Setiap tingkat menetapkan default yang berbeda untuk seberapa sering dan seberapa dalam Claude berpikir:
+Effort adalah pengungkit pengarahan utama untuk pemikiran. Setiap tingkat mengubah seberapa sering dan seberapa dalam Claude berpikir:
 
 | Tingkat effort | Perilaku pemikiran |
 | ----- | ----- |
 | `max` | Claude paling mudah berpikir dan dengan kedalaman terbesar, tanpa batasan pada panjang pemikiran. |
 | `xhigh` | Claude lebih mudah berpikir dan dengan kedalaman lebih besar dibandingkan pada `high`, cocok untuk eksplorasi yang diperpanjang. |
-| `high` (default pada sebagian besar model) | Claude berpikir pada sebagian besar permintaan yang mendapat manfaat darinya. Memberikan penalaran mendalam pada tugas-tugas kompleks. |
-| `medium` (default pada Claude Opus 5.5 dan Claude Haiku 5.5) | Claude menggunakan pemikiran sedang. Mungkin melewatkan pemikiran untuk kueri sederhana. |
+| `high` | Claude berpikir pada sebagian besar permintaan yang mendapat manfaat darinya. Memberikan penalaran mendalam pada tugas-tugas kompleks. |
+| `medium` | Claude menggunakan pemikiran sedang. Mungkin melewatkan pemikiran untuk kueri sederhana. |
 | `low` | Claude meminimalkan pemikiran. Melewatkan pemikiran untuk tugas sederhana di mana kecepatan paling penting. |
 
-Pada setiap tingkat, Claude menentukan untuk setiap permintaan apakah akan berpikir. Dalam loop penggunaan alat, permintaan pertama setelah input pengguna baru biasanya membawa sebagian besar penalaran, dan permintaan lanjutan yang hanya memproses hasil alat dapat melewatkan pemikiran, termasuk pada `xhigh` dan `max`. Pemikiran per permintaan juga cenderung berkurang seiring percakapan menjadi lebih panjang. Tidak ada tingkat yang menjamin adanya blok pemikiran pada setiap permintaan.
+Pilihan model Anda menentukan [apakah default-nya `high` atau `medium`](https://platform.claude.com/docs/id/build-with-claude/effort#models-that-default-to-medium) dan [apakah Anda dapat menggunakan `max` dan `xhigh`](https://platform.claude.com/docs/id/build-with-claude/effort#models-that-support-max-and-xhigh). Untuk memilih tingkat, lihat [Tingkat effort yang direkomendasikan](https://platform.claude.com/docs/id/build-with-claude/effort#recommended-effort-levels).
 
-Tabel ini menjelaskan bagaimana setiap tingkat mengubah perilaku pemikiran. Untuk panduan tentang tingkat mana yang harus dipilih untuk beban kerja tertentu, termasuk rekomendasi per model, lihat [Kapan menyesuaikan parameter effort](https://platform.claude.com/docs/id/build-with-claude/effort#when-to-adjust-the-effort-parameter) di halaman effort.
-
-Effort ditetapkan pada `output_config.effort`, bukan di dalam objek `thinking`; untuk contoh lengkap per bahasa, lihat [Menetapkan tingkat effort](https://platform.claude.com/docs/id/build-with-claude/effort#basic-usage).
+[Atur tingkat effort](https://platform.claude.com/docs/id/build-with-claude/effort#basic-usage) pada `output_config.effort`, bukan di dalam objek `thinking`:
 
 ```json
 {
@@ -77,7 +75,7 @@ Effort ditetapkan pada `output_config.effort`, bukan di dalam objek `thinking`; 
 }
 ```
 
-Ketersediaan tingkat bervariasi menurut model; [tabel ketersediaan effort](https://platform.claude.com/docs/id/build-with-claude/effort#effort-levels) di halaman effort adalah acuan resmi untuk tingkat mana yang didukung setiap model.
+Tidak ada tingkat yang menjamin adanya blok pemikiran pada setiap permintaan. Dalam loop penggunaan alat, permintaan pertama setelah input pengguna baru biasanya membawa sebagian besar penalaran. Permintaan yang hanya memproses hasil alat dapat melewatkan pemikiran, bahkan pada `xhigh` dan `max`. Pemikiran per permintaan juga cenderung berkurang seiring percakapan bertambah panjang.
 
 ### Panduan prompt sistem
 
@@ -99,11 +97,14 @@ Efektivitas pengarahan dapat sensitif terhadap susunan kata yang tepat. Jika sat
 
 ### Pengarahan per pesan
 
-Anda juga dapat mengarahkan pemikiran per pesan dari giliran pengguna, terlepas dari prompt sistem. Menambahkan `"Please think hard before responding."` ke pesan pengguna mendorong Claude untuk berpikir pada giliran tersebut; `"Answer directly without deliberating."` mencegahnya.
+Untuk mengarahkan pemikiran pada satu giliran, tambahkan frasa ke pesan pengguna pada giliran tersebut:
 
-Pengarahan per pesan berguna ketika hanya beberapa permintaan dalam percakapan yang memerlukan penalaran yang diperpanjang. Sebuah harness agen, misalnya, dapat menambahkan frasa pendorong pada langkah perencanaan dan frasa pencegah pada konfirmasi rutin, tanpa menyentuh prompt sistem atau mengubah parameter permintaan apa pun di antara giliran.
+* **Untuk mendorong pemikiran:** `"Please think hard before responding."`
+* **Untuk menekan pemikiran:** `"Answer directly without deliberating."`
 
-Pada Claude Haiku 5.5 dan Claude Fable 5.2, frasa pencegah tersebut tidak secara andal mengurangi pemikiran. Dalam pengujian Anthropic, frasa tersebut tidak menghentikan Claude Fable 5.2 dari berpikir pada effort `medium` dan di atasnya. Jika platform Anda mendukungnya, jalankan giliran rutin pada model-model tersebut dengan pemikiran yang lebih sedikit menggunakan perubahan [effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) sebagai gantinya. Fitur beta ini juga mempertahankan cache prompt.
+Misalnya, sebuah harness agen dapat mendorong pemikiran pada langkah perencanaan dan menekannya pada konfirmasi rutin, tanpa mengubah prompt sistem atau parameter permintaan apa pun. Biarkan setiap frasa tetap berada di pesannya pada permintaan berikutnya, karena menghapusnya dapat menyebabkan [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) gagal.
+
+Tidak semua model cocok dengan frasa untuk menekan pemikiran. Pada Claude Haiku 5.5 dan Claude Fable 5.2, frasa tersebut tidak secara andal mengurangi pemikiran. Sebagai gantinya, turunkan [effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) pada [platform yang mendukungnya](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#feature-availability). Fitur beta tersebut mempertahankan cache prompt.
 
 ### Verifikasi pengarahan pada beban kerja Anda
 

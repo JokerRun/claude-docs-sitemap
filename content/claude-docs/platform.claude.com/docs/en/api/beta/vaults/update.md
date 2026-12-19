@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/update
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 5d4c165421e80b666191959a60b6fe48cf7cafac06bff3a4722cabda1a8f19e4
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 4a959346b8537fc1d08e5145b35a27010c0941e40eb52711c9325bb06ce6ddcf
 ---
 
 ---
@@ -139,6 +139,8 @@ Update a Vault
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

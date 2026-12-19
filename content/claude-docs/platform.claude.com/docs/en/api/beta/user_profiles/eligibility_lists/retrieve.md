@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/eligibility_lists/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 9d299a691e33e498b893a760e2f24a4989e85ad5faf9322bcd9efe32ec0297f7
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 332fd2ed2f4e8974ca74194506cd0c6407d3b1afd23384fd4eb87217651aa69c
 ---
 
 ---
@@ -139,6 +139,8 @@ Read one version of an eligibility list. Only platforms that Anthropic has appro
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

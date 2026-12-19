@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/delete
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 7d7d9a8ed8a1f74b528db853dfd3c4147344eafbce8c4e9398fec98357d2f9b9
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 2c92c0ab94d63d2ab9a64f18a5902d3edc82b24c50f3b2bbb92a55a9e3254e24
 ---
 
 ---
@@ -139,6 +139,8 @@ Delete a Memory Store
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

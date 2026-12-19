@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 6d5f7dcba39136cbc147c6da8faf10b6f33947cd77d7a4112cab83084e69c469
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 171e674e8eddcf02608f25e8140a932c3b9d1be55b76ed7c49f7024817dab828
 ---
 
 ---
@@ -33,7 +33,7 @@ A Messages API request goes through the workspace that its credential acts on. A
 
 ## When and where Access Transparency turns on
 
-Access Transparency is a Compliance API record of access to your data by Anthropic personnel, for [everything that Access Transparency covers](https://platform.claude.com/docs/en/manage-claude/access-transparency#what-access-transparency-covers). What turns it on, and where, differs from the rules on the [Access Transparency](https://platform.claude.com/docs/en/manage-claude/access-transparency) page and in the EFS guide’s [Check Access Transparency](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) section.
+Access Transparency is a Compliance API record of access to your data by Anthropic personnel, for [everything that Access Transparency covers](https://platform.claude.com/docs/en/manage-claude/access-transparency#what-access-transparency-covers). Where they differ, the rules in this section replace those on the [Access Transparency](https://platform.claude.com/docs/en/manage-claude/access-transparency) page and in the EFS guide’s [Check Access Transparency](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) section.
 
 These rules apply on Claude Platform, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed). After [Anthropic’s setup](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup), Access Transparency turns on permanently for one workspace at a time in the organization that carries your customers’ traffic:
 

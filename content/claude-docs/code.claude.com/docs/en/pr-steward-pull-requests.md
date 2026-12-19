@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/pr-steward-pull-requests
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: f9f1347f119d38420d42cc41d65f566fabef04e18330521f3d902d354f1f32ea
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: b10ad5917cd0486c855ddf3f208650e987bc0ae2b4d7ad744dc32896baabd895
 ---
 
 ---
@@ -122,7 +122,7 @@ Go to [**PR Steward**](https://claude.ai/settings/claude-code#pr-steward) in **S
 | :- | :- |
 | **Off** | Starts only when you add the `claude-pr-steward-watching` label or comment `@claude steward` yourself |
 | **Only when tagged** | Starts only when you or a teammate with write access adds the `claude-pr-steward-watching` label or comments `@claude steward` |
-| **Act on its own** | Starts on each [eligible pull request](https://code.claude.com/docs/en/pr-steward.md#when-pr-steward-starts), including in repositories that an Owner [set to **Manual**](https://code.claude.com/docs/en/pr-steward-setup.md#choose-when-pr-steward-starts-in-each-repository) |
+| **Act on its own** | Starts on each [eligible pull request](https://code.claude.com/docs/en/pr-steward.md#when-pr-steward-starts), including in repositories that an Owner or [Claude Ship admin](https://code.claude.com/docs/en/claude-ship.md#delegate-claude-ship-administration) [set to **Manual**](https://code.claude.com/docs/en/pr-steward-setup.md#choose-when-pr-steward-starts-in-each-repository) |
 | **Customize** | Follows each repository's own setting for when to start. You [choose what it works on](#choose-what-pr-steward-works-on) |
 
 Before you choose an option, the settings page shows **Act on its own** as selected. Until you choose one, PR Steward follows each repository's own setting.

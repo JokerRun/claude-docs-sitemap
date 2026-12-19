@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 1455ed0a7834fe0aa7e87dc4ac030f3025586b285d19c753c28f53f19a1d61f4
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 38b11559c676cc139344e638f618cc8636583a6aa883b883abe72ebfbee9fa26
 ---
 
 ---
@@ -139,6 +139,8 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -1273,23 +1275,29 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
             Create a cache control breakpoint at this content block.
 
-          - `content: optional string or array of BetaTextBlockParam`
+          - `content: optional string or array of BetaMCPToolResultContentParam`
 
             - `string`
 
-            - `BetaMCPToolResultBlockParamContent = array of BetaTextBlockParam`
+            - `BetaMCPToolResultBlockParamContent = array of BetaMCPToolResultContentParam`
 
-              - `type: "text"`
+              - `BetaTextBlockParam object`
 
-              - `text: string`
+              - `BetaMCPToolResultImageBlockParam object`
 
-                minLength: 1
+                An image from an MCP tool's result, sent back from an earlier response.
 
-              - `cache_control: optional BetaCacheControlEphemeral or null`
+                - `type: "image"`
 
-                Create a cache control breakpoint at this content block.
+                - `source: BetaBase64ImageSource`
 
-              - `citations: optional array of BetaTextCitationParam or null`
+                  The image's media type and base64 data.
+
+                  - `BetaBase64ImageSource object`
+
+                - `transformations: optional BetaImageTransformationsParam or null`
+
+                  Configures the transformations the server applies to this image before the model observes it.
 
           - `is_error: optional boolean`
 
@@ -1347,7 +1355,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
               instead be a reference to a tool defined earlier in `messages`, or a
               `tool_definition` object that carries an inline tool definition in
               `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-              definition also requires the `mcp-client-2026-09-15` beta. The tool is
+              definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
               offered to the model from this point in the conversation onward.
 
               - `type: "tool_addition"`
@@ -1391,7 +1399,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
                   A tool defined by value: `definition` is a `tools` entry (any kind
                   `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                  also requires the `mcp-client-2026-09-15` beta.
+                  also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                   - `type: "tool_definition"`
 
@@ -3469,7 +3477,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
         - `BetaRequestToolRemovalBlock object`
@@ -3592,7 +3600,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
         - `BetaRequestToolRemovalBlock object`
@@ -5231,23 +5239,43 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
         default: mcp_tool_result
 
-      - `content: string or array of BetaTextBlock`
+      - `content: string or array of BetaMCPToolResultContent`
 
         - `string`
 
-        - `BetaMCPToolResultBlockContent = array of BetaTextBlock`
+        - `BetaMCPToolResultBlockContent = array of BetaMCPToolResultContent`
 
-          - `type: "text"`
+          - `BetaTextBlock object`
 
-            default: text
+          - `BetaMCPToolResultImageBlock object`
 
-          - `citations: array of BetaTextCitation or null`
+            An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-            Citations supporting the text block.
+            - `type: "image"`
 
-            The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+              default: image
 
-          - `text: string`
+            - `source: BetaBase64ImageSource`
+
+              The image's media type and base64 data.
+
+              - `BetaBase64ImageSource object`
+
+                - `type: "base64"`
+
+                - `data: string`
+
+                  format: byte
+
+                - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+                  - `"image/jpeg"`
+
+                  - `"image/png"`
+
+                  - `"image/gif"`
+
+                  - `"image/webp"`
 
       - `is_error: boolean`
 
@@ -8762,6 +8790,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
 
+- `schema_compilation_rate_limit_exceeded` (HTTP status 429)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
+
 - `cmek_key_unreachable` (HTTP status 503)
 
   The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
@@ -9087,6 +9119,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -10209,23 +10243,29 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
             Create a cache control breakpoint at this content block.
 
-          - `content: optional string or array of BetaTextBlockParam`
+          - `content: optional string or array of BetaMCPToolResultContentParam`
 
             - `string`
 
-            - `BetaMCPToolResultBlockParamContent = array of BetaTextBlockParam`
+            - `BetaMCPToolResultBlockParamContent = array of BetaMCPToolResultContentParam`
 
-              - `type: "text"`
+              - `BetaTextBlockParam object`
 
-              - `text: string`
+              - `BetaMCPToolResultImageBlockParam object`
 
-                minLength: 1
+                An image from an MCP tool's result, sent back from an earlier response.
 
-              - `cache_control: optional BetaCacheControlEphemeral or null`
+                - `type: "image"`
 
-                Create a cache control breakpoint at this content block.
+                - `source: BetaBase64ImageSource`
 
-              - `citations: optional array of BetaTextCitationParam or null`
+                  The image's media type and base64 data.
+
+                  - `BetaBase64ImageSource object`
+
+                - `transformations: optional BetaImageTransformationsParam or null`
+
+                  Configures the transformations the server applies to this image before the model observes it.
 
           - `is_error: optional boolean`
 
@@ -10283,7 +10323,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
               instead be a reference to a tool defined earlier in `messages`, or a
               `tool_definition` object that carries an inline tool definition in
               `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-              definition also requires the `mcp-client-2026-09-15` beta. The tool is
+              definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
               offered to the model from this point in the conversation onward.
 
               - `type: "tool_addition"`
@@ -10327,7 +10367,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
                   A tool defined by value: `definition` is a `tools` entry (any kind
                   `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                  also requires the `mcp-client-2026-09-15` beta.
+                  also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                   - `type: "tool_definition"`
 
@@ -12405,7 +12445,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
         - `BetaRequestToolRemovalBlock object`
@@ -12528,7 +12568,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
         - `BetaRequestToolRemovalBlock object`
@@ -14904,23 +14944,29 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
           Create a cache control breakpoint at this content block.
 
-        - `content: optional string or array of BetaTextBlockParam`
+        - `content: optional string or array of BetaMCPToolResultContentParam`
 
           - `string`
 
-          - `BetaMCPToolResultBlockParamContent = array of BetaTextBlockParam`
+          - `BetaMCPToolResultBlockParamContent = array of BetaMCPToolResultContentParam`
 
-            - `type: "text"`
+            - `BetaTextBlockParam object`
 
-            - `text: string`
+            - `BetaMCPToolResultImageBlockParam object`
 
-              minLength: 1
+              An image from an MCP tool's result, sent back from an earlier response.
 
-            - `cache_control: optional BetaCacheControlEphemeral or null`
+              - `type: "image"`
 
-              Create a cache control breakpoint at this content block.
+              - `source: BetaBase64ImageSource`
 
-            - `citations: optional array of BetaTextCitationParam or null`
+                The image's media type and base64 data.
+
+                - `BetaBase64ImageSource object`
+
+              - `transformations: optional BetaImageTransformationsParam or null`
+
+                Configures the transformations the server applies to this image before the model observes it.
 
         - `is_error: optional boolean`
 
@@ -14978,7 +15024,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
             - `type: "tool_addition"`
@@ -15022,7 +15068,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                 A tool defined by value: `definition` is a `tools` entry (any kind
                 `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                also requires the `mcp-client-2026-09-15` beta.
+                also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                 - `type: "tool_definition"`
 
@@ -17100,7 +17146,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
         instead be a reference to a tool defined earlier in `messages`, or a
         `tool_definition` object that carries an inline tool definition in
         `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-        definition also requires the `mcp-client-2026-09-15` beta. The tool is
+        definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
         offered to the model from this point in the conversation onward.
 
       - `BetaRequestToolRemovalBlock object`
@@ -26756,7 +26802,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
       instead be a reference to a tool defined earlier in `messages`, or a
       `tool_definition` object that carries an inline tool definition in
       `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-      definition also requires the `mcp-client-2026-09-15` beta. The tool is
+      definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
       offered to the model from this point in the conversation onward.
 
       - `type: "tool_addition"`
@@ -26800,7 +26846,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
           A tool defined by value: `definition` is a `tools` entry (any kind
           `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-          also requires the `mcp-client-2026-09-15` beta.
+          also requires `mcp-client-2026-09-15` or a later MCP beta.
 
           - `type: "tool_definition"`
 
@@ -32335,23 +32381,43 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       default: mcp_tool_result
 
-    - `content: string or array of BetaTextBlock`
+    - `content: string or array of BetaMCPToolResultContent`
 
       - `string`
 
-      - `BetaMCPToolResultBlockContent = array of BetaTextBlock`
+      - `BetaMCPToolResultBlockContent = array of BetaMCPToolResultContent`
 
-        - `type: "text"`
+        - `BetaTextBlock object`
 
-          default: text
+        - `BetaMCPToolResultImageBlock object`
 
-        - `citations: array of BetaTextCitation or null`
+          An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-          Citations supporting the text block.
+          - `type: "image"`
 
-          The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+            default: image
 
-        - `text: string`
+          - `source: BetaBase64ImageSource`
+
+            The image's media type and base64 data.
+
+            - `BetaBase64ImageSource object`
+
+              - `type: "base64"`
+
+              - `data: string`
+
+                format: byte
+
+              - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+                - `"image/jpeg"`
+
+                - `"image/png"`
+
+                - `"image/gif"`
+
+                - `"image/webp"`
 
     - `is_error: boolean`
 
@@ -35682,23 +35748,29 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       Create a cache control breakpoint at this content block.
 
-    - `content: optional string or array of BetaTextBlockParam`
+    - `content: optional string or array of BetaMCPToolResultContentParam`
 
       - `string`
 
-      - `BetaMCPToolResultBlockParamContent = array of BetaTextBlockParam`
+      - `BetaMCPToolResultBlockParamContent = array of BetaMCPToolResultContentParam`
 
-        - `type: "text"`
+        - `BetaTextBlockParam object`
 
-        - `text: string`
+        - `BetaMCPToolResultImageBlockParam object`
 
-          minLength: 1
+          An image from an MCP tool's result, sent back from an earlier response.
 
-        - `cache_control: optional BetaCacheControlEphemeral or null`
+          - `type: "image"`
 
-          Create a cache control breakpoint at this content block.
+          - `source: BetaBase64ImageSource`
 
-        - `citations: optional array of BetaTextCitationParam or null`
+            The image's media type and base64 data.
+
+            - `BetaBase64ImageSource object`
+
+          - `transformations: optional BetaImageTransformationsParam or null`
+
+            Configures the transformations the server applies to this image before the model observes it.
 
     - `is_error: optional boolean`
 
@@ -35756,7 +35828,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
         instead be a reference to a tool defined earlier in `messages`, or a
         `tool_definition` object that carries an inline tool definition in
         `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-        definition also requires the `mcp-client-2026-09-15` beta. The tool is
+        definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
         offered to the model from this point in the conversation onward.
 
         - `type: "tool_addition"`
@@ -35800,7 +35872,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
             A tool defined by value: `definition` is a `tools` entry (any kind
             `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-            also requires the `mcp-client-2026-09-15` beta.
+            also requires `mcp-client-2026-09-15` or a later MCP beta.
 
             - `type: "tool_definition"`
 
@@ -37878,7 +37950,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
     instead be a reference to a tool defined earlier in `messages`, or a
     `tool_definition` object that carries an inline tool definition in
     `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-    definition also requires the `mcp-client-2026-09-15` beta. The tool is
+    definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
     offered to the model from this point in the conversation onward.
 
   - `BetaRequestToolRemovalBlock object`
@@ -40643,151 +40715,183 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
     default: mcp_tool_result
 
-  - `content: string or array of BetaTextBlock`
+  - `content: string or array of BetaMCPToolResultContent`
 
     - `string`
 
-    - `BetaMCPToolResultBlockContent = array of BetaTextBlock`
+    - `BetaMCPToolResultBlockContent = array of BetaMCPToolResultContent`
 
-      - `type: "text"`
+      - `BetaTextBlock object`
 
-        default: text
+        - `type: "text"`
 
-      - `citations: array of BetaTextCitation or null`
+          default: text
 
-        Citations supporting the text block.
+        - `citations: array of BetaTextCitation or null`
 
-        The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+          Citations supporting the text block.
 
-        - `BetaCitationCharLocation object`
+          The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
 
-          - `type: "char_location"`
+          - `BetaCitationCharLocation object`
 
-            default: char_location
+            - `type: "char_location"`
 
-          - `cited_text: string`
+              default: char_location
 
-          - `document_index: number`
+            - `cited_text: string`
 
-            minimum: 0
+            - `document_index: number`
 
-          - `document_title: string or null`
+              minimum: 0
 
-          - `end_char_index: number`
+            - `document_title: string or null`
 
-          - `file_id: string or null`
+            - `end_char_index: number`
 
-          - `start_char_index: number`
+            - `file_id: string or null`
 
-            minimum: 0
+            - `start_char_index: number`
 
-        - `BetaCitationPageLocation object`
+              minimum: 0
 
-          - `type: "page_location"`
+          - `BetaCitationPageLocation object`
 
-            default: page_location
+            - `type: "page_location"`
 
-          - `cited_text: string`
+              default: page_location
 
-          - `document_index: number`
+            - `cited_text: string`
 
-            minimum: 0
+            - `document_index: number`
 
-          - `document_title: string or null`
+              minimum: 0
 
-          - `end_page_number: number`
+            - `document_title: string or null`
 
-          - `file_id: string or null`
+            - `end_page_number: number`
 
-          - `start_page_number: number`
+            - `file_id: string or null`
 
-            minimum: 1
+            - `start_page_number: number`
 
-        - `BetaCitationContentBlockLocation object`
+              minimum: 1
 
-          - `type: "content_block_location"`
+          - `BetaCitationContentBlockLocation object`
 
-            default: content_block_location
+            - `type: "content_block_location"`
 
-          - `cited_text: string`
+              default: content_block_location
 
-            The full text of the cited block range, concatenated.
+            - `cited_text: string`
 
-            Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+              The full text of the cited block range, concatenated.
 
-          - `document_index: number`
+              Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
 
-            minimum: 0
+            - `document_index: number`
 
-          - `document_title: string or null`
+              minimum: 0
 
-          - `end_block_index: number`
+            - `document_title: string or null`
 
-            Exclusive 0-based end index of the cited block range in the source's `content` array.
+            - `end_block_index: number`
 
-            Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+              Exclusive 0-based end index of the cited block range in the source's `content` array.
 
-          - `file_id: string or null`
+              Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
 
-          - `start_block_index: number`
+            - `file_id: string or null`
 
-            0-based index of the first cited block in the source's `content` array.
+            - `start_block_index: number`
 
-            minimum: 0
+              0-based index of the first cited block in the source's `content` array.
 
-        - `BetaCitationsWebSearchResultLocation object`
+              minimum: 0
 
-          - `type: "web_search_result_location"`
+          - `BetaCitationsWebSearchResultLocation object`
 
-            default: web_search_result_location
+            - `type: "web_search_result_location"`
 
-          - `cited_text: string`
+              default: web_search_result_location
 
-          - `encrypted_index: string`
+            - `cited_text: string`
 
-          - `title: string or null`
+            - `encrypted_index: string`
 
-            maxLength: 512
+            - `title: string or null`
 
-          - `url: string`
+              maxLength: 512
 
-        - `BetaCitationSearchResultLocation object`
+            - `url: string`
 
-          - `type: "search_result_location"`
+          - `BetaCitationSearchResultLocation object`
 
-            default: search_result_location
+            - `type: "search_result_location"`
 
-          - `cited_text: string`
+              default: search_result_location
 
-            The full text of the cited block range, concatenated.
+            - `cited_text: string`
 
-            Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+              The full text of the cited block range, concatenated.
 
-          - `end_block_index: number`
+              Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
 
-            Exclusive 0-based end index of the cited block range in the source's `content` array.
+            - `end_block_index: number`
 
-            Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+              Exclusive 0-based end index of the cited block range in the source's `content` array.
 
-          - `search_result_index: number`
+              Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
 
-            0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
+            - `search_result_index: number`
 
-            Counted separately from `document_index`; server-side web search results are not included in this count.
+              0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
 
-            minimum: 0
+              Counted separately from `document_index`; server-side web search results are not included in this count.
 
-          - `source: string`
+              minimum: 0
 
-          - `start_block_index: number`
+            - `source: string`
 
-            0-based index of the first cited block in the source's `content` array.
+            - `start_block_index: number`
 
-            minimum: 0
+              0-based index of the first cited block in the source's `content` array.
 
-          - `title: string or null`
+              minimum: 0
 
-      - `text: string`
+            - `title: string or null`
+
+        - `text: string`
+
+      - `BetaMCPToolResultImageBlock object`
+
+        An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
+
+        - `type: "image"`
+
+          default: image
+
+        - `source: BetaBase64ImageSource`
+
+          The image's media type and base64 data.
+
+          - `BetaBase64ImageSource object`
+
+            - `type: "base64"`
+
+            - `data: string`
+
+              format: byte
+
+            - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+              - `"image/jpeg"`
+
+              - `"image/png"`
+
+              - `"image/gif"`
+
+              - `"image/webp"`
 
   - `is_error: boolean`
 
@@ -40796,6 +40900,451 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
   - `tool_use_id: string`
 
     pattern: ^[a-zA-Z0-9_-]+$
+
+### Beta MCP Tool Result Content
+
+- `BetaMCPToolResultContent = BetaTextBlock or BetaMCPToolResultImageBlock`
+
+  - `BetaTextBlock object`
+
+    - `type: "text"`
+
+      default: text
+
+    - `citations: array of BetaTextCitation or null`
+
+      Citations supporting the text block.
+
+      The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+
+      - `BetaCitationCharLocation object`
+
+        - `type: "char_location"`
+
+          default: char_location
+
+        - `cited_text: string`
+
+        - `document_index: number`
+
+          minimum: 0
+
+        - `document_title: string or null`
+
+        - `end_char_index: number`
+
+        - `file_id: string or null`
+
+        - `start_char_index: number`
+
+          minimum: 0
+
+      - `BetaCitationPageLocation object`
+
+        - `type: "page_location"`
+
+          default: page_location
+
+        - `cited_text: string`
+
+        - `document_index: number`
+
+          minimum: 0
+
+        - `document_title: string or null`
+
+        - `end_page_number: number`
+
+        - `file_id: string or null`
+
+        - `start_page_number: number`
+
+          minimum: 1
+
+      - `BetaCitationContentBlockLocation object`
+
+        - `type: "content_block_location"`
+
+          default: content_block_location
+
+        - `cited_text: string`
+
+          The full text of the cited block range, concatenated.
+
+          Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+        - `document_index: number`
+
+          minimum: 0
+
+        - `document_title: string or null`
+
+        - `end_block_index: number`
+
+          Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+          Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+        - `file_id: string or null`
+
+        - `start_block_index: number`
+
+          0-based index of the first cited block in the source's `content` array.
+
+          minimum: 0
+
+      - `BetaCitationsWebSearchResultLocation object`
+
+        - `type: "web_search_result_location"`
+
+          default: web_search_result_location
+
+        - `cited_text: string`
+
+        - `encrypted_index: string`
+
+        - `title: string or null`
+
+          maxLength: 512
+
+        - `url: string`
+
+      - `BetaCitationSearchResultLocation object`
+
+        - `type: "search_result_location"`
+
+          default: search_result_location
+
+        - `cited_text: string`
+
+          The full text of the cited block range, concatenated.
+
+          Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+        - `end_block_index: number`
+
+          Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+          Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+        - `search_result_index: number`
+
+          0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
+
+          Counted separately from `document_index`; server-side web search results are not included in this count.
+
+          minimum: 0
+
+        - `source: string`
+
+        - `start_block_index: number`
+
+          0-based index of the first cited block in the source's `content` array.
+
+          minimum: 0
+
+        - `title: string or null`
+
+    - `text: string`
+
+  - `BetaMCPToolResultImageBlock object`
+
+    An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
+
+    - `type: "image"`
+
+      default: image
+
+    - `source: BetaBase64ImageSource`
+
+      The image's media type and base64 data.
+
+      - `BetaBase64ImageSource object`
+
+        - `type: "base64"`
+
+        - `data: string`
+
+          format: byte
+
+        - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+          - `"image/jpeg"`
+
+          - `"image/png"`
+
+          - `"image/gif"`
+
+          - `"image/webp"`
+
+### Beta MCP Tool Result Content Param
+
+- `BetaMCPToolResultContentParam = BetaTextBlockParam or BetaMCPToolResultImageBlockParam`
+
+  - `BetaTextBlockParam object`
+
+    - `type: "text"`
+
+    - `text: string`
+
+      minLength: 1
+
+    - `cache_control: optional BetaCacheControlEphemeral or null`
+
+      Create a cache control breakpoint at this content block.
+
+      - `type: "ephemeral"`
+
+      - `ttl: optional "5m" or "1h"`
+
+        The time-to-live for the cache control breakpoint.
+
+        This may be one the following values:
+
+        - `5m`: 5 minutes
+        - `1h`: 1 hour
+
+        Defaults to `5m`. See [prompt caching pricing](https://platform.claude.com/docs/en/build-with-claude/prompt-caching?sdk_languages=http) for details.
+
+        - `"5m"`
+
+        - `"1h"`
+
+    - `citations: optional array of BetaTextCitationParam or null`
+
+      - `BetaCitationCharLocationParam object`
+
+        - `type: "char_location"`
+
+        - `cited_text: string`
+
+        - `document_index: number`
+
+          minimum: 0
+
+        - `document_title: string or null`
+
+          minLength: 1, maxLength: 500
+
+        - `end_char_index: number`
+
+        - `start_char_index: number`
+
+          minimum: 0
+
+      - `BetaCitationPageLocationParam object`
+
+        - `type: "page_location"`
+
+        - `cited_text: string`
+
+        - `document_index: number`
+
+          minimum: 0
+
+        - `document_title: string or null`
+
+          minLength: 1, maxLength: 500
+
+        - `end_page_number: number`
+
+        - `start_page_number: number`
+
+          minimum: 1
+
+      - `BetaCitationContentBlockLocationParam object`
+
+        - `type: "content_block_location"`
+
+        - `cited_text: string`
+
+          The full text of the cited block range, concatenated.
+
+          Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+        - `document_index: number`
+
+          minimum: 0
+
+        - `document_title: string or null`
+
+          minLength: 1, maxLength: 500
+
+        - `end_block_index: number`
+
+          Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+          Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+        - `start_block_index: number`
+
+          0-based index of the first cited block in the source's `content` array.
+
+          minimum: 0
+
+      - `BetaCitationWebSearchResultLocationParam object`
+
+        - `type: "web_search_result_location"`
+
+        - `cited_text: string`
+
+        - `encrypted_index: string`
+
+        - `title: string or null`
+
+          minLength: 1, maxLength: 512
+
+        - `url: string`
+
+          minLength: 1
+
+      - `BetaCitationSearchResultLocationParam object`
+
+        - `type: "search_result_location"`
+
+        - `cited_text: string`
+
+          The full text of the cited block range, concatenated.
+
+          Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+
+        - `end_block_index: number`
+
+          Exclusive 0-based end index of the cited block range in the source's `content` array.
+
+          Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+
+        - `search_result_index: number`
+
+          0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
+
+          Counted separately from `document_index`; server-side web search results are not included in this count.
+
+          minimum: 0
+
+        - `source: string`
+
+        - `start_block_index: number`
+
+          0-based index of the first cited block in the source's `content` array.
+
+          minimum: 0
+
+        - `title: string or null`
+
+  - `BetaMCPToolResultImageBlockParam object`
+
+    An image from an MCP tool's result, sent back from an earlier response.
+
+    - `type: "image"`
+
+    - `source: BetaBase64ImageSource`
+
+      The image's media type and base64 data.
+
+      - `BetaBase64ImageSource object`
+
+        - `type: "base64"`
+
+        - `data: string`
+
+          format: byte
+
+        - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+          - `"image/jpeg"`
+
+          - `"image/png"`
+
+          - `"image/gif"`
+
+          - `"image/webp"`
+
+    - `transformations: optional BetaImageTransformationsParam or null`
+
+      Configures the transformations the server applies to this image before the model observes it.
+
+      - `oversized_image: optional "downsize" or "error"`
+
+        What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately — your image is never silently scaled down.
+
+        - `"downsize"`
+
+        - `"error"`
+
+### Beta MCP Tool Result Image Block
+
+- `BetaMCPToolResultImageBlock object`
+
+  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
+
+  - `type: "image"`
+
+    default: image
+
+  - `source: BetaBase64ImageSource`
+
+    The image's media type and base64 data.
+
+    - `BetaBase64ImageSource object`
+
+      - `type: "base64"`
+
+      - `data: string`
+
+        format: byte
+
+      - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+        - `"image/jpeg"`
+
+        - `"image/png"`
+
+        - `"image/gif"`
+
+        - `"image/webp"`
+
+### Beta MCP Tool Result Image Block Param
+
+- `BetaMCPToolResultImageBlockParam object`
+
+  An image from an MCP tool's result, sent back from an earlier response.
+
+  - `type: "image"`
+
+  - `source: BetaBase64ImageSource`
+
+    The image's media type and base64 data.
+
+    - `BetaBase64ImageSource object`
+
+      - `type: "base64"`
+
+      - `data: string`
+
+        format: byte
+
+      - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+        - `"image/jpeg"`
+
+        - `"image/png"`
+
+        - `"image/gif"`
+
+        - `"image/webp"`
+
+  - `transformations: optional BetaImageTransformationsParam or null`
+
+    Configures the transformations the server applies to this image before the model observes it.
+
+    - `oversized_image: optional "downsize" or "error"`
+
+      What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately — your image is never silently scaled down.
+
+      - `"downsize"`
+
+      - `"error"`
 
 ### Beta MCP Tool Use Block
 
@@ -42054,23 +42603,43 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         default: mcp_tool_result
 
-      - `content: string or array of BetaTextBlock`
+      - `content: string or array of BetaMCPToolResultContent`
 
         - `string`
 
-        - `BetaMCPToolResultBlockContent = array of BetaTextBlock`
+        - `BetaMCPToolResultBlockContent = array of BetaMCPToolResultContent`
 
-          - `type: "text"`
+          - `BetaTextBlock object`
 
-            default: text
+          - `BetaMCPToolResultImageBlock object`
 
-          - `citations: array of BetaTextCitation or null`
+            An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-            Citations supporting the text block.
+            - `type: "image"`
 
-            The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+              default: image
 
-          - `text: string`
+            - `source: BetaBase64ImageSource`
+
+              The image's media type and base64 data.
+
+              - `BetaBase64ImageSource object`
+
+                - `type: "base64"`
+
+                - `data: string`
+
+                  format: byte
+
+                - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+                  - `"image/jpeg"`
+
+                  - `"image/png"`
+
+                  - `"image/gif"`
+
+                  - `"image/webp"`
 
       - `is_error: boolean`
 
@@ -46161,23 +46730,29 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         Create a cache control breakpoint at this content block.
 
-      - `content: optional string or array of BetaTextBlockParam`
+      - `content: optional string or array of BetaMCPToolResultContentParam`
 
         - `string`
 
-        - `BetaMCPToolResultBlockParamContent = array of BetaTextBlockParam`
+        - `BetaMCPToolResultBlockParamContent = array of BetaMCPToolResultContentParam`
 
-          - `type: "text"`
+          - `BetaTextBlockParam object`
 
-          - `text: string`
+          - `BetaMCPToolResultImageBlockParam object`
 
-            minLength: 1
+            An image from an MCP tool's result, sent back from an earlier response.
 
-          - `cache_control: optional BetaCacheControlEphemeral or null`
+            - `type: "image"`
 
-            Create a cache control breakpoint at this content block.
+            - `source: BetaBase64ImageSource`
 
-          - `citations: optional array of BetaTextCitationParam or null`
+              The image's media type and base64 data.
+
+              - `BetaBase64ImageSource object`
+
+            - `transformations: optional BetaImageTransformationsParam or null`
+
+              Configures the transformations the server applies to this image before the model observes it.
 
       - `is_error: optional boolean`
 
@@ -46235,7 +46810,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
           - `type: "tool_addition"`
@@ -46279,7 +46854,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
               A tool defined by value: `definition` is a `tools` entry (any kind
               `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-              also requires the `mcp-client-2026-09-15` beta.
+              also requires `mcp-client-2026-09-15` or a later MCP beta.
 
               - `type: "tool_definition"`
 
@@ -48357,7 +48932,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
       instead be a reference to a tool defined earlier in `messages`, or a
       `tool_definition` object that carries an inline tool definition in
       `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-      definition also requires the `mcp-client-2026-09-15` beta. The tool is
+      definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
       offered to the model from this point in the conversation onward.
 
     - `BetaRequestToolRemovalBlock object`
@@ -50054,23 +50629,29 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
             Create a cache control breakpoint at this content block.
 
-          - `content: optional string or array of BetaTextBlockParam`
+          - `content: optional string or array of BetaMCPToolResultContentParam`
 
             - `string`
 
-            - `BetaMCPToolResultBlockParamContent = array of BetaTextBlockParam`
+            - `BetaMCPToolResultBlockParamContent = array of BetaMCPToolResultContentParam`
 
-              - `type: "text"`
+              - `BetaTextBlockParam object`
 
-              - `text: string`
+              - `BetaMCPToolResultImageBlockParam object`
 
-                minLength: 1
+                An image from an MCP tool's result, sent back from an earlier response.
 
-              - `cache_control: optional BetaCacheControlEphemeral or null`
+                - `type: "image"`
 
-                Create a cache control breakpoint at this content block.
+                - `source: BetaBase64ImageSource`
 
-              - `citations: optional array of BetaTextCitationParam or null`
+                  The image's media type and base64 data.
+
+                  - `BetaBase64ImageSource object`
+
+                - `transformations: optional BetaImageTransformationsParam or null`
+
+                  Configures the transformations the server applies to this image before the model observes it.
 
           - `is_error: optional boolean`
 
@@ -50128,7 +50709,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
               instead be a reference to a tool defined earlier in `messages`, or a
               `tool_definition` object that carries an inline tool definition in
               `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-              definition also requires the `mcp-client-2026-09-15` beta. The tool is
+              definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
               offered to the model from this point in the conversation onward.
 
               - `type: "tool_addition"`
@@ -50172,7 +50753,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                   A tool defined by value: `definition` is a `tools` entry (any kind
                   `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                  also requires the `mcp-client-2026-09-15` beta.
+                  also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                   - `type: "tool_definition"`
 
@@ -52250,7 +52831,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
         - `BetaRequestToolRemovalBlock object`
@@ -52373,7 +52954,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
           instead be a reference to a tool defined earlier in `messages`, or a
           `tool_definition` object that carries an inline tool definition in
           `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-          definition also requires the `mcp-client-2026-09-15` beta. The tool is
+          definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
           offered to the model from this point in the conversation onward.
 
         - `BetaRequestToolRemovalBlock object`
@@ -53696,23 +54277,43 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         default: mcp_tool_result
 
-      - `content: string or array of BetaTextBlock`
+      - `content: string or array of BetaMCPToolResultContent`
 
         - `string`
 
-        - `BetaMCPToolResultBlockContent = array of BetaTextBlock`
+        - `BetaMCPToolResultBlockContent = array of BetaMCPToolResultContent`
 
-          - `type: "text"`
+          - `BetaTextBlock object`
 
-            default: text
+          - `BetaMCPToolResultImageBlock object`
 
-          - `citations: array of BetaTextCitation or null`
+            An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-            Citations supporting the text block.
+            - `type: "image"`
 
-            The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+              default: image
 
-          - `text: string`
+            - `source: BetaBase64ImageSource`
+
+              The image's media type and base64 data.
+
+              - `BetaBase64ImageSource object`
+
+                - `type: "base64"`
+
+                - `data: string`
+
+                  format: byte
+
+                - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+                  - `"image/jpeg"`
+
+                  - `"image/png"`
+
+                  - `"image/gif"`
+
+                  - `"image/webp"`
 
       - `is_error: boolean`
 
@@ -57592,23 +58193,43 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
           default: mcp_tool_result
 
-        - `content: string or array of BetaTextBlock`
+        - `content: string or array of BetaMCPToolResultContent`
 
           - `string`
 
-          - `BetaMCPToolResultBlockContent = array of BetaTextBlock`
+          - `BetaMCPToolResultBlockContent = array of BetaMCPToolResultContent`
 
-            - `type: "text"`
+            - `BetaTextBlock object`
 
-              default: text
+            - `BetaMCPToolResultImageBlock object`
 
-            - `citations: array of BetaTextCitation or null`
+              An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-              Citations supporting the text block.
+              - `type: "image"`
 
-              The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                default: image
 
-            - `text: string`
+              - `source: BetaBase64ImageSource`
+
+                The image's media type and base64 data.
+
+                - `BetaBase64ImageSource object`
+
+                  - `type: "base64"`
+
+                  - `data: string`
+
+                    format: byte
+
+                  - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+                    - `"image/jpeg"`
+
+                    - `"image/png"`
+
+                    - `"image/gif"`
+
+                    - `"image/webp"`
 
         - `is_error: boolean`
 
@@ -61508,23 +62129,43 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
             default: mcp_tool_result
 
-          - `content: string or array of BetaTextBlock`
+          - `content: string or array of BetaMCPToolResultContent`
 
             - `string`
 
-            - `BetaMCPToolResultBlockContent = array of BetaTextBlock`
+            - `BetaMCPToolResultBlockContent = array of BetaMCPToolResultContent`
 
-              - `type: "text"`
+              - `BetaTextBlock object`
 
-                default: text
+              - `BetaMCPToolResultImageBlock object`
 
-              - `citations: array of BetaTextCitation or null`
+                An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                Citations supporting the text block.
+                - `type: "image"`
 
-                The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                  default: image
 
-              - `text: string`
+                - `source: BetaBase64ImageSource`
+
+                  The image's media type and base64 data.
+
+                  - `BetaBase64ImageSource object`
+
+                    - `type: "base64"`
+
+                    - `data: string`
+
+                      format: byte
+
+                    - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+                      - `"image/jpeg"`
+
+                      - `"image/png"`
+
+                      - `"image/gif"`
+
+                      - `"image/webp"`
 
           - `is_error: boolean`
 
@@ -65294,143 +65935,185 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       - `"1h"`
 
-  - `content: optional string or array of BetaTextBlockParam`
+  - `content: optional string or array of BetaMCPToolResultContentParam`
 
     - `string`
 
-    - `BetaMCPToolResultBlockParamContent = array of BetaTextBlockParam`
+    - `BetaMCPToolResultBlockParamContent = array of BetaMCPToolResultContentParam`
 
-      - `type: "text"`
+      - `BetaTextBlockParam object`
 
-      - `text: string`
+        - `type: "text"`
 
-        minLength: 1
+        - `text: string`
 
-      - `cache_control: optional BetaCacheControlEphemeral or null`
+          minLength: 1
 
-        Create a cache control breakpoint at this content block.
+        - `cache_control: optional BetaCacheControlEphemeral or null`
 
-      - `citations: optional array of BetaTextCitationParam or null`
+          Create a cache control breakpoint at this content block.
 
-        - `BetaCitationCharLocationParam object`
+        - `citations: optional array of BetaTextCitationParam or null`
 
-          - `type: "char_location"`
+          - `BetaCitationCharLocationParam object`
 
-          - `cited_text: string`
+            - `type: "char_location"`
 
-          - `document_index: number`
+            - `cited_text: string`
 
-            minimum: 0
+            - `document_index: number`
 
-          - `document_title: string or null`
+              minimum: 0
 
-            minLength: 1, maxLength: 500
+            - `document_title: string or null`
 
-          - `end_char_index: number`
+              minLength: 1, maxLength: 500
 
-          - `start_char_index: number`
+            - `end_char_index: number`
 
-            minimum: 0
+            - `start_char_index: number`
 
-        - `BetaCitationPageLocationParam object`
+              minimum: 0
 
-          - `type: "page_location"`
+          - `BetaCitationPageLocationParam object`
 
-          - `cited_text: string`
+            - `type: "page_location"`
 
-          - `document_index: number`
+            - `cited_text: string`
 
-            minimum: 0
+            - `document_index: number`
 
-          - `document_title: string or null`
+              minimum: 0
 
-            minLength: 1, maxLength: 500
+            - `document_title: string or null`
 
-          - `end_page_number: number`
+              minLength: 1, maxLength: 500
 
-          - `start_page_number: number`
+            - `end_page_number: number`
 
-            minimum: 1
+            - `start_page_number: number`
 
-        - `BetaCitationContentBlockLocationParam object`
+              minimum: 1
 
-          - `type: "content_block_location"`
+          - `BetaCitationContentBlockLocationParam object`
 
-          - `cited_text: string`
+            - `type: "content_block_location"`
 
-            The full text of the cited block range, concatenated.
+            - `cited_text: string`
 
-            Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+              The full text of the cited block range, concatenated.
 
-          - `document_index: number`
+              Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
 
-            minimum: 0
+            - `document_index: number`
 
-          - `document_title: string or null`
+              minimum: 0
 
-            minLength: 1, maxLength: 500
+            - `document_title: string or null`
 
-          - `end_block_index: number`
+              minLength: 1, maxLength: 500
 
-            Exclusive 0-based end index of the cited block range in the source's `content` array.
+            - `end_block_index: number`
 
-            Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+              Exclusive 0-based end index of the cited block range in the source's `content` array.
 
-          - `start_block_index: number`
+              Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
 
-            0-based index of the first cited block in the source's `content` array.
+            - `start_block_index: number`
 
-            minimum: 0
+              0-based index of the first cited block in the source's `content` array.
 
-        - `BetaCitationWebSearchResultLocationParam object`
+              minimum: 0
 
-          - `type: "web_search_result_location"`
+          - `BetaCitationWebSearchResultLocationParam object`
 
-          - `cited_text: string`
+            - `type: "web_search_result_location"`
 
-          - `encrypted_index: string`
+            - `cited_text: string`
 
-          - `title: string or null`
+            - `encrypted_index: string`
 
-            minLength: 1, maxLength: 512
+            - `title: string or null`
 
-          - `url: string`
+              minLength: 1, maxLength: 512
 
-            minLength: 1
+            - `url: string`
 
-        - `BetaCitationSearchResultLocationParam object`
+              minLength: 1
 
-          - `type: "search_result_location"`
+          - `BetaCitationSearchResultLocationParam object`
 
-          - `cited_text: string`
+            - `type: "search_result_location"`
 
-            The full text of the cited block range, concatenated.
+            - `cited_text: string`
 
-            Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
+              The full text of the cited block range, concatenated.
 
-          - `end_block_index: number`
+              Always equals the contents of `content[start_block_index:end_block_index]` joined together. The text block is the minimal citable unit; this field is never a substring of a single block. Not counted toward output tokens, and not counted toward input tokens when sent back in subsequent turns.
 
-            Exclusive 0-based end index of the cited block range in the source's `content` array.
+            - `end_block_index: number`
 
-            Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
+              Exclusive 0-based end index of the cited block range in the source's `content` array.
 
-          - `search_result_index: number`
+              Always greater than `start_block_index`; a single-block citation has `end_block_index = start_block_index + 1`.
 
-            0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
+            - `search_result_index: number`
 
-            Counted separately from `document_index`; server-side web search results are not included in this count.
+              0-based index of the cited search result among all `search_result` content blocks in the request, in the order they appear across messages and tool results.
 
-            minimum: 0
+              Counted separately from `document_index`; server-side web search results are not included in this count.
 
-          - `source: string`
+              minimum: 0
 
-          - `start_block_index: number`
+            - `source: string`
 
-            0-based index of the first cited block in the source's `content` array.
+            - `start_block_index: number`
 
-            minimum: 0
+              0-based index of the first cited block in the source's `content` array.
 
-          - `title: string or null`
+              minimum: 0
+
+            - `title: string or null`
+
+      - `BetaMCPToolResultImageBlockParam object`
+
+        An image from an MCP tool's result, sent back from an earlier response.
+
+        - `type: "image"`
+
+        - `source: BetaBase64ImageSource`
+
+          The image's media type and base64 data.
+
+          - `BetaBase64ImageSource object`
+
+            - `type: "base64"`
+
+            - `data: string`
+
+              format: byte
+
+            - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+              - `"image/jpeg"`
+
+              - `"image/png"`
+
+              - `"image/gif"`
+
+              - `"image/webp"`
+
+        - `transformations: optional BetaImageTransformationsParam or null`
+
+          Configures the transformations the server applies to this image before the model observes it.
+
+          - `oversized_image: optional "downsize" or "error"`
+
+            What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately — your image is never silently scaled down.
+
+            - `"downsize"`
+
+            - `"error"`
 
   - `is_error: optional boolean`
 
@@ -65445,7 +66128,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
   instead be a reference to a tool defined earlier in `messages`, or a
   `tool_definition` object that carries an inline tool definition in
   `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-  definition also requires the `mcp-client-2026-09-15` beta. The tool is
+  definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
   offered to the model from this point in the conversation onward.
 
   - `type: "tool_addition"`
@@ -65489,7 +66172,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       A tool defined by value: `definition` is a `tools` entry (any kind
       `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-      also requires the `mcp-client-2026-09-15` beta.
+      also requires `mcp-client-2026-09-15` or a later MCP beta.
 
       - `type: "tool_definition"`
 
@@ -72570,7 +73253,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
         instead be a reference to a tool defined earlier in `messages`, or a
         `tool_definition` object that carries an inline tool definition in
         `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-        definition also requires the `mcp-client-2026-09-15` beta. The tool is
+        definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
         offered to the model from this point in the conversation onward.
 
         - `type: "tool_addition"`
@@ -72614,7 +73297,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
             A tool defined by value: `definition` is a `tools` entry (any kind
             `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-            also requires the `mcp-client-2026-09-15` beta.
+            also requires `mcp-client-2026-09-15` or a later MCP beta.
 
             - `type: "tool_definition"`
 
@@ -78213,7 +78896,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
   A tool defined by value: `definition` is a `tools` entry (any kind
   `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-  also requires the `mcp-client-2026-09-15` beta.
+  also requires `mcp-client-2026-09-15` or a later MCP beta.
 
   - `type: "tool_definition"`
 
@@ -87070,23 +87753,29 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
           Create a cache control breakpoint at this content block.
 
-        - `content: optional string or array of BetaTextBlockParam`
+        - `content: optional string or array of BetaMCPToolResultContentParam`
 
           - `string`
 
-          - `BetaMCPToolResultBlockParamContent = array of BetaTextBlockParam`
+          - `BetaMCPToolResultBlockParamContent = array of BetaMCPToolResultContentParam`
 
-            - `type: "text"`
+            - `BetaTextBlockParam object`
 
-            - `text: string`
+            - `BetaMCPToolResultImageBlockParam object`
 
-              minLength: 1
+              An image from an MCP tool's result, sent back from an earlier response.
 
-            - `cache_control: optional BetaCacheControlEphemeral or null`
+              - `type: "image"`
 
-              Create a cache control breakpoint at this content block.
+              - `source: BetaBase64ImageSource`
 
-            - `citations: optional array of BetaTextCitationParam or null`
+                The image's media type and base64 data.
+
+                - `BetaBase64ImageSource object`
+
+              - `transformations: optional BetaImageTransformationsParam or null`
+
+                Configures the transformations the server applies to this image before the model observes it.
 
         - `is_error: optional boolean`
 
@@ -87144,7 +87833,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
             instead be a reference to a tool defined earlier in `messages`, or a
             `tool_definition` object that carries an inline tool definition in
             `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-            definition also requires the `mcp-client-2026-09-15` beta. The tool is
+            definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
             offered to the model from this point in the conversation onward.
 
             - `type: "tool_addition"`
@@ -87188,7 +87877,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                 A tool defined by value: `definition` is a `tools` entry (any kind
                 `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                also requires the `mcp-client-2026-09-15` beta.
+                also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                 - `type: "tool_definition"`
 
@@ -89266,7 +89955,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
         instead be a reference to a tool defined earlier in `messages`, or a
         `tool_definition` object that carries an inline tool definition in
         `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-        definition also requires the `mcp-client-2026-09-15` beta. The tool is
+        definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
         offered to the model from this point in the conversation onward.
 
       - `BetaRequestToolRemovalBlock object`
@@ -91854,6 +92543,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -93007,23 +93698,29 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                 Create a cache control breakpoint at this content block.
 
-              - `content: optional string or array of BetaTextBlockParam`
+              - `content: optional string or array of BetaMCPToolResultContentParam`
 
                 - `string`
 
-                - `BetaMCPToolResultBlockParamContent = array of BetaTextBlockParam`
+                - `BetaMCPToolResultBlockParamContent = array of BetaMCPToolResultContentParam`
 
-                  - `type: "text"`
+                  - `BetaTextBlockParam object`
 
-                  - `text: string`
+                  - `BetaMCPToolResultImageBlockParam object`
 
-                    minLength: 1
+                    An image from an MCP tool's result, sent back from an earlier response.
 
-                  - `cache_control: optional BetaCacheControlEphemeral or null`
+                    - `type: "image"`
 
-                    Create a cache control breakpoint at this content block.
+                    - `source: BetaBase64ImageSource`
 
-                  - `citations: optional array of BetaTextCitationParam or null`
+                      The image's media type and base64 data.
+
+                      - `BetaBase64ImageSource object`
+
+                    - `transformations: optional BetaImageTransformationsParam or null`
+
+                      Configures the transformations the server applies to this image before the model observes it.
 
               - `is_error: optional boolean`
 
@@ -93081,7 +93778,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                   instead be a reference to a tool defined earlier in `messages`, or a
                   `tool_definition` object that carries an inline tool definition in
                   `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-                  definition also requires the `mcp-client-2026-09-15` beta. The tool is
+                  definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
                   offered to the model from this point in the conversation onward.
 
                   - `type: "tool_addition"`
@@ -93125,7 +93822,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                       A tool defined by value: `definition` is a `tools` entry (any kind
                       `tools` accepts, an MCP toolset included). An `mcp_toolset` given here
-                      also requires the `mcp-client-2026-09-15` beta.
+                      also requires `mcp-client-2026-09-15` or a later MCP beta.
 
                       - `type: "tool_definition"`
 
@@ -95203,7 +95900,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
               instead be a reference to a tool defined earlier in `messages`, or a
               `tool_definition` object that carries an inline tool definition in
               `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-              definition also requires the `mcp-client-2026-09-15` beta. The tool is
+              definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
               offered to the model from this point in the conversation onward.
 
             - `BetaRequestToolRemovalBlock object`
@@ -95326,7 +96023,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
               instead be a reference to a tool defined earlier in `messages`, or a
               `tool_definition` object that carries an inline tool definition in
               `definition` (the same object a `tools` entry holds). An `mcp_toolset`
-              definition also requires the `mcp-client-2026-09-15` beta. The tool is
+              definition also requires `mcp-client-2026-09-15` or a later MCP beta. The tool is
               offered to the model from this point in the conversation onward.
 
             - `BetaRequestToolRemovalBlock object`
@@ -96439,6 +97136,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -96747,6 +97446,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -97066,6 +97767,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -97367,6 +98070,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"google-managed-data-controls-2026-09-01"`
 
+  - `"mcp-client-2026-11-21"`
+
   - `"platform-efs-attestation-2026-11-05"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -97565,6 +98270,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -98445,23 +99152,43 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
               default: mcp_tool_result
 
-            - `content: string or array of BetaTextBlock`
+            - `content: string or array of BetaMCPToolResultContent`
 
               - `string`
 
-              - `BetaMCPToolResultBlockContent = array of BetaTextBlock`
+              - `BetaMCPToolResultBlockContent = array of BetaMCPToolResultContent`
 
-                - `type: "text"`
+                - `BetaTextBlock object`
 
-                  default: text
+                - `BetaMCPToolResultImageBlock object`
 
-                - `citations: array of BetaTextCitation or null`
+                  An image that an MCP tool returned. A `text` block takes the place of an image that is left out.
 
-                  Citations supporting the text block.
+                  - `type: "image"`
 
-                  The type of citation returned will depend on the type of document being cited. Citing a PDF results in `page_location`, plain text results in `char_location`, and content document results in `content_block_location`.
+                    default: image
 
-                - `text: string`
+                  - `source: BetaBase64ImageSource`
+
+                    The image's media type and base64 data.
+
+                    - `BetaBase64ImageSource object`
+
+                      - `type: "base64"`
+
+                      - `data: string`
+
+                        format: byte
+
+                      - `media_type: "image/jpeg" or "image/png" or "image/gif" or "image/webp"`
+
+                        - `"image/jpeg"`
+
+                        - `"image/png"`
+
+                        - `"image/gif"`
+
+                        - `"image/webp"`
 
             - `is_error: boolean`
 

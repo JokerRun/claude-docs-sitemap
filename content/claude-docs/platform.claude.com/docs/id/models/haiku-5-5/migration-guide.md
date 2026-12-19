@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: cb97f7ed3186aa3b0c4ee24ad977ec611df4df4a7e1e541243df4337282dc208
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 4b3198ff487885305982be7f502a7223f5aee330ad6fc1d50b71d8a1021a4ffe
 ---
 
 ---
@@ -11,15 +11,29 @@ url: https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide
 description: Beralih ke Claude Haiku 5.5 dari model Haiku sebelumnya dengan panduan migrasi ini. Panduan untuk mengaktifkan Claude Haiku 5.5 mencakup ID model baru, pengaturan yang mengembalikan error, perubahan pemikiran, dan daftar periksa untuk setiap model awal.
 ---
 
-<Note>
-  Panduan ini membahas migrasi kode [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). Jika Anda menggunakan [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview), Anda biasanya hanya perlu mengubah field `model` agen Anda. Bagian [Migrasi antar versi model](https://platform.claude.com/docs/id/managed-agents/migration#migrating-between-model-versions) di halaman Migrasi pada dokumentasi Managed Agents berisi detailnya.
-</Note>
+Biarkan Claude membantu Anda memigrasikan kode Anda
 
-Biarkan Claude Code memigrasikan kode Anda
+Migrasikan proyek yang sudah ada:
 
 ```text
 /claude-api migrate proyek ini ke claude-haiku-5-5
 ```
+
+Periksa apa yang akan rusak:
+
+```text
+/claude-api sebutkan apa saja yang rusak saat beralih ke claude-haiku-5-5. Jangan edit kode.
+```
+
+Explain it:
+
+```text
+Baca https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide dan jelaskan apa saja yang berubah saat beralih ke Claude Haiku 5.5
+```
+
+<Note>
+  Panduan ini membahas migrasi kode [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages). Jika Anda menggunakan [Claude Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview), ikuti [langkah-langkah untuk memindahkan agen ke model baru](https://platform.claude.com/docs/id/managed-agents/migration#prepare-for-the-new-model).
+</Note>
 
 Panduan ini membahas pemindahan kode yang memanggil Claude Haiku 4.5 ke Claude Haiku 5.5. Untuk kode yang memanggil Claude Haiku 3.5 atau Claude Haiku 3, lakukan juga perubahan di [Migrasi ke Claude Haiku 5.5 dari Claude Haiku 3.5 dan model Haiku sebelumnya](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide#migrating-from-haiku-35). Untuk beralih ke model Sonnet atau Opus sebagai gantinya, lihat [Panduan migrasi](https://platform.claude.com/docs/id/about-claude/models/migration-guide). Untuk mengetahui berapa lama Claude Haiku 4.5 tetap tersedia, lihat [Penghentian model](https://platform.claude.com/docs/id/about-claude/model-deprecations).
 
@@ -38,9 +52,10 @@ Kerjakan grup-grup ini secara berurutan dan berhenti setelah grup yang menyebutk
 7. Jika Anda menggunakan fitur penggunaan komputer, ganti `computer_20250124` dengan toolset `computer_toolset_20260801`. Di Amazon Bedrock, `computer_20251124` juga berfungsi. Lihat [Pindahkan penggunaan komputer ke toolset](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide#computer-use-toolset).
 8. Jika Anda memutar ulang percakapan yang tersimpan melalui akun yang berbeda, putar ulang masing-masing melalui akun yang menghasilkannya. Lihat [Putar ulang blok pemikiran melalui akun yang menghasilkannya](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide#replay-thinking-blocks-through-the-producing-account).
 9. Jika kode Anda mengubah `system`, `tools`, atau `messages` sebelumnya di antara permintaan dalam sebuah percakapan dan mengirimkan kembali blok pemikiran, pertahankan percakapan agar bersifat append-only (hanya ditambahkan). Lihat [Pertahankan giliran sebelumnya tidak berubah](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide#keep-earlier-turns-unchanged).
-10. Tangani `stop_reason: "refusal"`. Claude Haiku 5.5 menjalankan pengklasifikasi keamanan yang dapat menolak permintaan, dan model ini tidak memiliki fallback di sisi server. Lihat [Penolakan safeguard](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#safeguard-refusals).
-11. Jika prompt Anda meminta model untuk menuliskan penalarannya di dalam respons, misalnya di dalam tag `<thinking>` atau `<reasoning>`, hapus instruksi tersebut. Claude Haiku 5.5 mungkin menolak permintaan yang menyertakannya dan mengembalikan kategori `reasoning_extraction`. Lihat [Penolakan safeguard](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#safeguard-refusals).
-12. Jika kode Anda menskalakan ulang koordinat titik atau bounding box, gunakan batas sisi panjang dan batas token visual milik Claude Haiku 5.5. Batas lain dapat membuat koordinat menjadi salah tanpa error. Lihat [Skalakan ulang koordinat ketika Anda tidak dapat mengubah ukuran terlebih dahulu](https://platform.claude.com/docs/id/build-with-claude/vision-coordinates#rescale-coordinates-when-you-cannot-pre-resize).
+10. Jika router atau fallback memindahkan percakapan antarmodel, tetap kirimkan seluruh riwayatnya. Beberapa peralihan menghilangkan penalarannya. Lihat [Periksa peralihan model](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide#check-model-switches).
+11. Tangani `stop_reason: "refusal"`. Claude Haiku 5.5 menjalankan pengklasifikasi keamanan yang dapat menolak permintaan, dan model ini tidak memiliki fallback di sisi server. Lihat [Penolakan safeguard](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#safeguard-refusals).
+12. Jika prompt Anda meminta model untuk menuliskan penalarannya di dalam respons, misalnya di dalam tag `<thinking>` atau `<reasoning>`, hapus instruksi tersebut. Claude Haiku 5.5 mungkin menolak permintaan yang menyertakannya dan mengembalikan kategori `reasoning_extraction`. Lihat [Penolakan safeguard](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#safeguard-refusals).
+13. Jika kode Anda menskalakan ulang koordinat titik atau bounding box, gunakan batas sisi panjang dan batas token visual milik Claude Haiku 5.5. Batas lain dapat membuat koordinat menjadi salah tanpa error. Lihat [Skalakan ulang koordinat ketika Anda tidak dapat mengubah ukuran terlebih dahulu](https://platform.claude.com/docs/id/build-with-claude/vision-coordinates#rescale-coordinates-when-you-cannot-pre-resize).
 
 Jika organisasi Anda memiliki komitmen [Priority Tier](https://platform.claude.com/docs/id/api/service-tiers#supported-models) pada Claude Haiku 4.5, rencanakan kapasitas secara terpisah: Priority Tier tidak didukung pada Claude Haiku 5.5.
 
@@ -109,26 +124,15 @@ Sesudahnya, permintaan yang sama ke Claude Haiku 5.5 menggunakan pemikiran adapt
 }
 ```
 
-Pemikiran adaptif aktif secara default, sehingga respons dapat dimulai dengan satu atau lebih blok `thinking` bahkan ketika permintaan tidak mengatur `thinking`. Biarkan `thinking` tidak diatur atau atur ke `{"type": "adaptive"}`, dan gunakan [effort](https://platform.claude.com/docs/id/build-with-claude/effort) sebagai kontrolnya: jika Claude Haiku 4.5 berjalan tanpa pemikiran, atau dengan anggaran kecil untuk menghemat token, pilih tingkat effort yang lebih rendah. Pada tingkat yang lebih rendah, model berpikir lebih sedikit, dan dapat melewati pemikiran sepenuhnya pada permintaan yang lebih sederhana. Untuk panduan prompting, lihat [Gunakan effort untuk mengontrol pemikiran](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#use-effort-to-control-thinking). Pilih blok konten berdasarkan field `type`-nya alih-alih berdasarkan posisi, dan kirim balik blok `thinking` tanpa modifikasi bersama hasil alat.
+Hilangkan field `thinking` atau kirim `thinking: {"type": "adaptive"}`, dan gunakan [effort](https://platform.claude.com/docs/id/build-with-claude/effort) sebagai kontrolnya. Jika Claude Haiku 4.5 berjalan tanpa pemikiran, atau dengan anggaran kecil untuk menghemat token, pilih tingkat effort yang lebih rendah. Pada tingkat yang lebih rendah, model berpikir lebih sedikit, dan dapat melewati pemikiran sepenuhnya pada permintaan yang lebih sederhana. Untuk panduan prompting, lihat [Gunakan effort untuk mengontrol pemikiran](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#use-effort-to-control-thinking).
 
-Token pemikiran dihitung terhadap `max_tokens`, sehingga permintaan dengan `max_tokens` kecil dapat berhenti dengan `stop_reason: "max_tokens"` setelah blok `thinking` dan sebelum ada teks apa pun. Jika Anda mengatur `max_tokens` kecil untuk Claude Haiku 4.5, naikkan untuk memberi ruang bagi pemikiran, atau pilih tingkat [effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang lebih rendah.
+Pemikiran adaptif aktif kecuali Anda [menonaktifkan pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#turning-thinking-off) dengan `thinking: {"type": "disabled"}`. Antisipasi perilaku berikut bahkan jika permintaan Anda tidak mengatur `thinking`:
 
-Blok pemikiran dari giliran asisten sebelumnya tetap berada dalam konteks dan dihitung sebagai token input, sedangkan Claude Haiku 4.5 hanya mempertahankan blok dari giliran terakhir. Karena itu, percakapan multi-giliran membawa lebih banyak token input daripada yang dapat dijelaskan oleh perubahan tokenizer saja. Untuk menghapus blok yang lebih lama, gunakan [pembersihan blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/context-editing#thinking-block-clearing). Lihat [Preservasi blok pemikiran berdasarkan model](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-block-preservation-by-model).
-
-Secara default, Claude Haiku 5.5 mengembalikan setiap blok `thinking` dengan field `thinking` kosong dan hanya `signature`, sedangkan Claude Haiku 4.5 mengembalikan pemikiran yang diringkas. Untuk menerima pemikiran yang diringkas, atur `thinking: {"type": "adaptive", "display": "summarized"}`.
-
-Claude Haiku 5.5 menerima `tool_choice` yang dipaksakan (`any` atau alat bernama), tetapi respons dimulai dengan panggilan alat dan tidak memiliki blok `thinking`. Untuk membiarkan model berpikir sebelum memanggil alat, gunakan `tool_choice: {"type": "auto"}` dan sebutkan dalam prompt kapan harus menggunakan alat tersebut.
-
-Percakapan yang Anda alihkan dari Claude Haiku 4.5 ke Claude Haiku 5.5 tetap mempertahankan penalarannya. Untuk peralihan lainnya, hal ini bergantung pada kedua model tersebut:
-
-| Peralihan | Mempertahankan penalarannya |
-| ----- | ----- |
-| Ke Claude Haiku 5.5, dari Claude Haiku 4.5 atau sebelumnya, Claude Sonnet 5 atau sebelumnya, atau Claude Opus 4.8 atau sebelumnya | Ya |
-| Ke Claude Haiku 5.5, dari model lain mana pun | Tidak. API tidak menyertakan blok pemikiran model tersebut, tanpa error. |
-| Dari Claude Haiku 5.5, ke Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.2, atau Claude Mythos 5.2 | Ya, hanya di Claude API dan Claude Models on Google Cloud (Google managed) |
-| Dari Claude Haiku 5.5, ke model lain mana pun | Tidak |
-
-Lihat [Beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models). Untuk peralihan yang tidak melibatkan Claude Haiku 5.5, lihat [Peralihan model mana yang mempertahankan penalaran di Claude API](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#which-model-switches-keep-reasoning).
+* **Respons dapat dimulai dengan blok pemikiran.** Pilih blok konten berdasarkan field `type`-nya alih-alih berdasarkan posisi. Kirim balik blok `thinking` tanpa modifikasi bersama hasil alat.
+* **Pemikiran dihitung terhadap `max_tokens`.** Permintaan dengan batas kecil dapat berhenti dengan `stop_reason: "max_tokens"` sebelum ada teks apa pun. Naikkan batas tersebut untuk memberi ruang bagi pemikiran, atau pilih tingkat effort yang lebih rendah.
+* **Pemikiran sebelumnya menambah token input.** Claude Haiku 5.5 [mempertahankan blok pemikiran dari giliran sebelumnya](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-block-preservation-by-model) dalam konteks, sedangkan Claude Haiku 4.5 hanya mempertahankan blok dari giliran terakhir. Untuk menghapus blok yang lebih lama, gunakan [pembersihan blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/context-editing#thinking-block-clearing).
+* **Teks pemikiran kosong secara default.** Setiap blok memiliki field `thinking` kosong dan hanya `signature`. Untuk menerima pemikiran yang diringkas, seperti pada Claude Haiku 4.5, atur `thinking: {"type": "adaptive", "display": "summarized"}`.
+* **Panggilan alat yang dipaksakan melewati pemikiran.** Dengan `tool_choice` diatur ke `any` atau alat bernama, respons dimulai dengan panggilan alat. Untuk membiarkan model berpikir terlebih dahulu, gunakan `tool_choice: {"type": "auto"}` dan sebutkan dalam prompt kapan harus menggunakan alat tersebut.
 
 ## Hapus parameter sampling
 
@@ -164,6 +168,12 @@ Pertahankan percakapan agar bersifat append-only (hanya ditambahkan). Blok pemik
 Gagal dalam [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) mungkin menghasilkan atau mungkin tidak menghasilkan [error 400](https://platform.claude.com/docs/id/api/errors#thinking-block-conversation-mismatch). Untuk mengidentifikasi dan menangani kedua kasus tersebut, lihat [Pemeriksaan prefiks pada blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks).
 
 Untuk perubahan yang memicu error dan apa yang harus dilakukan sebagai gantinya, lihat [Jika kode Anda mengubah prompt sistem, alat, atau riwayat](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#what-to-check).
+
+## Periksa peralihan model
+
+Jika router atau fallback memindahkan percakapan antarmodel, [tetap kirimkan seluruh riwayatnya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models). Peralihan dari Claude Haiku 4.5 ke Claude Haiku 5.5 tetap mempertahankan penalaran percakapan. Claude Haiku 4.5 tidak dapat membaca blok pemikiran Claude Haiku 5.5, sehingga API tidak menyertakannya dalam permintaan ke Claude Haiku 4.5, tanpa error.
+
+Untuk peralihan lainnya, lihat [Peralihan model mana yang mempertahankan penalaran](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#which-model-switches-keep-reasoning).
 
 ## Migrasi ke Claude Haiku 5.5 dari Claude Haiku 3.5 dan model Haiku sebelumnya
 

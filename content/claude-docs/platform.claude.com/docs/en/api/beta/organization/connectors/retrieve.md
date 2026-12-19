@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/connectors/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 27f13304b556d430be31dc0a73a1e8af6109f99d57698ee0a3ddbe0201e2021a
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: d1939f2d4be0873c5121f2131fac4b43950e7d50e2734975f533bc2ee254d2b8
 ---
 
 ---
@@ -145,6 +145,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

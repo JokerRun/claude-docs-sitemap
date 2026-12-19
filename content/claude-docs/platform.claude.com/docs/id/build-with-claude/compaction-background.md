@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/compaction-background
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: e86b87fad6a6c86dcdc2644b3e5efca48f733df530c979eaeeab886f2fdea6b4
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 05fa343e8551d9db09c323476aac2f5f7445c6670bbbc1ef58363fbe9a931f9c
 ---
 
 ---
@@ -92,7 +92,15 @@ Permintaan compaction dihitung terhadap batas laju Anda seperti permintaan lainn
 
 Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#compact-in-a-loop) dengan permintaan compaction dikeluarkan dari jalur percakapan. Baris yang disorot menunjukkan di mana program ini berbeda dari loop, dan daftar berikut membahasnya sesuai urutan program menjalankannya.
 
-<CodeGroup exclude="shell, php">
+<CodeGroup exclude="shell:cURL, shell:CLI, php">
+  <CodeGroupItem language="cURL">
+    Alur kerja ini memerlukan lebih banyak logika daripada satu perintah shell. Gunakan Anthropic SDK untuk menjalankannya.
+  </CodeGroupItem>
+
+  <CodeGroupItem language="CLI">
+    Alur kerja ini memerlukan lebih banyak logika daripada satu perintah shell. Gunakan Anthropic SDK untuk menjalankannya.
+  </CodeGroupItem>
+
   ```python Python
   from concurrent.futures import Future, ThreadPoolExecutor
 
@@ -102,8 +110,8 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
   client = anthropic.Anthropic()
   executor = ThreadPoolExecutor(max_workers=1)
 
-  # Atur ini mendekati anggaran input Anda yang sebenarnya. Di sini dibuat rendah agar percakapan singkat pun dipadatkan.
-  COMPACT_AT_TOKENS = 2500
+  # Atur ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan pendek pun dipadatkan.
+  COMPACT_AT_TOKENS = 2000
   SYSTEM = "You help design a recipe app's data model. Keep answers short."
 
   QUESTIONS = [
@@ -121,7 +129,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
   def swap_in(history: list[BetaMessageParam], summary: BetaMessage, sent: int) -> None:
       if summary.stop_reason == "compaction":
           # Ganti tepat pesan-pesan yang dimuat oleh permintaan pemadatan.
-          # Giliran berikutnya tetap berada setelah blok tersebut.
+          # Giliran berikutnya tetap berada setelah blok.
           history[:sent] = [{"role": "assistant", "content": summary.content}]
           print(f"Swapped {sent} messages")
 
@@ -155,14 +163,14 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
           pending = executor.submit(
               client.beta.messages.create,
               model="claude-opus-5-5",
-              max_tokens=4096,
+              max_tokens=16000,
               system=SYSTEM,
               betas=["compact-2026-09-04"],
               messages=history.copy(),
               compaction={"type": "summarize"},
           )
 
-  # Pasang ringkasan yang masih dalam proses sebelum Anda menyimpan
+  # Sisipkan ringkasan yang masih dalam proses sebelum Anda menyimpan
   # atau melanjutkan percakapan.
   if pending is not None:
       swap_in(history, pending.result(), sent)
@@ -172,8 +180,8 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
   ```typescript TypeScript
   const client = new Anthropic();
 
-  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
-  const compactAtTokens = 2500;
+  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini dibuat rendah agar percakapan pendek pun dipadatkan.
+  const compactAtTokens = 2000;
   const systemPrompt = "You help design a recipe app's data model. Keep answers short.";
 
   const questions = [
@@ -196,7 +204,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
       return history;
     }
     console.log(`Swapped ${sent} messages`);
-    // Ganti tepat pesan-pesan yang dimuat oleh permintaan pemadatan. Giliran berikutnya tetap berada setelah blok tersebut.
+    // Ganti tepat pesan-pesan yang dimuat oleh permintaan pemadatan. Giliran berikutnya tetap berada setelah blok.
     return [{ role: "assistant", content: summary.content }, ...history.slice(sent)];
   }
 
@@ -228,7 +236,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
       sent = history.length;
       pending = client.beta.messages.create({
         model: "claude-opus-5-5",
-        max_tokens: 4096,
+        max_tokens: 16000,
         system: systemPrompt,
         betas: ["compact-2026-09-04"],
         messages: [...history],
@@ -242,7 +250,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
     }
   }
 
-  // Masukkan ringkasan yang masih dalam proses sebelum Anda menyimpan atau melanjutkan percakapan.
+  // Tukar dengan ringkasan yang masih dalam proses sebelum Anda menyimpan atau melanjutkan percakapan.
   if (pending) {
     history = swapIn(history, await pending, sent);
   }
@@ -256,7 +264,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
   AnthropicClient client = new();
 
   // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
-  const int CompactAtTokens = 2500;
+  const int CompactAtTokens = 2000;
   const string SystemPrompt = "You help design a recipe app's data model. Keep answers short.";
 
   string[] questions =
@@ -278,7 +286,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
           return history;
       }
       Console.WriteLine($"Swapped {sent} messages");
-      // Ganti tepat pesan-pesan yang dimuat oleh permintaan pemadatan. Giliran berikutnya tetap berada setelah blok tersebut.
+      // Ganti tepat pesan-pesan yang dimuat dalam permintaan pemadatan. Giliran berikutnya tetap berada setelah blok.
       return
       [
           new BetaAssistantMessageParam
@@ -315,7 +323,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
           Content = response.Content.Select(block => new BetaContentBlockParam(block.Json)).ToList(),
       });
 
-      // Permintaan berikutnya juga mengirim balasan ini, jadi sertakan balasan ini dalam hitungan.
+      // Permintaan berikutnya juga mengirim balasan ini, jadi hitung juga.
       var conversationTokens = response.Usage.InputTokens + response.Usage.OutputTokens;
       if (conversationTokens > CompactAtTokens && turn < questions.Length && pending is null)
       {
@@ -323,7 +331,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
           pending = client.Beta.Messages.Create(new MessageCreateParams
           {
               Model = Model.ClaudeOpus5_5,
-              MaxTokens = 4096,
+              MaxTokens = 16000,
               System = SystemPrompt,
               Betas = [AnthropicBeta.Compact2026_09_04],
               Messages = [.. history],
@@ -332,7 +340,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
       }
   }
 
-  // Tukar dengan ringkasan yang masih dalam proses sebelum Anda menyimpan atau melanjutkan percakapan.
+  // Masukkan ringkasan yang masih dalam proses sebelum Anda menyimpan atau melanjutkan percakapan.
   if (pending is not null)
   {
       history = SwapIn(history, await pending, sent);
@@ -343,8 +351,8 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
   ctx := context.Background()
   client := anthropic.NewClient()
 
-  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
-  const compactAtTokens = 2500
+  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan pendek pun dipadatkan.
+  const compactAtTokens = 2000
   system := []anthropic.BetaTextBlockParam{{Text: "You help design a recipe app's data model. Keep answers short."}}
 
   questions := []string{
@@ -372,7 +380,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
 
   for i, question := range questions {
   	turn := i + 1
-  	// Menerima dari channel nil tidak pernah berhasil, jadi bagian ini dilewati jika tidak ada yang tertunda.
+  	// Menerima dari channel nil tidak pernah berhasil, jadi langkah ini dilewati jika tidak ada yang tertunda.
   	select {
   	case summary := <-pending:
   		swapIn(summary)
@@ -393,7 +401,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
   	}
   	history = append(history, response.ToParam())
 
-  	// Permintaan berikutnya juga mengirim balasan ini, jadi hitung juga.
+  	// Permintaan berikutnya juga mengirim balasan ini, jadi ikut hitung.
   	conversationTokens := response.Usage.InputTokens + response.Usage.OutputTokens
   	if conversationTokens > compactAtTokens && turn < len(questions) && pending == nil {
   		sent = len(history)
@@ -401,7 +409,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
   		go func(messages []anthropic.BetaMessageParam, result chan<- *anthropic.BetaMessage) {
   			summary, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
   				Model:     anthropic.ModelClaudeOpus5_5,
-  				MaxTokens: 4096,
+  				MaxTokens: 16000,
   				System:    system,
   				Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaCompact2026_09_04},
   				Messages:  messages,
@@ -431,8 +439,8 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
   import com.anthropic.models.beta.messages.BetaStopReason;
   import com.anthropic.models.beta.messages.MessageCreateParams;
 
-  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
-  static final long COMPACT_AT_TOKENS = 2500;
+  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini dibuat rendah agar percakapan singkat pun dipadatkan.
+  static final long COMPACT_AT_TOKENS = 2000;
   static final String SYSTEM = "You help design a recipe app's data model. Keep answers short.";
 
   void swapIn(List<BetaMessageParam> history, BetaMessage summary, int sent) {
@@ -479,13 +487,13 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
           var response = client.beta().messages().create(params);
           history.add(response.toParam());
 
-          // Permintaan berikutnya juga mengirim balasan ini, jadi hitung juga balasan ini.
+          // Permintaan berikutnya juga mengirim balasan ini, jadi ikut hitung.
           long conversationTokens = response.usage().inputTokens() + response.usage().outputTokens();
           if (conversationTokens > COMPACT_AT_TOKENS && turn < questions.size() && pending == null) {
               sent = history.size();
               var summaryParams = MessageCreateParams.builder()
                   .model(Model.CLAUDE_OPUS_5_5)
-                  .maxTokens(4096)
+                  .maxTokens(16000)
                   .system(SYSTEM)
                   .addBeta(AnthropicBeta.COMPACT_2026_09_04)
                   .messages(List.copyOf(history))
@@ -495,7 +503,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
           }
       }
 
-      // Masukkan ringkasan yang masih dalam proses sebelum Anda menyimpan atau melanjutkan percakapan.
+      // Tukar dengan ringkasan yang masih dalam proses sebelum Anda menyimpan atau melanjutkan percakapan.
       if (pending != null) {
           swapIn(history, pending.join(), sent);
       }
@@ -510,8 +518,8 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  # Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
-  COMPACT_AT_TOKENS = 2500
+  # Atur ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
+  COMPACT_AT_TOKENS = 2000
   SYSTEM = "You help design a recipe app's data model. Keep answers short."
 
   questions = [
@@ -529,7 +537,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
     return history unless summary.stop_reason == :compaction
 
     puts "Swapped #{sent} messages"
-    # Ganti tepat pesan-pesan yang dimuat oleh permintaan pemadatan. Giliran berikutnya tetap berada setelah blok tersebut.
+    # Ganti tepat pesan-pesan yang dimuat permintaan pemadatan. Giliran berikutnya tetap berada setelah blok.
     [{ role: "assistant", content: summary.content }, *history[sent..]]
   end
 
@@ -559,7 +567,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
       pending = Thread.new(history.dup) do |snapshot|
         client.beta.messages.create(
           model: Anthropic::Model::CLAUDE_OPUS_5_5,
-          max_tokens: 4096,
+          max_tokens: 16000,
           system_: SYSTEM,
           betas: [Anthropic::AnthropicBeta::COMPACT_2026_09_04],
           messages: snapshot,
@@ -574,9 +582,9 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
   ```
 
   ```rust Rust
-  #[tokio::main]
-  async fn main() -> anyhow::Result<()> {
-      use anthropic::types::{
+  use anthropic::{
+      Client,
+      types::{
           beta::{
               AnthropicBeta,
               messages::{
@@ -585,13 +593,25 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
               },
           },
           messages::Model,
-      };
-      use tokio::task::JoinHandle;
+      },
+  };
+  use tokio::task::JoinHandle;
 
-      let client = anthropic::Client::from_env()?;
+  fn swap_in(history: &mut Vec<BetaMessageParam>, summary: BetaMessage, sent: usize) {
+      if summary.stop_reason == Some(BetaStopReason::Compaction) {
+          // Ganti persis pesan-pesan yang dimuat dalam permintaan pemadatan.
+          // Giliran berikutnya tetap berada setelah blok tersebut.
+          history.splice(..sent, [summary.into()]);
+          println!("Swapped {sent} messages");
+      }
+  }
 
-      // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
-      const COMPACT_AT_TOKENS: i64 = 2500;
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = Client::from_env()?;
+
+      // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan pendek pun dipadatkan.
+      const COMPACT_AT_TOKENS: i64 = 2000;
       const SYSTEM: &str = "You help design a recipe app's data model. Keep answers short.";
 
       let questions = [
@@ -605,18 +625,13 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
           "Which fields should have default values?",
       ];
 
-      fn swap_in(history: &mut Vec<BetaMessageParam>, summary: BetaMessage, sent: usize) {
-          if summary.stop_reason == Some(BetaStopReason::Compaction) {
-              // Ganti persis pesan-pesan yang dimuat oleh permintaan pemadatan.
-              // Giliran berikutnya tetap berada setelah blok tersebut.
-              history.splice(..sent, [summary.into()]);
-              println!("Swapped {sent} messages");
-          }
-      }
-
-      let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [], 8192)
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(8192)
+          .messages([])
           .system(SYSTEM)
-          .add_beta(AnthropicBeta::Compact2026_09_04);
+          .add_beta(AnthropicBeta::Compact2026_09_04)
+          .build();
       let mut pending: Option<JoinHandle<Result<BetaMessage, _>>> = None;
       let mut sent = 0;
       for (turn, question) in (1..).zip(questions) {
@@ -626,7 +641,7 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
 
           params = params.add_message(BetaMessageParam::user(question));
           let response = client.beta().messages().create(&params).await?;
-          // Permintaan berikutnya juga mengirimkan balasan ini, jadi hitunglah.
+          // Permintaan berikutnya juga mengirimkan balasan ini, jadi hitung juga.
           let conversation_tokens = response.usage.input_tokens + response.usage.output_tokens;
           params = params.add_message(response);
 
@@ -634,14 +649,14 @@ Program berikut adalah loop dari [Compaction dalam loop](https://platform.claude
               sent = params.messages.len();
               let summary_params = params
                   .clone()
-                  .max_tokens(4096)
+                  .max_tokens(16_000)
                   .compaction(BetaCompactionConfig::summarize());
               let call = client.beta().messages().create(summary_params);
               pending = Some(tokio::spawn(call.send()));
           }
       }
 
-      // Tukar dengan ringkasan yang masih dalam proses sebelum Anda menyimpan
+      // Ganti dengan ringkasan yang masih dalam proses sebelum Anda menyimpan
       // atau melanjutkan percakapan.
       if let Some(task) = pending {
           swap_in(&mut params.messages, task.await??, sent);

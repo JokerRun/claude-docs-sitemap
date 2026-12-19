@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/messages/create
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: cd6813f447bd898d80820cd5449010853d289f445d196c1dcf50af880a5274b4
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: c66d8401de4e4428f822a90cc3c155c78d2fd0a90ceee0cd6f17e6f7fef4c186
 ---
 
 ---
@@ -4647,6 +4647,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `ramp_limit_exceeded` (HTTP status 429)
 
   The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
+
+- `schema_compilation_rate_limit_exceeded` (HTTP status 429)
+
+  The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
 - `cmek_key_unreachable` (HTTP status 503)
 

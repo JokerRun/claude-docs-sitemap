@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-claude-platform-on-aws
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: ee61d70ca72f536de275d86ddd9ef1f59464c87fece58b0f35855807474038f1
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: eb6296c00360321c37439b9b20d651ab07ff0882a668c206e75207a9db5c88cb
 ---
 
 ---
@@ -33,9 +33,7 @@ Jika sidebar Claude Console Anda tidak menampilkan **Akun dikelola oleh AWS**, i
 
 * [Compliance API](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#set-up-the-compliance-api) telah diaktifkan, dan Anthropic telah [menyetujui organisasi Anda untuk Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#access-transparency-with-customer-managed-keys). Jika tidak, Anthropic dapat menolak untuk melampirkan kunci.
 
-* Jika Anda mendapatkan akses ke CMEK melalui [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview), Anda memiliki workspace selain Default Workspace.
-
-* Anda memiliki workspace tanpa kunci yang dilampirkan, idealnya workspace baru, karena [data yang sudah ada tetap berada di bawah kunci Anthropic](https://platform.claude.com/docs/id/manage-claude/cmek-how-it-works#when-your-key-takes-effect). Anda memerlukan ID kompartemen workspace tersebut untuk contoh kebijakan kunci.
+* Anda memiliki workspace tanpa kunci yang dilampirkan, idealnya workspace baru, karena [data yang sudah ada tetap berada di bawah kunci Anthropic](https://platform.claude.com/docs/id/manage-claude/cmek-how-it-works#when-your-key-takes-effect). Workspace tersebut tidak boleh berupa Default Workspace. Anda memerlukan ID kompartemen workspace Anda untuk contoh kebijakan kunci.
 
 Di Claude Console, buka halaman [Retensi data](https://platform.claude.com/data-controls/retention) dan pilih workspace dari menu dropdown di bagian atas. Salin **ID Kompartemen** di bawah **Kunci enkripsi**. Endpoint [Dapatkan Workspace](https://platform.claude.com/docs/id/api/organization/workspaces/retrieve) mengembalikannya sebagai `compartment_id`.
 

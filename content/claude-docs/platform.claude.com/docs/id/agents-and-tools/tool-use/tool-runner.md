@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: e1385160cf58f68915bd75ac87256892bc19204d87660ea9c51931eaef3808f4
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a15fc3bb71890d79649bd4153f5587b9c86fbcc8dd5519565539902c648a8602
 ---
 
 ---
@@ -880,17 +880,20 @@ Ketika Anda mengambil alih untuk suatu iterasi, runner tidak menambahkan pesan a
     )
 
     for message in runner:
+        if message.stop_reason != "tool_use":
+            continue
+
         tool_response = runner.generate_tool_call_response()
         if tool_response is not None:
-            # append_messages() menandai state sebagai dimodifikasi, jadi runner melewati
-            # append otomatisnya untuk iterasi ini. Tambahkan sendiri pesan asisten dan
-            # hasil alat, beserta tindak lanjut apa pun.
+            # append_messages() menandai state sebagai termodifikasi, sehingga runner melewati
+            # penambahan otomatisnya untuk iterasi ini. Tambahkan sendiri pesan asisten dan
+            # hasil alat, ditambah tindak lanjut apa pun.
             runner.append_messages(
                 message,
                 tool_response,
                 {"role": "user", "content": "Please be concise."},
             )
-        # Jika tidak ada pemanggilan alat, biarkan state tidak tersentuh agar loop keluar.
+        # Jika tidak ada panggilan alat, biarkan state tidak berubah agar loop berhenti.
     ```
 
     Untuk mengubah parameter permintaan seperti `max_tokens` tanpa mengambil alih riwayat pesan, gunakan `set_messages_params()`. Runner tetap menambahkan pesan asisten dan hasil alat secara otomatis.
@@ -942,7 +945,7 @@ Ketika Anda mengambil alih untuk suatu iterasi, runner tidak menambahkan pesan a
   </Tab>
 
   <Tab title="C#">
-    Memanggil `SetParams()` atau `PushMessages()` menandai status sebagai termodifikasi, yang menyebabkan runner melewati penambahan otomatisnya untuk giliran tersebut. Runner C# tetap menjalankan alat yang cocok untuk giliran tersebut dan membuang hasil yang dibangun otomatis, sehingga alat yang juga Anda jalankan sendiri di dalam badan loop akan berjalan dua kali kecuali Anda memperhitungkannya. Ketika Anda mengambil alih, push sendiri pesan asisten dan hasil alat. Jika tidak, percakapan tidak akan mengalami kemajuan. Runner C# selalu berakhir ketika respons tidak memiliki pemanggilan alat, jadi kondisikan setiap mutasi status pada keberadaan blok `tool_use`.
+    Memanggil `SetParams()` atau `PushMessages()` menandai status sebagai termodifikasi, yang menyebabkan runner melewati penambahan otomatisnya untuk giliran tersebut. Runner tidak menjalankan pemanggilan alat dari giliran tersebut. Ketika Anda mengambil alih, push sendiri pesan asisten dan hasil alat. Jika tidak, percakapan tidak akan mengalami kemajuan. Runner C# berakhir setelah alasan berhenti apa pun selain `tool_use`, `pause_turn`, atau `compaction`, bahkan jika Anda mengubah statusnya. Ubah status hanya ketika alasan berhenti adalah `tool_use`.
 
     ```csharp
     var runner = client.Beta.Messages.ToolRunner(
@@ -962,20 +965,20 @@ Ketika Anda mengambil alih untuk suatu iterasi, runner tidak menambahkan pesan a
             .Content.Select(block => block.TryPickToolUse(out var toolUse) ? toolUse : null)
             .FirstOrDefault(toolUse => toolUse is not null);
 
-        if (toolUseBlock is null)
+        if (message.StopReason != "tool_use" || toolUseBlock is null)
         {
-            // Tidak ada pemanggilan alat: biarkan state tidak tersentuh agar loop keluar secara normal.
+            // Tidak ada panggilan alat untuk dijalankan: biarkan state tak berubah agar loop keluar normal.
             continue;
         }
 
-        // Jalankan alat sendiri dan bangun blok hasilnya.
+        // Jalankan alat sendiri dan buat blok hasilnya.
         var toolResult = new BetaToolResultBlockParam(toolUseBlock.ID)
         {
             Content = await getWeatherTool.ExecuteAsync(toolUseBlock, default),
         };
 
-        // PushMessages() menandai state sebagai dimodifikasi; runner melewati auto-append-nya.
-        // Berikan sendiri giliran asisten dan hasil alat, lalu tambahkan tindak lanjut.
+        // PushMessages() menandai state sebagai diubah; runner melewati penambahan otomatisnya.
+        // Sediakan giliran asisten dan hasil alat sendiri, lalu tambahkan tindak lanjut.
         runner.PushMessages(
             new BetaAssistantMessageParam
             {
@@ -1147,6 +1150,20 @@ Ketika Anda mengambil alih untuk suatu iterasi, runner tidak menambahkan pesan a
   </Tab>
 </Tabs>
 
+### Mengubah permintaan di tengah loop
+
+Selama loop, Anda dapat mengubah batas token output. Bergantung pada SDK Anda, Anda juga dapat [menambahkan pesan atau mencoba ulang suatu giliran](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner#taking-over-message-history) dan [mengedit hasil alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner#modifying-tool-results) sebelum hasil tersebut pertama kali dikirim. Untuk mempersingkat riwayat, [padatkan percakapan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner#automatic-context-management).
+
+Pada model yang mendukung [pesan sistem dan perubahan alat di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages), Anda juga dapat melakukan hal berikut:
+
+* **Mengubah instruksi:** [Ambil alih riwayat pesan](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner#taking-over-message-history) dan [tambahkan pesan sistem](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions#new-instructions) setelah hasil alat dari giliran tersebut.
+* **Menambahkan atau menghapus alat:** Panggil helper `add_tools()` (typescript, php: `addTools()`; java: `addTool()`; csharp, go: `AddTools()`) atau `remove_tools()` (typescript, php: `removeTools()`; java: `removeTool()`; csharp, go: `RemoveTools()`) milik runner. Keduanya memerlukan runner yang dibuat dengan beta `inline-tools-2026-09-15`, pada [platform yang menerimanya](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#mid-conversation-tool-changes).
+
+Hindari mengedit apa yang sudah dikirim oleh runner. Pengeditan dapat gagal karena dua alasan:
+
+* **Thread pesan:** Runner menggunakan [thread pesan](https://platform.claude.com/docs/id/build-with-claude/message-threads) secara default jika thread tersedia. Pada sebuah thread, Anda tidak dapat mengedit prompt sistem, alat, atau [parameter tetap](https://platform.claude.com/docs/id/build-with-claude/message-threads#what-to-send). Untuk menghilangkan batasan ini, [buat runner tanpa thread](https://platform.claude.com/docs/id/build-with-claude/message-threads#sdk-helper-more).
+* **Preserved thinking:** Pada [model dengan “preserved thinking” (pemikiran yang dipertahankan)](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), mengedit prompt sistem, alat, atau pesan sebelumnya akan membatalkan validitas blok thinking setelahnya. Permintaan berikutnya dapat menerima error 400, bahkan jika Anda tidak meminta thinking.
+
 ### Memadatkan percakapan panjang
 
 Tool runner mendukung dua jenis “compaction” (pemadatan). [Pilih cara melakukan compaction](https://platform.claude.com/docs/id/build-with-claude/compaction#choose-how-to-compact) membandingkan keduanya.
@@ -1189,7 +1206,9 @@ Secara default, tool runner meneruskan error alat kembali ke Claude, yang kemudi
     )
 
     for message in runner:
-        tool_response = runner.generate_tool_call_response()
+        tool_response = None
+        if message.stop_reason == "tool_use":
+            tool_response = runner.generate_tool_call_response()
 
         if tool_response is not None:
             # tool_response adalah dict: {"role": "user", "content": [...]}
@@ -1223,10 +1242,11 @@ Secara default, tool runner meneruskan error alat kembali ke Claude, yang kemudi
     });
 
     for await (const message of runner) {
-      const toolResultMessage = await runner.generateToolResponse();
+      const toolResultMessage =
+        message.stop_reason === "tool_use" ? await runner.generateToolResponse() : null;
 
       if (toolResultMessage && typeof toolResultMessage.content !== "string") {
-        // Periksa apakah ada hasil alat yang mengandung error
+        // Periksa apakah ada hasil alat yang berisi error
         for (const block of toolResultMessage.content) {
           if (block.type === "tool_result" && block.is_error) {
             // Opsi 1: Lempar error untuk menghentikan loop
@@ -1382,11 +1402,13 @@ Anda dapat memodifikasi hasil alat sebelum dikirim kembali ke Claude. Ini bergun
     )
 
     for message in runner:
-        tool_response = runner.generate_tool_call_response()
+        tool_response = None
+        if message.stop_reason == "tool_use":
+            tool_response = runner.generate_tool_call_response()
 
         if tool_response is not None:
             # tool_response adalah dict: {"role": "user", "content": [...]}
-            # Ubah hasil alat untuk menambahkan kontrol cache
+            # Ubah hasil alat untuk menambahkan cache control
             for block in tool_response["content"]:
                 if block["type"] == "tool_result":
                     # Tambahkan cache_control untuk meng-cache hasil alat ini
@@ -1417,7 +1439,8 @@ Anda dapat memodifikasi hasil alat sebelum dikirim kembali ke Claude. Ini bergun
     });
 
     for await (const message of runner) {
-      const toolResultMessage = await runner.generateToolResponse();
+      const toolResultMessage =
+        message.stop_reason === "tool_use" ? await runner.generateToolResponse() : null;
 
       if (toolResultMessage && typeof toolResultMessage.content !== "string") {
         // Ubah hasil alat untuk menambahkan kontrol cache
@@ -1428,7 +1451,7 @@ Anda dapat memodifikasi hasil alat sebelum dikirim kembali ke Claude. Ini bergun
           }
         }
         // Tidak perlu memanggil pushMessages: runner otomatis menambahkan pesan
-        // asisten dan respons alat yang di-cache (yang kini telah diubah).
+        // asisten dan respons alat yang di-cache (yang kini telah dimodifikasi).
       }
 
       console.log(message.content);

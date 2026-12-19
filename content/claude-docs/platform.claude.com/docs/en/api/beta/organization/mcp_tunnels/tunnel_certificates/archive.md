@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/mcp_tunnels/tunnel_certificates/archive
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: af8c882b44d26bdbe462d2922e6e4368051e8656fee0e4489bdcc164ca0d79a0
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 352cba7c116a1c034860273a5308e883f3d831448d589a670dfb62283dcf58a5
 ---
 
 ---
@@ -151,6 +151,8 @@ certificate is added.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/external_storage/update
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 0530480614b65138f0f4da58ab14605e07bceb8c493bfa4d053eb1286342eb0d
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: ddf2ad8c270897c71cf4ff6283b7cc088e984643ca4630804c9f2e2d819f3ee9
 ---
 
 ---
@@ -139,6 +139,8 @@ Rename External Storage or clear its name, in any status.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

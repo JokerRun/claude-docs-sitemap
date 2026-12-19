@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 157fb759c3a946a2497b51db76ca164bf4d4948d18c848a49163eb93bf12f665
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 5544a6208fab53098bc41604d8c6db3765f0196a7c1853fde878708cac73c3ce
 ---
 
 ---
@@ -880,6 +880,9 @@ When you take over for an iteration, the runner does not append the assistant me
     )
 
     for message in runner:
+        if message.stop_reason != "tool_use":
+            continue
+
         tool_response = runner.generate_tool_call_response()
         if tool_response is not None:
             # append_messages() flags state as modified, so the runner skips its
@@ -942,7 +945,7 @@ When you take over for an iteration, the runner does not append the assistant me
   </Tab>
 
   <Tab title="C#">
-    Calling `SetParams()` or `PushMessages()` flags state as modified, which causes the runner to skip its auto-append for that turn. The C# runner still runs the matched tools for that turn and discards their auto-built results, so a tool you also run yourself inside the loop body runs twice unless you account for it. When you take over, push the assistant message and a tool result yourself. Otherwise the conversation won’t make forward progress. The C# runner always exits when a response has no tool calls, so condition any state mutation on the presence of a `tool_use` block.
+    Calling `SetParams()` or `PushMessages()` flags state as modified, which causes the runner to skip its auto-append for that turn. The runner doesn’t run that turn’s tool calls. When you take over, push the assistant message and a tool result yourself. Otherwise, the conversation won’t make forward progress. The C# runner exits after any stop reason other than `tool_use`, `pause_turn`, or `compaction`, even if you changed its state. Change state only when the stop reason is `tool_use`.
 
     ```csharp
     var runner = client.Beta.Messages.ToolRunner(
@@ -962,9 +965,9 @@ When you take over for an iteration, the runner does not append the assistant me
             .Content.Select(block => block.TryPickToolUse(out var toolUse) ? toolUse : null)
             .FirstOrDefault(toolUse => toolUse is not null);
 
-        if (toolUseBlock is null)
+        if (message.StopReason != "tool_use" || toolUseBlock is null)
         {
-            // No tool call: leave state untouched so the loop exits normally.
+            // No tool call to run: leave state untouched so the loop exits normally.
             continue;
         }
 
@@ -1147,6 +1150,20 @@ When you take over for an iteration, the runner does not append the assistant me
   </Tab>
 </Tabs>
 
+### Changing the request mid-loop
+
+During the loop, you can change the output token limit. Depending on your SDK, you can also [append messages or retry a turn](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner#taking-over-message-history) and [edit a tool result](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner#modifying-tool-results) before it’s first sent. To shorten the history, [compact the conversation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner#automatic-context-management).
+
+On models that support [mid-conversation system messages and tool changes](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages), you can also do the following:
+
+* **Change instructions:** [Take over the message history](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner#taking-over-message-history) and [append a system message](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions#new-instructions) after the turn’s tool results.
+* **Add or remove tools:** Call the runner’s `add_tools()` (typescript, php: `addTools()`; java: `addTool()`; csharp, go: `AddTools()`) or `remove_tools()` (typescript, php: `removeTools()`; java: `removeTool()`; csharp, go: `RemoveTools()`) helper. Both need a runner created with the `inline-tools-2026-09-15` beta, on a [platform that accepts it](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#mid-conversation-tool-changes).
+
+Avoid editing what the runner already sent. An edit can fail for two reasons:
+
+* **Message threads:** The runner uses a [message thread](https://platform.claude.com/docs/en/build-with-claude/message-threads) by default where threads are available. On a thread, you can’t edit the system prompt, the tools, or the [fixed parameters](https://platform.claude.com/docs/en/build-with-claude/message-threads#what-to-send). To lift this limit, [create the runner without a thread](https://platform.claude.com/docs/en/build-with-claude/message-threads#sdk-helper-more).
+* **Preserved thinking:** On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), editing the system prompt, the tools, or an earlier message invalidates the thinking blocks after it. The next request can get a 400 error, even if you didn’t ask for thinking.
+
 ### Compacting long conversations
 
 The tool runner supports two kinds of compaction. [Choose how to compact](https://platform.claude.com/docs/en/build-with-claude/compaction#choose-how-to-compact) compares them.
@@ -1189,7 +1206,9 @@ By default, the tool runner passes tool errors back to Claude, which can then re
     )
 
     for message in runner:
-        tool_response = runner.generate_tool_call_response()
+        tool_response = None
+        if message.stop_reason == "tool_use":
+            tool_response = runner.generate_tool_call_response()
 
         if tool_response is not None:
             # tool_response is a dict: {"role": "user", "content": [...]}
@@ -1223,7 +1242,8 @@ By default, the tool runner passes tool errors back to Claude, which can then re
     });
 
     for await (const message of runner) {
-      const toolResultMessage = await runner.generateToolResponse();
+      const toolResultMessage =
+        message.stop_reason === "tool_use" ? await runner.generateToolResponse() : null;
 
       if (toolResultMessage && typeof toolResultMessage.content !== "string") {
         // Check if any tool result has an error
@@ -1382,7 +1402,9 @@ You can modify tool results before they’re sent back to Claude. This is useful
     )
 
     for message in runner:
-        tool_response = runner.generate_tool_call_response()
+        tool_response = None
+        if message.stop_reason == "tool_use":
+            tool_response = runner.generate_tool_call_response()
 
         if tool_response is not None:
             # tool_response is a dict: {"role": "user", "content": [...]}
@@ -1417,7 +1439,8 @@ You can modify tool results before they’re sent back to Claude. This is useful
     });
 
     for await (const message of runner) {
-      const toolResultMessage = await runner.generateToolResponse();
+      const toolResultMessage =
+        message.stop_reason === "tool_use" ? await runner.generateToolResponse() : null;
 
       if (toolResultMessage && typeof toolResultMessage.content !== "string") {
         // Modify the tool result to add cache control

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 2decb8442d41749c89a5cf9d0564c1381034445285e87962e857b09f1921822b
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 07f5c61b94040272b1fe207aeb87236c3511d146baea5e2f8a620c6e81d9b1bc
 ---
 
 ---
@@ -50,9 +50,11 @@ Access Transparency memberi Anda catatan setiap kali seseorang di Anthropic meli
 
 Dengan Enterprise Frontier Safeguards atau Enterprise Data Controls, Access Transparency menjadi aktif secara otomatis di platform berikut, dan Anda tidak dapat menonaktifkannya:
 
-* **Claude Platform atau Claude Models on Google Cloud (Anthropic managed):** Access Transparency menjadi aktif untuk seluruh organisasi Anda saat pertama kali Anda mulai menghubungkan bucket, memasang kunci yang dikelola pelanggan, atau menonaktifkan Anthropic Human Review.
-* **Claude Platform on AWS:** Access Transparency menjadi aktif per workspace, saat Anda mengaktifkan EFS untuk workspace tersebut atau memasang kunci yang dikelola pelanggan padanya. Workspace Anda yang lain tidak mendapatkan catatan kecuali Access Transparency aktif untuk seluruh organisasi Anda.
+* **Claude Platform atau Claude Models on Google Cloud (Anthropic managed):** Access Transparency menjadi aktif per workspace, saat Anda mengaktifkan EFS, melampirkan kunci yang dikelola pelanggan, atau menonaktifkan Anthropic Human Review untuk workspace tersebut.
+* **Claude Platform on AWS:** Access Transparency menjadi aktif per workspace, saat Anda mengaktifkan EFS untuk workspace tersebut atau melampirkan kunci yang dikelola pelanggan padanya.
 * **Salah satu dari platform ini, jika Anda menawarkan EFS kepada pelanggan Anda:** [Aturan Access Transparency yang berbeda](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on) hanya berlaku di organisasi yang membawa lalu lintas pelanggan Anda, dan hanya setelah Anthropic menyiapkan organisasi tersebut.
+
+Workspace Anda yang lain tidak mendapatkan catatan kecuali Access Transparency aktif untuk seluruh organisasi Anda.
 
 Setelah aktif, Access Transparency mulai mencatat dalam waktu 2 jam.
 

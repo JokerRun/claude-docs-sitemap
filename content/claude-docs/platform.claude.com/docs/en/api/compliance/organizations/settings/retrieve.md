@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/organizations/settings/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 1a4c9269c67add2ca9d1032530d24206cc87541300d816c025ea44ccb5536029
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 5c77e6dad7733bae7dff2ee5e20376bcb8aaad7f4c3b86fbd9bc7a7476426441
 ---
 
 ---
@@ -113,11 +113,14 @@ on for this organization, and is omitted on plans without the Compliance API.
 
     A setting whose enforced value is a single true/false flag.
 
+    `claude_science_enabled` is the setting for the standalone Claude Science
+    desktop app. It can be false while members use Claude Science in Claude.
+
     - `type: optional "boolean"`
 
       default: boolean
 
-    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 116 more`
+    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 117 more`
 
       - `"access_transparency_enabled"`
 
@@ -156,6 +159,8 @@ on for this organization, and is omitted on plans without the Compliance API.
       - `"artifact_type_slides_enabled"`
 
       - `"ask_your_org_enabled"`
+
+      - `"browser_captcha_attempts_enabled"`
 
       - `"browser_sign_in_code_lookup_enabled"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: bff50cf640986c6f6a7714ad9cf30dc335a94ebe8ee6d1425bf4d16b08daf990
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 394f7f612f1a4d70b99be46493695960c588ee09074bb29e6b37d5c7209c16ee
 ---
 
 ---
@@ -139,6 +139,8 @@ Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and G
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

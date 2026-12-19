@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-content-data
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 787505b28340fbaca1ad2b580d3d6e833bc68ccc9a452d6e3c9c7c2c2b4aa3ed
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 28b19215f0352acc0fb2575d81c09032dfd3f68f491fb3e55eaf3f8ad5c114da
 ---
 
 ---
@@ -190,7 +190,7 @@ Sebagai gantinya, artifact yang dibuat Claude dalam chat dapat berupa artifact k
 
 ### Tag pada chat
 
-Pengguna dapat menetapkan tag, seperti kode biaya, pada chat yang tidak berada dalam proyek. Tag tersedia dalam tahap beta untuk organisasi Claude Enterprise yang memenuhi syarat. Untuk mengetahui apakah organisasi Anda memenuhi syarat, lihat [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) di Pusat Bantuan Claude.
+Pengguna dapat menetapkan tag, seperti kode biaya, pada chat yang tidak berada dalam proyek. Tag tersedia untuk organisasi Claude Enterprise yang memenuhi syarat. Untuk mengetahui apakah organisasi Anda memenuhi syarat, lihat [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) di Pusat Bantuan Claude.
 
 [Mencantumkan chat](https://platform.claude.com/docs/id/api/compliance/apps/chats/list) dan [Mendapatkan pesan chat](https://platform.claude.com/docs/id/api/compliance/apps/chats/messages/list) mengembalikan tag sebuah chat dalam objek `tags`. Objek tersebut memetakan kunci setiap tag ke nilai tag saat ini, seperti `{"cost_code": "CC-4410"}`.
 

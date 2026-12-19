@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: a60407c1f2b4b0c5ddada59cdfb236533c62046ac658144a950f3e7d957068e7
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a769461122a41930cde0fa87e34f68f166df132407a29736edd51e27dbb15146
 ---
 
 ---
@@ -15,7 +15,7 @@ Untuk Claude Platform, lihat [Cakupan CMEK di Claude Platform](https://platform.
 
 ## Dienkripsi dengan kunci Anda
 
-* Konten chat, termasuk skill dan plugin.
+* Konten chat, termasuk skill dan plugin. Skill yang disediakan oleh konektor Anda memiliki dua pengecualian: daftar skill yang di-cache dan persetujuan skill yang disimpan. Lihat [Dienkripsi dengan kunci Anthropic](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-anthropics-key).
 
 * Lampiran chat dan lampiran proyek.
 
@@ -84,6 +84,8 @@ Data ini tidak dienkripsi dengan kunci Anda. Fitur yang menyimpannya tetap terse
 | Aplikasi Claude Design mandiri (dipensiunkan) | Data dari aplikasi Claude Design mandiri di claude.ai/design mungkin tidak dienkripsi dengan kunci Anda. Untuk mengetahui apa yang terjadi pada data tersebut, lihat [Pindah dari Claude Design mandiri ke Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude). Konten Claude Design dalam percakapan dan tab **Artefak** dienkripsi dengan kunci Anda, sebagaimana tercantum di [Dienkripsi dengan kunci Anda](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise#encrypted-with-your-key). |
 | Preferensi pribadi dan Instruksi global Cowork | **Instruksi global** Cowork dan bagian **Instruksi untuk Claude** di [Preferensi pribadi](https://claude.ai/new#settings/account). Keduanya diatur di tingkat akun dan dibagikan ke semua organisasi milik seorang pengguna. |
 | Data akun untuk pengguna di organisasi Anda | Mencakup nama, alamat email, foto profil, dan nama perangkat. |
+| Daftar skill dari konektor yang di-cache | Jika pemilik [mengaktifkan skill dari konektor](https://code.claude.com/docs/id/mcp#turn-on-skills-for-an-organization), Anthropic meng-cache daftar skill setiap konektor. Daftar tersebut memuat frontmatter setiap skill, seperti nama dan deskripsinya, serta path, ukuran, dan hash file-filenya. |
+| Persetujuan tersimpan untuk skill dari konektor | Jika skill dari konektor diaktifkan, pengguna dapat memilih **Selalu izinkan** agar Claude dapat memuat salah satunya. Anthropic menyimpan pilihan tersebut untuk pengguna, beserta ID konektor serta nama dan versi skill tersebut. |
 | Catatan yang dipreservasi | Anthropic dapat mempreservasi catatan tertentu [dalam tiga kasus sempit](https://platform.claude.com/docs/id/manage-claude/cmek-data-retention#limited-preservation-outside-your-key). |
 | Kata kunci pencarian di URL permintaan | [Beberapa pencarian](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-enterprise#search-and-your-key) mengirimkan kata kunci yang diketik di URL permintaan, sehingga kata kunci tersebut mungkin tercatat di log di luar kunci Anda. |
 | Telemetri Claude Code | Saat Claude Code terhubung melalui gateway atau proxy LLM (`ANTHROPIC_BASE_URL` kustom), CMEK tidak berlaku untuk telemetri operasional Claude Code. Untuk menonaktifkan telemetri ini, atur variabel lingkungan `DISABLE_TELEMETRY` ke `1`, sebagaimana dijelaskan di bagian [Layanan telemetri](https://code.claude.com/docs/id/data-usage#telemetry-services) dalam dokumentasi Claude Code. |

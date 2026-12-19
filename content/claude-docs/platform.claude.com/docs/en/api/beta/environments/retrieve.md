@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/environments/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: d09fef29e922e98ede98ab6ef60b00cc07a77cc20f955e8a6418ec3126a11a46
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: fe9be0b829193ebb9bf2bf01d71669418c2c8ddbfc920845560b17248fe4b46b
 ---
 
 ---
@@ -137,6 +137,8 @@ Retrieve a specific environment by ID.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

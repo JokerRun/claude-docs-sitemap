@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 15a72db9c03d9570318aecd8706493604c801f1f4843e51851502999e078d887
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a97d8b18db5b327604fc2904db20ba2b8d32c5c686d0715b6abf24b41e678c01
 ---
 
 ---
@@ -29,9 +29,9 @@ featureMetadata:
     Microsoft Foundry: stable
 ---
 
-Untuk memperbarui alat, instruksi, atau konteks lain, biarkan semua yang sudah Anda kirim seperti semula, dan tambahkan pembaruan di bagian akhir, tempat pembaruan itu tetap berada. Pada model dengan “preserved thinking” (pemikiran yang dipertahankan), mengubah apa yang sudah Anda kirim dapat membuat pemikiran setelahnya tidak valid, dan [permintaan dapat gagal](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes).
+Untuk memperbarui alat, instruksi, atau konteks lain, biarkan semua yang sudah Anda kirim seperti semula. Tambahkan pembaruan di akhir percakapan, dan biarkan pembaruan itu tetap di sana pada permintaan berikutnya.
 
-Model dengan “preserved thinking” (Pemikiran yang dipertahankan) adalah Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, dan Claude Haiku 5.5.
+Pada [model dengan “preserved thinking” (pemikiran yang dipertahankan)](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), mengubah prompt sistem, alat, atau pesan sebelumnya dapat membuat pemikiran setelahnya tidak valid. Permintaan tersebut kemudian gagal dalam [pemeriksaan prefiks](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) dan dapat menerima error 400.
 
 ## Kirim kembali giliran asisten persis apa adanya
 
@@ -41,13 +41,25 @@ Kirim kembali seluruh array `content` dari setiap respons, secara berurutan, ter
 
 ## Ubah instruksi
 
-Jaga `system` tetap sama di setiap permintaan. Letakkan instruksi Anda sendiri dalam pesan `role: "system"` di bagian akhir, dan kirim pesan itu hanya ketika ada yang berubah. Claude memperlakukannya sebagai instruksi dari Anda, sang operator. Biarkan pesan itu selama sisa percakapan, karena menghapus atau mengubah kata-katanya nanti membuat pemikiran setelahnya tidak valid. [Kata-kata pengguna Anda](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions#user-words) memiliki aturannya sendiri.
+Jaga prompt sistem tingkat atas tetap sama di setiap permintaan. Pada [model yang menerima pesan sistem](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#feature-availability), letakkan instruksi baru dalam pesan `role: "system"`. Claude memperlakukannya sebagai instruksi dari Anda, sang operator:
 
-Pengingat yang harus menyertai setiap giliran itu berbeda: [kirim pengingat yang membersihkan dirinya sendiri](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions#per-turn-reminders).
+```json
+{
+  "role": "system",
+  "content": "Plan mode is off. You can edit files."
+}
+```
 
-Pesan sistem ditempatkan setelah pesan pengguna terbaru, bahkan pesan yang berisi [hasil alat](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions#new-instructions-details). Pesan sistem dengan blok teks atau blok alat mendapatkan error 400 tepat setelah giliran Claude atau tepat sebelum pesan pengguna. Jadi, ketika giliran Claude adalah yang terakhir, tunggu hingga pesan pengguna berikutnya sudah ada.
+Tambahkan pesan itu setelah pesan pengguna terbaru, bahkan [pesan yang berisi hasil alat](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions#new-instructions-details). Ketika giliran Claude adalah yang terakhir, tunggu hingga pesan pengguna berikutnya sudah ada. Permintaan yang melanggar [aturan penempatan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#limitations) mendapatkan error 400.
 
-Pesan sistem tidak menjamin bahwa Claude mengikuti sebuah instruksi, jadi terapkan batasan seperti mode hanya-baca dalam kode yang menjalankan alat Anda. Beberapa model [tidak menerima pesan sistem](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages).
+Kirim pesan sistem hanya ketika ada yang berubah, dan biarkan pesan itu di tempatnya selama sisa percakapan. Menghapus atau mengubah kata-katanya membuat pemikiran setelahnya tidak valid.
+
+Pesan sistem tidak menjamin bahwa Claude mengikuti sebuah instruksi, jadi terapkan batasan seperti mode hanya-baca dalam kode yang menjalankan alat Anda.
+
+Kasus-kasus berikut memiliki panduannya sendiri:
+
+* **Pengingat untuk satu giliran:** [Kirim pesan sistem yang membersihkan dirinya sendiri](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions#per-turn-reminders).
+* **Kata-kata yang diketik pengguna Anda selama loop alat:** [Tambahkan ke pesan pengguna](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/change-tools-or-instructions#user-words).
 
 ## Teks yang dapat diedit orang lain
 
@@ -219,12 +231,12 @@ Tanpa header tersebut, kirim pesan sistem biasa dan biarkan tetap di tempatnya. 
 
 ### Blok dan beta header mana yang dibutuhkan perubahan alat
 
-Untuk platform yang menerima setiap header, lihat [Pesan sistem dan perubahan alat di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages).
+Untuk platform yang menerima setiap header, lihat [Perubahan alat di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#mid-conversation-tool-changes).
 
 * **Jika Anda mengetahui semua alat sejak awal:** Deklarasikan semuanya pada permintaan pertama, dengan `defer_loading: true` pada alat yang Anda tawarkan nanti. Lalu sebutkan nama alat tersebut dalam blok `tool_addition` atau `tool_removal` dari pesan sistem. Beta header: `inline-tools-2026-09-15` atau `mid-conversation-tool-changes-2026-07-01`.
 * **Jika Anda baru mengetahui sebuah alat nanti, atau memiliki alat yang skemanya berubah:** Definisikan alat tersebut dalam blok `tool_addition` dari pesan sistem. Beta header: `inline-tools-2026-09-15`.
 * **Jika Anda baru mengetahui sebuah alat nanti, pada platform tanpa header `inline-tools-2026-09-15`:** Tambahkan alat tersebut ke akhir `tools` dengan `defer_loading: true`, yang tidak terhitung sebagai perubahan, lalu tawarkan berdasarkan namanya. Beta header: `mid-conversation-tool-changes-2026-07-01`.
-* **Jika Anda menghubungkan server MCP melalui konektor MCP belakangan:** Definisikan `mcp_toolset`-nya dalam blok `tool_addition`. Beta header: `inline-tools-2026-09-15`, ditambah `mcp-client-2026-09-15`. Untuk dukungan platform dan permintaan lengkap, lihat [Menambahkan server MCP di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#add-an-mcp-server-mid-conversation-beta).
+* **Jika Anda menghubungkan server MCP melalui konektor MCP belakangan:** Definisikan `mcp_toolset`-nya dalam blok `tool_addition`. Beta header: `inline-tools-2026-09-15`, ditambah `mcp-client-2026-09-15` atau `mcp-client-2026-11-21`. Untuk dukungan platform dan permintaan lengkap, lihat [Tambahkan server MCP di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages#add-an-mcp-server-mid-conversation-beta).
 
 Jika daftar alat server MCP dapat berubah, lihat [Sematkan daftar alat server MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#pin-mcp-tool-list).
 
@@ -261,7 +273,7 @@ Pesan sistem ini menawarkan alat yang telah dideklarasikan berdasarkan namanya d
 
 Alat dengan `defer_loading: true` tetap berada di luar konteks Claude dan pemeriksaan prefiks hingga sebuah pesan atau hasil pencarian alat merujuk ke alat itu. Hingga saat itu, menambahkan, memperbarui, atau menghapusnya tidak terhitung sebagai perubahan. Setelahnya, hal itu terhitung sebagai perubahan. Mengaktifkan atau menonaktifkan `defer_loading` juga terhitung sebagai mengubah `tools`.
 
-Deklarasikan setidaknya satu alat yang tidak ditangguhkan, atau permintaan dapat mendapatkan error 400 yang menyebutkan `defer_loading`.
+Deklarasikan setidaknya satu alat yang tidak ditangguhkan, atau permintaan dapat menerima error 400 yang menyebutkan `defer_loading`.
 
 ### Persingkat atau bersihkan hasil dan gambar lama
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/approvals-github-rules
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: f13b6752fd12b17252a3afbdc4de2e976d062ee29ca526018c477ba69edf420d
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: e7569b4fc0ad82887e2739791a1aa45e3801cf23961152da0e514cc55bbddc24
 ---
 
 ---
@@ -108,6 +108,7 @@ A policy is a file in your repository, so your GitHub permissions decide who can
 | Anyone who can create a `claude-config` repository in your GitHub organization, or push to the default branch of your [config repository](https://code.claude.com/docs/en/approvals-policy.md#organization-policy) | Set the organization's rules, or bypass your repository's rules with `nested: bypass` |
 | An Owner role in the Claude organization | Pick another config repository, or turn off the organization policy |
 | A GitHub repository admin | Stop requiring the **Claude Approvals** check in the repository's own branch rules |
+| A [Claude Ship admin](https://code.claude.com/docs/en/claude-ship.md#delegate-claude-ship-administration) | Turn off the organization policy, or [turn off Approvals](https://code.claude.com/docs/en/approvals-setup.md#turn-off-approvals) |
 | Anyone who can bypass every rule that requires the check | Merge past the check |
 | An [Owner role](https://code.claude.com/docs/en/server-managed-settings.md#access-control) in the Claude organization | [Turn off Approvals](https://code.claude.com/docs/en/approvals-setup.md#turn-off-approvals) for a GitHub organization, a repository whose **Edit** dialog shows **Claude Approvals**, or the whole Claude organization |
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/limited-sandbox-api-calls/troubleshooting
-fetched_at: 2026-12-12T02:15:17.858909Z
-sha256: 1361be772d638a609b8ed5ca666a0122b38162a98bd4161926ac1129506ceeb1
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 5bd73f23117dfb4df1be6ef11deabe8bdbff607a788df01acd69645cdff20a1f
 ---
 
 ---
@@ -52,6 +52,7 @@ Periksa host mana yang diizinkan oleh environment, seperti yang dijelaskan di [J
 | 400 | Diawali dengan `Requests sent from a sandbox with restricted network access are not allowed to use this endpoint.` | Panggilan lain yang tercantum dengan 400 |
 | 403 | Diawali dengan `The organization that sent this request is not allowed from this sandbox.` | Permintaan vault atau kredensial vault yang gagal karena organisasi lain memiliki kunci tersebut |
 | 403 | Diawali dengan `Requests sent from a sandbox with restricted network access are not allowed to set` | Permintaan kredensial vault yang gagal karena apa yang diatur di `auth` (csharp, go: `Auth`) |
+| 403 | Diawali dengan `Requests sent from a sandbox with restricted network access are not allowed to use this endpoint.` | Permintaan yang membuat atau memperbarui vault atau kredensial vault |
 | 403 | Diawali dengan `This credential's organization is not allowed from this sandbox or network.` | Permintaan memory store, memori, atau versi memori yang gagal karena organisasi lain memiliki kunci tersebut |
 | 403 | Diawali dengan `Requests sent from a sandbox with restricted network access are not allowed to create, change or delete memory stores or memories.` | Permintaan memory store, memori, atau versi memori lain yang melakukan perubahan |
 | 403 | `Access restricted by network policy. Contact IT Administrator.` | Panggilan lain yang tercantum dengan 403 |

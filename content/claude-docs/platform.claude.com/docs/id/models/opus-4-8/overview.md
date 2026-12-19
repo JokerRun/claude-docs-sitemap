@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/opus-4-8/overview
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: fc56f29710e28ba1a9f34d4df3120e941e7ea12e3b01379561e5097cdda2386a
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 8f3dcd225c27c3a2e761925d1193825157ae087dcd8d189ba9a7ea0d8291ecc2
 ---
 
 ---
@@ -97,7 +97,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $5 / MTok
   </Card>
 
   <Card title="Menulis prompt untuk Claude Opus 4.8" icon="lightbulb" href="https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-4-8">
-    Panduan prompting khusus model.
+    Perbedaan perilaku dan pola prompting yang khusus untuk Claude Opus 4.8.
   </Card>
 </CardGroup>
 

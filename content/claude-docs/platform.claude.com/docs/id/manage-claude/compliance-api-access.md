@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/compliance-api-access
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 5fe1964eaf6ef1da8f42fb8110b0543dab27375a281d037c8ef7127b68344fae
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: dc9cb80b7ea06cfb7181615403d8ac16efd7be5d292b845c45650bf7c8b2ffe1
 ---
 
 ---
@@ -97,7 +97,7 @@ Menerima ketentuan Enterprise Frontier Safeguards (EFS) dan Enterprise Data Cont
     | `delete:compliance_user_data` | Menghapus chat, file, proyek, dan artefak kode pengguna. |
     | `read:compliance_org_data` | Membaca metadata organisasi (nama, jenis, peran, dan grup) serta pengaturan efektif yang berlaku untuk organisasi di bawah organisasi induk. Juga membaca [Security posture](https://platform.claude.com/docs/id/manage-claude/compliance-security-posture/results-reference) milik organisasi: hasil saat ini dari sebagian besar kontrol keamanannya, beserta atestasi yang ditampilkan dalam respons. Daftar pengguna dan keanggotaan grup memerlukan `read:compliance_user_data`. |
 
-    Melalui Admin API, `read:compliance_org_data` juga membaca plugin dan marketplace plugin organisasi Anda, termasuk plugin pribadi anggota beserta file-filenya. Scope ini juga membaca konektor organisasi Anda dan permintaan konektor dari anggota (dalam beta). Pembacaan ini mengidentifikasi anggota: pembacaan tersebut memuat ID pengguna, dan sebagian memuat nama dan alamat email. Lihat [Membaca plugin dan marketplace plugin](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#read-plugins-and-plugin-marketplaces) dan [Membaca konektor dan permintaan konektor](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#read-connectors-and-connector-requests).
+    Melalui Admin API, `read:compliance_org_data` juga membaca plugin dan marketplace plugin organisasi Anda, termasuk plugin pribadi anggota beserta file-filenya (lihat [Akses ke file plugin anggota](https://platform.claude.com/docs/id/manage-claude/plugins-api#access-to-members-plugin-files)). Scope ini juga membaca konektor organisasi Anda dan permintaan konektor dari anggota (dalam beta). Pembacaan ini mengidentifikasi anggota: pembacaan tersebut memuat ID pengguna, dan sebagian memuat nama dan alamat email. Lihat [Membaca plugin dan marketplace plugin](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#read-plugins-and-plugin-marketplaces) dan [Membaca konektor dan permintaan konektor](https://platform.claude.com/docs/id/manage-claude/compliance-org-data#read-connectors-and-connector-requests).
 
     Pilih kumpulan scope terkecil yang dibutuhkan integrasi Anda:
 
@@ -215,6 +215,7 @@ Untuk menonaktifkan Compliance API, gunakan toggle **Compliance API** yang sama 
 | Peristiwa [Activity Feed](https://platform.claude.com/docs/id/manage-claude/compliance-activity-feed) | Aktivitas baru tidak dicatat. Peristiwa sebelumnya tidak dihapus. | Pencatatan dilanjutkan sejak saat itu. |
 | Peristiwa [Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency), jika organisasi Anda terdaftar | Peristiwa dicatat, tetapi Anda tidak dapat membacanya. | Activity Feed mengembalikannya. |
 | Transkrip [sesi lokal](https://platform.claude.com/docs/id/manage-claude/compliance-sessions#retrieve-local-sessions), untuk organisasi Claude Enterprise | Konten transkrip tidak ditangkap. | Penangkapan dilanjutkan sejak saat itu. |
+| Plugin, konektor, dan permintaan konektor | Kunci tidak dapat menggunakan `read:compliance_org_data` untuk membacanya melalui Admin API. | Kunci dapat membacanya kembali. |
 
 Organisasi Claude Console dengan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) tidak dapat menonaktifkan Compliance API sendiri, karena Safety Cases dan Access Transparency memerlukannya. Menonaktifkannya untuk organisasi induk membiarkannya tetap aktif untuk [organisasi Claude Console tertaut dengan Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#linked-organizations-with-efs).
 

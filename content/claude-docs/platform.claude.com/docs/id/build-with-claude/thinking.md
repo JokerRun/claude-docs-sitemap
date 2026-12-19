@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/thinking
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: a4afcb57455a1e599dca6b07f5c0a4cbd2afd5b20c3a61c8ff226d0c4f93ab2f
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: ae17999dbd59ed14a2560fa7cd0369f2c526e9e7605a621b2e9807a6affca3be
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -110,35 +110,35 @@ Jika Claude menggunakan alat, pemikiran juga dapat muncul di antara pemanggilan 
 
 ## Mengonfigurasi pemikiran
 
-Pada sebagian besar model, pemikiran aktif secara default atau hanya memerlukan satu parameter. Tabel berikut menunjukkan apa yang dilakukan setiap model dengan setiap nilai `thinking` yang dapat dikirim oleh permintaan. Error 400 berarti API menolak permintaan tersebut, dan [Pemecahan masalah pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting) memuat setiap error beserta perbaikannya.
+Pemikiran memiliki dua mode: pemikiran adaptif dan [pemikiran diperpanjang](https://platform.claude.com/docs/id/build-with-claude/extended-thinking). Pemikiran adaptif memungkinkan Claude menentukan kapan dan seberapa dalam berpikir. Pemikiran diperpanjang, yang juga disebut mode manual, menggunakan anggaran token yang Anda tetapkan.
+
+Pada sebagian besar model, pemikiran aktif secara default atau hanya memerlukan satu parameter. Tabel berikut menunjukkan jenis pemikiran yang digunakan setiap model untuk setiap nilai `thinking` yang dapat dikirim oleh permintaan. Error 400 berarti API menolak permintaan tersebut, dan [Pemecahan masalah thinking](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting) memuat setiap error beserta perbaikannya.
 
 | Model | Tanpa field `thinking` | `"adaptive"` | `"enabled"` dengan `budget_tokens` | `"between_tools"` | `"disabled"` |
 | ----- | ----- | ----- | ----- | ----- | ----- |
-| Claude Opus 5.5 | Pemikiran adaptif | Pemikiran adaptif | Error 400 | Error 400 | Error 400 |
-| Claude Sonnet 5.5 | Pemikiran adaptif | Pemikiran adaptif | Error 400 | Pemikiran di awal nonaktif pada effort `high` atau lebih rendah | Error 400 |
-| Claude Haiku 5.5 | Pemikiran adaptif | Pemikiran adaptif | Error 400 | Error 400 | Pemikiran nonaktif pada effort `high` atau lebih rendah |
-| Claude Fable 5.2 | Pemikiran adaptif | Pemikiran adaptif | Error 400 | Error 400 | Error 400 |
-| Claude Mythos 5.2 | Pemikiran adaptif | Pemikiran adaptif | Error 400 | Error 400 | Error 400 |
-| Claude Fable 5.1 | Pemikiran adaptif | Pemikiran adaptif | Error 400 | Error 400 | Error 400 |
-| Claude Mythos 5.1 | Pemikiran adaptif | Pemikiran adaptif | Error 400 | Error 400 | Error 400 |
-| Claude Fable 5 | Pemikiran adaptif | Pemikiran adaptif | Error 400 | Error 400 | Error 400 |
-| Claude Mythos 5 | Pemikiran adaptif | Pemikiran adaptif | Error 400 | Error 400 | Error 400 |
-| Claude Opus 5 | Pemikiran adaptif | Pemikiran adaptif | Error 400 | Error 400 | Pemikiran nonaktif pada effort `high` atau lebih rendah |
-| Claude Sonnet 5 | Pemikiran adaptif | Pemikiran adaptif | Error 400 | Error 400 | Pemikiran nonaktif |
-| Claude Opus 4.8 | Pemikiran nonaktif | Pemikiran adaptif | Error 400 | Error 400 | Pemikiran nonaktif |
-| Claude Opus 4.7 | Pemikiran nonaktif | Pemikiran adaptif | Error 400 | Error 400 | Pemikiran nonaktif |
-| Claude Mythos Preview | Pemikiran adaptif | Pemikiran adaptif | Pemikiran diperpanjang | Error 400 | Error 400 |
-| Claude Opus 4.6 | Pemikiran nonaktif | Pemikiran adaptif | Pemikiran diperpanjang (usang) | Error 400 | Pemikiran nonaktif |
-| Claude Sonnet 4.6 | Pemikiran nonaktif | Pemikiran adaptif | Pemikiran diperpanjang (usang) | Error 400 | Pemikiran nonaktif |
-| Claude Opus 4.5 | Pemikiran nonaktif | Error 400 | Pemikiran diperpanjang | Error 400 | Pemikiran nonaktif |
-| Claude Sonnet 4.5 | Pemikiran nonaktif | Error 400 | Pemikiran diperpanjang | Error 400 | Pemikiran nonaktif |
-| Claude Haiku 4.5 | Pemikiran nonaktif | Error 400 | Pemikiran diperpanjang | Error 400 | Pemikiran nonaktif |
+| Opus 5.5 | Adaptif | Adaptif | Error 400 | Error 400 | Error 400 |
+| Sonnet 5.5 | Adaptif | Adaptif | Error 400 | Pemikiran di awal nonaktif pada effort `high` atau lebih rendah | Error 400 |
+| Haiku 5.5 | Adaptif | Adaptif | Error 400 | Error 400 | Nonaktif pada effort `high` atau lebih rendah |
+| Fable 5.2 | Adaptif | Adaptif | Error 400 | Error 400 | Error 400 |
+| Mythos 5.2 | Adaptif | Adaptif | Error 400 | Error 400 | Error 400 |
+| Fable 5.1 | Adaptif | Adaptif | Error 400 | Error 400 | Error 400 |
+| Mythos 5.1 | Adaptif | Adaptif | Error 400 | Error 400 | Error 400 |
+| Fable 5 | Adaptif | Adaptif | Error 400 | Error 400 | Error 400 |
+| Mythos 5 | Adaptif | Adaptif | Error 400 | Error 400 | Error 400 |
+| Opus 5 | Adaptif | Adaptif | Error 400 | Error 400 | Nonaktif pada effort `high` atau lebih rendah |
+| Sonnet 5 | Adaptif | Adaptif | Error 400 | Error 400 | Nonaktif |
+| Opus 4.8 | Nonaktif | Adaptif | Error 400 | Error 400 | Nonaktif |
+| Opus 4.7 | Nonaktif | Adaptif | Error 400 | Error 400 | Nonaktif |
+| Mythos Preview | Adaptif | Adaptif | Diperpanjang | Error 400 | Error 400 |
+| Opus 4.6 | Nonaktif | Adaptif | Diperpanjang (usang) | Error 400 | Nonaktif |
+| Sonnet 4.6 | Nonaktif | Adaptif | Diperpanjang (usang) | Error 400 | Nonaktif |
+| Opus 4.5 | Nonaktif | Error 400 | Diperpanjang | Error 400 | Nonaktif |
+| Sonnet 4.5 | Nonaktif | Error 400 | Diperpanjang | Error 400 | Nonaktif |
+| Haiku 4.5 | Nonaktif | Error 400 | Diperpanjang | Error 400 | Nonaktif |
 
 Dalam tabel, “pada effort `high` atau lebih rendah” berarti permintaan berfungsi pada effort `low`, `medium`, dan `high` serta mengembalikan error 400 pada `xhigh` atau `max`.
 
-Pada Claude 5 dan model yang lebih baru serta Claude Mythos Preview, pemikiran sudah aktif dan tidak memerlukan konfigurasi. `display` secara default bernilai `"omitted"` pada model-model ini, sehingga teks pemikiran disembunyikan hingga Anda memilih untuk menampilkannya. Pilih untuk menampilkannya dengan `thinking: {"type": "adaptive", "display": "summarized"}`, seperti yang dilakukan contoh-contoh berikut.
-
-Pada Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, dan Claude Sonnet 4.6, pemikiran nonaktif hingga Anda menetapkan `thinking: {type: "adaptive"}`, yang memungkinkan Claude menentukan kapan dan seberapa dalam berpikir berdasarkan permintaan. Permintaan yang sama, dengan [string model](https://platform.claude.com/docs/id/models/overview) yang ditukar, akan mengaktifkannya di sana. Contoh-contoh berikut menetapkan `display: "summarized"` agar teks pemikiran terlihat, dan menggunakan `max_tokens` yang besar:
+Pada Claude 5 dan model yang lebih baru serta Claude Mythos Preview, pemikiran sudah aktif, tetapi teksnya [disembunyikan secara default](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display). Untuk melihat ringkasan, kirimkan `thinking: {type: "adaptive", display: "summarized"}`:
 
 <CodeGroup>
   ```bash cURL
@@ -156,7 +156,7 @@ Pada Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, dan Claude Sonnet 4.6, p
       "messages": [
         {
           "role": "user",
-          "content": "What is the greatest common divisor of 1071 and 462?"
+          "content": "Plan a no-downtime move of a 2 TB orders table."
         }
       ]
     }'
@@ -167,7 +167,7 @@ Pada Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, dan Claude Sonnet 4.6, p
     --model claude-opus-5-5 \
     --max-tokens 16000 \
     --thinking '{type: adaptive, display: summarized}' \
-    --message '{role: user, content: "What is the greatest common divisor of 1071 and 462?"}'
+    --message '{role: user, content: "Plan a no-downtime move of a 2 TB orders table."}'
   ```
 
   ```python Python
@@ -180,7 +180,7 @@ Pada Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, dan Claude Sonnet 4.6, p
       messages=[
           {
               "role": "user",
-              "content": "What is the greatest common divisor of 1071 and 462?",
+              "content": "Plan a no-downtime move of a 2 TB orders table.",
           }
       ],
   )
@@ -206,7 +206,7 @@ Pada Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, dan Claude Sonnet 4.6, p
     messages: [
       {
         role: "user",
-        content: "What is the greatest common divisor of 1071 and 462?"
+        content: "Plan a no-downtime move of a 2 TB orders table."
       }
     ]
   });
@@ -232,7 +232,7 @@ Pada Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, dan Claude Sonnet 4.6, p
       MaxTokens = 16000,
       Thinking = new ThinkingConfigAdaptive { Display = Display.Summarized },
       Messages = [
-          new UserMessageParam { Content = "What is the greatest common divisor of 1071 and 462?" }
+          new UserMessageParam { Content = "Plan a no-downtime move of a 2 TB orders table." }
       ]
   };
 
@@ -263,7 +263,7 @@ Pada Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, dan Claude Sonnet 4.6, p
   		},
   	},
   	Messages: []anthropic.MessageParam{
-  		anthropic.NewUserMessage(anthropic.NewTextBlock("What is the greatest common divisor of 1071 and 462?")),
+  		anthropic.NewUserMessage(anthropic.NewTextBlock("Plan a no-downtime move of a 2 TB orders table.")),
   	},
   })
   if err != nil {
@@ -292,7 +292,7 @@ Pada Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, dan Claude Sonnet 4.6, p
           .thinking(ThinkingConfigAdaptive.builder()
               .display(ThinkingConfigAdaptive.Display.SUMMARIZED)
               .build())
-          .addUserMessage("What is the greatest common divisor of 1071 and 462?")
+          .addUserMessage("Plan a no-downtime move of a 2 TB orders table.")
           .build();
 
       Message response = client.messages().create(params);
@@ -320,7 +320,7 @@ Pada Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, dan Claude Sonnet 4.6, p
       messages: [
           [
               'role' => 'user',
-              'content' => 'What is the greatest common divisor of 1071 and 462?'
+              'content' => 'Plan a no-downtime move of a 2 TB orders table.'
           ]
       ],
       model: Model::CLAUDE_OPUS_5_5,
@@ -348,14 +348,14 @@ Pada Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, dan Claude Sonnet 4.6, p
     thinking: {
       type: "adaptive",
       # Hash biasa seperti ini menerima display:. Kelas bertipe ThinkingConfigAdaptive
-      # menuliskannya display_ (garis bawah di akhir) agar tidak membayangi Kernel#display milik Ruby.
-      # Permintaan tetap mengirim display.
+      # menuliskannya display_ (garis bawah di akhir) agar tidak menutupi Kernel#display milik Ruby.
+      # Permintaan tetap mengirimkan display.
       display: "summarized"
     },
     messages: [
       {
         role: "user",
-        content: "What is the greatest common divisor of 1071 and 462?"
+        content: "Plan a no-downtime move of a 2 TB orders table."
       }
     ]
   )
@@ -373,7 +373,7 @@ Pada Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, dan Claude Sonnet 4.6, p
   ```rust Rust
   let client = anthropic::Client::from_env()?;
 
-  let question = MessageParam::user("What is the greatest common divisor of 1071 and 462?");
+  let question = MessageParam::user("Plan a no-downtime move of a 2 TB orders table.");
   let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
       .thinking(ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized));
   let response = client.messages().create(params).await?;
@@ -388,25 +388,33 @@ Pada Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, dan Claude Sonnet 4.6, p
   ```
 </CodeGroup>
 
-Respons membawa pemikiran yang diringkas, lalu jawabannya:
+Claude mungkin melewatkan pemikiran pada permintaan sederhana. Ketika Claude berpikir, respons membawa ringkasannya, lalu jawabannya:
 
 ```text Output wrap
-Thinking: Use Euclidean algorithm.
-1071 = 2*462 + 147
-462 = 3*147 + 21
-147 = 7*21 + 0
-GCD = 21
+Thinking: I need to plan a zero-downtime move of the 2TB orders table, but the database and target aren't specified. I'll state my assumptions and lay out a plan with branches for the likely cases.
 
-Response: ## Finding GCD of 1071 and 462
+Response: # No-downtime move of a 2 TB orders table
 
-I'll use the **Euclidean algorithm**, repeatedly dividing and taking remainders...
+I'm assuming Postgres or MySQL, moving the table to a new cluster, with live OLTP writes...
 ```
 
 Token pemikiran dihitung terhadap `max_tokens`, jadi tetapkan nilainya cukup tinggi untuk menyisakan ruang bagi pemikiran dan teks respons. Lihat [Kontrol biaya](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost#cost-control) di halaman pengarahan dan [Pemikiran dan jendela konteks](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-the-context-window).
 
+Pada model-model berikut, pemikiran nonaktif hingga Anda mengaktifkannya:
+
+* **Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, dan Claude Sonnet 4.6:** Kirimkan permintaan yang sama dengan [string model](https://platform.claude.com/docs/id/models/overview) Anda. `type: "adaptive"` di dalamnya mengaktifkan pemikiran.
+* **Claude Opus 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, dan Claude Opus 4.1:** Kirimkan `type: "enabled"` dan nilai `budget_tokens` (java, php: `budgetTokens`; csharp, go: `BudgetTokens`) sebagai gantinya. Model-model ini hanya mendukung pemikiran diperpanjang. Untuk mendapatkan pemikiran adaptif, [bermigrasilah ke model yang lebih baru](https://platform.claude.com/docs/id/about-claude/models/migration-guide).
+
 ### Menonaktifkan pemikiran
 
-Pada Claude Sonnet 5, di mana pemikiran aktif secara default, Anda dapat menonaktifkannya:
+Anda tidak dapat menonaktifkan pemikiran pada banyak model, dan beberapa hanya mengizinkannya pada tingkat [effort](https://platform.claude.com/docs/id/build-with-claude/effort) tertentu. Temukan model Anda di [tabel per model](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking), lalu gunakan pengaturan yang berlaku:
+
+* **Jika pemikiran nonaktif secara default:** Hilangkan field `thinking` (csharp, go: `Thinking`).
+* **Jika model menerima `"disabled"`:** Kirimkan `thinking: {type: "disabled"}`.
+* **Jika model menerima `"between_tools"` (Claude Sonnet 5.5):** Kirimkan `thinking: {type: "between_tools"}`, pengaturan pemikiran terendah model tersebut. Pengaturan ini hanya menonaktifkan pemikiran di awal, berfungsi pada effort `high` atau lebih rendah, dan tidak menerima field lain.
+* **Jika model menolak keduanya:** Pemikiran selalu aktif. Untuk mengurangi pemikiran, turunkan tingkat effort.
+
+Contoh berikut menonaktifkan pemikiran pada Claude Sonnet 5:
 
 <CodeGroup>
   ```bash cURL
@@ -548,31 +556,31 @@ Pada Claude Sonnet 5, di mana pemikiran aktif secara default, Anda dapat menonak
   ```
 </CodeGroup>
 
-Claude Opus 5 juga memiliki pemikiran yang aktif secara default dan menerima `thinking: {type: "disabled"}` pada [effort](https://platform.claude.com/docs/id/build-with-claude/effort) `high` atau lebih rendah. Pada effort `xhigh` atau `max`, pemikiran tidak dapat dinonaktifkan: permintaan yang menggabungkan `thinking: {type: "disabled"}` dengan tingkat effort tersebut mengembalikan error 400. Pembatasan ini diberlakukan pada setiap permintaan. Dengan pemikiran dinonaktifkan, Claude Opus 5 sesekali dapat mengeluarkan pemanggilan alat sebagai teks biasa atau menyertakan tag XML internal dalam output yang terlihat. Lihat [Menjalankan dengan pemikiran dinonaktifkan](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5#running-with-thinking-disabled) untuk mitigasi melalui prompting.
+Menonaktifkan pemikiran mengubah apa yang dikembalikan beberapa model:
 
-Claude Sonnet 5.5 juga memiliki pemikiran yang aktif secara default, dan model ini menolak `thinking: {type: "disabled"}` dengan error 400. Untuk menonaktifkan pemikiran di awal, kirimkan `thinking: {type: "between_tools"}` sebagai gantinya. Ini adalah pengaturan pemikiran terendah pada Claude Sonnet 5.5, dan diterima pada [effort](https://platform.claude.com/docs/id/build-with-claude/effort) `high` atau lebih rendah. Model tetap mengembalikan [pembaruan progres di antara pemanggilan alat](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates). Tanpa alat, respons hanya berisi teks, seperti `disabled` pada Claude Sonnet 5. Lihat [Berjalan tanpa pemikiran di awal](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#running-without-up-front-thinking) untuk panduan prompting.
+* **Claude Opus 5 dengan `"disabled"`:** Model sesekali dapat menulis pemanggilan alat sebagai teks biasa atau menyertakan tag XML internal dalam outputnya. Untuk mengurangi keduanya, lihat [Menjalankan dengan thinking dinonaktifkan](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5#running-with-thinking-disabled).
+* **Claude Sonnet 5.5 dengan `"between_tools"`:** Model tetap mengembalikan ringkasan [pembaruan progres di antara pemanggilan alat](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates). Untuk panduan prompting, lihat [Berjalan tanpa pemikiran di awal](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#running-without-up-front-thinking).
+* **Claude Haiku 5.5 dengan `"disabled"`:** Model dapat melewatkan pemanggilan alat yang dibutuhkannya ketika Anda juga [meminta output JSON](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#json-output-with-your-own-tools). Coba [tingkat effort yang lebih rendah](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#use-effort-to-control-thinking) sebelum Anda menonaktifkan pemikiran.
 
-Claude Haiku 5.5 juga memiliki pemikiran yang aktif secara default dan menerima `thinking: {type: "disabled"}` pada [effort](https://platform.claude.com/docs/id/build-with-claude/effort) `high` atau lebih rendah. Pada effort `xhigh` atau `max`, kombinasi tersebut mengembalikan error 400. Untuk mendapatkan pemikiran yang lebih sedikit, turunkan tingkat effort terlebih dahulu. Dengan pemikiran nonaktif, model dapat melewatkan pemanggilan alat yang dibutuhkannya ketika Anda juga meminta output JSON. [`output_config.effort` per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message) yang berbeda dari tingkat yang berlaku juga mengembalikan error 400 selama pemikiran nonaktif. Lihat [Gunakan effort untuk mengontrol pemikiran](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#use-effort-to-control-thinking) dan [Gunakan pemikiran adaptif dengan output JSON dan alat Anda sendiri](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#json-output-with-your-own-tools).
+Dalam ketiga kasus tersebut, [perubahan effort per pesan](https://platform.claude.com/docs/id/build-with-claude/effort-per-message#errors) dapat mengembalikan error 400.
 
-Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, dan Claude Mythos Preview menolak `thinking: {type: "disabled"}`. Pemikiran tidak dapat dinonaktifkan pada model-model ini.
-
-Untuk memeriksa apakah suatu model menerima `"disabled"` atau `"between_tools"` sebelum Anda mengirim permintaan, baca nilai `capabilities.thinking.types.disabled.supported` atau `capabilities.thinking.types.between_tools.supported` dari Models API. [Menggunakan Models API](https://platform.claude.com/docs/id/models/overview#using-the-models-api) menjelaskan kedua field tersebut.
-
-Jika model Anda hanya mendukung pemikiran diperpanjang (lihat [tabel konfigurasi per model](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#supported-models)), konfigurasikan dengan `type: "enabled"` dan nilai `budget_tokens` sebagai gantinya. Halaman [Pemikiran diperpanjang](https://platform.claude.com/docs/id/build-with-claude/extended-thinking) membahas konfigurasi tersebut. Dan jika konfigurasi pemikiran apa pun menghasilkan error 400, [Pemecahan masalah pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting) mencocokkan setiap pesan error dengan perbaikannya.
+Untuk memeriksa dalam kode pengaturan mana yang diterima suatu model, baca `capabilities.thinking.types.disabled.supported` dan `capabilities.thinking.types.between_tools.supported` dari [Models API](https://platform.claude.com/docs/id/models/overview#using-the-models-api).
 
 ## Membaca output pemikiran
 
 ### Mengontrol tampilan pemikiran
 
-Field `display` pada konfigurasi pemikiran mengontrol bagaimana konten pemikiran dikembalikan dalam respons API. `display` berfungsi di kedua mode: tetapkan bersama `type: "adaptive"` atau `type: "enabled"`. Field ini menerima nilai-nilai berikut:
+Field `display` (ruby: `display_`; csharp, go: `Display`) mengontrol teks yang Anda terima dalam blok pemikiran. Tetapkan bersama `type: "adaptive"` atau `type: "enabled"`; hanya kedua tipe ini yang menerimanya.
 
-* `"summarized"`: blok pemikiran berisi teks [pemikiran yang diringkas](https://platform.claude.com/docs/id/build-with-claude/thinking#summarized-thinking), ringkasan penalaran Claude yang dapat dibaca. Ini adalah default pada Claude Opus 4.6, Claude Sonnet 4.6, dan model-model sebelumnya.
-* `"omitted"`: blok pemikiran dikembalikan dengan field `thinking` yang kosong. Field `signature` tetap membawa pemikiran lengkap yang terenkripsi untuk kesinambungan multi-giliran (lihat [Enkripsi pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-encryption)). Ini adalah default pada Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Sonnet 5, Claude Opus 4.8, Claude Opus 4.7, [Claude Mythos Preview](https://anthropic.com/glasswing), dan Claude Haiku 5.5.
-* `"updates"` (beta): blok penalaran dikembalikan dengan field `thinking` yang kosong, seperti pada `"omitted"`, dan [pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates) singkat yang ditulis beberapa model di antara pemanggilan alat dikembalikan sebagai teks yang dapat dibaca. Memerlukan header beta `thinking-display-updates-2026-08-18`.
+| Nilai | Teks yang Anda terima | Gunakan untuk |
+| ----- | ----- | ----- |
+| `"summarized"` | [Ringkasan penalaran Claude](https://platform.claude.com/docs/id/build-with-claude/thinking#summarized-thinking) | Membaca atau menampilkan penalaran |
+| `"omitted"` | Tidak ada | Hanya menampilkan jawaban |
+| `"updates"` (beta) | Hanya [pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates) yang ditulis beberapa model | Menampilkan status di antara pemanggilan alat |
 
-Tetapkan `display: "omitted"` ketika aplikasi Anda tidak menampilkan konten pemikiran kepada pengguna. Manfaat utamanya adalah waktu hingga token teks pertama yang lebih cepat saat streaming: server sepenuhnya melewatkan streaming token pemikiran dan hanya mengirimkan signature, sehingga respons teks akhir mulai di-stream lebih cepat.
+Default-nya adalah `"omitted"` pada Claude 4.7 dan model yang lebih baru serta [Claude Mythos Preview](https://anthropic.com/glasswing). Pada Claude 4.6 dan model-model sebelumnya, default-nya adalah `"summarized"`. Nilai yang masih dalam tahap beta memerlukan header beta yang disebutkan di bagian yang ditautkan.
 
-Dengan `display: "omitted"`, respons berisi blok `thinking` dengan field `thinking` yang kosong:
+Dengan `"omitted"`, API tidak mengirimkan teks pemikiran, sehingga jawaban yang di-stream dimulai lebih cepat. Field `thinking` (csharp, go: `Thinking`) pada setiap blok bernilai kosong, dan `signature` (csharp, go: `Signature`)-nya tetap membawa [pemikiran lengkap yang terenkripsi](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-encryption):
 
 ```json Output
 {
@@ -590,34 +598,28 @@ Dengan `display: "omitted"`, respons berisi blok `thinking` dengan field `thinki
 }
 ```
 
-Perhatikan hal-hal berikut saat bekerja dengan pemikiran yang dihilangkan:
+Aturan berikut berlaku apa pun nilai yang Anda tetapkan:
 
-* Anda tetap dikenakan biaya untuk token pemikiran secara penuh. Menghilangkan pemikiran mengurangi “latency” (latensi), bukan biaya.
-* Jika Anda mengirimkan kembali blok pemikiran dalam percakapan multi-giliran, kirimkan tanpa diubah. Server mendekripsi `signature` untuk merekonstruksi pemikiran asli guna menyusun prompt (lihat [Mempertahankan blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#preserving-thinking-blocks)). Teks apa pun yang Anda tempatkan di field `thinking` dari blok yang dihilangkan yang dikirim kembali akan diabaikan.
-* `display` tidak valid dengan `thinking.type: "disabled"` (tidak ada yang perlu ditampilkan) dan dengan `thinking.type: "between_tools"` (hanya Claude Sonnet 5.5), yang tidak menerima field lain. Dengan `between_tools`, pembaruan progres tetap dikembalikan dengan teks ringkasan, seperti di bawah `display: "updates"` (lihat [Pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates)).
-* Ketika Anda menggunakan `thinking.type: "adaptive"` dan model melewatkan pemikiran untuk permintaan sederhana, tidak ada blok pemikiran yang dihasilkan terlepas dari `display`.
-* Saat streaming dengan `display: "omitted"`, tidak ada teks pemikiran yang di-stream. Setiap blok pemikiran men-stream `thinking_delta` dengan string `thinking` kosong, lalu `signature_delta`-nya. Dengan `display: "updates"`, hanya [blok pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates) yang men-stream event `thinking_delta` yang membawa teks. Lihat [Streaming pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#streaming-thinking) untuk urutan event-nya.
-
-<Note>
-  Field `signature` identik apa pun nilai `display` yang Anda tetapkan. Mengganti nilai `display` di antara giliran dalam percakapan didukung.
-</Note>
+* **Penagihan:** Anda dikenakan biaya untuk token pemikiran secara penuh, sehingga jumlah token output yang ditagih tidak sama dengan teks yang Anda lihat. Menghilangkan teks mengurangi “latency” (latensi), bukan biaya.
+* **Giliran berikutnya:** [Kirimkan kembali blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#preserving-thinking-blocks) tanpa diubah, bahkan yang kosong. API merekonstruksi pemikiran asli dari signature.
+* **Mengubah nilai:** Anda dapat mengganti nilai di antara giliran. Signature-nya sama untuk semua nilai.
 
 ### Pemikiran yang diringkas
 
-Ketika `display` bernilai `"summarized"`, teks pemikiran yang Anda terima adalah ringkasan dari proses pemikiran lengkap Claude, bukan rantai pemikiran mentah. Pemikiran yang diringkas memberikan manfaat kecerdasan penuh dari pemikiran sekaligus mencegah penyalahgunaan. Tidak ada pengaturan `display` yang mengembalikan rantai pemikiran mentah.
+Untuk melihat ringkasan penalaran Claude, tetapkan `display: "summarized"` dan baca blok `thinking`. Tidak ada pengaturan display yang mengembalikan rantai pemikiran mentah. Pemikiran yang diringkas memberikan manfaat kecerdasan penuh dari pemikiran sekaligus mencegah penyalahgunaan.
 
 Perhatikan hal-hal berikut saat bekerja dengan pemikiran yang diringkas:
 
-* Anda dikenakan biaya untuk token pemikiran lengkap yang dihasilkan oleh permintaan asli, bukan token ringkasan. Jumlah token output yang ditagih tidak sama dengan jumlah token yang Anda lihat dalam respons.
-* Pada Claude Opus 4.6, Claude Sonnet 4.6, dan model-model sebelumnya, beberapa baris pertama output pemikiran lebih panjang, memberikan penalaran terperinci yang sangat membantu untuk keperluan rekayasa prompt. [Claude Mythos Preview](https://anthropic.com/glasswing) meringkas sejak token pertama, sehingga blok pemikirannya tidak menampilkan pembukaan panjang ini.
-* Peringkasan mempertahankan gagasan utama dari proses pemikiran Claude dengan tambahan latensi minimal, sehingga ringkasan dapat di-stream saat tiba.
-* Peringkasan diproses oleh model yang berbeda dari model yang Anda targetkan dalam permintaan Anda. Model pemikiran tidak menerima output yang diringkas.
+* **Biaya:** Token ringkasan tidak ditagih. Token pemikiran lengkaplah yang ditagih.
+* **Sumber:** Model yang berbeda menulis ringkasan, yang mempertahankan gagasan utama. Model pemikiran tidak menerimanya.
+* **Waktu:** Peringkasan menambah latensi minimal, sehingga ringkasan dapat di-stream saat tiba.
+* **Detail:** Pada Claude 4.6 dan model-model sebelumnya, beberapa baris pertama lebih terperinci, yang membantu untuk rekayasa prompt. Claude Mythos Preview meringkas sejak token pertama, sehingga tidak memiliki pembukaan yang terperinci.
+
+Jangan meminta Claude menempatkan penalaran internalnya dalam teks respons. Jika Anda melakukannya, [model dengan pengklasifikasi keamanan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#feature-availability) mana pun mungkin [menolak permintaan tersebut](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response) dengan `stop_details.category: "reasoning_extraction"`. Untuk mengetahui apa yang sebaiknya diminta, lihat [Simpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks).
 
 <Note>
   Dalam kasus langka di mana Anda memerlukan akses ke output pemikiran lengkap, [hubungi tim penjualan Anthropic](mailto:sales@anthropic.com).
 </Note>
-
-Untuk melihat ringkasan penalaran model, baca blok `thinking` dengan `display` ditetapkan ke `"summarized"`, alih-alih meminta penalaran dalam teks respons melalui prompt. Beberapa model dapat menolak permintaan yang meminta penalaran internal mereka sebagai bagian dari teks respons. Penolakan tersebut memiliki `stop_details.category: "reasoning_extraction"`. Untuk daftar model-model tersebut dan apa yang sebaiknya diminta sebagai gantinya, lihat [Simpan penalaran di blok thinking](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks). Untuk referensi field, lihat [Seperti apa penolakan itu](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response).
 
 ### Streaming pemikiran
 
@@ -631,9 +633,9 @@ Pemikiran berfungsi dengan [streaming](https://platform.claude.com/docs/id/build
     * Blok pemikiran terbuka: content\_block\_start
       * Lalu, sesuai pengaturan display
         * display: "summarized"
-          * Event thinking\_delta men-stream ringkasan pemikiran
+          * Event thinking\_delta membawa ringkasan pemikiran
         * display: "omitted"
-          * thinking\_delta kosong, tanpa teks pemikiran
+          * Event thinking\_delta tidak membawa teks
     * satu signature\_delta tiba, lalu content\_block\_stop menutupnya
     * Blok teks terbuka: content\_block\_start
     * Event text\_delta men-stream respons
@@ -659,7 +661,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
       "messages": [
         {
           "role": "user",
-          "content": "What is the greatest common divisor of 1071 and 462?"
+          "content": "Plan a no-downtime move of a 2 TB orders table."
         }
       ]
     }'
@@ -670,7 +672,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
     --model claude-opus-5-5 \
     --max-tokens 16000 \
     --thinking '{type: adaptive, display: summarized}' \
-    --message '{role: user, content: "What is the greatest common divisor of 1071 and 462?"}' \
+    --message '{role: user, content: "Plan a no-downtime move of a 2 TB orders table."}' \
     --stream \
     --format jsonl
   ```
@@ -685,7 +687,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
       messages=[
           {
               "role": "user",
-              "content": "What is the greatest common divisor of 1071 and 462?",
+              "content": "Plan a no-downtime move of a 2 TB orders table.",
           }
       ],
   ) as stream:
@@ -709,7 +711,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
     model: "claude-opus-5-5",
     max_tokens: 16000,
     thinking: { type: "adaptive", display: "summarized" },
-    messages: [{ role: "user", content: "What is the greatest common divisor of 1071 and 462?" }]
+    messages: [{ role: "user", content: "Plan a no-downtime move of a 2 TB orders table." }]
   });
 
   for await (const event of stream) {
@@ -739,7 +741,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
       Model = Model.ClaudeOpus5_5,
       MaxTokens = 16000,
       Thinking = new ThinkingConfigAdaptive { Display = Display.Summarized },
-      Messages = [new UserMessageParam { Content = "What is the greatest common divisor of 1071 and 462?" }]
+      Messages = [new UserMessageParam { Content = "Plan a no-downtime move of a 2 TB orders table." }]
   };
 
   await foreach (var rawEvent in client.Messages.CreateStreaming(parameters))
@@ -774,7 +776,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
   		},
   	},
   	Messages: []anthropic.MessageParam{
-  		anthropic.NewUserMessage(anthropic.NewTextBlock("What is the greatest common divisor of 1071 and 462?")),
+  		anthropic.NewUserMessage(anthropic.NewTextBlock("Plan a no-downtime move of a 2 TB orders table.")),
   	},
   })
 
@@ -809,7 +811,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
           .thinking(ThinkingConfigAdaptive.builder()
               .display(ThinkingConfigAdaptive.Display.SUMMARIZED)
               .build())
-          .addUserMessage("What is the greatest common divisor of 1071 and 462?")
+          .addUserMessage("Plan a no-downtime move of a 2 TB orders table.")
           .build();
 
       try (var streamResponse = client.messages().createStreaming(params)) {
@@ -850,7 +852,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
   $stream = $client->messages->createStream(
       maxTokens: 16000,
       messages: [
-          ['role' => 'user', 'content' => 'What is the greatest common divisor of 1071 and 462?']
+          ['role' => 'user', 'content' => 'Plan a no-downtime move of a 2 TB orders table.']
       ],
       model: Model::CLAUDE_OPUS_5_5,
       thinking: ['type' => 'adaptive', 'display' => 'summarized'],
@@ -881,12 +883,12 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
   stream = client.messages.stream(
     model: Anthropic::Model::CLAUDE_OPUS_5_5,
     max_tokens: 16000,
-    # Hash biasa seperti ini menerima display:. Kelas bertipe ThinkingConfigAdaptive
-    # menulisnya display_ (dengan garis bawah di akhir) agar tidak menimpa Kernel#display milik Ruby.
-    # Permintaan tetap mengirimkan display.
+    # Hash biasa seperti ini menggunakan display:. Kelas bertipe ThinkingConfigAdaptive
+    # menuliskannya display_ (garis bawah di akhir) agar tidak membayangi Kernel#display milik Ruby.
+    # Permintaan tetap mengirim display.
     thinking: { type: "adaptive", display: "summarized" },
     messages: [
-      { role: "user", content: "What is the greatest common divisor of 1071 and 462?" }
+      { role: "user", content: "Plan a no-downtime move of a 2 TB orders table." }
     ]
   )
 
@@ -903,7 +905,7 @@ Contoh-contoh berikut men-stream respons dengan pemikiran adaptif, mencetak delt
   ```rust Rust
   let client = anthropic::Client::from_env()?;
 
-  let question = MessageParam::user("What is the greatest common divisor of 1071 and 462?");
+  let question = MessageParam::user("Plan a no-downtime move of a 2 TB orders table.");
   let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
       .thinking(ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized));
 
@@ -936,12 +938,9 @@ Untuk menyusun kembali blok pemikiran lengkap beserta signature-nya setelah stre
   data: {"type": "content_block_start", "index": 0, "content_block": {"type": "thinking", "thinking": "", "signature": ""}}
 
   event: content_block_delta
-  data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "I need to find the GCD of 1071 and 462 using the Euclidean algorithm.\n\n1071 = 2 × 462 + 147"}}
+  data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "I need to plan a zero-downtime move of the 2TB orders table, but the database and target aren't specified. I'll state my assumptions and lay out a plan with branches for the likely cases."}}
 
-  event: content_block_delta
-  data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "\n462 = 3 × 147 + 21\n147 = 7 × 21 + 0\n\nSo GCD(1071, 462) = 21"}}
-
-  // Additional thinking deltas...
+  // Any additional thinking deltas...
 
   event: content_block_delta
   data: {"type": "content_block_delta", "index": 0, "delta": {"type": "signature_delta", "signature": "EqQBCgIYAhIM1gbcDa9GJwZA2b..."}}
@@ -953,7 +952,7 @@ Untuk menyusun kembali blok pemikiran lengkap beserta signature-nya setelah stre
   data: {"type": "content_block_start", "index": 1, "content_block": {"type": "text", "text": ""}}
 
   event: content_block_delta
-  data: {"type": "content_block_delta", "index": 1, "delta": {"type": "text_delta", "text": "The greatest common divisor of 1071 and 462 is **21**."}}
+  data: {"type": "content_block_delta", "index": 1, "delta": {"type": "text_delta", "text": "# No-downtime move of a 2 TB orders table"}}
 
   // Additional text deltas...
 
@@ -968,9 +967,11 @@ Untuk menyusun kembali blok pemikiran lengkap beserta signature-nya setelah stre
   ```
 </Accordion>
 
-Ketika `display: "omitted"` ditetapkan, blok pemikiran terbuka, `thinking_delta` dengan string `thinking` kosong tiba, satu `signature_delta` menyusul, dan blok ditutup. Streaming teks dimulai segera setelahnya:
+Dengan `display: "summarized"`, seperti pada contoh-contoh sebelumnya, event `thinking_delta` membawa ringkasannya.
 
-```sse Output
+Dengan `display: "omitted"`, blok memiliki satu atau lebih event `thinking_delta` kosong, lalu `signature_delta`-nya. Teks mulai di-stream segera setelah blok ditutup:
+
+```sse Output wrap
 event: content_block_start
 data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}}
 
@@ -989,7 +990,7 @@ data: {"type":"content_block_start","index":1,"content_block":{"type":"text","te
 
 Dengan `display: "updates"` (dalam tahap beta), blok penalaran di-stream seperti di bawah `"omitted"`. Setiap [blok pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates) men-stream teksnya sebagai event `thinking_delta` sebelum blok `tool_use` yang diperkenalkannya. Jeda beberapa detik sebelum blok pembaruan progres terbuka adalah hal yang normal:
 
-```sse Output
+```sse Output wrap
 event: content_block_start
 data: {"type":"content_block_start","index":1,"content_block":{"type":"thinking","thinking":"","signature":""}}
 
@@ -1008,33 +1009,27 @@ data: {"type":"content_block_start","index":2,"content_block":{"type":"tool_use"
 
 Di bawah `"updates"`, perlakukan sebuah blok sebagai pembaruan progres segera setelah salah satu event `thinking_delta`-nya membawa teks yang tidak kosong.
 
-<Note>
-  Saat menggunakan streaming dengan pemikiran diaktifkan, Anda mungkin memperhatikan bahwa teks terkadang tiba dalam potongan yang lebih besar bergantian dengan pengiriman yang lebih kecil, token demi token. Ini adalah perilaku yang diharapkan, terutama untuk konten pemikiran.
-
-  Sistem streaming memproses konten dalam batch, yang dapat menunda dan mengelompokkan event streaming ke dalam pola pengiriman “berpotongan” ini.
-</Note>
-
-Untuk mekanisme streaming secara umum, lihat [Streaming pesan](https://platform.claude.com/docs/id/build-with-claude/streaming).
+API men-stream konten dalam batch, sehingga teks dapat tiba setelah jeda dan dalam potongan yang tidak merata, terutama dalam blok pemikiran. Untuk mekanisme streaming secara umum, lihat [Streaming pesan](https://platform.claude.com/docs/id/build-with-claude/streaming).
 
 ## Pemikiran dan effort
 
 Parameter `thinking` mengontrol apakah Claude berpikir dalam [blok thinking](https://platform.claude.com/docs/id/build-with-claude/thinking) sebelum menjawab; parameter `effort` mengontrol seberapa banyak upaya yang Claude curahkan untuk keseluruhan respons, yang dalam mode adaptif mencakup seberapa sering dan seberapa dalam Claude berpikir. Jangan berikan `adaptive` sebagai nilai `effort`: `adaptive` adalah mode berpikir, bukan tingkat upaya.
 
-Untuk mempelajari apa yang dilakukan setiap tingkat effort terhadap perilaku pemikiran, lihat [tabel perilaku pemikiran per tingkat](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost#effort-levels) di halaman [Mengarahkan pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost). Halaman [Effort](https://platform.claude.com/docs/id/build-with-claude/effort) mendokumentasikan parameter itu sendiri, termasuk tingkat mana yang didukung setiap model. Pada Claude Opus 4.5, satu-satunya model yang hanya mendukung pemikiran diperpanjang dan mendukung effort, effort dikombinasikan dengan `budget_tokens`. Lihat [Aturan anggaran dan penyetelan](https://platform.claude.com/docs/id/build-with-claude/extended-thinking#budget-rules-and-tuning).
+Pilih kontrol yang sesuai dengan tujuan Anda:
 
-Dengan kedua kontrol dipisahkan seperti ini, pilih yang sesuai dengan tujuan Anda:
+* **Biaya atau latensi lebih rendah:** Turunkan tingkat effort terlebih dahulu. Ini mengecilkan seluruh respons, termasuk pemikiran.
+* **Mendapatkan pemikiran yang lebih sering atau lebih dalam:** Naikkan tingkat effort, atau lihat [Mengarahkan seberapa sering Claude berpikir](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost#tuning-thinking-behavior).
+* **Melewatkan pemikiran:** [Nonaktifkan pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#turning-thinking-off). Jika model Anda tidak mengizinkannya, turunkan tingkat effort.
+* **Membatasi output setiap permintaan:** Tetapkan `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`), yang merupakan batas yang ketat. Effort adalah panduan yang lunak.
 
-* **Biaya atau latensi lebih rendah pada beban kerja dengan pemikiran aktif:** turunkan `effort` terlebih dahulu. Ini mengecilkan seluruh respons, termasuk pemikiran.
-* **Claude terlalu jarang atau terlalu dangkal dalam berpikir:** naikkan `effort`, atau lihat [Mengarahkan seberapa sering Claude berpikir](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost#tuning-thinking-behavior) di halaman pengarahan.
-* **Anda memerlukan pemikiran sepenuhnya nonaktif:** gunakan `thinking: {type: "disabled"}` pada model yang mengizinkannya (lihat [tabel konfigurasi per model](https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting#supported-models)). Claude Sonnet 5.5 menolak `"disabled"`. Pengaturan terendahnya adalah `thinking: {type: "between_tools"}`, yang menonaktifkan pemikiran di awal.
-* **Anda memerlukan batas pengeluaran yang ketat:** gunakan `max_tokens`. Effort adalah panduan yang lunak. `max_tokens` adalah batas yang ketat.
+Untuk memilih tingkat, bandingkan [bagaimana setiap tingkat memengaruhi pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost#effort-levels). Halaman [Effort](https://platform.claude.com/docs/id/build-with-claude/effort) mencantumkan tingkat yang didukung setiap model. Di antara model yang hanya memiliki pemikiran diperpanjang, hanya Claude Opus 4.5 yang mendukung effort, yang [bekerja bersama anggaran pemikiran](https://platform.claude.com/docs/id/build-with-claude/extended-thinking#budget-rules-and-tuning).
 
 ## Pemikiran dengan penggunaan alat
 
 Pemikiran berfungsi bersama [“tool use” (penggunaan alat)](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview), memungkinkan Claude bernalar dalam pemilihan alat dan memproses hasil alat. Dua batasan berlaku:
 
-1. **Batasan pilihan alat (mode manual):** penggunaan alat dengan pemikiran diperpanjang manual (`thinking: {type: "enabled"}`) hanya mendukung `tool_choice: {"type": "auto"}` (default) atau `tool_choice: {"type": "none"}`. Menggunakan `tool_choice: {"type": "any"}` atau `tool_choice: {"type": "tool", "name": "..."}` menghasilkan error karena opsi-opsi ini memaksa penggunaan alat, yang tidak kompatibel dengan pemikiran diperpanjang manual. Pemikiran adaptif, termasuk pada model di mana pemikiran aktif secara default, mendukung penggunaan alat yang dipaksakan, kecuali pada Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, dan Claude Mythos 5.1 (lihat [Prefill respons dan penggunaan alat yang dipaksakan](https://platform.claude.com/docs/id/build-with-claude/thinking#response-prefill-and-forced-tool-use)). Di mana penggunaan alat yang dipaksakan diterima, respons dimulai dengan pemanggilan alat dan tidak memiliki blok `thinking`.
-2. **Mempertahankan blok pemikiran:** saat Anda mengembalikan hasil alat, Anda harus mengirimkan kembali blok pemikiran dari pesan asisten ke API, lengkap dan tanpa diubah. Lihat [Mempertahankan blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#preserving-thinking-blocks).
+1. **Pilihan alat:** Gunakan `tool_choice: {"type": "auto"}` (default) atau `tool_choice: {"type": "none"}`. Memaksa penggunaan alat akan mengembalikan error atau melewatkan pemikiran, bergantung pada model dan mode pemikiran. Lihat [Prefill respons dan penggunaan alat paksa](https://platform.claude.com/docs/id/build-with-claude/thinking#response-prefill-and-forced-tool-use).
+2. **Mempertahankan blok pemikiran:** Saat Anda mengembalikan hasil alat, Anda harus mengirimkan kembali blok pemikiran dari pesan asisten ke API, lengkap dan tanpa diubah. Lihat [Mempertahankan blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#preserving-thinking-blocks).
 
 **Loop penggunaan alat adalah satu giliran asisten.** Dari sudut pandang model, giliran asisten hanya berakhir ketika Claude menyelesaikan respons lengkapnya, yang mungkin mencakup beberapa pemanggilan alat dan hasilnya. Seluruh urutan ini adalah satu giliran asisten:
 
@@ -1045,11 +1040,7 @@ User: [tool_result: "20°C, sunny"]
 Assistant: [text: "The weather in Paris is 20°C and sunny"]
 ```
 
-Seluruh giliran berjalan dalam satu mode pemikiran: Anda tidak dapat mengganti pemikiran di tengah giliran, termasuk selama loop penggunaan alat. Dalam mode diperpanjang (manual), API juga mewajibkan giliran asisten terakhir dari permintaan dengan pemikiran aktif dimulai dengan blok pemikiran. Mode adaptif melonggarkan hal ini: tidak ada giliran asisten yang perlu dimulai dengan blok pemikiran.
-
-**Konflik di tengah giliran ditangani dengan baik.** Jika Anda mengganti pemikiran di tengah giliran (misalnya, antara mengirim pemanggilan alat dan mengembalikan hasilnya), API tidak mengembalikan error. Sebaliknya, API secara diam-diam menonaktifkan pemikiran untuk permintaan tersebut. Untuk menjaga kualitas model, API mungkin menghapus blok pemikiran yang akan menciptakan struktur giliran yang tidak valid, atau menonaktifkan pemikiran ketika riwayat percakapan tidak kompatibel dengan pemikiran yang diaktifkan. Untuk memastikan apakah pemikiran aktif, periksa keberadaan blok `thinking` dalam respons.
-
-**Ganti di antara giliran, bukan di dalamnya.** Rencanakan strategi pemikiran Anda di awal setiap giliran. Selesaikan giliran asisten, lalu ubah konfigurasi pemikiran untuk giliran berikutnya:
+**Aktifkan atau nonaktifkan pemikiran di antara giliran, bukan di dalamnya.** Pemikiran tetap aktif atau nonaktif, dan dalam satu mode, selama seluruh giliran. Selesaikan giliran asisten, lalu ubah konfigurasi pemikiran untuk giliran berikutnya:
 
 ```text wrap
 User: "What's the weather?"
@@ -1060,7 +1051,11 @@ User: "What about tomorrow?"
 Assistant: [thinking] + [text: "..."] (thinking enabled - new turn)
 ```
 
-Mengganti mode pemikiran juga membatalkan caching prompt. Lihat [Pemikiran dan caching prompt](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-prompt-caching).
+Mengaktifkan atau menonaktifkan pemikiran, atau mengubah modenya, membatalkan caching prompt. Lihat [Pemikiran dan caching prompt](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-prompt-caching).
+
+**Konflik di tengah giliran ditangani dengan baik.** Jika Anda mengaktifkan atau menonaktifkan pemikiran di tengah giliran, misalnya antara pemanggilan alat dan hasilnya, API menonaktifkan pemikiran untuk permintaan tersebut dan tidak mengembalikan error. Untuk memastikan bahwa pemikiran aktif, periksa keberadaan blok `thinking` dalam respons.
+
+API juga mungkin menghapus blok pemikiran atau menonaktifkan pemikiran jika riwayat percakapan tidak sesuai dengan mode pemikiran. Dengan pemikiran diperpanjang, giliran asisten terakhir harus dimulai dengan blok pemikiran. Dengan pemikiran adaptif, tidak ada giliran yang perlu dimulai dengan blok pemikiran.
 
 ### Mempertahankan blok pemikiran
 
@@ -1087,30 +1082,14 @@ Untuk contoh lengkap dengan kode di setiap SDK, lihat [Panduan bolak-balik pengg
 
 ### Pemikiran berselang
 
-“Interleaved thinking” (pemikiran berselang) memungkinkan Claude berpikir di antara pemanggilan alat, bernalar tentang setiap hasil alat sebelum bertindak atasnya. Dengan pemikiran berselang, Claude dapat:
+“Interleaved thinking” (pemikiran berselang) memungkinkan Claude berpikir di antara pemanggilan alat, sehingga dapat bernalar tentang setiap hasil sebelum menentukan apa yang harus dilakukan selanjutnya. Claude dapat merangkai pemanggilan alat tanpanya: pemikiran berselang mengubah di mana blok pemikiran muncul, bukan apakah pemanggilan dapat dirangkai.
 
-* Bernalar tentang hasil pemanggilan alat sebelum menentukan apa yang harus dilakukan selanjutnya
-* Merangkai beberapa pemanggilan alat dengan langkah-langkah penalaran di antaranya
-* Membuat keputusan yang lebih bernuansa berdasarkan hasil antara
+Dengan [pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking), pemikiran berselang berlangsung otomatis. Pada model-model berikut, penalaran di antara pemanggilan alat selalu muncul dalam blok pemikiran:
 
-<Note>
-  Pemanggilan alat yang berurutan tidak memerlukan pemikiran berselang. Claude dapat merangkai pemanggilan alat dengan atau tanpa pemikiran berselang. Pemikiran berselang mengubah di mana blok pemikiran muncul di antara pemanggilan alat, bukan apakah pemanggilan alat dapat dirangkai.
-</Note>
-
-Dengan pemikiran adaptif, pemikiran berselang otomatis aktif pada [setiap model yang mendukung pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking#configuring-thinking). Pada model-model berikut, penalaran di antara pemanggilan alat selalu muncul dalam blok pemikiran:
-
-* Claude Fable 5.2
-* Claude Mythos 5.2
-* Claude Fable 5.1
-* Claude Mythos 5.1
-* Claude Fable 5
-* Claude Mythos 5
-* Claude Mythos Preview
-* Claude Opus 5.5
-* Claude Opus 5
+* Claude Fable 5.2, Claude Fable 5.1, dan Claude Fable 5
+* Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5, dan Claude Mythos Preview
+* Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, dan Claude Opus 4.7
 * Claude Sonnet 5.5
-* Claude Opus 4.8
-* Claude Opus 4.7
 
 Pada model yang menggunakan pemikiran diperpanjang manual, pemikiran berselang memerlukan header beta dan mengubah cara anggaran pemikiran dihitung. [Pemikiran berselang-seling dalam mode manual](https://platform.claude.com/docs/id/build-with-claude/extended-thinking#interleaved-thinking) membahas aturan per model dan perilaku header khusus platform.
 
@@ -1120,9 +1099,14 @@ Untuk perbandingan lengkap yang menunjukkan apa yang diubah pemikiran berselang 
 
 ### Pembaruan progres di antara pemanggilan alat
 
-Pada Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, dan Claude Fable 5, model dapat menulis pembaruan progres di antara pemanggilan alat. Pembaruan progres adalah catatan tentang apa yang baru saja ditemukan model dan apa yang akan dilakukannya selanjutnya, ditulis untuk orang yang mengamati agen, bukan sebagai penalaran. Setiap pembaruan dikembalikan sebagai blok `thinking` tersendiri dengan `signature`-nya sendiri, terpisah dari blok penalaran apa pun di titik yang sama. Blok tersebut berada tepat sebelum blok `tool_use` atau `server_tool_use` yang diperkenalkannya. Paling banyak satu pembaruan progres mendahului setiap pemanggilan alat, dan model dapat melewatkan pembaruan progres mana pun. Pembaruan progres bukan [pemikiran berselang](https://platform.claude.com/docs/id/build-with-claude/thinking#interleaved-thinking): pembaruan progres muncul terlepas dari apakah blok penalaran muncul di antara pemanggilan alat, dan sebuah respons dapat berisi keduanya.
+Pembaruan progres adalah catatan untuk orang yang mengamati agen, terpisah dari penalaran model. Catatan ini menyatakan apa yang baru saja ditemukan model dan apa yang akan dilakukannya selanjutnya. Model-model berikut dapat menulis pembaruan progres di antara pemanggilan alat:
 
-Isi blok pembaruan progres bergantung pada [`display`](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display):
+* Claude Fable 5.2, Claude Fable 5.1, dan Claude Fable 5
+* Claude Mythos 5.2 dan Claude Mythos 5.1
+* Claude Opus 5.5
+* Claude Sonnet 5.5
+
+Setiap pembaruan dikembalikan sebagai blok `thinking` tersendiri yang bertanda tangan, tepat sebelum blok `tool_use` atau `server_tool_use` yang diperkenalkannya. Pembaruan yang singkat dapat dikembalikan sebagai blok `text`. Isi blok pembaruan progres bergantung pada [pengaturan display](https://platform.claude.com/docs/id/build-with-claude/thinking#controlling-thinking-display):
 
 | `display` | Blok penalaran | Blok pembaruan progres |
 | ----- | ----- | ----- |
@@ -1130,13 +1114,11 @@ Isi blok pembaruan progres bergantung pada [`display`](https://platform.claude.c
 | `"updates"` (beta) | Field `thinking` kosong | Teks ringkasan |
 | `"summarized"` | Teks ringkasan | Teks ringkasan, tidak dapat dibedakan dari blok penalaran |
 
-Pada Claude Sonnet 5.5, pengaturan pemikiran terendah adalah `thinking: {type: "between_tools"}`. Pengaturan ini menonaktifkan pemikiran di awal, dan setiap pembaruan progres dikembalikan dengan teks ringkasannya, seperti di bawah `display: "updates"`. `between_tools` hanya diterima pada [effort](https://platform.claude.com/docs/id/build-with-claude/effort) `high` atau lebih rendah. Pada `xhigh` atau `max`, permintaan dengan pengaturan ini mengembalikan error 400. `between_tools` tidak menerima field lain: `display`, `budget_tokens`, atau `block_binding` yang dikirim bersamanya mengembalikan error 400. Pengaturan ini berfungsi di setiap platform yang menawarkan Claude Sonnet 5.5. Kirimkan kembali blok-blok tersebut tanpa diubah: blok pembaruan progres yang Anda kirim kembali memberi model catatan lengkap yang ditulisnya, bukan ringkasannya.
-
-Gunakan `display: "updates"` untuk antarmuka agen yang menyembunyikan penalaran dan menampilkan baris status kepada pengguna di setiap langkah. Di bawah pengaturan ini, setiap blok `thinking` dengan teks yang tidak kosong adalah pembaruan progres, jadi tampilkan blok-blok tersebut dan tidak ada yang lain. Fitur ini dalam tahap beta dan memerlukan header beta `thinking-display-updates-2026-08-18`. Untuk mengirimkan header tersebut di platform cloud, lihat [Fitur beta di platform lain](https://platform.claude.com/docs/id/api/beta-headers#beta-features-on-other-platforms). Tanpa header tersebut, API menolak nilai ini dengan error 400 `invalid_request_error` yang sama seperti nilai `display` yang tidak dikenal.
+Untuk menampilkan pembaruan progres dan tetap menyembunyikan penalaran, tetapkan `display: "updates"` dan kirimkan header beta `thinking-display-updates-2026-08-18`:
 
 ```json
 {
-  "model": "claude-fable-5-1",
+  "model": "claude-opus-5-5",
   "max_tokens": 16000,
   "thinking": { "type": "adaptive", "display": "updates" },
   "tools": [
@@ -1162,7 +1144,7 @@ Gunakan `display: "updates"` untuk antarmuka agen yang menyembunyikan penalaran 
 }
 ```
 
-Di bawah `"updates"`, awal respons yang mengikuti `tool_result` terlihat seperti ini. Blok pertama adalah penalaran dan tetap kosong, seperti di bawah `"omitted"`. Blok kedua membawa teks, jadi merupakan pembaruan progres. Di bawah `"summarized"` kedua blok membawa teks, dan di bawah `"omitted"` keduanya kosong.
+Setiap blok `thinking` yang berisi teks kemudian merupakan pembaruan progres, jadi tampilkan blok-blok tersebut bersama blok `text`. Dalam respons berikut terhadap `tool_result`, blok pertama adalah penalaran dan blok kedua adalah pembaruan progres:
 
 ```json Output
 {
@@ -1187,14 +1169,25 @@ Di bawah `"updates"`, awal respons yang mengikuti `tool_result` terlihat seperti
 }
 ```
 
-Perhatikan hal-hal berikut saat bekerja dengan pembaruan progres:
+Tangani pembaruan progres sebagai berikut:
 
-* Kirimkan kembali blok pembaruan progres tanpa diubah bersama sisa giliran asisten, seperti blok `thinking` lainnya.
-* Teks yang Anda terima adalah ringkasan dari pembaruan progres, biasanya satu atau dua kalimat. Jangan mengandalkan panjangnya. Pembaruan progres dihitung terhadap `usage.output_tokens` dengan panjang penuhnya, bukan panjang ringkasannya.
-* Blok pembaruan progres dapat dikembalikan dengan field `thinking` kosong di bawah nilai `display` apa pun. Jangan tampilkan apa pun untuk blok yang kosong. Di bawah `"updates"` blok tersebut terlihat sama dengan blok penalaran kosong dan tidak memerlukan penanganan terpisah.
-* Ketika respons berhenti karena `max_tokens`, `model_context_window_exceeded`, atau `stop_sequence` segera setelah pemanggilan alat atau hasil alat, blok terakhirnya dapat berupa blok pembaruan progres yang menggantikan pekerjaan yang belum diselesaikan model. Di bawah `"updates"` dan `"summarized"` teksnya persis `This part of the response was interrupted before it finished.` dan Anda dapat menampilkannya seperti pembaruan lainnya. Di bawah `"omitted"` blok tersebut kosong. Untuk melanjutkan, kirimkan kembali giliran asisten tanpa diubah dan tambahkan pesan `user` baru (dengan `tool_result` untuk setiap blok `tool_use` dalam giliran tersebut).
-* Saat streaming, perkirakan jeda beberapa detik sebelum blok pembaruan progres terbuka. Lihat jejak `"updates"` di [Streaming pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#streaming-thinking).
-* Model-model ini menulis lebih sedikit pembaruan progres pada [effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang lebih tinggi dan dalam rantai alat yang panjang. Jika antarmuka Anda bergantung pada pembaruan tersebut, lihat [Minta pembaruan progres yang ditujukan kepada pengguna](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-1#ask-for-user-facing-progress-updates). Untuk Claude Opus 5.5 dan Claude Sonnet 5.5, lihat bagian Pembaruan progres untuk pengguna di [Menulis prompt untuk Claude Opus 5.5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#user-facing-progress-updates) atau [Prompting untuk Claude Sonnet 5.5](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#user-facing-progress-updates). Untuk Claude Fable 5.2, lihat [Tetap beri tahu pengguna selama giliran yang panjang](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#keep-users-informed-during-long-turns).
+* **Jangan berharap ada pembaruan di setiap langkah:** Sebuah pemanggilan alat memiliki paling banyak satu pembaruan, dengan atau tanpa [pemikiran berselang](https://platform.claude.com/docs/id/build-with-claude/thinking#interleaved-thinking). Model mungkin menulis lebih sedikit pembaruan pada [effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang lebih tinggi dan dalam rantai alat yang panjang. Untuk meminta lebih banyak melalui prompt, temukan panduan model Anda di [Panduan khusus model](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/claude-prompting-best-practices#model-specific-guidance).
+* **Jangan tampilkan blok kosong:** Blok pembaruan progres dapat kosong dengan pengaturan display apa pun.
+* **Perhitungkan panjang berapa pun:** Ringkasan sebuah catatan biasanya satu atau dua kalimat, tetapi hal itu tidak dijamin.
+* **Antisipasi jeda saat Anda melakukan streaming:** Beberapa detik dapat berlalu sebelum blok pembaruan progres terbuka. Untuk event-nya, lihat [Streaming pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#streaming-thinking).
+* **Kirimkan kembali setiap blok tanpa diubah:** Sertakan blok yang kosong. Model mendapatkan catatan lengkap yang ditulisnya, bukan ringkasannya. Catatan lengkap itu pula yang dihitung sebagai token output Anda.
+
+Tanpa header beta-nya, `"updates"` mengembalikan error 400 `invalid_request_error` yang sama seperti nilai yang tidak dikenal. Untuk mengirimkan header tersebut di platform cloud, lihat [Fitur beta di platform lain](https://platform.claude.com/docs/id/api/beta-headers#beta-features-on-other-platforms).
+
+Dengan [`"between_tools"` pada Claude Sonnet 5.5](https://platform.claude.com/docs/id/build-with-claude/thinking#turning-thinking-off), hilangkan `display` (ruby: `display_`; csharp, go: `Display`). Pembaruan dikembalikan dengan teks ringkasannya, seperti di bawah `"updates"`.
+
+#### Melanjutkan respons yang terinterupsi
+
+Respons mungkin berhenti karena `max_tokens`, `model_context_window_exceeded`, atau `stop_sequence` segera setelah pemanggilan alat atau hasil alat. Blok terakhirnya kemudian dapat berupa pembaruan progres yang menggantikan pekerjaan yang belum selesai, dan Anda dapat menampilkannya seperti pembaruan lainnya.
+
+Di bawah `"updates"` dan `"summarized"`, teksnya persis `This part of the response was interrupted before it finished.` Di bawah `"omitted"`, blok tersebut kosong.
+
+Untuk melanjutkan, kirimkan kembali giliran asisten tanpa diubah dan tambahkan pesan `user` baru. Sertakan `tool_result` untuk setiap blok `tool_use` dalam giliran tersebut.
 
 ### Preservasi blok pemikiran berdasarkan model
 
@@ -1210,25 +1203,19 @@ Preservasi membawa dua manfaat:
 
 Konsekuensinya adalah penggunaan konteks: percakapan panjang menghabiskan lebih banyak ruang konteks pada model yang mempertahankan semua giliran, karena blok pemikiran yang dipertahankan dihitung sebagai input seperti riwayat percakapan lainnya (lihat [Pemikiran dan jendela konteks](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-and-the-context-window)). Perilaku ini otomatis di kedua rezim. Tetap kirimkan kembali blok pemikiran yang lengkap dan tidak dimodifikasi, seperti dijelaskan dalam [Mempertahankan blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking#preserving-thinking-blocks). Untuk mengganti default ke arah mana pun, gunakan [pembersihan blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/context-editing#thinking-block-clearing).
 
-**Berpindah model di tengah percakapan.** Tetap kirimkan kembali blok pemikiran tanpa perubahan saat Anda berpindah model, misalnya setelah [fallback penolakan classifier](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback). Sebuah blok pemikiran hanya dapat dibaca oleh model yang menghasilkannya dan model tertentu lainnya. API mengabaikan atau tidak menyertakan blok yang tidak dapat dibaca oleh model target (lihat [Beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models)). Daftar berikut menjelaskan, untuk setiap model di dalamnya, blok apa yang dibaca model tersebut dan model mana yang membaca bloknya:
+## Berpindah model di tengah percakapan
 
-* **Claude Fable 5.2 dan Claude Mythos 5.2:** Pada Claude API dan Claude Models on Google Cloud (Google managed), keduanya saling membaca blok pemikiran satu sama lain. Di sana, keduanya juga membaca blok dari model lain, termasuk Claude Opus 5.5, Claude Sonnet 5.5, dan Claude Haiku 5.5. Tidak ada model lain yang membaca blok Claude Fable 5.2 atau Claude Mythos 5.2. Jadi, perpindahan dari salah satu dari keduanya ke model di luar pasangan ini membuat penalaran giliran sebelumnya tidak disertakan.
-* **Claude Fable 5.1 dan Claude Mythos 5.1:** Keduanya membaca blok pemikiran satu sama lain dan blok dari [model sebelumnya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#which-model-switches-keep-reasoning), kecuali blok Claude Mythos Preview. Pada Claude API dan Claude Models on Google Cloud (Google managed), Claude Fable 5.2 dan Claude Mythos 5.2 juga membaca blok keduanya. Tidak ada model lain yang membacanya. Perpindahan ke Claude Fable 5.1 atau Claude Mythos 5.1 dari model yang bloknya dapat mereka baca mempertahankan penalaran percakapan. Perpindahan dari salah satu dari keduanya ke model yang tidak dapat membaca blok mereka membuat penalaran tersebut tidak disertakan.
-* **Claude Opus 5.5:** Model ini membaca blok pemikiran dari Claude Opus 5 dan dari [model Claude Opus, Claude Sonnet, dan Claude Haiku yang lebih lama](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#earlier-models). Pada Claude API dan Claude Models on Google Cloud (Google managed), model ini juga membaca blok dari Claude Sonnet 5.5 dan Claude Haiku 5.5. Model ini tidak membaca blok dari model Claude Fable dan Claude Mythos. Pada Claude API, Claude Fable 5.1 dan Claude Mythos 5.1 membaca blok Claude Opus 5.5. Pada Claude API dan Claude Models on Google Cloud (Google managed), Claude Fable 5.2 dan Claude Mythos 5.2 juga membacanya. Perpindahan dari Claude Opus 5.5 naik ke Claude Fable 5.1 pada Claude API mempertahankan penalaran giliran sebelumnya. Perpindahan dari Claude Fable 5.1 ke Claude Opus 5.5 membuat penalaran tersebut tidak disertakan.
-* **Claude Sonnet 5.5:** Model ini membaca blok pemikiran dari Claude Sonnet 5, Claude Opus 4.8, Claude Haiku 4.5, dan [model Claude Opus, Claude Sonnet, dan Claude Haiku yang lebih lama](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#earlier-models). Pada Claude API dan Claude Models on Google Cloud (Google managed), model ini juga membaca blok dari Claude Haiku 5.5. Model ini tidak membaca blok dari Claude Opus 5, Claude Opus 5.5, atau model Claude Fable maupun Claude Mythos mana pun. Pada kedua platform tersebut, Claude Opus 5.5, Claude Fable 5.2, dan Claude Mythos 5.2 membaca blok Claude Sonnet 5.5. Tidak ada model lain yang membacanya. Perpindahan dari Claude Sonnet 5.5 naik ke salah satu dari ketiga model tersebut di sana mempertahankan penalaran giliran sebelumnya. Perpindahan lain mana pun dari Claude Sonnet 5.5 membuat penalaran tersebut tidak disertakan.
-* **Claude Haiku 5.5:** Model ini membaca blok pemikiran dari Claude Sonnet 5, Claude Opus 4.8, Claude Haiku 4.5, dan [model Claude Opus, Claude Sonnet, dan Claude Haiku yang lebih lama](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#earlier-models). Model ini tidak membaca blok dari Claude Opus 5, Claude Opus 5.5, Claude Sonnet 5.5, atau model Claude Fable maupun Claude Mythos mana pun. Empat model membaca blok Claude Haiku 5.5: Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.2, dan Claude Mythos 5.2. Keempatnya melakukannya pada Claude API dan Claude Models on Google Cloud (Google managed). Tidak ada model lain yang membacanya.
+Saat Anda [berpindah model](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models), misalnya setelah [fallback penolakan classifier](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback), tetap kirimkan kembali blok pemikiran tanpa perubahan. Jika Anda menghapusnya, Anda kehilangan penalaran apa pun yang dapat dibaca oleh model baru. Anda juga kehilangan [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit), yang mengharuskan body permintaan tidak berubah.
 
-Jangan hapus blok pemikiran saat Anda berpindah model. API tidak menyertakan blok yang tidak dapat dibaca tanpa menagihnya, dan model yang dapat membacanya tetap menerimanya. Menghapusnya juga membuat Anda kehilangan [kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit), yang mengharuskan body tidak berubah.
+Setiap model hanya membaca bloknya sendiri dan blok dari model tertentu lainnya. API mengabaikan atau tidak menyertakan sisanya dan tidak menagihnya. Untuk mengetahui apakah suatu peralihan mempertahankan penalaran, periksa [tabel peralihan model](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#which-model-switches-keep-reasoning).
 
 ## Pemikiran yang dipertahankan
 
-Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), setiap permintaan yang mengirimkan kembali blok pemikiran menjalani [“prefix check” (pemeriksaan prefiks)](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check). Jika kode Anda mengubah `system`, `tools`, atau pesan sebelumnya, setiap blok pemikiran yang sudah berada setelah perubahan tersebut gagal dalam pemeriksaan prefiks. Kemudian permintaan tersebut dapat mengalami error 400.
-
-Dua aturan lain membuat blok tidak disertakan, tanpa error. Sebuah model hanya membaca blok pemikiran dari sebagian model lain (lihat [Beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models)). Dan blok dari beberapa model hanya berfungsi di akun yang menghasilkannya, atau di akun yang ditautkan dengannya (lihat [Akun dan platform cloud](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#account-bound-thinking)).
-
-Model dengan “preserved thinking” (Pemikiran yang dipertahankan) adalah Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, dan Claude Haiku 5.5.
+Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), sebuah blok pemikiran terikat pada apa yang ada sebelumnya: prompt sistem, alat, dan pesan-pesan sebelumnya. Jika kode Anda mengubah salah satunya dan mengirimkan blok tersebut kembali, blok tersebut gagal dalam [“prefix check” (pemeriksaan prefiks)](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check). Permintaan tersebut kemudian dapat mengalami error 400.
 
 Untuk mengetahui apa yang dihitung sebagai perubahan dan apa yang harus dikirim sebagai gantinya, lihat [Pemeriksaan prefiks pada blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks). Jika permintaan gagal dengan “The block is bound to a different conversation”, buka [Perbaiki blok pemikiran yang terikat ke percakapan lain](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation).
+
+Selain pemeriksaan prefiks, dua aturan membuat blok tidak disertakan, tanpa memunculkan error. Sebuah model hanya membaca blok pemikiran dari sebagian model lain (lihat [Beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models)). Dan blok dari beberapa model hanya berfungsi di akun yang menghasilkannya atau di akun yang ditautkan dengannya (lihat [Akun dan platform cloud](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#account-bound-thinking)).
 
 ## Pemikiran dan caching prompt
 
@@ -1409,11 +1396,20 @@ Blok `redacted_thinking` adalah tipe blok konten tersendiri yang dikembalikan ke
 
 ### Parameter sampling
 
-Pada Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Mythos Preview, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5.5, Claude Sonnet 5, dan Claude Haiku 5.5, nilai `temperature`, `top_p`, atau `top_k` yang bukan default mengembalikan error 400 pada setiap permintaan, terlepas dari apakah pemikiran digunakan atau tidak. Pada model-model ini, default `top_p` adalah `0.99`, sehingga `top_p` bernilai `1` mengembalikan error 400, begitu pula permintaan yang menyertakan `temperature` dan `top_p` sekaligus, bahkan pada nilai default-nya. Lihat [Hapus parameter sampling](https://platform.claude.com/docs/id/models/haiku-5-5/migration-guide#remove-sampling-parameters). Mulai dari [versi API `2026-10-21`](https://platform.claude.com/docs/id/api/migration-2026-10-21#sampling-parameters), permintaan yang menyertakan `temperature`, `top_p`, atau `top_k` dengan nilai apa pun mengembalikan error 400 pada setiap model. Pada model yang lebih lama dalam versi API sebelum `2026-10-21`, pembatasan hanya berlaku saat pemikiran aktif: `temperature` dan `top_k` tidak kompatibel dengan pemikiran, dan `top_p` diizinkan pada nilai antara 0,95 dan 1.
+Hilangkan `temperature`, `top_p`, dan `top_k`. Pada [versi API `2026-10-21`](https://platform.claude.com/docs/id/api/migration-2026-10-21#sampling-parameters) dan yang lebih baru, permintaan yang menyertakan salah satunya mengembalikan error 400 pada setiap model. Pada versi API sebelumnya, batasannya bergantung pada model:
+
+* **Claude 4.7 dan model yang lebih baru serta Claude Mythos Preview:** Nilai yang bukan default mengembalikan error 400, baik pemikiran aktif maupun tidak. Default `temperature` adalah `1`. Default `top_p` adalah `0.99`, sehingga `top_p` bernilai `1` gagal. Mengirimkan `temperature` dan `top_p` sekaligus gagal bahkan pada nilai default-nya.
+* **Claude 4.6 dan model-model sebelumnya:** Saat pemikiran aktif, Anda hanya dapat mengubah `top_p`, dan nilainya harus antara `0.95` dan `1`.
 
 ### Prefill respons dan penggunaan alat paksa
 
-Model Claude 4.6 dan yang lebih baru serta Claude Mythos Preview menolak giliran asisten terakhir yang di-prefill dengan error 400, baik pemikiran aktif maupun tidak (lihat [Prefill tidak didukung](https://platform.claude.com/docs/id/api/errors#prefill-not-supported)). Pada model yang lebih lama, Anda tidak dapat melakukan prefill respons asisten saat pemikiran aktif. Penggunaan alat paksa (`tool_choice: {"type": "any"}` atau `{"type": "tool", ...}`) tidak kompatibel dengan “extended thinking” (pemikiran diperpanjang) manual tetapi berfungsi dengan pemikiran adaptif. Pengecualiannya adalah Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, dan Claude Mythos 5.1, yang menolak penggunaan alat paksa pada setiap permintaan dengan error 400. Pada model-model tersebut, gunakan `tool_choice: {"type": "auto"}` dengan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) atau [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) sebagai gantinya. Jika penggunaan alat paksa diterima, respons dimulai dengan panggilan alat dan tidak memiliki blok `thinking`. Agar model dapat berpikir sebelum memanggil alat, gunakan `tool_choice: {"type": "auto"}` dan sebutkan dalam prompt kapan harus menggunakan alat tersebut. Lihat [Pemikiran dengan penggunaan alat](https://platform.claude.com/docs/id/build-with-claude/thinking#thinking-with-tool-use).
+Model Claude 4.6 dan yang lebih baru serta Claude Mythos Preview menolak giliran asisten terakhir yang di-prefill dengan error 400, dengan atau tanpa pemikiran. Lihat [Prefill tidak didukung](https://platform.claude.com/docs/id/api/errors#prefill-not-supported). Pada model yang lebih lama, API menerima prefill teks tetapi menjalankan permintaan tersebut dengan pemikiran nonaktif.
+
+Agar Claude dapat berpikir sebelum memanggil alat, gunakan `tool_choice: {"type": "auto"}` dan sebutkan dalam prompt kapan harus menggunakan alat tersebut. Memaksa penggunaan alat (`{"type": "any"}` atau `{"type": "tool", ...}`) akan gagal atau melewatkan pemikiran:
+
+* **[Model yang menolak penggunaan alat paksa](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#forcing-tool-use):** Permintaan selalu mengembalikan error 400. Untuk mendapatkan output yang sesuai dengan skema, gunakan [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) atau [output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) sebagai gantinya.
+* **Model lain, dengan pemikiran diperpanjang:** Permintaan mengembalikan error.
+* **Model lain, dengan pemikiran adaptif:** Respons dimulai dengan pemanggilan alat dan tidak memiliki blok `thinking`.
 
 ### Batas output
 
@@ -1461,7 +1457,7 @@ SDK mewajibkan streaming ketika `max_tokens` lebih besar dari 21.333, untuk meng
     Cari tahu apakah integrasi Messages API Anda menyunting riwayat percakapan, dan ganti setiap suntingan dengan fitur API yang menjaga blok pemikiran sebelumnya tetap valid.
   </Card>
 
-  <Card title="Pemecahan masalah pemikiran" icon="hammer" href="https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting">
+  <Card title="Pemecahan masalah thinking" icon="hammer" href="https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting">
     Diagnosis dan perbaiki kegagalan pemikiran yang paling umum: error 400 konfigurasi, blok pemikiran yang kosong atau hilang, penghentian karena `max_tokens`, dan cache miss.
   </Card>
 
@@ -1500,7 +1496,7 @@ Pemikiran tersedia di semua model dan layak untuk retensi data nol dan kesiapan 
 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
-| Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
+| Status | Layak (pembatasan berlaku untuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
 
 Endpoint yang berlaku:
 

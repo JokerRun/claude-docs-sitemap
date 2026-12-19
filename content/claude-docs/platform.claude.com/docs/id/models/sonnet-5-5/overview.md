@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/sonnet-5-5/overview
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: f9a4a5a640f662d0885b38c6ff724983e5a138eea387f4354d777ac457eb3184
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: d97d351dc6737f520686a0c138962d349e3a6288e40b8b6694193849f5ff1217
 ---
 
 ---
@@ -94,7 +94,7 @@ Claude Sonnet 5.5 dibuat untuk beban kerja coding, agen, dan enterprise dengan c
 
 ## Hal yang perlu diketahui
 
-* “Adaptive thinking” (pemikiran adaptif) aktif secara default. Pengaturan pemikiran terendah adalah `between_tools`, yang menonaktifkan pemikiran di awal. Pengaturan ini berfungsi pada tingkat effort `high` atau lebih rendah. Lihat [Yang baru di Claude Sonnet 5.5](https://platform.claude.com/docs/id/models/sonnet-5-5/whats-new-sonnet-5-5#turn-off-up-front-thinking).
+* “[Adaptive thinking](https://platform.claude.com/docs/id/build-with-claude/thinking)” (pemikiran adaptif) aktif secara default. Untuk [menonaktifkan pemikiran di awal](https://platform.claude.com/docs/id/build-with-claude/thinking#turning-thinking-off), kirim pengaturan terendah, `thinking: {type: "between_tools"}`, pada tingkat effort `high` atau lebih rendah. Tipe `"disabled"` akan menghasilkan error 400.
 * Mengatur `temperature`, `top_p`, atau `top_k` akan menghasilkan error 400.
 * Panjang prompt minimum yang dapat di-cache adalah 512 token. Lihat [Caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching#cache-limitations).
 * Pada [Message Batches API](https://platform.claude.com/docs/id/build-with-claude/batch-processing#extended-output-beta), Claude Sonnet 5.5 mendukung hingga 300k token output dengan header beta `output-300k-2026-03-24`.

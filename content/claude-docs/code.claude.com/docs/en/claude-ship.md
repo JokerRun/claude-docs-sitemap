@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-ship
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 8080d3926f0132198e75c8ba75a7919a9ed43e5041d18f48f537f1e3f359b28a
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 950a8cabfb26dfc71b684b1b47475b488e93f5953fdfcdaddbbbc981e46c4442
 ---
 
 ---
@@ -65,7 +65,7 @@ Steward is designed not to approve or merge pull requests. Use branch protection
 
 ## Set up Claude Ship
 
-Go to [**Organization settings > Claude Ship**](https://claude.ai/admin-settings/claude-ship) for Claude Ship's settings. You need an [Owner role](https://code.claude.com/docs/en/server-managed-settings.md#access-control).
+Go to [**Organization settings > Claude Ship**](https://claude.ai/admin-settings/claude-ship) for Claude Ship's settings. You need an [Owner role](https://code.claude.com/docs/en/server-managed-settings.md#access-control) or the [Claude Ship Admin permission](#delegate-claude-ship-administration).
 
 Turn on one agent at a time in one repository, in this order:
 
@@ -78,6 +78,28 @@ Turn on one agent at a time in one repository, in this order:
 Code Review's settings moved to [**Organization settings > Claude Ship**](https://claude.ai/admin-settings/claude-ship).
 
 Once `.claude/approvals.yml`, a Claude Approvals policy file, is on the default branch, automatic reviews normally stop on a pull request unless a matching rule names the `claude/code_review` [classifier](https://code.claude.com/docs/en/approvals-classifiers.md). That applies to enforced policies and in observe mode. To keep automatic reviews, [add the classifier to a rule](https://code.claude.com/docs/en/approvals-policy.md#advisory).
+
+## Delegate Claude Ship administration
+
+On the Enterprise plan, an Owner can let other members manage Claude Ship by giving them the **Claude Ship Admin** permission.
+
+Claude Ship admins can set up and manage Code Review, PR Steward, and Claude Approvals for all repositories and view their analytics. They can't add [usage credits](#plans-and-billing) or change organization spend limits with this permission.
+
+To make a member a Claude Ship admin, follow these steps:
+
+**1. Create a role**
+
+In [**Organization settings > Roles**](https://claude.ai/admin-settings/roles), add a role. Under **Admin permissions**, set **Claude Ship Admin** to **Can manage**.
+
+Under **Capabilities**, leave on only the features that the member uses in their own work, then save.
+
+**2. Assign the role**
+
+In [**Groups**](https://claude.ai/admin-settings/groups), add a group with that role and the member.
+
+**3. Change the member's role to Custom**
+
+In [**Members**](https://claude.ai/admin-settings/members), or your identity provider if it manages roles, set the member's role to **Custom**. They lose their built-in role, such as User or Admin.
 
 ## Plans and billing
 

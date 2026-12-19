@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/context-editing
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: ecc0fa86e1ad0cedc78a3a75130f76cc5b3a2dace5d2f6eafc0e85b8f8a05506
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 570339adc28d6763dbba289f58050913442aa45f31b8ef75407df45a5b544778
 ---
 
 ---
@@ -14,7 +14,7 @@ featureMetadata:
   betaHeader: context-management-2025-06-27
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Context edits (tool use clearing and thinking clearing) are applied in real time.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Context edits (tool use clearing and thinking clearing) are applied in real time.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -96,11 +96,9 @@ An assistant conversation turn might include multiple content blocks (for exampl
 
 ### Context editing occurs server-side
 
-Context editing is applied server-side before the prompt reaches Claude. Your client application maintains the full, unmodified conversation history. You do not need to sync your client state with the edited version. Continue managing your full conversation history locally as you normally would.
+The API edits the context before the prompt reaches Claude. Your application keeps the full, unmodified conversation history, and you don’t need to sync it with the edited version.
 
-On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), server-side context management never invalidates thinking blocks. Client-side edits to earlier turns can invalidate the thinking blocks in every later assistant turn. See [What must stay the same, and why](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check).
-
-The models with preserved thinking are Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5.
+On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), server-side context management never invalidates thinking blocks. Client-side edits to earlier turns can [invalidate the thinking blocks](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check) in every later assistant turn.
 
 ### Context editing and prompt caching
 
@@ -2394,17 +2392,9 @@ The response shows both the final token count after context management is applie
 
 ## Using with the memory tool
 
-Context editing can be combined with the [memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool). When your conversation context approaches the configured clearing threshold, Claude receives an automatic warning to preserve important information. This allows Claude to save tool results or context to its memory files before they’re cleared from the conversation history.
+Combine context editing with the [memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) when a long workflow would exceed the context window and Claude still needs details from old tool results. Claude can write those details to memory files, then look them up after the results are cleared. For example, while it edits many files, Claude can keep a summary of the changes it has completed.
 
-This combination allows you to:
-
-* **Preserve important context:** Claude can write essential information from tool results to memory files before those results are cleared.
-* **Maintain long-running workflows:** Claude can continue agentic workflows that would otherwise exceed context limits by offloading information to persistent storage.
-* **Access information on demand:** Claude can look up previously cleared information from memory files when needed, rather than keeping everything in the active context window.
-
-For example, in a file editing workflow where Claude performs many operations, Claude can summarize completed changes to memory files as the context grows. When tool results are cleared, Claude retains access to that information through its memory system and can continue working effectively.
-
-To use both features together, enable them in your API request:
+To use both features, enable them in the same request:
 
 <CodeGroup>
   ```bash cURL
@@ -2646,7 +2636,7 @@ To use both features together, enable them in your API request:
   ```
 </CodeGroup>
 
-For the full memory tool reference including commands and examples, see [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool).
+The memory tool [tells Claude to save its progress](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool#prompting-guidance) as it works. As the context nears the clearing threshold, the API also warns Claude to save important information before it’s cleared.
 
 ## Client-side compaction (SDK)
 
@@ -3331,7 +3321,7 @@ Beta headers allow you to access experimental features and new model capabilitie
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Not eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Not eligible |
 | Details | Context edits (tool use clearing and thinking clearing) are applied in real time. | — |
 
 Applicable endpoints:

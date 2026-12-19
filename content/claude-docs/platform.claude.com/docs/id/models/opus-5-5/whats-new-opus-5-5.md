@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/opus-5-5/whats-new-opus-5-5
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 3e17e5125975670bc787232eae378ed14cca87f0213dd6805841cdef0d8df5b1
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 842ec2b35315715d37cf37278e98422c9703209685cf3197486690d439785759
 ---
 
 ---
@@ -37,7 +37,7 @@ Di Claude Opus 5, pemikiran aktif secara default dan `thinking: {"type": "disabl
 Pesan error-nya adalah:
 
 ```text wrap
-"thinking.type.disabled" is not supported for this model. Use "thinking.type.adaptive" and "output_config.effort" to control thinking behavior.
+"thinking.type.disabled" is not supported for this model. Use "thinking.type.adaptive" and to minimize thinking, set "output_config.effort" to "low".
 ```
 
 ```text wrap
@@ -60,16 +60,14 @@ tool_choice: type "tool" and "any" are not supported for this model.
 
 Setiap blok pemikiran mencatat model mana yang menghasilkannya. Percakapan yang beralih model mempertahankan penalaran sebelumnya hanya jika model tujuan peralihan dapat membaca blok pemikiran dari model sebelumnya:
 
-| Peralihan | Mempertahankan penalarannya |
-| ----- | ----- |
-| Ke Claude Opus 5.5, dari Claude Opus 5 atau yang lebih lama, Claude Sonnet 5 atau yang lebih lama, atau Claude Haiku 4.5 atau yang lebih lama | Ya |
-| Ke Claude Opus 5.5, dari Claude Sonnet 5.5 atau Claude Haiku 5.5 | Ya, hanya di Claude API dan Claude Models on Google Cloud (Google managed) |
-| Ke Claude Opus 5.5, dari model Claude Fable atau Claude Mythos | Tidak |
-| Dari Claude Opus 5.5, ke Claude Fable 5.2 atau Claude Mythos 5.2 | Ya, hanya di Claude API dan Claude Models on Google Cloud (Google managed) |
-| Dari Claude Opus 5.5, ke Claude Fable 5.1 atau Claude Mythos 5.1 | Ya, hanya di Claude API |
-| Dari Claude Opus 5.5, ke model lain mana pun | Tidak |
+| Dari model Claude | Ke model Claude | Mempertahankan penalarannya |
+| ----- | ----- | ----- |
+| Opus 5 atau yang lebih lama, Sonnet 5.5 atau yang lebih lama, atau Haiku 5.5 atau yang lebih lama | Opus 5.5 | Ya |
+| Model Fable atau Mythos mana pun | Opus 5.5 | Tidak |
+| Opus 5.5 | Fable 5.2, Mythos 5.2, Fable 5.1, atau Mythos 5.1 | Ya |
+| Opus 5.5 | Model lain mana pun | Tidak |
 
-Ketika sebuah permintaan membawa blok yang tidak dapat dibaca oleh model tujuan, API tidak menyertakannya sebelum model menerimanya. Permintaan tetap berhasil, dan blok yang tidak disertakan tidak ditagih. Dengan header beta `thinking-binding-controls-2026-08-01`, API melaporkan blok yang tidak disertakan tersebut dalam array `input_transformations` tingkat atas. Lihat [Beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models). Untuk peralihan yang tidak melibatkan Claude Opus 5.5, lihat [Peralihan model mana yang mempertahankan penalaran di Claude API](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#which-model-switches-keep-reasoning).
+Ketika sebuah permintaan membawa blok yang tidak dapat dibaca oleh model tujuan, API tidak menyertakannya sebelum model menerimanya. Permintaan tetap berhasil, dan blok yang tidak disertakan tidak ditagih. Dengan header beta `thinking-binding-controls-2026-08-01`, API melaporkan blok yang dibuang tersebut di dalam array `input_transformations` tingkat atas. Lihat [Beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models). Untuk peralihan yang tidak melibatkan Claude Opus 5.5, lihat [Peralihan model mana yang mempertahankan penalaran](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#which-model-switches-keep-reasoning).
 
 API juga memeriksa apakah ada sesuatu sebelum blok pemikiran Claude Opus 5.5 yang telah berubah sejak model menghasilkan blok tersebut. “Prefix check” (pemeriksaan prefiks) ini mencakup prompt `system`, `tools`, dan setiap pesan sebelumnya. Jaga agar percakapan bersifat append-only (hanya ditambahkan): ubah instruksi atau alat dengan [pesan sistem di tengah percakapan](https://platform.claude.com/docs/id/build-with-claude/mid-conversation-system-messages) alih-alih melakukan pengeditan.
 
@@ -111,8 +109,8 @@ Claude Opus 5.5 berbeda dari Claude Opus 5 dalam beberapa hal yang muncul tanpa 
 
 * **Effort default adalah `medium`.** Permintaan yang tidak menyertakan `effort` berjalan pada `medium`; di Claude Opus 5 permintaan tersebut berjalan pada `high`. Tetapkan `effort` secara eksplisit dan jalankan ulang pengujian Anda; lihat [Mengkalibrasi effort](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#calibrate-effort).
 * **Lebih banyak pemikiran per giliran pada level effort tertentu.** Pada pengaturan [effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang sama, model cenderung berpikir lebih banyak per giliran dibandingkan Claude Opus 5, terutama pada `xhigh` dan `max`. Jalankan ulang pengujian effort Anda alih-alih membawa pengaturan lama, dan sisakan ruang di `max_tokens` untuk pemikiran. Lihat [Mengkalibrasi effort](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#calibrate-effort).
-* **Teks di antara panggilan alat dikembalikan dalam blok pemikiran.** Catatan singkat yang ditulis model di antara panggilan alat tiba sebagai [blok `thinking` pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates) alih-alih blok `text`. Pada default `display: "omitted"`, aplikasi yang melakukan streaming catatan tersebut ke penggunanya menjadi senyap di antara panggilan alat, tanpa error. Panduan migrasi menjelaskan [cara menerima teks di antara panggilan alat](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#text-between-tool-calls). Untuk cara meminta lebih banyak pembaruan tersebut, lihat [Pembaruan progres untuk pengguna](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#user-facing-progress-updates).
-* **Lebih banyak kategori safeguard.** Model menjalankan pengklasifikasi keamanan biologi selain pengklasifikasi keamanan siber. Safeguard yang sempit juga dapat menolak riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang tidak lagi direkomendasikan. Penolakan tersebut memiliki kategori `cryptanalysis` atau `cyber`. Seperti di Claude Opus 5, permintaan yang mendorong model untuk mereproduksi penalaran internalnya dalam teks respons mungkin ditolak dengan kategori `reasoning_extraction`. Lihat [Penolakan dan fallback di Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/whats-new-opus-5-5#refusals-and-fallback) dan [Penolakan safeguard](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#safeguard-refusals).
+* **Teks di antara panggilan alat dikembalikan dalam blok pemikiran.** Catatan yang ditulis model di antara panggilan alat biasanya tiba sebagai [blok `thinking` pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates) alih-alih blok `text`. Pada default `display: "omitted"`, aplikasi yang melakukan streaming catatan tersebut ke penggunanya tidak menampilkan teks apa pun di antara panggilan alat, tanpa error. Panduan migrasi menjelaskan [cara menerima teks di antara panggilan alat](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#text-between-tool-calls). Untuk cara meminta lebih banyak pembaruan tersebut, lihat [Pembaruan progres untuk pengguna](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#user-facing-progress-updates).
+* **Lebih banyak kategori safeguard.** Model dapat mengembalikan kategori `frontier_llm`, yang tidak dikembalikan oleh Claude Opus 5. Kedua model mengembalikan `bio`, tetapi safeguard biologi Claude Opus 5.5 dapat menolak permintaan yang dijawab oleh Claude Opus 5. Safeguard yang sempit juga dapat menolak riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang tidak lagi direkomendasikan. Penolakan tersebut memiliki kategori `cryptanalysis`. Seperti di Claude Opus 5, permintaan yang mendorong model untuk mereproduksi penalaran internalnya dalam teks respons mungkin mendapatkan penolakan `reasoning_extraction`. Lihat [Penolakan dan fallback di Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/whats-new-opus-5-5#refusals-and-fallback) dan [Penolakan safeguard](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#safeguard-refusals).
 * **Pembacaan grafik, diagram, dan tangkapan layar yang lebih tajam.** Model membaca nilai dari grafik padat dan visual yang bergantung pada tata letak dengan jauh lebih presisi tanpa alat, sehingga solusi vision di sisi prompt yang dibuat untuk model sebelumnya mungkin tidak lagi diperlukan; alat gambar tetap menambah akurasi pada input yang paling padat. Lihat [Alat untuk input visual yang kompleks](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#tools-for-complex-visual-inputs).
 
 Jika integrasi Claude Opus 5 Anda berjalan dengan pemikiran dinonaktifkan, lihat [Prompt yang ditulis untuk pemikiran yang dinonaktifkan](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#prompts-written-for-thinking-disabled) bersama dengan perubahan yang merusak kompatibilitas [Pemikiran tidak dapat dinonaktifkan](https://platform.claude.com/docs/id/models/opus-5-5/whats-new-opus-5-5#thinking-cant-be-disabled). Untuk peningkatan kemampuan dalam coding agentik dan tinjauan kode, pekerjaan berbasis pengetahuan, komunikasi, input visual, dan penggunaan komputer, lihat [Kemampuan yang relevan untuk prompting](https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#capability-improvements).
@@ -187,7 +185,7 @@ Perbarui ID model Anda:
   ```
 </CodeGroup>
 
-Kemudian hapus pengaturan `thinking: {"type": "disabled"}` atau `thinking: {"type": "enabled", ...}` apa pun dan pilih level [effort](https://platform.claude.com/docs/id/build-with-claude/effort) sebagai gantinya. Ganti tipe `tool_choice` `any` dan `tool` dengan `auto` ditambah [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use). Jika Anda menggunakan alat penggunaan komputer melalui `computer_20251124`, [pindahlah ke toolset](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124). Di Amazon Bedrock, `computer_20251124` juga berfungsi. Jika antarmuka Anda menampilkan teks di antara panggilan alat, tetapkan juga `thinking.display`; lihat [Teks di antara panggilan alat dikembalikan dalam blok pemikiran](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#text-between-tool-calls). Lihat [Panduan migrasi Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide) untuk petunjuk langkah demi langkah dari Claude Opus 5 dan model sebelumnya, serta daftar periksa lengkapnya.
+Kemudian hapus pengaturan `thinking: {"type": "disabled"}` atau `thinking: {"type": "enabled", ...}` apa pun dan pilih level [effort](https://platform.claude.com/docs/id/build-with-claude/effort) sebagai gantinya. Ganti tipe `tool_choice` `any` dan `tool` dengan `auto` ditambah [penggunaan alat ketat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use). Jika Anda menggunakan alat penggunaan komputer melalui `computer_20251124`, [pindahlah ke toolset](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool#migrate-from-computer-20251124). Di Amazon Bedrock, `computer_20251124` juga berfungsi. Jika antarmuka Anda menampilkan teks di antara panggilan alat, tetapkan juga `thinking.display`; lihat [Teks di antara pemanggilan alat dikembalikan dalam blok pemikiran](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide#text-between-tool-calls). Lihat [Panduan migrasi Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/migration-guide) untuk petunjuk langkah demi langkah dari Claude Opus 5 dan model sebelumnya, serta daftar periksa lengkapnya.
 
 ## Langkah selanjutnya
 

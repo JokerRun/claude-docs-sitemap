@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/action_urls
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 2ad136ceae31b03694bc901b3c21b0de02ed4e82ac75a7825751c52ed4f7b1d4
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 62a55f04dae10d0ef2f1f61fe189db93526ef5bf16d0d46f980ba743c6f17a45
 ---
 
 ---
@@ -143,6 +143,8 @@ See [Send an end customer a link to the Verification Portal](https://platform.cl
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

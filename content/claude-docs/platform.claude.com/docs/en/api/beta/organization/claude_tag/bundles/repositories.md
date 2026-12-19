@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/repositories
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 3458d61f4085092cb7302338f854d0b01c40d52d5e136bfa4432d504aded5792
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 4918805dc4625236413d844a6f6bece7c9989f69573a695e9285c7c55cf350db
 ---
 
 ---
@@ -141,6 +141,8 @@ Get the GitHub repositories a Bundle grants Claude write access or read-only acc
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
@@ -342,6 +344,8 @@ Replace the GitHub repositories a Bundle grants Claude write access or read-only
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

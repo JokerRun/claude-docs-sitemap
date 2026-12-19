@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/apply
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 4627bf6f5066451565c58739e5d9343dfb611c00981747a1ca839740ae69e7e6
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 487bec67c5f6aebb71c2aa672c2efb3d61188c5a0817525c869902f6c9df396a
 ---
 
 ---
@@ -324,7 +324,7 @@ jobs:
           ref: main # the tip of main, so a queued run has the previous run's lockfile commit
       - name: Install the ant CLI
         run: |
-          VERSION=2.21.0
+          VERSION=2.22.0
           curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_linux_amd64.tar.gz" \
             | sudo tar -xz -C /usr/local/bin ant
       - name: Fetch GitHub OIDC token

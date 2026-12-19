@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 7808a3ac9863c647e96dd80fbf6e6d6a6c1f7dd6f91d87d0c9f568e1e4162672
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a91a4863596f12bb030a1ff0c87706772359d4464e47e66f6e2a0d4c4d37831a
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Alat sisi klien. Anthropic tidak menjalankan tindakan browser atau menyimpan konten halaman di luar penanganan API standar.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Alat sisi klien. Anthropic tidak menjalankan tindakan browser atau menyimpan konten halaman di luar penanganan API standar.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -1364,9 +1364,9 @@ Anggota yang dinonaktifkan menghilang dari definisi yang diterima Claude; hal it
 
 ### Menggabungkan dengan alat lain
 
-Deklarasikan alat penggunaan browser bersama alat Anda sendiri dan alat lain yang disediakan Anthropic dalam array `tools` yang sama. Alat kustom boleh memiliki nama yang sama dengan anggota (misalnya `navigate` Anda sendiri), karena `toolset_name` membedakan panggilan Claude, tetapi tidak ada entri lain yang boleh bernama `browser`, dan sebuah permintaan hanya boleh berisi satu entri toolset browser.
+Deklarasikan alat penggunaan browser bersama alat Anda sendiri dan alat lain yang disediakan Anthropic dalam array `tools` yang sama. Itu termasuk versi apa pun dari [alat penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool) yang diterima model Anda. Keduanya bekerja secara independen: koordinat browser adalah piksel viewport, dan koordinat komputer adalah piksel screenshot desktop.
 
-Anda juga dapat mendeklarasikannya bersama [alat penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool), baik toolset maupun versi alat penggunaan komputer yang lebih lama. Keduanya bekerja secara independen, masing-masing dalam bingkai koordinatnya sendiri (piksel viewport di sini, piksel screenshot desktop di sana), dan panggilan Claude ke anggota yang memiliki nama sama, seperti `screenshot` atau `key`, dibedakan oleh `toolset_name`.
+Alat kustom atau anggota toolset komputer boleh memiliki nama yang sama dengan anggota browser, seperti `screenshot`, karena `toolset_name` membedakan panggilan Claude. Sebuah permintaan hanya boleh berisi satu entri toolset browser, dan tidak ada entri lain yang boleh bernama `browser`.
 
 ## Mengaktifkan anggota opsional
 
@@ -1745,7 +1745,7 @@ Alat penggunaan browser tersedia di model tertentu dan layak untuk retensi data 
 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
-| Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Tidak layak |
+| Status | Layak (pembatasan berlaku untuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Tidak layak |
 | Detail | Alat sisi klien. Anthropic tidak menjalankan tindakan browser atau menyimpan konten halaman di luar penanganan API standar. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool#data-retention) | Tidak tercakup dalam kesiapan HIPAA; permintaan yang menyertakan alat penggunaan browser tidak diblokir. |
 
 Endpoint yang berlaku:

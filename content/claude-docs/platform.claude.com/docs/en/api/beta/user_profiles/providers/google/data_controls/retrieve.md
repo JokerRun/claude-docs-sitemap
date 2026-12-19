@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/user_profiles/providers/google/data_controls/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: c8505c826c97b78c09adfc96ba34e3f90f1311d9b18ef1f32acea62bb28a9d8f
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 332bca5b6ff817878ca530347fe8a0ac74d731c9c57cc11f83830fadb2960e65
 ---
 
 ---
@@ -139,6 +139,8 @@ Get the profile's encryption keys and storage buckets for Claude on Google Cloud
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

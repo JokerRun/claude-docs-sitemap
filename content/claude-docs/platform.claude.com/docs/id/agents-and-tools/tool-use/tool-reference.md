@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-reference
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 58d7e24b63a9cfc65feaff6888327a76258bc2f3ae7d01bb5199824a7728cfdb
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 273b9875028b52a4f5f642afdd216b637fa1255a16f2e6894b4eda3c6ee9bd48
 ---
 
 ---
@@ -24,7 +24,7 @@ Anthropic menyediakan dua jenis alat: **server tool** (alat server) yang berjala
 | [Alat eksekusi kode](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool) | `code_execution_20260521`<br />`code_execution_20260120`<br />`code_execution_20250825` | Server | Tidak ada |
 | [Alat advisor](https://platform.claude.com/docs/id/agents-and-tools/tool-use/advisor-tool) | `advisor_20260301` | Server | `advisor-tool-2026-03-01` |
 | [Alat pencarian alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-search-tool) | `tool_search_tool_regex_20251119`<br />`tool_search_tool_bm25_20251119` | Server | Tidak ada |
-| [Konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector) | `mcp_toolset` | Server | Salah satu yang [diterima platform Anda](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#feature-availability):<br />`mcp-client-2026-09-15`<br />`mcp-client-2025-11-20` |
+| [Konektor MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector) | `mcp_toolset` | Server | Salah satu yang [diterima platform Anda](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#feature-availability):<br />`mcp-client-2026-11-21`<br />`mcp-client-2026-09-15`<br />`mcp-client-2025-11-20` |
 | [Alat memori](https://platform.claude.com/docs/id/agents-and-tools/tool-use/memory-tool) | `memory_20250818` | Klien | Tidak ada |
 | [Alat Bash](https://platform.claude.com/docs/id/agents-and-tools/tool-use/bash-tool) | `bash_20250124` | Klien | Tidak ada |
 | [Alat editor teks](https://platform.claude.com/docs/id/agents-and-tools/tool-use/text-editor-tool) | `text_editor_20250728`<br />`text_editor_20250124` | Klien | Tidak ada |
@@ -96,14 +96,14 @@ Atur `defer_loading` untuk setiap anggota, jangan pernah pada entri, dan berikan
 
 Setiap alat dalam array `tools`, termasuk alat yang didefinisikan pengguna, menerima properti opsional yang mengontrol bagaimana alat dimuat, siapa yang dapat memanggilnya, dan bagaimana inputnya divalidasi. Anda dapat mengombinasikan properti-properti ini, dengan dua pengecualian: alat dengan `defer_loading: true` tidak dapat sekaligus membawa `cache_control`, dan alat yang didefinisikan pengguna dengan `strict: true` tidak dapat mencantumkan pemanggil eksekusi kode dalam `allowed_callers`.
 
-| Properti | Tujuan | Tersedia pada | Panduan terperinci |
-| ----- | ----- | ----- | ----- |
-| `cache_control` | Menetapkan breakpoint prompt-cache pada definisi alat ini | Semua alat (pada `computer_toolset_20260801` dan `browser_toolset_20260801`, atur pada entri toolset itu sendiri, bukan di dalam `configs` anggota) | [Caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) |
-| `strict` | Menjamin validasi skema pada nama dan input alat | Semua alat kecuali `mcp_toolset`, `computer_toolset_20260801`, dan `browser_toolset_20260801` | [Penggunaan alat strict](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use) |
-| `defer_loading` | Mengecualikan alat dari prompt sistem awal; memuatnya sesuai permintaan ketika pencarian alat mengembalikan `tool_reference` untuknya | Semua alat (untuk `mcp_toolset`, lihat [konfigurasi toolset MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#mcp-toolset-configuration)). Pada toolset penggunaan komputer dan penggunaan browser, atur per anggota di dalam `configs`; lihat [Toolset klien](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-reference#client-toolsets). | [Alat pencarian alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-search-tool) |
-| `allowed_callers` | Membatasi pemanggil mana yang dapat memanggil alat | Semua alat kecuali `mcp_toolset` (pada `computer_toolset_20260801` dan `browser_toolset_20260801`, hanya `["direct"]` yang diterima; lihat [Toolset klien](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-reference#client-toolsets)) | [Pemanggilan alat terprogram](https://platform.claude.com/docs/id/agents-and-tools/tool-use/programmatic-tool-calling#the-allowed-callers-field) |
-| `input_examples` | Memberikan contoh objek input untuk menunjukkan kepada Claude cara memanggil alat | Alat yang didefinisikan pengguna dan alat klien dengan skema Anthropic, kecuali `computer_toolset_20260801` dan `browser_toolset_20260801`. Tidak tersedia pada alat server. | [Mendefinisikan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#providing-tool-use-examples) |
-| `eager_input_streaming` | Mengaktifkan streaming input fine-grained (`true`) atau mempertahankan streaming buffer standar (`false`) untuk alat ini | Hanya alat yang didefinisikan pengguna | [Streaming alat fine-grained](https://platform.claude.com/docs/id/agents-and-tools/tool-use/fine-grained-tool-streaming) |
+| Properti | Tujuan | Tersedia pada |
+| ----- | ----- | ----- |
+| `cache_control` | Menetapkan breakpoint prompt-cache pada definisi alat ini. Lihat [Caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching). | Semua alat (pada `computer_toolset_20260801` dan `browser_toolset_20260801`, atur pada entri toolset itu sendiri, bukan di dalam `configs` anggota) |
+| `strict` | Membuat nama dan input alat mengikuti definisi alat Anda. Lihat [Penggunaan alat strict](https://platform.claude.com/docs/id/agents-and-tools/tool-use/strict-tool-use). | Semua alat kecuali `mcp_toolset`, `computer_toolset_20260801`, dan `browser_toolset_20260801` |
+| `defer_loading` | Mengecualikan alat dari prompt sistem awal; memuatnya sesuai permintaan ketika pencarian alat mengembalikan `tool_reference` untuknya. Lihat [Alat pencarian alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-search-tool). | Semua alat (untuk `mcp_toolset`, lihat [konfigurasi toolset MCP](https://platform.claude.com/docs/id/agents-and-tools/mcp-connector#mcp-toolset-configuration)). Pada toolset penggunaan komputer dan penggunaan browser, atur per anggota di dalam `configs`; lihat [Toolset klien](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-reference#client-toolsets). |
+| `allowed_callers` | Membatasi pemanggil mana yang dapat memanggil alat. Lihat [Pemanggilan alat terprogram](https://platform.claude.com/docs/id/agents-and-tools/tool-use/programmatic-tool-calling#the-allowed-callers-field). | Semua alat kecuali `mcp_toolset` (pada `computer_toolset_20260801` dan `browser_toolset_20260801`, hanya `["direct"]` yang diterima; lihat [Toolset klien](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-reference#client-toolsets)) |
+| `input_examples` | Memberikan contoh objek input untuk menunjukkan kepada Claude cara memanggil alat. Lihat [Mendefinisikan alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools#providing-tool-use-examples). | Alat yang didefinisikan pengguna dan alat klien dengan skema Anthropic, kecuali `computer_toolset_20260801` dan `browser_toolset_20260801`. Tidak tersedia pada alat server. |
+| `eager_input_streaming` | Mengaktifkan streaming input fine-grained (`true`) atau mempertahankan streaming buffer standar (`false`) untuk alat ini. Lihat [Streaming alat fine-grained](https://platform.claude.com/docs/id/agents-and-tools/tool-use/fine-grained-tool-streaming). | Hanya alat yang didefinisikan pengguna |
 
 Alat wait merupakan pengecualian dari tabel ini. Dari properti-properti di dalamnya, alat wait hanya menerima `cache_control`, dan API mengembalikan error 400 untuk properti lainnya.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: da7a70c986fc63866d38c9d81afcced1abc454c2cbdac451185f226d8c86e52b
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 1e918b192858d7f3cd653534b883d22c43fa30f78a605b8957c999ba4374e5e4
 ---
 
 ---
@@ -34,7 +34,7 @@ Pengaturan `inference.provider` menerima nilai-nilai ini:
 
 Untuk setiap nilai kecuali `anthropic`, server tidak memerlukan kunci API Claude. Server mengabaikan `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, dan `ANTHROPIC_BASE_URL`. Satu-satunya pengecualian adalah [model gateway](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider#model-gateway) yang kuncinya Anda minta untuk dibaca server dari salah satu variabel tersebut.
 
-Agen menamai model berdasarkan ID Claude API-nya, seperti `claude-opus-5-5`. Server menerjemahkan ID tersebut, sehingga definisi agen tetap berfungsi tanpa perubahan di bawah penyedia mana pun yang menyediakan model tersebut.
+Agen menamai model berdasarkan ID Claude API-nya, seperti `claude-opus-5-5`. Server menerjemahkan ID tersebut, sehingga definisi agen tetap berfungsi tanpa perubahan di bawah penyedia mana pun yang menyediakan model tersebut. Jika model tersebut lebih baru daripada rilis server Anda, Anda mungkin perlu [menambahkannya ke pengaturan server](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider#use-a-newer-model).
 
 Beberapa alat dan pengaturan agen bergantung pada penyedia. Sebelum Anda memilih salah satunya, periksa [Dukungan fitur berdasarkan penyedia inferensi](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider/feature-support).
 
@@ -263,3 +263,22 @@ level=INFO msg="upstream credential resolved" provider=bedrock
 Baris tersebut tidak membuktikan bahwa akun Anda telah mengaktifkan suatu model. Model yang tidak tersedia akan muncul sebagai `session.error` pada giliran pertama yang menggunakannya.
 
 Gateway yang Anda sebutkan di `ANTHROPIC_BASE_URL` mungkin menolak field atau header [fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback). Jika setiap giliran gagal karena alasan tersebut, atur `inference.model_fallback` ke `false` di [file pengaturan](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#where-settings-go).
+
+## Menggunakan model yang lebih baru
+
+Untuk menggunakan model yang lebih baru daripada rilis server Anda, ikuti baris untuk penyedia Anda. Jika Anda mengubah suatu pengaturan, [mulai ulang server Anda](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file).
+
+| `inference.provider` | Yang perlu dilakukan |
+| ----- | ----- |
+| `anthropic` atau `bedrock` | Biasanya tidak ada. Server menemukan model di daftar model penyedia. |
+| `vertex` atau `foundry` | Tambahkan model ke [`model_id_overrides`](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider#map-a-model-id-that-differs). Jika akun Anda menggunakan ID Claude API, petakan ID tersebut ke dirinya sendiri. |
+| `gateway` | Tambahkan model ke [`model_map`](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider#model-gateway), seperti yang Anda lakukan untuk setiap model. |
+
+Dengan `anthropic` atau `bedrock`, penyimpanan agen gagal dengan `model is not supported` jika server belum menemukan model tersebut. Periksa penyebab-penyebab berikut:
+
+* **Server tidak dapat membaca daftar model:** Dengan `bedrock`, periksa [izin daftar dan `inference.list_models`](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider#amazon-bedrock). Dengan `anthropic`, gateway di `ANTHROPIC_BASE_URL` mungkin tidak menyediakan daftar tersebut. Untuk menggunakan model tanpa daftar, tambahkan [entri model](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#model-entries).
+* **Amazon Bedrock mencantumkan model dengan ID lain:** Misalnya, model tidak memiliki [inference profile](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids) yang ID-nya diawali dengan `model_id_prefix` Anda. [Petakan ID model](https://platform.claude.com/docs/id/managed-agents/self-hosted/inference-provider#map-a-model-id-that-differs).
+
+Dengan penyedia mana pun, event `system.message` dinonaktifkan secara default untuk model yang lebih baru. Sebelum Anda mengaktifkannya, lihat `system_message_supported` di [Entri model](https://platform.claude.com/docs/id/managed-agents/self-hosted/configuration-reference#model-entries).
+
+Jika Anda menambahkan entri model, atur `effort_default`-nya. Jika tidak, model tersebut dapat mewarisi tingkat effort default dari model sebelumnya.

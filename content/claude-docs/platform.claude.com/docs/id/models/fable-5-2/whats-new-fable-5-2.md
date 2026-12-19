@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 3124eae0b2f50c392fe5db3de69c033746404738b68c2f3e50d444d6d6d2a339
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 1ff804c75f9078bb97b1325d19754ae1a8d8ad4bbf6faeebcd1af82230c85762
 ---
 
 ---
@@ -16,7 +16,7 @@ Claude Fable 5.2 dirancang untuk penalaran yang menuntut dan pekerjaan agentik j
 Empat perubahan dari Claude Fable 5.1 dapat merusak kode Anda:
 
 * [Pemeriksaan prefiks yang gagal mengembalikan error 400](https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2#editing-earlier-turns-invalidates-thinking-blocks).
-* [Hanya Claude Fable 5.2 dan Claude Mythos 5.2 yang membaca blok thinking Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2#thinking-blocks-are-tied-to-the-model-that-produced-them).
+* [Sebagian besar model tidak dapat membaca blok thinking Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2#thinking-blocks-are-tied-to-the-model-that-produced-them), sehingga beralih kembali ke Claude Fable 5.1 membuat blok tersebut tidak disertakan, tanpa memunculkan error.
 * Alat lama [`computer_20251124` untuk computer use mengembalikan error](https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2#computer-20251124-is-not-supported) di setiap platform kecuali Amazon Bedrock.
 * Dengan alat advisor, executor Claude Fable 5.2 [memerlukan advisor Claude Fable 5.2 atau Claude Mythos 5.2](https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2#advisor-tool-pairs).
 
@@ -59,14 +59,14 @@ Untuk apa yang dianggap sebagai pengeditan, lihat [Apa yang dihitung sebagai per
 
 Untuk tidak menyertakan blok thinking yang terpengaruh dan melanjutkan tanpa error 400, kirim header beta `thinking-binding-controls-2026-08-01` dan atur `thinking.block_binding.prefix_mismatch_behavior` ke `"drop_block"`. Respons kemudian mencantumkan setiap blok yang tidak disertakan dalam array `input_transformations` tingkat atas. Perlakukan `"drop_block"` sebagai solusi sementara selagi Anda memperbaiki pengeditan, karena [tidak menyertakan blok dapat meningkatkan token output](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#drop-block-cost).
 
-### Hanya Claude Fable 5.2 dan Claude Mythos 5.2 yang membaca blok thinking Claude Fable 5.2
+### Sebagian besar model tidak dapat membaca blok thinking Claude Fable 5.2
 
-Setiap blok thinking mencatat model mana yang menghasilkannya, dan sebuah model hanya membaca bloknya sendiri dan beberapa blok dari model lain. Di Claude API dan Claude Models on Google Cloud (Google managed), Claude Fable 5.2 dan Claude Mythos 5.2 membaca blok thinking satu sama lain. Di platform tersebut, keduanya juga membaca blok dari Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5, Claude Fable 5, dan Claude Mythos 5. Keduanya juga membaca blok dari [model Claude Opus, Claude Sonnet, dan Claude Haiku sebelumnya](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#earlier-models). Tidak ada model lain yang membaca blok mereka.
+Percakapan yang berpindah dari Claude Fable 5.1 ke Claude Fable 5.2 mempertahankan penalarannya. Jika Anda beralih kembali, penalaran yang ditambahkan Claude Fable 5.2 tidak disertakan, karena Claude Fable 5.1 tidak dapat membaca blok thinking tersebut. Arah peralihan juga penting untuk peralihan lainnya:
 
-* **Beralih ke Claude Fable 5.2 atau Claude Mythos 5.2** dari salah satu model tersebut mempertahankan penalaran percakapan di Claude API dan Claude Models on Google Cloud (Google managed). Begitu pula berpindah antara Claude Fable 5.2 dan Claude Mythos 5.2.
-* **Beralih dari Claude Fable 5.2 atau Claude Mythos 5.2 ke model lain mana pun** menghilangkan penalaran mereka untuk giliran yang berjalan di sana. Hal ini mencakup Claude Opus 5.5, Claude Fable 5.1, Claude Mythos 5.1, dan [model fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#where-it-works) Claude Fable 5.2.
+* **Ke Claude Fable 5.2 atau Claude Mythos 5.2:** Peralihan dari [sebagian besar model](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#which-model-switches-keep-reasoning) mempertahankan penalaran, begitu pula peralihan antara keduanya.
+* **Dari Claude Fable 5.2 atau Claude Mythos 5.2:** API tidak menyertakan penalaran mereka untuk giliran yang berjalan di model lain mana pun. Giliran tersebut mencakup percobaan ulang pada [target fallback yang diizinkan](https://platform.claude.com/docs/id/build-with-claude/fallback-credit#permitted-fallback-targets) Claude Fable 5.2.
 
-Ketika permintaan membawa blok yang tidak dapat dibaca oleh model saat ini, API tidak menyertakan blok tersebut sebelum model menerimanya. Permintaan berhasil, dan blok yang tidak disertakan tidak ditagih. Dengan header beta `thinking-binding-controls-2026-08-01`, respons mencantumkan blok yang tidak disertakan tersebut dalam `input_transformations`. Lihat [Beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models).
+Tetap kirim seluruh percakapan saat Anda [beralih model dan kembali lagi](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking#switching-models). API tidak menyertakan blok yang tidak dapat dibaca oleh model dan tidak menagihnya, dan permintaan berhasil. Dengan header beta `thinking-binding-controls-2026-08-01`, respons mencantumkan setiap blok yang dibuang tersebut di dalam `input_transformations` (java, php: `inputTransformations`; csharp, go: `InputTransformations`).
 
 ### Gunakan toolset computer use alih-alih `computer_20251124`
 
@@ -213,7 +213,7 @@ Untuk bermigrasi dari Claude Fable 5.1, perbarui ID model Anda:
 Kemudian tinjau item-item berikut:
 
 1. **Periksa apakah kode Anda mengedit riwayat.** Jika kode Anda membangun array `messages` sendiri, jalankan pengujian di [bagian pemeriksaan prefiks](https://platform.claude.com/docs/id/models/fable-5-2/migration-guide#fable-5-2-preserved-thinking) panduan migrasi.
-2. **Periksa peralihan model.** Jika router atau fallback memindahkan percakapan antar model, perkirakan bahwa setiap model kecuali Claude Mythos 5.2 tidak akan menyertakan blok thinking Claude Fable 5.2, termasuk Claude Fable 5.1 dan Claude Opus 5.5. Lihat [Hanya Claude Fable 5.2 dan Claude Mythos 5.2 yang membaca blok thinking Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2#thinking-blocks-are-tied-to-the-model-that-produced-them).
+2. **Periksa peralihan model.** Sebagian besar model tidak dapat membaca blok thinking Claude Fable 5.2. Jika router atau fallback memindahkan percakapan antarmodel, periksa [peralihan mana yang mempertahankan penalaran](https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2#thinking-blocks-are-tied-to-the-model-that-produced-them).
 3. **Pindahkan computer use ke toolset.** Jika Anda menggunakan alat `computer_20251124` di mana pun selain Amazon Bedrock, Claude Fable 5.2 mengembalikan error 400 untuk alat tersebut. Deklarasikan `computer_toolset_20260801` sebagai gantinya. Untuk perubahannya sendiri, lihat [Gunakan toolset computer use alih-alih `computer_20251124`](https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2#computer-20251124-is-not-supported).
 4. **Perbarui advisor.** Jika Anda menggunakan alat advisor dengan Claude Fable 5.2 sebagai executor, atur `model` advisor ke `claude-fable-5-2` atau `claude-mythos-5-2`. Lihat [Executor Claude Fable 5.2 memerlukan advisor Claude Fable 5.2 atau Claude Mythos 5.2](https://platform.claude.com/docs/id/models/fable-5-2/whats-new-fable-5-2#advisor-tool-pairs).
 5. **Jalankan ulang eval Anda.** Sertakan sapuan effort yang dimulai dari default, `high`. Lihat [Tingkat effort yang direkomendasikan untuk Claude Fable 5.2](https://platform.claude.com/docs/id/build-with-claude/effort#recommended-effort-levels-for-claude-fable-5-2).

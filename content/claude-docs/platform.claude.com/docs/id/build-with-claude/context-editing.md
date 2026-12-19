@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/context-editing
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 87239e1d1fb6db06e60e141237cd56cc20fd19e33cc2d34dd3614ccb266922d6
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: ed4fa2428973ca35c4b2263b82dba8cb79f537f333726b43877994c15628d373
 ---
 
 ---
@@ -14,7 +14,7 @@ featureMetadata:
   betaHeader: context-management-2025-06-27
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Edit konteks (penghapusan penggunaan alat dan penghapusan pemikiran) diterapkan secara real time.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Edit konteks (penghapusan penggunaan alat dan penghapusan pemikiran) diterapkan secara real time.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -96,11 +96,9 @@ Satu giliran percakapan asisten dapat mencakup beberapa blok konten (misalnya, s
 
 ### Pengeditan konteks terjadi di sisi server
 
-Pengeditan konteks diterapkan di sisi server sebelum prompt mencapai Claude. Aplikasi klien Anda mempertahankan riwayat percakapan lengkap yang tidak dimodifikasi. Anda tidak perlu menyinkronkan status klien Anda dengan versi yang telah diedit. Lanjutkan mengelola riwayat percakapan lengkap Anda secara lokal seperti biasa.
+API mengedit konteks sebelum prompt mencapai Claude. Aplikasi Anda mempertahankan riwayat percakapan lengkap yang tidak dimodifikasi, dan Anda tidak perlu menyinkronkannya dengan versi yang telah diedit.
 
-Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), manajemen konteks di sisi server tidak pernah membatalkan validitas blok pemikiran. Pengeditan di sisi klien terhadap giliran sebelumnya dapat membatalkan validitas blok pemikiran di setiap giliran asisten berikutnya. Lihat [Apa yang harus tetap sama, dan mengapa](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check).
-
-Model dengan “preserved thinking” (Pemikiran yang dipertahankan) adalah Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, dan Claude Haiku 5.5.
+Pada [model dengan pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#outcomes), manajemen konteks di sisi server tidak pernah membatalkan validitas blok pemikiran. Pengeditan di sisi klien terhadap giliran sebelumnya dapat [membatalkan validitas blok pemikiran](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking/prefix-checks#prefix-check) di setiap giliran asisten berikutnya.
 
 ### Pengeditan konteks dan caching prompt
 
@@ -2394,17 +2392,9 @@ Respons menunjukkan jumlah token akhir setelah manajemen konteks diterapkan (`in
 
 ## Penggunaan dengan alat memori
 
-Pengeditan konteks dapat digabungkan dengan [alat memori](https://platform.claude.com/docs/id/agents-and-tools/tool-use/memory-tool). Ketika konteks percakapan Anda mendekati ambang batas pembersihan yang dikonfigurasi, Claude menerima peringatan otomatis untuk menyimpan informasi penting. Ini memungkinkan Claude menyimpan hasil alat atau konteks ke file memorinya sebelum dibersihkan dari riwayat percakapan.
+Gabungkan pengeditan konteks dengan [alat memori](https://platform.claude.com/docs/id/agents-and-tools/tool-use/memory-tool) ketika alur kerja yang panjang akan melampaui jendela konteks dan Claude masih memerlukan detail dari hasil alat lama. Claude dapat menulis detail tersebut ke file memori, lalu mencarinya kembali setelah hasil tersebut dibersihkan. Misalnya, saat mengedit banyak file, Claude dapat menyimpan ringkasan perubahan yang telah diselesaikannya.
 
-Kombinasi ini memungkinkan Anda untuk:
-
-* **Mempertahankan konteks penting:** Claude dapat menulis informasi penting dari hasil alat ke file memori sebelum hasil tersebut dibersihkan.
-* **Mempertahankan alur kerja yang berjalan lama:** Claude dapat melanjutkan alur kerja agentik yang jika tidak akan melampaui batas konteks dengan memindahkan informasi ke penyimpanan persisten.
-* **Mengakses informasi sesuai kebutuhan:** Claude dapat mencari informasi yang sebelumnya dibersihkan dari file memori saat diperlukan, alih-alih menyimpan semuanya di jendela konteks aktif.
-
-Misalnya, dalam alur kerja pengeditan file di mana Claude melakukan banyak operasi, Claude dapat merangkum perubahan yang telah selesai ke file memori seiring pertumbuhan konteks. Ketika hasil alat dibersihkan, Claude tetap memiliki akses ke informasi tersebut melalui sistem memorinya dan dapat terus bekerja secara efektif.
-
-Untuk menggunakan kedua fitur secara bersamaan, aktifkan keduanya dalam permintaan API Anda:
+Untuk menggunakan kedua fitur, aktifkan keduanya dalam permintaan yang sama:
 
 <CodeGroup>
   ```bash cURL
@@ -2646,7 +2636,7 @@ Untuk menggunakan kedua fitur secara bersamaan, aktifkan keduanya dalam perminta
   ```
 </CodeGroup>
 
-Untuk referensi lengkap alat memori termasuk perintah dan contoh, lihat [Alat memori](https://platform.claude.com/docs/id/agents-and-tools/tool-use/memory-tool).
+Alat memori [menginstruksikan Claude untuk menyimpan kemajuannya](https://platform.claude.com/docs/id/agents-and-tools/tool-use/memory-tool#prompting-guidance) selama bekerja. Saat konteks mendekati ambang batas pembersihan, API juga memperingatkan Claude untuk menyimpan informasi penting sebelum informasi tersebut dibersihkan.
 
 ## Kompaksi sisi klien (SDK)
 
@@ -3331,7 +3321,7 @@ Header beta memungkinkan Anda mengakses fitur eksperimental dan kemampuan model 
 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
-| Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Tidak layak |
+| Status | Layak (pembatasan berlaku untuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Tidak layak |
 | Detail | Edit konteks (penghapusan penggunaan alat dan penghapusan pemikiran) diterapkan secara real time. | — |
 
 Endpoint yang berlaku:

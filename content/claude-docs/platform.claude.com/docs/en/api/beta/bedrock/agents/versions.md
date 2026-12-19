@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/versions
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 11e7db1cdfd6859bf3ee191bc3e000b523f7352af6608a69f3bbd729d32acb4d
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: b4208e7ededc0206819ae605680418e26b1ff7bf583af1db2159119a40e6be27
 ---
 
 ---
@@ -153,6 +153,8 @@ List Agent Versions
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

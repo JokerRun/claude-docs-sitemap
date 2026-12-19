@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/rate-limits
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: ef13671c88e11de2cf9d823b7a86c412faf6c0eeeece0d3abff10bde30d87c98
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: f4e81b81429b42d1342a380fe8b40004c08485c6e99a9cd16adf9bbef66d63b4
 ---
 
 ---
@@ -35,10 +35,6 @@ API menerapkan batas yang dikonfigurasi oleh layanan di tingkat organisasi, teta
 
 ## Batas pengeluaran
 
-<Note>
-  **[Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws):** Batas pengeluaran bulanan yang sama berlaku, dan permintaan berhenti pada batas tersebut dengan cara yang sama. Penagihan dan kenaikan tingkat bekerja secara berbeda; lihat [Batas pengeluaran di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#spend-limits).
-</Note>
-
 Masing-masing tingkat Start, Build, dan Scale memiliki batas pengeluaran bulanan (“monthly spend cap”). Batas ini adalah jumlah maksimum yang dapat dibelanjakan organisasi Anda untuk API setiap bulan kalender. Anda dapat melihat batas pengeluaran bulanan organisasi Anda dan menetapkan batas Anda sendiri di [Batas pengeluaran di Claude Console](https://platform.claude.com/spending/spend-limits) (`platform.claude.com/spending/spend-limits`).
 
 | Tingkat penggunaan | Batas pengeluaran bulanan |
@@ -49,11 +45,16 @@ Masing-masing tingkat Start, Build, dan Scale memiliki batas pengeluaran bulanan
 
 Organisasi pada tingkat Custom tidak memiliki batas pengeluaran bulanan; batasnya diatur bersama tim akun mereka.
 
+Batas dalam tabel juga berlaku di platform berikut, meskipun Claude Console menampilkan **Tingkat Custom** untuk setiap organisasi di sana. Untuk hal-hal yang bekerja secara berbeda, seperti cara pengeluaran dihitung dan cara menaikkan batas, lihat bagian untuk platform Anda:
+
+* [Batas pengeluaran di Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws#spend-limits)
+* [Batas pengeluaran di Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#spend-limits)
+
 ### Mencapai batas pengeluaran Anda
 
 Setelah Anda mencapai batas pengeluaran tingkat Anda, penggunaan API dijeda hingga pukul 00:00 UTC pada hari pertama bulan berikutnya, kecuali Anda meminta batas yang lebih tinggi lebih awal. Selama penggunaan dijeda, permintaan API mengembalikan HTTP 429:
 
-```json
+```json wrap
 {
   "type": "error",
   "error": {
@@ -99,6 +100,8 @@ Batas laju untuk Messages API diukur dalam permintaan per menit (RPM), token inp
   Peningkatan penggunaan yang tajam juga dapat menyebabkan error 429. Lihat [Batas ramp](https://platform.claude.com/docs/id/api/rate-limits#ramp-limits).
 </Note>
 
+Batas OTPM berlaku secara real time dan hanya menghitung token yang dihasilkan model. Menetapkan nilai `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) yang lebih tinggi tidak menimbulkan kerugian terkait batas laju.
+
 ### ITPM yang sadar cache
 
 **Batas laju ITPM default API hanya menghitung token input yang tidak di-cache.** Hal ini membuat batas laju secara efektif lebih tinggi daripada yang mungkin terlihat pada awalnya.
@@ -127,13 +130,9 @@ Berikut yang dihitung terhadap ITPM:
 
 Untuk mendapatkan throughput tertinggi dalam batas laju Anda, cache konten yang berulang seperti instruksi sistem dan prompt, dokumen konteks besar, definisi alat, dan riwayat percakapan; lihat [caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching) untuk panduan. Dengan caching yang efektif, Anda dapat meningkatkan throughput aktual Anda secara substansial tanpa menaikkan batas laju Anda. Pantau tingkat cache hit Anda di halaman [Penggunaan](https://platform.claude.com/spending/api-usage) di Claude Console untuk menyempurnakan strategi caching Anda.
 
-Batas laju OTPM dievaluasi secara real time saat token output dihasilkan, dengan hanya menghitung token aktual yang dihasilkan. Parameter `max_tokens` tidak diperhitungkan dalam kalkulasi batas laju OTPM, sehingga tidak ada kerugian terkait batas laju jika menetapkan nilai `max_tokens` yang lebih tinggi.
+### Batas berdasarkan model dan tingkat
 
-Setiap baris dalam tabel-tabel berikut memiliki batas RPM, ITPM, dan OTPM tersendiri. Beberapa baris mencakup beberapa model yang berbagi satu batas; lihat catatan setelah tabel-tabel tersebut. Anda dapat memeriksa “rate limit” (batas laju) dan perilaku Anda saat ini di halaman [Batas laju](https://platform.claude.com/spending/rate-limits) di Claude Console, atau membaca batas yang dikonfigurasi dan menetapkan batas workspace secara terprogram dengan [Rate Limits API](https://platform.claude.com/docs/id/manage-claude/rate-limits-api).
-
-<Note>
-  Batas laju dibagikan di semua nilai `inference_geo`. Permintaan dengan `inference_geo: "us"` dan `inference_geo: "global"` mengambil dari kumpulan batas laju yang sama.
-</Note>
+Setiap baris dalam tabel-tabel berikut memiliki batas RPM, ITPM, dan OTPM tersendiri. Model dalam baris yang sama berbagi batas tersebut, termasuk [kenaikan batas](https://platform.claude.com/docs/id/api/rate-limits#requesting-higher-limits) atau [batas laju workspace](https://platform.claude.com/docs/id/api/rate-limits#setting-lower-limits-for-workspaces) apa pun. Setiap model memiliki [batas ramp](https://platform.claude.com/docs/id/api/rate-limits#ramp-limits) tersendiri, jadi pindahkan lalu lintas berat antarmodel secara bertahap.
 
 <Tabs>
   <Tab title="Tingkat Start">
@@ -186,9 +185,13 @@ Setiap baris dalam tabel-tabel berikut memiliki batas RPM, ITPM, dan OTPM tersen
   </Tab>
 </Tabs>
 
-*<sup>1 Batas laju Fable adalah batas total yang berlaku untuk lalu lintas gabungan di Claude Fable 5.1 dan Claude Fable 5. Claude Fable 5.2 memiliki batas laju terpisah dan bukan bagian dari kelompok gabungan ini. Claude Mythos 5.2, Claude Mythos 5.1, dan Claude Mythos 5 berbagi batas gabungan terpisah.</sup>*
+*<sup>1 Baris Claude Fable tidak mencakup Claude Mythos 5.2, Claude Mythos 5.1, atau Claude Mythos 5, yang berbagi set batasnya sendiri.</sup>*
 
-*<sup>2 Batas laju Opus adalah batas total yang berlaku untuk lalu lintas gabungan di Claude Opus 4.8, Opus 4.7, Opus 4.6, dan Opus 4.5. Claude Opus 4.5 dihentikan di Claude API. Untuk platform lain, lihat [Penghentian model](https://platform.claude.com/docs/id/about-claude/model-deprecations). Claude Opus 5.5 dan Claude Opus 5 masing-masing memiliki batas laju terpisah dan bukan bagian dari kelompok gabungan ini.</sup>*
+*<sup>2 Claude Opus 4.x mencakup Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, dan Claude Opus 4.5 ([dihentikan di Claude API](https://platform.claude.com/docs/id/about-claude/model-deprecations)).</sup>*
+
+Batas laju dibagikan di semua nilai `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`). Permintaan dengan `inference_geo: "us"` dan `inference_geo: "global"` mengambil dari kumpulan batas laju yang sama.
+
+Untuk melihat batas Anda saat ini, buka halaman [Batas laju](https://platform.claude.com/spending/rate-limits) di Claude Console. Untuk membaca batas Anda atau menetapkan batas workspace dalam kode, gunakan [Rate Limits API](https://platform.claude.com/docs/id/manage-claude/rate-limits-api).
 
 ### Batas ramp
 
@@ -253,13 +256,11 @@ Permintaan [Files API](https://platform.claude.com/docs/id/build-with-claude/fil
 
 ### Batas laju mode cepat
 
-Saat Anda menggunakan [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode) dengan `speed: "fast"`, berlaku batas laju khusus. Batas ini terpisah dari batas laju standar. Batas ini berlaku pada Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, dan Claude Opus 5. Mode cepat berada dalam pratinjau riset untuk Claude Opus 5.
+Permintaan [mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode) (`speed: "fast"`) memiliki batas lajunya sendiri, terpisah dari batas laju standar. Batas ini berlaku pada Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, dan Claude Opus 5. Mode cepat berada dalam pratinjau riset untuk Claude Opus 5. Ketika Anda melampaui batas laju mode cepat, API mengembalikan error 429 dengan header `retry-after`.
 
 Claude Fable 5.2, Claude Mythos 5.2, dan Claude Opus 5.5 memiliki batas laju mode cepat default. Batas default tersebut berlaku di tingkat Start, Build, dan Scale. Anda tidak perlu meminta akses mode cepat untuk model-model ini. Organisasi di tingkat Evaluation dapat menggunakan mode cepat dengan model-model ini setelah mereka berpindah ke tingkat Start, Build, atau Scale.
 
-Untuk melihat batas laju mode cepat Anda, buka halaman [Batas laju](https://platform.claude.com/spending/rate-limits) di Claude Console. Ketika Anda melampaui batas laju mode cepat Anda, API mengembalikan error `429` dengan header `retry-after`.
-
-Respons menyertakan header `anthropic-fast-*` yang menunjukkan status batas laju mode cepat Anda. Lihat [Batas laju mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#rate-limits) untuk detail tentang header ini.
+Untuk melihat batas Anda, buka halaman [Batas laju](https://platform.claude.com/spending/rate-limits) di Claude Console. Untuk melacak penggunaan Anda terhadap batas tersebut, baca [header respons `anthropic-fast-*`](https://platform.claude.com/docs/id/build-with-claude/fast-mode#rate-limits).
 
 ### Memantau batas laju Anda di Console
 
@@ -290,19 +291,17 @@ Untuk meminta batas yang lebih tinggi di Claude Models on Google Cloud (Anthropi
 
 ## Menetapkan batas yang lebih rendah untuk workspace
 
-Untuk informasi lebih lanjut tentang workspace, lihat [Workspace](https://platform.claude.com/docs/id/manage-claude/workspaces).
+Untuk melindungi workspace di organisasi Anda dari penggunaan berlebih, Anda dapat menetapkan batas pengeluaran dan batas laju untuk setiap [workspace](https://platform.claude.com/docs/id/manage-claude/workspaces).
 
-Untuk melindungi workspace di organisasi Anda dari potensi penggunaan berlebih, Anda dapat menetapkan batas pengeluaran dan batas laju khusus untuk setiap workspace.
+Misalkan batas organisasi Anda untuk suatu model adalah 2.000.000 token input per menit, dan Anda membatasi satu workspace hingga 1.500.000. Itu menyisakan 500.000 dari batas organisasi Anda untuk workspace lain, ditambah bagian mana pun yang tidak digunakan oleh workspace tersebut:
 
-Contoh: Jika batas organisasi Anda adalah 40.000 token input per menit dan 8.000 token output per menit, Anda dapat membatasi satu workspace hingga 30.000 token input per menit. Ini melindungi workspace lain dari potensi penggunaan berlebih dan membagi sumber daya secara lebih merata di seluruh organisasi Anda. Sisa 10.000 token input per menit, ditambah bagian mana pun dari 30.000 yang tidak digunakan oleh workspace tersebut, tetap tersedia untuk workspace lain.
+| Penggunaan workspace yang dibatasi | Sisa untuk workspace lain |
+| ----- | ----- |
+| 1.500.000 (batasnya) | 500.000 |
+| 1.000.000 | 1.000.000 |
+| 0 | 2.000.000 |
 
-Catatan:
-
-* Batas pengeluaran pada workspace default tidak tersedia di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) maupun [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws).
-* Batas pengeluaran pada workspace default mungkin tidak menghitung atau menghentikan sebagian penggunaan di workspace tersebut. Ini mencakup penggunaan dari Claude Console (seperti playground) dan dari sesi Claude Managed Agents. Ini juga mencakup penggunaan Claude Code atau Claude Desktop ketika seorang anggota masuk dengan akun Claude Console dan menggunakan workspace default. [Batas pengeluaran](https://platform.claude.com/docs/id/api/rate-limits#setting-your-own-spend-limit) organisasi Anda berlaku untuk semua penggunaan ini.
-* Jika tidak ditetapkan, batas workspace sama dengan batas organisasi.
-* Batas workspace ditetapkan untuk setiap jenis pembatas (seperti permintaan per menit, token input per menit, atau token output per menit).
-* Batas tingkat organisasi selalu berlaku, meskipun jumlah batas workspace lebih besar.
+Batas workspace tidak dapat menaikkan batas organisasi Anda. Untuk aturan dan langkah-langkahnya, lihat [Menetapkan batas workspace](https://platform.claude.com/docs/id/manage-claude/workspaces#setting-workspace-limits). Batas pengeluaran tidak tersedia untuk workspace default di Claude Models on Google Cloud (Anthropic managed) maupun Claude Platform on AWS.
 
 Untuk membaca batas laju organisasi dan workspace Anda saat ini atau menetapkan batas laju workspace secara terprogram, gunakan [Rate Limits API](https://platform.claude.com/docs/id/manage-claude/rate-limits-api).
 

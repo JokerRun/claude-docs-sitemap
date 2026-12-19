@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/apps/project_tag_keys/values/create
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 657a8d603335e96dee0234d51cb0d9d840567ffd0b2ef2c1d453611fa6b05761
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: ba59988adf3745c9140e537b1df988f425511912de20098d4f75e564aa6eae05
 ---
 
 ---
@@ -147,6 +147,8 @@ A write that returns `503` may have applied. Retrying it is safe.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

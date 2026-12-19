@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 01ba34f99d1d2e719f0bbffc09ed99980d798669d60387c0689721344a37cd93
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: bec364ea5806a3cac79e8c9f767807a2042a83012c8f2946f6da4f238944c70c
 ---
 
 ---
@@ -145,6 +145,8 @@ Get one Slack channel and its settings. By default `settings` holds what the cha
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

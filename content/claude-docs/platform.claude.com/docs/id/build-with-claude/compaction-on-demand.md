@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: eaeb93dbb6cd415f8276726c5e9cf78bc4d26593adcac5cf71411e75600e6486
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: a683b59d9c5ef4e02c94a8e9c948621b00dd9b4257aa4cd6818f055ac5b81527
 ---
 
 ---
@@ -70,13 +70,13 @@ Sejak saat itu, blok tersebut menggantikan pesan-pesan yang dirangkumnya. Blok i
 
 ## Meminta ringkasan
 
-Kirim header beta `compact-2026-09-04` pada permintaan yang meminta ringkasan dan pada setiap permintaan berikutnya yang membawa blok bertanda tangan. Untuk memeriksa apakah suatu model mendukung compaction sesuai permintaan, panggil [Models API](https://platform.claude.com/docs/id/api/beta/models/list) dengan header beta dan baca `capabilities.compaction` dari setiap model. Anda tidak dapat menggabungkan `compaction` dengan `context_management` dalam satu permintaan.
+Kirim percakapan apa adanya, dengan `"compaction": {"type": "summarize"}` dan header beta `compact-2026-09-04`. Setiap permintaan berikutnya yang membawa blok bertanda tangan juga memerlukan header tersebut.
 
-Kirim percakapan apa adanya dengan `"compaction": {"type": "summarize"}`. API meringkas setiap pesan dalam permintaan satu kali, tidak menghasilkan balasan setelahnya, dan hanya mengembalikan blok tersebut dengan `stop_reason` `"compaction"`. Kirim prompt `system` dan `tools` yang sama dengan yang Anda gunakan untuk sisa percakapan. Peringkas membaca keduanya, dan jika Anda mempertahankan giliran setelah blok pada model dengan [“preserved thinking” (pemikiran yang dipertahankan)](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking), thinking dalam giliran tersebut tetap valid hanya jika `system` dan `tools` cocok. Percakapan dalam contoh ini tidak memiliki prompt `system` maupun alat, sehingga permintaan tidak mengirim keduanya:
+Gunakan prompt sistem dan alat yang sama seperti pada sisa percakapan. Percakapan dalam contoh ini tidak memiliki keduanya:
 
 <CodeGroup>
   ```bash cURL
-  # max_tokens membatasi seluruh panggilan, termasuk proses thinking, jadi sediakan beberapa ribu token.
+  # max_tokens membatasi seluruh panggilan, termasuk proses thinking, jadi sisakan ruang untuk ringkasan yang panjang.
   curl https://api.anthropic.com/v1/messages \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -84,7 +84,7 @@ Kirim percakapan apa adanya dengan `"compaction": {"type": "summarize"}`. API me
     -H "content-type: application/json" \
     -d '{
       "model": "claude-opus-5-5",
-      "max_tokens": 4096,
+      "max_tokens": 16000,
       "messages": [
         {"role": "user", "content": "I am building a recipe app. Help me name the main entities in the data model."},
         {"role": "assistant", "content": "Start with Recipe, Ingredient, and Step. Add a RecipeIngredient entry that holds the quantity and unit for each ingredient in a recipe."},
@@ -97,8 +97,8 @@ Kirim percakapan apa adanya dengan `"compaction": {"type": "summarize"}`. API me
   ```bash CLI
   ant beta:messages create --beta compact-2026-09-04 <<'YAML'
   model: claude-opus-5-5
-  # max_tokens membatasi seluruh panggilan, termasuk proses pemikiran (thinking), jadi sediakan beberapa ribu token.
-  max_tokens: 4096
+  # max_tokens membatasi seluruh panggilan, termasuk proses thinking, jadi sisakan ruang untuk ringkasan panjang.
+  max_tokens: 16000
   messages:
     - role: user
       content: I am building a recipe app. Help me name the main entities in the data model.
@@ -130,8 +130,8 @@ Kirim percakapan apa adanya dengan `"compaction": {"type": "summarize"}`. API me
 
   response = client.beta.messages.create(
       model="claude-opus-5-5",
-      # max_tokens membatasi seluruh panggilan, termasuk thinking apa pun, jadi sediakan beberapa ribu token.
-      max_tokens=4096,
+      # max_tokens membatasi seluruh panggilan, termasuk thinking, jadi sisakan ruang untuk ringkasan panjang.
+      max_tokens=16000,
       betas=["compact-2026-09-04"],
       messages=history,
       compaction={"type": "summarize"},
@@ -157,8 +157,8 @@ Kirim percakapan apa adanya dengan `"compaction": {"type": "summarize"}`. API me
 
   const response = await client.beta.messages.create({
     model: "claude-opus-5-5",
-    // max_tokens membatasi seluruh panggilan, termasuk proses thinking, jadi sediakan beberapa ribu token.
-    max_tokens: 4096,
+    // max_tokens membatasi seluruh panggilan, termasuk proses thinking, jadi sisakan ruang untuk ringkasan panjang.
+    max_tokens: 16000,
     betas: ["compact-2026-09-04"],
     messages: history,
     compaction: { type: "summarize" }
@@ -189,8 +189,8 @@ Kirim percakapan apa adanya dengan `"compaction": {"type": "summarize"}`. API me
   var response = await client.Beta.Messages.Create(new MessageCreateParams
   {
       Model = Model.ClaudeOpus5_5,
-      // max_tokens membatasi seluruh panggilan, termasuk pemikiran apa pun, jadi sediakan beberapa ribu token.
-      MaxTokens = 4096,
+      // MaxTokens membatasi seluruh panggilan, termasuk pemikiran apa pun, jadi sisakan ruang untuk ringkasan yang panjang.
+      MaxTokens = 16000,
       Betas = [AnthropicBeta.Compact2026_09_04],
       Messages = history,
       Compaction = new BetaCompactionConfig(), // type defaults to "summarize"
@@ -212,8 +212,8 @@ Kirim percakapan apa adanya dengan `"compaction": {"type": "summarize"}`. API me
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
   	Model: anthropic.ModelClaudeOpus5_5,
-  	// max_tokens membatasi seluruh panggilan, termasuk proses pemikiran, jadi sediakan beberapa ribu token.
-  	MaxTokens: 4096,
+  	// MaxTokens membatasi seluruh panggilan, termasuk proses thinking, jadi sisakan ruang untuk ringkasan yang panjang.
+  	MaxTokens: 16000,
   	Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaCompact2026_09_04},
   	Messages:  history,
   	Compaction: anthropic.BetaCompactionConfigUnionParam{
@@ -236,8 +236,8 @@ Kirim percakapan apa adanya dengan `"compaction": {"type": "summarize"}`. API me
 
       var params = MessageCreateParams.builder()
           .model(Model.CLAUDE_OPUS_5_5)
-          // max_tokens membatasi seluruh panggilan, termasuk proses thinking, jadi sediakan beberapa ribu token.
-          .maxTokens(4096)
+          // maxTokens membatasi seluruh panggilan, termasuk proses thinking, jadi sisakan ruang untuk ringkasan panjang.
+          .maxTokens(16000)
           .addBeta(AnthropicBeta.COMPACT_2026_09_04)
           .addUserMessage("I am building a recipe app. Help me name the main entities in the data model.")
           .addAssistantMessage("Start with Recipe, Ingredient, and Step. Add a RecipeIngredient entry that holds the quantity and unit for each ingredient in a recipe.")
@@ -272,8 +272,8 @@ Kirim percakapan apa adanya dengan `"compaction": {"type": "summarize"}`. API me
 
   $response = $client->beta->messages->create(
       model: Model::CLAUDE_OPUS_5_5,
-      // max_tokens membatasi seluruh panggilan, termasuk proses thinking, jadi sediakan beberapa ribu token.
-      maxTokens: 4096,
+      // maxTokens membatasi seluruh panggilan, termasuk thinking, jadi sisakan ruang untuk ringkasan yang panjang.
+      maxTokens: 16000,
       betas: [AnthropicBeta::COMPACT_2026_09_04],
       messages: $history,
       compaction: BetaCompactionConfig::with(), // type defaults to 'summarize'
@@ -299,8 +299,8 @@ Kirim percakapan apa adanya dengan `"compaction": {"type": "summarize"}`. API me
 
   response = client.beta.messages.create(
     model: Anthropic::Model::CLAUDE_OPUS_5_5,
-    # max_tokens membatasi seluruh panggilan, termasuk proses thinking apa pun, jadi sediakan beberapa ribu token.
-    max_tokens: 4096,
+    # max_tokens membatasi seluruh panggilan, termasuk pemikiran apa pun, jadi sisakan ruang untuk ringkasan panjang.
+    max_tokens: 16000,
     betas: [Anthropic::AnthropicBeta::COMPACT_2026_09_04],
     messages: history,
     compaction: { type: "summarize" }
@@ -330,8 +330,8 @@ Kirim percakapan apa adanya dengan `"compaction": {"type": "summarize"}`. API me
       BetaMessageParam::user("Good. Now suggest field names for Recipe."),
   ];
 
-  // max_tokens membatasi seluruh panggilan, termasuk proses pemikiran, jadi sediakan beberapa ribu token.
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, history, 4096)
+  // max_tokens membatasi seluruh panggilan, termasuk proses thinking, jadi sisakan ruang untuk ringkasan yang panjang.
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, history, 16_000)
       .add_beta(AnthropicBeta::Compact2026_09_04)
       .compaction(BetaCompactionConfig::summarize());
   let response = client.beta().messages().create(params).await?;
@@ -340,6 +340,8 @@ Kirim percakapan apa adanya dengan `"compaction": {"type": "summarize"}`. API me
   }
   ```
 </CodeGroup>
+
+API meringkas setiap pesan dalam permintaan satu kali. API hanya mengembalikan blok tersebut, tanpa balasan maupun thinking, dan alasan berhentinya adalah `"compaction"`:
 
 ```json Response
 {
@@ -363,11 +365,24 @@ Kirim percakapan apa adanya dengan `"compaction": {"type": "summarize"}`. API me
 }
 ```
 
-Panggilan peringkasan menggunakan model, `system`, `tools`, pengaturan thinking, dan `max_tokens` dari permintaan. Peringkas membaca definisi alat tetapi tidak pernah menjalankan alat, dan respons tidak membawa thinking. `max_tokens` membatasi seluruh panggilan, termasuk thinking apa pun yang dilakukan model sebelum menulis ringkasan, jadi sediakan beberapa ribu token. [Menghitung penggunaan compaction](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#understanding-usage) menunjukkan bagaimana panggilan tersebut ditagih.
-
-Jika giliran `assistant` terakhir diakhiri dengan panggilan alat yang belum memiliki hasil, API menolak permintaan tersebut. Kirim hasil alat dari giliran itu terlebih dahulu. Selain itu, jangan sertakan `stop_sequences`, `output_config.format` untuk structured output, maupun `tool_choice` bertipe `any` atau `tool`. Parameter-parameter tersebut tidak berpengaruh apa pun pada panggilan peringkasan, dan API menolaknya. Percakapan tetap harus muat dalam “context window” (jendela konteks) model, jadi lakukan compaction sebelum percakapan melampauinya, bukan sesudahnya.
+Panggilan peringkasan menggunakan model, prompt sistem, alat, dan pengaturan thinking dari permintaan. Peringkas membaca definisi alat tetapi tidak pernah menjalankan alat. [Menghitung penggunaan compaction](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#understanding-usage) menunjukkan bagaimana panggilan tersebut ditagih.
 
 Saat Anda melakukan streaming respons, blok tiba secara utuh. Anda mendapatkan satu event `content_block_start` yang membawa blok lengkap, lalu `content_block_stop`, tanpa event `content_block_delta`. Event `ping` dapat tiba sebelum atau di antara keduanya.
+
+### Sisakan ruang untuk ringkasan
+
+`max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) dari permintaan membatasi seluruh panggilan, termasuk thinking apa pun sebelum ringkasan. Panggilan yang mencapai batas tersebut [tidak mengembalikan ringkasan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#when-no-summary-comes-back). Contoh ini menyediakan 16.000 token.
+
+### Periksa permintaan sebelum Anda mengirimnya
+
+Permintaan compaction memiliki persyaratan berikut:
+
+* **Model:** Model harus mendukung compaction sesuai permintaan. Untuk memeriksanya, panggil [Models API](https://platform.claude.com/docs/id/api/beta/models/list) dengan header beta dan baca `capabilities.compaction` (csharp, go: `Capabilities.Compaction`) dari model tersebut.
+* **Ukuran percakapan:** Percakapan tetap harus muat dalam “context window” (jendela konteks) model, jadi lakukan compaction sebelum percakapan melampauinya.
+* **Prompt sistem dan alat:** Samakan dengan sisa percakapan. Pada model dengan [“preserved thinking” (pemikiran yang dipertahankan)](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking), ketidakcocokan membuat thinking dalam giliran apa pun yang Anda pertahankan menjadi tidak valid.
+* **Panggilan alat:** Jika giliran `assistant` terakhir diakhiri dengan panggilan alat, kirim hasil alat dari giliran itu terlebih dahulu. Jika tidak, API menolak permintaan tersebut.
+* **Pengelolaan konteks:** Jangan sertakan `context_management` (java, php: `contextManagement`; csharp, go: `ContextManagement`). Anda tidak dapat menggabungkannya dengan compaction sesuai permintaan dalam satu permintaan.
+* **Kontrol output:** Jangan sertakan `stop_sequences` (java, php: `stopSequences`; csharp, go: `StopSequences`), `output_config.format` (ruby: `output_config.format_`; java, php: `outputConfig.format`; csharp, go: `OutputConfig.Format`), maupun `tool_choice` (java, php: `toolChoice`; csharp, go: `ToolChoice`) bertipe `any` atau `tool`. Parameter-parameter tersebut tidak berpengaruh apa pun pada panggilan peringkasan, dan API menolaknya.
 
 ## Melanjutkan dari ringkasan
 
@@ -427,7 +442,7 @@ Untuk melakukan compaction pada percakapan yang sudah diawali dengan sebuah blok
 
 ## Compaction dalam loop
 
-Setelah setiap giliran, loop menjumlahkan token input dan output dari respons terakhir, karena permintaan berikutnya juga mengirim balasan tersebut. Ketika total itu melewati batas dan masih ada giliran lain yang akan datang, loop mengirim permintaan compaction dengan model dan prompt `system` yang sama, memeriksa `stop_reason`, mengganti riwayatnya dengan pesan yang dikembalikan, dan mencetak giliran yang didahului oleh compaction tersebut. Batas sampel sebesar 2.500 token sengaja dibuat rendah, agar percakapan yang singkat pun mengalami compaction. Atur batas Anda mendekati anggaran input Anda yang sebenarnya.
+Setelah setiap giliran, loop menjumlahkan token input dan output dari respons terakhir, karena permintaan berikutnya juga mengirim balasan tersebut. Ketika total itu melewati batas dan masih ada giliran lain yang akan datang, loop mengirim permintaan compaction dengan model dan prompt sistem yang sama. Kemudian loop memeriksa alasan berhenti, mengganti riwayatnya dengan pesan yang dikembalikan, dan mencetak giliran yang didahului oleh compaction tersebut. Batas 2.000 token dalam contoh ini sengaja dibuat rendah, agar percakapan yang singkat pun mengalami compaction. Atur batas Anda mendekati anggaran input Anda yang sebenarnya.
 
 <CodeGroup exclude="shell:cURL, shell:CLI">
   <CodeGroupItem language="cURL">
@@ -443,8 +458,8 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
 
   client = anthropic.Anthropic()
 
-  # Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini dibuat rendah agar percakapan pendek pun mengalami compaction.
-  COMPACT_AT_TOKENS = 2500
+  # Atur ini mendekati anggaran input Anda yang sebenarnya. Di sini dibuat rendah agar percakapan pendek pun dipadatkan.
+  COMPACT_AT_TOKENS = 2000
   SYSTEM = "You help design a recipe app's data model. Keep answers short."
 
   QUESTIONS = [
@@ -475,14 +490,14 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
       if conversation_tokens > COMPACT_AT_TOKENS and turn < len(QUESTIONS):
           summary = client.beta.messages.create(
               model="claude-opus-5-5",
-              max_tokens=4096,
+              max_tokens=16000,
               system=SYSTEM,
               betas=["compact-2026-09-04"],
               messages=history,
               compaction={"type": "summarize"},
           )
           if summary.stop_reason == "compaction":
-              # Gunakan client.beta.messages. Jika Anda memanggil client.messages dan menyerialisasi blok sendiri,
+              # Gunakan client.beta.messages. Jika Anda memanggil client.messages dan menserialisasi blok sendiri,
               # gunakan to_dict() atau model_dump(exclude_none=True): model_dump() biasa menambahkan
               # citations: null dan text: null ke blok, dan API akan menolaknya.
               history = [{"role": "assistant", "content": summary.content}]
@@ -492,8 +507,8 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
   ```typescript TypeScript
   const client = new Anthropic();
 
-  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun mengalami compaction.
-  const compactAtTokens = 2500;
+  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
+  const compactAtTokens = 2000;
   const systemPrompt = "You help design a recipe app's data model. Keep answers short.";
 
   const questions = [
@@ -525,7 +540,7 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
     if (conversationTokens > compactAtTokens && turn < questions.length) {
       const summary = await client.beta.messages.create({
         model: "claude-opus-5-5",
-        max_tokens: 4096,
+        max_tokens: 16000,
         system: systemPrompt,
         betas: ["compact-2026-09-04"],
         messages: history,
@@ -546,8 +561,8 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
 
   AnthropicClient client = new();
 
-  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun mengalami compaction.
-  const int CompactAtTokens = 2500;
+  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
+  const int CompactAtTokens = 2000;
   const string SystemPrompt = "You help design a recipe app's data model. Keep answers short.";
 
   string[] questions =
@@ -580,14 +595,14 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
           Content = response.Content.Select(block => new BetaContentBlockParam(block.Json)).ToList(),
       });
 
-      // Permintaan berikutnya juga mengirim balasan ini, jadi ikut hitung balasan tersebut.
+      // Permintaan berikutnya juga mengirim balasan ini, jadi sertakan dalam hitungan.
       var conversationTokens = response.Usage.InputTokens + response.Usage.OutputTokens;
       if (conversationTokens > CompactAtTokens && turn < questions.Length)
       {
           var summary = await client.Beta.Messages.Create(new MessageCreateParams
           {
               Model = Model.ClaudeOpus5_5,
-              MaxTokens = 4096,
+              MaxTokens = 16000,
               System = SystemPrompt,
               Betas = [AnthropicBeta.Compact2026_09_04],
               Messages = history,
@@ -612,8 +627,8 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
   ctx := context.Background()
   client := anthropic.NewClient()
 
-  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini dibuat rendah agar percakapan singkat pun mengalami compaction.
-  const compactAtTokens = 2500
+  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini dibuat rendah agar percakapan singkat pun dipadatkan.
+  const compactAtTokens = 2000
   system := []anthropic.BetaTextBlockParam{{Text: "You help design a recipe app's data model. Keep answers short."}}
 
   questions := []string{
@@ -643,12 +658,12 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
   	}
   	history = append(history, response.ToParam())
 
-  	// Permintaan berikutnya juga mengirim balasan ini, jadi hitung juga.
+  	// Permintaan berikutnya juga mengirim balasan ini, jadi ikut hitung.
   	conversationTokens := response.Usage.InputTokens + response.Usage.OutputTokens
   	if conversationTokens > compactAtTokens && turn < len(questions) {
   		summary, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
   			Model:     anthropic.ModelClaudeOpus5_5,
-  			MaxTokens: 4096,
+  			MaxTokens: 16000,
   			System:    system,
   			Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaCompact2026_09_04},
   			Messages:  history,
@@ -674,8 +689,8 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
   import com.anthropic.models.beta.messages.BetaStopReason;
   import com.anthropic.models.beta.messages.MessageCreateParams;
 
-  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun mengalami compaction.
-  static final long COMPACT_AT_TOKENS = 2500;
+  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
+  static final long COMPACT_AT_TOKENS = 2000;
   static final String SYSTEM = "You help design a recipe app's data model. Keep answers short.";
 
   void main() {
@@ -705,12 +720,12 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
           var response = client.beta().messages().create(params);
           history.add(response.toParam());
 
-          // Permintaan berikutnya juga mengirim balasan ini, jadi sertakan balasan ini dalam hitungan.
+          // Permintaan berikutnya juga mengirim balasan ini, jadi hitunglah juga.
           long conversationTokens = response.usage().inputTokens() + response.usage().outputTokens();
           if (conversationTokens > COMPACT_AT_TOKENS && turn < questions.size()) {
               var summaryParams = MessageCreateParams.builder()
                   .model(Model.CLAUDE_OPUS_5_5)
-                  .maxTokens(4096)
+                  .maxTokens(16000)
                   .system(SYSTEM)
                   .addBeta(AnthropicBeta.COMPACT_2026_09_04)
                   .messages(history)
@@ -736,8 +751,8 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
 
   $client = new Client();
 
-  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini dibuat rendah agar compaction terjadi bahkan pada percakapan singkat.
-  const COMPACT_AT_TOKENS = 2500;
+  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
+  const COMPACT_AT_TOKENS = 2000;
   const SYSTEM = "You help design a recipe app's data model. Keep answers short.";
 
   $questions = [
@@ -764,12 +779,12 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
       );
       $history[] = BetaMessageParam::with(role: Role::ASSISTANT, content: $response->content);
 
-      // Permintaan berikutnya juga mengirim balasan ini, jadi sertakan dalam hitungan.
+      // Permintaan berikutnya juga mengirim balasan ini, jadi ikut hitunglah.
       $conversationTokens = $response->usage->inputTokens + $response->usage->outputTokens;
       if ($conversationTokens > COMPACT_AT_TOKENS && $turn < count($questions)) {
           $summary = $client->beta->messages->create(
               model: Model::CLAUDE_OPUS_5_5,
-              maxTokens: 4096,
+              maxTokens: 16000,
               system: SYSTEM,
               betas: [AnthropicBeta::COMPACT_2026_09_04],
               messages: $history,
@@ -786,8 +801,8 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
   ```ruby Ruby
   client = Anthropic::Client.new
 
-  # Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini sengaja rendah agar percakapan singkat pun mengalami compaction.
-  COMPACT_AT_TOKENS = 2500
+  # Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
+  COMPACT_AT_TOKENS = 2000
   SYSTEM = "You help design a recipe app's data model. Keep answers short."
 
   questions = [
@@ -813,12 +828,12 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
     )
     history << { role: "assistant", content: response.content }
 
-    # Permintaan berikutnya juga mengirim balasan ini, jadi sertakan dalam hitungan.
+    # Permintaan berikutnya juga mengirim balasan ini, jadi hitung juga.
     conversation_tokens = response.usage.input_tokens + response.usage.output_tokens
     if conversation_tokens > COMPACT_AT_TOKENS && turn < questions.length
       summary = client.beta.messages.create(
         model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        max_tokens: 4096,
+        max_tokens: 16000,
         system_: SYSTEM,
         betas: [Anthropic::AnthropicBeta::COMPACT_2026_09_04],
         messages: history,
@@ -845,8 +860,8 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
 
   let client = anthropic::Client::from_env()?;
 
-  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini dibuat rendah agar percakapan singkat pun dipadatkan.
-  const COMPACT_AT_TOKENS: i64 = 2500;
+  // Atur nilai ini mendekati anggaran input Anda yang sebenarnya. Di sini nilainya rendah agar percakapan singkat pun dipadatkan.
+  const COMPACT_AT_TOKENS: i64 = 2000;
   const SYSTEM: &str = "You help design a recipe app's data model. Keep answers short.";
 
   let questions = [
@@ -866,14 +881,14 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
   for (turn, question) in (1..).zip(questions) {
       params = params.add_message(BetaMessageParam::user(question));
       let response = client.beta().messages().create(&params).await?;
-      // Permintaan berikutnya juga mengirim balasan ini, jadi hitung juga.
+      // Permintaan berikutnya juga mengirim balasan ini, jadi hitunglah.
       let conversation_tokens = response.usage.input_tokens + response.usage.output_tokens;
       params = params.add_message(response);
 
       if conversation_tokens > COMPACT_AT_TOKENS && turn < questions.len() {
           let summary_params = params
               .clone()
-              .max_tokens(4096)
+              .max_tokens(16_000)
               .compaction(BetaCompactionConfig::summarize());
           let summary = client.beta().messages().create(summary_params).await?;
           if summary.stop_reason == Some(BetaStopReason::Compaction) {
@@ -887,9 +902,15 @@ Setelah setiap giliran, loop menjumlahkan token input dan output dari respons te
 
 Pemeriksaan `stop_reason` dilakukan sebelum kode mencari blok; [Menangani ringkasan yang tidak ada atau error](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#when-no-summary-comes-back) menjelaskan alasannya. Riwayat diganti, bukan ditambahkan: pesan yang dikembalikan menggantikan setiap pesan yang dibawa permintaan, sesuai aturan di [Melanjutkan dari ringkasan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#continue-from-the-summary). Ketika tidak ada ringkasan yang dikembalikan, loop mempertahankan riwayatnya dan meminta lagi setelah giliran berikutnya.
 
+### Melakukan compaction dengan tool runner
+
 [Tool runner](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner) SDK dapat mengirim permintaan compaction untuk Anda. Saat Anda memutuskan untuk melakukan compaction, panggil `compact_before_next_turn()` (ruby: `compact_before_next_turn`; typescript, java, php: `compactBeforeNextTurn()`; csharp, go: `CompactBeforeNextTurn()`) pada runner. Setelah giliran saat ini dan panggilan alatnya selesai, runner mengirim permintaan compaction dan mengganti riwayatnya dengan pesan yang dikembalikan. Buat runner dengan beta `compact-2026-09-04`, karena runner tidak menambahkannya.
 
-Runner menyusun permintaan compaction dari parameternya sendiri dan tidak menyertakan `context_management`. Runner juga tidak menyertakan `stop_sequences`, `tool_choice` bertipe `any` atau `tool`, dan `output_config.format` untuk structured output, yang ditolak API pada permintaan compaction. [Meminta ringkasan](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#request-a-summary) menjelaskan alasannya. Runner mengirimkannya lagi pada permintaan-permintaan berikutnya. Versi SDK sebelum Python 1.8.0, TypeScript 0.128.0, C# 12.50.0, Go 1.75.0, dan Java 2.65.0 juga mengirimkannya pada permintaan compaction. Pada versi-versi tersebut, runner yang menetapkan salah satu parameter ini akan mendapatkan error 400. Runner mengirim [task budget](https://platform.claude.com/docs/id/build-with-claude/task-budgets) (anggaran tugas) tanpa perubahan. Jika `output_config.task_budget` menetapkan `remaining`, permintaan compaction mengembalikan error 400, jadi biarkan `remaining` tidak ditetapkan (lihat [Batasan dan interaksi dengan fitur lain](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#how-it-fits-with-the-rest-of-the-api)). Runner tidak dapat melakukan compaction selama `context_management`-nya memiliki edit compaction, jadi gunakan satu jenis compaction saja pada sebuah runner.
+Runner menyusun permintaan compaction dari parameternya sendiri:
+
+* **Pengelolaan konteks:** Runner tidak menyertakan `context_management` (java, php: `contextManagement`; csharp, go: `ContextManagement`). Runner tidak dapat melakukan compaction selama field tersebut memiliki edit compaction, jadi gunakan satu jenis compaction saja pada sebuah runner.
+* **Kontrol output:** Runner tidak menyertakan [kontrol output yang ditolak API](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#check-the-request-before-you-send-it), lalu mengirimkannya lagi pada permintaan-permintaan berikutnya. Jika salah satunya menyebabkan error 400 pada permintaan compaction, tingkatkan ke [versi terbaru SDK Anda](https://platform.claude.com/docs/id/cli-sdks-libraries/overview#latest-versions).
+* **Anggaran tugas:** Runner mengirim [task budget](https://platform.claude.com/docs/id/build-with-claude/task-budgets) (anggaran tugas) tanpa perubahan. Biarkan `output_config.task_budget.remaining` (java, php: `outputConfig.taskBudget.remaining`; csharp, go: `OutputConfig.TaskBudget.Remaining`) tidak ditetapkan, atau permintaan compaction akan [mengembalikan error 400](https://platform.claude.com/docs/id/build-with-claude/compaction-on-demand#how-it-fits-with-the-rest-of-the-api).
 
 ### Kapan melakukan compaction
 

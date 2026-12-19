@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/sessions
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 783f110aa3fd9085679c015c6a6736841b027749d962f4f6a79c7ffacf1bc09a
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 725863d9f60e6a94ed2134d1204a5a21d8dd088b6c26b8e208ddcc6b63edb87a
 ---
 
 ---
@@ -282,8 +282,8 @@ Contoh berikut membuat sesi dengan satu `user.message` di `initial_events` (java
           },
       ],
   )
-  # initial_events tidak digemakan pada respons create; baca kembali
-  # dari daftar event milik sesi.
+  # initial_events tidak dikembalikan di respons create; baca kembali
+  # dari daftar event sesi.
   for event in client.beta.sessions.events.list(seeded_session.id):
       if event.type == "user.message":
           for block in event.content:
@@ -303,8 +303,8 @@ Contoh berikut membuat sesi dengan satu `user.message` di `initial_events` (java
     ]
   });
 
-  // initial_events tidak digemakan pada respons create; daftarkan event
-  // sesi untuk membaca kembali pesan yang di-seed.
+  // initial_events tidak dikembalikan di respons create; ambil daftar event sesi
+  // untuk membaca kembali pesan yang di-seed.
   for await (const event of client.beta.sessions.events.list(seededSession.id)) {
     if (event.type === "user.message") {
       for (const block of event.content) {
@@ -335,7 +335,7 @@ Contoh berikut membuat sesi dengan satu `user.message` di `initial_events` (java
           },
       ],
   });
-  // initial_events tidak digemakan pada respons create; baca kembali
+  // initial_events tidak dikembalikan di respons create; baca kembali
   // dari daftar event sesi.
   var seededEvents = await client.Beta.Sessions.Events.List(seededSession.ID);
   await foreach (var sessionEvent in seededEvents.Paginate())
@@ -372,8 +372,8 @@ Contoh berikut membuat sesi dengan satu `user.message` di `initial_events` (java
   if err != nil {
   	panic(err)
   }
-  // initial_events tidak digaungkan pada respons create, jadi daftarkan
-  // event sesi untuk membaca kembali user.message yang di-seed.
+  // initial_events tidak dikembalikan pada respons create, jadi ambil daftar
+  // event sesi untuk membaca kembali user.message yang telah disemai.
   seededEvents, err := client.Beta.Sessions.Events.List(ctx, seededSession.ID, anthropic.BetaSessionEventListParams{})
   if err != nil {
   	panic(err)
@@ -398,8 +398,8 @@ Contoh berikut membuat sesi dengan satu `user.message` di `initial_events` (java
           .addTextContent("List the files in the working directory.")
           .build())
       .build());
-  // initial_events tidak digemakan pada respons create; daftarkan
-  // event sesi untuk membaca kembali user.message yang di-seed.
+  // initial_events tidak dikembalikan di respons create; ambil daftar
+  // event sesi untuk membaca kembali user.message yang disemai.
   for (var event : client.beta().sessions().events().list(seededSession.id()).autoPager()) {
       if (event.isUserMessage()) {
           for (var contentBlock : event.asUserMessage().content()) {
@@ -423,8 +423,8 @@ Contoh berikut membuat sesi dengan satu `user.message` di `initial_events` (java
       ],
   );
 
-  // initial_events tidak digemakan pada respons create; baca kembali
-  // dari daftar event sesi.
+  // initial_events tidak dikembalikan di respons create; baca kembali
+  // dari daftar event milik sesi.
   $seededEvents = $client->beta->sessions->events->list($seededSession->id);
   foreach ($seededEvents->getItems() as $event) {
       if ($event->type === 'user.message') {
@@ -445,8 +445,8 @@ Contoh berikut membuat sesi dengan satu `user.message` di `initial_events` (java
     ]
   )
 
-  # initial_events tidak digemakan pada respons create; baca kembali dari
-  # daftar event milik sesi.
+  # initial_events tidak dikembalikan di respons create; baca kembali dari
+  # daftar event sesi.
   client.beta.sessions.events.list(seeded_session.id).auto_paging_each do |event|
     next unless event.type == :"user.message"
     event.content.each do |block|
@@ -469,7 +469,7 @@ Contoh berikut membuat sesi dengan satu `user.message` di `initial_events` (java
   let seeded_session = client.beta().sessions().create(params).await?;
 
   // initial_events tidak dikembalikan di respons create; baca kembali
-  // dari daftar event sesi.
+  // dari daftar event milik sesi.
   let events = client.beta().sessions().events();
   let mut history = events.list(&seeded_session.id).auto_pager();
   while let Some(event) = history.try_next().await? {
@@ -563,7 +563,7 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
       },
       environment_id=environment.id,
   )
-  # Agen pada respons adalah snapshot terselesaikan dengan override yang diterapkan.
+  # Agent pada respons adalah snapshot hasil resolusi dengan override diterapkan.
   print(f"Model: {override_session.agent.model.id}")
   print(f"System: {override_session.agent.system}")
   ```
@@ -578,7 +578,7 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
     },
     environment_id: environment.id
   });
-  // Agen pada respons adalah snapshot terselesaikan dengan override yang diterapkan.
+  // Agent di respons adalah snapshot terselesaikan dengan override diterapkan.
   console.log(`Model: ${overrideSession.agent.model.id}`);
   console.log(`System: ${overrideSession.agent.system}`);
   ```
@@ -597,7 +597,7 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
       },
       EnvironmentID = environment.ID,
   });
-  // Agen pada respons adalah snapshot yang sudah diresolusi dengan override diterapkan.
+  // Agen pada respons adalah snapshot yang di-resolve dengan override diterapkan.
   Console.WriteLine($"Model: {overrideSession.Agent.Model.ID.Raw()}");
   Console.WriteLine($"System: {overrideSession.Agent.System ?? "null"}");
   ```
@@ -610,7 +610,7 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
   			Model: anthropic.BetaManagedAgentsModelConfigParams{
   				ID: anthropic.BetaManagedAgentsModelClaudeSonnet5_5,
   			},
-  			// Kosongkan prompt sistem agen untuk sesi ini.
+  			// Hapus prompt sistem agen untuk sesi ini.
   			System: param.Null[string](),
   		},
   	},
@@ -619,7 +619,7 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
   if err != nil {
   	panic(err)
   }
-  // Agen pada respons adalah snapshot yang telah diselesaikan dengan override diterapkan.
+  // Agen pada respons adalah snapshot terselesaikan dengan override diterapkan.
   fmt.Printf("Model: %s\n", overrideSession.Agent.Model.ID)
   fmt.Printf("System: %q\n", overrideSession.Agent.System)
   ```
@@ -635,7 +635,7 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
           .build())
       .environmentId(environment.id())
       .build());
-  // Agen pada respons adalah snapshot terselesaikan dengan override diterapkan.
+  // agent pada respons adalah snapshot teresolusi dengan override yang diterapkan.
   IO.println("Model: " + overrideSession.agent().model().id());
   IO.println("System: " + overrideSession.agent().system().orElse("null"));
   ```
@@ -643,34 +643,34 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
   ```php PHP
   $overrides = BetaManagedAgentsAgentWithOverridesParams::with(
       id: $agent->id,
-      model: ['id' => 'claude-sonnet-5-5'],
+      model: ['id' => BetaManagedAgentsModel::CLAUDE_SONNET_5_5],
   );
   // Kosongkan prompt sistem untuk sesi ini. Akses array diperlukan di sini:
-  // create() menghapus null dari array mentah dan ::with() menganggap arg null diabaikan.
+  // create() menghapus null dari array mentah dan ::with() menganggap arg null sebagai dihilangkan.
   $overrides['system'] = null;
 
   $overrideSession = $client->beta->sessions->create(
       agent: $overrides,
       environmentID: $environment->id,
   );
-  // Agen pada respons adalah snapshot terselesaikan dengan override yang diterapkan.
+  // Agent pada respons adalah snapshot hasil resolusi dengan override diterapkan.
   echo "Model: {$overrideSession->agent->model->id}\n";
   echo 'System: ' . ($overrideSession->agent->system ?? 'null') . "\n";
   ```
 
   ```ruby Ruby
-  # Override prompt sistem adalah `system_` (garis bawah di akhir) karena
-  # `system` biasa adalah Kernel#system milik Ruby. Menyetelnya ke nil menghapus prompt.
+  # Penimpaan prompt sistem adalah `system_` (garis bawah di akhir) karena
+  # `system` biasa adalah Kernel#system milik Ruby. Mengaturnya ke nil menghapus prompt.
   override_session = client.beta.sessions.create(
     agent: Anthropic::Beta::BetaManagedAgentsAgentWithOverridesParams.new(
       type: :agent_with_overrides,
       id: agent.id,
-      model: {id: "claude-sonnet-5-5"},
+      model: {id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_SONNET_5_5},
       system_: nil
     ),
     environment_id: environment.id
   )
-  # Agen pada respons adalah snapshot terselesaikan dengan override yang diterapkan.
+  # Agen pada respons adalah snapshot terselesaikan dengan penimpaan diterapkan.
   puts "Model: #{override_session.agent.model.id}"
   puts "System: #{override_session.agent.system_.inspect}"
   ```
@@ -687,7 +687,7 @@ Contoh berikut memulai sesi yang menimpa model dan mengosongkan prompt sistem:
       .build();
   let override_session = client.beta().sessions().create(params).await?;
 
-  // Agent pada respons adalah snapshot yang telah di-resolve dengan override diterapkan.
+  // Agent di respons adalah snapshot terselesaikan dengan override yang diterapkan.
   println!("Model: {}", override_session.agent.model.id);
   println!("System: {:?}", override_session.agent.system);
   ```

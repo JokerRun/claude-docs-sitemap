@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/admin-api-keys
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: cedef7be451d663d4b9fc3487b8d9f72757d818e65cea8dab2741dbe70c3624a
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 6dbd13471faec94cd15df83bbb52606b610d1ed623a05c1a20036629571c4dd2
 ---
 
 ---
@@ -99,27 +99,16 @@ Seseorang memerlukan peran admin untuk masuk dengan scope `org:admin`. Untuk per
 Anda memerlukan versi terbaru CLI `ant`. Untuk memeriksa versi Anda, bandingkan output `ant --version` dengan rilis terbaru di [halaman rilis GitHub](https://github.com/anthropics/anthropic-cli/releases) CLI tersebut. Untuk menginstal versi terbaru, gunakan salah satu metode berikut:
 
 <Tabs noDeepLinks>
+  <Tab title="curl (macOS, Linux, WSL)">
+    ```bash
+    curl -fsSL https://platform.claude.com/install/ant.sh | sh
+    ```
+  </Tab>
+
   <Tab title="Homebrew (macOS)">
     ```bash
     brew install anthropics/tap/ant
     ```
-  </Tab>
-
-  <Tab title="curl (Linux/WSL)">
-    Untuk lingkungan Linux, unduh biner rilis secara langsung.
-
-    ```bash
-    VERSION=2.21.0
-    OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-    case $(uname -m) in
-      x86_64) ARCH=amd64 ;;
-      aarch64) ARCH=arm64 ;;
-    esac
-    curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-      | sudo tar -xz -C /usr/local/bin ant
-    ```
-
-    Anda dapat menemukan semua rilis di [halaman rilis GitHub](https://github.com/anthropics/anthropic-cli/releases).
   </Tab>
 
   <Tab title="go install">
@@ -137,7 +126,7 @@ Anda memerlukan versi terbaru CLI `ant`. Untuk memeriksa versi Anda, bandingkan 
   </Tab>
 </Tabs>
 
-Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan langkah-langkah Linux. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
+Di Windows, Anda dapat menginstal CLI di dalam [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) dengan perintah curl. Jika Anda masuk melalui CLI di dalam WSL, jalankan juga kode Anda di sana agar kode tersebut dapat menemukan sesi masuk Anda.
 
 Tidak seperti proses masuk biasa yang berlaku dalam satu workspace, proses masuk admin dapat membuat perubahan di seluruh organisasi Anda.
 

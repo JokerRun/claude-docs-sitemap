@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 0e7eefb876a8576b38a816046e297b3e26595ef7f048ddd1d8e9c98215ccd8d2
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 17cc2c547e4f352ea26fdae9230bbb75a06e12525c5f3248aae75546ee03d315
 ---
 
 ---
@@ -139,6 +139,8 @@ Get Session
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/sessions/events/list
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 866dfa816b1752f29e7fa3153ea03747ca45c9e932d0829a5177b36b39365615
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 2167f789ee3be96c5aa50a44745809b15d7db2c76bf017b08134055282afa185
 ---
 
 ---
@@ -259,6 +259,8 @@ Lists the session's events. The result of a built-in tool call can be a `user.to
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

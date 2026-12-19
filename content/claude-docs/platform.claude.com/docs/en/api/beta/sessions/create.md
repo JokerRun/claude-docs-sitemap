@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/create
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 18b5eb36026b871c9a401257898c38ec07dac350bd8f5ab669fdb00ee663d0c8
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 28a3bb38816db5cdd39b3a6a776c1ea3c25fc629689a660fa867c995321a9aeb
 ---
 
 ---
@@ -135,6 +135,8 @@ Create Session
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

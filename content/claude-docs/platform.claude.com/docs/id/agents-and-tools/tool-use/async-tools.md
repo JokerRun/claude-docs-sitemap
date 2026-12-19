@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/async-tools
-fetched_at: 2026-12-13T02:16:31.977630Z
-sha256: 8ee5f0161f4e33f6756052880acaae6d30f21620046b0a99be189d5ba663d0bd
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 5ac902ac0a824c37cd6de91d10482f6a943e4c266c79388b67c4fb59b7f0cd78
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Tanpa thread pesan, alat asinkron tidak menambahkan penyimpanan sendiri. Pada thread pesan, yang tidak memiliki kelayakan ZDR, retensi thread itu sendiri berlaku untuk seluruh percakapan, termasuk panggilan yang sedang berjalan.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Tanpa thread pesan, alat asinkron tidak menambahkan penyimpanan sendiri. Pada thread pesan, yang tidak memiliki kelayakan ZDR, retensi thread itu sendiri berlaku untuk seluruh percakapan, termasuk panggilan yang sedang berjalan.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -108,7 +108,7 @@ Di Claude API, untuk memeriksa model dalam kode sebelum Anda mengirim request, b
 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
-| Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Tidak layak |
+| Status | Layak (pembatasan berlaku untuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Tidak layak |
 | Detail | Tanpa thread pesan, alat asinkron tidak menambahkan penyimpanan sendiri. Pada thread pesan, yang tidak memiliki kelayakan ZDR, retensi thread itu sendiri berlaku untuk seluruh percakapan, termasuk panggilan yang sedang berjalan. | — |
 
 Endpoint yang berlaku:

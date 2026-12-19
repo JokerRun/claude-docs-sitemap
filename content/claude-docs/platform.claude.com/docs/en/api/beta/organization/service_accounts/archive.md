@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/service_accounts/archive
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 395e7455988f30b8e0b74dc98359a8f79d5ebdec67a8ba436764fadf6911d879
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 361ee499330e382851296ce110e61e26f1dea6b455375217ff82e224d148c865
 ---
 
 ---
@@ -146,6 +146,8 @@ those rules first or change their target to another service account.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

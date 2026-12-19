@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/agents/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 54d480e11f9f624a101959b3783f08081dd79c5c9d35fc421102b88baf74d9a4
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: e639e5d90b93bf4bf2e52d3797769eed66d96ed430324ace6bbfe751fa4bd41c
 ---
 
 ---
@@ -147,6 +147,8 @@ Get Agent
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/sessions
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: ffe4afc7fd9286fac69d7e7869f3799b55f1ad5ae0e568a3705f9f5cb2162314
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 323c05497ee2fd8a0eeddc5cde9cecef18bcc1c873c0da51921b47ba213cad23
 ---
 
 ---
@@ -643,7 +643,7 @@ The following example starts a session that overrides the model and clears the s
   ```php PHP
   $overrides = BetaManagedAgentsAgentWithOverridesParams::with(
       id: $agent->id,
-      model: ['id' => 'claude-sonnet-5-5'],
+      model: ['id' => BetaManagedAgentsModel::CLAUDE_SONNET_5_5],
   );
   // Clear the system prompt for this session. Array access is required here:
   // create() strips nulls from raw arrays and ::with() treats null args as omitted.
@@ -665,7 +665,7 @@ The following example starts a session that overrides the model and clears the s
     agent: Anthropic::Beta::BetaManagedAgentsAgentWithOverridesParams.new(
       type: :agent_with_overrides,
       id: agent.id,
-      model: {id: "claude-sonnet-5-5"},
+      model: {id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_SONNET_5_5},
       system_: nil
     ),
     environment_id: environment.id

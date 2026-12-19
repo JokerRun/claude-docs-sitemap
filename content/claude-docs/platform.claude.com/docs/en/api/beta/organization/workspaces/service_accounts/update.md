@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/workspaces/service_accounts/update
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 378586d3dd93211f724d6c9d6fb2ce4f11f26add664ee6beb1c52ddedb19352c
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 3969adb12fe6d6aa5365b8dac6584ec5e72842c9309618778cf821637974bdda
 ---
 
 ---
@@ -152,6 +152,8 @@ rejected.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

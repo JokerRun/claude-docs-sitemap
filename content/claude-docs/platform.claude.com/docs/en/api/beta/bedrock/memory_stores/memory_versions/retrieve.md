@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/memory_versions/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: abe195fea4906c396268bc0d28b339776f51a96b7b04c36fe59da19170fc215b
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: c89cfc4474288d971dd88336d569c60f167af452f373306ed9479eac02d8a386
 ---
 
 ---
@@ -159,6 +159,8 @@ Retrieve a Memory Version
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

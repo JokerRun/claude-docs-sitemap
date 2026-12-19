@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/platforms
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: a4419b39e7925823eb525b22f0d473f63a01bc535eba87609112d3d3072f1cd1
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 9a169870a7c5b191a64fe2c19986b68f498b88567e86b068168c9c13095de36a
 ---
 
 ---
@@ -38,7 +38,7 @@ Choose a platform based on how you like to work and where your project lives.
 
 The CLI is the most complete surface for terminal-native work: scripting and the Agent SDK are CLI-only. Desktop and the IDE extensions trade some CLI-only features for visual review and tighter editor integration. You can mix surfaces on the same project. Local sessions in the CLI, Desktop, and the IDE extensions read the same settings, `CLAUDE.md`, and `.mcp.json` files.
 
-Third-party providers work in the CLI, [VS Code](https://code.claude.com/docs/en/vs-code.md#use-third-party-providers), and [JetBrains](https://code.claude.com/docs/en/feature-availability.md#features-available-on-every-provider), which runs the CLI in your IDE's terminal. [Desktop](https://code.claude.com/docs/en/desktop.md) can [connect through an LLM gateway](https://code.claude.com/docs/en/llm-gateway-connect.md#desktop-app). To run Desktop's Code tab on Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry, use [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/overview).
+Third-party providers work in the CLI, [VS Code](https://code.claude.com/docs/en/vs-code.md#use-third-party-providers), and [JetBrains](https://code.claude.com/docs/en/feature-availability.md#features-available-on-every-provider), which runs the CLI in your IDE's terminal. [Desktop](https://code.claude.com/docs/en/desktop.md) can [connect through an LLM gateway](https://code.claude.com/docs/en/llm-gateway-connect.md#desktop-app). To run Desktop's Code tab on a supported cloud provider, such as [Amazon Bedrock](https://code.claude.com/docs/en/amazon-bedrock.md) or [Claude Platform on AWS](https://code.claude.com/docs/en/claude-platform-on-aws.md), use [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/overview).
 
 ## Connect your tools
 

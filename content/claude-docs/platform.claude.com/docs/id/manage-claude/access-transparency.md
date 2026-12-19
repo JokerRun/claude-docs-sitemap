@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/access-transparency
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: f3d77b4adbc7a5bd2f6e52896ec6bd1ea97f62c409f47b77a8e133b28382b522
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: eca02f9a19881bb4195b4ca108336bfac06615269dfa18dbdb290b3f39f4170b
 ---
 
 ---
@@ -54,7 +54,7 @@ Personel Anthropic mengakses konten pelanggan hanya dalam kondisi yang telah dit
 
 ## Memulai
 
-Jika organisasi Anda memiliki [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) atau Enterprise Data Controls, Anda tidak perlu meminta Access Transparency. Di Claude Platform, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed), fitur ini aktif secara otomatis saat Anda mengambil langkah-langkah tertentu. [Periksa Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) menjelaskan langkah-langkah mana yang dimaksud dan apakah fitur ini mencakup organisasi Anda atau satu workspace.
+Jika organisasi Anda memiliki [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) atau Enterprise Data Controls, Anda tidak perlu meminta Access Transparency. Di Claude Platform, Claude Platform on AWS, dan Claude Models on Google Cloud (Anthropic managed), fitur ini aktif secara otomatis untuk sebuah workspace saat Anda mengambil langkah-langkah tertentu di sana. [Periksa Access Transparency](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) menjelaskan langkah-langkah mana yang dimaksud.
 
 Untuk mengaktifkan Access Transparency untuk seluruh organisasi Anda:
 
@@ -81,8 +81,7 @@ Sebelum Anda melampirkan [kunci enkripsi yang dikelola pelanggan](https://platfo
 Melampirkan kunci dapat mengaktifkan Access Transparency. Kasus pertama yang sesuai dengan organisasi Anda menentukan di mana fitur ini aktif:
 
 * **Menawarkan Enterprise Frontier Safeguards kepada pelanggan Anda:** Setelah [penyiapan oleh Anthropic](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup), kasus ini mencakup organisasi yang membawa lalu lintas pelanggan Anda. Melampirkan kunci tidak mengaktifkan Access Transparency untuk seluruh organisasi tersebut. Fitur ini menjadi aktif per workspace. Lihat [Kapan dan di mana Access Transparency aktif](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules#when-it-turns-on).
-* **Claude Platform on AWS:** Access Transparency hanya aktif untuk workspace tempat Anda melampirkan kunci.
-* **Claude Platform atau Claude Models on Google Cloud (Anthropic managed):** Access Transparency aktif untuk seluruh organisasi Anda.
+* **Claude Platform, Claude Platform on AWS, atau Claude Models on Google Cloud (Anthropic managed):** Access Transparency hanya aktif untuk workspace tempat Anda melampirkan kunci.
 * **Claude Enterprise:** Access Transparency aktif untuk seluruh organisasi Anda, tetapi tidak mencakup konten di claude.ai. Lihat [Apa yang tidak dicakup Access Transparency](https://platform.claude.com/docs/id/manage-claude/access-transparency#what-access-transparency-does-not-cover).
 
 Melampirkan kunci tidak mengaktifkan Access Transparency untuk organisasi lain di bawah [organisasi induk](https://platform.claude.com/docs/id/manage-claude/compliance-api-access#which-key-do-you-need) Anda.

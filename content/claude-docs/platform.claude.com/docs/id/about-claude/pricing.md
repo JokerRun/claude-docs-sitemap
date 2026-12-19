@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/about-claude/pricing
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: b724c3da95fd69dbe95d99f4bc25022a9adf525d3c11d195e8196ce9c2f388a0
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 35fba96ba5331158f8ac537b2b69fad27b97ac97a83473107566b82f823ec5ae
 ---
 
 ---
@@ -142,25 +142,13 @@ Deployment yang dihosting di Azure dapat menggunakan jenis deployment US Data Zo
 
 “Prompt caching” (caching prompt) mengurangi biaya dan “latency” (latensi) dengan menggunakan kembali bagian prompt Anda yang telah diproses sebelumnya di seluruh panggilan API. Alih-alih memproses ulang prompt sistem, dokumen, atau riwayat percakapan besar yang sama pada setiap permintaan, API membaca dari cache dengan sebagian kecil dari harga input standar.
 
-Ada dua cara untuk mengaktifkan caching prompt:
-
-* **Caching otomatis:** Tambahkan satu field `cache_control` di tingkat teratas permintaan Anda. Sistem secara otomatis mengelola breakpoint cache seiring bertambahnya percakapan. Ini adalah titik awal yang direkomendasikan untuk sebagian besar kasus penggunaan.
-* **Breakpoint cache eksplisit:** Tempatkan `cache_control` langsung pada blok konten individual untuk kontrol terperinci atas apa yang di-cache.
-
-Caching prompt menggunakan pengali harga berikut relatif terhadap tarif token input dasar:
+Anda membayar penulisan cache saat konten pertama kali disimpan, dan pembacaan cache (hit) saat permintaan berikutnya mengambilnya. Masing-masing diberi harga relatif terhadap harga input dasar model:
 
 | Operasi cache | Pengali | Durasi |
 | ----- | ----- | ----- |
 | Penulisan cache 5 menit | 1,25x harga input dasar | Cache berlaku selama 5 menit |
 | Penulisan cache 1 jam | 2x harga input dasar | Cache berlaku selama 1 jam |
-| Pembacaan cache (hit) | 0,1x harga input dasar pada sebagian besar model | Durasi yang sama dengan penulisan sebelumnya |
-
-Token penulisan cache dikenakan biaya saat konten pertama kali disimpan. Token pembacaan cache dikenakan biaya saat permintaan berikutnya mengambil konten yang di-cache.
-
-Caching menghemat biaya setelah sejumlah kecil pembacaan cache:
-
-* **Durasi 5 menit (penulisan 1,25x):** setelah satu kali pembacaan cache
-* **Durasi 1 jam (penulisan 2x):** setelah dua kali pembacaan cache
+| Pembacaan cache (hit) | 0,025x hingga 0,1x harga input dasar | Durasi yang sama dengan penulisan sebelumnya |
 
 Biaya cache hit bergantung pada model:
 
@@ -172,9 +160,9 @@ Biaya cache hit bergantung pada model:
 | Claude Sonnet 5.5 | 0,05x | $0,10 USD |
 | Semua model lainnya | 0,1x | Lihat [Harga model](https://platform.claude.com/docs/id/about-claude/pricing#model-pricing) |
 
-Pengali ini bertumpuk dengan pengubah harga lainnya, termasuk diskon Batch API dan residensi data.
+Cache 5 menit menghemat biaya setelah satu kali pembacaan, dan cache 1 jam setelah dua kali pembacaan. Pengali cache bertumpuk dengan pengubah harga lainnya, termasuk diskon Batch API dan residensi data.
 
-Untuk detail implementasi, model yang didukung, dan contoh kode, lihat [Caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching).
+Untuk penyiapan, model yang didukung, dan contoh kode, lihat [Caching prompt](https://platform.claude.com/docs/id/build-with-claude/prompt-caching).
 
 ### Harga residensi data
 
@@ -192,19 +180,7 @@ Untuk informasi lebih lanjut, lihat [Residensi data](https://platform.claude.com
 
 ### Harga mode cepat
 
-[Mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode) menyediakan token output per detik hingga 2,5x lebih tinggi dengan harga premium. Mode cepat tersedia untuk Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, dan Claude Opus 5. Mode cepat berada dalam pratinjau riset untuk Claude Opus 5.
-
-Harga mode cepat berlaku di seluruh “context window” (jendela konteks), termasuk permintaan di atas 200k token input.
-
-Mode cepat tersedia di Claude API (first-party). Untuk Claude Opus 5.5, mode cepat juga tersedia di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#billing) serta di [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) untuk deployment yang di-hosting di Azure.
-
-Mode cepat untuk Claude Fable 5.2 juga tersedia di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#billing).
-
-Mode cepat untuk Claude Fable 5.2 juga tersedia di [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed). Google Cloud menetapkan harganya di sana. Lihat [Harga platform cloud](https://platform.claude.com/docs/id/about-claude/pricing#cloud-platform-pricing).
-
-Mode cepat untuk Claude Fable 5.2 juga tersedia di Claude di Microsoft Foundry untuk deployment yang di-hosting di Anthropic. Lihat [Harga Claude in Microsoft Foundry](https://platform.claude.com/docs/id/about-claude/pricing#claude-in-microsoft-foundry-pricing).
-
-[Ketersediaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) mencantumkan setiap platform tempat Claude Mythos 5.2 memiliki mode cepat.
+[Mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode) menyediakan token output per detik hingga 2,5x lebih tinggi dengan harga premium. Harga berikut berlaku di seluruh “context window” (jendela konteks), termasuk permintaan di atas 200k token input:
 
 | Model | Input | Output |
 | ----- | ----- | ----- |
@@ -213,14 +189,11 @@ Mode cepat untuk Claude Fable 5.2 juga tersedia di Claude di Microsoft Foundry u
 | Claude Opus 5.5 | $8 USD / MTok | $40 USD / MTok |
 | Claude Opus 5 | $10 USD / MTok | $50 USD / MTok |
 
-Harga mode cepat dapat digabungkan dengan pengubah harga lainnya:
+[Ketersediaan mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode#feature-availability) mencantumkan platform untuk setiap model. Mode cepat berada dalam pratinjau riset untuk Claude Opus 5.
 
-* [Pengali caching prompt](https://platform.claude.com/docs/id/about-claude/pricing#prompt-caching) berlaku di atas harga mode cepat.
-* Pengali [residensi data](https://platform.claude.com/docs/id/manage-claude/data-residency) berlaku di atas harga mode cepat.
+[Pengali caching prompt](https://platform.claude.com/docs/id/about-claude/pricing#prompt-caching) dan [pengali residensi data](https://platform.claude.com/docs/id/about-claude/pricing#data-residency-pricing) berlaku di atas harga mode cepat. Mode cepat tidak tersedia dengan [Batch API](https://platform.claude.com/docs/id/about-claude/pricing#batch-processing).
 
-Mode cepat tidak tersedia dengan [Batch API](https://platform.claude.com/docs/id/about-claude/pricing#batch-processing).
-
-Untuk informasi lebih lanjut, lihat [Mode cepat](https://platform.claude.com/docs/id/build-with-claude/fast-mode).
+Di Claude Models on Google Cloud (Google managed), Google Cloud menetapkan harga mode cepat. Untuk harga tersebut dan cara platform cloud lain menagih, lihat [Harga platform cloud](https://platform.claude.com/docs/id/about-claude/pricing#cloud-platform-pricing).
 
 ### Pemrosesan batch
 
@@ -305,9 +278,9 @@ Saat Anda menggunakan `tools`, API juga secara otomatis menyertakan “system pr
 
 Jumlah token ini ditambahkan ke token input dan output normal Anda untuk menghitung total biaya suatu permintaan.
 
-Untuk harga per model terkini, lihat bagian [harga model](https://platform.claude.com/docs/id/about-claude/pricing#model-pricing).
+Untuk memperkirakan token input suatu permintaan, termasuk alat-alatnya, lihat [Penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting). Penghitungan juga berfungsi untuk model yang tidak tercantum dalam tabel.
 
-Untuk informasi lebih lanjut tentang implementasi dan praktik terbaik “tool use” (penggunaan alat), lihat [Penggunaan alat dengan Claude](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview).
+Untuk harga token setiap model, lihat [Harga model](https://platform.claude.com/docs/id/about-claude/pricing#model-pricing). Untuk implementasi dan praktik terbaik, lihat [Penggunaan alat dengan Claude](https://platform.claude.com/docs/id/agents-and-tools/tool-use/overview).
 
 ### Harga alat tertentu
 
@@ -517,7 +490,7 @@ Jika caching prompt aktif dan 40.000 dari token input merupakan pembacaan cache:
 
 Saat membangun agen dengan Claude:
 
-1. **Gunakan model yang sesuai:** Mulailah dengan Claude Opus 5.5 untuk sebagian besar beban kerja. Kemudian, coba tingkat [effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang lebih rendah, Claude Sonnet 5.5, atau Claude Haiku 5.5, lalu bandingkan biaya per tugas yang diselesaikan. Lihat [Mengoptimalkan biaya dan kecerdasan](https://platform.claude.com/docs/id/about-claude/models/optimizing-for-cost-and-intelligence).
+1. **Gunakan model yang sesuai:** Mulailah dengan Claude Opus 5.5 untuk sebagian besar beban kerja. Kemudian, coba tingkat [effort](https://platform.claude.com/docs/id/build-with-claude/effort) yang lebih rendah atau model berbiaya lebih rendah (Claude Sonnet 5.5 atau Claude Haiku 5.5). Bandingkan biaya per tugas yang diselesaikan, seperti yang dijelaskan dalam [Mengoptimalkan biaya dan kecerdasan](https://platform.claude.com/docs/id/about-claude/models/optimizing-for-cost-and-intelligence).
 2. **Terapkan caching prompt:** Kurangi biaya untuk konteks yang berulang.
 3. **Operasi batch:** Gunakan Batch API untuk tugas yang tidak sensitif terhadap waktu.
 4. **Pantau pola penggunaan:** Lacak konsumsi token untuk mengidentifikasi peluang optimasi.

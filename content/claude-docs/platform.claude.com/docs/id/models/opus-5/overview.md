@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/opus-5/overview
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: 482decb9d1b0e989ff84464666b76e90aa674a32cf51c6072e4a85092fb454a6
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 734507285ba75567f5da1e74c854fe5e269d821659d7b3c19423d49caf05d19b
 ---
 
 ---
@@ -105,7 +105,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $5 / MTok
   </Card>
 
   <Card title="Menulis prompt untuk Claude Opus 5" icon="lightbulb" href="https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-opus-5">
-    Panduan prompting khusus model.
+    Perbedaan perilaku dan pola prompting yang khusus untuk Claude Opus 5.
   </Card>
 </CardGroup>
 

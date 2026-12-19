@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/bedrock/memory_stores/memory_versions/redact
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 717adc31991f2c68000c76d0408a404cf9dff2023d4a10d9a28ccca8ff68670d
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: dc5c75521c1e10be3048055ca7658977dd6f574401e23f3d14e31de74ea2c0d2
 ---
 
 ---
@@ -143,6 +143,8 @@ Redact a Memory Version
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

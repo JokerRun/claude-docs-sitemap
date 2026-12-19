@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/federation/issuers/list
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: f9ef4302c49ccfac2f2ead18fc8972a162791644e099379465f825c8a356fca9
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 4b9c8be1ef555b8c91417ecc4fce0d6d0882f092ace2c2f4baf629aaba5b1ba8
 ---
 
 ---
@@ -155,6 +155,8 @@ Archived issuers are excluded unless `include_archived=true`.
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 

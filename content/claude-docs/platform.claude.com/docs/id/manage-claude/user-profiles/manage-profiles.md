@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: cf5b9ffe741949342f42fca1624742e3bddc7bdf5e319681f681a87d446365ad
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: b8139d53bbe83d4288331270795b7acbf73f5fada365619471af3ab1e4cab3e1
 ---
 
 ---
@@ -22,7 +22,7 @@ Anda memerlukan dua hal:
 
 ## Periksa apakah Anthropic telah membatasi atau memblokir sebuah profil pengguna
 
-Anthropic dapat membatasi atau memblokir salah satu profil pengguna Anda. “Enforcement action” (tindakan penegakan, selanjutnya disebut “tindakan”) adalah pembatasan atau pemblokiran pada sebuah profil pengguna. Selama sebuah tindakan terbuka, Anthropic menolak sebagian atau seluruh permintaan inferensi yang membawa ID profil pengguna tersebut. Permintaan pelanggan akhir Anda yang lain tidak terpengaruh.
+Anthropic dapat membatasi atau memblokir salah satu profil pengguna Anda. “Enforcement action” (tindakan penegakan, selanjutnya disebut “tindakan”) adalah pembatasan atau pemblokiran pada sebuah profil pengguna. Selama sebuah tindakan terbuka, Anthropic dapat menolak sebagian atau seluruh permintaan inferensi yang membawa ID profil pengguna tersebut. Permintaan pelanggan akhir Anda yang lain tidak terpengaruh.
 
 * **Pembatasan** membatasi cara Anthropic melayani pelanggan akhir hingga pembatasan tersebut berakhir, dan sebagian permintaan mereka mungkin masih berhasil.
 * **Pemblokiran** berarti Anthropic telah berhenti melayani pelanggan akhir di tempat pemblokiran tersebut berlaku dan tidak berencana melayani mereka di sana lagi. Pemblokiran tidak memiliki tanggal berakhir, dan mereka tidak dapat mencabutnya.
@@ -97,7 +97,7 @@ Contoh berikut menandai akun sebagai ditangguhkan dan menghapus kunci metadata `
 
 <CodeGroup>
   <CodeGroupItem>
-    Contoh ini dan contoh serupa lainnya di halaman ini mengirim token akses dari `ANTHROPIC_AUTH_TOKEN`, seperti token [workload identity federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#authenticate-from-your-workload). Tetapkan variabel tersebut hanya di shell tempat Anda menjalankannya. SDK dan CLI juga membacanya, dan variabel tersebut lebih diutamakan daripada variabel lingkungan federasi dan profil federasi.
+    Contoh ini dan contoh serupa lainnya di halaman ini mengirim token akses dari `ANTHROPIC_AUTH_TOKEN`, seperti token [Workload Identity Federation](https://platform.claude.com/docs/id/manage-claude/workload-identity-federation#authenticate-from-your-workload). Tetapkan variabel tersebut hanya di shell tempat Anda menjalankannya. SDK dan CLI juga membacanya, dan variabel tersebut lebih diutamakan daripada variabel lingkungan federasi dan profil federasi.
 
     ```bash cURL
     curl "https://api.anthropic.com/v1/user_profiles/$PROFILE_ID" \
@@ -242,14 +242,14 @@ Contoh berikut menandai akun sebagai ditangguhkan dan menghapus kunci metadata `
 
 ## Hapus profil pengguna
 
-[`DELETE /v1/user_profiles/{id}`](https://platform.claude.com/docs/id/api/user_profiles/delete) menghapus profil pengguna beserta detail yang Anda berikan untuknya, termasuk `name`, `external_user_details`, dan `metadata`. Operasi ini tidak menghapus catatan kepercayaan dan keamanan yang disimpan Anthropic tentang ID profil pengguna tersebut. Anda dapat menghapus profil pengguna di Claude API dan Claude Platform on AWS.
+[`DELETE /v1/user_profiles/{id}`](https://platform.claude.com/docs/id/api/user_profiles/delete) menghapus profil pengguna beserta detail yang Anda berikan untuknya, termasuk `name`, `external_user_details`, dan `metadata`. Operasi ini tidak menghapus catatan kepercayaan dan keamanan yang disimpan Anthropic tentang ID profil pengguna tersebut.
 
 Penghapusan tidak menghapus workspace Anda atau data yang tersimpan di dalamnya, seperti file dan hasil message batch.
 
 Hapus profil pengguna ketika pelanggan akhir menutup akunnya atau meminta Anda menghapus datanya:
 
 * **Pelanggan akhir pergi:** Berhentilah mengirim ID profil pengguna pada permintaan mereka, lalu hapus profil pengguna tersebut.
-* **Pelanggan akhir tetap bersama Anda setelah permintaan penghapusan data:** Buat profil pengguna baru, alihkan permintaan mereka ke ID profil pengguna baru tersebut, lalu hapus profil pengguna yang lama.
+* **Pelanggan akhir tetap bersama Anda setelah permintaan penghapusan data:** Jika Anda menawarkan “zero data retention” (retensi data nol), atau ZDR, kepada mereka, pertama-tama lihat [Jika Anda mengganti profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/check-eligibility#replace-a-user-profile). Buat profil pengguna baru, alihkan permintaan mereka ke ID profil pengguna baru tersebut, lalu hapus profil pengguna yang lama.
 
 Jika profil pengguna dilampirkan ke sebuah workspace, API menolak penghapusan dengan `400` hingga Anda mengarsipkan workspace tersebut. Pengarsipan workspace tidak dapat dibatalkan. Pengarsipan menghentikan semua permintaan melalui workspace tersebut, dan Anda tidak dapat lagi mengakses file atau hasil batch-nya. Sebelum Anda mengganti ID atau menghapus, lihat [Jika profil pengguna dilampirkan ke sebuah workspace](https://platform.claude.com/docs/id/manage-claude/user-profiles/manage-profiles#if-the-user-profile-is-attached-to-a-workspace).
 

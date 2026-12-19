@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/context-windows
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: bf36c6ed30b88db0eb9f713e90e758a7e11796c19a0f6afc6750bc707124b8a5
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 88276ed1b4a715da682458b7b82654185a56a62e0ad1986a35bb4ac5276b322f
 ---
 
 ---
@@ -72,23 +72,12 @@ Semua yang ada dalam permintaan diperhitungkan terhadap jendela konteks: prompt 
 
 ## Ukuran jendela konteks berdasarkan model
 
-Model-model berikut memiliki jendela konteks 1M token:
+Sebagian besar model Claude memiliki jendela konteks 1M token. Untuk mengetahui jendela konteks dan batas output model Anda, lihat tabel [Semua model](https://platform.claude.com/docs/id/models/overview#all-models).
 
-* Claude Fable 5.2, Claude Fable 5.1, dan Claude Fable 5
-* Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5, dan [Claude Mythos Preview](https://anthropic.com/glasswing)
-* Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, dan Claude Opus 4.6
-* Claude Sonnet 5.5, Claude Sonnet 5, dan Claude Sonnet 4.6
-* Claude Haiku 5.5
+Sebelum Anda mengirim permintaan panjang, pertimbangkan harga dan ukurannya:
 
-Model Claude lainnya memiliki jendela konteks 200k token.
-
-Satu permintaan Messages API ke model dengan jendela konteks 1M token dapat menghasilkan hingga 128k token output (`max_tokens`).
-
-Untuk setiap model dengan jendela konteks 1M token, 1M adalah nilai default: Anda tidak memerlukan header beta, dan permintaan konteks panjang ditagih dengan [harga standar](https://platform.claude.com/docs/id/about-claude/pricing#long-context-pricing), kecuali pada Claude Haiku 5.5, di mana prompt lebih dari 100.000 token dikenakan biaya lebih tinggi.
-
-Satu permintaan dapat menyertakan hingga 600 gambar atau halaman PDF (100 untuk model dengan jendela konteks 200k token). Jika Anda mengirim banyak gambar atau dokumen besar, Anda mungkin mencapai [batas ukuran permintaan](https://platform.claude.com/docs/id/api/overview#request-size-limits) sebelum batas token.
-
-Lihat tabel [Semua model](https://platform.claude.com/docs/id/models/overview#all-models) untuk ukuran jendela konteks dan batas output berdasarkan model.
+* **Harga:** Permintaan konteks panjang ditagih dengan [harga standar](https://platform.claude.com/docs/id/about-claude/pricing#long-context-pricing), kecuali pada Claude Haiku 5.5, di mana prompt lebih dari 100.000 token dikenakan biaya lebih tinggi.
+* **Ukuran:** Satu permintaan dapat menyertakan hingga 600 gambar atau halaman PDF (100 untuk model dengan jendela konteks 200k token). Jika Anda mengirim banyak gambar atau dokumen besar, Anda mungkin mencapai [batas ukuran permintaan](https://platform.claude.com/docs/id/api/overview#request-size-limits) sebelum batas token.
 
 ## Jendela konteks dengan thinking
 
@@ -240,7 +229,7 @@ Untuk mengurangi konteks yang dikonsumsi oleh definisi alat itu sendiri, lihat [
 
 Hanya Claude Sonnet 4.5 dan Claude Haiku 4.5 yang memiliki **“context awareness” (kesadaran konteks):** model-model ini melacak sisa jendela konteks mereka sepanjang percakapan. Hal ini memungkinkan model mengelola tugas yang berjalan lama berdasarkan ruang yang tersisa alih-alih menebak berapa banyak token yang tersisa. Kesadaran konteks bersifat otomatis: tidak ada yang perlu Anda aktifkan, dan Anda tidak pernah mengirimkan sendiri tag yang ditampilkan di bagian ini. API yang menyisipkannya.
 
-Tidak ada model lain yang menerima tag ini. Untuk memberi model anggaran yang eksplisit, gunakan [anggaran tugas](https://platform.claude.com/docs/id/build-with-claude/task-budgets) pada [model yang mendukungnya](https://platform.claude.com/docs/id/build-with-claude/task-budgets#feature-support). Anggaran tugas tersedia dalam beta.
+Tidak ada model lain yang menerima tag ini. Untuk memberi model anggaran yang eksplisit, gunakan [anggaran tugas](https://platform.claude.com/docs/id/build-with-claude/task-budgets) pada [model yang mendukungnya](https://platform.claude.com/docs/id/build-with-claude/task-budgets#feature-availability). Anggaran tugas tersedia dalam beta.
 
 Claude Sonnet 4.5 telah dipensiunkan di [platform yang dioperasikan Anthropic](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview). Untuk tanggal pensiun dan pengganti yang direkomendasikan, lihat [Penghentian model](https://platform.claude.com/docs/id/about-claude/model-deprecations#2026-09-30-claude-sonnet-4-5-model). [Platform yang dioperasikan mitra](https://platform.claude.com/docs/id/about-claude/model-deprecations#overview) menetapkan jadwal pensiun mereka sendiri.
 

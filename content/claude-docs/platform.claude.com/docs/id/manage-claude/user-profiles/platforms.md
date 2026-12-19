@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 45c71c14efae83c84087260fbe67caa33cec610ae9ab1d86616df5801f60c853
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 3e42607641b765b009b0e43219045ae4b70025e63929a9650d5d774ef8030c31
 ---
 
 ---
@@ -30,46 +30,210 @@ Jika Anda menawarkan zero data retention (ZDR) kepada pelanggan akhir, [rencanak
 ## Jika Anda menggunakan Amazon Bedrock
 
 * **Tempat Anda membuat profil pengguna:** Di organisasi di Claude API, kecuali jika Anda [membuatnya di Claude Platform on AWS sebagai gantinya](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#if-you-create-profiles-on-claude-platform-on-aws).
-* **Apa yang Anda tautkan terlebih dahulu:** Setiap akun AWS yang mengirim permintaan dengan ID profil pengguna ke Amazon Bedrock. Tautkan masing-masing ke organisasi tempat Anda membuat profil pengguna sebelum Anda mengirim ID profil pengguna dari akun tersebut. Untuk langkah-langkahnya, lihat [Menautkan akun AWS atau proyek Google Cloud](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal#link-an-aws-account-or-google-cloud-project). Kemudian, beri tahu tim akun Anda akun mana yang Anda tautkan. Anda tidak perlu menautkan akun yang hanya Anda gunakan untuk penggunaan Anda sendiri.
-* **Tempat ID dikirim:** Di field `user_profile_id` pada tingkat teratas body permintaan, bukan di header `anthropic-user-profile-id`. Kirim ID tersebut hanya pada [permintaan yang dapat membawa ID profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#amazon-bedrock-models). Lihat [Cara setiap platform memeriksa ID](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#how-each-platform-checks-the-id).
+* **Apa yang Anda tautkan terlebih dahulu:** Setiap akun AWS yang mengirim ID profil pengguna ke Amazon Bedrock. Tautkan masing-masing ke organisasi tempat Anda membuat profil pengguna. Jika Anda menginginkan [Enterprise Frontier Safeguards](https://platform.claude.com/docs/id/manage-claude/enterprise-frontier-safeguards/overview) atau ZDR untuk suatu akun, selalu mulai penautannya dari AWS, dan tanyakan caranya kepada tim akun Anthropic Anda. Jika tidak, [tautkan akun tersebut dari Verification Portal](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal#link-an-aws-account-or-google-cloud-project). Kemudian, beri tahu tim akun Anda akun mana yang Anda tautkan.
+* **Tempat ID dikirim:** [Di body permintaan](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#send-the-id-on-amazon-bedrock), pada [permintaan yang dapat membawanya](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#amazon-bedrock-models).
 
 ### Permintaan yang dapat membawa ID profil pengguna
 
-Profil pengguna berfungsi di [Claude di Amazon Bedrock (`bedrock-mantle`)](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) dan dengan `InvokeModel` di [Claude di Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), termasuk streaming dengan `InvokeModelWithResponseStream`. Kirim ID profil pengguna hanya pada permintaan untuk model-model berikut, meskipun tidak semuanya tersedia di kedua endpoint:
+Profil pengguna berfungsi di [Claude di Amazon Bedrock (`bedrock-mantle`)](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock). Di [Claude di Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), profil pengguna berfungsi dengan Messages API, `InvokeModel`, dan `Converse`, termasuk streaming.
 
-* Model Claude 4.7 dan yang lebih baru
-* Claude Sonnet 4.6
-* Claude Haiku 4.5
-
-Jangan sertakan ID pada permintaan untuk model lain mana pun, karena permintaan yang membawanya dapat gagal dengan `400`. Jika klien SDK menetapkan ID pada setiap permintaan yang dikirimnya, kirim permintaan untuk model lain melalui klien kedua yang tidak melakukannya. Jangan sertakan juga ID tersebut pada job inferensi batch Amazon Bedrock.
-
-Permintaan tanpa ID tidak diatribusikan ke pelanggan akhir.
-
-Profil pengguna tidak tersedia dengan API `Converse`. Gunakan `InvokeModel` atau endpoint `bedrock-mantle` sebagai gantinya.
+Setiap model menerima ID profil pengguna kecuali Claude Opus 4.1. Jangan sertakan ID pada permintaan untuk model tersebut, karena permintaan yang membawanya dapat gagal dengan `400`. Jangan sertakan juga ID tersebut pada job inferensi batch. Permintaan tanpa ID tidak diatribusikan ke pelanggan akhir.
 
 ### Kirim ID di body permintaan
 
-Amazon Bedrock tidak membaca header `anthropic-user-profile-id`, sehingga permintaan yang membawa ID hanya di header tidak diatribusikan. Jangan mengandalkan error untuk mendeteksi hal ini.
+Amazon Bedrock tidak membaca header `anthropic-user-profile-id`, sehingga permintaan yang membawa ID hanya di header tidak diatribusikan. Jangan mengandalkan error untuk mendeteksi hal ini. Klien SDK untuk Claude API menempatkan ID di header, jadi jangan gunakan klien tersebut di sini.
 
-Berikut adalah tempat ID berada di body `bedrock-mantle`. Untuk body `bedrock-runtime`, lihat dua item terakhir dalam daftar berikut.
+Kirim ID di field `user_profile_id` tingkat teratas. [Klien SDK terbaru untuk `bedrock-mantle`](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#install-an-sdk) menempatkannya di sana untuk Anda:
 
-```json
-{
-  "model": "anthropic.claude-opus-5-5",
-  "max_tokens": 1024,
-  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "messages": [{ "role": "user", "content": "Hello, Claude" }]
-}
-```
+<CodeGroup exclude="shell:CLI">
+  ```bash cURL
+  curl https://bedrock-mantle.us-east-1.api.aws/anthropic/v1/messages \
+    --aws-sigv4 "aws:amz:us-east-1:bedrock-mantle" \
+    -u "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "content-type: application/json" \
+    -H "anthropic-version: 2026-10-21" \
+    -d '{
+      "model": "anthropic.claude-opus-5-5",
+      "max_tokens": 1024,
+      "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+      "messages": [{"role": "user", "content": "Hello, Claude"}]
+    }'
+  ```
 
-Cara ID dimasukkan ke body bergantung pada cara Anda memanggil Amazon Bedrock:
+  <CodeGroupItem language="CLI">
+    CLI `ant` tidak menandatangani permintaan untuk endpoint `bedrock-mantle`. Gunakan cURL atau SDK.
+  </CodeGroupItem>
 
-* **Klien SDK untuk Claude API:** Jangan kirim ID profil pengguna ke Amazon Bedrock melalui klien ini. Klien ini menempatkan ID di header, apa pun base URL yang Anda berikan kepadanya.
-* **Klien SDK untuk `bedrock-mantle`:** Gunakan versi terbaru [klien `bedrock-mantle`](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#install-an-sdk), yang Anda buat dengan `AnthropicBedrockMantle` (csharp: `AnthropicBedrockMantleClient`; go: `bedrock.NewMantleClient()`; java: `BedrockMantleBackend`; php: `MantleClient`; ruby: `Anthropic::BedrockMantleClient`). Teruskan ID di [argumen profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#attribute-each-request) milik SDK, dan klien akan menempatkannya di body.
-* **Klien SDK untuk `bedrock-runtime`:** Jika Anda memanggil `InvokeModel` melalui `AnthropicBedrock` (csharp: `AnthropicBedrockClient`; go: `bedrock.WithLoadDefaultConfig()`; java: `BedrockBackend`; php: `Bedrock\Client`; ruby: `Anthropic::BedrockClient`), [versi terbaru SDK](https://platform.claude.com/docs/id/cli-sdks-libraries/overview#latest-versions) akan menempatkan [argumen profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#attribute-each-request) di body permintaan untuk Anda. Versi sebelumnya tidak melakukannya, sehingga kecuali jika Anda sendiri yang menambahkan ID tersebut, permintaan tersebut tidak diatribusikan. Di TypeScript dan C#, versi yang diperhitungkan adalah versi paket Bedrock, yaitu `@anthropic-ai/bedrock-sdk` atau `Anthropic.Bedrock`. Untuk model bernomor 4.6 atau lebih rendah, atau untuk menambahkan ID dengan versi sebelumnya, lihat [Jika Anda menggunakan SDK versi sebelumnya di `bedrock-runtime`](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#if-you-use-an-earlier-sdk-on-bedrock-runtime).
-* **`InvokeModel` yang dipanggil langsung:** Letakkan ID model di URL permintaan (`modelId` di AWS SDK) alih-alih di body. Body juga memerlukan field `anthropic_version`, seperti `"anthropic_version": "bedrock-2023-05-31"`.
+  ```python Python
+  from anthropic import AnthropicBedrockMantle
 
-Jika Anda memulai dari contoh di [Membuat permintaan](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#making-requests), ubah modelnya ke model yang [menerima ID profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#amazon-bedrock-models).
+  client = AnthropicBedrockMantle(aws_region="us-east-1")
+
+  message = client.messages.create(
+      model="anthropic.claude-opus-5-5",
+      max_tokens=1024,
+      messages=[{"role": "user", "content": "Hello, Claude"}],
+      user_profile_id="uprof_011CZkZCu8hGbp5mYRQgUmz9",
+  )
+
+  print(message)
+  ```
+
+  ```typescript TypeScript
+  import { AnthropicBedrockMantle } from "@anthropic-ai/bedrock-sdk";
+
+  const client = new AnthropicBedrockMantle({ awsRegion: "us-east-1" });
+
+  const message = await client.messages.create({
+    model: "anthropic.claude-opus-5-5",
+    max_tokens: 1024,
+    messages: [{ role: "user", content: "Hello, Claude" }],
+    user_profile_id: "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+  });
+
+  console.log(message);
+  ```
+
+  ```csharp C#
+  using Anthropic.Bedrock;
+  using Anthropic.Models.Messages;
+
+  var client = new AnthropicBedrockMantleClient(new() { AwsRegion = "us-east-1" });
+
+  var message = await client.Messages.Create(new()
+  {
+      Model = "anthropic.claude-opus-5-5",
+      MaxTokens = 1024,
+      Messages = [new UserMessageParam { Content = "Hello, Claude" }],
+      UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+  });
+
+  Console.WriteLine(message);
+  ```
+
+  ```go Go
+  import (
+  	"context"
+  	"fmt"
+  	"log"
+
+  	"github.com/anthropics/anthropic-sdk-go/v2"
+  	"github.com/anthropics/anthropic-sdk-go/v2/bedrock"
+  )
+
+  func main() {
+  	client, err := bedrock.NewMantleClient(
+  		context.Background(),
+  		bedrock.MantleClientConfig{AWSRegion: "us-east-1"},
+  	)
+  	if err != nil {
+  		log.Fatal(err)
+  	}
+
+  	message, err := client.Messages.New(context.Background(), anthropic.MessageNewParams{
+  		Model:     "anthropic.claude-opus-5-5",
+  		MaxTokens: 1024,
+  		Messages: []anthropic.MessageParam{
+  			anthropic.NewUserMessage(anthropic.NewTextBlock("Hello, Claude")),
+  		},
+  		UserProfileID: anthropic.String("uprof_011CZkZCu8hGbp5mYRQgUmz9"),
+  	})
+  	if err != nil {
+  		log.Fatal(err)
+  	}
+
+  	fmt.Println(message.RawJSON())
+  }
+  ```
+
+  ```java Java
+  import com.anthropic.bedrock.backends.BedrockMantleBackend;
+  import com.anthropic.client.AnthropicClient;
+  import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+  import com.anthropic.models.messages.MessageCreateParams;
+  import software.amazon.awssdk.regions.Region;
+
+  void main() {
+      AnthropicClient client = AnthropicOkHttpClient.builder()
+          .backend(BedrockMantleBackend.builder()
+              .region(Region.US_EAST_1)
+              .fromEnv()
+              .build())
+          .build();
+
+      var params = MessageCreateParams.builder()
+          .model("anthropic.claude-opus-5-5")
+          .maxTokens(1024L)
+          .addUserMessage("Hello, Claude")
+          .userProfileId("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+          .build();
+      var message = client.messages().create(params);
+
+      IO.println(message);
+  }
+  ```
+
+  ```php PHP
+  use Anthropic\Bedrock\MantleClient;
+
+  $client = new MantleClient(awsRegion: 'us-east-1');
+
+  $message = $client->messages->create(
+      model: 'anthropic.claude-opus-5-5',
+      maxTokens: 1024,
+      messages: [['role' => 'user', 'content' => 'Hello, Claude']],
+      userProfileID: 'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+  );
+
+  echo json_encode($message, JSON_PRETTY_PRINT), PHP_EOL;
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::BedrockMantleClient.new(aws_region: "us-east-1")
+
+  message = client.messages.create(
+    model: "anthropic.claude-opus-5-5",
+    max_tokens: 1024,
+    messages: [{ role: "user", content: "Hello, Claude" }],
+    user_profile_id: "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+  )
+
+  puts message
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      platforms::bedrock_mantle,
+      types::messages::{MessageCreateParams, MessageParam},
+  };
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = bedrock_mantle::ClientBuilder::from_env()
+          .region("us-east-1")
+          .build()?;
+
+      let question = MessageParam::user("Hello, Claude");
+      let params = MessageCreateParams::builder()
+          .model("anthropic.claude-opus-5-5")
+          .max_tokens(1024)
+          .messages([question])
+          .user_profile_id("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+          .build();
+      let message = client.messages().create(&params).await?;
+
+      println!("{message:#?}");
+      Ok(())
+  }
+  ```
+</CodeGroup>
+
+Jika Anda memanggil Amazon Bedrock dengan cara lain, kirim ID sebagai berikut:
+
+* **Klien SDK untuk `bedrock-runtime`:** Versi terbaru `AnthropicBedrock` (csharp: `AnthropicBedrockClient`; go: `bedrock.WithLoadDefaultConfig()`; java: `BedrockBackend`; php: `Bedrock\Client`; ruby: `Anthropic::BedrockClient`; rust: `bedrock::Client`), dari [paket SDK untuk Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock#install-an-sdk) yang sama, menerima ID dengan cara yang sama. Sebelum Anda melakukan upgrade, periksa [model mana yang memerlukan SDK versi sebelumnya](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy). Versi sebelumnya membuat permintaan tidak diatribusikan kecuali jika Anda [menambahkan ID tersebut sendiri](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#if-you-use-an-earlier-sdk-on-bedrock-runtime).
+* **`InvokeModel`:** Letakkan `user_profile_id` di tingkat teratas body.
+* **`Converse`:** Letakkan `user_profile_id` di objek `additionalModelRequestFields` pada body.
 
 ## Jika Anda menggunakan Claude Platform on AWS
 
@@ -80,26 +244,26 @@ Jika Anda memulai dari contoh di [Membuat permintaan](https://platform.claude.co
 
 ## Jika Anda menggunakan Claude Models on Google Cloud (Anthropic managed)
 
-* **Tempat Anda membuat profil pengguna:** Di organisasi Anda di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), tempat Anda dapat membuat, mengambil, mencantumkan, dan memperbaruinya. Lakukan autentikasi dengan kredensial Google Cloud, bukan kunci API, dan gunakan versi terbaru [klien SDK untuk Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#install-an-sdk) atau [base URL tingkat organisasi](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests).
+* **Tempat Anda membuat profil pengguna:** Di organisasi Anda di [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed). Lakukan autentikasi dengan kredensial Google Cloud, bukan kunci API. Gunakan versi terbaru [klien SDK untuk Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#install-an-sdk) atau [base URL tingkat organisasi](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed#making-requests).
 * **Apa yang Anda tautkan terlebih dahulu:** Tidak ada, jika Anda membuat profil pengguna di organisasi ini. Jika organisasi lain yang membuatnya, lihat [Jika permintaan mengembalikan `400`](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#if-a-request-returns-a-400).
 * **Tempat ID dikirim:** Di header `anthropic-user-profile-id`, yang ditetapkan oleh [argumen profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#attribute-each-request) milik SDK.
 
 ## Jika Anda menggunakan Claude Models on Google Cloud (Google managed)
 
 * **Tempat Anda membuat profil pengguna:** Di organisasi di Claude API, kecuali jika Anda [membuatnya di Claude Platform on AWS sebagai gantinya](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#if-you-create-profiles-on-claude-platform-on-aws).
-* **Apa yang Anda tautkan terlebih dahulu:** Setiap proyek Google Cloud yang mengirim permintaan dengan ID profil pengguna ke [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed). Tautkan masing-masing ke organisasi tempat Anda membuat profil pengguna sebelum Anda mengirim ID profil pengguna dari proyek tersebut. Untuk langkah-langkahnya, lihat [Menautkan akun AWS atau proyek Google Cloud](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal#link-an-aws-account-or-google-cloud-project). Kemudian, beri tahu tim akun Anda proyek mana yang Anda tautkan. Anda tidak perlu menautkan proyek yang hanya Anda gunakan untuk penggunaan Anda sendiri.
-* **Tempat ID dikirim:** Di header `anthropic-user-profile-id`, bukan di body permintaan. Lihat [Cara setiap platform memeriksa ID](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#how-each-platform-checks-the-id).
+* **Apa yang Anda tautkan terlebih dahulu:** Setiap proyek Google Cloud yang mengirim ID profil pengguna ke Claude Models on Google Cloud (Google managed). [Tautkan setiap proyek](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal#link-an-aws-account-or-google-cloud-project) ke organisasi tempat Anda membuat profil pengguna. Kemudian, beri tahu tim akun Anthropic Anda proyek mana yang Anda tautkan.
+* **Tempat ID dikirim:** Di header `anthropic-user-profile-id`, bukan di body permintaan.
 
-Dengan SDK, gunakan versi terbaru [klien SDK untuk Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed#install-an-sdk-for-accessing-vertex-ai), yang Anda buat dengan `AnthropicVertex` (csharp: `AnthropicVertexClient`; go: `vertex.WithGoogleAuth()`; java: `VertexBackend`; php: `Anthropic\Vertex\Client`; ruby: `Anthropic::VertexClient`). Teruskan ID di [argumen profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#attribute-each-request) miliknya, dan klien akan mengirim header tersebut.
+Dengan SDK, gunakan versi terbaru [klien SDK untuk Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed#install-an-sdk-for-accessing-vertex-ai), yang Anda buat dengan `AnthropicVertex` (csharp: `AnthropicVertexClient`; go: `vertex.WithGoogleAuth()`; java: `VertexBackend`; php: `Anthropic\Vertex\Client`; ruby: `Anthropic::VertexClient`; rust: `vertex::Client`). Teruskan ID di [argumen profil pengguna](https://platform.claude.com/docs/id/manage-claude/user-profiles/attribute-requests#attribute-each-request) miliknya, dan klien akan mengirim header tersebut.
 
 Profil pengguna baru dapat memerlukan satu menit atau lebih untuk sampai ke Claude Models on Google Cloud (Google managed), jadi buatlah profil pengguna tersebut saat pelanggan akhir mendaftar, bukan tepat sebelum permintaan pertama mereka.
 
 ## Jika Anda menggunakan Microsoft Foundry
 
-Detail berikut berlaku untuk deployment [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) yang [di-hosting di Anthropic](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#hosting-options). Jika deployment Anda di-hosting di Azure, hubungi tim akun Anda sebelum Anda mengirim ID profil pengguna.
+Detail berikut berlaku untuk deployment [Claude di Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) yang [di-hosting di Anthropic](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry#hosting-options). Jika deployment Anda di-hosting di Azure, hubungi tim akun Anthropic Anda sebelum Anda mengirim ID profil pengguna.
 
 * **Tempat Anda membuat profil pengguna:** Di organisasi di Claude API. Endpoint `/v1/user_profiles` tidak tersedia di Microsoft Foundry.
-* **Apa yang Anda tautkan terlebih dahulu:** Organisasi yang menyimpan resource Foundry Anda. Organisasi tersebut harus ditautkan ke organisasi tempat Anda membuat profil pengguna. Untuk meminta penautan, hubungi tim akun Anda. Berikan kepada mereka ID organisasi tempat Anda membuat profil pengguna dan ID tenant Azure dari resource Foundry Anda. Lalu, tunggu hingga mereka mengonfirmasi penautan tersebut.
+* **Apa yang Anda tautkan terlebih dahulu:** Organisasi yang menyimpan resource Foundry Anda. Untuk menautkannya, kirimkan kepada tim akun Anthropic Anda ID tenant Azure dari resource Foundry Anda dan ID organisasi tempat Anda membuat profil pengguna. Lalu, tunggu hingga mereka mengonfirmasi penautan tersebut.
 * **Tempat ID dikirim:** Di header `anthropic-user-profile-id`, setelah penautan tersedia. Sampai saat itu, permintaan yang membawa ID profil pengguna dari organisasi Claude API Anda mengembalikan `400`.
 
 ## Aturan dan kasus khusus
@@ -110,13 +274,11 @@ Di Claude Models on Google Cloud (Google managed) dan Amazon Bedrock, Anda dapat
 
 ### Jika Anda menggunakan SDK versi sebelumnya di `bedrock-runtime`
 
-Pada versi API yang dikirim SDK terbaru, permintaan `InvokeModel` dapat gagal dengan `400` untuk beberapa model. Model-model tersebut adalah model bernomor 4.6 atau lebih rendah dalam tabel model di [Claude di Amazon Bedrock (`bedrock-runtime`)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy). Untuk model-model ini, tetaplah menggunakan versi mayor SDK sebelumnya. Untuk menginstalnya, gunakan perintah di [Instal SDK untuk mengakses Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#install-an-sdk-for-accessing-bedrock).
-
-Dengan versi sebelumnya, tambahkan `user_profile_id` ke body permintaan untuk [model yang menerimanya](https://platform.claude.com/docs/id/manage-claude/user-profiles/platforms#amazon-bedrock-models), menggunakan `extra_body` (ruby: `request_options: {extra_body: {...}}`; typescript: `body`; php: `extraBodyParams`; java: `.putAdditionalBodyProperty()`; go: `option.WithJSONSet()`; csharp: `MessageCreateParams.FromRawUnchecked()`). Biarkan bagian lain body apa adanya, karena SDK membangun URL dari `model` pada body dan, jika Anda melakukan streaming, `stream: true`. Di SDK TypeScript dan C#, opsi tersebut menggantikan seluruh body, jadi sertakan setiap field permintaan bersama dengan `user_profile_id`.
+Jika Anda menggunakan perintah di [Instal SDK untuk mengakses Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy#install-an-sdk-for-accessing-bedrock), Anda mungkin memiliki versi sebelumnya. Dengan versi tersebut, tambahkan sendiri `user_profile_id` ke body permintaan, menggunakan `extra_body` (ruby: `request_options: {extra_body: {...}}`; typescript: `body`; php: `extraBodyParams`; java: `.putAdditionalBodyProperty()`; go: `option.WithJSONSet()`; csharp: `MessageCreateParams.FromRawUnchecked()`; rust: `.extra_field()`). Biarkan bagian lain body apa adanya, karena SDK membangun URL dari `model` pada body dan, jika Anda melakukan streaming, `stream: true`. Di SDK TypeScript dan C#, opsi tersebut menggantikan seluruh body, jadi sertakan setiap field permintaan bersama dengan `user_profile_id`.
 
 ### Jika Anda perlu memindahkan atau menambahkan tautan
 
-Penautan dilakukan di [Verification Portal](https://platform.claude.com/docs/id/manage-claude/user-profiles-verification-portal#link-an-aws-account-or-google-cloud-project) milik Anthropic, yang menolak akun atau proyek yang sudah ditautkan ke organisasi lain dan membatasi berapa banyak yang dapat Anda tautkan. Untuk memindahkan salah satunya atau menautkan lebih banyak, hubungi tim akun Anda.
+Verification Portal menolak akun atau proyek yang sudah ditautkan ke organisasi lain, dan membatasi berapa banyak yang dapat Anda tautkan. Untuk memindahkan salah satunya atau menautkan lebih banyak, hubungi tim akun Anthropic Anda.
 
 ### Cara setiap platform memeriksa ID
 

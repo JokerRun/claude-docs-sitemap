@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/fast-mode
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 07dc8658fd6cf9c444f0f5e8e42937b4bcbc4f41ad49049119274c07b7ff378a
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 0697e270f85b2c0439db075de1f6647074becb851e25a03a31a51fc7cab3579e
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   betaHeader: fast-mode-2026-02-01
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Same Messages API endpoint with faster inference. ZDR applies regardless of speed setting.
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). Same Messages API endpoint with faster inference. ZDR applies regardless of speed setting.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -35,19 +35,21 @@ featureMetadata:
 * **Messages API**: Set `speed: "fast"` on the request.
 * **Managed Agents**: Set `speed` on the agent’s model object, for example `{"id": "claude-opus-5-5", "speed": "fast"}`.
 
-Fast mode delivers up to 2.5x higher output tokens per second at premium pricing. Set `speed: "fast"` on your request to opt in. Fast mode is available on Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5. Fast mode is in research preview on Claude Opus 5.
+Fast mode delivers up to 2.5x higher output tokens per second at premium pricing. Set `speed: "fast"` on your request to opt in.
+
+Fast mode is available for Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5. It’s in research preview for Claude Opus 5. [Availability](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) lists the platforms for each model.
 
 ## How fast mode works
 
 Fast mode runs the same model with a faster inference configuration. There is no change to intelligence or capabilities.
 
 * Up to 2.5x higher output tokens per second compared to standard speed
-* Speed benefits are focused on output tokens per second (OTPS), not time to first token (TTFT)
+* Speed benefits apply to output tokens per second (OTPS), not time to first token (TTFT)
 * Compatible with [streaming](https://platform.claude.com/docs/en/build-with-claude/streaming), where the OTPS gain is most visible
 
 ## Basic usage
 
-Fast mode works only on supported models. See [Availability](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) for details, including which models need a beta header.
+Choose a model that [Availability](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) lists for your platform, and check there whether it needs a beta header. Then, set the speed on your request:
 
 <CodeGroup>
   ```bash cURL
@@ -220,6 +222,8 @@ Fast mode works only on supported models. See [Availability](https://platform.cl
   println!("{}", response.text());
   ```
 </CodeGroup>
+
+### Fast mode on Microsoft Foundry
 
 On [Claude in Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry), fast mode has its own model IDs, and the deployment sets the speed. Send fast mode requests to a deployment of the fast mode model, and leave out `speed`:
 
@@ -772,7 +776,7 @@ Because setting `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries
 
 ## Pricing
 
-Fast mode is priced at a multiplier on standard rates across the full context window, including requests over 200k input tokens. On Claude Models on Google Cloud (Google managed), Google Cloud sets fast mode prices. See [Cloud platform pricing](https://platform.claude.com/docs/en/about-claude/pricing#cloud-platform-pricing).
+Fast mode is priced at a multiplier on standard rates across the full context window, including requests over 200k input tokens:
 
 | Model | Input | Output |
 | ----- | ----- | ----- |
@@ -781,12 +785,9 @@ Fast mode is priced at a multiplier on standard rates across the full context wi
 | Claude Opus 5.5 | $8 USD / MTok | $40 USD / MTok |
 | Claude Opus 5 | $10 USD / MTok | $50 USD / MTok |
 
-Fast mode pricing stacks with other pricing modifiers:
+[Prompt caching multipliers](https://platform.claude.com/docs/en/about-claude/pricing#prompt-caching) and the [data residency multiplier](https://platform.claude.com/docs/en/about-claude/pricing#data-residency-pricing) apply on top of fast mode prices. For complete pricing details, see the [Pricing](https://platform.claude.com/docs/en/about-claude/pricing#fast-mode-pricing) page.
 
-* [Prompt caching multipliers](https://platform.claude.com/docs/en/about-claude/pricing#prompt-caching) apply on top of fast mode pricing.
-* [Data residency](https://platform.claude.com/docs/en/manage-claude/data-residency) multipliers apply on top of fast mode pricing.
-
-For complete pricing details, see the [Pricing](https://platform.claude.com/docs/en/about-claude/pricing#fast-mode-pricing) page.
+On Claude Models on Google Cloud (Google managed), Google Cloud sets fast mode prices. For those prices, see [Cloud platform pricing](https://platform.claude.com/docs/en/about-claude/pricing#cloud-platform-pricing).
 
 ## Availability
 
@@ -794,9 +795,7 @@ Fast mode is available or in research preview on select models and eligible for 
 
 ### API support
 
-Fast mode is available only on the following models. If your model doesn’t support fast mode, you can migrate to one that does, such as Claude Opus 5.5. See the [Claude Opus 5.5 migration guide](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide).
-
-To access fast mode on Claude Opus 5, contact your account manager or [join the waitlist](https://claude.com/fast-mode).
+To access fast mode on Claude Opus 5, contact your account manager.
 
 #### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
 
@@ -839,7 +838,7 @@ Beta headers allow you to access experimental features and new model capabilitie
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 | Details | Same Messages API endpoint with faster inference. ZDR applies regardless of speed setting. | — |
 
 Applicable endpoints:

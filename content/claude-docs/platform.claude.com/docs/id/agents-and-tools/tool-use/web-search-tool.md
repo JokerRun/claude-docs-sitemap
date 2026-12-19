@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: e1db5b26788eb0ba4ac7eec94de8a54bf00cfb96af8365955d765f2aa0f0508b
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 63069c5810d843aa9efd82ddaa527d98c8ef1579b48abf6b97b375a866155263
 ---
 
 ---
@@ -13,7 +13,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: 'Excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). `web_search_20260209` dan versi yang lebih baru secara default tidak memiliki kelayakan Legacy ZDR, EFS ZDR, atau kesiapan HIPAA karena menggunakan pemfilteran dinamis. Untuk menonaktifkan pemfilteran dinamis, atur `"allowed_callers": ["direct"]` pada alat. Hasil pencarian web real-time dikembalikan dalam respons API.'
+    note: 'Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements). `web_search_20260209` dan versi yang lebih baru secara default tidak memiliki kelayakan Legacy ZDR, EFS ZDR, atau kesiapan HIPAA karena menggunakan pemfilteran dinamis. Untuk menonaktifkan pemfilteran dinamis, atur `"allowed_callers": ["direct"]` pada alat. Hasil pencarian web real-time dikembalikan dalam respons API.'
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -795,7 +795,7 @@ Alat pencarian web tersedia di semua model dan layak untuk retensi data nol dan 
 
 | Item | Retensi data nol | HIPAA |
 | ----- | ----- | ----- |
-| Status | Layak (tidak termasuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
+| Status | Layak (pembatasan berlaku untuk [Model yang dicakup](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Layak |
 | Detail | `web_search_20260209` dan versi yang lebih baru secara default tidak memiliki kelayakan Legacy ZDR, EFS ZDR, atau kesiapan HIPAA karena menggunakan pemfilteran dinamis. Untuk menonaktifkan pemfilteran dinamis, atur `"allowed_callers": ["direct"]` pada alat. Hasil pencarian web real-time dikembalikan dalam respons API. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/agents-and-tools/tool-use/server-tools#zdr-and-allowed-callers) | `web_search_20260209` dan versi yang lebih baru secara default tidak memiliki kelayakan Legacy ZDR, EFS ZDR, atau kesiapan HIPAA karena menggunakan pemfilteran dinamis. Untuk menonaktifkan pemfilteran dinamis, atur `"allowed_callers": ["direct"]` pada alat. |
 
 Endpoint yang berlaku:

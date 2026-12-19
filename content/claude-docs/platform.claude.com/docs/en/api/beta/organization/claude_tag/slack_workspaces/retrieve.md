@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces/retrieve
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 763e6610e1923e8cb6c88e940f1fa62a64952a727fd2cba74bf4ebdba24742fd
+fetched_at: 2026-12-19T02:10:55.234426Z
+sha256: 471ddd4bfb2ee36f0e3ed66ae13ceaec2de47ae45518f793c044879f9b53502c
 ---
 
 ---
@@ -145,6 +145,8 @@ Get one Slack workspace and its settings. By default `settings` holds what the w
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
 
