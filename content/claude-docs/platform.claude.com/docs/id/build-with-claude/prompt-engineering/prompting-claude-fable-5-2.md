@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: df6fbc979b4f6b30e86ac8f4aef22052af5d9fb5e58a0783f52e692cdeb73fde
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: d9b1fda7f926ff6d9ef3f171df9f0f573d939c04e130350ff90ff609b44f662d
 ---
 
 ---
@@ -203,7 +203,7 @@ Claude Fable 5.2 menjalankan classifier keamanan yang dapat menolak permintaan. 
 * `cyber`: permintaan dapat memungkinkan bahaya siber, seperti pengembangan malware atau exploit.
 * `cryptanalysis`: permintaan dapat membantu riset yang bertujuan membobol kriptografi yang digunakan secara luas dan diterapkan dalam sistem dunia nyata, termasuk skema lama atau yang tidak lagi direkomendasikan. Kategori ini juga mencakup riset yang bertujuan memecahkan masalah matematika yang menjadi dasar kriptografi tersebut.
 * `bio`: permintaan dapat memungkinkan bahaya biologis, seperti metode laboratorium yang berbahaya.
-* `frontier_llm`: permintaan dapat membantu pengembangan model AI pesaing.
+* `frontier_llm`: permintaan mungkin melibatkan pekerjaan yang dapat mempercepat pengembangan AI frontier.
 * `reasoning_extraction`: permintaan meminta model mereproduksi penalaran internalnya dalam teks respons.
 * `general_harms`: permintaan termasuk dalam area kebijakan penggunaan lainnya.
 * `null`: penolakan tidak terpetakan ke kategori bernama mana pun.

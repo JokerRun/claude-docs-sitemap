@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 53b1d81c50d7d1f369b09f650525e82fb1ef30d76625785458c6bd706cc8573e
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 69f61a9da46f7123e3e1176293614d247a70b97b386462546d513fae149fc3ae
 ---
 
 ---
@@ -730,14 +730,17 @@ Sandbox yang di-host sendiri dalam versi beta di semua model.
 
 ### Dukungan API
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws)
 
-* Ketersediaan: Tersedia
-
-| Status | Platform cloud | Model |
+| API | Status | Model |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) | [Semua model](https://platform.claude.com/docs/id/models/overview) |
-| Beta<sup>1</sup> | [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+
+#### [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
+
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta<sup>1</sup> | Semua model |
 
 1. Anda menulis worker Anda sendiri, yang memanggil endpoint Environments Work.
 

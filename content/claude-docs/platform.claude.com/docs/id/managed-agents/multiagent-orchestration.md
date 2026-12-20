@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/multiagent-orchestration
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 63d526c5df991e861ca606cd67e90c6765465408a6e87301dfe4594d544dddea
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 50ed90eafffeb4f19d18697c85c7d293090df5682a5050e4a6ce07b2a4aa1131
 ---
 
 ---
@@ -1599,14 +1599,17 @@ Orkestrasi multiagen dalam versi beta di semua model.
 
 ### Dukungan API
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-* Ketersediaan: Tersedia
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | [Semua model](https://platform.claude.com/docs/id/models/overview) |
 
-| Status | Platform cloud |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-| Beta<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) |
+#### [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock)
+
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta<sup>1</sup> | Semua model |
 
 1. Di Amazon Bedrock, blok `multiagent` agen hanya menerima tipe `coordinator`. Tipe `multiagent_20261001` dan model advisor tidak tersedia.
 

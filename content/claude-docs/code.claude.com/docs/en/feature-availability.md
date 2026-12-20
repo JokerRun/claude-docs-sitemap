@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/feature-availability
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 0857dcd79836081fe5613edb747c147a94f9fcc7ab02464e203b1e60bb9f3923
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 8216d703b419f7369c57633347cce56b6b48c4433ff75ad90ffe7660c9c150ed
 ---
 
 ---
@@ -132,7 +132,7 @@ These features work in the local CLI but depend on a server-side capability that
     </tr>
 
     <tr>
-      <td>[Advisor](https://code.claude.com/docs/en/advisor.md)</td>
+      <td>[Advisor](https://code.claude.com/docs/en/advisor.md) (deprecated): turns off starting in January 2027</td>
       <td>✓</td>
       <td>✓</td>
       <td>✗</td>

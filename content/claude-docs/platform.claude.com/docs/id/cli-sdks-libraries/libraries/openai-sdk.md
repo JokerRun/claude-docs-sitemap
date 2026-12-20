@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/openai-sdk
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: d21d80c5f31d1ba96189bf8ad57c06e2f3a0b24872033cc5a512126a1c54b16d
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 54d80be5f9476a68c835b0f4a3ea3e437e2a646713f2d4e17b9793206334b442
 ---
 
 ---
@@ -523,10 +523,8 @@ Kompatibilitas OpenAI SDK tersedia di semua model.
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+#### Claude API
 
-* Ketersediaan: Tersedia
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Claude API |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Semua model](https://platform.claude.com/docs/id/models/overview) |

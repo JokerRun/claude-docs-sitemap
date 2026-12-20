@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 02bc504fb0749a1faf1a46559f507b93f7cd26e75dfb0c7bc76103eb02898aad
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: e73ab35be51221663b28d4525ed710db14f0745c14a9381ae3301ccd62e6e63f
 ---
 
 ---
@@ -1675,13 +1675,11 @@ Alat eksekusi kode tersedia di semua model.
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
-* Ketersediaan: Tersedia
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Semua model](https://platform.claude.com/docs/id/models/overview) |
 
 ### Penanganan data
 

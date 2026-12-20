@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/fast-mode
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 9424e582146de6bf163ab83ee0f671e913c891d83162b9e7d390bd636e5bfeb3
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 9f1f38df55e183869d82528c6c8f0b860918ce96e66df9e3ed2637720841fc7b
 ---
 
 ---
@@ -797,30 +797,46 @@ Mode cepat tersedia atau dalam pratinjau riset di model tertentu dan layak untuk
 
 Untuk mengakses mode cepat pada Claude Opus 5, hubungi manajer akun Anda.
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)**: Atur `speed: "fast"` pada permintaan.
+* **[Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)**: Atur `speed` pada objek model agen, misalnya `{"id": "claude-opus-5-5", "speed": "fast"}`.
 
-* Ketersediaan: Tersedia
-* Penggunaan: Atur `speed: "fast"` pada permintaan.
+#### Claude API
 
-| Status | Platform cloud | Model |
+| API | Status | Model |
 | ----- | ----- | ----- |
-| Tersedia | Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed) | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview) |
-| Tersedia<sup>1</sup> | [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview) |
-| Tersedia | Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) |
-| Tersedia<sup>1</sup> | [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) | [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) |
-| Pratinjau riset | Claude API | [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Claude Fable 5.2](https://platform.claude.com/docs/id/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/id/models/mythos-5-2/overview), [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Pratinjau riset | [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Claude Opus 5.5 |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Pratinjau riset | Claude Opus 5 |
+
+#### [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
+
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5 |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Claude Opus 5.5 |
+
+#### [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed)
+
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Claude Fable 5.2, Claude Mythos 5.2 |
+
+#### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
+
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia<sup>1</sup> | Claude Opus 5.5 |
 
 1. Di Microsoft Foundry, mode cepat memiliki ID model tersendiri yang diakhiri dengan `-fast`. Kirim permintaan ke deployment model mode cepat, dan jangan sertakan `speed`.
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
+#### [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
-* Ketersediaan: Tersedia
-* Penggunaan: Atur `speed` pada objek model agen, misalnya `{"id": "claude-opus-5-5", "speed": "fast"}`.
-
-| Status | Platform cloud | Model |
+| API | Status | Model |
 | ----- | ----- | ----- |
-| Tersedia | Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [Claude Opus 5.5](https://platform.claude.com/docs/id/models/opus-5-5/overview) |
-| Pratinjau riset | Claude API | [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia<sup>1</sup> | Claude Fable 5.2, Claude Mythos 5.2 |
+
+1. Di Microsoft Foundry, mode cepat memiliki ID model tersendiri yang diakhiri dengan `-fast`. Kirim permintaan ke deployment model mode cepat, dan jangan sertakan `speed`.
 
 ### Header beta yang diperlukan
 
@@ -830,7 +846,7 @@ Header beta memungkinkan Anda mengakses fitur eksperimental dan kemampuan model 
 
 | Header | API | Model |
 | ----- | ----- | ----- |
-| `fast-mode-2026-02-01` | [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | [Claude Opus 5](https://platform.claude.com/docs/id/models/opus-5/overview) |
+| `fast-mode-2026-02-01` | [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Claude Opus 5 |
 
 ### Penanganan data
 

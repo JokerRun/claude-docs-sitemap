@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/environments
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: aa9dddefea91f36f7086ff41c23d5cfd030b1f5db3bdc12414e48e6a57ebadea
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 5a9590c56f44ab3c6ba1d7de590deceab97c711cc96ea406be0f4d31a302cf71
 ---
 
 ---
@@ -1006,13 +1006,11 @@ Sandbox cloud dalam versi beta di semua model.
 
 ### Dukungan API
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-* Ketersediaan: Tersedia
-
-| Status | Platform cloud | Model |
+| API | Status | Model |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | [Semua model](https://platform.claude.com/docs/id/models/overview) |
 
 ### Header beta yang diperlukan
 

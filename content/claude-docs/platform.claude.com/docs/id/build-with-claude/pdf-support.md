@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/pdf-support
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: d1274d44c2b491cd08a3c6e0084bec4dcc980ae78b3b8fa8ea2313a014aed7b0
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: b71028579e77c50c969b342339f6b893eedcb72c3888aeb10019ac6fa635b7a7
 ---
 
 ---
@@ -2151,30 +2151,40 @@ Dukungan PDF tersedia di semua model dan layak untuk retensi data nol dan kesiap
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)**: Selalu aktif.
+* **[Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)**: Selalu aktif.
 
-* Ketersediaan: Selalu aktif
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-| Tersedia<sup>1</sup> | [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
-| Tersedia<sup>2</sup> | [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy) |
-| Tersedia<sup>2</sup> | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Semua model |
 
-1. Sumber `file_id` memerlukan deployment Hosted on Anthropic.
-2. Hanya sumber base64.
+#### [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock)
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
-
-* Ketersediaan: Selalu aktif
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-| Tersedia<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia<sup>1</sup> | Semua model |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia<sup>1</sup> | Semua model |
 
 1. Hanya sumber base64.
+
+#### [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed)
+
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia<sup>1</sup> | Semua model |
+
+1. Hanya sumber base64.
+
+#### [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
+
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia<sup>1</sup> | Semua model |
+
+1. Sumber `file_id` memerlukan deployment Hosted on Anthropic.
 
 ### Penanganan data
 

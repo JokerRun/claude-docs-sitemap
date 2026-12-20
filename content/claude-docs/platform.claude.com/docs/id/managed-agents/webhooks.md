@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/webhooks
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: c0cc84b8e3466126010e8d29b17c83761c32bca2d7d68580d6228c2568ef2c6d
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 120fcbae960c4ca3c15a88de505d91fa76dbe670dbcbb17c5198679dc59bd240
 ---
 
 ---
@@ -507,13 +507,11 @@ Webhook dalam versi beta di semua model.
 
 ### Dukungan API
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws)
 
-* Ketersediaan: Tersedia
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | [Semua model](https://platform.claude.com/docs/id/models/overview) |
 
 ### Header beta yang diperlukan
 

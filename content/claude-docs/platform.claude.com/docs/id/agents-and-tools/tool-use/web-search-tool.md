@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-search-tool
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 63069c5810d843aa9efd82ddaa527d98c8ef1579b48abf6b97b375a866155263
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: e72a79df8cff06996fe03d11ba850e99ecbaef574bd51b9415619bbb7a27187c
 ---
 
 ---
@@ -768,26 +768,29 @@ Alat pencarian web tersedia di semua model dan layak untuk retensi data nol dan 
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)**: Tambahkan alat `web_search` ke `tools` permintaan. Pengaturan seperti `max_uses`, daftar domain, dan `user_location` ditempatkan pada alat tersebut.
+* **[Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)**: Bagian dari toolset agen, dan aktif secara default setelah toolset ditambahkan. Daftar domain dan `user_location` ditempatkan pada entri `web_search` di toolset; `max_uses`, `citations`, dan `cache_control` tidak tersedia.
 
-* Ketersediaan: Tersedia
-* Penggunaan: Tambahkan alat `web_search` ke `tools` permintaan. Pengaturan seperti `max_uses`, daftar domain, dan `user_location` ditempatkan pada alat tersebut.
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
-| Tersedia<sup>1</sup> | [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Semua model |
+
+#### [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
+
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia<sup>1</sup> | Semua model |
 
 1. Hanya alat pencarian web dasar (`web_search_20250305`), tanpa pemfilteran dinamis.
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
+#### [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
-* Ketersediaan: Tersedia
-* Penggunaan: Bagian dari toolset agen, dan aktif secara default setelah toolset ditambahkan. Daftar domain dan `user_location` ditempatkan pada entri `web_search` di toolset; `max_uses`, `citations`, dan `cache_control` tidak tersedia.
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Semua model |
 
 ### Penanganan data
 

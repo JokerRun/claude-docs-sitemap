@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/structured-outputs
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: ccff5cf0ede8b02d63acd92ca10d9755bdac973cacd51e2a36c7497d0430e17e
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 8309d376eefe9fbdd2d0b45f6c9b50811a9c98f886e5c3d99dd4295d655180a0
 ---
 
 ---
@@ -559,17 +559,13 @@ Output terstruktur tersedia di semua model dan layak untuk kesiapan HIPAA.
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+* **[Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)**: Tidak tersedia.
 
-* Ketersediaan: Tersedia
+#### Claude API, [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
-| Status | Platform cloud | Model |
+| API | Status | Model |
 | ----- | ----- | ----- |
-| Tersedia | Semua platform yang didukung | [Semua model](https://platform.claude.com/docs/id/models/overview) |
-
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
-
-* Ketersediaan: Tidak tersedia
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Semua model](https://platform.claude.com/docs/id/models/overview) |
 
 ### Penanganan data
 

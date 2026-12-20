@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-tunnels/claude-platform/overview
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: fd6f7c053a1226a8ca7391aff04c810ffc1d02a0563f65607464a8305c7a1302
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 81d1393fc59521cf4de798a11cc4cb6026a2282fee3161a2914ff89b980145d3
 ---
 
 ---
@@ -466,21 +466,12 @@ Tunnel MCP dalam pratinjau riset di semua model.
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+#### Claude API
 
-* Ketersediaan: Tersedia
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Pratinjau riset | Claude API |
-
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
-
-* Ketersediaan: Tersedia
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Pratinjau riset | Claude API |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Pratinjau riset | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Pratinjau riset | Semua model |
 
 ### Header beta yang diperlukan
 

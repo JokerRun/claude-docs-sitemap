@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/self-hosted-sandboxes-workers
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 5ef2a30c64bbd9b00c38d42a26d988f1aa07ea8c4fce36e682ca7dc97552a4d3
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: a506aba09f6d6680acea3beafe43aac2154a67941cb382e8915399ddf3b9211c
 ---
 
 ---
@@ -511,13 +511,11 @@ Worker self-hosted siap pakai dalam versi beta di semua model.
 
 ### Dukungan API
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws)
 
-* Ketersediaan: Tersedia
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | [Semua model](https://platform.claude.com/docs/id/models/overview) |
 
 ### Header beta yang diperlukan
 

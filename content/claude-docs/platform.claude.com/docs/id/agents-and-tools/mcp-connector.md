@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/mcp-connector
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 4562c8cc5a2f900934bd9077056443bf9058bc618ed7863e732c21005e44bbf9
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 3e82912f9f06199b14e1b350894de576107f65f61e0adad9385abac672106877
 ---
 
 ---
@@ -2645,23 +2645,21 @@ Konektor MCP dalam versi beta di semua model.
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)**: Teruskan `mcp_servers` dan `mcp_toolset` yang sesuai di `tools` pada setiap permintaan. Untuk server OAuth, Anda sendiri yang mendapatkan dan memperbarui token akses lalu meneruskannya sebagai `authorization_token`.
+* **[Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)**: Deklarasikan server MCP pada agen. Setiap sesi menyediakan kredensial dengan merujuk vault, sehingga secret tidak masuk ke definisi agen.
 
-* Ketersediaan: Tersedia
-* Penggunaan: Teruskan `mcp_servers` dan `mcp_toolset` yang sesuai di `tools` pada setiap permintaan. Untuk server OAuth, Anda sendiri yang mendapatkan dan memperbarui token akses lalu meneruskannya sebagai `authorization_token`.
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Platform cloud |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | Semua model |
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
+#### [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
-* Ketersediaan: Tersedia
-* Penggunaan: Deklarasikan server MCP pada agen. Setiap sesi menyediakan kredensial dengan merujuk vault, sehingga secret tidak masuk ke definisi agen.
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Semua model |
 
 ### Header beta yang diperlukan
 
@@ -2671,8 +2669,8 @@ Header beta memungkinkan Anda mengakses fitur eksperimental dan kemampuan model 
 
 | Header | API | Platform cloud |
 | ----- | ----- | ----- |
-| `mcp-client-2026-11-21` atau `mcp-client-2026-09-15` atau `mcp-client-2025-11-20` | [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-| `mcp-client-2026-11-21` atau `mcp-client-2025-11-20` | [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
+| `mcp-client-2026-11-21` atau `mcp-client-2026-09-15` atau `mcp-client-2025-11-20` | [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Claude API, Claude Models on Google Cloud (Anthropic managed) |
+| `mcp-client-2026-11-21` atau `mcp-client-2025-11-20` | [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Claude Platform on AWS, Microsoft Foundry |
 
 ### Penanganan data
 

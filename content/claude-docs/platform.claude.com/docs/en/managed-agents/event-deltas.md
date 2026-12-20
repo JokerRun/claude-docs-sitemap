@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/event-deltas
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 55052a77adb9ba185139c1f80207050758f9b7db1bf889e7ad9df9c96bd338bc
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: eb33afaa4136df943f43b4c8cbd3a46e660c1376a247f8a997a72b69d08a803b
 ---
 
 ---
@@ -1037,13 +1037,11 @@ Event deltas are in beta on every model.
 
 ### API support
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-* Availability: Available
-
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Beta | All supported platforms | [All models](https://platform.claude.com/docs/en/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 

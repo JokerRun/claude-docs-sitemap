@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/cache-diagnostics
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 4fde7f334f8a28cb8530dcfa8d06085164dc73733b844bb908cfc2a9f5c296f9
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 30e164d15aeb208f8e953ae93f225024f07166cbbfecc5361816fb2b68712967
 ---
 
 ---
@@ -1213,17 +1213,13 @@ Diagnostik cache tersedia di semua model.
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+* **[Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)**: Tidak tersedia.
 
-* Ketersediaan: Tersedia
+#### Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
-
-* Ketersediaan: Tidak tersedia
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Semua model](https://platform.claude.com/docs/id/models/overview) |
 
 ### Penanganan data
 

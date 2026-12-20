@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/agent-skills/overview
-fetched_at: 2026-12-09T02:13:11.405175Z
-sha256: f6f5a5ce89272ec0ddcd31dc0741191a6aeda72f1399174d65aeb63818f21ccc
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: b45036cda69500bf76f6dd19861f4e7b82a23aa8d7a73be30cdf2b7153e38559
 ---
 
 ---
@@ -457,26 +457,23 @@ Agent Skills tersedia di semua model.
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)**: Cantumkan `type` dan `skill_id` setiap Skill di `container.skills`, dan sertakan alat eksekusi kode, yang kontainernya menjadi tempat Skills dijalankan.
+* **[Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)**: Lampirkan skill dalam array `skills` agen, atau muat dari repositori GitHub yang di-mount pada sesi.
 
-* Ketersediaan: Tersedia
-* Penggunaan: Cantumkan `type` dan `skill_id` setiap Skill di `container.skills`, dan sertakan alat eksekusi kode, yang kontainernya menjadi tempat Skills dijalankan.
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-| Tersedia<sup>1</sup> | [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Semua model |
+
+#### [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
+
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia<sup>1</sup> | Semua model |
 
 1. Hanya deployment Hosted on Anthropic; endpoint unduhan versi skill (`GET /v1/skills/{skill_id}/versions/{version}/content`) tidak didukung di Foundry.
-
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
-
-* Ketersediaan: Tersedia
-* Penggunaan: Lampirkan skill dalam array `skills` agen, atau muat dari repositori GitHub yang di-mount pada sesi.
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Penanganan data
 

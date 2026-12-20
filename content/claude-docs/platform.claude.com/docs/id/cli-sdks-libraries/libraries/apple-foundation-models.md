@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/cli-sdks-libraries/libraries/apple-foundation-models
-fetched_at: 2026-12-04T02:15:15.330594Z
-sha256: 3ba2e9fe55b118f331dfc8e7226354103a80674ebaeb371bbead5d671c860bb7
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: ddc250e2a0e64393c6277ab3c231ff109e52aad2a003ec73d077c884be25817e
 ---
 
 ---
@@ -307,10 +307,8 @@ Apple Foundation Models dalam versi beta di semua model.
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+#### Claude API
 
-* Ketersediaan: Tersedia
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Beta | Claude API |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | [Semua model](https://platform.claude.com/docs/id/models/overview) |

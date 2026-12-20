@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: a15fc3bb71890d79649bd4153f5587b9c86fbcc8dd5519565539902c648a8602
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 082566329712b6683b719015a07edc1891250988a418dcebe3a20f10fb254e34
 ---
 
 ---
@@ -1863,19 +1863,17 @@ Tool runner dalam versi beta di semua model.
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+* **[Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)**: SDK Python, TypeScript, dan Go memiliki tool runner sesi yang menjalankan alat Anda untuk panggilan alat kustom sesi. Sesi itu sendiri yang menjalankan loop agen.
 
-* Ketersediaan: Tersedia
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws)
 
-| Status | Platform cloud |
-| ----- | ----- |
-| Beta | Semua platform yang didukung |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | Semua model |
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
+#### [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
-* Ketersediaan: Tersedia
-* Penggunaan: SDK Python, TypeScript, dan Go memiliki tool runner sesi yang menjalankan alat Anda untuk panggilan alat kustom sesi. Sesi itu sendiri yang menjalankan loop agen.
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta | Semua model |

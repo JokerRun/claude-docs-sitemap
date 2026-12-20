@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/parallel-tool-use
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 1392506137cb4daaeab0cf672e81f8f45196b8236aeb08e2068c31edf3b0bc23
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 23682f2897b07d7a140699d8a3f59505419f602602a45e178b6de2f828c89bbb
 ---
 
 ---
@@ -1806,19 +1806,18 @@ Penggunaan alat paralel tersedia atau dalam versi beta, tergantung pada API.
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)**: Aktif secara default. Untuk menonaktifkannya, atur `disable_parallel_tool_use: true` di dalam `tool_choice`.
+* **[Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)**: Selalu aktif.
 
-* Ketersediaan: Aktif secara default
-* Penggunaan: Untuk menonaktifkannya, atur `disable_parallel_tool_use: true` di dalam `tool_choice`.
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Semua platform yang didukung |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | Semua model |
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
+#### [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
-* Ketersediaan: Selalu aktif
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Semua model |

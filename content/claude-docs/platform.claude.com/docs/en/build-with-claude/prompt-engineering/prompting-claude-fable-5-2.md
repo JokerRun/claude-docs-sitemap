@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 20588fbb0a58f5f17a416c6ca2c1f7df00ea3f8a8849d496eee5facb3c9d29b6
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 3d33910a2d15afcbf7a4869cc55f3f2def6bfe4c002fad3a2d302b2add821f2b
 ---
 
 ---
@@ -203,7 +203,7 @@ Claude Fable 5.2 runs safety classifiers that can decline a request. A declined 
 * `cyber`: the request could enable cyber harm, such as malware or exploit development.
 * `cryptanalysis`: the request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes. This category also covers research aimed at solving the math problems that this cryptography relies on.
 * `bio`: the request could enable biological harm, such as dangerous lab methods.
-* `frontier_llm`: the request could assist the development of competing AI models.
+* `frontier_llm`: the request might involve work that could speed up frontier AI development.
 * `reasoning_extraction`: the request asks the model to reproduce its internal reasoning in the response text.
 * `general_harms`: the request falls under another usage-policy area.
 * `null`: the refusal doesn’t map to a named category.

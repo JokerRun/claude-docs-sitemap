@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 9c46c657bff3b125257399251b09917526d857666f578042f8b664dc50cd881f
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: ced052f6a765359cd5e3b1ac3c6e87fedbc7a42ee9aacb18ecd19beafd136167
 ---
 
 ---
@@ -1599,14 +1599,17 @@ Multiagent orchestration is in beta on every model.
 
 ### API support
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-* Availability: Available
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-| Beta<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) |
+#### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta<sup>1</sup> | All models |
 
 1. On Amazon Bedrock, the agent’s `multiagent` block takes only the `coordinator` type. The `multiagent_20261001` type and advisor models are not available.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: dde45ea622db313497be73d4bd2c1ed9c6f8384186ac1eb88824671ef7ffd3fa
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 18350f0fa3cf1ce65cbdc183bf235a19e5cc748a682342135a87558f2c2e7f02
 ---
 
 ---
@@ -511,13 +511,11 @@ Prebuilt self-hosted workers are in beta on every model.
 
 ### API support
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 

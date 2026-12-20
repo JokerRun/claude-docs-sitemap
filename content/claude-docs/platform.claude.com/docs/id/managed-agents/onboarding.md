@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/onboarding
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 00b20e04a50dc471327d4e3d3619707c37e40c76561bb846b0ef383b033d7f69
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 46ac6a9247f2f0fa37ea7eaf34a6c36932c1e2c77d47982c7c6c3c66be7b0d1f
 ---
 
 ---
@@ -167,13 +167,11 @@ Pembuat agen Console dalam versi beta di semua model.
 
 ### Dukungan API
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws)
 
-* Ketersediaan: Tersedia
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | [Semua model](https://platform.claude.com/docs/id/models/overview) |
 
 ### Header beta yang diperlukan
 

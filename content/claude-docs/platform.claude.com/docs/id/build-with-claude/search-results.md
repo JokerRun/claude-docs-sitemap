@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/search-results
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: fd63e866650bd5109f69007a3cb8193fd20255404e9f9c29737333564dd5f2e4
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: ea338dce6d90fa42cea9d03df5137667ba82e5f30de2a09d1f4df08aca2bd036
 ---
 
 ---
@@ -2400,23 +2400,21 @@ Hasil pencarian tersedia di semua model dan layak untuk retensi data nol dan kes
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)**: Kirim blok `search_result` dalam hasil alat atau langsung dalam pesan pengguna.
+* **[Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)**: Hanya diterima dalam hasil alat, seperti event `user.custom_tool_result`, bukan dalam event `user.message`. Setiap blok `search_result` harus menyertakan `citations`. Atur `enabled` ke `true`. Meski begitu, event `agent.message` tidak menyertakan kutipan.
 
-* Ketersediaan: Tersedia
-* Penggunaan: Kirim blok `search_result` dalam hasil alat atau langsung dalam pesan pengguna.
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Semua platform yang didukung |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Semua model |
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
+#### [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
-* Ketersediaan: Tersedia
-* Penggunaan: Hanya diterima dalam hasil alat, seperti event `user.custom_tool_result`, bukan dalam event `user.message`. Setiap blok `search_result` harus menyertakan `citations`. Atur `enabled` ke `true`. Meski begitu, event `agent.message` tidak menyertakan kutipan.
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Semua model |
 
 ### Penanganan data
 

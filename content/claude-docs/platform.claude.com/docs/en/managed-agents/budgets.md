@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/budgets
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 482bb0600c2c33d2b8f1990aaf412c4db1adbab912fe5bc03b3ddc5fd09a1bec
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: df558bacf3d18f596ccd786209b707633895efd45dfbaee5e9c01f7122dbe2d4
 ---
 
 ---
@@ -503,18 +503,13 @@ Session budgets are in beta on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)**: Not available. Use [Task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) instead.
 
-* Availability: Not available
-* Usage: Use [Task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) instead.
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
-
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 

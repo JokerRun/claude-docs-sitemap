@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/webhooks
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 6d0577e7df79fc935bba4ffcae027a7dcb84a8c75be4f65129cdda57808f4c3e
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 82d35b733002fcb87c84a456c735fdfc531b6ae8333bb5464f7a2559abb1038a
 ---
 
 ---
@@ -507,13 +507,11 @@ Webhooks are in beta on every model.
 
 ### API support
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 

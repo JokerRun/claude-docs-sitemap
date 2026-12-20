@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/files
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: e9e294326c763684f1a8c5bc2e807bf142842f8e00856dd1c633f19655aea033
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: e9e8c6017d9697caccef4f7693f9e8e5c6ce2a414ea6cc8011b867b49e74ddbe
 ---
 
 ---
@@ -1237,23 +1237,21 @@ Files API tersedia di semua model.
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)**: Rujuk file yang diunggah dengan `file_id`-nya dalam blok `document`, `image`, atau `container_upload`.
+* **[Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)**: Mount file yang diunggah di sandbox sesi sebagai sumber daya sesi (hanya baca, di bawah `/mnt/session/uploads`), atau rujuk `file_id` dalam blok `image` atau `document` pada event `user.message`. File yang ditulis agen ke `/mnt/session/outputs/` dapat diunduh dengan Files API.
 
-* Ketersediaan: Tersedia
-* Penggunaan: Rujuk file yang diunggah dengan `file_id`-nya dalam blok `document`, `image`, atau `container_upload`.
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Semua model |
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
+#### [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
-* Ketersediaan: Tersedia
-* Penggunaan: Mount file yang diunggah di sandbox sesi sebagai sumber daya sesi (hanya baca, di bawah `/mnt/session/uploads`), atau rujuk `file_id` dalam blok `image` atau `document` pada event `user.message`. File yang ditulis agen ke `/mnt/session/outputs/` dapat diunduh dengan Files API.
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Semua model |
 
 ### Penanganan data
 

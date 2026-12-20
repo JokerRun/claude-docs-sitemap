@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/permission-policies
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: d30d0dfa55a4b30ca357826d3961a8ec220fe327b5589f1d295b5fc16cc4df34
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 41e9f419c591668a7e2f8149dfb3aee4d370761d7ce5c9f0e5c1ac03651e9903
 ---
 
 ---
@@ -1935,14 +1935,19 @@ Kebijakan izin dalam versi beta di semua model.
 
 ### Dukungan API
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
+* **[Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)**: Selalu aktif.
 
-* Ketersediaan: Selalu aktif
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Platform cloud |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-| Beta<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+
+#### [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock)
+
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta<sup>1</sup> | Semua model |
 
 1. Di Amazon Bedrock, toolset agen atau toolset MCP yang dikirim dalam permintaan tanpa kebijakan izin akan mendapatkan `auto`, atau `always_ask` jika `auto` tidak tersedia. Lihat [Default kebijakan izin](https://platform.claude.com/docs/id/managed-agents/amazon-bedrock#permission-policy-defaults).
 

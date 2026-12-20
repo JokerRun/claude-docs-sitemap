@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/approvals-classifiers
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 0184d12c7d9f7a379e18a9239676ab46f56748ae110aece471003f52219ba2e9
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: ab3dcff7e9a369782ba7826ae00bedaa4d3eedba768fd1f87be95cd83f0fa067
 ---
 
 ---
@@ -216,14 +216,15 @@ List an entry under `tools` to let a run do more:
 | `labels` | Add labels that the repository already has, and remove the ones it added | 8 labels. None whose name starts with `approvals:` or `claude-` |
 | `reviewers` | Add reviewers, and remove the ones it added | 8 reviewers |
 
-Approvals holds back some of a run's `tools` in observe mode and on some pull requests:
+The tools that you list also work on [pull requests from forks and outside contributors](https://code.claude.com/docs/en/approvals-pull-requests.md#pull-requests-from-forks-and-outside-contributors). A pull request's author can write text that steers how a run uses those tools.
 
-* **In observe mode**: a run keeps only `findings` and `code` from its `tools`. Approvals can list the findings in its own comment, and opens no new review threads. That holds while your policy file, or every rule that names the classifier and matches a changed file, says [`mode: observe`](https://code.claude.com/docs/en/approvals-policy#rule-keys).
-* **On some pull requests**: a run adds no comment, label, review thread, or GitHub review request. Examples are a pull request from a fork, and one where an author lacks write access
+In observe mode, a run keeps only `findings` and `code` from its `tools`. Approvals can list new findings in the comment that explains its verdict, in place of new review threads. That applies while your policy file, or every rule that names the classifier and matches a changed file, says [`mode: observe`](https://code.claude.com/docs/en/approvals-policy#rule-keys).
 
 #### `labels`
 
 Don't grant `labels` where a label gates a merge, a deploy, or a workflow. A label that a run adds is a real label on the pull request, and anything that reads labels can act on it.
+
+For example, once a maintainer [vouches for a fork's commit](https://code.claude.com/docs/en/approvals-pull-requests.md#pull-requests-from-forks-and-outside-contributors), the pull request's text could steer a run into adding a `safe-to-test` label that starts a workflow with your secrets.
 
 #### `reviewers`
 

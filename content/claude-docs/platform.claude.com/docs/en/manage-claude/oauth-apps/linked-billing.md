@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 1655fbb55da6698f5ee2e3e204185ee90deed149364f5d27ef3ba31e3cb68b57
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: b0665b4db740365329b4df98e799500b5939aa7b5800797bce35370290f50d44
 ---
 
 ---
@@ -182,13 +182,11 @@ Linked billing is in beta on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+#### Claude API
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta<sup>1</sup> | Claude API |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta<sup>1</sup> | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 1. Only requests that send `billing_policy` need the beta header.
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-projects
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 3031924c0bd17c5d0e0db1dc885311bfb46bbbf62c5c443e1dcff3b88eeecc6a
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 7f51095238b285c87d6716a4b4a0f58742bd40030fef1f8203ee14dc57cc41d7
 ---
 
 ---
@@ -462,7 +462,7 @@ After you pause or archive the project, a [thread on your computer](#run-a-threa
 
 ## Turn Projects on for your organization
 
-To turn Projects on for a Team or Enterprise organization, an [Owner](https://code.claude.com/docs/en/server-managed-settings.md#access-control) needs to turn on three settings in this order: **Cloud sessions**, **Chat and Cowork unified**, and **Project coordinator**. Some organizations can't use Projects, so check the [organization and seat requirements](#organization-and-seat-requirements) before you start.
+To turn Projects on for a Team or Enterprise organization, an [Owner](https://code.claude.com/docs/en/server-managed-settings.md#access-control) needs to turn on three settings in this order: **Cloud sessions**, **Chat and Cowork unified**, and **Project coordinator**. On a Team plan, the **Project coordinator** setting can be on by default, and you can [turn it off](#turn-projects-off). Some organizations can't use Projects, so check the [organization and seat requirements](#organization-and-seat-requirements) before you start.
 
 **1. Turn on Cloud sessions**
 
@@ -527,10 +527,6 @@ When you turn the **Project coordinator** setting off, threads that are already 
 
 * **Cloud threads**: [pause their projects](#pause-archive-or-delete-a-project), then resume them after you turn the **Project coordinator** setting back on.
 * **Threads on their own computer**: [quit the desktop app or `claude remote-control`](#run-a-thread-on-your-own-computer), whichever they connected the folder with.
-
-#### Keep Projects off on a Team plan
-
-If a notice under the **Project coordinator** toggle says Projects will be turned on for your team, select **Keep disabled** under the notice to keep them off.
 
 ## Usage and cost
 

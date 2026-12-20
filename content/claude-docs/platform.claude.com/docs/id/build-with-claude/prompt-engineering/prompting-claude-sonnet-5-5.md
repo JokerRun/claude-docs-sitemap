@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 49f538833c0ed40367219803faa12d22d8758e3d94ff0828679771dee33e2017
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 4fcf6d8d9b5160f1181833ee975cf8efb7c069f879876272321ceb3d56b6562b
 ---
 
 ---
@@ -191,7 +191,7 @@ Claude Sonnet 5.5 menjalankan pengklasifikasi keamanan yang dapat menolak permin
 
 * `cyber`: permintaan dapat memungkinkan bahaya siber, seperti pengembangan malware atau exploit. Menemukan kerentanan dalam kode sumber diizinkan. Pekerjaan keamanan siber berisiko tinggi yang bersifat penggunaan ganda tidak diizinkan.
 * `bio`: permintaan dapat memungkinkan bahaya biologis, seperti metode laboratorium yang berbahaya. Pertanyaan kesehatan sehari-hari dan pertanyaan edukatif tidak terpengaruh.
-* `frontier_llm`: permintaan dapat membantu pengembangan model AI pesaing.
+* `frontier_llm`: permintaan mungkin melibatkan pekerjaan yang dapat mempercepat pengembangan AI frontier.
 * `reasoning_extraction`: permintaan meminta model untuk mereproduksi penalaran internalnya dalam teks respons.
 * `general_harms`: permintaan termasuk dalam area kebijakan penggunaan lainnya. Pekerjaan yang tidak berbahaya juga dapat memicu kategori ini.
 

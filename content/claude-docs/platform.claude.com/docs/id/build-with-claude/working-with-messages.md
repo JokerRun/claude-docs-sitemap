@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/working-with-messages
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 1c4ba37ec53c57a7fe06d082b174417411d8afbee1c5dbde8a23459173ac90ef
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: f36ec5cd09a622069fd5efc28fb053036222357923b6d8ab42cf41f642bcc6de
 ---
 
 ---
@@ -1460,7 +1460,11 @@ Messages API tersedia di semua model dan layak untuk retensi data nol dan kesiap
 
 ### Dukungan API
 
-Tersedia
+#### Claude API, [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
+
+| Status | Model |
+| ----- | ----- |
+| Tersedia | [Semua model](https://platform.claude.com/docs/id/models/overview) |
 
 ### Penanganan data
 

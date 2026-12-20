@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/onboarding
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 903831862c2eb5e727f883a3ed00ed2ee42b2cfb2462e8541874ba4c61cba171
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 4e707337b61c0ec911f8cbacc155eba772685fd88c07c47fbbececfd0d6c8db4
 ---
 
 ---
@@ -167,13 +167,11 @@ Console agent builder is in beta on every model.
 
 ### API support
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 

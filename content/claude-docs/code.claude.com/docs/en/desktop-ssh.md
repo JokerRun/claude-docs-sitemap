@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/desktop-ssh
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: ff981425509fe53a61f7b6b3cdbc46e43c21af3a0d865e06c71cc545550fa435
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 89433bca97b86b216bce75b48a7aed0076010f049bdc333d3f69c8fa38c2a11b
 ---
 
 ---
@@ -179,7 +179,7 @@ When you close your laptop, go offline, or quit Claude Desktop, your task can ke
 The task stops if the remote machine restarts, or if that machine ends your processes when your SSH connection closes:
 
 * **Linux remote machine**: ask the machine's administrator whether systemd-logind's `KillUserProcesses` setting is `yes` and applies to your user. If so, ask them to [exempt your user](https://code.claude.com/docs/en/desktop-ssh-admin.md#when-the-processes-stop).
-* **[Windows remote machine](https://code.claude.com/docs/en/desktop-ssh-admin.md#windows-remote-machines)**: keep Desktop connected while the task runs, unless you know that the SSH server lets a program outlive the connection that started it
+* **[Windows remote machine](https://code.claude.com/docs/en/desktop-ssh-admin.md#windows-remote-machines)**: with Microsoft's OpenSSH Server 9.5, your task keeps running when the connection closes. With another version or SSH server, keep Desktop connected while the task runs, unless you know that the SSH server lets a program outlive the connection that started it.
 
 ### Keep a task running overnight
 

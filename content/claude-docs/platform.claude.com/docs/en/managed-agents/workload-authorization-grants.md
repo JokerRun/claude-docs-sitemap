@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/workload-authorization-grants
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 2e8ae074da54a085425ece1fd5f6d1c72475a163bdf83279bd26182d2dd4da97
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: b432b647d1c702df7745e3860a57b808a4acb0cdfb30b6f9fa7b4f67cc2e3952
 ---
 
 ---
@@ -296,13 +296,11 @@ Workload authorization grants are in beta on every model.
 
 ### API support
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### Claude API
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-platform/overview
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 384b1daa321a9115482f447e920d13d4d87f10cbdfc26a09b31b13d9b3a90067
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: d08440af0696e7b6914516d78f415648e451c0706071e23d56e8cbd824a5eae3
 ---
 
 ---
@@ -470,21 +470,12 @@ MCP tunnels are in research preview on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+#### Claude API
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Research preview | Claude API |
-
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
-
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Research preview | Claude API |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Research preview | [All models](https://platform.claude.com/docs/en/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Research preview | All models |
 
 ### Required beta headers
 

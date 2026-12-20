@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/api/service-tiers
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 10580b5082875000d61f878f2393191d5875b4a6d4afe15c6d9a7da879a6b52b
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 1d3df71b0008ee76aff511cb7d3c71d1894b9fe8b50f23280236c885c00997a9
 ---
 
 ---
@@ -275,15 +275,11 @@ Tingkat layanan tersedia di model tertentu.
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)**: Memerlukan komitmen Priority Tier, yang tidak lagi dijual. Jika memilikinya, permintaan menggunakan Priority Tier secara default; atur `service_tier` ke `"standard_only"` untuk hanya menggunakan kapasitas standar.
+* **[Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)**: Tidak tersedia.
 
-* Ketersediaan: Tersedia
-* Penggunaan: Memerlukan komitmen Priority Tier, yang tidak lagi dijual. Jika memilikinya, permintaan menggunakan Priority Tier secara default; atur `service_tier` ke `"standard_only"` untuk hanya menggunakan kapasitas standar.
+#### Claude API
 
-| Status | Platform cloud | Model |
+| API | Status | Model |
 | ----- | ----- | ----- |
-| Tersedia | Claude API | [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Haiku 4.5](https://platform.claude.com/docs/id/models/haiku-4-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview), [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview), [Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview), [Claude Opus 4.5](https://platform.claude.com/docs/id/models/opus-4-5/overview) |
-
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
-
-* Ketersediaan: Tidak tersedia
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Claude Fable 5](https://platform.claude.com/docs/id/models/fable-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/id/models/opus-4-8/overview), [Claude Opus 4.7](https://platform.claude.com/docs/id/models/opus-4-7/overview), [Claude Opus 4.6](https://platform.claude.com/docs/id/models/opus-4-6/overview), [Claude Opus 4.5](https://platform.claude.com/docs/id/models/opus-4-5/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/id/models/sonnet-4-6/overview), [Claude Haiku 4.5](https://platform.claude.com/docs/id/models/haiku-4-5/overview) |

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/memory
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: dfc04c5d0035736ec0badde9a4926987d8e1b7023c74f673b7fc929aef3290d9
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: eaf1858586126cf6095a9a46a3e8552b1904c757d1059f9f1a40b755c3244b86
 ---
 
 ---
@@ -1536,21 +1536,37 @@ Memory store dalam versi beta di semua model.
 
 ### Dukungan API
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
+#### Claude API
 
-* Ketersediaan: Tersedia
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Beta<sup>1</sup> | Claude API |
-| Beta<sup>2</sup> | [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws) |
-| Beta<sup>3</sup> | [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-| Beta<sup>4</sup> | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta<sup>1</sup> | [Semua model](https://platform.claude.com/docs/id/models/overview) |
 
 1. Mengirim `managed-agents-2026-04-01` bersama `agent-memory-2026-07-22` pada panggilan memory store akan menghasilkan error 400.
-2. Di Claude Platform on AWS, sesi pada environment yang di-host sendiri tidak dapat melampirkan memory store. Mengirim `managed-agents-2026-04-01` bersama `agent-memory-2026-07-22` pada panggilan memory store akan menghasilkan error 400.
-3. Di Claude Models on Google Cloud (Anthropic managed), memory store tidak didukung untuk sesi pada environment yang di-host sendiri. Mengirim `managed-agents-2026-04-01` bersama `agent-memory-2026-07-22` pada panggilan memory store akan menghasilkan error 400.
-4. Di Amazon Bedrock, permintaan memory store menggunakan header beta `managed-agents-2026-04-01`, bukan `agent-memory-2026-07-22`. Agen menjangkau store melalui alat memori yang dijalankan oleh layanan, bukan melalui direktori yang di-mount di sandbox. Untuk menyiapkannya, ikuti dokumentasi AWS.
+
+#### [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock)
+
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta<sup>1</sup> | Semua model |
+
+1. Di Amazon Bedrock, permintaan memory store menggunakan header beta `managed-agents-2026-04-01`, bukan `agent-memory-2026-07-22`. Agen menjangkau store melalui alat memori yang dijalankan oleh layanan, bukan melalui direktori yang di-mount di sandbox. Untuk menyiapkannya, ikuti dokumentasi AWS.
+
+#### [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws)
+
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta<sup>1</sup> | Semua model |
+
+1. Di Claude Platform on AWS, sesi pada environment yang di-host sendiri tidak dapat melampirkan memory store. Mengirim `managed-agents-2026-04-01` bersama `agent-memory-2026-07-22` pada panggilan memory store akan menghasilkan error 400.
+
+#### [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
+
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta<sup>1</sup> | Semua model |
+
+1. Di Claude Models on Google Cloud (Anthropic managed), memory store tidak didukung untuk sesi pada environment yang di-host sendiri. Mengirim `managed-agents-2026-04-01` bersama `agent-memory-2026-07-22` pada panggilan memory store akan menghasilkan error 400.
 
 ### Header beta yang diperlukan
 
@@ -1560,8 +1576,8 @@ Header beta memungkinkan Anda mengakses fitur eksperimental dan kemampuan model 
 
 | Header | Platform cloud |
 | ----- | ----- |
-| `agent-memory-2026-07-22` | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-| `managed-agents-2026-04-01` | [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock) |
+| `agent-memory-2026-07-22` | Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed) |
+| `managed-agents-2026-04-01` | Amazon Bedrock |
 
 ### Penanganan data
 

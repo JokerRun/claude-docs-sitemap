@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 69fd1676c055356ebe7d8a6811eb524db480fee77b5a10feedff73028dd6a96f
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: fb4d51570d1d905cd90345bf6662517c542caf5f07a8e073346e1f2de3cb6c9f
 ---
 
 ---
@@ -191,7 +191,7 @@ Claude Sonnet 5.5 runs safety classifiers that can decline a request. A decline 
 
 * `cyber`: the request could enable cyber harm, such as malware or exploit development. Finding vulnerabilities in source code is allowed. High-risk dual-use cybersecurity work isn’t allowed.
 * `bio`: the request could enable biological harm, such as dangerous lab methods. Everyday health and educational questions aren’t affected.
-* `frontier_llm`: the request could help with the development of competing AI models.
+* `frontier_llm`: the request might involve work that could speed up frontier AI development.
 * `reasoning_extraction`: the request asks the model to reproduce its internal reasoning in the response text.
 * `general_harms`: the request falls under another usage-policy area. Benign work can also trigger this category.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-memory
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 2a9255d32a35cdf7be23d2045d435f34e31f8d74b21ab4deb94666b01239d534
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: c1a7048b93668cda15abb0d1cf5c5c2d75413eeb942b4c81494b98a304afb514
 ---
 
 ---
@@ -340,13 +340,11 @@ Memory stores in self-hosted sandboxes are in beta on every model.
 
 ### API support
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### Claude API
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 

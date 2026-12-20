@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/agents-and-tools/tool-use/web-fetch-tool
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 4841a3d729057953ee02fc08b3cd22b15746d94d9206c3e1ed711bcb94373449
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 959c962537260b4be08fb4e492b4b8a272b1cb21fb4b07f8f785d12d1184a0ae
 ---
 
 ---
@@ -1128,26 +1128,29 @@ Alat web fetch tersedia di semua model dan layak untuk retensi data nol.
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)**: Tambahkan alat `web_fetch` ke `tools` permintaan. Pengaturan seperti `max_uses`, daftar domain, `citations`, dan `max_content_tokens` ditempatkan pada alat tersebut.
+* **[Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)**: Bagian dari toolset agen, dan aktif secara default setelah toolset ditambahkan. Daftar domain (tanpa path) dan `max_content_tokens` ditempatkan pada entri `web_fetch` di toolset; `max_uses`, `citations`, dan `cache_control` tidak tersedia.
 
-* Ketersediaan: Tersedia
-* Penggunaan: Tambahkan alat `web_fetch` ke `tools` permintaan. Pengaturan seperti `max_uses`, daftar domain, `citations`, dan `max_content_tokens` ditempatkan pada alat tersebut.
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
-| Tersedia<sup>1</sup> | [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Semua model |
+
+#### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
+
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia<sup>1</sup> | Semua model |
 
 1. Deployment yang di-host di Azure hanya mendukung `web_fetch_20250910`: tanpa pemfilteran dinamis, penyertaan respons, atau bypass cache.
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
+#### [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
-* Ketersediaan: Tersedia
-* Penggunaan: Bagian dari toolset agen, dan aktif secara default setelah toolset ditambahkan. Daftar domain (tanpa path) dan `max_content_tokens` ditempatkan pada entri `web_fetch` di toolset; `max_uses`, `citations`, dan `cache_control` tidak tersedia.
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Semua model |
 
 ### Penanganan data
 

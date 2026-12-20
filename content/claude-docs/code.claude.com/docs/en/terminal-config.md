@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/terminal-config
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: c7478740b58ece742baece853612bc7098d08183e1b07f6fcc05599df782182e
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 294b1043e87ea94cd6d8319ae72df5f29bdfdc5c0d84dd7b034587313acc3f02
 ---
 
 ---
@@ -260,7 +260,7 @@ The reference below covers the tokens you can set in `overrides`. The interactiv
 > | `bashBorder` | Input box border when entering a `!` shell command |
 > | `ide` | IDE connection indicator |
 > | `fastMode` | Fast mode indicator |
-> | `effortUltra` | The `ultracode` tag on the input box border while [ultracode](https://code.claude.com/docs/en/model-config.md#adjust-effort-level) is on. Your override of this color takes effect on Claude Code v2.1.239 or later |
+> | `effortUltra` | The `ultracode` tag on the input box border while [ultracode](https://code.claude.com/docs/en/model-config.md#adjust-effort-level) is on |
 >
 > #### Diff rendering
 >

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: d5434f31ecfbba7472ff3e493812f95fa7063198a9db11ca11699c755878a4dc
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: cec47e9beb7803e9a70032effad78645ad2be01b9c3c78f955804f4a547c07e0
 ---
 
 ---
@@ -961,7 +961,7 @@ Claude Sonnet 5.5 menolak dalam lebih banyak kategori daripada Claude Sonnet 5. 
 
 * **`"cyber"`:** Permintaan dapat memungkinkan bahaya siber, seperti pengembangan malware atau exploit.
 * **`"bio"`:** Permintaan dapat memungkinkan bahaya biologis, seperti metode laboratorium yang berbahaya.
-* **`"frontier_llm"`:** Permintaan dapat membantu pengembangan model AI pesaing.
+* **`"frontier_llm"`:** Permintaan mungkin melibatkan pekerjaan yang dapat mempercepat pengembangan AI frontier.
 * **`"reasoning_extraction"`:** Permintaan meminta model untuk mereproduksi penalaran internalnya dalam teks respons.
 * **`"general_harms"`:** Permintaan termasuk dalam area kebijakan penggunaan lainnya. Pekerjaan yang tidak berbahaya juga dapat memicu kategori ini.
 

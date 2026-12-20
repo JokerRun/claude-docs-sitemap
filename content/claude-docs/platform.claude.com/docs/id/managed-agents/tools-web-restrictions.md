@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/tools-web-restrictions
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: e867d772194d93d7e4c5294b3092933886cca2a107318b1aac0f8de5f6e816e5
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 034b29425a6869d63990fc9ee04803a7e46f01aa98b17f9fc8d7a61398f5b0ca
 ---
 
 ---
@@ -636,23 +636,21 @@ Pembatasan domain web tersedia atau dalam versi beta, tergantung pada API.
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)**: Atur `allowed_domains` atau `blocked_domains` pada alat `web_search` atau `web_fetch` dalam permintaan.
+* **[Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)**: Atur field yang sama pada entri `web_search` dan `web_fetch` di toolset agen. Berbeda dengan Messages API, setiap daftar memuat paling banyak 64 domain ASCII, dan domain `web_fetch` tidak boleh menyertakan path.
 
-* Ketersediaan: Tersedia
-* Penggunaan: Atur `allowed_domains` atau `blocked_domains` pada alat `web_search` atau `web_fetch` dalam permintaan.
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
-
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
-
-* Ketersediaan: Tersedia
-* Penggunaan: Atur field yang sama pada entri `web_search` dan `web_fetch` di toolset agen. Berbeda dengan Messages API, setiap daftar memuat paling banyak 64 domain ASCII, dan domain `web_fetch` tidak boleh menyertakan path.
-
-| Status | Platform cloud | Model |
+| API | Status | Model |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | Semua model |
+
+#### [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
+
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Semua model |
 
 ### Header beta yang diperlukan
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/working-with-messages
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: c0e065b6fce84b36df9bc4888daeb89e12c9ae4bd234b48bbba0b399fcdb7936
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 5d16279719b35d56ef048e1876cc01b5937ea449d96af9f81b541b757ab52ca4
 ---
 
 ---
@@ -1460,7 +1460,11 @@ The Messages API is available on every model and eligible for zero data retentio
 
 ### API support
 
-Available
+#### Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
+
+| Status | Models |
+| ----- | ----- |
+| Available | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Data handling
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/claude-security
-fetched_at: 2026-12-11T02:15:53.901275Z
-sha256: 53b4bea37d2b3a729d927db79f1d366d021c64f7287928cf521801be793595bc
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: f49f04a725d1d9ca12b59a28fd687c555e034410add78aa45f44dc6bde79c6ed
 ---
 
 ---
@@ -291,7 +291,7 @@ The report is `CLAUDE-SECURITY-<timestamp>/CLAUDE-SECURITY-RESULTS.md`, in the f
 
 ## Scan from your shell
 
-The `claude-security` command scans the folder that you run it in, and writes the [same report](#read-the-scan-results) there. The scan runs inside the [plugin's sandbox](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/README.md#running-in-a-sandbox). It signs in with your Claude Code login or your provider's environment variables.
+The `claude-security` command scans the folder that you run it in, and writes the [scan report](#read-the-scan-results) there. The scan runs inside the [plugin's sandbox](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/README.md#running-in-a-sandbox).
 
 The sandbox runs only on Linux:
 
@@ -302,6 +302,11 @@ The sandbox runs only on Linux:
 > [!WARNING]
 >
 > The command doesn't load your repository's `.claude/` settings or hooks, so the deny rules there don't apply. In the sandbox, your organization's [server-managed settings](https://code.claude.com/docs/en/server-managed-settings.md#security-considerations) don't apply either. If you add `--no-sandbox`, the scan runs in [auto mode](https://code.claude.com/docs/en/permission-modes.md#eliminate-prompts-with-auto-mode) with your user's access. See the plugin's [trust model](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/SECURITY.md#trust-model).
+
+Check that the sandbox supports the way you sign in:
+
+* **Works in the sandbox**: your Claude Code login, your active `gcloud` account, or your provider's access key, API key, or token from environment variables
+* **On Linux, [scan in a session](#scan-and-fix-your-codebase) instead**: other cloud provider sign-ins, such as an AWS profile, AWS SSO, `az login`, or Application Default Credentials
 
 The plugin includes the command. To add it to your `PATH`, enter `/claude-security:install-cli` in Claude Code and follow what it prints.
 
@@ -340,7 +345,18 @@ On a pull request, the plugin's GitHub Actions job scans the change, posts a rev
 >
 > In a public repository, the review, the job summary, or the job's report artifact can disclose a live vulnerability. To keep findings private, [scan in your session](#scan-only-your-changes) instead.
 
-The job needs a GitHub-hosted Linux runner on GitHub.com, and [Anthropic API access](https://platform.claude.com/docs/en/get-api-key) or a [third-party provider](https://code.claude.com/docs/en/third-party-integrations.md), because it can't sign in with a paid plan. Follow the plugin's [GitHub Actions guide](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/CI.md) to add the workflow and create a credential for this job alone. To move to version 0.13.0, put its commit after the `@` in each workflow: `d0d514288960e7a78e1a76e4a3ec694416458726`.
+The job can't sign in with a paid plan. To run it, you need:
+
+* A GitHub-hosted Linux runner on GitHub.com
+* [Anthropic API access](https://platform.claude.com/docs/en/get-api-key) or a [third-party provider](https://code.claude.com/docs/en/third-party-integrations.md)
+
+To add the workflow and create a credential for this job alone, follow the plugin's [GitHub Actions guide](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/CI.md).
+
+To run version 0.13.1, set this value on each `claude-security` step in your workflows:
+
+```yaml theme={null}
+uses: anthropics/claude-plugins-official/plugins/claude-security@0fbfda5a91f4adc311daca25acc99132f40f0b6e
+```
 
 With the guide's sample workflow, a draft pull request from a branch of your repository passes with no scan until you mark it ready for review. A pull request from Dependabot passes with no scan too, so review its changes yourself.
 

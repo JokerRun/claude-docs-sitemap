@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/self-hosted-environments-deploy
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: a44383df7d42b473a82f5ff2a1bd14c70639a5c5beefb31be70359b6c5071613
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 0df33d1093a71ab37f7b4d9337e50c0d198d73838f3fb44e29d0cff4448d3015
 ---
 
 ---
@@ -454,7 +454,7 @@ docker build \
 
 The command substitution looks up the current `stable` release number and passes it as the build argument, so running the same command after a new stable release rebuilds the download layer with the newer binary. To pin a specific release for reproducible builds, pass the version number directly as `CLAUDE_CODE_VERSION`. Replace `stable` with `latest` in the lookup URL when you need a release newer than the stable channel, such as one a [newly launched model requires](https://code.claude.com/docs/en/model-config.md).
 
-With a [self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy), build with Claude Code from the `latest` channel. For the [egress check script](https://code.claude.com/docs/en/self-hosted-agent-proxy-setup.md#save-the-egress-check-script), also add the `iputils-ping` package.
+With a [self-hosted Agent Proxy](https://code.claude.com/docs/en/self-hosted-agent-proxy), build with Claude Code v2.1.352 or later. For the [egress check script](https://code.claude.com/docs/en/self-hosted-agent-proxy-setup.md#save-the-egress-check-script), also add the `iputils-ping` package.
 
 ## Size CPU and memory for sessions
 

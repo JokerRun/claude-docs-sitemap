@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: d913f2cd0a752f4212ac4c43349974873650d518cb3c70ae2ea08b917c1522d6
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 746708eabcb0218068f1405fe51bf34463f9cb4d0227383297a28a920a74c8c3
 ---
 
 ---
@@ -136,7 +136,7 @@ Claude Haiku 5.5 terkadang menulis teks yang menyerupai penalaran dalam balasan 
 Claude Haiku 5.5 menjalankan “safety classifiers” (pengklasifikasi keamanan) yang dapat menolak permintaan. Permintaan yang ditolak mengembalikan respons dengan `stop_reason: "refusal"`, dan `stop_details.category` menyebutkan [kategori penolakan](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response):
 
 * `cyber`: permintaan dapat memungkinkan bahaya siber, seperti pengembangan malware atau exploit. Menemukan kerentanan dalam kode sumber diperbolehkan. Pekerjaan keamanan siber dwiguna berisiko tinggi tidak diperbolehkan. Pekerjaan keamanan siber yang tidak berbahaya juga dapat memicu kategori ini. Jika pengklasifikasi `cyber` memblokir pekerjaan keamanan yang sah di organisasi Anda, Anda dapat mendaftar ke [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
-* `frontier_llm`: permintaan dapat membantu pengembangan model AI pesaing.
+* `frontier_llm`: permintaan mungkin melibatkan pekerjaan yang dapat mempercepat pengembangan AI frontier.
 * `bio`: permintaan dapat memungkinkan bahaya biologis, seperti metode laboratorium yang berbahaya. Pertanyaan kesehatan sehari-hari dan pertanyaan edukatif tidak terpengaruh. Jika pengklasifikasi `bio` memblokir pekerjaan ilmu hayati di organisasi Anda, Anda dapat mendaftar ke [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 * `reasoning_extraction`: permintaan meminta model untuk mereproduksi penalaran internalnya di dalam teks respons.
 * `general_harms`: permintaan termasuk dalam area kebijakan penggunaan lainnya. Pekerjaan yang tidak berbahaya juga dapat memicu kategori ini.

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/mcp
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: ed2a43d27102d126c6b6ee14027612e2b85f93d53b9a8aacd1bfbea59f9a82f4
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: fbf66c2919f3f406ef6dccd874f073591dfba2b6e02ff5c4ec37c032e833d990
 ---
 
 ---
@@ -2068,8 +2068,6 @@ With an API key or a Console login, MCP skills are on. They're also on with a [l
 #### Where MCP skills are supported
 
 You can use MCP skills in the VS Code extension, in local sessions you start in the Desktop app, and in a terminal, including in JetBrains IDEs. You can also use them in [cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web.md) you start at claude.ai/code or in the Desktop or mobile app.
-
-Skills from claude.ai connectors are rolling out gradually in local Desktop sessions. If you don't have them there yet, use a terminal session.
 
 You also need a Fable model, or Claude Opus 4.8, Sonnet 5, Haiku 5.5, or later. Unless you use a [cloud provider](#mcp-skills-on-cloud-providers), you need a direct connection to Anthropic with [feature flag fetching](https://code.claude.com/docs/en/env-vars.md#features-that-need-feature-flag-fetching) on. If your setup matches one of these, MCP skills aren't supported:
 

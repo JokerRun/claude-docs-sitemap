@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/glossary
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 48007459e52da66eb61c1d25e4e35207da482ce12eb2970f5e9f0d875783f477
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 94b2b76c644bb6a912d15c6f9b2eff50e51f5f28b87ee1d9f2af076c35156192
 ---
 
 ---
@@ -27,7 +27,7 @@ This glossary defines Claude Code terminology. Each entry links to the page wher
 
 ### Advisor
 
-A second, typically stronger model that Claude consults at key moments in a task, such as before committing to an approach. To turn it on, choose a model with `/advisor`. The advisor is experimental.
+A second, typically stronger model that Claude consults at key moments in a task, such as before committing to an approach. The advisor is deprecated and turns off starting in January 2027.
 
 Learn more: [Escalate hard decisions with the advisor tool](https://code.claude.com/docs/en/advisor.md)
 

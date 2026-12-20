@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 2c3a432ad8508fef7a458e9c7f4a3d50040f0cf65a53d17892f6ae0f4e5b4a43
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 946e97e7deb18e3ab28c3178020cf5a8538254895e2e59c0ae2d9c91d0ede6e4
 ---
 
 ---
@@ -523,10 +523,8 @@ OpenAI SDK compatibility is available on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+#### Claude API
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [All models](https://platform.claude.com/docs/en/models/overview) |

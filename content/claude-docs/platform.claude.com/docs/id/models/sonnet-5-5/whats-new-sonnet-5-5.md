@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/models/sonnet-5-5/whats-new-sonnet-5-5
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: b3a2b24cb952126ae94b837e3529c14e7d8b219c7e2fd569857d66a8f046c252
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 65026446d3a9740908c750ff6defb45a769819703162e4c79f254fdc831b8630
 ---
 
 ---
@@ -132,7 +132,7 @@ Untuk panduan tentang masing-masing hal berikut, lihat [Prompting untuk Claude S
 
 * **Level effort dikalibrasi ulang.** Level [effort](https://platform.claude.com/docs/id/build-with-claude/effort) tidak menghasilkan jumlah pemikiran yang sama seperti pada Claude Sonnet 5. Jalankan ulang pengujian effort Anda alih-alih membawa pengaturan sebelumnya. Mulailah pada `high` kecuali beban kerja Anda bersifat agentik atau sensitif terhadap latensi. Untuk coding agentik dan penggunaan alat multilangkah, mulailah pada `medium` untuk tugas yang terdefinisi dengan baik dan beralih ke `high` untuk tugas yang lebih sulit atau lebih panjang. Untuk chat dan pekerjaan lain yang sensitif terhadap latensi, mulailah pada `medium` atau `low`.
 * **Teks di antara pemanggilan alat dikembalikan dalam blok pemikiran.** Di antara pemanggilan alat, catatan yang lebih panjang dari satu atau dua kalimat dikembalikan sebagai [blok `thinking` pembaruan progres](https://platform.claude.com/docs/id/build-with-claude/thinking#progress-updates). Komentar yang lebih pendek tetap berupa `text`. Pada default `display: "omitted"`, teks blok pembaruan progres kosong. Aplikasi yang melakukan streaming catatan tersebut ke penggunanya berhenti menampilkannya tanpa error. Untuk menerima ringkasan catatan tersebut, lihat [Teks di antara pemanggilan alat dikembalikan dalam blok pemikiran](https://platform.claude.com/docs/id/models/sonnet-5-5/migration-guide#text-between-tool-calls) dalam panduan migrasi.
-* **Kategori safeguard.** Safeguard model dapat menolak permintaan dalam lima [kategori `stop_details`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response). `"cyber"` berarti permintaan tersebut dapat memungkinkan bahaya siber. `"bio"` berarti permintaan tersebut dapat memungkinkan bahaya biologis. `"frontier_llm"` berarti permintaan tersebut dapat membantu pengembangan model AI pesaing. `"reasoning_extraction"` berarti permintaan tersebut meminta model mereproduksi penalaran internalnya dalam teks respons. `"general_harms"` berarti permintaan tersebut termasuk dalam area kebijakan penggunaan lainnya. Lihat [Penolakan, fallback, dan penagihan](https://platform.claude.com/docs/id/models/sonnet-5-5/whats-new-sonnet-5-5#refusals-fallback-and-billing).
+* **Kategori safeguard.** Safeguard model dapat menolak permintaan dalam lima [kategori `stop_details`](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#refusal-response). `"cyber"` berarti permintaan tersebut dapat memungkinkan bahaya siber. `"bio"` berarti permintaan tersebut dapat memungkinkan bahaya biologis. `"frontier_llm"` berarti permintaan tersebut mungkin melibatkan pekerjaan yang dapat mempercepat pengembangan AI frontier. `"reasoning_extraction"` berarti permintaan tersebut meminta model mereproduksi penalaran internalnya dalam teks respons. `"general_harms"` berarti permintaan tersebut termasuk dalam area kebijakan penggunaan lainnya. Lihat [Penolakan, fallback, dan penagihan](https://platform.claude.com/docs/id/models/sonnet-5-5/whats-new-sonnet-5-5#refusals-fallback-and-billing).
 
 ## Penolakan, fallback, dan penagihan
 

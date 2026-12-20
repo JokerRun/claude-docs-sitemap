@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/oauth-apps/linked-billing
-fetched_at: 2026-12-16T02:11:42.247658Z
-sha256: 6333c652831eea486ecafb9cffabbac18e6f8715500f1b3f6727aea1462185ca
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: a33222c804a04aa920b17e830770c57ecab2e379be597c42e3c537d3f22cf484
 ---
 
 ---
@@ -182,13 +182,11 @@ Linked billing dalam versi beta di semua model.
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+#### Claude API
 
-* Ketersediaan: Tersedia
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Beta<sup>1</sup> | Claude API |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Beta<sup>1</sup> | [Semua model](https://platform.claude.com/docs/id/models/overview) |
 
 1. Hanya permintaan yang mengirim `billing_policy` yang memerlukan header beta.
 

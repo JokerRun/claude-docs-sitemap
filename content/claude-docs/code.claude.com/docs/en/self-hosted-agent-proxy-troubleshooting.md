@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/self-hosted-agent-proxy-troubleshooting
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 3cc9aa9f024e13798de115fb091f388df90eca3baae29ed321b5e305b67fb661
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: c76c8258172078bcc0e7b642b9a130d3a582a0070809da9d4707524b4b9f4561
 ---
 
 ---
@@ -357,6 +357,7 @@ The following table shows what to do for errors during setup:
 | `secret config: entry <n> of <m> (ids sorted)` at start | Fix that entry of the secrets file, counting entries in id order, then restart the proxy. |
 | CA errors such as `not a CA`, `lacks a subject key identifier`, `omits CertSign`, `the CA's key must be RSA`, or `combined CA PEM` | Follow [Replace the serving CA of the Agent Proxy](#replace-the-serving-ca-of-the-agent-proxy), but use only the two new `interception-ca` files. |
 | A runner exits at start with an error about its Agent Proxy URL | Fix the URL that the `spawn-runner` hook or the runner's image passes: it must start with `https://` and omit any user name or password. Also remove `--proxy-authorization-command` and `--proxy-authorization-file`, which can't be combined with an Agent Proxy URL, and meet the [runner requirements](https://code.claude.com/docs/en/self-hosted-agent-proxy-setup.md#runner-requirements-behind-the-agent-proxy). |
+| `Required update to continue:` in a message that names the agent proxy | For runners behind a running proxy, [update the proxy, then the runners](#update-the-agent-proxy-or-replace-its-key). For other runners, [follow the update steps](https://code.claude.com/docs/en/self-hosted-agent-proxy-setup.md#issue-and-place-the-agent-proxy-key). |
 | Sessions stay queued, and the runner's log has a `[runner:error]` line that says to remove `--agent-proxy-url` | Contact your Anthropic account team. |
 
 ## Next steps

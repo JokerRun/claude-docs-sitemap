@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/opentelemetry/sdk
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 5af70b1a3a54ce30de380139cdfdbe1ffad1ac52728a040211930f6cda2ab124
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: 3d86304c3764d4a0e2ede1dfb8f891f94cfd3a593590148b07731b2a287c25cf
 ---
 
 ---
@@ -945,19 +945,17 @@ Tracing SDK tersedia di semua model.
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+* **[Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)**: SDK melacak permintaan yang dikirim kode Anda, seperti event yang Anda kirim ke sesi. SDK Python, TypeScript, dan Go juga melacak setiap alat yang dijalankan oleh tool runner sesinya. Tracing API mencakup sesi dan pekerjaan agen di dalamnya, seperti permintaan model dan alat yang dijalankan oleh API. Di sandbox yang di-host sendiri, worker environment di SDK tersebut melacak alat yang dijalankannya.
 
-* Ketersediaan: Tersedia
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Semua platform yang didukung |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | [Semua model](https://platform.claude.com/docs/id/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Tersedia | Semua model |
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
+#### [Amazon Bedrock](https://platform.claude.com/docs/id/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/id/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry)
 
-* Ketersediaan: Tersedia
-* Penggunaan: SDK melacak permintaan yang dikirim kode Anda, seperti event yang Anda kirim ke sesi. SDK Python, TypeScript, dan Go juga melacak setiap alat yang dijalankan oleh tool runner sesinya. Tracing API mencakup sesi dan pekerjaan agen di dalamnya, seperti permintaan model dan alat yang dijalankan oleh API. Di sandbox yang di-host sendiri, worker environment di SDK tersebut melacak alat yang dijalankannya.
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Tersedia | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages) | Tersedia | Semua model |

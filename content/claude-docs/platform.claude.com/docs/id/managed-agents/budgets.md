@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/managed-agents/budgets
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 9f32724faf6bbb647c12eb6296e41de9711681ee2f95a7d1d0d8b156e2e573e2
+fetched_at: 2026-12-20T02:11:22.297106Z
+sha256: be505efe105c26868078269e991fd62ff091ff0f523574f7fd0f5d576f44ef2f
 ---
 
 ---
@@ -503,18 +503,13 @@ Anggaran sesi dalam versi beta di semua model.
 
 ### Dukungan API
 
-#### [Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/id/build-with-claude/working-with-messages)**: Tidak tersedia. Gunakan [Anggaran tugas](https://platform.claude.com/docs/id/build-with-claude/task-budgets) sebagai gantinya.
 
-* Ketersediaan: Tidak tersedia
-* Penggunaan: Gunakan [Anggaran tugas](https://platform.claude.com/docs/id/build-with-claude/task-budgets) sebagai gantinya.
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-#### [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview)
-
-* Ketersediaan: Tersedia
-
-| Status | Platform cloud |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/id/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| API | Status | Model |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/id/managed-agents/overview) | Beta | [Semua model](https://platform.claude.com/docs/id/models/overview) |
 
 ### Header beta yang diperlukan
 
