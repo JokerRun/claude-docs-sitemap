@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/delete
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 3e11a4a998080417350c6e1d987465b210feccff8f9c61029ae2b88155a65c26
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: af4598a6d093fba1736e0451de14d65ab2a718974658103fb818c23c2abe0fc9
 ---
 
 ---
@@ -164,7 +164,13 @@ Delete a Credential
 
   - `type: "vault_credential_deleted"`
 
+  - `vault_credential_id: string`
+
+    The unique ID of the deleted credential (`vcrd_...`).
+
   - `id: string`
+
+    **Deprecated**: Use `vault_credential_id` instead; `id` always has the same value.
 
     The unique ID of the deleted credential (`vcrd_...`).
 
@@ -183,6 +189,7 @@ curl https://api.anthropic.com/v1/vaults/$VAULT_ID/credentials/$CREDENTIAL_ID \
 ```json
 {
   "id": "vcrd_011CZkZEMt8gZan2iYPQfSkw",
-  "type": "vault_credential_deleted"
+  "type": "vault_credential_deleted",
+  "vault_credential_id": "vcrd_011CZkZEMt8gZan2iYPQfSkw"
 }
 ```

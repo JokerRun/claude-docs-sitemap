@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/vaults/delete
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 1e7b4dbcb6ff1352b8b96f1a16510f3326e231ef5ac5a79b5fe243add9c6bc72
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: ec15762b66a4e51948739a6482cb93c5ae207a3d86e4d6a25605a3505350d33e
 ---
 
 ---
@@ -160,7 +160,13 @@ Delete a Vault
 
   - `type: "vault_deleted"`
 
+  - `vault_id: string`
+
+    The unique ID of the deleted vault (`vlt_...`).
+
   - `id: string`
+
+    **Deprecated**: Use `vault_id` instead; `id` always has the same value.
 
     The unique ID of the deleted vault (`vlt_...`).
 
@@ -179,6 +185,7 @@ curl https://api.anthropic.com/v1/vaults/$VAULT_ID \
 ```json
 {
   "id": "vlt_011CZkZDLs7fYzm1hXNPeRjv",
-  "type": "vault_deleted"
+  "type": "vault_deleted",
+  "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv"
 }
 ```

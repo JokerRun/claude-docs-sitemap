@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/messages/batches
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 27a99afee76cbeff14f7b05759fadfbeb7f233fa334dc95ad793b9fbd5a2e3cb
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: fd179937b5f511398df68b7b1d4665bd37dcf2bfb3852d9ab7a2307cc3e257df
 ---
 
 ---
@@ -9031,7 +9031,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                 - `"frontier_llm"`
 
-                  The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+                  The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
                 - `"reasoning_extraction"`
 
@@ -9244,7 +9244,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `"frontier_llm"`
 
-              The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
             - `"reasoning_extraction"`
 
@@ -13447,7 +13447,7 @@ curl https://api.anthropic.com/v1/messages/batches/$MESSAGE_BATCH_ID/results \
 
                 - `"frontier_llm"`
 
-                  The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+                  The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
                 - `"reasoning_extraction"`
 
@@ -13660,7 +13660,7 @@ curl https://api.anthropic.com/v1/messages/batches/$MESSAGE_BATCH_ID/results \
 
             - `"frontier_llm"`
 
-              The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
             - `"reasoning_extraction"`
 
@@ -17575,7 +17575,7 @@ curl https://api.anthropic.com/v1/messages/batches/$MESSAGE_BATCH_ID/results \
 
               - `"frontier_llm"`
 
-                The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+                The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
               - `"reasoning_extraction"`
 
@@ -17788,7 +17788,7 @@ curl https://api.anthropic.com/v1/messages/batches/$MESSAGE_BATCH_ID/results \
 
           - `"frontier_llm"`
 
-            The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+            The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
           - `"reasoning_extraction"`
 
@@ -21655,7 +21655,7 @@ curl https://api.anthropic.com/v1/messages/batches/$MESSAGE_BATCH_ID/results \
 
             - `"frontier_llm"`
 
-              The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
             - `"reasoning_extraction"`
 
@@ -21868,7 +21868,7 @@ curl https://api.anthropic.com/v1/messages/batches/$MESSAGE_BATCH_ID/results \
 
         - `"frontier_llm"`
 
-          The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+          The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
         - `"reasoning_extraction"`
 

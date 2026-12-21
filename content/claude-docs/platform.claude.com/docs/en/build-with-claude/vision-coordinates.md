@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/vision-coordinates
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 859cae39e961bb99c954d86f25794558c07f0e8de3b9dd9e2f9683848cca67b4
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 7a9bfb47f717041413095728076ead15f60b74dd6144ae1eca55bb90c08acdc8
 ---
 
 ---
@@ -515,7 +515,7 @@ A request whose marked image (any block that sets `"oversized_image": "error"`) 
 messages.0.content.0: image dimensions 1920x1080 exceed the maximum image size of a model named on this request and would be downsized to 1456x819; scale the image to at most 1456x819 or set the image's oversized_image setting to "downsize"
 ```
 
-Rescale to the reported target and resend: the target is the largest size, at your image’s aspect ratio, that every model named on the request accepts. How marked images interact with the [server-side fallback beta](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) is described with that feature; in every mode, a marked image is never served resized.
+Rescale to the reported target and resend: the target is the largest size, at your image’s aspect ratio, that every model named on the request accepts. How marked images interact with the [server-side fallback beta](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/requests#other-features) is described with that feature; in every mode, a marked image is never served resized.
 
 Each image has its own setting. `"oversized_image": "downsize"` (the default when the field is omitted) keeps automatic resizing as described on this page. Each image block is checked only against its own setting, so one request can mix images whose dimensions matter (a screenshot you’ll click) with images where resizing is harmless (a logo). What the setting does and does not change:
 

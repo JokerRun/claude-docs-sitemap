@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 8c553c9c9fe86eb4c17ca469721ff86348714200571b3d0d6e3a041d3cc0f358
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: c74d7f87ba7fdc980d25dc080dfb6f78a840e597c5deba13f67b92f6caa06a08
 ---
 
 ---
@@ -2560,7 +2560,7 @@ The main use for a turn-scoped message is a per-turn reminder in a tool loop. Ea
 }
 ```
 
-Leave every earlier copy where it is. The model sees only the copies that come after the last user message, so the reminder never piles up. Because earlier messages don’t change, the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) keeps matching. On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), later [thinking blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#preserved-in-conversation) also stay valid.
+Leave every earlier copy where it is. The model sees only the copies that come after the last user message, so the reminder never piles up. Because earlier messages don’t change, the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) keeps matching. On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), later [thinking blocks](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check) also stay valid.
 
 This example is a later step of an agent loop. Its messages render as follows:
 
@@ -2675,7 +2675,7 @@ Mid-conversation system messages and [prompt caching](https://platform.claude.co
 * **Append the system message after the breakpoint.** Because it comes after the cached prefix, it does not change the prefix hash and the cache still hits.
 * **A mid-conversation system message is itself cacheable.** Once it is in the conversation, it becomes part of the stable history. On the next turn you can move your cache breakpoint past it (or rely on [automatic caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#automatic-caching) to do so) and the system message is read from cache like any other turn.
 
-To change an instruction, append a new system message. Editing or removing one that you already sent invalidates the cache from that point forward. On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), doing so also invalidates every later [thinking block](https://platform.claude.com/docs/en/build-with-claude/thinking#preserved-in-conversation), and the request can get a 400 error.
+To change an instruction, append a new system message. Editing or removing one that you already sent invalidates the cache from that point forward. On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), doing so also invalidates every later [thinking block](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check), and the request can get a 400 error.
 
 If guidance applies to one turn only, send it as a [turn-scoped system message](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#turn-scoped-system-messages) from the start and leave it in place.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 20708cff5895cc49b4330e977b4c3f0df601c9c348a4185293ef55173a3332b0
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 3b5ce5565acf656080f5155805f896ffcab64ac82f7afccdb7d5bbe7a4e368eb
 ---
 
 ---
@@ -540,9 +540,9 @@ Claude Models on Google Cloud (Google managed) doesn’t support the following:
 * **Agent infrastructure:** Agent Skills, MCP connector, and programmatic tool calling
 * **API endpoints:** Message Batches API, Models API, Admin API, Compliance API, and Usage and Cost API
 * **Claude Managed Agents**
-* **Server-side fallback:** The [`fallbacks` parameter](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback)
+* **Server-side fallback:** The [`fallbacks` parameter](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback)
 
-Instead of server-side fallback, use the [client-side fallback pattern](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback).
+Instead of server-side fallback, use the [client-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback) pattern.
 
 ### Context window
 

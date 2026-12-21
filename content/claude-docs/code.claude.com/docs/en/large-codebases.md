@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/large-codebases
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 5277ec4293c0691dc07f760ec8c868ab90386c502152228ba84dc51ed2e98bff
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 3dcb3be6342a6b4cf6b9f2f36f2af8f07416157612888a7960c0af5c90681f41
 ---
 
 ---
@@ -128,7 +128,7 @@ Per-directory `CLAUDE.md` files and [path-scoped rules](https://code.claude.com/
 | Approach | File location | Loads when | Use when |
 | :- | :- | :- | :- |
 | Per-directory `CLAUDE.md` | Inside the directory, alongside its code | At launch when started from that directory, or on demand | Directory owners maintain their own conventions; instructions are versioned with the code |
-| Path-scoped rule in `.claude/rules/` | Central `.claude/` at the repo root | When Claude works with a file matching the rule's `paths:` glob | You want all conventions in one place, or the same rule applies to many scattered paths |
+| Path-scoped rule in `.claude/rules/` | Central `.claude/` at the repo root | [On demand](https://code.claude.com/docs/en/memory.md#path-specific-rules), such as when Claude uses the Read, Write, or Edit tool on a file matching the rule's `paths:` glob | You want all conventions in one place, or the same rule applies to many scattered paths |
 
 For a comparison that also covers skills, see [Compare similar features](https://code.claude.com/docs/en/features-overview.md#compare-similar-features).
 

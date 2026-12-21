@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5
-fetched_at: 2026-11-21T02:12:50.066053Z
-sha256: f4f2b6e354680df3caa59aff64e9179771279e7498fbc270240c7042f05c7c1f
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 8369508a4fc188602d5987e305f284cedabfdce49c31e9e20f5fe3b5f44e39fe
 ---
 
 ---
@@ -56,7 +56,7 @@ Adaptive thinking is on by default, so a response can start with one or more `th
 
 ### Earlier thinking blocks stay in context
 
-Claude Haiku 5.5 keeps thinking blocks from all earlier assistant turns in context, and they count as input tokens. Claude Haiku 4.5 kept only the latest turn’s blocks. Multi-turn conversations therefore carry more input tokens than the tokenizer change alone explains. To remove older blocks, use [thinking block clearing](https://platform.claude.com/docs/en/build-with-claude/context-editing#thinking-block-clearing). See [Thinking block preservation by model](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-block-preservation-by-model).
+Claude Haiku 5.5 keeps thinking blocks from all earlier assistant turns in context, and they count as input tokens. Claude Haiku 4.5 kept only the latest turn’s blocks. Multi-turn conversations therefore carry more input tokens than the tokenizer change alone explains. To remove older blocks, use [thinking block clearing](https://platform.claude.com/docs/en/build-with-claude/context-editing#thinking-block-clearing). See [Blocks kept by model](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching#blocks-kept-by-model).
 
 ### Same text counts as more tokens
 

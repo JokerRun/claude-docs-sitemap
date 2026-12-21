@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/glossary
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 94b2b76c644bb6a912d15c6f9b2eff50e51f5f28b87ee1d9f2af076c35156192
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: e9b035627fbdbca55997e1bf1e00a04504612500c4a7ae8a606e8af05bc6bebf
 ---
 
 ---
@@ -344,7 +344,7 @@ Learn more: [Remote Control](https://code.claude.com/docs/en/remote-control.md)
 
 ### Rules
 
-Modular instruction files in `.claude/rules/` that load alongside CLAUDE.md. A rule can be path-scoped with YAML `paths:` frontmatter so it only loads when Claude reads, writes, or edits a matching file, keeping context lean until it's relevant.
+Modular instruction files in `.claude/rules/` that load alongside CLAUDE.md. A rule can be path-scoped with YAML `paths:` frontmatter so it only loads [on demand](https://code.claude.com/docs/en/memory.md#path-specific-rules) for matching files, keeping context lean.
 
 Learn more: [Organize rules with `.claude/rules/`](https://code.claude.com/docs/en/memory#organize-rules-with-claude/rules/)
 

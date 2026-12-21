@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/batch-processing
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: c9713824ef96a9c16e4d62b8d535b44b49fd1b1dbef47e377aceb9b25ee3334d
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 17eff140b5c2d1bc7a71442515669ed5b9be8a4dea2ea830f2096a6660f39c72
 ---
 
 ---
@@ -102,7 +102,7 @@ A small number of Messages API parameters are **not** supported in batch request
 | ----- | ----- |
 | `stream: true` | Batch results come back as a single file, not a stream. |
 | `speed` ([Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)) | Fast mode tunes synchronous latency, which doesn’t apply to asynchronous batch processing. |
-| `fallbacks` ([Server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback)) | Server-side fallback doesn’t apply to batches. To retry refused requests, see [Refusals in Message Batches](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusals-in-message-batches). |
+| `fallbacks` ([Server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback)) | Server-side fallback doesn’t apply to batches. To retry refused requests, see [Retrying refused batch requests](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/retrying-refused-batch-requests). |
 | `max_tokens: 0` | See [Batch limitations](https://platform.claude.com/docs/en/build-with-claude/batch-processing#batch-limitations). |
 | `status` on a `tool_result` block and the `wait_20261101` tool ([Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools)) | Async tools aren’t available in batch requests. |
 
@@ -1707,7 +1707,7 @@ The batch worker additionally throttles `web_search` for each organization so th
 
 Use extended output for long single-turn responses, such as book-length drafts, technical documentation, exhaustive data extraction, large code scaffolds, and long reasoning chains. Send the `output-300k-2026-03-24` beta header to raise a batch request’s `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) cap from 128,000 to 300,000.
 
-Extended output works only on the Message Batches API. Use a model that has a batches ceiling in the [output limits table](https://platform.claude.com/docs/en/build-with-claude/thinking#output-limits).
+Extended output works only on the Message Batches API. Use a model that has a batches ceiling in the [output limits table](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#output-limit).
 
 The following example requests extended output from Claude Opus 5.5:
 

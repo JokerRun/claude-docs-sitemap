@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions/resources
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 6a14360c2c70640e4a2af9e02e19058f43bca75613f8ad64c18c018847fb66da
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: e4414c333d37ac2d30c976a98cfe2435b4497d1db7d209aa124238ebb329ed12
 ---
 
 ---
@@ -1235,7 +1235,13 @@ Delete Session Resource
 
   - `type: "session_resource_deleted"`
 
+  - `session_resource_id: string`
+
+    ID of the deleted session resource.
+
   - `id: string`
+
+    **Deprecated**: Use `session_resource_id` instead; `id` always has the same value.
 
 ### Example
 
@@ -1252,6 +1258,7 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/resources/$RESOURCE_ID \
 ```json
 {
   "id": "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  "session_resource_id": "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
   "type": "session_resource_deleted"
 }
 ```
@@ -1266,7 +1273,13 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/resources/$RESOURCE_ID \
 
   - `type: "session_resource_deleted"`
 
+  - `session_resource_id: string`
+
+    ID of the deleted session resource.
+
   - `id: string`
+
+    **Deprecated**: Use `session_resource_id` instead; `id` always has the same value.
 
 ### Beta Managed Agents File Resource
 

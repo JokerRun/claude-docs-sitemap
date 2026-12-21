@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/compliance/organizations/settings
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 681f6675c87231d4c6a56d29881b13b893ff9ade9b150ef6f9a922c3b95c3406
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 26be091df91fb348f429bf23d3aeda4cf5fe528182d3fea58e63154759a3f772
 ---
 
 ---
@@ -122,7 +122,7 @@ on for this organization, and is omitted on plans without the Compliance API.
 
       default: boolean
 
-    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 117 more`
+    - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 119 more`
 
       - `"access_transparency_enabled"`
 
@@ -263,6 +263,10 @@ on for this organization, and is omitted on plans without the Compliance API.
       - `"computer_access_enabled"`
 
       - `"connector_domain_guard_enabled"`
+
+      - `"connector_file_downloads_enabled"`
+
+      - `"connector_file_uploads_enabled"`
 
       - `"connector_requests_enabled"`
 
@@ -868,7 +872,7 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/sett
 
         default: boolean
 
-      - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 117 more`
+      - `name: "access_transparency_enabled" or "ai_powered_artifacts_enabled" or "analytics_api_enabled" or 119 more`
 
         - `"access_transparency_enabled"`
 
@@ -1009,6 +1013,10 @@ curl https://api.anthropic.com/v1/compliance/organizations/$ORGANIZATION_ID/sett
         - `"computer_access_enabled"`
 
         - `"connector_domain_guard_enabled"`
+
+        - `"connector_file_downloads_enabled"`
+
+        - `"connector_file_uploads_enabled"`
 
         - `"connector_requests_enabled"`
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: c9484f39aee334d91ee6dc763488cf9947948178381ff5034bdb65118f4d616b
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 40dc6d9ee31802ed8ac42eaca0011dd880d6197577279fd06e6e459aae2d9cd5
 ---
 
 ---
@@ -262,7 +262,7 @@ level=INFO msg="upstream credential resolved" provider=bedrock
 
 The line doesn’t prove that your account has a model enabled. A missing model shows up as a `session.error` on the first turn that uses it.
 
-A gateway that you name in `ANTHROPIC_BASE_URL` might reject the [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) field or header. If every turn fails for that reason, set `inference.model_fallback` to `false` in the [settings file](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#where-settings-go).
+A gateway that you name in `ANTHROPIC_BASE_URL` might reject the [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback) field or header. If every turn fails for that reason, set `inference.model_fallback` to `false` in the [settings file](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#where-settings-go).
 
 ## Use a newer model
 

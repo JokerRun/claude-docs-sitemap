@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: eda6e3fe4088c76d30e3c64c39a5732908ddf6a306ee03646e7deac30f389a81
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: c0dd0c8c00d6ca02cc3c681e4b3882e76d3743acb3b825eb46a1ac8c6712c091
 ---
 
 ---
@@ -35,7 +35,7 @@ On [models with preserved thinking](https://platform.claude.com/docs/en/build-wi
 
 ## Send assistant turns back exactly
 
-Send back the whole `content` array of each response, in order, including thinking blocks whose text is empty. A block with empty text is complete, because its `signature` holds the reasoning, encrypted. A turn that holds a [`fallback` block](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#continuing-the-conversation) has its own rule.
+Send back the whole `content` array of each response, in order, including thinking blocks whose text is empty. A block with empty text is complete, because its `signature` holds the reasoning, encrypted. A turn that holds a [`fallback` block](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses#send-the-turn-back) has its own rule.
 
 [Serializers, filters, and stream parsers](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions#append-assistant-turns-exactly-as-returned-details) can break this.
 
@@ -135,7 +135,7 @@ After an injected result, later turns might already have acted on it. Check the 
 
 Claude loses the reasoning you leave out. Leave out the oldest blocks, the newest, or all of them, but none in between. Each block records the one it was produced after, so a gap makes the blocks after it invalid. Thinking blocks with no other block between them in a turn are checked together, so leave out all of them or none. Once a block is out, keep it out.
 
-While a tool call is open, [send that turn’s thinking back](https://platform.claude.com/docs/en/build-with-claude/thinking#preserving-thinking-blocks), so that Claude finishes the round with its reasoning.
+While a tool call is open, [send that turn’s thinking back](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#send-thinking-blocks-back), so that Claude finishes the round with its reasoning.
 
 ### Your instructions in a tool loop
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/context-editing
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: cd0d461df24a1b4731b21e3f420095a3d5a08f4fbbb466977602ab91ad6e8f18
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 7ff347c28b8759ab743dd464d35117a9d37d1a72ee72d9d8039e25a98824f4cd
 ---
 
 ---
@@ -92,7 +92,7 @@ When a request doesn’t include the `clear_thinking_20251015` strategy, the def
 
 Use this strategy to override the default. If your code runs across multiple model classes, include this strategy and set `keep` explicitly rather than relying on the per-model default.
 
-An assistant conversation turn might include multiple content blocks (for example, when using tools) and multiple thinking blocks (for example, with [interleaved thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#interleaved-thinking)).
+An assistant conversation turn might include multiple content blocks (for example, when using tools) and multiple thinking blocks (for example, with [interleaved thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/interleaved)).
 
 ### Context editing occurs server-side
 

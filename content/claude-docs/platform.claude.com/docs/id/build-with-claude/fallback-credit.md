@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/fallback-credit
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 66812e41bac8192a398d14144d6f9f4dcf9291fb0992aba430bdb8ffcf67d797
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: d62909f08bcc7941506c6fa2524cb4a120a90c3684b8d2dbeb72a58cb195d019
 ---
 
 ---
@@ -789,5 +789,5 @@ Header beta memungkinkan Anda mengakses fitur eksperimental dan kemampuan model 
 
 | Header | Platform cloud |
 | ----- | ----- |
-| `fallback-credit-2026-07-01` atau `server-side-fallback-2026-07-01` atau `fallback-credit-2026-06-01` | Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
+| `fallback-credit-2026-07-01` atau `server-side-fallback-2026-07-01` atau `fallback-credit-2026-06-01` atau `server-side-fallback-2026-06-01` | Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), [Microsoft Foundry](https://platform.claude.com/docs/id/build-with-claude/claude-in-microsoft-foundry) |
 | `fallback-credit-2026-07-01` atau `fallback-credit-2026-06-01` | Amazon Bedrock, Amazon Bedrock (bedrock-runtime), Claude Models on Google Cloud (Google managed) |

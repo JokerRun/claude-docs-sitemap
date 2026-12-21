@@ -154,7 +154,7 @@
   lastmod: '2026-12-17T13:51:53.587Z'
 - source: code
   loc: https://code.claude.com/docs/en/best-practices
-  lastmod: '2026-12-11T18:57:04.022Z'
+  lastmod: '2026-12-20T18:55:06.906Z'
 - source: code
   loc: https://code.claude.com/docs/en/changelog
   lastmod: '2026-12-19T00:09:03.674Z'
@@ -169,7 +169,7 @@
   lastmod: '2026-12-16T20:34:17.225Z'
 - source: code
   loc: https://code.claude.com/docs/en/chrome
-  lastmod: '2026-12-17T05:36:09.241Z'
+  lastmod: '2026-12-20T17:51:19.793Z'
 - source: code
   loc: https://code.claude.com/docs/en/claude-apps-gateway
   lastmod: '2026-12-18T21:26:00.858Z'
@@ -193,7 +193,7 @@
   lastmod: '2026-12-17T05:20:49.024Z'
 - source: code
   loc: https://code.claude.com/docs/en/claude-directory
-  lastmod: '2026-12-17T14:06:04.712Z'
+  lastmod: '2026-12-20T17:53:01.833Z'
 - source: code
   loc: https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed
   lastmod: '2026-12-18T21:37:11.707Z'
@@ -202,7 +202,7 @@
   lastmod: '2026-12-18T21:37:11.707Z'
 - source: code
   loc: https://code.claude.com/docs/en/claude-projects
-  lastmod: '2026-12-19T02:19:55.942Z'
+  lastmod: '2026-12-20T18:00:04.703Z'
 - source: code
   loc: https://code.claude.com/docs/en/claude-security
   lastmod: '2026-12-19T15:44:16.889Z'
@@ -250,7 +250,7 @@
   lastmod: '2026-12-18T18:07:16.127Z'
 - source: code
   loc: https://code.claude.com/docs/en/context-window
-  lastmod: '2026-12-17T14:06:04.712Z'
+  lastmod: '2026-12-20T17:53:01.833Z'
 - source: code
   loc: https://code.claude.com/docs/en/corporate-launcher
   lastmod: '2026-10-28T18:29:18.066Z'
@@ -304,7 +304,7 @@
   lastmod: '2026-12-19T15:45:30.093Z'
 - source: code
   loc: https://code.claude.com/docs/en/errors
-  lastmod: '2026-12-19T15:45:10.121Z'
+  lastmod: '2026-12-20T18:04:00.934Z'
 - source: code
   loc: https://code.claude.com/docs/en/eval-builder
   lastmod: '2026-12-16T14:31:20.339Z'
@@ -337,7 +337,7 @@
   lastmod: '2026-12-09T16:06:55.345Z'
 - source: code
   loc: https://code.claude.com/docs/en/glossary
-  lastmod: '2026-12-19T15:31:15.246Z'
+  lastmod: '2026-12-20T17:53:01.833Z'
 - source: code
   loc: https://code.claude.com/docs/en/goal
   lastmod: '2026-12-10T19:52:49.320Z'
@@ -346,13 +346,13 @@
   lastmod: '2026-12-19T15:44:53.885Z'
 - source: code
   loc: https://code.claude.com/docs/en/headless
-  lastmod: '2026-12-17T14:26:30.815Z'
+  lastmod: '2026-12-20T18:51:20.484Z'
 - source: code
   loc: https://code.claude.com/docs/en/hipaa-setup
   lastmod: '2026-12-18T20:32:25.387Z'
 - source: code
   loc: https://code.claude.com/docs/en/hooks
-  lastmod: '2026-12-17T14:33:28.935Z'
+  lastmod: '2026-12-20T18:52:01.654Z'
 - source: code
   loc: https://code.claude.com/docs/en/hooks-guide
   lastmod: '2026-12-16T19:05:29.255Z'
@@ -370,7 +370,7 @@
   lastmod: '2026-12-16T19:15:47.371Z'
 - source: code
   loc: https://code.claude.com/docs/en/large-codebases
-  lastmod: '2026-12-16T19:09:02.966Z'
+  lastmod: '2026-12-20T17:53:01.833Z'
 - source: code
   loc: https://code.claude.com/docs/en/legal-and-compliance
   lastmod: '2026-12-14T20:11:00.269Z'
@@ -394,13 +394,13 @@
   lastmod: '2026-12-18T04:02:12.525Z'
 - source: code
   loc: https://code.claude.com/docs/en/mcp
-  lastmod: '2026-12-19T02:21:52.185Z'
+  lastmod: '2026-12-20T18:09:27.461Z'
 - source: code
   loc: https://code.claude.com/docs/en/mcp-quickstart
   lastmod: '2026-12-09T22:27:09.327Z'
 - source: code
   loc: https://code.claude.com/docs/en/memory
-  lastmod: '2026-12-17T05:16:01.603Z'
+  lastmod: '2026-12-20T17:53:01.833Z'
 - source: code
   loc: https://code.claude.com/docs/en/microsoft-foundry
   lastmod: '2026-12-10T20:56:49.338Z'
@@ -409,7 +409,7 @@
   lastmod: '2026-12-10T19:41:27.243Z'
 - source: code
   loc: https://code.claude.com/docs/en/model-config
-  lastmod: '2026-12-19T15:31:15.246Z'
+  lastmod: '2026-12-20T18:04:00.934Z'
 - source: code
   loc: https://code.claude.com/docs/en/monitoring-usage
   lastmod: '2026-12-17T19:14:08.077Z'
@@ -433,7 +433,7 @@
   lastmod: '2026-12-18T21:37:11.707Z'
 - source: code
   loc: https://code.claude.com/docs/en/plugin-evals
-  lastmod: '2026-12-16T19:02:36.591Z'
+  lastmod: '2026-12-20T18:56:26.913Z'
 - source: code
   loc: https://code.claude.com/docs/en/plugins/anthropic-marketplaces
   lastmod: '2026-12-14T19:21:02.719Z'
@@ -466,7 +466,7 @@
   lastmod: '2026-12-17T03:04:15.925Z'
 - source: code
   loc: https://code.claude.com/docs/en/plugins/loading
-  lastmod: '2026-12-18T20:58:10.854Z'
+  lastmod: '2026-12-20T18:49:17.199Z'
 - source: code
   loc: https://code.claude.com/docs/en/plugins/manifest-reference
   lastmod: '2026-12-18T20:58:10.854Z'
@@ -523,7 +523,7 @@
   lastmod: '2026-12-18T20:58:10.854Z'
 - source: code
   loc: https://code.claude.com/docs/en/plugins/troubleshooting
-  lastmod: '2026-12-16T19:02:36.591Z'
+  lastmod: '2026-12-20T18:49:17.199Z'
 - source: code
   loc: https://code.claude.com/docs/en/pr-steward
   lastmod: '2026-12-18T16:31:06.663Z'
@@ -550,7 +550,7 @@
   lastmod: '2026-11-25T00:35:16.561Z'
 - source: code
   loc: https://code.claude.com/docs/en/remote-control
-  lastmod: '2026-12-17T03:04:15.925Z'
+  lastmod: '2026-12-20T17:52:28.514Z'
 - source: code
   loc: https://code.claude.com/docs/en/routines
   lastmod: '2026-12-16T14:31:20.339Z'
@@ -610,7 +610,7 @@
   lastmod: '2026-12-18T19:48:38.016Z'
 - source: code
   loc: https://code.claude.com/docs/en/self-hosted-environments-configuration
-  lastmod: '2026-12-18T20:41:24.506Z'
+  lastmod: '2026-12-20T18:44:42.001Z'
 - source: code
   loc: https://code.claude.com/docs/en/self-hosted-environments-deploy
   lastmod: '2026-12-19T04:40:48.598Z'
@@ -622,7 +622,7 @@
   lastmod: '2026-12-17T05:20:49.024Z'
 - source: code
   loc: https://code.claude.com/docs/en/self-hosted-environments-reference
-  lastmod: '2026-12-18T19:48:38.016Z'
+  lastmod: '2026-12-20T18:44:42.001Z'
 - source: code
   loc: https://code.claude.com/docs/en/self-hosted-environments-testing
   lastmod: '2026-11-19T22:58:28.681Z'
@@ -673,7 +673,7 @@
   lastmod: '2026-12-17T14:33:28.935Z'
 - source: code
   loc: https://code.claude.com/docs/en/troubleshoot-install
-  lastmod: '2026-12-15T19:52:51.103Z'
+  lastmod: '2026-12-20T18:56:50.278Z'
 - source: code
   loc: https://code.claude.com/docs/en/troubleshooting
   lastmod: '2026-12-17T14:33:28.935Z'
@@ -1182,6 +1182,12 @@
 - source: platform
   loc: https://platform.claude.com/docs/en/api/beta/organization
 - source: platform
+  loc: https://platform.claude.com/docs/en/api/beta/organization/academy
+- source: platform
+  loc: https://platform.claude.com/docs/en/api/beta/organization/academy/enrollments
+- source: platform
+  loc: https://platform.claude.com/docs/en/api/beta/organization/academy/enrollments/list
+- source: platform
   loc: https://platform.claude.com/docs/en/api/beta/organization/analytics
 - source: platform
   loc: https://platform.claude.com/docs/en/api/beta/organization/analytics/apps
@@ -1245,8 +1251,6 @@
   loc: https://platform.claude.com/docs/en/api/beta/organization/analytics/users/list
 - source: platform
   loc: https://platform.claude.com/docs/en/api/beta/organization/api_keys
-- source: platform
-  loc: https://platform.claude.com/docs/en/api/beta/organization/api_keys/delete
 - source: platform
   loc: https://platform.claude.com/docs/en/api/beta/organization/api_keys/list
 - source: platform
@@ -2084,6 +2088,12 @@
 - source: platform
   loc: https://platform.claude.com/docs/en/api/organization
 - source: platform
+  loc: https://platform.claude.com/docs/en/api/organization/academy
+- source: platform
+  loc: https://platform.claude.com/docs/en/api/organization/academy/enrollments
+- source: platform
+  loc: https://platform.claude.com/docs/en/api/organization/academy/enrollments/list
+- source: platform
   loc: https://platform.claude.com/docs/en/api/organization/analytics
 - source: platform
   loc: https://platform.claude.com/docs/en/api/organization/analytics/apps
@@ -2119,8 +2129,6 @@
   loc: https://platform.claude.com/docs/en/api/organization/analytics/users/list
 - source: platform
   loc: https://platform.claude.com/docs/en/api/organization/api_keys
-- source: platform
-  loc: https://platform.claude.com/docs/en/api/organization/api_keys/delete
 - source: platform
   loc: https://platform.claude.com/docs/en/api/organization/api_keys/list
 - source: platform
@@ -2474,7 +2482,19 @@
 - source: platform
   loc: https://platform.claude.com/docs/en/build-with-claude/extended-thinking
 - source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/extended-thinking/migration
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/extended-thinking/reference
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/extended-thinking/troubleshooting
+- source: platform
   loc: https://platform.claude.com/docs/en/build-with-claude/fallback-credit
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/fallback-credit/pricing
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/fallback-credit/redemption
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/fallback-credit/troubleshooting
 - source: platform
   loc: https://platform.claude.com/docs/en/build-with-claude/fast-mode
 - source: platform
@@ -2528,6 +2548,46 @@
 - source: platform
   loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback
 - source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback/reference
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback/troubleshooting
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/recovering-from-a-rejected-fallback-credit-retry
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/retrying-a-refused-request-on-another-model
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/retrying-refused-batch-requests
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/streaming-a-response-with-server-side-fallback
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/pricing
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fast-mode
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/responses
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/pricing
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/requests
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/troubleshooting
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/troubleshooting
+- source: platform
   loc: https://platform.claude.com/docs/en/build-with-claude/search-results
 - source: platform
   loc: https://platform.claude.com/docs/en/build-with-claude/skills-guide
@@ -2558,11 +2618,45 @@
 - source: platform
   loc: https://platform.claude.com/docs/en/build-with-claude/thinking
 - source: platform
-  loc: https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost
-- source: platform
-  loc: https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows
-- source: platform
   loc: https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/examples
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/examples/comparing-effort-levels
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/examples/reading-the-requests-of-a-tool-loop
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/examples/reminding-a-quiet-agent-to-send-progress-updates
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/examples/streaming-thinking-summaries
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/examples/think-with-tools-across-turns
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/faq
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/interleaved
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/pricing
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates/reference
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/reference
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/reference/tool-use
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off
+- source: platform
+  loc: https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off/troubleshooting
 - source: platform
   loc: https://platform.claude.com/docs/en/build-with-claude/token-counting
 - source: platform
@@ -3583,10 +3677,6 @@
   loc: https://platform.claude.com/docs/id/build-with-claude/text-watermark
 - source: platform
   loc: https://platform.claude.com/docs/id/build-with-claude/thinking
-- source: platform
-  loc: https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost
-- source: platform
-  loc: https://platform.claude.com/docs/id/build-with-claude/thinking-tool-workflows
 - source: platform
   loc: https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting
 - source: platform

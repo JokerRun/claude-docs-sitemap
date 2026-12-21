@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/extended-thinking
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 9213a78c1780b97f71814992ddfec5da789ec5d4179961910cc41f8fd4702ae5
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 2db24587239d001d29ab685a0505e7f91a281c3c3d1a8ecc1ad479a8230fdfe0
 ---
 
 ---
@@ -31,8 +31,8 @@ featureMetadata:
 
   Pemikiran diperpanjang (`thinking.type: "enabled"` dengan `budget_tokens`) sudah deprecated. Model Claude 4.7 dan yang lebih baru tidak mendukungnya dan menolak permintaan yang menggunakannya dengan mengembalikan error 400.
 
-  * Alternatif yang direkomendasikan: [Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost)
-  * Panduan migrasi: [Bermigrasi ke pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/extended-thinking#migrating-to-adaptive-thinking)
+  * Alternatif yang direkomendasikan: [Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive)
+  * Panduan migrasi: [Panduan migrasi](https://platform.claude.com/docs/id/build-with-claude/extended-thinking/migration)
 </Warning>
 
 “Extended thinking” (pemikiran diperpanjang) dalam mode manual memberi Anda kendali langsung atas seberapa banyak Claude berpikir. Anda menetapkan anggaran token pemikiran pada setiap permintaan dengan `thinking: {type: "enabled", budget_tokens: N}`, dan Claude berpikir dalam batas anggaran tersebut sebelum mulai menyusun jawaban akhirnya. Mode manual tetap berguna ketika beban kerja Anda memerlukan “latency” (latensi) yang dapat diprediksi atau kendali yang presisi atas biaya pemikiran. Halaman ini membahas cara menetapkan dan menyetel anggaran, interaksi mode manual dengan “interleaved thinking” (pemikiran berselang-seling) dan “prompt caching” (caching prompt), serta cara bermigrasi ke “adaptive thinking” (pemikiran adaptif).

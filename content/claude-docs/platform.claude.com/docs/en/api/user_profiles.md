@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/user_profiles
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 5fcc054e4676b9b155f37b311c00dcc01f57f917599d5ed4a2983289743022c0
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 56f567e446d62328fe3e6053347d14e19af8c1612d8086a30fbd2d45c2bfcfa1
 ---
 
 ---
@@ -1623,7 +1623,13 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
 
     Object type. Always `user_profile_deleted`.
 
+  - `user_profile_id: string`
+
+    Identifier of the deleted user profile, prefixed `uprof_`.
+
   - `id: string`
+
+    **Deprecated**: Use `user_profile_id` instead; `id` always has the same value.
 
     Identifier of the deleted user profile, prefixed `uprof_`.
 
@@ -1641,7 +1647,8 @@ curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID \
 ```json
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "type": "user_profile_deleted"
+  "type": "user_profile_deleted",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
 }
 ```
 
@@ -1655,7 +1662,13 @@ curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID \
 
     Object type. Always `user_profile_deleted`.
 
+  - `user_profile_id: string`
+
+    Identifier of the deleted user profile, prefixed `uprof_`.
+
   - `id: string`
+
+    **Deprecated**: Use `user_profile_id` instead; `id` always has the same value.
 
     Identifier of the deleted user profile, prefixed `uprof_`.
 

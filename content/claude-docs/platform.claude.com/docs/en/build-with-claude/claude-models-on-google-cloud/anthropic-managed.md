@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 306fee5feb6fb73001fce63a65339fac8641bc79a5eb953a415ac15d31f2dbfa
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 64b2e7490a46f7394db3ea1e51b26aa9f4f38c93819a2bb3e68e8b215c9bf05f
 ---
 
 ---
@@ -633,9 +633,9 @@ The [Messages API](https://platform.claude.com/docs/en/api/messages/create), the
 * [Browser use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)
 * [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 * [Classifier refusals](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback)
-  * [Client-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback) (Beta)
+  * [Client-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback) (Beta)
   * [Fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) (Beta)
-  * [Server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) (Beta)
+  * [Server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback) (Beta)
 * [Code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool)
 * [Computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)
 * [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) (Beta)
@@ -684,9 +684,12 @@ The [Messages API](https://platform.claude.com/docs/en/api/messages/create), the
 * [Task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) (Beta)
 * [Text editor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool)
 * [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking)
-  * [Adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost)
+  * [Adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive)
   * [Extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)
+  * [Interleaved thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/interleaved)
   * [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking)
+  * [Progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates) (Beta)
+  * [Turning off thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off)
 * [Threshold compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold) (Beta)
 * [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting)
 * [Tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) (Beta)

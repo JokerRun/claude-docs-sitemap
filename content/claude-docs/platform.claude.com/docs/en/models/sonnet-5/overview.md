@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/models/sonnet-5/overview
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 2fd78703b9fa500e6cf4fdcf8506c333b5b37e870c16e09dad9b711737cd714b
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 24f9d251d169478d110bdce74ad1e7fe7afd2114055f6421440055a8ba132fa4
 ---
 
 ---
@@ -108,7 +108,7 @@ Context window: 1M tokens · Max output: 128K tokens · Input pricing: $2 / MTok
     Behavioral differences and prompting patterns specific to Claude Sonnet 5.
   </Card>
 
-  <Card title="Adaptive thinking" icon="brain" href="https://platform.claude.com/docs/en/build-with-claude/thinking">
+  <Card title="Adaptive thinking" icon="brain" href="https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive">
     On by default on Claude Sonnet 5. Steer depth with `effort`.
   </Card>
 

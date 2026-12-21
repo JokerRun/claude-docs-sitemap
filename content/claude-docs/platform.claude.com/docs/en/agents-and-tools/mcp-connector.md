@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: bb538c215288a3cad921f241fa9c737ec7fef1f6081524c0a75818c70c3f8bb6
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 4beea23a3e9c23af35b52d158b19729243392e1a7746a6bce36fb40f79058965
 ---
 
 ---
@@ -1633,7 +1633,7 @@ It can also leave them out in cases such as these:
 
 * The image is animated, very small, or in a format other than JPEG, PNG, GIF, or WebP.
 * The images are too large, or there are too many.
-* The tool returns the image after a [fallback model](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) takes over.
+* The tool returns the image after a [fallback model](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback) takes over.
 * The request turns on [tool result clearing](https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing).
 * The request includes a tool or MCP server that the API recognizes as a health or finance service.
 * Your organization or workspace uses [customer-managed encryption keys](https://platform.claude.com/docs/en/manage-claude/cmek), [Access Transparency](https://platform.claude.com/docs/en/manage-claude/access-transparency), or [zero data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention).

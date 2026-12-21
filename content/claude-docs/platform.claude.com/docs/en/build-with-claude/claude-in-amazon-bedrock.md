@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: b42a7f21cb0efe105b730e0378a6f769047afa96cc2bf45d989d6d903076be35
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 71ad1035fc5fb906438a42d3de69ac1caec5430b9c29c6dfc79cc100b8ce7fd8
 ---
 
 ---
@@ -462,7 +462,7 @@ On `bedrock-mantle`, these features are not available:
 * Server-side tools (code execution, web search, web fetch, advisor)
 * Agent infrastructure ([Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector), programmatic tool calling)
 * API endpoints (Message Batches, Models, Admin, Compliance, Usage and Cost)
-* Server-side fallback (the [`fallbacks` parameter](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback); use the [client-side fallback pattern](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback) instead)
+* Server-side fallback (the [`fallbacks` parameter](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback); use the [client-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback) pattern instead)
 
 This list doesn’t cover Claude Managed Agents, which has its own endpoint. For what is not available there, see [what differs for Claude Managed Agents on Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#what-differs-from-the-other-guides).
 

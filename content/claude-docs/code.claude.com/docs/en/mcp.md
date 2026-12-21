@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/mcp
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: fbf66c2919f3f406ef6dccd874f073591dfba2b6e02ff5c4ec37c032e833d990
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 0a0a34dd2a6d6d09dbd4a0dad2fb1590763a201646e701c339b9f21cd84a6bf7
 ---
 
 ---
@@ -507,7 +507,7 @@ To turn events on, start Claude Code from your shell with this variable set:
 
 Ask Claude which MCP events it can subscribe to. Then name one, such as `Subscribe to build.finished for the main branch`, and approve the permission prompt. If Claude has no tool for events, check the requirements at the start of this section. If you meet them, also set `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE` to `0` to keep Code Mode off, and start a new session.
 
-To stop a subscription, ask Claude to stop it, or run [`/tasks`](https://code.claude.com/docs/en/commands#all-commands), select the subscription, and press `x`. Exiting Claude Code or running `/clear` also ends it. If [Remote Control](https://code.claude.com/docs/en/remote-control.md) is on when you subscribe, the subscription ends after 30 minutes at most.
+To stop a subscription, ask Claude to stop it, or run [`/tasks`](https://code.claude.com/docs/en/commands#all-commands), select the subscription, and press `x`. Exiting Claude Code or running `/clear` also ends it. Claude stops responding to events after 20 responses without a message from you. To resume, send a message.
 
 ### Time limits on MCP tool calls
 

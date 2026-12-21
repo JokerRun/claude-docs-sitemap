@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/overview
-fetched_at: 2026-12-18T02:11:50.851957Z
-sha256: 28329dab3e3bc64e2e05938399a75969cfaa8cbe851a70c772d4a3776d409492
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 60da96c624b36f61baffeb4a4daee6825b727407da1f7c5e589bb4d5bca71cf0
 ---
 
 ---
@@ -34,9 +34,9 @@ Fitur-fitur Claude Platform yang berfungsi di seluruh API-nya. Halaman setiap fi
 | [Alat penggunaan browser](https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool) | Memungkinkan Claude bernavigasi, membaca, dan berinteraksi dengan halaman web di environment browser Anda sendiri. |
 | [Kutipan](https://platform.claude.com/docs/id/build-with-claude/citations) | Jawaban Claude tentang dokumen Anda mengutip bagian persis yang mendukung setiap klaim. |
 | [Penolakan pengklasifikasi](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback) | Classifier keamanan pada beberapa model dapat menolak permintaan; penolakan dikembalikan sebagai respons normal, bukan error. |
-| ↳ [Fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback) | Middleware di Anthropic SDK yang mencoba ulang permintaan yang ditolak pada model fallback yang Anda cantumkan. |
+| ↳ [Fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/client-side-fallback) | Middleware di Anthropic SDK yang mencoba ulang permintaan yang ditolak pada model fallback yang Anda cantumkan. |
 | ↳ [Kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) | Menagih percobaan ulang permintaan yang ditolak pada model lain seolah-olah percakapan telah menggunakan model tersebut sejak awal, sehingga Anda tidak membayar penulisan cache prompt dua kali. |
-| ↳ [Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) | API mencoba ulang permintaan yang ditolak pada model fallback dalam panggilan yang sama dan mengembalikan satu respons. |
+| ↳ [Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback) | API mencoba ulang permintaan yang ditolak pada model fallback dalam panggilan yang sama dan mengembalikan satu respons. |
 | [Alat penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool) | Memberi Claude kendali tangkapan layar, mouse, dan keyboard atas environment desktop. |
 | [Alat kustom](https://platform.claude.com/docs/id/agents-and-tools/tool-use/define-tools) | Alat yang Anda definisikan dengan nama, deskripsi, dan skema input. Claude meminta untuk memanggilnya; kode Anda menjalankannya dan mengembalikan hasilnya. |
 | [Residensi data](https://platform.claude.com/docs/id/manage-claude/data-residency) | Kontrol untuk lokasi inferensi model dijalankan (geo inferensi) dan lokasi data disimpan saat tidak aktif (geo workspace). |
@@ -71,9 +71,12 @@ Fitur-fitur Claude Platform yang berfungsi di seluruh API-nya. Halaman setiap fi
 | [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) | Membuat respons Claude mengikuti JSON schema yang Anda berikan, sehingga output-nya valid dan dapat di-parse. |
 | [Anggaran tugas](https://platform.claude.com/docs/id/build-with-claude/task-budgets) | Memberi tahu Claude berapa banyak token yang dimilikinya untuk satu loop agentik penuh, sehingga Claude dapat merencanakan pekerjaannya dan selesai sebelum anggaran habis. |
 | [Pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking) | Claude memproses masalah dalam blok pemikiran sebelum menulis jawabannya. |
-| ↳ [Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost) | Mode pemikiran tempat Claude memutuskan, untuk setiap permintaan, apakah akan berpikir dan seberapa banyak. |
+| ↳ [Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive) | Mode pemikiran tempat Claude memutuskan, untuk setiap permintaan, apakah akan berpikir dan seberapa banyak. |
 | ↳ [Pemikiran diperpanjang](https://platform.claude.com/docs/id/build-with-claude/extended-thinking) | Mode pemikiran manual tempat Anda mengatur anggaran token pemikiran tetap (`budget_tokens`) pada setiap permintaan. |
+| ↳ [Interleaved thinking](https://platform.claude.com/docs/id/build-with-claude/thinking/interleaved) | Claude thinks between tool calls, about each result, before it acts. |
 | ↳ [Pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking) | Claude menggunakan blok pemikiran dari giliran sebelumnya hanya jika model saat ini dapat membacanya dan tidak ada yang berubah sebelumnya (prompt sistem, alat, pesan sebelumnya). |
+| ↳ [Progress updates](https://platform.claude.com/docs/id/build-with-claude/thinking/progress-updates) | Short notes that Claude writes between tool calls, returned as text while the reasoning stays hidden. |
+| ↳ [Turning off thinking](https://platform.claude.com/docs/id/build-with-claude/thinking/turn-off) | Answer with no up-front thinking, on the models that allow it. |
 | [Compaction ambang batas](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) | Compaction otomatis: saat percakapan mencapai ambang batas token, API meringkas konteks lama di dalam permintaan. |
 | [Penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting) | Menghitung token dalam pesan sebelum Anda mengirimkannya ke Claude. |
 | [Tool runner](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner) | Helper SDK yang menjalankan loop penggunaan alat untuk Anda: menjalankan alat Anda saat Claude memanggilnya dan mengirimkan hasilnya kembali. |

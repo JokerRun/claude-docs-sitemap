@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/messages/batches/results
-fetched_at: 2026-12-10T02:17:19.859867Z
-sha256: 47cf84d9c9e75869ebdd952a938ad8cdcef3d03e1b5eef525f73c40ee27744e6
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 7eafa62829f95f4f835feaaf771da971bf89245083bf0efadb6d0f043325eff7
 ---
 
 ---
@@ -1045,7 +1045,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `"frontier_llm"`
 
-              The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
             - `"reasoning_extraction"`
 

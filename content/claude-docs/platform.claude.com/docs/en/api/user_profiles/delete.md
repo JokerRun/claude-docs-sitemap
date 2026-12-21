@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/user_profiles/delete
-fetched_at: 2026-11-25T02:14:09.890537Z
-sha256: ae116ee28a0e80be68087f36f6deb34595a0cc28d107f5afa8c4b6efa189ee44
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 964ac99dd41645175bcad93a84b93e05cb27ebb97f2a7e8fc5197a7276c295b8
 ---
 
 ---
@@ -46,7 +46,13 @@ Stop sending the profile's ID first. See the [User profiles guide](https://platf
 
     Object type. Always `user_profile_deleted`.
 
+  - `user_profile_id: string`
+
+    Identifier of the deleted user profile, prefixed `uprof_`.
+
   - `id: string`
+
+    **Deprecated**: Use `user_profile_id` instead; `id` always has the same value.
 
     Identifier of the deleted user profile, prefixed `uprof_`.
 
@@ -64,6 +70,7 @@ curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID \
 ```json
 {
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "type": "user_profile_deleted"
+  "type": "user_profile_deleted",
+  "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
 }
 ```

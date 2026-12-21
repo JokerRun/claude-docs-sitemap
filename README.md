@@ -38,7 +38,7 @@ Automated daily English sitemap collection from Claude documentation sources.
 | code | https://code.claude.com/docs/en/agent-sdk/mcp | 2026-12-16 |  |
 | code | https://code.claude.com/docs/en/agent-sdk/migration-... | 2026-11-12 |  |
 | code | https://code.claude.com/docs/en/agent-sdk/modifying-... | 2026-12-11 |  |
-| ... | _(~2021 more rows)_ | | |
+| ... | _(~2066 more rows)_ | | |
 
 <!-- tsv_preview_end -->
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls/troubleshooting
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: de13b53013a575cf555c2352b9305af5eae0db2ccfde16ae2f9261737a03afdb
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: ee007d69e343ac7d4ab8f7241b6f9a015e83f5e4a0d8dd57a20c469d63971efb
 ---
 
 ---
@@ -33,7 +33,7 @@ Check which organization owns the key, as in step 2 of [Find and move the calls]
 
 ## A Messages API request can’t redeem a fallback credit
 
-Move the call out of the sandbox. After the 400 fallback credit error, you can also retry without the credit. For the retry steps, see [When a retry is rejected](https://platform.claude.com/docs/en/build-with-claude/fallback-credit#when-a-retry-is-rejected) on the Fallback credit page. Claude Code and the Claude Agent SDK retry without the credit for you.
+Move the call out of the sandbox. After the 400 fallback credit error, you can also retry without the credit. For the retry steps, see [Recovering from a rejected fallback credit retry](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/recovering-from-a-rejected-fallback-credit-retry). Claude Code and the Claude Agent SDK retry without the credit for you.
 
 In [best-effort mode](https://platform.claude.com/docs/en/api/beta/messages#beta_fallback_credit_token_param.mode), the API does not return this 400 error, and a retry without an appended assistant message runs at the normal price.
 

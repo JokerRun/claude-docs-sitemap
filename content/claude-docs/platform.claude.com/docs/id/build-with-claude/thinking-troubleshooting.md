@@ -1,14 +1,46 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 39beaca9371cf41ae4f1fffbcb8f53ee02d90148cb937fa3a38ebff118052291
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: d565c0e7e1cbc7fcc6f395eae78a87f023ee6523e6c1f0921199827cbd33d958
 ---
 
 ---
 title: Pemecahan masalah thinking
 url: https://platform.claude.com/docs/id/build-with-claude/thinking-troubleshooting
 description: "Diagnosis dan perbaiki kegagalan thinking: error 400 konfigurasi, blok thinking kosong atau hilang, penghentian max_tokens, dan cache miss."
+featureMetadata:
+  status: stable
+  zdr:
+    eligibility: eligible
+    note: Restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements).
+  supportedModels:
+    - claude-fable-5-2
+    - claude-mythos-5-2
+    - claude-fable-5-1
+    - claude-mythos-5-1
+    - claude-fable-5
+    - claude-mythos-5
+    - claude-mythos-preview
+    - claude-opus-5-5
+    - claude-opus-5
+    - claude-sonnet-5-5
+    - claude-sonnet-5
+    - claude-haiku-5-5
+    - claude-haiku-4-5-20251001
+    - claude-opus-4-8
+    - claude-opus-4-7
+    - claude-opus-4-6
+    - claude-sonnet-4-6
+    - claude-opus-4-5-20251101
+  supportedPlatforms:
+    Claude API: stable
+    Amazon Bedrock: stable
+    Amazon Bedrock (bedrock-runtime): stable
+    Claude Platform on AWS: stable
+    Claude Models on Google Cloud (Anthropic managed): stable
+    Claude Models on Google Cloud (Google managed): stable
+    Microsoft Foundry: stable
 ---
 
 <Note>

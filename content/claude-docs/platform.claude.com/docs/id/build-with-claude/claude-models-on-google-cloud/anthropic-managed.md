@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/build-with-claude/claude-models-on-google-cloud/anthropic-managed
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 93023453b0bfecfbd5c097506106a568076c1435d182ea5ca5f4ff9ec5b2c3de
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 90e2725c4ba1d970bcfc649317cb05cbd0881055ce45af4bc4a8a13b9d7c7c05
 ---
 
 ---
@@ -633,9 +633,9 @@ Untuk memeriksa model mana yang mendukung suatu fitur, lihat bagian **Ketersedia
 * [Alat penggunaan browser](https://platform.claude.com/docs/id/agents-and-tools/tool-use/browser-use-tool)
 * [Kutipan](https://platform.claude.com/docs/id/build-with-claude/citations)
 * [Penolakan pengklasifikasi](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback)
-  * [Fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#client-side-fallback) (Beta)
+  * [Fallback sisi klien](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/client-side-fallback) (Beta)
   * [Kredit fallback](https://platform.claude.com/docs/id/build-with-claude/fallback-credit) (Beta)
-  * [Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback#server-side-fallback) (Beta)
+  * [Fallback sisi server](https://platform.claude.com/docs/id/build-with-claude/refusals-and-fallback/server-side-fallback) (Beta)
 * [Alat eksekusi kode](https://platform.claude.com/docs/id/agents-and-tools/tool-use/code-execution-tool)
 * [Alat penggunaan komputer](https://platform.claude.com/docs/id/agents-and-tools/tool-use/computer-use-tool)
 * [Pengeditan konteks](https://platform.claude.com/docs/id/build-with-claude/context-editing) (Beta)
@@ -684,9 +684,12 @@ Untuk memeriksa model mana yang mendukung suatu fitur, lihat bagian **Ketersedia
 * [Anggaran tugas](https://platform.claude.com/docs/id/build-with-claude/task-budgets) (Beta)
 * [Alat editor teks](https://platform.claude.com/docs/id/agents-and-tools/tool-use/text-editor-tool)
 * [Pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking)
-  * [Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost)
+  * [Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive)
   * [Pemikiran diperpanjang](https://platform.claude.com/docs/id/build-with-claude/extended-thinking)
+  * [Interleaved thinking](https://platform.claude.com/docs/id/build-with-claude/thinking/interleaved)
   * [Pemikiran yang dipertahankan](https://platform.claude.com/docs/id/build-with-claude/preserved-thinking)
+  * [Progress updates](https://platform.claude.com/docs/id/build-with-claude/thinking/progress-updates) (Beta)
+  * [Turning off thinking](https://platform.claude.com/docs/id/build-with-claude/thinking/turn-off)
 * [Compaction ambang batas](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) (Beta)
 * [Penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting)
 * [Tool runner](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-runner) (Beta)

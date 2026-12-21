@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/models/sonnet-5-5/overview
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: a8aa4c20dec208700ce0a3ab414016e030a69327a8b70e206e02d0152540464f
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: d3182aba01098125eac3f191bc76aa4b45f900719662bae4a663585548b65d7c
 ---
 
 ---
@@ -94,7 +94,7 @@ Claude Sonnet 5.5 is built for well-scoped coding, agent, and enterprise workloa
 
 ## Good to know
 
-* [Adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) is on by default. To [turn off up-front thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#turning-thinking-off), send the lowest setting, `thinking: {type: "between_tools"}`, at `high` effort or below. The `"disabled"` type returns a 400 error.
+* [Adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive) is on by default. To [turn off up-front thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off), send the lowest setting, `thinking: {type: "between_tools"}`, at `high` effort or below. The `"disabled"` type returns a 400 error.
 * Setting `temperature`, `top_p`, or `top_k` returns a 400 error.
 * The minimum cacheable prompt length is 512 tokens. See [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#cache-limitations).
 * On the [Message Batches API](https://platform.claude.com/docs/en/build-with-claude/batch-processing#extended-output-beta), Claude Sonnet 5.5 supports up to 300k output tokens with the `output-300k-2026-03-24` beta header.
@@ -111,8 +111,8 @@ Claude Sonnet 5.5 is built for well-scoped coding, agent, and enterprise workloa
     The control for thinking depth, latency, and cost. Choose a level for each workload.
   </Card>
 
-  <Card title="Adaptive thinking" icon="brain" href="https://platform.claude.com/docs/en/build-with-claude/thinking">
-    How adaptive thinking works, which thinking settings each model accepts, and how thinking blocks are preserved.
+  <Card title="Adaptive thinking" icon="brain" href="https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive">
+    How adaptive thinking works, and how to steer it with effort and prompts.
   </Card>
 </CardGroup>
 

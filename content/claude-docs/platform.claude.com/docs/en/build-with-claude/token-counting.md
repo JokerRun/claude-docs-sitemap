@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/token-counting
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 25fd680d2bad2bf62e0fa23642b3ed8e5efa41ae91ae625930e2a617776cf3d6
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: a85f76b1317b962063ffdc623ae3f4d975ec9ac56d7d3c3fd40cd8c8278d368d
 ---
 
 ---
@@ -907,9 +907,9 @@ An embedded image block that sets [`"oversized_image": "error"`](https://platfor
 ### Count tokens in messages with thinking
 
 <Note>
-  See [Thinking and the context window](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-and-the-context-window) for more details.
+  See [Thinking context and caching](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching#context-window) for more details.
 
-  * Thinking blocks from **previous** assistant turns count toward your input tokens on models that [keep all prior turns](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-block-preservation-by-model); on models that keep only the last turn, the API strips them and they do **not** count.
+  * Thinking blocks from **previous** assistant turns count toward your input tokens on models that [keep all prior turns](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching#blocks-kept-by-model); on models that keep only the last turn, the API strips them and they do **not** count.
   * **Current** assistant turn thinking **does** count toward your input tokens.
 </Note>
 

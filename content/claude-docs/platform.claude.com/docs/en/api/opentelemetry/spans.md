@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/opentelemetry/spans
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: 3ce2b3764bc031ff37de70a5caba4ccd70ece165fa98dab5b08b7b77057a3d1e
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 9b609d92d33b50334534dd3efac9bcbe9c124acaebce24e364744f79619f4b8e
 ---
 
 ---
@@ -146,7 +146,7 @@ The spans that have the following attributes say so in their sections. The value
 
 For a Messages API request, the token counts can differ between the API spans and the SDK span:
 
-* **API spans:** The token counts can include tokens that aren’t billed. For example, a [refusal before any output](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#how-refusals-are-billed) isn’t billed in some categories, but its span still has its tokens. The counts are kept even when the application cancels the request.
+* **API spans:** The token counts can include tokens that aren’t billed. For example, a [refusal before any output](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/pricing) isn’t billed in some categories, but its span still has its tokens. The counts are kept even when the application cancels the request.
 * **SDK span:** The token counts are the ones that the response reports. For a failed or canceled request, they can be lower than on the API span, or absent.
 
 ## Spans

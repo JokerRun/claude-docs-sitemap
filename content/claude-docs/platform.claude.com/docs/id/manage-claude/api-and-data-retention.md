@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/id/manage-claude/api-and-data-retention
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: f7b28dddcb56565029e261c747a4d024c63a7dd752bbc6a813941288ab2b6323
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: d0908f9c0445488e660861ce67641e3ab9d0d004cb861b69c579cfae0f46dada
 ---
 
 ---
@@ -277,7 +277,7 @@ Bagian ini mencantumkan fitur yang terkait dengan [Messages API](https://platfor
 | [Hasil pencarian](https://platform.claude.com/docs/id/build-with-claude/search-results) | `/v1/messages` dengan sumber `search_results` | Ya | Ya |  |
 | [Output terstruktur](https://platform.claude.com/docs/id/build-with-claude/structured-outputs) | `/v1/messages` | Ya (bersyarat) | Ya | Prompt Anda dan output Claude tidak disimpan. Hanya JSON schema yang di-cache, hingga 24 jam sejak terakhir digunakan. Ini juga mencakup penggunaan alat ketat (`strict: true` pada alat), yang menggunakan pipeline grammar yang sama. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/build-with-claude/structured-outputs#data-retention) Dengan EFS ZDR, kunci yang dikelola pelanggan menonaktifkan output terstruktur pada model Claude Fable dan Claude Mythos. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/manage-claude/cmek-coverage-claude-platform#turned-off-or-changed) PHI tidak boleh disertakan dalam definisi JSON schema; lihat panduan penanganan PHI. [Pelajari lebih lanjut](https://platform.claude.com/docs/id/manage-claude/api-and-data-retention#phi-handling-guidelines) |
 | [Pemikiran](https://platform.claude.com/docs/id/build-with-claude/thinking) | `/v1/messages` dengan `thinking` | Ya | Ya |  |
-| ↳ [Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking-steering-and-cost) | `/v1/messages` | Ya | Ya |  |
+| ↳ [Pemikiran adaptif](https://platform.claude.com/docs/id/build-with-claude/thinking/adaptive) | `/v1/messages` | Ya | Ya |  |
 | [Compaction ambang batas](https://platform.claude.com/docs/id/build-with-claude/compaction-threshold) | `/v1/messages` dengan `context_management` | Ya | Tidak | Hasil compaction sisi server dikembalikan dan dikirim bolak-balik secara stateless melalui respons API. |
 | [Penghitungan token](https://platform.claude.com/docs/id/build-with-claude/token-counting) | `/v1/messages/count_tokens` | Ya | Ya | Hitung token sebelum mengirim permintaan. |
 | [Alat pencarian alat](https://platform.claude.com/docs/id/agents-and-tools/tool-use/tool-search-tool) | `/v1/messages` dengan alat `tool_search` | Ya | Tidak | Alat sisi server yang dijalankan oleh Anthropic; definisi alat dalam permintaan dicari di memori per panggilan dan tidak ada yang disimpan setelah respons. |

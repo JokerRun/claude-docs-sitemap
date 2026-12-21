@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/middleware
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 59b87c06eb841703fce97e4e33a0f40a9c5d0698dc278df980c75283a33462d3
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 22132a752d971704ae26a3d846179612f135324b1c0c0903935dc519234e1d46
 ---
 
 ---
@@ -446,7 +446,7 @@ A custom HTTP client doesn’t bypass middleware. A request reaches the HTTP cli
 
 The SDK includes a refusal-fallback middleware. When Claude declines a request sent through `client.beta.messages` (csharp, go: `client.Beta.Messages`; java: `client.beta().messages()`; php: `$client->beta->messages`) (`stop_reason: "refusal"`), this middleware automatically sends the request again to a fallback model. That second request passes through only the middleware registered after the refusal-fallback middleware. On a streaming request, the refusal-fallback middleware can return a refusal to your code without sending the request again, even when a fallback model remains. The refusal-fallback middleware runs only if you register it.
 
-[Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) lists the models whose safety classifiers can decline requests. [Client-side fallback with the SDK middleware](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback) covers setup and gives examples for each language.
+[Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) lists the models whose safety classifiers can decline requests. [Client-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback) covers setup and gives examples for each language.
 
 ## Availability
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/models/opus-5-5/overview
-fetched_at: 2026-12-03T02:18:59.576933Z
-sha256: a1179a3377015cc93cf7d21234d328b0147fa3cd394f80b3beb8957850f9bb22
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 4b19f67850296cdc1226173f2852113c690921a06effc630f913331e9e5d63e4
 ---
 
 ---
@@ -110,8 +110,8 @@ Claude Opus 5.5 is built for long-running agentic coding and knowledge work. Typ
     The control for thinking depth, latency, and cost. Choose a level for each workload.
   </Card>
 
-  <Card title="Adaptive thinking" icon="brain" href="https://platform.claude.com/docs/en/build-with-claude/thinking">
-    How adaptive thinking works and how thinking blocks are preserved.
+  <Card title="Adaptive thinking" icon="brain" href="https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive">
+    How adaptive thinking works, and how to steer it with effort and prompts.
   </Card>
 
   <Card title="Fast mode" icon="lightning" href="https://platform.claude.com/docs/en/build-with-claude/fast-mode">

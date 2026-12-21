@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/claude-api-skill
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: bb428e96775808c90c77631668511246004071adfac596f824b27eeb86983c20
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 87ffe86d46ebaec79edd1ba4067ab6f13dfcc41f31f96cdc152375c9fdad12ce
 ---
 
 ---
@@ -168,7 +168,7 @@ A migration covers:
 
 * **Refusal handling**, adding a check for `stop_reason: "refusal"` before reading response content, and updating fallback code written against earlier preview shapes
 
-* **Fallback setup**, adding code that retries refused requests with [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) (typically `fallbacks: "default"`), the [SDK middleware](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback), or a [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit), for these target models:
+* **Fallback setup**, adding code that retries refused requests with [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback) (typically `fallbacks: "default"`), the [SDK middleware](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback), or a [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit), for these target models:
 
   * Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5
   * Claude Opus 5.5 and Claude Opus 5

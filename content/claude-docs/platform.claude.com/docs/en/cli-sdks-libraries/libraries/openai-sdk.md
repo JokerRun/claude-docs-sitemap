@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 946e97e7deb18e3ab28c3178020cf5a8538254895e2e59c0ae2d9c91d0ede6e4
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 43777faea4b0d602b7cde2c4c2cb5c42edd17e76ee168b662f737f5a6e989d77
 ---
 
 ---
@@ -314,9 +314,9 @@ The OpenAI SDK has no `thinking` parameter, so the following Claude Sonnet 4.6 e
 
 Thinking works differently in the compatibility layer than in the native Claude API:
 
-* The response doesn’t include Claude’s thinking. The native Claude API can return [summarized thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#summarized-thinking).
+* The response doesn’t include Claude’s thinking. The native Claude API can return [summarized thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#summaries).
 * Setting `thinking` to `{"type": "adaptive"}` returns a 400 error.
-* On [models that reject `enabled`](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#rejected-configurations) in the native Claude API, the compatibility layer converts `enabled` to adaptive thinking. On those models, `budget_tokens` is required but has no effect.
+* On [models that reject `enabled`](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#thinking-types-by-model) in the native Claude API, the compatibility layer converts `enabled` to adaptive thinking. On those models, `budget_tokens` is required but has no effect.
 
 ## Rate limits
 

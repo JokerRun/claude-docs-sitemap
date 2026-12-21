@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/task-budgets
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: b617ed64cad93ee5cecf75b9f09a6fa16e548e75a4f28bab821afffc0c96bd94
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 17adf49f1fea4e2eb89ecc61b2a490523cb4d916f20bf75dc52207e93a1bad4e
 ---
 
 ---
@@ -714,7 +714,7 @@ The minimum accepted `task_budget.total` (java, php: `taskBudget.total`; csharp,
 
 * **`max_tokens`:** Orthogonal to task budgets. `max_tokens` is a hard per-request cap on generated tokens, whereas `task_budget` is an advisory cap across the full agentic loop (potentially spanning many requests). At `xhigh` or `max` effort, set `max_tokens` to at least 64k to give Claude room to think and act on each request.
 * **[Effort](https://platform.claude.com/docs/en/build-with-claude/effort):** Effort controls how deeply Claude reasons about each step. Task budgets control how much total work Claude does across an agentic loop. The two are complementary: effort tunes depth, and task budgets tune breadth.
-* **[Adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking):** Task budgets include thinking tokens in the count, so adaptive thinking scales down as the budget depletes.
+* **[Adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive):** Task budgets include thinking tokens in the count, so adaptive thinking scales down as the budget depletes.
 * **[Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching):** The budget-countdown marker is injected server-side on each request, so it does not match across requests. If your client decrements `task_budget.remaining` on each follow-up request, the changed value invalidates any cache prefix that contains it. To preserve caching, set the budget once on the initial request and let the model self-regulate against the server-side countdown rather than mutating the budget client-side.
 
 ## Feature support
@@ -730,7 +730,7 @@ Task budgets aren’t available in [Claude Code](https://code.claude.com/docs/en
     Control how thoroughly Claude reasons about each step of an agentic loop.
   </Card>
 
-  <Card title="Adaptive thinking" icon="brain" href="https://platform.claude.com/docs/en/build-with-claude/thinking">
+  <Card title="Adaptive thinking" icon="brain" href="https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive">
     Let Claude determine when and how much to use extended thinking.
   </Card>
 

@@ -1,8 +1,8 @@
 ---
 source: code
 url: https://code.claude.com/docs/en/self-hosted-environments-configuration
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: 50a297e34dc3e8dfce8686373dd6e468f62b11f542194a2919f89ee4ea6fa96b
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 7f1d61e292d1795b09c97cbba53714d694f98f98f9c6ab3b20168105791a6858
 ---
 
 ---
@@ -569,6 +569,25 @@ Have your process supervisor send a single `SIGTERM`, to the orchestrator proces
 
 * **If your hook submits its workload to a platform and exits**: run the orchestrator as the unit's main process and set `KillMode=mixed`, which sends `SIGTERM` to that process alone.
 * **If your hook starts runners as processes in the orchestrator's own unit**: `KillMode=mixed` sends those runners no `SIGTERM`. Instead systemd later sends them `SIGKILL`, so they exit without draining their sessions or running their `post-session` hook.
+
+### Serve orchestrator health endpoints on loopback only
+
+To serve the orchestrator's [`/healthz`](https://code.claude.com/docs/en/self-hosted-environments-reference#health-endpoint) and [`/metrics`](https://code.claude.com/docs/en/self-hosted-environments-reference#prometheus-metrics) endpoints on `127.0.0.1` only, start it with the [`--health-host 127.0.0.1`](https://code.claude.com/docs/en/self-hosted-environments-reference#orchestrator-cli-flags) flag. Both endpoints answer without credentials, and by default the orchestrator serves them on every network interface. If you set the flag, a process that shares the orchestrator's loopback interface, such as another container in its pod, can still read them.
+
+Clients that connect to the health port over the network stop working, so check each one before you set the flag, starting with Prometheus and your Kubernetes probes:
+
+* **Prometheus**: if Prometheus scrapes the orchestrator from another pod or host, leave the flag unset and limit access to the health port with your own network controls.
+* **Kubernetes probes**: replace `httpGet` and `tcpSocket` probes of the health port with `exec` probes that request `127.0.0.1`. Kubernetes restarts a container whose liveness probe fails.
+
+The following `exec` liveness probe runs `curl` in the orchestrator's container to request `/healthz` on port `8080`, the `--health-port` default, so your image needs `curl`:
+
+```yaml theme={null}
+livenessProbe:
+  exec:
+    command: ["curl", "-fsS", "--noproxy", "*", "127.0.0.1:8080/healthz"]
+```
+
+Keep the `--noproxy "*"` option so that `curl` ignores proxy variables such as `http_proxy`.
 
 ## Send model requests to Bedrock or Agent Platform
 

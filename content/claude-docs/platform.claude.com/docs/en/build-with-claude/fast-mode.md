@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/build-with-claude/fast-mode
-fetched_at: 2026-12-20T02:11:22.297106Z
-sha256: 823b9049e71f08b87a7d605a92bd317364d821ab4e583750ea6e9a591b4f63cc
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: ba673aad3802942c0d0ed50ba0bdb9caa3324a6e5d90767135b7de86780efcfa
 ---
 
 ---
@@ -437,7 +437,7 @@ If you’d prefer to fall back to standard speed rather than wait for fast mode 
   Falling back from fast to standard speed results in a [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) miss. Requests at different speeds do not share cached prefixes.
 </Note>
 
-If Claude refuses a fast mode request, [Fallback for fast mode requests](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#falling-back-from-fast-mode) shows how to fall back at standard speed.
+If Claude refuses a fast mode request, [Fallback with fast mode](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fast-mode) shows how to fall back at standard speed.
 
 Because setting `max_retries` (typescript, php: `maxRetries`; java: `.maxRetries()`; csharp: `MaxRetries`; go: `option.WithMaxRetries()`; rust: `.max_retries()`) to `0` also disables retries for other transient errors (overloaded, internal server errors), the following examples resend the request after those errors.
 

@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/api/beta/sessions
-fetched_at: 2026-12-19T02:10:55.234426Z
-sha256: ef13265cc4385e6e54d5b44566cc5283feaaa705d6f3527ccb8603a40d321e7e
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: fd6a4dad0343128fc1c573235a1d0548664172c3ae0d4fb0cd7af4744f75b31b
 ---
 
 ---
@@ -28909,7 +28909,13 @@ Delete Session Resource
 
   - `type: "session_resource_deleted"`
 
+  - `session_resource_id: string`
+
+    ID of the deleted session resource.
+
   - `id: string`
+
+    **Deprecated**: Use `session_resource_id` instead; `id` always has the same value.
 
 #### Example
 
@@ -28926,6 +28932,7 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/resources/$RESOURCE_ID \
 ```json
 {
   "id": "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  "session_resource_id": "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
   "type": "session_resource_deleted"
 }
 ```

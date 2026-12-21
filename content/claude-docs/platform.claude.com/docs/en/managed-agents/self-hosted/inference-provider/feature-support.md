@@ -1,8 +1,8 @@
 ---
 source: platform
 url: https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support
-fetched_at: 2026-12-17T02:12:45.298633Z
-sha256: b294ca30fd08e94763e14ea71f25c1f063a3d7e3ebc2ada77330455f381ffe2f
+fetched_at: 2026-12-21T02:13:29.159046Z
+sha256: 5ff6f13e06f0fb10d6c319b2a62ca4e9d408d0fc894bbc8a6988ea28bfaf7165
 ---
 
 ---
@@ -40,7 +40,7 @@ With `anthropic`, an agent can [pin the region where inference runs](https://pla
 
 ## Model fallback
 
-With `anthropic`, another Claude model can answer a request that a safety classifier declines. Your server requests this [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) by default, except for agents that pin a region. Anthropic chooses the fallback model, which might be less capable than the agent’s own.
+With `anthropic`, another Claude model can answer a request that a safety classifier declines. Your server requests this [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback) by default, except for agents that pin a region. Anthropic chooses the fallback model, which might be less capable than the agent’s own.
 
 No event reports a fallback. If a fallback model wrote the latest reply, retrieving the session shows that model’s ID in place of the agent’s own.
 
